@@ -96,59 +96,149 @@ export interface SearchAccountsReportsRequest extends SearchRequest {
   /** Required. Id of the account making the call. Must be a standalone account or a subaccount of an advanced account. Format: accounts/{account} */
   parent: string;
 }
-/** The price represented as a number and currency. */
-export interface Price {
-  /** The price represented as a number in micros (1 million micros is an equivalent to one's currency standard unit, for example, 1 USD = 1000000 micros). */
-  amountMicros?: string | undefined;
-  /** The currency of the price using three-letter acronyms according to [ISO 4217](http://en.wikipedia.org/wiki/ISO_4217). */
-  currencyCode?: string | undefined;
-}
-/** Fields available for query in `price_competitiveness_product_view` table. [Price competitiveness](https://support.google.com/merchants/answer/9626903) report. Values are only set for fields requested explicitly in the request's search query. For more information, see [Understand the market](https://developers.google.com/merchant/api/guides/reports/understand-the-market). */
-export interface PriceCompetitivenessProductView {
-  /** Product type (4th level) in merchant's own [product taxonomy](https://support.google.com/merchants/answer/6324406). */
-  productTypeL4?: string | undefined;
-  /** Brand of the product. */
-  brand?: string | undefined;
-  /** Product category (1st level) in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
-  categoryL1?: string | undefined;
-  /** Product category (2nd level) in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
-  categoryL2?: string | undefined;
-  /** Title of the product. */
-  title?: string | undefined;
-  /** Product category (3rd level) in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
-  categoryL3?: string | undefined;
-  /** Product type (2nd level) in merchant's own [product taxonomy](https://support.google.com/merchants/answer/6324406). */
-  productTypeL2?: string | undefined;
-  /** Country of the price benchmark. Represented in the ISO 3166 format. Required in the `SELECT` clause. */
-  reportCountryCode?: string | undefined;
-  /** Product type (1st level) in merchant's own [product taxonomy](https://support.google.com/merchants/answer/6324406). */
-  productTypeL1?: string | undefined;
-  /** REST ID of the product, in the form of `channel~languageCode~feedLabel~offerId`. Can be used to join data with the `product_view` table. Required in the `SELECT` clause. */
-  id?: string | undefined;
-  /** Product category (5th level) in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
-  categoryL5?: string | undefined;
-  /** Product category (4th level) in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
-  categoryL4?: string | undefined;
-  /** Current price of the product. */
-  price?: Price | undefined;
-  /** Product type (3rd level) in merchant's own [product taxonomy](https://support.google.com/merchants/answer/6324406). */
-  productTypeL3?: string | undefined;
-  /** Latest available price benchmark for the product's catalog in the benchmark country. */
-  benchmarkPrice?: Price | undefined;
-  /** Product type (5th level) in merchant's own [product taxonomy](https://support.google.com/merchants/answer/6324406). */
-  productTypeL5?: string | undefined;
-  /** Merchant-provided id of the product. */
-  offerId?: string | undefined;
-}
 /** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
 export interface Merchantapi_Date {
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  year?: number | undefined;
   /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
   day?: number | undefined;
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  year?: number | undefined;
   /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
   month?: number | undefined;
 }
+/** Fields available for query in `non_product_performance_view` table. Performance data on images and online store links leading to your non-product pages. This includes performance metrics (for example, `clicks`) and dimensions according to which performance metrics are segmented (for example, `date`). Segment fields cannot be selected in queries without also selecting at least one metric field. Values are only set for fields requested explicitly in the request's search query. For more information, see [Performance reports](https://developers.google.com/merchant/api/guides/reports/performance-reports). */
+export interface NonProductPerformanceView {
+  /** Click-through rate - the number of clicks (`clicks`) divided by the number of impressions (`impressions`) of images and online store links leading to your non-product pages. Metric. */
+  clickThroughRate?: number | undefined;
+  /** First day of the week (Monday) of the metrics date in the Merchant Center account timezone. Segment. */
+  week?: Merchantapi_Date | undefined;
+  /** Number of times images and online store links leading to your non-product pages were shown. Metric. */
+  impressions?: string | undefined;
+  /** Date in the Merchant Center account timezone to which metrics apply. Segment. Condition on `date` is required in the `WHERE` clause. */
+  date?: Merchantapi_Date | undefined;
+  /** Number of clicks on images and online store links leading to your non-product pages. Metric. */
+  clicks?: string | undefined;
+}
+export type BestSellersProductClusterViewRelativeDemandChangeEnum =
+  | "RELATIVE_DEMAND_CHANGE_TYPE_ENUM_UNSPECIFIED"
+  | "SINKER"
+  | "FLAT"
+  | "RISER";
+export type StringList = Array<string>;
+export type BestSellersProductClusterViewReportGranularityEnum =
+  | "REPORT_GRANULARITY_ENUM_UNSPECIFIED"
+  | "WEEKLY"
+  | "MONTHLY";
+export type BestSellersProductClusterViewRelativeDemandEnum =
+  | "RELATIVE_DEMAND_ENUM_UNSPECIFIED"
+  | "VERY_LOW"
+  | "LOW"
+  | "MEDIUM"
+  | "HIGH"
+  | "VERY_HIGH";
+export type BestSellersProductClusterViewInventoryStatusEnum =
+  | "INVENTORY_STATUS_UNSPECIFIED"
+  | "IN_STOCK"
+  | "OUT_OF_STOCK"
+  | "NOT_IN_INVENTORY";
+export type BestSellersProductClusterViewBrandInventoryStatusEnum =
+  | "INVENTORY_STATUS_UNSPECIFIED"
+  | "IN_STOCK"
+  | "OUT_OF_STOCK"
+  | "NOT_IN_INVENTORY";
+export type BestSellersProductClusterViewPreviousRelativeDemandEnum =
+  | "RELATIVE_DEMAND_ENUM_UNSPECIFIED"
+  | "VERY_LOW"
+  | "LOW"
+  | "MEDIUM"
+  | "HIGH"
+  | "VERY_HIGH";
+/** Fields available for query in `best_sellers_product_cluster_view` table. [Best sellers](https://support.google.com/merchants/answer/9488679) report with top product clusters. A product cluster is a grouping for different offers and variants that represent the same product, for example, Google Pixel 7. Values are only set for fields requested explicitly in the request's search query. For more information, see [Understand the market](https://developers.google.com/merchant/api/guides/reports/understand-the-market). */
+export interface BestSellersProductClusterView {
+  /** Change in the estimated demand. Whether it rose, sank or remained flat. */
+  relativeDemandChange?: BestSellersProductClusterViewRelativeDemandChangeEnum | undefined;
+  /** Google product category ID to calculate the ranking for, represented in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). Required in the `SELECT` clause. If a `WHERE` condition on `report_category_id` is not specified in the query, rankings for all top-level categories are returned. */
+  reportCategoryId?: string | undefined;
+  /** Product category (2nd level) of the product cluster, represented in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
+  categoryL2?: string | undefined;
+  /** Brand of the product cluster. */
+  brand?: string | undefined;
+  /** GTINs of example variants of the product cluster. */
+  variantGtins?: StringList | undefined;
+  /** Country where the ranking is calculated. Represented in the ISO 3166 format. Required in the `SELECT` clause. Condition on `report_country_code` is required in the `WHERE` clause. */
+  reportCountryCode?: string | undefined;
+  /** Granularity of the report. The ranking can be done over a week or a month timeframe. Required in the `SELECT` clause. Condition on `report_granularity` is required in the `WHERE` clause. */
+  reportGranularity?: BestSellersProductClusterViewReportGranularityEnum | undefined;
+  /** Product category (4th level) of the product cluster, represented in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
+  categoryL4?: string | undefined;
+  /** Popularity rank in the previous week or month. */
+  previousRank?: string | undefined;
+  /** Estimated demand in relation to the product cluster with the highest popularity rank in the same category and country. */
+  relativeDemand?: BestSellersProductClusterViewRelativeDemandEnum | undefined;
+  /** Title of the product cluster. */
+  title?: string | undefined;
+  /** Whether the product cluster is `IN_STOCK` in your product data source in at least one of the countries, `OUT_OF_STOCK` in your product data source in all countries, or `NOT_IN_INVENTORY` at all. The field doesn't take the Best sellers report country filter into account. */
+  inventoryStatus?: BestSellersProductClusterViewInventoryStatusEnum | undefined;
+  /** Product category (1st level) of the product cluster, represented in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
+  categoryL1?: string | undefined;
+  /** Popularity of the product cluster on Ads and organic surfaces, in the selected category and country, based on the estimated number of units sold. */
+  rank?: string | undefined;
+  /** Product category (5th level) of the product cluster, represented in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
+  categoryL5?: string | undefined;
+  /** Product category (3rd level) of the product cluster, represented in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
+  categoryL3?: string | undefined;
+  /** Whether there is at least one product of the brand currently `IN_STOCK` in your product data source in at least one of the countries, all products are `OUT_OF_STOCK` in your product data source in all countries, or `NOT_IN_INVENTORY`. The field doesn't take the Best sellers report country filter into account. */
+  brandInventoryStatus?: BestSellersProductClusterViewBrandInventoryStatusEnum | undefined;
+  /** Report date. The value of this field can only be one of the following: * The first day of the week (Monday) for weekly reports, * The first day of the month for monthly reports. Required in the `SELECT` clause. If a `WHERE` condition on `report_date` is not specified in the query, the latest available weekly or monthly report is returned. */
+  reportDate?: Merchantapi_Date | undefined;
+  /** Estimated demand in relation to the product cluster with the highest popularity rank in the same category and country in the previous week or month. */
+  previousRelativeDemand?: BestSellersProductClusterViewPreviousRelativeDemandEnum | undefined;
+}
+export type CompetitiveVisibilityCompetitorViewTrafficSourceEnum =
+  | "TRAFFIC_SOURCE_ENUM_UNSPECIFIED"
+  | "ORGANIC"
+  | "ADS"
+  | "ALL";
+/** Fields available for query in `competitive_visibility_competitor_view` table. [Competitive visibility](https://support.google.com/merchants/answer/11366442) report with businesses with similar visibility. Values are only set for fields requested explicitly in the request's search query. For more information, see [Explore your competitive landscape](https://developers.google.com/merchant/api/guides/reports/explore-competitive-landscape). */
+export interface CompetitiveVisibilityCompetitorView {
+  /** Google product category ID to calculate the report for, represented in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). Required in the `SELECT` clause. A condition on `report_category_id` is required in the `WHERE` clause. */
+  reportCategoryId?: string | undefined;
+  /** Country where impressions appeared. Required in the `SELECT` clause. A condition on `report_country_code` is required in the `WHERE` clause. */
+  reportCountryCode?: string | undefined;
+  /** [Higher position rate] (https://support.google.com/merchants/answer/11366442#zippy=%2Chigher-position-rate) shows how often a competitor's offer got placed in a higher position on the page than your offer. Cannot be filtered on in the 'WHERE' clause. */
+  higherPositionRate?: number | undefined;
+  /** True if this row contains data for your domain. Cannot be filtered on in the 'WHERE' clause. */
+  isYourDomain?: boolean | undefined;
+  /** Traffic source of impressions. Required in the `SELECT` clause. */
+  trafficSource?: CompetitiveVisibilityCompetitorViewTrafficSourceEnum | undefined;
+  /** Domain of your competitor or your domain, if `is_your_domain` is true. Required in the `SELECT` clause. Cannot be filtered on in the 'WHERE' clause. */
+  domain?: string | undefined;
+  /** [Ads / organic ratio] (https://support.google.com/merchants/answer/11366442#zippy=%2Cads-free-ratio) shows how often the domain receives impressions from Shopping ads compared to organic traffic. The number is rounded and bucketed. Cannot be filtered on in the 'WHERE' clause. */
+  adsOrganicRatio?: number | undefined;
+  /** Date of this row. A condition on `date` is required in the `WHERE` clause. */
+  date?: Merchantapi_Date | undefined;
+  /** [Page overlap rate] (https://support.google.com/merchants/answer/11366442#zippy=%2Cpage-overlap-rate) shows how frequently competing retailers' offers are shown together with your offers on the same page. Cannot be filtered on in the 'WHERE' clause. */
+  pageOverlapRate?: number | undefined;
+  /** Position of the domain in the similar businesses ranking for the selected keys (`date`, `report_category_id`, `report_country_code`, `traffic_source`) based on impressions. 1 is the highest. Cannot be filtered on in the 'WHERE' clause. */
+  rank?: string | undefined;
+  /** [Relative visibility] (https://support.google.com/merchants/answer/11366442#zippy=%2Crelative-visibility) shows how often your competitors' offers are shown compared to your offers. In other words, this is the number of displayed impressions of a competitor retailer divided by the number of your displayed impressions during a selected time range for a selected product category and country. Cannot be filtered on in the 'WHERE' clause. */
+  relativeVisibility?: number | undefined;
+}
+export type ProductPerformanceViewStoreTypeEnum =
+  | "STORE_TYPE_ENUM_UNSPECIFIED"
+  | "ONLINE_STORE"
+  | "LOCAL_STORES";
+/** The price represented as a number and currency. */
+export interface Price {
+  /** The currency of the price using three-letter acronyms according to [ISO 4217](http://en.wikipedia.org/wiki/ISO_4217). */
+  currencyCode?: string | undefined;
+  /** The price represented as a number in micros (1 million micros is an equivalent to one's currency standard unit, for example, 1 USD = 1000000 micros). */
+  amountMicros?: string | undefined;
+}
+export type ProductPerformanceViewMarketingMethodEnum =
+  | "MARKETING_METHOD_ENUM_UNSPECIFIED"
+  | "ORGANIC"
+  | "ADS"
+  | "AFFILIATE";
 export type ProductPerformanceViewNetworkEnum =
   | "NETWORK_ENUM_UNSPECIFIED"
   | "UNKNOWN"
@@ -162,105 +252,68 @@ export type ProductPerformanceViewNetworkEnum =
   | "GMAIL"
   | "DISCOVER"
   | "MAPS";
-export type ProductPerformanceViewMarketingMethodEnum =
-  | "MARKETING_METHOD_ENUM_UNSPECIFIED"
-  | "ORGANIC"
-  | "ADS"
-  | "AFFILIATE";
-export type ProductPerformanceViewStoreTypeEnum =
-  | "STORE_TYPE_ENUM_UNSPECIFIED"
-  | "ONLINE_STORE"
-  | "LOCAL_STORES";
 /** Fields available for query in `product_performance_view` table. Product performance data for your account, including performance metrics (for example, `clicks`) and dimensions according to which performance metrics are segmented (for example, `offer_id`). Values of product dimensions, such as `offer_id`, reflect the state of a product at the time of the impression. Segment fields cannot be selected in queries without also selecting at least one metric field. Values are only set for fields requested explicitly in the request's search query. For more information, see [Performance reports](https://developers.google.com/merchant/api/guides/reports/performance-reports). */
 export interface ProductPerformanceView {
-  /** Title of the product. Segment. */
-  title?: string | undefined;
-  /** Date in the Merchant Center account timezone to which metrics apply. Segment. Condition on `date` is required in the `WHERE` clause. */
-  date?: Merchantapi_Date | undefined;
-  /** Network to which metrics apply. Segment. */
-  network?: ProductPerformanceViewNetworkEnum | undefined;
-  /** Custom label 2 for custom grouping of products. Segment. */
-  customLabel2?: string | undefined;
-  /** [Product type (2nd level)](https://developers.google.com/merchant/api/guides/reports/performance-reports#category_and_product_type) in merchant's own product taxonomy. Segment. */
-  productTypeL2?: string | undefined;
-  /** Marketing method to which metrics apply. Segment. */
-  marketingMethod?: ProductPerformanceViewMarketingMethodEnum | undefined;
-  /** Code of the country where the customer is located at the time of the event. Represented in the ISO 3166 format. Segment. If the customer country cannot be determined, a special 'ZZ' code is returned. */
-  customerCountryCode?: string | undefined;
-  /** Merchant-provided id of the product. Segment. */
-  offerId?: string | undefined;
-  /** [Product category (3rd level)](https://developers.google.com/merchant/api/guides/reports/performance-reports#category_and_product_type) in Google's product taxonomy. Segment. */
-  categoryL3?: string | undefined;
-  /** [Product type (1st level)](https://developers.google.com/merchant/api/guides/reports/performance-reports#category_and_product_type) in merchant's own product taxonomy. Segment. */
-  productTypeL1?: string | undefined;
-  /** Number of times merchant's products are shown. Metric. */
-  impressions?: string | undefined;
-  /** Value of conversions attributed to the product, reported on the conversion date. Metric. Available only for the `FREE` traffic source. */
-  conversionValue?: Price | undefined;
-  /** Click-through rate - the number of clicks merchant's products receive (clicks) divided by the number of times the products are shown (impressions). Metric. */
-  clickThroughRate?: number | undefined;
-  /** [Product category (2nd level)](https://developers.google.com/merchant/api/guides/reports/performance-reports#category_and_product_type) in Google's product taxonomy. Segment. */
-  categoryL2?: string | undefined;
-  /** [Product type (5th level)](https://developers.google.com/merchant/api/guides/reports/performance-reports#category_and_product_type) in merchant's own product taxonomy. Segment. */
-  productTypeL5?: string | undefined;
-  /** [Product category (1st level)](https://developers.google.com/merchant/api/guides/reports/performance-reports#category_and_product_type) in Google's product taxonomy. Segment. */
-  categoryL1?: string | undefined;
-  /** [Product type (4th level)](https://developers.google.com/merchant/api/guides/reports/performance-reports#category_and_product_type) in merchant's own product taxonomy. Segment. */
-  productTypeL4?: string | undefined;
-  /** Number of clicks. Metric. */
-  clicks?: string | undefined;
-  /** Brand of the product. Segment. */
-  brand?: string | undefined;
-  /** Number of conversions divided by the number of clicks, reported on the impression date. Metric. Available only for the `FREE` traffic source. */
-  conversionRate?: number | undefined;
-  /** Custom label 3 for custom grouping of products. Segment. */
-  customLabel3?: string | undefined;
-  /** [Product category (5th level)](https://developers.google.com/merchant/api/guides/reports/performance-reports#category_and_product_type) in Google's product taxonomy. Segment. */
-  categoryL5?: string | undefined;
-  /** [Product category (4th level)](https://developers.google.com/merchant/api/guides/reports/performance-reports#category_and_product_type) in Google's product taxonomy. Segment. */
-  categoryL4?: string | undefined;
   /** Number of conversions attributed to the product, reported on the conversion date. Depending on the attribution model, a conversion might be distributed across multiple clicks, where each click gets its own credit assigned. This metric is a sum of all such credits. Metric. Available only for the `FREE` traffic source. */
   conversions?: number | undefined;
-  /** Custom label 0 for custom grouping of products. Segment. */
-  customLabel0?: string | undefined;
-  /** First day of the week (Monday) of the metrics date in the Merchant Center account timezone. Segment. */
-  week?: Merchantapi_Date | undefined;
+  /** Number of clicks. Metric. */
+  clicks?: string | undefined;
+  /** [Product type (2nd level)](https://developers.google.com/merchant/api/guides/reports/performance-reports#category_and_product_type) in merchant's own product taxonomy. Segment. */
+  productTypeL2?: string | undefined;
   /** Custom label 1 for custom grouping of products. Segment. */
   customLabel1?: string | undefined;
+  /** Brand of the product. Segment. */
+  brand?: string | undefined;
   /** Store type to which metrics apply. Can be `ONLINE_STORE` or `LOCAL_STORES`. Segment. For `LOCAL_STORES` store type, further segmentation by a specific store is not available. */
   storeType?: ProductPerformanceViewStoreTypeEnum | undefined;
+  /** [Product type (4th level)](https://developers.google.com/merchant/api/guides/reports/performance-reports#category_and_product_type) in merchant's own product taxonomy. Segment. */
+  productTypeL4?: string | undefined;
+  /** Custom label 2 for custom grouping of products. Segment. */
+  customLabel2?: string | undefined;
+  /** Click-through rate - the number of clicks merchant's products receive (clicks) divided by the number of times the products are shown (impressions). Metric. */
+  clickThroughRate?: number | undefined;
+  /** Title of the product. Segment. */
+  title?: string | undefined;
+  /** Value of conversions attributed to the product, reported on the conversion date. Metric. Available only for the `FREE` traffic source. */
+  conversionValue?: Price | undefined;
+  /** Date in the Merchant Center account timezone to which metrics apply. Segment. Condition on `date` is required in the `WHERE` clause. */
+  date?: Merchantapi_Date | undefined;
+  /** Marketing method to which metrics apply. Segment. */
+  marketingMethod?: ProductPerformanceViewMarketingMethodEnum | undefined;
+  /** [Product category (4th level)](https://developers.google.com/merchant/api/guides/reports/performance-reports#category_and_product_type) in Google's product taxonomy. Segment. */
+  categoryL4?: string | undefined;
   /** Custom label 4 for custom grouping of products. Segment. */
   customLabel4?: string | undefined;
+  /** [Product type (1st level)](https://developers.google.com/merchant/api/guides/reports/performance-reports#category_and_product_type) in merchant's own product taxonomy. Segment. */
+  productTypeL1?: string | undefined;
+  /** [Product category (1st level)](https://developers.google.com/merchant/api/guides/reports/performance-reports#category_and_product_type) in Google's product taxonomy. Segment. */
+  categoryL1?: string | undefined;
+  /** Merchant-provided id of the product. Segment. */
+  offerId?: string | undefined;
+  /** [Product type (5th level)](https://developers.google.com/merchant/api/guides/reports/performance-reports#category_and_product_type) in merchant's own product taxonomy. Segment. */
+  productTypeL5?: string | undefined;
+  /** [Product category (5th level)](https://developers.google.com/merchant/api/guides/reports/performance-reports#category_and_product_type) in Google's product taxonomy. Segment. */
+  categoryL5?: string | undefined;
   /** [Product type (3rd level)](https://developers.google.com/merchant/api/guides/reports/performance-reports#category_and_product_type) in merchant's own product taxonomy. Segment. */
   productTypeL3?: string | undefined;
-}
-export type CompetitiveVisibilityTopMerchantViewTrafficSourceEnum =
-  | "TRAFFIC_SOURCE_ENUM_UNSPECIFIED"
-  | "ORGANIC"
-  | "ADS"
-  | "ALL";
-/** Fields available for query in `competitive_visibility_top_merchant_view` table. [Competitive visibility](https://support.google.com/merchants/answer/11366442) report with business with highest visibility. Values are only set for fields requested explicitly in the request's search query. For more information, see [Explore your competitive landscape](https://developers.google.com/merchant/api/guides/reports/explore-competitive-landscape). */
-export interface CompetitiveVisibilityTopMerchantView {
-  /** [Page overlap rate] (https://support.google.com/merchants/answer/11366442#zippy=%2Cpage-overlap-rate) shows how frequently competing retailers' offers are shown together with your offers on the same page. Cannot be filtered on in the 'WHERE' clause. */
-  pageOverlapRate?: number | undefined;
-  /** [Ads / organic ratio] (https://support.google.com/merchants/answer/11366442#zippy=%2Cads-free-ratio) shows how often the domain receives impressions from Shopping ads compared to organic traffic. The number is rounded and bucketed. Cannot be filtered on in the 'WHERE' clause. */
-  adsOrganicRatio?: number | undefined;
-  /** Date of this row. Cannot be selected in the `SELECT` clause. A condition on `date` is required in the `WHERE` clause. */
-  date?: Merchantapi_Date | undefined;
-  /** Domain of your competitor or your domain, if `is_your_domain` is true. Required in the `SELECT` clause. Cannot be filtered on in the 'WHERE' clause. */
-  domain?: string | undefined;
-  /** [Higher position rate] (https://support.google.com/merchants/answer/11366442#zippy=%2Chigher-position-rate) shows how often a competitor's offer got placed in a higher position on the page than your offer. Cannot be filtered on in the 'WHERE' clause. */
-  higherPositionRate?: number | undefined;
-  /** Position of the domain in the top merchants ranking for the selected keys (`date`, `report_category_id`, `report_country_code`, `traffic_source`) based on impressions. 1 is the highest. Cannot be filtered on in the 'WHERE' clause. */
-  rank?: string | undefined;
-  /** True if this row contains data for your domain. Cannot be filtered on in the 'WHERE' clause. */
-  isYourDomain?: boolean | undefined;
-  /** Traffic source of impressions. Required in the `SELECT` clause. */
-  trafficSource?: CompetitiveVisibilityTopMerchantViewTrafficSourceEnum | undefined;
-  /** Country where impressions appeared. Required in the `SELECT` clause. A condition on `report_country_code` is required in the `WHERE` clause. */
-  reportCountryCode?: string | undefined;
-  /** Google product category ID to calculate the report for, represented in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). Required in the `SELECT` clause. A condition on `report_category_id` is required in the `WHERE` clause. */
-  reportCategoryId?: string | undefined;
+  /** [Product category (3rd level)](https://developers.google.com/merchant/api/guides/reports/performance-reports#category_and_product_type) in Google's product taxonomy. Segment. */
+  categoryL3?: string | undefined;
+  /** Code of the country where the customer is located at the time of the event. Represented in the ISO 3166 format. Segment. If the customer country cannot be determined, a special 'ZZ' code is returned. */
+  customerCountryCode?: string | undefined;
+  /** Number of conversions divided by the number of clicks, reported on the impression date. Metric. Available only for the `FREE` traffic source. */
+  conversionRate?: number | undefined;
+  /** First day of the week (Monday) of the metrics date in the Merchant Center account timezone. Segment. */
+  week?: Merchantapi_Date | undefined;
+  /** [Product category (2nd level)](https://developers.google.com/merchant/api/guides/reports/performance-reports#category_and_product_type) in Google's product taxonomy. Segment. */
+  categoryL2?: string | undefined;
+  /** Number of times merchant's products are shown. Metric. */
+  impressions?: string | undefined;
+  /** Custom label 3 for custom grouping of products. Segment. */
+  customLabel3?: string | undefined;
+  /** Custom label 0 for custom grouping of products. Segment. */
+  customLabel0?: string | undefined;
+  /** Network to which metrics apply. Segment. */
+  network?: ProductPerformanceViewNetworkEnum | undefined;
 }
 export type PriceInsightsProductViewEffectivenessEnum =
   | "EFFECTIVENESS_UNSPECIFIED"
@@ -269,47 +322,80 @@ export type PriceInsightsProductViewEffectivenessEnum =
   | "HIGH";
 /** Fields available for query in `price_insights_product_view` table. [Price insights](https://support.google.com/merchants/answer/11916926) report. Values are only set for fields requested explicitly in the request's search query. For more information, see [Understand the market](https://developers.google.com/merchant/api/guides/reports/understand-the-market). */
 export interface PriceInsightsProductView {
-  /** Predicted change in impressions as a fraction after introducing the suggested price compared to current active price. For example, 0.05 is a 5% predicted increase in impressions. */
-  predictedImpressionsChangeFraction?: number | undefined;
-  /** Product type (2nd level) in merchant's own [product taxonomy](https://support.google.com/merchants/answer/6324406). */
-  productTypeL2?: string | undefined;
-  /** Title of the product. */
-  title?: string | undefined;
-  /** Product category (1st level) in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
-  categoryL1?: string | undefined;
   /** REST ID of the product, in the form of `channel~languageCode~feedLabel~offerId`. Can be used to join data with the `product_view` table. Required in the `SELECT` clause. */
   id?: string | undefined;
-  /** Product category (2nd level) in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
-  categoryL2?: string | undefined;
-  /** Predicted change in clicks as a fraction after introducing the suggested price compared to current active price. For example, 0.05 is a 5% predicted increase in clicks. */
-  predictedClicksChangeFraction?: number | undefined;
-  /** Brand of the product. */
-  brand?: string | undefined;
-  /** Product category (3rd level) in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
-  categoryL3?: string | undefined;
-  /** Predicted change in conversions as a fraction after introducing the suggested price compared to current active price. For example, 0.05 is a 5% predicted increase in conversions). */
-  predictedConversionsChangeFraction?: number | undefined;
-  /** Product type (4th level) in merchant's own [product taxonomy](https://support.google.com/merchants/answer/6324406). */
-  productTypeL4?: string | undefined;
+  /** Product type (2nd level) in merchant's own [product taxonomy](https://support.google.com/merchants/answer/6324406). */
+  productTypeL2?: string | undefined;
   /** Product type (5th level) in merchant's own [product taxonomy](https://support.google.com/merchants/answer/6324406). */
   productTypeL5?: string | undefined;
-  /** Product category (5th level) in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
-  categoryL5?: string | undefined;
-  /** Product category (4th level) in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
-  categoryL4?: string | undefined;
-  /** Product type (3rd level) in merchant's own [product taxonomy](https://support.google.com/merchants/answer/6324406). */
-  productTypeL3?: string | undefined;
+  /** Product type (4th level) in merchant's own [product taxonomy](https://support.google.com/merchants/answer/6324406). */
+  productTypeL4?: string | undefined;
+  /** Predicted change in impressions as a fraction after introducing the suggested price compared to current active price. For example, 0.05 is a 5% predicted increase in impressions. */
+  predictedImpressionsChangeFraction?: number | undefined;
+  /** Title of the product. */
+  title?: string | undefined;
   /** Latest suggested price for the product. */
   suggestedPrice?: Price | undefined;
   /** The predicted effectiveness of applying the price suggestion, bucketed. */
   effectiveness?: PriceInsightsProductViewEffectivenessEnum | undefined;
+  /** Product category (4th level) in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
+  categoryL4?: string | undefined;
+  /** Product type (3rd level) in merchant's own [product taxonomy](https://support.google.com/merchants/answer/6324406). */
+  productTypeL3?: string | undefined;
+  /** Product category (2nd level) in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
+  categoryL2?: string | undefined;
+  /** Brand of the product. */
+  brand?: string | undefined;
   /** Merchant-provided id of the product. */
   offerId?: string | undefined;
   /** Current price of the product. */
   price?: Price | undefined;
+  /** Product category (3rd level) in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
+  categoryL3?: string | undefined;
+  /** Product category (5th level) in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
+  categoryL5?: string | undefined;
+  /** Predicted change in conversions as a fraction after introducing the suggested price compared to current active price. For example, 0.05 is a 5% predicted increase in conversions). */
+  predictedConversionsChangeFraction?: number | undefined;
+  /** Product category (1st level) in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
+  categoryL1?: string | undefined;
   /** Product type (1st level) in merchant's own [product taxonomy](https://support.google.com/merchants/answer/6324406). */
   productTypeL1?: string | undefined;
+  /** Predicted change in clicks as a fraction after introducing the suggested price compared to current active price. For example, 0.05 is a 5% predicted increase in clicks. */
+  predictedClicksChangeFraction?: number | undefined;
 }
+export type CompetitiveVisibilityTopMerchantViewTrafficSourceEnum =
+  | "TRAFFIC_SOURCE_ENUM_UNSPECIFIED"
+  | "ORGANIC"
+  | "ADS"
+  | "ALL";
+/** Fields available for query in `competitive_visibility_top_merchant_view` table. [Competitive visibility](https://support.google.com/merchants/answer/11366442) report with business with highest visibility. Values are only set for fields requested explicitly in the request's search query. For more information, see [Explore your competitive landscape](https://developers.google.com/merchant/api/guides/reports/explore-competitive-landscape). */
+export interface CompetitiveVisibilityTopMerchantView {
+  /** Date of this row. Cannot be selected in the `SELECT` clause. A condition on `date` is required in the `WHERE` clause. */
+  date?: Merchantapi_Date | undefined;
+  /** Domain of your competitor or your domain, if `is_your_domain` is true. Required in the `SELECT` clause. Cannot be filtered on in the 'WHERE' clause. */
+  domain?: string | undefined;
+  /** Position of the domain in the top merchants ranking for the selected keys (`date`, `report_category_id`, `report_country_code`, `traffic_source`) based on impressions. 1 is the highest. Cannot be filtered on in the 'WHERE' clause. */
+  rank?: string | undefined;
+  /** [Higher position rate] (https://support.google.com/merchants/answer/11366442#zippy=%2Chigher-position-rate) shows how often a competitor's offer got placed in a higher position on the page than your offer. Cannot be filtered on in the 'WHERE' clause. */
+  higherPositionRate?: number | undefined;
+  /** Country where impressions appeared. Required in the `SELECT` clause. A condition on `report_country_code` is required in the `WHERE` clause. */
+  reportCountryCode?: string | undefined;
+  /** [Page overlap rate] (https://support.google.com/merchants/answer/11366442#zippy=%2Cpage-overlap-rate) shows how frequently competing retailers' offers are shown together with your offers on the same page. Cannot be filtered on in the 'WHERE' clause. */
+  pageOverlapRate?: number | undefined;
+  /** Google product category ID to calculate the report for, represented in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). Required in the `SELECT` clause. A condition on `report_category_id` is required in the `WHERE` clause. */
+  reportCategoryId?: string | undefined;
+  /** Traffic source of impressions. Required in the `SELECT` clause. */
+  trafficSource?: CompetitiveVisibilityTopMerchantViewTrafficSourceEnum | undefined;
+  /** True if this row contains data for your domain. Cannot be filtered on in the 'WHERE' clause. */
+  isYourDomain?: boolean | undefined;
+  /** [Ads / organic ratio] (https://support.google.com/merchants/answer/11366442#zippy=%2Cads-free-ratio) shows how often the domain receives impressions from Shopping ads compared to organic traffic. The number is rounded and bucketed. Cannot be filtered on in the 'WHERE' clause. */
+  adsOrganicRatio?: number | undefined;
+}
+export type BestSellersBrandViewRelativeDemandChangeEnum =
+  | "RELATIVE_DEMAND_CHANGE_TYPE_ENUM_UNSPECIFIED"
+  | "SINKER"
+  | "FLAT"
+  | "RISER";
 export type BestSellersBrandViewRelativeDemandEnum =
   | "RELATIVE_DEMAND_ENUM_UNSPECIFIED"
   | "VERY_LOW"
@@ -317,11 +403,6 @@ export type BestSellersBrandViewRelativeDemandEnum =
   | "MEDIUM"
   | "HIGH"
   | "VERY_HIGH";
-export type BestSellersBrandViewRelativeDemandChangeEnum =
-  | "RELATIVE_DEMAND_CHANGE_TYPE_ENUM_UNSPECIFIED"
-  | "SINKER"
-  | "FLAT"
-  | "RISER";
 export type BestSellersBrandViewPreviousRelativeDemandEnum =
   | "RELATIVE_DEMAND_ENUM_UNSPECIFIED"
   | "VERY_LOW"
@@ -335,56 +416,63 @@ export type BestSellersBrandViewReportGranularityEnum =
   | "MONTHLY";
 /** Fields available for query in `best_sellers_brand_view` table. [Best sellers](https://support.google.com/merchants/answer/9488679) report with top brands. Values are only set for fields requested explicitly in the request's search query. For more information, see [Understand the market](https://developers.google.com/merchant/api/guides/reports/understand-the-market). */
 export interface BestSellersBrandView {
-  /** Estimated demand in relation to the brand with the highest popularity rank in the same category and country. */
-  relativeDemand?: BestSellersBrandViewRelativeDemandEnum | undefined;
-  /** Google product category ID to calculate the ranking for, represented in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). Required in the `SELECT` clause. If a `WHERE` condition on `report_category_id` is not specified in the query, rankings for all top-level categories are returned. */
-  reportCategoryId?: string | undefined;
-  /** Country where the ranking is calculated. Represented in the ISO 3166 format. Required in the `SELECT` clause. Condition on `report_country_code` is required in the `WHERE` clause. */
-  reportCountryCode?: string | undefined;
-  /** Name of the brand. */
-  brand?: string | undefined;
   /** Change in the estimated demand. Whether it rose, sank or remained flat. */
   relativeDemandChange?: BestSellersBrandViewRelativeDemandChangeEnum | undefined;
-  /** Report date. The value of this field can only be one of the following: * The first day of the week (Monday) for weekly reports, * The first day of the month for monthly reports. Required in the `SELECT` clause. If a `WHERE` condition on `report_date` is not specified in the query, the latest available weekly or monthly report is returned. */
-  reportDate?: Merchantapi_Date | undefined;
-  /** Popularity rank in the previous week or month. */
-  previousRank?: string | undefined;
+  /** Estimated demand in relation to the brand with the highest popularity rank in the same category and country. */
+  relativeDemand?: BestSellersBrandViewRelativeDemandEnum | undefined;
   /** Estimated demand in relation to the brand with the highest popularity rank in the same category and country in the previous week or month. */
   previousRelativeDemand?: BestSellersBrandViewPreviousRelativeDemandEnum | undefined;
+  /** Name of the brand. */
+  brand?: string | undefined;
+  /** Country where the ranking is calculated. Represented in the ISO 3166 format. Required in the `SELECT` clause. Condition on `report_country_code` is required in the `WHERE` clause. */
+  reportCountryCode?: string | undefined;
+  /** Google product category ID to calculate the ranking for, represented in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). Required in the `SELECT` clause. If a `WHERE` condition on `report_category_id` is not specified in the query, rankings for all top-level categories are returned. */
+  reportCategoryId?: string | undefined;
   /** Granularity of the report. The ranking can be done over a week or a month timeframe. Required in the `SELECT` clause. Condition on `report_granularity` is required in the `WHERE` clause. */
   reportGranularity?: BestSellersBrandViewReportGranularityEnum | undefined;
+  /** Report date. The value of this field can only be one of the following: * The first day of the week (Monday) for weekly reports, * The first day of the month for monthly reports. Required in the `SELECT` clause. If a `WHERE` condition on `report_date` is not specified in the query, the latest available weekly or monthly report is returned. */
+  reportDate?: Merchantapi_Date | undefined;
   /** Popularity of the brand on Ads and organic surfaces, in the selected category and country, based on the estimated number of units sold. */
   rank?: string | undefined;
+  /** Popularity rank in the previous week or month. */
+  previousRank?: string | undefined;
 }
-export type CompetitiveVisibilityCompetitorViewTrafficSourceEnum =
-  | "TRAFFIC_SOURCE_ENUM_UNSPECIFIED"
-  | "ORGANIC"
-  | "ADS"
-  | "ALL";
-/** Fields available for query in `competitive_visibility_competitor_view` table. [Competitive visibility](https://support.google.com/merchants/answer/11366442) report with businesses with similar visibility. Values are only set for fields requested explicitly in the request's search query. For more information, see [Explore your competitive landscape](https://developers.google.com/merchant/api/guides/reports/explore-competitive-landscape). */
-export interface CompetitiveVisibilityCompetitorView {
-  /** Traffic source of impressions. Required in the `SELECT` clause. */
-  trafficSource?: CompetitiveVisibilityCompetitorViewTrafficSourceEnum | undefined;
-  /** True if this row contains data for your domain. Cannot be filtered on in the 'WHERE' clause. */
-  isYourDomain?: boolean | undefined;
-  /** [Page overlap rate] (https://support.google.com/merchants/answer/11366442#zippy=%2Cpage-overlap-rate) shows how frequently competing retailers' offers are shown together with your offers on the same page. Cannot be filtered on in the 'WHERE' clause. */
-  pageOverlapRate?: number | undefined;
-  /** [Ads / organic ratio] (https://support.google.com/merchants/answer/11366442#zippy=%2Cads-free-ratio) shows how often the domain receives impressions from Shopping ads compared to organic traffic. The number is rounded and bucketed. Cannot be filtered on in the 'WHERE' clause. */
-  adsOrganicRatio?: number | undefined;
-  /** [Higher position rate] (https://support.google.com/merchants/answer/11366442#zippy=%2Chigher-position-rate) shows how often a competitor's offer got placed in a higher position on the page than your offer. Cannot be filtered on in the 'WHERE' clause. */
-  higherPositionRate?: number | undefined;
-  /** Country where impressions appeared. Required in the `SELECT` clause. A condition on `report_country_code` is required in the `WHERE` clause. */
+/** Fields available for query in `price_competitiveness_product_view` table. [Price competitiveness](https://support.google.com/merchants/answer/9626903) report. Values are only set for fields requested explicitly in the request's search query. For more information, see [Understand the market](https://developers.google.com/merchant/api/guides/reports/understand-the-market). */
+export interface PriceCompetitivenessProductView {
+  /** Latest available price benchmark for the product's catalog in the benchmark country. */
+  benchmarkPrice?: Price | undefined;
+  /** Product type (1st level) in merchant's own [product taxonomy](https://support.google.com/merchants/answer/6324406). */
+  productTypeL1?: string | undefined;
+  /** Product category (3rd level) in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
+  categoryL3?: string | undefined;
+  /** Product category (5th level) in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
+  categoryL5?: string | undefined;
+  /** Current price of the product. */
+  price?: Price | undefined;
+  /** REST ID of the product, in the form of `channel~languageCode~feedLabel~offerId`. Can be used to join data with the `product_view` table. Required in the `SELECT` clause. */
+  id?: string | undefined;
+  /** Product category (1st level) in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
+  categoryL1?: string | undefined;
+  /** Product type (3rd level) in merchant's own [product taxonomy](https://support.google.com/merchants/answer/6324406). */
+  productTypeL3?: string | undefined;
+  /** Country of the price benchmark. Represented in the ISO 3166 format. Required in the `SELECT` clause. */
   reportCountryCode?: string | undefined;
-  /** Date of this row. A condition on `date` is required in the `WHERE` clause. */
-  date?: Merchantapi_Date | undefined;
-  /** Google product category ID to calculate the report for, represented in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). Required in the `SELECT` clause. A condition on `report_category_id` is required in the `WHERE` clause. */
-  reportCategoryId?: string | undefined;
-  /** Domain of your competitor or your domain, if `is_your_domain` is true. Required in the `SELECT` clause. Cannot be filtered on in the 'WHERE' clause. */
-  domain?: string | undefined;
-  /** Position of the domain in the similar businesses ranking for the selected keys (`date`, `report_category_id`, `report_country_code`, `traffic_source`) based on impressions. 1 is the highest. Cannot be filtered on in the 'WHERE' clause. */
-  rank?: string | undefined;
-  /** [Relative visibility] (https://support.google.com/merchants/answer/11366442#zippy=%2Crelative-visibility) shows how often your competitors' offers are shown compared to your offers. In other words, this is the number of displayed impressions of a competitor retailer divided by the number of your displayed impressions during a selected time range for a selected product category and country. Cannot be filtered on in the 'WHERE' clause. */
-  relativeVisibility?: number | undefined;
+  /** Product category (4th level) in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
+  categoryL4?: string | undefined;
+  /** Brand of the product. */
+  brand?: string | undefined;
+  /** Product type (2nd level) in merchant's own [product taxonomy](https://support.google.com/merchants/answer/6324406). */
+  productTypeL2?: string | undefined;
+  /** Product type (5th level) in merchant's own [product taxonomy](https://support.google.com/merchants/answer/6324406). */
+  productTypeL5?: string | undefined;
+  /** Product category (2nd level) in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
+  categoryL2?: string | undefined;
+  /** Merchant-provided id of the product. */
+  offerId?: string | undefined;
+  /** Product type (4th level) in merchant's own [product taxonomy](https://support.google.com/merchants/answer/6324406). */
+  productTypeL4?: string | undefined;
+  /** Title of the product. */
+  title?: string | undefined;
 }
 export type CompetitiveVisibilityBenchmarkViewTrafficSourceEnum =
   | "TRAFFIC_SOURCE_ENUM_UNSPECIFIED"
@@ -393,49 +481,19 @@ export type CompetitiveVisibilityBenchmarkViewTrafficSourceEnum =
   | "ALL";
 /** Fields available for query in `competitive_visibility_benchmark_view` table. [Competitive visibility](https://support.google.com/merchants/answer/11366442) report with the category benchmark. Values are only set for fields requested explicitly in the request's search query. For more information, see [Explore your competitive landscape](https://developers.google.com/merchant/api/guides/reports/explore-competitive-landscape). */
 export interface CompetitiveVisibilityBenchmarkView {
-  /** Traffic source of impressions. Required in the `SELECT` clause. */
-  trafficSource?: CompetitiveVisibilityBenchmarkViewTrafficSourceEnum | undefined;
-  /** Date of this row. Required in the `SELECT` clause. A condition on `date` is required in the `WHERE` clause. */
-  date?: Merchantapi_Date | undefined;
-  /** Country where impressions appeared. Required in the `SELECT` clause. A condition on `report_country_code` is required in the `WHERE` clause. */
-  reportCountryCode?: string | undefined;
-  /** Change in visibility based on impressions for your domain with respect to the start of the selected time range (or first day with non-zero impressions). Cannot be filtered on in the 'WHERE' clause. */
-  yourDomainVisibilityTrend?: number | undefined;
   /** Google product category ID to calculate the report for, represented in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). Required in the `SELECT` clause. A condition on `report_category_id` is required in the `WHERE` clause. */
   reportCategoryId?: string | undefined;
+  /** Country where impressions appeared. Required in the `SELECT` clause. A condition on `report_country_code` is required in the `WHERE` clause. */
+  reportCountryCode?: string | undefined;
   /** Change in visibility based on impressions with respect to the start of the selected time range (or first day with non-zero impressions) for a combined set of merchants with highest visibility approximating the market. Cannot be filtered on in the 'WHERE' clause. */
   categoryBenchmarkVisibilityTrend?: number | undefined;
+  /** Change in visibility based on impressions for your domain with respect to the start of the selected time range (or first day with non-zero impressions). Cannot be filtered on in the 'WHERE' clause. */
+  yourDomainVisibilityTrend?: number | undefined;
+  /** Date of this row. Required in the `SELECT` clause. A condition on `date` is required in the `WHERE` clause. */
+  date?: Merchantapi_Date | undefined;
+  /** Traffic source of impressions. Required in the `SELECT` clause. */
+  trafficSource?: CompetitiveVisibilityBenchmarkViewTrafficSourceEnum | undefined;
 }
-export type ProductViewChannelEnum = "CHANNEL_ENUM_UNSPECIFIED" | "ONLINE" | "LOCAL";
-export type StringList = Array<string>;
-export type ProductViewAggregatedReportingContextStatusEnum =
-  | "AGGREGATED_REPORTING_CONTEXT_STATUS_UNSPECIFIED"
-  | "NOT_ELIGIBLE_OR_DISAPPROVED"
-  | "PENDING"
-  | "ELIGIBLE_LIMITED"
-  | "ELIGIBLE";
-export type ProductViewReportingContextEnum =
-  | "REPORTING_CONTEXT_ENUM_UNSPECIFIED"
-  | "SHOPPING_ADS"
-  | "DISCOVERY_ADS"
-  | "DEMAND_GEN_ADS"
-  | "DEMAND_GEN_ADS_DISCOVER_SURFACE"
-  | "VIDEO_ADS"
-  | "DISPLAY_ADS"
-  | "LOCAL_INVENTORY_ADS"
-  | "VEHICLE_INVENTORY_ADS"
-  | "FREE_LISTINGS"
-  | "FREE_LISTINGS_UCP_CHECKOUT"
-  | "FREE_LOCAL_LISTINGS"
-  | "FREE_LOCAL_VEHICLE_LISTINGS"
-  | "YOUTUBE_AFFILIATE"
-  | "YOUTUBE_SHOPPING"
-  | "CLOUD_RETAIL"
-  | "LOCAL_CLOUD_RETAIL"
-  | "PRODUCT_REVIEWS"
-  | "MERCHANT_REVIEWS"
-  | "YOUTUBE_CHECKOUT"
-  | "RENTAL_ADS";
 export type ProductViewClickPotentialEnum =
   | "CLICK_POTENTIAL_UNSPECIFIED"
   | "LOW"
@@ -465,32 +523,26 @@ export type StatusPerReportingContextReportingContextEnum =
   | "RENTAL_ADS";
 /** Status of the product for a specific reporting context. Equivalent to `DestinationStatus` in Products API. */
 export interface StatusPerReportingContext {
-  /** Reporting context the status applies to. */
-  reportingContext?: StatusPerReportingContextReportingContextEnum | undefined;
-  /** List of disapproved countries in the reporting context, represented in [ISO 3166](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format, for example, `US`. */
-  disapprovedCountries?: StringList | undefined;
   /** List of approved countries in the reporting context, represented in [ISO 3166](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format, for example, `US`. */
   approvedCountries?: StringList | undefined;
+  /** List of disapproved countries in the reporting context, represented in [ISO 3166](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format, for example, `US`. */
+  disapprovedCountries?: StringList | undefined;
+  /** Reporting context the status applies to. */
+  reportingContext?: StatusPerReportingContextReportingContextEnum | undefined;
   /** List of pending countries in the reporting context, represented in [ISO 3166](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format, for example, `US`. */
   pendingCountries?: StringList | undefined;
 }
 export type StatusPerReportingContextList = Array<StatusPerReportingContext>;
+export type ProductViewAggregatedReportingContextStatusEnum =
+  | "AGGREGATED_REPORTING_CONTEXT_STATUS_UNSPECIFIED"
+  | "NOT_ELIGIBLE_OR_DISAPPROVED"
+  | "PENDING"
+  | "ELIGIBLE_LIMITED"
+  | "ELIGIBLE";
 export type ItemIssueResolutionEnum =
   | "ITEM_ISSUE_RESOLUTION_UNSPECIFIED"
   | "MERCHANT_ACTION"
   | "PENDING_PROCESSING";
-/** Issue type. */
-export interface ItemIssueType {
-  /** Canonical attribute name for attribute-specific issues. */
-  canonicalAttribute?: string | undefined;
-  /** Error code of the issue, equivalent to the `code` of [Product issues](https://developers.google.com/merchant/api/guides/products/list-products-data-issues). */
-  code?: string | undefined;
-}
-export type ItemIssueSeverityAggregatedSeverityEnum =
-  | "AGGREGATED_ISSUE_SEVERITY_UNSPECIFIED"
-  | "DISAPPROVED"
-  | "DEMOTED"
-  | "PENDING";
 export type IssueSeverityPerReportingContextReportingContextEnum =
   | "REPORTING_CONTEXT_ENUM_UNSPECIFIED"
   | "SHOPPING_ADS"
@@ -515,215 +567,163 @@ export type IssueSeverityPerReportingContextReportingContextEnum =
   | "RENTAL_ADS";
 /** Issue severity per reporting context. */
 export interface IssueSeverityPerReportingContext {
-  /** List of disapproved countries in the reporting context, represented in ISO 3166 format. */
-  disapprovedCountries?: StringList | undefined;
-  /** Reporting context the issue applies to. */
-  reportingContext?: IssueSeverityPerReportingContextReportingContextEnum | undefined;
   /** List of demoted countries in the reporting context, represented in ISO 3166 format. */
   demotedCountries?: StringList | undefined;
+  /** Reporting context the issue applies to. */
+  reportingContext?: IssueSeverityPerReportingContextReportingContextEnum | undefined;
+  /** List of disapproved countries in the reporting context, represented in ISO 3166 format. */
+  disapprovedCountries?: StringList | undefined;
 }
 export type IssueSeverityPerReportingContextList = Array<IssueSeverityPerReportingContext>;
+export type ItemIssueSeverityAggregatedSeverityEnum =
+  | "AGGREGATED_ISSUE_SEVERITY_UNSPECIFIED"
+  | "DISAPPROVED"
+  | "DEMOTED"
+  | "PENDING";
 /** How the issue affects the serving of the product. */
 export interface ItemIssueSeverity {
-  /** Aggregated severity of the issue for all reporting contexts it affects. Reporting contexts included in the computation of the aggregated severity can be restricted using a filter on the `reporting_context` field. **This field can be used for filtering the results.** */
-  aggregatedSeverity?: ItemIssueSeverityAggregatedSeverityEnum | undefined;
   /** Issue severity per reporting context. Reporting contexts included in this list can be restricted using a filter on the `reporting_context` field. */
   severityPerReportingContext?: IssueSeverityPerReportingContextList | undefined;
+  /** Aggregated severity of the issue for all reporting contexts it affects. Reporting contexts included in the computation of the aggregated severity can be restricted using a filter on the `reporting_context` field. **This field can be used for filtering the results.** */
+  aggregatedSeverity?: ItemIssueSeverityAggregatedSeverityEnum | undefined;
+}
+/** Issue type. */
+export interface ItemIssueType {
+  /** Error code of the issue, equivalent to the `code` of [Product issues](https://developers.google.com/merchant/api/guides/products/list-products-data-issues). */
+  code?: string | undefined;
+  /** Canonical attribute name for attribute-specific issues. */
+  canonicalAttribute?: string | undefined;
 }
 /** Item issue associated with the product. */
 export interface ItemIssue {
   /** Item issue resolution. */
   resolution?: ItemIssueResolutionEnum | undefined;
-  /** Item issue type. */
-  type?: ItemIssueType | undefined;
   /** Item issue severity. */
   severity?: ItemIssueSeverity | undefined;
+  /** Item issue type. */
+  type?: ItemIssueType | undefined;
 }
 export type ItemIssueList = Array<ItemIssue>;
+export type ProductViewReportingContextEnum =
+  | "REPORTING_CONTEXT_ENUM_UNSPECIFIED"
+  | "SHOPPING_ADS"
+  | "DISCOVERY_ADS"
+  | "DEMAND_GEN_ADS"
+  | "DEMAND_GEN_ADS_DISCOVER_SURFACE"
+  | "VIDEO_ADS"
+  | "DISPLAY_ADS"
+  | "LOCAL_INVENTORY_ADS"
+  | "VEHICLE_INVENTORY_ADS"
+  | "FREE_LISTINGS"
+  | "FREE_LISTINGS_UCP_CHECKOUT"
+  | "FREE_LOCAL_LISTINGS"
+  | "FREE_LOCAL_VEHICLE_LISTINGS"
+  | "YOUTUBE_AFFILIATE"
+  | "YOUTUBE_SHOPPING"
+  | "CLOUD_RETAIL"
+  | "LOCAL_CLOUD_RETAIL"
+  | "PRODUCT_REVIEWS"
+  | "MERCHANT_REVIEWS"
+  | "YOUTUBE_CHECKOUT"
+  | "RENTAL_ADS";
+export type ProductViewChannelEnum = "CHANNEL_ENUM_UNSPECIFIED" | "ONLINE" | "LOCAL";
 /** Fields available for query in `product_view` table. Products in the current inventory. Products in this table are the same as a [Product resource in Products sub-API](https://developers.google.com/merchant/api/reference/rest/products_v1/accounts.products) but not all product attributes from Products sub-API are available for query in this table. In contrast to Products sub-API, this table allows to filter the returned list of products by product attributes. To retrieve a single product by `id` or list all products, Products sub-API should be used. Values are only set for fields requested explicitly in the request's search query. For more information, see [Evaluate your products](https://developers.google.com/merchant/api/guides/reports/evaluate-products). */
 export interface ProductView {
-  /** [Condition](https://support.google.com/merchants/answer/6324469) of the product. */
-  condition?: string | undefined;
-  /** Product type (1st level) in merchant's own [product taxonomy](https://support.google.com/merchants/answer/6324406). */
-  productTypeL1?: string | undefined;
-  /** REST ID of the product, in the form of `channel~languageCode~feedLabel~offerId`. Merchant API methods that operate on products take this as their `name` parameter. Required in the `SELECT` clause. */
-  id?: string | undefined;
-  /** Product category (5th level) in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
-  categoryL5?: string | undefined;
-  /** Item group id provided by the merchant for grouping variants together. */
-  itemGroupId?: string | undefined;
-  /** Product category (4th level) in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
-  categoryL4?: string | undefined;
-  /** Channel of the product. Can be `ONLINE` or `LOCAL`. */
-  channel?: ProductViewChannelEnum | undefined;
   /** Product type (5th level) in merchant's own [product taxonomy](https://support.google.com/merchants/answer/6324406). */
   productTypeL5?: string | undefined;
-  /** Link to the processed image of the product, hosted on the Google infrastructure. */
-  thumbnailLink?: string | undefined;
-  /** Product price. Absent if the information about the price of the product is not available. */
-  price?: Price | undefined;
-  /** Expiration date for the product, specified on insertion. */
-  expirationDate?: Merchantapi_Date | undefined;
-  /** List of Global Trade Item Numbers (GTINs) of the product. */
-  gtin?: StringList | undefined;
+  /** Estimated performance potential compared to highest performing products of the merchant. */
+  clickPotential?: ProductViewClickPotentialEnum | undefined;
+  /** Product category (2nd level) in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
+  categoryL2?: string | undefined;
+  /** Product type (3rd level) in merchant's own [product taxonomy](https://support.google.com/merchants/answer/6324406). */
+  productTypeL3?: string | undefined;
+  /** [Condition](https://support.google.com/merchants/answer/6324469) of the product. */
+  condition?: string | undefined;
+  /** Product category (3rd level) in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
+  categoryL3?: string | undefined;
+  /** Detailed product status per reporting context. Reporting contexts included in this list can be restricted using a filter on the `reporting_context` field. Equivalent to `ProductStatus.destination_statuses` in Products API. **This field cannot be used for sorting or filtering the results.** */
+  statusPerReportingContext?: StatusPerReportingContextList | undefined;
+  /** Product category (5th level) in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
+  categoryL5?: string | undefined;
+  /** Merchant-provided id of the product. */
+  offerId?: string | undefined;
+  /** Product category (1st level) in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
+  categoryL1?: string | undefined;
   /** Aggregated status across all reporting contexts. Reporting contexts included in the computation of the aggregated status can be restricted using a filter on the `reporting_context` field. */
   aggregatedReportingContextStatus?: ProductViewAggregatedReportingContextStatusEnum | undefined;
+  /** List of Global Trade Item Numbers (GTINs) of the product. */
+  gtin?: StringList | undefined;
+  /** Product type (4th level) in merchant's own [product taxonomy](https://support.google.com/merchants/answer/6324406). */
+  productTypeL4?: string | undefined;
+  /** Title of the product. */
+  title?: string | undefined;
+  /** Product type (2nd level) in merchant's own [product taxonomy](https://support.google.com/merchants/answer/6324406). */
+  productTypeL2?: string | undefined;
+  /** Product category (4th level) in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
+  categoryL4?: string | undefined;
+  /** Feed label of the product. */
+  feedLabel?: string | undefined;
+  /** [Availability](https://support.google.com/merchants/answer/6324448) of the product. */
+  availability?: string | undefined;
+  /** List of item issues for the product. **This field cannot be used for sorting the results.** **Only selected attributes of this field (for example, `item_issues.severity.aggregated_severity`) can be used for filtering the results.** */
+  itemIssues?: ItemIssueList | undefined;
   /** Normalized click potential of the product. Values range from 1 to 1000, where 1 is the highest click potential and 1000 is the theoretical lowest. */
   clickPotentialRank?: string | undefined;
   /** Brand of the product. */
   brand?: string | undefined;
-  /** Language code of the product in BCP 47 format. */
-  languageCode?: string | undefined;
-  /** [Availability](https://support.google.com/merchants/answer/6324448) of the product. */
-  availability?: string | undefined;
-  /** Product type (2nd level) in merchant's own [product taxonomy](https://support.google.com/merchants/answer/6324406). */
-  productTypeL2?: string | undefined;
-  /** Reporting context to restrict the query to. Restricts the reporting contexts returned in `status_per_reporting_context` and `item_issues`, and used to compute `aggregated_reporting_context_status`. **This field can only be used in the `WHERE` clause and cannot be selected in the `SELECT` clause.** */
-  reportingContext?: ProductViewReportingContextEnum | undefined;
-  /** Estimated performance potential compared to highest performing products of the merchant. */
-  clickPotential?: ProductViewClickPotentialEnum | undefined;
-  /** Normalized [shipping label](https://support.google.com/merchants/answer/6324504) specified in the data source. */
-  shippingLabel?: string | undefined;
-  /** Detailed product status per reporting context. Reporting contexts included in this list can be restricted using a filter on the `reporting_context` field. Equivalent to `ProductStatus.destination_statuses` in Products API. **This field cannot be used for sorting or filtering the results.** */
-  statusPerReportingContext?: StatusPerReportingContextList | undefined;
-  /** Product type (3rd level) in merchant's own [product taxonomy](https://support.google.com/merchants/answer/6324406). */
-  productTypeL3?: string | undefined;
-  /** Title of the product. */
-  title?: string | undefined;
-  /** Product type (4th level) in merchant's own [product taxonomy](https://support.google.com/merchants/answer/6324406). */
-  productTypeL4?: string | undefined;
-  /** Product category (1st level) in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
-  categoryL1?: string | undefined;
-  /** List of item issues for the product. **This field cannot be used for sorting the results.** **Only selected attributes of this field (for example, `item_issues.severity.aggregated_severity`) can be used for filtering the results.** */
-  itemIssues?: ItemIssueList | undefined;
-  /** Feed label of the product. */
-  feedLabel?: string | undefined;
-  /** Merchant-provided id of the product. */
-  offerId?: string | undefined;
-  /** Product category (2nd level) in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
-  categoryL2?: string | undefined;
-  /** Product category (3rd level) in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
-  categoryL3?: string | undefined;
+  /** Expiration date for the product, specified on insertion. */
+  expirationDate?: Merchantapi_Date | undefined;
   /** The time the merchant created the product in timestamp seconds. */
   creationTime?: string | undefined;
-}
-export type BestSellersProductClusterViewReportGranularityEnum =
-  | "REPORT_GRANULARITY_ENUM_UNSPECIFIED"
-  | "WEEKLY"
-  | "MONTHLY";
-export type BestSellersProductClusterViewPreviousRelativeDemandEnum =
-  | "RELATIVE_DEMAND_ENUM_UNSPECIFIED"
-  | "VERY_LOW"
-  | "LOW"
-  | "MEDIUM"
-  | "HIGH"
-  | "VERY_HIGH";
-export type BestSellersProductClusterViewInventoryStatusEnum =
-  | "INVENTORY_STATUS_UNSPECIFIED"
-  | "IN_STOCK"
-  | "OUT_OF_STOCK"
-  | "NOT_IN_INVENTORY";
-export type BestSellersProductClusterViewBrandInventoryStatusEnum =
-  | "INVENTORY_STATUS_UNSPECIFIED"
-  | "IN_STOCK"
-  | "OUT_OF_STOCK"
-  | "NOT_IN_INVENTORY";
-export type BestSellersProductClusterViewRelativeDemandChangeEnum =
-  | "RELATIVE_DEMAND_CHANGE_TYPE_ENUM_UNSPECIFIED"
-  | "SINKER"
-  | "FLAT"
-  | "RISER";
-export type BestSellersProductClusterViewRelativeDemandEnum =
-  | "RELATIVE_DEMAND_ENUM_UNSPECIFIED"
-  | "VERY_LOW"
-  | "LOW"
-  | "MEDIUM"
-  | "HIGH"
-  | "VERY_HIGH";
-/** Fields available for query in `best_sellers_product_cluster_view` table. [Best sellers](https://support.google.com/merchants/answer/9488679) report with top product clusters. A product cluster is a grouping for different offers and variants that represent the same product, for example, Google Pixel 7. Values are only set for fields requested explicitly in the request's search query. For more information, see [Understand the market](https://developers.google.com/merchant/api/guides/reports/understand-the-market). */
-export interface BestSellersProductClusterView {
-  /** Granularity of the report. The ranking can be done over a week or a month timeframe. Required in the `SELECT` clause. Condition on `report_granularity` is required in the `WHERE` clause. */
-  reportGranularity?: BestSellersProductClusterViewReportGranularityEnum | undefined;
-  /** Estimated demand in relation to the product cluster with the highest popularity rank in the same category and country in the previous week or month. */
-  previousRelativeDemand?: BestSellersProductClusterViewPreviousRelativeDemandEnum | undefined;
-  /** Google product category ID to calculate the ranking for, represented in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). Required in the `SELECT` clause. If a `WHERE` condition on `report_category_id` is not specified in the query, rankings for all top-level categories are returned. */
-  reportCategoryId?: string | undefined;
-  /** Brand of the product cluster. */
-  brand?: string | undefined;
-  /** Popularity of the product cluster on Ads and organic surfaces, in the selected category and country, based on the estimated number of units sold. */
-  rank?: string | undefined;
-  /** Report date. The value of this field can only be one of the following: * The first day of the week (Monday) for weekly reports, * The first day of the month for monthly reports. Required in the `SELECT` clause. If a `WHERE` condition on `report_date` is not specified in the query, the latest available weekly or monthly report is returned. */
-  reportDate?: Merchantapi_Date | undefined;
-  /** Product category (5th level) of the product cluster, represented in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
-  categoryL5?: string | undefined;
-  /** Product category (4th level) of the product cluster, represented in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
-  categoryL4?: string | undefined;
-  /** Title of the product cluster. */
-  title?: string | undefined;
-  /** Whether the product cluster is `IN_STOCK` in your product data source in at least one of the countries, `OUT_OF_STOCK` in your product data source in all countries, or `NOT_IN_INVENTORY` at all. The field doesn't take the Best sellers report country filter into account. */
-  inventoryStatus?: BestSellersProductClusterViewInventoryStatusEnum | undefined;
-  /** Whether there is at least one product of the brand currently `IN_STOCK` in your product data source in at least one of the countries, all products are `OUT_OF_STOCK` in your product data source in all countries, or `NOT_IN_INVENTORY`. The field doesn't take the Best sellers report country filter into account. */
-  brandInventoryStatus?: BestSellersProductClusterViewBrandInventoryStatusEnum | undefined;
-  /** Popularity rank in the previous week or month. */
-  previousRank?: string | undefined;
-  /** Product category (3rd level) of the product cluster, represented in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
-  categoryL3?: string | undefined;
-  /** Product category (1st level) of the product cluster, represented in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
-  categoryL1?: string | undefined;
-  /** Change in the estimated demand. Whether it rose, sank or remained flat. */
-  relativeDemandChange?: BestSellersProductClusterViewRelativeDemandChangeEnum | undefined;
-  /** Estimated demand in relation to the product cluster with the highest popularity rank in the same category and country. */
-  relativeDemand?: BestSellersProductClusterViewRelativeDemandEnum | undefined;
-  /** Country where the ranking is calculated. Represented in the ISO 3166 format. Required in the `SELECT` clause. Condition on `report_country_code` is required in the `WHERE` clause. */
-  reportCountryCode?: string | undefined;
-  /** GTINs of example variants of the product cluster. */
-  variantGtins?: StringList | undefined;
-  /** Product category (2nd level) of the product cluster, represented in [Google's product taxonomy](https://support.google.com/merchants/answer/6324436). */
-  categoryL2?: string | undefined;
-}
-/** Fields available for query in `non_product_performance_view` table. Performance data on images and online store links leading to your non-product pages. This includes performance metrics (for example, `clicks`) and dimensions according to which performance metrics are segmented (for example, `date`). Segment fields cannot be selected in queries without also selecting at least one metric field. Values are only set for fields requested explicitly in the request's search query. For more information, see [Performance reports](https://developers.google.com/merchant/api/guides/reports/performance-reports). */
-export interface NonProductPerformanceView {
-  /** Date in the Merchant Center account timezone to which metrics apply. Segment. Condition on `date` is required in the `WHERE` clause. */
-  date?: Merchantapi_Date | undefined;
-  /** Number of times images and online store links leading to your non-product pages were shown. Metric. */
-  impressions?: string | undefined;
-  /** First day of the week (Monday) of the metrics date in the Merchant Center account timezone. Segment. */
-  week?: Merchantapi_Date | undefined;
-  /** Click-through rate - the number of clicks (`clicks`) divided by the number of impressions (`impressions`) of images and online store links leading to your non-product pages. Metric. */
-  clickThroughRate?: number | undefined;
-  /** Number of clicks on images and online store links leading to your non-product pages. Metric. */
-  clicks?: string | undefined;
+  /** Normalized [shipping label](https://support.google.com/merchants/answer/6324504) specified in the data source. */
+  shippingLabel?: string | undefined;
+  /** Language code of the product in BCP 47 format. */
+  languageCode?: string | undefined;
+  /** Item group id provided by the merchant for grouping variants together. */
+  itemGroupId?: string | undefined;
+  /** Product price. Absent if the information about the price of the product is not available. */
+  price?: Price | undefined;
+  /** REST ID of the product, in the form of `channel~languageCode~feedLabel~offerId`. Merchant API methods that operate on products take this as their `name` parameter. Required in the `SELECT` clause. */
+  id?: string | undefined;
+  /** Product type (1st level) in merchant's own [product taxonomy](https://support.google.com/merchants/answer/6324406). */
+  productTypeL1?: string | undefined;
+  /** Link to the processed image of the product, hosted on the Google infrastructure. */
+  thumbnailLink?: string | undefined;
+  /** Reporting context to restrict the query to. Restricts the reporting contexts returned in `status_per_reporting_context` and `item_issues`, and used to compute `aggregated_reporting_context_status`. **This field can only be used in the `WHERE` clause and cannot be selected in the `SELECT` clause.** */
+  reportingContext?: ProductViewReportingContextEnum | undefined;
+  /** Channel of the product. Can be `ONLINE` or `LOCAL`. */
+  channel?: ProductViewChannelEnum | undefined;
 }
 /** Result row returned from the search query. Only the message corresponding to the queried table is populated in the response. Within the populated message, only the fields requested explicitly in the query are populated. For more information, see [Reports overview](https://developers.google.com/merchant/api/guides/reports/overview) and [Use Merchant Center Query Language](https://developers.google.com/merchant/api/guides/reports/query-language). */
 export interface ReportRow {
-  /** Fields available for query in `price_competitiveness_product_view` table. */
-  priceCompetitivenessProductView?: PriceCompetitivenessProductView | undefined;
-  /** Fields available for query in `product_performance_view` table. */
-  productPerformanceView?: ProductPerformanceView | undefined;
-  /** Fields available for query in `competitive_visibility_top_merchant_view` table. */
-  competitiveVisibilityTopMerchantView?: CompetitiveVisibilityTopMerchantView | undefined;
-  /** Fields available for query in `price_insights_product_view` table. */
-  priceInsightsProductView?: PriceInsightsProductView | undefined;
-  /** Fields available for query in `best_sellers_brand_view` table. */
-  bestSellersBrandView?: BestSellersBrandView | undefined;
+  /** Fields available for query in `non_product_performance_view` table. */
+  nonProductPerformanceView?: NonProductPerformanceView | undefined;
+  /** Fields available for query in `best_sellers_product_cluster_view` table. */
+  bestSellersProductClusterView?: BestSellersProductClusterView | undefined;
   /** Fields available for query in `competitive_visibility_competitor_view` table. */
   competitiveVisibilityCompetitorView?: CompetitiveVisibilityCompetitorView | undefined;
+  /** Fields available for query in `product_performance_view` table. */
+  productPerformanceView?: ProductPerformanceView | undefined;
+  /** Fields available for query in `price_insights_product_view` table. */
+  priceInsightsProductView?: PriceInsightsProductView | undefined;
+  /** Fields available for query in `competitive_visibility_top_merchant_view` table. */
+  competitiveVisibilityTopMerchantView?: CompetitiveVisibilityTopMerchantView | undefined;
+  /** Fields available for query in `best_sellers_brand_view` table. */
+  bestSellersBrandView?: BestSellersBrandView | undefined;
+  /** Fields available for query in `price_competitiveness_product_view` table. */
+  priceCompetitivenessProductView?: PriceCompetitivenessProductView | undefined;
   /** Fields available for query in `competitive_visibility_benchmark_view` table. */
   competitiveVisibilityBenchmarkView?: CompetitiveVisibilityBenchmarkView | undefined;
   /** Fields available for query in `product_view` table. */
   productView?: ProductView | undefined;
-  /** Fields available for query in `best_sellers_product_cluster_view` table. */
-  bestSellersProductClusterView?: BestSellersProductClusterView | undefined;
-  /** Fields available for query in `non_product_performance_view` table. */
-  nonProductPerformanceView?: NonProductPerformanceView | undefined;
 }
 export type ReportRowList = Array<ReportRow>;
 /** Response message for the `ReportService.Search` method. */
 export interface SearchResponse {
-  /** Rows that matched the search query. */
-  results?: ReportRowList | undefined;
   /** Token which can be sent as `page_token` to retrieve the next page. If omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** Rows that matched the search query. */
+  results?: ReportRowList | undefined;
 }
 export type SearchAccountsReportsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Retrieves a report defined by a search query. The response might contain fewer rows than specified by `page_size`. Rely on `next_page_token` to determine if there are more rows to be requested. Executing this method requires the Performance and insights (`PERFORMANCE_REPORTING`) or admin (`ADMIN`) access right. For more information, see [Get started](https://developers.google.com/merchant/api/guides/reports/get-started), [Use Merchant Center Query Language](https://developers.google.com/merchant/api/guides/reports/query-language), and [Paginate query results](https://developers.google.com/merchant/api/guides/reports/paging). */
@@ -772,288 +772,288 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          amountMicros: S.optional(S.String),
-          currencyCode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Price" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          productTypeL4: S.optional(S.String),
-          brand: S.optional(S.String),
-          categoryL1: S.optional(S.String),
-          categoryL2: S.optional(S.String),
-          title: S.optional(S.String),
-          categoryL3: S.optional(S.String),
-          productTypeL2: S.optional(S.String),
-          reportCountryCode: S.optional(S.String),
-          productTypeL1: S.optional(S.String),
-          id: S.optional(S.String),
-          categoryL5: S.optional(S.String),
-          categoryL4: S.optional(S.String),
-          price: S.optional(__S(2, __c0, 2)),
-          productTypeL3: S.optional(S.String),
-          benchmarkPrice: S.optional(__S(2, __c0, 2)),
-          productTypeL5: S.optional(S.String),
-          offerId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PriceCompetitivenessProductView" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          year: S.optional(S.Number),
           day: S.optional(S.Number),
+          year: S.optional(S.Number),
           month: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Merchantapi_Date" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          clickThroughRate: S.optional(S.Number),
+          week: S.optional(__S(2, __c0, 2)),
+          impressions: S.optional(S.String),
+          date: S.optional(__S(2, __c0, 2)),
+          clicks: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NonProductPerformanceView" });
+    case 4:
+      return S.Array(S.String);
     case 5:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(S.String),
-          date: S.optional(__S(4, __c0, 4)),
-          network: S.optional(S.String),
-          customLabel2: S.optional(S.String),
-          productTypeL2: S.optional(S.String),
-          marketingMethod: S.optional(S.String),
-          customerCountryCode: S.optional(S.String),
-          offerId: S.optional(S.String),
-          categoryL3: S.optional(S.String),
-          productTypeL1: S.optional(S.String),
-          impressions: S.optional(S.String),
-          conversionValue: S.optional(__S(2, __c0, 2)),
-          clickThroughRate: S.optional(S.Number),
+          relativeDemandChange: S.optional(S.String),
+          reportCategoryId: S.optional(S.String),
           categoryL2: S.optional(S.String),
-          productTypeL5: S.optional(S.String),
-          categoryL1: S.optional(S.String),
-          productTypeL4: S.optional(S.String),
-          clicks: S.optional(S.String),
           brand: S.optional(S.String),
-          conversionRate: S.optional(S.Number),
-          customLabel3: S.optional(S.String),
-          categoryL5: S.optional(S.String),
+          variantGtins: S.optional(__S(4, __c0, 4)),
+          reportCountryCode: S.optional(S.String),
+          reportGranularity: S.optional(S.String),
           categoryL4: S.optional(S.String),
-          conversions: S.optional(S.Number),
-          customLabel0: S.optional(S.String),
-          week: S.optional(__S(4, __c0, 4)),
-          customLabel1: S.optional(S.String),
-          storeType: S.optional(S.String),
-          customLabel4: S.optional(S.String),
-          productTypeL3: S.optional(S.String),
+          previousRank: S.optional(S.String),
+          relativeDemand: S.optional(S.String),
+          title: S.optional(S.String),
+          inventoryStatus: S.optional(S.String),
+          categoryL1: S.optional(S.String),
+          rank: S.optional(S.String),
+          categoryL5: S.optional(S.String),
+          categoryL3: S.optional(S.String),
+          brandInventoryStatus: S.optional(S.String),
+          reportDate: S.optional(__S(2, __c0, 2)),
+          previousRelativeDemand: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ProductPerformanceView" });
+      ).annotate({ identifier: "BestSellersProductClusterView" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          pageOverlapRate: S.optional(S.Number),
-          adsOrganicRatio: S.optional(S.Number),
-          date: S.optional(__S(4, __c0, 4)),
-          domain: S.optional(S.String),
+          reportCategoryId: S.optional(S.String),
+          reportCountryCode: S.optional(S.String),
           higherPositionRate: S.optional(S.Number),
-          rank: S.optional(S.String),
           isYourDomain: S.optional(S.Boolean),
           trafficSource: S.optional(S.String),
-          reportCountryCode: S.optional(S.String),
-          reportCategoryId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CompetitiveVisibilityTopMerchantView" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          predictedImpressionsChangeFraction: S.optional(S.Number),
-          productTypeL2: S.optional(S.String),
-          title: S.optional(S.String),
-          categoryL1: S.optional(S.String),
-          id: S.optional(S.String),
-          categoryL2: S.optional(S.String),
-          predictedClicksChangeFraction: S.optional(S.Number),
-          brand: S.optional(S.String),
-          categoryL3: S.optional(S.String),
-          predictedConversionsChangeFraction: S.optional(S.Number),
-          productTypeL4: S.optional(S.String),
-          productTypeL5: S.optional(S.String),
-          categoryL5: S.optional(S.String),
-          categoryL4: S.optional(S.String),
-          productTypeL3: S.optional(S.String),
-          suggestedPrice: S.optional(__S(2, __c0, 2)),
-          effectiveness: S.optional(S.String),
-          offerId: S.optional(S.String),
-          price: S.optional(__S(2, __c0, 2)),
-          productTypeL1: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PriceInsightsProductView" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          relativeDemand: S.optional(S.String),
-          reportCategoryId: S.optional(S.String),
-          reportCountryCode: S.optional(S.String),
-          brand: S.optional(S.String),
-          relativeDemandChange: S.optional(S.String),
-          reportDate: S.optional(__S(4, __c0, 4)),
-          previousRank: S.optional(S.String),
-          previousRelativeDemand: S.optional(S.String),
-          reportGranularity: S.optional(S.String),
-          rank: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BestSellersBrandView" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          trafficSource: S.optional(S.String),
-          isYourDomain: S.optional(S.Boolean),
-          pageOverlapRate: S.optional(S.Number),
-          adsOrganicRatio: S.optional(S.Number),
-          higherPositionRate: S.optional(S.Number),
-          reportCountryCode: S.optional(S.String),
-          date: S.optional(__S(4, __c0, 4)),
-          reportCategoryId: S.optional(S.String),
           domain: S.optional(S.String),
+          adsOrganicRatio: S.optional(S.Number),
+          date: S.optional(__S(2, __c0, 2)),
+          pageOverlapRate: S.optional(S.Number),
           rank: S.optional(S.String),
           relativeVisibility: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CompetitiveVisibilityCompetitorView" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          currencyCode: S.optional(S.String),
+          amountMicros: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Price" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          conversions: S.optional(S.Number),
+          clicks: S.optional(S.String),
+          productTypeL2: S.optional(S.String),
+          customLabel1: S.optional(S.String),
+          brand: S.optional(S.String),
+          storeType: S.optional(S.String),
+          productTypeL4: S.optional(S.String),
+          customLabel2: S.optional(S.String),
+          clickThroughRate: S.optional(S.Number),
+          title: S.optional(S.String),
+          conversionValue: S.optional(__S(7, __c0, 7)),
+          date: S.optional(__S(2, __c0, 2)),
+          marketingMethod: S.optional(S.String),
+          categoryL4: S.optional(S.String),
+          customLabel4: S.optional(S.String),
+          productTypeL1: S.optional(S.String),
+          categoryL1: S.optional(S.String),
+          offerId: S.optional(S.String),
+          productTypeL5: S.optional(S.String),
+          categoryL5: S.optional(S.String),
+          productTypeL3: S.optional(S.String),
+          categoryL3: S.optional(S.String),
+          customerCountryCode: S.optional(S.String),
+          conversionRate: S.optional(S.Number),
+          week: S.optional(__S(2, __c0, 2)),
+          categoryL2: S.optional(S.String),
+          impressions: S.optional(S.String),
+          customLabel3: S.optional(S.String),
+          customLabel0: S.optional(S.String),
+          network: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ProductPerformanceView" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          productTypeL2: S.optional(S.String),
+          productTypeL5: S.optional(S.String),
+          productTypeL4: S.optional(S.String),
+          predictedImpressionsChangeFraction: S.optional(S.Number),
+          title: S.optional(S.String),
+          suggestedPrice: S.optional(__S(7, __c0, 7)),
+          effectiveness: S.optional(S.String),
+          categoryL4: S.optional(S.String),
+          productTypeL3: S.optional(S.String),
+          categoryL2: S.optional(S.String),
+          brand: S.optional(S.String),
+          offerId: S.optional(S.String),
+          price: S.optional(__S(7, __c0, 7)),
+          categoryL3: S.optional(S.String),
+          categoryL5: S.optional(S.String),
+          predictedConversionsChangeFraction: S.optional(S.Number),
+          categoryL1: S.optional(S.String),
+          productTypeL1: S.optional(S.String),
+          predictedClicksChangeFraction: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "PriceInsightsProductView" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          trafficSource: S.optional(S.String),
-          date: S.optional(__S(4, __c0, 4)),
+          date: S.optional(__S(2, __c0, 2)),
+          domain: S.optional(S.String),
+          rank: S.optional(S.String),
+          higherPositionRate: S.optional(S.Number),
           reportCountryCode: S.optional(S.String),
-          yourDomainVisibilityTrend: S.optional(S.Number),
+          pageOverlapRate: S.optional(S.Number),
           reportCategoryId: S.optional(S.String),
-          categoryBenchmarkVisibilityTrend: S.optional(S.Number),
+          trafficSource: S.optional(S.String),
+          isYourDomain: S.optional(S.Boolean),
+          adsOrganicRatio: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "CompetitiveVisibilityBenchmarkView" });
+      ).annotate({ identifier: "CompetitiveVisibilityTopMerchantView" });
     case 11:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          relativeDemandChange: S.optional(S.String),
+          relativeDemand: S.optional(S.String),
+          previousRelativeDemand: S.optional(S.String),
+          brand: S.optional(S.String),
+          reportCountryCode: S.optional(S.String),
+          reportCategoryId: S.optional(S.String),
+          reportGranularity: S.optional(S.String),
+          reportDate: S.optional(__S(2, __c0, 2)),
+          rank: S.optional(S.String),
+          previousRank: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BestSellersBrandView" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          reportingContext: S.optional(S.String),
-          disapprovedCountries: S.optional(__S(11, __c0, 11)),
-          approvedCountries: S.optional(__S(11, __c0, 11)),
-          pendingCountries: S.optional(__S(11, __c0, 11)),
+          benchmarkPrice: S.optional(__S(7, __c0, 7)),
+          productTypeL1: S.optional(S.String),
+          categoryL3: S.optional(S.String),
+          categoryL5: S.optional(S.String),
+          price: S.optional(__S(7, __c0, 7)),
+          id: S.optional(S.String),
+          categoryL1: S.optional(S.String),
+          productTypeL3: S.optional(S.String),
+          reportCountryCode: S.optional(S.String),
+          categoryL4: S.optional(S.String),
+          brand: S.optional(S.String),
+          productTypeL2: S.optional(S.String),
+          productTypeL5: S.optional(S.String),
+          categoryL2: S.optional(S.String),
+          offerId: S.optional(S.String),
+          productTypeL4: S.optional(S.String),
+          title: S.optional(S.String),
         }),
-      ).annotate({ identifier: "StatusPerReportingContext" });
+      ).annotate({ identifier: "PriceCompetitivenessProductView" });
     case 13:
-      return S.Array(__S(12, __c0, 12));
+      return S.suspend(() =>
+        S.Struct({
+          reportCategoryId: S.optional(S.String),
+          reportCountryCode: S.optional(S.String),
+          categoryBenchmarkVisibilityTrend: S.optional(S.Number),
+          yourDomainVisibilityTrend: S.optional(S.Number),
+          date: S.optional(__S(2, __c0, 2)),
+          trafficSource: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CompetitiveVisibilityBenchmarkView" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          canonicalAttribute: S.optional(S.String),
-          code: S.optional(S.String),
+          approvedCountries: S.optional(__S(4, __c0, 4)),
+          disapprovedCountries: S.optional(__S(4, __c0, 4)),
+          reportingContext: S.optional(S.String),
+          pendingCountries: S.optional(__S(4, __c0, 4)),
         }),
-      ).annotate({ identifier: "ItemIssueType" });
+      ).annotate({ identifier: "StatusPerReportingContext" });
     case 15:
+      return S.Array(__S(14, __c0, 14));
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          disapprovedCountries: S.optional(__S(11, __c0, 11)),
+          demotedCountries: S.optional(__S(4, __c0, 4)),
           reportingContext: S.optional(S.String),
-          demotedCountries: S.optional(__S(11, __c0, 11)),
+          disapprovedCountries: S.optional(__S(4, __c0, 4)),
         }),
       ).annotate({ identifier: "IssueSeverityPerReportingContext" });
-    case 16:
-      return S.Array(__S(15, __c0, 15));
     case 17:
-      return S.suspend(() =>
-        S.Struct({
-          aggregatedSeverity: S.optional(S.String),
-          severityPerReportingContext: S.optional(__S(16, __c0, 16)),
-        }),
-      ).annotate({ identifier: "ItemIssueSeverity" });
+      return S.Array(__S(16, __c0, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
-          resolution: S.optional(S.String),
-          type: S.optional(__S(14, __c0, 14)),
-          severity: S.optional(__S(17, __c0, 17)),
+          severityPerReportingContext: S.optional(__S(17, __c0, 17)),
+          aggregatedSeverity: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ItemIssue" });
+      ).annotate({ identifier: "ItemIssueSeverity" });
     case 19:
-      return S.Array(__S(18, __c0, 18));
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.String),
+          canonicalAttribute: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ItemIssueType" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          condition: S.optional(S.String),
-          productTypeL1: S.optional(S.String),
-          id: S.optional(S.String),
-          categoryL5: S.optional(S.String),
-          itemGroupId: S.optional(S.String),
-          categoryL4: S.optional(S.String),
-          channel: S.optional(S.String),
-          productTypeL5: S.optional(S.String),
-          thumbnailLink: S.optional(S.String),
-          price: S.optional(__S(2, __c0, 2)),
-          expirationDate: S.optional(__S(4, __c0, 4)),
-          gtin: S.optional(__S(11, __c0, 11)),
-          aggregatedReportingContextStatus: S.optional(S.String),
-          clickPotentialRank: S.optional(S.String),
-          brand: S.optional(S.String),
-          languageCode: S.optional(S.String),
-          availability: S.optional(S.String),
-          productTypeL2: S.optional(S.String),
-          reportingContext: S.optional(S.String),
-          clickPotential: S.optional(S.String),
-          shippingLabel: S.optional(S.String),
-          statusPerReportingContext: S.optional(__S(13, __c0, 13)),
-          productTypeL3: S.optional(S.String),
-          title: S.optional(S.String),
-          productTypeL4: S.optional(S.String),
-          categoryL1: S.optional(S.String),
-          itemIssues: S.optional(__S(19, __c0, 19)),
-          feedLabel: S.optional(S.String),
-          offerId: S.optional(S.String),
-          categoryL2: S.optional(S.String),
-          categoryL3: S.optional(S.String),
-          creationTime: S.optional(S.String),
+          resolution: S.optional(S.String),
+          severity: S.optional(__S(18, __c0, 18)),
+          type: S.optional(__S(19, __c0, 19)),
         }),
-      ).annotate({ identifier: "ProductView" });
+      ).annotate({ identifier: "ItemIssue" });
     case 21:
-      return S.suspend(() =>
-        S.Struct({
-          reportGranularity: S.optional(S.String),
-          previousRelativeDemand: S.optional(S.String),
-          reportCategoryId: S.optional(S.String),
-          brand: S.optional(S.String),
-          rank: S.optional(S.String),
-          reportDate: S.optional(__S(4, __c0, 4)),
-          categoryL5: S.optional(S.String),
-          categoryL4: S.optional(S.String),
-          title: S.optional(S.String),
-          inventoryStatus: S.optional(S.String),
-          brandInventoryStatus: S.optional(S.String),
-          previousRank: S.optional(S.String),
-          categoryL3: S.optional(S.String),
-          categoryL1: S.optional(S.String),
-          relativeDemandChange: S.optional(S.String),
-          relativeDemand: S.optional(S.String),
-          reportCountryCode: S.optional(S.String),
-          variantGtins: S.optional(__S(11, __c0, 11)),
-          categoryL2: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BestSellersProductClusterView" });
+      return S.Array(__S(20, __c0, 20));
     case 22:
       return S.suspend(() =>
         S.Struct({
-          date: S.optional(__S(4, __c0, 4)),
-          impressions: S.optional(S.String),
-          week: S.optional(__S(4, __c0, 4)),
-          clickThroughRate: S.optional(S.Number),
-          clicks: S.optional(S.String),
+          productTypeL5: S.optional(S.String),
+          clickPotential: S.optional(S.String),
+          categoryL2: S.optional(S.String),
+          productTypeL3: S.optional(S.String),
+          condition: S.optional(S.String),
+          categoryL3: S.optional(S.String),
+          statusPerReportingContext: S.optional(__S(15, __c0, 15)),
+          categoryL5: S.optional(S.String),
+          offerId: S.optional(S.String),
+          categoryL1: S.optional(S.String),
+          aggregatedReportingContextStatus: S.optional(S.String),
+          gtin: S.optional(__S(4, __c0, 4)),
+          productTypeL4: S.optional(S.String),
+          title: S.optional(S.String),
+          productTypeL2: S.optional(S.String),
+          categoryL4: S.optional(S.String),
+          feedLabel: S.optional(S.String),
+          availability: S.optional(S.String),
+          itemIssues: S.optional(__S(21, __c0, 21)),
+          clickPotentialRank: S.optional(S.String),
+          brand: S.optional(S.String),
+          expirationDate: S.optional(__S(2, __c0, 2)),
+          creationTime: S.optional(S.String),
+          shippingLabel: S.optional(S.String),
+          languageCode: S.optional(S.String),
+          itemGroupId: S.optional(S.String),
+          price: S.optional(__S(7, __c0, 7)),
+          id: S.optional(S.String),
+          productTypeL1: S.optional(S.String),
+          thumbnailLink: S.optional(S.String),
+          reportingContext: S.optional(S.String),
+          channel: S.optional(S.String),
         }),
-      ).annotate({ identifier: "NonProductPerformanceView" });
+      ).annotate({ identifier: "ProductView" });
     case 23:
       return S.suspend(() =>
         S.Struct({
-          priceCompetitivenessProductView: S.optional(__S(3, __c0, 3)),
-          productPerformanceView: S.optional(__S(5, __c0, 5)),
-          competitiveVisibilityTopMerchantView: S.optional(__S(6, __c0, 6)),
-          priceInsightsProductView: S.optional(__S(7, __c0, 7)),
-          bestSellersBrandView: S.optional(__S(8, __c0, 8)),
-          competitiveVisibilityCompetitorView: S.optional(__S(9, __c0, 9)),
-          competitiveVisibilityBenchmarkView: S.optional(__S(10, __c0, 10)),
-          productView: S.optional(__S(20, __c0, 20)),
-          bestSellersProductClusterView: S.optional(__S(21, __c0, 21)),
-          nonProductPerformanceView: S.optional(__S(22, __c0, 22)),
+          nonProductPerformanceView: S.optional(__S(3, __c0, 3)),
+          bestSellersProductClusterView: S.optional(__S(5, __c0, 5)),
+          competitiveVisibilityCompetitorView: S.optional(__S(6, __c0, 6)),
+          productPerformanceView: S.optional(__S(8, __c0, 8)),
+          priceInsightsProductView: S.optional(__S(9, __c0, 9)),
+          competitiveVisibilityTopMerchantView: S.optional(__S(10, __c0, 10)),
+          bestSellersBrandView: S.optional(__S(11, __c0, 11)),
+          priceCompetitivenessProductView: S.optional(__S(12, __c0, 12)),
+          competitiveVisibilityBenchmarkView: S.optional(__S(13, __c0, 13)),
+          productView: S.optional(__S(22, __c0, 22)),
         }),
       ).annotate({ identifier: "ReportRow" });
     case 24:
@@ -1061,8 +1061,8 @@ function __c0(j: number): any {
     case 25:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(24, __c0, 24)),
           nextPageToken: S.optional(S.String),
+          results: S.optional(__S(24, __c0, 24)),
         }),
       ).annotate({ identifier: "SearchResponse" });
   }

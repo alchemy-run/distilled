@@ -1348,10 +1348,10 @@ export interface ModelChoice {
   /** Whether the project's plan may run this model. A free plan may run only the free-tier models. */
   allowed?: boolean | undefined;
 }
-/** Every model a PostHog Code run may use, read from the PostHog model catalog. */
+/** Every model a run may use, newest catalogue from the LLM gateway. Empty when the gateway is unreachable. */
 export type ModelCatalogueResponseModelsList = Array<ModelChoice>;
 export interface ModelCatalogueResponse {
-  /** Every model a PostHog Code run may use, read from the PostHog model catalog. */
+  /** Every model a run may use, newest catalogue from the LLM gateway. Empty when the gateway is unreachable. */
   models: ModelCatalogueResponseModelsList;
 }
 export interface GetTasksPinnedRequest {
@@ -2810,7 +2810,7 @@ export const getTasksComment: API.OperationMethod<
 }));
 
 export type GetTasksModelError = PosthogOpError;
-/** List available models Return the models a task run may use, with the reasoning efforts each one supports. Read from the PostHog model catalog, narrowed to the models a PostHog Code token may call. Each model is marked with whether the project's plan allows it. */
+/** List available models Return the models a task run may use, with the reasoning efforts each one supports. Derived from the live LLM gateway catalogue, so a newly released model appears without a client change. An empty list means the gateway is unreachable -- clients should fall back to their own default rather than treating it as 'no models exist'. Each model is marked with whether the project's plan allows it. */
 export const getTasksModel: API.OperationMethod<
   GetTasksModelRequest,
   ModelCatalogueResponse,

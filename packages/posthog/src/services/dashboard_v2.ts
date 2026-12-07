@@ -230,8 +230,37 @@ export interface ListDashboardV2BoardsRequest {
   offset?: number | undefined;
 }
 /** The document's `tags` when it was last saved. */
-export type BoardSummaryTagsList = Array<string>;
-export interface BoardSummary {
+export type BoardListItemTagsList = Array<string>;
+/** * `human` - Human * `service_account` - Service account */
+export type UserTypeEnum = "human" | "service_account";
+export type UserBasicHedgehogConfigMap = { [key: string]: unknown | undefined };
+/** * `engineering` - Engineering * `data` - Data * `product` - Product Management * `founder` - Founder * `leadership` - Leadership * `marketing` - Marketing * `sales` - Sales / Success * `student` - Student * `other` - Other */
+export type RoleAtOrganizationEnum =
+  | "engineering"
+  | "data"
+  | "product"
+  | "founder"
+  | "leadership"
+  | "marketing"
+  | "sales"
+  | "student"
+  | "other";
+export type BlankEnum = "";
+export type UserBasicRoleAtOrganization = RoleAtOrganizationEnum | BlankEnum;
+export interface UserBasic {
+  id: number;
+  uuid: string;
+  distinct_id?: string | null | undefined;
+  /** Whether this user is a human or a service account. * `human` - Human * `service_account` - Service account */
+  type: UserTypeEnum;
+  first_name?: string | undefined;
+  last_name?: string | undefined;
+  email: string;
+  is_email_verified?: boolean | null | undefined;
+  hedgehog_config: UserBasicHedgehogConfigMap | null;
+  role_at_organization?: UserBasicRoleAtOrganization | null | undefined;
+}
+export interface BoardListItem {
   /** The board's row id. Object access rules on the `dashboard` resource use it. */
   id: string;
   /** Identifier of the board in URLs. Unique among the project's live boards. */
@@ -239,7 +268,7 @@ export interface BoardSummary {
   /** The document's `title` when it was last saved. */
   title: string;
   /** The document's `tags` when it was last saved. */
-  tags: BoardSummaryTagsList;
+  tags: BoardListItemTagsList;
   /** The document's `folder`: folder titles separated by `/`. Empty for the top level. */
   folder: string;
   /** Counts saves: starts at 1, and each save adds 1. Send it as `base_version` to refuse a save over a newer one. Not the document's schema version, which is `spec.version`. */
@@ -258,13 +287,17 @@ export interface BoardSummary {
   last_modified_at: string;
   /** ID of the user who last saved the board. */
   last_modified_by_id: number | null;
+  /** The user who created the board, or null. */
+  created_by: UserBasic | null;
+  /** When the requesting user last opened the board, or null if never. */
+  last_viewed_at: string | null;
 }
-export type PaginatedBoardSummaryListResultsList = Array<BoardSummary>;
-export interface PaginatedBoardSummaryList {
+export type PaginatedBoardListItemListResultsList = Array<BoardListItem>;
+export interface PaginatedBoardListItemList {
   count: number;
   next?: string | null | undefined;
   previous?: string | null | undefined;
-  results: PaginatedBoardSummaryListResultsList;
+  results: PaginatedBoardListItemListResultsList;
 }
 export interface ListDashboardV2BoardsVersionsRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -316,7 +349,7 @@ export const createDashboardV2Board: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(24, __c3, 0) as any as S.Schema<CreateDashboardV2BoardRequest>,
-  output: __S(48, __c6, 0) as any as S.Schema<BoardDetail>,
+  output: __S(40, __c5, 0) as any as S.Schema<BoardDetail>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -333,8 +366,8 @@ export const createDashboardV2QueryBatch: API.OperationMethod<
   CreateDashboardV2QueryBatchError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(62, __c7, 6) as any as S.Schema<CreateDashboardV2QueryBatchRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<CreateDashboardV2QueryBatchResponse>,
+  input: __S(54, __c6, 6) as any as S.Schema<CreateDashboardV2QueryBatchRequest>,
+  output: __S(56, __c7, 0) as any as S.Schema<CreateDashboardV2QueryBatchResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -351,8 +384,8 @@ export const dashboardV2BoardsDestroy: API.OperationMethod<
   DashboardV2BoardsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<DashboardV2BoardsDestroyRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<DashboardV2BoardsDestroyResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<DashboardV2BoardsDestroyRequest>,
+  output: __S(56, __c7, 0) as any as S.Schema<DashboardV2BoardsDestroyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -369,8 +402,8 @@ export const dashboardV2BoardsRestoreCreate: API.OperationMethod<
   DashboardV2BoardsRestoreCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<DashboardV2BoardsRestoreCreateRequest>,
-  output: __S(48, __c6, 0) as any as S.Schema<BoardDetail>,
+  input: __S(72, __c9, 0) as any as S.Schema<DashboardV2BoardsRestoreCreateRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<BoardDetail>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -387,8 +420,8 @@ export const dashboardV2BoardsUndeleteCreate: API.OperationMethod<
   DashboardV2BoardsUndeleteCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<DashboardV2BoardsUndeleteCreateRequest>,
-  output: __S(48, __c6, 0) as any as S.Schema<BoardDetail>,
+  input: __S(80, __c10, 0) as any as S.Schema<DashboardV2BoardsUndeleteCreateRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<BoardDetail>,
   errors: [NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -405,8 +438,8 @@ export const getDashboardV2Board: API.OperationMethod<
   GetDashboardV2BoardError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<GetDashboardV2BoardRequest>,
-  output: __S(48, __c6, 0) as any as S.Schema<BoardDetail>,
+  input: __S(88, __c11, 0) as any as S.Schema<GetDashboardV2BoardRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<BoardDetail>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -419,12 +452,12 @@ export type ListDashboardV2BoardsError = NotFound | PosthogOpError;
 /** List the project's boards, the most recently saved first. Rows leave out the document. */
 export const listDashboardV2Boards: API.OperationMethod<
   ListDashboardV2BoardsRequest,
-  PaginatedBoardSummaryList,
+  PaginatedBoardListItemList,
   ListDashboardV2BoardsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ListDashboardV2BoardsRequest>,
-  output: __S(3, __c0, 3) as any as S.Schema<PaginatedBoardSummaryList>,
+  output: __S(4, __c0, 4) as any as S.Schema<PaginatedBoardListItemList>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -465,7 +498,7 @@ export const updateDashboardV2Board: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c2, 0) as any as S.Schema<UpdateDashboardV2BoardRequest>,
-  output: __S(48, __c6, 0) as any as S.Schema<BoardDetail>,
+  output: __S(40, __c5, 0) as any as S.Schema<BoardDetail>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -494,10 +527,25 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          id: S.Number,
+          uuid: S.String,
+          distinct_id: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          first_name: S.optional(S.String),
+          last_name: S.optional(S.String),
+          email: S.String,
+          is_email_verified: S.optional(S.NullOr(S.Boolean)),
+          hedgehog_config: S.NullOr(__S(32, __c4, 0)),
+          role_at_organization: S.optional(S.NullOr(S.Unknown)),
+        }),
+      ).annotate({ identifier: "UserBasic" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String,
           uid: S.String,
           title: S.String,
-          tags: __S(32, __c4, 0),
+          tags: __S(33, __c4, 1),
           folder: S.String,
           version: S.Number,
           managed_by: S.String,
@@ -507,19 +555,21 @@ function __c0(j: number): any {
           created_by_id: S.NullOr(S.Number),
           last_modified_at: S.String,
           last_modified_by_id: S.NullOr(S.Number),
+          created_by: S.NullOr(__S(1, __c0, 1)),
+          last_viewed_at: S.NullOr(S.String),
         }),
-      ).annotate({ identifier: "BoardSummary" });
-    case 2:
-      return S.Array(__S(1, __c0, 1));
+      ).annotate({ identifier: "BoardListItem" });
     case 3:
+      return S.Array(__S(2, __c0, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(2, __c0, 2),
+          results: __S(3, __c0, 3),
         }),
-      ).annotate({ identifier: "PaginatedBoardSummaryList" });
+      ).annotate({ identifier: "PaginatedBoardListItemList" });
   }
 }
 function __c1(j: number): any {
@@ -568,7 +618,7 @@ function __c2(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           uid: S.String.pipe(T.Label()),
-          spec: __S(40, __c5, 0),
+          spec: __S(32, __c4, 0),
           message: S.optional(S.String),
           base_version: S.optional(S.Number),
         }).pipe(
@@ -587,7 +637,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          spec: __S(40, __c5, 0),
+          spec: __S(32, __c4, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -601,16 +651,12 @@ function __c3(j: number): any {
 function __c4(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, S.Unknown);
+    case 1:
       return S.Array(S.String);
   }
 }
 function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.Unknown);
-  }
-}
-function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -618,7 +664,7 @@ function __c6(j: number): any {
           id: S.String,
           uid: S.String,
           title: S.String,
-          tags: __S(32, __c4, 0),
+          tags: __S(33, __c4, 1),
           folder: S.String,
           version: S.Number,
           managed_by: S.String,
@@ -628,12 +674,12 @@ function __c6(j: number): any {
           created_by_id: S.NullOr(S.Number),
           last_modified_at: S.String,
           last_modified_by_id: S.NullOr(S.Number),
-          spec: __S(40, __c5, 0),
+          spec: __S(32, __c4, 0),
         }),
       ).annotate({ identifier: "BoardDetail" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -659,32 +705,32 @@ function __c7(j: number): any {
           key: S.String,
           type: S.String,
           operator: S.String,
-          value: S.optional(__S(32, __c4, 0)),
+          value: S.optional(__S(33, __c4, 1)),
         }),
       ).annotate({ identifier: "QueryBatchProperty" });
     case 3:
-      return S.Array(__S(58, __c7, 2));
+      return S.Array(__S(50, __c6, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          target: __S(56, __c7, 0),
-          time: S.optional(S.NullOr(__S(57, __c7, 1))),
-          variables: S.optional(S.NullOr(__S(40, __c5, 0))),
+          target: __S(48, __c6, 0),
+          time: S.optional(S.NullOr(__S(49, __c6, 1))),
+          variables: S.optional(S.NullOr(__S(32, __c4, 0))),
           interval: S.optional(S.String),
           maxDataPoints: S.optional(S.Number),
           swr: S.optional(S.Boolean),
           cacheOnly: S.optional(S.Boolean),
           tile: S.optional(S.String),
-          properties: S.optional(__S(59, __c7, 3)),
+          properties: S.optional(__S(51, __c6, 3)),
         }),
       ).annotate({ identifier: "QueryBatchQuery" });
     case 5:
-      return S.Array(__S(60, __c7, 4));
+      return S.Array(__S(52, __c6, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          queries: __S(61, __c7, 5),
+          queries: __S(53, __c6, 5),
           format: S.optional(S.String),
           dashboard: S.optional(S.NullOr(S.Number)),
         }).pipe(
@@ -697,7 +743,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "CreateDashboardV2QueryBatchRequest" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -705,7 +751,7 @@ function __c8(j: number): any {
       });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -722,7 +768,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "DashboardV2BoardsDestroyRequest" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -741,7 +787,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "DashboardV2BoardsRestoreCreateRequest" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -758,7 +804,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "DashboardV2BoardsUndeleteCreateRequest" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

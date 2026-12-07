@@ -105,18 +105,18 @@ export interface ApprovePropertiesDisplayVideo360AdvertiserLinkProposalsRequest 
 }
 /** A link between a Google Analytics property and a Display & Video 360 advertiser. */
 export interface GoogleAnalyticsAdminV1alphaDisplayVideo360AdvertiserLink {
-  /** Immutable. Enables the import of campaign data from Display & Video 360 into the Google Analytics property. After link creation, this can only be updated from the Display & Video 360 product. If this field is not set on create, it will be defaulted to true. */
-  campaignDataSharingEnabled?: boolean | undefined;
-  /** Identifier. The resource name for this DisplayVideo360AdvertiserLink resource. Format: properties/{propertyId}/displayVideo360AdvertiserLinks/{linkId} Note: linkId is not the Display & Video 360 Advertiser ID */
-  name?: string | undefined;
-  /** Enables personalized advertising features with this integration. If this field is not set on create/update, it will be defaulted to true. */
-  adsPersonalizationEnabled?: boolean | undefined;
-  /** Output only. The display name of the Display & Video 360 Advertiser. */
-  advertiserDisplayName?: string | undefined;
   /** Immutable. The Display & Video 360 Advertiser's advertiser ID. */
   advertiserId?: string | undefined;
   /** Immutable. Enables the import of cost data from Display & Video 360 into the Google Analytics property. This can only be enabled if `campaign_data_sharing_enabled` is true. After link creation, this can only be updated from the Display & Video 360 product. If this field is not set on create, it will be defaulted to true. */
   costDataSharingEnabled?: boolean | undefined;
+  /** Identifier. The resource name for this DisplayVideo360AdvertiserLink resource. Format: properties/{propertyId}/displayVideo360AdvertiserLinks/{linkId} Note: linkId is not the Display & Video 360 Advertiser ID */
+  name?: string | undefined;
+  /** Immutable. Enables the import of campaign data from Display & Video 360 into the Google Analytics property. After link creation, this can only be updated from the Display & Video 360 product. If this field is not set on create, it will be defaulted to true. */
+  campaignDataSharingEnabled?: boolean | undefined;
+  /** Enables personalized advertising features with this integration. If this field is not set on create/update, it will be defaulted to true. */
+  adsPersonalizationEnabled?: boolean | undefined;
+  /** Output only. The display name of the Display & Video 360 Advertiser. */
+  advertiserDisplayName?: string | undefined;
 }
 /** Response message for ApproveDisplayVideo360AdvertiserLinkProposal RPC. */
 export interface GoogleAnalyticsAdminV1alphaApproveDisplayVideo360AdvertiserLinkProposalResponse {
@@ -157,19 +157,19 @@ export interface ArchivePropertiesCustomMetricsRequest {
 export type StringList = Array<string>;
 /** A binding of a user to a set of roles. */
 export interface GoogleAnalyticsAdminV1alphaAccessBinding {
+  /** A list of roles for to grant to the parent resource. Valid values: predefinedRoles/viewer predefinedRoles/analyst predefinedRoles/editor predefinedRoles/admin predefinedRoles/no-cost-data predefinedRoles/no-revenue-data For users, if an empty list of roles is set, this AccessBinding will be deleted. */
+  roles?: StringList | undefined;
   /** If set, the email address of the user to set roles for. Format: "someuser@gmail.com" */
   user?: string | undefined;
   /** Output only. Resource name of this binding. Format: accounts/{account}/accessBindings/{access_binding} or properties/{property}/accessBindings/{access_binding} Example: "accounts/100/accessBindings/200" */
   name?: string | undefined;
-  /** A list of roles for to grant to the parent resource. Valid values: predefinedRoles/viewer predefinedRoles/analyst predefinedRoles/editor predefinedRoles/admin predefinedRoles/no-cost-data predefinedRoles/no-revenue-data For users, if an empty list of roles is set, this AccessBinding will be deleted. */
-  roles?: StringList | undefined;
 }
 /** Request message for CreateAccessBinding RPC. */
 export interface GoogleAnalyticsAdminV1alphaCreateAccessBindingRequest {
-  /** Required. The access binding to create. */
-  accessBinding?: GoogleAnalyticsAdminV1alphaAccessBinding | undefined;
   /** Required. Formats: - accounts/{account} - properties/{property} */
   parent?: string | undefined;
+  /** Required. The access binding to create. */
+  accessBinding?: GoogleAnalyticsAdminV1alphaAccessBinding | undefined;
 }
 export type GoogleAnalyticsAdminV1alphaCreateAccessBindingRequestList =
   Array<GoogleAnalyticsAdminV1alphaCreateAccessBindingRequest>;
@@ -214,10 +214,10 @@ export interface BatchDeletePropertiesAccessBindingsRequest extends GoogleAnalyt
   parent: string;
 }
 export interface BatchGetAccountsAccessBindingsRequest {
-  /** Required. The account or property that owns the access bindings. The parent of all provided values for the 'names' field must match this field. Formats: - accounts/{account} - properties/{property} */
-  parent: string;
   /** Required. The names of the access bindings to retrieve. A maximum of 1000 access bindings can be retrieved in a batch. Formats: - accounts/{account}/accessBindings/{accessBinding} - properties/{property}/accessBindings/{accessBinding} */
   names?: StringList | undefined;
+  /** Required. The account or property that owns the access bindings. The parent of all provided values for the 'names' field must match this field. Formats: - accounts/{account} - properties/{property} */
+  parent: string;
 }
 /** Response message for BatchGetAccessBindings RPC. */
 export interface GoogleAnalyticsAdminV1alphaBatchGetAccessBindingsResponse {
@@ -264,6 +264,10 @@ export interface CancelPropertiesDisplayVideo360AdvertiserLinkProposalsRequest {
   /** Request body */
   body?: GoogleAnalyticsAdminV1alphaApproveDisplayVideo360AdvertiserLinkProposalRequest | undefined;
 }
+export type GoogleAnalyticsAdminV1alphaLinkProposalStatusDetailsLinkProposalInitiatingProductEnum =
+  | "LINK_PROPOSAL_INITIATING_PRODUCT_UNSPECIFIED"
+  | "GOOGLE_ANALYTICS"
+  | "LINKED_PRODUCT";
 export type GoogleAnalyticsAdminV1alphaLinkProposalStatusDetailsLinkProposalStateEnum =
   | "LINK_PROPOSAL_STATE_UNSPECIFIED"
   | "AWAITING_REVIEW_FROM_GOOGLE_ANALYTICS"
@@ -272,48 +276,48 @@ export type GoogleAnalyticsAdminV1alphaLinkProposalStatusDetailsLinkProposalStat
   | "DECLINED"
   | "EXPIRED"
   | "OBSOLETE";
-export type GoogleAnalyticsAdminV1alphaLinkProposalStatusDetailsLinkProposalInitiatingProductEnum =
-  | "LINK_PROPOSAL_INITIATING_PRODUCT_UNSPECIFIED"
-  | "GOOGLE_ANALYTICS"
-  | "LINKED_PRODUCT";
 /** Status information for a link proposal. */
 export interface GoogleAnalyticsAdminV1alphaLinkProposalStatusDetails {
-  /** Output only. The email address of the user that proposed this linkage. */
-  requestorEmail?: string | undefined;
-  /** Output only. The state of this proposal. */
-  linkProposalState?:
-    | GoogleAnalyticsAdminV1alphaLinkProposalStatusDetailsLinkProposalStateEnum
-    | (string & {})
-    | undefined;
   /** Output only. The source of this proposal. */
   linkProposalInitiatingProduct?:
     | GoogleAnalyticsAdminV1alphaLinkProposalStatusDetailsLinkProposalInitiatingProductEnum
     | (string & {})
     | undefined;
+  /** Output only. The state of this proposal. */
+  linkProposalState?:
+    | GoogleAnalyticsAdminV1alphaLinkProposalStatusDetailsLinkProposalStateEnum
+    | (string & {})
+    | undefined;
+  /** Output only. The email address of the user that proposed this linkage. */
+  requestorEmail?: string | undefined;
 }
 /** A proposal for a link between a Google Analytics property and a Display & Video 360 advertiser. A proposal is converted to a DisplayVideo360AdvertiserLink once approved. Google Analytics admins approve inbound proposals while Display & Video 360 admins approve outbound proposals. */
 export interface GoogleAnalyticsAdminV1alphaDisplayVideo360AdvertiserLinkProposal {
-  /** Output only. The status information for this link proposal. */
-  linkProposalStatusDetails?: GoogleAnalyticsAdminV1alphaLinkProposalStatusDetails | undefined;
-  /** Immutable. Enables the import of campaign data from Display & Video 360. If this field is not set on create, it will be defaulted to true. */
-  campaignDataSharingEnabled?: boolean | undefined;
   /** Immutable. Enables the import of cost data from Display & Video 360. This can only be enabled if campaign_data_sharing_enabled is enabled. If this field is not set on create, it will be defaulted to true. */
   costDataSharingEnabled?: boolean | undefined;
   /** Input only. On a proposal being sent to Display & Video 360, this field must be set to the email address of an admin on the target advertiser. This is used to verify that the Google Analytics admin is aware of at least one admin on the Display & Video 360 Advertiser. This does not restrict approval of the proposal to a single user. Any admin on the Display & Video 360 Advertiser may approve the proposal. */
   validationEmail?: string | undefined;
   /** Immutable. Enables personalized advertising features with this integration. If this field is not set on create, it will be defaulted to true. */
   adsPersonalizationEnabled?: boolean | undefined;
-  /** Immutable. The Display & Video 360 Advertiser's advertiser ID. */
-  advertiserId?: string | undefined;
+  /** Immutable. Enables the import of campaign data from Display & Video 360. If this field is not set on create, it will be defaulted to true. */
+  campaignDataSharingEnabled?: boolean | undefined;
   /** Output only. The display name of the Display & Video Advertiser. Only populated for proposals that originated from Display & Video 360. */
   advertiserDisplayName?: string | undefined;
   /** Identifier. The resource name for this DisplayVideo360AdvertiserLinkProposal resource. Format: properties/{propertyId}/displayVideo360AdvertiserLinkProposals/{proposalId} Note: proposalId is not the Display & Video 360 Advertiser ID */
   name?: string | undefined;
+  /** Output only. The status information for this link proposal. */
+  linkProposalStatusDetails?: GoogleAnalyticsAdminV1alphaLinkProposalStatusDetails | undefined;
+  /** Immutable. The Display & Video 360 Advertiser's advertiser ID. */
+  advertiserId?: string | undefined;
 }
 export interface CreateAccountsAccessBindingsRequest extends GoogleAnalyticsAdminV1alphaAccessBinding {
   /** Required. Formats: - accounts/{account} - properties/{property} */
   parent: string;
 }
+export type GoogleAnalyticsAdminV1alphaPropertyServiceLevelEnum =
+  | "SERVICE_LEVEL_UNSPECIFIED"
+  | "GOOGLE_ANALYTICS_STANDARD"
+  | "GOOGLE_ANALYTICS_360";
 export type GoogleAnalyticsAdminV1alphaPropertyIndustryCategoryEnum =
   | "INDUSTRY_CATEGORY_UNSPECIFIED"
   | "AUTOMOTIVE"
@@ -342,10 +346,6 @@ export type GoogleAnalyticsAdminV1alphaPropertyIndustryCategoryEnum =
   | "SPORTS"
   | "JOBS_AND_EDUCATION"
   | "SHOPPING";
-export type GoogleAnalyticsAdminV1alphaPropertyServiceLevelEnum =
-  | "SERVICE_LEVEL_UNSPECIFIED"
-  | "GOOGLE_ANALYTICS_STANDARD"
-  | "GOOGLE_ANALYTICS_360";
 export type GoogleAnalyticsAdminV1alphaPropertyPropertyTypeEnum =
   | "PROPERTY_TYPE_UNSPECIFIED"
   | "PROPERTY_TYPE_ORDINARY"
@@ -353,35 +353,35 @@ export type GoogleAnalyticsAdminV1alphaPropertyPropertyTypeEnum =
   | "PROPERTY_TYPE_ROLLUP";
 /** A resource message representing a Google Analytics property. */
 export interface GoogleAnalyticsAdminV1alphaProperty {
-  /** The currency type used in reports involving monetary values. Format: https://en.wikipedia.org/wiki/ISO_4217 Examples: "USD", "EUR", "JPY" */
-  currencyCode?: string | undefined;
-  /** Output only. Time when the entity was originally created. */
-  createTime?: string | undefined;
-  /** Identifier. Resource name of this property. Format: properties/{property_id} Example: "properties/1000" */
-  name?: string | undefined;
-  /** Required. Reporting Time Zone, used as the day boundary for reports, regardless of where the data originates. If the time zone honors DST, Analytics will automatically adjust for the changes. NOTE: Changing the time zone only affects data going forward, and is not applied retroactively. Format: https://www.iana.org/time-zones Example: "America/Los_Angeles" */
-  timeZone?: string | undefined;
+  /** Output only. The Google Analytics service level that applies to this property. */
+  serviceLevel?: GoogleAnalyticsAdminV1alphaPropertyServiceLevelEnum | (string & {}) | undefined;
+  /** Immutable. The resource name of the parent account Format: accounts/{account_id} Example: "accounts/123" */
+  account?: string | undefined;
+  /** Output only. If set, the time at which this trashed property will be permanently deleted. If not set, then this property is not currently in the trash can and is not slated to be deleted. */
+  expireTime?: string | undefined;
   /** Industry associated with this property Example: AUTOMOTIVE, FOOD_AND_DRINK */
   industryCategory?:
     | GoogleAnalyticsAdminV1alphaPropertyIndustryCategoryEnum
     | (string & {})
     | undefined;
-  /** Output only. If set, the time at which this trashed property will be permanently deleted. If not set, then this property is not currently in the trash can and is not slated to be deleted. */
-  expireTime?: string | undefined;
-  /** Output only. If set, the time at which this property was trashed. If not set, then this property is not currently in the trash can. */
-  deleteTime?: string | undefined;
-  /** Immutable. Resource name of this property's logical parent. Note: The Property-Moving UI can be used to change the parent. Format: accounts/{account}, properties/{property} Example: "accounts/100", "properties/101" */
-  parent?: string | undefined;
-  /** Output only. Time when entity payload fields were last updated. */
-  updateTime?: string | undefined;
-  /** Immutable. The resource name of the parent account Format: accounts/{account_id} Example: "accounts/123" */
-  account?: string | undefined;
   /** Required. Human-readable display name for this property. The max allowed display name length is 100 UTF-16 code units. */
   displayName?: string | undefined;
-  /** Output only. The Google Analytics service level that applies to this property. */
-  serviceLevel?: GoogleAnalyticsAdminV1alphaPropertyServiceLevelEnum | (string & {}) | undefined;
+  /** Output only. Time when the entity was originally created. */
+  createTime?: string | undefined;
+  /** Output only. If set, the time at which this property was trashed. If not set, then this property is not currently in the trash can. */
+  deleteTime?: string | undefined;
+  /** Output only. Time when entity payload fields were last updated. */
+  updateTime?: string | undefined;
+  /** Required. Reporting Time Zone, used as the day boundary for reports, regardless of where the data originates. If the time zone honors DST, Analytics will automatically adjust for the changes. NOTE: Changing the time zone only affects data going forward, and is not applied retroactively. Format: https://www.iana.org/time-zones Example: "America/Los_Angeles" */
+  timeZone?: string | undefined;
   /** Immutable. The property type for this Property resource. When creating a property, if the type is "PROPERTY_TYPE_UNSPECIFIED", then "ORDINARY_PROPERTY" will be implied. */
   propertyType?: GoogleAnalyticsAdminV1alphaPropertyPropertyTypeEnum | (string & {}) | undefined;
+  /** Immutable. Resource name of this property's logical parent. Note: The Property-Moving UI can be used to change the parent. Format: accounts/{account}, properties/{property} Example: "accounts/100", "properties/101" */
+  parent?: string | undefined;
+  /** The currency type used in reports involving monetary values. Format: https://en.wikipedia.org/wiki/ISO_4217 Examples: "USD", "EUR", "JPY" */
+  currencyCode?: string | undefined;
+  /** Identifier. Resource name of this property. Format: properties/{property_id} Example: "properties/1000" */
+  name?: string | undefined;
 }
 export interface CreatePropertiesRequest extends GoogleAnalyticsAdminV1alphaProperty {}
 export interface CreatePropertiesAccessBindingsRequest extends GoogleAnalyticsAdminV1alphaAccessBinding {
@@ -399,24 +399,6 @@ export interface CreatePropertiesAdSenseLinksRequest extends GoogleAnalyticsAdmi
   /** Required. The property for which to create an AdSense Link. Format: properties/{propertyId} Example: properties/1234 */
   parent: string;
 }
-export type GoogleAnalyticsAdminV1alphaAudienceEventTriggerLogConditionEnum =
-  | "LOG_CONDITION_UNSPECIFIED"
-  | "AUDIENCE_JOINED"
-  | "AUDIENCE_MEMBERSHIP_RENEWED";
-/** Specifies an event to log when a user joins the Audience. */
-export interface GoogleAnalyticsAdminV1alphaAudienceEventTrigger {
-  /** Required. When to log the event. */
-  logCondition?:
-    | GoogleAnalyticsAdminV1alphaAudienceEventTriggerLogConditionEnum
-    | (string & {})
-    | undefined;
-  /** Required. The event name that will be logged. */
-  eventName?: string | undefined;
-}
-export type GoogleAnalyticsAdminV1alphaAudienceExclusionDurationModeEnum =
-  | "AUDIENCE_EXCLUSION_DURATION_MODE_UNSPECIFIED"
-  | "EXCLUDE_TEMPORARILY"
-  | "EXCLUDE_PERMANENTLY";
 /** A filter that matches events of a single event name. If an event parameter is specified, only the subset of events that match both the single event name and the parameter filter expressions match this event filter. */
 export interface GoogleAnalyticsAdminV1alphaAudienceEventFilter {
   /** Required. Immutable. The name of the event to match against. */
@@ -431,34 +413,19 @@ export interface GoogleAnalyticsAdminV1alphaAudienceFilterExpressionList {
   /** A list of Audience filter expressions. */
   filterExpressions?: GoogleAnalyticsAdminV1alphaAudienceFilterExpressionList_ | undefined;
 }
-export type GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterNumericFilterOperationEnum =
-  | "OPERATION_UNSPECIFIED"
-  | "EQUAL"
-  | "LESS_THAN"
-  | "GREATER_THAN";
 /** To represent a number. */
 export interface GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterNumericValue {
-  /** Double value. */
-  doubleValue?: number | undefined;
   /** Integer value. */
   int64Value?: string | undefined;
-}
-/** A filter for numeric or date values on a dimension or metric. */
-export interface GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterNumericFilter {
-  /** Required. The operation applied to a numeric filter. */
-  operation?:
-    | GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterNumericFilterOperationEnum
-    | (string & {})
-    | undefined;
-  /** Required. The numeric or date value to match against. */
-  value?: GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterNumericValue | undefined;
+  /** Double value. */
+  doubleValue?: number | undefined;
 }
 /** A filter for numeric or date values between certain values on a dimension or metric. */
 export interface GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterBetweenFilter {
-  /** Required. Begins with this number, inclusive. */
-  fromValue?: GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterNumericValue | undefined;
   /** Required. Ends with this number, inclusive. */
   toValue?: GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterNumericValue | undefined;
+  /** Required. Begins with this number, inclusive. */
+  fromValue?: GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterNumericValue | undefined;
 }
 export type GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterStringFilterMatchTypeEnum =
   | "MATCH_TYPE_UNSPECIFIED"
@@ -469,8 +436,6 @@ export type GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterStringFilt
   | "FULL_REGEXP";
 /** A filter for a string-type dimension that matches a particular pattern. */
 export interface GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterStringFilter {
-  /** Required. The string value to be matched against. */
-  value?: string | undefined;
   /** Optional. If true, the match is case-sensitive. If false, the match is case-insensitive. */
   caseSensitive?: boolean | undefined;
   /** Required. The match type for the string filter. */
@@ -478,48 +443,106 @@ export interface GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterStrin
     | GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterStringFilterMatchTypeEnum
     | (string & {})
     | undefined;
+  /** Required. The string value to be matched against. */
+  value?: string | undefined;
+}
+export type GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterNumericFilterOperationEnum =
+  | "OPERATION_UNSPECIFIED"
+  | "EQUAL"
+  | "LESS_THAN"
+  | "GREATER_THAN";
+/** A filter for numeric or date values on a dimension or metric. */
+export interface GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterNumericFilter {
+  /** Required. The operation applied to a numeric filter. */
+  operation?:
+    | GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterNumericFilterOperationEnum
+    | (string & {})
+    | undefined;
+  /** Required. The numeric or date value to match against. */
+  value?: GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterNumericValue | undefined;
 }
 /** A filter for a string dimension that matches a particular list of options. */
 export interface GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterInListFilter {
-  /** Required. The list of possible string values to match against. Must be non-empty. */
-  values?: StringList | undefined;
   /** Optional. If true, the match is case-sensitive. If false, the match is case-insensitive. */
   caseSensitive?: boolean | undefined;
+  /** Required. The list of possible string values to match against. Must be non-empty. */
+  values?: StringList | undefined;
 }
 /** A specific filter for a single dimension or metric. */
 export interface GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilter {
+  /** A filter for numeric or date values between certain values on a dimension or metric. */
+  betweenFilter?:
+    | GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterBetweenFilter
+    | undefined;
+  /** A filter for a string-type dimension that matches a particular pattern. */
+  stringFilter?: GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterStringFilter | undefined;
+  /** Required. Immutable. The dimension name or metric name to filter. If the field name refers to a custom dimension or metric, a scope prefix will be added to the front of the custom dimensions or metric name. For more on scope prefixes or custom dimensions/metrics, reference the [Google Analytics Data API documentation] (https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema#custom_dimensions). */
+  fieldName?: string | undefined;
   /** Optional. Indicates whether this filter needs dynamic evaluation or not. If set to true, users join the Audience if they ever met the condition (static evaluation). If unset or set to false, user evaluation for an Audience is dynamic; users are added to an Audience when they meet the conditions and then removed when they no longer meet them. This can only be set when Audience scope is ACROSS_ALL_SESSIONS. */
   atAnyPointInTime?: boolean | undefined;
   /** A filter for numeric or date values on a dimension or metric. */
   numericFilter?:
     | GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterNumericFilter
     | undefined;
-  /** A filter for numeric or date values between certain values on a dimension or metric. */
-  betweenFilter?:
-    | GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterBetweenFilter
-    | undefined;
-  /** Required. Immutable. The dimension name or metric name to filter. If the field name refers to a custom dimension or metric, a scope prefix will be added to the front of the custom dimensions or metric name. For more on scope prefixes or custom dimensions/metrics, reference the [Google Analytics Data API documentation] (https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema#custom_dimensions). */
-  fieldName?: string | undefined;
-  /** A filter for a string-type dimension that matches a particular pattern. */
-  stringFilter?: GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterStringFilter | undefined;
-  /** Optional. If set, specifies the time window for which to evaluate data in number of days. If not set, then audience data is evaluated against lifetime data (For example, infinite time window). For example, if set to 1 day, only the current day's data is evaluated. The reference point is the current day when at_any_point_in_time is unset or false. It can only be set when Audience scope is ACROSS_ALL_SESSIONS and cannot be greater than 60 days. */
-  inAnyNDayPeriod?: number | undefined;
   /** A filter for a string dimension that matches a particular list of options. */
   inListFilter?: GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterInListFilter | undefined;
+  /** Optional. If set, specifies the time window for which to evaluate data in number of days. If not set, then audience data is evaluated against lifetime data (For example, infinite time window). For example, if set to 1 day, only the current day's data is evaluated. The reference point is the current day when at_any_point_in_time is unset or false. It can only be set when Audience scope is ACROSS_ALL_SESSIONS and cannot be greater than 60 days. */
+  inAnyNDayPeriod?: number | undefined;
 }
 /** A logical expression of Audience dimension, metric, or event filters. */
 export interface GoogleAnalyticsAdminV1alphaAudienceFilterExpression {
   /** Creates a filter that matches a specific event. This cannot be set on the top level AudienceFilterExpression. */
   eventFilter?: GoogleAnalyticsAdminV1alphaAudienceEventFilter | undefined;
-  /** A list of expressions to be AND'ed together. It can only contain AudienceFilterExpressions with or_group. This must be set for the top level AudienceFilterExpression. */
-  andGroup?: GoogleAnalyticsAdminV1alphaAudienceFilterExpressionList | undefined;
   /** A list of expressions to OR'ed together. It cannot contain AudienceFilterExpressions with and_group or or_group. */
   orGroup?: GoogleAnalyticsAdminV1alphaAudienceFilterExpressionList | undefined;
-  /** A filter on a single dimension or metric. This cannot be set on the top level AudienceFilterExpression. */
-  dimensionOrMetricFilter?: GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilter | undefined;
+  /** A list of expressions to be AND'ed together. It can only contain AudienceFilterExpressions with or_group. This must be set for the top level AudienceFilterExpression. */
+  andGroup?: GoogleAnalyticsAdminV1alphaAudienceFilterExpressionList | undefined;
   /** A filter expression to be NOT'ed (For example, inverted, complemented). It can only include a dimension_or_metric_filter. This cannot be set on the top level AudienceFilterExpression. */
   notExpression?: GoogleAnalyticsAdminV1alphaAudienceFilterExpression | undefined;
+  /** A filter on a single dimension or metric. This cannot be set on the top level AudienceFilterExpression. */
+  dimensionOrMetricFilter?: GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilter | undefined;
 }
+export type GoogleAnalyticsAdminV1alphaAudienceSequenceFilterAudienceSequenceStepScopeEnum =
+  | "AUDIENCE_FILTER_SCOPE_UNSPECIFIED"
+  | "AUDIENCE_FILTER_SCOPE_WITHIN_SAME_EVENT"
+  | "AUDIENCE_FILTER_SCOPE_WITHIN_SAME_SESSION"
+  | "AUDIENCE_FILTER_SCOPE_ACROSS_ALL_SESSIONS";
+/** A condition that must occur in the specified step order for this user to match the sequence. */
+export interface GoogleAnalyticsAdminV1alphaAudienceSequenceFilterAudienceSequenceStep {
+  /** Required. Immutable. A logical expression of Audience dimension, metric, or event filters in each step. */
+  filterExpression?: GoogleAnalyticsAdminV1alphaAudienceFilterExpression | undefined;
+  /** Optional. If true, the event satisfying this step must be the very next event after the event satisfying the last step. If unset or false, this step indirectly follows the prior step; for example, there may be events between the prior step and this step. It is ignored for the first step. */
+  immediatelyFollows?: boolean | undefined;
+  /** Required. Immutable. Specifies the scope for this step. */
+  scope?:
+    | GoogleAnalyticsAdminV1alphaAudienceSequenceFilterAudienceSequenceStepScopeEnum
+    | (string & {})
+    | undefined;
+  /** Optional. When set, this step must be satisfied within the constraint_duration of the previous step (For example, t[i] - t[i-1] <= constraint_duration). If not set, there is no duration requirement (the duration is effectively unlimited). It is ignored for the first step. */
+  constraintDuration?: string | undefined;
+}
+export type GoogleAnalyticsAdminV1alphaAudienceSequenceFilterAudienceSequenceStepList =
+  Array<GoogleAnalyticsAdminV1alphaAudienceSequenceFilterAudienceSequenceStep>;
+export type GoogleAnalyticsAdminV1alphaAudienceSequenceFilterScopeEnum =
+  | "AUDIENCE_FILTER_SCOPE_UNSPECIFIED"
+  | "AUDIENCE_FILTER_SCOPE_WITHIN_SAME_EVENT"
+  | "AUDIENCE_FILTER_SCOPE_WITHIN_SAME_SESSION"
+  | "AUDIENCE_FILTER_SCOPE_ACROSS_ALL_SESSIONS";
+/** Defines filters that must occur in a specific order for the user to be a member of the Audience. */
+export interface GoogleAnalyticsAdminV1alphaAudienceSequenceFilter {
+  /** Optional. Defines the time period in which the whole sequence must occur. */
+  sequenceMaximumDuration?: string | undefined;
+  /** Required. An ordered sequence of steps. A user must complete each step in order to join the sequence filter. */
+  sequenceSteps?:
+    | GoogleAnalyticsAdminV1alphaAudienceSequenceFilterAudienceSequenceStepList
+    | undefined;
+  /** Required. Immutable. Specifies the scope for this filter. */
+  scope?: GoogleAnalyticsAdminV1alphaAudienceSequenceFilterScopeEnum | (string & {}) | undefined;
+}
+export type GoogleAnalyticsAdminV1alphaAudienceFilterClauseClauseTypeEnum =
+  | "AUDIENCE_CLAUSE_TYPE_UNSPECIFIED"
+  | "INCLUDE"
+  | "EXCLUDE";
 export type GoogleAnalyticsAdminV1alphaAudienceSimpleFilterScopeEnum =
   | "AUDIENCE_FILTER_SCOPE_UNSPECIFIED"
   | "AUDIENCE_FILTER_SCOPE_WITHIN_SAME_EVENT"
@@ -532,84 +555,61 @@ export interface GoogleAnalyticsAdminV1alphaAudienceSimpleFilter {
   /** Required. Immutable. Specifies the scope for this filter. */
   scope?: GoogleAnalyticsAdminV1alphaAudienceSimpleFilterScopeEnum | (string & {}) | undefined;
 }
-export type GoogleAnalyticsAdminV1alphaAudienceFilterClauseClauseTypeEnum =
-  | "AUDIENCE_CLAUSE_TYPE_UNSPECIFIED"
-  | "INCLUDE"
-  | "EXCLUDE";
-export type GoogleAnalyticsAdminV1alphaAudienceSequenceFilterScopeEnum =
-  | "AUDIENCE_FILTER_SCOPE_UNSPECIFIED"
-  | "AUDIENCE_FILTER_SCOPE_WITHIN_SAME_EVENT"
-  | "AUDIENCE_FILTER_SCOPE_WITHIN_SAME_SESSION"
-  | "AUDIENCE_FILTER_SCOPE_ACROSS_ALL_SESSIONS";
-export type GoogleAnalyticsAdminV1alphaAudienceSequenceFilterAudienceSequenceStepScopeEnum =
-  | "AUDIENCE_FILTER_SCOPE_UNSPECIFIED"
-  | "AUDIENCE_FILTER_SCOPE_WITHIN_SAME_EVENT"
-  | "AUDIENCE_FILTER_SCOPE_WITHIN_SAME_SESSION"
-  | "AUDIENCE_FILTER_SCOPE_ACROSS_ALL_SESSIONS";
-/** A condition that must occur in the specified step order for this user to match the sequence. */
-export interface GoogleAnalyticsAdminV1alphaAudienceSequenceFilterAudienceSequenceStep {
-  /** Optional. If true, the event satisfying this step must be the very next event after the event satisfying the last step. If unset or false, this step indirectly follows the prior step; for example, there may be events between the prior step and this step. It is ignored for the first step. */
-  immediatelyFollows?: boolean | undefined;
-  /** Required. Immutable. A logical expression of Audience dimension, metric, or event filters in each step. */
-  filterExpression?: GoogleAnalyticsAdminV1alphaAudienceFilterExpression | undefined;
-  /** Required. Immutable. Specifies the scope for this step. */
-  scope?:
-    | GoogleAnalyticsAdminV1alphaAudienceSequenceFilterAudienceSequenceStepScopeEnum
-    | (string & {})
-    | undefined;
-  /** Optional. When set, this step must be satisfied within the constraint_duration of the previous step (For example, t[i] - t[i-1] <= constraint_duration). If not set, there is no duration requirement (the duration is effectively unlimited). It is ignored for the first step. */
-  constraintDuration?: string | undefined;
-}
-export type GoogleAnalyticsAdminV1alphaAudienceSequenceFilterAudienceSequenceStepList =
-  Array<GoogleAnalyticsAdminV1alphaAudienceSequenceFilterAudienceSequenceStep>;
-/** Defines filters that must occur in a specific order for the user to be a member of the Audience. */
-export interface GoogleAnalyticsAdminV1alphaAudienceSequenceFilter {
-  /** Required. Immutable. Specifies the scope for this filter. */
-  scope?: GoogleAnalyticsAdminV1alphaAudienceSequenceFilterScopeEnum | (string & {}) | undefined;
-  /** Optional. Defines the time period in which the whole sequence must occur. */
-  sequenceMaximumDuration?: string | undefined;
-  /** Required. An ordered sequence of steps. A user must complete each step in order to join the sequence filter. */
-  sequenceSteps?:
-    | GoogleAnalyticsAdminV1alphaAudienceSequenceFilterAudienceSequenceStepList
-    | undefined;
-}
 /** A clause for defining either a simple or sequence filter. A filter can be inclusive (For example, users satisfying the filter clause are included in the Audience) or exclusive (For example, users satisfying the filter clause are excluded from the Audience). */
 export interface GoogleAnalyticsAdminV1alphaAudienceFilterClause {
-  /** A simple filter that a user must satisfy to be a member of the Audience. */
-  simpleFilter?: GoogleAnalyticsAdminV1alphaAudienceSimpleFilter | undefined;
+  /** Filters that must occur in a specific order for the user to be a member of the Audience. */
+  sequenceFilter?: GoogleAnalyticsAdminV1alphaAudienceSequenceFilter | undefined;
   /** Required. Specifies whether this is an include or exclude filter clause. */
   clauseType?:
     | GoogleAnalyticsAdminV1alphaAudienceFilterClauseClauseTypeEnum
     | (string & {})
     | undefined;
-  /** Filters that must occur in a specific order for the user to be a member of the Audience. */
-  sequenceFilter?: GoogleAnalyticsAdminV1alphaAudienceSequenceFilter | undefined;
+  /** A simple filter that a user must satisfy to be a member of the Audience. */
+  simpleFilter?: GoogleAnalyticsAdminV1alphaAudienceSimpleFilter | undefined;
 }
 export type GoogleAnalyticsAdminV1alphaAudienceFilterClauseList =
   Array<GoogleAnalyticsAdminV1alphaAudienceFilterClause>;
-/** A resource message representing an Audience. */
-export interface GoogleAnalyticsAdminV1alphaAudience {
-  /** Optional. Specifies an event to log when a user joins the Audience. If not set, no event is logged when a user joins the Audience. */
-  eventTrigger?: GoogleAnalyticsAdminV1alphaAudienceEventTrigger | undefined;
-  /** Immutable. Specifies how long an exclusion lasts for users that meet the exclusion filter. It is applied to all EXCLUDE filter clauses and is ignored when there is no EXCLUDE filter clause in the Audience. */
-  exclusionDurationMode?:
-    | GoogleAnalyticsAdminV1alphaAudienceExclusionDurationModeEnum
+export type GoogleAnalyticsAdminV1alphaAudienceExclusionDurationModeEnum =
+  | "AUDIENCE_EXCLUSION_DURATION_MODE_UNSPECIFIED"
+  | "EXCLUDE_TEMPORARILY"
+  | "EXCLUDE_PERMANENTLY";
+export type GoogleAnalyticsAdminV1alphaAudienceEventTriggerLogConditionEnum =
+  | "LOG_CONDITION_UNSPECIFIED"
+  | "AUDIENCE_JOINED"
+  | "AUDIENCE_MEMBERSHIP_RENEWED";
+/** Specifies an event to log when a user joins the Audience. */
+export interface GoogleAnalyticsAdminV1alphaAudienceEventTrigger {
+  /** Required. The event name that will be logged. */
+  eventName?: string | undefined;
+  /** Required. When to log the event. */
+  logCondition?:
+    | GoogleAnalyticsAdminV1alphaAudienceEventTriggerLogConditionEnum
     | (string & {})
     | undefined;
-  /** Required. Immutable. The duration a user should stay in an Audience. It cannot be set to more than 540 days. */
-  membershipDurationDays?: number | undefined;
-  /** Output only. The resource name for this Audience resource. Format: properties/{propertyId}/audiences/{audienceId} */
-  name?: string | undefined;
+}
+/** A resource message representing an Audience. */
+export interface GoogleAnalyticsAdminV1alphaAudience {
   /** Required. The description of the Audience. */
   description?: string | undefined;
   /** Required. Immutable. Unordered list. Filter clauses that define the Audience. All clauses will be AND'ed together. */
   filterClauses?: GoogleAnalyticsAdminV1alphaAudienceFilterClauseList | undefined;
   /** Required. The display name of the Audience. */
   displayName?: string | undefined;
-  /** Output only. Time when the Audience was created. */
-  createTime?: string | undefined;
+  /** Immutable. Specifies how long an exclusion lasts for users that meet the exclusion filter. It is applied to all EXCLUDE filter clauses and is ignored when there is no EXCLUDE filter clause in the Audience. */
+  exclusionDurationMode?:
+    | GoogleAnalyticsAdminV1alphaAudienceExclusionDurationModeEnum
+    | (string & {})
+    | undefined;
   /** Output only. It is automatically set by GA to false if this is an NPA Audience and is excluded from ads personalization. */
   adsPersonalizationEnabled?: boolean | undefined;
+  /** Required. Immutable. The duration a user should stay in an Audience. It cannot be set to more than 540 days. */
+  membershipDurationDays?: number | undefined;
+  /** Optional. Specifies an event to log when a user joins the Audience. If not set, no event is logged when a user joins the Audience. */
+  eventTrigger?: GoogleAnalyticsAdminV1alphaAudienceEventTrigger | undefined;
+  /** Output only. The resource name for this Audience resource. Format: properties/{propertyId}/audiences/{audienceId} */
+  name?: string | undefined;
+  /** Output only. Time when the Audience was created. */
+  createTime?: string | undefined;
 }
 export interface CreatePropertiesAudiencesRequest extends GoogleAnalyticsAdminV1alphaAudience {
   /** Required. Example format: properties/1234 */
@@ -617,38 +617,31 @@ export interface CreatePropertiesAudiencesRequest extends GoogleAnalyticsAdminV1
 }
 /** A link between a Google Analytics property and BigQuery project. */
 export interface GoogleAnalyticsAdminV1alphaBigQueryLink {
-  /** Immutable. The linked Google Cloud project. When creating a BigQueryLink, you may provide this resource name using either a project number or project ID. Once this resource has been created, the returned project will always have a project that contains a project number. Format: 'projects/{project number}' Example: 'projects/1234' */
-  project?: string | undefined;
+  /** Output only. Time when the link was created. */
+  createTime?: string | undefined;
+  /** If set true, enables daily data export to the linked Google Cloud project. */
+  dailyExportEnabled?: boolean | undefined;
+  /** If set true, enables fresh daily export to the linked Google Cloud project. */
+  freshDailyExportEnabled?: boolean | undefined;
   /** Required. Immutable. The geographic location where the created BigQuery dataset should reside. See https://cloud.google.com/bigquery/docs/locations for supported locations. */
   datasetLocation?: string | undefined;
   /** Output only. Resource name of this BigQuery link. Format: 'properties/{property_id}/bigQueryLinks/{bigquery_link_id}' Format: 'properties/1234/bigQueryLinks/abc567' */
   name?: string | undefined;
-  /** Output only. Time when the link was created. */
-  createTime?: string | undefined;
-  /** If set true, enables streaming export to the linked Google Cloud project. */
-  streamingExportEnabled?: boolean | undefined;
-  /** The list of event names that will be excluded from exports. */
-  excludedEvents?: StringList | undefined;
   /** The list of streams under the parent property for which data will be exported. Format: properties/{property_id}/dataStreams/{stream_id} Example: ['properties/1000/dataStreams/2000'] */
   exportStreams?: StringList | undefined;
-  /** If set true, enables fresh daily export to the linked Google Cloud project. */
-  freshDailyExportEnabled?: boolean | undefined;
-  /** If set true, enables daily data export to the linked Google Cloud project. */
-  dailyExportEnabled?: boolean | undefined;
+  /** Immutable. The linked Google Cloud project. When creating a BigQueryLink, you may provide this resource name using either a project number or project ID. Once this resource has been created, the returned project will always have a project that contains a project number. Format: 'projects/{project number}' Example: 'projects/1234' */
+  project?: string | undefined;
+  /** The list of event names that will be excluded from exports. */
+  excludedEvents?: StringList | undefined;
   /** If set true, exported data will include advertising identifiers for mobile app streams. */
   includeAdvertisingId?: boolean | undefined;
+  /** If set true, enables streaming export to the linked Google Cloud project. */
+  streamingExportEnabled?: boolean | undefined;
 }
 export interface CreatePropertiesBigQueryLinksRequest extends GoogleAnalyticsAdminV1alphaBigQueryLink {
   /** Required. Example format: properties/1234 */
   parent: string;
 }
-export type GoogleAnalyticsAdminV1alphaCalculatedMetricRestrictedMetricTypeItemEnum =
-  | "RESTRICTED_METRIC_TYPE_UNSPECIFIED"
-  | "COST_DATA"
-  | "REVENUE_DATA";
-export type GoogleAnalyticsAdminV1alphaCalculatedMetricRestrictedMetricTypeItemEnumList = Array<
-  GoogleAnalyticsAdminV1alphaCalculatedMetricRestrictedMetricTypeItemEnum | (string & {})
->;
 export type GoogleAnalyticsAdminV1alphaCalculatedMetricMetricUnitEnum =
   | "METRIC_UNIT_UNSPECIFIED"
   | "STANDARD"
@@ -661,29 +654,36 @@ export type GoogleAnalyticsAdminV1alphaCalculatedMetricMetricUnitEnum =
   | "SECONDS"
   | "MINUTES"
   | "HOURS";
+export type GoogleAnalyticsAdminV1alphaCalculatedMetricRestrictedMetricTypeItemEnum =
+  | "RESTRICTED_METRIC_TYPE_UNSPECIFIED"
+  | "COST_DATA"
+  | "REVENUE_DATA";
+export type GoogleAnalyticsAdminV1alphaCalculatedMetricRestrictedMetricTypeItemEnumList = Array<
+  GoogleAnalyticsAdminV1alphaCalculatedMetricRestrictedMetricTypeItemEnum | (string & {})
+>;
 /** A definition for a calculated metric. */
 export interface GoogleAnalyticsAdminV1alphaCalculatedMetric {
-  /** Output only. Types of restricted data that this metric contains. */
-  restrictedMetricType?:
-    | GoogleAnalyticsAdminV1alphaCalculatedMetricRestrictedMetricTypeItemEnumList
-    | undefined;
   /** Output only. If true, this calculated metric has a invalid metric reference. Anything using a calculated metric with invalid_metric_reference set to true may fail, produce warnings, or produce unexpected results. */
   invalidMetricReference?: boolean | undefined;
-  /** Output only. The ID to use for the calculated metric. In the UI, this is referred to as the "API name." The calculated_metric_id is used when referencing this calculated metric from external APIs. For example, "calcMetric:{calculated_metric_id}". */
-  calculatedMetricId?: string | undefined;
   /** Required. The type for the calculated metric's value. */
   metricUnit?:
     | GoogleAnalyticsAdminV1alphaCalculatedMetricMetricUnitEnum
     | (string & {})
     | undefined;
+  /** Optional. Description for this calculated metric. Max length of 4096 characters. */
+  description?: string | undefined;
+  /** Required. The calculated metric's definition. Maximum number of unique referenced custom metrics is 5. Formulas supports the following operations: + (addition), - (subtraction), - (negative), * (multiplication), / (division), () (parenthesis). Any valid real numbers are acceptable that fit in a Long (64bit integer) or a Double (64 bit floating point number). Example formula: "( customEvent:parameter_name + cartPurchaseQuantity ) / 2.0" */
+  formula?: string | undefined;
+  /** Output only. Types of restricted data that this metric contains. */
+  restrictedMetricType?:
+    | GoogleAnalyticsAdminV1alphaCalculatedMetricRestrictedMetricTypeItemEnumList
+    | undefined;
+  /** Output only. The ID to use for the calculated metric. In the UI, this is referred to as the "API name." The calculated_metric_id is used when referencing this calculated metric from external APIs. For example, "calcMetric:{calculated_metric_id}". */
+  calculatedMetricId?: string | undefined;
   /** Required. Display name for this calculated metric as shown in the Google Analytics UI. Max length 82 characters. */
   displayName?: string | undefined;
   /** Identifier. Resource name for this CalculatedMetric. Format: 'properties/{property_id}/calculatedMetrics/{calculated_metric_id}' */
   name?: string | undefined;
-  /** Required. The calculated metric's definition. Maximum number of unique referenced custom metrics is 5. Formulas supports the following operations: + (addition), - (subtraction), - (negative), * (multiplication), / (division), () (parenthesis). Any valid real numbers are acceptable that fit in a Long (64bit integer) or a Double (64 bit floating point number). Example formula: "( customEvent:parameter_name + cartPurchaseQuantity ) / 2.0" */
-  formula?: string | undefined;
-  /** Optional. Description for this calculated metric. Max length of 4096 characters. */
-  description?: string | undefined;
 }
 export interface CreatePropertiesCalculatedMetricsRequest extends Omit<
   GoogleAnalyticsAdminV1alphaCalculatedMetric,
@@ -700,6 +700,11 @@ export type GoogleAnalyticsAdminV1alphaChannelGroupFilterExpressionList_ =
 export interface GoogleAnalyticsAdminV1alphaChannelGroupFilterExpressionList {
   /** A list of Channel Group filter expressions. */
   filterExpressions?: GoogleAnalyticsAdminV1alphaChannelGroupFilterExpressionList_ | undefined;
+}
+/** A filter for a string dimension that matches a particular list of options. The match is case insensitive. */
+export interface GoogleAnalyticsAdminV1alphaChannelGroupFilterInListFilter {
+  /** Required. The list of possible string values to match against. Must be non-empty. */
+  values?: StringList | undefined;
 }
 export type GoogleAnalyticsAdminV1alphaChannelGroupFilterStringFilterMatchTypeEnum =
   | "MATCH_TYPE_UNSPECIFIED"
@@ -719,28 +724,23 @@ export interface GoogleAnalyticsAdminV1alphaChannelGroupFilterStringFilter {
   /** Required. The string value to be matched against. */
   value?: string | undefined;
 }
-/** A filter for a string dimension that matches a particular list of options. The match is case insensitive. */
-export interface GoogleAnalyticsAdminV1alphaChannelGroupFilterInListFilter {
-  /** Required. The list of possible string values to match against. Must be non-empty. */
-  values?: StringList | undefined;
-}
 /** A specific filter for a single dimension. */
 export interface GoogleAnalyticsAdminV1alphaChannelGroupFilter {
-  /** A filter for a string-type dimension that matches a particular pattern. */
-  stringFilter?: GoogleAnalyticsAdminV1alphaChannelGroupFilterStringFilter | undefined;
   /** A filter for a string dimension that matches a particular list of options. */
   inListFilter?: GoogleAnalyticsAdminV1alphaChannelGroupFilterInListFilter | undefined;
+  /** A filter for a string-type dimension that matches a particular pattern. */
+  stringFilter?: GoogleAnalyticsAdminV1alphaChannelGroupFilterStringFilter | undefined;
   /** Required. Immutable. The dimension name to filter. */
   fieldName?: string | undefined;
 }
 /** A logical expression of Channel Group dimension filters. */
 export interface GoogleAnalyticsAdminV1alphaChannelGroupFilterExpression {
-  /** A filter expression to be NOT'ed (that is inverted, complemented). It can only include a dimension_or_metric_filter. This cannot be set on the top level ChannelGroupFilterExpression. */
-  notExpression?: GoogleAnalyticsAdminV1alphaChannelGroupFilterExpression | undefined;
   /** A list of expressions to be AND'ed together. It can only contain ChannelGroupFilterExpressions with or_group. This must be set for the top level ChannelGroupFilterExpression. */
   andGroup?: GoogleAnalyticsAdminV1alphaChannelGroupFilterExpressionList | undefined;
   /** A list of expressions to OR'ed together. It cannot contain ChannelGroupFilterExpressions with and_group or or_group. */
   orGroup?: GoogleAnalyticsAdminV1alphaChannelGroupFilterExpressionList | undefined;
+  /** A filter expression to be NOT'ed (that is inverted, complemented). It can only include a dimension_or_metric_filter. This cannot be set on the top level ChannelGroupFilterExpression. */
+  notExpression?: GoogleAnalyticsAdminV1alphaChannelGroupFilterExpression | undefined;
   /** A filter on a single dimension. This cannot be set on the top level ChannelGroupFilterExpression. */
   filter?: GoogleAnalyticsAdminV1alphaChannelGroupFilter | undefined;
 }
@@ -755,54 +755,54 @@ export type GoogleAnalyticsAdminV1alphaGroupingRuleList =
   Array<GoogleAnalyticsAdminV1alphaGroupingRule>;
 /** A resource message representing a Channel Group. */
 export interface GoogleAnalyticsAdminV1alphaChannelGroup {
+  /** Required. The display name of the Channel Group. Max length of 80 characters. */
+  displayName?: string | undefined;
+  /** Output only. If true, then this channel group is the Default Channel Group predefined by Google Analytics. Display name and grouping rules cannot be updated for this channel group. */
+  systemDefined?: boolean | undefined;
   /** Output only. The resource name for this Channel Group resource. Format: properties/{property}/channelGroups/{channel_group} */
   name?: string | undefined;
   /** Required. The grouping rules of channels. Maximum number of rules is 50. */
   groupingRule?: GoogleAnalyticsAdminV1alphaGroupingRuleList | undefined;
-  /** Optional. If true, this channel group will be used as the default channel group for reports. Only one channel group can be set as `primary` at any time. If the `primary` field gets set on a channel group, it will get unset on the previous primary channel group. The Google Analytics predefined channel group is the primary by default. */
-  primary?: boolean | undefined;
-  /** Output only. If true, then this channel group is the Default Channel Group predefined by Google Analytics. Display name and grouping rules cannot be updated for this channel group. */
-  systemDefined?: boolean | undefined;
   /** The description of the Channel Group. Max length of 256 characters. */
   description?: string | undefined;
-  /** Required. The display name of the Channel Group. Max length of 80 characters. */
-  displayName?: string | undefined;
+  /** Optional. If true, this channel group will be used as the default channel group for reports. Only one channel group can be set as `primary` at any time. If the `primary` field gets set on a channel group, it will get unset on the previous primary channel group. The Google Analytics predefined channel group is the primary by default. */
+  primary?: boolean | undefined;
 }
 export interface CreatePropertiesChannelGroupsRequest extends GoogleAnalyticsAdminV1alphaChannelGroup {
   /** Required. The property for which to create a ChannelGroup. Example format: properties/1234 */
   parent: string;
 }
-/** Defines a default value/currency for a conversion event. Both value and currency must be provided. */
-export interface GoogleAnalyticsAdminV1alphaConversionEventDefaultConversionValue {
-  /** This value will be used to populate the value for all conversions of the specified event_name where the event "value" parameter is unset. */
-  value?: number | undefined;
-  /** When a conversion event for this event_name has no set currency, this currency will be applied as the default. Must be in ISO 4217 currency code format. See https://en.wikipedia.org/wiki/ISO_4217 for more information. */
-  currencyCode?: string | undefined;
-}
 export type GoogleAnalyticsAdminV1alphaConversionEventCountingMethodEnum =
   | "CONVERSION_COUNTING_METHOD_UNSPECIFIED"
   | "ONCE_PER_EVENT"
   | "ONCE_PER_SESSION";
+/** Defines a default value/currency for a conversion event. Both value and currency must be provided. */
+export interface GoogleAnalyticsAdminV1alphaConversionEventDefaultConversionValue {
+  /** When a conversion event for this event_name has no set currency, this currency will be applied as the default. Must be in ISO 4217 currency code format. See https://en.wikipedia.org/wiki/ISO_4217 for more information. */
+  currencyCode?: string | undefined;
+  /** This value will be used to populate the value for all conversions of the specified event_name where the event "value" parameter is unset. */
+  value?: number | undefined;
+}
 /** A conversion event in a Google Analytics property. */
 export interface GoogleAnalyticsAdminV1alphaConversionEvent {
-  /** Identifier. Resource name of this conversion event. Format: properties/{property}/conversionEvents/{conversion_event} */
-  name?: string | undefined;
-  /** Immutable. The event name for this conversion event. Examples: 'click', 'purchase' */
-  eventName?: string | undefined;
   /** Output only. If set to true, this conversion event refers to a custom event. If set to false, this conversion event refers to a default event in GA. Default events typically have special meaning in GA. Default events are usually created for you by the GA system, but in some cases can be created by property admins. Custom events count towards the maximum number of custom conversion events that may be created per property. */
   custom?: boolean | undefined;
-  /** Optional. Defines a default value/currency for a conversion event. */
-  defaultConversionValue?:
-    | GoogleAnalyticsAdminV1alphaConversionEventDefaultConversionValue
-    | undefined;
-  /** Output only. Time when this conversion event was created in the property. */
-  createTime?: string | undefined;
   /** Output only. If set, this event can currently be deleted with DeleteConversionEvent. */
   deletable?: boolean | undefined;
+  /** Immutable. The event name for this conversion event. Examples: 'click', 'purchase' */
+  eventName?: string | undefined;
+  /** Identifier. Resource name of this conversion event. Format: properties/{property}/conversionEvents/{conversion_event} */
+  name?: string | undefined;
+  /** Output only. Time when this conversion event was created in the property. */
+  createTime?: string | undefined;
   /** Optional. The method by which conversions will be counted across multiple events within a session. If this value is not provided, it will be set to `ONCE_PER_EVENT`. */
   countingMethod?:
     | GoogleAnalyticsAdminV1alphaConversionEventCountingMethodEnum
     | (string & {})
+    | undefined;
+  /** Optional. Defines a default value/currency for a conversion event. */
+  defaultConversionValue?:
+    | GoogleAnalyticsAdminV1alphaConversionEventDefaultConversionValue
     | undefined;
 }
 export interface CreatePropertiesConversionEventsRequest extends GoogleAnalyticsAdminV1alphaConversionEvent {
@@ -816,30 +816,23 @@ export type GoogleAnalyticsAdminV1alphaCustomDimensionScopeEnum =
   | "ITEM";
 /** A definition for a CustomDimension. */
 export interface GoogleAnalyticsAdminV1alphaCustomDimension {
-  /** Identifier. Resource name for this CustomDimension resource. Format: properties/{property}/customDimensions/{customDimension} */
-  name?: string | undefined;
-  /** Required. Immutable. Tagging parameter name for this custom dimension. If this is a user-scoped dimension, then this is the user property name. If this is an event-scoped dimension, then this is the event parameter name. If this is an item-scoped dimension, then this is the parameter name found in the eCommerce items array. May only contain alphanumeric and underscore characters, starting with a letter. Max length of 24 characters for user-scoped dimensions, 40 characters for event-scoped dimensions. */
-  parameterName?: string | undefined;
-  /** Required. Immutable. The scope of this dimension. */
-  scope?: GoogleAnalyticsAdminV1alphaCustomDimensionScopeEnum | (string & {}) | undefined;
-  /** Optional. Description for this custom dimension. Max length of 150 characters. */
-  description?: string | undefined;
   /** Optional. If set to true, sets this dimension as NPA and excludes it from ads personalization. This is currently only supported by user-scoped custom dimensions. */
   disallowAdsPersonalization?: boolean | undefined;
+  /** Required. Immutable. Tagging parameter name for this custom dimension. If this is a user-scoped dimension, then this is the user property name. If this is an event-scoped dimension, then this is the event parameter name. If this is an item-scoped dimension, then this is the parameter name found in the eCommerce items array. May only contain alphanumeric and underscore characters, starting with a letter. Max length of 24 characters for user-scoped dimensions, 40 characters for event-scoped dimensions. */
+  parameterName?: string | undefined;
+  /** Optional. Description for this custom dimension. Max length of 150 characters. */
+  description?: string | undefined;
   /** Required. Display name for this custom dimension as shown in the Analytics UI. Max length of 82 characters, alphanumeric plus space and underscore starting with a letter. Legacy system-generated display names may contain square brackets, but updates to this field will never permit square brackets. */
   displayName?: string | undefined;
+  /** Required. Immutable. The scope of this dimension. */
+  scope?: GoogleAnalyticsAdminV1alphaCustomDimensionScopeEnum | (string & {}) | undefined;
+  /** Identifier. Resource name for this CustomDimension resource. Format: properties/{property}/customDimensions/{customDimension} */
+  name?: string | undefined;
 }
 export interface CreatePropertiesCustomDimensionsRequest extends GoogleAnalyticsAdminV1alphaCustomDimension {
   /** Required. Example format: properties/1234 */
   parent: string;
 }
-export type GoogleAnalyticsAdminV1alphaCustomMetricRestrictedMetricTypeItemEnum =
-  | "RESTRICTED_METRIC_TYPE_UNSPECIFIED"
-  | "COST_DATA"
-  | "REVENUE_DATA";
-export type GoogleAnalyticsAdminV1alphaCustomMetricRestrictedMetricTypeItemEnumList = Array<
-  GoogleAnalyticsAdminV1alphaCustomMetricRestrictedMetricTypeItemEnum | (string & {})
->;
 export type GoogleAnalyticsAdminV1alphaCustomMetricMeasurementUnitEnum =
   | "MEASUREMENT_UNIT_UNSPECIFIED"
   | "STANDARD"
@@ -852,28 +845,35 @@ export type GoogleAnalyticsAdminV1alphaCustomMetricMeasurementUnitEnum =
   | "SECONDS"
   | "MINUTES"
   | "HOURS";
+export type GoogleAnalyticsAdminV1alphaCustomMetricRestrictedMetricTypeItemEnum =
+  | "RESTRICTED_METRIC_TYPE_UNSPECIFIED"
+  | "COST_DATA"
+  | "REVENUE_DATA";
+export type GoogleAnalyticsAdminV1alphaCustomMetricRestrictedMetricTypeItemEnumList = Array<
+  GoogleAnalyticsAdminV1alphaCustomMetricRestrictedMetricTypeItemEnum | (string & {})
+>;
 export type GoogleAnalyticsAdminV1alphaCustomMetricScopeEnum = "METRIC_SCOPE_UNSPECIFIED" | "EVENT";
 /** A definition for a custom metric. */
 export interface GoogleAnalyticsAdminV1alphaCustomMetric {
-  /** Optional. Types of restricted data that this metric may contain. Required for metrics with CURRENCY measurement unit. Must be empty for metrics with a non-CURRENCY measurement unit. */
-  restrictedMetricType?:
-    | GoogleAnalyticsAdminV1alphaCustomMetricRestrictedMetricTypeItemEnumList
-    | undefined;
-  /** Identifier. Resource name for this CustomMetric resource. Format: properties/{property}/customMetrics/{customMetric} */
-  name?: string | undefined;
   /** Required. The type for the custom metric's value. */
   measurementUnit?:
     | GoogleAnalyticsAdminV1alphaCustomMetricMeasurementUnitEnum
     | (string & {})
     | undefined;
-  /** Optional. Description for this custom dimension. Max length of 150 characters. */
-  description?: string | undefined;
-  /** Required. Immutable. Tagging name for this custom metric. If this is an event-scoped metric, then this is the event parameter name. May only contain alphanumeric and underscore charactes, starting with a letter. Max length of 40 characters for event-scoped metrics. */
-  parameterName?: string | undefined;
-  /** Required. Immutable. The scope of this custom metric. */
-  scope?: GoogleAnalyticsAdminV1alphaCustomMetricScopeEnum | (string & {}) | undefined;
   /** Required. Display name for this custom metric as shown in the Analytics UI. Max length of 82 characters, alphanumeric plus space and underscore starting with a letter. Legacy system-generated display names may contain square brackets, but updates to this field will never permit square brackets. */
   displayName?: string | undefined;
+  /** Required. Immutable. Tagging name for this custom metric. If this is an event-scoped metric, then this is the event parameter name. May only contain alphanumeric and underscore charactes, starting with a letter. Max length of 40 characters for event-scoped metrics. */
+  parameterName?: string | undefined;
+  /** Optional. Types of restricted data that this metric may contain. Required for metrics with CURRENCY measurement unit. Must be empty for metrics with a non-CURRENCY measurement unit. */
+  restrictedMetricType?:
+    | GoogleAnalyticsAdminV1alphaCustomMetricRestrictedMetricTypeItemEnumList
+    | undefined;
+  /** Optional. Description for this custom dimension. Max length of 150 characters. */
+  description?: string | undefined;
+  /** Required. Immutable. The scope of this custom metric. */
+  scope?: GoogleAnalyticsAdminV1alphaCustomMetricScopeEnum | (string & {}) | undefined;
+  /** Identifier. Resource name for this CustomMetric resource. Format: properties/{property}/customMetrics/{customMetric} */
+  name?: string | undefined;
 }
 export interface CreatePropertiesCustomMetricsRequest extends GoogleAnalyticsAdminV1alphaCustomMetric {
   /** Required. Example format: properties/1234 */
@@ -893,10 +893,10 @@ export type GoogleAnalyticsAdminV1alphaDataStreamTypeEnum =
   | "IOS_APP_DATA_STREAM";
 /** Data specific to Android app streams. */
 export interface GoogleAnalyticsAdminV1alphaDataStreamAndroidAppStreamData {
-  /** Output only. ID of the corresponding Android app in Firebase, if any. This ID can change if the Android app is deleted and recreated. */
-  firebaseAppId?: string | undefined;
   /** Immutable. The package name for the app being measured. Example: "com.example.myandroidapp" */
   packageName?: string | undefined;
+  /** Output only. ID of the corresponding Android app in Firebase, if any. This ID can change if the Android app is deleted and recreated. */
+  firebaseAppId?: string | undefined;
 }
 /** Data specific to web streams. */
 export interface GoogleAnalyticsAdminV1alphaDataStreamWebStreamData {
@@ -909,22 +909,22 @@ export interface GoogleAnalyticsAdminV1alphaDataStreamWebStreamData {
 }
 /** A resource message representing a data stream. */
 export interface GoogleAnalyticsAdminV1alphaDataStream {
-  /** Identifier. Resource name of this Data Stream. Format: properties/{property_id}/dataStreams/{stream_id} Example: "properties/1000/dataStreams/2000" */
-  name?: string | undefined;
-  /** Data specific to iOS app streams. Must be populated if type is IOS_APP_DATA_STREAM. */
-  iosAppStreamData?: GoogleAnalyticsAdminV1alphaDataStreamIosAppStreamData | undefined;
   /** Human-readable display name for the Data Stream. Required for web data streams. The max allowed display name length is 255 UTF-16 code units. */
   displayName?: string | undefined;
-  /** Output only. Time when stream payload fields were last updated. */
-  updateTime?: string | undefined;
+  /** Output only. Time when this stream was originally created. */
+  createTime?: string | undefined;
+  /** Data specific to iOS app streams. Must be populated if type is IOS_APP_DATA_STREAM. */
+  iosAppStreamData?: GoogleAnalyticsAdminV1alphaDataStreamIosAppStreamData | undefined;
+  /** Identifier. Resource name of this Data Stream. Format: properties/{property_id}/dataStreams/{stream_id} Example: "properties/1000/dataStreams/2000" */
+  name?: string | undefined;
   /** Required. Immutable. The type of this DataStream resource. */
   type?: GoogleAnalyticsAdminV1alphaDataStreamTypeEnum | (string & {}) | undefined;
   /** Data specific to Android app streams. Must be populated if type is ANDROID_APP_DATA_STREAM. */
   androidAppStreamData?: GoogleAnalyticsAdminV1alphaDataStreamAndroidAppStreamData | undefined;
   /** Data specific to web streams. Must be populated if type is WEB_DATA_STREAM. */
   webStreamData?: GoogleAnalyticsAdminV1alphaDataStreamWebStreamData | undefined;
-  /** Output only. Time when this stream was originally created. */
-  createTime?: string | undefined;
+  /** Output only. Time when stream payload fields were last updated. */
+  updateTime?: string | undefined;
 }
 export interface CreatePropertiesDataStreamsRequest extends GoogleAnalyticsAdminV1alphaDataStream {
   /** Required. Example format: properties/1234 */
@@ -957,6 +957,8 @@ export type GoogleAnalyticsAdminV1alphaMatchingConditionComparisonTypeEnum =
   | "REGULAR_EXPRESSION_CASE_INSENSITIVE";
 /** Defines a condition for when an Event Edit or Event Creation rule applies to an event. */
 export interface GoogleAnalyticsAdminV1alphaMatchingCondition {
+  /** Required. The value being compared against for this condition. The runtime implementation may perform type coercion of this value to evaluate this condition based on the type of the parameter value. */
+  value?: string | undefined;
   /** Required. The type of comparison to be applied to the value. */
   comparisonType?:
     | GoogleAnalyticsAdminV1alphaMatchingConditionComparisonTypeEnum
@@ -966,8 +968,6 @@ export interface GoogleAnalyticsAdminV1alphaMatchingCondition {
   field?: string | undefined;
   /** Whether or not the result of the comparison should be negated. For example, if `negated` is true, then 'equals' comparisons would function as 'not equals'. */
   negated?: boolean | undefined;
-  /** Required. The value being compared against for this condition. The runtime implementation may perform type coercion of this value to evaluate this condition based on the type of the parameter value. */
-  value?: string | undefined;
 }
 export type GoogleAnalyticsAdminV1alphaMatchingConditionList =
   Array<GoogleAnalyticsAdminV1alphaMatchingCondition>;
@@ -975,14 +975,14 @@ export type GoogleAnalyticsAdminV1alphaMatchingConditionList =
 export interface GoogleAnalyticsAdminV1alphaEventCreateRule {
   /** Parameter mutations define parameter behavior on the new event, and are applied in order. A maximum of 20 mutations can be applied. */
   parameterMutations?: GoogleAnalyticsAdminV1alphaParameterMutationList | undefined;
-  /** Required. Must have at least one condition, and can have up to 10 max. Conditions on the source event must match for this rule to be applied. */
-  eventConditions?: GoogleAnalyticsAdminV1alphaMatchingConditionList | undefined;
-  /** Required. The name of the new event to be created. This value must: * be less than 40 characters * consist only of letters, digits or _ (underscores) * start with a letter */
-  destinationEvent?: string | undefined;
-  /** Output only. Resource name for this EventCreateRule resource. Format: properties/{property}/dataStreams/{data_stream}/eventCreateRules/{event_create_rule} */
-  name?: string | undefined;
   /** If true, the source parameters are copied to the new event. If false, or unset, all non-internal parameters are not copied from the source event. Parameter mutations are applied after the parameters have been copied. */
   sourceCopyParameters?: boolean | undefined;
+  /** Required. The name of the new event to be created. This value must: * be less than 40 characters * consist only of letters, digits or _ (underscores) * start with a letter */
+  destinationEvent?: string | undefined;
+  /** Required. Must have at least one condition, and can have up to 10 max. Conditions on the source event must match for this rule to be applied. */
+  eventConditions?: GoogleAnalyticsAdminV1alphaMatchingConditionList | undefined;
+  /** Output only. Resource name for this EventCreateRule resource. Format: properties/{property}/dataStreams/{data_stream}/eventCreateRules/{event_create_rule} */
+  name?: string | undefined;
 }
 export interface CreatePropertiesDataStreamsEventCreateRulesRequest extends GoogleAnalyticsAdminV1alphaEventCreateRule {
   /** Required. Example format: properties/123/dataStreams/456 */
@@ -990,16 +990,16 @@ export interface CreatePropertiesDataStreamsEventCreateRulesRequest extends Goog
 }
 /** An Event Edit Rule defines conditions that will trigger the creation of an entirely new event based upon matched criteria of a source event. Additional mutations of the parameters from the source event can be defined. Unlike Event Create rules, Event Edit Rules are applied in their defined order. Event Edit rules can't be used to modify an event created from an Event Create rule. */
 export interface GoogleAnalyticsAdminV1alphaEventEditRule {
-  /** Required. Conditions on the source event must match for this rule to be applied. Must have at least one condition, and can have up to 10 max. */
-  eventConditions?: GoogleAnalyticsAdminV1alphaMatchingConditionList | undefined;
   /** Required. The display name of this event edit rule. Maximum of 255 characters. */
   displayName?: string | undefined;
   /** Identifier. Resource name for this EventEditRule resource. Format: properties/{property}/dataStreams/{data_stream}/eventEditRules/{event_edit_rule} */
   name?: string | undefined;
-  /** Output only. The order for which this rule will be processed. Rules with an order value lower than this will be processed before this rule, rules with an order value higher than this will be processed after this rule. New event edit rules will be assigned an order value at the end of the order. This value does not apply to event create rules. */
-  processingOrder?: string | undefined;
   /** Required. Parameter mutations define parameter behavior on the new event, and are applied in order. A maximum of 20 mutations can be applied. */
   parameterMutations?: GoogleAnalyticsAdminV1alphaParameterMutationList | undefined;
+  /** Required. Conditions on the source event must match for this rule to be applied. Must have at least one condition, and can have up to 10 max. */
+  eventConditions?: GoogleAnalyticsAdminV1alphaMatchingConditionList | undefined;
+  /** Output only. The order for which this rule will be processed. Rules with an order value lower than this will be processed before this rule, rules with an order value higher than this will be processed after this rule. New event edit rules will be assigned an order value at the end of the order. This value does not apply to event create rules. */
+  processingOrder?: string | undefined;
 }
 export interface CreatePropertiesDataStreamsEventEditRulesRequest extends GoogleAnalyticsAdminV1alphaEventEditRule {
   /** Required. Example format: properties/123/dataStreams/456 */
@@ -1007,45 +1007,41 @@ export interface CreatePropertiesDataStreamsEventEditRulesRequest extends Google
 }
 /** A secret value used for sending hits to Measurement Protocol. */
 export interface GoogleAnalyticsAdminV1alphaMeasurementProtocolSecret {
+  /** Required. Human-readable display name for this secret. */
+  displayName?: string | undefined;
   /** Output only. The measurement protocol secret value. Pass this value to the api_secret field of the Measurement Protocol API when sending hits to this secret's parent property. */
   secretValue?: string | Redacted.Redacted<string> | undefined;
   /** Identifier. Resource name of this secret. This secret may be a child of any type of stream. Format: properties/{property}/dataStreams/{dataStream}/measurementProtocolSecrets/{measurementProtocolSecret} */
   name?: string | undefined;
-  /** Required. Human-readable display name for this secret. */
-  displayName?: string | undefined;
 }
 export interface CreatePropertiesDataStreamsMeasurementProtocolSecretsRequest extends GoogleAnalyticsAdminV1alphaMeasurementProtocolSecret {
   /** Required. The parent resource where this secret will be created. Format: properties/{property}/dataStreams/{dataStream} */
   parent: string;
 }
-/** Event setting conditions to match an event. */
-export interface GoogleAnalyticsAdminV1alphaEventMapping {
-  /** Required. Name of the Google Analytics event. It must always be set. The max allowed display name length is 40 UTF-16 code units. */
-  eventName?: string | undefined;
-  /** The minimum revenue generated due to the event. Revenue currency will be defined at the property level. If not set, minimum event value won't be checked. */
-  minEventValue?: number | undefined;
-  /** The maximum revenue generated due to the event. Revenue currency will be defined at the property level. If not set, maximum event value won't be checked. */
-  maxEventValue?: number | undefined;
-  /** At least one of the following four min/max values must be set. The values set will be ANDed together to qualify an event. The minimum number of times the event occurred. If not set, minimum event count won't be checked. */
-  minEventCount?: string | undefined;
-  /** The maximum number of times the event occurred. If not set, maximum event count won't be checked. */
-  maxEventCount?: string | undefined;
-}
-export type GoogleAnalyticsAdminV1alphaEventMappingList =
-  Array<GoogleAnalyticsAdminV1alphaEventMapping>;
 export type GoogleAnalyticsAdminV1alphaConversionValuesCoarseValueEnum =
   | "COARSE_VALUE_UNSPECIFIED"
   | "COARSE_VALUE_LOW"
   | "COARSE_VALUE_MEDIUM"
   | "COARSE_VALUE_HIGH";
+/** Event setting conditions to match an event. */
+export interface GoogleAnalyticsAdminV1alphaEventMapping {
+  /** Required. Name of the Google Analytics event. It must always be set. The max allowed display name length is 40 UTF-16 code units. */
+  eventName?: string | undefined;
+  /** At least one of the following four min/max values must be set. The values set will be ANDed together to qualify an event. The minimum number of times the event occurred. If not set, minimum event count won't be checked. */
+  minEventCount?: string | undefined;
+  /** The maximum revenue generated due to the event. Revenue currency will be defined at the property level. If not set, maximum event value won't be checked. */
+  maxEventValue?: number | undefined;
+  /** The minimum revenue generated due to the event. Revenue currency will be defined at the property level. If not set, minimum event value won't be checked. */
+  minEventValue?: number | undefined;
+  /** The maximum number of times the event occurred. If not set, maximum event count won't be checked. */
+  maxEventCount?: string | undefined;
+}
+export type GoogleAnalyticsAdminV1alphaEventMappingList =
+  Array<GoogleAnalyticsAdminV1alphaEventMapping>;
 /** Conversion value settings for a postback window for SKAdNetwork conversion value schema. */
 export interface GoogleAnalyticsAdminV1alphaConversionValues {
   /** Display name of the SKAdNetwork conversion value. The max allowed display name length is 50 UTF-16 code units. */
   displayName?: string | undefined;
-  /** Event conditions that must be met for this Conversion Value to be achieved. The conditions in this list are ANDed together. It must have minimum of 1 entry and maximum of 3 entries, if the postback window is enabled. */
-  eventMappings?: GoogleAnalyticsAdminV1alphaEventMappingList | undefined;
-  /** The fine-grained conversion value. This is applicable only to the first postback window. Its valid values are [0,63], both inclusive. It must be set for postback window 1, and must not be set for postback window 2 & 3. This value is not guaranteed to be unique. If the configuration for the first postback window is re-used for second or third postback windows this field has no effect. */
-  fineValue?: number | undefined;
   /** Required. A coarse grained conversion value. This value is not guaranteed to be unique. */
   coarseValue?:
     | GoogleAnalyticsAdminV1alphaConversionValuesCoarseValueEnum
@@ -1053,28 +1049,32 @@ export interface GoogleAnalyticsAdminV1alphaConversionValues {
     | undefined;
   /** If true, the SDK should lock to this conversion value for the current postback window. */
   lockEnabled?: boolean | undefined;
+  /** Event conditions that must be met for this Conversion Value to be achieved. The conditions in this list are ANDed together. It must have minimum of 1 entry and maximum of 3 entries, if the postback window is enabled. */
+  eventMappings?: GoogleAnalyticsAdminV1alphaEventMappingList | undefined;
+  /** The fine-grained conversion value. This is applicable only to the first postback window. Its valid values are [0,63], both inclusive. It must be set for postback window 1, and must not be set for postback window 2 & 3. This value is not guaranteed to be unique. If the configuration for the first postback window is re-used for second or third postback windows this field has no effect. */
+  fineValue?: number | undefined;
 }
 export type GoogleAnalyticsAdminV1alphaConversionValuesList =
   Array<GoogleAnalyticsAdminV1alphaConversionValues>;
 /** Settings for a SKAdNetwork conversion postback window. */
 export interface GoogleAnalyticsAdminV1alphaPostbackWindow {
-  /** If enable_postback_window_settings is true, conversion_values must be populated and will be used for determining when and how to set the Conversion Value on a client device and exporting schema to linked Ads accounts. If false, the settings are not used, but are retained in case they may be used in the future. This must always be true for postback_window_one. */
-  postbackWindowSettingsEnabled?: boolean | undefined;
   /** Ordering of the repeated field will be used to prioritize the conversion value settings. Lower indexed entries are prioritized higher. The first conversion value setting that evaluates to true will be selected. It must have at least one entry if enable_postback_window_settings is set to true. It can have maximum of 128 entries. */
   conversionValues?: GoogleAnalyticsAdminV1alphaConversionValuesList | undefined;
+  /** If enable_postback_window_settings is true, conversion_values must be populated and will be used for determining when and how to set the Conversion Value on a client device and exporting schema to linked Ads accounts. If false, the settings are not used, but are retained in case they may be used in the future. This must always be true for postback_window_one. */
+  postbackWindowSettingsEnabled?: boolean | undefined;
 }
 /** SKAdNetwork conversion value schema of an iOS stream. */
 export interface GoogleAnalyticsAdminV1alphaSKAdNetworkConversionValueSchema {
-  /** If enabled, the GA SDK will set conversion values using this schema definition, and schema will be exported to any Google Ads accounts linked to this property. If disabled, the GA SDK will not automatically set conversion values, and also the schema will not be exported to Ads. */
-  applyConversionValues?: boolean | undefined;
   /** The conversion value settings for the second postback window. This field should only be configured if there is a need to define different conversion values for this postback window. If enable_postback_window_settings is set to false for this postback window, the values from postback_window_one will be used. */
   postbackWindowTwo?: GoogleAnalyticsAdminV1alphaPostbackWindow | undefined;
-  /** The conversion value settings for the third postback window. This field should only be set if the user chose to define different conversion values for this postback window. It is allowed to configure window 3 without setting window 2. In case window 1 & 2 settings are set and enable_postback_window_settings for this postback window is set to false, the schema will inherit settings from postback_window_two. */
-  postbackWindowThree?: GoogleAnalyticsAdminV1alphaPostbackWindow | undefined;
+  /** If enabled, the GA SDK will set conversion values using this schema definition, and schema will be exported to any Google Ads accounts linked to this property. If disabled, the GA SDK will not automatically set conversion values, and also the schema will not be exported to Ads. */
+  applyConversionValues?: boolean | undefined;
   /** Required. The conversion value settings for the first postback window. These differ from values for postback window two and three in that they contain a "Fine" grained conversion value (a numeric value). Conversion values for this postback window must be set. The other windows are optional and may inherit this window's settings if unset or disabled. */
   postbackWindowOne?: GoogleAnalyticsAdminV1alphaPostbackWindow | undefined;
   /** Identifier. Resource name of the schema. This will be child of ONLY an iOS stream, and there can be at most one such child under an iOS stream. Format: properties/{property}/dataStreams/{dataStream}/sKAdNetworkConversionValueSchema */
   name?: string | undefined;
+  /** The conversion value settings for the third postback window. This field should only be set if the user chose to define different conversion values for this postback window. It is allowed to configure window 3 without setting window 2. In case window 1 & 2 settings are set and enable_postback_window_settings for this postback window is set to false, the schema will inherit settings from postback_window_two. */
+  postbackWindowThree?: GoogleAnalyticsAdminV1alphaPostbackWindow | undefined;
 }
 export interface CreatePropertiesDataStreamsSKAdNetworkConversionValueSchemaRequest extends GoogleAnalyticsAdminV1alphaSKAdNetworkConversionValueSchema {
   /** Required. The parent resource where this schema will be created. Format: properties/{property}/dataStreams/{dataStream} */
@@ -1088,22 +1088,6 @@ export interface CreatePropertiesDisplayVideo360AdvertiserLinksRequest extends G
   /** Required. Example format: properties/1234 */
   parent: string;
 }
-export type GoogleAnalyticsAdminV1alphaExpandedDataSetFilterStringFilterMatchTypeEnum =
-  | "MATCH_TYPE_UNSPECIFIED"
-  | "EXACT"
-  | "CONTAINS";
-/** A filter for a string-type dimension that matches a particular pattern. */
-export interface GoogleAnalyticsAdminV1alphaExpandedDataSetFilterStringFilter {
-  /** Required. The string value to be matched against. */
-  value?: string | undefined;
-  /** Optional. If true, the match is case-sensitive. If false, the match is case-insensitive. Must be true when match_type is EXACT. Must be false when match_type is CONTAINS. */
-  caseSensitive?: boolean | undefined;
-  /** Required. The match type for the string filter. */
-  matchType?:
-    | GoogleAnalyticsAdminV1alphaExpandedDataSetFilterStringFilterMatchTypeEnum
-    | (string & {})
-    | undefined;
-}
 /** A filter for a string dimension that matches a particular list of options. */
 export interface GoogleAnalyticsAdminV1alphaExpandedDataSetFilterInListFilter {
   /** Optional. If true, the match is case-sensitive. If false, the match is case-insensitive. Must be true. */
@@ -1111,14 +1095,30 @@ export interface GoogleAnalyticsAdminV1alphaExpandedDataSetFilterInListFilter {
   /** Required. The list of possible string values to match against. Must be non-empty. */
   values?: StringList | undefined;
 }
+export type GoogleAnalyticsAdminV1alphaExpandedDataSetFilterStringFilterMatchTypeEnum =
+  | "MATCH_TYPE_UNSPECIFIED"
+  | "EXACT"
+  | "CONTAINS";
+/** A filter for a string-type dimension that matches a particular pattern. */
+export interface GoogleAnalyticsAdminV1alphaExpandedDataSetFilterStringFilter {
+  /** Required. The match type for the string filter. */
+  matchType?:
+    | GoogleAnalyticsAdminV1alphaExpandedDataSetFilterStringFilterMatchTypeEnum
+    | (string & {})
+    | undefined;
+  /** Optional. If true, the match is case-sensitive. If false, the match is case-insensitive. Must be true when match_type is EXACT. Must be false when match_type is CONTAINS. */
+  caseSensitive?: boolean | undefined;
+  /** Required. The string value to be matched against. */
+  value?: string | undefined;
+}
 /** A specific filter for a single dimension */
 export interface GoogleAnalyticsAdminV1alphaExpandedDataSetFilter {
-  /** A filter for a string-type dimension that matches a particular pattern. */
-  stringFilter?: GoogleAnalyticsAdminV1alphaExpandedDataSetFilterStringFilter | undefined;
-  /** Required. The dimension name to filter. */
-  fieldName?: string | undefined;
   /** A filter for a string dimension that matches a particular list of options. */
   inListFilter?: GoogleAnalyticsAdminV1alphaExpandedDataSetFilterInListFilter | undefined;
+  /** Required. The dimension name to filter. */
+  fieldName?: string | undefined;
+  /** A filter for a string-type dimension that matches a particular pattern. */
+  stringFilter?: GoogleAnalyticsAdminV1alphaExpandedDataSetFilterStringFilter | undefined;
 }
 export type GoogleAnalyticsAdminV1alphaExpandedDataSetFilterExpressionList_ =
   Array<GoogleAnalyticsAdminV1alphaExpandedDataSetFilterExpression>;
@@ -1129,19 +1129,21 @@ export interface GoogleAnalyticsAdminV1alphaExpandedDataSetFilterExpressionList 
 }
 /** A logical expression of EnhancedDataSet dimension filters. */
 export interface GoogleAnalyticsAdminV1alphaExpandedDataSetFilterExpression {
-  /** A filter expression to be NOT'ed (that is, inverted, complemented). It must include a dimension_filter. This cannot be set on the top level ExpandedDataSetFilterExpression. */
-  notExpression?: GoogleAnalyticsAdminV1alphaExpandedDataSetFilterExpression | undefined;
   /** A filter on a single dimension. This cannot be set on the top level ExpandedDataSetFilterExpression. */
   filter?: GoogleAnalyticsAdminV1alphaExpandedDataSetFilter | undefined;
   /** A list of expressions to be AND'ed together. It must contain a ExpandedDataSetFilterExpression with either not_expression or dimension_filter. This must be set for the top level ExpandedDataSetFilterExpression. */
   andGroup?: GoogleAnalyticsAdminV1alphaExpandedDataSetFilterExpressionList | undefined;
+  /** A filter expression to be NOT'ed (that is, inverted, complemented). It must include a dimension_filter. This cannot be set on the top level ExpandedDataSetFilterExpression. */
+  notExpression?: GoogleAnalyticsAdminV1alphaExpandedDataSetFilterExpression | undefined;
 }
 /** A resource message representing an `ExpandedDataSet`. */
 export interface GoogleAnalyticsAdminV1alphaExpandedDataSet {
-  /** Required. The display name of the ExpandedDataSet. Max 200 chars. */
-  displayName?: string | undefined;
   /** Immutable. The list of metrics included in the ExpandedDataSet. See the [API Metrics](https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema#metrics) for the list of dimension names. */
   metricNames?: StringList | undefined;
+  /** Output only. Time when expanded data set began (or will begin) collecing data. */
+  dataCollectionStartTime?: string | undefined;
+  /** Immutable. The list of dimensions included in the ExpandedDataSet. See the [API Dimensions](https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema#dimensions) for the list of dimension names. */
+  dimensionNames?: StringList | undefined;
   /** Optional. The description of the ExpandedDataSet. Max 50 chars. */
   description?: string | undefined;
   /** Output only. The resource name for this ExpandedDataSet resource. Format: properties/{property_id}/expandedDataSets/{expanded_data_set} */
@@ -1150,10 +1152,8 @@ export interface GoogleAnalyticsAdminV1alphaExpandedDataSet {
   dimensionFilterExpression?:
     | GoogleAnalyticsAdminV1alphaExpandedDataSetFilterExpression
     | undefined;
-  /** Output only. Time when expanded data set began (or will begin) collecing data. */
-  dataCollectionStartTime?: string | undefined;
-  /** Immutable. The list of dimensions included in the ExpandedDataSet. See the [API Dimensions](https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema#dimensions) for the list of dimension names. */
-  dimensionNames?: StringList | undefined;
+  /** Required. The display name of the ExpandedDataSet. Max 200 chars. */
+  displayName?: string | undefined;
 }
 export interface CreatePropertiesExpandedDataSetsRequest extends GoogleAnalyticsAdminV1alphaExpandedDataSet {
   /** Required. Example format: properties/1234 */
@@ -1161,12 +1161,12 @@ export interface CreatePropertiesExpandedDataSetsRequest extends GoogleAnalytics
 }
 /** A link between a Google Analytics property and a Firebase project. */
 export interface GoogleAnalyticsAdminV1alphaFirebaseLink {
-  /** Immutable. Firebase project resource name. When creating a FirebaseLink, you may provide this resource name using either a project number or project ID. Once this resource has been created, returned FirebaseLinks will always have a project_name that contains a project number. Format: 'projects/{project number}' Example: 'projects/1234' */
-  project?: string | undefined;
-  /** Identifier. Example format: properties/1234/firebaseLinks/5678 */
-  name?: string | undefined;
   /** Output only. Time when this FirebaseLink was originally created. */
   createTime?: string | undefined;
+  /** Identifier. Example format: properties/1234/firebaseLinks/5678 */
+  name?: string | undefined;
+  /** Immutable. Firebase project resource name. When creating a FirebaseLink, you may provide this resource name using either a project number or project ID. Once this resource has been created, returned FirebaseLinks will always have a project_name that contains a project number. Format: 'projects/{project number}' Example: 'projects/1234' */
+  project?: string | undefined;
 }
 export interface CreatePropertiesFirebaseLinksRequest extends GoogleAnalyticsAdminV1alphaFirebaseLink {
   /** Required. Format: properties/{property_id} Example: `properties/1234` */
@@ -1174,29 +1174,25 @@ export interface CreatePropertiesFirebaseLinksRequest extends GoogleAnalyticsAdm
 }
 /** A link between a Google Analytics property and a Google Ads account. */
 export interface GoogleAnalyticsAdminV1alphaGoogleAdsLink {
-  /** Identifier. Format: properties/{propertyId}/googleAdsLinks/{googleAdsLinkId} Note: googleAdsLinkId is not the Google Ads customer ID. */
-  name?: string | undefined;
-  /** Output only. Time when this link was originally created. */
-  createTime?: string | undefined;
-  /** Immutable. Google Ads customer ID. */
-  customerId?: string | undefined;
   /** Output only. Time when this link was last updated. */
   updateTime?: string | undefined;
-  /** Enable personalized advertising features with this integration. Automatically publish my Google Analytics audience lists and Google Analytics remarketing events/parameters to the linked Google Ads account. If this field is not set on create/update, it will be defaulted to true. */
-  adsPersonalizationEnabled?: boolean | undefined;
-  /** Output only. If true, this link is for a Google Ads manager account. */
-  canManageClients?: boolean | undefined;
   /** Output only. Email address of the user that created the link. An empty string will be returned if the email address can't be retrieved. */
   creatorEmailAddress?: string | undefined;
+  /** Identifier. Format: properties/{propertyId}/googleAdsLinks/{googleAdsLinkId} Note: googleAdsLinkId is not the Google Ads customer ID. */
+  name?: string | undefined;
+  /** Output only. If true, this link is for a Google Ads manager account. */
+  canManageClients?: boolean | undefined;
+  /** Output only. Time when this link was originally created. */
+  createTime?: string | undefined;
+  /** Enable personalized advertising features with this integration. Automatically publish my Google Analytics audience lists and Google Analytics remarketing events/parameters to the linked Google Ads account. If this field is not set on create/update, it will be defaulted to true. */
+  adsPersonalizationEnabled?: boolean | undefined;
+  /** Immutable. Google Ads customer ID. */
+  customerId?: string | undefined;
 }
 export interface CreatePropertiesGoogleAdsLinksRequest extends GoogleAnalyticsAdminV1alphaGoogleAdsLink {
   /** Required. Example format: properties/1234 */
   parent: string;
 }
-export type GoogleAnalyticsAdminV1alphaKeyEventCountingMethodEnum =
-  | "COUNTING_METHOD_UNSPECIFIED"
-  | "ONCE_PER_EVENT"
-  | "ONCE_PER_SESSION";
 /** Defines a default value/currency for a key event. */
 export interface GoogleAnalyticsAdminV1alphaKeyEventDefaultValue {
   /** Required. This will be used to populate the "value" parameter for all occurrences of this Key Event (specified by event_name) where that parameter is unset. */
@@ -1204,8 +1200,14 @@ export interface GoogleAnalyticsAdminV1alphaKeyEventDefaultValue {
   /** Required. When an occurrence of this Key Event (specified by event_name) has no set currency this currency will be applied as the default. Must be in ISO 4217 currency code format. See https://en.wikipedia.org/wiki/ISO_4217 for more information. */
   currencyCode?: string | undefined;
 }
+export type GoogleAnalyticsAdminV1alphaKeyEventCountingMethodEnum =
+  | "COUNTING_METHOD_UNSPECIFIED"
+  | "ONCE_PER_EVENT"
+  | "ONCE_PER_SESSION";
 /** A key event in a Google Analytics property. */
 export interface GoogleAnalyticsAdminV1alphaKeyEvent {
+  /** Optional. Defines a default value/currency for a key event. */
+  defaultValue?: GoogleAnalyticsAdminV1alphaKeyEventDefaultValue | undefined;
   /** Required. The method by which Key Events will be counted across multiple events within a session. */
   countingMethod?:
     | GoogleAnalyticsAdminV1alphaKeyEventCountingMethodEnum
@@ -1213,20 +1215,34 @@ export interface GoogleAnalyticsAdminV1alphaKeyEvent {
     | undefined;
   /** Output only. If set to true, this key event refers to a custom event. If set to false, this key event refers to a default event in GA. Default events typically have special meaning in GA. Default events are usually created for you by the GA system, but in some cases can be created by property admins. Custom events count towards the maximum number of custom key events that may be created per property. */
   custom?: boolean | undefined;
+  /** Output only. Time when this key event was created in the property. */
+  createTime?: string | undefined;
   /** Output only. Resource name of this key event. Format: properties/{property}/keyEvents/{key_event} */
   name?: string | undefined;
   /** Output only. If set to true, this event can be deleted. */
   deletable?: boolean | undefined;
-  /** Optional. Defines a default value/currency for a key event. */
-  defaultValue?: GoogleAnalyticsAdminV1alphaKeyEventDefaultValue | undefined;
   /** Immutable. The event name for this key event. Examples: 'click', 'purchase' */
   eventName?: string | undefined;
-  /** Output only. Time when this key event was created in the property. */
-  createTime?: string | undefined;
 }
 export interface CreatePropertiesKeyEventsRequest extends GoogleAnalyticsAdminV1alphaKeyEvent {
   /** Required. The resource name of the parent property where this Key Event will be created. Format: properties/123 */
   parent: string;
+}
+/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
+export interface GoogleTypeDate {
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  year?: number | undefined;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  month?: number | undefined;
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  day?: number | undefined;
+}
+/** Represents a Reporting Data Annotation's date range, both start and end dates are inclusive. Time zones are based on the parent property. */
+export interface GoogleAnalyticsAdminV1alphaReportingDataAnnotationDateRange {
+  /** Required. The end date for this range. Must be a valid date with year, month, and day set. This date must be greater than or equal to the start date. */
+  endDate?: GoogleTypeDate | undefined;
+  /** Required. The start date for this range. Must be a valid date with year, month, and day set. The date may be in the past, present, or future. */
+  startDate?: GoogleTypeDate | undefined;
 }
 export type GoogleAnalyticsAdminV1alphaReportingDataAnnotationColorEnum =
   | "COLOR_UNSPECIFIED"
@@ -1237,38 +1253,22 @@ export type GoogleAnalyticsAdminV1alphaReportingDataAnnotationColorEnum =
   | "RED"
   | "CYAN"
   | "ORANGE";
-/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
-export interface GoogleTypeDate {
-  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  day?: number | undefined;
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  year?: number | undefined;
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  month?: number | undefined;
-}
-/** Represents a Reporting Data Annotation's date range, both start and end dates are inclusive. Time zones are based on the parent property. */
-export interface GoogleAnalyticsAdminV1alphaReportingDataAnnotationDateRange {
-  /** Required. The start date for this range. Must be a valid date with year, month, and day set. The date may be in the past, present, or future. */
-  startDate?: GoogleTypeDate | undefined;
-  /** Required. The end date for this range. Must be a valid date with year, month, and day set. This date must be greater than or equal to the start date. */
-  endDate?: GoogleTypeDate | undefined;
-}
 /** A Reporting Data Annotation is a comment connected to certain dates for reporting data. */
 export interface GoogleAnalyticsAdminV1alphaReportingDataAnnotation {
-  /** Optional. Description for this Reporting Data Annotation. */
-  description?: string | undefined;
-  /** Output only. If true, this annotation was generated by the Google Analytics system. System-generated annotations cannot be updated or deleted. */
-  systemGenerated?: boolean | undefined;
-  /** Required. The color used for display of this Reporting Data Annotation. */
-  color?: GoogleAnalyticsAdminV1alphaReportingDataAnnotationColorEnum | (string & {}) | undefined;
   /** Required. Human-readable title for this Reporting Data Annotation. */
   title?: string | undefined;
-  /** Required. Identifier. Resource name of this Reporting Data Annotation. Format: 'properties/{property_id}/reportingDataAnnotations/{reporting_data_annotation}' Format: 'properties/123/reportingDataAnnotations/456' */
-  name?: string | undefined;
-  /** If set, the Reporting Data Annotation is for a specific date represented by this field. The date must be a valid date with year, month and day set. The date may be in the past, present, or future. */
-  annotationDate?: GoogleTypeDate | undefined;
+  /** Output only. If true, this annotation was generated by the Google Analytics system. System-generated annotations cannot be updated or deleted. */
+  systemGenerated?: boolean | undefined;
   /** If set, the Reporting Data Annotation is for a range of dates represented by this field. */
   annotationDateRange?: GoogleAnalyticsAdminV1alphaReportingDataAnnotationDateRange | undefined;
+  /** If set, the Reporting Data Annotation is for a specific date represented by this field. The date must be a valid date with year, month and day set. The date may be in the past, present, or future. */
+  annotationDate?: GoogleTypeDate | undefined;
+  /** Optional. Description for this Reporting Data Annotation. */
+  description?: string | undefined;
+  /** Required. Identifier. Resource name of this Reporting Data Annotation. Format: 'properties/{property_id}/reportingDataAnnotations/{reporting_data_annotation}' Format: 'properties/123/reportingDataAnnotations/456' */
+  name?: string | undefined;
+  /** Required. The color used for display of this Reporting Data Annotation. */
+  color?: GoogleAnalyticsAdminV1alphaReportingDataAnnotationColorEnum | (string & {}) | undefined;
 }
 export interface CreatePropertiesReportingDataAnnotationsRequest extends GoogleAnalyticsAdminV1alphaReportingDataAnnotation {
   /** Required. The property for which to create a Reporting Data Annotation. Format: properties/property_id Example: properties/123 */
@@ -1276,10 +1276,10 @@ export interface CreatePropertiesReportingDataAnnotationsRequest extends GoogleA
 }
 /** A link that references a source property under the parent rollup property. */
 export interface GoogleAnalyticsAdminV1alphaRollupPropertySourceLink {
-  /** Immutable. Resource name of the source property. Format: properties/{property_id} Example: "properties/789" */
-  sourceProperty?: string | undefined;
   /** Output only. Resource name of this RollupPropertySourceLink. Format: 'properties/{property_id}/rollupPropertySourceLinks/{rollup_property_source_link}' Format: 'properties/123/rollupPropertySourceLinks/456' */
   name?: string | undefined;
+  /** Immutable. Resource name of the source property. Format: properties/{property_id} Example: "properties/789" */
+  sourceProperty?: string | undefined;
 }
 export interface CreatePropertiesRollupPropertySourceLinksRequest extends GoogleAnalyticsAdminV1alphaRollupPropertySourceLink {
   /** Required. Format: properties/{property_id} Example: properties/1234 */
@@ -1287,20 +1287,20 @@ export interface CreatePropertiesRollupPropertySourceLinksRequest extends Google
 }
 /** A link between a Google Analytics property and a Search Ads 360 entity. */
 export interface GoogleAnalyticsAdminV1alphaSearchAds360Link {
-  /** Output only. The display name of the Search Ads 360 Advertiser. Allows users to easily identify the linked resource. */
-  advertiserDisplayName?: string | undefined;
+  /** Immutable. Enables the import of cost data from Search Ads 360 to the Google Analytics property. This can only be enabled if campaign_data_sharing_enabled is enabled. After link creation, this can only be updated from the Search Ads 360 product. If this field is not set on create, it will be defaulted to true. */
+  costDataSharingEnabled?: boolean | undefined;
   /** Enables personalized advertising features with this integration. If this field is not set on create, it will be defaulted to true. */
   adsPersonalizationEnabled?: boolean | undefined;
+  /** Immutable. Enables the import of campaign data from Search Ads 360 into the Google Analytics property. After link creation, this can only be updated from the Search Ads 360 product. If this field is not set on create, it will be defaulted to true. */
+  campaignDataSharingEnabled?: boolean | undefined;
   /** Immutable. This field represents the Advertiser ID of the Search Ads 360 Advertiser. that has been linked. */
   advertiserId?: string | undefined;
   /** Identifier. The resource name for this SearchAds360Link resource. Format: properties/{propertyId}/searchAds360Links/{linkId} Note: linkId is not the Search Ads 360 advertiser ID */
   name?: string | undefined;
-  /** Immutable. Enables the import of cost data from Search Ads 360 to the Google Analytics property. This can only be enabled if campaign_data_sharing_enabled is enabled. After link creation, this can only be updated from the Search Ads 360 product. If this field is not set on create, it will be defaulted to true. */
-  costDataSharingEnabled?: boolean | undefined;
-  /** Immutable. Enables the import of campaign data from Search Ads 360 into the Google Analytics property. After link creation, this can only be updated from the Search Ads 360 product. If this field is not set on create, it will be defaulted to true. */
-  campaignDataSharingEnabled?: boolean | undefined;
   /** Enables export of site stats with this integration. If this field is not set on create, it will be defaulted to true. */
   siteStatsSharingEnabled?: boolean | undefined;
+  /** Output only. The display name of the Search Ads 360 Advertiser. Allows users to easily identify the linked resource. */
+  advertiserDisplayName?: string | undefined;
 }
 export interface CreatePropertiesSearchAds360LinksRequest extends GoogleAnalyticsAdminV1alphaSearchAds360Link {
   /** Required. Example format: properties/1234 */
@@ -1320,24 +1320,24 @@ export type GoogleAnalyticsAdminV1alphaSubpropertyEventFilterConditionStringFilt
   | "PARTIAL_REGEXP";
 /** A filter for a string-type dimension that matches a particular pattern. */
 export interface GoogleAnalyticsAdminV1alphaSubpropertyEventFilterConditionStringFilter {
-  /** Optional. If true, the string value is case sensitive. If false, the match is case-insensitive. */
-  caseSensitive?: boolean | undefined;
-  /** Required. The string value used for the matching. */
-  value?: string | undefined;
   /** Required. The match type for the string filter. */
   matchType?:
     | GoogleAnalyticsAdminV1alphaSubpropertyEventFilterConditionStringFilterMatchTypeEnum
     | (string & {})
     | undefined;
+  /** Optional. If true, the string value is case sensitive. If false, the match is case-insensitive. */
+  caseSensitive?: boolean | undefined;
+  /** Required. The string value used for the matching. */
+  value?: string | undefined;
 }
 /** A specific filter expression */
 export interface GoogleAnalyticsAdminV1alphaSubpropertyEventFilterCondition {
   /** A filter for null values. */
   nullFilter?: boolean | undefined;
-  /** Required. The field that is being filtered. */
-  fieldName?: string | undefined;
   /** A filter for a string-type dimension that matches a particular pattern. */
   stringFilter?: GoogleAnalyticsAdminV1alphaSubpropertyEventFilterConditionStringFilter | undefined;
+  /** Required. The field that is being filtered. */
+  fieldName?: string | undefined;
 }
 export type GoogleAnalyticsAdminV1alphaSubpropertyEventFilterExpressionList_ =
   Array<GoogleAnalyticsAdminV1alphaSubpropertyEventFilterExpression>;
@@ -1350,10 +1350,10 @@ export interface GoogleAnalyticsAdminV1alphaSubpropertyEventFilterExpressionList
 export interface GoogleAnalyticsAdminV1alphaSubpropertyEventFilterExpression {
   /** Creates a filter that matches a specific event. This cannot be set on the top level SubpropertyEventFilterExpression. */
   filterCondition?: GoogleAnalyticsAdminV1alphaSubpropertyEventFilterCondition | undefined;
-  /** A list of expressions to OR'ed together. Must only contain not_expression or filter_condition expressions. */
-  orGroup?: GoogleAnalyticsAdminV1alphaSubpropertyEventFilterExpressionList | undefined;
   /** A filter expression to be NOT'ed (inverted, complemented). It can only include a filter. This cannot be set on the top level SubpropertyEventFilterExpression. */
   notExpression?: GoogleAnalyticsAdminV1alphaSubpropertyEventFilterExpression | undefined;
+  /** A list of expressions to OR'ed together. Must only contain not_expression or filter_condition expressions. */
+  orGroup?: GoogleAnalyticsAdminV1alphaSubpropertyEventFilterExpressionList | undefined;
 }
 /** A clause for defining a filter. A filter may be inclusive (events satisfying the filter clause are included in the subproperty's data) or exclusive (events satisfying the filter clause are excluded from the subproperty's data). */
 export interface GoogleAnalyticsAdminV1alphaSubpropertyEventFilterClause {
@@ -1369,12 +1369,12 @@ export type GoogleAnalyticsAdminV1alphaSubpropertyEventFilterClauseList =
   Array<GoogleAnalyticsAdminV1alphaSubpropertyEventFilterClause>;
 /** A resource message representing a Google Analytics subproperty event filter. */
 export interface GoogleAnalyticsAdminV1alphaSubpropertyEventFilter {
+  /** Required. Unordered list. Filter clauses that define the SubpropertyEventFilter. All clauses are AND'ed together to determine what data is sent to the subproperty. */
+  filterClauses?: GoogleAnalyticsAdminV1alphaSubpropertyEventFilterClauseList | undefined;
   /** Immutable. Resource name of the Subproperty that uses this filter. */
   applyToProperty?: string | undefined;
   /** Output only. Format: properties/{ordinary_property_id}/subpropertyEventFilters/{sub_property_event_filter} Example: properties/1234/subpropertyEventFilters/5678 */
   name?: string | undefined;
-  /** Required. Unordered list. Filter clauses that define the SubpropertyEventFilter. All clauses are AND'ed together to determine what data is sent to the subproperty. */
-  filterClauses?: GoogleAnalyticsAdminV1alphaSubpropertyEventFilterClauseList | undefined;
 }
 export interface CreatePropertiesSubpropertyEventFiltersRequest extends GoogleAnalyticsAdminV1alphaSubpropertyEventFilter {
   /** Required. The ordinary property for which to create a subproperty event filter. Format: properties/property_id Example: properties/123 */
@@ -1392,10 +1392,10 @@ export type GoogleAnalyticsAdminV1alphaRollupPropertySourceLinkList =
   Array<GoogleAnalyticsAdminV1alphaRollupPropertySourceLink>;
 /** Response message for CreateRollupProperty RPC. */
 export interface GoogleAnalyticsAdminV1alphaCreateRollupPropertyResponse {
-  /** The created roll-up property. */
-  rollupProperty?: GoogleAnalyticsAdminV1alphaProperty | undefined;
   /** The created roll-up property source links. */
   rollupPropertySourceLinks?: GoogleAnalyticsAdminV1alphaRollupPropertySourceLinkList | undefined;
+  /** The created roll-up property. */
+  rollupProperty?: GoogleAnalyticsAdminV1alphaProperty | undefined;
 }
 export interface DeleteAccountsRequest {
   /** Required. The name of the Account to soft-delete. Format: accounts/{account} Example: "accounts/100" */
@@ -1499,20 +1499,20 @@ export interface GetAccountsRequest {
 }
 /** A resource message representing a Google Analytics account. */
 export interface GoogleAnalyticsAdminV1alphaAccount {
-  /** Country of business. Must be a Unicode CLDR region code. */
-  regionCode?: string | undefined;
-  /** Output only. Time when account payload fields were last updated. */
-  updateTime?: string | undefined;
+  /** Output only. Indicates whether this Account is soft-deleted or not. Deleted accounts are excluded from List results unless specifically requested. */
+  deleted?: boolean | undefined;
   /** Output only. The URI for a Google Marketing Platform organization resource. Only set when this account is connected to a GMP organization. Format: marketingplatformadmin.googleapis.com/organizations/{org_id} */
   gmpOrganization?: string | undefined;
+  /** Output only. Time when account payload fields were last updated. */
+  updateTime?: string | undefined;
   /** Identifier. Resource name of this account. Format: accounts/{account} Example: "accounts/100" */
   name?: string | undefined;
   /** Output only. Time when this account was originally created. */
   createTime?: string | undefined;
+  /** Country of business. Must be a Unicode CLDR region code. */
+  regionCode?: string | undefined;
   /** Required. Human-readable display name for this account. */
   displayName?: string | undefined;
-  /** Output only. Indicates whether this Account is soft-deleted or not. Deleted accounts are excluded from List results unless specifically requested. */
-  deleted?: boolean | undefined;
 }
 export interface GetAccountsAccessBindingsRequest {
   /** Required. The name of the access binding to retrieve. Formats: - accounts/{account}/accessBindings/{accessBinding} - properties/{property}/accessBindings/{accessBinding} */
@@ -1522,11 +1522,6 @@ export interface GetAttributionSettingsPropertiesRequest {
   /** Required. The name of the attribution settings to retrieve. Format: properties/{property}/attributionSettings */
   name: string;
 }
-export type GoogleAnalyticsAdminV1alphaAttributionSettingsOtherConversionEventLookbackWindowEnum =
-  | "OTHER_CONVERSION_EVENT_LOOKBACK_WINDOW_UNSPECIFIED"
-  | "OTHER_CONVERSION_EVENT_LOOKBACK_WINDOW_30_DAYS"
-  | "OTHER_CONVERSION_EVENT_LOOKBACK_WINDOW_60_DAYS"
-  | "OTHER_CONVERSION_EVENT_LOOKBACK_WINDOW_90_DAYS";
 export type GoogleAnalyticsAdminV1alphaAttributionSettingsAcquisitionConversionEventLookbackWindowEnum =
   | "ACQUISITION_CONVERSION_EVENT_LOOKBACK_WINDOW_UNSPECIFIED"
   | "ACQUISITION_CONVERSION_EVENT_LOOKBACK_WINDOW_7_DAYS"
@@ -1536,6 +1531,11 @@ export type GoogleAnalyticsAdminV1alphaAttributionSettingsReportingAttributionMo
   | "PAID_AND_ORGANIC_CHANNELS_DATA_DRIVEN"
   | "PAID_AND_ORGANIC_CHANNELS_LAST_CLICK"
   | "GOOGLE_PAID_CHANNELS_LAST_CLICK";
+export type GoogleAnalyticsAdminV1alphaAttributionSettingsOtherConversionEventLookbackWindowEnum =
+  | "OTHER_CONVERSION_EVENT_LOOKBACK_WINDOW_UNSPECIFIED"
+  | "OTHER_CONVERSION_EVENT_LOOKBACK_WINDOW_30_DAYS"
+  | "OTHER_CONVERSION_EVENT_LOOKBACK_WINDOW_60_DAYS"
+  | "OTHER_CONVERSION_EVENT_LOOKBACK_WINDOW_90_DAYS";
 export type GoogleAnalyticsAdminV1alphaAttributionSettingsAdsWebConversionDataExportScopeEnum =
   | "ADS_WEB_CONVERSION_DATA_EXPORT_SCOPE_UNSPECIFIED"
   | "NOT_SELECTED_YET"
@@ -1543,21 +1543,21 @@ export type GoogleAnalyticsAdminV1alphaAttributionSettingsAdsWebConversionDataEx
   | "GOOGLE_PAID_CHANNELS";
 /** The attribution settings used for a given property. This is a singleton resource. */
 export interface GoogleAnalyticsAdminV1alphaAttributionSettings {
-  /** Required. The lookback window for all other, non-acquisition conversion events. The default window size is 90 days. */
-  otherConversionEventLookbackWindow?:
-    | GoogleAnalyticsAdminV1alphaAttributionSettingsOtherConversionEventLookbackWindowEnum
-    | (string & {})
-    | undefined;
-  /** Output only. Resource name of this attribution settings resource. Format: properties/{property_id}/attributionSettings Example: "properties/1000/attributionSettings" */
-  name?: string | undefined;
   /** Required. The lookback window configuration for acquisition conversion events. The default window size is 30 days. */
   acquisitionConversionEventLookbackWindow?:
     | GoogleAnalyticsAdminV1alphaAttributionSettingsAcquisitionConversionEventLookbackWindowEnum
     | (string & {})
     | undefined;
+  /** Output only. Resource name of this attribution settings resource. Format: properties/{property_id}/attributionSettings Example: "properties/1000/attributionSettings" */
+  name?: string | undefined;
   /** Required. The reporting attribution model used to calculate conversion credit in this property's reports. Changing the attribution model will apply to both historical and future data. These changes will be reflected in reports with conversion and revenue data. User and session data will be unaffected. */
   reportingAttributionModel?:
     | GoogleAnalyticsAdminV1alphaAttributionSettingsReportingAttributionModelEnum
+    | (string & {})
+    | undefined;
+  /** Required. The lookback window for all other, non-acquisition conversion events. The default window size is 90 days. */
+  otherConversionEventLookbackWindow?:
+    | GoogleAnalyticsAdminV1alphaAttributionSettingsOtherConversionEventLookbackWindowEnum
     | (string & {})
     | undefined;
   /** Required. The Conversion Export Scope for data exported to linked Ads Accounts. */
@@ -1572,14 +1572,14 @@ export interface GetDataRedactionSettingsPropertiesDataStreamsRequest {
 }
 /** Settings for client-side data redaction. Singleton resource under a Web Stream. */
 export interface GoogleAnalyticsAdminV1alphaDataRedactionSettings {
-  /** Query Parameter redaction removes the key and value portions of a query parameter if it is in the configured set of query parameters. If enabled, URL query replacement logic will be run for the Stream. Any query parameters defined in query_parameter_keys will be redacted. */
-  queryParameterRedactionEnabled?: boolean | undefined;
-  /** If enabled, any event parameter or user property values that look like an email will be redacted. */
-  emailRedactionEnabled?: boolean | undefined;
   /** The query parameter keys to apply redaction logic to if present in the URL. Query parameter matching is case-insensitive. Must contain at least one element if query_parameter_replacement_enabled is true. Keys cannot contain commas. */
   queryParameterKeys?: StringList | undefined;
   /** Output only. Name of this Data Redaction Settings resource. Format: properties/{property_id}/dataStreams/{data_stream}/dataRedactionSettings Example: "properties/1000/dataStreams/2000/dataRedactionSettings" */
   name?: string | undefined;
+  /** Query Parameter redaction removes the key and value portions of a query parameter if it is in the configured set of query parameters. If enabled, URL query replacement logic will be run for the Stream. Any query parameters defined in query_parameter_keys will be redacted. */
+  queryParameterRedactionEnabled?: boolean | undefined;
+  /** If enabled, any event parameter or user property values that look like an email will be redacted. */
+  emailRedactionEnabled?: boolean | undefined;
 }
 export interface GetDataRetentionSettingsPropertiesRequest {
   /** Required. The name of the settings to lookup. Format: properties/{property}/dataRetentionSettings Example: "properties/1000/dataRetentionSettings" */
@@ -1606,13 +1606,13 @@ export interface GoogleAnalyticsAdminV1alphaDataRetentionSettings {
     | GoogleAnalyticsAdminV1alphaDataRetentionSettingsEventDataRetentionEnum
     | (string & {})
     | undefined;
-  /** Identifier. Resource name for this DataRetentionSetting resource. Format: properties/{property}/dataRetentionSettings */
-  name?: string | undefined;
   /** Required. The length of time that user-level data is retained. */
   userDataRetention?:
     | GoogleAnalyticsAdminV1alphaDataRetentionSettingsUserDataRetentionEnum
     | (string & {})
     | undefined;
+  /** Identifier. Resource name for this DataRetentionSetting resource. Format: properties/{property}/dataRetentionSettings */
+  name?: string | undefined;
   /** If true, reset the retention period for the user identifier with every event from that user. */
   resetUserDataOnNewActivity?: boolean | undefined;
 }
@@ -1622,18 +1622,18 @@ export interface GetDataSharingSettingsAccountsRequest {
 }
 /** A resource message representing data sharing settings of a Google Analytics account. */
 export interface GoogleAnalyticsAdminV1alphaDataSharingSettings {
-  /** Identifier. Resource name. Format: accounts/{account}/dataSharingSettings Example: "accounts/1000/dataSharingSettings" */
-  name?: string | undefined;
   /** Allows Google technical support representatives access to your Google Analytics data and account when necessary to provide service and find solutions to technical issues. This field maps to the "Technical support" field in the Google Analytics Admin UI. */
   sharingWithGoogleSupportEnabled?: boolean | undefined;
-  /** Enable features like predictions, modeled data, and benchmarking that can provide you with richer business insights when you contribute aggregated measurement data. The data you share (including information about the property from which it is shared) is aggregated and de-identified before being used to generate business insights. This field maps to the "Modeling contributions & business insights" field in the Google Analytics Admin UI. */
-  sharingWithOthersEnabled?: boolean | undefined;
+  /** Identifier. Resource name. Format: accounts/{account}/dataSharingSettings Example: "accounts/1000/dataSharingSettings" */
+  name?: string | undefined;
   /** Allows Google access to your Google Analytics account data, including account usage and configuration data, product spending, and users associated with your Google Analytics account, so that Google can help you make the most of Google products, providing you with insights, offers, recommendations, and optimization tips across Google Analytics and other Google products for business. This field maps to the "Recommendations for your business" field in the Google Analytics Admin UI. */
   sharingWithGoogleAssignedSalesEnabled?: boolean | undefined;
-  /** Deprecated. This field is no longer used and always returns false. */
-  sharingWithGoogleAnySalesEnabled?: boolean | undefined;
+  /** Enable features like predictions, modeled data, and benchmarking that can provide you with richer business insights when you contribute aggregated measurement data. The data you share (including information about the property from which it is shared) is aggregated and de-identified before being used to generate business insights. This field maps to the "Modeling contributions & business insights" field in the Google Analytics Admin UI. */
+  sharingWithOthersEnabled?: boolean | undefined;
   /** Allows Google to use the data to improve other Google products or services. This fields maps to the "Google products & services" field in the Google Analytics Admin UI. */
   sharingWithGoogleProductsEnabled?: boolean | undefined;
+  /** Deprecated. This field is no longer used and always returns false. */
+  sharingWithGoogleAnySalesEnabled?: boolean | undefined;
 }
 export interface GetEnhancedMeasurementSettingsPropertiesDataStreamsRequest {
   /** Required. The name of the settings to lookup. Format: properties/{property}/dataStreams/{data_stream}/enhancedMeasurementSettings Example: "properties/1000/dataStreams/2000/enhancedMeasurementSettings" */
@@ -1643,26 +1643,26 @@ export interface GetEnhancedMeasurementSettingsPropertiesDataStreamsRequest {
 export interface GoogleAnalyticsAdminV1alphaEnhancedMeasurementSettings {
   /** If enabled, capture an outbound click event each time a visitor clicks a link that leads them away from your domain. */
   outboundClicksEnabled?: boolean | undefined;
-  /** If enabled, capture video play, progress, and complete events as visitors view embedded videos on your site. */
-  videoEngagementEnabled?: boolean | undefined;
-  /** If enabled, capture a form interaction event each time a visitor interacts with a form on your website. False by default. */
-  formInteractionsEnabled?: boolean | undefined;
-  /** Indicates whether Enhanced Measurement Settings will be used to automatically measure interactions and content on this web stream. Changing this value does not affect the settings themselves, but determines whether they are respected. */
-  streamEnabled?: boolean | undefined;
-  /** Output only. Resource name of the Enhanced Measurement Settings. Format: properties/{property_id}/dataStreams/{data_stream}/enhancedMeasurementSettings Example: "properties/1000/dataStreams/2000/enhancedMeasurementSettings" */
-  name?: string | undefined;
+  /** If enabled, capture a page view event each time the website changes the browser history state. */
+  pageChangesEnabled?: boolean | undefined;
+  /** If enabled, capture scroll events each time a visitor gets to the bottom of a page. */
+  scrollsEnabled?: boolean | undefined;
   /** Required. URL query parameters to interpret as site search parameters. Max length is 1024 characters. Must not be empty. */
   searchQueryParameter?: string | undefined;
   /** Additional URL query parameters. Max length is 1024 characters. */
   uriQueryParameter?: string | undefined;
-  /** If enabled, capture a view search results event each time a visitor performs a search on your site (based on a query parameter). */
-  siteSearchEnabled?: boolean | undefined;
-  /** If enabled, capture scroll events each time a visitor gets to the bottom of a page. */
-  scrollsEnabled?: boolean | undefined;
-  /** If enabled, capture a page view event each time the website changes the browser history state. */
-  pageChangesEnabled?: boolean | undefined;
+  /** If enabled, capture video play, progress, and complete events as visitors view embedded videos on your site. */
+  videoEngagementEnabled?: boolean | undefined;
+  /** Output only. Resource name of the Enhanced Measurement Settings. Format: properties/{property_id}/dataStreams/{data_stream}/enhancedMeasurementSettings Example: "properties/1000/dataStreams/2000/enhancedMeasurementSettings" */
+  name?: string | undefined;
   /** If enabled, capture a file download event each time a link is clicked with a common document, compressed file, application, video, or audio extension. */
   fileDownloadsEnabled?: boolean | undefined;
+  /** If enabled, capture a view search results event each time a visitor performs a search on your site (based on a query parameter). */
+  siteSearchEnabled?: boolean | undefined;
+  /** Indicates whether Enhanced Measurement Settings will be used to automatically measure interactions and content on this web stream. Changing this value does not affect the settings themselves, but determines whether they are respected. */
+  streamEnabled?: boolean | undefined;
+  /** If enabled, capture a form interaction event each time a visitor interacts with a form on your website. False by default. */
+  formInteractionsEnabled?: boolean | undefined;
 }
 export interface GetGlobalSiteTagPropertiesDataStreamsRequest {
   /** Required. The name of the site tag to lookup. Note that site tags are singletons and do not have unique IDs. Format: properties/{property_id}/dataStreams/{stream_id}/globalSiteTag Example: `properties/123/dataStreams/456/globalSiteTag` */
@@ -1679,22 +1679,22 @@ export interface GetGoogleSignalsSettingsPropertiesRequest {
   /** Required. The name of the google signals settings to retrieve. Format: properties/{property}/googleSignalsSettings */
   name: string;
 }
-export type GoogleAnalyticsAdminV1alphaGoogleSignalsSettingsStateEnum =
-  | "GOOGLE_SIGNALS_STATE_UNSPECIFIED"
-  | "GOOGLE_SIGNALS_ENABLED"
-  | "GOOGLE_SIGNALS_DISABLED";
 export type GoogleAnalyticsAdminV1alphaGoogleSignalsSettingsConsentEnum =
   | "GOOGLE_SIGNALS_CONSENT_UNSPECIFIED"
   | "GOOGLE_SIGNALS_CONSENT_CONSENTED"
   | "GOOGLE_SIGNALS_CONSENT_NOT_CONSENTED";
+export type GoogleAnalyticsAdminV1alphaGoogleSignalsSettingsStateEnum =
+  | "GOOGLE_SIGNALS_STATE_UNSPECIFIED"
+  | "GOOGLE_SIGNALS_ENABLED"
+  | "GOOGLE_SIGNALS_DISABLED";
 /** Settings values for Google Signals. This is a singleton resource. */
 export interface GoogleAnalyticsAdminV1alphaGoogleSignalsSettings {
-  /** Status of this setting. */
-  state?: GoogleAnalyticsAdminV1alphaGoogleSignalsSettingsStateEnum | (string & {}) | undefined;
-  /** Output only. Terms of Service acceptance. */
-  consent?: GoogleAnalyticsAdminV1alphaGoogleSignalsSettingsConsentEnum | (string & {}) | undefined;
   /** Output only. Resource name of this setting. Format: properties/{property_id}/googleSignalsSettings Example: "properties/1000/googleSignalsSettings" */
   name?: string | undefined;
+  /** Output only. Terms of Service acceptance. */
+  consent?: GoogleAnalyticsAdminV1alphaGoogleSignalsSettingsConsentEnum | (string & {}) | undefined;
+  /** Status of this setting. */
+  state?: GoogleAnalyticsAdminV1alphaGoogleSignalsSettingsStateEnum | (string & {}) | undefined;
 }
 export interface GetPropertiesRequest {
   /** Required. The name of the property to lookup. Format: properties/{property_id} Example: "properties/1000" */
@@ -1798,6 +1798,8 @@ export type GoogleAnalyticsAdminV1alphaSubpropertySyncConfigCustomDimensionAndMe
   | "ALL";
 /** Subproperty synchronization configuration controls how ordinary property configurations are synchronized to subproperties. This resource is provisioned automatically for each subproperty. */
 export interface GoogleAnalyticsAdminV1alphaSubpropertySyncConfig {
+  /** Output only. Identifier. Format: properties/{ordinary_property_id}/subpropertySyncConfigs/{subproperty_id} Example: properties/1234/subpropertySyncConfigs/5678 */
+  name?: string | undefined;
   /** Output only. Immutable. Resource name of the subproperty that these settings apply to. */
   applyToProperty?: string | undefined;
   /** Required. Specifies the Custom Dimension / Metric synchronization mode for the subproperty. If set to ALL, Custom Dimension / Metric synchronization will be immediately enabled. Local configuration of Custom Dimensions / Metrics will not be allowed on the subproperty so long as the synchronization mode is set to ALL. If set to NONE, Custom Dimensions / Metric synchronization is disabled. Custom Dimensions / Metrics must be configured explicitly on the Subproperty. */
@@ -1805,8 +1807,6 @@ export interface GoogleAnalyticsAdminV1alphaSubpropertySyncConfig {
     | GoogleAnalyticsAdminV1alphaSubpropertySyncConfigCustomDimensionAndMetricSyncModeEnum
     | (string & {})
     | undefined;
-  /** Output only. Identifier. Format: properties/{ordinary_property_id}/subpropertySyncConfigs/{subproperty_id} Example: properties/1234/subpropertySyncConfigs/5678 */
-  name?: string | undefined;
 }
 export interface GetReportingIdentitySettingsPropertiesRequest {
   /** Required. The name of the settings to lookup. Format: properties/{property}/reportingIdentitySettings Example: "properties/1000/reportingIdentitySettings" */
@@ -1819,13 +1819,13 @@ export type GoogleAnalyticsAdminV1alphaReportingIdentitySettingsReportingIdentit
   | "DEVICE_BASED";
 /** A resource containing settings related to reporting identity. */
 export interface GoogleAnalyticsAdminV1alphaReportingIdentitySettings {
+  /** Output only. Identifier. Resource name for this reporting identity settings singleton resource. Format: properties/{property_id}/reportingIdentitySettings Example: "properties/1234/reportingIdentitySettings" */
+  name?: string | undefined;
   /** The strategy used for identifying user identities in reports. */
   reportingIdentity?:
     | GoogleAnalyticsAdminV1alphaReportingIdentitySettingsReportingIdentityEnum
     | (string & {})
     | undefined;
-  /** Output only. Identifier. Resource name for this reporting identity settings singleton resource. Format: properties/{property_id}/reportingIdentitySettings Example: "properties/1234/reportingIdentitySettings" */
-  name?: string | undefined;
 }
 export interface GetUserProvidedDataSettingsPropertiesRequest {
   /** Required. The name of the user provided data settings to retrieve. Format: properties/{property}/userProvidedDataSettings */
@@ -1841,12 +1841,12 @@ export interface GoogleAnalyticsAdminV1alphaUserProvidedDataSettings {
   userProvidedDataCollectionEnabled?: boolean | undefined;
 }
 export interface ListAccountsRequest {
+  /** Optional. The maximum number of resources to return. The service may return fewer than this value, even if there are additional pages. If unspecified, at most 50 resources will be returned. The maximum value is 200; (higher values will be coerced to the maximum) */
+  pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListAccounts` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAccounts` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Whether to include soft-deleted (ie: "trashed") Accounts in the results. Accounts can be inspected to determine whether they are deleted or not. */
   showDeleted?: boolean | undefined;
-  /** Optional. The maximum number of resources to return. The service may return fewer than this value, even if there are additional pages. If unspecified, at most 50 resources will be returned. The maximum value is 200; (higher values will be coerced to the maximum) */
-  pageSize?: number | undefined;
 }
 export type GoogleAnalyticsAdminV1alphaAccountList = Array<GoogleAnalyticsAdminV1alphaAccount>;
 /** Request message for ListAccounts RPC. */
@@ -1857,25 +1857,25 @@ export interface GoogleAnalyticsAdminV1alphaListAccountsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsAccessBindingsRequest {
-  /** A page token, received from a previous `ListAccessBindings` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAccessBindings` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Required. Formats: - accounts/{account} - properties/{property} */
   parent: string;
+  /** A page token, received from a previous `ListAccessBindings` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAccessBindings` must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** The maximum number of access bindings to return. The service may return fewer than this value. If unspecified, at most 200 access bindings will be returned. The maximum value is 500; values above 500 will be coerced to 500. */
   pageSize?: number | undefined;
 }
 /** Response message for ListAccessBindings RPC. */
 export interface GoogleAnalyticsAdminV1alphaListAccessBindingsResponse {
-  /** List of AccessBindings. These will be ordered stably, but in an arbitrary order. */
-  accessBindings?: GoogleAnalyticsAdminV1alphaAccessBindingList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** List of AccessBindings. These will be ordered stably, but in an arbitrary order. */
+  accessBindings?: GoogleAnalyticsAdminV1alphaAccessBindingList | undefined;
 }
 export interface ListAccountSummariesRequest {
-  /** Optional. The maximum number of AccountSummary resources to return. The service may return fewer than this value, even if there are additional pages. If unspecified, at most 50 resources will be returned. The maximum value is 200; (higher values will be coerced to the maximum) */
-  pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListAccountSummaries` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAccountSummaries` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Optional. The maximum number of AccountSummary resources to return. The service may return fewer than this value, even if there are additional pages. If unspecified, at most 50 resources will be returned. The maximum value is 200; (higher values will be coerced to the maximum) */
+  pageSize?: number | undefined;
 }
 export type GoogleAnalyticsAdminV1alphaPropertySummaryPropertyTypeEnum =
   | "PROPERTY_TYPE_UNSPECIFIED"
@@ -1886,27 +1886,27 @@ export type GoogleAnalyticsAdminV1alphaPropertySummaryPropertyTypeEnum =
 export interface GoogleAnalyticsAdminV1alphaPropertySummary {
   /** Resource name of property referred to by this property summary Format: properties/{property_id} Example: "properties/1000" */
   property?: string | undefined;
-  /** Resource name of this property's logical parent. Note: The Property-Moving UI can be used to change the parent. Format: accounts/{account}, properties/{property} Example: "accounts/100", "properties/200" */
-  parent?: string | undefined;
-  /** If true, then the user has a Google Analytics role that permits them to edit the property. */
-  canEdit?: boolean | undefined;
-  /** The property's property type. */
-  propertyType?: GoogleAnalyticsAdminV1alphaPropertySummaryPropertyTypeEnum | undefined;
   /** Display name for the property referred to in this property summary. */
   displayName?: string | undefined;
+  /** Resource name of this property's logical parent. Note: The Property-Moving UI can be used to change the parent. Format: accounts/{account}, properties/{property} Example: "accounts/100", "properties/200" */
+  parent?: string | undefined;
+  /** The property's property type. */
+  propertyType?: GoogleAnalyticsAdminV1alphaPropertySummaryPropertyTypeEnum | undefined;
+  /** If true, then the user has a Google Analytics role that permits them to edit the property. */
+  canEdit?: boolean | undefined;
 }
 export type GoogleAnalyticsAdminV1alphaPropertySummaryList =
   Array<GoogleAnalyticsAdminV1alphaPropertySummary>;
 /** A virtual resource representing an overview of an account and all its child Google Analytics properties. */
 export interface GoogleAnalyticsAdminV1alphaAccountSummary {
-  /** Display name for the account referred to in this account summary. */
-  displayName?: string | undefined;
   /** Identifier. Resource name for this account summary. Format: accountSummaries/{account_id} Example: "accountSummaries/1000" */
   name?: string | undefined;
-  /** Resource name of account referred to by this account summary Format: accounts/{account_id} Example: "accounts/1000" */
-  account?: string | undefined;
   /** List of summaries for child accounts of this account. */
   propertySummaries?: GoogleAnalyticsAdminV1alphaPropertySummaryList | undefined;
+  /** Resource name of account referred to by this account summary Format: accounts/{account_id} Example: "accounts/1000" */
+  account?: string | undefined;
+  /** Display name for the account referred to in this account summary. */
+  displayName?: string | undefined;
 }
 export type GoogleAnalyticsAdminV1alphaAccountSummaryList =
   Array<GoogleAnalyticsAdminV1alphaAccountSummary>;
@@ -1918,12 +1918,12 @@ export interface GoogleAnalyticsAdminV1alphaListAccountSummariesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListPropertiesRequest {
-  /** Whether to include soft-deleted (ie: "trashed") Properties in the results. Properties can be inspected to determine whether they are deleted or not. */
-  showDeleted?: boolean | undefined;
-  /** Required. An expression for filtering the results of the request. Fields eligible for filtering are: `parent:`(The resource name of the parent account/property) or `ancestor:`(The resource name of the parent account) or `firebase_project:`(The id or number of the linked firebase project). Some examples of filters: ``` | Filter | Description | |-----------------------------|-------------------------------------------| | parent:accounts/123 | The account with account id: 123. | | parent:properties/123 | The property with property id: 123. | | ancestor:accounts/123 | The account with account id: 123. | | firebase_project:project-id | The firebase project with id: project-id. | | firebase_project:123 | The firebase project with number: 123. | ``` */
-  filter?: string | undefined;
   /** Optional. The maximum number of resources to return. The service may return fewer than this value, even if there are additional pages. If unspecified, at most 50 resources will be returned. The maximum value is 200; (higher values will be coerced to the maximum) */
   pageSize?: number | undefined;
+  /** Required. An expression for filtering the results of the request. Fields eligible for filtering are: `parent:`(The resource name of the parent account/property) or `ancestor:`(The resource name of the parent account) or `firebase_project:`(The id or number of the linked firebase project). Some examples of filters: ``` | Filter | Description | |-----------------------------|-------------------------------------------| | parent:accounts/123 | The account with account id: 123. | | parent:properties/123 | The property with property id: 123. | | ancestor:accounts/123 | The account with account id: 123. | | firebase_project:project-id | The firebase project with id: project-id. | | firebase_project:123 | The firebase project with number: 123. | ``` */
+  filter?: string | undefined;
+  /** Whether to include soft-deleted (ie: "trashed") Properties in the results. Properties can be inspected to determine whether they are deleted or not. */
+  showDeleted?: boolean | undefined;
   /** Optional. A page token, received from a previous `ListProperties` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListProperties` must match the call that provided the page token. */
   pageToken?: string | undefined;
 }
@@ -1936,37 +1936,37 @@ export interface GoogleAnalyticsAdminV1alphaListPropertiesResponse {
   properties?: GoogleAnalyticsAdminV1alphaPropertyList | undefined;
 }
 export interface ListPropertiesAccessBindingsRequest {
-  /** Required. Formats: - accounts/{account} - properties/{property} */
-  parent: string;
-  /** The maximum number of access bindings to return. The service may return fewer than this value. If unspecified, at most 200 access bindings will be returned. The maximum value is 500; values above 500 will be coerced to 500. */
-  pageSize?: number | undefined;
   /** A page token, received from a previous `ListAccessBindings` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAccessBindings` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** The maximum number of access bindings to return. The service may return fewer than this value. If unspecified, at most 200 access bindings will be returned. The maximum value is 500; values above 500 will be coerced to 500. */
+  pageSize?: number | undefined;
+  /** Required. Formats: - accounts/{account} - properties/{property} */
+  parent: string;
 }
 export interface ListPropertiesAdSenseLinksRequest {
+  /** A page token received from a previous `ListAdSenseLinks` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAdSenseLinks` must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** The maximum number of resources to return. If unspecified, at most 50 resources will be returned. The maximum value is 200 (higher values will be coerced to the maximum). */
   pageSize?: number | undefined;
   /** Required. Resource name of the parent property. Format: properties/{propertyId} Example: properties/1234 */
   parent: string;
-  /** A page token received from a previous `ListAdSenseLinks` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAdSenseLinks` must match the call that provided the page token. */
-  pageToken?: string | undefined;
 }
 export type GoogleAnalyticsAdminV1alphaAdSenseLinkList =
   Array<GoogleAnalyticsAdminV1alphaAdSenseLink>;
 /** Response message for ListAdSenseLinks method. */
 export interface GoogleAnalyticsAdminV1alphaListAdSenseLinksResponse {
-  /** List of AdSenseLinks. */
-  adsenseLinks?: GoogleAnalyticsAdminV1alphaAdSenseLinkList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** List of AdSenseLinks. */
+  adsenseLinks?: GoogleAnalyticsAdminV1alphaAdSenseLinkList | undefined;
 }
 export interface ListPropertiesAudiencesRequest {
   /** The maximum number of resources to return. If unspecified, at most 50 resources will be returned. The maximum value is 200 (higher values will be coerced to the maximum). */
   pageSize?: number | undefined;
-  /** A page token, received from a previous `ListAudiences` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAudiences` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Required. Example format: properties/1234 */
   parent: string;
+  /** A page token, received from a previous `ListAudiences` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAudiences` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type GoogleAnalyticsAdminV1alphaAudienceList = Array<GoogleAnalyticsAdminV1alphaAudience>;
 /** Response message for ListAudiences RPC. */
@@ -1979,10 +1979,10 @@ export interface GoogleAnalyticsAdminV1alphaListAudiencesResponse {
 export interface ListPropertiesBigQueryLinksRequest {
   /** A page token, received from a previous `ListBigQueryLinks` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListBigQueryLinks` must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** The maximum number of resources to return. The service may return fewer than this value, even if there are additional pages. If unspecified, at most 50 resources will be returned. The maximum value is 200; (higher values will be coerced to the maximum) */
-  pageSize?: number | undefined;
   /** Required. The name of the property to list BigQuery links under. Format: properties/{property_id} Example: properties/1234 */
   parent: string;
+  /** The maximum number of resources to return. The service may return fewer than this value, even if there are additional pages. If unspecified, at most 50 resources will be returned. The maximum value is 200; (higher values will be coerced to the maximum) */
+  pageSize?: number | undefined;
 }
 export type GoogleAnalyticsAdminV1alphaBigQueryLinkList =
   Array<GoogleAnalyticsAdminV1alphaBigQueryLink>;
@@ -1994,12 +1994,12 @@ export interface GoogleAnalyticsAdminV1alphaListBigQueryLinksResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListPropertiesCalculatedMetricsRequest {
-  /** Optional. A page token, received from a previous `ListCalculatedMetrics` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListCalculatedMetrics` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Required. Example format: properties/1234 */
   parent: string;
   /** Optional. The maximum number of resources to return. If unspecified, at most 50 resources will be returned. The maximum value is 200 (higher values will be coerced to the maximum). */
   pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListCalculatedMetrics` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListCalculatedMetrics` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type GoogleAnalyticsAdminV1alphaCalculatedMetricList =
   Array<GoogleAnalyticsAdminV1alphaCalculatedMetric>;
@@ -2013,10 +2013,10 @@ export interface GoogleAnalyticsAdminV1alphaListCalculatedMetricsResponse {
 export interface ListPropertiesChannelGroupsRequest {
   /** Required. The property for which to list ChannelGroups. Example format: properties/1234 */
   parent: string;
-  /** A page token, received from a previous `ListChannelGroups` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListChannelGroups` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** The maximum number of resources to return. If unspecified, at most 50 resources will be returned. The maximum value is 200 (higher values will be coerced to the maximum). */
   pageSize?: number | undefined;
+  /** A page token, received from a previous `ListChannelGroups` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListChannelGroups` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type GoogleAnalyticsAdminV1alphaChannelGroupList =
   Array<GoogleAnalyticsAdminV1alphaChannelGroup>;
@@ -2045,21 +2045,21 @@ export interface GoogleAnalyticsAdminV1alphaListConversionEventsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListPropertiesCustomDimensionsRequest {
+  /** Required. Example format: properties/1234 */
+  parent: string;
   /** Optional. A page token, received from a previous `ListCustomDimensions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListCustomDimensions` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. The maximum number of resources to return. If unspecified, at most 50 resources will be returned. The maximum value is 200 (higher values will be coerced to the maximum). */
   pageSize?: number | undefined;
-  /** Required. Example format: properties/1234 */
-  parent: string;
 }
 export type GoogleAnalyticsAdminV1alphaCustomDimensionList =
   Array<GoogleAnalyticsAdminV1alphaCustomDimension>;
 /** Response message for ListCustomDimensions RPC. */
 export interface GoogleAnalyticsAdminV1alphaListCustomDimensionsResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** List of CustomDimensions. */
   customDimensions?: GoogleAnalyticsAdminV1alphaCustomDimensionList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListPropertiesCustomMetricsRequest {
   /** Required. Example format: properties/1234 */
@@ -2079,29 +2079,29 @@ export interface GoogleAnalyticsAdminV1alphaListCustomMetricsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListPropertiesDataStreamsRequest {
-  /** Required. Example format: properties/1234 */
-  parent: string;
-  /** The maximum number of resources to return. If unspecified, at most 50 resources will be returned. The maximum value is 200 (higher values will be coerced to the maximum). */
-  pageSize?: number | undefined;
   /** A page token, received from a previous `ListDataStreams` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListDataStreams` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** The maximum number of resources to return. If unspecified, at most 50 resources will be returned. The maximum value is 200 (higher values will be coerced to the maximum). */
+  pageSize?: number | undefined;
+  /** Required. Example format: properties/1234 */
+  parent: string;
 }
 export type GoogleAnalyticsAdminV1alphaDataStreamList =
   Array<GoogleAnalyticsAdminV1alphaDataStream>;
 /** Response message for ListDataStreams RPC. */
 export interface GoogleAnalyticsAdminV1alphaListDataStreamsResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** List of DataStreams. */
   dataStreams?: GoogleAnalyticsAdminV1alphaDataStreamList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListPropertiesDataStreamsEventCreateRulesRequest {
+  /** Required. Example format: properties/123/dataStreams/456 */
+  parent: string;
   /** The maximum number of resources to return. If unspecified, at most 50 resources will be returned. The maximum value is 200 (higher values will be coerced to the maximum). */
   pageSize?: number | undefined;
   /** A page token, received from a previous `ListEventCreateRules` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListEventCreateRules` must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** Required. Example format: properties/123/dataStreams/456 */
-  parent: string;
 }
 export type GoogleAnalyticsAdminV1alphaEventCreateRuleList =
   Array<GoogleAnalyticsAdminV1alphaEventCreateRule>;
@@ -2113,10 +2113,10 @@ export interface GoogleAnalyticsAdminV1alphaListEventCreateRulesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListPropertiesDataStreamsEventEditRulesRequest {
-  /** Required. Example format: properties/123/dataStreams/456 */
-  parent: string;
   /** Optional. A page token, received from a previous `ListEventEditRules` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListEventEditRules` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Required. Example format: properties/123/dataStreams/456 */
+  parent: string;
   /** Optional. The maximum number of resources to return. If unspecified, at most 50 resources will be returned. The maximum value is 200 (higher values will be coerced to the maximum). */
   pageSize?: number | undefined;
 }
@@ -2130,10 +2130,10 @@ export interface GoogleAnalyticsAdminV1alphaListEventEditRulesResponse {
   eventEditRules?: GoogleAnalyticsAdminV1alphaEventEditRuleList | undefined;
 }
 export interface ListPropertiesDataStreamsMeasurementProtocolSecretsRequest {
-  /** Optional. The maximum number of resources to return. If unspecified, at most 10 resources will be returned. The maximum value is 10. Higher values will be coerced to the maximum. */
-  pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListMeasurementProtocolSecrets` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListMeasurementProtocolSecrets` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Optional. The maximum number of resources to return. If unspecified, at most 10 resources will be returned. The maximum value is 10. Higher values will be coerced to the maximum. */
+  pageSize?: number | undefined;
   /** Required. The resource name of the parent stream. Format: properties/{property}/dataStreams/{dataStream}/measurementProtocolSecrets */
   parent: string;
 }
@@ -2149,10 +2149,10 @@ export interface GoogleAnalyticsAdminV1alphaListMeasurementProtocolSecretsRespon
 export interface ListPropertiesDataStreamsSKAdNetworkConversionValueSchemaRequest {
   /** Required. The DataStream resource to list schemas for. Format: properties/{property_id}/dataStreams/{dataStream} Example: properties/1234/dataStreams/5678 */
   parent: string;
-  /** Optional. A page token, received from a previous `ListSKAdNetworkConversionValueSchemas` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSKAdNetworkConversionValueSchema` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. The maximum number of resources to return. The service may return fewer than this value, even if there are additional pages. If unspecified, at most 50 resources will be returned. The maximum value is 200; (higher values will be coerced to the maximum) */
   pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListSKAdNetworkConversionValueSchemas` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSKAdNetworkConversionValueSchema` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type GoogleAnalyticsAdminV1alphaSKAdNetworkConversionValueSchemaList =
   Array<GoogleAnalyticsAdminV1alphaSKAdNetworkConversionValueSchema>;
@@ -2166,48 +2166,48 @@ export interface GoogleAnalyticsAdminV1alphaListSKAdNetworkConversionValueSchema
   nextPageToken?: string | undefined;
 }
 export interface ListPropertiesDisplayVideo360AdvertiserLinkProposalsRequest {
-  /** The maximum number of resources to return. If unspecified, at most 50 resources will be returned. The maximum value is 200 (higher values will be coerced to the maximum). */
-  pageSize?: number | undefined;
-  /** A page token, received from a previous `ListDisplayVideo360AdvertiserLinkProposals` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListDisplayVideo360AdvertiserLinkProposals` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Required. Example format: properties/1234 */
   parent: string;
+  /** A page token, received from a previous `ListDisplayVideo360AdvertiserLinkProposals` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListDisplayVideo360AdvertiserLinkProposals` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** The maximum number of resources to return. If unspecified, at most 50 resources will be returned. The maximum value is 200 (higher values will be coerced to the maximum). */
+  pageSize?: number | undefined;
 }
 export type GoogleAnalyticsAdminV1alphaDisplayVideo360AdvertiserLinkProposalList =
   Array<GoogleAnalyticsAdminV1alphaDisplayVideo360AdvertiserLinkProposal>;
 /** Response message for ListDisplayVideo360AdvertiserLinkProposals RPC. */
 export interface GoogleAnalyticsAdminV1alphaListDisplayVideo360AdvertiserLinkProposalsResponse {
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
   /** List of DisplayVideo360AdvertiserLinkProposals. */
   displayVideo360AdvertiserLinkProposals?:
     | GoogleAnalyticsAdminV1alphaDisplayVideo360AdvertiserLinkProposalList
     | undefined;
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
 }
 export interface ListPropertiesDisplayVideo360AdvertiserLinksRequest {
   /** A page token, received from a previous `ListDisplayVideo360AdvertiserLinks` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListDisplayVideo360AdvertiserLinks` must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** Required. Example format: properties/1234 */
-  parent: string;
   /** The maximum number of resources to return. If unspecified, at most 50 resources will be returned. The maximum value is 200 (higher values will be coerced to the maximum). */
   pageSize?: number | undefined;
+  /** Required. Example format: properties/1234 */
+  parent: string;
 }
 export type GoogleAnalyticsAdminV1alphaDisplayVideo360AdvertiserLinkList =
   Array<GoogleAnalyticsAdminV1alphaDisplayVideo360AdvertiserLink>;
 /** Response message for ListDisplayVideo360AdvertiserLinks RPC. */
 export interface GoogleAnalyticsAdminV1alphaListDisplayVideo360AdvertiserLinksResponse {
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
   /** List of DisplayVideo360AdvertiserLinks. */
   displayVideo360AdvertiserLinks?:
     | GoogleAnalyticsAdminV1alphaDisplayVideo360AdvertiserLinkList
     | undefined;
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
 }
 export interface ListPropertiesExpandedDataSetsRequest {
-  /** Required. Example format: properties/1234 */
-  parent: string;
   /** A page token, received from a previous `ListExpandedDataSets` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListExpandedDataSet` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Required. Example format: properties/1234 */
+  parent: string;
   /** The maximum number of resources to return. If unspecified, at most 50 resources will be returned. The maximum value is 200 (higher values will be coerced to the maximum). */
   pageSize?: number | undefined;
 }
@@ -2223,44 +2223,44 @@ export interface GoogleAnalyticsAdminV1alphaListExpandedDataSetsResponse {
 export interface ListPropertiesFirebaseLinksRequest {
   /** Required. Format: properties/{property_id} Example: `properties/1234` */
   parent: string;
-  /** Optional. The maximum number of resources to return. The service may return fewer than this value, even if there are additional pages. If unspecified, at most 50 resources will be returned. The maximum value is 200; (higher values will be coerced to the maximum) */
-  pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListFirebaseLinks` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListFirebaseLinks` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Optional. The maximum number of resources to return. The service may return fewer than this value, even if there are additional pages. If unspecified, at most 50 resources will be returned. The maximum value is 200; (higher values will be coerced to the maximum) */
+  pageSize?: number | undefined;
 }
 export type GoogleAnalyticsAdminV1alphaFirebaseLinkList =
   Array<GoogleAnalyticsAdminV1alphaFirebaseLink>;
 /** Response message for ListFirebaseLinks RPC */
 export interface GoogleAnalyticsAdminV1alphaListFirebaseLinksResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. Currently, Google Analytics supports only one FirebaseLink per property, so this will never be populated. */
-  nextPageToken?: string | undefined;
   /** List of FirebaseLinks. This will have at most one value. */
   firebaseLinks?: GoogleAnalyticsAdminV1alphaFirebaseLinkList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. Currently, Google Analytics supports only one FirebaseLink per property, so this will never be populated. */
+  nextPageToken?: string | undefined;
 }
 export interface ListPropertiesGoogleAdsLinksRequest {
-  /** Required. Example format: properties/1234 */
-  parent: string;
-  /** Optional. The maximum number of resources to return. If unspecified, at most 50 resources will be returned. The maximum value is 200 (higher values will be coerced to the maximum). */
-  pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListGoogleAdsLinks` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListGoogleAdsLinks` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Optional. The maximum number of resources to return. If unspecified, at most 50 resources will be returned. The maximum value is 200 (higher values will be coerced to the maximum). */
+  pageSize?: number | undefined;
+  /** Required. Example format: properties/1234 */
+  parent: string;
 }
 export type GoogleAnalyticsAdminV1alphaGoogleAdsLinkList =
   Array<GoogleAnalyticsAdminV1alphaGoogleAdsLink>;
 /** Response message for ListGoogleAdsLinks RPC. */
 export interface GoogleAnalyticsAdminV1alphaListGoogleAdsLinksResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** List of GoogleAdsLinks. */
   googleAdsLinks?: GoogleAnalyticsAdminV1alphaGoogleAdsLinkList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListPropertiesKeyEventsRequest {
   /** Required. The resource name of the parent property. Example: 'properties/123' */
   parent: string;
-  /** Optional. The maximum number of resources to return. If unspecified, at most 50 resources will be returned. The maximum value is 200; (higher values will be coerced to the maximum) */
-  pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListKeyEvents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListKeyEvents` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Optional. The maximum number of resources to return. If unspecified, at most 50 resources will be returned. The maximum value is 200; (higher values will be coerced to the maximum) */
+  pageSize?: number | undefined;
 }
 export type GoogleAnalyticsAdminV1alphaKeyEventList = Array<GoogleAnalyticsAdminV1alphaKeyEvent>;
 /** Response message for ListKeyEvents RPC. */
@@ -2271,14 +2271,14 @@ export interface GoogleAnalyticsAdminV1alphaListKeyEventsResponse {
   keyEvents?: GoogleAnalyticsAdminV1alphaKeyEventList | undefined;
 }
 export interface ListPropertiesReportingDataAnnotationsRequest {
-  /** Optional. Filter that restricts which reporting data annotations under the parent property are listed. Supported fields are: * 'name' * `title` * `description` * `annotation_date` * `annotation_date_range` * `color` Additionally, this API provides the following helper functions: * annotation_duration() : the duration that this annotation marks, [durations](https://github.com/protocolbuffers/protobuf/blob/main/src/google/protobuf/duration.proto). expect a numeric representation of seconds followed by an `s` suffix. * is_annotation_in_range(start_date, end_date) : if the annotation is in the range specified by the `start_date` and `end_date`. The dates are in ISO-8601 format, for example `2031-06-28`. Supported operations: * `=` : equals * `!=` : not equals * `<` : less than * `>` : greater than * `<=` : less than or equals * `>=` : greater than or equals * `:` : has operator * `=~` : [regular expression](https://github.com/google/re2/wiki/Syntax) match * `!~` : [regular expression](https://github.com/google/re2/wiki/Syntax) does not match * `NOT` : Logical not * `AND` : Logical and * `OR` : Logical or Examples: 1. `title="Holiday Sale"` 2. `description=~"[Bb]ig [Gg]ame.*[Ss]ale"` 3. `is_annotation_in_range("2025-12-25", "2026-01-16") = true` 4. `annotation_duration() >= 172800s AND title:BOGO` */
-  filter?: string | undefined;
   /** Optional. A page token, received from a previous `ListReportingDataAnnotations` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListReportingDataAnnotations` must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** Optional. The maximum number of resources to return. The service may return fewer than this value, even if there are additional pages. If unspecified, at most 50 resources will be returned. The maximum value is 200; (higher values will be coerced to the maximum) */
-  pageSize?: number | undefined;
+  /** Optional. Filter that restricts which reporting data annotations under the parent property are listed. Supported fields are: * 'name' * `title` * `description` * `annotation_date` * `annotation_date_range` * `color` Additionally, this API provides the following helper functions: * annotation_duration() : the duration that this annotation marks, [durations](https://github.com/protocolbuffers/protobuf/blob/main/src/google/protobuf/duration.proto). expect a numeric representation of seconds followed by an `s` suffix. * is_annotation_in_range(start_date, end_date) : if the annotation is in the range specified by the `start_date` and `end_date`. The dates are in ISO-8601 format, for example `2031-06-28`. Supported operations: * `=` : equals * `!=` : not equals * `<` : less than * `>` : greater than * `<=` : less than or equals * `>=` : greater than or equals * `:` : has operator * `=~` : [regular expression](https://github.com/google/re2/wiki/Syntax) match * `!~` : [regular expression](https://github.com/google/re2/wiki/Syntax) does not match * `NOT` : Logical not * `AND` : Logical and * `OR` : Logical or Examples: 1. `title="Holiday Sale"` 2. `description=~"[Bb]ig [Gg]ame.*[Ss]ale"` 3. `is_annotation_in_range("2025-12-25", "2026-01-16") = true` 4. `annotation_duration() >= 172800s AND title:BOGO` */
+  filter?: string | undefined;
   /** Required. Resource name of the property. Format: properties/property_id Example: properties/123 */
   parent: string;
+  /** Optional. The maximum number of resources to return. The service may return fewer than this value, even if there are additional pages. If unspecified, at most 50 resources will be returned. The maximum value is 200; (higher values will be coerced to the maximum) */
+  pageSize?: number | undefined;
 }
 export type GoogleAnalyticsAdminV1alphaReportingDataAnnotationList =
   Array<GoogleAnalyticsAdminV1alphaReportingDataAnnotation>;
@@ -2290,27 +2290,27 @@ export interface GoogleAnalyticsAdminV1alphaListReportingDataAnnotationsResponse
   reportingDataAnnotations?: GoogleAnalyticsAdminV1alphaReportingDataAnnotationList | undefined;
 }
 export interface ListPropertiesRollupPropertySourceLinksRequest {
-  /** Optional. The maximum number of resources to return. The service may return fewer than this value, even if there are additional pages. If unspecified, at most 50 resources will be returned. The maximum value is 200; (higher values will be coerced to the maximum) */
-  pageSize?: number | undefined;
   /** Required. The name of the roll-up property to list roll-up property source links under. Format: properties/{property_id} Example: properties/1234 */
   parent: string;
+  /** Optional. The maximum number of resources to return. The service may return fewer than this value, even if there are additional pages. If unspecified, at most 50 resources will be returned. The maximum value is 200; (higher values will be coerced to the maximum) */
+  pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListRollupPropertySourceLinks` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListRollupPropertySourceLinks` must match the call that provided the page token. */
   pageToken?: string | undefined;
 }
 /** Response message for ListRollupPropertySourceLinks RPC. */
 export interface GoogleAnalyticsAdminV1alphaListRollupPropertySourceLinksResponse {
-  /** List of RollupPropertySourceLinks. */
-  rollupPropertySourceLinks?: GoogleAnalyticsAdminV1alphaRollupPropertySourceLinkList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** List of RollupPropertySourceLinks. */
+  rollupPropertySourceLinks?: GoogleAnalyticsAdminV1alphaRollupPropertySourceLinkList | undefined;
 }
 export interface ListPropertiesSearchAds360LinksRequest {
   /** A page token, received from a previous `ListSearchAds360Links` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSearchAds360Links` must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** The maximum number of resources to return. If unspecified, at most 50 resources will be returned. The maximum value is 200 (higher values will be coerced to the maximum). */
-  pageSize?: number | undefined;
   /** Required. Example format: properties/1234 */
   parent: string;
+  /** The maximum number of resources to return. If unspecified, at most 50 resources will be returned. The maximum value is 200 (higher values will be coerced to the maximum). */
+  pageSize?: number | undefined;
 }
 export type GoogleAnalyticsAdminV1alphaSearchAds360LinkList =
   Array<GoogleAnalyticsAdminV1alphaSearchAds360Link>;
@@ -2324,10 +2324,10 @@ export interface GoogleAnalyticsAdminV1alphaListSearchAds360LinksResponse {
 export interface ListPropertiesSubpropertyEventFiltersRequest {
   /** Optional. A page token, received from a previous `ListSubpropertyEventFilters` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSubpropertyEventFilters` must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** Optional. The maximum number of resources to return. The service may return fewer than this value, even if there are additional pages. If unspecified, at most 50 resources will be returned. The maximum value is 200; (higher values will be coerced to the maximum) */
-  pageSize?: number | undefined;
   /** Required. Resource name of the ordinary property. Format: properties/property_id Example: properties/123 */
   parent: string;
+  /** Optional. The maximum number of resources to return. The service may return fewer than this value, even if there are additional pages. If unspecified, at most 50 resources will be returned. The maximum value is 200; (higher values will be coerced to the maximum) */
+  pageSize?: number | undefined;
 }
 export type GoogleAnalyticsAdminV1alphaSubpropertyEventFilterList =
   Array<GoogleAnalyticsAdminV1alphaSubpropertyEventFilter>;
@@ -2341,19 +2341,19 @@ export interface GoogleAnalyticsAdminV1alphaListSubpropertyEventFiltersResponse 
 export interface ListPropertiesSubpropertySyncConfigsRequest {
   /** Optional. A page token, received from a previous `ListSubpropertySyncConfig` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSubpropertySyncConfig` must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** Required. Resource name of the property. Format: properties/property_id Example: properties/123 */
-  parent: string;
   /** Optional. The maximum number of resources to return. The service may return fewer than this value, even if there are additional pages. If unspecified, at most 50 resources will be returned. The maximum value is 200; (higher values will be coerced to the maximum) */
   pageSize?: number | undefined;
+  /** Required. Resource name of the property. Format: properties/property_id Example: properties/123 */
+  parent: string;
 }
 export type GoogleAnalyticsAdminV1alphaSubpropertySyncConfigList =
   Array<GoogleAnalyticsAdminV1alphaSubpropertySyncConfig>;
 /** Response message for ListSubpropertySyncConfigs RPC. */
 export interface GoogleAnalyticsAdminV1alphaListSubpropertySyncConfigsResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** List of `SubpropertySyncConfig` resources. */
   subpropertySyncConfigs?: GoogleAnalyticsAdminV1alphaSubpropertySyncConfigList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface PatchAccountsRequest extends Omit<GoogleAnalyticsAdminV1alphaAccount, "name"> {
   /** Identifier. Resource name of this account. Format: accounts/{account} Example: "accounts/100" */
@@ -2385,10 +2385,10 @@ export interface PatchPropertiesAudiencesRequest extends Omit<
   GoogleAnalyticsAdminV1alphaAudience,
   "name"
 > {
-  /** Required. The list of fields to be updated. Field names must be in snake case (e.g., "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
-  updateMask?: string | undefined;
   /** Output only. The resource name for this Audience resource. Format: properties/{propertyId}/audiences/{audienceId} */
   name: string;
+  /** Required. The list of fields to be updated. Field names must be in snake case (e.g., "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
+  updateMask?: string | undefined;
 }
 export interface PatchPropertiesBigQueryLinksRequest extends Omit<
   GoogleAnalyticsAdminV1alphaBigQueryLink,
@@ -2448,19 +2448,19 @@ export interface PatchPropertiesDataStreamsRequest extends Omit<
   GoogleAnalyticsAdminV1alphaDataStream,
   "name"
 > {
-  /** Required. The list of fields to be updated. Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
-  updateMask?: string | undefined;
   /** Identifier. Resource name of this Data Stream. Format: properties/{property_id}/dataStreams/{stream_id} Example: "properties/1000/dataStreams/2000" */
   name: string;
+  /** Required. The list of fields to be updated. Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
+  updateMask?: string | undefined;
 }
 export interface PatchPropertiesDataStreamsEventCreateRulesRequest extends Omit<
   GoogleAnalyticsAdminV1alphaEventCreateRule,
   "name"
 > {
-  /** Output only. Resource name for this EventCreateRule resource. Format: properties/{property}/dataStreams/{data_stream}/eventCreateRules/{event_create_rule} */
-  name: string;
   /** Required. The list of fields to be updated. Field names must be in snake case (e.g., "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
   updateMask?: string | undefined;
+  /** Output only. Resource name for this EventCreateRule resource. Format: properties/{property}/dataStreams/{data_stream}/eventCreateRules/{event_create_rule} */
+  name: string;
 }
 export interface PatchPropertiesDataStreamsEventEditRulesRequest extends Omit<
   GoogleAnalyticsAdminV1alphaEventEditRule,
@@ -2475,28 +2475,28 @@ export interface PatchPropertiesDataStreamsMeasurementProtocolSecretsRequest ext
   GoogleAnalyticsAdminV1alphaMeasurementProtocolSecret,
   "name"
 > {
-  /** Required. The list of fields to be updated. Omitted fields will not be updated. */
-  updateMask?: string | undefined;
   /** Identifier. Resource name of this secret. This secret may be a child of any type of stream. Format: properties/{property}/dataStreams/{dataStream}/measurementProtocolSecrets/{measurementProtocolSecret} */
   name: string;
+  /** Required. The list of fields to be updated. Omitted fields will not be updated. */
+  updateMask?: string | undefined;
 }
 export interface PatchPropertiesDataStreamsSKAdNetworkConversionValueSchemaRequest extends Omit<
   GoogleAnalyticsAdminV1alphaSKAdNetworkConversionValueSchema,
   "name"
 > {
-  /** Identifier. Resource name of the schema. This will be child of ONLY an iOS stream, and there can be at most one such child under an iOS stream. Format: properties/{property}/dataStreams/{dataStream}/sKAdNetworkConversionValueSchema */
-  name: string;
   /** Required. The list of fields to be updated. Omitted fields will not be updated. */
   updateMask?: string | undefined;
+  /** Identifier. Resource name of the schema. This will be child of ONLY an iOS stream, and there can be at most one such child under an iOS stream. Format: properties/{property}/dataStreams/{dataStream}/sKAdNetworkConversionValueSchema */
+  name: string;
 }
 export interface PatchPropertiesDisplayVideo360AdvertiserLinksRequest extends Omit<
   GoogleAnalyticsAdminV1alphaDisplayVideo360AdvertiserLink,
   "name"
 > {
-  /** Required. The list of fields to be updated. Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
-  updateMask?: string | undefined;
   /** Identifier. The resource name for this DisplayVideo360AdvertiserLink resource. Format: properties/{propertyId}/displayVideo360AdvertiserLinks/{linkId} Note: linkId is not the Display & Video 360 Advertiser ID */
   name: string;
+  /** Required. The list of fields to be updated. Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
+  updateMask?: string | undefined;
 }
 export interface PatchPropertiesExpandedDataSetsRequest extends Omit<
   GoogleAnalyticsAdminV1alphaExpandedDataSet,
@@ -2511,10 +2511,10 @@ export interface PatchPropertiesGoogleAdsLinksRequest extends Omit<
   GoogleAnalyticsAdminV1alphaGoogleAdsLink,
   "name"
 > {
-  /** Identifier. Format: properties/{propertyId}/googleAdsLinks/{googleAdsLinkId} Note: googleAdsLinkId is not the Google Ads customer ID. */
-  name: string;
   /** Required. The list of fields to be updated. Field names must be in snake case (e.g., "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
   updateMask?: string | undefined;
+  /** Identifier. Format: properties/{propertyId}/googleAdsLinks/{googleAdsLinkId} Note: googleAdsLinkId is not the Google Ads customer ID. */
+  name: string;
 }
 export interface PatchPropertiesKeyEventsRequest extends Omit<
   GoogleAnalyticsAdminV1alphaKeyEvent,
@@ -2563,10 +2563,10 @@ export interface PatchPropertiesSubpropertySyncConfigsRequest extends Omit<
 }
 /** Request message for ProvisionAccountTicket RPC. */
 export interface GoogleAnalyticsAdminV1alphaProvisionAccountTicketRequest {
-  /** The account to create. */
-  account?: GoogleAnalyticsAdminV1alphaAccount | undefined;
   /** Redirect URI where the user will be sent after accepting Terms of Service. */
   redirectUri?: string | undefined;
+  /** The account to create. */
+  account?: GoogleAnalyticsAdminV1alphaAccount | undefined;
 }
 export interface ProvisionAccountTicketAccountsRequest extends GoogleAnalyticsAdminV1alphaProvisionAccountTicketRequest {}
 /** Response message for ProvisionAccountTicket RPC. */
@@ -2582,13 +2582,13 @@ export type GoogleAnalyticsAdminV1alphaProvisionSubpropertyRequestCustomDimensio
 export interface GoogleAnalyticsAdminV1alphaProvisionSubpropertyRequest {
   /** Optional. The subproperty event filter to create on an ordinary property. */
   subpropertyEventFilter?: GoogleAnalyticsAdminV1alphaSubpropertyEventFilter | undefined;
-  /** Required. The subproperty to create. */
-  subproperty?: GoogleAnalyticsAdminV1alphaProperty | undefined;
   /** Optional. The subproperty feature synchronization mode for Custom Dimensions and Metrics */
   customDimensionAndMetricSynchronizationMode?:
     | GoogleAnalyticsAdminV1alphaProvisionSubpropertyRequestCustomDimensionAndMetricSynchronizationModeEnum
     | (string & {})
     | undefined;
+  /** Required. The subproperty to create. */
+  subproperty?: GoogleAnalyticsAdminV1alphaProperty | undefined;
 }
 export interface ProvisionSubpropertyPropertiesRequest extends GoogleAnalyticsAdminV1alphaProvisionSubpropertyRequest {}
 /** Response message for ProvisionSubproperty RPC. */
@@ -2607,26 +2607,43 @@ export interface ReorderPropertiesDataStreamsEventEditRulesRequest extends Googl
   /** Required. Example format: properties/123/dataStreams/456 */
   parent: string;
 }
-/** The quantitative measurements of a report. For example, the metric `accessCount` is the total number of data access records. */
-export interface GoogleAnalyticsAdminV1alphaAccessMetric {
-  /** The API name of the metric. See [Data Access Schema](https://developers.google.com/analytics/devguides/config/admin/v1/access-api-schema) for the list of metrics supported in this API. Metrics are referenced by name in `metricFilter` & `orderBys`. */
+export type GoogleAnalyticsAdminV1alphaAccessOrderByDimensionOrderByOrderTypeEnum =
+  | "ORDER_TYPE_UNSPECIFIED"
+  | "ALPHANUMERIC"
+  | "CASE_INSENSITIVE_ALPHANUMERIC"
+  | "NUMERIC";
+/** Sorts by dimension values. */
+export interface GoogleAnalyticsAdminV1alphaAccessOrderByDimensionOrderBy {
+  /** Controls the rule for dimension value ordering. */
+  orderType?:
+    | GoogleAnalyticsAdminV1alphaAccessOrderByDimensionOrderByOrderTypeEnum
+    | (string & {})
+    | undefined;
+  /** A dimension name in the request to order by. */
+  dimensionName?: string | undefined;
+}
+/** Sorts by metric values. */
+export interface GoogleAnalyticsAdminV1alphaAccessOrderByMetricOrderBy {
+  /** A metric name in the request to order by. */
   metricName?: string | undefined;
 }
-export type GoogleAnalyticsAdminV1alphaAccessMetricList =
-  Array<GoogleAnalyticsAdminV1alphaAccessMetric>;
+/** Order bys define how rows will be sorted in the response. For example, ordering rows by descending access count is one ordering, and ordering rows by the country string is a different ordering. */
+export interface GoogleAnalyticsAdminV1alphaAccessOrderBy {
+  /** If true, sorts by descending order. If false or unspecified, sorts in ascending order. */
+  desc?: boolean | undefined;
+  /** Sorts results by a dimension's values. */
+  dimension?: GoogleAnalyticsAdminV1alphaAccessOrderByDimensionOrderBy | undefined;
+  /** Sorts results by a metric's values. */
+  metric?: GoogleAnalyticsAdminV1alphaAccessOrderByMetricOrderBy | undefined;
+}
+export type GoogleAnalyticsAdminV1alphaAccessOrderByList =
+  Array<GoogleAnalyticsAdminV1alphaAccessOrderBy>;
 export type GoogleAnalyticsAdminV1alphaAccessFilterExpressionList_ =
   Array<GoogleAnalyticsAdminV1alphaAccessFilterExpression>;
 /** A list of filter expressions. */
 export interface GoogleAnalyticsAdminV1alphaAccessFilterExpressionList {
   /** A list of filter expressions. */
   expressions?: GoogleAnalyticsAdminV1alphaAccessFilterExpressionList_ | undefined;
-}
-/** To represent a number. */
-export interface GoogleAnalyticsAdminV1alphaNumericValue {
-  /** Integer value */
-  int64Value?: string | undefined;
-  /** Double value */
-  doubleValue?: number | undefined;
 }
 export type GoogleAnalyticsAdminV1alphaAccessNumericFilterOperationEnum =
   | "OPERATION_UNSPECIFIED"
@@ -2635,15 +2652,22 @@ export type GoogleAnalyticsAdminV1alphaAccessNumericFilterOperationEnum =
   | "LESS_THAN_OR_EQUAL"
   | "GREATER_THAN"
   | "GREATER_THAN_OR_EQUAL";
+/** To represent a number. */
+export interface GoogleAnalyticsAdminV1alphaNumericValue {
+  /** Double value */
+  doubleValue?: number | undefined;
+  /** Integer value */
+  int64Value?: string | undefined;
+}
 /** Filters for numeric or date values. */
 export interface GoogleAnalyticsAdminV1alphaAccessNumericFilter {
-  /** A numeric value or a date value. */
-  value?: GoogleAnalyticsAdminV1alphaNumericValue | undefined;
   /** The operation type for this filter. */
   operation?:
     | GoogleAnalyticsAdminV1alphaAccessNumericFilterOperationEnum
     | (string & {})
     | undefined;
+  /** A numeric value or a date value. */
+  value?: GoogleAnalyticsAdminV1alphaNumericValue | undefined;
 }
 /** To express that the result needs to be between two numbers (inclusive). */
 export interface GoogleAnalyticsAdminV1alphaAccessBetweenFilter {
@@ -2674,10 +2698,10 @@ export interface GoogleAnalyticsAdminV1alphaAccessStringFilter {
 }
 /** The result needs to be in a list of string values. */
 export interface GoogleAnalyticsAdminV1alphaAccessInListFilter {
-  /** If true, the string value is case sensitive. */
-  caseSensitive?: boolean | undefined;
   /** The list of string values. Must be non-empty. */
   values?: StringList | undefined;
+  /** If true, the string value is case sensitive. */
+  caseSensitive?: boolean | undefined;
 }
 /** An expression to filter dimension or metric values. */
 export interface GoogleAnalyticsAdminV1alphaAccessFilter {
@@ -2694,15 +2718,22 @@ export interface GoogleAnalyticsAdminV1alphaAccessFilter {
 }
 /** Expresses dimension or metric filters. The fields in the same expression need to be either all dimensions or all metrics. */
 export interface GoogleAnalyticsAdminV1alphaAccessFilterExpression {
-  /** Each of the FilterExpressions in the and_group has an AND relationship. */
-  andGroup?: GoogleAnalyticsAdminV1alphaAccessFilterExpressionList | undefined;
   /** Each of the FilterExpressions in the or_group has an OR relationship. */
   orGroup?: GoogleAnalyticsAdminV1alphaAccessFilterExpressionList | undefined;
   /** The FilterExpression is NOT of not_expression. */
   notExpression?: GoogleAnalyticsAdminV1alphaAccessFilterExpression | undefined;
   /** A primitive filter. In the same FilterExpression, all of the filter's field names need to be either all dimensions or all metrics. */
   accessFilter?: GoogleAnalyticsAdminV1alphaAccessFilter | undefined;
+  /** Each of the FilterExpressions in the and_group has an AND relationship. */
+  andGroup?: GoogleAnalyticsAdminV1alphaAccessFilterExpressionList | undefined;
 }
+/** The quantitative measurements of a report. For example, the metric `accessCount` is the total number of data access records. */
+export interface GoogleAnalyticsAdminV1alphaAccessMetric {
+  /** The API name of the metric. See [Data Access Schema](https://developers.google.com/analytics/devguides/config/admin/v1/access-api-schema) for the list of metrics supported in this API. Metrics are referenced by name in `metricFilter` & `orderBys`. */
+  metricName?: string | undefined;
+}
+export type GoogleAnalyticsAdminV1alphaAccessMetricList =
+  Array<GoogleAnalyticsAdminV1alphaAccessMetric>;
 /** Dimensions are attributes of your data. For example, the dimension `userEmail` indicates the email of the user that accessed reporting data. Dimension values in report responses are strings. */
 export interface GoogleAnalyticsAdminV1alphaAccessDimension {
   /** The API name of the dimension. See [Data Access Schema](https://developers.google.com/analytics/devguides/config/admin/v1/access-api-schema) for the list of dimensions supported in this API. Dimensions are referenced by name in `dimensionFilter` and `orderBys`. */
@@ -2719,104 +2750,37 @@ export interface GoogleAnalyticsAdminV1alphaAccessDateRange {
 }
 export type GoogleAnalyticsAdminV1alphaAccessDateRangeList =
   Array<GoogleAnalyticsAdminV1alphaAccessDateRange>;
-export type GoogleAnalyticsAdminV1alphaAccessOrderByDimensionOrderByOrderTypeEnum =
-  | "ORDER_TYPE_UNSPECIFIED"
-  | "ALPHANUMERIC"
-  | "CASE_INSENSITIVE_ALPHANUMERIC"
-  | "NUMERIC";
-/** Sorts by dimension values. */
-export interface GoogleAnalyticsAdminV1alphaAccessOrderByDimensionOrderBy {
-  /** A dimension name in the request to order by. */
-  dimensionName?: string | undefined;
-  /** Controls the rule for dimension value ordering. */
-  orderType?:
-    | GoogleAnalyticsAdminV1alphaAccessOrderByDimensionOrderByOrderTypeEnum
-    | (string & {})
-    | undefined;
-}
-/** Sorts by metric values. */
-export interface GoogleAnalyticsAdminV1alphaAccessOrderByMetricOrderBy {
-  /** A metric name in the request to order by. */
-  metricName?: string | undefined;
-}
-/** Order bys define how rows will be sorted in the response. For example, ordering rows by descending access count is one ordering, and ordering rows by the country string is a different ordering. */
-export interface GoogleAnalyticsAdminV1alphaAccessOrderBy {
-  /** Sorts results by a dimension's values. */
-  dimension?: GoogleAnalyticsAdminV1alphaAccessOrderByDimensionOrderBy | undefined;
-  /** If true, sorts by descending order. If false or unspecified, sorts in ascending order. */
-  desc?: boolean | undefined;
-  /** Sorts results by a metric's values. */
-  metric?: GoogleAnalyticsAdminV1alphaAccessOrderByMetricOrderBy | undefined;
-}
-export type GoogleAnalyticsAdminV1alphaAccessOrderByList =
-  Array<GoogleAnalyticsAdminV1alphaAccessOrderBy>;
 /** The request for a Data Access Record Report. */
 export interface GoogleAnalyticsAdminV1alphaRunAccessReportRequest {
-  /** The metrics requested and displayed in the response. Requests are allowed up to 10 metrics. */
-  metrics?: GoogleAnalyticsAdminV1alphaAccessMetricList | undefined;
-  /** Optional. Determines whether to include users who have never made an API call in the response. If true, all users with access to the specified property or account are included in the response, regardless of whether they have made an API call or not. If false, only the users who have made an API call will be included. */
-  includeAllUsers?: boolean | undefined;
-  /** Toggles whether to return the current state of this Analytics Property's quota. Quota is returned in [AccessQuota](#AccessQuota). For account-level requests, this field must be false. */
-  returnEntityQuota?: boolean | undefined;
-  /** Metric filters allow you to restrict report response to specific metric values which match the filter. Metric filters are applied after aggregating the report's rows, similar to SQL having-clause. Dimensions cannot be used in this filter. */
-  metricFilter?: GoogleAnalyticsAdminV1alphaAccessFilterExpression | undefined;
-  /** Optional. Decides whether to return the users within user groups. This field works only when include_all_users is set to true. If true, it will return all users with access to the specified property or account. If false, only the users with direct access will be returned. */
-  expandGroups?: boolean | undefined;
   /** The row count of the start row. The first row is counted as row 0. If offset is unspecified, it is treated as 0. If offset is zero, then this method will return the first page of results with `limit` entries. To learn more about this pagination parameter, see [Pagination](https://developers.google.com/analytics/devguides/reporting/data/v1/basics#pagination). */
   offset?: string | undefined;
+  /** Specifies how rows are ordered in the response. */
+  orderBys?: GoogleAnalyticsAdminV1alphaAccessOrderByList | undefined;
+  /** Metric filters allow you to restrict report response to specific metric values which match the filter. Metric filters are applied after aggregating the report's rows, similar to SQL having-clause. Dimensions cannot be used in this filter. */
+  metricFilter?: GoogleAnalyticsAdminV1alphaAccessFilterExpression | undefined;
+  /** Toggles whether to return the current state of this Analytics Property's quota. Quota is returned in [AccessQuota](#AccessQuota). For account-level requests, this field must be false. */
+  returnEntityQuota?: boolean | undefined;
   /** This request's time zone if specified. If unspecified, the property's time zone is used. The request's time zone is used to interpret the start & end dates of the report. Formatted as strings from the IANA Time Zone database (https://www.iana.org/time-zones); for example "America/New_York" or "Asia/Tokyo". */
   timeZone?: string | undefined;
+  /** The number of rows to return. If unspecified, 10,000 rows are returned. The API returns a maximum of 100,000 rows per request, no matter how many you ask for. `limit` must be positive. The API may return fewer rows than the requested `limit`, if there aren't as many remaining rows as the `limit`. For instance, there are fewer than 300 possible values for the dimension `country`, so when reporting on only `country`, you can't get more than 300 rows, even if you set `limit` to a higher value. To learn more about this pagination parameter, see [Pagination](https://developers.google.com/analytics/devguides/reporting/data/v1/basics#pagination). */
+  limit?: string | undefined;
+  /** The metrics requested and displayed in the response. Requests are allowed up to 10 metrics. */
+  metrics?: GoogleAnalyticsAdminV1alphaAccessMetricList | undefined;
+  /** Dimension filters let you restrict report response to specific dimension values which match the filter. For example, filtering on access records of a single user. To learn more, see [Fundamentals of Dimension Filters](https://developers.google.com/analytics/devguides/reporting/data/v1/basics#dimension_filters) for examples. Metrics cannot be used in this filter. */
+  dimensionFilter?: GoogleAnalyticsAdminV1alphaAccessFilterExpression | undefined;
+  /** Optional. Determines whether to include users who have never made an API call in the response. If true, all users with access to the specified property or account are included in the response, regardless of whether they have made an API call or not. If false, only the users who have made an API call will be included. */
+  includeAllUsers?: boolean | undefined;
   /** The dimensions requested and displayed in the response. Requests are allowed up to 9 dimensions. */
   dimensions?: GoogleAnalyticsAdminV1alphaAccessDimensionList | undefined;
   /** Date ranges of access records to read. If multiple date ranges are requested, each response row will contain a zero based date range index. If two date ranges overlap, the access records for the overlapping days is included in the response rows for both date ranges. Requests are allowed up to 2 date ranges. */
   dateRanges?: GoogleAnalyticsAdminV1alphaAccessDateRangeList | undefined;
-  /** Specifies how rows are ordered in the response. */
-  orderBys?: GoogleAnalyticsAdminV1alphaAccessOrderByList | undefined;
-  /** Dimension filters let you restrict report response to specific dimension values which match the filter. For example, filtering on access records of a single user. To learn more, see [Fundamentals of Dimension Filters](https://developers.google.com/analytics/devguides/reporting/data/v1/basics#dimension_filters) for examples. Metrics cannot be used in this filter. */
-  dimensionFilter?: GoogleAnalyticsAdminV1alphaAccessFilterExpression | undefined;
-  /** The number of rows to return. If unspecified, 10,000 rows are returned. The API returns a maximum of 100,000 rows per request, no matter how many you ask for. `limit` must be positive. The API may return fewer rows than the requested `limit`, if there aren't as many remaining rows as the `limit`. For instance, there are fewer than 300 possible values for the dimension `country`, so when reporting on only `country`, you can't get more than 300 rows, even if you set `limit` to a higher value. To learn more about this pagination parameter, see [Pagination](https://developers.google.com/analytics/devguides/reporting/data/v1/basics#pagination). */
-  limit?: string | undefined;
+  /** Optional. Decides whether to return the users within user groups. This field works only when include_all_users is set to true. If true, it will return all users with access to the specified property or account. If false, only the users with direct access will be returned. */
+  expandGroups?: boolean | undefined;
 }
 export interface RunAccessReportAccountsRequest extends GoogleAnalyticsAdminV1alphaRunAccessReportRequest {
   /** The Data Access Report supports requesting at the property level or account level. If requested at the account level, Data Access Reports include all access for all properties under that account. To request at the property level, entity should be for example 'properties/123' if "123" is your Google Analytics property ID. To request at the account level, entity should be for example 'accounts/1234' if "1234" is your Google Analytics Account ID. */
   entity: string;
 }
-/** Describes a metric column in the report. Visible metrics requested in a report produce column entries within rows and MetricHeaders. However, metrics used exclusively within filters or expressions do not produce columns in a report; correspondingly, those metrics do not produce headers. */
-export interface GoogleAnalyticsAdminV1alphaAccessMetricHeader {
-  /** The metric's name; for example 'accessCount'. */
-  metricName?: string | undefined;
-}
-export type GoogleAnalyticsAdminV1alphaAccessMetricHeaderList =
-  Array<GoogleAnalyticsAdminV1alphaAccessMetricHeader>;
-/** Describes a dimension column in the report. Dimensions requested in a report produce column entries within rows and DimensionHeaders. However, dimensions used exclusively within filters or expressions do not produce columns in a report; correspondingly, those dimensions do not produce headers. */
-export interface GoogleAnalyticsAdminV1alphaAccessDimensionHeader {
-  /** The dimension's name; for example 'userEmail'. */
-  dimensionName?: string | undefined;
-}
-export type GoogleAnalyticsAdminV1alphaAccessDimensionHeaderList =
-  Array<GoogleAnalyticsAdminV1alphaAccessDimensionHeader>;
-/** The value of a dimension. */
-export interface GoogleAnalyticsAdminV1alphaAccessDimensionValue {
-  /** The dimension value. For example, this value may be 'France' for the 'country' dimension. */
-  value?: string | undefined;
-}
-export type GoogleAnalyticsAdminV1alphaAccessDimensionValueList =
-  Array<GoogleAnalyticsAdminV1alphaAccessDimensionValue>;
-/** The value of a metric. */
-export interface GoogleAnalyticsAdminV1alphaAccessMetricValue {
-  /** The measurement value. For example, this value may be '13'. */
-  value?: string | undefined;
-}
-export type GoogleAnalyticsAdminV1alphaAccessMetricValueList =
-  Array<GoogleAnalyticsAdminV1alphaAccessMetricValue>;
-/** Access report data for each row. */
-export interface GoogleAnalyticsAdminV1alphaAccessRow {
-  /** List of dimension values. These values are in the same order as specified in the request. */
-  dimensionValues?: GoogleAnalyticsAdminV1alphaAccessDimensionValueList | undefined;
-  /** List of metric values. These values are in the same order as specified in the request. */
-  metricValues?: GoogleAnalyticsAdminV1alphaAccessMetricValueList | undefined;
-}
-export type GoogleAnalyticsAdminV1alphaAccessRowList = Array<GoogleAnalyticsAdminV1alphaAccessRow>;
 /** Current state for a particular quota group. */
 export interface GoogleAnalyticsAdminV1alphaAccessQuotaStatus {
   /** Quota consumed by this request. */
@@ -2826,29 +2790,65 @@ export interface GoogleAnalyticsAdminV1alphaAccessQuotaStatus {
 }
 /** Current state of all quotas for this Analytics property. If any quota for a property is exhausted, all requests to that property will return Resource Exhausted errors. */
 export interface GoogleAnalyticsAdminV1alphaAccessQuota {
-  /** Properties and cloud project pairs can have up to 50 server errors per hour. */
-  serverErrorsPerProjectPerHour?: GoogleAnalyticsAdminV1alphaAccessQuotaStatus | undefined;
-  /** Properties can use up to 25% of their tokens per project per hour. This amounts to Analytics 360 Properties can use 12,500 tokens per project per hour. An API request consumes a single number of tokens, and that number is deducted from all of the hourly, daily, and per project hourly quotas. */
-  tokensPerProjectPerHour?: GoogleAnalyticsAdminV1alphaAccessQuotaStatus | undefined;
   /** Properties can use 50,000 tokens per hour. An API request consumes a single number of tokens, and that number is deducted from all of the hourly, daily, and per project hourly quotas. */
   tokensPerHour?: GoogleAnalyticsAdminV1alphaAccessQuotaStatus | undefined;
+  /** Properties can use up to 25% of their tokens per project per hour. This amounts to Analytics 360 Properties can use 12,500 tokens per project per hour. An API request consumes a single number of tokens, and that number is deducted from all of the hourly, daily, and per project hourly quotas. */
+  tokensPerProjectPerHour?: GoogleAnalyticsAdminV1alphaAccessQuotaStatus | undefined;
   /** Properties can use up to 50 concurrent requests. */
   concurrentRequests?: GoogleAnalyticsAdminV1alphaAccessQuotaStatus | undefined;
+  /** Properties and cloud project pairs can have up to 50 server errors per hour. */
+  serverErrorsPerProjectPerHour?: GoogleAnalyticsAdminV1alphaAccessQuotaStatus | undefined;
   /** Properties can use 250,000 tokens per day. Most requests consume fewer than 10 tokens. */
   tokensPerDay?: GoogleAnalyticsAdminV1alphaAccessQuotaStatus | undefined;
 }
+/** The value of a metric. */
+export interface GoogleAnalyticsAdminV1alphaAccessMetricValue {
+  /** The measurement value. For example, this value may be '13'. */
+  value?: string | undefined;
+}
+export type GoogleAnalyticsAdminV1alphaAccessMetricValueList =
+  Array<GoogleAnalyticsAdminV1alphaAccessMetricValue>;
+/** The value of a dimension. */
+export interface GoogleAnalyticsAdminV1alphaAccessDimensionValue {
+  /** The dimension value. For example, this value may be 'France' for the 'country' dimension. */
+  value?: string | undefined;
+}
+export type GoogleAnalyticsAdminV1alphaAccessDimensionValueList =
+  Array<GoogleAnalyticsAdminV1alphaAccessDimensionValue>;
+/** Access report data for each row. */
+export interface GoogleAnalyticsAdminV1alphaAccessRow {
+  /** List of metric values. These values are in the same order as specified in the request. */
+  metricValues?: GoogleAnalyticsAdminV1alphaAccessMetricValueList | undefined;
+  /** List of dimension values. These values are in the same order as specified in the request. */
+  dimensionValues?: GoogleAnalyticsAdminV1alphaAccessDimensionValueList | undefined;
+}
+export type GoogleAnalyticsAdminV1alphaAccessRowList = Array<GoogleAnalyticsAdminV1alphaAccessRow>;
+/** Describes a dimension column in the report. Dimensions requested in a report produce column entries within rows and DimensionHeaders. However, dimensions used exclusively within filters or expressions do not produce columns in a report; correspondingly, those dimensions do not produce headers. */
+export interface GoogleAnalyticsAdminV1alphaAccessDimensionHeader {
+  /** The dimension's name; for example 'userEmail'. */
+  dimensionName?: string | undefined;
+}
+export type GoogleAnalyticsAdminV1alphaAccessDimensionHeaderList =
+  Array<GoogleAnalyticsAdminV1alphaAccessDimensionHeader>;
+/** Describes a metric column in the report. Visible metrics requested in a report produce column entries within rows and MetricHeaders. However, metrics used exclusively within filters or expressions do not produce columns in a report; correspondingly, those metrics do not produce headers. */
+export interface GoogleAnalyticsAdminV1alphaAccessMetricHeader {
+  /** The metric's name; for example 'accessCount'. */
+  metricName?: string | undefined;
+}
+export type GoogleAnalyticsAdminV1alphaAccessMetricHeaderList =
+  Array<GoogleAnalyticsAdminV1alphaAccessMetricHeader>;
 /** The customized Data Access Record Report response. */
 export interface GoogleAnalyticsAdminV1alphaRunAccessReportResponse {
-  /** The header for a column in the report that corresponds to a specific metric. The number of MetricHeaders and ordering of MetricHeaders matches the metrics present in rows. */
-  metricHeaders?: GoogleAnalyticsAdminV1alphaAccessMetricHeaderList | undefined;
-  /** The header for a column in the report that corresponds to a specific dimension. The number of DimensionHeaders and ordering of DimensionHeaders matches the dimensions present in rows. */
-  dimensionHeaders?: GoogleAnalyticsAdminV1alphaAccessDimensionHeaderList | undefined;
-  /** Rows of dimension value combinations and metric values in the report. */
-  rows?: GoogleAnalyticsAdminV1alphaAccessRowList | undefined;
   /** The total number of rows in the query result. `rowCount` is independent of the number of rows returned in the response, the `limit` request parameter, and the `offset` request parameter. For example if a query returns 175 rows and includes `limit` of 50 in the API request, the response will contain `rowCount` of 175 but only 50 rows. To learn more about this pagination parameter, see [Pagination](https://developers.google.com/analytics/devguides/reporting/data/v1/basics#pagination). */
   rowCount?: number | undefined;
   /** The quota state for this Analytics property including this request. This field doesn't work with account-level requests. */
   quota?: GoogleAnalyticsAdminV1alphaAccessQuota | undefined;
+  /** Rows of dimension value combinations and metric values in the report. */
+  rows?: GoogleAnalyticsAdminV1alphaAccessRowList | undefined;
+  /** The header for a column in the report that corresponds to a specific dimension. The number of DimensionHeaders and ordering of DimensionHeaders matches the dimensions present in rows. */
+  dimensionHeaders?: GoogleAnalyticsAdminV1alphaAccessDimensionHeaderList | undefined;
+  /** The header for a column in the report that corresponds to a specific metric. The number of MetricHeaders and ordering of MetricHeaders matches the metrics present in rows. */
+  metricHeaders?: GoogleAnalyticsAdminV1alphaAccessMetricHeaderList | undefined;
 }
 export interface RunAccessReportPropertiesRequest extends GoogleAnalyticsAdminV1alphaRunAccessReportRequest {
   /** The Data Access Report supports requesting at the property level or account level. If requested at the account level, Data Access Reports include all access for all properties under that account. To request at the property level, entity should be for example 'properties/123' if "123" is your Google Analytics property ID. To request at the account level, entity should be for example 'accounts/1234' if "1234" is your Google Analytics Account ID. */
@@ -2902,24 +2902,24 @@ export type GoogleAnalyticsAdminV1alphaSearchChangeHistoryEventsRequestActionIte
 export interface GoogleAnalyticsAdminV1alphaSearchChangeHistoryEventsRequest {
   /** Optional. If set, only return changes if they are made by a user in this list. */
   actorEmail?: StringList | undefined;
-  /** Optional. If set, only return changes if they are for a resource that matches at least one of these types. */
-  resourceType?:
-    | GoogleAnalyticsAdminV1alphaSearchChangeHistoryEventsRequestResourceTypeItemEnumList
-    | undefined;
-  /** Optional. The maximum number of ChangeHistoryEvent items to return. If unspecified, at most 50 items will be returned. The maximum value is 200 (higher values will be coerced to the maximum). Note that the service may return a page with fewer items than this value specifies (potentially even zero), and that there still may be additional pages. If you want a particular number of items, you'll need to continue requesting additional pages using `page_token` until you get the needed number. */
-  pageSize?: number | undefined;
-  /** Optional. If set, only return changes that match one or more of these types of actions. */
-  action?:
-    | GoogleAnalyticsAdminV1alphaSearchChangeHistoryEventsRequestActionItemEnumList
-    | undefined;
   /** Optional. If set, only return changes made after this time (inclusive). */
   earliestChangeTime?: string | undefined;
   /** Optional. Resource name for a child property. If set, only return changes made to this property or its child resources. Format: properties/{propertyId} Example: `properties/100` */
   property?: string | undefined;
-  /** Optional. If set, only return changes made before this time (inclusive). */
-  latestChangeTime?: string | undefined;
+  /** Optional. If set, only return changes if they are for a resource that matches at least one of these types. */
+  resourceType?:
+    | GoogleAnalyticsAdminV1alphaSearchChangeHistoryEventsRequestResourceTypeItemEnumList
+    | undefined;
+  /** Optional. If set, only return changes that match one or more of these types of actions. */
+  action?:
+    | GoogleAnalyticsAdminV1alphaSearchChangeHistoryEventsRequestActionItemEnumList
+    | undefined;
   /** Optional. A page token, received from a previous `SearchChangeHistoryEvents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `SearchChangeHistoryEvents` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Optional. The maximum number of ChangeHistoryEvent items to return. If unspecified, at most 50 items will be returned. The maximum value is 200 (higher values will be coerced to the maximum). Note that the service may return a page with fewer items than this value specifies (potentially even zero), and that there still may be additional pages. If you want a particular number of items, you'll need to continue requesting additional pages using `page_token` until you get the needed number. */
+  pageSize?: number | undefined;
+  /** Optional. If set, only return changes made before this time (inclusive). */
+  latestChangeTime?: string | undefined;
 }
 export interface SearchChangeHistoryEventsAccountsRequest extends GoogleAnalyticsAdminV1alphaSearchChangeHistoryEventsRequest {
   /** Required. The account resource for which to return change history resources. Format: accounts/{account} Example: `accounts/100` */
@@ -2927,72 +2927,72 @@ export interface SearchChangeHistoryEventsAccountsRequest extends GoogleAnalytic
 }
 /** A snapshot of a resource as before or after the result of a change in change history. */
 export interface GoogleAnalyticsAdminV1alphaChangeHistoryChangeChangeHistoryResource {
-  /** A snapshot of an AdSenseLink resource in change history. */
-  adsenseLink?: GoogleAnalyticsAdminV1alphaAdSenseLink | undefined;
-  /** A snapshot of an Account resource in change history. */
-  account?: GoogleAnalyticsAdminV1alphaAccount | undefined;
-  /** A snapshot of an ExpandedDataSet resource in change history. */
-  expandedDataSet?: GoogleAnalyticsAdminV1alphaExpandedDataSet | undefined;
-  /** A snapshot of a SearchAds360Link resource in change history. */
-  searchAds360Link?: GoogleAnalyticsAdminV1alphaSearchAds360Link | undefined;
-  /** A snapshot of a DisplayVideo360AdvertiserLink resource in change history. */
-  displayVideo360AdvertiserLink?:
-    | GoogleAnalyticsAdminV1alphaDisplayVideo360AdvertiserLink
-    | undefined;
-  /** A snapshot of a ReportingDataAnnotation resource in change history. */
-  reportingDataAnnotation?: GoogleAnalyticsAdminV1alphaReportingDataAnnotation | undefined;
   /** A snapshot of a BigQuery link resource in change history. */
   bigqueryLink?: GoogleAnalyticsAdminV1alphaBigQueryLink | undefined;
-  /** A snapshot of AttributionSettings resource in change history. */
-  attributionSettings?: GoogleAnalyticsAdminV1alphaAttributionSettings | undefined;
-  /** A snapshot of a GoogleAdsLink resource in change history. */
-  googleAdsLink?: GoogleAnalyticsAdminV1alphaGoogleAdsLink | undefined;
-  /** A snapshot of a DisplayVideo360AdvertiserLinkProposal resource in change history. */
-  displayVideo360AdvertiserLinkProposal?:
-    | GoogleAnalyticsAdminV1alphaDisplayVideo360AdvertiserLinkProposal
-    | undefined;
-  /** A snapshot of a ReportingIdentitySettings resource in change history. */
-  reportingIdentitySettings?: GoogleAnalyticsAdminV1alphaReportingIdentitySettings | undefined;
-  /** A snapshot of a UserProvidedDataSettings resource in change history. */
-  userProvidedDataSettings?: GoogleAnalyticsAdminV1alphaUserProvidedDataSettings | undefined;
   /** A snapshot of a CalculatedMetric resource in change history. */
   calculatedMetric?: GoogleAnalyticsAdminV1alphaCalculatedMetric | undefined;
-  /** A snapshot of DataRedactionSettings resource in change history. */
-  dataRedactionSettings?: GoogleAnalyticsAdminV1alphaDataRedactionSettings | undefined;
+  /** A snapshot of a MeasurementProtocolSecret resource in change history. */
+  measurementProtocolSecret?: GoogleAnalyticsAdminV1alphaMeasurementProtocolSecret | undefined;
+  /** A snapshot of an Account resource in change history. */
+  account?: GoogleAnalyticsAdminV1alphaAccount | undefined;
+  /** A snapshot of a UserProvidedDataSettings resource in change history. */
+  userProvidedDataSettings?: GoogleAnalyticsAdminV1alphaUserProvidedDataSettings | undefined;
   /** A snapshot of a CustomDimension resource in change history. */
   customDimension?: GoogleAnalyticsAdminV1alphaCustomDimension | undefined;
-  /** A snapshot of an EventCreateRule resource in change history. */
-  eventCreateRule?: GoogleAnalyticsAdminV1alphaEventCreateRule | undefined;
-  /** A snapshot of a ChannelGroup resource in change history. */
-  channelGroup?: GoogleAnalyticsAdminV1alphaChannelGroup | undefined;
-  /** A snapshot of a ConversionEvent resource in change history. */
-  conversionEvent?: GoogleAnalyticsAdminV1alphaConversionEvent | undefined;
-  /** A snapshot of a data retention settings resource in change history. */
-  dataRetentionSettings?: GoogleAnalyticsAdminV1alphaDataRetentionSettings | undefined;
   /** A snapshot of a SubpropertySyncConfig resource in change history. */
   subpropertySyncConfig?: GoogleAnalyticsAdminV1alphaSubpropertySyncConfig | undefined;
-  /** A snapshot of an Audience resource in change history. */
-  audience?: GoogleAnalyticsAdminV1alphaAudience | undefined;
-  /** A snapshot of a Property resource in change history. */
-  property?: GoogleAnalyticsAdminV1alphaProperty | undefined;
+  /** A snapshot of a ChannelGroup resource in change history. */
+  channelGroup?: GoogleAnalyticsAdminV1alphaChannelGroup | undefined;
+  /** A snapshot of a DataStream resource in change history. */
+  dataStream?: GoogleAnalyticsAdminV1alphaDataStream | undefined;
+  /** A snapshot of a ConversionEvent resource in change history. */
+  conversionEvent?: GoogleAnalyticsAdminV1alphaConversionEvent | undefined;
+  /** A snapshot of a CustomMetric resource in change history. */
+  customMetric?: GoogleAnalyticsAdminV1alphaCustomMetric | undefined;
+  /** A snapshot of AttributionSettings resource in change history. */
+  attributionSettings?: GoogleAnalyticsAdminV1alphaAttributionSettings | undefined;
+  /** A snapshot of a data retention settings resource in change history. */
+  dataRetentionSettings?: GoogleAnalyticsAdminV1alphaDataRetentionSettings | undefined;
   /** A snapshot of a KeyEvent resource in change history. */
   keyEvent?: GoogleAnalyticsAdminV1alphaKeyEvent | undefined;
+  /** A snapshot of an ExpandedDataSet resource in change history. */
+  expandedDataSet?: GoogleAnalyticsAdminV1alphaExpandedDataSet | undefined;
+  /** A snapshot of a GoogleSignalsSettings resource in change history. */
+  googleSignalsSettings?: GoogleAnalyticsAdminV1alphaGoogleSignalsSettings | undefined;
+  /** A snapshot of an Audience resource in change history. */
+  audience?: GoogleAnalyticsAdminV1alphaAudience | undefined;
+  /** A snapshot of a GoogleAdsLink resource in change history. */
+  googleAdsLink?: GoogleAnalyticsAdminV1alphaGoogleAdsLink | undefined;
+  /** A snapshot of EnhancedMeasurementSettings resource in change history. */
+  enhancedMeasurementSettings?: GoogleAnalyticsAdminV1alphaEnhancedMeasurementSettings | undefined;
+  /** A snapshot of an AdSenseLink resource in change history. */
+  adsenseLink?: GoogleAnalyticsAdminV1alphaAdSenseLink | undefined;
+  /** A snapshot of an EventCreateRule resource in change history. */
+  eventCreateRule?: GoogleAnalyticsAdminV1alphaEventCreateRule | undefined;
+  /** A snapshot of a ReportingIdentitySettings resource in change history. */
+  reportingIdentitySettings?: GoogleAnalyticsAdminV1alphaReportingIdentitySettings | undefined;
+  /** A snapshot of a FirebaseLink resource in change history. */
+  firebaseLink?: GoogleAnalyticsAdminV1alphaFirebaseLink | undefined;
+  /** A snapshot of a Property resource in change history. */
+  property?: GoogleAnalyticsAdminV1alphaProperty | undefined;
+  /** A snapshot of a SearchAds360Link resource in change history. */
+  searchAds360Link?: GoogleAnalyticsAdminV1alphaSearchAds360Link | undefined;
   /** A snapshot of SKAdNetworkConversionValueSchema resource in change history. */
   skadnetworkConversionValueSchema?:
     | GoogleAnalyticsAdminV1alphaSKAdNetworkConversionValueSchema
     | undefined;
-  /** A snapshot of a DataStream resource in change history. */
-  dataStream?: GoogleAnalyticsAdminV1alphaDataStream | undefined;
-  /** A snapshot of a GoogleSignalsSettings resource in change history. */
-  googleSignalsSettings?: GoogleAnalyticsAdminV1alphaGoogleSignalsSettings | undefined;
-  /** A snapshot of a CustomMetric resource in change history. */
-  customMetric?: GoogleAnalyticsAdminV1alphaCustomMetric | undefined;
-  /** A snapshot of EnhancedMeasurementSettings resource in change history. */
-  enhancedMeasurementSettings?: GoogleAnalyticsAdminV1alphaEnhancedMeasurementSettings | undefined;
-  /** A snapshot of a MeasurementProtocolSecret resource in change history. */
-  measurementProtocolSecret?: GoogleAnalyticsAdminV1alphaMeasurementProtocolSecret | undefined;
-  /** A snapshot of a FirebaseLink resource in change history. */
-  firebaseLink?: GoogleAnalyticsAdminV1alphaFirebaseLink | undefined;
+  /** A snapshot of a ReportingDataAnnotation resource in change history. */
+  reportingDataAnnotation?: GoogleAnalyticsAdminV1alphaReportingDataAnnotation | undefined;
+  /** A snapshot of a DisplayVideo360AdvertiserLink resource in change history. */
+  displayVideo360AdvertiserLink?:
+    | GoogleAnalyticsAdminV1alphaDisplayVideo360AdvertiserLink
+    | undefined;
+  /** A snapshot of DataRedactionSettings resource in change history. */
+  dataRedactionSettings?: GoogleAnalyticsAdminV1alphaDataRedactionSettings | undefined;
+  /** A snapshot of a DisplayVideo360AdvertiserLinkProposal resource in change history. */
+  displayVideo360AdvertiserLinkProposal?:
+    | GoogleAnalyticsAdminV1alphaDisplayVideo360AdvertiserLinkProposal
+    | undefined;
 }
 export type GoogleAnalyticsAdminV1alphaChangeHistoryChangeActionEnum =
   | "ACTION_TYPE_UNSPECIFIED"
@@ -3023,38 +3023,38 @@ export type GoogleAnalyticsAdminV1alphaChangeHistoryEventActorTypeEnum =
   | "SUPPORT";
 /** A set of changes within a Google Analytics account or its child properties that resulted from the same cause. Common causes would be updates made in the Google Analytics UI, changes from customer support, or automatic Google Analytics system changes. */
 export interface GoogleAnalyticsAdminV1alphaChangeHistoryEvent {
-  /** A list of changes made in this change history event that fit the filters specified in SearchChangeHistoryEventsRequest. */
-  changes?: GoogleAnalyticsAdminV1alphaChangeHistoryChangeList | undefined;
   /** If true, then the list of changes returned was filtered, and does not represent all changes that occurred in this event. */
   changesFiltered?: boolean | undefined;
-  /** Email address of the Google account that made the change. This will be a valid email address if the actor field is set to USER, and empty otherwise. Google accounts that have been deleted will cause an error. */
-  userActorEmail?: string | undefined;
   /** ID of this change history event. This ID is unique across Google Analytics. */
   id?: string | undefined;
-  /** The type of actor that made this change. */
-  actorType?: GoogleAnalyticsAdminV1alphaChangeHistoryEventActorTypeEnum | undefined;
+  /** A list of changes made in this change history event that fit the filters specified in SearchChangeHistoryEventsRequest. */
+  changes?: GoogleAnalyticsAdminV1alphaChangeHistoryChangeList | undefined;
   /** Time when change was made. */
   changeTime?: string | undefined;
+  /** The type of actor that made this change. */
+  actorType?: GoogleAnalyticsAdminV1alphaChangeHistoryEventActorTypeEnum | undefined;
+  /** Email address of the Google account that made the change. This will be a valid email address if the actor field is set to USER, and empty otherwise. Google accounts that have been deleted will cause an error. */
+  userActorEmail?: string | undefined;
 }
 export type GoogleAnalyticsAdminV1alphaChangeHistoryEventList =
   Array<GoogleAnalyticsAdminV1alphaChangeHistoryEvent>;
 /** Response message for SearchAccounts RPC. */
 export interface GoogleAnalyticsAdminV1alphaSearchChangeHistoryEventsResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** Results that were accessible to the caller. */
   changeHistoryEvents?: GoogleAnalyticsAdminV1alphaChangeHistoryEventList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 /** Request message for SubmitUserDeletion RPC. */
 export interface GoogleAnalyticsAdminV1alphaSubmitUserDeletionRequest {
-  /** Firebase [application instance ID](https://firebase.google.com/docs/reference/android/com/google/firebase/analytics/FirebaseAnalytics.html#getAppInstanceId). */
-  appInstanceId?: string | undefined;
-  /** Google Analytics [user ID](https://firebase.google.com/docs/analytics/userid). */
-  userId?: string | undefined;
   /** Google Analytics [client ID](https://support.google.com/analytics/answer/11593727). */
   clientId?: string | undefined;
   /** [User-provided data](https://support.google.com/analytics/answer/14077171). May contain either one email address or one phone number. Email addresses should be normalized as such: * lowercase * remove periods before @ for gmail.com/googlemail.com addresses * remove all spaces Phone numbers should be normalized as such: * remove all non digit characters * add + prefix */
   userProvidedData?: string | undefined;
+  /** Google Analytics [user ID](https://firebase.google.com/docs/analytics/userid). */
+  userId?: string | undefined;
+  /** Firebase [application instance ID](https://firebase.google.com/docs/reference/android/com/google/firebase/analytics/FirebaseAnalytics.html#getAppInstanceId). */
+  appInstanceId?: string | undefined;
 }
 export interface SubmitUserDeletionPropertiesRequest extends GoogleAnalyticsAdminV1alphaSubmitUserDeletionRequest {
   /** Required. The name of the property to submit user deletion for. */
@@ -3078,10 +3078,10 @@ export interface UpdateDataRedactionSettingsPropertiesDataStreamsRequest extends
   GoogleAnalyticsAdminV1alphaDataRedactionSettings,
   "name"
 > {
-  /** Output only. Name of this Data Redaction Settings resource. Format: properties/{property_id}/dataStreams/{data_stream}/dataRedactionSettings Example: "properties/1000/dataStreams/2000/dataRedactionSettings" */
-  name: string;
   /** Required. The list of fields to be updated. Field names must be in snake case (e.g., "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
   updateMask?: string | undefined;
+  /** Output only. Name of this Data Redaction Settings resource. Format: properties/{property_id}/dataStreams/{data_stream}/dataRedactionSettings Example: "properties/1000/dataStreams/2000/dataRedactionSettings" */
+  name: string;
 }
 export interface UpdateDataRetentionSettingsPropertiesRequest extends Omit<
   GoogleAnalyticsAdminV1alphaDataRetentionSettings,
@@ -3096,28 +3096,28 @@ export interface UpdateEnhancedMeasurementSettingsPropertiesDataStreamsRequest e
   GoogleAnalyticsAdminV1alphaEnhancedMeasurementSettings,
   "name"
 > {
-  /** Output only. Resource name of the Enhanced Measurement Settings. Format: properties/{property_id}/dataStreams/{data_stream}/enhancedMeasurementSettings Example: "properties/1000/dataStreams/2000/enhancedMeasurementSettings" */
-  name: string;
   /** Required. The list of fields to be updated. Field names must be in snake case (e.g., "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
   updateMask?: string | undefined;
+  /** Output only. Resource name of the Enhanced Measurement Settings. Format: properties/{property_id}/dataStreams/{data_stream}/enhancedMeasurementSettings Example: "properties/1000/dataStreams/2000/enhancedMeasurementSettings" */
+  name: string;
 }
 export interface UpdateGoogleSignalsSettingsPropertiesRequest extends Omit<
   GoogleAnalyticsAdminV1alphaGoogleSignalsSettings,
   "name"
 > {
-  /** Output only. Resource name of this setting. Format: properties/{property_id}/googleSignalsSettings Example: "properties/1000/googleSignalsSettings" */
-  name: string;
   /** Required. The list of fields to be updated. Field names must be in snake case (e.g., "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
   updateMask?: string | undefined;
+  /** Output only. Resource name of this setting. Format: properties/{property_id}/googleSignalsSettings Example: "properties/1000/googleSignalsSettings" */
+  name: string;
 }
 export interface UpdateReportingIdentitySettingsPropertiesRequest extends Omit<
   GoogleAnalyticsAdminV1alphaReportingIdentitySettings,
   "name"
 > {
-  /** Optional. The list of fields to be updated. Field names must be in snake case (for example, "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. If omitted, the service will treat it as an implied field mask equivalent to all fields that are populated. */
-  updateMask?: string | undefined;
   /** Output only. Identifier. Resource name for this reporting identity settings singleton resource. Format: properties/{property_id}/reportingIdentitySettings Example: "properties/1234/reportingIdentitySettings" */
   name: string;
+  /** Optional. The list of fields to be updated. Field names must be in snake case (for example, "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. If omitted, the service will treat it as an implied field mask equivalent to all fields that are populated. */
+  updateMask?: string | undefined;
 }
 export type AcknowledgeUserDataCollectionPropertiesError =
   | NotFound
@@ -4107,9 +4107,9 @@ export const createPropertiesSubpropertyEventFilters: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4416, __c138, 0) as any as S.Schema<CreatePropertiesSubpropertyEventFiltersRequest>,
   output: __S(
-    4455,
+    4454,
     __c139,
-    7,
+    6,
   ) as any as S.Schema<GoogleAnalyticsAdminV1alphaSubpropertyEventFilter>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -5344,9 +5344,9 @@ export const getPropertiesSubpropertyEventFilters: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c1, 0) as any as S.Schema<GetPropertiesSubpropertyEventFiltersRequest>,
   output: __S(
-    4455,
+    4454,
     __c139,
-    7,
+    6,
   ) as any as S.Schema<GoogleAnalyticsAdminV1alphaSubpropertyEventFilter>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -6653,9 +6653,9 @@ export const patchPropertiesSubpropertyEventFilters: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2144, __c67, 0) as any as S.Schema<PatchPropertiesSubpropertyEventFiltersRequest>,
   output: __S(
-    4455,
+    4454,
     __c139,
-    7,
+    6,
   ) as any as S.Schema<GoogleAnalyticsAdminV1alphaSubpropertyEventFilter>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -6781,9 +6781,9 @@ export const runAccessReportAccounts: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2336, __c73, 0) as any as S.Schema<RunAccessReportAccountsRequest>,
   output: __S(
-    2392,
+    2393,
     __c74,
-    24,
+    25,
   ) as any as S.Schema<GoogleAnalyticsAdminV1alphaRunAccessReportResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -6808,9 +6808,9 @@ export const runAccessReportProperties: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2400, __c75, 0) as any as S.Schema<RunAccessReportPropertiesRequest>,
   output: __S(
-    2392,
+    2393,
     __c74,
-    24,
+    25,
   ) as any as S.Schema<GoogleAnalyticsAdminV1alphaRunAccessReportResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -7086,9 +7086,9 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
           applyToProperty: S.optional(S.String),
           customDimensionAndMetricSyncMode: S.optional(S.String),
-          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaSubpropertySyncConfig" });
   }
@@ -7114,8 +7114,8 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          reportingIdentity: S.optional(S.String),
           name: S.optional(S.String),
+          reportingIdentity: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaReportingIdentitySettings" });
   }
@@ -7153,9 +7153,9 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           showDeleted: S.optional(S.Boolean.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7180,8 +7180,8 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -7198,8 +7198,8 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: S.optional(__S(6432, __c201, 0)),
           nextPageToken: S.optional(S.String),
+          accessBindings: S.optional(__S(6432, __c201, 0)),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaListAccessBindingsResponse" });
   }
@@ -7209,8 +7209,8 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7223,10 +7223,10 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           property: S.optional(S.String),
-          parent: S.optional(S.String),
-          canEdit: S.optional(S.Boolean),
-          propertyType: S.optional(S.String),
           displayName: S.optional(S.String),
+          parent: S.optional(S.String),
+          propertyType: S.optional(S.String),
+          canEdit: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaPropertySummary" });
     case 2:
@@ -7234,10 +7234,10 @@ function __c11(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
           name: S.optional(S.String),
-          account: S.optional(S.String),
           propertySummaries: S.optional(__S(354, __c11, 2)),
+          account: S.optional(S.String),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAccountSummary" });
     case 4:
@@ -7256,9 +7256,9 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -7284,9 +7284,9 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7302,9 +7302,9 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7318,8 +7318,8 @@ function __c14(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          adsenseLinks: S.optional(__S(449, __c14, 1)),
           nextPageToken: S.optional(S.String),
+          adsenseLinks: S.optional(__S(449, __c14, 1)),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaListAdSenseLinksResponse" });
   }
@@ -7367,8 +7367,8 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7394,8 +7394,8 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7420,9 +7420,9 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7448,8 +7448,8 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7501,9 +7501,9 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7517,8 +7517,8 @@ function __c22(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           customDimensions: S.optional(__S(705, __c22, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaListCustomDimensionsResponse" });
   }
@@ -7555,9 +7555,9 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7571,8 +7571,8 @@ function __c24(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           dataStreams: S.optional(__S(769, __c24, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaListDataStreamsResponse" });
   }
@@ -7582,9 +7582,9 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7609,8 +7609,8 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -7655,8 +7655,8 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7685,8 +7685,8 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7715,9 +7715,9 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7731,8 +7731,8 @@ function __c30(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          displayVideo360AdvertiserLinkProposals: S.optional(__S(961, __c30, 1)),
           nextPageToken: S.optional(S.String),
+          displayVideo360AdvertiserLinkProposals: S.optional(__S(961, __c30, 1)),
         }),
       ).annotate({
         identifier: "GoogleAnalyticsAdminV1alphaListDisplayVideo360AdvertiserLinkProposalsResponse",
@@ -7745,8 +7745,8 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7760,8 +7760,8 @@ function __c31(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          displayVideo360AdvertiserLinks: S.optional(__S(993, __c31, 1)),
           nextPageToken: S.optional(S.String),
+          displayVideo360AdvertiserLinks: S.optional(__S(993, __c31, 1)),
         }),
       ).annotate({
         identifier: "GoogleAnalyticsAdminV1alphaListDisplayVideo360AdvertiserLinksResponse",
@@ -7773,8 +7773,8 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -7801,8 +7801,8 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7816,8 +7816,8 @@ function __c33(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           firebaseLinks: S.optional(__S(1057, __c33, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaListFirebaseLinksResponse" });
   }
@@ -7827,9 +7827,9 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7843,8 +7843,8 @@ function __c34(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           googleAdsLinks: S.optional(__S(1089, __c34, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaListGoogleAdsLinksResponse" });
   }
@@ -7855,8 +7855,8 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7881,10 +7881,10 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7909,8 +7909,8 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -7923,8 +7923,8 @@ function __c37(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          rollupPropertySourceLinks: S.optional(__S(4512, __c141, 0)),
           nextPageToken: S.optional(S.String),
+          rollupPropertySourceLinks: S.optional(__S(4512, __c141, 0)),
         }),
       ).annotate({
         identifier: "GoogleAnalyticsAdminV1alphaListRollupPropertySourceLinksResponse",
@@ -7936,8 +7936,8 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           names: S.optional(__S(6464, __c202, 0).pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7954,8 +7954,8 @@ function __c39(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7981,8 +7981,8 @@ function __c40(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7992,7 +7992,7 @@ function __c40(j: number): any {
         ),
       ).annotate({ identifier: "ListPropertiesSubpropertyEventFiltersRequest" });
     case 1:
-      return S.Array(__S(4455, __c139, 7));
+      return S.Array(__S(4454, __c139, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -8008,8 +8008,8 @@ function __c41(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8023,8 +8023,8 @@ function __c41(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           subpropertySyncConfigs: S.optional(__S(1313, __c41, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaListSubpropertySyncConfigsResponse" });
   }
@@ -8114,8 +8114,8 @@ function __c46(j: number): any {
         S.Extend(
           __S(3024, __c94, 16),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -8271,8 +8271,8 @@ function __c54(j: number): any {
         S.Extend(
           __S(3491, __c109, 3),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -8291,8 +8291,8 @@ function __c55(j: number): any {
         S.Extend(
           __S(3584, __c112, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -8331,8 +8331,8 @@ function __c57(j: number): any {
         S.Extend(
           __S(3712, __c116, 0),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -8351,8 +8351,8 @@ function __c58(j: number): any {
         S.Extend(
           __S(3781, __c118, 5),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -8373,8 +8373,8 @@ function __c59(j: number): any {
         S.Extend(
           __S(4736, __c148, 0),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -8450,8 +8450,8 @@ function __c63(j: number): any {
         S.Extend(
           __S(4064, __c127, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -8528,7 +8528,7 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4455, __c139, 7),
+          __S(4454, __c139, 6),
           S.Struct({
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -8568,8 +8568,8 @@ function __c69(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          account: S.optional(__S(5440, __c170, 0)),
           redirectUri: S.optional(S.String),
+          account: S.optional(__S(5440, __c170, 0)),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaProvisionAccountTicketRequest" });
     case 1:
@@ -8595,9 +8595,9 @@ function __c70(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          subpropertyEventFilter: S.optional(__S(4455, __c139, 7)),
-          subproperty: S.optional(__S(2816, __c88, 0)),
+          subpropertyEventFilter: S.optional(__S(4454, __c139, 6)),
           customDimensionAndMetricSynchronizationMode: S.optional(S.String),
+          subproperty: S.optional(__S(2816, __c88, 0)),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaProvisionSubpropertyRequest" });
     case 1:
@@ -8613,7 +8613,7 @@ function __c70(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          subpropertyEventFilter: S.optional(__S(4455, __c139, 7)),
+          subpropertyEventFilter: S.optional(__S(4454, __c139, 6)),
           subproperty: S.optional(__S(2816, __c88, 0)),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaProvisionSubpropertyResponse" });
@@ -8668,7 +8668,7 @@ function __c73(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2385, __c74, 17),
+          __S(2386, __c74, 18),
           S.Struct({
             entity: S.String.pipe(T.Label()),
           }),
@@ -8687,41 +8687,56 @@ function __c74(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          orderType: S.optional(S.String),
+          dimensionName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAccessOrderByDimensionOrderBy" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           metricName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAccessMetric" });
-    case 1:
-      return S.Array(__S(2368, __c74, 0));
+      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAccessOrderByMetricOrderBy" });
     case 2:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(2377, __c74, 9)));
+      return S.suspend(() =>
+        S.Struct({
+          desc: S.optional(S.Boolean),
+          dimension: S.optional(__S(2368, __c74, 0)),
+          metric: S.optional(__S(2369, __c74, 1)),
+        }),
+      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAccessOrderBy" });
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          expressions: S.optional(__S(2370, __c74, 2)),
-        }),
-      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAccessFilterExpressionList" });
+      return S.Array(__S(2370, __c74, 2));
     case 4:
-      return S.suspend(() =>
-        S.Struct({
-          int64Value: S.optional(S.String),
-          doubleValue: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaNumericValue" });
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(2380, __c74, 12)));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(2372, __c74, 4)),
-          operation: S.optional(S.String),
+          expressions: S.optional(__S(2372, __c74, 4)),
         }),
-      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAccessNumericFilter" });
+      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAccessFilterExpressionList" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          toValue: S.optional(__S(2372, __c74, 4)),
-          fromValue: S.optional(__S(2372, __c74, 4)),
+          doubleValue: S.optional(S.Number),
+          int64Value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaNumericValue" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          operation: S.optional(S.String),
+          value: S.optional(__S(2374, __c74, 6)),
+        }),
+      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAccessNumericFilter" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          toValue: S.optional(__S(2374, __c74, 6)),
+          fromValue: S.optional(__S(2374, __c74, 6)),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAccessBetweenFilter" });
-    case 7:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           value: S.optional(S.String),
@@ -8729,118 +8744,110 @@ function __c74(j: number): any {
           caseSensitive: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAccessStringFilter" });
-    case 8:
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          numericFilter: S.optional(__S(2373, __c74, 5)),
+          values: S.optional(__S(6464, __c202, 0)),
+          caseSensitive: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAccessInListFilter" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          numericFilter: S.optional(__S(2375, __c74, 7)),
           fieldName: S.optional(S.String),
-          betweenFilter: S.optional(__S(2374, __c74, 6)),
-          stringFilter: S.optional(__S(2375, __c74, 7)),
-          inListFilter: S.optional(__S(3904, __c122, 0)),
+          betweenFilter: S.optional(__S(2376, __c74, 8)),
+          stringFilter: S.optional(__S(2377, __c74, 9)),
+          inListFilter: S.optional(__S(2378, __c74, 10)),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAccessFilter" });
-    case 9:
+    case 12:
       return S.suspend(() =>
         S.Struct({
-          andGroup: S.optional(__S(2371, __c74, 3)),
-          orGroup: S.optional(__S(2371, __c74, 3)),
-          notExpression: S.optional(__S(2377, __c74, 9)),
-          accessFilter: S.optional(__S(2376, __c74, 8)),
+          orGroup: S.optional(__S(2373, __c74, 5)),
+          notExpression: S.optional(__S(2380, __c74, 12)),
+          accessFilter: S.optional(__S(2379, __c74, 11)),
+          andGroup: S.optional(__S(2373, __c74, 5)),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAccessFilterExpression" });
-    case 10:
+    case 13:
+      return S.Array(__S(2369, __c74, 1));
+    case 14:
       return S.suspend(() =>
         S.Struct({
           dimensionName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAccessDimension" });
-    case 11:
-      return S.Array(__S(2378, __c74, 10));
-    case 12:
+    case 15:
+      return S.Array(__S(2382, __c74, 14));
+    case 16:
       return S.suspend(() =>
         S.Struct({
           startDate: S.optional(S.String),
           endDate: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAccessDateRange" });
-    case 13:
-      return S.Array(__S(2380, __c74, 12));
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          dimensionName: S.optional(S.String),
-          orderType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAccessOrderByDimensionOrderBy" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          dimension: S.optional(__S(2382, __c74, 14)),
-          desc: S.optional(S.Boolean),
-          metric: S.optional(__S(2368, __c74, 0)),
-        }),
-      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAccessOrderBy" });
-    case 16:
-      return S.Array(__S(2383, __c74, 15));
     case 17:
-      return S.suspend(() =>
-        S.Struct({
-          metrics: S.optional(__S(2369, __c74, 1)),
-          includeAllUsers: S.optional(S.Boolean),
-          returnEntityQuota: S.optional(S.Boolean),
-          metricFilter: S.optional(__S(2377, __c74, 9)),
-          expandGroups: S.optional(S.Boolean),
-          offset: S.optional(S.String),
-          timeZone: S.optional(S.String),
-          dimensions: S.optional(__S(2379, __c74, 11)),
-          dateRanges: S.optional(__S(2381, __c74, 13)),
-          orderBys: S.optional(__S(2384, __c74, 16)),
-          dimensionFilter: S.optional(__S(2377, __c74, 9)),
-          limit: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaRunAccessReportRequest" });
+      return S.Array(__S(2384, __c74, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
+          offset: S.optional(S.String),
+          orderBys: S.optional(__S(2371, __c74, 3)),
+          metricFilter: S.optional(__S(2380, __c74, 12)),
+          returnEntityQuota: S.optional(S.Boolean),
+          timeZone: S.optional(S.String),
+          limit: S.optional(S.String),
+          metrics: S.optional(__S(2381, __c74, 13)),
+          dimensionFilter: S.optional(__S(2380, __c74, 12)),
+          includeAllUsers: S.optional(S.Boolean),
+          dimensions: S.optional(__S(2383, __c74, 15)),
+          dateRanges: S.optional(__S(2385, __c74, 17)),
+          expandGroups: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAccessDimensionValue" });
+      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaRunAccessReportRequest" });
     case 19:
-      return S.Array(__S(2386, __c74, 18));
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          dimensionValues: S.optional(__S(2387, __c74, 19)),
-          metricValues: S.optional(__S(2387, __c74, 19)),
-        }),
-      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAccessRow" });
-    case 21:
-      return S.Array(__S(2388, __c74, 20));
-    case 22:
       return S.suspend(() =>
         S.Struct({
           consumed: S.optional(S.Number),
           remaining: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAccessQuotaStatus" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          tokensPerHour: S.optional(__S(2387, __c74, 19)),
+          tokensPerProjectPerHour: S.optional(__S(2387, __c74, 19)),
+          concurrentRequests: S.optional(__S(2387, __c74, 19)),
+          serverErrorsPerProjectPerHour: S.optional(__S(2387, __c74, 19)),
+          tokensPerDay: S.optional(__S(2387, __c74, 19)),
+        }),
+      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAccessQuota" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAccessMetricValue" });
+    case 22:
+      return S.Array(__S(2389, __c74, 21));
     case 23:
       return S.suspend(() =>
         S.Struct({
-          serverErrorsPerProjectPerHour: S.optional(__S(2390, __c74, 22)),
-          tokensPerProjectPerHour: S.optional(__S(2390, __c74, 22)),
-          tokensPerHour: S.optional(__S(2390, __c74, 22)),
-          concurrentRequests: S.optional(__S(2390, __c74, 22)),
-          tokensPerDay: S.optional(__S(2390, __c74, 22)),
+          metricValues: S.optional(__S(2390, __c74, 22)),
+          dimensionValues: S.optional(__S(2390, __c74, 22)),
         }),
-      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAccessQuota" });
+      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAccessRow" });
     case 24:
+      return S.Array(__S(2391, __c74, 23));
+    case 25:
       return S.suspend(() =>
         S.Struct({
-          metricHeaders: S.optional(__S(2369, __c74, 1)),
-          dimensionHeaders: S.optional(__S(2379, __c74, 11)),
-          rows: S.optional(__S(2389, __c74, 21)),
           rowCount: S.optional(S.Number),
-          quota: S.optional(__S(2391, __c74, 23)),
+          quota: S.optional(__S(2388, __c74, 20)),
+          rows: S.optional(__S(2392, __c74, 24)),
+          dimensionHeaders: S.optional(__S(2383, __c74, 15)),
+          metricHeaders: S.optional(__S(2381, __c74, 13)),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaRunAccessReportResponse" });
   }
@@ -8850,7 +8857,7 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2385, __c74, 17),
+          __S(2386, __c74, 18),
           S.Struct({
             entity: S.String.pipe(T.Label()),
           }),
@@ -8870,13 +8877,13 @@ function __c76(j: number): any {
       return S.suspend(() =>
         S.Struct({
           actorEmail: S.optional(__S(6464, __c202, 0)),
-          resourceType: S.optional(__S(3136, __c98, 0)),
-          pageSize: S.optional(S.Number),
-          action: S.optional(__S(3136, __c98, 0)),
           earliestChangeTime: S.optional(S.String),
           property: S.optional(S.String),
-          latestChangeTime: S.optional(S.String),
+          resourceType: S.optional(__S(3136, __c98, 0)),
+          action: S.optional(__S(3136, __c98, 0)),
           pageToken: S.optional(S.String),
+          pageSize: S.optional(S.Number),
+          latestChangeTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaSearchChangeHistoryEventsRequest" });
     case 1:
@@ -8897,36 +8904,36 @@ function __c76(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          adsenseLink: S.optional(__S(2912, __c91, 0)),
-          account: S.optional(__S(5440, __c170, 0)),
-          expandedDataSet: S.optional(__S(3940, __c123, 4)),
-          searchAds360Link: S.optional(__S(4384, __c137, 0)),
-          displayVideo360AdvertiserLink: S.optional(__S(4736, __c148, 0)),
-          reportingDataAnnotation: S.optional(__S(4258, __c133, 2)),
           bigqueryLink: S.optional(__S(3072, __c96, 0)),
-          attributionSettings: S.optional(__S(5568, __c174, 0)),
-          googleAdsLink: S.optional(__S(4064, __c127, 0)),
-          displayVideo360AdvertiserLinkProposal: S.optional(__S(2721, __c85, 1)),
-          reportingIdentitySettings: S.optional(__S(160, __c5, 0)),
-          userProvidedDataSettings: S.optional(__S(224, __c7, 0)),
           calculatedMetric: S.optional(__S(3168, __c99, 0)),
-          dataRedactionSettings: S.optional(__S(5632, __c176, 0)),
-          customDimension: S.optional(__S(3360, __c105, 0)),
-          eventCreateRule: S.optional(__S(3584, __c112, 0)),
-          channelGroup: S.optional(__S(3240, __c101, 8)),
-          conversionEvent: S.optional(__S(3297, __c103, 1)),
-          dataRetentionSettings: S.optional(__S(5696, __c178, 0)),
-          subpropertySyncConfig: S.optional(__S(96, __c3, 0)),
-          audience: S.optional(__S(3024, __c94, 16)),
-          property: S.optional(__S(2816, __c88, 0)),
-          keyEvent: S.optional(__S(4129, __c129, 1)),
-          skadnetworkConversionValueSchema: S.optional(__S(3781, __c118, 5)),
-          dataStream: S.optional(__S(3491, __c109, 3)),
-          googleSignalsSettings: S.optional(__S(5888, __c184, 0)),
-          customMetric: S.optional(__S(3424, __c107, 0)),
-          enhancedMeasurementSettings: S.optional(__S(5792, __c181, 0)),
           measurementProtocolSecret: S.optional(__S(3712, __c116, 0)),
+          account: S.optional(__S(5440, __c170, 0)),
+          userProvidedDataSettings: S.optional(__S(224, __c7, 0)),
+          customDimension: S.optional(__S(3360, __c105, 0)),
+          subpropertySyncConfig: S.optional(__S(96, __c3, 0)),
+          channelGroup: S.optional(__S(3240, __c101, 8)),
+          dataStream: S.optional(__S(3491, __c109, 3)),
+          conversionEvent: S.optional(__S(3297, __c103, 1)),
+          customMetric: S.optional(__S(3424, __c107, 0)),
+          attributionSettings: S.optional(__S(5568, __c174, 0)),
+          dataRetentionSettings: S.optional(__S(5696, __c178, 0)),
+          keyEvent: S.optional(__S(4129, __c129, 1)),
+          expandedDataSet: S.optional(__S(3940, __c123, 4)),
+          googleSignalsSettings: S.optional(__S(5888, __c184, 0)),
+          audience: S.optional(__S(3024, __c94, 16)),
+          googleAdsLink: S.optional(__S(4064, __c127, 0)),
+          enhancedMeasurementSettings: S.optional(__S(5792, __c181, 0)),
+          adsenseLink: S.optional(__S(2912, __c91, 0)),
+          eventCreateRule: S.optional(__S(3584, __c112, 0)),
+          reportingIdentitySettings: S.optional(__S(160, __c5, 0)),
           firebaseLink: S.optional(__S(4000, __c125, 0)),
+          property: S.optional(__S(2816, __c88, 0)),
+          searchAds360Link: S.optional(__S(4384, __c137, 0)),
+          skadnetworkConversionValueSchema: S.optional(__S(3781, __c118, 5)),
+          reportingDataAnnotation: S.optional(__S(4258, __c133, 2)),
+          displayVideo360AdvertiserLink: S.optional(__S(4736, __c148, 0)),
+          dataRedactionSettings: S.optional(__S(5632, __c176, 0)),
+          displayVideo360AdvertiserLinkProposal: S.optional(__S(2721, __c85, 1)),
         }),
       ).annotate({
         identifier: "GoogleAnalyticsAdminV1alphaChangeHistoryChangeChangeHistoryResource",
@@ -8945,12 +8952,12 @@ function __c76(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          changes: S.optional(__S(2436, __c76, 4)),
           changesFiltered: S.optional(S.Boolean),
-          userActorEmail: S.optional(S.String),
           id: S.optional(S.String),
-          actorType: S.optional(S.String),
+          changes: S.optional(__S(2436, __c76, 4)),
           changeTime: S.optional(S.String),
+          actorType: S.optional(S.String),
+          userActorEmail: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaChangeHistoryEvent" });
     case 6:
@@ -8958,8 +8965,8 @@ function __c76(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           changeHistoryEvents: S.optional(__S(2438, __c76, 6)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaSearchChangeHistoryEventsResponse" });
   }
@@ -8969,10 +8976,10 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          appInstanceId: S.optional(S.String),
-          userId: S.optional(S.String),
           clientId: S.optional(S.String),
           userProvidedData: S.optional(S.String),
+          userId: S.optional(S.String),
+          appInstanceId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaSubmitUserDeletionRequest" });
     case 1:
@@ -9025,8 +9032,8 @@ function __c79(j: number): any {
         S.Extend(
           __S(5632, __c176, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9065,8 +9072,8 @@ function __c81(j: number): any {
         S.Extend(
           __S(5792, __c181, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9085,8 +9092,8 @@ function __c82(j: number): any {
         S.Extend(
           __S(5888, __c184, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9105,8 +9112,8 @@ function __c83(j: number): any {
         S.Extend(
           __S(160, __c5, 0),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -9140,22 +9147,22 @@ function __c85(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestorEmail: S.optional(S.String),
-          linkProposalState: S.optional(S.String),
           linkProposalInitiatingProduct: S.optional(S.String),
+          linkProposalState: S.optional(S.String),
+          requestorEmail: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaLinkProposalStatusDetails" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          linkProposalStatusDetails: S.optional(__S(2720, __c85, 0)),
-          campaignDataSharingEnabled: S.optional(S.Boolean),
           costDataSharingEnabled: S.optional(S.Boolean),
           validationEmail: S.optional(S.String),
           adsPersonalizationEnabled: S.optional(S.Boolean),
-          advertiserId: S.optional(S.String),
+          campaignDataSharingEnabled: S.optional(S.Boolean),
           advertiserDisplayName: S.optional(S.String),
           name: S.optional(S.String),
+          linkProposalStatusDetails: S.optional(__S(2720, __c85, 0)),
+          advertiserId: S.optional(S.String),
         }),
       ).annotate({
         identifier: "GoogleAnalyticsAdminV1alphaDisplayVideo360AdvertiserLinkProposal",
@@ -9200,19 +9207,19 @@ function __c88(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          currencyCode: S.optional(S.String),
-          createTime: S.optional(S.String),
-          name: S.optional(S.String),
-          timeZone: S.optional(S.String),
-          industryCategory: S.optional(S.String),
-          expireTime: S.optional(S.String),
-          deleteTime: S.optional(S.String),
-          parent: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          account: S.optional(S.String),
-          displayName: S.optional(S.String),
           serviceLevel: S.optional(S.String),
+          account: S.optional(S.String),
+          expireTime: S.optional(S.String),
+          industryCategory: S.optional(S.String),
+          displayName: S.optional(S.String),
+          createTime: S.optional(S.String),
+          deleteTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          timeZone: S.optional(S.String),
           propertyType: S.optional(S.String),
+          parent: S.optional(S.String),
+          currencyCode: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaProperty" });
   }
@@ -9290,12 +9297,11 @@ function __c93(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
           caseSensitive: S.optional(S.Boolean),
-          matchType: S.optional(S.String),
+          values: S.optional(__S(6464, __c202, 0)),
         }),
       ).annotate({
-        identifier: "GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterStringFilter",
+        identifier: "GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterInListFilter",
       });
   }
 }
@@ -9304,133 +9310,134 @@ function __c94(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          logCondition: S.optional(S.String),
           eventName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAudienceEventTrigger" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          eventName: S.optional(S.String),
-          eventParameterFilterExpression: S.optional(S.suspend(() => __S(3017, __c94, 9))),
+          eventParameterFilterExpression: S.optional(S.suspend(() => __S(3016, __c94, 8))),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAudienceEventFilter" });
+    case 1:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(3016, __c94, 8)));
     case 2:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(3017, __c94, 9)));
+      return S.suspend(() =>
+        S.Struct({
+          filterExpressions: S.optional(__S(3009, __c94, 1)),
+        }),
+      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAudienceFilterExpressionList" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          filterExpressions: S.optional(__S(3010, __c94, 2)),
-        }),
-      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAudienceFilterExpressionList" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          doubleValue: S.optional(S.Number),
           int64Value: S.optional(S.String),
+          doubleValue: S.optional(S.Number),
         }),
       ).annotate({
         identifier: "GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterNumericValue",
       });
-    case 5:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          operation: S.optional(S.String),
-          value: S.optional(__S(3012, __c94, 4)),
-        }),
-      ).annotate({
-        identifier: "GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterNumericFilter",
-      });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          fromValue: S.optional(__S(3012, __c94, 4)),
-          toValue: S.optional(__S(3012, __c94, 4)),
+          toValue: S.optional(__S(3011, __c94, 3)),
+          fromValue: S.optional(__S(3011, __c94, 3)),
         }),
       ).annotate({
         identifier: "GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterBetweenFilter",
       });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          caseSensitive: S.optional(S.Boolean),
+          matchType: S.optional(S.String),
+          value: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterStringFilter",
+      });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          operation: S.optional(S.String),
+          value: S.optional(__S(3011, __c94, 3)),
+        }),
+      ).annotate({
+        identifier: "GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterNumericFilter",
+      });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(6464, __c202, 0)),
-          caseSensitive: S.optional(S.Boolean),
+          betweenFilter: S.optional(__S(3012, __c94, 4)),
+          stringFilter: S.optional(__S(3013, __c94, 5)),
+          fieldName: S.optional(S.String),
+          atAnyPointInTime: S.optional(S.Boolean),
+          numericFilter: S.optional(__S(3014, __c94, 6)),
+          inListFilter: S.optional(__S(2976, __c93, 0)),
+          inAnyNDayPeriod: S.optional(S.Number),
         }),
-      ).annotate({
-        identifier: "GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterInListFilter",
-      });
+      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilter" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          atAnyPointInTime: S.optional(S.Boolean),
-          numericFilter: S.optional(__S(3013, __c94, 5)),
-          betweenFilter: S.optional(__S(3014, __c94, 6)),
-          fieldName: S.optional(S.String),
-          stringFilter: S.optional(__S(2976, __c93, 0)),
-          inAnyNDayPeriod: S.optional(S.Number),
-          inListFilter: S.optional(__S(3015, __c94, 7)),
+          eventFilter: S.optional(__S(3008, __c94, 0)),
+          orGroup: S.optional(__S(3010, __c94, 2)),
+          andGroup: S.optional(__S(3010, __c94, 2)),
+          notExpression: S.optional(__S(3016, __c94, 8)),
+          dimensionOrMetricFilter: S.optional(__S(3015, __c94, 7)),
         }),
-      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilter" });
+      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAudienceFilterExpression" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          eventFilter: S.optional(__S(3009, __c94, 1)),
-          andGroup: S.optional(__S(3011, __c94, 3)),
-          orGroup: S.optional(__S(3011, __c94, 3)),
-          dimensionOrMetricFilter: S.optional(__S(3016, __c94, 8)),
-          notExpression: S.optional(__S(3017, __c94, 9)),
-        }),
-      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAudienceFilterExpression" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          filterExpression: S.optional(__S(3017, __c94, 9)),
-          scope: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAudienceSimpleFilter" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
+          filterExpression: S.optional(__S(3016, __c94, 8)),
           immediatelyFollows: S.optional(S.Boolean),
-          filterExpression: S.optional(__S(3017, __c94, 9)),
           scope: S.optional(S.String),
           constraintDuration: S.optional(S.String),
         }),
       ).annotate({
         identifier: "GoogleAnalyticsAdminV1alphaAudienceSequenceFilterAudienceSequenceStep",
       });
+    case 10:
+      return S.Array(__S(3017, __c94, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          sequenceMaximumDuration: S.optional(S.String),
+          sequenceSteps: S.optional(__S(3018, __c94, 10)),
+          scope: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAudienceSequenceFilter" });
     case 12:
-      return S.Array(__S(3019, __c94, 11));
+      return S.suspend(() =>
+        S.Struct({
+          filterExpression: S.optional(__S(3016, __c94, 8)),
+          scope: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAudienceSimpleFilter" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          scope: S.optional(S.String),
-          sequenceMaximumDuration: S.optional(S.String),
-          sequenceSteps: S.optional(__S(3020, __c94, 12)),
-        }),
-      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAudienceSequenceFilter" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          simpleFilter: S.optional(__S(3018, __c94, 10)),
+          sequenceFilter: S.optional(__S(3019, __c94, 11)),
           clauseType: S.optional(S.String),
-          sequenceFilter: S.optional(__S(3021, __c94, 13)),
+          simpleFilter: S.optional(__S(3020, __c94, 12)),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAudienceFilterClause" });
+    case 14:
+      return S.Array(__S(3021, __c94, 13));
     case 15:
-      return S.Array(__S(3022, __c94, 14));
+      return S.suspend(() =>
+        S.Struct({
+          eventName: S.optional(S.String),
+          logCondition: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAudienceEventTrigger" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          eventTrigger: S.optional(__S(3008, __c94, 0)),
-          exclusionDurationMode: S.optional(S.String),
-          membershipDurationDays: S.optional(S.Number),
-          name: S.optional(S.String),
           description: S.optional(S.String),
-          filterClauses: S.optional(__S(3023, __c94, 15)),
+          filterClauses: S.optional(__S(3022, __c94, 14)),
           displayName: S.optional(S.String),
-          createTime: S.optional(S.String),
+          exclusionDurationMode: S.optional(S.String),
           adsPersonalizationEnabled: S.optional(S.Boolean),
+          membershipDurationDays: S.optional(S.Number),
+          eventTrigger: S.optional(__S(3023, __c94, 15)),
+          name: S.optional(S.String),
+          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAudience" });
   }
@@ -9459,16 +9466,16 @@ function __c96(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          project: S.optional(S.String),
+          createTime: S.optional(S.String),
+          dailyExportEnabled: S.optional(S.Boolean),
+          freshDailyExportEnabled: S.optional(S.Boolean),
           datasetLocation: S.optional(S.String),
           name: S.optional(S.String),
-          createTime: S.optional(S.String),
-          streamingExportEnabled: S.optional(S.Boolean),
-          excludedEvents: S.optional(__S(6464, __c202, 0)),
           exportStreams: S.optional(__S(6464, __c202, 0)),
-          freshDailyExportEnabled: S.optional(S.Boolean),
-          dailyExportEnabled: S.optional(S.Boolean),
+          project: S.optional(S.String),
+          excludedEvents: S.optional(__S(6464, __c202, 0)),
           includeAdvertisingId: S.optional(S.Boolean),
+          streamingExportEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaBigQueryLink" });
   }
@@ -9504,14 +9511,14 @@ function __c99(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          restrictedMetricType: S.optional(__S(3136, __c98, 0)),
           invalidMetricReference: S.optional(S.Boolean),
-          calculatedMetricId: S.optional(S.String),
           metricUnit: S.optional(S.String),
+          description: S.optional(S.String),
+          formula: S.optional(S.String),
+          restrictedMetricType: S.optional(__S(3136, __c98, 0)),
+          calculatedMetricId: S.optional(S.String),
           displayName: S.optional(S.String),
           name: S.optional(S.String),
-          formula: S.optional(S.String),
-          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaCalculatedMetric" });
   }
@@ -9548,30 +9555,30 @@ function __c101(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          values: S.optional(__S(6464, __c202, 0)),
+        }),
+      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaChannelGroupFilterInListFilter" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           matchType: S.optional(S.String),
           value: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaChannelGroupFilterStringFilter" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          values: S.optional(__S(6464, __c202, 0)),
-        }),
-      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaChannelGroupFilterInListFilter" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          stringFilter: S.optional(__S(3234, __c101, 2)),
-          inListFilter: S.optional(__S(3235, __c101, 3)),
+          inListFilter: S.optional(__S(3234, __c101, 2)),
+          stringFilter: S.optional(__S(3235, __c101, 3)),
           fieldName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaChannelGroupFilter" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          notExpression: S.optional(__S(3237, __c101, 5)),
           andGroup: S.optional(__S(3233, __c101, 1)),
           orGroup: S.optional(__S(3233, __c101, 1)),
+          notExpression: S.optional(__S(3237, __c101, 5)),
           filter: S.optional(__S(3236, __c101, 4)),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaChannelGroupFilterExpression" });
@@ -9587,12 +9594,12 @@ function __c101(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
+          displayName: S.optional(S.String),
+          systemDefined: S.optional(S.Boolean),
           name: S.optional(S.String),
           groupingRule: S.optional(__S(3239, __c101, 7)),
-          primary: S.optional(S.Boolean),
-          systemDefined: S.optional(S.Boolean),
           description: S.optional(S.String),
-          displayName: S.optional(S.String),
+          primary: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaChannelGroup" });
   }
@@ -9621,8 +9628,8 @@ function __c103(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.Number),
           currencyCode: S.optional(S.String),
+          value: S.optional(S.Number),
         }),
       ).annotate({
         identifier: "GoogleAnalyticsAdminV1alphaConversionEventDefaultConversionValue",
@@ -9630,13 +9637,13 @@ function __c103(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          eventName: S.optional(S.String),
           custom: S.optional(S.Boolean),
-          defaultConversionValue: S.optional(__S(3296, __c103, 0)),
-          createTime: S.optional(S.String),
           deletable: S.optional(S.Boolean),
+          eventName: S.optional(S.String),
+          name: S.optional(S.String),
+          createTime: S.optional(S.String),
           countingMethod: S.optional(S.String),
+          defaultConversionValue: S.optional(__S(3296, __c103, 0)),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaConversionEvent" });
   }
@@ -9665,12 +9672,12 @@ function __c105(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          parameterName: S.optional(S.String),
-          scope: S.optional(S.String),
-          description: S.optional(S.String),
           disallowAdsPersonalization: S.optional(S.Boolean),
+          parameterName: S.optional(S.String),
+          description: S.optional(S.String),
           displayName: S.optional(S.String),
+          scope: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaCustomDimension" });
   }
@@ -9699,13 +9706,13 @@ function __c107(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          restrictedMetricType: S.optional(__S(3136, __c98, 0)),
-          name: S.optional(S.String),
           measurementUnit: S.optional(S.String),
-          description: S.optional(S.String),
-          parameterName: S.optional(S.String),
-          scope: S.optional(S.String),
           displayName: S.optional(S.String),
+          parameterName: S.optional(S.String),
+          restrictedMetricType: S.optional(__S(3136, __c98, 0)),
+          description: S.optional(S.String),
+          scope: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaCustomMetric" });
   }
@@ -9741,8 +9748,8 @@ function __c109(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          firebaseAppId: S.optional(S.String),
           packageName: S.optional(S.String),
+          firebaseAppId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaDataStreamAndroidAppStreamData" });
     case 2:
@@ -9756,14 +9763,14 @@ function __c109(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          iosAppStreamData: S.optional(__S(3488, __c109, 0)),
           displayName: S.optional(S.String),
-          updateTime: S.optional(S.String),
+          createTime: S.optional(S.String),
+          iosAppStreamData: S.optional(__S(3488, __c109, 0)),
+          name: S.optional(S.String),
           type: S.optional(S.String),
           androidAppStreamData: S.optional(__S(3489, __c109, 1)),
           webStreamData: S.optional(__S(3490, __c109, 2)),
-          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaDataStream" });
   }
@@ -9801,10 +9808,10 @@ function __c111(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          value: S.optional(S.String),
           comparisonType: S.optional(S.String),
           field: S.optional(S.String),
           negated: S.optional(S.Boolean),
-          value: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaMatchingCondition" });
     case 3:
@@ -9817,10 +9824,10 @@ function __c112(j: number): any {
       return S.suspend(() =>
         S.Struct({
           parameterMutations: S.optional(__S(3553, __c111, 1)),
-          eventConditions: S.optional(__S(3555, __c111, 3)),
-          destinationEvent: S.optional(S.String),
-          name: S.optional(S.String),
           sourceCopyParameters: S.optional(S.Boolean),
+          destinationEvent: S.optional(S.String),
+          eventConditions: S.optional(__S(3555, __c111, 3)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaEventCreateRule" });
   }
@@ -9849,11 +9856,11 @@ function __c114(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          eventConditions: S.optional(__S(3555, __c111, 3)),
           displayName: S.optional(S.String),
           name: S.optional(S.String),
-          processingOrder: S.optional(S.String),
           parameterMutations: S.optional(__S(3553, __c111, 1)),
+          eventConditions: S.optional(__S(3555, __c111, 3)),
+          processingOrder: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaEventEditRule" });
   }
@@ -9882,9 +9889,9 @@ function __c116(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          displayName: S.optional(S.String),
           secretValue: S.optional(S.String.pipe(T.SensitiveValue({}))),
           name: S.optional(S.String),
-          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaMeasurementProtocolSecret" });
   }
@@ -9916,9 +9923,9 @@ function __c118(j: number): any {
       return S.suspend(() =>
         S.Struct({
           eventName: S.optional(S.String),
-          minEventValue: S.optional(S.Number),
-          maxEventValue: S.optional(S.Number),
           minEventCount: S.optional(S.String),
+          maxEventValue: S.optional(S.Number),
+          minEventValue: S.optional(S.Number),
           maxEventCount: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaEventMapping" });
@@ -9928,10 +9935,10 @@ function __c118(j: number): any {
       return S.suspend(() =>
         S.Struct({
           displayName: S.optional(S.String),
-          eventMappings: S.optional(__S(3777, __c118, 1)),
-          fineValue: S.optional(S.Number),
           coarseValue: S.optional(S.String),
           lockEnabled: S.optional(S.Boolean),
+          eventMappings: S.optional(__S(3777, __c118, 1)),
+          fineValue: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaConversionValues" });
     case 3:
@@ -9939,18 +9946,18 @@ function __c118(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          postbackWindowSettingsEnabled: S.optional(S.Boolean),
           conversionValues: S.optional(__S(3779, __c118, 3)),
+          postbackWindowSettingsEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaPostbackWindow" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          applyConversionValues: S.optional(S.Boolean),
           postbackWindowTwo: S.optional(__S(3780, __c118, 4)),
-          postbackWindowThree: S.optional(__S(3780, __c118, 4)),
+          applyConversionValues: S.optional(S.Boolean),
           postbackWindowOne: S.optional(__S(3780, __c118, 4)),
           name: S.optional(S.String),
+          postbackWindowThree: S.optional(__S(3780, __c118, 4)),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaSKAdNetworkConversionValueSchema" });
   }
@@ -10017,10 +10024,11 @@ function __c122(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          matchType: S.optional(S.String),
           caseSensitive: S.optional(S.Boolean),
-          values: S.optional(__S(6464, __c202, 0)),
+          value: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaExpandedDataSetFilterInListFilter" });
+      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaExpandedDataSetFilterStringFilter" });
   }
 }
 function __c123(j: number): any {
@@ -10028,9 +10036,9 @@ function __c123(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          stringFilter: S.optional(__S(2976, __c93, 0)),
+          inListFilter: S.optional(__S(2976, __c93, 0)),
           fieldName: S.optional(S.String),
-          inListFilter: S.optional(__S(3904, __c122, 0)),
+          stringFilter: S.optional(__S(3904, __c122, 0)),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaExpandedDataSetFilter" });
     case 1:
@@ -10044,21 +10052,21 @@ function __c123(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          notExpression: S.optional(__S(3939, __c123, 3)),
           filter: S.optional(__S(3936, __c123, 0)),
           andGroup: S.optional(__S(3938, __c123, 2)),
+          notExpression: S.optional(__S(3939, __c123, 3)),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaExpandedDataSetFilterExpression" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
           metricNames: S.optional(__S(6464, __c202, 0)),
+          dataCollectionStartTime: S.optional(S.String),
+          dimensionNames: S.optional(__S(6464, __c202, 0)),
           description: S.optional(S.String),
           name: S.optional(S.String),
           dimensionFilterExpression: S.optional(__S(3939, __c123, 3)),
-          dataCollectionStartTime: S.optional(S.String),
-          dimensionNames: S.optional(__S(6464, __c202, 0)),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaExpandedDataSet" });
   }
@@ -10087,9 +10095,9 @@ function __c125(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          project: S.optional(S.String),
-          name: S.optional(S.String),
           createTime: S.optional(S.String),
+          name: S.optional(S.String),
+          project: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaFirebaseLink" });
   }
@@ -10118,13 +10126,13 @@ function __c127(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          createTime: S.optional(S.String),
-          customerId: S.optional(S.String),
           updateTime: S.optional(S.String),
-          adsPersonalizationEnabled: S.optional(S.Boolean),
-          canManageClients: S.optional(S.Boolean),
           creatorEmailAddress: S.optional(S.String),
+          name: S.optional(S.String),
+          canManageClients: S.optional(S.Boolean),
+          createTime: S.optional(S.String),
+          adsPersonalizationEnabled: S.optional(S.Boolean),
+          customerId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaGoogleAdsLink" });
   }
@@ -10160,13 +10168,13 @@ function __c129(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          defaultValue: S.optional(__S(4128, __c129, 0)),
           countingMethod: S.optional(S.String),
           custom: S.optional(S.Boolean),
+          createTime: S.optional(S.String),
           name: S.optional(S.String),
           deletable: S.optional(S.Boolean),
-          defaultValue: S.optional(__S(4128, __c129, 0)),
           eventName: S.optional(S.String),
-          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaKeyEvent" });
   }
@@ -10228,28 +10236,28 @@ function __c133(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          day: S.optional(S.Number),
           year: S.optional(S.Number),
           month: S.optional(S.Number),
+          day: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleTypeDate" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          startDate: S.optional(__S(4256, __c133, 0)),
           endDate: S.optional(__S(4256, __c133, 0)),
+          startDate: S.optional(__S(4256, __c133, 0)),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaReportingDataAnnotationDateRange" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          systemGenerated: S.optional(S.Boolean),
-          color: S.optional(S.String),
           title: S.optional(S.String),
-          name: S.optional(S.String),
-          annotationDate: S.optional(__S(4256, __c133, 0)),
+          systemGenerated: S.optional(S.Boolean),
           annotationDateRange: S.optional(__S(4257, __c133, 1)),
+          annotationDate: S.optional(__S(4256, __c133, 0)),
+          description: S.optional(S.String),
+          name: S.optional(S.String),
+          color: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaReportingDataAnnotation" });
   }
@@ -10278,8 +10286,8 @@ function __c135(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sourceProperty: S.optional(S.String),
           name: S.optional(S.String),
+          sourceProperty: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaRollupPropertySourceLink" });
   }
@@ -10308,13 +10316,13 @@ function __c137(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          advertiserDisplayName: S.optional(S.String),
+          costDataSharingEnabled: S.optional(S.Boolean),
           adsPersonalizationEnabled: S.optional(S.Boolean),
+          campaignDataSharingEnabled: S.optional(S.Boolean),
           advertiserId: S.optional(S.String),
           name: S.optional(S.String),
-          costDataSharingEnabled: S.optional(S.Boolean),
-          campaignDataSharingEnabled: S.optional(S.Boolean),
           siteStatsSharingEnabled: S.optional(S.Boolean),
+          advertiserDisplayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaSearchAds360Link" });
   }
@@ -10324,7 +10332,7 @@ function __c138(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4455, __c139, 7),
+          __S(4454, __c139, 6),
           S.Struct({
             parent: S.String.pipe(T.Label()),
           }),
@@ -10343,52 +10351,42 @@ function __c139(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          caseSensitive: S.optional(S.Boolean),
-          value: S.optional(S.String),
-          matchType: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier: "GoogleAnalyticsAdminV1alphaSubpropertyEventFilterConditionStringFilter",
-      });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           nullFilter: S.optional(S.Boolean),
+          stringFilter: S.optional(__S(3904, __c122, 0)),
           fieldName: S.optional(S.String),
-          stringFilter: S.optional(__S(4448, __c139, 0)),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaSubpropertyEventFilterCondition" });
+    case 1:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(4451, __c139, 3)));
     case 2:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(4452, __c139, 4)));
+      return S.suspend(() =>
+        S.Struct({
+          filterExpressions: S.optional(__S(4449, __c139, 1)),
+        }),
+      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaSubpropertyEventFilterExpressionList" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          filterExpressions: S.optional(__S(4450, __c139, 2)),
+          filterCondition: S.optional(__S(4448, __c139, 0)),
+          notExpression: S.optional(__S(4451, __c139, 3)),
+          orGroup: S.optional(__S(4450, __c139, 2)),
         }),
-      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaSubpropertyEventFilterExpressionList" });
+      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaSubpropertyEventFilterExpression" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          filterCondition: S.optional(__S(4449, __c139, 1)),
-          orGroup: S.optional(__S(4451, __c139, 3)),
-          notExpression: S.optional(__S(4452, __c139, 4)),
-        }),
-      ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaSubpropertyEventFilterExpression" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
           filterClauseType: S.optional(S.String),
-          filterExpression: S.optional(__S(4452, __c139, 4)),
+          filterExpression: S.optional(__S(4451, __c139, 3)),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaSubpropertyEventFilterClause" });
+    case 5:
+      return S.Array(__S(4452, __c139, 4));
     case 6:
-      return S.Array(__S(4453, __c139, 5));
-    case 7:
       return S.suspend(() =>
         S.Struct({
+          filterClauses: S.optional(__S(4453, __c139, 5)),
           applyToProperty: S.optional(S.String),
           name: S.optional(S.String),
-          filterClauses: S.optional(__S(4454, __c139, 6)),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaSubpropertyEventFilter" });
   }
@@ -10415,8 +10413,8 @@ function __c140(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          rollupProperty: S.optional(__S(2816, __c88, 0)),
           rollupPropertySourceLinks: S.optional(__S(4512, __c141, 0)),
+          rollupProperty: S.optional(__S(2816, __c88, 0)),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaCreateRollupPropertyResponse" });
   }
@@ -10538,12 +10536,12 @@ function __c148(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          campaignDataSharingEnabled: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          adsPersonalizationEnabled: S.optional(S.Boolean),
-          advertiserDisplayName: S.optional(S.String),
           advertiserId: S.optional(S.String),
           costDataSharingEnabled: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          campaignDataSharingEnabled: S.optional(S.Boolean),
+          adsPersonalizationEnabled: S.optional(S.Boolean),
+          advertiserDisplayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaDisplayVideo360AdvertiserLink" });
   }
@@ -10892,13 +10890,13 @@ function __c170(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          regionCode: S.optional(S.String),
-          updateTime: S.optional(S.String),
+          deleted: S.optional(S.Boolean),
           gmpOrganization: S.optional(S.String),
+          updateTime: S.optional(S.String),
           name: S.optional(S.String),
           createTime: S.optional(S.String),
+          regionCode: S.optional(S.String),
           displayName: S.optional(S.String),
-          deleted: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAccount" });
   }
@@ -10957,10 +10955,10 @@ function __c174(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          otherConversionEventLookbackWindow: S.optional(S.String),
-          name: S.optional(S.String),
           acquisitionConversionEventLookbackWindow: S.optional(S.String),
+          name: S.optional(S.String),
           reportingAttributionModel: S.optional(S.String),
+          otherConversionEventLookbackWindow: S.optional(S.String),
           adsWebConversionDataExportScope: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAttributionSettings" });
@@ -10987,10 +10985,10 @@ function __c176(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          queryParameterRedactionEnabled: S.optional(S.Boolean),
-          emailRedactionEnabled: S.optional(S.Boolean),
           queryParameterKeys: S.optional(__S(6464, __c202, 0)),
           name: S.optional(S.String),
+          queryParameterRedactionEnabled: S.optional(S.Boolean),
+          emailRedactionEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaDataRedactionSettings" });
   }
@@ -11017,8 +11015,8 @@ function __c178(j: number): any {
       return S.suspend(() =>
         S.Struct({
           eventDataRetention: S.optional(S.String),
-          name: S.optional(S.String),
           userDataRetention: S.optional(S.String),
+          name: S.optional(S.String),
           resetUserDataOnNewActivity: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaDataRetentionSettings" });
@@ -11041,12 +11039,12 @@ function __c179(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           sharingWithGoogleSupportEnabled: S.optional(S.Boolean),
-          sharingWithOthersEnabled: S.optional(S.Boolean),
+          name: S.optional(S.String),
           sharingWithGoogleAssignedSalesEnabled: S.optional(S.Boolean),
-          sharingWithGoogleAnySalesEnabled: S.optional(S.Boolean),
+          sharingWithOthersEnabled: S.optional(S.Boolean),
           sharingWithGoogleProductsEnabled: S.optional(S.Boolean),
+          sharingWithGoogleAnySalesEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaDataSharingSettings" });
   }
@@ -11073,16 +11071,16 @@ function __c181(j: number): any {
       return S.suspend(() =>
         S.Struct({
           outboundClicksEnabled: S.optional(S.Boolean),
-          videoEngagementEnabled: S.optional(S.Boolean),
-          formInteractionsEnabled: S.optional(S.Boolean),
-          streamEnabled: S.optional(S.Boolean),
-          name: S.optional(S.String),
+          pageChangesEnabled: S.optional(S.Boolean),
+          scrollsEnabled: S.optional(S.Boolean),
           searchQueryParameter: S.optional(S.String),
           uriQueryParameter: S.optional(S.String),
-          siteSearchEnabled: S.optional(S.Boolean),
-          scrollsEnabled: S.optional(S.Boolean),
-          pageChangesEnabled: S.optional(S.Boolean),
+          videoEngagementEnabled: S.optional(S.Boolean),
+          name: S.optional(S.String),
           fileDownloadsEnabled: S.optional(S.Boolean),
+          siteSearchEnabled: S.optional(S.Boolean),
+          streamEnabled: S.optional(S.Boolean),
+          formInteractionsEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaEnhancedMeasurementSettings" });
   }
@@ -11131,9 +11129,9 @@ function __c184(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          consent: S.optional(S.String),
           name: S.optional(S.String),
+          consent: S.optional(S.String),
+          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaGoogleSignalsSettings" });
   }
@@ -11371,8 +11369,8 @@ function __c199(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accessBinding: S.optional(__S(6496, __c203, 0)),
           parent: S.optional(S.String),
+          accessBinding: S.optional(__S(6496, __c203, 0)),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaCreateAccessBindingRequest" });
     case 1:
@@ -11412,9 +11410,9 @@ function __c203(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          roles: S.optional(__S(6464, __c202, 0)),
           user: S.optional(S.String),
           name: S.optional(S.String),
-          roles: S.optional(__S(6464, __c202, 0)),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaAccessBinding" });
   }

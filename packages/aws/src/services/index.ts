@@ -309,6 +309,7 @@ export * as Organizations from "./organizations.ts";
 export * as Osis from "./osis.ts";
 export * as Outposts from "./outposts.ts";
 export * as PartnercentralAccount from "./partnercentral-account.ts";
+export * as PartnercentralAnalytics from "./partnercentral-analytics.ts";
 export * as PartnercentralBenefits from "./partnercentral-benefits.ts";
 export * as PartnercentralChannel from "./partnercentral-channel.ts";
 export * as PartnercentralMarketing from "./partnercentral-marketing.ts";

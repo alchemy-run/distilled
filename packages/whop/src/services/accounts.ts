@@ -2056,10 +2056,16 @@ export interface GetAccountPreferencesResponse {
   cards_auto_top_up: boolean;
   /** Whether Whop Card notifications reach this account's team. `true` by default, including when the account has no cards balance. Set it to `false` to stop every card email and push notification for the account -- application status, verification and action-required alerts, card-ready alerts, declines, large charges, and cashback summaries. Cardholder onboarding invitations still send, because they carry the only link an invited cardholder can onboard with. Requesting a card is rejected while notifications are off, since the request reaches nobody. Cards on personal accounts are unaffected. */
   cards_notifications: boolean;
-  /** Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released when the subaccount's balance is back to zero. Refunds on its subaccounts may also take them negative by up to this account's available balance. Once it is on, only Whop can turn it off. `null` when the account has no subaccounts. */
+  /** Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released back to this account when the subaccount's balance is back to zero. A reserve still held 180 days later is paid to the subaccount and never comes back to this account. The 180 days start when the subaccount went negative or when this was turned on, whichever is later. Refunds on its subaccounts may also take them negative by up to this account's available balance. Once it is on, only Whop can turn it off. `null` when the account has no subaccounts. */
   covers_subaccount_negative_balances: boolean | null;
   /** The saved customer tracking settings for the hosted tracking page and Element, with defaults applied. `null` until set; tracking is off unless `enabled` is `true`. */
   customer_tracking: CustomerTrackingPreferences | null;
+  /** Whether Whop has locked `dispute_alert_auto_refund_threshold_usd`, so the account cannot change it. */
+  dispute_alert_auto_refund_locked: boolean;
+  /** The lowest `dispute_alert_auto_refund_threshold_usd` the account can set. It is higher for accounts under 60 days old. */
+  dispute_alert_auto_refund_minimum_usd: number;
+  /** Dispute alerts on payments up to this amount in USD are refunded automatically. Equals `dispute_alert_auto_refund_minimum_usd` until the account sets its own. */
+  dispute_alert_auto_refund_threshold_usd: number;
   /** Whether Whop assembles and files the evidence response when this account's payments are disputed. Off by default; enabling it also opts the account into the success fee charged only on disputes it wins. */
   dispute_fighter_enabled: boolean;
   /** Whether Economic Intelligence is on for the account. It turns off automatically at `economic_intelligence_ends_at`. */
@@ -2170,7 +2176,7 @@ export interface SuspensionAppealSubject {
   suspended_at: string | null;
   /** Why the account was suspended. `null` when the suspension has no current code. */
   suspension_code: SuspensionAppealSubjectSuspensionCode | null;
-  /** Where the account holder's sanctioned location is, as an ISO 3166-1 alpha-2 code. `UA` means one of the sanctioned regions of Ukraine, not the whole country. Null unless the code is `sanctions` and that location is sanctioned. */
+  /** Always `null`. Whop no longer shares the location behind a suspension. */
   suspension_country: string | null;
   /** Why the account was suspended, as one sentence written for the account holder in the request's locale. `null` when the account is not suspended. Also `null` for a personal account that has no current `suspension_code` but has a reason on file. */
   suspension_explanation: string | null;
@@ -2195,14 +2201,15 @@ export interface ListAccountReservesRequest {
   /** Account ID, prefixed `biz_`. */
   account_id: string;
 }
-/** Why this part of the balance is held. `regular` is the account's standing risk reserve. `bnpl` and `sequra` cover buy-now-pay-later settlement. `preshipment_hold` covers a physical order that has not shipped yet. `fraud_hold` is held while activity is reviewed. `subaccount_negative_balances` is held by a platform for the negative balances of its sub-accounts. */
+/** Why this part of the balance is held. `regular` is the account's standing risk reserve. `bnpl` and `sequra` cover buy-now-pay-later settlement. `preshipment_hold` covers a physical order that has not shipped yet. `fraud_hold` is held while activity is reviewed. `subaccount_negative_balances` covers a platform's negative sub-accounts. `platform_collateral` is security for a platform's sub-accounts. */
 export type AccountReserveTypeType =
   | "regular"
   | "bnpl"
   | "sequra"
   | "fraud_hold"
   | "preshipment_hold"
-  | "subaccount_negative_balances";
+  | "subaccount_negative_balances"
+  | "platform_collateral";
 export interface AccountReserveType {
   /** Amount held for this reason, in native units, as a decimal string. */
   amount: string;
@@ -2210,7 +2217,7 @@ export interface AccountReserveType {
   hold_period_days: number | null;
   /** Percentage of each incoming payment currently held for this reason, or `null` when the reason is not a percentage of anything. Money already held keeps the release date it was given, which `unlocks_by_date` reflects. */
   percentage: number | null;
-  /** Why this part of the balance is held. `regular` is the account's standing risk reserve. `bnpl` and `sequra` cover buy-now-pay-later settlement. `preshipment_hold` covers a physical order that has not shipped yet. `fraud_hold` is held while activity is reviewed. `subaccount_negative_balances` is held by a platform for the negative balances of its sub-accounts. */
+  /** Why this part of the balance is held. `regular` is the account's standing risk reserve. `bnpl` and `sequra` cover buy-now-pay-later settlement. `preshipment_hold` covers a physical order that has not shipped yet. `fraud_hold` is held while activity is reviewed. `subaccount_negative_balances` covers a platform's negative sub-accounts. `platform_collateral` is security for a platform's sub-accounts. */
   type: AccountReserveTypeType;
 }
 export type AccountReserveByTypeList = Array<AccountReserveType>;
@@ -3851,7 +3858,7 @@ export interface UpdateAccountPreferencesRequest {
   cards_auto_top_up?: boolean | undefined;
   /** Whether Whop Card notifications reach this account's team. Set it to `false` to stop every card email and push notification for the account -- application status, verification and action-required alerts, card-ready alerts, declines, large charges, and cashback summaries. Cardholder onboarding invitations still send, because they carry the only link an invited cardholder can onboard with. Requesting a card is rejected while notifications are off, since the request reaches nobody. Cards on personal accounts are unaffected. Requires a cards balance on the account and the `payout:account:update` scope on your API key. */
   cards_notifications?: boolean | undefined;
-  /** Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released when the subaccount's balance is back to zero. Once it is on, only Whop can turn it off. Only accounts with subaccounts can set it. Requires the `payout:account:update` scope on your API key. */
+  /** Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released back to this account when the subaccount's balance is back to zero. A reserve still held 180 days later is paid to the subaccount and never comes back to this account. The 180 days start when the subaccount went negative or when this was turned on, whichever is later. Once it is on, only Whop can turn it off. Only accounts with subaccounts can set it. Requires the `payout:account:update` scope on your API key. */
   covers_subaccount_negative_balances?: boolean | undefined;
   /** Customer tracking settings for the hosted tracking page and Element, replaced as a whole: fields left out are reset to their defaults. Pass null to clear them, which turns tracking off. Requires the `company:manage_checkout` scope on your API key. */
   customer_tracking?: UpdateAccountPreferencesRequestCustomerTracking | null | undefined;
@@ -4099,10 +4106,16 @@ export interface UpdateAccountPreferencesResponse {
   cards_auto_top_up: boolean;
   /** Whether Whop Card notifications reach this account's team. `true` by default, including when the account has no cards balance. Set it to `false` to stop every card email and push notification for the account -- application status, verification and action-required alerts, card-ready alerts, declines, large charges, and cashback summaries. Cardholder onboarding invitations still send, because they carry the only link an invited cardholder can onboard with. Requesting a card is rejected while notifications are off, since the request reaches nobody. Cards on personal accounts are unaffected. */
   cards_notifications: boolean;
-  /** Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released when the subaccount's balance is back to zero. Refunds on its subaccounts may also take them negative by up to this account's available balance. Once it is on, only Whop can turn it off. `null` when the account has no subaccounts. */
+  /** Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released back to this account when the subaccount's balance is back to zero. A reserve still held 180 days later is paid to the subaccount and never comes back to this account. The 180 days start when the subaccount went negative or when this was turned on, whichever is later. Refunds on its subaccounts may also take them negative by up to this account's available balance. Once it is on, only Whop can turn it off. `null` when the account has no subaccounts. */
   covers_subaccount_negative_balances: boolean | null;
   /** The saved customer tracking settings for the hosted tracking page and Element, with defaults applied. `null` until set; tracking is off unless `enabled` is `true`. */
   customer_tracking: CustomerTrackingPreferences | null;
+  /** Whether Whop has locked `dispute_alert_auto_refund_threshold_usd`, so the account cannot change it. */
+  dispute_alert_auto_refund_locked: boolean;
+  /** The lowest `dispute_alert_auto_refund_threshold_usd` the account can set. It is higher for accounts under 60 days old. */
+  dispute_alert_auto_refund_minimum_usd: number;
+  /** Dispute alerts on payments up to this amount in USD are refunded automatically. Equals `dispute_alert_auto_refund_minimum_usd` until the account sets its own. */
+  dispute_alert_auto_refund_threshold_usd: number;
   /** Whether Whop assembles and files the evidence response when this account's payments are disputed. Off by default; enabling it also opts the account into the success fee charged only on disputes it wins. */
   dispute_fighter_enabled: boolean;
   /** Whether Economic Intelligence is on for the account. It turns off automatically at `economic_intelligence_ends_at`. */
@@ -4903,6 +4916,9 @@ function __c5(j: number): any {
           cards_notifications: S.Boolean,
           covers_subaccount_negative_balances: S.NullOr(S.Boolean),
           customer_tracking: S.NullOr(__S(167, __c5, 7)),
+          dispute_alert_auto_refund_locked: S.Boolean,
+          dispute_alert_auto_refund_minimum_usd: S.Number,
+          dispute_alert_auto_refund_threshold_usd: S.Number,
           dispute_fighter_enabled: S.Boolean,
           economic_intelligence: S.Boolean,
           economic_intelligence_auto_renew: S.Boolean,

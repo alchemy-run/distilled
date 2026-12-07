@@ -90,10 +90,10 @@ export interface CreateChallengeRequest {
 }
 /** The wrapper message of any data and its signature. */
 export interface SignedData {
-  /** The data to be signed. */
-  data?: string | undefined;
   /** The signature of the data field. */
   signature?: string | undefined;
+  /** The data to be signed. */
+  data?: string | undefined;
 }
 /** Result message for VerifiedAccess.CreateChallenge. */
 export interface Challenge {
@@ -114,14 +114,14 @@ export interface VerifyChallengeRequest extends VerifyChallengeResponseRequest {
 export interface VerifyChallengeResponseResult {
   /** Device enrollment id is returned in this field (for the machine response only). */
   deviceEnrollmentId?: string | undefined;
+  /** Attested device id (ADID) of the device, read from the verified data. */
+  attestedDeviceId?: string | undefined;
   /** Device permanent id is returned in this field (for the machine response only). */
   devicePermanentId?: string | undefined;
   /** For EMCert check, device permanent id is returned here. For EUCert check, signed_public_key_and_challenge [base64 encoded] is returned if present, otherwise empty string is returned. This field is deprecated, please use device_permanent_id or signed_public_key_and_challenge fields. */
   verificationOutput?: string | undefined;
   /** Certificate Signing Request (in the SPKAC format, base64 encoded) is returned in this field. This field will be set only if device has included CSR in its challenge response. (the option to include CSR is now available for both user and machine responses) */
   signedPublicKeyAndChallenge?: string | undefined;
-  /** Attested device id (ADID) of the device, read from the verified data. */
-  attestedDeviceId?: string | undefined;
 }
 export type CreateChallengeError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** CreateChallenge API */
@@ -190,8 +190,8 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.String),
           signature: S.optional(S.String),
+          data: S.optional(S.String),
         }),
       ).annotate({ identifier: "SignedData" });
   }
@@ -219,10 +219,10 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           deviceEnrollmentId: S.optional(S.String),
+          attestedDeviceId: S.optional(S.String),
           devicePermanentId: S.optional(S.String),
           verificationOutput: S.optional(S.String),
           signedPublicKeyAndChallenge: S.optional(S.String),
-          attestedDeviceId: S.optional(S.String),
         }),
       ).annotate({ identifier: "VerifyChallengeResponseResult" });
   }

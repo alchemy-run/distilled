@@ -713,3 +713,48 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-mastodon.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/limrun/specs/spec-mirror-limrun"]
+	path = packages/limrun/specs/spec-mirror-limrun
+	url = https://github.com/distilled-mirror/spec-mirror-limrun.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/executor/specs/spec-mirror-executor"]
+	path = packages/executor/specs/spec-mirror-executor
+	url = https://github.com/distilled-mirror/spec-mirror-executor.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/clawhub/specs/spec-mirror-clawhub"]
+	path = packages/clawhub/specs/spec-mirror-clawhub
+	url = https://github.com/distilled-mirror/spec-mirror-clawhub.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/shotstack/specs/spec-mirror-shotstack"]
+	path = packages/shotstack/specs/spec-mirror-shotstack
+	url = https://github.com/distilled-mirror/spec-mirror-shotstack.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/dev-to/specs/spec-mirror-dev-to"]
+	path = packages/dev-to/specs/spec-mirror-dev-to
+	url = https://github.com/distilled-mirror/spec-mirror-dev-to.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/reddit-ads/specs/spec-mirror-reddit-ads"]
+	path = packages/reddit-ads/specs/spec-mirror-reddit-ads
+	url = https://github.com/distilled-mirror/spec-mirror-reddit-ads.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/hashnode/specs/spec-mirror-hashnode"]
+	path = packages/hashnode/specs/spec-mirror-hashnode
+	url = https://github.com/distilled-mirror/spec-mirror-hashnode.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/multica/specs/spec-mirror-multica"]
+	path = packages/multica/specs/spec-mirror-multica
+	url = https://github.com/distilled-mirror/spec-mirror-multica.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/mcp-registry/specs/spec-mirror-mcp-registry"]
+	path = packages/mcp-registry/specs/spec-mirror-mcp-registry
+	url = https://github.com/distilled-mirror/spec-mirror-mcp-registry.git
+	ignore = dirty
+	shallow = true

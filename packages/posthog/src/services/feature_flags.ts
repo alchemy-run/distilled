@@ -1346,7 +1346,7 @@ export type UpdateFeatureFlagRequestTagsList = Array<unknown>;
 export type UpdateFeatureFlagRequestEvaluationContextsList = Array<unknown>;
 export type UpdateFeatureFlagRequestAnalyticsDashboardsList = Array<number>;
 /** * `feature_flags` - feature_flags * `experiments` - experiments * `surveys` - surveys * `early_access_features` - early_access_features * `web_experiments` - web_experiments * `product_tours` - product_tours */
-export type FeatureFlagCreationContextEnum =
+export type CreationContextEnum =
   | "feature_flags"
   | "experiments"
   | "surveys"
@@ -1377,7 +1377,7 @@ export interface UpdateFeatureFlagRequest {
   analytics_dashboards?: UpdateFeatureFlagRequestAnalyticsDashboardsList | undefined;
   has_enriched_analytics?: boolean | null | undefined;
   /** Indicates the origin product of the feature flag. Choices: 'feature_flags', 'experiments', 'surveys', 'early_access_features', 'web_experiments', 'product_tours'. * `feature_flags` - feature_flags * `experiments` - experiments * `surveys` - surveys * `early_access_features` - early_access_features * `web_experiments` - web_experiments * `product_tours` - product_tours */
-  creation_context?: FeatureFlagCreationContextEnum | (string & {}) | undefined;
+  creation_context?: CreationContextEnum | (string & {}) | undefined;
   is_remote_configuration?: boolean | null | undefined;
   has_encrypted_payloads?: boolean | null | undefined;
   /** Specifies where this feature flag should be evaluated * `server` - Server * `client` - Client * `all` - All */

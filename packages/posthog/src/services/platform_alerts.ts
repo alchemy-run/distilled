@@ -72,12 +72,12 @@ export class NotFound
 export type ErrorTrackingPlatformAlertFiltersPropertiesItemMap = {
   [key: string]: unknown | undefined;
 };
-/** Property filters on the exception event. Every filter must match. */
+/** Property filters on the exception event. Every filter must match. At most 20 filters. */
 export type ErrorTrackingPlatformAlertFiltersPropertiesList =
   Array<ErrorTrackingPlatformAlertFiltersPropertiesItemMap>;
 /** Which issues and exceptions the alert announces, in the shape error tracking's destinations use. */
 export interface ErrorTrackingPlatformAlertFilters {
-  /** Property filters on the exception event. Every filter must match. */
+  /** Property filters on the exception event. Every filter must match. At most 20 filters. */
   properties?: ErrorTrackingPlatformAlertFiltersPropertiesList | undefined;
 }
 export type ErrorTrackingPlatformAlertTrigger =
@@ -917,6 +917,8 @@ export type PlatformAlertConfigurationAlertsList = Array<PlatformAlert>;
 export type PlatformAlertConfigurationLabelsMap = { [key: string]: string | undefined };
 /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
 export type PlatformAlertConfigurationAnnotationsMap = { [key: string]: string | undefined };
+/** When each infrastructure-as-code client last read or changed this alert, keyed by client name, such as `terraform`. A Terraform run reads every alert it manages, so a recent time means Terraform still manages the alert. Empty when no such client has read or changed it. A Terraform provider older than 1.1.6 also stamps an alert when a plan imports it, even if nobody applies that import. */
+export type PlatformAlertConfigurationManagedViaMap = { [key: string]: string | undefined };
 /** * `human` - Human * `service_account` - Service account */
 export type UserTypeEnum = "human" | "service_account";
 export type UserBasicHedgehogConfigMap = { [key: string]: unknown | undefined };
@@ -1027,6 +1029,8 @@ export interface PlatformAlertConfiguration {
   labels: PlatformAlertConfigurationLabelsMap;
   /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
   annotations: PlatformAlertConfigurationAnnotationsMap;
+  /** When each infrastructure-as-code client last read or changed this alert, keyed by client name, such as `terraform`. A Terraform run reads every alert it manages, so a recent time means Terraform still manages the alert. Empty when no such client has read or changed it. A Terraform provider older than 1.1.6 also stamps an alert when a plan imports it, even if nobody applies that import. */
+  managed_via: PlatformAlertConfigurationManagedViaMap;
   /** Who created the alert. Null when it was created by a system or the user is gone. Set on reads of the list and of one alert. */
   created_by: UserBasic | null;
   /** When the alert was last checked. Null when it has not been checked, or when its check history could not be read. */
@@ -1124,6 +1128,22 @@ export interface GetPlatformAlertRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   id: string;
+}
+export interface GetPlatformAlertsFacetRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+}
+export interface PlatformAlertSourceKindFacetValue {
+  /** The source kind, as `source_kind` takes it. * `logs` - Logs * `insight` - Insight * `warehouse_source` - Warehouse source * `warehouse_destination` - Warehouse destination * `metrics` - Metrics * `traces` - Traces * `error_tracking` - Error tracking */
+  value: PlatformAlertConfigurationSourceKindEnum;
+  /** How many alerts are of this source kind. */
+  count: number;
+}
+/** Each source kind with at least one alert. */
+export type PlatformAlertFacetsSourceKindsList = Array<PlatformAlertSourceKindFacetValue>;
+export interface PlatformAlertFacets {
+  /** Each source kind with at least one alert. */
+  source_kinds: PlatformAlertFacetsSourceKindsList;
 }
 export type ListPlatformAlertsRequestSourceKind =
   | "logs"
@@ -1795,8 +1815,8 @@ export const createPlatformAlert: API.OperationMethod<
   CreatePlatformAlertError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<CreatePlatformAlertRequest>,
-  output: __S(216, __c13, 8) as any as S.Schema<PlatformAlertConfiguration>,
+  input: __S(144, __c9, 0) as any as S.Schema<CreatePlatformAlertRequest>,
+  output: __S(232, __c14, 8) as any as S.Schema<PlatformAlertConfiguration>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1818,8 +1838,8 @@ export const createPlatformAlertsDestination: API.OperationMethod<
   CreatePlatformAlertsDestinationError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<CreatePlatformAlertsDestinationRequest>,
-  output: __S(240, __c15, 0) as any as S.Schema<PlatformAlertDestination>,
+  input: __S(240, __c15, 0) as any as S.Schema<CreatePlatformAlertsDestinationRequest>,
+  output: __S(256, __c16, 0) as any as S.Schema<PlatformAlertDestination>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1841,8 +1861,8 @@ export const createPlatformAlertsSnooze: API.OperationMethod<
   CreatePlatformAlertsSnoozeError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<CreatePlatformAlertsSnoozeRequest>,
-  output: __S(216, __c13, 8) as any as S.Schema<PlatformAlertConfiguration>,
+  input: __S(272, __c17, 0) as any as S.Schema<CreatePlatformAlertsSnoozeRequest>,
+  output: __S(232, __c14, 8) as any as S.Schema<PlatformAlertConfiguration>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1864,8 +1884,8 @@ export const createPlatformAlertsSnoozeGroup: API.OperationMethod<
   CreatePlatformAlertsSnoozeGroupError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<CreatePlatformAlertsSnoozeGroupRequest>,
-  output: __S(161, __c10, 1) as any as S.Schema<PlatformAlert>,
+  input: __S(288, __c18, 0) as any as S.Schema<CreatePlatformAlertsSnoozeGroupRequest>,
+  output: __S(177, __c11, 1) as any as S.Schema<PlatformAlert>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1882,14 +1902,32 @@ export const getPlatformAlert: API.OperationMethod<
   GetPlatformAlertError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<GetPlatformAlertRequest>,
-  output: __S(216, __c13, 8) as any as S.Schema<PlatformAlertConfiguration>,
+  input: __S(304, __c19, 0) as any as S.Schema<GetPlatformAlertRequest>,
+  output: __S(232, __c14, 8) as any as S.Schema<PlatformAlertConfiguration>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetPlatformAlert",
+}));
+
+export type GetPlatformAlertsFacetError = PosthogOpError;
+/** Count alerts for each filter value How many alerts are of each source kind, as `source_kind` filters on it. The counts cover every alert the caller can read, and no filter narrows them. */
+export const getPlatformAlertsFacet: API.OperationMethod<
+  GetPlatformAlertsFacetRequest,
+  PlatformAlertFacets,
+  GetPlatformAlertsFacetError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(320, __c20, 0) as any as S.Schema<GetPlatformAlertsFacetRequest>,
+  output: __S(323, __c20, 3) as any as S.Schema<PlatformAlertFacets>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPlatformAlertsFacet",
 }));
 
 export type ListPlatformAlertsError = PosthogOpError;
@@ -1900,8 +1938,8 @@ export const listPlatformAlerts: API.OperationMethod<
   ListPlatformAlertsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<ListPlatformAlertsRequest>,
-  output: __S(306, __c19, 2) as any as S.Schema<PaginatedPlatformAlertConfigurationList>,
+  input: __S(0, __c0, 0) as any as S.Schema<ListPlatformAlertsRequest>,
+  output: __S(2, __c0, 2) as any as S.Schema<PaginatedPlatformAlertConfigurationList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1918,8 +1956,8 @@ export const listPlatformAlertsDestinations: API.OperationMethod<
   ListPlatformAlertsDestinationsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<ListPlatformAlertsDestinationsRequest>,
-  output: __S(2, __c0, 2) as any as S.Schema<ListPlatformAlertsDestinationsResponse>,
+  input: __S(16, __c1, 0) as any as S.Schema<ListPlatformAlertsDestinationsRequest>,
+  output: __S(18, __c1, 2) as any as S.Schema<ListPlatformAlertsDestinationsResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1936,8 +1974,8 @@ export const listPlatformAlertsEvents: API.OperationMethod<
   ListPlatformAlertsEventsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<ListPlatformAlertsEventsRequest>,
-  output: __S(19, __c1, 3) as any as S.Schema<ListPlatformAlertsEventsResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<ListPlatformAlertsEventsRequest>,
+  output: __S(35, __c2, 3) as any as S.Schema<ListPlatformAlertsEventsResponse>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1958,8 +1996,8 @@ export const platformAlertsDestinationsDeleteCreate: API.OperationMethod<
   PlatformAlertsDestinationsDeleteCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<PlatformAlertsDestinationsDeleteCreateRequest>,
-  output: __S(48, __c3, 0) as any as S.Schema<PlatformAlertsDestinationsDeleteCreateResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<PlatformAlertsDestinationsDeleteCreateRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<PlatformAlertsDestinationsDeleteCreateResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1976,8 +2014,8 @@ export const platformAlertsDestroy: API.OperationMethod<
   PlatformAlertsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<PlatformAlertsDestroyRequest>,
-  output: __S(48, __c3, 0) as any as S.Schema<PlatformAlertsDestroyResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<PlatformAlertsDestroyRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<PlatformAlertsDestroyResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1999,8 +2037,8 @@ export const platformAlertsResetCreate: API.OperationMethod<
   PlatformAlertsResetCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<PlatformAlertsResetCreateRequest>,
-  output: __S(216, __c13, 8) as any as S.Schema<PlatformAlertConfiguration>,
+  input: __S(96, __c6, 0) as any as S.Schema<PlatformAlertsResetCreateRequest>,
+  output: __S(232, __c14, 8) as any as S.Schema<PlatformAlertConfiguration>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2017,8 +2055,8 @@ export const updatePlatformAlert: API.OperationMethod<
   UpdatePlatformAlertError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<UpdatePlatformAlertRequest>,
-  output: __S(216, __c13, 8) as any as S.Schema<PlatformAlertConfiguration>,
+  input: __S(112, __c7, 0) as any as S.Schema<UpdatePlatformAlertRequest>,
+  output: __S(232, __c14, 8) as any as S.Schema<PlatformAlertConfiguration>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2035,8 +2073,8 @@ export const updatePlatformAlertsPartial: API.OperationMethod<
   UpdatePlatformAlertsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<UpdatePlatformAlertsPartialRequest>,
-  output: __S(216, __c13, 8) as any as S.Schema<PlatformAlertConfiguration>,
+  input: __S(128, __c8, 0) as any as S.Schema<UpdatePlatformAlertsPartialRequest>,
+  output: __S(232, __c14, 8) as any as S.Schema<PlatformAlertConfiguration>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2052,6 +2090,34 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          created_by: S.optional(S.String.pipe(T.Query())),
+          legacy_configuration_id: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
+          source_kind: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/api/projects/{project_id}/platform_alerts/", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListPlatformAlertsRequest" });
+    case 1:
+      return S.Array(__S(232, __c14, 8));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.Number,
+          next: S.optional(S.NullOr(S.String)),
+          previous: S.optional(S.NullOr(S.String)),
+          results: __S(1, __c0, 1),
+        }),
+      ).annotate({ identifier: "PaginatedPlatformAlertConfigurationList" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2062,14 +2128,14 @@ function __c0(j: number): any {
         ),
       ).annotate({ identifier: "ListPlatformAlertsDestinationsRequest" });
     case 1:
-      return S.Array(__S(240, __c15, 0));
+      return S.Array(__S(256, __c16, 0));
     case 2:
-      return S.suspend(() => __S(1, __c0, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(17, __c1, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListPlatformAlertsDestinationsResponse",
       });
   }
 }
-function __c1(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2095,25 +2161,25 @@ function __c1(j: number): any {
           value: S.NullOr(S.Number),
           error_message: S.NullOr(S.String),
           grouping_key: S.String,
-          condition: __S(176, __c11, 0),
+          condition: __S(192, __c12, 0),
         }),
       ).annotate({ identifier: "PlatformAlertEvent" });
     case 2:
-      return S.Array(__S(17, __c1, 1));
+      return S.Array(__S(33, __c2, 1));
     case 3:
-      return S.suspend(() => __S(18, __c1, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(34, __c2, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListPlatformAlertsEventsResponse",
       });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          destination_ids: __S(192, __c12, 0),
+          destination_ids: __S(208, __c13, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2124,7 +2190,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "PlatformAlertsDestinationsDeleteCreateRequest" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -2132,7 +2198,7 @@ function __c3(j: number): any {
       });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2149,7 +2215,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "PlatformAlertsDestroyRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2166,7 +2232,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "PlatformAlertsResetCreateRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2184,7 +2250,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "UpdatePlatformAlertRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2202,7 +2268,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "UpdatePlatformAlertsPartialRequest" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2215,13 +2281,13 @@ function __c8(j: number): any {
       ).annotate({ identifier: "CreatePlatformAlertRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
@@ -2234,30 +2300,30 @@ function __c10(j: number): any {
           firing_started_at: S.NullOr(S.String),
           last_notified_at: S.NullOr(S.String),
           snooze_until: S.NullOr(S.String),
-          labels: __S(160, __c10, 0),
+          labels: __S(176, __c11, 0),
         }),
       ).annotate({ identifier: "PlatformAlert" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.Unknown);
   }
 }
 function __c12(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.Record(S.String, S.Unknown);
   }
 }
 function __c13(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           mode: S.String,
-          keys: S.optional(__S(192, __c12, 0)),
+          keys: S.optional(__S(208, __c13, 0)),
           max_instances: S.optional(S.Number),
           on_overflow: S.optional(S.String),
         }),
@@ -2270,15 +2336,15 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "AlertScheduleRestrictionWindow" });
     case 2:
-      return S.Array(__S(209, __c13, 1));
+      return S.Array(__S(225, __c14, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          blocked_windows: S.optional(__S(210, __c13, 2)),
+          blocked_windows: S.optional(__S(226, __c14, 2)),
         }),
       ).annotate({ identifier: "AlertScheduleRestriction" });
     case 4:
-      return S.Array(__S(161, __c10, 1));
+      return S.Array(__S(177, __c11, 1));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -2290,7 +2356,7 @@ function __c13(j: number): any {
           last_name: S.optional(S.String),
           email: S.String,
           is_email_verified: S.optional(S.NullOr(S.Boolean)),
-          hedgehog_config: S.NullOr(__S(176, __c11, 0)),
+          hedgehog_config: S.NullOr(__S(192, __c12, 0)),
           role_at_organization: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "UserBasic" });
@@ -2304,7 +2370,7 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "PlatformAlertStateInterval" });
     case 7:
-      return S.Array(__S(214, __c13, 6));
+      return S.Array(__S(230, __c14, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -2313,7 +2379,7 @@ function __c13(j: number): any {
           enabled: S.Boolean,
           source_kind: S.String,
           alert_kind: S.String,
-          source_config: __S(176, __c11, 0),
+          source_config: __S(192, __c12, 0),
           check_interval_minutes: S.Number,
           recurrence_unit: S.NullOr(S.String),
           anchor_time: S.NullOr(S.String),
@@ -2321,11 +2387,11 @@ function __c13(j: number): any {
           datapoints_to_alarm: S.Number,
           cooldown_minutes: S.Number,
           send_resolved: S.Boolean,
-          schedule_restriction: S.NullOr(__S(211, __c13, 3)),
+          schedule_restriction: S.NullOr(__S(227, __c14, 3)),
           next_check_at: S.NullOr(S.String),
           consecutive_failures: S.Number,
           legacy_configuration_id: S.NullOr(S.String),
-          grouping: __S(208, __c13, 0),
+          grouping: __S(224, __c14, 0),
           snooze_until: S.NullOr(S.String),
           check_status: S.String,
           overflowed_groups: S.Number,
@@ -2333,19 +2399,20 @@ function __c13(j: number): any {
           owner: S.String,
           created_at: S.String,
           updated_at: S.String,
-          alerts: __S(212, __c13, 4),
-          labels: __S(160, __c10, 0),
-          annotations: __S(160, __c10, 0),
-          created_by: S.NullOr(__S(213, __c13, 5)),
+          alerts: __S(228, __c14, 4),
+          labels: __S(176, __c11, 0),
+          annotations: __S(176, __c11, 0),
+          managed_via: __S(176, __c11, 0),
+          created_by: S.NullOr(__S(229, __c14, 5)),
           last_checked_at: S.NullOr(S.String),
           last_error_message: S.NullOr(S.String),
-          state_timeline: __S(215, __c13, 7),
-          destination_types: __S(144, __c9, 0),
+          state_timeline: __S(231, __c14, 7),
+          destination_types: __S(160, __c10, 0),
         }),
       ).annotate({ identifier: "PlatformAlertConfiguration" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2360,7 +2427,7 @@ function __c14(j: number): any {
           pagerduty_routing_key: S.optional(S.String),
           pagerduty_severity: S.optional(S.String),
           pagerduty_region: S.optional(S.String),
-          event_kinds: S.optional(__S(144, __c9, 0)),
+          event_kinds: S.optional(__S(160, __c10, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2371,7 +2438,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "CreatePlatformAlertsDestinationRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2379,7 +2446,7 @@ function __c15(j: number): any {
           id: S.String,
           type: S.String,
           enabled: S.Boolean,
-          event_kinds: __S(144, __c9, 0),
+          event_kinds: __S(160, __c10, 0),
           slack_workspace_id: S.optional(S.Number),
           slack_channel_id: S.optional(S.String),
           slack_channel_name: S.optional(S.String),
@@ -2391,7 +2458,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "PlatformAlertDestination" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2409,7 +2476,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "CreatePlatformAlertsSnoozeRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2428,7 +2495,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "CreatePlatformAlertsSnoozeGroupRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2445,32 +2512,35 @@ function __c18(j: number): any {
       ).annotate({ identifier: "GetPlatformAlertRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          created_by: S.optional(S.String.pipe(T.Query())),
-          legacy_configuration_id: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          offset: S.optional(S.Number.pipe(T.Query())),
-          source_kind: S.optional(S.String.pipe(T.Query())),
         }).pipe(
-          T.Http({ method: "GET", uri: "/api/projects/{project_id}/platform_alerts/", code: 200 }),
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/platform_alerts/facets/",
+            code: 200,
+          }),
         ),
-      ).annotate({ identifier: "ListPlatformAlertsRequest" });
+      ).annotate({ identifier: "GetPlatformAlertsFacetRequest" });
     case 1:
-      return S.Array(__S(216, __c13, 8));
-    case 2:
       return S.suspend(() =>
         S.Struct({
+          value: S.String,
           count: S.Number,
-          next: S.optional(S.NullOr(S.String)),
-          previous: S.optional(S.NullOr(S.String)),
-          results: __S(305, __c19, 1),
         }),
-      ).annotate({ identifier: "PaginatedPlatformAlertConfigurationList" });
+      ).annotate({ identifier: "PlatformAlertSourceKindFacetValue" });
+    case 2:
+      return S.Array(__S(321, __c20, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          source_kinds: __S(322, __c20, 2),
+        }),
+      ).annotate({ identifier: "PlatformAlertFacets" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

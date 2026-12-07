@@ -91,6 +91,94 @@ export interface ActivateProjectsJobTriggersRequest {
   /** Request body */
   body?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
 }
+export type GooglePrivacyDlpV2DlpJobStateEnum =
+  | "JOB_STATE_UNSPECIFIED"
+  | "PENDING"
+  | "RUNNING"
+  | "DONE"
+  | "CANCELED"
+  | "FAILED"
+  | "ACTIVE";
+export type StringList = Array<string>;
+export type GooglePrivacyDlpV2ErrorExtraInfoEnum =
+  | "ERROR_INFO_UNSPECIFIED"
+  | "IMAGE_SCAN_UNAVAILABLE_IN_REGION"
+  | "FILE_STORE_CLUSTER_UNSUPPORTED";
+export type DocumentMap = { [key: string]: unknown | undefined };
+export type DocumentMapList = Array<DocumentMap>;
+/** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
+export interface GoogleRpcStatus {
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
+}
+/** Details information about an error encountered during job execution or the results of an unsuccessful activation of the JobTrigger. */
+export interface GooglePrivacyDlpV2Error {
+  /** The times the error occurred. List includes the oldest timestamp and the last 9 timestamps. */
+  timestamps?: StringList | undefined;
+  /** Additional information about the error. */
+  extraInfo?: GooglePrivacyDlpV2ErrorExtraInfoEnum | (string & {}) | undefined;
+  /** Detailed error codes and messages. */
+  details?: GoogleRpcStatus | undefined;
+}
+export type GooglePrivacyDlpV2ErrorList = Array<GooglePrivacyDlpV2Error>;
+export type GooglePrivacyDlpV2DlpJobTypeEnum =
+  | "DLP_JOB_TYPE_UNSPECIFIED"
+  | "INSPECT_JOB"
+  | "RISK_ANALYSIS_JOB";
+/** General identifier of a data field in a storage service. */
+export interface GooglePrivacyDlpV2FieldId {
+  /** Name describing the field. */
+  name?: string | undefined;
+}
+/** Compute numerical stats over an individual column, including number of distinct values and value count distribution. */
+export interface GooglePrivacyDlpV2CategoricalStatsConfig {
+  /** Field to compute categorical stats on. All column types are supported except for arrays and structs. However, it may be more informative to use NumericalStats when the field type is supported, depending on the data. */
+  field?: GooglePrivacyDlpV2FieldId | undefined;
+}
+export type GooglePrivacyDlpV2FieldIdList = Array<GooglePrivacyDlpV2FieldId>;
+/** l-diversity metric, used for analysis of reidentification risk. */
+export interface GooglePrivacyDlpV2LDiversityConfig {
+  /** Sensitive field for computing the l-value. */
+  sensitiveAttribute?: GooglePrivacyDlpV2FieldId | undefined;
+  /** Set of quasi-identifiers indicating how equivalence classes are defined for the l-diversity computation. When multiple fields are specified, they are considered a single composite key. */
+  quasiIds?: GooglePrivacyDlpV2FieldIdList | undefined;
+}
+/** Compute numerical stats over an individual column, including min, max, and quantiles. */
+export interface GooglePrivacyDlpV2NumericalStatsConfig {
+  /** Field to compute numerical stats on. Supported types are integer, float, date, datetime, timestamp, time. */
+  field?: GooglePrivacyDlpV2FieldId | undefined;
+}
+/** Message defining the location of a BigQuery table. A table is uniquely identified by its project_id, dataset_id, and table_name. Within a query a table is often referenced with a string in the format of: `:.` or `..`. */
+export interface GooglePrivacyDlpV2BigQueryTable {
+  /** The Google Cloud project ID of the project containing the table. If omitted, project ID is inferred from the API call. */
+  projectId?: string | undefined;
+  /** Dataset ID of the table. */
+  datasetId?: string | undefined;
+  /** Name of the table. */
+  tableId?: string | undefined;
+}
+/** A quasi-identifier column has a custom_tag, used to know which column in the data corresponds to which column in the statistical model. */
+export interface GooglePrivacyDlpV2QuasiIdField {
+  /** Identifies the column. */
+  field?: GooglePrivacyDlpV2FieldId | undefined;
+  /** A auxiliary field. */
+  customTag?: string | undefined;
+}
+export type GooglePrivacyDlpV2QuasiIdFieldList = Array<GooglePrivacyDlpV2QuasiIdField>;
+/** An auxiliary table contains statistical information on the relative frequency of different quasi-identifiers values. It has one or several quasi-identifiers columns, and one column that indicates the relative frequency of each quasi-identifier tuple. If a tuple is present in the data but not in the auxiliary table, the corresponding relative frequency is assumed to be zero (and thus, the tuple is highly reidentifiable). */
+export interface GooglePrivacyDlpV2AuxiliaryTable {
+  /** Required. Auxiliary table location. */
+  table?: GooglePrivacyDlpV2BigQueryTable | undefined;
+  /** Required. Quasi-identifier columns. */
+  quasiIds?: GooglePrivacyDlpV2QuasiIdFieldList | undefined;
+  /** Required. The relative frequency column must contain a floating-point number between 0 and 1 (inclusive). Null values are assumed to be zero. */
+  relativeFrequency?: GooglePrivacyDlpV2FieldId | undefined;
+}
+export type GooglePrivacyDlpV2AuxiliaryTableList = Array<GooglePrivacyDlpV2AuxiliaryTable>;
 export type GooglePrivacyDlpV2SensitivityScoreScoreEnum =
   | "SENSITIVITY_SCORE_UNSPECIFIED"
   | "SENSITIVITY_LOW"
@@ -106,97 +194,825 @@ export interface GooglePrivacyDlpV2SensitivityScore {
 export interface GooglePrivacyDlpV2InfoType {
   /** Name of the information type. Either a name of your choosing when creating a CustomInfoType, or one of the names listed at https://docs.cloud.google.com/sensitive-data-protection/docs/infotypes-reference when specifying a built-in type. When sending Cloud DLP results to Data Catalog, infoType names should conform to the pattern `[A-Za-z0-9$_-]{1,64}`. */
   name?: string | undefined;
-  /** Optional version name for this InfoType. */
-  version?: string | undefined;
   /** Optional custom sensitivity for this InfoType. This only applies to data profiling. */
   sensitivityScore?: GooglePrivacyDlpV2SensitivityScore | undefined;
+  /** Optional version name for this InfoType. */
+  version?: string | undefined;
 }
-/** Max findings configuration per infoType, per content item or long running DlpJob. */
-export interface GooglePrivacyDlpV2InfoTypeLimit {
-  /** Type of information the findings limit applies to. Only one limit per info_type should be provided. If InfoTypeLimit does not have an info_type, the DLP API applies the limit against all info_types that are found but not specified in another InfoTypeLimit. */
+/** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
+export interface GoogleProtobufEmpty {}
+/** A column with a semantic tag attached. */
+export interface GooglePrivacyDlpV2TaggedField {
+  /** Required. Identifies the column. */
+  field?: GooglePrivacyDlpV2FieldId | undefined;
+  /** A column can be tagged with a InfoType to use the relevant public dataset as a statistical model of population, if available. We currently support US ZIP codes, region codes, ages and genders. To programmatically obtain the list of supported InfoTypes, use ListInfoTypes with the supported_by=RISK_ANALYSIS filter. */
   infoType?: GooglePrivacyDlpV2InfoType | undefined;
-  /** Max findings limit for the given infoType. */
-  maxFindings?: number | undefined;
+  /** If no semantic tag is indicated, we infer the statistical model from the distribution of values in the input data */
+  inferred?: GoogleProtobufEmpty | undefined;
+  /** A column can be tagged with a custom tag. In this case, the user must indicate an auxiliary table that contains statistical information on the possible values of this column. */
+  customTag?: string | undefined;
 }
-export type GooglePrivacyDlpV2InfoTypeLimitList = Array<GooglePrivacyDlpV2InfoTypeLimit>;
-/** Configuration to control the number of findings returned for inspection. This is not used for de-identification or data profiling. When redacting sensitive data from images, finding limits don't apply. They can cause unexpected or inconsistent results, where only some data is redacted. Don't include finding limits in RedactImage requests. Otherwise, Cloud DLP returns an error. */
-export interface GooglePrivacyDlpV2FindingLimits {
-  /** Max number of findings that are returned per request or job. If you set this field in an InspectContentRequest, the resulting maximum value is the value that you set or 3,000, whichever is lower. This value isn't a hard limit. If an inspection reaches this limit, the inspection ends gradually, not abruptly. Therefore, the actual number of findings that Cloud DLP returns can be multiple times higher than this value. */
-  maxFindingsPerRequest?: number | undefined;
-  /** Configuration of findings limit given for specified infoTypes. */
-  maxFindingsPerInfoType?: GooglePrivacyDlpV2InfoTypeLimitList | undefined;
-  /** Max number of findings that are returned for each item scanned. When set within an InspectContentRequest, this field is ignored. This value isn't a hard limit. If the number of findings for an item reaches this limit, the inspection of that item ends gradually, not abruptly. Therefore, the actual number of findings that Cloud DLP returns for the item can be multiple times higher than this value. */
-  maxFindingsPerItem?: number | undefined;
+export type GooglePrivacyDlpV2TaggedFieldList = Array<GooglePrivacyDlpV2TaggedField>;
+/** Reidentifiability metric. This corresponds to a risk model similar to what is called "journalist risk" in the literature, except the attack dataset is statistically modeled instead of being perfectly known. This can be done using publicly available data (like the US Census), or using a custom statistical model (indicated as one or several BigQuery tables), or by extrapolating from the distribution of values in the input dataset. */
+export interface GooglePrivacyDlpV2KMapEstimationConfig {
+  /** Several auxiliary tables can be used in the analysis. Each custom_tag used to tag a quasi-identifiers column must appear in exactly one column of one auxiliary table. */
+  auxiliaryTables?: GooglePrivacyDlpV2AuxiliaryTableList | undefined;
+  /** Required. Fields considered to be quasi-identifiers. No two columns can have the same tag. */
+  quasiIds?: GooglePrivacyDlpV2TaggedFieldList | undefined;
+  /** ISO 3166-1 alpha-2 region code to use in the statistical modeling. Set if no column is tagged with a region-specific InfoType (like US_ZIP_5) or a region code. */
+  regionCode?: string | undefined;
+}
+/** A quasi-identifier column has a custom_tag, used to know which column in the data corresponds to which column in the statistical model. */
+export interface GooglePrivacyDlpV2QuasiIdentifierField {
+  /** A column can be tagged with a custom tag. In this case, the user must indicate an auxiliary table that contains statistical information on the possible values of this column. */
+  customTag?: string | undefined;
+  /** Identifies the column. */
+  field?: GooglePrivacyDlpV2FieldId | undefined;
+}
+export type GooglePrivacyDlpV2QuasiIdentifierFieldList =
+  Array<GooglePrivacyDlpV2QuasiIdentifierField>;
+/** An auxiliary table containing statistical information on the relative frequency of different quasi-identifiers values. It has one or several quasi-identifiers columns, and one column that indicates the relative frequency of each quasi-identifier tuple. If a tuple is present in the data but not in the auxiliary table, the corresponding relative frequency is assumed to be zero (and thus, the tuple is highly reidentifiable). */
+export interface GooglePrivacyDlpV2StatisticalTable {
+  /** Required. The relative frequency column must contain a floating-point number between 0 and 1 (inclusive). Null values are assumed to be zero. */
+  relativeFrequency?: GooglePrivacyDlpV2FieldId | undefined;
+  /** Required. Auxiliary table location. */
+  table?: GooglePrivacyDlpV2BigQueryTable | undefined;
+  /** Required. Quasi-identifier columns. */
+  quasiIds?: GooglePrivacyDlpV2QuasiIdentifierFieldList | undefined;
+}
+export type GooglePrivacyDlpV2StatisticalTableList = Array<GooglePrivacyDlpV2StatisticalTable>;
+/** A column with a semantic tag attached. */
+export interface GooglePrivacyDlpV2QuasiId {
+  /** If no semantic tag is indicated, we infer the statistical model from the distribution of values in the input data */
+  inferred?: GoogleProtobufEmpty | undefined;
+  /** Required. Identifies the column. */
+  field?: GooglePrivacyDlpV2FieldId | undefined;
+  /** A column can be tagged with a InfoType to use the relevant public dataset as a statistical model of population, if available. We currently support US ZIP codes, region codes, ages and genders. To programmatically obtain the list of supported InfoTypes, use ListInfoTypes with the supported_by=RISK_ANALYSIS filter. */
+  infoType?: GooglePrivacyDlpV2InfoType | undefined;
+  /** A column can be tagged with a custom tag. In this case, the user must indicate an auxiliary table that contains statistical information on the possible values of this column. */
+  customTag?: string | undefined;
+}
+export type GooglePrivacyDlpV2QuasiIdList = Array<GooglePrivacyDlpV2QuasiId>;
+/** U+03B4-presence metric, used to estimate how likely it is for an attacker to figure out that one given individual appears in a de-identified dataset. Similarly to the k-map metric, we cannot compute U+03B4-presence exactly without knowing the attack dataset, so we use a statistical model instead. */
+export interface GooglePrivacyDlpV2DeltaPresenceEstimationConfig {
+  /** Several auxiliary tables can be used in the analysis. Each custom_tag used to tag a quasi-identifiers field must appear in exactly one field of one auxiliary table. */
+  auxiliaryTables?: GooglePrivacyDlpV2StatisticalTableList | undefined;
+  /** Required. Fields considered to be quasi-identifiers. No two fields can have the same tag. */
+  quasiIds?: GooglePrivacyDlpV2QuasiIdList | undefined;
+  /** ISO 3166-1 alpha-2 region code to use in the statistical modeling. Set if no column is tagged with a region-specific InfoType (like US_ZIP_5) or a region code. */
+  regionCode?: string | undefined;
+}
+/** An entity in a dataset is a field or set of fields that correspond to a single person. For example, in medical records the `EntityId` might be a patient identifier, or for financial records it might be an account identifier. This message is used when generalizations or analysis must take into account that multiple rows correspond to the same entity. */
+export interface GooglePrivacyDlpV2EntityId {
+  /** Composite key indicating which field contains the entity identifier. */
+  field?: GooglePrivacyDlpV2FieldId | undefined;
+}
+/** k-anonymity metric, used for analysis of reidentification risk. */
+export interface GooglePrivacyDlpV2KAnonymityConfig {
+  /** Set of fields to compute k-anonymity over. When multiple fields are specified, they are considered a single composite key. Structs and repeated data types are not supported; however, nested fields are supported so long as they are not structs themselves or nested within a repeated field. */
+  quasiIds?: GooglePrivacyDlpV2FieldIdList | undefined;
+  /** Message indicating that multiple rows might be associated to a single individual. If the same entity_id is associated to multiple quasi-identifier tuples over distinct rows, we consider the entire collection of tuples as the composite quasi-identifier. This collection is a multiset: the order in which the different tuples appear in the dataset is ignored, but their frequency is taken into account. Important note: a maximum of 1000 rows can be associated to a single entity ID. If more rows are associated with the same entity ID, some might be ignored. */
+  entityId?: GooglePrivacyDlpV2EntityId | undefined;
+}
+/** Privacy metric to compute for reidentification risk analysis. */
+export interface GooglePrivacyDlpV2PrivacyMetric {
+  /** Categorical stats */
+  categoricalStatsConfig?: GooglePrivacyDlpV2CategoricalStatsConfig | undefined;
+  /** l-diversity */
+  lDiversityConfig?: GooglePrivacyDlpV2LDiversityConfig | undefined;
+  /** Numerical stats */
+  numericalStatsConfig?: GooglePrivacyDlpV2NumericalStatsConfig | undefined;
+  /** k-map */
+  kMapEstimationConfig?: GooglePrivacyDlpV2KMapEstimationConfig | undefined;
+  /** delta-presence */
+  deltaPresenceEstimationConfig?: GooglePrivacyDlpV2DeltaPresenceEstimationConfig | undefined;
+  /** K-anonymity */
+  kAnonymityConfig?: GooglePrivacyDlpV2KAnonymityConfig | undefined;
+}
+export type GooglePrivacyDlpV2ValueDayOfWeekValueEnum =
+  | "DAY_OF_WEEK_UNSPECIFIED"
+  | "MONDAY"
+  | "TUESDAY"
+  | "WEDNESDAY"
+  | "THURSDAY"
+  | "FRIDAY"
+  | "SATURDAY"
+  | "SUNDAY";
+/** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
+export interface GoogleTypeTimeOfDay {
+  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
+  minutes?: number | undefined;
+  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
+  hours?: number | undefined;
+  /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
+  nanos?: number | undefined;
+  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
+  seconds?: number | undefined;
+}
+/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
+export interface GoogleTypeDate {
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  day?: number | undefined;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  month?: number | undefined;
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  year?: number | undefined;
+}
+/** Set of primitive values supported by the system. Note that for the purposes of inspection or transformation, the number of bytes considered to comprise a 'Value' is based on its representation as a UTF-8 encoded string. For example, if 'integer_value' is set to 123456789, the number of bytes would be counted as 9, even though an int64 only holds up to 8 bytes of data. */
+export interface GooglePrivacyDlpV2Value {
+  /** day of week */
+  dayOfWeekValue?: GooglePrivacyDlpV2ValueDayOfWeekValueEnum | (string & {}) | undefined;
+  /** time of day */
+  timeValue?: GoogleTypeTimeOfDay | undefined;
+  /** integer */
+  integerValue?: string | undefined;
+  /** date */
+  dateValue?: GoogleTypeDate | undefined;
+  /** string */
+  stringValue?: string | undefined;
+  /** float */
+  floatValue?: number | undefined;
+  /** boolean */
+  booleanValue?: boolean | undefined;
+  /** timestamp */
+  timestampValue?: string | undefined;
+}
+export type GooglePrivacyDlpV2ValueList = Array<GooglePrivacyDlpV2Value>;
+/** A tuple of values for the quasi-identifier columns. */
+export interface GooglePrivacyDlpV2KMapEstimationQuasiIdValues {
+  /** The estimated anonymity for these quasi-identifier values. */
+  estimatedAnonymity?: string | undefined;
+  /** The quasi-identifier values. */
+  quasiIdsValues?: GooglePrivacyDlpV2ValueList | undefined;
+}
+export type GooglePrivacyDlpV2KMapEstimationQuasiIdValuesList =
+  Array<GooglePrivacyDlpV2KMapEstimationQuasiIdValues>;
+/** A KMapEstimationHistogramBucket message with the following values: min_anonymity: 3 max_anonymity: 5 frequency: 42 means that there are 42 records whose quasi-identifier values correspond to 3, 4 or 5 people in the overlying population. An important particular case is when min_anonymity = max_anonymity = 1: the frequency field then corresponds to the number of uniquely identifiable records. */
+export interface GooglePrivacyDlpV2KMapEstimationHistogramBucket {
+  /** Sample of quasi-identifier tuple values in this bucket. The total number of classes returned per bucket is capped at 20. */
+  bucketValues?: GooglePrivacyDlpV2KMapEstimationQuasiIdValuesList | undefined;
+  /** Always greater than or equal to min_anonymity. */
+  maxAnonymity?: string | undefined;
+  /** Number of records within these anonymity bounds. */
+  bucketSize?: string | undefined;
+  /** Always positive. */
+  minAnonymity?: string | undefined;
+  /** Total number of distinct quasi-identifier tuple values in this bucket. */
+  bucketValueCount?: string | undefined;
+}
+export type GooglePrivacyDlpV2KMapEstimationHistogramBucketList =
+  Array<GooglePrivacyDlpV2KMapEstimationHistogramBucket>;
+/** Result of the reidentifiability analysis. Note that these results are an estimation, not exact values. */
+export interface GooglePrivacyDlpV2KMapEstimationResult {
+  /** The intervals [min_anonymity, max_anonymity] do not overlap. If a value doesn't correspond to any such interval, the associated frequency is zero. For example, the following records: {min_anonymity: 1, max_anonymity: 1, frequency: 17} {min_anonymity: 2, max_anonymity: 3, frequency: 42} {min_anonymity: 5, max_anonymity: 10, frequency: 99} mean that there are no record with an estimated anonymity of 4, 5, or larger than 10. */
+  kMapEstimationHistogram?: GooglePrivacyDlpV2KMapEstimationHistogramBucketList | undefined;
+}
+/** Result of the numerical stats computation. */
+export interface GooglePrivacyDlpV2NumericalStatsResult {
+  /** Maximum value appearing in the column. */
+  maxValue?: GooglePrivacyDlpV2Value | undefined;
+  /** List of 99 values that partition the set of field values into 100 equal sized buckets. */
+  quantileValues?: GooglePrivacyDlpV2ValueList | undefined;
+  /** Minimum value appearing in the column. */
+  minValue?: GooglePrivacyDlpV2Value | undefined;
+}
+/** A tuple of values for the quasi-identifier columns. */
+export interface GooglePrivacyDlpV2DeltaPresenceEstimationQuasiIdValues {
+  /** The quasi-identifier values. */
+  quasiIdsValues?: GooglePrivacyDlpV2ValueList | undefined;
+  /** The estimated probability that a given individual sharing these quasi-identifier values is in the dataset. This value, typically called U+03B4, is the ratio between the number of records in the dataset with these quasi-identifier values, and the total number of individuals (inside *and* outside the dataset) with these quasi-identifier values. For example, if there are 15 individuals in the dataset who share the same quasi-identifier values, and an estimated 100 people in the entire population with these values, then U+03B4 is 0.15. */
+  estimatedProbability?: number | undefined;
+}
+export type GooglePrivacyDlpV2DeltaPresenceEstimationQuasiIdValuesList =
+  Array<GooglePrivacyDlpV2DeltaPresenceEstimationQuasiIdValues>;
+/** A DeltaPresenceEstimationHistogramBucket message with the following values: min_probability: 0.1 max_probability: 0.2 frequency: 42 means that there are 42 records for which U+03B4 is in [0.1, 0.2). An important particular case is when min_probability = max_probability = 1: then, every individual who shares this quasi-identifier combination is in the dataset. */
+export interface GooglePrivacyDlpV2DeltaPresenceEstimationHistogramBucket {
+  /** Number of records within these probability bounds. */
+  bucketSize?: string | undefined;
+  /** Between 0 and 1. */
+  minProbability?: number | undefined;
+  /** Always greater than or equal to min_probability. */
+  maxProbability?: number | undefined;
+  /** Sample of quasi-identifier tuple values in this bucket. The total number of classes returned per bucket is capped at 20. */
+  bucketValues?: GooglePrivacyDlpV2DeltaPresenceEstimationQuasiIdValuesList | undefined;
+  /** Total number of distinct quasi-identifier tuple values in this bucket. */
+  bucketValueCount?: string | undefined;
+}
+export type GooglePrivacyDlpV2DeltaPresenceEstimationHistogramBucketList =
+  Array<GooglePrivacyDlpV2DeltaPresenceEstimationHistogramBucket>;
+/** Result of the U+03B4-presence computation. Note that these results are an estimation, not exact values. */
+export interface GooglePrivacyDlpV2DeltaPresenceEstimationResult {
+  /** The intervals [min_probability, max_probability) do not overlap. If a value doesn't correspond to any such interval, the associated frequency is zero. For example, the following records: {min_probability: 0, max_probability: 0.1, frequency: 17} {min_probability: 0.2, max_probability: 0.3, frequency: 42} {min_probability: 0.3, max_probability: 0.4, frequency: 99} mean that there are no record with an estimated probability in [0.1, 0.2) nor larger or equal to 0.4. */
+  deltaPresenceEstimationHistogram?:
+    | GooglePrivacyDlpV2DeltaPresenceEstimationHistogramBucketList
+    | undefined;
+}
+/** The set of columns' values that share the same ldiversity value */
+export interface GooglePrivacyDlpV2KAnonymityEquivalenceClass {
+  /** Size of the equivalence class, for example number of rows with the above set of values. */
+  equivalenceClassSize?: string | undefined;
+  /** Set of values defining the equivalence class. One value per quasi-identifier column in the original KAnonymity metric message. The order is always the same as the original request. */
+  quasiIdsValues?: GooglePrivacyDlpV2ValueList | undefined;
+}
+export type GooglePrivacyDlpV2KAnonymityEquivalenceClassList =
+  Array<GooglePrivacyDlpV2KAnonymityEquivalenceClass>;
+/** Histogram of k-anonymity equivalence classes. */
+export interface GooglePrivacyDlpV2KAnonymityHistogramBucket {
+  /** Sample of equivalence classes in this bucket. The total number of classes returned per bucket is capped at 20. */
+  bucketValues?: GooglePrivacyDlpV2KAnonymityEquivalenceClassList | undefined;
+  /** Upper bound on the size of the equivalence classes in this bucket. */
+  equivalenceClassSizeUpperBound?: string | undefined;
+  /** Total number of equivalence classes in this bucket. */
+  bucketSize?: string | undefined;
+  /** Lower bound on the size of the equivalence classes in this bucket. */
+  equivalenceClassSizeLowerBound?: string | undefined;
+  /** Total number of distinct equivalence classes in this bucket. */
+  bucketValueCount?: string | undefined;
+}
+export type GooglePrivacyDlpV2KAnonymityHistogramBucketList =
+  Array<GooglePrivacyDlpV2KAnonymityHistogramBucket>;
+/** Result of the k-anonymity computation. */
+export interface GooglePrivacyDlpV2KAnonymityResult {
+  /** Histogram of k-anonymity equivalence classes. */
+  equivalenceClassHistogramBuckets?: GooglePrivacyDlpV2KAnonymityHistogramBucketList | undefined;
+}
+/** A value of a field, including its frequency. */
+export interface GooglePrivacyDlpV2ValueFrequency {
+  /** A value contained in the field in question. */
+  value?: GooglePrivacyDlpV2Value | undefined;
+  /** How many times the value is contained in the field. */
+  count?: string | undefined;
+}
+export type GooglePrivacyDlpV2ValueFrequencyList = Array<GooglePrivacyDlpV2ValueFrequency>;
+/** The set of columns' values that share the same ldiversity value. */
+export interface GooglePrivacyDlpV2LDiversityEquivalenceClass {
+  /** Quasi-identifier values defining the k-anonymity equivalence class. The order is always the same as the original request. */
+  quasiIdsValues?: GooglePrivacyDlpV2ValueList | undefined;
+  /** Estimated frequencies of top sensitive values. */
+  topSensitiveValues?: GooglePrivacyDlpV2ValueFrequencyList | undefined;
+  /** Number of distinct sensitive values in this equivalence class. */
+  numDistinctSensitiveValues?: string | undefined;
+  /** Size of the k-anonymity equivalence class. */
+  equivalenceClassSize?: string | undefined;
+}
+export type GooglePrivacyDlpV2LDiversityEquivalenceClassList =
+  Array<GooglePrivacyDlpV2LDiversityEquivalenceClass>;
+/** Histogram of l-diversity equivalence class sensitive value frequencies. */
+export interface GooglePrivacyDlpV2LDiversityHistogramBucket {
+  /** Lower bound on the sensitive value frequencies of the equivalence classes in this bucket. */
+  sensitiveValueFrequencyLowerBound?: string | undefined;
+  /** Upper bound on the sensitive value frequencies of the equivalence classes in this bucket. */
+  sensitiveValueFrequencyUpperBound?: string | undefined;
+  /** Total number of distinct equivalence classes in this bucket. */
+  bucketValueCount?: string | undefined;
+  /** Sample of equivalence classes in this bucket. The total number of classes returned per bucket is capped at 20. */
+  bucketValues?: GooglePrivacyDlpV2LDiversityEquivalenceClassList | undefined;
+  /** Total number of equivalence classes in this bucket. */
+  bucketSize?: string | undefined;
+}
+export type GooglePrivacyDlpV2LDiversityHistogramBucketList =
+  Array<GooglePrivacyDlpV2LDiversityHistogramBucket>;
+/** Result of the l-diversity computation. */
+export interface GooglePrivacyDlpV2LDiversityResult {
+  /** Histogram of l-diversity equivalence class sensitive value frequencies. */
+  sensitiveValueFrequencyHistogramBuckets?:
+    | GooglePrivacyDlpV2LDiversityHistogramBucketList
+    | undefined;
+}
+/** Histogram of value frequencies in the column. */
+export interface GooglePrivacyDlpV2CategoricalStatsHistogramBucket {
+  /** Total number of distinct values in this bucket. */
+  bucketValueCount?: string | undefined;
+  /** Lower bound on the value frequency of the values in this bucket. */
+  valueFrequencyLowerBound?: string | undefined;
+  /** Upper bound on the value frequency of the values in this bucket. */
+  valueFrequencyUpperBound?: string | undefined;
+  /** Sample of value frequencies in this bucket. The total number of values returned per bucket is capped at 20. */
+  bucketValues?: GooglePrivacyDlpV2ValueFrequencyList | undefined;
+  /** Total number of values in this bucket. */
+  bucketSize?: string | undefined;
+}
+export type GooglePrivacyDlpV2CategoricalStatsHistogramBucketList =
+  Array<GooglePrivacyDlpV2CategoricalStatsHistogramBucket>;
+/** Result of the categorical stats computation. */
+export interface GooglePrivacyDlpV2CategoricalStatsResult {
+  /** Histogram of value frequencies in the column. */
+  valueFrequencyHistogramBuckets?:
+    | GooglePrivacyDlpV2CategoricalStatsHistogramBucketList
+    | undefined;
+}
+export type GooglePrivacyDlpV2OutputStorageConfigOutputSchemaEnum =
+  | "OUTPUT_SCHEMA_UNSPECIFIED"
+  | "BASIC_COLUMNS"
+  | "GCS_COLUMNS"
+  | "DATASTORE_COLUMNS"
+  | "BIG_QUERY_COLUMNS"
+  | "ALL_COLUMNS";
+/** Message representing a single file or path in Cloud Storage. */
+export interface GooglePrivacyDlpV2CloudStoragePath {
+  /** A URL representing a file or path (no wildcards) in Cloud Storage. Example: `gs://[BUCKET_NAME]/dictionary.txt` */
+  path?: string | undefined;
+}
+/** Cloud repository for storing output. */
+export interface GooglePrivacyDlpV2OutputStorageConfig {
+  /** Schema used for writing the findings for Inspect jobs. This field is only used for Inspect and must be unspecified for Risk jobs. Columns are derived from the `Finding` object. If appending to an existing table, any columns from the predefined schema that are missing will be added. No columns in the existing table will be deleted. If unspecified, then all available columns will be used for a new table or an (existing) table with no schema, and no changes will be made to an existing table that has a schema. Only for use with external storage. */
+  outputSchema?: GooglePrivacyDlpV2OutputStorageConfigOutputSchemaEnum | (string & {}) | undefined;
+  /** Store findings in an existing table or a new table in an existing dataset. If table_id is not set a new one will be generated for you with the following format: dlp_googleapis_yyyy_mm_dd_[dlp_job_id]. Pacific time zone will be used for generating the date details. For Inspect, each column in an existing output table must have the same name, type, and mode of a field in the `Finding` object. For Risk, an existing output table should be the output of a previous Risk analysis job run on the same source table, with the same privacy metric and quasi-identifiers. Risk jobs that analyze the same table but compute a different privacy metric, or use different sets of quasi-identifiers, cannot store their results in the same table. */
+  table?: GooglePrivacyDlpV2BigQueryTable | undefined;
+  /** Store findings in an existing Cloud Storage bucket. Files will be generated with the job ID and file part number as the filename and will contain findings in textproto format as SaveToGcsFindingsOutput. The filename will follow the naming convention `-`. Example: `my-job-id-2`. Supported for Inspect jobs. The bucket must not be the same as the bucket being inspected. If storing findings to Cloud Storage, the output schema field should not be set. If set, it will be ignored. */
+  storagePath?: GooglePrivacyDlpV2CloudStoragePath | undefined;
+}
+/** If set, the detailed findings will be persisted to the specified OutputStorageConfig. Only a single instance of this action can be specified. Compatible with: Inspect, Risk */
+export interface GooglePrivacyDlpV2SaveFindings {
+  /** Location to store findings outside of DLP. */
+  outputConfig?: GooglePrivacyDlpV2OutputStorageConfig | undefined;
+}
+/** Publish findings of a DlpJob to Data Catalog. In Data Catalog, tag templates are applied to the resource that Cloud DLP scanned. Data Catalog tag templates are stored in the same project and region where the BigQuery table exists. For Cloud DLP to create and apply the tag template, the Cloud DLP service agent must have the `roles/datacatalog.tagTemplateOwner` permission on the project. The tag template contains fields summarizing the results of the DlpJob. Any field values previously written by another DlpJob are deleted. InfoType naming patterns are strictly enforced when using this feature. Findings are persisted in Data Catalog storage and are governed by service-specific policies for Data Catalog. For more information, see [Service Specific Terms](https://cloud.google.com/terms/service-terms). Only a single instance of this action can be specified. This action is allowed only if all resources being scanned are BigQuery tables. Compatible with: Inspect */
+export type GooglePrivacyDlpV2PublishFindingsToCloudDataCatalog =
+  GooglePrivacyDlpV2ActivateJobTriggerRequest;
+/** User specified templates and configs for how to deidentify structured, unstructures, and image files. User must provide either a unstructured deidentify template or at least one redact image config. */
+export interface GooglePrivacyDlpV2TransformationConfig {
+  /** Image redact template. If this template is specified, it will serve as the de-identify template for images. If this template is not set, all findings in the image will be redacted with a black box. */
+  imageRedactTemplate?: string | undefined;
+  /** Structured de-identify template. If this template is specified, it will serve as the de-identify template for structured content such as delimited files and tables. If this template is not set but the `deidentify_template` is set, then `deidentify_template` will also apply to the structured content. If neither template is set, a default `ReplaceWithInfoTypeConfig` will be used to de-identify structured content. */
+  structuredDeidentifyTemplate?: string | undefined;
+  /** De-identify template. If this template is specified, it will serve as the default de-identify template. This template cannot contain `record_transformations` since it can be used for unstructured content such as free-form text files. If this template is not set, a default `ReplaceWithInfoTypeConfig` will be used to de-identify unstructured content. */
+  deidentifyTemplate?: string | undefined;
+}
+export type GooglePrivacyDlpV2DeidentifyFileTypesToTransformItemEnum =
+  | "FILE_TYPE_UNSPECIFIED"
+  | "BINARY_FILE"
+  | "TEXT_FILE"
+  | "IMAGE"
+  | "WORD"
+  | "PDF"
+  | "AVRO"
+  | "CSV"
+  | "TSV"
+  | "POWERPOINT"
+  | "EXCEL";
+export type GooglePrivacyDlpV2DeidentifyFileTypesToTransformItemEnumList = Array<
+  GooglePrivacyDlpV2DeidentifyFileTypesToTransformItemEnum | (string & {})
+>;
+/** Config for storing transformation details. */
+export interface GooglePrivacyDlpV2TransformationDetailsStorageConfig {
+  /** The BigQuery table in which to store the output. This may be an existing table or in a new table in an existing dataset. If table_id is not set a new one will be generated for you with the following format: dlp_googleapis_transformation_details_yyyy_mm_dd_[dlp_job_id]. Pacific time zone will be used for generating the date details. */
+  table?: GooglePrivacyDlpV2BigQueryTable | undefined;
+}
+/** Create a de-identified copy of a storage bucket. Only compatible with Cloud Storage buckets. A TransformationDetail will be created for each transformation. Compatible with: Inspection of Cloud Storage */
+export interface GooglePrivacyDlpV2Deidentify {
+  /** User specified deidentify templates and configs for structured, unstructured, and image files. */
+  transformationConfig?: GooglePrivacyDlpV2TransformationConfig | undefined;
+  /** List of user-specified file type groups to transform. If specified, only the files with these file types are transformed. If empty, all supported files are transformed. Supported types may be automatically added over time. Any unsupported file types that are set in this field are excluded from de-identification. An error is recorded for each unsupported file in the TransformationDetails output table. Currently the only file types supported are: IMAGES, TEXT_FILES, CSV, TSV. */
+  fileTypesToTransform?: GooglePrivacyDlpV2DeidentifyFileTypesToTransformItemEnumList | undefined;
+  /** Config for storing transformation details. This field specifies the configuration for storing detailed metadata about each transformation performed during a de-identification process. The metadata is stored separately from the de-identified content itself and provides a granular record of both successful transformations and any failures that occurred. Enabling this configuration is essential for users who need to access comprehensive information about the status, outcome, and specifics of each transformation. The details are captured in the TransformationDetails message for each operation. Key use cases: * **Auditing and compliance** * Provides a verifiable audit trail of de-identification activities, which is crucial for meeting regulatory requirements and internal data governance policies. * Logs what data was transformed, what transformations were applied, when they occurred, and their success status. This helps demonstrate accountability and due diligence in protecting sensitive data. * **Troubleshooting and debugging** * Offers detailed error messages and context if a transformation fails. This information is useful for diagnosing and resolving issues in the de-identification pipeline. * Helps pinpoint the exact location and nature of failures, speeding up the debugging process. * **Process verification and quality assurance** * Allows users to confirm that de-identification rules and transformations were applied correctly and consistently across the dataset as intended. * Helps in verifying the effectiveness of the chosen de-identification strategies. * **Data lineage and impact analysis** * Creates a record of how data elements were modified, contributing to data lineage. This is useful for understanding the provenance of de-identified data. * Aids in assessing the potential impact of de-identification choices on downstream analytical processes or data usability. * **Reporting and operational insights** * You can analyze the metadata stored in a queryable BigQuery table to generate reports on transformation success rates, common error types, processing volumes (e.g., transformedBytes), and the types of transformations applied. * These insights can inform optimization of de-identification configurations and resource planning. To take advantage of these benefits, set this configuration. The stored details include a description of the transformation, success or error codes, error messages, the number of bytes transformed, the location of the transformed content, and identifiers for the job and source data. */
+  transformationDetailsStorageConfig?:
+    | GooglePrivacyDlpV2TransformationDetailsStorageConfig
+    | undefined;
+  /** Required. User settable Cloud Storage bucket and folders to store de-identified files. This field must be set for Cloud Storage deidentification. The output Cloud Storage bucket must be different from the input bucket. De-identified files will overwrite files in the output path. Form of: gs://bucket/folder/ or gs://bucket */
+  cloudStorageOutput?: string | undefined;
+}
+/** Sends an email when the job completes. The email goes to IAM project owners and technical [Essential Contacts](https://docs.cloud.google.com/resource-manager/docs/managing-notification-contacts). */
+export type GooglePrivacyDlpV2JobNotificationEmails = GooglePrivacyDlpV2ActivateJobTriggerRequest;
+/** Publish the result summary of a DlpJob to [Security Command Center](https://cloud.google.com/security-command-center). This action is available for only projects that belong to an organization. This action publishes the count of finding instances and their infoTypes. The summary of findings are persisted in Security Command Center and are governed by [service-specific policies for Security Command Center](https://cloud.google.com/terms/service-terms). Only a single instance of this action can be specified. Compatible with: Inspect */
+export type GooglePrivacyDlpV2PublishSummaryToCscc = GooglePrivacyDlpV2ActivateJobTriggerRequest;
+/** Publish a message into a given Pub/Sub topic when DlpJob has completed. The message contains a single field, `DlpJobName`, which is equal to the finished job's [`DlpJob.name`](https://docs.cloud.google.com/sensitive-data-protection/docs/reference/rest/v2/projects.dlpJobs#DlpJob). Compatible with: Inspect, Risk */
+export interface GooglePrivacyDlpV2PublishToPubSub {
+  /** Cloud Pub/Sub topic to send notifications to. The topic must have given publishing access rights to the DLP API service account executing the long running DlpJob sending the notifications. Format is projects/{project}/topics/{topic}. */
+  topic?: string | undefined;
+}
+/** Publish findings of a DlpJob to Dataplex Universal Catalog as a `sensitive-data-protection-job-result` aspect. For more information, see [Send inspection results to Dataplex Universal Catalog as aspects](https://docs.cloud.google.com/sensitive-data-protection/docs/add-aspects-inspection-job). Aspects are stored in Dataplex Universal Catalog storage and are governed by service-specific policies for Dataplex Universal Catalog. For more information, see [Service Specific Terms](https://cloud.google.com/terms/service-terms). Only a single instance of this action can be specified. This action is allowed only if all resources being scanned are BigQuery tables. Compatible with: Inspect */
+export type GooglePrivacyDlpV2PublishFindingsToDataplexCatalog =
+  GooglePrivacyDlpV2ActivateJobTriggerRequest;
+/** Enable Stackdriver metric dlp.googleapis.com/finding_count. This will publish a metric to stack driver on each infotype requested and how many findings were found for it. CustomDetectors will be bucketed as 'Custom' under the Stackdriver label 'info_type'. */
+export type GooglePrivacyDlpV2PublishToStackdriver = GooglePrivacyDlpV2ActivateJobTriggerRequest;
+/** A task to execute on the completion of a job. See https://docs.cloud.google.com/sensitive-data-protection/docs/concepts-actions to learn more. */
+export interface GooglePrivacyDlpV2Action {
+  /** Save resulting findings in a provided location. */
+  saveFindings?: GooglePrivacyDlpV2SaveFindings | undefined;
+  /** Deprecated because Data Catalog is being turned down. Use publish_findings_to_dataplex_catalog to publish findings to Dataplex Universal Catalog. */
+  publishFindingsToCloudDataCatalog?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
+  /** Create a de-identified copy of the input data. */
+  deidentify?: GooglePrivacyDlpV2Deidentify | undefined;
+  /** Sends an email when the job completes. The email goes to IAM project owners and technical [Essential Contacts](https://docs.cloud.google.com/resource-manager/docs/managing-notification-contacts). */
+  jobNotificationEmails?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
+  /** Publish summary to Cloud Security Command Center (Alpha). */
+  publishSummaryToCscc?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
+  /** Publish a notification to a Pub/Sub topic. */
+  pubSub?: GooglePrivacyDlpV2PublishToPubSub | undefined;
+  /** Publish findings as an aspect to Dataplex Universal Catalog. */
+  publishFindingsToDataplexCatalog?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
+  /** Enable Stackdriver metric dlp.googleapis.com/finding_count. */
+  publishToStackdriver?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
+}
+export type GooglePrivacyDlpV2ActionList = Array<GooglePrivacyDlpV2Action>;
+/** Configuration for a risk analysis job. See https://docs.cloud.google.com/sensitive-data-protection/docs/concepts-risk-analysis to learn more. */
+export interface GooglePrivacyDlpV2RiskAnalysisJobConfig {
+  /** Privacy metric to compute. */
+  privacyMetric?: GooglePrivacyDlpV2PrivacyMetric | undefined;
+  /** Input dataset to compute metrics over. */
+  sourceTable?: GooglePrivacyDlpV2BigQueryTable | undefined;
+  /** Actions to execute at the completion of the job. Are executed in the order provided. */
+  actions?: GooglePrivacyDlpV2ActionList | undefined;
+}
+/** Risk analysis options. */
+export interface GooglePrivacyDlpV2RequestedRiskAnalysisOptions {
+  /** The job config for the risk job. */
+  jobConfig?: GooglePrivacyDlpV2RiskAnalysisJobConfig | undefined;
+}
+/** Result of a risk analysis operation request. */
+export interface GooglePrivacyDlpV2AnalyzeDataSourceRiskDetails {
+  /** Privacy metric to compute. */
+  requestedPrivacyMetric?: GooglePrivacyDlpV2PrivacyMetric | undefined;
+  /** Output only. K-map result */
+  kMapEstimationResult?: GooglePrivacyDlpV2KMapEstimationResult | undefined;
+  /** Input dataset to compute metrics over. */
+  requestedSourceTable?: GooglePrivacyDlpV2BigQueryTable | undefined;
+  /** Output only. Numerical stats result */
+  numericalStatsResult?: GooglePrivacyDlpV2NumericalStatsResult | undefined;
+  /** Output only. Delta-presence result */
+  deltaPresenceEstimationResult?: GooglePrivacyDlpV2DeltaPresenceEstimationResult | undefined;
+  /** Output only. K-anonymity result */
+  kAnonymityResult?: GooglePrivacyDlpV2KAnonymityResult | undefined;
+  /** Output only. L-divesity result */
+  lDiversityResult?: GooglePrivacyDlpV2LDiversityResult | undefined;
+  /** Output only. Categorical stats result */
+  categoricalStatsResult?: GooglePrivacyDlpV2CategoricalStatsResult | undefined;
+  /** The configuration used for this job. */
+  requestedOptions?: GooglePrivacyDlpV2RequestedRiskAnalysisOptions | undefined;
+}
+/** Summary of what was modified during a transformation. */
+export interface GooglePrivacyDlpV2DeidentifyDataSourceStats {
+  /** Total size in bytes that were transformed in some way. */
+  transformedBytes?: string | undefined;
+  /** Number of errors encountered while trying to apply transformations. */
+  transformationErrorCount?: string | undefined;
+  /** Number of successfully applied transformations. */
+  transformationCount?: string | undefined;
+}
+export type GooglePrivacyDlpV2CharsToIgnoreCommonCharactersToIgnoreEnum =
+  | "COMMON_CHARS_TO_IGNORE_UNSPECIFIED"
+  | "NUMERIC"
+  | "ALPHA_UPPER_CASE"
+  | "ALPHA_LOWER_CASE"
+  | "PUNCTUATION"
+  | "WHITESPACE";
+/** Characters to skip when doing deidentification of a value. These will be left alone and skipped. */
+export interface GooglePrivacyDlpV2CharsToIgnore {
+  /** Common characters to not transform when masking. Useful to avoid removing punctuation. */
+  commonCharactersToIgnore?:
+    | GooglePrivacyDlpV2CharsToIgnoreCommonCharactersToIgnoreEnum
+    | (string & {})
+    | undefined;
+  /** Characters to not transform when masking. */
+  charactersToSkip?: string | undefined;
+}
+export type GooglePrivacyDlpV2CharsToIgnoreList = Array<GooglePrivacyDlpV2CharsToIgnore>;
+/** Partially mask a string by replacing a given number of characters with a fixed character. Masking can start from the beginning or end of the string. This can be used on data of any type (numbers, longs, and so on) and when de-identifying structured data we'll attempt to preserve the original data's type. (This allows you to take a long like 123 and modify it to a string like **3. */
+export interface GooglePrivacyDlpV2CharacterMaskConfig {
+  /** Character to use to mask the sensitive values--for example, `*` for an alphabetic string such as a name, or `0` for a numeric string such as ZIP code or credit card number. This string must have a length of 1. If not supplied, this value defaults to `*` for strings, and `0` for digits. */
+  maskingCharacter?: string | undefined;
+  /** Number of characters to mask. If not set, all matching chars will be masked. Skipped characters do not count towards this tally. If `number_to_mask` is negative, this denotes inverse masking. Cloud DLP masks all but a number of characters. For example, suppose you have the following values: - `masking_character` is `*` - `number_to_mask` is `-4` - `reverse_order` is `false` - `CharsToIgnore` includes `-` - Input string is `1234-5678-9012-3456` The resulting de-identified string is `****-****-****-3456`. Cloud DLP masks all but the last four characters. If `reverse_order` is `true`, all but the first four characters are masked as `1234-****-****-****`. */
+  numberToMask?: number | undefined;
+  /** Mask characters in reverse order. For example, if `masking_character` is `0`, `number_to_mask` is `14`, and `reverse_order` is `false`, then the input string `1234-5678-9012-3456` is masked as `00000000000000-3456`. If `masking_character` is `*`, `number_to_mask` is `3`, and `reverse_order` is `true`, then the string `12345` is masked as `12***`. */
+  reverseOrder?: boolean | undefined;
+  /** When masking a string, items in this list will be skipped when replacing characters. For example, if the input string is `555-555-5555` and you instruct Cloud DLP to skip `-` and mask 5 characters with `*`, Cloud DLP returns `***-**5-5555`. */
+  charactersToIgnore?: GooglePrivacyDlpV2CharsToIgnoreList | undefined;
+}
+/** Use this to have a random data crypto key generated. It will be discarded after the request finishes. */
+export interface GooglePrivacyDlpV2TransientCryptoKey {
+  /** Required. Name of the key. This is an arbitrary string used to differentiate different keys. A unique key is generated per name: two separate `TransientCryptoKey` protos share the same generated key if their names are the same. When the data crypto key is generated, this name is not used in any way (repeating the api call will result in a different key being generated). */
+  name?: string | undefined;
+}
+/** Using raw keys is prone to security risks due to accidentally leaking the key. Choose another type of key if possible. */
+export interface GooglePrivacyDlpV2UnwrappedCryptoKey {
+  /** Required. A 128/192/256 bit key. */
+  key?: string | undefined;
+}
+/** Include to use an existing data crypto key wrapped by KMS. The wrapped key must be a 128-, 192-, or 256-bit key. Authorization requires the following IAM permissions when sending a request to perform a crypto transformation using a KMS-wrapped crypto key: dlp.kms.encrypt For more information, see [Creating a wrapped key] (https://docs.cloud.google.com/sensitive-data-protection/docs/create-wrapped-key). Note: When you use Cloud KMS for cryptographic operations, [charges apply](https://cloud.google.com/kms/pricing). */
+export interface GooglePrivacyDlpV2KmsWrappedCryptoKey {
+  /** Required. The resource name of the KMS CryptoKey to use for unwrapping. */
+  cryptoKeyName?: string | undefined;
+  /** Required. The wrapped data crypto key. */
+  wrappedKey?: string | undefined;
+}
+/** This is a data encryption key (DEK) (as opposed to a key encryption key (KEK) stored by Cloud Key Management Service (Cloud KMS). When using Cloud KMS to wrap or unwrap a DEK, be sure to set an appropriate IAM policy on the KEK to ensure an attacker cannot unwrap the DEK. */
+export interface GooglePrivacyDlpV2CryptoKey {
+  /** Transient crypto key */
+  transient?: GooglePrivacyDlpV2TransientCryptoKey | undefined;
+  /** Unwrapped crypto key */
+  unwrapped?: GooglePrivacyDlpV2UnwrappedCryptoKey | undefined;
+  /** Key wrapped using Cloud KMS */
+  kmsWrapped?: GooglePrivacyDlpV2KmsWrappedCryptoKey | undefined;
+}
+/** Pseudonymization method that generates surrogates via cryptographic hashing. Uses SHA-256. The key size must be either 32 or 64 bytes. Outputs a base64 encoded representation of the hashed output (for example, L7k0BHmF1ha5U3NfGykjro4xWi1MPVQPjhMAZbSV9mM=). Currently, only string and integer values can be hashed. See https://docs.cloud.google.com/sensitive-data-protection/docs/pseudonymization to learn more. */
+export interface GooglePrivacyDlpV2CryptoHashConfig {
+  /** The key used by the hash function. */
+  cryptoKey?: GooglePrivacyDlpV2CryptoKey | undefined;
+}
+/** Buckets values based on fixed size ranges. The Bucketing transformation can provide all of this functionality, but requires more configuration. This message is provided as a convenience to the user for simple bucketing strategies. The transformed value will be a hyphenated string of {lower_bound}-{upper_bound}. For example, if lower_bound = 10 and upper_bound = 20, all values that are within this bucket will be replaced with "10-20". This can be used on data of type: double, long. If the bound Value type differs from the type of data being transformed, we will first attempt converting the type of the data to be transformed to match the type of the bound before comparing. See https://docs.cloud.google.com/sensitive-data-protection/docs/concepts-bucketing to learn more. */
+export interface GooglePrivacyDlpV2FixedSizeBucketingConfig {
+  /** Required. Upper bound value of buckets. All values greater than upper_bound are grouped together into a single bucket; for example if `upper_bound` = 89, then all values greater than 89 are replaced with the value "89+". */
+  upperBound?: GooglePrivacyDlpV2Value | undefined;
+  /** Required. Size of each bucket (except for minimum and maximum buckets). So if `lower_bound` = 10, `upper_bound` = 89, and `bucket_size` = 10, then the following buckets would be used: -10, 10-20, 20-30, 30-40, 40-50, 50-60, 60-70, 70-80, 80-89, 89+. Precision up to 2 decimals works. */
+  bucketSize?: number | undefined;
+  /** Required. Lower bound value of buckets. All values less than `lower_bound` are grouped together into a single bucket; for example if `lower_bound` = 10, then all values less than 10 are replaced with the value "-10". */
+  lowerBound?: GooglePrivacyDlpV2Value | undefined;
+}
+export type GooglePrivacyDlpV2CryptoReplaceFfxFpeConfigCommonAlphabetEnum =
+  | "FFX_COMMON_NATIVE_ALPHABET_UNSPECIFIED"
+  | "NUMERIC"
+  | "HEXADECIMAL"
+  | "UPPER_CASE_ALPHA_NUMERIC"
+  | "ALPHA_NUMERIC";
+/** Replaces an identifier with a surrogate using Format Preserving Encryption (FPE) with the FFX mode of operation; however when used in the `ReidentifyContent` API method, it serves the opposite function by reversing the surrogate back into the original identifier. The identifier must be encoded as ASCII. For a given crypto key and context, the same identifier will be replaced with the same surrogate. Identifiers must be at least two characters long. In the case that the identifier is the empty string, it will be skipped. See https://docs.cloud.google.com/sensitive-data-protection/docs/pseudonymization to learn more. Note: We recommend using CryptoDeterministicConfig for all use cases which do not require preserving the input alphabet space and size, plus warrant referential integrity. FPE incurs significant latency costs. */
+export interface GooglePrivacyDlpV2CryptoReplaceFfxFpeConfig {
+  /** The native way to select the alphabet. Must be in the range [2, 95]. */
+  radix?: number | undefined;
+  /** Common alphabets. */
+  commonAlphabet?:
+    | GooglePrivacyDlpV2CryptoReplaceFfxFpeConfigCommonAlphabetEnum
+    | (string & {})
+    | undefined;
+  /** Required. The key used by the encryption algorithm. */
+  cryptoKey?: GooglePrivacyDlpV2CryptoKey | undefined;
+  /** The 'tweak', a context may be used for higher security since the same identifier in two different contexts won't be given the same surrogate. If the context is not set, a default tweak will be used. If the context is set but: 1. there is no record present when transforming a given value or 1. the field is not present when transforming a given value, a default tweak will be used. Note that case (1) is expected when an `InfoTypeTransformation` is applied to both structured and unstructured `ContentItem`s. Currently, the referenced field may be of value type integer or string. The tweak is constructed as a sequence of bytes in big endian byte order such that: - a 64 bit integer is encoded followed by a single byte of value 1 - a string is encoded in UTF-8 format followed by a single byte of value 2 */
+  context?: GooglePrivacyDlpV2FieldId | undefined;
+  /** This is supported by mapping these to the alphanumeric characters that the FFX mode natively supports. This happens before/after encryption/decryption. Each character listed must appear only once. Number of characters must be in the range [2, 95]. This must be encoded as ASCII. The order of characters does not matter. The full list of allowed characters is: ``0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz~`!@#$%^&*()_-+={[}]|\:;"'<,>.?/`` */
+  customAlphabet?: string | undefined;
+  /** The custom infoType to annotate the surrogate with. This annotation will be applied to the surrogate by prefixing it with the name of the custom infoType followed by the number of characters comprising the surrogate. The following scheme defines the format: info_type_name(surrogate_character_count):surrogate For example, if the name of custom infoType is 'MY_TOKEN_INFO_TYPE' and the surrogate is 'abc', the full replacement value will be: 'MY_TOKEN_INFO_TYPE(3):abc' This annotation identifies the surrogate when inspecting content using the custom infoType [`SurrogateType`](https://docs.cloud.google.com/sensitive-data-protection/docs/reference/rest/v2/InspectConfig#surrogatetype). This facilitates reversal of the surrogate when it occurs in free text. In order for inspection to work properly, the name of this infoType must not occur naturally anywhere in your data; otherwise, inspection may find a surrogate that does not correspond to an actual identifier. Therefore, choose your custom infoType name carefully after considering what your data looks like. One way to select a name that has a high chance of yielding reliable detection is to include one or more unicode characters that are highly improbable to exist in your data. For example, assuming your data is entered from a regular ASCII keyboard, the symbol with the hex code point 29DD might be used like so: U+29DDMY_TOKEN_TYPE */
+  surrogateInfoType?: GooglePrivacyDlpV2InfoType | undefined;
+}
+/** Replace each input value with a given `Value`. */
+export interface GooglePrivacyDlpV2ReplaceValueConfig {
+  /** Value to replace it with. */
+  newValue?: GooglePrivacyDlpV2Value | undefined;
+}
+/** Message defining a list of words or phrases to search for in the data. */
+export interface GooglePrivacyDlpV2WordList {
+  /** Words or phrases defining the dictionary. The dictionary must contain at least one phrase and every phrase must contain at least 2 characters that are letters or digits. [required] */
+  words?: StringList | undefined;
+}
+/** Replace each input value with a value randomly selected from the dictionary. */
+export interface GooglePrivacyDlpV2ReplaceDictionaryConfig {
+  /** A list of words to select from for random replacement. The [limits](https://docs.cloud.google.com/sensitive-data-protection/limits) page contains details about the size limits of dictionaries. */
+  wordList?: GooglePrivacyDlpV2WordList | undefined;
+}
+/** Replace each matching finding with the name of the info_type. */
+export type GooglePrivacyDlpV2ReplaceWithInfoTypeConfig =
+  GooglePrivacyDlpV2ActivateJobTriggerRequest;
+export type GooglePrivacyDlpV2TimePartConfigPartToExtractEnum =
+  | "TIME_PART_UNSPECIFIED"
+  | "YEAR"
+  | "MONTH"
+  | "DAY_OF_MONTH"
+  | "DAY_OF_WEEK"
+  | "WEEK_OF_YEAR"
+  | "HOUR_OF_DAY";
+/** For use with `Date`, `Timestamp`, and `TimeOfDay`, extract or preserve a portion of the value. */
+export interface GooglePrivacyDlpV2TimePartConfig {
+  /** The part of the time to keep. */
+  partToExtract?: GooglePrivacyDlpV2TimePartConfigPartToExtractEnum | (string & {}) | undefined;
+}
+/** Shifts dates by random number of days, with option to be consistent for the same context. See https://docs.cloud.google.com/sensitive-data-protection/docs/concepts-date-shifting to learn more. */
+export interface GooglePrivacyDlpV2DateShiftConfig {
+  /** Required. For example, -5 means shift date to at most 5 days back in the past. */
+  lowerBoundDays?: number | undefined;
+  /** Causes the shift to be computed based on this key and the context. This results in the same shift for the same context and crypto_key. If set, must also set context. Can only be applied to table items. */
+  cryptoKey?: GooglePrivacyDlpV2CryptoKey | undefined;
+  /** Points to the field that contains the context, for example, an entity id. If set, must also set cryptoKey. If set, shift will be consistent for the given context. */
+  context?: GooglePrivacyDlpV2FieldId | undefined;
+  /** Required. Range of shift in days. Actual shift will be selected at random within this range (inclusive ends). Negative means shift to earlier in time. Must not be more than 365250 days (1000 years) each direction. For example, 3 means shift date to at most 3 days into the future. */
+  upperBoundDays?: number | undefined;
+}
+/** Redact a given value. For example, if used with an `InfoTypeTransformation` transforming PHONE_NUMBER, and input 'My phone number is 206-555-0123', the output would be 'My phone number is '. */
+export type GooglePrivacyDlpV2RedactConfig = GooglePrivacyDlpV2ActivateJobTriggerRequest;
+/** Pseudonymization method that generates deterministic encryption for the given input. Outputs a base64 encoded representation of the encrypted output. Uses AES-SIV based on the RFC https://tools.ietf.org/html/rfc5297. */
+export interface GooglePrivacyDlpV2CryptoDeterministicConfig {
+  /** The custom info type to annotate the surrogate with. This annotation will be applied to the surrogate by prefixing it with the name of the custom info type followed by the number of characters comprising the surrogate. The following scheme defines the format: {info type name}({surrogate character count}):{surrogate} For example, if the name of custom info type is 'MY_TOKEN_INFO_TYPE' and the surrogate is 'abc', the full replacement value will be: 'MY_TOKEN_INFO_TYPE(3):abc' This annotation identifies the surrogate when inspecting content using the custom info type 'Surrogate'. This facilitates reversal of the surrogate when it occurs in free text. Note: For record transformations where the entire cell in a table is being transformed, surrogates are not mandatory. Surrogates are used to denote the location of the token and are necessary for re-identification in free form text. In order for inspection to work properly, the name of this info type must not occur naturally anywhere in your data; otherwise, inspection may either - reverse a surrogate that does not correspond to an actual identifier - be unable to parse the surrogate and result in an error Therefore, choose your custom info type name carefully after considering what your data looks like. One way to select a name that has a high chance of yielding reliable detection is to include one or more unicode characters that are highly improbable to exist in your data. For example, assuming your data is entered from a regular ASCII keyboard, the symbol with the hex code point 29DD might be used like so: U+29DDMY_TOKEN_TYPE. */
+  surrogateInfoType?: GooglePrivacyDlpV2InfoType | undefined;
+  /** The key used by the encryption function. For deterministic encryption using AES-SIV, the provided key is internally expanded to 64 bytes prior to use. */
+  cryptoKey?: GooglePrivacyDlpV2CryptoKey | undefined;
+  /** A context may be used for higher security and maintaining referential integrity such that the same identifier in two different contexts will be given a distinct surrogate. The context is appended to plaintext value being encrypted. On decryption the provided context is validated against the value used during encryption. If a context was provided during encryption, same context must be provided during decryption as well. If the context is not set, plaintext would be used as is for encryption. If the context is set but: 1. there is no record present when transforming a given value or 2. the field is not present when transforming a given value, plaintext would be used as is for encryption. Note that case (1) is expected when an `InfoTypeTransformation` is applied to both structured and unstructured `ContentItem`s. */
+  context?: GooglePrivacyDlpV2FieldId | undefined;
+}
+/** Bucket is represented as a range, along with replacement values. */
+export interface GooglePrivacyDlpV2Bucket {
+  /** Required. Replacement value for this bucket. */
+  replacementValue?: GooglePrivacyDlpV2Value | undefined;
+  /** Upper bound of the range, exclusive; type must match min. */
+  max?: GooglePrivacyDlpV2Value | undefined;
+  /** Lower bound of the range, inclusive. Type should be the same as max if used. */
+  min?: GooglePrivacyDlpV2Value | undefined;
+}
+export type GooglePrivacyDlpV2BucketList = Array<GooglePrivacyDlpV2Bucket>;
+/** Generalization function that buckets values based on ranges. The ranges and replacement values are dynamically provided by the user for custom behavior, such as 1-30 -> LOW, 31-65 -> MEDIUM, 66-100 -> HIGH. This can be used on data of type: number, long, string, timestamp. If the bound `Value` type differs from the type of data being transformed, we will first attempt converting the type of the data to be transformed to match the type of the bound before comparing. See https://docs.cloud.google.com/sensitive-data-protection/docs/concepts-bucketing to learn more. */
+export interface GooglePrivacyDlpV2BucketingConfig {
+  /** Set of buckets. Ranges must be non-overlapping. */
+  buckets?: GooglePrivacyDlpV2BucketList | undefined;
+}
+/** A rule for transforming a value. */
+export interface GooglePrivacyDlpV2PrimitiveTransformation {
+  /** Mask */
+  characterMaskConfig?: GooglePrivacyDlpV2CharacterMaskConfig | undefined;
+  /** Crypto */
+  cryptoHashConfig?: GooglePrivacyDlpV2CryptoHashConfig | undefined;
+  /** Fixed size bucketing */
+  fixedSizeBucketingConfig?: GooglePrivacyDlpV2FixedSizeBucketingConfig | undefined;
+  /** Ffx-Fpe. Strongly discouraged, consider using CryptoDeterministicConfig instead. Fpe is computationally expensive incurring latency costs. */
+  cryptoReplaceFfxFpeConfig?: GooglePrivacyDlpV2CryptoReplaceFfxFpeConfig | undefined;
+  /** Replace with a specified value. */
+  replaceConfig?: GooglePrivacyDlpV2ReplaceValueConfig | undefined;
+  /** Replace with a value randomly drawn (with replacement) from a dictionary. */
+  replaceDictionaryConfig?: GooglePrivacyDlpV2ReplaceDictionaryConfig | undefined;
+  /** Replace with infotype */
+  replaceWithInfoTypeConfig?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
+  /** Time extraction */
+  timePartConfig?: GooglePrivacyDlpV2TimePartConfig | undefined;
+  /** Date Shift */
+  dateShiftConfig?: GooglePrivacyDlpV2DateShiftConfig | undefined;
+  /** Redact */
+  redactConfig?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
+  /** Deterministic Crypto */
+  cryptoDeterministicConfig?: GooglePrivacyDlpV2CryptoDeterministicConfig | undefined;
+  /** Bucketing */
+  bucketingConfig?: GooglePrivacyDlpV2BucketingConfig | undefined;
 }
 export type GooglePrivacyDlpV2InfoTypeList = Array<GooglePrivacyDlpV2InfoType>;
-export type GooglePrivacyDlpV2InspectConfigMinLikelihoodEnum =
-  | "LIKELIHOOD_UNSPECIFIED"
-  | "VERY_UNLIKELY"
-  | "UNLIKELY"
-  | "POSSIBLE"
-  | "LIKELY"
-  | "VERY_LIKELY";
-/** A reference to a StoredInfoType to use with scanning. */
-export interface GooglePrivacyDlpV2StoredType {
-  /** Resource name of the requested `StoredInfoType`, for example `organizations/433245324/storedInfoTypes/432452342` or `projects/project-id/storedInfoTypes/432452342`. */
-  name?: string | undefined;
-  /** Timestamp indicating when the version of the `StoredInfoType` used for inspection was created. Output-only field, populated by the system. */
+/** A transformation to apply to text that is identified as a specific info_type. */
+export interface GooglePrivacyDlpV2InfoTypeTransformation {
+  /** Required. Primitive transformation to apply to the infoType. */
+  primitiveTransformation?: GooglePrivacyDlpV2PrimitiveTransformation | undefined;
+  /** InfoTypes to apply the transformation to. An empty list will cause this transformation to apply to all findings that correspond to infoTypes that were requested in `InspectConfig`. */
+  infoTypes?: GooglePrivacyDlpV2InfoTypeList | undefined;
+}
+export type GooglePrivacyDlpV2InfoTypeTransformationList =
+  Array<GooglePrivacyDlpV2InfoTypeTransformation>;
+/** A type of transformation that will scan unstructured text and apply various `PrimitiveTransformation`s to each finding, where the transformation is applied to only values that were identified as a specific info_type. */
+export interface GooglePrivacyDlpV2InfoTypeTransformations {
+  /** Required. Transformation for each infoType. Cannot specify more than one for a given infoType. */
+  transformations?: GooglePrivacyDlpV2InfoTypeTransformationList | undefined;
+}
+/** Throw an error and fail the request when a transformation error occurs. */
+export type GooglePrivacyDlpV2ThrowError = GooglePrivacyDlpV2ActivateJobTriggerRequest;
+/** Skips the data without modifying it if the requested transformation would cause an error. For example, if a `DateShift` transformation were applied an an IP address, this mode would leave the IP address unchanged in the response. */
+export type GooglePrivacyDlpV2LeaveUntransformed = GooglePrivacyDlpV2ActivateJobTriggerRequest;
+/** How to handle transformation errors during de-identification. A transformation error occurs when the requested transformation is incompatible with the data. For example, trying to de-identify an IP address using a `DateShift` transformation would result in a transformation error, since date info cannot be extracted from an IP address. Information about any incompatible transformations, and how they were handled, is returned in the response as part of the `TransformationOverviews`. */
+export interface GooglePrivacyDlpV2TransformationErrorHandling {
+  /** Throw an error */
+  throwError?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
+  /** Ignore errors */
+  leaveUntransformed?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
+}
+/** Apply transformation to all findings. */
+export type GooglePrivacyDlpV2AllInfoTypes = GooglePrivacyDlpV2ActivateJobTriggerRequest;
+/** Apply transformation to the selected info_types. */
+export interface GooglePrivacyDlpV2SelectedInfoTypes {
+  /** Required. InfoTypes to apply the transformation to. Required. Provided InfoType must be unique within the ImageTransformations message. */
+  infoTypes?: GooglePrivacyDlpV2InfoTypeList | undefined;
+}
+/** Apply to all text. */
+export type GooglePrivacyDlpV2AllText = GooglePrivacyDlpV2ActivateJobTriggerRequest;
+/** Represents a color in the RGB color space. */
+export interface GooglePrivacyDlpV2Color {
+  /** The amount of red in the color as a value in the interval [0, 1]. */
+  red?: number | undefined;
+  /** The amount of green in the color as a value in the interval [0, 1]. */
+  green?: number | undefined;
+  /** The amount of blue in the color as a value in the interval [0, 1]. */
+  blue?: number | undefined;
+}
+/** Configuration for determining how redaction of images should occur. */
+export interface GooglePrivacyDlpV2ImageTransformation {
+  /** Apply transformation to all findings not specified in other ImageTransformation's selected_info_types. Only one instance is allowed within the ImageTransformations message. */
+  allInfoTypes?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
+  /** Apply transformation to the selected info_types. */
+  selectedInfoTypes?: GooglePrivacyDlpV2SelectedInfoTypes | undefined;
+  /** Apply transformation to all text that doesn't match an infoType. Only one instance is allowed within the ImageTransformations message. */
+  allText?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
+  /** The color to use when redacting content from an image. If not specified, the default is black. */
+  redactionColor?: GooglePrivacyDlpV2Color | undefined;
+}
+export type GooglePrivacyDlpV2ImageTransformationList =
+  Array<GooglePrivacyDlpV2ImageTransformation>;
+/** A type of transformation that is applied over images. */
+export interface GooglePrivacyDlpV2ImageTransformations {
+  /** List of transforms to make. */
+  transforms?: GooglePrivacyDlpV2ImageTransformationList | undefined;
+}
+export type GooglePrivacyDlpV2ConditionOperatorEnum =
+  | "RELATIONAL_OPERATOR_UNSPECIFIED"
+  | "EQUAL_TO"
+  | "NOT_EQUAL_TO"
+  | "GREATER_THAN"
+  | "LESS_THAN"
+  | "GREATER_THAN_OR_EQUALS"
+  | "LESS_THAN_OR_EQUALS"
+  | "EXISTS";
+/** The field type of `value` and `field` do not need to match to be considered equal, but not all comparisons are possible. EQUAL_TO and NOT_EQUAL_TO attempt to compare even with incompatible types, but all other comparisons are invalid with incompatible types. A `value` of type: - `string` can be compared against all other types - `boolean` can only be compared against other booleans - `integer` can be compared against doubles or a string if the string value can be parsed as an integer. - `double` can be compared against integers or a string if the string can be parsed as a double. - `Timestamp` can be compared against strings in RFC 3339 date string format. - `TimeOfDay` can be compared against timestamps and strings in the format of 'HH:mm:ss'. If we fail to compare do to type mismatch, a warning will be given and the condition will evaluate to false. */
+export interface GooglePrivacyDlpV2Condition {
+  /** Required. Operator used to compare the field or infoType to the value. */
+  operator?: GooglePrivacyDlpV2ConditionOperatorEnum | (string & {}) | undefined;
+  /** Required. Field within the record this condition is evaluated against. */
+  field?: GooglePrivacyDlpV2FieldId | undefined;
+  /** Value to compare against. [Mandatory, except for `EXISTS` tests.] */
+  value?: GooglePrivacyDlpV2Value | undefined;
+}
+export type GooglePrivacyDlpV2ConditionList = Array<GooglePrivacyDlpV2Condition>;
+/** A collection of conditions. */
+export interface GooglePrivacyDlpV2Conditions {
+  /** A collection of conditions. */
+  conditions?: GooglePrivacyDlpV2ConditionList | undefined;
+}
+export type GooglePrivacyDlpV2ExpressionsLogicalOperatorEnum =
+  | "LOGICAL_OPERATOR_UNSPECIFIED"
+  | "AND";
+/** An expression, consisting of an operator and conditions. */
+export interface GooglePrivacyDlpV2Expressions {
+  /** Conditions to apply to the expression. */
+  conditions?: GooglePrivacyDlpV2Conditions | undefined;
+  /** The operator to apply to the result of conditions. Default and currently only supported value is `AND`. */
+  logicalOperator?: GooglePrivacyDlpV2ExpressionsLogicalOperatorEnum | (string & {}) | undefined;
+}
+/** A condition for determining whether a transformation should be applied to a field. */
+export interface GooglePrivacyDlpV2RecordCondition {
+  /** An expression. */
+  expressions?: GooglePrivacyDlpV2Expressions | undefined;
+}
+/** The transformation to apply to the field. */
+export interface GooglePrivacyDlpV2FieldTransformation {
+  /** Apply the transformation to the entire field. */
+  primitiveTransformation?: GooglePrivacyDlpV2PrimitiveTransformation | undefined;
+  /** Treat the contents of the field as free text, and selectively transform content that matches an `InfoType`. */
+  infoTypeTransformations?: GooglePrivacyDlpV2InfoTypeTransformations | undefined;
+  /** Required. Input field(s) to apply the transformation to. When you have columns that reference their position within a list, omit the index from the FieldId. FieldId name matching ignores the index. For example, instead of "contact.nums[0].type", use "contact.nums.type". */
+  fields?: GooglePrivacyDlpV2FieldIdList | undefined;
+  /** Only apply the transformation if the condition evaluates to true for the given `RecordCondition`. The conditions are allowed to reference fields that are not used in the actual transformation. Example Use Cases: - Apply a different bucket transformation to an age column if the zip code column for the same record is within a specific range. - Redact a field if the date of birth field is greater than 85. */
+  condition?: GooglePrivacyDlpV2RecordCondition | undefined;
+}
+export type GooglePrivacyDlpV2FieldTransformationList =
+  Array<GooglePrivacyDlpV2FieldTransformation>;
+/** Configuration to suppress records whose suppression conditions evaluate to true. */
+export interface GooglePrivacyDlpV2RecordSuppression {
+  /** A condition that when it evaluates to true will result in the record being evaluated to be suppressed from the transformed content. */
+  condition?: GooglePrivacyDlpV2RecordCondition | undefined;
+}
+export type GooglePrivacyDlpV2RecordSuppressionList = Array<GooglePrivacyDlpV2RecordSuppression>;
+/** A type of transformation that is applied over structured data such as a table. */
+export interface GooglePrivacyDlpV2RecordTransformations {
+  /** Transform the record by applying various field transformations. */
+  fieldTransformations?: GooglePrivacyDlpV2FieldTransformationList | undefined;
+  /** Configuration defining which records get suppressed entirely. Records that match any suppression rule are omitted from the output. */
+  recordSuppressions?: GooglePrivacyDlpV2RecordSuppressionList | undefined;
+}
+/** The configuration that controls how the data will change. */
+export interface GooglePrivacyDlpV2DeidentifyConfig {
+  /** Treat the dataset as free-form text and apply the same free text transformation everywhere. */
+  infoTypeTransformations?: GooglePrivacyDlpV2InfoTypeTransformations | undefined;
+  /** Mode for handling transformation errors. If left unspecified, the default mode is `TransformationErrorHandling.ThrowError`. */
+  transformationErrorHandling?: GooglePrivacyDlpV2TransformationErrorHandling | undefined;
+  /** Treat the dataset as an image and redact. */
+  imageTransformations?: GooglePrivacyDlpV2ImageTransformations | undefined;
+  /** Treat the dataset as structured. Transformations can be applied to specific locations within structured datasets, such as transforming a column within a table. */
+  recordTransformations?: GooglePrivacyDlpV2RecordTransformations | undefined;
+}
+/** DeidentifyTemplates contains instructions on how to de-identify content. See https://docs.cloud.google.com/sensitive-data-protection/docs/concepts-templates to learn more. */
+export interface GooglePrivacyDlpV2DeidentifyTemplate {
+  /** Output only. The last update timestamp of an inspectTemplate. */
+  updateTime?: string | undefined;
+  /** Output only. The creation timestamp of an inspectTemplate. */
   createTime?: string | undefined;
+  /** The core content of the template. */
+  deidentifyConfig?: GooglePrivacyDlpV2DeidentifyConfig | undefined;
+  /** Display name (max 256 chars). */
+  displayName?: string | undefined;
+  /** Output only. The template name. The template will have one of the following formats: `projects/PROJECT_ID/deidentifyTemplates/TEMPLATE_ID` OR `organizations/ORGANIZATION_ID/deidentifyTemplates/TEMPLATE_ID` */
+  name?: string | undefined;
+  /** Short description (max 256 chars). */
+  description?: string | undefined;
 }
-/** Configuration for a custom infoType that detects key-value pairs in the metadata matching the specified regular expressions. */
-export interface GooglePrivacyDlpV2MetadataKeyValueExpression {
-  /** The regular expression for the value. Value should be non-empty. */
-  valueRegex?: string | undefined;
-  /** The regular expression for the key. Key should be non-empty. */
-  keyRegex?: string | undefined;
+/** De-identification options. */
+export interface GooglePrivacyDlpV2RequestedDeidentifyOptions {
+  /** Snapshot of the state of the structured `DeidentifyTemplate` from the `Deidentify` action at the time this job was run. */
+  snapshotStructuredDeidentifyTemplate?: GooglePrivacyDlpV2DeidentifyTemplate | undefined;
+  /** Snapshot of the state of the `DeidentifyTemplate` from the Deidentify action at the time this job was run. */
+  snapshotDeidentifyTemplate?: GooglePrivacyDlpV2DeidentifyTemplate | undefined;
+  /** Snapshot of the state of the image transformation `DeidentifyTemplate` from the `Deidentify` action at the time this job was run. */
+  snapshotImageRedactTemplate?: GooglePrivacyDlpV2DeidentifyTemplate | undefined;
 }
-export type IntegerList = Array<number>;
-/** Message defining a custom regular expression. */
-export interface GooglePrivacyDlpV2Regex {
-  /** The index of the submatch to extract as findings. When not specified, the entire match is returned. No more than 3 may be included. */
-  groupIndexes?: IntegerList | undefined;
-  /** Pattern defining the regular expression. Its syntax (https://github.com/google/re2/wiki/Syntax) can be found under the google/re2 repository on GitHub. */
-  pattern?: string | undefined;
+/** The results of a Deidentify action from an inspect job. */
+export interface GooglePrivacyDlpV2DeidentifyDataSourceDetails {
+  /** Stats about the de-identification operation. */
+  deidentifyStats?: GooglePrivacyDlpV2DeidentifyDataSourceStats | undefined;
+  /** De-identification config used for the request. */
+  requestedOptions?: GooglePrivacyDlpV2RequestedDeidentifyOptions | undefined;
 }
-/** Sensitivity labels published by Microsoft. */
-export interface GooglePrivacyDlpV2SensitivityLabel {
-  /** The GUID of the sensitivity label. */
-  guid?: string | undefined;
+/** The results of an Action. */
+export interface GooglePrivacyDlpV2ActionDetails {
+  /** Outcome of a de-identification action. */
+  deidentifyDetails?: GooglePrivacyDlpV2DeidentifyDataSourceDetails | undefined;
 }
-/** The field values of the Google Drive label to match. */
-export interface GooglePrivacyDlpV2LabelField {
-  /** The value of the Label Field to match. */
-  value?: string | undefined;
-  /** The identifier of the Label Field. */
-  id?: string | undefined;
-}
-export type GooglePrivacyDlpV2LabelFieldList = Array<GooglePrivacyDlpV2LabelField>;
-/** Google Drive labels published by Google. */
-export interface GooglePrivacyDlpV2GoogleDriveLabel {
-  /** The [label ID](https://developers.google.com/workspace/drive/labels/guides/overview) of the Google Drive label. */
-  labelId?: string | undefined;
-  /** The field values of the Google Drive label to match. */
-  labelFieldsToMatch?: GooglePrivacyDlpV2LabelFieldList | undefined;
-}
-/** Configuration for a custom infoType that detects file labels. */
-export interface GooglePrivacyDlpV2FileLabelInfoType {
-  /** Sensitivity labels published by Microsoft. */
-  sensitivityLabel?: GooglePrivacyDlpV2SensitivityLabel | undefined;
-  /** Google Drive labels published by Google. */
-  googleDriveLabel?: GooglePrivacyDlpV2GoogleDriveLabel | undefined;
-}
-export type GooglePrivacyDlpV2CustomInfoTypeExclusionTypeEnum =
-  | "EXCLUSION_TYPE_UNSPECIFIED"
-  | "EXCLUSION_TYPE_EXCLUDE";
-/** Message for detecting output from deidentification transformations such as [`CryptoReplaceFfxFpeConfig`](https://docs.cloud.google.com/sensitive-data-protection/docs/reference/rest/v2/organizations.deidentifyTemplates#cryptoreplaceffxfpeconfig). These types of transformations are those that perform pseudonymization, thereby producing a "surrogate" as output. This should be used in conjunction with a field on the transformation such as `surrogate_info_type`. This CustomInfoType does not support the use of `detection_rules`. */
-export type GooglePrivacyDlpV2SurrogateType = GooglePrivacyDlpV2ActivateJobTriggerRequest;
-/** Message for specifying a window around a finding to apply a detection rule. */
-export interface GooglePrivacyDlpV2Proximity {
-  /** Number of characters after the finding to consider. */
-  windowAfter?: number | undefined;
-  /** Number of characters before the finding to consider. For tabular data, if you want to modify the likelihood of an entire column of findngs, set this to 1. For more information, see [Hotword example: Set the match likelihood of a table column] (https://docs.cloud.google.com/sensitive-data-protection/docs/creating-custom-infotypes-likelihood#match-column-values). */
-  windowBefore?: number | undefined;
-}
+export type GooglePrivacyDlpV2ActionDetailsList = Array<GooglePrivacyDlpV2ActionDetails>;
 export type GooglePrivacyDlpV2LikelihoodAdjustmentFixedLikelihoodEnum =
   | "LIKELIHOOD_UNSPECIFIED"
   | "VERY_UNLIKELY"
@@ -214,72 +1030,166 @@ export interface GooglePrivacyDlpV2LikelihoodAdjustment {
     | (string & {})
     | undefined;
 }
-/** The rule that adjusts the likelihood of findings within a certain proximity of hotwords. */
-export interface GooglePrivacyDlpV2HotwordRule {
-  /** Regular expression pattern defining what qualifies as a hotword. */
-  hotwordRegex?: GooglePrivacyDlpV2Regex | undefined;
-  /** Range of characters within which the entire hotword must reside. The total length of the window cannot exceed 1000 characters. The finding itself will be included in the window, so that hotwords can be used to match substrings of the finding itself. Suppose you want Cloud DLP to promote the likelihood of the phone number regex "\(\d{3}\) \d{3}-\d{4}" if the area code is known to be the area code of a company's office. In this case, use the hotword regex "\(xxx\)", where "xxx" is the area code in question. For tabular data, if you want to modify the likelihood of an entire column of findngs, see [Hotword example: Set the match likelihood of a table column] (https://docs.cloud.google.com/sensitive-data-protection/docs/creating-custom-infotypes-likelihood#match-column-values). */
-  proximity?: GooglePrivacyDlpV2Proximity | undefined;
-  /** Likelihood adjustment to apply to all matching findings. */
-  likelihoodAdjustment?: GooglePrivacyDlpV2LikelihoodAdjustment | undefined;
-}
-/** Deprecated; use `InspectionRuleSet` instead. Rule for modifying a `CustomInfoType` to alter behavior under certain circumstances, depending on the specific details of the rule. Not supported for the `surrogate_type` custom infoType. */
-export interface GooglePrivacyDlpV2DetectionRule {
-  /** Hotword-based detection rule. */
-  hotwordRule?: GooglePrivacyDlpV2HotwordRule | undefined;
-}
-export type GooglePrivacyDlpV2DetectionRuleList = Array<GooglePrivacyDlpV2DetectionRule>;
-export type GooglePrivacyDlpV2CustomInfoTypeLikelihoodEnum =
+export type GooglePrivacyDlpV2AdjustByImageFindingsMinLikelihoodEnum =
   | "LIKELIHOOD_UNSPECIFIED"
   | "VERY_UNLIKELY"
   | "UNLIKELY"
   | "POSSIBLE"
   | "LIKELY"
   | "VERY_LIKELY";
-/** Message representing a single file or path in Cloud Storage. */
-export interface GooglePrivacyDlpV2CloudStoragePath {
-  /** A URL representing a file or path (no wildcards) in Cloud Storage. Example: `gs://[BUCKET_NAME]/dictionary.txt` */
-  path?: string | undefined;
+/** Defines a condition where one bounding box is fully inside another. */
+export type GooglePrivacyDlpV2FullyInside = GooglePrivacyDlpV2ActivateJobTriggerRequest;
+/** Defines a condition for overlapping bounding boxes. */
+export type GooglePrivacyDlpV2Overlap = GooglePrivacyDlpV2ActivateJobTriggerRequest;
+/** Defines a condition where one bounding box encloses another. */
+export type GooglePrivacyDlpV2Encloses = GooglePrivacyDlpV2ActivateJobTriggerRequest;
+/** Specifies the relationship between bounding boxes for image findings. */
+export interface GooglePrivacyDlpV2ImageContainmentType {
+  /** The context finding's bounding box must be fully inside the target finding's bounding box. */
+  fullyInside?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
+  /** The context finding's bounding box and the target finding's bounding box must have a non-zero intersection. */
+  overlaps?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
+  /** The context finding's bounding box must fully contain the target finding's bounding box. */
+  encloses?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
 }
-export type StringList = Array<string>;
-/** Message defining a list of words or phrases to search for in the data. */
-export interface GooglePrivacyDlpV2WordList {
-  /** Words or phrases defining the dictionary. The dictionary must contain at least one phrase and every phrase must contain at least 2 characters that are letters or digits. [required] */
-  words?: StringList | undefined;
+/** AdjustmentRule condition for image findings. This rule is silently ignored if the content being inspected is not an image. */
+export interface GooglePrivacyDlpV2AdjustByImageFindings {
+  /** Required. Minimum likelihood of the `adjust_by_image_findings.info_types` finding. If the likelihood is lower than this value, Sensitive Data Protection doesn't adjust the likelihood of the `InspectionRuleSet.info_types` finding. */
+  minLikelihood?:
+    | GooglePrivacyDlpV2AdjustByImageFindingsMinLikelihoodEnum
+    | (string & {})
+    | undefined;
+  /** A list of image-supported infoTypes--excluding [document infoTypes](https://docs.cloud.google.com/sensitive-data-protection/docs/infotypes-reference#documents)--to be used as context for the adjustment rule. Sensitive Data Protection adjusts the likelihood of an image finding if its bounding box has the specified spatial relationship (defined by `image_containment_type`) with a finding of an infoType in this list. For example, you can create a rule to adjust the likelihood of a `US_PASSPORT` finding if it is enclosed by a finding of `OBJECT_TYPE/PERSON/PASSPORT`. To configure this, set `US_PASSPORT` in `InspectionRuleSet.info_types`. Add an `adjustment_rule` with an `adjust_by_image_findings.info_types` that contains `OBJECT_TYPE/PERSON/PASSPORT` and `image_containment_type` set to `encloses`. In this case, the likelihood of the `US_PASSPORT` finding is adjusted, but the likelihood of the `OBJECT_TYPE/PERSON/PASSPORT` finding is not. */
+  infoTypes?: GooglePrivacyDlpV2InfoTypeList | undefined;
+  /** Specifies the required spatial relationship between the bounding boxes of the target finding and the context infoType findings. */
+  imageContainmentType?: GooglePrivacyDlpV2ImageContainmentType | undefined;
 }
+export type GooglePrivacyDlpV2AdjustByMatchingInfoTypesMatchingTypeEnum =
+  | "MATCHING_TYPE_UNSPECIFIED"
+  | "MATCHING_TYPE_FULL_MATCH"
+  | "MATCHING_TYPE_PARTIAL_MATCH"
+  | "MATCHING_TYPE_INVERSE_MATCH"
+  | "MATCHING_TYPE_RULE_SPECIFIC";
+export type GooglePrivacyDlpV2AdjustByMatchingInfoTypesMinLikelihoodEnum =
+  | "LIKELIHOOD_UNSPECIFIED"
+  | "VERY_UNLIKELY"
+  | "UNLIKELY"
+  | "POSSIBLE"
+  | "LIKELY"
+  | "VERY_LIKELY";
+/** AdjustmentRule condition for matching infoTypes. */
+export interface GooglePrivacyDlpV2AdjustByMatchingInfoTypes {
+  /** How the adjustment rule is applied. Only `MATCHING_TYPE_PARTIAL_MATCH` is supported: - Partial match: adjusts the findings of infoTypes specified in the inspection rule when they have a nonempty intersection with a finding of an infoType specified in this adjustment rule. */
+  matchingType?:
+    | GooglePrivacyDlpV2AdjustByMatchingInfoTypesMatchingTypeEnum
+    | (string & {})
+    | undefined;
+  /** Sensitive Data Protection adjusts the likelihood of a finding if that finding also matches one of these infoTypes. For example, you can create a rule to adjust the likelihood of a `PHONE_NUMBER` finding if the string is found within a document that is classified as `DOCUMENT_TYPE/HR/RESUME`. To configure this, set `PHONE_NUMBER` in `InspectionRuleSet.info_types`. Add an `adjustment_rule` with an `adjust_by_matching_info_types.info_types` that contains `DOCUMENT_TYPE/HR/RESUME`. In this case, the likelihood of the `PHONE_NUMBER` finding is adjusted, but the likelihood of the `DOCUMENT_TYPE/HR/RESUME` finding is not. */
+  infoTypes?: GooglePrivacyDlpV2InfoTypeList | undefined;
+  /** Required. Minimum likelihood of the `adjust_by_matching_info_types.info_types` finding. If the likelihood is lower than this value, Sensitive Data Protection doesn't adjust the likelihood of the `InspectionRuleSet.info_types` finding. */
+  minLikelihood?:
+    | GooglePrivacyDlpV2AdjustByMatchingInfoTypesMinLikelihoodEnum
+    | (string & {})
+    | undefined;
+}
+/** Rule that specifies conditions when a certain infoType's finding details should be adjusted. */
+export interface GooglePrivacyDlpV2AdjustmentRule {
+  /** Likelihood adjustment to apply to the infoType. */
+  likelihoodAdjustment?: GooglePrivacyDlpV2LikelihoodAdjustment | undefined;
+  /** AdjustmentRule condition for image findings. */
+  adjustByImageFindings?: GooglePrivacyDlpV2AdjustByImageFindings | undefined;
+  /** Set of infoTypes for which findings would affect this rule. */
+  adjustByMatchingInfoTypes?: GooglePrivacyDlpV2AdjustByMatchingInfoTypes | undefined;
+}
+/** Message for specifying a window around a finding to apply a detection rule. */
+export interface GooglePrivacyDlpV2Proximity {
+  /** Number of characters before the finding to consider. For tabular data, if you want to modify the likelihood of an entire column of findngs, set this to 1. For more information, see [Hotword example: Set the match likelihood of a table column] (https://docs.cloud.google.com/sensitive-data-protection/docs/creating-custom-infotypes-likelihood#match-column-values). */
+  windowBefore?: number | undefined;
+  /** Number of characters after the finding to consider. */
+  windowAfter?: number | undefined;
+}
+export type IntegerList = Array<number>;
+/** Message defining a custom regular expression. */
+export interface GooglePrivacyDlpV2Regex {
+  /** Pattern defining the regular expression. Its syntax (https://github.com/google/re2/wiki/Syntax) can be found under the google/re2 repository on GitHub. */
+  pattern?: string | undefined;
+  /** The index of the submatch to extract as findings. When not specified, the entire match is returned. No more than 3 may be included. */
+  groupIndexes?: IntegerList | undefined;
+}
+/** The rule that adjusts the likelihood of findings within a certain proximity of hotwords. */
+export interface GooglePrivacyDlpV2HotwordRule {
+  /** Likelihood adjustment to apply to all matching findings. */
+  likelihoodAdjustment?: GooglePrivacyDlpV2LikelihoodAdjustment | undefined;
+  /** Range of characters within which the entire hotword must reside. The total length of the window cannot exceed 1000 characters. The finding itself will be included in the window, so that hotwords can be used to match substrings of the finding itself. Suppose you want Cloud DLP to promote the likelihood of the phone number regex "\(\d{3}\) \d{3}-\d{4}" if the area code is known to be the area code of a company's office. In this case, use the hotword regex "\(xxx\)", where "xxx" is the area code in question. For tabular data, if you want to modify the likelihood of an entire column of findngs, see [Hotword example: Set the match likelihood of a table column] (https://docs.cloud.google.com/sensitive-data-protection/docs/creating-custom-infotypes-likelihood#match-column-values). */
+  proximity?: GooglePrivacyDlpV2Proximity | undefined;
+  /** Regular expression pattern defining what qualifies as a hotword. */
+  hotwordRegex?: GooglePrivacyDlpV2Regex | undefined;
+}
+/** The rule to exclude findings based on a hotword. For record inspection of tables, column names are considered hotwords. An example of this is to exclude a finding if it belongs to a BigQuery column that matches a specific pattern. */
+export interface GooglePrivacyDlpV2ExcludeByHotword {
+  /** Range of characters within which the entire hotword must reside. The total length of the window cannot exceed 1000 characters. The windowBefore property in proximity should be set to 1 if the hotword needs to be included in a column header. */
+  proximity?: GooglePrivacyDlpV2Proximity | undefined;
+  /** Regular expression pattern defining what qualifies as a hotword. */
+  hotwordRegex?: GooglePrivacyDlpV2Regex | undefined;
+}
+/** The rule to exclude image findings based on spatial relationships with other image findings. For example, exclude an image finding if it overlaps with another image finding. This rule is silently ignored if the content being inspected is not an image. */
+export interface GooglePrivacyDlpV2ExcludeByImageFindings {
+  /** Specifies the required spatial relationship between the bounding boxes of the target finding and the context infoType findings. */
+  imageContainmentType?: GooglePrivacyDlpV2ImageContainmentType | undefined;
+  /** A list of image-supported infoTypes--excluding [document infoTypes](https://docs.cloud.google.com/sensitive-data-protection/docs/infotypes-reference#documents)--to be used as context for the exclusion rule. A finding is excluded if its bounding box has the specified spatial relationship (defined by `image_containment_type`) with a finding of an infoType in this list. For example, if `InspectionRuleSet.info_types` includes `OBJECT_TYPE/PERSON` and this `exclusion_rule` specifies `info_types` as `OBJECT_TYPE/PERSON/PASSPORT` with `image_containment_type` set to `encloses`, then `OBJECT_TYPE/PERSON` findings will be excluded if they are fully contained within the bounding box of an `OBJECT_TYPE/PERSON/PASSPORT` finding. */
+  infoTypes?: GooglePrivacyDlpV2InfoTypeList | undefined;
+}
+export type GooglePrivacyDlpV2ExclusionRuleMatchingTypeEnum =
+  | "MATCHING_TYPE_UNSPECIFIED"
+  | "MATCHING_TYPE_FULL_MATCH"
+  | "MATCHING_TYPE_PARTIAL_MATCH"
+  | "MATCHING_TYPE_INVERSE_MATCH"
+  | "MATCHING_TYPE_RULE_SPECIFIC";
 /** Custom information type based on a dictionary of words or phrases. This can be used to match sensitive information specific to the data, such as a list of employee IDs or job titles. Dictionary words are case-insensitive and all characters other than letters and digits in the unicode [Basic Multilingual Plane](https://en.wikipedia.org/wiki/Plane_%28Unicode%29#Basic_Multilingual_Plane) will be replaced with whitespace when scanning for matches, so the dictionary phrase "Sam Johnson" will match all three phrases "sam johnson", "Sam, Johnson", and "Sam (Johnson)". Additionally, the characters surrounding any match must be of a different type than the adjacent characters within the word, so letters must be next to non-letters and digits next to non-digits. For example, the dictionary word "jen" will match the first three letters of the text "jen123" but will return no matches for "jennifer". Dictionary words containing a large number of characters that are not letters or digits may result in unexpected findings because such characters are treated as whitespace. The [limits](https://docs.cloud.google.com/sensitive-data-protection/limits) page contains details about the size limits of dictionaries. For dictionaries that do not fit within these constraints, consider using `LargeCustomDictionaryConfig` in the `StoredInfoType` API. */
 export interface GooglePrivacyDlpV2Dictionary {
-  /** Newline-delimited file of words in Cloud Storage. Only a single file is accepted. */
-  cloudStoragePath?: GooglePrivacyDlpV2CloudStoragePath | undefined;
   /** List of words or phrases to search for. */
   wordList?: GooglePrivacyDlpV2WordList | undefined;
+  /** Newline-delimited file of words in Cloud Storage. Only a single file is accepted. */
+  cloudStoragePath?: GooglePrivacyDlpV2CloudStoragePath | undefined;
 }
-/** Custom information type provided by the user. Used to find domain-specific sensitive information configurable to the data in question. */
-export interface GooglePrivacyDlpV2CustomInfoType {
-  /** Sensitivity for this CustomInfoType. If this CustomInfoType extends an existing InfoType, the sensitivity here will take precedence over that of the original InfoType. If unset for a CustomInfoType, it will default to HIGH. This only applies to data profiling. */
-  sensitivityScore?: GooglePrivacyDlpV2SensitivityScore | undefined;
-  /** Loads an existing `StoredInfoType` resource. */
-  storedType?: GooglePrivacyDlpV2StoredType | undefined;
-  /** Key-value pair to detect in the metadata. */
-  metadataKeyValueExpression?: GooglePrivacyDlpV2MetadataKeyValueExpression | undefined;
-  /** Regular expression based CustomInfoType. */
+/** List of excluded infoTypes. */
+export interface GooglePrivacyDlpV2ExcludeInfoTypes {
+  /** InfoType list in ExclusionRule rule drops a finding when it overlaps or contained within with a finding of an infoType from this list. For example, for `InspectionRuleSet.info_types` containing "PHONE_NUMBER"` and `exclusion_rule` containing `exclude_info_types.info_types` with "EMAIL_ADDRESS" the phone number findings are dropped if they overlap with EMAIL_ADDRESS finding. That leads to "555-222-2222@example.org" to generate only a single finding, namely email address. */
+  infoTypes?: GooglePrivacyDlpV2InfoTypeList | undefined;
+}
+/** The rule that specifies conditions when findings of infoTypes specified in `InspectionRuleSet` are removed from results. */
+export interface GooglePrivacyDlpV2ExclusionRule {
+  /** Drop if the hotword rule is contained in the proximate context. For tabular data, the context includes the column name. */
+  excludeByHotword?: GooglePrivacyDlpV2ExcludeByHotword | undefined;
+  /** Exclude findings based on image containment rules. For example, exclude an image finding if it overlaps with another image finding. */
+  excludeByImageFindings?: GooglePrivacyDlpV2ExcludeByImageFindings | undefined;
+  /** How the rule is applied, see MatchingType documentation for details. */
+  matchingType?: GooglePrivacyDlpV2ExclusionRuleMatchingTypeEnum | (string & {}) | undefined;
+  /** Regular expression which defines the rule. */
   regex?: GooglePrivacyDlpV2Regex | undefined;
-  /** File label to detect. */
-  fileLabelInfoType?: GooglePrivacyDlpV2FileLabelInfoType | undefined;
-  /** If set to EXCLUSION_TYPE_EXCLUDE this infoType will not cause a finding to be returned. It still can be used for rules matching. Only supported for the `dictionary`, `regex`, and `stored_type` CustomInfoTypes. */
-  exclusionType?: GooglePrivacyDlpV2CustomInfoTypeExclusionTypeEnum | (string & {}) | undefined;
-  /** CustomInfoType can either be a new infoType, or an extension of built-in infoType, when the name matches one of existing infoTypes and that infoType is specified in `InspectContent.info_types` field. Specifying the latter adds findings to the one detected by the system. If built-in info type is not specified in `InspectContent.info_types` list then the name is treated as a custom info type. */
-  infoType?: GooglePrivacyDlpV2InfoType | undefined;
-  /** Message for detecting output from deidentification transformations that support reversing. */
-  surrogateType?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
-  /** Set of detection rules to apply to all findings of this CustomInfoType. Rules are applied in the order that they are specified. Only supported for the `dictionary`, `regex`, and `stored_type` CustomInfoTypes. */
-  detectionRules?: GooglePrivacyDlpV2DetectionRuleList | undefined;
-  /** Likelihood to return for this CustomInfoType. This base value can be altered by a detection rule if the finding meets the criteria specified by the rule. Defaults to `VERY_LIKELY` if not specified. */
-  likelihood?: GooglePrivacyDlpV2CustomInfoTypeLikelihoodEnum | (string & {}) | undefined;
-  /** A list of phrases to detect as a CustomInfoType. */
+  /** Dictionary which defines the rule. */
   dictionary?: GooglePrivacyDlpV2Dictionary | undefined;
+  /** Set of infoTypes for which findings would affect this rule. */
+  excludeInfoTypes?: GooglePrivacyDlpV2ExcludeInfoTypes | undefined;
 }
-export type GooglePrivacyDlpV2CustomInfoTypeList = Array<GooglePrivacyDlpV2CustomInfoType>;
+/** A single inspection rule to be applied to infoTypes, specified in `InspectionRuleSet`. */
+export interface GooglePrivacyDlpV2InspectionRule {
+  /** Adjustment rule. */
+  adjustmentRule?: GooglePrivacyDlpV2AdjustmentRule | undefined;
+  /** Hotword-based detection rule. */
+  hotwordRule?: GooglePrivacyDlpV2HotwordRule | undefined;
+  /** Exclusion rule. */
+  exclusionRule?: GooglePrivacyDlpV2ExclusionRule | undefined;
+}
+export type GooglePrivacyDlpV2InspectionRuleList = Array<GooglePrivacyDlpV2InspectionRule>;
+/** Rule set for modifying a set of infoTypes to alter behavior under certain circumstances, depending on the specific details of the rules within the set. */
+export interface GooglePrivacyDlpV2InspectionRuleSet {
+  /** Set of rules to be applied to infoTypes. The rules are applied in order. */
+  rules?: GooglePrivacyDlpV2InspectionRuleList | undefined;
+  /** List of infoTypes this rule set is applied to. */
+  infoTypes?: GooglePrivacyDlpV2InfoTypeList | undefined;
+}
+export type GooglePrivacyDlpV2InspectionRuleSetList = Array<GooglePrivacyDlpV2InspectionRuleSet>;
 export type GooglePrivacyDlpV2InfoTypeLikelihoodMinLikelihoodEnum =
   | "LIKELIHOOD_UNSPECIFIED"
   | "VERY_UNLIKELY"
@@ -302,290 +1212,210 @@ export type GooglePrivacyDlpV2InspectConfigContentOptionsItemEnum =
 export type GooglePrivacyDlpV2InspectConfigContentOptionsItemEnumList = Array<
   GooglePrivacyDlpV2InspectConfigContentOptionsItemEnum | (string & {})
 >;
-/** Defines a condition where one bounding box is fully inside another. */
-export type GooglePrivacyDlpV2FullyInside = GooglePrivacyDlpV2ActivateJobTriggerRequest;
-/** Defines a condition where one bounding box encloses another. */
-export type GooglePrivacyDlpV2Encloses = GooglePrivacyDlpV2ActivateJobTriggerRequest;
-/** Defines a condition for overlapping bounding boxes. */
-export type GooglePrivacyDlpV2Overlap = GooglePrivacyDlpV2ActivateJobTriggerRequest;
-/** Specifies the relationship between bounding boxes for image findings. */
-export interface GooglePrivacyDlpV2ImageContainmentType {
-  /** The context finding's bounding box must be fully inside the target finding's bounding box. */
-  fullyInside?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
-  /** The context finding's bounding box must fully contain the target finding's bounding box. */
-  encloses?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
-  /** The context finding's bounding box and the target finding's bounding box must have a non-zero intersection. */
-  overlaps?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
+/** Max findings configuration per infoType, per content item or long running DlpJob. */
+export interface GooglePrivacyDlpV2InfoTypeLimit {
+  /** Max findings limit for the given infoType. */
+  maxFindings?: number | undefined;
+  /** Type of information the findings limit applies to. Only one limit per info_type should be provided. If InfoTypeLimit does not have an info_type, the DLP API applies the limit against all info_types that are found but not specified in another InfoTypeLimit. */
+  infoType?: GooglePrivacyDlpV2InfoType | undefined;
 }
-/** The rule to exclude image findings based on spatial relationships with other image findings. For example, exclude an image finding if it overlaps with another image finding. This rule is silently ignored if the content being inspected is not an image. */
-export interface GooglePrivacyDlpV2ExcludeByImageFindings {
-  /** A list of image-supported infoTypes--excluding [document infoTypes](https://docs.cloud.google.com/sensitive-data-protection/docs/infotypes-reference#documents)--to be used as context for the exclusion rule. A finding is excluded if its bounding box has the specified spatial relationship (defined by `image_containment_type`) with a finding of an infoType in this list. For example, if `InspectionRuleSet.info_types` includes `OBJECT_TYPE/PERSON` and this `exclusion_rule` specifies `info_types` as `OBJECT_TYPE/PERSON/PASSPORT` with `image_containment_type` set to `encloses`, then `OBJECT_TYPE/PERSON` findings will be excluded if they are fully contained within the bounding box of an `OBJECT_TYPE/PERSON/PASSPORT` finding. */
-  infoTypes?: GooglePrivacyDlpV2InfoTypeList | undefined;
-  /** Specifies the required spatial relationship between the bounding boxes of the target finding and the context infoType findings. */
-  imageContainmentType?: GooglePrivacyDlpV2ImageContainmentType | undefined;
+export type GooglePrivacyDlpV2InfoTypeLimitList = Array<GooglePrivacyDlpV2InfoTypeLimit>;
+/** Configuration to control the number of findings returned for inspection. This is not used for de-identification or data profiling. When redacting sensitive data from images, finding limits don't apply. They can cause unexpected or inconsistent results, where only some data is redacted. Don't include finding limits in RedactImage requests. Otherwise, Cloud DLP returns an error. */
+export interface GooglePrivacyDlpV2FindingLimits {
+  /** Max number of findings that are returned for each item scanned. When set within an InspectContentRequest, this field is ignored. This value isn't a hard limit. If the number of findings for an item reaches this limit, the inspection of that item ends gradually, not abruptly. Therefore, the actual number of findings that Cloud DLP returns for the item can be multiple times higher than this value. */
+  maxFindingsPerItem?: number | undefined;
+  /** Max number of findings that are returned per request or job. If you set this field in an InspectContentRequest, the resulting maximum value is the value that you set or 3,000, whichever is lower. This value isn't a hard limit. If an inspection reaches this limit, the inspection ends gradually, not abruptly. Therefore, the actual number of findings that Cloud DLP returns can be multiple times higher than this value. */
+  maxFindingsPerRequest?: number | undefined;
+  /** Configuration of findings limit given for specified infoTypes. */
+  maxFindingsPerInfoType?: GooglePrivacyDlpV2InfoTypeLimitList | undefined;
 }
-/** List of excluded infoTypes. */
-export interface GooglePrivacyDlpV2ExcludeInfoTypes {
-  /** InfoType list in ExclusionRule rule drops a finding when it overlaps or contained within with a finding of an infoType from this list. For example, for `InspectionRuleSet.info_types` containing "PHONE_NUMBER"` and `exclusion_rule` containing `exclude_info_types.info_types` with "EMAIL_ADDRESS" the phone number findings are dropped if they overlap with EMAIL_ADDRESS finding. That leads to "555-222-2222@example.org" to generate only a single finding, namely email address. */
-  infoTypes?: GooglePrivacyDlpV2InfoTypeList | undefined;
+/** Sensitivity labels published by Microsoft. */
+export interface GooglePrivacyDlpV2SensitivityLabel {
+  /** The GUID of the sensitivity label. */
+  guid?: string | undefined;
 }
-export type GooglePrivacyDlpV2ExclusionRuleMatchingTypeEnum =
-  | "MATCHING_TYPE_UNSPECIFIED"
-  | "MATCHING_TYPE_FULL_MATCH"
-  | "MATCHING_TYPE_PARTIAL_MATCH"
-  | "MATCHING_TYPE_INVERSE_MATCH"
-  | "MATCHING_TYPE_RULE_SPECIFIC";
-/** The rule to exclude findings based on a hotword. For record inspection of tables, column names are considered hotwords. An example of this is to exclude a finding if it belongs to a BigQuery column that matches a specific pattern. */
-export interface GooglePrivacyDlpV2ExcludeByHotword {
-  /** Range of characters within which the entire hotword must reside. The total length of the window cannot exceed 1000 characters. The windowBefore property in proximity should be set to 1 if the hotword needs to be included in a column header. */
-  proximity?: GooglePrivacyDlpV2Proximity | undefined;
-  /** Regular expression pattern defining what qualifies as a hotword. */
-  hotwordRegex?: GooglePrivacyDlpV2Regex | undefined;
+/** The field values of the Google Drive label to match. */
+export interface GooglePrivacyDlpV2LabelField {
+  /** The identifier of the Label Field. */
+  id?: string | undefined;
+  /** The value of the Label Field to match. */
+  value?: string | undefined;
 }
-/** The rule that specifies conditions when findings of infoTypes specified in `InspectionRuleSet` are removed from results. */
-export interface GooglePrivacyDlpV2ExclusionRule {
-  /** Regular expression which defines the rule. */
-  regex?: GooglePrivacyDlpV2Regex | undefined;
-  /** Exclude findings based on image containment rules. For example, exclude an image finding if it overlaps with another image finding. */
-  excludeByImageFindings?: GooglePrivacyDlpV2ExcludeByImageFindings | undefined;
-  /** Set of infoTypes for which findings would affect this rule. */
-  excludeInfoTypes?: GooglePrivacyDlpV2ExcludeInfoTypes | undefined;
-  /** How the rule is applied, see MatchingType documentation for details. */
-  matchingType?: GooglePrivacyDlpV2ExclusionRuleMatchingTypeEnum | (string & {}) | undefined;
-  /** Dictionary which defines the rule. */
-  dictionary?: GooglePrivacyDlpV2Dictionary | undefined;
-  /** Drop if the hotword rule is contained in the proximate context. For tabular data, the context includes the column name. */
-  excludeByHotword?: GooglePrivacyDlpV2ExcludeByHotword | undefined;
+export type GooglePrivacyDlpV2LabelFieldList = Array<GooglePrivacyDlpV2LabelField>;
+/** Google Drive labels published by Google. */
+export interface GooglePrivacyDlpV2GoogleDriveLabel {
+  /** The [label ID](https://developers.google.com/workspace/drive/labels/guides/overview) of the Google Drive label. */
+  labelId?: string | undefined;
+  /** The field values of the Google Drive label to match. */
+  labelFieldsToMatch?: GooglePrivacyDlpV2LabelFieldList | undefined;
 }
-export type GooglePrivacyDlpV2AdjustByImageFindingsMinLikelihoodEnum =
+/** Configuration for a custom infoType that detects file labels. */
+export interface GooglePrivacyDlpV2FileLabelInfoType {
+  /** Sensitivity labels published by Microsoft. */
+  sensitivityLabel?: GooglePrivacyDlpV2SensitivityLabel | undefined;
+  /** Google Drive labels published by Google. */
+  googleDriveLabel?: GooglePrivacyDlpV2GoogleDriveLabel | undefined;
+}
+export type GooglePrivacyDlpV2CustomInfoTypeLikelihoodEnum =
   | "LIKELIHOOD_UNSPECIFIED"
   | "VERY_UNLIKELY"
   | "UNLIKELY"
   | "POSSIBLE"
   | "LIKELY"
   | "VERY_LIKELY";
-/** AdjustmentRule condition for image findings. This rule is silently ignored if the content being inspected is not an image. */
-export interface GooglePrivacyDlpV2AdjustByImageFindings {
-  /** Specifies the required spatial relationship between the bounding boxes of the target finding and the context infoType findings. */
-  imageContainmentType?: GooglePrivacyDlpV2ImageContainmentType | undefined;
-  /** Required. Minimum likelihood of the `adjust_by_image_findings.info_types` finding. If the likelihood is lower than this value, Sensitive Data Protection doesn't adjust the likelihood of the `InspectionRuleSet.info_types` finding. */
-  minLikelihood?:
-    | GooglePrivacyDlpV2AdjustByImageFindingsMinLikelihoodEnum
-    | (string & {})
-    | undefined;
-  /** A list of image-supported infoTypes--excluding [document infoTypes](https://docs.cloud.google.com/sensitive-data-protection/docs/infotypes-reference#documents)--to be used as context for the adjustment rule. Sensitive Data Protection adjusts the likelihood of an image finding if its bounding box has the specified spatial relationship (defined by `image_containment_type`) with a finding of an infoType in this list. For example, you can create a rule to adjust the likelihood of a `US_PASSPORT` finding if it is enclosed by a finding of `OBJECT_TYPE/PERSON/PASSPORT`. To configure this, set `US_PASSPORT` in `InspectionRuleSet.info_types`. Add an `adjustment_rule` with an `adjust_by_image_findings.info_types` that contains `OBJECT_TYPE/PERSON/PASSPORT` and `image_containment_type` set to `encloses`. In this case, the likelihood of the `US_PASSPORT` finding is adjusted, but the likelihood of the `OBJECT_TYPE/PERSON/PASSPORT` finding is not. */
-  infoTypes?: GooglePrivacyDlpV2InfoTypeList | undefined;
-}
-export type GooglePrivacyDlpV2AdjustByMatchingInfoTypesMinLikelihoodEnum =
-  | "LIKELIHOOD_UNSPECIFIED"
-  | "VERY_UNLIKELY"
-  | "UNLIKELY"
-  | "POSSIBLE"
-  | "LIKELY"
-  | "VERY_LIKELY";
-export type GooglePrivacyDlpV2AdjustByMatchingInfoTypesMatchingTypeEnum =
-  | "MATCHING_TYPE_UNSPECIFIED"
-  | "MATCHING_TYPE_FULL_MATCH"
-  | "MATCHING_TYPE_PARTIAL_MATCH"
-  | "MATCHING_TYPE_INVERSE_MATCH"
-  | "MATCHING_TYPE_RULE_SPECIFIC";
-/** AdjustmentRule condition for matching infoTypes. */
-export interface GooglePrivacyDlpV2AdjustByMatchingInfoTypes {
-  /** Required. Minimum likelihood of the `adjust_by_matching_info_types.info_types` finding. If the likelihood is lower than this value, Sensitive Data Protection doesn't adjust the likelihood of the `InspectionRuleSet.info_types` finding. */
-  minLikelihood?:
-    | GooglePrivacyDlpV2AdjustByMatchingInfoTypesMinLikelihoodEnum
-    | (string & {})
-    | undefined;
-  /** How the adjustment rule is applied. Only `MATCHING_TYPE_PARTIAL_MATCH` is supported: - Partial match: adjusts the findings of infoTypes specified in the inspection rule when they have a nonempty intersection with a finding of an infoType specified in this adjustment rule. */
-  matchingType?:
-    | GooglePrivacyDlpV2AdjustByMatchingInfoTypesMatchingTypeEnum
-    | (string & {})
-    | undefined;
-  /** Sensitive Data Protection adjusts the likelihood of a finding if that finding also matches one of these infoTypes. For example, you can create a rule to adjust the likelihood of a `PHONE_NUMBER` finding if the string is found within a document that is classified as `DOCUMENT_TYPE/HR/RESUME`. To configure this, set `PHONE_NUMBER` in `InspectionRuleSet.info_types`. Add an `adjustment_rule` with an `adjust_by_matching_info_types.info_types` that contains `DOCUMENT_TYPE/HR/RESUME`. In this case, the likelihood of the `PHONE_NUMBER` finding is adjusted, but the likelihood of the `DOCUMENT_TYPE/HR/RESUME` finding is not. */
-  infoTypes?: GooglePrivacyDlpV2InfoTypeList | undefined;
-}
-/** Rule that specifies conditions when a certain infoType's finding details should be adjusted. */
-export interface GooglePrivacyDlpV2AdjustmentRule {
-  /** AdjustmentRule condition for image findings. */
-  adjustByImageFindings?: GooglePrivacyDlpV2AdjustByImageFindings | undefined;
-  /** Set of infoTypes for which findings would affect this rule. */
-  adjustByMatchingInfoTypes?: GooglePrivacyDlpV2AdjustByMatchingInfoTypes | undefined;
-  /** Likelihood adjustment to apply to the infoType. */
-  likelihoodAdjustment?: GooglePrivacyDlpV2LikelihoodAdjustment | undefined;
-}
-/** A single inspection rule to be applied to infoTypes, specified in `InspectionRuleSet`. */
-export interface GooglePrivacyDlpV2InspectionRule {
-  /** Exclusion rule. */
-  exclusionRule?: GooglePrivacyDlpV2ExclusionRule | undefined;
-  /** Adjustment rule. */
-  adjustmentRule?: GooglePrivacyDlpV2AdjustmentRule | undefined;
+export type GooglePrivacyDlpV2CustomInfoTypeExclusionTypeEnum =
+  | "EXCLUSION_TYPE_UNSPECIFIED"
+  | "EXCLUSION_TYPE_EXCLUDE";
+/** Message for detecting output from deidentification transformations such as [`CryptoReplaceFfxFpeConfig`](https://docs.cloud.google.com/sensitive-data-protection/docs/reference/rest/v2/organizations.deidentifyTemplates#cryptoreplaceffxfpeconfig). These types of transformations are those that perform pseudonymization, thereby producing a "surrogate" as output. This should be used in conjunction with a field on the transformation such as `surrogate_info_type`. This CustomInfoType does not support the use of `detection_rules`. */
+export type GooglePrivacyDlpV2SurrogateType = GooglePrivacyDlpV2ActivateJobTriggerRequest;
+/** Deprecated; use `InspectionRuleSet` instead. Rule for modifying a `CustomInfoType` to alter behavior under certain circumstances, depending on the specific details of the rule. Not supported for the `surrogate_type` custom infoType. */
+export interface GooglePrivacyDlpV2DetectionRule {
   /** Hotword-based detection rule. */
   hotwordRule?: GooglePrivacyDlpV2HotwordRule | undefined;
 }
-export type GooglePrivacyDlpV2InspectionRuleList = Array<GooglePrivacyDlpV2InspectionRule>;
-/** Rule set for modifying a set of infoTypes to alter behavior under certain circumstances, depending on the specific details of the rules within the set. */
-export interface GooglePrivacyDlpV2InspectionRuleSet {
-  /** Set of rules to be applied to infoTypes. The rules are applied in order. */
-  rules?: GooglePrivacyDlpV2InspectionRuleList | undefined;
-  /** List of infoTypes this rule set is applied to. */
-  infoTypes?: GooglePrivacyDlpV2InfoTypeList | undefined;
+export type GooglePrivacyDlpV2DetectionRuleList = Array<GooglePrivacyDlpV2DetectionRule>;
+/** Configuration for a custom infoType that detects key-value pairs in the metadata matching the specified regular expressions. */
+export interface GooglePrivacyDlpV2MetadataKeyValueExpression {
+  /** The regular expression for the value. Value should be non-empty. */
+  valueRegex?: string | undefined;
+  /** The regular expression for the key. Key should be non-empty. */
+  keyRegex?: string | undefined;
 }
-export type GooglePrivacyDlpV2InspectionRuleSetList = Array<GooglePrivacyDlpV2InspectionRuleSet>;
+/** A reference to a StoredInfoType to use with scanning. */
+export interface GooglePrivacyDlpV2StoredType {
+  /** Resource name of the requested `StoredInfoType`, for example `organizations/433245324/storedInfoTypes/432452342` or `projects/project-id/storedInfoTypes/432452342`. */
+  name?: string | undefined;
+  /** Timestamp indicating when the version of the `StoredInfoType` used for inspection was created. Output-only field, populated by the system. */
+  createTime?: string | undefined;
+}
+/** Custom information type provided by the user. Used to find domain-specific sensitive information configurable to the data in question. */
+export interface GooglePrivacyDlpV2CustomInfoType {
+  /** File label to detect. */
+  fileLabelInfoType?: GooglePrivacyDlpV2FileLabelInfoType | undefined;
+  /** Likelihood to return for this CustomInfoType. This base value can be altered by a detection rule if the finding meets the criteria specified by the rule. Defaults to `VERY_LIKELY` if not specified. */
+  likelihood?: GooglePrivacyDlpV2CustomInfoTypeLikelihoodEnum | (string & {}) | undefined;
+  /** If set to EXCLUSION_TYPE_EXCLUDE this infoType will not cause a finding to be returned. It still can be used for rules matching. Only supported for the `dictionary`, `regex`, and `stored_type` CustomInfoTypes. */
+  exclusionType?: GooglePrivacyDlpV2CustomInfoTypeExclusionTypeEnum | (string & {}) | undefined;
+  /** CustomInfoType can either be a new infoType, or an extension of built-in infoType, when the name matches one of existing infoTypes and that infoType is specified in `InspectContent.info_types` field. Specifying the latter adds findings to the one detected by the system. If built-in info type is not specified in `InspectContent.info_types` list then the name is treated as a custom info type. */
+  infoType?: GooglePrivacyDlpV2InfoType | undefined;
+  /** Sensitivity for this CustomInfoType. If this CustomInfoType extends an existing InfoType, the sensitivity here will take precedence over that of the original InfoType. If unset for a CustomInfoType, it will default to HIGH. This only applies to data profiling. */
+  sensitivityScore?: GooglePrivacyDlpV2SensitivityScore | undefined;
+  /** Message for detecting output from deidentification transformations that support reversing. */
+  surrogateType?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
+  /** Set of detection rules to apply to all findings of this CustomInfoType. Rules are applied in the order that they are specified. Only supported for the `dictionary`, `regex`, and `stored_type` CustomInfoTypes. */
+  detectionRules?: GooglePrivacyDlpV2DetectionRuleList | undefined;
+  /** Key-value pair to detect in the metadata. */
+  metadataKeyValueExpression?: GooglePrivacyDlpV2MetadataKeyValueExpression | undefined;
+  /** Loads an existing `StoredInfoType` resource. */
+  storedType?: GooglePrivacyDlpV2StoredType | undefined;
+  /** Regular expression based CustomInfoType. */
+  regex?: GooglePrivacyDlpV2Regex | undefined;
+  /** A list of phrases to detect as a CustomInfoType. */
+  dictionary?: GooglePrivacyDlpV2Dictionary | undefined;
+}
+export type GooglePrivacyDlpV2CustomInfoTypeList = Array<GooglePrivacyDlpV2CustomInfoType>;
+export type GooglePrivacyDlpV2InspectConfigMinLikelihoodEnum =
+  | "LIKELIHOOD_UNSPECIFIED"
+  | "VERY_UNLIKELY"
+  | "UNLIKELY"
+  | "POSSIBLE"
+  | "LIKELY"
+  | "VERY_LIKELY";
 /** Configuration description of the scanning process. When used with redactContent only info_types and min_likelihood are currently used. */
 export interface GooglePrivacyDlpV2InspectConfig {
-  /** Configuration to control the number of findings returned. This is not used for data profiling. When redacting sensitive data from images, finding limits don't apply. They can cause unexpected or inconsistent results, where only some data is redacted. Don't include finding limits in RedactImage requests. Otherwise, Cloud DLP returns an error. When set within an InspectJobConfig, the specified maximum values aren't hard limits. If an inspection job reaches these limits, the job ends gradually, not abruptly. Therefore, the actual number of findings that Cloud DLP returns can be multiple times higher than these maximum values. */
-  limits?: GooglePrivacyDlpV2FindingLimits | undefined;
-  /** Restricts what info_types to look for. The values must correspond to InfoType values returned by ListInfoTypes or listed at https://docs.cloud.google.com/sensitive-data-protection/docs/infotypes-reference. When no InfoTypes or CustomInfoTypes are specified in a request, the system may automatically choose a default list of detectors to run, which may change over time. If you need precise control and predictability as to what detectors are run you should specify specific InfoTypes listed in the reference, otherwise a default list will be used, which may change over time. */
-  infoTypes?: GooglePrivacyDlpV2InfoTypeList | undefined;
-  /** Only returns findings equal to or above this threshold. The default is POSSIBLE. In general, the highest likelihood setting yields the fewest findings in results and the lowest chance of a false positive. For more information, see [Match likelihood](https://docs.cloud.google.com/sensitive-data-protection/docs/likelihood). */
-  minLikelihood?: GooglePrivacyDlpV2InspectConfigMinLikelihoodEnum | (string & {}) | undefined;
-  /** When true, excludes type information of the findings. This is not used for data profiling. */
-  excludeInfoTypes?: boolean | undefined;
-  /** CustomInfoTypes provided by the user. See https://docs.cloud.google.com/sensitive-data-protection/docs/creating-custom-infotypes to learn more. */
-  customInfoTypes?: GooglePrivacyDlpV2CustomInfoTypeList | undefined;
+  /** Set of rules to apply to the findings for this InspectConfig. Exclusion rules, contained in the set are executed in the end, other rules are executed in the order they are specified for each info type. Not supported for the `metadata_key_value_expression` CustomInfoType. */
+  ruleSet?: GooglePrivacyDlpV2InspectionRuleSetList | undefined;
   /** When true, a contextual quote from the data that triggered a finding is included in the response; see Finding.quote. This is not used for data profiling. */
   includeQuote?: boolean | undefined;
   /** Minimum likelihood per infotype. For each infotype, a user can specify a minimum likelihood. The system only returns a finding if its likelihood is above this threshold. If this field is not set, the system uses the InspectConfig min_likelihood. */
   minLikelihoodPerInfoType?: GooglePrivacyDlpV2InfoTypeLikelihoodList | undefined;
   /** Deprecated and unused. */
   contentOptions?: GooglePrivacyDlpV2InspectConfigContentOptionsItemEnumList | undefined;
-  /** Set of rules to apply to the findings for this InspectConfig. Exclusion rules, contained in the set are executed in the end, other rules are executed in the order they are specified for each info type. Not supported for the `metadata_key_value_expression` CustomInfoType. */
-  ruleSet?: GooglePrivacyDlpV2InspectionRuleSetList | undefined;
+  /** Configuration to control the number of findings returned. This is not used for data profiling. When redacting sensitive data from images, finding limits don't apply. They can cause unexpected or inconsistent results, where only some data is redacted. Don't include finding limits in RedactImage requests. Otherwise, Cloud DLP returns an error. When set within an InspectJobConfig, the specified maximum values aren't hard limits. If an inspection job reaches these limits, the job ends gradually, not abruptly. Therefore, the actual number of findings that Cloud DLP returns can be multiple times higher than these maximum values. */
+  limits?: GooglePrivacyDlpV2FindingLimits | undefined;
+  /** When true, excludes type information of the findings. This is not used for data profiling. */
+  excludeInfoTypes?: boolean | undefined;
+  /** CustomInfoTypes provided by the user. See https://docs.cloud.google.com/sensitive-data-protection/docs/creating-custom-infotypes to learn more. */
+  customInfoTypes?: GooglePrivacyDlpV2CustomInfoTypeList | undefined;
+  /** Restricts what info_types to look for. The values must correspond to InfoType values returned by ListInfoTypes or listed at https://docs.cloud.google.com/sensitive-data-protection/docs/infotypes-reference. When no InfoTypes or CustomInfoTypes are specified in a request, the system may automatically choose a default list of detectors to run, which may change over time. If you need precise control and predictability as to what detectors are run you should specify specific InfoTypes listed in the reference, otherwise a default list will be used, which may change over time. */
+  infoTypes?: GooglePrivacyDlpV2InfoTypeList | undefined;
+  /** Only returns findings equal to or above this threshold. The default is POSSIBLE. In general, the highest likelihood setting yields the fewest findings in results and the lowest chance of a false positive. For more information, see [Match likelihood](https://docs.cloud.google.com/sensitive-data-protection/docs/likelihood). */
+  minLikelihood?: GooglePrivacyDlpV2InspectConfigMinLikelihoodEnum | (string & {}) | undefined;
 }
 /** The inspectTemplate contains a configuration (set of types of sensitive data to be detected) to be used anywhere you otherwise would normally specify InspectConfig. See https://docs.cloud.google.com/sensitive-data-protection/docs/concepts-templates to learn more. */
 export interface GooglePrivacyDlpV2InspectTemplate {
-  /** The core content of the template. Configuration of the scanning process. */
-  inspectConfig?: GooglePrivacyDlpV2InspectConfig | undefined;
-  /** Output only. The last update timestamp of an inspectTemplate. */
-  updateTime?: string | undefined;
+  /** Short description (max 256 chars). */
+  description?: string | undefined;
   /** Display name (max 256 chars). */
   displayName?: string | undefined;
+  /** The core content of the template. Configuration of the scanning process. */
+  inspectConfig?: GooglePrivacyDlpV2InspectConfig | undefined;
   /** Output only. The creation timestamp of an inspectTemplate. */
   createTime?: string | undefined;
   /** Output only. The template name. The template will have one of the following formats: `projects/PROJECT_ID/inspectTemplates/TEMPLATE_ID` OR `organizations/ORGANIZATION_ID/inspectTemplates/TEMPLATE_ID`; */
   name?: string | undefined;
-  /** Short description (max 256 chars). */
-  description?: string | undefined;
+  /** Output only. The last update timestamp of an inspectTemplate. */
+  updateTime?: string | undefined;
   /** Optional. Enables the use of [limited-availability built-in infoTypes](https://docs.cloud.google.com/sensitive-data-protection/docs/infotypes-reference#limited-availability-infotypes) in inspect_config. These infoTypes are supported only in specific regions and can cause scanning errors if used elsewhere. */
   allowLimitedAvailabilityInfoTypes?: boolean | undefined;
 }
-/** Enable Stackdriver metric dlp.googleapis.com/finding_count. This will publish a metric to stack driver on each infotype requested and how many findings were found for it. CustomDetectors will be bucketed as 'Custom' under the Stackdriver label 'info_type'. */
-export type GooglePrivacyDlpV2PublishToStackdriver = GooglePrivacyDlpV2ActivateJobTriggerRequest;
-/** Publish findings of a DlpJob to Dataplex Universal Catalog as a `sensitive-data-protection-job-result` aspect. For more information, see [Send inspection results to Dataplex Universal Catalog as aspects](https://docs.cloud.google.com/sensitive-data-protection/docs/add-aspects-inspection-job). Aspects are stored in Dataplex Universal Catalog storage and are governed by service-specific policies for Dataplex Universal Catalog. For more information, see [Service Specific Terms](https://cloud.google.com/terms/service-terms). Only a single instance of this action can be specified. This action is allowed only if all resources being scanned are BigQuery tables. Compatible with: Inspect */
-export type GooglePrivacyDlpV2PublishFindingsToDataplexCatalog =
-  GooglePrivacyDlpV2ActivateJobTriggerRequest;
-/** Publish findings of a DlpJob to Data Catalog. In Data Catalog, tag templates are applied to the resource that Cloud DLP scanned. Data Catalog tag templates are stored in the same project and region where the BigQuery table exists. For Cloud DLP to create and apply the tag template, the Cloud DLP service agent must have the `roles/datacatalog.tagTemplateOwner` permission on the project. The tag template contains fields summarizing the results of the DlpJob. Any field values previously written by another DlpJob are deleted. InfoType naming patterns are strictly enforced when using this feature. Findings are persisted in Data Catalog storage and are governed by service-specific policies for Data Catalog. For more information, see [Service Specific Terms](https://cloud.google.com/terms/service-terms). Only a single instance of this action can be specified. This action is allowed only if all resources being scanned are BigQuery tables. Compatible with: Inspect */
-export type GooglePrivacyDlpV2PublishFindingsToCloudDataCatalog =
-  GooglePrivacyDlpV2ActivateJobTriggerRequest;
-/** Sends an email when the job completes. The email goes to IAM project owners and technical [Essential Contacts](https://docs.cloud.google.com/resource-manager/docs/managing-notification-contacts). */
-export type GooglePrivacyDlpV2JobNotificationEmails = GooglePrivacyDlpV2ActivateJobTriggerRequest;
-/** User specified templates and configs for how to deidentify structured, unstructures, and image files. User must provide either a unstructured deidentify template or at least one redact image config. */
-export interface GooglePrivacyDlpV2TransformationConfig {
-  /** De-identify template. If this template is specified, it will serve as the default de-identify template. This template cannot contain `record_transformations` since it can be used for unstructured content such as free-form text files. If this template is not set, a default `ReplaceWithInfoTypeConfig` will be used to de-identify unstructured content. */
-  deidentifyTemplate?: string | undefined;
-  /** Image redact template. If this template is specified, it will serve as the de-identify template for images. If this template is not set, all findings in the image will be redacted with a black box. */
-  imageRedactTemplate?: string | undefined;
-  /** Structured de-identify template. If this template is specified, it will serve as the de-identify template for structured content such as delimited files and tables. If this template is not set but the `deidentify_template` is set, then `deidentify_template` will also apply to the structured content. If neither template is set, a default `ReplaceWithInfoTypeConfig` will be used to de-identify structured content. */
-  structuredDeidentifyTemplate?: string | undefined;
+/** Instructions regarding the table content being inspected. */
+export interface GooglePrivacyDlpV2TableOptions {
+  /** The columns that are the primary keys for table objects included in ContentItem. A copy of this cell's value will stored alongside alongside each finding so that the finding can be traced to the specific row it came from. No more than 3 may be provided. */
+  identifyingFields?: GooglePrivacyDlpV2FieldIdList | undefined;
 }
-export type GooglePrivacyDlpV2DeidentifyFileTypesToTransformItemEnum =
-  | "FILE_TYPE_UNSPECIFIED"
-  | "BINARY_FILE"
-  | "TEXT_FILE"
-  | "IMAGE"
-  | "WORD"
-  | "PDF"
-  | "AVRO"
-  | "CSV"
-  | "TSV"
-  | "POWERPOINT"
-  | "EXCEL";
-export type GooglePrivacyDlpV2DeidentifyFileTypesToTransformItemEnumList = Array<
-  GooglePrivacyDlpV2DeidentifyFileTypesToTransformItemEnum | (string & {})
->;
-/** Message defining the location of a BigQuery table. A table is uniquely identified by its project_id, dataset_id, and table_name. Within a query a table is often referenced with a string in the format of: `:.` or `..`. */
-export interface GooglePrivacyDlpV2BigQueryTable {
-  /** The Google Cloud project ID of the project containing the table. If omitted, project ID is inferred from the API call. */
-  projectId?: string | undefined;
-  /** Dataset ID of the table. */
-  datasetId?: string | undefined;
-  /** Name of the table. */
-  tableId?: string | undefined;
+export type StringMap = { [key: string]: string | undefined };
+/** Configuration to control jobs where the content being inspected is outside of Google Cloud Platform. */
+export interface GooglePrivacyDlpV2HybridOptions {
+  /** If the container is a table, additional information to make findings meaningful such as the columns that are primary keys. */
+  tableOptions?: GooglePrivacyDlpV2TableOptions | undefined;
+  /** These are labels that each inspection request must include within their 'finding_labels' map. Request may contain others, but any missing one of these will be rejected. Label keys must be between 1 and 63 characters long and must conform to the following regular expression: `[a-z]([-a-z0-9]*[a-z0-9])?`. No more than 10 keys can be required. */
+  requiredFindingLabelKeys?: StringList | undefined;
+  /** To organize findings, these labels will be added to each finding. Label keys must be between 1 and 63 characters long and must conform to the following regular expression: `[a-z]([-a-z0-9]*[a-z0-9])?`. Label values must be between 0 and 63 characters long and must conform to the regular expression `([a-z]([-a-z0-9]*[a-z0-9])?)?`. No more than 10 labels can be associated with a given finding. Examples: * `"environment" : "production"` * `"pipeline" : "etl"` */
+  labels?: StringMap | undefined;
+  /** A short description of where the data is coming from. Will be stored once in the job. 256 max length. */
+  description?: string | undefined;
 }
-/** Config for storing transformation details. */
-export interface GooglePrivacyDlpV2TransformationDetailsStorageConfig {
-  /** The BigQuery table in which to store the output. This may be an existing table or in a new table in an existing dataset. If table_id is not set a new one will be generated for you with the following format: dlp_googleapis_transformation_details_yyyy_mm_dd_[dlp_job_id]. Pacific time zone will be used for generating the date details. */
-  table?: GooglePrivacyDlpV2BigQueryTable | undefined;
+export type GooglePrivacyDlpV2BigQueryOptionsSampleMethodEnum =
+  | "SAMPLE_METHOD_UNSPECIFIED"
+  | "TOP"
+  | "RANDOM_START";
+/** Options defining BigQuery table and row identifiers. */
+export interface GooglePrivacyDlpV2BigQueryOptions {
+  /** Max number of rows to scan. If the table has more rows than this value, the rest of the rows are omitted. If not set, or if set to 0, all rows will be scanned. Only one of rows_limit and rows_limit_percent can be specified. Cannot be used in conjunction with TimespanConfig. */
+  rowsLimit?: string | undefined;
+  /** Limit scanning only to these fields. When inspecting a table, we recommend that you inspect all columns. Otherwise, findings might be affected because hints from excluded columns will not be used. */
+  includedFields?: GooglePrivacyDlpV2FieldIdList | undefined;
+  /** How to sample the data. */
+  sampleMethod?: GooglePrivacyDlpV2BigQueryOptionsSampleMethodEnum | (string & {}) | undefined;
+  /** Table fields that may uniquely identify a row within the table. When `actions.saveFindings.outputConfig.table` is specified, the values of columns specified here are available in the output table under `location.content_locations.record_location.record_key.id_values`. Nested fields such as `person.birthdate.year` are allowed. */
+  identifyingFields?: GooglePrivacyDlpV2FieldIdList | undefined;
+  /** Complete BigQuery table reference. */
+  tableReference?: GooglePrivacyDlpV2BigQueryTable | undefined;
+  /** References to fields excluded from scanning. This allows you to skip inspection of entire columns which you know have no findings. When inspecting a table, we recommend that you inspect all columns. Otherwise, findings might be affected because hints from excluded columns will not be used. */
+  excludedFields?: GooglePrivacyDlpV2FieldIdList | undefined;
+  /** Max percentage of rows to scan. The rest are omitted. The number of rows scanned is rounded down. Must be between 0 and 100, inclusively. Both 0 and 100 means no limit. Defaults to 0. Only one of rows_limit and rows_limit_percent can be specified. Cannot be used in conjunction with TimespanConfig. Caution: A [known issue](https://docs.cloud.google.com/sensitive-data-protection/docs/known-issues#bq-sampling) is causing the `rowsLimitPercent` field to behave unexpectedly. We recommend using `rowsLimit` instead. */
+  rowsLimitPercent?: number | undefined;
 }
-/** Create a de-identified copy of a storage bucket. Only compatible with Cloud Storage buckets. A TransformationDetail will be created for each transformation. Compatible with: Inspection of Cloud Storage */
-export interface GooglePrivacyDlpV2Deidentify {
-  /** User specified deidentify templates and configs for structured, unstructured, and image files. */
-  transformationConfig?: GooglePrivacyDlpV2TransformationConfig | undefined;
-  /** List of user-specified file type groups to transform. If specified, only the files with these file types are transformed. If empty, all supported files are transformed. Supported types may be automatically added over time. Any unsupported file types that are set in this field are excluded from de-identification. An error is recorded for each unsupported file in the TransformationDetails output table. Currently the only file types supported are: IMAGES, TEXT_FILES, CSV, TSV. */
-  fileTypesToTransform?: GooglePrivacyDlpV2DeidentifyFileTypesToTransformItemEnumList | undefined;
-  /** Required. User settable Cloud Storage bucket and folders to store de-identified files. This field must be set for Cloud Storage deidentification. The output Cloud Storage bucket must be different from the input bucket. De-identified files will overwrite files in the output path. Form of: gs://bucket/folder/ or gs://bucket */
-  cloudStorageOutput?: string | undefined;
-  /** Config for storing transformation details. This field specifies the configuration for storing detailed metadata about each transformation performed during a de-identification process. The metadata is stored separately from the de-identified content itself and provides a granular record of both successful transformations and any failures that occurred. Enabling this configuration is essential for users who need to access comprehensive information about the status, outcome, and specifics of each transformation. The details are captured in the TransformationDetails message for each operation. Key use cases: * **Auditing and compliance** * Provides a verifiable audit trail of de-identification activities, which is crucial for meeting regulatory requirements and internal data governance policies. * Logs what data was transformed, what transformations were applied, when they occurred, and their success status. This helps demonstrate accountability and due diligence in protecting sensitive data. * **Troubleshooting and debugging** * Offers detailed error messages and context if a transformation fails. This information is useful for diagnosing and resolving issues in the de-identification pipeline. * Helps pinpoint the exact location and nature of failures, speeding up the debugging process. * **Process verification and quality assurance** * Allows users to confirm that de-identification rules and transformations were applied correctly and consistently across the dataset as intended. * Helps in verifying the effectiveness of the chosen de-identification strategies. * **Data lineage and impact analysis** * Creates a record of how data elements were modified, contributing to data lineage. This is useful for understanding the provenance of de-identified data. * Aids in assessing the potential impact of de-identification choices on downstream analytical processes or data usability. * **Reporting and operational insights** * You can analyze the metadata stored in a queryable BigQuery table to generate reports on transformation success rates, common error types, processing volumes (e.g., transformedBytes), and the types of transformations applied. * These insights can inform optimization of de-identification configurations and resource planning. To take advantage of these benefits, set this configuration. The stored details include a description of the transformation, success or error codes, error messages, the number of bytes transformed, the location of the transformed content, and identifiers for the job and source data. */
-  transformationDetailsStorageConfig?:
-    | GooglePrivacyDlpV2TransformationDetailsStorageConfig
-    | undefined;
+/** Configuration of the timespan of the items to include in scanning. Currently only supported when inspecting Cloud Storage and BigQuery. */
+export interface GooglePrivacyDlpV2TimespanConfig {
+  /** When the job is started by a JobTrigger we will automatically figure out a valid start_time to avoid scanning files that have not been modified since the last time the JobTrigger executed. This will be based on the time of the execution of the last run of the JobTrigger or the timespan end_time used in the last run of the JobTrigger. **For BigQuery** Inspect jobs triggered by automatic population will scan data that is at least three hours old when the job starts. This is because streaming buffer rows are not read during inspection and reading up to the current timestamp will result in skipped rows. See the [known issue](https://docs.cloud.google.com/sensitive-data-protection/docs/known-issues#recently-streamed-data) related to this operation. */
+  enableAutoPopulationOfTimespanConfig?: boolean | undefined;
+  /** Specification of the field containing the timestamp of scanned items. Used for data sources like Datastore and BigQuery. **For BigQuery** If this value is not specified and the table was modified between the given start and end times, the entire table will be scanned. If this value is specified, then rows are filtered based on the given start and end times. Rows with a `NULL` value in the provided BigQuery column are skipped. Valid data types of the provided BigQuery column are: `INTEGER`, `DATE`, `TIMESTAMP`, and `DATETIME`. If your BigQuery table is [partitioned at ingestion time](https://docs.cloud.google.com/bigquery/docs/partitioned-tables#ingestion_time), you can use any of the following pseudo-columns as your timestamp field. When used with Cloud DLP, these pseudo-column names are case sensitive. - `_PARTITIONTIME` - `_PARTITIONDATE` - `_PARTITION_LOAD_TIME` **For Datastore** If this value is specified, then entities are filtered based on the given start and end times. If an entity does not contain the provided timestamp property or contains empty or invalid values, then it is included. Valid data types of the provided timestamp property are: `TIMESTAMP`. See the [known issue](https://docs.cloud.google.com/sensitive-data-protection/docs/known-issues#bq-timespan) related to this operation. */
+  timestampField?: GooglePrivacyDlpV2FieldId | undefined;
+  /** Exclude files, tables, or rows older than this value. If not set, no lower time limit is applied. */
+  startTime?: string | undefined;
+  /** Exclude files, tables, or rows newer than this value. If not set, no upper time limit is applied. */
+  endTime?: string | undefined;
 }
-/** Publish the result summary of a DlpJob to [Security Command Center](https://cloud.google.com/security-command-center). This action is available for only projects that belong to an organization. This action publishes the count of finding instances and their infoTypes. The summary of findings are persisted in Security Command Center and are governed by [service-specific policies for Security Command Center](https://cloud.google.com/terms/service-terms). Only a single instance of this action can be specified. Compatible with: Inspect */
-export type GooglePrivacyDlpV2PublishSummaryToCscc = GooglePrivacyDlpV2ActivateJobTriggerRequest;
-export type GooglePrivacyDlpV2OutputStorageConfigOutputSchemaEnum =
-  | "OUTPUT_SCHEMA_UNSPECIFIED"
-  | "BASIC_COLUMNS"
-  | "GCS_COLUMNS"
-  | "DATASTORE_COLUMNS"
-  | "BIG_QUERY_COLUMNS"
-  | "ALL_COLUMNS";
-/** Cloud repository for storing output. */
-export interface GooglePrivacyDlpV2OutputStorageConfig {
-  /** Schema used for writing the findings for Inspect jobs. This field is only used for Inspect and must be unspecified for Risk jobs. Columns are derived from the `Finding` object. If appending to an existing table, any columns from the predefined schema that are missing will be added. No columns in the existing table will be deleted. If unspecified, then all available columns will be used for a new table or an (existing) table with no schema, and no changes will be made to an existing table that has a schema. Only for use with external storage. */
-  outputSchema?: GooglePrivacyDlpV2OutputStorageConfigOutputSchemaEnum | (string & {}) | undefined;
-  /** Store findings in an existing table or a new table in an existing dataset. If table_id is not set a new one will be generated for you with the following format: dlp_googleapis_yyyy_mm_dd_[dlp_job_id]. Pacific time zone will be used for generating the date details. For Inspect, each column in an existing output table must have the same name, type, and mode of a field in the `Finding` object. For Risk, an existing output table should be the output of a previous Risk analysis job run on the same source table, with the same privacy metric and quasi-identifiers. Risk jobs that analyze the same table but compute a different privacy metric, or use different sets of quasi-identifiers, cannot store their results in the same table. */
-  table?: GooglePrivacyDlpV2BigQueryTable | undefined;
-  /** Store findings in an existing Cloud Storage bucket. Files will be generated with the job ID and file part number as the filename and will contain findings in textproto format as SaveToGcsFindingsOutput. The filename will follow the naming convention `-`. Example: `my-job-id-2`. Supported for Inspect jobs. The bucket must not be the same as the bucket being inspected. If storing findings to Cloud Storage, the output schema field should not be set. If set, it will be ignored. */
-  storagePath?: GooglePrivacyDlpV2CloudStoragePath | undefined;
-}
-/** If set, the detailed findings will be persisted to the specified OutputStorageConfig. Only a single instance of this action can be specified. Compatible with: Inspect, Risk */
-export interface GooglePrivacyDlpV2SaveFindings {
-  /** Location to store findings outside of DLP. */
-  outputConfig?: GooglePrivacyDlpV2OutputStorageConfig | undefined;
-}
-/** Publish a message into a given Pub/Sub topic when DlpJob has completed. The message contains a single field, `DlpJobName`, which is equal to the finished job's [`DlpJob.name`](https://docs.cloud.google.com/sensitive-data-protection/docs/reference/rest/v2/projects.dlpJobs#DlpJob). Compatible with: Inspect, Risk */
-export interface GooglePrivacyDlpV2PublishToPubSub {
-  /** Cloud Pub/Sub topic to send notifications to. The topic must have given publishing access rights to the DLP API service account executing the long running DlpJob sending the notifications. Format is projects/{project}/topics/{topic}. */
-  topic?: string | undefined;
-}
-/** A task to execute on the completion of a job. See https://docs.cloud.google.com/sensitive-data-protection/docs/concepts-actions to learn more. */
-export interface GooglePrivacyDlpV2Action {
-  /** Enable Stackdriver metric dlp.googleapis.com/finding_count. */
-  publishToStackdriver?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
-  /** Publish findings as an aspect to Dataplex Universal Catalog. */
-  publishFindingsToDataplexCatalog?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
-  /** Deprecated because Data Catalog is being turned down. Use publish_findings_to_dataplex_catalog to publish findings to Dataplex Universal Catalog. */
-  publishFindingsToCloudDataCatalog?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
-  /** Sends an email when the job completes. The email goes to IAM project owners and technical [Essential Contacts](https://docs.cloud.google.com/resource-manager/docs/managing-notification-contacts). */
-  jobNotificationEmails?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
-  /** Create a de-identified copy of the input data. */
-  deidentify?: GooglePrivacyDlpV2Deidentify | undefined;
-  /** Publish summary to Cloud Security Command Center (Alpha). */
-  publishSummaryToCscc?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
-  /** Save resulting findings in a provided location. */
-  saveFindings?: GooglePrivacyDlpV2SaveFindings | undefined;
-  /** Publish a notification to a Pub/Sub topic. */
-  pubSub?: GooglePrivacyDlpV2PublishToPubSub | undefined;
-}
-export type GooglePrivacyDlpV2ActionList = Array<GooglePrivacyDlpV2Action>;
 /** Message representing a set of files in a Cloud Storage bucket. Regular expressions are used to allow fine-grained control over which files in the bucket to include. Included files are those that match at least one item in `include_regex` and do not match any items in `exclude_regex`. Note that a file that matches items from both lists will _not_ be included. For a match to occur, the entire file path (i.e., everything in the url after the bucket name) must match the regular expression. For example, given the input `{bucket_name: "mybucket", include_regex: ["directory1/.*"], exclude_regex: ["directory1/excluded.*"]}`: * `gs://mybucket/directory1/myfile` will be included * `gs://mybucket/directory1/directory2/myfile` will be included (`.*` matches across `/`) * `gs://mybucket/directory0/directory1/myfile` will _not_ be included (the full path doesn't match any items in `include_regex`) * `gs://mybucket/directory1/excludedfile` will _not_ be included (the path matches an item in `exclude_regex`) If `include_regex` is left empty, it will match all files by default (this is equivalent to setting `include_regex: [".*"]`). Some other common use cases: * `{bucket_name: "mybucket", exclude_regex: [".*\.pdf"]}` will include all files in `mybucket` except for .pdf files * `{bucket_name: "mybucket", include_regex: ["directory/[^/]+"]}` will include all files directly under `gs://mybucket/directory/`, without matching across `/` */
 export interface GooglePrivacyDlpV2CloudStorageRegexFileSet {
+  /** A list of regular expressions matching file paths to exclude. All files in the bucket that match at least one of these regular expressions will be excluded from the scan. Regular expressions use RE2 [syntax](https://github.com/google/re2/wiki/Syntax); a guide can be found under the google/re2 repository on GitHub. */
+  excludeRegex?: StringList | undefined;
   /** A list of regular expressions matching file paths to include. All files in the bucket that match at least one of these regular expressions will be included in the set of files, except for those that also match an item in `exclude_regex`. Leaving this field empty will match all files by default (this is equivalent to including `.*` in the list). Regular expressions use RE2 [syntax](https://github.com/google/re2/wiki/Syntax); a guide can be found under the google/re2 repository on GitHub. */
   includeRegex?: StringList | undefined;
   /** The name of a Cloud Storage bucket. Required. */
   bucketName?: string | undefined;
-  /** A list of regular expressions matching file paths to exclude. All files in the bucket that match at least one of these regular expressions will be excluded from the scan. Regular expressions use RE2 [syntax](https://github.com/google/re2/wiki/Syntax); a guide can be found under the google/re2 repository on GitHub. */
-  excludeRegex?: StringList | undefined;
 }
 /** Set of files to scan. */
 export interface GooglePrivacyDlpV2FileSet {
@@ -615,116 +1445,61 @@ export type GooglePrivacyDlpV2CloudStorageOptionsFileTypesItemEnumList = Array<
 >;
 /** Options defining a file or a set of files within a Cloud Storage bucket. */
 export interface GooglePrivacyDlpV2CloudStorageOptions {
-  /** Max percentage of bytes to scan from a file. The rest are omitted. The number of bytes scanned is rounded down. Must be between 0 and 100, inclusively. Both 0 and 100 means no limit. Defaults to 0. Only one of bytes_limit_per_file and bytes_limit_per_file_percent can be specified. This field can't be set if de-identification is requested. For certain file types, setting this field has no effect. For more information, see [Limits on bytes scanned per file](https://docs.cloud.google.com/sensitive-data-protection/docs/supported-file-types#max-byte-size-per-file). */
-  bytesLimitPerFilePercent?: number | undefined;
-  /** Limits the number of files to scan to this percentage of the input FileSet. Number of files scanned is rounded down. Must be between 0 and 100, inclusively. Both 0 and 100 means no limit. Defaults to 0. */
-  filesLimitPercent?: number | undefined;
   /** The set of one or more files to scan. */
   fileSet?: GooglePrivacyDlpV2FileSet | undefined;
-  /** How to sample the data. */
-  sampleMethod?: GooglePrivacyDlpV2CloudStorageOptionsSampleMethodEnum | (string & {}) | undefined;
+  /** Max percentage of bytes to scan from a file. The rest are omitted. The number of bytes scanned is rounded down. Must be between 0 and 100, inclusively. Both 0 and 100 means no limit. Defaults to 0. Only one of bytes_limit_per_file and bytes_limit_per_file_percent can be specified. This field can't be set if de-identification is requested. For certain file types, setting this field has no effect. For more information, see [Limits on bytes scanned per file](https://docs.cloud.google.com/sensitive-data-protection/docs/supported-file-types#max-byte-size-per-file). */
+  bytesLimitPerFilePercent?: number | undefined;
   /** Max number of bytes to scan from a file. If a scanned file's size is bigger than this value then the rest of the bytes are omitted. Only one of `bytes_limit_per_file` and `bytes_limit_per_file_percent` can be specified. This field can't be set if de-identification is requested. For certain file types, setting this field has no effect. For more information, see [Limits on bytes scanned per file](https://docs.cloud.google.com/sensitive-data-protection/docs/supported-file-types#max-byte-size-per-file). */
   bytesLimitPerFile?: string | undefined;
+  /** How to sample the data. */
+  sampleMethod?: GooglePrivacyDlpV2CloudStorageOptionsSampleMethodEnum | (string & {}) | undefined;
   /** List of file type groups to include in the scan. If empty, all files are scanned and available data format processors are applied. In addition, the binary content of the selected files is always scanned as well. Images are scanned only as binary if the specified region does not support image inspection and no file_types were specified. Image inspection is restricted to 'global', 'us', 'asia', and 'europe'. */
   fileTypes?: GooglePrivacyDlpV2CloudStorageOptionsFileTypesItemEnumList | undefined;
-}
-/** General identifier of a data field in a storage service. */
-export interface GooglePrivacyDlpV2FieldId {
-  /** Name describing the field. */
-  name?: string | undefined;
-}
-export type GooglePrivacyDlpV2FieldIdList = Array<GooglePrivacyDlpV2FieldId>;
-/** Instructions regarding the table content being inspected. */
-export interface GooglePrivacyDlpV2TableOptions {
-  /** The columns that are the primary keys for table objects included in ContentItem. A copy of this cell's value will stored alongside alongside each finding so that the finding can be traced to the specific row it came from. No more than 3 may be provided. */
-  identifyingFields?: GooglePrivacyDlpV2FieldIdList | undefined;
-}
-export type StringMap = { [key: string]: string | undefined };
-/** Configuration to control jobs where the content being inspected is outside of Google Cloud Platform. */
-export interface GooglePrivacyDlpV2HybridOptions {
-  /** These are labels that each inspection request must include within their 'finding_labels' map. Request may contain others, but any missing one of these will be rejected. Label keys must be between 1 and 63 characters long and must conform to the following regular expression: `[a-z]([-a-z0-9]*[a-z0-9])?`. No more than 10 keys can be required. */
-  requiredFindingLabelKeys?: StringList | undefined;
-  /** If the container is a table, additional information to make findings meaningful such as the columns that are primary keys. */
-  tableOptions?: GooglePrivacyDlpV2TableOptions | undefined;
-  /** To organize findings, these labels will be added to each finding. Label keys must be between 1 and 63 characters long and must conform to the following regular expression: `[a-z]([-a-z0-9]*[a-z0-9])?`. Label values must be between 0 and 63 characters long and must conform to the regular expression `([a-z]([-a-z0-9]*[a-z0-9])?)?`. No more than 10 labels can be associated with a given finding. Examples: * `"environment" : "production"` * `"pipeline" : "etl"` */
-  labels?: StringMap | undefined;
-  /** A short description of where the data is coming from. Will be stored once in the job. 256 max length. */
-  description?: string | undefined;
-}
-/** Datastore partition ID. A partition ID identifies a grouping of entities. The grouping is always by project and namespace, however the namespace ID may be empty. A partition ID contains several dimensions: project ID and namespace ID. */
-export interface GooglePrivacyDlpV2PartitionId {
-  /** The ID of the project to which the entities belong. */
-  projectId?: string | undefined;
-  /** If not empty, the ID of the namespace to which the entities belong. */
-  namespaceId?: string | undefined;
+  /** Limits the number of files to scan to this percentage of the input FileSet. Number of files scanned is rounded down. Must be between 0 and 100, inclusively. Both 0 and 100 means no limit. Defaults to 0. */
+  filesLimitPercent?: number | undefined;
 }
 /** A representation of a Datastore kind. */
 export interface GooglePrivacyDlpV2KindExpression {
   /** The name of the kind. */
   name?: string | undefined;
 }
+/** Datastore partition ID. A partition ID identifies a grouping of entities. The grouping is always by project and namespace, however the namespace ID may be empty. A partition ID contains several dimensions: project ID and namespace ID. */
+export interface GooglePrivacyDlpV2PartitionId {
+  /** If not empty, the ID of the namespace to which the entities belong. */
+  namespaceId?: string | undefined;
+  /** The ID of the project to which the entities belong. */
+  projectId?: string | undefined;
+}
 /** Options defining a data set within Google Cloud Datastore. */
 export interface GooglePrivacyDlpV2DatastoreOptions {
-  /** A partition ID identifies a grouping of entities. The grouping is always by project and namespace, however the namespace ID may be empty. */
-  partitionId?: GooglePrivacyDlpV2PartitionId | undefined;
   /** The kind to process. */
   kind?: GooglePrivacyDlpV2KindExpression | undefined;
-}
-export type GooglePrivacyDlpV2BigQueryOptionsSampleMethodEnum =
-  | "SAMPLE_METHOD_UNSPECIFIED"
-  | "TOP"
-  | "RANDOM_START";
-/** Options defining BigQuery table and row identifiers. */
-export interface GooglePrivacyDlpV2BigQueryOptions {
-  /** Max percentage of rows to scan. The rest are omitted. The number of rows scanned is rounded down. Must be between 0 and 100, inclusively. Both 0 and 100 means no limit. Defaults to 0. Only one of rows_limit and rows_limit_percent can be specified. Cannot be used in conjunction with TimespanConfig. Caution: A [known issue](https://docs.cloud.google.com/sensitive-data-protection/docs/known-issues#bq-sampling) is causing the `rowsLimitPercent` field to behave unexpectedly. We recommend using `rowsLimit` instead. */
-  rowsLimitPercent?: number | undefined;
-  /** Limit scanning only to these fields. When inspecting a table, we recommend that you inspect all columns. Otherwise, findings might be affected because hints from excluded columns will not be used. */
-  includedFields?: GooglePrivacyDlpV2FieldIdList | undefined;
-  /** Complete BigQuery table reference. */
-  tableReference?: GooglePrivacyDlpV2BigQueryTable | undefined;
-  /** Table fields that may uniquely identify a row within the table. When `actions.saveFindings.outputConfig.table` is specified, the values of columns specified here are available in the output table under `location.content_locations.record_location.record_key.id_values`. Nested fields such as `person.birthdate.year` are allowed. */
-  identifyingFields?: GooglePrivacyDlpV2FieldIdList | undefined;
-  /** References to fields excluded from scanning. This allows you to skip inspection of entire columns which you know have no findings. When inspecting a table, we recommend that you inspect all columns. Otherwise, findings might be affected because hints from excluded columns will not be used. */
-  excludedFields?: GooglePrivacyDlpV2FieldIdList | undefined;
-  /** How to sample the data. */
-  sampleMethod?: GooglePrivacyDlpV2BigQueryOptionsSampleMethodEnum | (string & {}) | undefined;
-  /** Max number of rows to scan. If the table has more rows than this value, the rest of the rows are omitted. If not set, or if set to 0, all rows will be scanned. Only one of rows_limit and rows_limit_percent can be specified. Cannot be used in conjunction with TimespanConfig. */
-  rowsLimit?: string | undefined;
-}
-/** Configuration of the timespan of the items to include in scanning. Currently only supported when inspecting Cloud Storage and BigQuery. */
-export interface GooglePrivacyDlpV2TimespanConfig {
-  /** Specification of the field containing the timestamp of scanned items. Used for data sources like Datastore and BigQuery. **For BigQuery** If this value is not specified and the table was modified between the given start and end times, the entire table will be scanned. If this value is specified, then rows are filtered based on the given start and end times. Rows with a `NULL` value in the provided BigQuery column are skipped. Valid data types of the provided BigQuery column are: `INTEGER`, `DATE`, `TIMESTAMP`, and `DATETIME`. If your BigQuery table is [partitioned at ingestion time](https://docs.cloud.google.com/bigquery/docs/partitioned-tables#ingestion_time), you can use any of the following pseudo-columns as your timestamp field. When used with Cloud DLP, these pseudo-column names are case sensitive. - `_PARTITIONTIME` - `_PARTITIONDATE` - `_PARTITION_LOAD_TIME` **For Datastore** If this value is specified, then entities are filtered based on the given start and end times. If an entity does not contain the provided timestamp property or contains empty or invalid values, then it is included. Valid data types of the provided timestamp property are: `TIMESTAMP`. See the [known issue](https://docs.cloud.google.com/sensitive-data-protection/docs/known-issues#bq-timespan) related to this operation. */
-  timestampField?: GooglePrivacyDlpV2FieldId | undefined;
-  /** When the job is started by a JobTrigger we will automatically figure out a valid start_time to avoid scanning files that have not been modified since the last time the JobTrigger executed. This will be based on the time of the execution of the last run of the JobTrigger or the timespan end_time used in the last run of the JobTrigger. **For BigQuery** Inspect jobs triggered by automatic population will scan data that is at least three hours old when the job starts. This is because streaming buffer rows are not read during inspection and reading up to the current timestamp will result in skipped rows. See the [known issue](https://docs.cloud.google.com/sensitive-data-protection/docs/known-issues#recently-streamed-data) related to this operation. */
-  enableAutoPopulationOfTimespanConfig?: boolean | undefined;
-  /** Exclude files, tables, or rows newer than this value. If not set, no upper time limit is applied. */
-  endTime?: string | undefined;
-  /** Exclude files, tables, or rows older than this value. If not set, no lower time limit is applied. */
-  startTime?: string | undefined;
+  /** A partition ID identifies a grouping of entities. The grouping is always by project and namespace, however the namespace ID may be empty. */
+  partitionId?: GooglePrivacyDlpV2PartitionId | undefined;
 }
 /** Shared message indicating Cloud storage type. */
 export interface GooglePrivacyDlpV2StorageConfig {
-  /** Cloud Storage options. */
-  cloudStorageOptions?: GooglePrivacyDlpV2CloudStorageOptions | undefined;
   /** Hybrid inspection options. */
   hybridOptions?: GooglePrivacyDlpV2HybridOptions | undefined;
-  /** Google Cloud Datastore options. */
-  datastoreOptions?: GooglePrivacyDlpV2DatastoreOptions | undefined;
   /** BigQuery options. */
   bigQueryOptions?: GooglePrivacyDlpV2BigQueryOptions | undefined;
   /** Configuration of the timespan of the items to include in scanning. */
   timespanConfig?: GooglePrivacyDlpV2TimespanConfig | undefined;
+  /** Cloud Storage options. */
+  cloudStorageOptions?: GooglePrivacyDlpV2CloudStorageOptions | undefined;
+  /** Google Cloud Datastore options. */
+  datastoreOptions?: GooglePrivacyDlpV2DatastoreOptions | undefined;
 }
 /** Controls what and how to inspect for findings. */
 export interface GooglePrivacyDlpV2InspectJobConfig {
-  /** If provided, will be used as the default for all values in InspectConfig. `inspect_config` will be merged into the values persisted as part of the template. */
-  inspectTemplateName?: string | undefined;
-  /** Actions to execute at the completion of the job. */
-  actions?: GooglePrivacyDlpV2ActionList | undefined;
   /** The data to scan. */
   storageConfig?: GooglePrivacyDlpV2StorageConfig | undefined;
+  /** If provided, will be used as the default for all values in InspectConfig. `inspect_config` will be merged into the values persisted as part of the template. */
+  inspectTemplateName?: string | undefined;
   /** How and what to scan for. */
   inspectConfig?: GooglePrivacyDlpV2InspectConfig | undefined;
+  /** Actions to execute at the completion of the job. */
+  actions?: GooglePrivacyDlpV2ActionList | undefined;
 }
 /** Snapshot of the inspection configuration. */
 export interface GooglePrivacyDlpV2RequestedOptions {
@@ -735,12 +1510,12 @@ export interface GooglePrivacyDlpV2RequestedOptions {
 }
 /** Statistics related to processing hybrid inspect requests. */
 export interface GooglePrivacyDlpV2HybridInspectStatistics {
+  /** The number of hybrid inspection requests processed within this job. */
+  processedCount?: string | undefined;
   /** The number of hybrid inspection requests aborted because the job ran out of quota or was ended before they could be processed. */
   abortedCount?: string | undefined;
   /** The number of hybrid requests currently being processed. Only populated when called via method `getDlpJob`. A burst of traffic may cause hybrid inspect requests to be enqueued. Processing will take place as quickly as possible, but resource limitations may impact how long a request is enqueued for. */
   pendingCount?: string | undefined;
-  /** The number of hybrid inspection requests processed within this job. */
-  processedCount?: string | undefined;
 }
 /** Statistics regarding a specific InfoType. */
 export interface GooglePrivacyDlpV2InfoTypeStats {
@@ -752,14 +1527,14 @@ export interface GooglePrivacyDlpV2InfoTypeStats {
 export type GooglePrivacyDlpV2InfoTypeStatsList = Array<GooglePrivacyDlpV2InfoTypeStats>;
 /** All Result fields are updated while the job is processing. */
 export interface GooglePrivacyDlpV2Result {
-  /** Number of rows scanned after sampling and time filtering (applicable for row based stores such as BigQuery). */
-  numRowsProcessed?: string | undefined;
   /** Total size in bytes that were processed. */
   processedBytes?: string | undefined;
-  /** Statistics related to the processing of hybrid inspect. */
-  hybridStats?: GooglePrivacyDlpV2HybridInspectStatistics | undefined;
   /** Estimate of the number of bytes to process. */
   totalEstimatedBytes?: string | undefined;
+  /** Number of rows scanned after sampling and time filtering (applicable for row based stores such as BigQuery). */
+  numRowsProcessed?: string | undefined;
+  /** Statistics related to the processing of hybrid inspect. */
+  hybridStats?: GooglePrivacyDlpV2HybridInspectStatistics | undefined;
   /** Statistics of how many instances of each info type were found during inspect job. */
   infoTypeStats?: GooglePrivacyDlpV2InfoTypeStatsList | undefined;
 }
@@ -770,807 +1545,32 @@ export interface GooglePrivacyDlpV2InspectDataSourceDetails {
   /** Output only. A summary of the outcome of this inspection job. */
   result?: GooglePrivacyDlpV2Result | undefined;
 }
-/** Summary of what was modified during a transformation. */
-export interface GooglePrivacyDlpV2DeidentifyDataSourceStats {
-  /** Number of errors encountered while trying to apply transformations. */
-  transformationErrorCount?: string | undefined;
-  /** Number of successfully applied transformations. */
-  transformationCount?: string | undefined;
-  /** Total size in bytes that were transformed in some way. */
-  transformedBytes?: string | undefined;
-}
-/** Redact a given value. For example, if used with an `InfoTypeTransformation` transforming PHONE_NUMBER, and input 'My phone number is 206-555-0123', the output would be 'My phone number is '. */
-export type GooglePrivacyDlpV2RedactConfig = GooglePrivacyDlpV2ActivateJobTriggerRequest;
-export type GooglePrivacyDlpV2ValueDayOfWeekValueEnum =
-  | "DAY_OF_WEEK_UNSPECIFIED"
-  | "MONDAY"
-  | "TUESDAY"
-  | "WEDNESDAY"
-  | "THURSDAY"
-  | "FRIDAY"
-  | "SATURDAY"
-  | "SUNDAY";
-/** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
-export interface GoogleTypeTimeOfDay {
-  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
-  minutes?: number | undefined;
-  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
-  seconds?: number | undefined;
-  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
-  hours?: number | undefined;
-  /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
-  nanos?: number | undefined;
-}
-/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
-export interface GoogleTypeDate {
-  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  day?: number | undefined;
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  month?: number | undefined;
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  year?: number | undefined;
-}
-/** Set of primitive values supported by the system. Note that for the purposes of inspection or transformation, the number of bytes considered to comprise a 'Value' is based on its representation as a UTF-8 encoded string. For example, if 'integer_value' is set to 123456789, the number of bytes would be counted as 9, even though an int64 only holds up to 8 bytes of data. */
-export interface GooglePrivacyDlpV2Value {
-  /** day of week */
-  dayOfWeekValue?: GooglePrivacyDlpV2ValueDayOfWeekValueEnum | (string & {}) | undefined;
-  /** float */
-  floatValue?: number | undefined;
-  /** time of day */
-  timeValue?: GoogleTypeTimeOfDay | undefined;
-  /** date */
-  dateValue?: GoogleTypeDate | undefined;
-  /** string */
-  stringValue?: string | undefined;
-  /** integer */
-  integerValue?: string | undefined;
-  /** boolean */
-  booleanValue?: boolean | undefined;
-  /** timestamp */
-  timestampValue?: string | undefined;
-}
-/** Buckets values based on fixed size ranges. The Bucketing transformation can provide all of this functionality, but requires more configuration. This message is provided as a convenience to the user for simple bucketing strategies. The transformed value will be a hyphenated string of {lower_bound}-{upper_bound}. For example, if lower_bound = 10 and upper_bound = 20, all values that are within this bucket will be replaced with "10-20". This can be used on data of type: double, long. If the bound Value type differs from the type of data being transformed, we will first attempt converting the type of the data to be transformed to match the type of the bound before comparing. See https://docs.cloud.google.com/sensitive-data-protection/docs/concepts-bucketing to learn more. */
-export interface GooglePrivacyDlpV2FixedSizeBucketingConfig {
-  /** Required. Lower bound value of buckets. All values less than `lower_bound` are grouped together into a single bucket; for example if `lower_bound` = 10, then all values less than 10 are replaced with the value "-10". */
-  lowerBound?: GooglePrivacyDlpV2Value | undefined;
-  /** Required. Upper bound value of buckets. All values greater than upper_bound are grouped together into a single bucket; for example if `upper_bound` = 89, then all values greater than 89 are replaced with the value "89+". */
-  upperBound?: GooglePrivacyDlpV2Value | undefined;
-  /** Required. Size of each bucket (except for minimum and maximum buckets). So if `lower_bound` = 10, `upper_bound` = 89, and `bucket_size` = 10, then the following buckets would be used: -10, 10-20, 20-30, 30-40, 40-50, 50-60, 60-70, 70-80, 80-89, 89+. Precision up to 2 decimals works. */
-  bucketSize?: number | undefined;
-}
-export type GooglePrivacyDlpV2TimePartConfigPartToExtractEnum =
-  | "TIME_PART_UNSPECIFIED"
-  | "YEAR"
-  | "MONTH"
-  | "DAY_OF_MONTH"
-  | "DAY_OF_WEEK"
-  | "WEEK_OF_YEAR"
-  | "HOUR_OF_DAY";
-/** For use with `Date`, `Timestamp`, and `TimeOfDay`, extract or preserve a portion of the value. */
-export interface GooglePrivacyDlpV2TimePartConfig {
-  /** The part of the time to keep. */
-  partToExtract?: GooglePrivacyDlpV2TimePartConfigPartToExtractEnum | (string & {}) | undefined;
-}
-/** Replace each input value with a given `Value`. */
-export interface GooglePrivacyDlpV2ReplaceValueConfig {
-  /** Value to replace it with. */
-  newValue?: GooglePrivacyDlpV2Value | undefined;
-}
-/** Replace each input value with a value randomly selected from the dictionary. */
-export interface GooglePrivacyDlpV2ReplaceDictionaryConfig {
-  /** A list of words to select from for random replacement. The [limits](https://docs.cloud.google.com/sensitive-data-protection/limits) page contains details about the size limits of dictionaries. */
-  wordList?: GooglePrivacyDlpV2WordList | undefined;
-}
-/** Bucket is represented as a range, along with replacement values. */
-export interface GooglePrivacyDlpV2Bucket {
-  /** Lower bound of the range, inclusive. Type should be the same as max if used. */
-  min?: GooglePrivacyDlpV2Value | undefined;
-  /** Upper bound of the range, exclusive; type must match min. */
-  max?: GooglePrivacyDlpV2Value | undefined;
-  /** Required. Replacement value for this bucket. */
-  replacementValue?: GooglePrivacyDlpV2Value | undefined;
-}
-export type GooglePrivacyDlpV2BucketList = Array<GooglePrivacyDlpV2Bucket>;
-/** Generalization function that buckets values based on ranges. The ranges and replacement values are dynamically provided by the user for custom behavior, such as 1-30 -> LOW, 31-65 -> MEDIUM, 66-100 -> HIGH. This can be used on data of type: number, long, string, timestamp. If the bound `Value` type differs from the type of data being transformed, we will first attempt converting the type of the data to be transformed to match the type of the bound before comparing. See https://docs.cloud.google.com/sensitive-data-protection/docs/concepts-bucketing to learn more. */
-export interface GooglePrivacyDlpV2BucketingConfig {
-  /** Set of buckets. Ranges must be non-overlapping. */
-  buckets?: GooglePrivacyDlpV2BucketList | undefined;
-}
-/** Use this to have a random data crypto key generated. It will be discarded after the request finishes. */
-export interface GooglePrivacyDlpV2TransientCryptoKey {
-  /** Required. Name of the key. This is an arbitrary string used to differentiate different keys. A unique key is generated per name: two separate `TransientCryptoKey` protos share the same generated key if their names are the same. When the data crypto key is generated, this name is not used in any way (repeating the api call will result in a different key being generated). */
-  name?: string | undefined;
-}
-/** Using raw keys is prone to security risks due to accidentally leaking the key. Choose another type of key if possible. */
-export interface GooglePrivacyDlpV2UnwrappedCryptoKey {
-  /** Required. A 128/192/256 bit key. */
-  key?: string | undefined;
-}
-/** Include to use an existing data crypto key wrapped by KMS. The wrapped key must be a 128-, 192-, or 256-bit key. Authorization requires the following IAM permissions when sending a request to perform a crypto transformation using a KMS-wrapped crypto key: dlp.kms.encrypt For more information, see [Creating a wrapped key] (https://docs.cloud.google.com/sensitive-data-protection/docs/create-wrapped-key). Note: When you use Cloud KMS for cryptographic operations, [charges apply](https://cloud.google.com/kms/pricing). */
-export interface GooglePrivacyDlpV2KmsWrappedCryptoKey {
-  /** Required. The resource name of the KMS CryptoKey to use for unwrapping. */
-  cryptoKeyName?: string | undefined;
-  /** Required. The wrapped data crypto key. */
-  wrappedKey?: string | undefined;
-}
-/** This is a data encryption key (DEK) (as opposed to a key encryption key (KEK) stored by Cloud Key Management Service (Cloud KMS). When using Cloud KMS to wrap or unwrap a DEK, be sure to set an appropriate IAM policy on the KEK to ensure an attacker cannot unwrap the DEK. */
-export interface GooglePrivacyDlpV2CryptoKey {
-  /** Transient crypto key */
-  transient?: GooglePrivacyDlpV2TransientCryptoKey | undefined;
-  /** Unwrapped crypto key */
-  unwrapped?: GooglePrivacyDlpV2UnwrappedCryptoKey | undefined;
-  /** Key wrapped using Cloud KMS */
-  kmsWrapped?: GooglePrivacyDlpV2KmsWrappedCryptoKey | undefined;
-}
-/** Shifts dates by random number of days, with option to be consistent for the same context. See https://docs.cloud.google.com/sensitive-data-protection/docs/concepts-date-shifting to learn more. */
-export interface GooglePrivacyDlpV2DateShiftConfig {
-  /** Causes the shift to be computed based on this key and the context. This results in the same shift for the same context and crypto_key. If set, must also set context. Can only be applied to table items. */
-  cryptoKey?: GooglePrivacyDlpV2CryptoKey | undefined;
-  /** Required. For example, -5 means shift date to at most 5 days back in the past. */
-  lowerBoundDays?: number | undefined;
-  /** Required. Range of shift in days. Actual shift will be selected at random within this range (inclusive ends). Negative means shift to earlier in time. Must not be more than 365250 days (1000 years) each direction. For example, 3 means shift date to at most 3 days into the future. */
-  upperBoundDays?: number | undefined;
-  /** Points to the field that contains the context, for example, an entity id. If set, must also set cryptoKey. If set, shift will be consistent for the given context. */
-  context?: GooglePrivacyDlpV2FieldId | undefined;
-}
-/** Replace each matching finding with the name of the info_type. */
-export type GooglePrivacyDlpV2ReplaceWithInfoTypeConfig =
-  GooglePrivacyDlpV2ActivateJobTriggerRequest;
-/** Pseudonymization method that generates deterministic encryption for the given input. Outputs a base64 encoded representation of the encrypted output. Uses AES-SIV based on the RFC https://tools.ietf.org/html/rfc5297. */
-export interface GooglePrivacyDlpV2CryptoDeterministicConfig {
-  /** A context may be used for higher security and maintaining referential integrity such that the same identifier in two different contexts will be given a distinct surrogate. The context is appended to plaintext value being encrypted. On decryption the provided context is validated against the value used during encryption. If a context was provided during encryption, same context must be provided during decryption as well. If the context is not set, plaintext would be used as is for encryption. If the context is set but: 1. there is no record present when transforming a given value or 2. the field is not present when transforming a given value, plaintext would be used as is for encryption. Note that case (1) is expected when an `InfoTypeTransformation` is applied to both structured and unstructured `ContentItem`s. */
-  context?: GooglePrivacyDlpV2FieldId | undefined;
-  /** The custom info type to annotate the surrogate with. This annotation will be applied to the surrogate by prefixing it with the name of the custom info type followed by the number of characters comprising the surrogate. The following scheme defines the format: {info type name}({surrogate character count}):{surrogate} For example, if the name of custom info type is 'MY_TOKEN_INFO_TYPE' and the surrogate is 'abc', the full replacement value will be: 'MY_TOKEN_INFO_TYPE(3):abc' This annotation identifies the surrogate when inspecting content using the custom info type 'Surrogate'. This facilitates reversal of the surrogate when it occurs in free text. Note: For record transformations where the entire cell in a table is being transformed, surrogates are not mandatory. Surrogates are used to denote the location of the token and are necessary for re-identification in free form text. In order for inspection to work properly, the name of this info type must not occur naturally anywhere in your data; otherwise, inspection may either - reverse a surrogate that does not correspond to an actual identifier - be unable to parse the surrogate and result in an error Therefore, choose your custom info type name carefully after considering what your data looks like. One way to select a name that has a high chance of yielding reliable detection is to include one or more unicode characters that are highly improbable to exist in your data. For example, assuming your data is entered from a regular ASCII keyboard, the symbol with the hex code point 29DD might be used like so: U+29DDMY_TOKEN_TYPE. */
-  surrogateInfoType?: GooglePrivacyDlpV2InfoType | undefined;
-  /** The key used by the encryption function. For deterministic encryption using AES-SIV, the provided key is internally expanded to 64 bytes prior to use. */
-  cryptoKey?: GooglePrivacyDlpV2CryptoKey | undefined;
-}
-/** Pseudonymization method that generates surrogates via cryptographic hashing. Uses SHA-256. The key size must be either 32 or 64 bytes. Outputs a base64 encoded representation of the hashed output (for example, L7k0BHmF1ha5U3NfGykjro4xWi1MPVQPjhMAZbSV9mM=). Currently, only string and integer values can be hashed. See https://docs.cloud.google.com/sensitive-data-protection/docs/pseudonymization to learn more. */
-export interface GooglePrivacyDlpV2CryptoHashConfig {
-  /** The key used by the hash function. */
-  cryptoKey?: GooglePrivacyDlpV2CryptoKey | undefined;
-}
-export type GooglePrivacyDlpV2CryptoReplaceFfxFpeConfigCommonAlphabetEnum =
-  | "FFX_COMMON_NATIVE_ALPHABET_UNSPECIFIED"
-  | "NUMERIC"
-  | "HEXADECIMAL"
-  | "UPPER_CASE_ALPHA_NUMERIC"
-  | "ALPHA_NUMERIC";
-/** Replaces an identifier with a surrogate using Format Preserving Encryption (FPE) with the FFX mode of operation; however when used in the `ReidentifyContent` API method, it serves the opposite function by reversing the surrogate back into the original identifier. The identifier must be encoded as ASCII. For a given crypto key and context, the same identifier will be replaced with the same surrogate. Identifiers must be at least two characters long. In the case that the identifier is the empty string, it will be skipped. See https://docs.cloud.google.com/sensitive-data-protection/docs/pseudonymization to learn more. Note: We recommend using CryptoDeterministicConfig for all use cases which do not require preserving the input alphabet space and size, plus warrant referential integrity. FPE incurs significant latency costs. */
-export interface GooglePrivacyDlpV2CryptoReplaceFfxFpeConfig {
-  /** This is supported by mapping these to the alphanumeric characters that the FFX mode natively supports. This happens before/after encryption/decryption. Each character listed must appear only once. Number of characters must be in the range [2, 95]. This must be encoded as ASCII. The order of characters does not matter. The full list of allowed characters is: ``0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz~`!@#$%^&*()_-+={[}]|\:;"'<,>.?/`` */
-  customAlphabet?: string | undefined;
-  /** The native way to select the alphabet. Must be in the range [2, 95]. */
-  radix?: number | undefined;
-  /** Common alphabets. */
-  commonAlphabet?:
-    | GooglePrivacyDlpV2CryptoReplaceFfxFpeConfigCommonAlphabetEnum
-    | (string & {})
-    | undefined;
-  /** The 'tweak', a context may be used for higher security since the same identifier in two different contexts won't be given the same surrogate. If the context is not set, a default tweak will be used. If the context is set but: 1. there is no record present when transforming a given value or 1. the field is not present when transforming a given value, a default tweak will be used. Note that case (1) is expected when an `InfoTypeTransformation` is applied to both structured and unstructured `ContentItem`s. Currently, the referenced field may be of value type integer or string. The tweak is constructed as a sequence of bytes in big endian byte order such that: - a 64 bit integer is encoded followed by a single byte of value 1 - a string is encoded in UTF-8 format followed by a single byte of value 2 */
-  context?: GooglePrivacyDlpV2FieldId | undefined;
-  /** Required. The key used by the encryption algorithm. */
-  cryptoKey?: GooglePrivacyDlpV2CryptoKey | undefined;
-  /** The custom infoType to annotate the surrogate with. This annotation will be applied to the surrogate by prefixing it with the name of the custom infoType followed by the number of characters comprising the surrogate. The following scheme defines the format: info_type_name(surrogate_character_count):surrogate For example, if the name of custom infoType is 'MY_TOKEN_INFO_TYPE' and the surrogate is 'abc', the full replacement value will be: 'MY_TOKEN_INFO_TYPE(3):abc' This annotation identifies the surrogate when inspecting content using the custom infoType [`SurrogateType`](https://docs.cloud.google.com/sensitive-data-protection/docs/reference/rest/v2/InspectConfig#surrogatetype). This facilitates reversal of the surrogate when it occurs in free text. In order for inspection to work properly, the name of this infoType must not occur naturally anywhere in your data; otherwise, inspection may find a surrogate that does not correspond to an actual identifier. Therefore, choose your custom infoType name carefully after considering what your data looks like. One way to select a name that has a high chance of yielding reliable detection is to include one or more unicode characters that are highly improbable to exist in your data. For example, assuming your data is entered from a regular ASCII keyboard, the symbol with the hex code point 29DD might be used like so: U+29DDMY_TOKEN_TYPE */
-  surrogateInfoType?: GooglePrivacyDlpV2InfoType | undefined;
-}
-export type GooglePrivacyDlpV2CharsToIgnoreCommonCharactersToIgnoreEnum =
-  | "COMMON_CHARS_TO_IGNORE_UNSPECIFIED"
-  | "NUMERIC"
-  | "ALPHA_UPPER_CASE"
-  | "ALPHA_LOWER_CASE"
-  | "PUNCTUATION"
-  | "WHITESPACE";
-/** Characters to skip when doing deidentification of a value. These will be left alone and skipped. */
-export interface GooglePrivacyDlpV2CharsToIgnore {
-  /** Characters to not transform when masking. */
-  charactersToSkip?: string | undefined;
-  /** Common characters to not transform when masking. Useful to avoid removing punctuation. */
-  commonCharactersToIgnore?:
-    | GooglePrivacyDlpV2CharsToIgnoreCommonCharactersToIgnoreEnum
-    | (string & {})
-    | undefined;
-}
-export type GooglePrivacyDlpV2CharsToIgnoreList = Array<GooglePrivacyDlpV2CharsToIgnore>;
-/** Partially mask a string by replacing a given number of characters with a fixed character. Masking can start from the beginning or end of the string. This can be used on data of any type (numbers, longs, and so on) and when de-identifying structured data we'll attempt to preserve the original data's type. (This allows you to take a long like 123 and modify it to a string like **3. */
-export interface GooglePrivacyDlpV2CharacterMaskConfig {
-  /** Number of characters to mask. If not set, all matching chars will be masked. Skipped characters do not count towards this tally. If `number_to_mask` is negative, this denotes inverse masking. Cloud DLP masks all but a number of characters. For example, suppose you have the following values: - `masking_character` is `*` - `number_to_mask` is `-4` - `reverse_order` is `false` - `CharsToIgnore` includes `-` - Input string is `1234-5678-9012-3456` The resulting de-identified string is `****-****-****-3456`. Cloud DLP masks all but the last four characters. If `reverse_order` is `true`, all but the first four characters are masked as `1234-****-****-****`. */
-  numberToMask?: number | undefined;
-  /** Mask characters in reverse order. For example, if `masking_character` is `0`, `number_to_mask` is `14`, and `reverse_order` is `false`, then the input string `1234-5678-9012-3456` is masked as `00000000000000-3456`. If `masking_character` is `*`, `number_to_mask` is `3`, and `reverse_order` is `true`, then the string `12345` is masked as `12***`. */
-  reverseOrder?: boolean | undefined;
-  /** When masking a string, items in this list will be skipped when replacing characters. For example, if the input string is `555-555-5555` and you instruct Cloud DLP to skip `-` and mask 5 characters with `*`, Cloud DLP returns `***-**5-5555`. */
-  charactersToIgnore?: GooglePrivacyDlpV2CharsToIgnoreList | undefined;
-  /** Character to use to mask the sensitive values--for example, `*` for an alphabetic string such as a name, or `0` for a numeric string such as ZIP code or credit card number. This string must have a length of 1. If not supplied, this value defaults to `*` for strings, and `0` for digits. */
-  maskingCharacter?: string | undefined;
-}
-/** A rule for transforming a value. */
-export interface GooglePrivacyDlpV2PrimitiveTransformation {
-  /** Redact */
-  redactConfig?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
-  /** Fixed size bucketing */
-  fixedSizeBucketingConfig?: GooglePrivacyDlpV2FixedSizeBucketingConfig | undefined;
-  /** Time extraction */
-  timePartConfig?: GooglePrivacyDlpV2TimePartConfig | undefined;
-  /** Replace with a specified value. */
-  replaceConfig?: GooglePrivacyDlpV2ReplaceValueConfig | undefined;
-  /** Replace with a value randomly drawn (with replacement) from a dictionary. */
-  replaceDictionaryConfig?: GooglePrivacyDlpV2ReplaceDictionaryConfig | undefined;
-  /** Bucketing */
-  bucketingConfig?: GooglePrivacyDlpV2BucketingConfig | undefined;
-  /** Date Shift */
-  dateShiftConfig?: GooglePrivacyDlpV2DateShiftConfig | undefined;
-  /** Replace with infotype */
-  replaceWithInfoTypeConfig?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
-  /** Deterministic Crypto */
-  cryptoDeterministicConfig?: GooglePrivacyDlpV2CryptoDeterministicConfig | undefined;
-  /** Crypto */
-  cryptoHashConfig?: GooglePrivacyDlpV2CryptoHashConfig | undefined;
-  /** Ffx-Fpe. Strongly discouraged, consider using CryptoDeterministicConfig instead. Fpe is computationally expensive incurring latency costs. */
-  cryptoReplaceFfxFpeConfig?: GooglePrivacyDlpV2CryptoReplaceFfxFpeConfig | undefined;
-  /** Mask */
-  characterMaskConfig?: GooglePrivacyDlpV2CharacterMaskConfig | undefined;
-}
-/** A transformation to apply to text that is identified as a specific info_type. */
-export interface GooglePrivacyDlpV2InfoTypeTransformation {
-  /** InfoTypes to apply the transformation to. An empty list will cause this transformation to apply to all findings that correspond to infoTypes that were requested in `InspectConfig`. */
-  infoTypes?: GooglePrivacyDlpV2InfoTypeList | undefined;
-  /** Required. Primitive transformation to apply to the infoType. */
-  primitiveTransformation?: GooglePrivacyDlpV2PrimitiveTransformation | undefined;
-}
-export type GooglePrivacyDlpV2InfoTypeTransformationList =
-  Array<GooglePrivacyDlpV2InfoTypeTransformation>;
-/** A type of transformation that will scan unstructured text and apply various `PrimitiveTransformation`s to each finding, where the transformation is applied to only values that were identified as a specific info_type. */
-export interface GooglePrivacyDlpV2InfoTypeTransformations {
-  /** Required. Transformation for each infoType. Cannot specify more than one for a given infoType. */
-  transformations?: GooglePrivacyDlpV2InfoTypeTransformationList | undefined;
-}
-/** Represents a color in the RGB color space. */
-export interface GooglePrivacyDlpV2Color {
-  /** The amount of blue in the color as a value in the interval [0, 1]. */
-  blue?: number | undefined;
-  /** The amount of green in the color as a value in the interval [0, 1]. */
-  green?: number | undefined;
-  /** The amount of red in the color as a value in the interval [0, 1]. */
-  red?: number | undefined;
-}
-/** Apply to all text. */
-export type GooglePrivacyDlpV2AllText = GooglePrivacyDlpV2ActivateJobTriggerRequest;
-/** Apply transformation to all findings. */
-export type GooglePrivacyDlpV2AllInfoTypes = GooglePrivacyDlpV2ActivateJobTriggerRequest;
-/** Apply transformation to the selected info_types. */
-export interface GooglePrivacyDlpV2SelectedInfoTypes {
-  /** Required. InfoTypes to apply the transformation to. Required. Provided InfoType must be unique within the ImageTransformations message. */
-  infoTypes?: GooglePrivacyDlpV2InfoTypeList | undefined;
-}
-/** Configuration for determining how redaction of images should occur. */
-export interface GooglePrivacyDlpV2ImageTransformation {
-  /** The color to use when redacting content from an image. If not specified, the default is black. */
-  redactionColor?: GooglePrivacyDlpV2Color | undefined;
-  /** Apply transformation to all text that doesn't match an infoType. Only one instance is allowed within the ImageTransformations message. */
-  allText?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
-  /** Apply transformation to all findings not specified in other ImageTransformation's selected_info_types. Only one instance is allowed within the ImageTransformations message. */
-  allInfoTypes?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
-  /** Apply transformation to the selected info_types. */
-  selectedInfoTypes?: GooglePrivacyDlpV2SelectedInfoTypes | undefined;
-}
-export type GooglePrivacyDlpV2ImageTransformationList =
-  Array<GooglePrivacyDlpV2ImageTransformation>;
-/** A type of transformation that is applied over images. */
-export interface GooglePrivacyDlpV2ImageTransformations {
-  /** List of transforms to make. */
-  transforms?: GooglePrivacyDlpV2ImageTransformationList | undefined;
-}
-/** Throw an error and fail the request when a transformation error occurs. */
-export type GooglePrivacyDlpV2ThrowError = GooglePrivacyDlpV2ActivateJobTriggerRequest;
-/** Skips the data without modifying it if the requested transformation would cause an error. For example, if a `DateShift` transformation were applied an an IP address, this mode would leave the IP address unchanged in the response. */
-export type GooglePrivacyDlpV2LeaveUntransformed = GooglePrivacyDlpV2ActivateJobTriggerRequest;
-/** How to handle transformation errors during de-identification. A transformation error occurs when the requested transformation is incompatible with the data. For example, trying to de-identify an IP address using a `DateShift` transformation would result in a transformation error, since date info cannot be extracted from an IP address. Information about any incompatible transformations, and how they were handled, is returned in the response as part of the `TransformationOverviews`. */
-export interface GooglePrivacyDlpV2TransformationErrorHandling {
-  /** Throw an error */
-  throwError?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
-  /** Ignore errors */
-  leaveUntransformed?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
-}
-export type GooglePrivacyDlpV2ExpressionsLogicalOperatorEnum =
-  | "LOGICAL_OPERATOR_UNSPECIFIED"
-  | "AND";
-export type GooglePrivacyDlpV2ConditionOperatorEnum =
-  | "RELATIONAL_OPERATOR_UNSPECIFIED"
-  | "EQUAL_TO"
-  | "NOT_EQUAL_TO"
-  | "GREATER_THAN"
-  | "LESS_THAN"
-  | "GREATER_THAN_OR_EQUALS"
-  | "LESS_THAN_OR_EQUALS"
-  | "EXISTS";
-/** The field type of `value` and `field` do not need to match to be considered equal, but not all comparisons are possible. EQUAL_TO and NOT_EQUAL_TO attempt to compare even with incompatible types, but all other comparisons are invalid with incompatible types. A `value` of type: - `string` can be compared against all other types - `boolean` can only be compared against other booleans - `integer` can be compared against doubles or a string if the string value can be parsed as an integer. - `double` can be compared against integers or a string if the string can be parsed as a double. - `Timestamp` can be compared against strings in RFC 3339 date string format. - `TimeOfDay` can be compared against timestamps and strings in the format of 'HH:mm:ss'. If we fail to compare do to type mismatch, a warning will be given and the condition will evaluate to false. */
-export interface GooglePrivacyDlpV2Condition {
-  /** Required. Field within the record this condition is evaluated against. */
-  field?: GooglePrivacyDlpV2FieldId | undefined;
-  /** Required. Operator used to compare the field or infoType to the value. */
-  operator?: GooglePrivacyDlpV2ConditionOperatorEnum | (string & {}) | undefined;
-  /** Value to compare against. [Mandatory, except for `EXISTS` tests.] */
-  value?: GooglePrivacyDlpV2Value | undefined;
-}
-export type GooglePrivacyDlpV2ConditionList = Array<GooglePrivacyDlpV2Condition>;
-/** A collection of conditions. */
-export interface GooglePrivacyDlpV2Conditions {
-  /** A collection of conditions. */
-  conditions?: GooglePrivacyDlpV2ConditionList | undefined;
-}
-/** An expression, consisting of an operator and conditions. */
-export interface GooglePrivacyDlpV2Expressions {
-  /** The operator to apply to the result of conditions. Default and currently only supported value is `AND`. */
-  logicalOperator?: GooglePrivacyDlpV2ExpressionsLogicalOperatorEnum | (string & {}) | undefined;
-  /** Conditions to apply to the expression. */
-  conditions?: GooglePrivacyDlpV2Conditions | undefined;
-}
-/** A condition for determining whether a transformation should be applied to a field. */
-export interface GooglePrivacyDlpV2RecordCondition {
-  /** An expression. */
-  expressions?: GooglePrivacyDlpV2Expressions | undefined;
-}
-/** The transformation to apply to the field. */
-export interface GooglePrivacyDlpV2FieldTransformation {
-  /** Required. Input field(s) to apply the transformation to. When you have columns that reference their position within a list, omit the index from the FieldId. FieldId name matching ignores the index. For example, instead of "contact.nums[0].type", use "contact.nums.type". */
-  fields?: GooglePrivacyDlpV2FieldIdList | undefined;
-  /** Treat the contents of the field as free text, and selectively transform content that matches an `InfoType`. */
-  infoTypeTransformations?: GooglePrivacyDlpV2InfoTypeTransformations | undefined;
-  /** Apply the transformation to the entire field. */
-  primitiveTransformation?: GooglePrivacyDlpV2PrimitiveTransformation | undefined;
-  /** Only apply the transformation if the condition evaluates to true for the given `RecordCondition`. The conditions are allowed to reference fields that are not used in the actual transformation. Example Use Cases: - Apply a different bucket transformation to an age column if the zip code column for the same record is within a specific range. - Redact a field if the date of birth field is greater than 85. */
-  condition?: GooglePrivacyDlpV2RecordCondition | undefined;
-}
-export type GooglePrivacyDlpV2FieldTransformationList =
-  Array<GooglePrivacyDlpV2FieldTransformation>;
-/** Configuration to suppress records whose suppression conditions evaluate to true. */
-export interface GooglePrivacyDlpV2RecordSuppression {
-  /** A condition that when it evaluates to true will result in the record being evaluated to be suppressed from the transformed content. */
-  condition?: GooglePrivacyDlpV2RecordCondition | undefined;
-}
-export type GooglePrivacyDlpV2RecordSuppressionList = Array<GooglePrivacyDlpV2RecordSuppression>;
-/** A type of transformation that is applied over structured data such as a table. */
-export interface GooglePrivacyDlpV2RecordTransformations {
-  /** Transform the record by applying various field transformations. */
-  fieldTransformations?: GooglePrivacyDlpV2FieldTransformationList | undefined;
-  /** Configuration defining which records get suppressed entirely. Records that match any suppression rule are omitted from the output. */
-  recordSuppressions?: GooglePrivacyDlpV2RecordSuppressionList | undefined;
-}
-/** The configuration that controls how the data will change. */
-export interface GooglePrivacyDlpV2DeidentifyConfig {
-  /** Treat the dataset as free-form text and apply the same free text transformation everywhere. */
-  infoTypeTransformations?: GooglePrivacyDlpV2InfoTypeTransformations | undefined;
-  /** Treat the dataset as an image and redact. */
-  imageTransformations?: GooglePrivacyDlpV2ImageTransformations | undefined;
-  /** Mode for handling transformation errors. If left unspecified, the default mode is `TransformationErrorHandling.ThrowError`. */
-  transformationErrorHandling?: GooglePrivacyDlpV2TransformationErrorHandling | undefined;
-  /** Treat the dataset as structured. Transformations can be applied to specific locations within structured datasets, such as transforming a column within a table. */
-  recordTransformations?: GooglePrivacyDlpV2RecordTransformations | undefined;
-}
-/** DeidentifyTemplates contains instructions on how to de-identify content. See https://docs.cloud.google.com/sensitive-data-protection/docs/concepts-templates to learn more. */
-export interface GooglePrivacyDlpV2DeidentifyTemplate {
-  /** Output only. The last update timestamp of an inspectTemplate. */
-  updateTime?: string | undefined;
-  /** Short description (max 256 chars). */
-  description?: string | undefined;
-  /** The core content of the template. */
-  deidentifyConfig?: GooglePrivacyDlpV2DeidentifyConfig | undefined;
-  /** Output only. The creation timestamp of an inspectTemplate. */
-  createTime?: string | undefined;
-  /** Display name (max 256 chars). */
-  displayName?: string | undefined;
-  /** Output only. The template name. The template will have one of the following formats: `projects/PROJECT_ID/deidentifyTemplates/TEMPLATE_ID` OR `organizations/ORGANIZATION_ID/deidentifyTemplates/TEMPLATE_ID` */
-  name?: string | undefined;
-}
-/** De-identification options. */
-export interface GooglePrivacyDlpV2RequestedDeidentifyOptions {
-  /** Snapshot of the state of the `DeidentifyTemplate` from the Deidentify action at the time this job was run. */
-  snapshotDeidentifyTemplate?: GooglePrivacyDlpV2DeidentifyTemplate | undefined;
-  /** Snapshot of the state of the image transformation `DeidentifyTemplate` from the `Deidentify` action at the time this job was run. */
-  snapshotImageRedactTemplate?: GooglePrivacyDlpV2DeidentifyTemplate | undefined;
-  /** Snapshot of the state of the structured `DeidentifyTemplate` from the `Deidentify` action at the time this job was run. */
-  snapshotStructuredDeidentifyTemplate?: GooglePrivacyDlpV2DeidentifyTemplate | undefined;
-}
-/** The results of a Deidentify action from an inspect job. */
-export interface GooglePrivacyDlpV2DeidentifyDataSourceDetails {
-  /** Stats about the de-identification operation. */
-  deidentifyStats?: GooglePrivacyDlpV2DeidentifyDataSourceStats | undefined;
-  /** De-identification config used for the request. */
-  requestedOptions?: GooglePrivacyDlpV2RequestedDeidentifyOptions | undefined;
-}
-/** The results of an Action. */
-export interface GooglePrivacyDlpV2ActionDetails {
-  /** Outcome of a de-identification action. */
-  deidentifyDetails?: GooglePrivacyDlpV2DeidentifyDataSourceDetails | undefined;
-}
-export type GooglePrivacyDlpV2ActionDetailsList = Array<GooglePrivacyDlpV2ActionDetails>;
-export type GooglePrivacyDlpV2ErrorExtraInfoEnum =
-  | "ERROR_INFO_UNSPECIFIED"
-  | "IMAGE_SCAN_UNAVAILABLE_IN_REGION"
-  | "FILE_STORE_CLUSTER_UNSUPPORTED";
-export type DocumentMap = { [key: string]: unknown | undefined };
-export type DocumentMapList = Array<DocumentMap>;
-/** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
-export interface GoogleRpcStatus {
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
-}
-/** Details information about an error encountered during job execution or the results of an unsuccessful activation of the JobTrigger. */
-export interface GooglePrivacyDlpV2Error {
-  /** The times the error occurred. List includes the oldest timestamp and the last 9 timestamps. */
-  timestamps?: StringList | undefined;
-  /** Additional information about the error. */
-  extraInfo?: GooglePrivacyDlpV2ErrorExtraInfoEnum | (string & {}) | undefined;
-  /** Detailed error codes and messages. */
-  details?: GoogleRpcStatus | undefined;
-}
-export type GooglePrivacyDlpV2ErrorList = Array<GooglePrivacyDlpV2Error>;
-export type GooglePrivacyDlpV2DlpJobStateEnum =
-  | "JOB_STATE_UNSPECIFIED"
-  | "PENDING"
-  | "RUNNING"
-  | "DONE"
-  | "CANCELED"
-  | "FAILED"
-  | "ACTIVE";
-export type GooglePrivacyDlpV2DlpJobTypeEnum =
-  | "DLP_JOB_TYPE_UNSPECIFIED"
-  | "INSPECT_JOB"
-  | "RISK_ANALYSIS_JOB";
-/** Compute numerical stats over an individual column, including min, max, and quantiles. */
-export interface GooglePrivacyDlpV2NumericalStatsConfig {
-  /** Field to compute numerical stats on. Supported types are integer, float, date, datetime, timestamp, time. */
-  field?: GooglePrivacyDlpV2FieldId | undefined;
-}
-/** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
-export interface GoogleProtobufEmpty {}
-/** A column with a semantic tag attached. */
-export interface GooglePrivacyDlpV2QuasiId {
-  /** A column can be tagged with a InfoType to use the relevant public dataset as a statistical model of population, if available. We currently support US ZIP codes, region codes, ages and genders. To programmatically obtain the list of supported InfoTypes, use ListInfoTypes with the supported_by=RISK_ANALYSIS filter. */
-  infoType?: GooglePrivacyDlpV2InfoType | undefined;
-  /** If no semantic tag is indicated, we infer the statistical model from the distribution of values in the input data */
-  inferred?: GoogleProtobufEmpty | undefined;
-  /** A column can be tagged with a custom tag. In this case, the user must indicate an auxiliary table that contains statistical information on the possible values of this column. */
-  customTag?: string | undefined;
-  /** Required. Identifies the column. */
-  field?: GooglePrivacyDlpV2FieldId | undefined;
-}
-export type GooglePrivacyDlpV2QuasiIdList = Array<GooglePrivacyDlpV2QuasiId>;
-/** A quasi-identifier column has a custom_tag, used to know which column in the data corresponds to which column in the statistical model. */
-export interface GooglePrivacyDlpV2QuasiIdentifierField {
-  /** A column can be tagged with a custom tag. In this case, the user must indicate an auxiliary table that contains statistical information on the possible values of this column. */
-  customTag?: string | undefined;
-  /** Identifies the column. */
-  field?: GooglePrivacyDlpV2FieldId | undefined;
-}
-export type GooglePrivacyDlpV2QuasiIdentifierFieldList =
-  Array<GooglePrivacyDlpV2QuasiIdentifierField>;
-/** An auxiliary table containing statistical information on the relative frequency of different quasi-identifiers values. It has one or several quasi-identifiers columns, and one column that indicates the relative frequency of each quasi-identifier tuple. If a tuple is present in the data but not in the auxiliary table, the corresponding relative frequency is assumed to be zero (and thus, the tuple is highly reidentifiable). */
-export interface GooglePrivacyDlpV2StatisticalTable {
-  /** Required. Quasi-identifier columns. */
-  quasiIds?: GooglePrivacyDlpV2QuasiIdentifierFieldList | undefined;
-  /** Required. Auxiliary table location. */
-  table?: GooglePrivacyDlpV2BigQueryTable | undefined;
-  /** Required. The relative frequency column must contain a floating-point number between 0 and 1 (inclusive). Null values are assumed to be zero. */
-  relativeFrequency?: GooglePrivacyDlpV2FieldId | undefined;
-}
-export type GooglePrivacyDlpV2StatisticalTableList = Array<GooglePrivacyDlpV2StatisticalTable>;
-/** U+03B4-presence metric, used to estimate how likely it is for an attacker to figure out that one given individual appears in a de-identified dataset. Similarly to the k-map metric, we cannot compute U+03B4-presence exactly without knowing the attack dataset, so we use a statistical model instead. */
-export interface GooglePrivacyDlpV2DeltaPresenceEstimationConfig {
-  /** ISO 3166-1 alpha-2 region code to use in the statistical modeling. Set if no column is tagged with a region-specific InfoType (like US_ZIP_5) or a region code. */
-  regionCode?: string | undefined;
-  /** Required. Fields considered to be quasi-identifiers. No two fields can have the same tag. */
-  quasiIds?: GooglePrivacyDlpV2QuasiIdList | undefined;
-  /** Several auxiliary tables can be used in the analysis. Each custom_tag used to tag a quasi-identifiers field must appear in exactly one field of one auxiliary table. */
-  auxiliaryTables?: GooglePrivacyDlpV2StatisticalTableList | undefined;
-}
-/** Compute numerical stats over an individual column, including number of distinct values and value count distribution. */
-export interface GooglePrivacyDlpV2CategoricalStatsConfig {
-  /** Field to compute categorical stats on. All column types are supported except for arrays and structs. However, it may be more informative to use NumericalStats when the field type is supported, depending on the data. */
-  field?: GooglePrivacyDlpV2FieldId | undefined;
-}
-/** An entity in a dataset is a field or set of fields that correspond to a single person. For example, in medical records the `EntityId` might be a patient identifier, or for financial records it might be an account identifier. This message is used when generalizations or analysis must take into account that multiple rows correspond to the same entity. */
-export interface GooglePrivacyDlpV2EntityId {
-  /** Composite key indicating which field contains the entity identifier. */
-  field?: GooglePrivacyDlpV2FieldId | undefined;
-}
-/** k-anonymity metric, used for analysis of reidentification risk. */
-export interface GooglePrivacyDlpV2KAnonymityConfig {
-  /** Set of fields to compute k-anonymity over. When multiple fields are specified, they are considered a single composite key. Structs and repeated data types are not supported; however, nested fields are supported so long as they are not structs themselves or nested within a repeated field. */
-  quasiIds?: GooglePrivacyDlpV2FieldIdList | undefined;
-  /** Message indicating that multiple rows might be associated to a single individual. If the same entity_id is associated to multiple quasi-identifier tuples over distinct rows, we consider the entire collection of tuples as the composite quasi-identifier. This collection is a multiset: the order in which the different tuples appear in the dataset is ignored, but their frequency is taken into account. Important note: a maximum of 1000 rows can be associated to a single entity ID. If more rows are associated with the same entity ID, some might be ignored. */
-  entityId?: GooglePrivacyDlpV2EntityId | undefined;
-}
-/** l-diversity metric, used for analysis of reidentification risk. */
-export interface GooglePrivacyDlpV2LDiversityConfig {
-  /** Set of quasi-identifiers indicating how equivalence classes are defined for the l-diversity computation. When multiple fields are specified, they are considered a single composite key. */
-  quasiIds?: GooglePrivacyDlpV2FieldIdList | undefined;
-  /** Sensitive field for computing the l-value. */
-  sensitiveAttribute?: GooglePrivacyDlpV2FieldId | undefined;
-}
-/** A column with a semantic tag attached. */
-export interface GooglePrivacyDlpV2TaggedField {
-  /** A column can be tagged with a custom tag. In this case, the user must indicate an auxiliary table that contains statistical information on the possible values of this column. */
-  customTag?: string | undefined;
-  /** A column can be tagged with a InfoType to use the relevant public dataset as a statistical model of population, if available. We currently support US ZIP codes, region codes, ages and genders. To programmatically obtain the list of supported InfoTypes, use ListInfoTypes with the supported_by=RISK_ANALYSIS filter. */
-  infoType?: GooglePrivacyDlpV2InfoType | undefined;
-  /** If no semantic tag is indicated, we infer the statistical model from the distribution of values in the input data */
-  inferred?: GoogleProtobufEmpty | undefined;
-  /** Required. Identifies the column. */
-  field?: GooglePrivacyDlpV2FieldId | undefined;
-}
-export type GooglePrivacyDlpV2TaggedFieldList = Array<GooglePrivacyDlpV2TaggedField>;
-/** A quasi-identifier column has a custom_tag, used to know which column in the data corresponds to which column in the statistical model. */
-export interface GooglePrivacyDlpV2QuasiIdField {
-  /** A auxiliary field. */
-  customTag?: string | undefined;
-  /** Identifies the column. */
-  field?: GooglePrivacyDlpV2FieldId | undefined;
-}
-export type GooglePrivacyDlpV2QuasiIdFieldList = Array<GooglePrivacyDlpV2QuasiIdField>;
-/** An auxiliary table contains statistical information on the relative frequency of different quasi-identifiers values. It has one or several quasi-identifiers columns, and one column that indicates the relative frequency of each quasi-identifier tuple. If a tuple is present in the data but not in the auxiliary table, the corresponding relative frequency is assumed to be zero (and thus, the tuple is highly reidentifiable). */
-export interface GooglePrivacyDlpV2AuxiliaryTable {
-  /** Required. Quasi-identifier columns. */
-  quasiIds?: GooglePrivacyDlpV2QuasiIdFieldList | undefined;
-  /** Required. The relative frequency column must contain a floating-point number between 0 and 1 (inclusive). Null values are assumed to be zero. */
-  relativeFrequency?: GooglePrivacyDlpV2FieldId | undefined;
-  /** Required. Auxiliary table location. */
-  table?: GooglePrivacyDlpV2BigQueryTable | undefined;
-}
-export type GooglePrivacyDlpV2AuxiliaryTableList = Array<GooglePrivacyDlpV2AuxiliaryTable>;
-/** Reidentifiability metric. This corresponds to a risk model similar to what is called "journalist risk" in the literature, except the attack dataset is statistically modeled instead of being perfectly known. This can be done using publicly available data (like the US Census), or using a custom statistical model (indicated as one or several BigQuery tables), or by extrapolating from the distribution of values in the input dataset. */
-export interface GooglePrivacyDlpV2KMapEstimationConfig {
-  /** Required. Fields considered to be quasi-identifiers. No two columns can have the same tag. */
-  quasiIds?: GooglePrivacyDlpV2TaggedFieldList | undefined;
-  /** ISO 3166-1 alpha-2 region code to use in the statistical modeling. Set if no column is tagged with a region-specific InfoType (like US_ZIP_5) or a region code. */
-  regionCode?: string | undefined;
-  /** Several auxiliary tables can be used in the analysis. Each custom_tag used to tag a quasi-identifiers column must appear in exactly one column of one auxiliary table. */
-  auxiliaryTables?: GooglePrivacyDlpV2AuxiliaryTableList | undefined;
-}
-/** Privacy metric to compute for reidentification risk analysis. */
-export interface GooglePrivacyDlpV2PrivacyMetric {
-  /** Numerical stats */
-  numericalStatsConfig?: GooglePrivacyDlpV2NumericalStatsConfig | undefined;
-  /** delta-presence */
-  deltaPresenceEstimationConfig?: GooglePrivacyDlpV2DeltaPresenceEstimationConfig | undefined;
-  /** Categorical stats */
-  categoricalStatsConfig?: GooglePrivacyDlpV2CategoricalStatsConfig | undefined;
-  /** K-anonymity */
-  kAnonymityConfig?: GooglePrivacyDlpV2KAnonymityConfig | undefined;
-  /** l-diversity */
-  lDiversityConfig?: GooglePrivacyDlpV2LDiversityConfig | undefined;
-  /** k-map */
-  kMapEstimationConfig?: GooglePrivacyDlpV2KMapEstimationConfig | undefined;
-}
-export type GooglePrivacyDlpV2ValueList = Array<GooglePrivacyDlpV2Value>;
-/** A tuple of values for the quasi-identifier columns. */
-export interface GooglePrivacyDlpV2DeltaPresenceEstimationQuasiIdValues {
-  /** The estimated probability that a given individual sharing these quasi-identifier values is in the dataset. This value, typically called U+03B4, is the ratio between the number of records in the dataset with these quasi-identifier values, and the total number of individuals (inside *and* outside the dataset) with these quasi-identifier values. For example, if there are 15 individuals in the dataset who share the same quasi-identifier values, and an estimated 100 people in the entire population with these values, then U+03B4 is 0.15. */
-  estimatedProbability?: number | undefined;
-  /** The quasi-identifier values. */
-  quasiIdsValues?: GooglePrivacyDlpV2ValueList | undefined;
-}
-export type GooglePrivacyDlpV2DeltaPresenceEstimationQuasiIdValuesList =
-  Array<GooglePrivacyDlpV2DeltaPresenceEstimationQuasiIdValues>;
-/** A DeltaPresenceEstimationHistogramBucket message with the following values: min_probability: 0.1 max_probability: 0.2 frequency: 42 means that there are 42 records for which U+03B4 is in [0.1, 0.2). An important particular case is when min_probability = max_probability = 1: then, every individual who shares this quasi-identifier combination is in the dataset. */
-export interface GooglePrivacyDlpV2DeltaPresenceEstimationHistogramBucket {
-  /** Sample of quasi-identifier tuple values in this bucket. The total number of classes returned per bucket is capped at 20. */
-  bucketValues?: GooglePrivacyDlpV2DeltaPresenceEstimationQuasiIdValuesList | undefined;
-  /** Between 0 and 1. */
-  minProbability?: number | undefined;
-  /** Number of records within these probability bounds. */
-  bucketSize?: string | undefined;
-  /** Total number of distinct quasi-identifier tuple values in this bucket. */
-  bucketValueCount?: string | undefined;
-  /** Always greater than or equal to min_probability. */
-  maxProbability?: number | undefined;
-}
-export type GooglePrivacyDlpV2DeltaPresenceEstimationHistogramBucketList =
-  Array<GooglePrivacyDlpV2DeltaPresenceEstimationHistogramBucket>;
-/** Result of the U+03B4-presence computation. Note that these results are an estimation, not exact values. */
-export interface GooglePrivacyDlpV2DeltaPresenceEstimationResult {
-  /** The intervals [min_probability, max_probability) do not overlap. If a value doesn't correspond to any such interval, the associated frequency is zero. For example, the following records: {min_probability: 0, max_probability: 0.1, frequency: 17} {min_probability: 0.2, max_probability: 0.3, frequency: 42} {min_probability: 0.3, max_probability: 0.4, frequency: 99} mean that there are no record with an estimated probability in [0.1, 0.2) nor larger or equal to 0.4. */
-  deltaPresenceEstimationHistogram?:
-    | GooglePrivacyDlpV2DeltaPresenceEstimationHistogramBucketList
-    | undefined;
-}
-/** A value of a field, including its frequency. */
-export interface GooglePrivacyDlpV2ValueFrequency {
-  /** A value contained in the field in question. */
-  value?: GooglePrivacyDlpV2Value | undefined;
-  /** How many times the value is contained in the field. */
-  count?: string | undefined;
-}
-export type GooglePrivacyDlpV2ValueFrequencyList = Array<GooglePrivacyDlpV2ValueFrequency>;
-/** Histogram of value frequencies in the column. */
-export interface GooglePrivacyDlpV2CategoricalStatsHistogramBucket {
-  /** Sample of value frequencies in this bucket. The total number of values returned per bucket is capped at 20. */
-  bucketValues?: GooglePrivacyDlpV2ValueFrequencyList | undefined;
-  /** Total number of distinct values in this bucket. */
-  bucketValueCount?: string | undefined;
-  /** Lower bound on the value frequency of the values in this bucket. */
-  valueFrequencyLowerBound?: string | undefined;
-  /** Total number of values in this bucket. */
-  bucketSize?: string | undefined;
-  /** Upper bound on the value frequency of the values in this bucket. */
-  valueFrequencyUpperBound?: string | undefined;
-}
-export type GooglePrivacyDlpV2CategoricalStatsHistogramBucketList =
-  Array<GooglePrivacyDlpV2CategoricalStatsHistogramBucket>;
-/** Result of the categorical stats computation. */
-export interface GooglePrivacyDlpV2CategoricalStatsResult {
-  /** Histogram of value frequencies in the column. */
-  valueFrequencyHistogramBuckets?:
-    | GooglePrivacyDlpV2CategoricalStatsHistogramBucketList
-    | undefined;
-}
-/** The set of columns' values that share the same ldiversity value */
-export interface GooglePrivacyDlpV2KAnonymityEquivalenceClass {
-  /** Set of values defining the equivalence class. One value per quasi-identifier column in the original KAnonymity metric message. The order is always the same as the original request. */
-  quasiIdsValues?: GooglePrivacyDlpV2ValueList | undefined;
-  /** Size of the equivalence class, for example number of rows with the above set of values. */
-  equivalenceClassSize?: string | undefined;
-}
-export type GooglePrivacyDlpV2KAnonymityEquivalenceClassList =
-  Array<GooglePrivacyDlpV2KAnonymityEquivalenceClass>;
-/** Histogram of k-anonymity equivalence classes. */
-export interface GooglePrivacyDlpV2KAnonymityHistogramBucket {
-  /** Total number of distinct equivalence classes in this bucket. */
-  bucketValueCount?: string | undefined;
-  /** Sample of equivalence classes in this bucket. The total number of classes returned per bucket is capped at 20. */
-  bucketValues?: GooglePrivacyDlpV2KAnonymityEquivalenceClassList | undefined;
-  /** Upper bound on the size of the equivalence classes in this bucket. */
-  equivalenceClassSizeUpperBound?: string | undefined;
-  /** Total number of equivalence classes in this bucket. */
-  bucketSize?: string | undefined;
-  /** Lower bound on the size of the equivalence classes in this bucket. */
-  equivalenceClassSizeLowerBound?: string | undefined;
-}
-export type GooglePrivacyDlpV2KAnonymityHistogramBucketList =
-  Array<GooglePrivacyDlpV2KAnonymityHistogramBucket>;
-/** Result of the k-anonymity computation. */
-export interface GooglePrivacyDlpV2KAnonymityResult {
-  /** Histogram of k-anonymity equivalence classes. */
-  equivalenceClassHistogramBuckets?: GooglePrivacyDlpV2KAnonymityHistogramBucketList | undefined;
-}
-/** The set of columns' values that share the same ldiversity value. */
-export interface GooglePrivacyDlpV2LDiversityEquivalenceClass {
-  /** Size of the k-anonymity equivalence class. */
-  equivalenceClassSize?: string | undefined;
-  /** Quasi-identifier values defining the k-anonymity equivalence class. The order is always the same as the original request. */
-  quasiIdsValues?: GooglePrivacyDlpV2ValueList | undefined;
-  /** Estimated frequencies of top sensitive values. */
-  topSensitiveValues?: GooglePrivacyDlpV2ValueFrequencyList | undefined;
-  /** Number of distinct sensitive values in this equivalence class. */
-  numDistinctSensitiveValues?: string | undefined;
-}
-export type GooglePrivacyDlpV2LDiversityEquivalenceClassList =
-  Array<GooglePrivacyDlpV2LDiversityEquivalenceClass>;
-/** Histogram of l-diversity equivalence class sensitive value frequencies. */
-export interface GooglePrivacyDlpV2LDiversityHistogramBucket {
-  /** Total number of distinct equivalence classes in this bucket. */
-  bucketValueCount?: string | undefined;
-  /** Lower bound on the sensitive value frequencies of the equivalence classes in this bucket. */
-  sensitiveValueFrequencyLowerBound?: string | undefined;
-  /** Upper bound on the sensitive value frequencies of the equivalence classes in this bucket. */
-  sensitiveValueFrequencyUpperBound?: string | undefined;
-  /** Sample of equivalence classes in this bucket. The total number of classes returned per bucket is capped at 20. */
-  bucketValues?: GooglePrivacyDlpV2LDiversityEquivalenceClassList | undefined;
-  /** Total number of equivalence classes in this bucket. */
-  bucketSize?: string | undefined;
-}
-export type GooglePrivacyDlpV2LDiversityHistogramBucketList =
-  Array<GooglePrivacyDlpV2LDiversityHistogramBucket>;
-/** Result of the l-diversity computation. */
-export interface GooglePrivacyDlpV2LDiversityResult {
-  /** Histogram of l-diversity equivalence class sensitive value frequencies. */
-  sensitiveValueFrequencyHistogramBuckets?:
-    | GooglePrivacyDlpV2LDiversityHistogramBucketList
-    | undefined;
-}
-/** Configuration for a risk analysis job. See https://docs.cloud.google.com/sensitive-data-protection/docs/concepts-risk-analysis to learn more. */
-export interface GooglePrivacyDlpV2RiskAnalysisJobConfig {
-  /** Actions to execute at the completion of the job. Are executed in the order provided. */
-  actions?: GooglePrivacyDlpV2ActionList | undefined;
-  /** Privacy metric to compute. */
-  privacyMetric?: GooglePrivacyDlpV2PrivacyMetric | undefined;
-  /** Input dataset to compute metrics over. */
-  sourceTable?: GooglePrivacyDlpV2BigQueryTable | undefined;
-}
-/** Risk analysis options. */
-export interface GooglePrivacyDlpV2RequestedRiskAnalysisOptions {
-  /** The job config for the risk job. */
-  jobConfig?: GooglePrivacyDlpV2RiskAnalysisJobConfig | undefined;
-}
-/** Result of the numerical stats computation. */
-export interface GooglePrivacyDlpV2NumericalStatsResult {
-  /** Minimum value appearing in the column. */
-  minValue?: GooglePrivacyDlpV2Value | undefined;
-  /** Maximum value appearing in the column. */
-  maxValue?: GooglePrivacyDlpV2Value | undefined;
-  /** List of 99 values that partition the set of field values into 100 equal sized buckets. */
-  quantileValues?: GooglePrivacyDlpV2ValueList | undefined;
-}
-/** A tuple of values for the quasi-identifier columns. */
-export interface GooglePrivacyDlpV2KMapEstimationQuasiIdValues {
-  /** The quasi-identifier values. */
-  quasiIdsValues?: GooglePrivacyDlpV2ValueList | undefined;
-  /** The estimated anonymity for these quasi-identifier values. */
-  estimatedAnonymity?: string | undefined;
-}
-export type GooglePrivacyDlpV2KMapEstimationQuasiIdValuesList =
-  Array<GooglePrivacyDlpV2KMapEstimationQuasiIdValues>;
-/** A KMapEstimationHistogramBucket message with the following values: min_anonymity: 3 max_anonymity: 5 frequency: 42 means that there are 42 records whose quasi-identifier values correspond to 3, 4 or 5 people in the overlying population. An important particular case is when min_anonymity = max_anonymity = 1: the frequency field then corresponds to the number of uniquely identifiable records. */
-export interface GooglePrivacyDlpV2KMapEstimationHistogramBucket {
-  /** Total number of distinct quasi-identifier tuple values in this bucket. */
-  bucketValueCount?: string | undefined;
-  /** Number of records within these anonymity bounds. */
-  bucketSize?: string | undefined;
-  /** Sample of quasi-identifier tuple values in this bucket. The total number of classes returned per bucket is capped at 20. */
-  bucketValues?: GooglePrivacyDlpV2KMapEstimationQuasiIdValuesList | undefined;
-  /** Always positive. */
-  minAnonymity?: string | undefined;
-  /** Always greater than or equal to min_anonymity. */
-  maxAnonymity?: string | undefined;
-}
-export type GooglePrivacyDlpV2KMapEstimationHistogramBucketList =
-  Array<GooglePrivacyDlpV2KMapEstimationHistogramBucket>;
-/** Result of the reidentifiability analysis. Note that these results are an estimation, not exact values. */
-export interface GooglePrivacyDlpV2KMapEstimationResult {
-  /** The intervals [min_anonymity, max_anonymity] do not overlap. If a value doesn't correspond to any such interval, the associated frequency is zero. For example, the following records: {min_anonymity: 1, max_anonymity: 1, frequency: 17} {min_anonymity: 2, max_anonymity: 3, frequency: 42} {min_anonymity: 5, max_anonymity: 10, frequency: 99} mean that there are no record with an estimated anonymity of 4, 5, or larger than 10. */
-  kMapEstimationHistogram?: GooglePrivacyDlpV2KMapEstimationHistogramBucketList | undefined;
-}
-/** Result of a risk analysis operation request. */
-export interface GooglePrivacyDlpV2AnalyzeDataSourceRiskDetails {
-  /** Privacy metric to compute. */
-  requestedPrivacyMetric?: GooglePrivacyDlpV2PrivacyMetric | undefined;
-  /** Output only. Delta-presence result */
-  deltaPresenceEstimationResult?: GooglePrivacyDlpV2DeltaPresenceEstimationResult | undefined;
-  /** Output only. Categorical stats result */
-  categoricalStatsResult?: GooglePrivacyDlpV2CategoricalStatsResult | undefined;
-  /** Output only. K-anonymity result */
-  kAnonymityResult?: GooglePrivacyDlpV2KAnonymityResult | undefined;
-  /** Output only. L-divesity result */
-  lDiversityResult?: GooglePrivacyDlpV2LDiversityResult | undefined;
-  /** The configuration used for this job. */
-  requestedOptions?: GooglePrivacyDlpV2RequestedRiskAnalysisOptions | undefined;
-  /** Output only. Numerical stats result */
-  numericalStatsResult?: GooglePrivacyDlpV2NumericalStatsResult | undefined;
-  /** Output only. K-map result */
-  kMapEstimationResult?: GooglePrivacyDlpV2KMapEstimationResult | undefined;
-  /** Input dataset to compute metrics over. */
-  requestedSourceTable?: GooglePrivacyDlpV2BigQueryTable | undefined;
-}
 /** Combines all of the information about a DLP job. */
 export interface GooglePrivacyDlpV2DlpJob {
-  /** Output only. Time when the job started. */
-  startTime?: string | undefined;
-  /** Results from inspecting a data source. */
-  inspectDetails?: GooglePrivacyDlpV2InspectDataSourceDetails | undefined;
-  /** Output only. Events that should occur after the job has completed. */
-  actionDetails?: GooglePrivacyDlpV2ActionDetailsList | undefined;
-  /** Output only. A stream of errors encountered running the job. */
-  errors?: GooglePrivacyDlpV2ErrorList | undefined;
   /** Output only. State of a job. */
   state?: GooglePrivacyDlpV2DlpJobStateEnum | undefined;
   /** Output only. Time when the job was last modified by the system. */
   lastModified?: string | undefined;
-  /** Output only. The server-assigned name. */
-  name?: string | undefined;
-  /** Output only. If created by a job trigger, the resource name of the trigger that instantiated the job. */
-  jobTriggerName?: string | undefined;
+  /** Output only. A stream of errors encountered running the job. */
+  errors?: GooglePrivacyDlpV2ErrorList | undefined;
+  /** Output only. Time when the job started. */
+  startTime?: string | undefined;
   /** The type of job. */
   type?: GooglePrivacyDlpV2DlpJobTypeEnum | undefined;
-  /** Output only. Time when the job was created. */
-  createTime?: string | undefined;
-  /** Output only. Time when the job finished. */
-  endTime?: string | undefined;
   /** Results from analyzing risk of a data source. */
   riskDetails?: GooglePrivacyDlpV2AnalyzeDataSourceRiskDetails | undefined;
+  /** Output only. If created by a job trigger, the resource name of the trigger that instantiated the job. */
+  jobTriggerName?: string | undefined;
+  /** Output only. Events that should occur after the job has completed. */
+  actionDetails?: GooglePrivacyDlpV2ActionDetailsList | undefined;
+  /** Output only. Time when the job finished. */
+  endTime?: string | undefined;
+  /** Results from inspecting a data source. */
+  inspectDetails?: GooglePrivacyDlpV2InspectDataSourceDetails | undefined;
+  /** Output only. Time when the job was created. */
+  createTime?: string | undefined;
+  /** Output only. The server-assigned name. */
+  name?: string | undefined;
 }
 export interface ActivateProjectsLocationsJobTriggersRequest {
   /** Required. Resource name of the trigger to activate, for example `projects/dlp-test-project/jobTriggers/53234423`. */
@@ -1594,12 +1594,12 @@ export interface CancelProjectsLocationsDlpJobsRequest {
 }
 /** Request message for CreateDeidentifyTemplate. */
 export interface GooglePrivacyDlpV2CreateDeidentifyTemplateRequest {
+  /** Deprecated. This field has no effect. */
+  locationId?: string | undefined;
   /** The template id can contain uppercase and lowercase letters, numbers, and hyphens; that is, it must match the regular expression: `[a-zA-Z\d-_]+`. The maximum length is 100 characters. Can be empty to allow the system to generate one. */
   templateId?: string | undefined;
   /** Required. The DeidentifyTemplate to create. */
   deidentifyTemplate?: GooglePrivacyDlpV2DeidentifyTemplate | undefined;
-  /** Deprecated. This field has no effect. */
-  locationId?: string | undefined;
 }
 export interface CreateOrganizationsDeidentifyTemplatesRequest extends GooglePrivacyDlpV2CreateDeidentifyTemplateRequest {
   /** Required. Parent resource name. The format of this value varies depending on the scope of the request (project or organization) and whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` + Organizations scope, location specified: `organizations/{org_id}/locations/{location_id}` + Organizations scope, no location specified (defaults to global): `organizations/{org_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
@@ -1618,21 +1618,27 @@ export interface CreateOrganizationsInspectTemplatesRequest extends GooglePrivac
   /** Required. Parent resource name. The format of this value varies depending on the scope of the request (project or organization) and whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` + Organizations scope, location specified: `organizations/{org_id}/locations/{location_id}` + Organizations scope, no location specified (defaults to global): `organizations/{org_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
   parent: string;
 }
+/** A credential consisting of a username and password, where the password is stored in a Secret Manager resource. Note: Secret Manager [charges apply](https://cloud.google.com/secret-manager/pricing). */
+export interface GooglePrivacyDlpV2SecretManagerCredential {
+  /** Required. The username. */
+  username?: string | undefined;
+  /** Required. The name of the Secret Manager resource that stores the password, in the form `projects/project-id/secrets/secret-name/versions/version`. */
+  passwordSecretVersionName?: string | undefined;
+}
 export type GooglePrivacyDlpV2CloudSqlPropertiesDatabaseEngineEnum =
   | "DATABASE_ENGINE_UNKNOWN"
   | "DATABASE_ENGINE_MYSQL"
   | "DATABASE_ENGINE_POSTGRES";
 /** Use IAM authentication to connect. This requires the Cloud SQL IAM feature to be enabled on the instance, which is not the default for Cloud SQL. See https://docs.cloud.google.com/sql/docs/postgres/authentication and https://docs.cloud.google.com/sql/docs/mysql/authentication. */
 export type GooglePrivacyDlpV2CloudSqlIamCredential = GooglePrivacyDlpV2ActivateJobTriggerRequest;
-/** A credential consisting of a username and password, where the password is stored in a Secret Manager resource. Note: Secret Manager [charges apply](https://cloud.google.com/secret-manager/pricing). */
-export interface GooglePrivacyDlpV2SecretManagerCredential {
-  /** Required. The name of the Secret Manager resource that stores the password, in the form `projects/project-id/secrets/secret-name/versions/version`. */
-  passwordSecretVersionName?: string | undefined;
-  /** Required. The username. */
-  username?: string | undefined;
-}
 /** Cloud SQL connection properties. */
 export interface GooglePrivacyDlpV2CloudSqlProperties {
+  /** Optional. Immutable. The Cloud SQL instance for which the connection is defined. Only one connection per instance is allowed. This can only be set at creation time, and cannot be updated. It is an error to use a connection_name from different project or region than the one that holds the connection. For example, a Connection resource for Cloud SQL connection_name `project-id:us-central1:sql-instance` must be created under the parent `projects/project-id/locations/us-central1` */
+  connectionName?: string | undefined;
+  /** A username and password stored in Secret Manager. */
+  usernamePassword?: GooglePrivacyDlpV2SecretManagerCredential | undefined;
+  /** Required. The DLP API will limit its connections to max_connections. Must be 2 or greater. */
+  maxConnections?: number | undefined;
   /** Required. The database engine used by the Cloud SQL instance that this connection configures. */
   databaseEngine?:
     | GooglePrivacyDlpV2CloudSqlPropertiesDatabaseEngineEnum
@@ -1640,12 +1646,6 @@ export interface GooglePrivacyDlpV2CloudSqlProperties {
     | undefined;
   /** Built-in IAM authentication (must be configured in Cloud SQL). */
   cloudSqlIam?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
-  /** Optional. Immutable. The Cloud SQL instance for which the connection is defined. Only one connection per instance is allowed. This can only be set at creation time, and cannot be updated. It is an error to use a connection_name from different project or region than the one that holds the connection. For example, a Connection resource for Cloud SQL connection_name `project-id:us-central1:sql-instance` must be created under the parent `projects/project-id/locations/us-central1` */
-  connectionName?: string | undefined;
-  /** A username and password stored in Secret Manager. */
-  usernamePassword?: GooglePrivacyDlpV2SecretManagerCredential | undefined;
-  /** Required. The DLP API will limit its connections to max_connections. Must be 2 or greater. */
-  maxConnections?: number | undefined;
 }
 export type GooglePrivacyDlpV2ConnectionStateEnum =
   | "CONNECTION_STATE_UNSPECIFIED"
@@ -1654,14 +1654,14 @@ export type GooglePrivacyDlpV2ConnectionStateEnum =
   | "ERROR";
 /** A data connection to allow the DLP API to profile data in locations that require additional configuration. */
 export interface GooglePrivacyDlpV2Connection {
-  /** Connect to a Cloud SQL instance. */
-  cloudSql?: GooglePrivacyDlpV2CloudSqlProperties | undefined;
-  /** Required. The connection's state in its lifecycle. */
-  state?: GooglePrivacyDlpV2ConnectionStateEnum | (string & {}) | undefined;
-  /** Output only. Name of the connection: `projects/{project}/locations/{location}/connections/{name}`. */
-  name?: string | undefined;
   /** Output only. Set if status == ERROR, to provide additional details. Will store the last 10 errors sorted with the most recent first. */
   errors?: GooglePrivacyDlpV2ErrorList | undefined;
+  /** Connect to a Cloud SQL instance. */
+  cloudSql?: GooglePrivacyDlpV2CloudSqlProperties | undefined;
+  /** Output only. Name of the connection: `projects/{project}/locations/{location}/connections/{name}`. */
+  name?: string | undefined;
+  /** Required. The connection's state in its lifecycle. */
+  state?: GooglePrivacyDlpV2ConnectionStateEnum | (string & {}) | undefined;
 }
 /** Request message for CreateConnection. */
 export interface GooglePrivacyDlpV2CreateConnectionRequest {
@@ -1676,635 +1676,26 @@ export interface CreateOrganizationsLocationsDeidentifyTemplatesRequest extends 
   /** Required. Parent resource name. The format of this value varies depending on the scope of the request (project or organization) and whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` + Organizations scope, location specified: `organizations/{org_id}/locations/{location_id}` + Organizations scope, no location specified (defaults to global): `organizations/{org_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
   parent: string;
 }
-/** Discovery target for credentials and secrets in cloud resource metadata. This target does not include any filtering or frequency controls. Cloud DLP will scan cloud resource metadata for secrets daily. No inspect template should be included in the discovery config for a security benchmarks scan. Instead, the built-in list of secrets and credentials infoTypes will be used (see https://docs.cloud.google.com/sensitive-data-protection/docs/infotypes-reference#credentials_and_secrets). Credentials and secrets discovered will be reported as vulnerabilities to Security Command Center. */
-export type GooglePrivacyDlpV2SecretsDiscoveryTarget = GooglePrivacyDlpV2ActivateJobTriggerRequest;
-export type GooglePrivacyDlpV2DiscoveryInspectTemplateModifiedCadenceFrequencyEnum =
-  | "UPDATE_FREQUENCY_UNSPECIFIED"
-  | "UPDATE_FREQUENCY_NEVER"
-  | "UPDATE_FREQUENCY_DAILY"
-  | "UPDATE_FREQUENCY_MONTHLY";
-/** The cadence at which to update data profiles when the inspection rules defined by the `InspectTemplate` change. */
-export interface GooglePrivacyDlpV2DiscoveryInspectTemplateModifiedCadence {
-  /** How frequently data profiles can be updated when the template is modified. Defaults to never. */
-  frequency?:
-    | GooglePrivacyDlpV2DiscoveryInspectTemplateModifiedCadenceFrequencyEnum
-    | (string & {})
-    | undefined;
+/** Processing occurs in the global region. */
+export type GooglePrivacyDlpV2GlobalProcessing = GooglePrivacyDlpV2ActivateJobTriggerRequest;
+/** Processing occurs in a multi-region that contains the current region if available. */
+export type GooglePrivacyDlpV2MultiRegionProcessing = GooglePrivacyDlpV2ActivateJobTriggerRequest;
+/** Configure image processing to fall back to any of the following processing options if image processing is unavailable in the original request location. */
+export interface GooglePrivacyDlpV2ImageFallbackLocation {
+  /** Processing occurs in the global region. */
+  globalProcessing?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
+  /** Processing occurs in a multi-region that contains the current region if available. */
+  multiRegionProcessing?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
 }
-export type GooglePrivacyDlpV2SchemaModifiedCadenceFrequencyEnum =
-  | "UPDATE_FREQUENCY_UNSPECIFIED"
-  | "UPDATE_FREQUENCY_NEVER"
-  | "UPDATE_FREQUENCY_DAILY"
-  | "UPDATE_FREQUENCY_MONTHLY";
-export type GooglePrivacyDlpV2SchemaModifiedCadenceTypesItemEnum =
-  | "SQL_SCHEMA_MODIFICATION_UNSPECIFIED"
-  | "NEW_COLUMNS"
-  | "REMOVED_COLUMNS";
-export type GooglePrivacyDlpV2SchemaModifiedCadenceTypesItemEnumList = Array<
-  GooglePrivacyDlpV2SchemaModifiedCadenceTypesItemEnum | (string & {})
->;
-/** How frequently to modify the profile when the table's schema is modified. */
-export interface GooglePrivacyDlpV2SchemaModifiedCadence {
-  /** Frequency to regenerate data profiles when the schema is modified. Defaults to monthly. */
-  frequency?: GooglePrivacyDlpV2SchemaModifiedCadenceFrequencyEnum | (string & {}) | undefined;
-  /** The types of schema modifications to consider. Defaults to NEW_COLUMNS. */
-  types?: GooglePrivacyDlpV2SchemaModifiedCadenceTypesItemEnumList | undefined;
+/** Configure document processing to fall back to any of the following processing options if document processing is unavailable in the original request location. */
+export type GooglePrivacyDlpV2DocumentFallbackLocation = GooglePrivacyDlpV2ImageFallbackLocation;
+/** Configure processing location for discovery and inspection. For example, image OCR is only provided in limited regions but configuring ProcessingLocation will redirect OCR to a location where OCR is provided. */
+export interface GooglePrivacyDlpV2ProcessingLocation {
+  /** Image processing falls back using this configuration. */
+  imageFallbackLocation?: GooglePrivacyDlpV2ImageFallbackLocation | undefined;
+  /** Document processing falls back using this configuration. */
+  documentFallbackLocation?: GooglePrivacyDlpV2ImageFallbackLocation | undefined;
 }
-export type GooglePrivacyDlpV2DiscoveryCloudSqlGenerationCadenceRefreshFrequencyEnum =
-  | "UPDATE_FREQUENCY_UNSPECIFIED"
-  | "UPDATE_FREQUENCY_NEVER"
-  | "UPDATE_FREQUENCY_DAILY"
-  | "UPDATE_FREQUENCY_MONTHLY";
-/** How often existing tables should have their profiles refreshed. New tables are scanned as quickly as possible depending on system capacity. */
-export interface GooglePrivacyDlpV2DiscoveryCloudSqlGenerationCadence {
-  /** Governs when to update data profiles when the inspection rules defined by the `InspectTemplate` change. If not set, changing the template will not cause a data profile to update. */
-  inspectTemplateModifiedCadence?:
-    | GooglePrivacyDlpV2DiscoveryInspectTemplateModifiedCadence
-    | undefined;
-  /** When to reprofile if the schema has changed. */
-  schemaModifiedCadence?: GooglePrivacyDlpV2SchemaModifiedCadence | undefined;
-  /** Data changes (non-schema changes) in Cloud SQL tables can't trigger reprofiling. If you set this field, profiles are refreshed at this frequency regardless of whether the underlying tables have changed. Defaults to never. */
-  refreshFrequency?:
-    | GooglePrivacyDlpV2DiscoveryCloudSqlGenerationCadenceRefreshFrequencyEnum
-    | (string & {})
-    | undefined;
-}
-export type GooglePrivacyDlpV2DiscoveryCloudSqlConditionsDatabaseEnginesItemEnum =
-  | "DATABASE_ENGINE_UNSPECIFIED"
-  | "ALL_SUPPORTED_DATABASE_ENGINES"
-  | "MYSQL"
-  | "POSTGRES";
-export type GooglePrivacyDlpV2DiscoveryCloudSqlConditionsDatabaseEnginesItemEnumList = Array<
-  GooglePrivacyDlpV2DiscoveryCloudSqlConditionsDatabaseEnginesItemEnum | (string & {})
->;
-export type GooglePrivacyDlpV2DiscoveryCloudSqlConditionsTypesItemEnum =
-  | "DATABASE_RESOURCE_TYPE_UNSPECIFIED"
-  | "DATABASE_RESOURCE_TYPE_ALL_SUPPORTED_TYPES"
-  | "DATABASE_RESOURCE_TYPE_TABLE";
-export type GooglePrivacyDlpV2DiscoveryCloudSqlConditionsTypesItemEnumList = Array<
-  GooglePrivacyDlpV2DiscoveryCloudSqlConditionsTypesItemEnum | (string & {})
->;
-/** Requirements that must be true before a table is profiled for the first time. */
-export interface GooglePrivacyDlpV2DiscoveryCloudSqlConditions {
-  /** Optional. Database engines that should be profiled. Optional. Defaults to ALL_SUPPORTED_DATABASE_ENGINES if unspecified. */
-  databaseEngines?:
-    | GooglePrivacyDlpV2DiscoveryCloudSqlConditionsDatabaseEnginesItemEnumList
-    | undefined;
-  /** Data profiles will only be generated for the database resource types specified in this field. If not specified, defaults to [DATABASE_RESOURCE_TYPE_ALL_SUPPORTED_TYPES]. */
-  types?: GooglePrivacyDlpV2DiscoveryCloudSqlConditionsTypesItemEnumList | undefined;
-}
-/** Match database resources not covered by any other filter. */
-export type GooglePrivacyDlpV2AllOtherDatabaseResources =
-  GooglePrivacyDlpV2ActivateJobTriggerRequest;
-/** Identifies a single database resource, like a table within a database. */
-export interface GooglePrivacyDlpV2DatabaseResourceReference {
-  /** Required. The instance where this resource is located. For example: Cloud SQL instance ID. */
-  instance?: string | undefined;
-  /** Required. Name of a database resource, for example, a table within the database. */
-  databaseResource?: string | undefined;
-  /** Required. Name of a database within the instance. */
-  database?: string | undefined;
-  /** Required. If within a project-level config, then this must match the config's project ID. */
-  projectId?: string | undefined;
-}
-/** A pattern to match against one or more database resources. At least one pattern must be specified. Regular expressions use RE2 [syntax](https://github.com/google/re2/wiki/Syntax); a guide can be found under the google/re2 repository on GitHub. */
-export interface GooglePrivacyDlpV2DatabaseResourceRegex {
-  /** Regex to test the database resource's name against. An example of a database resource name is a table's name. Other database resource names like view names could be included in the future. If empty, all database resources match. */
-  databaseResourceNameRegex?: string | undefined;
-  /** Regex to test the database name against. If empty, all databases match. */
-  databaseRegex?: string | undefined;
-  /** For organizations, if unset, will match all projects. Has no effect for configurations created within a project. */
-  projectIdRegex?: string | undefined;
-  /** Regex to test the instance name against. If empty, all instances match. */
-  instanceRegex?: string | undefined;
-}
-export type GooglePrivacyDlpV2DatabaseResourceRegexList =
-  Array<GooglePrivacyDlpV2DatabaseResourceRegex>;
-/** A collection of regular expressions to determine what database resources to match against. */
-export interface GooglePrivacyDlpV2DatabaseResourceRegexes {
-  /** A group of regular expression patterns to match against one or more database resources. Maximum of 100 entries. The sum of all regular expression's length can't exceed 10 KiB. */
-  patterns?: GooglePrivacyDlpV2DatabaseResourceRegexList | undefined;
-}
-/** Match database resources using regex filters. Examples of database resources are tables, views, and stored procedures. */
-export interface GooglePrivacyDlpV2DatabaseResourceCollection {
-  /** A collection of regular expressions to match a database resource against. */
-  includeRegexes?: GooglePrivacyDlpV2DatabaseResourceRegexes | undefined;
-}
-/** Determines what tables will have profiles generated within an organization or project. Includes the ability to filter by regular expression patterns on project ID, location, instance, database, and database resource name. */
-export interface GooglePrivacyDlpV2DiscoveryCloudSqlFilter {
-  /** Catch-all. This should always be the last target in the list because anything above it will apply first. Should only appear once in a configuration. If none is specified, a default one will be added automatically. */
-  others?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
-  /** The database resource to scan. Targets including this can only include one target (the target with this database resource reference). */
-  databaseResourceReference?: GooglePrivacyDlpV2DatabaseResourceReference | undefined;
-  /** A specific set of database resources for this filter to apply to. */
-  collection?: GooglePrivacyDlpV2DatabaseResourceCollection | undefined;
-}
-/** Do not profile the tables. */
-export type GooglePrivacyDlpV2Disabled = GooglePrivacyDlpV2ActivateJobTriggerRequest;
-/** Target used to match against for discovery with Cloud SQL tables. */
-export interface GooglePrivacyDlpV2CloudSqlDiscoveryTarget {
-  /** How often and when to update profiles. New tables that match both the filter and conditions are scanned as quickly as possible depending on system capacity. */
-  generationCadence?: GooglePrivacyDlpV2DiscoveryCloudSqlGenerationCadence | undefined;
-  /** In addition to matching the filter, these conditions must be true before a profile is generated. */
-  conditions?: GooglePrivacyDlpV2DiscoveryCloudSqlConditions | undefined;
-  /** Required. The tables the discovery cadence applies to. The first target with a matching filter will be the one to apply to a table. */
-  filter?: GooglePrivacyDlpV2DiscoveryCloudSqlFilter | undefined;
-  /** Disable profiling for database resources that match this filter. */
-  disabled?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
-}
-/** A pattern to match against one or more tables, datasets, or projects that contain BigQuery tables. At least one pattern must be specified. Regular expressions use RE2 [syntax](https://github.com/google/re2/wiki/Syntax); a guide can be found under the google/re2 repository on GitHub. */
-export interface GooglePrivacyDlpV2BigQueryRegex {
-  /** For organizations, if unset, will match all projects. Has no effect for data profile configurations created within a project. */
-  projectIdRegex?: string | undefined;
-  /** If unset, this property matches all tables. */
-  tableIdRegex?: string | undefined;
-  /** If unset, this property matches all datasets. */
-  datasetIdRegex?: string | undefined;
-}
-export type GooglePrivacyDlpV2BigQueryRegexList = Array<GooglePrivacyDlpV2BigQueryRegex>;
-/** A collection of regular expressions to determine what tables to match against. */
-export interface GooglePrivacyDlpV2BigQueryRegexes {
-  /** A single BigQuery regular expression pattern to match against one or more tables, datasets, or projects that contain BigQuery tables. */
-  patterns?: GooglePrivacyDlpV2BigQueryRegexList | undefined;
-}
-/** Specifies a collection of BigQuery tables. Used for Discovery. */
-export interface GooglePrivacyDlpV2BigQueryTableCollection {
-  /** A collection of regular expressions to match a BigQuery table against. */
-  includeRegexes?: GooglePrivacyDlpV2BigQueryRegexes | undefined;
-}
-/** Catch-all for all other tables not specified by other filters. Should always be last, except for single-table configurations, which will only have a TableReference target. */
-export type GooglePrivacyDlpV2AllOtherBigQueryTables = GooglePrivacyDlpV2ActivateJobTriggerRequest;
-/** Message defining the location of a BigQuery table with the projectId inferred from the parent project. */
-export interface GooglePrivacyDlpV2TableReference {
-  /** Dataset ID of the table. */
-  datasetId?: string | undefined;
-  /** The Google Cloud project ID of the project containing the table. If omitted, the project ID is inferred from the parent project. This field is required if the parent resource is an organization. */
-  projectId?: string | undefined;
-  /** Name of the table. */
-  tableId?: string | undefined;
-}
-/** Determines what tables will have profiles generated within an organization or project. Includes the ability to filter by regular expression patterns on project ID, dataset ID, and table ID. */
-export interface GooglePrivacyDlpV2DiscoveryBigQueryFilter {
-  /** A specific set of tables for this filter to apply to. A table collection must be specified in only one filter per config. If a table id or dataset is empty, Cloud DLP assumes all tables in that collection must be profiled. Must specify a project ID. */
-  tables?: GooglePrivacyDlpV2BigQueryTableCollection | undefined;
-  /** Catch-all. This should always be the last filter in the list because anything above it will apply first. Should only appear once in a configuration. If none is specified, a default one will be added automatically. */
-  otherTables?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
-  /** The table to scan. Discovery configurations including this can only include one DiscoveryTarget (the DiscoveryTarget with this TableReference). */
-  tableReference?: GooglePrivacyDlpV2TableReference | undefined;
-}
-export type GooglePrivacyDlpV2BigQueryTableTypesTypesItemEnum =
-  | "BIG_QUERY_TABLE_TYPE_UNSPECIFIED"
-  | "BIG_QUERY_TABLE_TYPE_TABLE"
-  | "BIG_QUERY_TABLE_TYPE_EXTERNAL_BIG_LAKE"
-  | "BIG_QUERY_TABLE_TYPE_SNAPSHOT";
-export type GooglePrivacyDlpV2BigQueryTableTypesTypesItemEnumList = Array<
-  GooglePrivacyDlpV2BigQueryTableTypesTypesItemEnum | (string & {})
->;
-/** The types of BigQuery tables supported by Cloud DLP. */
-export interface GooglePrivacyDlpV2BigQueryTableTypes {
-  /** A set of BigQuery table types. */
-  types?: GooglePrivacyDlpV2BigQueryTableTypesTypesItemEnumList | undefined;
-}
-export type GooglePrivacyDlpV2DiscoveryBigQueryConditionsTypeCollectionEnum =
-  | "BIG_QUERY_COLLECTION_UNSPECIFIED"
-  | "BIG_QUERY_COLLECTION_ALL_TYPES"
-  | "BIG_QUERY_COLLECTION_ONLY_SUPPORTED_TYPES";
-/** There is an OR relationship between these attributes. They are used to determine if a table should be scanned or not in Discovery. */
-export interface GooglePrivacyDlpV2OrConditions {
-  /** Minimum number of rows that should be present before Cloud DLP profiles a table */
-  minRowCount?: number | undefined;
-  /** Minimum age a table must have before Cloud DLP can profile it. Value must be 1 hour or greater. */
-  minAge?: string | undefined;
-}
-/** Requirements that must be true before a table is scanned in discovery for the first time. There is an AND relationship between the top-level attributes. Additionally, minimum conditions with an OR relationship that must be met before Cloud DLP scans a table can be set (like a minimum row count or a minimum table age). */
-export interface GooglePrivacyDlpV2DiscoveryBigQueryConditions {
-  /** Restrict discovery to specific table types. */
-  types?: GooglePrivacyDlpV2BigQueryTableTypes | undefined;
-  /** Restrict discovery to categories of table types. */
-  typeCollection?:
-    | GooglePrivacyDlpV2DiscoveryBigQueryConditionsTypeCollectionEnum
-    | (string & {})
-    | undefined;
-  /** BigQuery table must have been created after this date. Used to avoid backfilling. */
-  createdAfter?: string | undefined;
-  /** At least one of the conditions must be true for a table to be scanned. */
-  orConditions?: GooglePrivacyDlpV2OrConditions | undefined;
-}
-export type GooglePrivacyDlpV2DiscoverySchemaModifiedCadenceTypesItemEnum =
-  | "SCHEMA_MODIFICATION_UNSPECIFIED"
-  | "SCHEMA_NEW_COLUMNS"
-  | "SCHEMA_REMOVED_COLUMNS";
-export type GooglePrivacyDlpV2DiscoverySchemaModifiedCadenceTypesItemEnumList = Array<
-  GooglePrivacyDlpV2DiscoverySchemaModifiedCadenceTypesItemEnum | (string & {})
->;
-export type GooglePrivacyDlpV2DiscoverySchemaModifiedCadenceFrequencyEnum =
-  | "UPDATE_FREQUENCY_UNSPECIFIED"
-  | "UPDATE_FREQUENCY_NEVER"
-  | "UPDATE_FREQUENCY_DAILY"
-  | "UPDATE_FREQUENCY_MONTHLY";
-/** The cadence at which to update data profiles when a schema is modified. */
-export interface GooglePrivacyDlpV2DiscoverySchemaModifiedCadence {
-  /** The type of events to consider when deciding if the table's schema has been modified and should have the profile updated. Defaults to NEW_COLUMNS. */
-  types?: GooglePrivacyDlpV2DiscoverySchemaModifiedCadenceTypesItemEnumList | undefined;
-  /** How frequently profiles may be updated when schemas are modified. Defaults to monthly. */
-  frequency?:
-    | GooglePrivacyDlpV2DiscoverySchemaModifiedCadenceFrequencyEnum
-    | (string & {})
-    | undefined;
-}
-export type GooglePrivacyDlpV2DiscoveryTableModifiedCadenceFrequencyEnum =
-  | "UPDATE_FREQUENCY_UNSPECIFIED"
-  | "UPDATE_FREQUENCY_NEVER"
-  | "UPDATE_FREQUENCY_DAILY"
-  | "UPDATE_FREQUENCY_MONTHLY";
-export type GooglePrivacyDlpV2DiscoveryTableModifiedCadenceTypesItemEnum =
-  | "TABLE_MODIFICATION_UNSPECIFIED"
-  | "TABLE_MODIFIED_TIMESTAMP";
-export type GooglePrivacyDlpV2DiscoveryTableModifiedCadenceTypesItemEnumList = Array<
-  GooglePrivacyDlpV2DiscoveryTableModifiedCadenceTypesItemEnum | (string & {})
->;
-/** The cadence at which to update data profiles when a table is modified. */
-export interface GooglePrivacyDlpV2DiscoveryTableModifiedCadence {
-  /** How frequently data profiles can be updated when tables are modified. Defaults to never. */
-  frequency?:
-    | GooglePrivacyDlpV2DiscoveryTableModifiedCadenceFrequencyEnum
-    | (string & {})
-    | undefined;
-  /** The type of events to consider when deciding if the table has been modified and should have the profile updated. Defaults to MODIFIED_TIMESTAMP. */
-  types?: GooglePrivacyDlpV2DiscoveryTableModifiedCadenceTypesItemEnumList | undefined;
-}
-export type GooglePrivacyDlpV2DiscoveryGenerationCadenceRefreshFrequencyEnum =
-  | "UPDATE_FREQUENCY_UNSPECIFIED"
-  | "UPDATE_FREQUENCY_NEVER"
-  | "UPDATE_FREQUENCY_DAILY"
-  | "UPDATE_FREQUENCY_MONTHLY";
-/** What must take place for a profile to be updated and how frequently it should occur. New tables are scanned as quickly as possible depending on system capacity. */
-export interface GooglePrivacyDlpV2DiscoveryGenerationCadence {
-  /** Governs when to update data profiles when the inspection rules defined by the `InspectTemplate` change. If not set, changing the template will not cause a data profile to update. */
-  inspectTemplateModifiedCadence?:
-    | GooglePrivacyDlpV2DiscoveryInspectTemplateModifiedCadence
-    | undefined;
-  /** Governs when to update data profiles when a schema is modified. */
-  schemaModifiedCadence?: GooglePrivacyDlpV2DiscoverySchemaModifiedCadence | undefined;
-  /** Governs when to update data profiles when a table is modified. */
-  tableModifiedCadence?: GooglePrivacyDlpV2DiscoveryTableModifiedCadence | undefined;
-  /** Frequency at which profiles should be updated, regardless of whether the underlying resource has changed. Defaults to never. */
-  refreshFrequency?:
-    | GooglePrivacyDlpV2DiscoveryGenerationCadenceRefreshFrequencyEnum
-    | (string & {})
-    | undefined;
-}
-/** Target used to match against for discovery with BigQuery tables */
-export interface GooglePrivacyDlpV2BigQueryDiscoveryTarget {
-  /** Tables that match this filter will not have profiles created. */
-  disabled?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
-  /** Required. The tables the discovery cadence applies to. The first target with a matching filter will be the one to apply to a table. */
-  filter?: GooglePrivacyDlpV2DiscoveryBigQueryFilter | undefined;
-  /** In addition to matching the filter, these conditions must be true before a profile is generated. */
-  conditions?: GooglePrivacyDlpV2DiscoveryBigQueryConditions | undefined;
-  /** How often and when to update profiles. New tables that match both the filter and conditions are scanned as quickly as possible depending on system capacity. */
-  cadence?: GooglePrivacyDlpV2DiscoveryGenerationCadence | undefined;
-}
-/** Match discovery resources not covered by any other filter. */
-export type GooglePrivacyDlpV2AllOtherResources = GooglePrivacyDlpV2ActivateJobTriggerRequest;
-/** A pattern to match against one or more dataset resources. */
-export interface GooglePrivacyDlpV2VertexDatasetRegex {
-  /** For organizations, if unset, will match all projects. Has no effect for configurations created within a project. */
-  projectIdRegex?: string | undefined;
-}
-export type GooglePrivacyDlpV2VertexDatasetRegexList = Array<GooglePrivacyDlpV2VertexDatasetRegex>;
-/** A collection of regular expressions to determine what datasets to match against. */
-export interface GooglePrivacyDlpV2VertexDatasetRegexes {
-  /** Required. The group of regular expression patterns to match against one or more datasets. Maximum of 100 entries. The sum of the lengths of all regular expressions can't exceed 10 KiB. */
-  patterns?: GooglePrivacyDlpV2VertexDatasetRegexList | undefined;
-}
-/** Match dataset resources using regex filters. */
-export interface GooglePrivacyDlpV2VertexDatasetCollection {
-  /** The regex used to filter dataset resources. */
-  vertexDatasetRegexes?: GooglePrivacyDlpV2VertexDatasetRegexes | undefined;
-}
-/** Identifies a single Vertex AI resource. Only datasets are supported. */
-export interface GooglePrivacyDlpV2VertexDatasetResourceReference {
-  /** Required. The name of the Vertex AI resource. If set within a project-level configuration, the specified resource must be within the project. Examples: * `projects/{project}/locations/{location}/datasets/{dataset}` */
-  datasetResourceName?: string | undefined;
-}
-/** Determines what datasets will have profiles generated within an organization or project. Includes the ability to filter by regular expression patterns on project ID or dataset regex. */
-export interface GooglePrivacyDlpV2DiscoveryVertexDatasetFilter {
-  /** Catch-all. This should always be the last target in the list because anything above it will apply first. Should only appear once in a configuration. If none is specified, a default one will be added automatically. */
-  others?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
-  /** A specific set of Vertex AI datasets for this filter to apply to. */
-  collection?: GooglePrivacyDlpV2VertexDatasetCollection | undefined;
-  /** The dataset resource to scan. Targets including this can only include one target (the target with this dataset resource reference). */
-  vertexDatasetResourceReference?: GooglePrivacyDlpV2VertexDatasetResourceReference | undefined;
-}
-export type GooglePrivacyDlpV2DiscoveryVertexDatasetGenerationCadenceRefreshFrequencyEnum =
-  | "UPDATE_FREQUENCY_UNSPECIFIED"
-  | "UPDATE_FREQUENCY_NEVER"
-  | "UPDATE_FREQUENCY_DAILY"
-  | "UPDATE_FREQUENCY_MONTHLY";
-/** How often existing datasets should have their profiles refreshed. New datasets are scanned as quickly as possible depending on system capacity. */
-export interface GooglePrivacyDlpV2DiscoveryVertexDatasetGenerationCadence {
-  /** If you set this field, profiles are refreshed at this frequency regardless of whether the underlying datasets have changed. Defaults to never. */
-  refreshFrequency?:
-    | GooglePrivacyDlpV2DiscoveryVertexDatasetGenerationCadenceRefreshFrequencyEnum
-    | (string & {})
-    | undefined;
-  /** Governs when to update data profiles when the inspection rules defined by the `InspectTemplate` change. If not set, changing the template will not cause a data profile to be updated. */
-  inspectTemplateModifiedCadence?:
-    | GooglePrivacyDlpV2DiscoveryInspectTemplateModifiedCadence
-    | undefined;
-}
-/** Requirements that must be true before a dataset is profiled for the first time. */
-export interface GooglePrivacyDlpV2DiscoveryVertexDatasetConditions {
-  /** Vertex AI dataset must have been created after this date. Used to avoid backfilling. */
-  createdAfter?: string | undefined;
-  /** Minimum age a Vertex AI dataset must have. If set, the value must be 1 hour or greater. */
-  minAge?: string | undefined;
-}
-/** Target used to match against for discovery with Vertex AI datasets. */
-export interface GooglePrivacyDlpV2VertexDatasetDiscoveryTarget {
-  /** Required. The datasets the discovery cadence applies to. The first target with a matching filter will be the one to apply to a dataset. */
-  filter?: GooglePrivacyDlpV2DiscoveryVertexDatasetFilter | undefined;
-  /** How often and when to update profiles. New datasets that match both the filter and conditions are scanned as quickly as possible depending on system capacity. */
-  generationCadence?: GooglePrivacyDlpV2DiscoveryVertexDatasetGenerationCadence | undefined;
-  /** In addition to matching the filter, these conditions must be true before a profile is generated. */
-  conditions?: GooglePrivacyDlpV2DiscoveryVertexDatasetConditions | undefined;
-  /** Disable profiling for datasets that match this filter. */
-  disabled?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
-}
-export type GooglePrivacyDlpV2DiscoveryCloudStorageConditionsIncludedObjectAttributesItemEnum =
-  | "CLOUD_STORAGE_OBJECT_ATTRIBUTE_UNSPECIFIED"
-  | "ALL_SUPPORTED_OBJECTS"
-  | "STANDARD"
-  | "NEARLINE"
-  | "COLDLINE"
-  | "ARCHIVE"
-  | "REGIONAL"
-  | "MULTI_REGIONAL"
-  | "DURABLE_REDUCED_AVAILABILITY";
-export type GooglePrivacyDlpV2DiscoveryCloudStorageConditionsIncludedObjectAttributesItemEnumList =
-  Array<
-    | GooglePrivacyDlpV2DiscoveryCloudStorageConditionsIncludedObjectAttributesItemEnum
-    | (string & {})
-  >;
-export type GooglePrivacyDlpV2DiscoveryCloudStorageConditionsIncludedBucketAttributesItemEnum =
-  | "CLOUD_STORAGE_BUCKET_ATTRIBUTE_UNSPECIFIED"
-  | "ALL_SUPPORTED_BUCKETS"
-  | "AUTOCLASS_DISABLED"
-  | "AUTOCLASS_ENABLED";
-export type GooglePrivacyDlpV2DiscoveryCloudStorageConditionsIncludedBucketAttributesItemEnumList =
-  Array<
-    | GooglePrivacyDlpV2DiscoveryCloudStorageConditionsIncludedBucketAttributesItemEnum
-    | (string & {})
-  >;
-/** Requirements that must be true before a Cloud Storage bucket or object is scanned in discovery for the first time. There is an AND relationship between the top-level attributes. */
-export interface GooglePrivacyDlpV2DiscoveryCloudStorageConditions {
-  /** Required. Only objects with the specified attributes will be scanned. If an object has one of the specified attributes but is inside an excluded bucket, it will not be scanned. Defaults to [ALL_SUPPORTED_OBJECTS]. A profile will be created even if no objects match the included_object_attributes. */
-  includedObjectAttributes?:
-    | GooglePrivacyDlpV2DiscoveryCloudStorageConditionsIncludedObjectAttributesItemEnumList
-    | undefined;
-  /** Required. Only objects with the specified attributes will be scanned. Defaults to [ALL_SUPPORTED_BUCKETS] if unset. */
-  includedBucketAttributes?:
-    | GooglePrivacyDlpV2DiscoveryCloudStorageConditionsIncludedBucketAttributesItemEnumList
-    | undefined;
-}
-/** Requirements that must be true before a file store is scanned in discovery for the first time. There is an AND relationship between the top-level attributes. */
-export interface GooglePrivacyDlpV2DiscoveryFileStoreConditions {
-  /** Optional. Minimum age a file store must have. If set, the value must be 1 hour or greater. */
-  minAge?: string | undefined;
-  /** Optional. File store must have been created after this date. Used to avoid backfilling. */
-  createdAfter?: string | undefined;
-  /** Optional. Cloud Storage conditions. */
-  cloudStorageConditions?: GooglePrivacyDlpV2DiscoveryCloudStorageConditions | undefined;
-}
-export type GooglePrivacyDlpV2DiscoveryCloudStorageGenerationCadenceRefreshFrequencyEnum =
-  | "UPDATE_FREQUENCY_UNSPECIFIED"
-  | "UPDATE_FREQUENCY_NEVER"
-  | "UPDATE_FREQUENCY_DAILY"
-  | "UPDATE_FREQUENCY_MONTHLY";
-/** How often existing buckets should have their profiles refreshed. New buckets are scanned as quickly as possible depending on system capacity. */
-export interface GooglePrivacyDlpV2DiscoveryCloudStorageGenerationCadence {
-  /** Optional. Data changes in Cloud Storage can't trigger reprofiling. If you set this field, profiles are refreshed at this frequency regardless of whether the underlying buckets have changed. Defaults to never. */
-  refreshFrequency?:
-    | GooglePrivacyDlpV2DiscoveryCloudStorageGenerationCadenceRefreshFrequencyEnum
-    | (string & {})
-    | undefined;
-  /** Optional. Governs when to update data profiles when the inspection rules defined by the `InspectTemplate` change. If not set, changing the template will not cause a data profile to update. */
-  inspectTemplateModifiedCadence?:
-    | GooglePrivacyDlpV2DiscoveryInspectTemplateModifiedCadence
-    | undefined;
-}
-/** A pattern to match against one or more file stores. At least one pattern must be specified. Regular expressions use RE2 [syntax](https://github.com/google/re2/wiki/Syntax); a guide can be found under the google/re2 repository on GitHub. */
-export interface GooglePrivacyDlpV2CloudStorageRegex {
-  /** Optional. For organizations, if unset, will match all projects. */
-  projectIdRegex?: string | undefined;
-  /** Optional. Regex to test the bucket name against. If empty, all buckets match. Example: "marketing2021" or "(marketing)\d{4}" will both match the bucket gs://marketing2021 */
-  bucketNameRegex?: string | undefined;
-}
-/** A pattern to match against one or more file stores. */
-export interface GooglePrivacyDlpV2FileStoreRegex {
-  /** Optional. Regex for Cloud Storage. */
-  cloudStorageRegex?: GooglePrivacyDlpV2CloudStorageRegex | undefined;
-}
-export type GooglePrivacyDlpV2FileStoreRegexList = Array<GooglePrivacyDlpV2FileStoreRegex>;
-/** A collection of regular expressions to determine what file store to match against. */
-export interface GooglePrivacyDlpV2FileStoreRegexes {
-  /** Required. The group of regular expression patterns to match against one or more file stores. Maximum of 100 entries. The sum of all regular expression's length can't exceed 10 KiB. */
-  patterns?: GooglePrivacyDlpV2FileStoreRegexList | undefined;
-}
-/** A single tag to filter against. */
-export interface GooglePrivacyDlpV2TagFilter {
-  /** The namespaced name for the tag key. Must be in the format `{parent_id}/{tag_key_short_name}`, for example, "123456/sensitive" for an organization parent, or "my-project/sensitive" for a project parent. */
-  namespacedTagKey?: string | undefined;
-  /** The namespaced name for the tag value. Must be in the format `{parent_id}/{tag_key_short_name}/{short_name}`, for example, "123456/environment/prod" for an organization parent, or "my-project/environment/prod" for a project parent. */
-  namespacedTagValue?: string | undefined;
-}
-export type GooglePrivacyDlpV2TagFilterList = Array<GooglePrivacyDlpV2TagFilter>;
-/** Tags to match against for filtering. */
-export interface GooglePrivacyDlpV2TagFilters {
-  /** Required. A resource must match ALL of the specified tag filters to be included in the collection. */
-  tagFilters?: GooglePrivacyDlpV2TagFilterList | undefined;
-}
-/** Match file stores (e.g. buckets) using filters. */
-export interface GooglePrivacyDlpV2FileStoreCollection {
-  /** Optional. A collection of regular expressions to match a file store against. */
-  includeRegexes?: GooglePrivacyDlpV2FileStoreRegexes | undefined;
-  /** Optional. To be included in the collection, a resource must meet all of the following requirements: - If tag filters are provided, match all provided tag filters. - If one or more patterns are specified, match at least one pattern. For a resource to match the tag filters, the resource must have all of the provided tags attached. Tags refer to Resource Manager tags bound to the resource or its ancestors. For more information, see [Manage schedules](https://docs.cloud.google.com/sensitive-data-protection/docs/profile-project-cloud-storage#manage-schedules). */
-  includeTags?: GooglePrivacyDlpV2TagFilters | undefined;
-}
-/** Identifies a single Cloud Storage bucket. */
-export interface GooglePrivacyDlpV2CloudStorageResourceReference {
-  /** Required. The bucket to scan. */
-  bucketName?: string | undefined;
-  /** Required. If within a project-level config, then this must match the config's project id. */
-  projectId?: string | undefined;
-}
-/** Determines which buckets will have profiles generated within an organization or project. Includes the ability to filter by regular expression patterns on project ID and bucket name. */
-export interface GooglePrivacyDlpV2DiscoveryCloudStorageFilter {
-  /** Optional. A specific set of buckets for this filter to apply to. */
-  collection?: GooglePrivacyDlpV2FileStoreCollection | undefined;
-  /** Optional. The bucket to scan. Targets including this can only include one target (the target with this bucket). This enables profiling the contents of a single bucket, while the other options allow for easy profiling of many bucets within a project or an organization. */
-  cloudStorageResourceReference?: GooglePrivacyDlpV2CloudStorageResourceReference | undefined;
-  /** Optional. Catch-all. This should always be the last target in the list because anything above it will apply first. Should only appear once in a configuration. If none is specified, a default one will be added automatically. */
-  others?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
-}
-/** Target used to match against for discovery with Cloud Storage buckets. */
-export interface GooglePrivacyDlpV2CloudStorageDiscoveryTarget {
-  /** Optional. In addition to matching the filter, these conditions must be true before a profile is generated. */
-  conditions?: GooglePrivacyDlpV2DiscoveryFileStoreConditions | undefined;
-  /** Optional. How often and when to update profiles. New buckets that match both the filter and conditions are scanned as quickly as possible depending on system capacity. */
-  generationCadence?: GooglePrivacyDlpV2DiscoveryCloudStorageGenerationCadence | undefined;
-  /** Required. The buckets the generation_cadence applies to. The first target with a matching filter will be the one to apply to a bucket. */
-  filter?: GooglePrivacyDlpV2DiscoveryCloudStorageFilter | undefined;
-  /** Optional. Disable profiling for buckets that match this filter. */
-  disabled?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
-}
-/** AWS account. */
-export interface GooglePrivacyDlpV2AwsAccount {
-  /** Required. AWS account ID. */
-  accountId?: string | undefined;
-}
-/** Amazon S3 bucket. */
-export interface GooglePrivacyDlpV2AmazonS3Bucket {
-  /** The AWS account. */
-  awsAccount?: GooglePrivacyDlpV2AwsAccount | undefined;
-  /** Required. The bucket name. */
-  bucketName?: string | undefined;
-}
-/** Identifies a single resource, like a single Amazon S3 bucket. */
-export interface GooglePrivacyDlpV2OtherCloudSingleResourceReference {
-  /** Amazon S3 bucket. */
-  amazonS3Bucket?: GooglePrivacyDlpV2AmazonS3Bucket | undefined;
-}
-/** AWS account regex. */
-export interface GooglePrivacyDlpV2AwsAccountRegex {
-  /** Optional. Regex to test the AWS account ID against. If empty, all accounts match. */
-  accountIdRegex?: string | undefined;
-}
-/** Amazon S3 bucket regex. */
-export interface GooglePrivacyDlpV2AmazonS3BucketRegex {
-  /** The AWS account regex. */
-  awsAccountRegex?: GooglePrivacyDlpV2AwsAccountRegex | undefined;
-  /** Optional. Regex to test the bucket name against. If empty, all buckets match. */
-  bucketNameRegex?: string | undefined;
-}
-/** A pattern to match against one or more resources. At least one pattern must be specified. Regular expressions use RE2 [syntax](https://github.com/google/re2/wiki/Syntax); a guide can be found under the google/re2 repository on GitHub. */
-export interface GooglePrivacyDlpV2OtherCloudResourceRegex {
-  /** Regex for Amazon S3 buckets. */
-  amazonS3BucketRegex?: GooglePrivacyDlpV2AmazonS3BucketRegex | undefined;
-}
-export type GooglePrivacyDlpV2OtherCloudResourceRegexList =
-  Array<GooglePrivacyDlpV2OtherCloudResourceRegex>;
-/** A collection of regular expressions to determine what resources to match against. */
-export interface GooglePrivacyDlpV2OtherCloudResourceRegexes {
-  /** A group of regular expression patterns to match against one or more resources. Maximum of 100 entries. The sum of all regular expression's length can't exceed 10 KiB. */
-  patterns?: GooglePrivacyDlpV2OtherCloudResourceRegexList | undefined;
-}
-/** Match resources using regex filters. */
-export interface GooglePrivacyDlpV2OtherCloudResourceCollection {
-  /** A collection of regular expressions to match a resource against. */
-  includeRegexes?: GooglePrivacyDlpV2OtherCloudResourceRegexes | undefined;
-}
-/** Determines which resources from the other cloud will have profiles generated. Includes the ability to filter by resource names. */
-export interface GooglePrivacyDlpV2DiscoveryOtherCloudFilter {
-  /** The resource to scan. Configs using this filter can only have one target (the target with this single resource reference). */
-  singleResource?: GooglePrivacyDlpV2OtherCloudSingleResourceReference | undefined;
-  /** Optional. Catch-all. This should always be the last target in the list because anything above it will apply first. Should only appear once in a configuration. If none is specified, a default one will be added automatically. */
-  others?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
-  /** A collection of resources for this filter to apply to. */
-  collection?: GooglePrivacyDlpV2OtherCloudResourceCollection | undefined;
-}
-export type GooglePrivacyDlpV2DiscoveryOtherCloudGenerationCadenceRefreshFrequencyEnum =
-  | "UPDATE_FREQUENCY_UNSPECIFIED"
-  | "UPDATE_FREQUENCY_NEVER"
-  | "UPDATE_FREQUENCY_DAILY"
-  | "UPDATE_FREQUENCY_MONTHLY";
-/** How often existing resources should have their profiles refreshed. New resources are scanned as quickly as possible depending on system capacity. */
-export interface GooglePrivacyDlpV2DiscoveryOtherCloudGenerationCadence {
-  /** Optional. Frequency to update profiles regardless of whether the underlying resource has changes. Defaults to never. */
-  refreshFrequency?:
-    | GooglePrivacyDlpV2DiscoveryOtherCloudGenerationCadenceRefreshFrequencyEnum
-    | (string & {})
-    | undefined;
-  /** Optional. Governs when to update data profiles when the inspection rules defined by the `InspectTemplate` change. If not set, changing the template will not cause a data profile to update. */
-  inspectTemplateModifiedCadence?:
-    | GooglePrivacyDlpV2DiscoveryInspectTemplateModifiedCadence
-    | undefined;
-}
-/** Message used to identify the type of resource being profiled. */
-export interface GooglePrivacyDlpV2DataSourceType {
-  /** A string that identifies the type of resource being profiled. Current values: * google/bigquery/table * google/project * google/sql/table * google/gcs/bucket */
-  dataSource?: string | undefined;
-}
-export type GooglePrivacyDlpV2AmazonS3BucketConditionsBucketTypesItemEnum =
-  | "TYPE_UNSPECIFIED"
-  | "TYPE_ALL_SUPPORTED"
-  | "TYPE_GENERAL_PURPOSE";
-export type GooglePrivacyDlpV2AmazonS3BucketConditionsBucketTypesItemEnumList = Array<
-  GooglePrivacyDlpV2AmazonS3BucketConditionsBucketTypesItemEnum | (string & {})
->;
-export type GooglePrivacyDlpV2AmazonS3BucketConditionsObjectStorageClassesItemEnum =
-  | "UNSPECIFIED"
-  | "ALL_SUPPORTED_CLASSES"
-  | "STANDARD"
-  | "STANDARD_INFREQUENT_ACCESS"
-  | "GLACIER_INSTANT_RETRIEVAL"
-  | "INTELLIGENT_TIERING";
-export type GooglePrivacyDlpV2AmazonS3BucketConditionsObjectStorageClassesItemEnumList = Array<
-  GooglePrivacyDlpV2AmazonS3BucketConditionsObjectStorageClassesItemEnum | (string & {})
->;
-/** Amazon S3 bucket conditions. */
-export interface GooglePrivacyDlpV2AmazonS3BucketConditions {
-  /** Optional. Bucket types that should be profiled. Optional. Defaults to TYPE_ALL_SUPPORTED if unspecified. */
-  bucketTypes?: GooglePrivacyDlpV2AmazonS3BucketConditionsBucketTypesItemEnumList | undefined;
-  /** Optional. Object classes that should be profiled. Optional. Defaults to ALL_SUPPORTED_CLASSES if unspecified. */
-  objectStorageClasses?:
-    | GooglePrivacyDlpV2AmazonS3BucketConditionsObjectStorageClassesItemEnumList
-    | undefined;
-}
-/** Requirements that must be true before a resource is profiled for the first time. */
-export interface GooglePrivacyDlpV2DiscoveryOtherCloudConditions {
-  /** Minimum age a resource must be before Cloud DLP can profile it. Value must be 1 hour or greater. */
-  minAge?: string | undefined;
-  /** Amazon S3 bucket conditions. */
-  amazonS3BucketConditions?: GooglePrivacyDlpV2AmazonS3BucketConditions | undefined;
-}
-/** Target used to match against for discovery of resources from other clouds. An [AWS connector in Security Command Center (Enterprise](https://docs.cloud.google.com/security-command-center/docs/connect-scc-to-aws) is required to use this feature. */
-export interface GooglePrivacyDlpV2OtherCloudDiscoveryTarget {
-  /** Required. The resources that the discovery cadence applies to. The first target with a matching filter will be the one to apply to a resource. */
-  filter?: GooglePrivacyDlpV2DiscoveryOtherCloudFilter | undefined;
-  /** Disable profiling for resources that match this filter. */
-  disabled?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
-  /** How often and when to update data profiles. New resources that match both the filter and conditions are scanned as quickly as possible depending on system capacity. */
-  generationCadence?: GooglePrivacyDlpV2DiscoveryOtherCloudGenerationCadence | undefined;
-  /** Required. The type of data profiles generated by this discovery target. Supported values are: * aws/s3/bucket */
-  dataSourceType?: GooglePrivacyDlpV2DataSourceType | undefined;
-  /** Optional. In addition to matching the filter, these conditions must be true before a profile is generated. */
-  conditions?: GooglePrivacyDlpV2DiscoveryOtherCloudConditions | undefined;
-}
-/** Target used to match against for Discovery. */
-export interface GooglePrivacyDlpV2DiscoveryTarget {
-  /** Discovery target that looks for credentials and secrets stored in cloud resource metadata and reports them as vulnerabilities to Security Command Center. Only one target of this type is allowed. */
-  secretsTarget?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
-  /** Cloud SQL target for Discovery. The first target to match a table will be the one applied. */
-  cloudSqlTarget?: GooglePrivacyDlpV2CloudSqlDiscoveryTarget | undefined;
-  /** BigQuery target for Discovery. The first target to match a table will be the one applied. */
-  bigQueryTarget?: GooglePrivacyDlpV2BigQueryDiscoveryTarget | undefined;
-  /** Vertex AI dataset target for Discovery. The first target to match a dataset will be the one applied. Note that discovery for Vertex AI can incur Cloud Storage Class B operation charges for storage.objects.get operations and retrieval fees. For more information, see [Cloud Storage pricing](https://cloud.google.com/storage/pricing#price-tables). Note that discovery for Vertex AI dataset will not be able to scan images unless DiscoveryConfig.processing_location.image_fallback_location has multi_region_processing or global_processing configured. */
-  vertexDatasetTarget?: GooglePrivacyDlpV2VertexDatasetDiscoveryTarget | undefined;
-  /** Cloud Storage target for Discovery. The first target to match a table will be the one applied. */
-  cloudStorageTarget?: GooglePrivacyDlpV2CloudStorageDiscoveryTarget | undefined;
-  /** Other clouds target for discovery. The first target to match a resource will be the one applied. */
-  otherCloudTarget?: GooglePrivacyDlpV2OtherCloudDiscoveryTarget | undefined;
-}
-export type GooglePrivacyDlpV2DiscoveryTargetList = Array<GooglePrivacyDlpV2DiscoveryTarget>;
-export type GooglePrivacyDlpV2TagResourcesProfileGenerationsToTagItemEnum =
-  | "PROFILE_GENERATION_UNSPECIFIED"
-  | "PROFILE_GENERATION_NEW"
-  | "PROFILE_GENERATION_UPDATE";
-export type GooglePrivacyDlpV2TagResourcesProfileGenerationsToTagItemEnumList = Array<
-  GooglePrivacyDlpV2TagResourcesProfileGenerationsToTagItemEnum | (string & {})
->;
 /** A value of a tag. */
 export interface GooglePrivacyDlpV2TagValue {
   /** The namespaced name for the tag value to attach to resources. Must be in the format `{parent_id}/{tag_key_short_name}/{short_name}`, for example, "123456/environment/prod" for an organization parent, or "my-project/environment/prod" for a project parent. */
@@ -2318,17 +1709,46 @@ export interface GooglePrivacyDlpV2TagCondition {
   sensitivityScore?: GooglePrivacyDlpV2SensitivityScore | undefined;
 }
 export type GooglePrivacyDlpV2TagConditionList = Array<GooglePrivacyDlpV2TagCondition>;
+export type GooglePrivacyDlpV2TagResourcesProfileGenerationsToTagItemEnum =
+  | "PROFILE_GENERATION_UNSPECIFIED"
+  | "PROFILE_GENERATION_NEW"
+  | "PROFILE_GENERATION_UPDATE";
+export type GooglePrivacyDlpV2TagResourcesProfileGenerationsToTagItemEnumList = Array<
+  GooglePrivacyDlpV2TagResourcesProfileGenerationsToTagItemEnum | (string & {})
+>;
 /** If set, attaches the [tags] (https://docs.cloud.google.com/resource-manager/docs/tags/tags-overview) provided to profiled resources. Tags support [access control](https://docs.cloud.google.com/iam/docs/tags-access-control). You can conditionally grant or deny access to a resource based on whether the resource has a specific tag. */
 export interface GooglePrivacyDlpV2TagResources {
-  /** The profile generations for which the tag should be attached to resources. If you attach a tag to only new profiles, then if the sensitivity score of a profile subsequently changes, its tag doesn't change. By default, this field includes only new profiles. To include both new and updated profiles for tagging, this field should explicitly include both `PROFILE_GENERATION_NEW` and `PROFILE_GENERATION_UPDATE`. */
-  profileGenerationsToTag?:
-    | GooglePrivacyDlpV2TagResourcesProfileGenerationsToTagItemEnumList
-    | undefined;
   /** Whether applying a tag to a resource should lower the risk of the profile for that resource. For example, in conjunction with an [IAM deny policy](https://docs.cloud.google.com/iam/docs/deny-overview), you can deny all principals a permission if a tag value is present, mitigating the risk of the resource. This also lowers the data risk of resources at the lower levels of the resource hierarchy. For example, reducing the data risk of a table data profile also reduces the data risk of the constituent column data profiles. */
   lowerDataRiskToLow?: boolean | undefined;
   /** The tags to associate with different conditions. */
   tagConditions?: GooglePrivacyDlpV2TagConditionList | undefined;
+  /** The profile generations for which the tag should be attached to resources. If you attach a tag to only new profiles, then if the sensitivity score of a profile subsequently changes, its tag doesn't change. By default, this field includes only new profiles. To include both new and updated profiles for tagging, this field should explicitly include both `PROFILE_GENERATION_NEW` and `PROFILE_GENERATION_UPDATE`. */
+  profileGenerationsToTag?:
+    | GooglePrivacyDlpV2TagResourcesProfileGenerationsToTagItemEnumList
+    | undefined;
 }
+/** If set, a summary finding will be created or updated in Security Command Center for each profile. */
+export type GooglePrivacyDlpV2PublishToSecurityCommandCenter =
+  GooglePrivacyDlpV2ActivateJobTriggerRequest;
+/** Create Dataplex Universal Catalog aspects for profiled resources with the aspect type Sensitive Data Protection Profile. To learn more about aspects, see https://docs.cloud.google.com/sensitive-data-protection/docs/add-aspects. */
+export interface GooglePrivacyDlpV2PublishToDataplexCatalog {
+  /** Whether creating a Dataplex Universal Catalog aspect for a profiled resource should lower the risk of the profile for that resource. This also lowers the data risk of resources at the lower levels of the resource hierarchy. For example, reducing the data risk of a table data profile also reduces the data risk of the constituent column data profiles. */
+  lowerDataRiskToLow?: boolean | undefined;
+}
+/** Message expressing intention to publish to Google Security Operations. */
+export type GooglePrivacyDlpV2PublishToChronicle = GooglePrivacyDlpV2ActivateJobTriggerRequest;
+/** If set, the detailed data profiles will be persisted to the location of your choice whenever updated. */
+export interface GooglePrivacyDlpV2Export {
+  /** Store all profiles to BigQuery. * The system will create a new dataset and table for you if none are are provided. The dataset will be named `sensitive_data_protection_discovery` and table will be named `discovery_profiles`. This table will be placed in the same project as the container project running the scan. After the first profile is generated and the dataset and table are created, the discovery scan configuration will be updated with the dataset and table names. * See [Analyze data profiles stored in BigQuery](https://docs.cloud.google.com/sensitive-data-protection/docs/analyze-data-profiles). * See [Sample queries for your BigQuery table](https://docs.cloud.google.com/sensitive-data-protection/docs/analyze-data-profiles#sample_sql_queries). * Data is inserted using [streaming insert](https://cloud.google.com/blog/products/bigquery/life-of-a-bigquery-streaming-insert) and so data may be in the buffer for a period of time after the profile has finished. * The Pub/Sub notification is sent before the streaming buffer is guaranteed to be written, so data may not be instantly visible to queries by the time your topic receives the Pub/Sub notification. * The best practice is to use the same table for an entire organization so that you can take advantage of the [provided Data Studio reports](https://docs.cloud.google.com/sensitive-data-protection/docs/analyze-data-profiles#use_a_premade_report). If you use VPC Service Controls to define security perimeters, then you must use a separate table for each boundary. */
+  profileTable?: GooglePrivacyDlpV2BigQueryTable | undefined;
+  /** Store sample data profile findings in an existing table or a new table in an existing dataset. Each regeneration will result in new rows in BigQuery. Data is inserted using [streaming insert](https://cloud.google.com/blog/products/bigquery/life-of-a-bigquery-streaming-insert) and so data may be in the buffer for a period of time after the profile has finished. */
+  sampleFindingsTable?: GooglePrivacyDlpV2BigQueryTable | undefined;
+}
+export type GooglePrivacyDlpV2PubSubNotificationDetailOfMessageEnum =
+  | "DETAIL_LEVEL_UNSPECIFIED"
+  | "TABLE_PROFILE"
+  | "RESOURCE_NAME"
+  | "FILE_STORE_PROFILE";
 export type GooglePrivacyDlpV2PubSubNotificationEventEnum =
   | "EVENT_TYPE_UNSPECIFIED"
   | "NEW_PROFILE"
@@ -2376,94 +1796,658 @@ export interface GooglePrivacyDlpV2DataProfilePubSubCondition {
   /** An expression. */
   expressions?: GooglePrivacyDlpV2PubSubExpressions | undefined;
 }
-export type GooglePrivacyDlpV2PubSubNotificationDetailOfMessageEnum =
-  | "DETAIL_LEVEL_UNSPECIFIED"
-  | "TABLE_PROFILE"
-  | "RESOURCE_NAME"
-  | "FILE_STORE_PROFILE";
 /** Send a Pub/Sub message into the given Pub/Sub topic to connect other systems to data profile generation. The message payload data will be the byte serialization of `DataProfilePubSubMessage`. */
 export interface GooglePrivacyDlpV2PubSubNotification {
   /** Cloud Pub/Sub topic to send notifications to. Format is projects/{project}/topics/{topic}. */
   topic?: string | undefined;
-  /** The type of event that triggers a Pub/Sub. At most one `PubSubNotification` per EventType is permitted. */
-  event?: GooglePrivacyDlpV2PubSubNotificationEventEnum | (string & {}) | undefined;
-  /** Conditions (e.g., data risk or sensitivity level) for triggering a Pub/Sub. */
-  pubsubCondition?: GooglePrivacyDlpV2DataProfilePubSubCondition | undefined;
   /** How much data to include in the Pub/Sub message. If the user wishes to limit the size of the message, they can use resource_name and fetch the profile fields they wish to. Per table profile (not per column). */
   detailOfMessage?:
     | GooglePrivacyDlpV2PubSubNotificationDetailOfMessageEnum
     | (string & {})
     | undefined;
+  /** The type of event that triggers a Pub/Sub. At most one `PubSubNotification` per EventType is permitted. */
+  event?: GooglePrivacyDlpV2PubSubNotificationEventEnum | (string & {}) | undefined;
+  /** Conditions (e.g., data risk or sensitivity level) for triggering a Pub/Sub. */
+  pubsubCondition?: GooglePrivacyDlpV2DataProfilePubSubCondition | undefined;
 }
-/** If set, the detailed data profiles will be persisted to the location of your choice whenever updated. */
-export interface GooglePrivacyDlpV2Export {
-  /** Store all profiles to BigQuery. * The system will create a new dataset and table for you if none are are provided. The dataset will be named `sensitive_data_protection_discovery` and table will be named `discovery_profiles`. This table will be placed in the same project as the container project running the scan. After the first profile is generated and the dataset and table are created, the discovery scan configuration will be updated with the dataset and table names. * See [Analyze data profiles stored in BigQuery](https://docs.cloud.google.com/sensitive-data-protection/docs/analyze-data-profiles). * See [Sample queries for your BigQuery table](https://docs.cloud.google.com/sensitive-data-protection/docs/analyze-data-profiles#sample_sql_queries). * Data is inserted using [streaming insert](https://cloud.google.com/blog/products/bigquery/life-of-a-bigquery-streaming-insert) and so data may be in the buffer for a period of time after the profile has finished. * The Pub/Sub notification is sent before the streaming buffer is guaranteed to be written, so data may not be instantly visible to queries by the time your topic receives the Pub/Sub notification. * The best practice is to use the same table for an entire organization so that you can take advantage of the [provided Data Studio reports](https://docs.cloud.google.com/sensitive-data-protection/docs/analyze-data-profiles#use_a_premade_report). If you use VPC Service Controls to define security perimeters, then you must use a separate table for each boundary. */
-  profileTable?: GooglePrivacyDlpV2BigQueryTable | undefined;
-  /** Store sample data profile findings in an existing table or a new table in an existing dataset. Each regeneration will result in new rows in BigQuery. Data is inserted using [streaming insert](https://cloud.google.com/blog/products/bigquery/life-of-a-bigquery-streaming-insert) and so data may be in the buffer for a period of time after the profile has finished. */
-  sampleFindingsTable?: GooglePrivacyDlpV2BigQueryTable | undefined;
-}
-/** If set, a summary finding will be created or updated in Security Command Center for each profile. */
-export type GooglePrivacyDlpV2PublishToSecurityCommandCenter =
-  GooglePrivacyDlpV2ActivateJobTriggerRequest;
-/** Create Dataplex Universal Catalog aspects for profiled resources with the aspect type Sensitive Data Protection Profile. To learn more about aspects, see https://docs.cloud.google.com/sensitive-data-protection/docs/add-aspects. */
-export interface GooglePrivacyDlpV2PublishToDataplexCatalog {
-  /** Whether creating a Dataplex Universal Catalog aspect for a profiled resource should lower the risk of the profile for that resource. This also lowers the data risk of resources at the lower levels of the resource hierarchy. For example, reducing the data risk of a table data profile also reduces the data risk of the constituent column data profiles. */
-  lowerDataRiskToLow?: boolean | undefined;
-}
-/** Message expressing intention to publish to Google Security Operations. */
-export type GooglePrivacyDlpV2PublishToChronicle = GooglePrivacyDlpV2ActivateJobTriggerRequest;
 /** A task to execute when a data profile has been generated. */
 export interface GooglePrivacyDlpV2DataProfileAction {
   /** Tags the profiled resources with the specified tag values. */
   tagResources?: GooglePrivacyDlpV2TagResources | undefined;
-  /** Publish a message into the Pub/Sub topic. */
-  pubSubNotification?: GooglePrivacyDlpV2PubSubNotification | undefined;
-  /** Export data profiles into a provided location. */
-  exportData?: GooglePrivacyDlpV2Export | undefined;
   /** Publishes findings to Security Command Center for each data profile. */
   publishToScc?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
   /** Publishes a portion of each profile to Dataplex Universal Catalog with the aspect type Sensitive Data Protection Profile. */
   publishToDataplexCatalog?: GooglePrivacyDlpV2PublishToDataplexCatalog | undefined;
   /** Publishes generated data profiles to Google Security Operations. For more information, see [Use Sensitive Data Protection data in context-aware analytics](https://docs.cloud.google.com/chronicle/docs/detection/usecase-dlp-high-risk-user-download). */
   publishToChronicle?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
+  /** Export data profiles into a provided location. */
+  exportData?: GooglePrivacyDlpV2Export | undefined;
+  /** Publish a message into the Pub/Sub topic. */
+  pubSubNotification?: GooglePrivacyDlpV2PubSubNotification | undefined;
 }
 export type GooglePrivacyDlpV2DataProfileActionList = Array<GooglePrivacyDlpV2DataProfileAction>;
-export type GooglePrivacyDlpV2DiscoveryConfigStatusEnum =
-  | "STATUS_UNSPECIFIED"
-  | "RUNNING"
-  | "PAUSED";
-/** Processing occurs in the global region. */
-export type GooglePrivacyDlpV2GlobalProcessing = GooglePrivacyDlpV2ActivateJobTriggerRequest;
-/** Processing occurs in a multi-region that contains the current region if available. */
-export type GooglePrivacyDlpV2MultiRegionProcessing = GooglePrivacyDlpV2ActivateJobTriggerRequest;
-/** Configure image processing to fall back to any of the following processing options if image processing is unavailable in the original request location. */
-export interface GooglePrivacyDlpV2ImageFallbackLocation {
-  /** Processing occurs in the global region. */
-  globalProcessing?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
-  /** Processing occurs in a multi-region that contains the current region if available. */
-  multiRegionProcessing?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
+/** Message used to identify the type of resource being profiled. */
+export interface GooglePrivacyDlpV2DataSourceType {
+  /** A string that identifies the type of resource being profiled. Current values: * google/bigquery/table * google/project * google/sql/table * google/gcs/bucket */
+  dataSource?: string | undefined;
 }
-/** Configure document processing to fall back to any of the following processing options if document processing is unavailable in the original request location. */
-export type GooglePrivacyDlpV2DocumentFallbackLocation = GooglePrivacyDlpV2ImageFallbackLocation;
-/** Configure processing location for discovery and inspection. For example, image OCR is only provided in limited regions but configuring ProcessingLocation will redirect OCR to a location where OCR is provided. */
-export interface GooglePrivacyDlpV2ProcessingLocation {
-  /** Image processing falls back using this configuration. */
-  imageFallbackLocation?: GooglePrivacyDlpV2ImageFallbackLocation | undefined;
-  /** Document processing falls back using this configuration. */
-  documentFallbackLocation?: GooglePrivacyDlpV2ImageFallbackLocation | undefined;
+export type GooglePrivacyDlpV2AmazonS3BucketConditionsBucketTypesItemEnum =
+  | "TYPE_UNSPECIFIED"
+  | "TYPE_ALL_SUPPORTED"
+  | "TYPE_GENERAL_PURPOSE";
+export type GooglePrivacyDlpV2AmazonS3BucketConditionsBucketTypesItemEnumList = Array<
+  GooglePrivacyDlpV2AmazonS3BucketConditionsBucketTypesItemEnum | (string & {})
+>;
+export type GooglePrivacyDlpV2AmazonS3BucketConditionsObjectStorageClassesItemEnum =
+  | "UNSPECIFIED"
+  | "ALL_SUPPORTED_CLASSES"
+  | "STANDARD"
+  | "STANDARD_INFREQUENT_ACCESS"
+  | "GLACIER_INSTANT_RETRIEVAL"
+  | "INTELLIGENT_TIERING";
+export type GooglePrivacyDlpV2AmazonS3BucketConditionsObjectStorageClassesItemEnumList = Array<
+  GooglePrivacyDlpV2AmazonS3BucketConditionsObjectStorageClassesItemEnum | (string & {})
+>;
+/** Amazon S3 bucket conditions. */
+export interface GooglePrivacyDlpV2AmazonS3BucketConditions {
+  /** Optional. Bucket types that should be profiled. Optional. Defaults to TYPE_ALL_SUPPORTED if unspecified. */
+  bucketTypes?: GooglePrivacyDlpV2AmazonS3BucketConditionsBucketTypesItemEnumList | undefined;
+  /** Optional. Object classes that should be profiled. Optional. Defaults to ALL_SUPPORTED_CLASSES if unspecified. */
+  objectStorageClasses?:
+    | GooglePrivacyDlpV2AmazonS3BucketConditionsObjectStorageClassesItemEnumList
+    | undefined;
 }
-/** The AWS starting location for discovery. */
-export interface GooglePrivacyDlpV2AwsDiscoveryStartingLocation {
-  /** All AWS assets stored in Asset Inventory that didn't match other AWS discovery configs. */
-  allAssetInventoryAssets?: boolean | undefined;
-  /** The AWS account ID that this discovery config applies to. Within an AWS organization, you can find the AWS account ID inside an AWS account ARN. Example: arn:{partition}:organizations::{management_account_id}:account/{org_id}/{account_id} */
+/** Requirements that must be true before a resource is profiled for the first time. */
+export interface GooglePrivacyDlpV2DiscoveryOtherCloudConditions {
+  /** Amazon S3 bucket conditions. */
+  amazonS3BucketConditions?: GooglePrivacyDlpV2AmazonS3BucketConditions | undefined;
+  /** Minimum age a resource must be before Cloud DLP can profile it. Value must be 1 hour or greater. */
+  minAge?: string | undefined;
+}
+export type GooglePrivacyDlpV2DiscoveryInspectTemplateModifiedCadenceFrequencyEnum =
+  | "UPDATE_FREQUENCY_UNSPECIFIED"
+  | "UPDATE_FREQUENCY_NEVER"
+  | "UPDATE_FREQUENCY_DAILY"
+  | "UPDATE_FREQUENCY_MONTHLY";
+/** The cadence at which to update data profiles when the inspection rules defined by the `InspectTemplate` change. */
+export interface GooglePrivacyDlpV2DiscoveryInspectTemplateModifiedCadence {
+  /** How frequently data profiles can be updated when the template is modified. Defaults to never. */
+  frequency?:
+    | GooglePrivacyDlpV2DiscoveryInspectTemplateModifiedCadenceFrequencyEnum
+    | (string & {})
+    | undefined;
+}
+export type GooglePrivacyDlpV2DiscoveryOtherCloudGenerationCadenceRefreshFrequencyEnum =
+  | "UPDATE_FREQUENCY_UNSPECIFIED"
+  | "UPDATE_FREQUENCY_NEVER"
+  | "UPDATE_FREQUENCY_DAILY"
+  | "UPDATE_FREQUENCY_MONTHLY";
+/** How often existing resources should have their profiles refreshed. New resources are scanned as quickly as possible depending on system capacity. */
+export interface GooglePrivacyDlpV2DiscoveryOtherCloudGenerationCadence {
+  /** Optional. Governs when to update data profiles when the inspection rules defined by the `InspectTemplate` change. If not set, changing the template will not cause a data profile to update. */
+  inspectTemplateModifiedCadence?:
+    | GooglePrivacyDlpV2DiscoveryInspectTemplateModifiedCadence
+    | undefined;
+  /** Optional. Frequency to update profiles regardless of whether the underlying resource has changes. Defaults to never. */
+  refreshFrequency?:
+    | GooglePrivacyDlpV2DiscoveryOtherCloudGenerationCadenceRefreshFrequencyEnum
+    | (string & {})
+    | undefined;
+}
+/** Do not profile the tables. */
+export type GooglePrivacyDlpV2Disabled = GooglePrivacyDlpV2ActivateJobTriggerRequest;
+/** Match discovery resources not covered by any other filter. */
+export type GooglePrivacyDlpV2AllOtherResources = GooglePrivacyDlpV2ActivateJobTriggerRequest;
+/** AWS account regex. */
+export interface GooglePrivacyDlpV2AwsAccountRegex {
+  /** Optional. Regex to test the AWS account ID against. If empty, all accounts match. */
+  accountIdRegex?: string | undefined;
+}
+/** Amazon S3 bucket regex. */
+export interface GooglePrivacyDlpV2AmazonS3BucketRegex {
+  /** The AWS account regex. */
+  awsAccountRegex?: GooglePrivacyDlpV2AwsAccountRegex | undefined;
+  /** Optional. Regex to test the bucket name against. If empty, all buckets match. */
+  bucketNameRegex?: string | undefined;
+}
+/** A pattern to match against one or more resources. At least one pattern must be specified. Regular expressions use RE2 [syntax](https://github.com/google/re2/wiki/Syntax); a guide can be found under the google/re2 repository on GitHub. */
+export interface GooglePrivacyDlpV2OtherCloudResourceRegex {
+  /** Regex for Amazon S3 buckets. */
+  amazonS3BucketRegex?: GooglePrivacyDlpV2AmazonS3BucketRegex | undefined;
+}
+export type GooglePrivacyDlpV2OtherCloudResourceRegexList =
+  Array<GooglePrivacyDlpV2OtherCloudResourceRegex>;
+/** A collection of regular expressions to determine what resources to match against. */
+export interface GooglePrivacyDlpV2OtherCloudResourceRegexes {
+  /** A group of regular expression patterns to match against one or more resources. Maximum of 100 entries. The sum of all regular expression's length can't exceed 10 KiB. */
+  patterns?: GooglePrivacyDlpV2OtherCloudResourceRegexList | undefined;
+}
+/** Match resources using regex filters. */
+export interface GooglePrivacyDlpV2OtherCloudResourceCollection {
+  /** A collection of regular expressions to match a resource against. */
+  includeRegexes?: GooglePrivacyDlpV2OtherCloudResourceRegexes | undefined;
+}
+/** AWS account. */
+export interface GooglePrivacyDlpV2AwsAccount {
+  /** Required. AWS account ID. */
   accountId?: string | undefined;
 }
-/** The other cloud starting location for discovery. */
-export interface GooglePrivacyDlpV2OtherCloudDiscoveryStartingLocation {
-  /** The AWS starting location for discovery. */
-  awsLocation?: GooglePrivacyDlpV2AwsDiscoveryStartingLocation | undefined;
+/** Amazon S3 bucket. */
+export interface GooglePrivacyDlpV2AmazonS3Bucket {
+  /** The AWS account. */
+  awsAccount?: GooglePrivacyDlpV2AwsAccount | undefined;
+  /** Required. The bucket name. */
+  bucketName?: string | undefined;
 }
+/** Identifies a single resource, like a single Amazon S3 bucket. */
+export interface GooglePrivacyDlpV2OtherCloudSingleResourceReference {
+  /** Amazon S3 bucket. */
+  amazonS3Bucket?: GooglePrivacyDlpV2AmazonS3Bucket | undefined;
+}
+/** Determines which resources from the other cloud will have profiles generated. Includes the ability to filter by resource names. */
+export interface GooglePrivacyDlpV2DiscoveryOtherCloudFilter {
+  /** Optional. Catch-all. This should always be the last target in the list because anything above it will apply first. Should only appear once in a configuration. If none is specified, a default one will be added automatically. */
+  others?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
+  /** A collection of resources for this filter to apply to. */
+  collection?: GooglePrivacyDlpV2OtherCloudResourceCollection | undefined;
+  /** The resource to scan. Configs using this filter can only have one target (the target with this single resource reference). */
+  singleResource?: GooglePrivacyDlpV2OtherCloudSingleResourceReference | undefined;
+}
+/** Target used to match against for discovery of resources from other clouds. An [AWS connector in Security Command Center (Enterprise](https://docs.cloud.google.com/security-command-center/docs/connect-scc-to-aws) is required to use this feature. */
+export interface GooglePrivacyDlpV2OtherCloudDiscoveryTarget {
+  /** Required. The type of data profiles generated by this discovery target. Supported values are: * aws/s3/bucket */
+  dataSourceType?: GooglePrivacyDlpV2DataSourceType | undefined;
+  /** Optional. In addition to matching the filter, these conditions must be true before a profile is generated. */
+  conditions?: GooglePrivacyDlpV2DiscoveryOtherCloudConditions | undefined;
+  /** How often and when to update data profiles. New resources that match both the filter and conditions are scanned as quickly as possible depending on system capacity. */
+  generationCadence?: GooglePrivacyDlpV2DiscoveryOtherCloudGenerationCadence | undefined;
+  /** Disable profiling for resources that match this filter. */
+  disabled?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
+  /** Required. The resources that the discovery cadence applies to. The first target with a matching filter will be the one to apply to a resource. */
+  filter?: GooglePrivacyDlpV2DiscoveryOtherCloudFilter | undefined;
+}
+/** Requirements that must be true before a dataset is profiled for the first time. */
+export interface GooglePrivacyDlpV2DiscoveryVertexDatasetConditions {
+  /** Minimum age a Vertex AI dataset must have. If set, the value must be 1 hour or greater. */
+  minAge?: string | undefined;
+  /** Vertex AI dataset must have been created after this date. Used to avoid backfilling. */
+  createdAfter?: string | undefined;
+}
+export type GooglePrivacyDlpV2DiscoveryVertexDatasetGenerationCadenceRefreshFrequencyEnum =
+  | "UPDATE_FREQUENCY_UNSPECIFIED"
+  | "UPDATE_FREQUENCY_NEVER"
+  | "UPDATE_FREQUENCY_DAILY"
+  | "UPDATE_FREQUENCY_MONTHLY";
+/** How often existing datasets should have their profiles refreshed. New datasets are scanned as quickly as possible depending on system capacity. */
+export interface GooglePrivacyDlpV2DiscoveryVertexDatasetGenerationCadence {
+  /** Governs when to update data profiles when the inspection rules defined by the `InspectTemplate` change. If not set, changing the template will not cause a data profile to be updated. */
+  inspectTemplateModifiedCadence?:
+    | GooglePrivacyDlpV2DiscoveryInspectTemplateModifiedCadence
+    | undefined;
+  /** If you set this field, profiles are refreshed at this frequency regardless of whether the underlying datasets have changed. Defaults to never. */
+  refreshFrequency?:
+    | GooglePrivacyDlpV2DiscoveryVertexDatasetGenerationCadenceRefreshFrequencyEnum
+    | (string & {})
+    | undefined;
+}
+/** A pattern to match against one or more dataset resources. */
+export interface GooglePrivacyDlpV2VertexDatasetRegex {
+  /** For organizations, if unset, will match all projects. Has no effect for configurations created within a project. */
+  projectIdRegex?: string | undefined;
+}
+export type GooglePrivacyDlpV2VertexDatasetRegexList = Array<GooglePrivacyDlpV2VertexDatasetRegex>;
+/** A collection of regular expressions to determine what datasets to match against. */
+export interface GooglePrivacyDlpV2VertexDatasetRegexes {
+  /** Required. The group of regular expression patterns to match against one or more datasets. Maximum of 100 entries. The sum of the lengths of all regular expressions can't exceed 10 KiB. */
+  patterns?: GooglePrivacyDlpV2VertexDatasetRegexList | undefined;
+}
+/** Match dataset resources using regex filters. */
+export interface GooglePrivacyDlpV2VertexDatasetCollection {
+  /** The regex used to filter dataset resources. */
+  vertexDatasetRegexes?: GooglePrivacyDlpV2VertexDatasetRegexes | undefined;
+}
+/** Identifies a single Vertex AI resource. Only datasets are supported. */
+export interface GooglePrivacyDlpV2VertexDatasetResourceReference {
+  /** Required. The name of the Vertex AI resource. If set within a project-level configuration, the specified resource must be within the project. Examples: * `projects/{project}/locations/{location}/datasets/{dataset}` */
+  datasetResourceName?: string | undefined;
+}
+/** Determines what datasets will have profiles generated within an organization or project. Includes the ability to filter by regular expression patterns on project ID or dataset regex. */
+export interface GooglePrivacyDlpV2DiscoveryVertexDatasetFilter {
+  /** A specific set of Vertex AI datasets for this filter to apply to. */
+  collection?: GooglePrivacyDlpV2VertexDatasetCollection | undefined;
+  /** The dataset resource to scan. Targets including this can only include one target (the target with this dataset resource reference). */
+  vertexDatasetResourceReference?: GooglePrivacyDlpV2VertexDatasetResourceReference | undefined;
+  /** Catch-all. This should always be the last target in the list because anything above it will apply first. Should only appear once in a configuration. If none is specified, a default one will be added automatically. */
+  others?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
+}
+/** Target used to match against for discovery with Vertex AI datasets. */
+export interface GooglePrivacyDlpV2VertexDatasetDiscoveryTarget {
+  /** Disable profiling for datasets that match this filter. */
+  disabled?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
+  /** In addition to matching the filter, these conditions must be true before a profile is generated. */
+  conditions?: GooglePrivacyDlpV2DiscoveryVertexDatasetConditions | undefined;
+  /** How often and when to update profiles. New datasets that match both the filter and conditions are scanned as quickly as possible depending on system capacity. */
+  generationCadence?: GooglePrivacyDlpV2DiscoveryVertexDatasetGenerationCadence | undefined;
+  /** Required. The datasets the discovery cadence applies to. The first target with a matching filter will be the one to apply to a dataset. */
+  filter?: GooglePrivacyDlpV2DiscoveryVertexDatasetFilter | undefined;
+}
+/** Message defining the location of a BigQuery table with the projectId inferred from the parent project. */
+export interface GooglePrivacyDlpV2TableReference {
+  /** Dataset ID of the table. */
+  datasetId?: string | undefined;
+  /** The Google Cloud project ID of the project containing the table. If omitted, the project ID is inferred from the parent project. This field is required if the parent resource is an organization. */
+  projectId?: string | undefined;
+  /** Name of the table. */
+  tableId?: string | undefined;
+}
+/** A pattern to match against one or more tables, datasets, or projects that contain BigQuery tables. At least one pattern must be specified. Regular expressions use RE2 [syntax](https://github.com/google/re2/wiki/Syntax); a guide can be found under the google/re2 repository on GitHub. */
+export interface GooglePrivacyDlpV2BigQueryRegex {
+  /** If unset, this property matches all datasets. */
+  datasetIdRegex?: string | undefined;
+  /** For organizations, if unset, will match all projects. Has no effect for data profile configurations created within a project. */
+  projectIdRegex?: string | undefined;
+  /** If unset, this property matches all tables. */
+  tableIdRegex?: string | undefined;
+}
+export type GooglePrivacyDlpV2BigQueryRegexList = Array<GooglePrivacyDlpV2BigQueryRegex>;
+/** A collection of regular expressions to determine what tables to match against. */
+export interface GooglePrivacyDlpV2BigQueryRegexes {
+  /** A single BigQuery regular expression pattern to match against one or more tables, datasets, or projects that contain BigQuery tables. */
+  patterns?: GooglePrivacyDlpV2BigQueryRegexList | undefined;
+}
+/** Specifies a collection of BigQuery tables. Used for Discovery. */
+export interface GooglePrivacyDlpV2BigQueryTableCollection {
+  /** A collection of regular expressions to match a BigQuery table against. */
+  includeRegexes?: GooglePrivacyDlpV2BigQueryRegexes | undefined;
+}
+/** Catch-all for all other tables not specified by other filters. Should always be last, except for single-table configurations, which will only have a TableReference target. */
+export type GooglePrivacyDlpV2AllOtherBigQueryTables = GooglePrivacyDlpV2ActivateJobTriggerRequest;
+/** Determines what tables will have profiles generated within an organization or project. Includes the ability to filter by regular expression patterns on project ID, dataset ID, and table ID. */
+export interface GooglePrivacyDlpV2DiscoveryBigQueryFilter {
+  /** The table to scan. Discovery configurations including this can only include one DiscoveryTarget (the DiscoveryTarget with this TableReference). */
+  tableReference?: GooglePrivacyDlpV2TableReference | undefined;
+  /** A specific set of tables for this filter to apply to. A table collection must be specified in only one filter per config. If a table id or dataset is empty, Cloud DLP assumes all tables in that collection must be profiled. Must specify a project ID. */
+  tables?: GooglePrivacyDlpV2BigQueryTableCollection | undefined;
+  /** Catch-all. This should always be the last filter in the list because anything above it will apply first. Should only appear once in a configuration. If none is specified, a default one will be added automatically. */
+  otherTables?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
+}
+export type GooglePrivacyDlpV2DiscoveryTableModifiedCadenceTypesItemEnum =
+  | "TABLE_MODIFICATION_UNSPECIFIED"
+  | "TABLE_MODIFIED_TIMESTAMP";
+export type GooglePrivacyDlpV2DiscoveryTableModifiedCadenceTypesItemEnumList = Array<
+  GooglePrivacyDlpV2DiscoveryTableModifiedCadenceTypesItemEnum | (string & {})
+>;
+export type GooglePrivacyDlpV2DiscoveryTableModifiedCadenceFrequencyEnum =
+  | "UPDATE_FREQUENCY_UNSPECIFIED"
+  | "UPDATE_FREQUENCY_NEVER"
+  | "UPDATE_FREQUENCY_DAILY"
+  | "UPDATE_FREQUENCY_MONTHLY";
+/** The cadence at which to update data profiles when a table is modified. */
+export interface GooglePrivacyDlpV2DiscoveryTableModifiedCadence {
+  /** The type of events to consider when deciding if the table has been modified and should have the profile updated. Defaults to MODIFIED_TIMESTAMP. */
+  types?: GooglePrivacyDlpV2DiscoveryTableModifiedCadenceTypesItemEnumList | undefined;
+  /** How frequently data profiles can be updated when tables are modified. Defaults to never. */
+  frequency?:
+    | GooglePrivacyDlpV2DiscoveryTableModifiedCadenceFrequencyEnum
+    | (string & {})
+    | undefined;
+}
+export type GooglePrivacyDlpV2DiscoveryGenerationCadenceRefreshFrequencyEnum =
+  | "UPDATE_FREQUENCY_UNSPECIFIED"
+  | "UPDATE_FREQUENCY_NEVER"
+  | "UPDATE_FREQUENCY_DAILY"
+  | "UPDATE_FREQUENCY_MONTHLY";
+export type GooglePrivacyDlpV2DiscoverySchemaModifiedCadenceFrequencyEnum =
+  | "UPDATE_FREQUENCY_UNSPECIFIED"
+  | "UPDATE_FREQUENCY_NEVER"
+  | "UPDATE_FREQUENCY_DAILY"
+  | "UPDATE_FREQUENCY_MONTHLY";
+export type GooglePrivacyDlpV2DiscoverySchemaModifiedCadenceTypesItemEnum =
+  | "SCHEMA_MODIFICATION_UNSPECIFIED"
+  | "SCHEMA_NEW_COLUMNS"
+  | "SCHEMA_REMOVED_COLUMNS";
+export type GooglePrivacyDlpV2DiscoverySchemaModifiedCadenceTypesItemEnumList = Array<
+  GooglePrivacyDlpV2DiscoverySchemaModifiedCadenceTypesItemEnum | (string & {})
+>;
+/** The cadence at which to update data profiles when a schema is modified. */
+export interface GooglePrivacyDlpV2DiscoverySchemaModifiedCadence {
+  /** How frequently profiles may be updated when schemas are modified. Defaults to monthly. */
+  frequency?:
+    | GooglePrivacyDlpV2DiscoverySchemaModifiedCadenceFrequencyEnum
+    | (string & {})
+    | undefined;
+  /** The type of events to consider when deciding if the table's schema has been modified and should have the profile updated. Defaults to NEW_COLUMNS. */
+  types?: GooglePrivacyDlpV2DiscoverySchemaModifiedCadenceTypesItemEnumList | undefined;
+}
+/** What must take place for a profile to be updated and how frequently it should occur. New tables are scanned as quickly as possible depending on system capacity. */
+export interface GooglePrivacyDlpV2DiscoveryGenerationCadence {
+  /** Governs when to update data profiles when a table is modified. */
+  tableModifiedCadence?: GooglePrivacyDlpV2DiscoveryTableModifiedCadence | undefined;
+  /** Governs when to update data profiles when the inspection rules defined by the `InspectTemplate` change. If not set, changing the template will not cause a data profile to update. */
+  inspectTemplateModifiedCadence?:
+    | GooglePrivacyDlpV2DiscoveryInspectTemplateModifiedCadence
+    | undefined;
+  /** Frequency at which profiles should be updated, regardless of whether the underlying resource has changed. Defaults to never. */
+  refreshFrequency?:
+    | GooglePrivacyDlpV2DiscoveryGenerationCadenceRefreshFrequencyEnum
+    | (string & {})
+    | undefined;
+  /** Governs when to update data profiles when a schema is modified. */
+  schemaModifiedCadence?: GooglePrivacyDlpV2DiscoverySchemaModifiedCadence | undefined;
+}
+export type GooglePrivacyDlpV2DiscoveryBigQueryConditionsTypeCollectionEnum =
+  | "BIG_QUERY_COLLECTION_UNSPECIFIED"
+  | "BIG_QUERY_COLLECTION_ALL_TYPES"
+  | "BIG_QUERY_COLLECTION_ONLY_SUPPORTED_TYPES";
+export type GooglePrivacyDlpV2BigQueryTableTypesTypesItemEnum =
+  | "BIG_QUERY_TABLE_TYPE_UNSPECIFIED"
+  | "BIG_QUERY_TABLE_TYPE_TABLE"
+  | "BIG_QUERY_TABLE_TYPE_EXTERNAL_BIG_LAKE"
+  | "BIG_QUERY_TABLE_TYPE_SNAPSHOT";
+export type GooglePrivacyDlpV2BigQueryTableTypesTypesItemEnumList = Array<
+  GooglePrivacyDlpV2BigQueryTableTypesTypesItemEnum | (string & {})
+>;
+/** The types of BigQuery tables supported by Cloud DLP. */
+export interface GooglePrivacyDlpV2BigQueryTableTypes {
+  /** A set of BigQuery table types. */
+  types?: GooglePrivacyDlpV2BigQueryTableTypesTypesItemEnumList | undefined;
+}
+/** There is an OR relationship between these attributes. They are used to determine if a table should be scanned or not in Discovery. */
+export interface GooglePrivacyDlpV2OrConditions {
+  /** Minimum number of rows that should be present before Cloud DLP profiles a table */
+  minRowCount?: number | undefined;
+  /** Minimum age a table must have before Cloud DLP can profile it. Value must be 1 hour or greater. */
+  minAge?: string | undefined;
+}
+/** Requirements that must be true before a table is scanned in discovery for the first time. There is an AND relationship between the top-level attributes. Additionally, minimum conditions with an OR relationship that must be met before Cloud DLP scans a table can be set (like a minimum row count or a minimum table age). */
+export interface GooglePrivacyDlpV2DiscoveryBigQueryConditions {
+  /** Restrict discovery to categories of table types. */
+  typeCollection?:
+    | GooglePrivacyDlpV2DiscoveryBigQueryConditionsTypeCollectionEnum
+    | (string & {})
+    | undefined;
+  /** BigQuery table must have been created after this date. Used to avoid backfilling. */
+  createdAfter?: string | undefined;
+  /** Restrict discovery to specific table types. */
+  types?: GooglePrivacyDlpV2BigQueryTableTypes | undefined;
+  /** At least one of the conditions must be true for a table to be scanned. */
+  orConditions?: GooglePrivacyDlpV2OrConditions | undefined;
+}
+/** Target used to match against for discovery with BigQuery tables */
+export interface GooglePrivacyDlpV2BigQueryDiscoveryTarget {
+  /** Tables that match this filter will not have profiles created. */
+  disabled?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
+  /** Required. The tables the discovery cadence applies to. The first target with a matching filter will be the one to apply to a table. */
+  filter?: GooglePrivacyDlpV2DiscoveryBigQueryFilter | undefined;
+  /** How often and when to update profiles. New tables that match both the filter and conditions are scanned as quickly as possible depending on system capacity. */
+  cadence?: GooglePrivacyDlpV2DiscoveryGenerationCadence | undefined;
+  /** In addition to matching the filter, these conditions must be true before a profile is generated. */
+  conditions?: GooglePrivacyDlpV2DiscoveryBigQueryConditions | undefined;
+}
+export type GooglePrivacyDlpV2DiscoveryCloudStorageConditionsIncludedObjectAttributesItemEnum =
+  | "CLOUD_STORAGE_OBJECT_ATTRIBUTE_UNSPECIFIED"
+  | "ALL_SUPPORTED_OBJECTS"
+  | "STANDARD"
+  | "NEARLINE"
+  | "COLDLINE"
+  | "ARCHIVE"
+  | "REGIONAL"
+  | "MULTI_REGIONAL"
+  | "DURABLE_REDUCED_AVAILABILITY";
+export type GooglePrivacyDlpV2DiscoveryCloudStorageConditionsIncludedObjectAttributesItemEnumList =
+  Array<
+    | GooglePrivacyDlpV2DiscoveryCloudStorageConditionsIncludedObjectAttributesItemEnum
+    | (string & {})
+  >;
+export type GooglePrivacyDlpV2DiscoveryCloudStorageConditionsIncludedBucketAttributesItemEnum =
+  | "CLOUD_STORAGE_BUCKET_ATTRIBUTE_UNSPECIFIED"
+  | "ALL_SUPPORTED_BUCKETS"
+  | "AUTOCLASS_DISABLED"
+  | "AUTOCLASS_ENABLED";
+export type GooglePrivacyDlpV2DiscoveryCloudStorageConditionsIncludedBucketAttributesItemEnumList =
+  Array<
+    | GooglePrivacyDlpV2DiscoveryCloudStorageConditionsIncludedBucketAttributesItemEnum
+    | (string & {})
+  >;
+/** Requirements that must be true before a Cloud Storage bucket or object is scanned in discovery for the first time. There is an AND relationship between the top-level attributes. */
+export interface GooglePrivacyDlpV2DiscoveryCloudStorageConditions {
+  /** Required. Only objects with the specified attributes will be scanned. If an object has one of the specified attributes but is inside an excluded bucket, it will not be scanned. Defaults to [ALL_SUPPORTED_OBJECTS]. A profile will be created even if no objects match the included_object_attributes. */
+  includedObjectAttributes?:
+    | GooglePrivacyDlpV2DiscoveryCloudStorageConditionsIncludedObjectAttributesItemEnumList
+    | undefined;
+  /** Required. Only objects with the specified attributes will be scanned. Defaults to [ALL_SUPPORTED_BUCKETS] if unset. */
+  includedBucketAttributes?:
+    | GooglePrivacyDlpV2DiscoveryCloudStorageConditionsIncludedBucketAttributesItemEnumList
+    | undefined;
+}
+/** Requirements that must be true before a file store is scanned in discovery for the first time. There is an AND relationship between the top-level attributes. */
+export interface GooglePrivacyDlpV2DiscoveryFileStoreConditions {
+  /** Optional. Minimum age a file store must have. If set, the value must be 1 hour or greater. */
+  minAge?: string | undefined;
+  /** Optional. File store must have been created after this date. Used to avoid backfilling. */
+  createdAfter?: string | undefined;
+  /** Optional. Cloud Storage conditions. */
+  cloudStorageConditions?: GooglePrivacyDlpV2DiscoveryCloudStorageConditions | undefined;
+}
+/** Identifies a single Cloud Storage bucket. */
+export interface GooglePrivacyDlpV2CloudStorageResourceReference {
+  /** Required. If within a project-level config, then this must match the config's project id. */
+  projectId?: string | undefined;
+  /** Required. The bucket to scan. */
+  bucketName?: string | undefined;
+}
+/** A pattern to match against one or more file stores. At least one pattern must be specified. Regular expressions use RE2 [syntax](https://github.com/google/re2/wiki/Syntax); a guide can be found under the google/re2 repository on GitHub. */
+export interface GooglePrivacyDlpV2CloudStorageRegex {
+  /** Optional. Regex to test the bucket name against. If empty, all buckets match. Example: "marketing2021" or "(marketing)\d{4}" will both match the bucket gs://marketing2021 */
+  bucketNameRegex?: string | undefined;
+  /** Optional. For organizations, if unset, will match all projects. */
+  projectIdRegex?: string | undefined;
+}
+/** A pattern to match against one or more file stores. */
+export interface GooglePrivacyDlpV2FileStoreRegex {
+  /** Optional. Regex for Cloud Storage. */
+  cloudStorageRegex?: GooglePrivacyDlpV2CloudStorageRegex | undefined;
+}
+export type GooglePrivacyDlpV2FileStoreRegexList = Array<GooglePrivacyDlpV2FileStoreRegex>;
+/** A collection of regular expressions to determine what file store to match against. */
+export interface GooglePrivacyDlpV2FileStoreRegexes {
+  /** Required. The group of regular expression patterns to match against one or more file stores. Maximum of 100 entries. The sum of all regular expression's length can't exceed 10 KiB. */
+  patterns?: GooglePrivacyDlpV2FileStoreRegexList | undefined;
+}
+/** A single tag to filter against. */
+export interface GooglePrivacyDlpV2TagFilter {
+  /** The namespaced name for the tag key. Must be in the format `{parent_id}/{tag_key_short_name}`, for example, "123456/sensitive" for an organization parent, or "my-project/sensitive" for a project parent. */
+  namespacedTagKey?: string | undefined;
+  /** The namespaced name for the tag value. Must be in the format `{parent_id}/{tag_key_short_name}/{short_name}`, for example, "123456/environment/prod" for an organization parent, or "my-project/environment/prod" for a project parent. */
+  namespacedTagValue?: string | undefined;
+}
+export type GooglePrivacyDlpV2TagFilterList = Array<GooglePrivacyDlpV2TagFilter>;
+/** Tags to match against for filtering. */
+export interface GooglePrivacyDlpV2TagFilters {
+  /** Required. A resource must match ALL of the specified tag filters to be included in the collection. */
+  tagFilters?: GooglePrivacyDlpV2TagFilterList | undefined;
+}
+/** Match file stores (e.g. buckets) using filters. */
+export interface GooglePrivacyDlpV2FileStoreCollection {
+  /** Optional. A collection of regular expressions to match a file store against. */
+  includeRegexes?: GooglePrivacyDlpV2FileStoreRegexes | undefined;
+  /** Optional. To be included in the collection, a resource must meet all of the following requirements: - If tag filters are provided, match all provided tag filters. - If one or more patterns are specified, match at least one pattern. For a resource to match the tag filters, the resource must have all of the provided tags attached. Tags refer to Resource Manager tags bound to the resource or its ancestors. For more information, see [Manage schedules](https://docs.cloud.google.com/sensitive-data-protection/docs/profile-project-cloud-storage#manage-schedules). */
+  includeTags?: GooglePrivacyDlpV2TagFilters | undefined;
+}
+/** Determines which buckets will have profiles generated within an organization or project. Includes the ability to filter by regular expression patterns on project ID and bucket name. */
+export interface GooglePrivacyDlpV2DiscoveryCloudStorageFilter {
+  /** Optional. The bucket to scan. Targets including this can only include one target (the target with this bucket). This enables profiling the contents of a single bucket, while the other options allow for easy profiling of many bucets within a project or an organization. */
+  cloudStorageResourceReference?: GooglePrivacyDlpV2CloudStorageResourceReference | undefined;
+  /** Optional. A specific set of buckets for this filter to apply to. */
+  collection?: GooglePrivacyDlpV2FileStoreCollection | undefined;
+  /** Optional. Catch-all. This should always be the last target in the list because anything above it will apply first. Should only appear once in a configuration. If none is specified, a default one will be added automatically. */
+  others?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
+}
+export type GooglePrivacyDlpV2DiscoveryCloudStorageGenerationCadenceRefreshFrequencyEnum =
+  | "UPDATE_FREQUENCY_UNSPECIFIED"
+  | "UPDATE_FREQUENCY_NEVER"
+  | "UPDATE_FREQUENCY_DAILY"
+  | "UPDATE_FREQUENCY_MONTHLY";
+/** How often existing buckets should have their profiles refreshed. New buckets are scanned as quickly as possible depending on system capacity. */
+export interface GooglePrivacyDlpV2DiscoveryCloudStorageGenerationCadence {
+  /** Optional. Data changes in Cloud Storage can't trigger reprofiling. If you set this field, profiles are refreshed at this frequency regardless of whether the underlying buckets have changed. Defaults to never. */
+  refreshFrequency?:
+    | GooglePrivacyDlpV2DiscoveryCloudStorageGenerationCadenceRefreshFrequencyEnum
+    | (string & {})
+    | undefined;
+  /** Optional. Governs when to update data profiles when the inspection rules defined by the `InspectTemplate` change. If not set, changing the template will not cause a data profile to update. */
+  inspectTemplateModifiedCadence?:
+    | GooglePrivacyDlpV2DiscoveryInspectTemplateModifiedCadence
+    | undefined;
+}
+/** Target used to match against for discovery with Cloud Storage buckets. */
+export interface GooglePrivacyDlpV2CloudStorageDiscoveryTarget {
+  /** Optional. In addition to matching the filter, these conditions must be true before a profile is generated. */
+  conditions?: GooglePrivacyDlpV2DiscoveryFileStoreConditions | undefined;
+  /** Optional. Disable profiling for buckets that match this filter. */
+  disabled?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
+  /** Required. The buckets the generation_cadence applies to. The first target with a matching filter will be the one to apply to a bucket. */
+  filter?: GooglePrivacyDlpV2DiscoveryCloudStorageFilter | undefined;
+  /** Optional. How often and when to update profiles. New buckets that match both the filter and conditions are scanned as quickly as possible depending on system capacity. */
+  generationCadence?: GooglePrivacyDlpV2DiscoveryCloudStorageGenerationCadence | undefined;
+}
+/** Match database resources not covered by any other filter. */
+export type GooglePrivacyDlpV2AllOtherDatabaseResources =
+  GooglePrivacyDlpV2ActivateJobTriggerRequest;
+/** Identifies a single database resource, like a table within a database. */
+export interface GooglePrivacyDlpV2DatabaseResourceReference {
+  /** Required. Name of a database resource, for example, a table within the database. */
+  databaseResource?: string | undefined;
+  /** Required. If within a project-level config, then this must match the config's project ID. */
+  projectId?: string | undefined;
+  /** Required. Name of a database within the instance. */
+  database?: string | undefined;
+  /** Required. The instance where this resource is located. For example: Cloud SQL instance ID. */
+  instance?: string | undefined;
+}
+/** A pattern to match against one or more database resources. At least one pattern must be specified. Regular expressions use RE2 [syntax](https://github.com/google/re2/wiki/Syntax); a guide can be found under the google/re2 repository on GitHub. */
+export interface GooglePrivacyDlpV2DatabaseResourceRegex {
+  /** Regex to test the database resource's name against. An example of a database resource name is a table's name. Other database resource names like view names could be included in the future. If empty, all database resources match. */
+  databaseResourceNameRegex?: string | undefined;
+  /** Regex to test the database name against. If empty, all databases match. */
+  databaseRegex?: string | undefined;
+  /** For organizations, if unset, will match all projects. Has no effect for configurations created within a project. */
+  projectIdRegex?: string | undefined;
+  /** Regex to test the instance name against. If empty, all instances match. */
+  instanceRegex?: string | undefined;
+}
+export type GooglePrivacyDlpV2DatabaseResourceRegexList =
+  Array<GooglePrivacyDlpV2DatabaseResourceRegex>;
+/** A collection of regular expressions to determine what database resources to match against. */
+export interface GooglePrivacyDlpV2DatabaseResourceRegexes {
+  /** A group of regular expression patterns to match against one or more database resources. Maximum of 100 entries. The sum of all regular expression's length can't exceed 10 KiB. */
+  patterns?: GooglePrivacyDlpV2DatabaseResourceRegexList | undefined;
+}
+/** Match database resources using regex filters. Examples of database resources are tables, views, and stored procedures. */
+export interface GooglePrivacyDlpV2DatabaseResourceCollection {
+  /** A collection of regular expressions to match a database resource against. */
+  includeRegexes?: GooglePrivacyDlpV2DatabaseResourceRegexes | undefined;
+}
+/** Determines what tables will have profiles generated within an organization or project. Includes the ability to filter by regular expression patterns on project ID, location, instance, database, and database resource name. */
+export interface GooglePrivacyDlpV2DiscoveryCloudSqlFilter {
+  /** Catch-all. This should always be the last target in the list because anything above it will apply first. Should only appear once in a configuration. If none is specified, a default one will be added automatically. */
+  others?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
+  /** The database resource to scan. Targets including this can only include one target (the target with this database resource reference). */
+  databaseResourceReference?: GooglePrivacyDlpV2DatabaseResourceReference | undefined;
+  /** A specific set of database resources for this filter to apply to. */
+  collection?: GooglePrivacyDlpV2DatabaseResourceCollection | undefined;
+}
+export type GooglePrivacyDlpV2SchemaModifiedCadenceTypesItemEnum =
+  | "SQL_SCHEMA_MODIFICATION_UNSPECIFIED"
+  | "NEW_COLUMNS"
+  | "REMOVED_COLUMNS";
+export type GooglePrivacyDlpV2SchemaModifiedCadenceTypesItemEnumList = Array<
+  GooglePrivacyDlpV2SchemaModifiedCadenceTypesItemEnum | (string & {})
+>;
+export type GooglePrivacyDlpV2SchemaModifiedCadenceFrequencyEnum =
+  | "UPDATE_FREQUENCY_UNSPECIFIED"
+  | "UPDATE_FREQUENCY_NEVER"
+  | "UPDATE_FREQUENCY_DAILY"
+  | "UPDATE_FREQUENCY_MONTHLY";
+/** How frequently to modify the profile when the table's schema is modified. */
+export interface GooglePrivacyDlpV2SchemaModifiedCadence {
+  /** The types of schema modifications to consider. Defaults to NEW_COLUMNS. */
+  types?: GooglePrivacyDlpV2SchemaModifiedCadenceTypesItemEnumList | undefined;
+  /** Frequency to regenerate data profiles when the schema is modified. Defaults to monthly. */
+  frequency?: GooglePrivacyDlpV2SchemaModifiedCadenceFrequencyEnum | (string & {}) | undefined;
+}
+export type GooglePrivacyDlpV2DiscoveryCloudSqlGenerationCadenceRefreshFrequencyEnum =
+  | "UPDATE_FREQUENCY_UNSPECIFIED"
+  | "UPDATE_FREQUENCY_NEVER"
+  | "UPDATE_FREQUENCY_DAILY"
+  | "UPDATE_FREQUENCY_MONTHLY";
+/** How often existing tables should have their profiles refreshed. New tables are scanned as quickly as possible depending on system capacity. */
+export interface GooglePrivacyDlpV2DiscoveryCloudSqlGenerationCadence {
+  /** When to reprofile if the schema has changed. */
+  schemaModifiedCadence?: GooglePrivacyDlpV2SchemaModifiedCadence | undefined;
+  /** Governs when to update data profiles when the inspection rules defined by the `InspectTemplate` change. If not set, changing the template will not cause a data profile to update. */
+  inspectTemplateModifiedCadence?:
+    | GooglePrivacyDlpV2DiscoveryInspectTemplateModifiedCadence
+    | undefined;
+  /** Data changes (non-schema changes) in Cloud SQL tables can't trigger reprofiling. If you set this field, profiles are refreshed at this frequency regardless of whether the underlying tables have changed. Defaults to never. */
+  refreshFrequency?:
+    | GooglePrivacyDlpV2DiscoveryCloudSqlGenerationCadenceRefreshFrequencyEnum
+    | (string & {})
+    | undefined;
+}
+export type GooglePrivacyDlpV2DiscoveryCloudSqlConditionsDatabaseEnginesItemEnum =
+  | "DATABASE_ENGINE_UNSPECIFIED"
+  | "ALL_SUPPORTED_DATABASE_ENGINES"
+  | "MYSQL"
+  | "POSTGRES";
+export type GooglePrivacyDlpV2DiscoveryCloudSqlConditionsDatabaseEnginesItemEnumList = Array<
+  GooglePrivacyDlpV2DiscoveryCloudSqlConditionsDatabaseEnginesItemEnum | (string & {})
+>;
+export type GooglePrivacyDlpV2DiscoveryCloudSqlConditionsTypesItemEnum =
+  | "DATABASE_RESOURCE_TYPE_UNSPECIFIED"
+  | "DATABASE_RESOURCE_TYPE_ALL_SUPPORTED_TYPES"
+  | "DATABASE_RESOURCE_TYPE_TABLE";
+export type GooglePrivacyDlpV2DiscoveryCloudSqlConditionsTypesItemEnumList = Array<
+  GooglePrivacyDlpV2DiscoveryCloudSqlConditionsTypesItemEnum | (string & {})
+>;
+/** Requirements that must be true before a table is profiled for the first time. */
+export interface GooglePrivacyDlpV2DiscoveryCloudSqlConditions {
+  /** Optional. Database engines that should be profiled. Optional. Defaults to ALL_SUPPORTED_DATABASE_ENGINES if unspecified. */
+  databaseEngines?:
+    | GooglePrivacyDlpV2DiscoveryCloudSqlConditionsDatabaseEnginesItemEnumList
+    | undefined;
+  /** Data profiles will only be generated for the database resource types specified in this field. If not specified, defaults to [DATABASE_RESOURCE_TYPE_ALL_SUPPORTED_TYPES]. */
+  types?: GooglePrivacyDlpV2DiscoveryCloudSqlConditionsTypesItemEnumList | undefined;
+}
+/** Target used to match against for discovery with Cloud SQL tables. */
+export interface GooglePrivacyDlpV2CloudSqlDiscoveryTarget {
+  /** Required. The tables the discovery cadence applies to. The first target with a matching filter will be the one to apply to a table. */
+  filter?: GooglePrivacyDlpV2DiscoveryCloudSqlFilter | undefined;
+  /** How often and when to update profiles. New tables that match both the filter and conditions are scanned as quickly as possible depending on system capacity. */
+  generationCadence?: GooglePrivacyDlpV2DiscoveryCloudSqlGenerationCadence | undefined;
+  /** In addition to matching the filter, these conditions must be true before a profile is generated. */
+  conditions?: GooglePrivacyDlpV2DiscoveryCloudSqlConditions | undefined;
+  /** Disable profiling for database resources that match this filter. */
+  disabled?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
+}
+/** Discovery target for credentials and secrets in cloud resource metadata. This target does not include any filtering or frequency controls. Cloud DLP will scan cloud resource metadata for secrets daily. No inspect template should be included in the discovery config for a security benchmarks scan. Instead, the built-in list of secrets and credentials infoTypes will be used (see https://docs.cloud.google.com/sensitive-data-protection/docs/infotypes-reference#credentials_and_secrets). Credentials and secrets discovered will be reported as vulnerabilities to Security Command Center. */
+export type GooglePrivacyDlpV2SecretsDiscoveryTarget = GooglePrivacyDlpV2ActivateJobTriggerRequest;
+/** Target used to match against for Discovery. */
+export interface GooglePrivacyDlpV2DiscoveryTarget {
+  /** Other clouds target for discovery. The first target to match a resource will be the one applied. */
+  otherCloudTarget?: GooglePrivacyDlpV2OtherCloudDiscoveryTarget | undefined;
+  /** Vertex AI dataset target for Discovery. The first target to match a dataset will be the one applied. Note that discovery for Vertex AI can incur Cloud Storage Class B operation charges for storage.objects.get operations and retrieval fees. For more information, see [Cloud Storage pricing](https://cloud.google.com/storage/pricing#price-tables). Note that discovery for Vertex AI dataset will not be able to scan images unless DiscoveryConfig.processing_location.image_fallback_location has multi_region_processing or global_processing configured. */
+  vertexDatasetTarget?: GooglePrivacyDlpV2VertexDatasetDiscoveryTarget | undefined;
+  /** BigQuery target for Discovery. The first target to match a table will be the one applied. */
+  bigQueryTarget?: GooglePrivacyDlpV2BigQueryDiscoveryTarget | undefined;
+  /** Cloud Storage target for Discovery. The first target to match a table will be the one applied. */
+  cloudStorageTarget?: GooglePrivacyDlpV2CloudStorageDiscoveryTarget | undefined;
+  /** Cloud SQL target for Discovery. The first target to match a table will be the one applied. */
+  cloudSqlTarget?: GooglePrivacyDlpV2CloudSqlDiscoveryTarget | undefined;
+  /** Discovery target that looks for credentials and secrets stored in cloud resource metadata and reports them as vulnerabilities to Security Command Center. Only one target of this type is allowed. */
+  secretsTarget?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
+}
+export type GooglePrivacyDlpV2DiscoveryTargetList = Array<GooglePrivacyDlpV2DiscoveryTarget>;
 /** The location to begin a discovery scan. Denotes an organization ID or folder ID within an organization. */
 export interface GooglePrivacyDlpV2DiscoveryStartingLocation {
   /** The ID of the folder within an organization to be scanned. */
@@ -2473,46 +2457,62 @@ export interface GooglePrivacyDlpV2DiscoveryStartingLocation {
 }
 /** Project and scan location information. Only set when the parent is an org. */
 export interface GooglePrivacyDlpV2OrgConfig {
-  /** The project that will run the scan. The DLP service account that exists within this project must have access to all resources that are profiled, and the DLP API must be enabled. */
-  projectId?: string | undefined;
   /** The data to scan: folder, org, or project */
   location?: GooglePrivacyDlpV2DiscoveryStartingLocation | undefined;
+  /** The project that will run the scan. The DLP service account that exists within this project must have access to all resources that are profiled, and the DLP API must be enabled. */
+  projectId?: string | undefined;
 }
+/** The AWS starting location for discovery. */
+export interface GooglePrivacyDlpV2AwsDiscoveryStartingLocation {
+  /** The AWS account ID that this discovery config applies to. Within an AWS organization, you can find the AWS account ID inside an AWS account ARN. Example: arn:{partition}:organizations::{management_account_id}:account/{org_id}/{account_id} */
+  accountId?: string | undefined;
+  /** All AWS assets stored in Asset Inventory that didn't match other AWS discovery configs. */
+  allAssetInventoryAssets?: boolean | undefined;
+}
+/** The other cloud starting location for discovery. */
+export interface GooglePrivacyDlpV2OtherCloudDiscoveryStartingLocation {
+  /** The AWS starting location for discovery. */
+  awsLocation?: GooglePrivacyDlpV2AwsDiscoveryStartingLocation | undefined;
+}
+export type GooglePrivacyDlpV2DiscoveryConfigStatusEnum =
+  | "STATUS_UNSPECIFIED"
+  | "RUNNING"
+  | "PAUSED";
 /** Configuration for discovery to scan resources for profile generation. Only one discovery configuration may exist per organization, folder, or project. The generated data profiles are retained according to the [data retention policy] (https://docs.cloud.google.com/sensitive-data-protection/docs/data-profiles#retention). */
 export interface GooglePrivacyDlpV2DiscoveryConfig {
-  /** Display name (max 100 chars) */
-  displayName?: string | undefined;
-  /** Target to match against for determining what to scan and how frequently. */
-  targets?: GooglePrivacyDlpV2DiscoveryTargetList | undefined;
-  /** Detection logic for profile generation. Not all template features are used by Discovery. FindingLimits, include_quote and exclude_info_types have no impact on Discovery. Multiple templates may be provided if there is data in multiple regions. At most one template must be specified per-region (including "global"). Each region is scanned using the applicable template. If no region-specific template is specified, but a "global" template is specified, it will be copied to that region and used instead. If no global or region-specific template is provided for a region with data, that region's data will not be scanned. For more information, see https://docs.cloud.google.com/sensitive-data-protection/docs/data-profiles#data-residency. */
-  inspectTemplates?: StringList | undefined;
-  /** Actions to execute at the completion of scanning. */
-  actions?: GooglePrivacyDlpV2DataProfileActionList | undefined;
-  /** Required. A status for this configuration. */
-  status?: GooglePrivacyDlpV2DiscoveryConfigStatusEnum | (string & {}) | undefined;
-  /** Output only. The timestamp of the last time this config was executed. */
-  lastRunTime?: string | undefined;
   /** Optional. Processing location configuration. Vertex AI dataset scanning will set processing_location.image_fallback_type to MultiRegionProcessing by default. */
   processingLocation?: GooglePrivacyDlpV2ProcessingLocation | undefined;
-  /** Output only. The creation timestamp of a DiscoveryConfig. */
-  createTime?: string | undefined;
-  /** Must be set only when scanning other clouds. */
-  otherCloudStartingLocation?: GooglePrivacyDlpV2OtherCloudDiscoveryStartingLocation | undefined;
-  /** Output only. A stream of errors encountered when the config was activated. Repeated errors may result in the config automatically being paused. Output only field. Will return the last 100 errors. Whenever the config is modified this list will be cleared. */
-  errors?: GooglePrivacyDlpV2ErrorList | undefined;
-  /** Output only. The last update timestamp of a DiscoveryConfig. */
-  updateTime?: string | undefined;
-  /** Output only. Unique resource name for the DiscoveryConfig, assigned by the service when the DiscoveryConfig is created, for example `projects/dlp-test-project/locations/global/discoveryConfigs/53234423`. */
-  name?: string | undefined;
+  /** Actions to execute at the completion of scanning. */
+  actions?: GooglePrivacyDlpV2DataProfileActionList | undefined;
+  /** Target to match against for determining what to scan and how frequently. */
+  targets?: GooglePrivacyDlpV2DiscoveryTargetList | undefined;
+  /** Display name (max 100 chars) */
+  displayName?: string | undefined;
   /** Only set when the parent is an org. */
   orgConfig?: GooglePrivacyDlpV2OrgConfig | undefined;
+  /** Output only. Unique resource name for the DiscoveryConfig, assigned by the service when the DiscoveryConfig is created, for example `projects/dlp-test-project/locations/global/discoveryConfigs/53234423`. */
+  name?: string | undefined;
+  /** Output only. The timestamp of the last time this config was executed. */
+  lastRunTime?: string | undefined;
+  /** Output only. A stream of errors encountered when the config was activated. Repeated errors may result in the config automatically being paused. Output only field. Will return the last 100 errors. Whenever the config is modified this list will be cleared. */
+  errors?: GooglePrivacyDlpV2ErrorList | undefined;
+  /** Detection logic for profile generation. Not all template features are used by Discovery. FindingLimits, include_quote and exclude_info_types have no impact on Discovery. Multiple templates may be provided if there is data in multiple regions. At most one template must be specified per-region (including "global"). Each region is scanned using the applicable template. If no region-specific template is specified, but a "global" template is specified, it will be copied to that region and used instead. If no global or region-specific template is provided for a region with data, that region's data will not be scanned. For more information, see https://docs.cloud.google.com/sensitive-data-protection/docs/data-profiles#data-residency. */
+  inspectTemplates?: StringList | undefined;
+  /** Output only. The last update timestamp of a DiscoveryConfig. */
+  updateTime?: string | undefined;
+  /** Must be set only when scanning other clouds. */
+  otherCloudStartingLocation?: GooglePrivacyDlpV2OtherCloudDiscoveryStartingLocation | undefined;
+  /** Output only. The creation timestamp of a DiscoveryConfig. */
+  createTime?: string | undefined;
+  /** Required. A status for this configuration. */
+  status?: GooglePrivacyDlpV2DiscoveryConfigStatusEnum | (string & {}) | undefined;
 }
 /** Request message for CreateDiscoveryConfig. */
 export interface GooglePrivacyDlpV2CreateDiscoveryConfigRequest {
-  /** The config ID can contain uppercase and lowercase letters, numbers, and hyphens; that is, it must match the regular expression: `[a-zA-Z\d-_]+`. The maximum length is 100 characters. Can be empty to allow the system to generate one. */
-  configId?: string | undefined;
   /** Required. The DiscoveryConfig to create. */
   discoveryConfig?: GooglePrivacyDlpV2DiscoveryConfig | undefined;
+  /** The config ID can contain uppercase and lowercase letters, numbers, and hyphens; that is, it must match the regular expression: `[a-zA-Z\d-_]+`. The maximum length is 100 characters. Can be empty to allow the system to generate one. */
+  configId?: string | undefined;
 }
 export interface CreateOrganizationsLocationsDiscoveryConfigsRequest extends GooglePrivacyDlpV2CreateDiscoveryConfigRequest {
   /** Required. Parent resource name. The format of this value varies depending on the scope of the request (project or organization): + Projects scope: `projects/{project_id}/locations/{location_id}` + Organizations scope: `organizations/{org_id}/locations/{location_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
@@ -2522,55 +2522,55 @@ export interface CreateOrganizationsLocationsInspectTemplatesRequest extends Goo
   /** Required. Parent resource name. The format of this value varies depending on the scope of the request (project or organization) and whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` + Organizations scope, location specified: `organizations/{org_id}/locations/{location_id}` + Organizations scope, no location specified (defaults to global): `organizations/{org_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
   parent: string;
 }
-export type GooglePrivacyDlpV2JobTriggerStatusEnum =
-  | "STATUS_UNSPECIFIED"
-  | "HEALTHY"
-  | "PAUSED"
-  | "CANCELLED";
-/** Job trigger option for hybrid jobs. Jobs must be manually created and finished. */
-export type GooglePrivacyDlpV2Manual = GooglePrivacyDlpV2ActivateJobTriggerRequest;
 /** Schedule for inspect job triggers. */
 export interface GooglePrivacyDlpV2Schedule {
   /** With this option a job is started on a regular periodic basis. For example: every day (86400 seconds). A scheduled start time will be skipped if the previous execution has not ended when its scheduled time occurs. This value must be set to a time duration greater than or equal to 1 day and can be no longer than 60 days. */
   recurrencePeriodDuration?: string | undefined;
 }
+/** Job trigger option for hybrid jobs. Jobs must be manually created and finished. */
+export type GooglePrivacyDlpV2Manual = GooglePrivacyDlpV2ActivateJobTriggerRequest;
 /** What event needs to occur for a new job to be started. */
 export interface GooglePrivacyDlpV2Trigger {
-  /** For use with hybrid jobs. Jobs must be manually created and finished. */
-  manual?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
   /** Create a job on a repeating basis based on the elapse of time. */
   schedule?: GooglePrivacyDlpV2Schedule | undefined;
+  /** For use with hybrid jobs. Jobs must be manually created and finished. */
+  manual?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
 }
 export type GooglePrivacyDlpV2TriggerList = Array<GooglePrivacyDlpV2Trigger>;
+export type GooglePrivacyDlpV2JobTriggerStatusEnum =
+  | "STATUS_UNSPECIFIED"
+  | "HEALTHY"
+  | "PAUSED"
+  | "CANCELLED";
 /** Contains a configuration to make API calls on a repeating basis. See https://docs.cloud.google.com/sensitive-data-protection/docs/concepts-job-triggers to learn more. */
 export interface GooglePrivacyDlpV2JobTrigger {
-  /** For inspect jobs, a snapshot of the configuration. */
-  inspectJob?: GooglePrivacyDlpV2InspectJobConfig | undefined;
-  /** Required. A status for this trigger. */
-  status?: GooglePrivacyDlpV2JobTriggerStatusEnum | (string & {}) | undefined;
   /** Display name (max 100 chars) */
   displayName?: string | undefined;
-  /** Output only. The last update timestamp of a triggeredJob. */
-  updateTime?: string | undefined;
   /** User provided description (max 256 chars) */
   description?: string | undefined;
-  /** Output only. The timestamp of the last time this trigger executed. */
-  lastRunTime?: string | undefined;
-  /** Output only. A stream of errors encountered when the trigger was activated. Repeated errors may result in the JobTrigger automatically being paused. Will return the last 100 errors. Whenever the JobTrigger is modified this list will be cleared. */
-  errors?: GooglePrivacyDlpV2ErrorList | undefined;
+  /** Output only. The creation timestamp of a triggeredJob. */
+  createTime?: string | undefined;
+  /** For inspect jobs, a snapshot of the configuration. */
+  inspectJob?: GooglePrivacyDlpV2InspectJobConfig | undefined;
   /** Output only. Unique resource name for the triggeredJob, assigned by the service when the triggeredJob is created, for example `projects/dlp-test-project/jobTriggers/53234423`. */
   name?: string | undefined;
   /** A list of triggers which will be OR'ed together. Only one in the list needs to trigger for a job to be started. The list may contain only a single Schedule trigger and must have at least one object. */
   triggers?: GooglePrivacyDlpV2TriggerList | undefined;
-  /** Output only. The creation timestamp of a triggeredJob. */
-  createTime?: string | undefined;
+  /** Required. A status for this trigger. */
+  status?: GooglePrivacyDlpV2JobTriggerStatusEnum | (string & {}) | undefined;
+  /** Output only. A stream of errors encountered when the trigger was activated. Repeated errors may result in the JobTrigger automatically being paused. Will return the last 100 errors. Whenever the JobTrigger is modified this list will be cleared. */
+  errors?: GooglePrivacyDlpV2ErrorList | undefined;
+  /** Output only. The last update timestamp of a triggeredJob. */
+  updateTime?: string | undefined;
+  /** Output only. The timestamp of the last time this trigger executed. */
+  lastRunTime?: string | undefined;
 }
 /** Request message for CreateJobTrigger. */
 export interface GooglePrivacyDlpV2CreateJobTriggerRequest {
-  /** Required. The JobTrigger to create. */
-  jobTrigger?: GooglePrivacyDlpV2JobTrigger | undefined;
   /** The trigger id can contain uppercase and lowercase letters, numbers, and hyphens; that is, it must match the regular expression: `[a-zA-Z\d-_]+`. The maximum length is 100 characters. Can be empty to allow the system to generate one. */
   triggerId?: string | undefined;
+  /** Required. The JobTrigger to create. */
+  jobTrigger?: GooglePrivacyDlpV2JobTrigger | undefined;
   /** Deprecated. This field has no effect. */
   locationId?: string | undefined;
 }
@@ -2578,37 +2578,37 @@ export interface CreateOrganizationsLocationsJobTriggersRequest extends GooglePr
   /** Required. Parent resource name. The format of this value varies depending on whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
   parent: string;
 }
-/** Message defining a field of a BigQuery table. */
-export interface GooglePrivacyDlpV2BigQueryField {
-  /** Source table of the field. */
-  table?: GooglePrivacyDlpV2BigQueryTable | undefined;
-  /** Designated field in the BigQuery table. */
-  field?: GooglePrivacyDlpV2FieldId | undefined;
-}
 /** Message representing a set of files in Cloud Storage. */
 export interface GooglePrivacyDlpV2CloudStorageFileSet {
   /** The url, in the format `gs:///`. Trailing wildcard in the path is allowed. */
   url?: string | undefined;
 }
+/** Message defining a field of a BigQuery table. */
+export interface GooglePrivacyDlpV2BigQueryField {
+  /** Designated field in the BigQuery table. */
+  field?: GooglePrivacyDlpV2FieldId | undefined;
+  /** Source table of the field. */
+  table?: GooglePrivacyDlpV2BigQueryTable | undefined;
+}
 /** Configuration for a custom dictionary created from a data source of any size up to the maximum size defined in the [limits](https://docs.cloud.google.com/sensitive-data-protection/limits) page. The artifacts of dictionary creation are stored in the specified Cloud Storage location. Consider using `CustomInfoType.Dictionary` for smaller dictionaries that satisfy the size requirements. */
 export interface GooglePrivacyDlpV2LargeCustomDictionaryConfig {
+  /** Set of files containing newline-delimited lists of dictionary phrases. */
+  cloudStorageFileSet?: GooglePrivacyDlpV2CloudStorageFileSet | undefined;
   /** Location to store dictionary artifacts in Cloud Storage. These files will only be accessible by project owners and the DLP API. If any of these artifacts are modified, the dictionary is considered invalid and can no longer be used. */
   outputPath?: GooglePrivacyDlpV2CloudStoragePath | undefined;
   /** Field in a BigQuery table where each cell represents a dictionary phrase. */
   bigQueryField?: GooglePrivacyDlpV2BigQueryField | undefined;
-  /** Set of files containing newline-delimited lists of dictionary phrases. */
-  cloudStorageFileSet?: GooglePrivacyDlpV2CloudStorageFileSet | undefined;
 }
 /** Configuration for stored infoTypes. All fields and subfield are provided by the user. For more information, see https://docs.cloud.google.com/sensitive-data-protection/docs/creating-custom-infotypes. */
 export interface GooglePrivacyDlpV2StoredInfoTypeConfig {
-  /** Display name of the StoredInfoType (max 256 characters). */
-  displayName?: string | undefined;
-  /** Store regular expression-based StoredInfoType. */
-  regex?: GooglePrivacyDlpV2Regex | undefined;
-  /** Store dictionary-based CustomInfoType. */
-  dictionary?: GooglePrivacyDlpV2Dictionary | undefined;
   /** StoredInfoType where findings are defined by a dictionary of phrases. */
   largeCustomDictionary?: GooglePrivacyDlpV2LargeCustomDictionaryConfig | undefined;
+  /** Store dictionary-based CustomInfoType. */
+  dictionary?: GooglePrivacyDlpV2Dictionary | undefined;
+  /** Store regular expression-based StoredInfoType. */
+  regex?: GooglePrivacyDlpV2Regex | undefined;
+  /** Display name of the StoredInfoType (max 256 characters). */
+  displayName?: string | undefined;
   /** Description of the StoredInfoType (max 256 characters). */
   description?: string | undefined;
 }
@@ -2643,16 +2643,16 @@ export interface GooglePrivacyDlpV2StoredInfoTypeStats {
 }
 /** Version of a StoredInfoType, including the configuration used to build it, create timestamp, and current state. */
 export interface GooglePrivacyDlpV2StoredInfoTypeVersion {
+  /** Output only. Create timestamp of the version. Read-only, determined by the system when the version is created. */
+  createTime?: string | undefined;
   /** Output only. Errors that occurred when creating this storedInfoType version, or anomalies detected in the storedInfoType data that render it unusable. Only the five most recent errors will be displayed, with the most recent error appearing first. For example, some of the data for stored custom dictionaries is put in the user's Cloud Storage bucket, and if this data is modified or deleted by the user or another system, the dictionary becomes invalid. If any errors occur, fix the problem indicated by the error message and use the UpdateStoredInfoType API method to create another version of the storedInfoType to continue using it, reusing the same `config` if it was not the source of the error. */
   errors?: GooglePrivacyDlpV2ErrorList | undefined;
   /** Output only. Stored info type version state. Read-only, updated by the system during dictionary creation. */
   state?: GooglePrivacyDlpV2StoredInfoTypeVersionStateEnum | undefined;
-  /** Output only. Create timestamp of the version. Read-only, determined by the system when the version is created. */
-  createTime?: string | undefined;
-  /** StoredInfoType configuration. */
-  config?: GooglePrivacyDlpV2StoredInfoTypeConfig | undefined;
   /** Output only. Statistics about this storedInfoType version. */
   stats?: GooglePrivacyDlpV2StoredInfoTypeStats | undefined;
+  /** StoredInfoType configuration. */
+  config?: GooglePrivacyDlpV2StoredInfoTypeConfig | undefined;
 }
 export type GooglePrivacyDlpV2StoredInfoTypeVersionList =
   Array<GooglePrivacyDlpV2StoredInfoTypeVersion>;
@@ -2660,10 +2660,10 @@ export type GooglePrivacyDlpV2StoredInfoTypeVersionList =
 export interface GooglePrivacyDlpV2StoredInfoType {
   /** Output only. Resource name. */
   name?: string | undefined;
-  /** Current version of the stored info type. */
-  currentVersion?: GooglePrivacyDlpV2StoredInfoTypeVersion | undefined;
   /** Pending versions of the stored info type. Empty if no versions are pending. */
   pendingVersions?: GooglePrivacyDlpV2StoredInfoTypeVersionList | undefined;
+  /** Current version of the stored info type. */
+  currentVersion?: GooglePrivacyDlpV2StoredInfoTypeVersion | undefined;
 }
 export interface CreateOrganizationsStoredInfoTypesRequest extends GooglePrivacyDlpV2CreateStoredInfoTypeRequest {
   /** Required. Parent resource name. The format of this value varies depending on the scope of the request (project or organization) and whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` + Organizations scope, location specified: `organizations/{org_id}/locations/{location_id}` + Organizations scope, no location specified (defaults to global): `organizations/{org_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
@@ -2675,12 +2675,12 @@ export interface CreateProjectsDeidentifyTemplatesRequest extends GooglePrivacyD
 }
 /** Request message for CreateDlpJobRequest. Used to initiate long running jobs such as calculating risk metrics or inspecting Google Cloud Storage. */
 export interface GooglePrivacyDlpV2CreateDlpJobRequest {
-  /** A risk analysis job calculates re-identification risk metrics for a BigQuery table. */
-  riskJob?: GooglePrivacyDlpV2RiskAnalysisJobConfig | undefined;
   /** An inspection job scans a storage repository for InfoTypes. */
   inspectJob?: GooglePrivacyDlpV2InspectJobConfig | undefined;
   /** Deprecated. This field has no effect. */
   locationId?: string | undefined;
+  /** A risk analysis job calculates re-identification risk metrics for a BigQuery table. */
+  riskJob?: GooglePrivacyDlpV2RiskAnalysisJobConfig | undefined;
   /** The job id can contain uppercase and lowercase letters, numbers, and hyphens; that is, it must match the regular expression: `[a-zA-Z\d-_]+`. The maximum length is 100 characters. Can be empty to allow the system to generate one. */
   jobId?: string | undefined;
 }
@@ -2709,21 +2709,6 @@ export interface GooglePrivacyDlpV2PolicyAction {
   /** Optional. If set, the verdict will be returned to the user. */
   returnVerdict?: GooglePrivacyDlpV2PolicyActionReturnVerdictEnum | (string & {}) | undefined;
 }
-/** Configuration for logging content policy actions to BigQuery. */
-export interface GooglePrivacyDlpV2LogToBigQuery {
-  /** Required. The ID of the project containing the BigQuery table to write to. */
-  projectId?: string | undefined;
-  /** Required. The ID of the dataset containing the BigQuery table to write to. */
-  datasetId?: string | undefined;
-  /** Required. The ID of the BigQuery table to write to. */
-  tableId?: string | undefined;
-}
-/** A single logging configuration. */
-export interface GooglePrivacyDlpV2LoggingConfig {
-  /** Optional. Log the actions taken to a BigQuery table. */
-  logToBigQuery?: GooglePrivacyDlpV2LogToBigQuery | undefined;
-}
-export type GooglePrivacyDlpV2LoggingConfigList = Array<GooglePrivacyDlpV2LoggingConfig>;
 /** Info types to match. */
 export interface GooglePrivacyDlpV2InfoTypes {
   /** Required. A list of info types to match. */
@@ -2731,12 +2716,12 @@ export interface GooglePrivacyDlpV2InfoTypes {
 }
 /** A info type based condition. */
 export interface GooglePrivacyDlpV2InfoTypeCondition {
+  /** match any info types. */
+  anyInfoType?: GoogleProtobufEmpty | undefined;
   /** Optional. The minimum total number of findings of all matching info types required for this condition to evaluate to true. Defaults to 1 if unset. */
   minCount?: string | undefined;
   /** match any of these info types. */
   infoTypes?: GooglePrivacyDlpV2InfoTypes | undefined;
-  /** match any info types. */
-  anyInfoType?: GoogleProtobufEmpty | undefined;
 }
 /** A condition that must match for this rule to apply. */
 export interface GooglePrivacyDlpV2PolicyCondition {
@@ -2752,39 +2737,54 @@ export interface GooglePrivacyDlpV2PolicyRule {
   action?: GooglePrivacyDlpV2PolicyAction | undefined;
 }
 export type GooglePrivacyDlpV2PolicyRuleList = Array<GooglePrivacyDlpV2PolicyRule>;
+/** Configuration for logging content policy actions to BigQuery. */
+export interface GooglePrivacyDlpV2LogToBigQuery {
+  /** Required. The ID of the project containing the BigQuery table to write to. */
+  projectId?: string | undefined;
+  /** Required. The ID of the dataset containing the BigQuery table to write to. */
+  datasetId?: string | undefined;
+  /** Required. The ID of the BigQuery table to write to. */
+  tableId?: string | undefined;
+}
+/** A single logging configuration. */
+export interface GooglePrivacyDlpV2LoggingConfig {
+  /** Optional. Log the actions taken to a BigQuery table. */
+  logToBigQuery?: GooglePrivacyDlpV2LogToBigQuery | undefined;
+}
+export type GooglePrivacyDlpV2LoggingConfigList = Array<GooglePrivacyDlpV2LoggingConfig>;
 /** A policy to apply to content based on its inspection findings. */
 export interface GooglePrivacyDlpV2ContentPolicy {
-  /** Optional. Action to take if the content is an unsupported file type. */
-  unsupportedFileType?: GooglePrivacyDlpV2PolicyAction | undefined;
-  /** Optional. Action to take if the content is a supported file type and size but fails to be scanned, for example because the file is encrypted or corrupted. */
-  failedToScanSupportedFileType?: GooglePrivacyDlpV2PolicyAction | undefined;
-  /** Optional. Action to take if the content is a supported file type but is too large to be scanned. */
-  inputTooLarge?: GooglePrivacyDlpV2PolicyAction | undefined;
-  /** Optional. Log the actions taken by the content policy to external systems. */
-  loggingConfigs?: GooglePrivacyDlpV2LoggingConfigList | undefined;
-  /** Optional. InspectConfig to use to produce findings. */
-  inspectConfig?: GooglePrivacyDlpV2InspectConfig | undefined;
-  /** Output only. A stream of errors encountered when the policy was applied. Output only field. Will return the last 100 errors. Whenever the policy is modified this list will be cleared. */
-  errors?: GooglePrivacyDlpV2ErrorList | undefined;
-  /** Required. Policies to apply, based on the findings returned by inspection. The first rule to match applies. */
-  rules?: GooglePrivacyDlpV2PolicyRuleList | undefined;
-  /** Output only. Resource name of the policy. */
-  name?: string | undefined;
-  /** Output only. The creation timestamp of a contentPolicy; output-only field. */
-  createTime?: string | undefined;
   /** Output only. The last update timestamp of a contentPolicy; output-only field. */
   updateTime?: string | undefined;
-  /** Optional. Display name (max 63 chars) */
-  displayName?: string | undefined;
+  /** Optional. Action to take if the content is an unsupported file type. */
+  unsupportedFileType?: GooglePrivacyDlpV2PolicyAction | undefined;
   /** Action to take if the content is scanned and no rules match. Defaults to returning an ALLOW verdict if not set. */
   defaultAction?: GooglePrivacyDlpV2PolicyAction | undefined;
+  /** Optional. Display name (max 63 chars) */
+  displayName?: string | undefined;
+  /** Output only. Resource name of the policy. */
+  name?: string | undefined;
+  /** Required. Policies to apply, based on the findings returned by inspection. The first rule to match applies. */
+  rules?: GooglePrivacyDlpV2PolicyRuleList | undefined;
+  /** Output only. The creation timestamp of a contentPolicy; output-only field. */
+  createTime?: string | undefined;
+  /** Optional. InspectConfig to use to produce findings. */
+  inspectConfig?: GooglePrivacyDlpV2InspectConfig | undefined;
+  /** Optional. Log the actions taken by the content policy to external systems. */
+  loggingConfigs?: GooglePrivacyDlpV2LoggingConfigList | undefined;
+  /** Output only. A stream of errors encountered when the policy was applied. Output only field. Will return the last 100 errors. Whenever the policy is modified this list will be cleared. */
+  errors?: GooglePrivacyDlpV2ErrorList | undefined;
+  /** Optional. Action to take if the content is a supported file type but is too large to be scanned. */
+  inputTooLarge?: GooglePrivacyDlpV2PolicyAction | undefined;
+  /** Optional. Action to take if the content is a supported file type and size but fails to be scanned, for example because the file is encrypted or corrupted. */
+  failedToScanSupportedFileType?: GooglePrivacyDlpV2PolicyAction | undefined;
 }
 /** Request message for CreateContentPolicy. */
 export interface GooglePrivacyDlpV2CreateContentPolicyRequest {
-  /** Optional. The content policy ID can contain uppercase and lowercase letters, numbers, and hyphens; that is, it must match the regular expression: `[a-zA-Z\d-_]+`. The maximum length is 100 characters. If empty, the system will generate a random id. */
-  contentPolicyId?: string | undefined;
   /** Required. The content_policy resource. */
   contentPolicy?: GooglePrivacyDlpV2ContentPolicy | undefined;
+  /** Optional. The content policy ID can contain uppercase and lowercase letters, numbers, and hyphens; that is, it must match the regular expression: `[a-zA-Z\d-_]+`. The maximum length is 100 characters. If empty, the system will generate a random id. */
+  contentPolicyId?: string | undefined;
 }
 export interface CreateProjectsLocationsContentPoliciesRequest extends GooglePrivacyDlpV2CreateContentPolicyRequest {
   /** Required. Parent resource name. The format of this value varies depending on the scope of the request (project): + Projects scope: `projects/{project_id}/locations/{location_id}` */
@@ -2828,10 +2828,10 @@ export interface GooglePrivacyDlpV2LabelFieldMetadata {
 export type GooglePrivacyDlpV2LabelFieldMetadataList = Array<GooglePrivacyDlpV2LabelFieldMetadata>;
 /** Google Drive labels published by Google. */
 export interface GooglePrivacyDlpV2GoogleDriveLabelMetadata {
-  /** The field values of the Google Drive label */
-  labelFields?: GooglePrivacyDlpV2LabelFieldMetadataList | undefined;
   /** The [label ID](https://developers.google.com/workspace/drive/labels/guides/overview) of the Google Drive label. */
   labelId?: string | undefined;
+  /** The field values of the Google Drive label */
+  labelFields?: GooglePrivacyDlpV2LabelFieldMetadataList | undefined;
 }
 /** Sensitivity labels published by Microsoft. */
 export interface GooglePrivacyDlpV2SensitivityLabelMetadata {
@@ -2874,10 +2874,10 @@ export type GooglePrivacyDlpV2ConversationMessageMessageTypeEnum =
   | "CONTEXT";
 /** Single message in a conversation. */
 export interface GooglePrivacyDlpV2ConversationMessage {
-  /** Optional. The parts of the message. Restricted to being at most a single text item. Only one of `content` and `message_parts` can be set. */
-  messageParts?: GooglePrivacyDlpV2MessagePartList | undefined;
   /** Deprecated: Use `message_parts` instead. The contents of this message. Only one of `content` and `message_parts` can be set. */
   content?: string | undefined;
+  /** Optional. The parts of the message. Restricted to being at most a single text item. Only one of `content` and `message_parts` can be set. */
+  messageParts?: GooglePrivacyDlpV2MessagePartList | undefined;
   /** The type of message. */
   messageType?: GooglePrivacyDlpV2ConversationMessageMessageTypeEnum | (string & {}) | undefined;
   /** Optional. The identifier of the participant, for example 'test-user' or 'gemini'. The participant ID can contain lowercase letters, numbers, and hyphens; that is, it must match the regular expression: `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. The maximum length is 63 characters. */
@@ -2890,15 +2890,18 @@ export interface GooglePrivacyDlpV2Conversation {
   /** Messages exchanged within this conversation. The maximum number of messages allowed is 50k. The order of the messages is assumed to be chronological and will be used to index findings in the response. */
   messages?: GooglePrivacyDlpV2ConversationMessageList | undefined;
 }
-/** Represents a batch of string values to inspect or redact. */
-export interface GooglePrivacyDlpV2StringValueBatch {
-  /** Optional. Represents string data to inspect or redact. */
-  values?: StringList | undefined;
+/** Values of the row. */
+export interface GooglePrivacyDlpV2Row {
+  /** Individual cells. */
+  values?: GooglePrivacyDlpV2ValueList | undefined;
 }
-/** Represents a batch of content to inspect or redact. */
-export interface GooglePrivacyDlpV2BatchContentItem {
-  /** Optional. Represents a batch of string values to inspect or redact. */
-  stringValueBatch?: GooglePrivacyDlpV2StringValueBatch | undefined;
+export type GooglePrivacyDlpV2RowList = Array<GooglePrivacyDlpV2Row>;
+/** Structured content to inspect. Up to 50,000 `Value`s per request allowed. See https://docs.cloud.google.com/sensitive-data-protection/docs/inspecting-structured-text#inspecting_a_table to learn more. */
+export interface GooglePrivacyDlpV2Table {
+  /** Rows of the table. */
+  rows?: GooglePrivacyDlpV2RowList | undefined;
+  /** Headers of the table. */
+  headers?: GooglePrivacyDlpV2FieldIdList | undefined;
 }
 export type GooglePrivacyDlpV2ByteContentItemTypeEnum =
   | "BYTES_TYPE_UNSPECIFIED"
@@ -2927,48 +2930,45 @@ export interface GooglePrivacyDlpV2ByteContentItem {
   /** Content data to inspect or redact. */
   data?: string | undefined;
 }
-/** Values of the row. */
-export interface GooglePrivacyDlpV2Row {
-  /** Individual cells. */
-  values?: GooglePrivacyDlpV2ValueList | undefined;
+/** Represents a batch of string values to inspect or redact. */
+export interface GooglePrivacyDlpV2StringValueBatch {
+  /** Optional. Represents string data to inspect or redact. */
+  values?: StringList | undefined;
 }
-export type GooglePrivacyDlpV2RowList = Array<GooglePrivacyDlpV2Row>;
-/** Structured content to inspect. Up to 50,000 `Value`s per request allowed. See https://docs.cloud.google.com/sensitive-data-protection/docs/inspecting-structured-text#inspecting_a_table to learn more. */
-export interface GooglePrivacyDlpV2Table {
-  /** Rows of the table. */
-  rows?: GooglePrivacyDlpV2RowList | undefined;
-  /** Headers of the table. */
-  headers?: GooglePrivacyDlpV2FieldIdList | undefined;
+/** Represents a batch of content to inspect or redact. */
+export interface GooglePrivacyDlpV2BatchContentItem {
+  /** Optional. Represents a batch of string values to inspect or redact. */
+  stringValueBatch?: GooglePrivacyDlpV2StringValueBatch | undefined;
 }
 /** Type of content to inspect. */
 export interface GooglePrivacyDlpV2ContentItem {
   /** User provided metadata for the content. */
   contentMetadata?: GooglePrivacyDlpV2ContentMetadata | undefined;
-  /** String data to inspect or redact. */
-  value?: string | undefined;
   /** Represents a conversation (either complete or a slice). It is assumed that all included messages are contiguous and ordered in chronological order. */
   conversation?: GooglePrivacyDlpV2Conversation | undefined;
-  /** Represents a batch of items to inspect. */
-  batchContentItem?: GooglePrivacyDlpV2BatchContentItem | undefined;
-  /** Content data to inspect or redact. Replaces `type` and `data`. */
-  byteItem?: GooglePrivacyDlpV2ByteContentItem | undefined;
+  /** String data to inspect or redact. */
+  value?: string | undefined;
   /** Structured content for inspection. See https://docs.cloud.google.com/sensitive-data-protection/docs/inspecting-text#inspecting_a_table to learn more. */
   table?: GooglePrivacyDlpV2Table | undefined;
+  /** Content data to inspect or redact. Replaces `type` and `data`. */
+  byteItem?: GooglePrivacyDlpV2ByteContentItem | undefined;
+  /** Represents a batch of items to inspect. */
+  batchContentItem?: GooglePrivacyDlpV2BatchContentItem | undefined;
 }
 /** Request to de-identify a ContentItem. */
 export interface GooglePrivacyDlpV2DeidentifyContentRequest {
-  /** Deprecated. This field has no effect. */
-  locationId?: string | undefined;
-  /** Template to use. Any configuration directly specified in inspect_config will override those set in the template. Singular fields that are set in this request will replace their corresponding fields in the template. Repeated fields are appended. Singular sub-messages and groups are recursively merged. */
-  inspectTemplateName?: string | undefined;
   /** Configuration for the de-identification of the content item. Items specified here will override the template referenced by the deidentify_template_name argument. */
   deidentifyConfig?: GooglePrivacyDlpV2DeidentifyConfig | undefined;
+  /** Deprecated. This field has no effect. */
+  locationId?: string | undefined;
   /** Configuration for the inspector. Items specified here will override the template referenced by the inspect_template_name argument. */
   inspectConfig?: GooglePrivacyDlpV2InspectConfig | undefined;
   /** Template to use. Any configuration directly specified in deidentify_config will override those set in the template. Singular fields that are set in this request will replace their corresponding fields in the template. Repeated fields are appended. Singular sub-messages and groups are recursively merged. */
   deidentifyTemplateName?: string | undefined;
   /** The item to de-identify. Will be treated as text. This value must be of type Table if your deidentify_config is a RecordTransformations object. */
   item?: GooglePrivacyDlpV2ContentItem | undefined;
+  /** Template to use. Any configuration directly specified in inspect_config will override those set in the template. Singular fields that are set in this request will replace their corresponding fields in the template. Repeated fields are appended. Singular sub-messages and groups are recursively merged. */
+  inspectTemplateName?: string | undefined;
 }
 export interface DeidentifyProjectsContentRequest extends GooglePrivacyDlpV2DeidentifyContentRequest {
   /** Parent resource name. The format of this value varies depending on whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
@@ -2990,20 +2990,20 @@ export interface GooglePrivacyDlpV2SummaryResult {
 export type GooglePrivacyDlpV2SummaryResultList = Array<GooglePrivacyDlpV2SummaryResult>;
 /** Summary of a single transformation. Only one of 'transformation', 'field_transformation', or 'record_suppress' will be set. */
 export interface GooglePrivacyDlpV2TransformationSummary {
-  /** The field transformation that was applied. If multiple field transformations are requested for a single field, this list will contain all of them; otherwise, only one is supplied. */
-  fieldTransformations?: GooglePrivacyDlpV2FieldTransformationList | undefined;
-  /** Collection of all transformations that took place or had an error. */
-  results?: GooglePrivacyDlpV2SummaryResultList | undefined;
-  /** Total size in bytes that were transformed in some way. */
-  transformedBytes?: string | undefined;
-  /** The specific suppression option these stats apply to. */
-  recordSuppress?: GooglePrivacyDlpV2RecordSuppression | undefined;
-  /** Set if the transformation was limited to a specific FieldId. */
-  field?: GooglePrivacyDlpV2FieldId | undefined;
   /** The specific transformation these stats apply to. */
   transformation?: GooglePrivacyDlpV2PrimitiveTransformation | undefined;
+  /** The specific suppression option these stats apply to. */
+  recordSuppress?: GooglePrivacyDlpV2RecordSuppression | undefined;
+  /** Total size in bytes that were transformed in some way. */
+  transformedBytes?: string | undefined;
   /** Set if the transformation was limited to a specific InfoType. */
   infoType?: GooglePrivacyDlpV2InfoType | undefined;
+  /** The field transformation that was applied. If multiple field transformations are requested for a single field, this list will contain all of them; otherwise, only one is supplied. */
+  fieldTransformations?: GooglePrivacyDlpV2FieldTransformationList | undefined;
+  /** Set if the transformation was limited to a specific FieldId. */
+  field?: GooglePrivacyDlpV2FieldId | undefined;
+  /** Collection of all transformations that took place or had an error. */
+  results?: GooglePrivacyDlpV2SummaryResultList | undefined;
 }
 export type GooglePrivacyDlpV2TransformationSummaryList =
   Array<GooglePrivacyDlpV2TransformationSummary>;
@@ -3149,6 +3149,23 @@ export interface GetOrganizationsLocationsColumnDataProfilesRequest {
   /** Required. Resource name, for example `organizations/12345/locations/us/columnDataProfiles/53234423`. */
   name: string;
 }
+/** Infotype details for other infoTypes found within a column. */
+export interface GooglePrivacyDlpV2OtherInfoTypeSummary {
+  /** Whether this infoType was excluded from sensitivity and risk analysis due to factors such as low prevalence (subject to change). */
+  excludedFromAnalysis?: boolean | undefined;
+  /** The other infoType. */
+  infoType?: GooglePrivacyDlpV2InfoType | undefined;
+  /** Approximate percentage of non-null rows that contained data detected by this infotype. */
+  estimatedPrevalence?: number | undefined;
+}
+export type GooglePrivacyDlpV2OtherInfoTypeSummaryList =
+  Array<GooglePrivacyDlpV2OtherInfoTypeSummary>;
+export type GooglePrivacyDlpV2ColumnDataProfileEstimatedNullPercentageEnum =
+  | "NULL_PERCENTAGE_LEVEL_UNSPECIFIED"
+  | "NULL_PERCENTAGE_VERY_LOW"
+  | "NULL_PERCENTAGE_LOW"
+  | "NULL_PERCENTAGE_MEDIUM"
+  | "NULL_PERCENTAGE_HIGH";
 export type GooglePrivacyDlpV2ColumnDataProfileColumnTypeEnum =
   | "COLUMN_DATA_TYPE_UNSPECIFIED"
   | "TYPE_INT64"
@@ -3169,38 +3186,29 @@ export type GooglePrivacyDlpV2ColumnDataProfileColumnTypeEnum =
   | "TYPE_RANGE_DATE"
   | "TYPE_RANGE_DATETIME"
   | "TYPE_RANGE_TIMESTAMP";
-/** The infoType details for this column. */
-export interface GooglePrivacyDlpV2InfoTypeSummary {
-  /** The infoType. */
-  infoType?: GooglePrivacyDlpV2InfoType | undefined;
-  /** Not populated for predicted infotypes. */
-  estimatedPrevalence?: number | undefined;
-}
-export type GooglePrivacyDlpV2ColumnDataProfileEstimatedNullPercentageEnum =
-  | "NULL_PERCENTAGE_LEVEL_UNSPECIFIED"
-  | "NULL_PERCENTAGE_VERY_LOW"
-  | "NULL_PERCENTAGE_LOW"
-  | "NULL_PERCENTAGE_MEDIUM"
-  | "NULL_PERCENTAGE_HIGH";
+export type GooglePrivacyDlpV2ColumnDataProfilePolicyStateEnum =
+  | "COLUMN_POLICY_STATE_UNSPECIFIED"
+  | "COLUMN_POLICY_TAGGED";
 /** Success or errors for the profile generation. */
 export interface GooglePrivacyDlpV2ProfileStatus {
-  /** Profiling status code and optional message. The `status.code` value is 0 (default value) for OK. */
-  status?: GoogleRpcStatus | undefined;
   /** Time when the profile generation status was updated */
   timestamp?: string | undefined;
+  /** Profiling status code and optional message. The `status.code` value is 0 (default value) for OK. */
+  status?: GoogleRpcStatus | undefined;
 }
-/** Infotype details for other infoTypes found within a column. */
-export interface GooglePrivacyDlpV2OtherInfoTypeSummary {
-  /** Whether this infoType was excluded from sensitivity and risk analysis due to factors such as low prevalence (subject to change). */
-  excludedFromAnalysis?: boolean | undefined;
-  /** The other infoType. */
-  infoType?: GooglePrivacyDlpV2InfoType | undefined;
-  /** Approximate percentage of non-null rows that contained data detected by this infotype. */
-  estimatedPrevalence?: number | undefined;
-}
-export type GooglePrivacyDlpV2OtherInfoTypeSummaryList =
-  Array<GooglePrivacyDlpV2OtherInfoTypeSummary>;
 export type GooglePrivacyDlpV2ColumnDataProfileStateEnum = "STATE_UNSPECIFIED" | "RUNNING" | "DONE";
+export type GooglePrivacyDlpV2ColumnDataProfileEstimatedUniquenessScoreEnum =
+  | "UNIQUENESS_SCORE_LEVEL_UNSPECIFIED"
+  | "UNIQUENESS_SCORE_LOW"
+  | "UNIQUENESS_SCORE_MEDIUM"
+  | "UNIQUENESS_SCORE_HIGH";
+/** The infoType details for this column. */
+export interface GooglePrivacyDlpV2InfoTypeSummary {
+  /** Not populated for predicted infotypes. */
+  estimatedPrevalence?: number | undefined;
+  /** The infoType. */
+  infoType?: GooglePrivacyDlpV2InfoType | undefined;
+}
 export type GooglePrivacyDlpV2DataRiskLevelScoreEnum =
   | "RISK_SCORE_UNSPECIFIED"
   | "RISK_LOW"
@@ -3212,60 +3220,52 @@ export interface GooglePrivacyDlpV2DataRiskLevel {
   /** The score applied to the resource. */
   score?: GooglePrivacyDlpV2DataRiskLevelScoreEnum | undefined;
 }
-export type GooglePrivacyDlpV2ColumnDataProfilePolicyStateEnum =
-  | "COLUMN_POLICY_STATE_UNSPECIFIED"
-  | "COLUMN_POLICY_TAGGED";
-export type GooglePrivacyDlpV2ColumnDataProfileEstimatedUniquenessScoreEnum =
-  | "UNIQUENESS_SCORE_LEVEL_UNSPECIFIED"
-  | "UNIQUENESS_SCORE_LOW"
-  | "UNIQUENESS_SCORE_MEDIUM"
-  | "UNIQUENESS_SCORE_HIGH";
 /** The profile for a scanned column within a table. */
 export interface GooglePrivacyDlpV2ColumnDataProfile {
-  /** The data type of a given column. */
-  columnType?: GooglePrivacyDlpV2ColumnDataProfileColumnTypeEnum | undefined;
-  /** If it's been determined this column can be identified as a single type, this will be set. Otherwise the column either has unidentifiable content or mixed types. */
-  columnInfoType?: GooglePrivacyDlpV2InfoTypeSummary | undefined;
-  /** The table ID. */
-  tableId?: string | undefined;
+  /** Other types found within this column. List will be unordered. */
+  otherMatches?: GooglePrivacyDlpV2OtherInfoTypeSummaryList | undefined;
+  /** The resource name of the table data profile. */
+  tableDataProfile?: string | undefined;
+  /** The name of the profile. */
+  name?: string | undefined;
   /** Approximate percentage of entries being null in the column. */
   estimatedNullPercentage?:
     | GooglePrivacyDlpV2ColumnDataProfileEstimatedNullPercentageEnum
     | undefined;
-  /** The BigQuery dataset ID, if the resource profiled is a BigQuery table. */
-  datasetId?: string | undefined;
-  /** The last time the profile was generated. */
-  profileLastGenerated?: string | undefined;
-  /** The likelihood that this column contains free-form text. A value close to 1 may indicate the column is likely to contain free-form or natural language text. Range in 0-1. */
-  freeTextScore?: number | undefined;
-  /** The resource name of the resource this column is within. */
-  tableFullResource?: string | undefined;
-  /** The name of the profile. */
-  name?: string | undefined;
-  /** Success or error status from the most recent profile generation attempt. May be empty if the profile is still being generated. */
-  profileStatus?: GooglePrivacyDlpV2ProfileStatus | undefined;
-  /** The resource name of the table data profile. */
-  tableDataProfile?: string | undefined;
-  /** If supported, the location where the dataset's data is stored. See https://docs.cloud.google.com/bigquery/docs/locations for supported BigQuery locations. */
-  datasetLocation?: string | undefined;
-  /** The Google Cloud project ID that owns the profiled resource. */
-  datasetProjectId?: string | undefined;
+  /** The data type of a given column. */
+  columnType?: GooglePrivacyDlpV2ColumnDataProfileColumnTypeEnum | undefined;
   /** The name of the column. */
   column?: string | undefined;
-  /** Other types found within this column. List will be unordered. */
-  otherMatches?: GooglePrivacyDlpV2OtherInfoTypeSummaryList | undefined;
-  /** State of a profile. */
-  state?: GooglePrivacyDlpV2ColumnDataProfileStateEnum | undefined;
-  /** The data risk level for this column. */
-  dataRiskLevel?: GooglePrivacyDlpV2DataRiskLevel | undefined;
+  /** The last time the profile was generated. */
+  profileLastGenerated?: string | undefined;
   /** Indicates if a policy tag has been applied to the column. */
   policyState?: GooglePrivacyDlpV2ColumnDataProfilePolicyStateEnum | undefined;
-  /** The sensitivity of this column. */
-  sensitivityScore?: GooglePrivacyDlpV2SensitivityScore | undefined;
+  /** Success or error status from the most recent profile generation attempt. May be empty if the profile is still being generated. */
+  profileStatus?: GooglePrivacyDlpV2ProfileStatus | undefined;
+  /** State of a profile. */
+  state?: GooglePrivacyDlpV2ColumnDataProfileStateEnum | undefined;
   /** Approximate uniqueness of the column. */
   estimatedUniquenessScore?:
     | GooglePrivacyDlpV2ColumnDataProfileEstimatedUniquenessScoreEnum
     | undefined;
+  /** The Google Cloud project ID that owns the profiled resource. */
+  datasetProjectId?: string | undefined;
+  /** The sensitivity of this column. */
+  sensitivityScore?: GooglePrivacyDlpV2SensitivityScore | undefined;
+  /** If it's been determined this column can be identified as a single type, this will be set. Otherwise the column either has unidentifiable content or mixed types. */
+  columnInfoType?: GooglePrivacyDlpV2InfoTypeSummary | undefined;
+  /** The data risk level for this column. */
+  dataRiskLevel?: GooglePrivacyDlpV2DataRiskLevel | undefined;
+  /** The table ID. */
+  tableId?: string | undefined;
+  /** The resource name of the resource this column is within. */
+  tableFullResource?: string | undefined;
+  /** If supported, the location where the dataset's data is stored. See https://docs.cloud.google.com/bigquery/docs/locations for supported BigQuery locations. */
+  datasetLocation?: string | undefined;
+  /** The likelihood that this column contains free-form text. A value close to 1 may indicate the column is likely to contain free-form or natural language text. Range in 0-1. */
+  freeTextScore?: number | undefined;
+  /** The BigQuery dataset ID, if the resource profiled is a BigQuery table. */
+  datasetId?: string | undefined;
 }
 export interface GetOrganizationsLocationsConnectionsRequest {
   /** Required. Resource name in the format: `projects/{project}/locations/{location}/connections/{connection}`. */
@@ -3283,6 +3283,16 @@ export interface GetOrganizationsLocationsFileStoreDataProfilesRequest {
   /** Required. Resource name, for example `organizations/12345/locations/us/fileStoreDataProfiles/53234423`. */
   name: string;
 }
+/** A tag associated with a resource. */
+export interface GooglePrivacyDlpV2Tag {
+  /** The key of a tag key-value pair. For Google Cloud resources, this is the resource name of the key, for example, "tagKeys/123456". */
+  key?: string | undefined;
+  /** The value of a tag key-value pair. For Google Cloud resources, this is the resource name of the value, for example, "tagValues/123456". */
+  value?: string | undefined;
+  /** The namespaced name for the tag value to attach to Google Cloud resources. Must be in the format `{parent_id}/{tag_key_short_name}/{short_name}`, for example, "123456/environment/prod" for an organization parent, or "my-project/environment/prod" for a project parent. This is only set for Google Cloud resources. */
+  namespacedTagValue?: string | undefined;
+}
+export type GooglePrivacyDlpV2TagList = Array<GooglePrivacyDlpV2Tag>;
 /** The data that will be profiled. */
 export interface GooglePrivacyDlpV2DataProfileLocation {
   /** The ID of an organization to scan. */
@@ -3292,6 +3302,8 @@ export interface GooglePrivacyDlpV2DataProfileLocation {
 }
 /** Configuration for setting up a job to scan resources for profile generation. Only one data profile configuration may exist per organization, folder, or project. The generated data profiles are retained according to the [data retention policy] (https://docs.cloud.google.com/sensitive-data-protection/docs/data-profiles#retention). */
 export interface GooglePrivacyDlpV2DataProfileJobConfig {
+  /** Actions to execute at the completion of the job. */
+  dataProfileActions?: GooglePrivacyDlpV2DataProfileActionList | undefined;
   /** The data to scan. */
   location?: GooglePrivacyDlpV2DataProfileLocation | undefined;
   /** Detection logic for profile generation. Not all template features are used by profiles. FindingLimits, include_quote and exclude_info_types have no impact on data profiling. Multiple templates may be provided if there is data in multiple regions. At most one template must be specified per-region (including "global"). Each region is scanned using the applicable template. If no region-specific template is specified, but a "global" template is specified, it will be copied to that region and used instead. If no global or region-specific template is provided for a region with data, that region's data will not be scanned. For more information, see https://docs.cloud.google.com/sensitive-data-protection/docs/data-profiles#data-residency. */
@@ -3300,28 +3312,20 @@ export interface GooglePrivacyDlpV2DataProfileJobConfig {
   projectId?: string | undefined;
   /** Must be set only when scanning other clouds. */
   otherCloudStartingLocation?: GooglePrivacyDlpV2OtherCloudDiscoveryStartingLocation | undefined;
-  /** Actions to execute at the completion of the job. */
-  dataProfileActions?: GooglePrivacyDlpV2DataProfileActionList | undefined;
 }
 /** Snapshot of the configurations used to generate the profile. */
 export interface GooglePrivacyDlpV2DataProfileConfigSnapshot {
   /** Name of the inspection template used to generate this profile */
   inspectTemplateName?: string | undefined;
-  /** A copy of the configuration used to generate this profile. */
-  discoveryConfig?: GooglePrivacyDlpV2DiscoveryConfig | undefined;
   /** Timestamp when the template was modified */
   inspectTemplateModifiedTime?: string | undefined;
   /** A copy of the configuration used to generate this profile. This is deprecated, and the DiscoveryConfig field is preferred moving forward. DataProfileJobConfig will still be written here for Discovery in BigQuery for backwards compatibility, but will not be updated with new fields, while DiscoveryConfig will. */
   dataProfileJob?: GooglePrivacyDlpV2DataProfileJobConfig | undefined;
+  /** A copy of the configuration used to generate this profile. */
+  discoveryConfig?: GooglePrivacyDlpV2DiscoveryConfig | undefined;
   /** A copy of the inspection config used to generate this profile. This is a copy of the inspect_template specified in `DataProfileJobConfig`. */
   inspectConfig?: GooglePrivacyDlpV2InspectConfig | undefined;
 }
-/** Information regarding the discovered file extension. */
-export interface GooglePrivacyDlpV2FileExtensionInfo {
-  /** The file extension if set. (aka .pdf, .jpg, .txt) */
-  fileExtension?: string | undefined;
-}
-export type GooglePrivacyDlpV2FileExtensionInfoList = Array<GooglePrivacyDlpV2FileExtensionInfo>;
 export type GooglePrivacyDlpV2FileClusterTypeClusterEnum =
   | "CLUSTER_UNSPECIFIED"
   | "CLUSTER_UNKNOWN"
@@ -3339,6 +3343,12 @@ export interface GooglePrivacyDlpV2FileClusterType {
   /** Cluster type. */
   cluster?: GooglePrivacyDlpV2FileClusterTypeClusterEnum | undefined;
 }
+/** Information regarding the discovered file extension. */
+export interface GooglePrivacyDlpV2FileExtensionInfo {
+  /** The file extension if set. (aka .pdf, .jpg, .txt) */
+  fileExtension?: string | undefined;
+}
+export type GooglePrivacyDlpV2FileExtensionInfoList = Array<GooglePrivacyDlpV2FileExtensionInfo>;
 /** Information regarding the discovered InfoType. */
 export interface GooglePrivacyDlpV2FileStoreInfoTypeSummary {
   /** The InfoType seen. */
@@ -3348,24 +3358,25 @@ export type GooglePrivacyDlpV2FileStoreInfoTypeSummaryList =
   Array<GooglePrivacyDlpV2FileStoreInfoTypeSummary>;
 /** The file cluster summary. */
 export interface GooglePrivacyDlpV2FileClusterSummary {
-  /** The data risk level of this cluster. RISK_LOW if nothing has been scanned. */
-  dataRiskLevel?: GooglePrivacyDlpV2DataRiskLevel | undefined;
-  /** A list of errors detected while scanning this cluster. The list is truncated to 10 per cluster. */
-  errors?: GooglePrivacyDlpV2ErrorList | undefined;
-  /** A sample of file types seen in this cluster. Empty if no files were seen. File extensions can be derived from the file name or the file content. */
-  fileExtensionsSeen?: GooglePrivacyDlpV2FileExtensionInfoList | undefined;
-  /** A sample of file types scanned in this cluster. Empty if no files were scanned. File extensions can be derived from the file name or the file content. */
-  fileExtensionsScanned?: GooglePrivacyDlpV2FileExtensionInfoList | undefined;
-  /** The sensitivity score of this cluster. The score will be SENSITIVITY_LOW if nothing has been scanned. */
-  sensitivityScore?: GooglePrivacyDlpV2SensitivityScore | undefined;
   /** The file cluster type. */
   fileClusterType?: GooglePrivacyDlpV2FileClusterType | undefined;
-  /** True if no files exist in this cluster. If the file store had more files than could be listed, this will be false even if no files for this cluster were seen and file_extensions_seen is empty. */
-  noFilesExist?: boolean | undefined;
+  /** The sensitivity score of this cluster. The score will be SENSITIVITY_LOW if nothing has been scanned. */
+  sensitivityScore?: GooglePrivacyDlpV2SensitivityScore | undefined;
+  /** The data risk level of this cluster. RISK_LOW if nothing has been scanned. */
+  dataRiskLevel?: GooglePrivacyDlpV2DataRiskLevel | undefined;
+  /** A sample of file types seen in this cluster. Empty if no files were seen. File extensions can be derived from the file name or the file content. */
+  fileExtensionsSeen?: GooglePrivacyDlpV2FileExtensionInfoList | undefined;
   /** InfoTypes detected in this cluster. */
   fileStoreInfoTypeSummaries?: GooglePrivacyDlpV2FileStoreInfoTypeSummaryList | undefined;
+  /** A sample of file types scanned in this cluster. Empty if no files were scanned. File extensions can be derived from the file name or the file content. */
+  fileExtensionsScanned?: GooglePrivacyDlpV2FileExtensionInfoList | undefined;
+  /** True if no files exist in this cluster. If the file store had more files than could be listed, this will be false even if no files for this cluster were seen and file_extensions_seen is empty. */
+  noFilesExist?: boolean | undefined;
+  /** A list of errors detected while scanning this cluster. The list is truncated to 10 per cluster. */
+  errors?: GooglePrivacyDlpV2ErrorList | undefined;
 }
 export type GooglePrivacyDlpV2FileClusterSummaryList = Array<GooglePrivacyDlpV2FileClusterSummary>;
+export type GooglePrivacyDlpV2ValueMap = { [key: string]: GooglePrivacyDlpV2Value | undefined };
 export type GooglePrivacyDlpV2DomainSignalsItemEnum =
   | "SIGNAL_UNSPECIFIED"
   | "MODEL"
@@ -3390,84 +3401,73 @@ export type GooglePrivacyDlpV2FileStoreDataProfileStateEnum =
   | "STATE_UNSPECIFIED"
   | "RUNNING"
   | "DONE";
+export type GooglePrivacyDlpV2FileStoreDataProfileResourceVisibilityEnum =
+  | "RESOURCE_VISIBILITY_UNSPECIFIED"
+  | "RESOURCE_VISIBILITY_PUBLIC"
+  | "RESOURCE_VISIBILITY_INCONCLUSIVE"
+  | "RESOURCE_VISIBILITY_RESTRICTED";
 /** A related resource. Examples: * The source BigQuery table for a Vertex AI dataset. * The source Cloud Storage bucket for a Vertex AI dataset. */
 export interface GooglePrivacyDlpV2RelatedResource {
   /** The full resource name of the related resource. */
   fullResource?: string | undefined;
 }
 export type GooglePrivacyDlpV2RelatedResourceList = Array<GooglePrivacyDlpV2RelatedResource>;
-/** A tag associated with a resource. */
-export interface GooglePrivacyDlpV2Tag {
-  /** The namespaced name for the tag value to attach to Google Cloud resources. Must be in the format `{parent_id}/{tag_key_short_name}/{short_name}`, for example, "123456/environment/prod" for an organization parent, or "my-project/environment/prod" for a project parent. This is only set for Google Cloud resources. */
-  namespacedTagValue?: string | undefined;
-  /** The value of a tag key-value pair. For Google Cloud resources, this is the resource name of the value, for example, "tagValues/123456". */
-  value?: string | undefined;
-  /** The key of a tag key-value pair. For Google Cloud resources, this is the resource name of the key, for example, "tagKeys/123456". */
-  key?: string | undefined;
-}
-export type GooglePrivacyDlpV2TagList = Array<GooglePrivacyDlpV2Tag>;
-export type GooglePrivacyDlpV2FileStoreDataProfileResourceVisibilityEnum =
-  | "RESOURCE_VISIBILITY_UNSPECIFIED"
-  | "RESOURCE_VISIBILITY_PUBLIC"
-  | "RESOURCE_VISIBILITY_INCONCLUSIVE"
-  | "RESOURCE_VISIBILITY_RESTRICTED";
-export type GooglePrivacyDlpV2ValueMap = { [key: string]: GooglePrivacyDlpV2Value | undefined };
 /** The profile for a file store. * Cloud Storage: maps 1:1 with a bucket. * Amazon S3: maps 1:1 with a bucket. */
 export interface GooglePrivacyDlpV2FileStoreDataProfile {
   /** The location type of the file store (region, dual-region, multi-region, etc). If dual-region, expect data_storage_locations to be populated. */
   locationType?: string | undefined;
-  /** The Google Cloud project ID that owns the resource. For Amazon S3 buckets, this is the AWS Account Id. */
-  projectId?: string | undefined;
-  /** The file store path. * Cloud Storage: `gs://{bucket}` * Amazon S3: `s3://{bucket}` * Vertex AI dataset: `projects/{project_number}/locations/{location}/datasets/{dataset_id}` */
-  fileStorePath?: string | undefined;
-  /** The time the file store was last modified. */
-  lastModifiedTime?: string | undefined;
-  /** The resource type that was profiled. */
-  dataSourceType?: GooglePrivacyDlpV2DataSourceType | undefined;
+  /** The tags attached to the resource, including any tags attached during profiling. */
+  tags?: GooglePrivacyDlpV2TagList | undefined;
   /** The snapshot of the configurations used to generate the profile. */
   configSnapshot?: GooglePrivacyDlpV2DataProfileConfigSnapshot | undefined;
-  /** FileClusterSummary per each cluster. */
-  fileClusterSummaries?: GooglePrivacyDlpV2FileClusterSummaryList | undefined;
-  /** The file store does not have any files. If the profiling operation failed, this is false. */
-  fileStoreIsEmpty?: boolean | undefined;
-  /** Domains associated with the profile. */
-  domains?: GooglePrivacyDlpV2DomainList | undefined;
-  /** State of a profile. */
-  state?: GooglePrivacyDlpV2FileStoreDataProfileStateEnum | undefined;
-  /** Resources related to this profile. */
-  relatedResources?: GooglePrivacyDlpV2RelatedResourceList | undefined;
-  /** The last time the profile was generated. */
-  profileLastGenerated?: string | undefined;
-  /** For resources that have multiple storage locations, these are those regions. For Cloud Storage this is the list of regions chosen for dual-region storage. `file_store_location` will normally be the corresponding multi-region for the list of individual locations. The first region is always picked as the processing and storage location for the data profile. */
-  dataStorageLocations?: StringList | undefined;
+  /** The time the file store was last modified. */
+  lastModifiedTime?: string | undefined;
   /** The labels applied to the resource at the time the profile was generated. */
   resourceLabels?: StringMap | undefined;
   /** The sensitivity score of this resource. */
   sensitivityScore?: GooglePrivacyDlpV2SensitivityScore | undefined;
-  /** The tags attached to the resource, including any tags attached during profiling. */
-  tags?: GooglePrivacyDlpV2TagList | undefined;
-  /** The resource name of the resource profiled. https://cloud.google.com/apis/design/resource_names#full_resource_name Example format of an S3 bucket full resource name: `//cloudasset.googleapis.com/organizations/{org_id}/otherCloudConnections/aws/arn:aws:s3:::{bucket_name}` */
-  fullResource?: string | undefined;
-  /** The data risk level of this resource. */
-  dataRiskLevel?: GooglePrivacyDlpV2DataRiskLevel | undefined;
-  /** InfoTypes detected in this file store. */
-  fileStoreInfoTypeSummaries?: GooglePrivacyDlpV2FileStoreInfoTypeSummaryList | undefined;
-  /** How broadly a resource has been shared. */
-  resourceVisibility?: GooglePrivacyDlpV2FileStoreDataProfileResourceVisibilityEnum | undefined;
-  /** Attributes of the resource being profiled. Currently used attributes: * customer_managed_encryption: boolean - true: the resource is encrypted with a customer-managed key. - false: the resource is encrypted with a provider-managed key. */
-  resourceAttributes?: GooglePrivacyDlpV2ValueMap | undefined;
-  /** The name of the profile. */
-  name?: string | undefined;
-  /** The time the file store was first created. */
-  createTime?: string | undefined;
-  /** The BigQuery table to which the sample findings are written. */
-  sampleFindingsTable?: GooglePrivacyDlpV2BigQueryTable | undefined;
-  /** Success or error status from the most recent profile generation attempt. May be empty if the profile is still being generated. */
-  profileStatus?: GooglePrivacyDlpV2ProfileStatus | undefined;
-  /** The resource name of the project data profile for this file store. */
-  projectDataProfile?: string | undefined;
   /** The location of the file store. * Cloud Storage: https://docs.cloud.google.com/storage/docs/locations#available-locations * Amazon S3: https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints */
   fileStoreLocation?: string | undefined;
+  /** The resource name of the resource profiled. https://cloud.google.com/apis/design/resource_names#full_resource_name Example format of an S3 bucket full resource name: `//cloudasset.googleapis.com/organizations/{org_id}/otherCloudConnections/aws/arn:aws:s3:::{bucket_name}` */
+  fullResource?: string | undefined;
+  /** The time the file store was first created. */
+  createTime?: string | undefined;
+  /** FileClusterSummary per each cluster. */
+  fileClusterSummaries?: GooglePrivacyDlpV2FileClusterSummaryList | undefined;
+  /** Attributes of the resource being profiled. Currently used attributes: * customer_managed_encryption: boolean - true: the resource is encrypted with a customer-managed key. - false: the resource is encrypted with a provider-managed key. */
+  resourceAttributes?: GooglePrivacyDlpV2ValueMap | undefined;
+  /** Domains associated with the profile. */
+  domains?: GooglePrivacyDlpV2DomainList | undefined;
+  /** State of a profile. */
+  state?: GooglePrivacyDlpV2FileStoreDataProfileStateEnum | undefined;
+  /** How broadly a resource has been shared. */
+  resourceVisibility?: GooglePrivacyDlpV2FileStoreDataProfileResourceVisibilityEnum | undefined;
+  /** The last time the profile was generated. */
+  profileLastGenerated?: string | undefined;
+  /** InfoTypes detected in this file store. */
+  fileStoreInfoTypeSummaries?: GooglePrivacyDlpV2FileStoreInfoTypeSummaryList | undefined;
+  /** The resource type that was profiled. */
+  dataSourceType?: GooglePrivacyDlpV2DataSourceType | undefined;
+  /** The data risk level of this resource. */
+  dataRiskLevel?: GooglePrivacyDlpV2DataRiskLevel | undefined;
+  /** The resource name of the project data profile for this file store. */
+  projectDataProfile?: string | undefined;
+  /** Success or error status from the most recent profile generation attempt. May be empty if the profile is still being generated. */
+  profileStatus?: GooglePrivacyDlpV2ProfileStatus | undefined;
+  /** The file store does not have any files. If the profiling operation failed, this is false. */
+  fileStoreIsEmpty?: boolean | undefined;
+  /** The name of the profile. */
+  name?: string | undefined;
+  /** For resources that have multiple storage locations, these are those regions. For Cloud Storage this is the list of regions chosen for dual-region storage. `file_store_location` will normally be the corresponding multi-region for the list of individual locations. The first region is always picked as the processing and storage location for the data profile. */
+  dataStorageLocations?: StringList | undefined;
+  /** The file store path. * Cloud Storage: `gs://{bucket}` * Amazon S3: `s3://{bucket}` * Vertex AI dataset: `projects/{project_number}/locations/{location}/datasets/{dataset_id}` */
+  fileStorePath?: string | undefined;
+  /** The Google Cloud project ID that owns the resource. For Amazon S3 buckets, this is the AWS Account Id. */
+  projectId?: string | undefined;
+  /** Resources related to this profile. */
+  relatedResources?: GooglePrivacyDlpV2RelatedResourceList | undefined;
+  /** The BigQuery table to which the sample findings are written. */
+  sampleFindingsTable?: GooglePrivacyDlpV2BigQueryTable | undefined;
 }
 export interface GetOrganizationsLocationsInspectTemplatesRequest {
   /** Required. Resource name of the organization and inspectTemplate to be read, for example `organizations/433245324/inspectTemplates/432452342` or projects/project-id/inspectTemplates/432452342. */
@@ -3483,20 +3483,20 @@ export interface GetOrganizationsLocationsProjectDataProfilesRequest {
 }
 /** An aggregated profile for this project, based on the resources profiled within it. */
 export interface GooglePrivacyDlpV2ProjectDataProfile {
-  /** Success or error status of the last attempt to profile the project. */
-  profileStatus?: GooglePrivacyDlpV2ProfileStatus | undefined;
-  /** The number of file store data profiles generated for this project. */
-  fileStoreDataProfileCount?: string | undefined;
-  /** The sensitivity score of this project. */
-  sensitivityScore?: GooglePrivacyDlpV2SensitivityScore | undefined;
-  /** Project ID or account that was profiled. */
-  projectId?: string | undefined;
-  /** The number of table data profiles generated for this project. */
-  tableDataProfileCount?: string | undefined;
   /** The resource name of the profile. */
   name?: string | undefined;
+  /** The number of file store data profiles generated for this project. */
+  fileStoreDataProfileCount?: string | undefined;
+  /** The number of table data profiles generated for this project. */
+  tableDataProfileCount?: string | undefined;
   /** The data risk level of this project. */
   dataRiskLevel?: GooglePrivacyDlpV2DataRiskLevel | undefined;
+  /** Project ID or account that was profiled. */
+  projectId?: string | undefined;
+  /** The sensitivity score of this project. */
+  sensitivityScore?: GooglePrivacyDlpV2SensitivityScore | undefined;
+  /** Success or error status of the last attempt to profile the project. */
+  profileStatus?: GooglePrivacyDlpV2ProfileStatus | undefined;
   /** The last time the profile was generated. */
   profileLastGenerated?: string | undefined;
 }
@@ -3508,79 +3508,79 @@ export interface GetOrganizationsLocationsTableDataProfilesRequest {
   /** Required. Resource name, for example `organizations/12345/locations/us/tableDataProfiles/53234423`. */
   name: string;
 }
-export type GooglePrivacyDlpV2InfoTypeSummaryList = Array<GooglePrivacyDlpV2InfoTypeSummary>;
 export type GooglePrivacyDlpV2TableDataProfileResourceVisibilityEnum =
   | "RESOURCE_VISIBILITY_UNSPECIFIED"
   | "RESOURCE_VISIBILITY_PUBLIC"
   | "RESOURCE_VISIBILITY_INCONCLUSIVE"
   | "RESOURCE_VISIBILITY_RESTRICTED";
 export type GooglePrivacyDlpV2TableDataProfileStateEnum = "STATE_UNSPECIFIED" | "RUNNING" | "DONE";
+export type GooglePrivacyDlpV2InfoTypeSummaryList = Array<GooglePrivacyDlpV2InfoTypeSummary>;
 export type GooglePrivacyDlpV2TableDataProfileEncryptionStatusEnum =
   | "ENCRYPTION_STATUS_UNSPECIFIED"
   | "ENCRYPTION_GOOGLE_MANAGED"
   | "ENCRYPTION_CUSTOMER_MANAGED";
 /** The profile for a scanned table. */
 export interface GooglePrivacyDlpV2TableDataProfile {
-  /** The number of columns profiled in the table. */
-  scannedColumnCount?: string | undefined;
-  /** The resource type that was profiled. */
-  dataSourceType?: GooglePrivacyDlpV2DataSourceType | undefined;
-  /** Optional. The time when this table expires. */
-  expirationTime?: string | undefined;
-  /** If supported, the location where the dataset's data is stored. See https://docs.cloud.google.com/bigquery/docs/locations for supported locations. */
-  datasetLocation?: string | undefined;
-  /** The snapshot of the configurations used to generate the profile. */
-  configSnapshot?: GooglePrivacyDlpV2DataProfileConfigSnapshot | undefined;
-  /** The time when this table was last modified */
-  lastModifiedTime?: string | undefined;
-  /** The last time the profile was generated. */
-  profileLastGenerated?: string | undefined;
-  /** The resource name of the project data profile for this table. */
-  projectDataProfile?: string | undefined;
-  /** The infoTypes predicted from this table's data. */
-  predictedInfoTypes?: GooglePrivacyDlpV2InfoTypeSummaryList | undefined;
   /** The labels applied to the resource at the time the profile was generated. */
   resourceLabels?: StringMap | undefined;
-  /** The Cloud Asset Inventory resource that was profiled in order to generate this TableDataProfile. https://cloud.google.com/apis/design/resource_names#full_resource_name */
-  fullResource?: string | undefined;
-  /** The Google Cloud project ID that owns the resource. */
-  datasetProjectId?: string | undefined;
-  /** The tags attached to the table, including any tags attached during profiling. Because tags are attached to Cloud SQL instances rather than Cloud SQL tables, this field is empty for Cloud SQL table profiles. */
-  tags?: GooglePrivacyDlpV2TagList | undefined;
-  /** The name of the profile. */
-  name?: string | undefined;
-  /** How broadly a resource has been shared. */
-  resourceVisibility?: GooglePrivacyDlpV2TableDataProfileResourceVisibilityEnum | undefined;
-  /** State of a profile. This will always be set to DONE when the table data profile is written to another service like BigQuery or Pub/Sub. */
-  state?: GooglePrivacyDlpV2TableDataProfileStateEnum | undefined;
-  /** The sensitivity score of this table. */
-  sensitivityScore?: GooglePrivacyDlpV2SensitivityScore | undefined;
-  /** How the table is encrypted. */
-  encryptionStatus?: GooglePrivacyDlpV2TableDataProfileEncryptionStatusEnum | undefined;
-  /** Resources related to this profile. */
-  relatedResources?: GooglePrivacyDlpV2RelatedResourceList | undefined;
-  /** Domains associated with the profile. */
-  domains?: GooglePrivacyDlpV2DomainList | undefined;
   /** The BigQuery table to which the sample findings are written. */
   sampleFindingsTable?: GooglePrivacyDlpV2BigQueryTable | undefined;
-  /** The data risk level of this table. */
-  dataRiskLevel?: GooglePrivacyDlpV2DataRiskLevel | undefined;
-  /** If the resource is BigQuery, the dataset ID. */
-  datasetId?: string | undefined;
-  /** Number of rows in the table when the profile was generated. This will not be populated for BigLake tables. */
-  rowCount?: string | undefined;
-  /** The time at which the table was created. */
-  createTime?: string | undefined;
-  /** Other infoTypes found in this table's data. */
-  otherInfoTypes?: GooglePrivacyDlpV2OtherInfoTypeSummaryList | undefined;
-  /** The size of the table when the profile was generated. */
-  tableSizeBytes?: string | undefined;
-  /** The table ID. */
-  tableId?: string | undefined;
+  /** The time when this table was last modified */
+  lastModifiedTime?: string | undefined;
+  /** The snapshot of the configurations used to generate the profile. */
+  configSnapshot?: GooglePrivacyDlpV2DataProfileConfigSnapshot | undefined;
+  /** The sensitivity score of this table. */
+  sensitivityScore?: GooglePrivacyDlpV2SensitivityScore | undefined;
+  /** The tags attached to the table, including any tags attached during profiling. Because tags are attached to Cloud SQL instances rather than Cloud SQL tables, this field is empty for Cloud SQL table profiles. */
+  tags?: GooglePrivacyDlpV2TagList | undefined;
   /** Success or error status from the most recent profile generation attempt. May be empty if the profile is still being generated. */
   profileStatus?: GooglePrivacyDlpV2ProfileStatus | undefined;
+  /** The resource type that was profiled. */
+  dataSourceType?: GooglePrivacyDlpV2DataSourceType | undefined;
+  /** Number of rows in the table when the profile was generated. This will not be populated for BigLake tables. */
+  rowCount?: string | undefined;
+  /** Other infoTypes found in this table's data. */
+  otherInfoTypes?: GooglePrivacyDlpV2OtherInfoTypeSummaryList | undefined;
+  /** The resource name of the project data profile for this table. */
+  projectDataProfile?: string | undefined;
+  /** The time at which the table was created. */
+  createTime?: string | undefined;
+  /** If supported, the location where the dataset's data is stored. See https://docs.cloud.google.com/bigquery/docs/locations for supported locations. */
+  datasetLocation?: string | undefined;
+  /** The data risk level of this table. */
+  dataRiskLevel?: GooglePrivacyDlpV2DataRiskLevel | undefined;
   /** The number of columns skipped in the table because of an error. */
   failedColumnCount?: string | undefined;
+  /** The size of the table when the profile was generated. */
+  tableSizeBytes?: string | undefined;
+  /** If the resource is BigQuery, the dataset ID. */
+  datasetId?: string | undefined;
+  /** The Google Cloud project ID that owns the resource. */
+  datasetProjectId?: string | undefined;
+  /** How broadly a resource has been shared. */
+  resourceVisibility?: GooglePrivacyDlpV2TableDataProfileResourceVisibilityEnum | undefined;
+  /** The number of columns profiled in the table. */
+  scannedColumnCount?: string | undefined;
+  /** Domains associated with the profile. */
+  domains?: GooglePrivacyDlpV2DomainList | undefined;
+  /** Optional. The time when this table expires. */
+  expirationTime?: string | undefined;
+  /** The last time the profile was generated. */
+  profileLastGenerated?: string | undefined;
+  /** State of a profile. This will always be set to DONE when the table data profile is written to another service like BigQuery or Pub/Sub. */
+  state?: GooglePrivacyDlpV2TableDataProfileStateEnum | undefined;
+  /** The Cloud Asset Inventory resource that was profiled in order to generate this TableDataProfile. https://cloud.google.com/apis/design/resource_names#full_resource_name */
+  fullResource?: string | undefined;
+  /** The infoTypes predicted from this table's data. */
+  predictedInfoTypes?: GooglePrivacyDlpV2InfoTypeSummaryList | undefined;
+  /** The table ID. */
+  tableId?: string | undefined;
+  /** How the table is encrypted. */
+  encryptionStatus?: GooglePrivacyDlpV2TableDataProfileEncryptionStatusEnum | undefined;
+  /** The name of the profile. */
+  name?: string | undefined;
+  /** Resources related to this profile. */
+  relatedResources?: GooglePrivacyDlpV2RelatedResourceList | undefined;
 }
 export interface GetOrganizationsStoredInfoTypesRequest {
   /** Required. Resource name of the organization and storedInfoType to be read, for example `organizations/433245324/storedInfoTypes/432452342` or projects/project-id/storedInfoTypes/432452342. */
@@ -3656,40 +3656,40 @@ export interface GetProjectsStoredInfoTypesRequest {
 }
 /** Represents a container that may contain DLP findings. Examples of a container include a file, table, or database record. */
 export interface GooglePrivacyDlpV2Container {
+  /** Findings container version, if available ("generation" for Cloud Storage). */
+  version?: string | undefined;
   /** Findings container modification timestamp, if applicable. For Cloud Storage, this field contains the last file modification timestamp. For a BigQuery table, this field contains the last_modified_time property. For Datastore, this field isn't populated. */
   updateTime?: string | undefined;
-  /** Project where the finding was found. Can be different from the project that owns the finding. */
-  projectId?: string | undefined;
+  /** A string representation of the full container name. Examples: - BigQuery: 'Project:DataSetId.TableId' - Cloud Storage: 'gs://Bucket/folders/filename.txt' */
+  fullPath?: string | undefined;
   /** The root of the container. Examples: - For BigQuery table `project_id:dataset_id.table_id`, the root is `dataset_id` - For Cloud Storage file `gs://bucket/folder/filename.txt`, the root is `gs://bucket` */
   rootPath?: string | undefined;
   /** The rest of the path after the root. Examples: - For BigQuery table `project_id:dataset_id.table_id`, the relative path is `table_id` - For Cloud Storage file `gs://bucket/folder/filename.txt`, the relative path is `folder/filename.txt` */
   relativePath?: string | undefined;
-  /** Findings container version, if available ("generation" for Cloud Storage). */
-  version?: string | undefined;
   /** Container type, for example BigQuery or Cloud Storage. */
   type?: string | undefined;
-  /** A string representation of the full container name. Examples: - BigQuery: 'Project:DataSetId.TableId' - Cloud Storage: 'gs://Bucket/folders/filename.txt' */
-  fullPath?: string | undefined;
+  /** Project where the finding was found. Can be different from the project that owns the finding. */
+  projectId?: string | undefined;
 }
 /** Populate to associate additional data with each finding. */
 export interface GooglePrivacyDlpV2HybridFindingDetails {
-  /** Labels to represent user provided metadata about the data being inspected. If configured by the job, some key values may be required. The labels associated with `Finding`'s produced by hybrid inspection. Label keys must be between 1 and 63 characters long and must conform to the following regular expression: `[a-z]([-a-z0-9]*[a-z0-9])?`. Label values must be between 0 and 63 characters long and must conform to the regular expression `([a-z]([-a-z0-9]*[a-z0-9])?)?`. No more than 10 labels can be associated with a given finding. Examples: * `"environment" : "production"` * `"pipeline" : "etl"` */
-  labels?: StringMap | undefined;
-  /** Offset in bytes of the line, from the beginning of the file, where the finding is located. Populate if the item being scanned is only part of a bigger item, such as a shard of a file and you want to track the absolute position of the finding. */
-  fileOffset?: string | undefined;
-  /** Offset of the row for tables. Populate if the row(s) being scanned are part of a bigger dataset and you want to keep track of their absolute position. */
-  rowOffset?: string | undefined;
   /** Details about the container where the content being inspected is from. */
   containerDetails?: GooglePrivacyDlpV2Container | undefined;
+  /** Offset in bytes of the line, from the beginning of the file, where the finding is located. Populate if the item being scanned is only part of a bigger item, such as a shard of a file and you want to track the absolute position of the finding. */
+  fileOffset?: string | undefined;
+  /** Labels to represent user provided metadata about the data being inspected. If configured by the job, some key values may be required. The labels associated with `Finding`'s produced by hybrid inspection. Label keys must be between 1 and 63 characters long and must conform to the following regular expression: `[a-z]([-a-z0-9]*[a-z0-9])?`. Label values must be between 0 and 63 characters long and must conform to the regular expression `([a-z]([-a-z0-9]*[a-z0-9])?)?`. No more than 10 labels can be associated with a given finding. Examples: * `"environment" : "production"` * `"pipeline" : "etl"` */
+  labels?: StringMap | undefined;
   /** If the container is a table, additional information to make findings meaningful such as the columns that are primary keys. If not known ahead of time, can also be set within each inspect hybrid call and the two will be merged. Note that identifying_fields will only be stored to BigQuery, and only if the BigQuery action has been included. */
   tableOptions?: GooglePrivacyDlpV2TableOptions | undefined;
+  /** Offset of the row for tables. Populate if the row(s) being scanned are part of a bigger dataset and you want to keep track of their absolute position. */
+  rowOffset?: string | undefined;
 }
 /** An individual hybrid item to inspect. Will be stored temporarily during processing. */
 export interface GooglePrivacyDlpV2HybridContentItem {
-  /** The item to inspect. */
-  item?: GooglePrivacyDlpV2ContentItem | undefined;
   /** Supplementary information that will be added to each finding. */
   findingDetails?: GooglePrivacyDlpV2HybridFindingDetails | undefined;
+  /** The item to inspect. */
+  item?: GooglePrivacyDlpV2ContentItem | undefined;
 }
 /** Request to search for potentially sensitive info in a custom location. */
 export interface GooglePrivacyDlpV2HybridInspectDlpJobRequest {
@@ -3711,12 +3711,12 @@ export interface HybridInspectProjectsLocationsJobTriggersRequest extends Google
 }
 /** Request to search for potentially sensitive info in a ContentItem. */
 export interface GooglePrivacyDlpV2InspectContentRequest {
+  /** Configuration for the inspector. What specified here will override the template referenced by the inspect_template_name argument. */
+  inspectConfig?: GooglePrivacyDlpV2InspectConfig | undefined;
   /** The item to inspect. */
   item?: GooglePrivacyDlpV2ContentItem | undefined;
   /** Deprecated. This field has no effect. */
   locationId?: string | undefined;
-  /** Configuration for the inspector. What specified here will override the template referenced by the inspect_template_name argument. */
-  inspectConfig?: GooglePrivacyDlpV2InspectConfig | undefined;
   /** Template to use. Any configuration directly specified in inspect_config will override those set in the template. Singular fields that are set in this request will replace their corresponding fields in the template. Repeated fields are appended. Singular sub-messages and groups are recursively merged. */
   inspectTemplateName?: string | undefined;
 }
@@ -3724,6 +3724,13 @@ export interface InspectProjectsContentRequest extends GooglePrivacyDlpV2Inspect
   /** Parent resource name. The format of this value varies depending on whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
   parent: string;
 }
+export type GooglePrivacyDlpV2FindingLikelihoodEnum =
+  | "LIKELIHOOD_UNSPECIFIED"
+  | "VERY_UNLIKELY"
+  | "UNLIKELY"
+  | "POSSIBLE"
+  | "LIKELY"
+  | "VERY_LIKELY";
 export type GooglePrivacyDlpV2DateTimeDayOfWeekEnum =
   | "DAY_OF_WEEK_UNSPECIFIED"
   | "MONDAY"
@@ -3740,12 +3747,12 @@ export interface GooglePrivacyDlpV2TimeZone {
 }
 /** Message for a date time object. e.g. 2018-01-01, 5th August. */
 export interface GooglePrivacyDlpV2DateTime {
-  /** One or more of the following must be set. Must be a valid date or time value. */
-  date?: GoogleTypeDate | undefined;
-  /** Day of week */
-  dayOfWeek?: GooglePrivacyDlpV2DateTimeDayOfWeekEnum | undefined;
   /** Time of day */
   time?: GoogleTypeTimeOfDay | undefined;
+  /** Day of week */
+  dayOfWeek?: GooglePrivacyDlpV2DateTimeDayOfWeekEnum | undefined;
+  /** One or more of the following must be set. Must be a valid date or time value. */
+  date?: GoogleTypeDate | undefined;
   /** Time zone */
   timeZone?: GooglePrivacyDlpV2TimeZone | undefined;
 }
@@ -3754,74 +3761,24 @@ export interface GooglePrivacyDlpV2QuoteInfo {
   /** The date time indicated by the quote. */
   dateTime?: GooglePrivacyDlpV2DateTime | undefined;
 }
-/** Location of a finding within a document. */
-export interface GooglePrivacyDlpV2DocumentLocation {
-  /** Offset of the line, from the beginning of the file, where the finding is located. */
-  fileOffset?: string | undefined;
+/** Generic half-open interval [start, end) */
+export interface GooglePrivacyDlpV2Range {
+  /** Index of the last character of the range (exclusive). */
+  end?: string | undefined;
+  /** Index of the first character of the range (inclusive). */
+  start?: string | undefined;
 }
-/** Bounding box encompassing detected text within an image. Coordinates are in pixels and strictly within the image or frame bounds. */
-export interface GooglePrivacyDlpV2BoundingBox {
-  /** Left coordinate of the bounding box. (0,0) is upper left. */
-  left?: number | undefined;
-  /** Width of the bounding box in pixels. */
-  width?: number | undefined;
-  /** Top coordinate of the bounding box. (0,0) is upper left. */
-  top?: number | undefined;
-  /** Height of the bounding box in pixels. */
-  height?: number | undefined;
-}
-export type GooglePrivacyDlpV2BoundingBoxList = Array<GooglePrivacyDlpV2BoundingBox>;
-/** Location of the finding within an image. */
-export interface GooglePrivacyDlpV2ImageLocation {
-  /** The 0-indexed page number or frame index for multi-page image formats. */
-  pageNumber?: number | undefined;
-  /** Bounding boxes locating the pixels within the image containing the finding. */
-  boundingBoxes?: GooglePrivacyDlpV2BoundingBoxList | undefined;
-}
-export type GooglePrivacyDlpV2MetadataLocationTypeEnum =
-  | "METADATATYPE_UNSPECIFIED"
-  | "STORAGE_METADATA"
-  | "CONTENT_METADATA"
-  | "CLIENT_PROVIDED_METADATA";
-/** Storage metadata label to indicate which metadata entry contains findings. */
-export interface GooglePrivacyDlpV2StorageMetadataLabel {
-  /** Label name. */
-  key?: string | undefined;
-}
-/** The metadata key that contains a finding. */
-export interface GooglePrivacyDlpV2KeyValueMetadataLabel {
-  /** The metadata key. The format depends on the source of the metadata. Example: - `MSIP_Label_122709e3-8f6b-4860-985f-7f722a94f61e_Enabled` (a Microsoft Purview Information Protection key example) */
-  key?: string | undefined;
-}
-/** Metadata Location */
-export interface GooglePrivacyDlpV2MetadataLocation {
-  /** Type of metadata containing the finding. */
-  type?: GooglePrivacyDlpV2MetadataLocationTypeEnum | undefined;
-  /** Storage metadata. */
-  storageLabel?: GooglePrivacyDlpV2StorageMetadataLabel | undefined;
-  /** Metadata key that contains the finding. */
-  keyValueMetadataLabel?: GooglePrivacyDlpV2KeyValueMetadataLabel | undefined;
-}
-/** If set, indicates that the finding applies to all messages in the conversation. */
-export type GooglePrivacyDlpV2AllMessages = GooglePrivacyDlpV2ActivateJobTriggerRequest;
-/** Location within a conversation. */
-export interface GooglePrivacyDlpV2ConversationLocation {
-  /** If set, indicates that the finding applies to all messages in the conversation. */
-  allMessages?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
-  /** Matches an index of a message in the conversation provided in the request. */
-  messageIndex?: number | undefined;
-}
-/** Location within a batch of content. */
-export interface GooglePrivacyDlpV2BatchContentLocation {
-  /** Matches an index of a batch item in the batch provided in the request. */
-  itemIndex?: number | undefined;
+/** Location of a finding within a table. */
+export interface GooglePrivacyDlpV2TableLocation {
+  /** The zero-based index of the row where the finding is located. Only populated for resources that have a natural ordering, not BigQuery. In BigQuery, to identify the row a finding came from, populate BigQueryOptions.identifying_fields with your primary key column names and when you store the findings the value of those columns will be stored inside of Finding. */
+  rowIndex?: string | undefined;
 }
 /** Row key for identifying a record in BigQuery table. */
 export interface GooglePrivacyDlpV2BigQueryKey {
-  /** Complete BigQuery table reference. */
-  tableReference?: GooglePrivacyDlpV2BigQueryTable | undefined;
   /** Row number inferred at the time the table was scanned. This value is nondeterministic, cannot be queried, and may be null for inspection jobs. To locate findings within a table, specify `inspect_job.storage_config.big_query_options.identifying_fields` in `CreateDlpJobRequest`. */
   rowNumber?: string | undefined;
+  /** Complete BigQuery table reference. */
+  tableReference?: GooglePrivacyDlpV2BigQueryTable | undefined;
 }
 /** A (kind, ID/name) pair used to construct a key path. If either name or ID is set, the element is complete. If neither is set, the element is incomplete. */
 export interface GooglePrivacyDlpV2PathElement {
@@ -3847,102 +3804,145 @@ export interface GooglePrivacyDlpV2DatastoreKey {
 }
 /** Message for a unique key indicating a record that contains a finding. */
 export interface GooglePrivacyDlpV2RecordKey {
-  /** Datastore key */
-  bigQueryKey?: GooglePrivacyDlpV2BigQueryKey | undefined;
   /** Values of identifying columns in the given row. Order of values matches the order of `identifying_fields` specified in the scanning request. */
   idValues?: StringList | undefined;
+  /** Datastore key */
+  bigQueryKey?: GooglePrivacyDlpV2BigQueryKey | undefined;
   /** BigQuery key */
   datastoreKey?: GooglePrivacyDlpV2DatastoreKey | undefined;
 }
-/** Location of a finding within a table. */
-export interface GooglePrivacyDlpV2TableLocation {
-  /** The zero-based index of the row where the finding is located. Only populated for resources that have a natural ordering, not BigQuery. In BigQuery, to identify the row a finding came from, populate BigQueryOptions.identifying_fields with your primary key column names and when you store the findings the value of those columns will be stored inside of Finding. */
-  rowIndex?: string | undefined;
-}
 /** Location of a finding within a row or record. */
 export interface GooglePrivacyDlpV2RecordLocation {
-  /** Field id of the field containing the finding. */
-  fieldId?: GooglePrivacyDlpV2FieldId | undefined;
-  /** Key of the finding. */
-  recordKey?: GooglePrivacyDlpV2RecordKey | undefined;
   /** Location within a `ContentItem.Table`. */
   tableLocation?: GooglePrivacyDlpV2TableLocation | undefined;
+  /** Key of the finding. */
+  recordKey?: GooglePrivacyDlpV2RecordKey | undefined;
+  /** Field id of the field containing the finding. */
+  fieldId?: GooglePrivacyDlpV2FieldId | undefined;
+}
+/** Location of a finding within a document. */
+export interface GooglePrivacyDlpV2DocumentLocation {
+  /** Offset of the line, from the beginning of the file, where the finding is located. */
+  fileOffset?: string | undefined;
+}
+/** The metadata key that contains a finding. */
+export interface GooglePrivacyDlpV2KeyValueMetadataLabel {
+  /** The metadata key. The format depends on the source of the metadata. Example: - `MSIP_Label_122709e3-8f6b-4860-985f-7f722a94f61e_Enabled` (a Microsoft Purview Information Protection key example) */
+  key?: string | undefined;
+}
+export type GooglePrivacyDlpV2MetadataLocationTypeEnum =
+  | "METADATATYPE_UNSPECIFIED"
+  | "STORAGE_METADATA"
+  | "CONTENT_METADATA"
+  | "CLIENT_PROVIDED_METADATA";
+/** Storage metadata label to indicate which metadata entry contains findings. */
+export interface GooglePrivacyDlpV2StorageMetadataLabel {
+  /** Label name. */
+  key?: string | undefined;
+}
+/** Metadata Location */
+export interface GooglePrivacyDlpV2MetadataLocation {
+  /** Metadata key that contains the finding. */
+  keyValueMetadataLabel?: GooglePrivacyDlpV2KeyValueMetadataLabel | undefined;
+  /** Type of metadata containing the finding. */
+  type?: GooglePrivacyDlpV2MetadataLocationTypeEnum | undefined;
+  /** Storage metadata. */
+  storageLabel?: GooglePrivacyDlpV2StorageMetadataLabel | undefined;
+}
+/** Location within a batch of content. */
+export interface GooglePrivacyDlpV2BatchContentLocation {
+  /** Matches an index of a batch item in the batch provided in the request. */
+  itemIndex?: number | undefined;
+}
+/** If set, indicates that the finding applies to all messages in the conversation. */
+export type GooglePrivacyDlpV2AllMessages = GooglePrivacyDlpV2ActivateJobTriggerRequest;
+/** Location within a conversation. */
+export interface GooglePrivacyDlpV2ConversationLocation {
+  /** If set, indicates that the finding applies to all messages in the conversation. */
+  allMessages?: GooglePrivacyDlpV2ActivateJobTriggerRequest | undefined;
+  /** Matches an index of a message in the conversation provided in the request. */
+  messageIndex?: number | undefined;
+}
+/** Bounding box encompassing detected text within an image. Coordinates are in pixels and strictly within the image or frame bounds. */
+export interface GooglePrivacyDlpV2BoundingBox {
+  /** Top coordinate of the bounding box. (0,0) is upper left. */
+  top?: number | undefined;
+  /** Width of the bounding box in pixels. */
+  width?: number | undefined;
+  /** Height of the bounding box in pixels. */
+  height?: number | undefined;
+  /** Left coordinate of the bounding box. (0,0) is upper left. */
+  left?: number | undefined;
+}
+export type GooglePrivacyDlpV2BoundingBoxList = Array<GooglePrivacyDlpV2BoundingBox>;
+/** Location of the finding within an image. */
+export interface GooglePrivacyDlpV2ImageLocation {
+  /** The 0-indexed page number or frame index for multi-page image formats. */
+  pageNumber?: number | undefined;
+  /** Bounding boxes locating the pixels within the image containing the finding. */
+  boundingBoxes?: GooglePrivacyDlpV2BoundingBoxList | undefined;
 }
 /** Precise location of the finding within a document, record, image, or metadata container. */
 export interface GooglePrivacyDlpV2ContentLocation {
-  /** Location data for document files. */
-  documentLocation?: GooglePrivacyDlpV2DocumentLocation | undefined;
-  /** Name of the container where the finding is located. The top level name is the source file name or table name. Names of some common storage containers are formatted as follows: * BigQuery tables: `{project_id}:{dataset_id}.{table_id}` * Cloud Storage files: `gs://{bucket}/{path}` * Datastore namespace: {namespace} Nested names could be absent if the embedded object has no string identifier (for example, an image contained within a document). */
-  containerName?: string | undefined;
-  /** Finding container version, if available ("generation" for Cloud Storage). */
-  containerVersion?: string | undefined;
-  /** Location within an image's pixels. */
-  imageLocation?: GooglePrivacyDlpV2ImageLocation | undefined;
-  /** Location within the metadata for inspected content. */
-  metadataLocation?: GooglePrivacyDlpV2MetadataLocation | undefined;
-  /** Location within a conversation. */
-  conversationLocation?: GooglePrivacyDlpV2ConversationLocation | undefined;
-  /** Location within a batch of content. */
-  batchContentLocation?: GooglePrivacyDlpV2BatchContentLocation | undefined;
   /** Location within a row or record of a database table. */
   recordLocation?: GooglePrivacyDlpV2RecordLocation | undefined;
   /** Finding container modification timestamp, if applicable. For Cloud Storage, this field contains the last file modification timestamp. For a BigQuery table, this field contains the last_modified_time property. For Datastore, this field isn't populated. */
   containerTimestamp?: string | undefined;
+  /** Location data for document files. */
+  documentLocation?: GooglePrivacyDlpV2DocumentLocation | undefined;
+  /** Finding container version, if available ("generation" for Cloud Storage). */
+  containerVersion?: string | undefined;
+  /** Location within the metadata for inspected content. */
+  metadataLocation?: GooglePrivacyDlpV2MetadataLocation | undefined;
+  /** Location within a batch of content. */
+  batchContentLocation?: GooglePrivacyDlpV2BatchContentLocation | undefined;
+  /** Location within a conversation. */
+  conversationLocation?: GooglePrivacyDlpV2ConversationLocation | undefined;
+  /** Name of the container where the finding is located. The top level name is the source file name or table name. Names of some common storage containers are formatted as follows: * BigQuery tables: `{project_id}:{dataset_id}.{table_id}` * Cloud Storage files: `gs://{bucket}/{path}` * Datastore namespace: {namespace} Nested names could be absent if the embedded object has no string identifier (for example, an image contained within a document). */
+  containerName?: string | undefined;
+  /** Location within an image's pixels. */
+  imageLocation?: GooglePrivacyDlpV2ImageLocation | undefined;
 }
 export type GooglePrivacyDlpV2ContentLocationList = Array<GooglePrivacyDlpV2ContentLocation>;
-/** Generic half-open interval [start, end) */
-export interface GooglePrivacyDlpV2Range {
-  /** Index of the last character of the range (exclusive). */
-  end?: string | undefined;
-  /** Index of the first character of the range (inclusive). */
-  start?: string | undefined;
-}
 /** Specifies the location of the finding. */
 export interface GooglePrivacyDlpV2Location {
-  /** List of nested objects pointing to the precise location of the finding within the file or record. */
-  contentLocations?: GooglePrivacyDlpV2ContentLocationList | undefined;
-  /** Information about the container where this finding occurred, if available. */
-  container?: GooglePrivacyDlpV2Container | undefined;
   /** Unicode character offsets delimiting the finding. These are relative to the finding's containing element. Provided when the content is text. */
   codepointRange?: GooglePrivacyDlpV2Range | undefined;
   /** Zero-based byte offsets delimiting the finding. These are relative to the finding's containing element. Note that when the content is not textual, this references the UTF-8 encoded textual representation of the content. Omitted if content is an image. */
   byteRange?: GooglePrivacyDlpV2Range | undefined;
+  /** List of nested objects pointing to the precise location of the finding within the file or record. */
+  contentLocations?: GooglePrivacyDlpV2ContentLocationList | undefined;
+  /** Information about the container where this finding occurred, if available. */
+  container?: GooglePrivacyDlpV2Container | undefined;
 }
-export type GooglePrivacyDlpV2FindingLikelihoodEnum =
-  | "LIKELIHOOD_UNSPECIFIED"
-  | "VERY_UNLIKELY"
-  | "UNLIKELY"
-  | "POSSIBLE"
-  | "LIKELY"
-  | "VERY_LIKELY";
 /** Represents a piece of potentially sensitive content. */
 export interface GooglePrivacyDlpV2Finding {
-  /** The job that stored the finding. */
-  jobName?: string | undefined;
-  /** Job trigger name, if applicable, for this finding. */
-  triggerName?: string | undefined;
-  /** Contains data parsed from quotes. Only populated if include_quote was set to true and a supported infoType was requested. Currently supported infoTypes: DATE, DATE_OF_BIRTH and TIME. */
-  quoteInfo?: GooglePrivacyDlpV2QuoteInfo | undefined;
-  /** Time the job started that produced this finding. */
-  jobCreateTime?: string | undefined;
-  /** Timestamp when finding was detected. */
-  createTime?: string | undefined;
+  /** The labels associated with this `Finding`. Label keys must be between 1 and 63 characters long and must conform to the following regular expression: `[a-z]([-a-z0-9]*[a-z0-9])?`. Label values must be between 0 and 63 characters long and must conform to the regular expression `([a-z]([-a-z0-9]*[a-z0-9])?)?`. No more than 10 labels can be associated with a given finding. Examples: * `"environment" : "production"` * `"pipeline" : "etl"` */
+  labels?: StringMap | undefined;
   /** The content that was found. Even if the content is not textual, it may be converted to a textual representation here. Provided if `include_quote` is true and the finding is less than or equal to 4096 bytes long. If the finding exceeds 4096 bytes in length, the quote may be omitted. */
   quote?: string | undefined;
+  /** Timestamp when finding was detected. */
+  createTime?: string | undefined;
+  /** Time the job started that produced this finding. */
+  jobCreateTime?: string | undefined;
+  /** The job that stored the finding. */
+  jobName?: string | undefined;
+  /** Confidence of how likely it is that the `info_type` is correct. */
+  likelihood?: GooglePrivacyDlpV2FindingLikelihoodEnum | undefined;
+  /** Contains data parsed from quotes. Only populated if include_quote was set to true and a supported infoType was requested. Currently supported infoTypes: DATE, DATE_OF_BIRTH and TIME. */
+  quoteInfo?: GooglePrivacyDlpV2QuoteInfo | undefined;
+  /** Job trigger name, if applicable, for this finding. */
+  triggerName?: string | undefined;
   /** Resource name in format projects/{project}/locations/{location}/findings/{finding} Populated only when viewing persisted findings. */
   name?: string | undefined;
   /** Where the content was found. */
   location?: GooglePrivacyDlpV2Location | undefined;
-  /** The job that stored the finding. */
-  resourceName?: string | undefined;
-  /** The type of content that might have been found. Provided if `excluded_types` is false. */
-  infoType?: GooglePrivacyDlpV2InfoType | undefined;
-  /** Confidence of how likely it is that the `info_type` is correct. */
-  likelihood?: GooglePrivacyDlpV2FindingLikelihoodEnum | undefined;
   /** The unique finding id. */
   findingId?: string | undefined;
-  /** The labels associated with this `Finding`. Label keys must be between 1 and 63 characters long and must conform to the following regular expression: `[a-z]([-a-z0-9]*[a-z0-9])?`. Label values must be between 0 and 63 characters long and must conform to the regular expression `([a-z]([-a-z0-9]*[a-z0-9])?)?`. No more than 10 labels can be associated with a given finding. Examples: * `"environment" : "production"` * `"pipeline" : "etl"` */
-  labels?: StringMap | undefined;
+  /** The type of content that might have been found. Provided if `excluded_types` is false. */
+  infoType?: GooglePrivacyDlpV2InfoType | undefined;
+  /** The job that stored the finding. */
+  resourceName?: string | undefined;
 }
 export type GooglePrivacyDlpV2FindingList = Array<GooglePrivacyDlpV2Finding>;
 /** All the findings for a single scanned item. */
@@ -3962,14 +3962,14 @@ export interface InspectProjectsLocationsContentRequest extends GooglePrivacyDlp
   parent: string;
 }
 export interface ListInfoTypesRequest {
-  /** filter to only return infoTypes supported by certain parts of the API. Defaults to supported_by=INSPECT. */
-  filter?: string | undefined;
-  /** BCP-47 language code for localized infoType friendly names. If omitted, or if localized strings are not available, en-US strings will be returned. */
-  languageCode?: string | undefined;
   /** Deprecated. This field has no effect. */
   locationId?: string | undefined;
   /** The parent resource name. The format of this value is as follows: `locations/{location_id}` */
   parent?: string | undefined;
+  /** filter to only return infoTypes supported by certain parts of the API. Defaults to supported_by=INSPECT. */
+  filter?: string | undefined;
+  /** BCP-47 language code for localized infoType friendly names. If omitted, or if localized strings are not available, en-US strings will be returned. */
+  languageCode?: string | undefined;
 }
 export type GooglePrivacyDlpV2InfoTypeDescriptionSupportedByItemEnum =
   | "ENUM_TYPE_UNSPECIFIED"
@@ -3977,6 +3977,16 @@ export type GooglePrivacyDlpV2InfoTypeDescriptionSupportedByItemEnum =
   | "RISK_ANALYSIS";
 export type GooglePrivacyDlpV2InfoTypeDescriptionSupportedByItemEnumList =
   Array<GooglePrivacyDlpV2InfoTypeDescriptionSupportedByItemEnum>;
+export type GooglePrivacyDlpV2InfoTypeCategoryTypeCategoryEnum =
+  | "TYPE_UNSPECIFIED"
+  | "PII"
+  | "SPII"
+  | "DEMOGRAPHIC"
+  | "CREDENTIAL"
+  | "GOVERNMENT_ID"
+  | "DOCUMENT"
+  | "CONTEXTUAL_INFORMATION"
+  | "CUSTOM";
 export type GooglePrivacyDlpV2InfoTypeCategoryLocationCategoryEnum =
   | "LOCATION_UNSPECIFIED"
   | "GLOBAL"
@@ -4036,26 +4046,21 @@ export type GooglePrivacyDlpV2InfoTypeCategoryIndustryCategoryEnum =
   | "FINANCE"
   | "HEALTH"
   | "TELECOMMUNICATIONS";
-export type GooglePrivacyDlpV2InfoTypeCategoryTypeCategoryEnum =
-  | "TYPE_UNSPECIFIED"
-  | "PII"
-  | "SPII"
-  | "DEMOGRAPHIC"
-  | "CREDENTIAL"
-  | "GOVERNMENT_ID"
-  | "DOCUMENT"
-  | "CONTEXTUAL_INFORMATION"
-  | "CUSTOM";
 /** Classification of infoTypes to organize them according to geographic location, industry, and data type. */
 export interface GooglePrivacyDlpV2InfoTypeCategory {
+  /** The class of identifiers where this infoType belongs */
+  typeCategory?: GooglePrivacyDlpV2InfoTypeCategoryTypeCategoryEnum | undefined;
   /** The region or country that issued the ID or document represented by the infoType. */
   locationCategory?: GooglePrivacyDlpV2InfoTypeCategoryLocationCategoryEnum | undefined;
   /** The group of relevant businesses where this infoType is commonly used */
   industryCategory?: GooglePrivacyDlpV2InfoTypeCategoryIndustryCategoryEnum | undefined;
-  /** The class of identifiers where this infoType belongs */
-  typeCategory?: GooglePrivacyDlpV2InfoTypeCategoryTypeCategoryEnum | undefined;
 }
 export type GooglePrivacyDlpV2InfoTypeCategoryList = Array<GooglePrivacyDlpV2InfoTypeCategory>;
+export type GooglePrivacyDlpV2InfoTypeDescriptionLaunchStatusEnum =
+  | "INFO_TYPE_LAUNCH_STATUS_UNSPECIFIED"
+  | "GENERAL_AVAILABILITY"
+  | "PUBLIC_PREVIEW"
+  | "PRIVATE_PREVIEW";
 export type GooglePrivacyDlpV2LocationSupportRegionalizationScopeEnum =
   | "REGIONALIZATION_SCOPE_UNSPECIFIED"
   | "REGIONAL"
@@ -4067,11 +4072,6 @@ export interface GooglePrivacyDlpV2LocationSupport {
   /** The current scope for location on this feature. This may expand over time. */
   regionalizationScope?: GooglePrivacyDlpV2LocationSupportRegionalizationScopeEnum | undefined;
 }
-export type GooglePrivacyDlpV2InfoTypeDescriptionLaunchStatusEnum =
-  | "INFO_TYPE_LAUNCH_STATUS_UNSPECIFIED"
-  | "GENERAL_AVAILABILITY"
-  | "PUBLIC_PREVIEW"
-  | "PRIVATE_PREVIEW";
 /** Details about each available version for an infotype. */
 export interface GooglePrivacyDlpV2VersionDescription {
   /** Description of the version. */
@@ -4082,28 +4082,28 @@ export interface GooglePrivacyDlpV2VersionDescription {
 export type GooglePrivacyDlpV2VersionDescriptionList = Array<GooglePrivacyDlpV2VersionDescription>;
 /** InfoType description. */
 export interface GooglePrivacyDlpV2InfoTypeDescription {
-  /** Which parts of the API supports this InfoType. */
-  supportedBy?: GooglePrivacyDlpV2InfoTypeDescriptionSupportedByItemEnumList | undefined;
-  /** Description of the infotype. Translated when language is provided in the request. */
-  description?: string | undefined;
-  /** The category of the infoType. */
-  categories?: GooglePrivacyDlpV2InfoTypeCategoryList | undefined;
-  /** A sample that is a true positive for this infoType. */
-  example?: string | undefined;
-  /** If this field is set, this infoType is a general infoType and these specific infoTypes are contained within it. General infoTypes are infoTypes that encompass multiple specific infoTypes. For example, the "GEOGRAPHIC_DATA" general infoType would have set for this field "LOCATION", "LOCATION_COORDINATES", and "STREET_ADDRESS". */
-  specificInfoTypes?: StringList | undefined;
   /** The default sensitivity of the infoType. */
   sensitivityScore?: GooglePrivacyDlpV2SensitivityScore | undefined;
-  /** Locations at which this feature can be used. May change over time. */
-  locationSupport?: GooglePrivacyDlpV2LocationSupport | undefined;
+  /** If this field is set, this infoType is a general infoType and these specific infoTypes are contained within it. General infoTypes are infoTypes that encompass multiple specific infoTypes. For example, the "GEOGRAPHIC_DATA" general infoType would have set for this field "LOCATION", "LOCATION_COORDINATES", and "STREET_ADDRESS". */
+  specificInfoTypes?: StringList | undefined;
+  /** Which parts of the API supports this InfoType. */
+  supportedBy?: GooglePrivacyDlpV2InfoTypeDescriptionSupportedByItemEnumList | undefined;
+  /** The category of the infoType. */
+  categories?: GooglePrivacyDlpV2InfoTypeCategoryList | undefined;
   /** The launch status of the infoType. */
   launchStatus?: GooglePrivacyDlpV2InfoTypeDescriptionLaunchStatusEnum | undefined;
+  /** A sample that is a true positive for this infoType. */
+  example?: string | undefined;
+  /** Locations at which this feature can be used. May change over time. */
+  locationSupport?: GooglePrivacyDlpV2LocationSupport | undefined;
+  /** Description of the infotype. Translated when language is provided in the request. */
+  description?: string | undefined;
   /** Internal name of the infoType. */
   name?: string | undefined;
-  /** Human readable form of the infoType name. */
-  displayName?: string | undefined;
   /** A list of available versions for the infotype. */
   versions?: GooglePrivacyDlpV2VersionDescriptionList | undefined;
+  /** Human readable form of the infoType name. */
+  displayName?: string | undefined;
 }
 export type GooglePrivacyDlpV2InfoTypeDescriptionList =
   Array<GooglePrivacyDlpV2InfoTypeDescription>;
@@ -4113,66 +4113,66 @@ export interface GooglePrivacyDlpV2ListInfoTypesResponse {
   infoTypes?: GooglePrivacyDlpV2InfoTypeDescriptionList | undefined;
 }
 export interface ListLocationsInfoTypesRequest {
+  /** BCP-47 language code for localized infoType friendly names. If omitted, or if localized strings are not available, en-US strings will be returned. */
+  languageCode?: string | undefined;
   /** Deprecated. This field has no effect. */
   locationId?: string | undefined;
   /** The parent resource name. The format of this value is as follows: `locations/{location_id}` */
   parent: string;
-  /** BCP-47 language code for localized infoType friendly names. If omitted, or if localized strings are not available, en-US strings will be returned. */
-  languageCode?: string | undefined;
   /** filter to only return infoTypes supported by certain parts of the API. Defaults to supported_by=INSPECT. */
   filter?: string | undefined;
 }
 export interface ListOrganizationsDeidentifyTemplatesRequest {
-  /** Size of the page. This value can be limited by the server. If zero server returns a page of max size 100. */
-  pageSize?: number | undefined;
-  /** Deprecated. This field has no effect. */
-  locationId?: string | undefined;
-  /** Page token to continue retrieval. Comes from the previous call to `ListDeidentifyTemplates`. */
-  pageToken?: string | undefined;
   /** Required. Parent resource name. The format of this value varies depending on the scope of the request (project or organization) and whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` + Organizations scope, location specified: `organizations/{org_id}/locations/{location_id}` + Organizations scope, no location specified (defaults to global): `organizations/{org_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
   parent: string;
+  /** Deprecated. This field has no effect. */
+  locationId?: string | undefined;
   /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Example: `name asc,update_time, create_time desc` Supported fields are: - `create_time`: corresponds to the time the template was created. - `update_time`: corresponds to the time the template was last updated. - `name`: corresponds to the template's name. - `display_name`: corresponds to the template's display name. */
   orderBy?: string | undefined;
+  /** Size of the page. This value can be limited by the server. If zero server returns a page of max size 100. */
+  pageSize?: number | undefined;
+  /** Page token to continue retrieval. Comes from the previous call to `ListDeidentifyTemplates`. */
+  pageToken?: string | undefined;
 }
 export type GooglePrivacyDlpV2DeidentifyTemplateList = Array<GooglePrivacyDlpV2DeidentifyTemplate>;
 /** Response message for ListDeidentifyTemplates. */
 export interface GooglePrivacyDlpV2ListDeidentifyTemplatesResponse {
-  /** List of deidentify templates, up to page_size in ListDeidentifyTemplatesRequest. */
-  deidentifyTemplates?: GooglePrivacyDlpV2DeidentifyTemplateList | undefined;
   /** If the next page is available then the next page token to be used in the following ListDeidentifyTemplates request. */
   nextPageToken?: string | undefined;
+  /** List of deidentify templates, up to page_size in ListDeidentifyTemplatesRequest. */
+  deidentifyTemplates?: GooglePrivacyDlpV2DeidentifyTemplateList | undefined;
 }
 export interface ListOrganizationsInspectTemplatesRequest {
-  /** Deprecated. This field has no effect. */
-  locationId?: string | undefined;
-  /** Required. Parent resource name. The format of this value varies depending on the scope of the request (project or organization) and whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` + Organizations scope, location specified: `organizations/{org_id}/locations/{location_id}` + Organizations scope, no location specified (defaults to global): `organizations/{org_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
-  parent: string;
-  /** Page token to continue retrieval. Comes from the previous call to `ListInspectTemplates`. */
-  pageToken?: string | undefined;
-  /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Example: `name asc,update_time, create_time desc` Supported fields are: - `create_time`: corresponds to the time the template was created. - `update_time`: corresponds to the time the template was last updated. - `name`: corresponds to the template's name. - `display_name`: corresponds to the template's display name. */
-  orderBy?: string | undefined;
   /** Size of the page. This value can be limited by the server. If zero server returns a page of max size 100. */
   pageSize?: number | undefined;
+  /** Page token to continue retrieval. Comes from the previous call to `ListInspectTemplates`. */
+  pageToken?: string | undefined;
+  /** Deprecated. This field has no effect. */
+  locationId?: string | undefined;
+  /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Example: `name asc,update_time, create_time desc` Supported fields are: - `create_time`: corresponds to the time the template was created. - `update_time`: corresponds to the time the template was last updated. - `name`: corresponds to the template's name. - `display_name`: corresponds to the template's display name. */
+  orderBy?: string | undefined;
+  /** Required. Parent resource name. The format of this value varies depending on the scope of the request (project or organization) and whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` + Organizations scope, location specified: `organizations/{org_id}/locations/{location_id}` + Organizations scope, no location specified (defaults to global): `organizations/{org_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
+  parent: string;
 }
 export type GooglePrivacyDlpV2InspectTemplateList = Array<GooglePrivacyDlpV2InspectTemplate>;
 /** Response message for ListInspectTemplates. */
 export interface GooglePrivacyDlpV2ListInspectTemplatesResponse {
-  /** If the next page is available then the next page token to be used in the following ListInspectTemplates request. */
-  nextPageToken?: string | undefined;
   /** List of inspectTemplates, up to page_size in ListInspectTemplatesRequest. */
   inspectTemplates?: GooglePrivacyDlpV2InspectTemplateList | undefined;
+  /** If the next page is available then the next page token to be used in the following ListInspectTemplates request. */
+  nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsLocationsColumnDataProfilesRequest {
-  /** Size of the page. This value can be limited by the server. If zero, server returns a page of max size 100. */
-  pageSize?: number | undefined;
-  /** Page token to continue retrieval. */
-  pageToken?: string | undefined;
-  /** Required. Resource name of the organization or project, for example `organizations/433245324/locations/europe` or `projects/project-id/locations/asia`. */
-  parent: string;
-  /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Only one order field at a time is allowed. Examples: * `project_id asc` * `table_id` * `sensitivity_level desc` Supported fields are: - `project_id`: The Google Cloud project ID. - `dataset_id`: The ID of a BigQuery dataset. - `table_id`: The ID of a BigQuery table. - `sensitivity_level`: How sensitive the data in a column is, at most. - `data_risk_level`: How much risk is associated with this data. - `profile_last_generated`: When the profile was last updated in epoch seconds. */
-  orderBy?: string | undefined;
   /** Allows filtering. Supported syntax: * Filter expressions are made up of one or more restrictions. * Restrictions can be combined by `AND` or `OR` logical operators. A sequence of restrictions implicitly uses `AND`. * A restriction has the form of `{field} {operator} {value}`. * Supported fields: - `table_data_profile_name`: The name of the related table data profile - `project_id`: The Google Cloud project ID (REQUIRED) - `dataset_id`: The BigQuery dataset ID (REQUIRED) - `table_id`: The BigQuery table ID (REQUIRED) - `field_id`: The ID of the BigQuery field - `info_type`: The infotype detected in the resource - `sensitivity_level`: HIGH|MEDIUM|LOW - `data_risk_level`: How much risk is associated with this data - `status_code`: An RPC status code as defined in https://github.com/googleapis/googleapis/blob/master/google/rpc/code.proto - `profile_last_generated`: Date and time the profile was last generated * The operator must be `=` for project_id, dataset_id, and table_id. Other filters also support `!=`. The `profile_last_generated` filter also supports `<` and `>`. The syntax is based on https://google.aip.dev/160. Examples: * project_id = 12345 AND status_code = 1 * project_id = 12345 AND sensitivity_level = HIGH * project_id = 12345 AND info_type = STREET_ADDRESS * profile_last_generated < "2025-01-01T00:00:00.000Z" The length of this field should be no more than 500 characters. */
   filter?: string | undefined;
+  /** Page token to continue retrieval. */
+  pageToken?: string | undefined;
+  /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Only one order field at a time is allowed. Examples: * `project_id asc` * `table_id` * `sensitivity_level desc` Supported fields are: - `project_id`: The Google Cloud project ID. - `dataset_id`: The ID of a BigQuery dataset. - `table_id`: The ID of a BigQuery table. - `sensitivity_level`: How sensitive the data in a column is, at most. - `data_risk_level`: How much risk is associated with this data. - `profile_last_generated`: When the profile was last updated in epoch seconds. */
+  orderBy?: string | undefined;
+  /** Required. Resource name of the organization or project, for example `organizations/433245324/locations/europe` or `projects/project-id/locations/asia`. */
+  parent: string;
+  /** Size of the page. This value can be limited by the server. If zero, server returns a page of max size 100. */
+  pageSize?: number | undefined;
 }
 export type GooglePrivacyDlpV2ColumnDataProfileList = Array<GooglePrivacyDlpV2ColumnDataProfile>;
 /** List of profiles generated for a given organization or project. */
@@ -4183,14 +4183,14 @@ export interface GooglePrivacyDlpV2ListColumnDataProfilesResponse {
   columnDataProfiles?: GooglePrivacyDlpV2ColumnDataProfileList | undefined;
 }
 export interface ListOrganizationsLocationsConnectionsRequest {
-  /** Optional. Supported field/value: `state` - MISSING|AVAILABLE|ERROR The syntax is based on https://google.aip.dev/160. */
-  filter?: string | undefined;
   /** Optional. Number of results per page, max 1000. */
   pageSize?: number | undefined;
-  /** Required. Resource name of the organization or project, for example, `organizations/433245324/locations/europe` or `projects/project-id/locations/asia`. */
-  parent: string;
   /** Optional. Page token from a previous page to return the next set of results. If set, all other request fields must match the original request. */
   pageToken?: string | undefined;
+  /** Required. Resource name of the organization or project, for example, `organizations/433245324/locations/europe` or `projects/project-id/locations/asia`. */
+  parent: string;
+  /** Optional. Supported field/value: `state` - MISSING|AVAILABLE|ERROR The syntax is based on https://google.aip.dev/160. */
+  filter?: string | undefined;
 }
 export type GooglePrivacyDlpV2ConnectionList = Array<GooglePrivacyDlpV2Connection>;
 /** Response message for ListConnections. */
@@ -4201,26 +4201,26 @@ export interface GooglePrivacyDlpV2ListConnectionsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsLocationsDeidentifyTemplatesRequest {
+  /** Size of the page. This value can be limited by the server. If zero server returns a page of max size 100. */
+  pageSize?: number | undefined;
   /** Required. Parent resource name. The format of this value varies depending on the scope of the request (project or organization) and whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` + Organizations scope, location specified: `organizations/{org_id}/locations/{location_id}` + Organizations scope, no location specified (defaults to global): `organizations/{org_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
   parent: string;
-  /** Page token to continue retrieval. Comes from the previous call to `ListDeidentifyTemplates`. */
-  pageToken?: string | undefined;
   /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Example: `name asc,update_time, create_time desc` Supported fields are: - `create_time`: corresponds to the time the template was created. - `update_time`: corresponds to the time the template was last updated. - `name`: corresponds to the template's name. - `display_name`: corresponds to the template's display name. */
   orderBy?: string | undefined;
   /** Deprecated. This field has no effect. */
   locationId?: string | undefined;
-  /** Size of the page. This value can be limited by the server. If zero server returns a page of max size 100. */
-  pageSize?: number | undefined;
+  /** Page token to continue retrieval. Comes from the previous call to `ListDeidentifyTemplates`. */
+  pageToken?: string | undefined;
 }
 export interface ListOrganizationsLocationsDiscoveryConfigsRequest {
-  /** Page token to continue retrieval. Comes from the previous call to ListDiscoveryConfigs. `order_by` field must not change for subsequent calls. */
-  pageToken?: string | undefined;
-  /** Comma-separated list of config fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Example: `name asc,update_time, create_time desc` Supported fields are: - `last_run_time`: corresponds to the last time the DiscoveryConfig ran. - `name`: corresponds to the DiscoveryConfig's name. - `status`: corresponds to DiscoveryConfig's status. */
-  orderBy?: string | undefined;
-  /** Size of the page. This value can be limited by a server. */
-  pageSize?: number | undefined;
   /** Required. Parent resource name. The format of this value is as follows: `projects/{project_id}/locations/{location_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
   parent: string;
+  /** Page token to continue retrieval. Comes from the previous call to ListDiscoveryConfigs. `order_by` field must not change for subsequent calls. */
+  pageToken?: string | undefined;
+  /** Size of the page. This value can be limited by a server. */
+  pageSize?: number | undefined;
+  /** Comma-separated list of config fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Example: `name asc,update_time, create_time desc` Supported fields are: - `last_run_time`: corresponds to the last time the DiscoveryConfig ran. - `name`: corresponds to the DiscoveryConfig's name. - `status`: corresponds to DiscoveryConfig's status. */
+  orderBy?: string | undefined;
 }
 export type GooglePrivacyDlpV2DiscoveryConfigList = Array<GooglePrivacyDlpV2DiscoveryConfig>;
 /** Response message for ListDiscoveryConfigs. */
@@ -4235,91 +4235,91 @@ export type ListOrganizationsLocationsDlpJobsTypeEnum =
   | "INSPECT_JOB"
   | "RISK_ANALYSIS_JOB";
 export interface ListOrganizationsLocationsDlpJobsRequest {
-  /** The type of job. Defaults to `DlpJobType.INSPECT` */
-  type?: ListOrganizationsLocationsDlpJobsTypeEnum | (string & {}) | undefined;
-  /** Deprecated. This field has no effect. */
-  locationId?: string | undefined;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
+  /** Deprecated. This field has no effect. */
+  locationId?: string | undefined;
   /** Allows filtering. Supported syntax: * Filter expressions are made up of one or more restrictions. * Restrictions can be combined by `AND` or `OR` logical operators. A sequence of restrictions implicitly uses `AND`. * A restriction has the form of `{field} {operator} {value}`. * Supported fields/values for inspect jobs: - `state` - PENDING|RUNNING|CANCELED|FINISHED|FAILED - `inspected_storage` - DATASTORE|CLOUD_STORAGE|BIGQUERY - `trigger_name` - The name of the trigger that created the job. - 'end_time` - Corresponds to the time the job finished. - 'start_time` - Corresponds to the time the job finished. * Supported fields for risk analysis jobs: - `state` - RUNNING|CANCELED|FINISHED|FAILED - 'end_time` - Corresponds to the time the job finished. - 'start_time` - Corresponds to the time the job finished. * The operator must be `=` or `!=`. The syntax is based on https://google.aip.dev/160. Examples: * inspected_storage = cloud_storage AND state = done * inspected_storage = cloud_storage OR inspected_storage = bigquery * inspected_storage = cloud_storage AND (state = done OR state = canceled) * end_time > \"2017-12-12T00:00:00+00:00\" The length of this field should be no more than 500 characters. */
   filter?: string | undefined;
-  /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Example: `name asc, end_time asc, create_time desc` Supported fields are: - `create_time`: corresponds to the time the job was created. - `end_time`: corresponds to the time the job ended. - `name`: corresponds to the job's name. - `state`: corresponds to `state` */
-  orderBy?: string | undefined;
+  /** The type of job. Defaults to `DlpJobType.INSPECT` */
+  type?: ListOrganizationsLocationsDlpJobsTypeEnum | (string & {}) | undefined;
   /** Required. Parent resource name. The format of this value varies depending on whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
   parent: string;
+  /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Example: `name asc, end_time asc, create_time desc` Supported fields are: - `create_time`: corresponds to the time the job was created. - `end_time`: corresponds to the time the job ended. - `name`: corresponds to the job's name. - `state`: corresponds to `state` */
+  orderBy?: string | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
 }
 export type GooglePrivacyDlpV2DlpJobList = Array<GooglePrivacyDlpV2DlpJob>;
 /** The response message for listing DLP jobs. */
 export interface GooglePrivacyDlpV2ListDlpJobsResponse {
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
   /** A list of DlpJobs that matches the specified filter in the request. */
   jobs?: GooglePrivacyDlpV2DlpJobList | undefined;
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsLocationsFileStoreDataProfilesRequest {
-  /** Optional. Size of the page. This value can be limited by the server. If zero, server returns a page of max size 100. */
-  pageSize?: number | undefined;
-  /** Optional. Allows filtering. Supported syntax: * Filter expressions are made up of one or more restrictions. * Restrictions can be combined by `AND` or `OR` logical operators. A sequence of restrictions implicitly uses `AND`. * A restriction has the form of `{field} {operator} {value}`. * Supported fields: - `project_id`: The Google Cloud project ID - `account_id`: The AWS account ID - `file_store_path`: The path like "gs://bucket" - `data_source_type`: The profile's data source type, like "google/storage/bucket" - `data_storage_location`: The location where the file store's data is stored, like "us-central1" - `sensitivity_level`: HIGH|MODERATE|LOW - `data_risk_level`: HIGH|MODERATE|LOW - `resource_visibility`: PUBLIC|RESTRICTED - `status_code`: an RPC status code as defined in https://github.com/googleapis/googleapis/blob/master/google/rpc/code.proto - `profile_last_generated`: Date and time the profile was last generated * The operator must be `=` or `!=`. The `profile_last_generated` filter also supports `<` and `>`. The syntax is based on https://google.aip.dev/160. Examples: * `project_id = 12345 AND status_code = 1` * `project_id = 12345 AND sensitivity_level = HIGH` * `project_id = 12345 AND resource_visibility = PUBLIC` * `file_store_path = "gs://mybucket"` * `profile_last_generated < "2025-01-01T00:00:00.000Z"` The length of this field should be no more than 500 characters. */
-  filter?: string | undefined;
   /** Required. Resource name of the organization or project, for example `organizations/433245324/locations/europe` or `projects/project-id/locations/asia`. */
   parent: string;
-  /** Optional. Page token to continue retrieval. */
-  pageToken?: string | undefined;
+  /** Optional. Size of the page. This value can be limited by the server. If zero, server returns a page of max size 100. */
+  pageSize?: number | undefined;
   /** Optional. Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Only one order field at a time is allowed. Examples: * `project_id asc` * `name` * `sensitivity_level desc` Supported fields are: - `project_id`: The Google Cloud project ID. - `sensitivity_level`: How sensitive the data in a table is, at most. - `data_risk_level`: How much risk is associated with this data. - `profile_last_generated`: When the profile was last updated in epoch seconds. - `last_modified`: The last time the resource was modified. - `resource_visibility`: Visibility restriction for this resource. - `name`: The name of the profile. - `create_time`: The time the file store was first created. */
   orderBy?: string | undefined;
+  /** Optional. Page token to continue retrieval. */
+  pageToken?: string | undefined;
+  /** Optional. Allows filtering. Supported syntax: * Filter expressions are made up of one or more restrictions. * Restrictions can be combined by `AND` or `OR` logical operators. A sequence of restrictions implicitly uses `AND`. * A restriction has the form of `{field} {operator} {value}`. * Supported fields: - `project_id`: The Google Cloud project ID - `account_id`: The AWS account ID - `file_store_path`: The path like "gs://bucket" - `data_source_type`: The profile's data source type, like "google/storage/bucket" - `data_storage_location`: The location where the file store's data is stored, like "us-central1" - `sensitivity_level`: HIGH|MODERATE|LOW - `data_risk_level`: HIGH|MODERATE|LOW - `resource_visibility`: PUBLIC|RESTRICTED - `status_code`: an RPC status code as defined in https://github.com/googleapis/googleapis/blob/master/google/rpc/code.proto - `profile_last_generated`: Date and time the profile was last generated * The operator must be `=` or `!=`. The `profile_last_generated` filter also supports `<` and `>`. The syntax is based on https://google.aip.dev/160. Examples: * `project_id = 12345 AND status_code = 1` * `project_id = 12345 AND sensitivity_level = HIGH` * `project_id = 12345 AND resource_visibility = PUBLIC` * `file_store_path = "gs://mybucket"` * `profile_last_generated < "2025-01-01T00:00:00.000Z"` The length of this field should be no more than 500 characters. */
+  filter?: string | undefined;
 }
 export type GooglePrivacyDlpV2FileStoreDataProfileList =
   Array<GooglePrivacyDlpV2FileStoreDataProfile>;
 /** List of file store data profiles generated for a given organization or project. */
 export interface GooglePrivacyDlpV2ListFileStoreDataProfilesResponse {
-  /** List of data profiles. */
-  fileStoreDataProfiles?: GooglePrivacyDlpV2FileStoreDataProfileList | undefined;
   /** The next page token. */
   nextPageToken?: string | undefined;
+  /** List of data profiles. */
+  fileStoreDataProfiles?: GooglePrivacyDlpV2FileStoreDataProfileList | undefined;
 }
 export interface ListOrganizationsLocationsInfoTypesRequest {
-  /** BCP-47 language code for localized infoType friendly names. If omitted, or if localized strings are not available, en-US strings will be returned. */
-  languageCode?: string | undefined;
+  /** The parent resource name. The format of this value is as follows: `locations/{location_id}` */
+  parent: string;
   /** filter to only return infoTypes supported by certain parts of the API. Defaults to supported_by=INSPECT. */
   filter?: string | undefined;
   /** Deprecated. This field has no effect. */
   locationId?: string | undefined;
-  /** The parent resource name. The format of this value is as follows: `locations/{location_id}` */
-  parent: string;
+  /** BCP-47 language code for localized infoType friendly names. If omitted, or if localized strings are not available, en-US strings will be returned. */
+  languageCode?: string | undefined;
 }
 export interface ListOrganizationsLocationsInspectTemplatesRequest {
-  /** Required. Parent resource name. The format of this value varies depending on the scope of the request (project or organization) and whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` + Organizations scope, location specified: `organizations/{org_id}/locations/{location_id}` + Organizations scope, no location specified (defaults to global): `organizations/{org_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
-  parent: string;
   /** Page token to continue retrieval. Comes from the previous call to `ListInspectTemplates`. */
   pageToken?: string | undefined;
+  /** Required. Parent resource name. The format of this value varies depending on the scope of the request (project or organization) and whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` + Organizations scope, location specified: `organizations/{org_id}/locations/{location_id}` + Organizations scope, no location specified (defaults to global): `organizations/{org_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
+  parent: string;
   /** Size of the page. This value can be limited by the server. If zero server returns a page of max size 100. */
   pageSize?: number | undefined;
-  /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Example: `name asc,update_time, create_time desc` Supported fields are: - `create_time`: corresponds to the time the template was created. - `update_time`: corresponds to the time the template was last updated. - `name`: corresponds to the template's name. - `display_name`: corresponds to the template's display name. */
-  orderBy?: string | undefined;
   /** Deprecated. This field has no effect. */
   locationId?: string | undefined;
+  /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Example: `name asc,update_time, create_time desc` Supported fields are: - `create_time`: corresponds to the time the template was created. - `update_time`: corresponds to the time the template was last updated. - `name`: corresponds to the template's name. - `display_name`: corresponds to the template's display name. */
+  orderBy?: string | undefined;
 }
 export type ListOrganizationsLocationsJobTriggersTypeEnum =
   | "DLP_JOB_TYPE_UNSPECIFIED"
   | "INSPECT_JOB"
   | "RISK_ANALYSIS_JOB";
 export interface ListOrganizationsLocationsJobTriggersRequest {
-  /** Allows filtering. Supported syntax: * Filter expressions are made up of one or more restrictions. * Restrictions can be combined by `AND` or `OR` logical operators. A sequence of restrictions implicitly uses `AND`. * A restriction has the form of `{field} {operator} {value}`. * Supported fields/values for inspect triggers: - `status` - HEALTHY|PAUSED|CANCELLED - `inspected_storage` - DATASTORE|CLOUD_STORAGE|BIGQUERY - 'last_run_time` - RFC 3339 formatted timestamp, surrounded by quotation marks. Nanoseconds are ignored. - 'error_count' - Number of errors that have occurred while running. * The operator must be `=` or `!=` for status and inspected_storage. The syntax is based on https://google.aip.dev/160. Examples: * inspected_storage = cloud_storage AND status = HEALTHY * inspected_storage = cloud_storage OR inspected_storage = bigquery * inspected_storage = cloud_storage AND (state = PAUSED OR state = HEALTHY) * last_run_time > \"2017-12-12T00:00:00+00:00\" The length of this field should be no more than 500 characters. */
-  filter?: string | undefined;
   /** Deprecated. This field has no effect. */
   locationId?: string | undefined;
-  /** Comma-separated list of triggeredJob fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Example: `name asc,update_time, create_time desc` Supported fields are: - `create_time`: corresponds to the time the JobTrigger was created. - `update_time`: corresponds to the time the JobTrigger was last updated. - `last_run_time`: corresponds to the last time the JobTrigger ran. - `name`: corresponds to the JobTrigger's name. - `display_name`: corresponds to the JobTrigger's display name. - `status`: corresponds to JobTrigger's status. */
-  orderBy?: string | undefined;
   /** Required. Parent resource name. The format of this value varies depending on whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
   parent: string;
+  /** Comma-separated list of triggeredJob fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Example: `name asc,update_time, create_time desc` Supported fields are: - `create_time`: corresponds to the time the JobTrigger was created. - `update_time`: corresponds to the time the JobTrigger was last updated. - `last_run_time`: corresponds to the last time the JobTrigger ran. - `name`: corresponds to the JobTrigger's name. - `display_name`: corresponds to the JobTrigger's display name. - `status`: corresponds to JobTrigger's status. */
+  orderBy?: string | undefined;
   /** Page token to continue retrieval. Comes from the previous call to ListJobTriggers. `order_by` field must not change for subsequent calls. */
   pageToken?: string | undefined;
-  /** Size of the page. This value can be limited by a server. */
-  pageSize?: number | undefined;
+  /** Allows filtering. Supported syntax: * Filter expressions are made up of one or more restrictions. * Restrictions can be combined by `AND` or `OR` logical operators. A sequence of restrictions implicitly uses `AND`. * A restriction has the form of `{field} {operator} {value}`. * Supported fields/values for inspect triggers: - `status` - HEALTHY|PAUSED|CANCELLED - `inspected_storage` - DATASTORE|CLOUD_STORAGE|BIGQUERY - 'last_run_time` - RFC 3339 formatted timestamp, surrounded by quotation marks. Nanoseconds are ignored. - 'error_count' - Number of errors that have occurred while running. * The operator must be `=` or `!=` for status and inspected_storage. The syntax is based on https://google.aip.dev/160. Examples: * inspected_storage = cloud_storage AND status = HEALTHY * inspected_storage = cloud_storage OR inspected_storage = bigquery * inspected_storage = cloud_storage AND (state = PAUSED OR state = HEALTHY) * last_run_time > \"2017-12-12T00:00:00+00:00\" The length of this field should be no more than 500 characters. */
+  filter?: string | undefined;
   /** The type of jobs. Will use `DlpJobType.INSPECT` if not set. */
   type?: ListOrganizationsLocationsJobTriggersTypeEnum | (string & {}) | undefined;
+  /** Size of the page. This value can be limited by a server. */
+  pageSize?: number | undefined;
 }
 export type GooglePrivacyDlpV2JobTriggerList = Array<GooglePrivacyDlpV2JobTrigger>;
 /** Response message for ListJobTriggers. */
@@ -4330,16 +4330,16 @@ export interface GooglePrivacyDlpV2ListJobTriggersResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsLocationsProjectDataProfilesRequest {
-  /** Required. organizations/{org_id}/locations/{loc_id} */
-  parent: string;
   /** Allows filtering. Supported syntax: * Filter expressions are made up of one or more restrictions. * Restrictions can be combined by `AND` or `OR` logical operators. A sequence of restrictions implicitly uses `AND`. * A restriction has the form of `{field} {operator} {value}`. * Supported fields: - `project_id`: the Google Cloud project ID - `sensitivity_level`: HIGH|MODERATE|LOW - `data_risk_level`: HIGH|MODERATE|LOW - `status_code`: an RPC status code as defined in https://github.com/googleapis/googleapis/blob/master/google/rpc/code.proto - `profile_last_generated`: Date and time the profile was last generated * The operator must be `=` or `!=`. The `profile_last_generated` filter also supports `<` and `>`. The syntax is based on https://google.aip.dev/160. Examples: * `project_id = 12345 AND status_code = 1` * `project_id = 12345 AND sensitivity_level = HIGH` * `profile_last_generated < "2025-01-01T00:00:00.000Z"` The length of this field should be no more than 500 characters. */
   filter?: string | undefined;
   /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Only one order field at a time is allowed. Examples: * `project_id` * `sensitivity_level desc` Supported fields: - `project_id`: Google Cloud project ID - `sensitivity_level`: How sensitive the data in a project is, at most - `data_risk_level`: How much risk is associated with this data - `profile_last_generated`: Date and time (in epoch seconds) the profile was last generated */
   orderBy?: string | undefined;
-  /** Size of the page. This value can be limited by the server. If zero, server returns a page of max size 100. */
-  pageSize?: number | undefined;
   /** Page token to continue retrieval. */
   pageToken?: string | undefined;
+  /** Required. organizations/{org_id}/locations/{loc_id} */
+  parent: string;
+  /** Size of the page. This value can be limited by the server. If zero, server returns a page of max size 100. */
+  pageSize?: number | undefined;
 }
 export type GooglePrivacyDlpV2ProjectDataProfileList = Array<GooglePrivacyDlpV2ProjectDataProfile>;
 /** List of profiles generated for a given organization or project. */
@@ -4350,10 +4350,10 @@ export interface GooglePrivacyDlpV2ListProjectDataProfilesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsLocationsStoredInfoTypesRequest {
-  /** Required. Parent resource name. The format of this value varies depending on the scope of the request (project or organization) and whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
-  parent: string;
   /** Page token to continue retrieval. Comes from the previous call to `ListStoredInfoTypes`. */
   pageToken?: string | undefined;
+  /** Required. Parent resource name. The format of this value varies depending on the scope of the request (project or organization) and whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
+  parent: string;
   /** Deprecated. This field has no effect. */
   locationId?: string | undefined;
   /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Example: `name asc, display_name, create_time desc` Supported fields are: - `create_time`: corresponds to the time the most recent version of the resource was created. - `state`: corresponds to the state of the resource. - `name`: corresponds to resource name. - `display_name`: corresponds to info type's display name. */
@@ -4364,22 +4364,22 @@ export interface ListOrganizationsLocationsStoredInfoTypesRequest {
 export type GooglePrivacyDlpV2StoredInfoTypeList = Array<GooglePrivacyDlpV2StoredInfoType>;
 /** Response message for ListStoredInfoTypes. */
 export interface GooglePrivacyDlpV2ListStoredInfoTypesResponse {
-  /** If the next page is available then the next page token to be used in the following ListStoredInfoTypes request. */
-  nextPageToken?: string | undefined;
   /** List of storedInfoTypes, up to page_size in ListStoredInfoTypesRequest. */
   storedInfoTypes?: GooglePrivacyDlpV2StoredInfoTypeList | undefined;
+  /** If the next page is available then the next page token to be used in the following ListStoredInfoTypes request. */
+  nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsLocationsTableDataProfilesRequest {
-  /** Page token to continue retrieval. */
-  pageToken?: string | undefined;
-  /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Only one order field at a time is allowed. Examples: * `project_id asc` * `table_id` * `sensitivity_level desc` Supported fields are: - `project_id`: The Google Cloud project ID. - `dataset_id`: The ID of a BigQuery dataset. - `table_id`: The ID of a BigQuery table. - `sensitivity_level`: How sensitive the data in a table is, at most. - `data_risk_level`: How much risk is associated with this data. - `profile_last_generated`: When the profile was last updated in epoch seconds. - `last_modified`: The last time the resource was modified. - `resource_visibility`: Visibility restriction for this resource. - `row_count`: Number of rows in this resource. */
-  orderBy?: string | undefined;
   /** Allows filtering. Supported syntax: * Filter expressions are made up of one or more restrictions. * Restrictions can be combined by `AND` or `OR` logical operators. A sequence of restrictions implicitly uses `AND`. * A restriction has the form of `{field} {operator} {value}`. * Supported fields: - `project_id`: The Google Cloud project ID - `dataset_id`: The BigQuery dataset ID - `table_id`: The ID of the BigQuery table - `sensitivity_level`: HIGH|MODERATE|LOW - `data_risk_level`: HIGH|MODERATE|LOW - `resource_visibility`: PUBLIC|RESTRICTED - `status_code`: an RPC status code as defined in https://github.com/googleapis/googleapis/blob/master/google/rpc/code.proto - `profile_last_generated`: Date and time the profile was last generated * The operator must be `=` or `!=`. The `profile_last_generated` filter also supports `<` and `>`. The syntax is based on https://google.aip.dev/160. Examples: * `project_id = 12345 AND status_code = 1` * `project_id = 12345 AND sensitivity_level = HIGH` * `project_id = 12345 AND resource_visibility = PUBLIC` * `profile_last_generated < "2025-01-01T00:00:00.000Z"` The length of this field should be no more than 500 characters. */
   filter?: string | undefined;
   /** Size of the page. This value can be limited by the server. If zero, server returns a page of max size 100. */
   pageSize?: number | undefined;
+  /** Page token to continue retrieval. */
+  pageToken?: string | undefined;
   /** Required. Resource name of the organization or project, for example `organizations/433245324/locations/europe` or `projects/project-id/locations/asia`. */
   parent: string;
+  /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Only one order field at a time is allowed. Examples: * `project_id asc` * `table_id` * `sensitivity_level desc` Supported fields are: - `project_id`: The Google Cloud project ID. - `dataset_id`: The ID of a BigQuery dataset. - `table_id`: The ID of a BigQuery table. - `sensitivity_level`: How sensitive the data in a table is, at most. - `data_risk_level`: How much risk is associated with this data. - `profile_last_generated`: When the profile was last updated in epoch seconds. - `last_modified`: The last time the resource was modified. - `resource_visibility`: Visibility restriction for this resource. - `row_count`: Number of rows in this resource. */
+  orderBy?: string | undefined;
 }
 export type GooglePrivacyDlpV2TableDataProfileList = Array<GooglePrivacyDlpV2TableDataProfile>;
 /** List of profiles generated for a given organization or project. */
@@ -4390,24 +4390,24 @@ export interface GooglePrivacyDlpV2ListTableDataProfilesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsStoredInfoTypesRequest {
-  /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Example: `name asc, display_name, create_time desc` Supported fields are: - `create_time`: corresponds to the time the most recent version of the resource was created. - `state`: corresponds to the state of the resource. - `name`: corresponds to resource name. - `display_name`: corresponds to info type's display name. */
-  orderBy?: string | undefined;
   /** Size of the page. This value can be limited by the server. If zero server returns a page of max size 100. */
   pageSize?: number | undefined;
-  /** Deprecated. This field has no effect. */
-  locationId?: string | undefined;
-  /** Required. Parent resource name. The format of this value varies depending on the scope of the request (project or organization) and whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
-  parent: string;
   /** Page token to continue retrieval. Comes from the previous call to `ListStoredInfoTypes`. */
   pageToken?: string | undefined;
+  /** Required. Parent resource name. The format of this value varies depending on the scope of the request (project or organization) and whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
+  parent: string;
+  /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Example: `name asc, display_name, create_time desc` Supported fields are: - `create_time`: corresponds to the time the most recent version of the resource was created. - `state`: corresponds to the state of the resource. - `name`: corresponds to resource name. - `display_name`: corresponds to info type's display name. */
+  orderBy?: string | undefined;
+  /** Deprecated. This field has no effect. */
+  locationId?: string | undefined;
 }
 export interface ListProjectsDeidentifyTemplatesRequest {
+  /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Example: `name asc,update_time, create_time desc` Supported fields are: - `create_time`: corresponds to the time the template was created. - `update_time`: corresponds to the time the template was last updated. - `name`: corresponds to the template's name. - `display_name`: corresponds to the template's display name. */
+  orderBy?: string | undefined;
   /** Required. Parent resource name. The format of this value varies depending on the scope of the request (project or organization) and whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` + Organizations scope, location specified: `organizations/{org_id}/locations/{location_id}` + Organizations scope, no location specified (defaults to global): `organizations/{org_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
   parent: string;
   /** Size of the page. This value can be limited by the server. If zero server returns a page of max size 100. */
   pageSize?: number | undefined;
-  /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Example: `name asc,update_time, create_time desc` Supported fields are: - `create_time`: corresponds to the time the template was created. - `update_time`: corresponds to the time the template was last updated. - `name`: corresponds to the template's name. - `display_name`: corresponds to the template's display name. */
-  orderBy?: string | undefined;
   /** Deprecated. This field has no effect. */
   locationId?: string | undefined;
   /** Page token to continue retrieval. Comes from the previous call to `ListDeidentifyTemplates`. */
@@ -4418,234 +4418,234 @@ export type ListProjectsDlpJobsTypeEnum =
   | "INSPECT_JOB"
   | "RISK_ANALYSIS_JOB";
 export interface ListProjectsDlpJobsRequest {
-  /** The standard list page token. */
-  pageToken?: string | undefined;
-  /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Example: `name asc, end_time asc, create_time desc` Supported fields are: - `create_time`: corresponds to the time the job was created. - `end_time`: corresponds to the time the job ended. - `name`: corresponds to the job's name. - `state`: corresponds to `state` */
-  orderBy?: string | undefined;
-  /** The type of job. Defaults to `DlpJobType.INSPECT` */
-  type?: ListProjectsDlpJobsTypeEnum | (string & {}) | undefined;
   /** Allows filtering. Supported syntax: * Filter expressions are made up of one or more restrictions. * Restrictions can be combined by `AND` or `OR` logical operators. A sequence of restrictions implicitly uses `AND`. * A restriction has the form of `{field} {operator} {value}`. * Supported fields/values for inspect jobs: - `state` - PENDING|RUNNING|CANCELED|FINISHED|FAILED - `inspected_storage` - DATASTORE|CLOUD_STORAGE|BIGQUERY - `trigger_name` - The name of the trigger that created the job. - 'end_time` - Corresponds to the time the job finished. - 'start_time` - Corresponds to the time the job finished. * Supported fields for risk analysis jobs: - `state` - RUNNING|CANCELED|FINISHED|FAILED - 'end_time` - Corresponds to the time the job finished. - 'start_time` - Corresponds to the time the job finished. * The operator must be `=` or `!=`. The syntax is based on https://google.aip.dev/160. Examples: * inspected_storage = cloud_storage AND state = done * inspected_storage = cloud_storage OR inspected_storage = bigquery * inspected_storage = cloud_storage AND (state = done OR state = canceled) * end_time > \"2017-12-12T00:00:00+00:00\" The length of this field should be no more than 500 characters. */
   filter?: string | undefined;
-  /** Deprecated. This field has no effect. */
-  locationId?: string | undefined;
+  /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Example: `name asc, end_time asc, create_time desc` Supported fields are: - `create_time`: corresponds to the time the job was created. - `end_time`: corresponds to the time the job ended. - `name`: corresponds to the job's name. - `state`: corresponds to `state` */
+  orderBy?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
+  /** The type of job. Defaults to `DlpJobType.INSPECT` */
+  type?: ListProjectsDlpJobsTypeEnum | (string & {}) | undefined;
+  /** Deprecated. This field has no effect. */
+  locationId?: string | undefined;
   /** Required. Parent resource name. The format of this value varies depending on whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
   parent: string;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
 }
 export interface ListProjectsInspectTemplatesRequest {
   /** Required. Parent resource name. The format of this value varies depending on the scope of the request (project or organization) and whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` + Organizations scope, location specified: `organizations/{org_id}/locations/{location_id}` + Organizations scope, no location specified (defaults to global): `organizations/{org_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
   parent: string;
-  /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Example: `name asc,update_time, create_time desc` Supported fields are: - `create_time`: corresponds to the time the template was created. - `update_time`: corresponds to the time the template was last updated. - `name`: corresponds to the template's name. - `display_name`: corresponds to the template's display name. */
-  orderBy?: string | undefined;
   /** Size of the page. This value can be limited by the server. If zero server returns a page of max size 100. */
   pageSize?: number | undefined;
   /** Deprecated. This field has no effect. */
   locationId?: string | undefined;
   /** Page token to continue retrieval. Comes from the previous call to `ListInspectTemplates`. */
   pageToken?: string | undefined;
+  /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Example: `name asc,update_time, create_time desc` Supported fields are: - `create_time`: corresponds to the time the template was created. - `update_time`: corresponds to the time the template was last updated. - `name`: corresponds to the template's name. - `display_name`: corresponds to the template's display name. */
+  orderBy?: string | undefined;
 }
 export type ListProjectsJobTriggersTypeEnum =
   | "DLP_JOB_TYPE_UNSPECIFIED"
   | "INSPECT_JOB"
   | "RISK_ANALYSIS_JOB";
 export interface ListProjectsJobTriggersRequest {
-  /** Allows filtering. Supported syntax: * Filter expressions are made up of one or more restrictions. * Restrictions can be combined by `AND` or `OR` logical operators. A sequence of restrictions implicitly uses `AND`. * A restriction has the form of `{field} {operator} {value}`. * Supported fields/values for inspect triggers: - `status` - HEALTHY|PAUSED|CANCELLED - `inspected_storage` - DATASTORE|CLOUD_STORAGE|BIGQUERY - 'last_run_time` - RFC 3339 formatted timestamp, surrounded by quotation marks. Nanoseconds are ignored. - 'error_count' - Number of errors that have occurred while running. * The operator must be `=` or `!=` for status and inspected_storage. The syntax is based on https://google.aip.dev/160. Examples: * inspected_storage = cloud_storage AND status = HEALTHY * inspected_storage = cloud_storage OR inspected_storage = bigquery * inspected_storage = cloud_storage AND (state = PAUSED OR state = HEALTHY) * last_run_time > \"2017-12-12T00:00:00+00:00\" The length of this field should be no more than 500 characters. */
-  filter?: string | undefined;
-  /** Size of the page. This value can be limited by a server. */
-  pageSize?: number | undefined;
+  /** Comma-separated list of triggeredJob fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Example: `name asc,update_time, create_time desc` Supported fields are: - `create_time`: corresponds to the time the JobTrigger was created. - `update_time`: corresponds to the time the JobTrigger was last updated. - `last_run_time`: corresponds to the last time the JobTrigger ran. - `name`: corresponds to the JobTrigger's name. - `display_name`: corresponds to the JobTrigger's display name. - `status`: corresponds to JobTrigger's status. */
+  orderBy?: string | undefined;
   /** Page token to continue retrieval. Comes from the previous call to ListJobTriggers. `order_by` field must not change for subsequent calls. */
   pageToken?: string | undefined;
+  /** Size of the page. This value can be limited by a server. */
+  pageSize?: number | undefined;
+  /** The type of jobs. Will use `DlpJobType.INSPECT` if not set. */
+  type?: ListProjectsJobTriggersTypeEnum | (string & {}) | undefined;
   /** Deprecated. This field has no effect. */
   locationId?: string | undefined;
   /** Required. Parent resource name. The format of this value varies depending on whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
   parent: string;
-  /** The type of jobs. Will use `DlpJobType.INSPECT` if not set. */
-  type?: ListProjectsJobTriggersTypeEnum | (string & {}) | undefined;
-  /** Comma-separated list of triggeredJob fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Example: `name asc,update_time, create_time desc` Supported fields are: - `create_time`: corresponds to the time the JobTrigger was created. - `update_time`: corresponds to the time the JobTrigger was last updated. - `last_run_time`: corresponds to the last time the JobTrigger ran. - `name`: corresponds to the JobTrigger's name. - `display_name`: corresponds to the JobTrigger's display name. - `status`: corresponds to JobTrigger's status. */
-  orderBy?: string | undefined;
+  /** Allows filtering. Supported syntax: * Filter expressions are made up of one or more restrictions. * Restrictions can be combined by `AND` or `OR` logical operators. A sequence of restrictions implicitly uses `AND`. * A restriction has the form of `{field} {operator} {value}`. * Supported fields/values for inspect triggers: - `status` - HEALTHY|PAUSED|CANCELLED - `inspected_storage` - DATASTORE|CLOUD_STORAGE|BIGQUERY - 'last_run_time` - RFC 3339 formatted timestamp, surrounded by quotation marks. Nanoseconds are ignored. - 'error_count' - Number of errors that have occurred while running. * The operator must be `=` or `!=` for status and inspected_storage. The syntax is based on https://google.aip.dev/160. Examples: * inspected_storage = cloud_storage AND status = HEALTHY * inspected_storage = cloud_storage OR inspected_storage = bigquery * inspected_storage = cloud_storage AND (state = PAUSED OR state = HEALTHY) * last_run_time > \"2017-12-12T00:00:00+00:00\" The length of this field should be no more than 500 characters. */
+  filter?: string | undefined;
 }
 export interface ListProjectsLocationsColumnDataProfilesRequest {
   /** Size of the page. This value can be limited by the server. If zero, server returns a page of max size 100. */
   pageSize?: number | undefined;
   /** Required. Resource name of the organization or project, for example `organizations/433245324/locations/europe` or `projects/project-id/locations/asia`. */
   parent: string;
-  /** Allows filtering. Supported syntax: * Filter expressions are made up of one or more restrictions. * Restrictions can be combined by `AND` or `OR` logical operators. A sequence of restrictions implicitly uses `AND`. * A restriction has the form of `{field} {operator} {value}`. * Supported fields: - `table_data_profile_name`: The name of the related table data profile - `project_id`: The Google Cloud project ID (REQUIRED) - `dataset_id`: The BigQuery dataset ID (REQUIRED) - `table_id`: The BigQuery table ID (REQUIRED) - `field_id`: The ID of the BigQuery field - `info_type`: The infotype detected in the resource - `sensitivity_level`: HIGH|MEDIUM|LOW - `data_risk_level`: How much risk is associated with this data - `status_code`: An RPC status code as defined in https://github.com/googleapis/googleapis/blob/master/google/rpc/code.proto - `profile_last_generated`: Date and time the profile was last generated * The operator must be `=` for project_id, dataset_id, and table_id. Other filters also support `!=`. The `profile_last_generated` filter also supports `<` and `>`. The syntax is based on https://google.aip.dev/160. Examples: * project_id = 12345 AND status_code = 1 * project_id = 12345 AND sensitivity_level = HIGH * project_id = 12345 AND info_type = STREET_ADDRESS * profile_last_generated < "2025-01-01T00:00:00.000Z" The length of this field should be no more than 500 characters. */
-  filter?: string | undefined;
   /** Page token to continue retrieval. */
   pageToken?: string | undefined;
   /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Only one order field at a time is allowed. Examples: * `project_id asc` * `table_id` * `sensitivity_level desc` Supported fields are: - `project_id`: The Google Cloud project ID. - `dataset_id`: The ID of a BigQuery dataset. - `table_id`: The ID of a BigQuery table. - `sensitivity_level`: How sensitive the data in a column is, at most. - `data_risk_level`: How much risk is associated with this data. - `profile_last_generated`: When the profile was last updated in epoch seconds. */
   orderBy?: string | undefined;
+  /** Allows filtering. Supported syntax: * Filter expressions are made up of one or more restrictions. * Restrictions can be combined by `AND` or `OR` logical operators. A sequence of restrictions implicitly uses `AND`. * A restriction has the form of `{field} {operator} {value}`. * Supported fields: - `table_data_profile_name`: The name of the related table data profile - `project_id`: The Google Cloud project ID (REQUIRED) - `dataset_id`: The BigQuery dataset ID (REQUIRED) - `table_id`: The BigQuery table ID (REQUIRED) - `field_id`: The ID of the BigQuery field - `info_type`: The infotype detected in the resource - `sensitivity_level`: HIGH|MEDIUM|LOW - `data_risk_level`: How much risk is associated with this data - `status_code`: An RPC status code as defined in https://github.com/googleapis/googleapis/blob/master/google/rpc/code.proto - `profile_last_generated`: Date and time the profile was last generated * The operator must be `=` for project_id, dataset_id, and table_id. Other filters also support `!=`. The `profile_last_generated` filter also supports `<` and `>`. The syntax is based on https://google.aip.dev/160. Examples: * project_id = 12345 AND status_code = 1 * project_id = 12345 AND sensitivity_level = HIGH * project_id = 12345 AND info_type = STREET_ADDRESS * profile_last_generated < "2025-01-01T00:00:00.000Z" The length of this field should be no more than 500 characters. */
+  filter?: string | undefined;
 }
 export interface ListProjectsLocationsConnectionsRequest {
-  /** Required. Resource name of the organization or project, for example, `organizations/433245324/locations/europe` or `projects/project-id/locations/asia`. */
-  parent: string;
-  /** Optional. Page token from a previous page to return the next set of results. If set, all other request fields must match the original request. */
-  pageToken?: string | undefined;
   /** Optional. Number of results per page, max 1000. */
   pageSize?: number | undefined;
+  /** Optional. Page token from a previous page to return the next set of results. If set, all other request fields must match the original request. */
+  pageToken?: string | undefined;
+  /** Required. Resource name of the organization or project, for example, `organizations/433245324/locations/europe` or `projects/project-id/locations/asia`. */
+  parent: string;
   /** Optional. Supported field/value: `state` - MISSING|AVAILABLE|ERROR The syntax is based on https://google.aip.dev/160. */
   filter?: string | undefined;
 }
 export interface ListProjectsLocationsContentPoliciesRequest {
-  /** Optional. Number of results per page, max 1000. */
-  pageSize?: number | undefined;
   /** Optional. Page token from a previous page to return the next set of results. If set, all other request fields must match the original request. */
   pageToken?: string | undefined;
+  /** Optional. Number of results per page, max 1000. */
+  pageSize?: number | undefined;
   /** Required. Resource name of the project, for example, `projects/project-id/locations/asia`. */
   parent: string;
 }
 export type GooglePrivacyDlpV2ContentPolicyList = Array<GooglePrivacyDlpV2ContentPolicy>;
 /** Response message for ListContentPolicies. */
 export interface GooglePrivacyDlpV2ListContentPoliciesResponse {
-  /** Token to retrieve the next page of results. An empty value means there are no more results. */
-  nextPageToken?: string | undefined;
   /** List of content policies. */
   contentPolicies?: GooglePrivacyDlpV2ContentPolicyList | undefined;
+  /** Token to retrieve the next page of results. An empty value means there are no more results. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDeidentifyTemplatesRequest {
-  /** Deprecated. This field has no effect. */
-  locationId?: string | undefined;
-  /** Required. Parent resource name. The format of this value varies depending on the scope of the request (project or organization) and whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` + Organizations scope, location specified: `organizations/{org_id}/locations/{location_id}` + Organizations scope, no location specified (defaults to global): `organizations/{org_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
-  parent: string;
-  /** Size of the page. This value can be limited by the server. If zero server returns a page of max size 100. */
-  pageSize?: number | undefined;
   /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Example: `name asc,update_time, create_time desc` Supported fields are: - `create_time`: corresponds to the time the template was created. - `update_time`: corresponds to the time the template was last updated. - `name`: corresponds to the template's name. - `display_name`: corresponds to the template's display name. */
   orderBy?: string | undefined;
+  /** Required. Parent resource name. The format of this value varies depending on the scope of the request (project or organization) and whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` + Organizations scope, location specified: `organizations/{org_id}/locations/{location_id}` + Organizations scope, no location specified (defaults to global): `organizations/{org_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
+  parent: string;
+  /** Deprecated. This field has no effect. */
+  locationId?: string | undefined;
   /** Page token to continue retrieval. Comes from the previous call to `ListDeidentifyTemplates`. */
   pageToken?: string | undefined;
+  /** Size of the page. This value can be limited by the server. If zero server returns a page of max size 100. */
+  pageSize?: number | undefined;
 }
 export interface ListProjectsLocationsDiscoveryConfigsRequest {
-  /** Size of the page. This value can be limited by a server. */
-  pageSize?: number | undefined;
   /** Required. Parent resource name. The format of this value is as follows: `projects/{project_id}/locations/{location_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
   parent: string;
-  /** Page token to continue retrieval. Comes from the previous call to ListDiscoveryConfigs. `order_by` field must not change for subsequent calls. */
-  pageToken?: string | undefined;
   /** Comma-separated list of config fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Example: `name asc,update_time, create_time desc` Supported fields are: - `last_run_time`: corresponds to the last time the DiscoveryConfig ran. - `name`: corresponds to the DiscoveryConfig's name. - `status`: corresponds to DiscoveryConfig's status. */
   orderBy?: string | undefined;
+  /** Size of the page. This value can be limited by a server. */
+  pageSize?: number | undefined;
+  /** Page token to continue retrieval. Comes from the previous call to ListDiscoveryConfigs. `order_by` field must not change for subsequent calls. */
+  pageToken?: string | undefined;
 }
 export type ListProjectsLocationsDlpJobsTypeEnum =
   | "DLP_JOB_TYPE_UNSPECIFIED"
   | "INSPECT_JOB"
   | "RISK_ANALYSIS_JOB";
 export interface ListProjectsLocationsDlpJobsRequest {
-  /** Allows filtering. Supported syntax: * Filter expressions are made up of one or more restrictions. * Restrictions can be combined by `AND` or `OR` logical operators. A sequence of restrictions implicitly uses `AND`. * A restriction has the form of `{field} {operator} {value}`. * Supported fields/values for inspect jobs: - `state` - PENDING|RUNNING|CANCELED|FINISHED|FAILED - `inspected_storage` - DATASTORE|CLOUD_STORAGE|BIGQUERY - `trigger_name` - The name of the trigger that created the job. - 'end_time` - Corresponds to the time the job finished. - 'start_time` - Corresponds to the time the job finished. * Supported fields for risk analysis jobs: - `state` - RUNNING|CANCELED|FINISHED|FAILED - 'end_time` - Corresponds to the time the job finished. - 'start_time` - Corresponds to the time the job finished. * The operator must be `=` or `!=`. The syntax is based on https://google.aip.dev/160. Examples: * inspected_storage = cloud_storage AND state = done * inspected_storage = cloud_storage OR inspected_storage = bigquery * inspected_storage = cloud_storage AND (state = done OR state = canceled) * end_time > \"2017-12-12T00:00:00+00:00\" The length of this field should be no more than 500 characters. */
-  filter?: string | undefined;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
-  /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Example: `name asc, end_time asc, create_time desc` Supported fields are: - `create_time`: corresponds to the time the job was created. - `end_time`: corresponds to the time the job ended. - `name`: corresponds to the job's name. - `state`: corresponds to `state` */
-  orderBy?: string | undefined;
   /** Required. Parent resource name. The format of this value varies depending on whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
   parent: string;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
-  /** Deprecated. This field has no effect. */
-  locationId?: string | undefined;
   /** The type of job. Defaults to `DlpJobType.INSPECT` */
   type?: ListProjectsLocationsDlpJobsTypeEnum | (string & {}) | undefined;
+  /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Example: `name asc, end_time asc, create_time desc` Supported fields are: - `create_time`: corresponds to the time the job was created. - `end_time`: corresponds to the time the job ended. - `name`: corresponds to the job's name. - `state`: corresponds to `state` */
+  orderBy?: string | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
+  /** Allows filtering. Supported syntax: * Filter expressions are made up of one or more restrictions. * Restrictions can be combined by `AND` or `OR` logical operators. A sequence of restrictions implicitly uses `AND`. * A restriction has the form of `{field} {operator} {value}`. * Supported fields/values for inspect jobs: - `state` - PENDING|RUNNING|CANCELED|FINISHED|FAILED - `inspected_storage` - DATASTORE|CLOUD_STORAGE|BIGQUERY - `trigger_name` - The name of the trigger that created the job. - 'end_time` - Corresponds to the time the job finished. - 'start_time` - Corresponds to the time the job finished. * Supported fields for risk analysis jobs: - `state` - RUNNING|CANCELED|FINISHED|FAILED - 'end_time` - Corresponds to the time the job finished. - 'start_time` - Corresponds to the time the job finished. * The operator must be `=` or `!=`. The syntax is based on https://google.aip.dev/160. Examples: * inspected_storage = cloud_storage AND state = done * inspected_storage = cloud_storage OR inspected_storage = bigquery * inspected_storage = cloud_storage AND (state = done OR state = canceled) * end_time > \"2017-12-12T00:00:00+00:00\" The length of this field should be no more than 500 characters. */
+  filter?: string | undefined;
+  /** Deprecated. This field has no effect. */
+  locationId?: string | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsFileStoreDataProfilesRequest {
   /** Optional. Allows filtering. Supported syntax: * Filter expressions are made up of one or more restrictions. * Restrictions can be combined by `AND` or `OR` logical operators. A sequence of restrictions implicitly uses `AND`. * A restriction has the form of `{field} {operator} {value}`. * Supported fields: - `project_id`: The Google Cloud project ID - `account_id`: The AWS account ID - `file_store_path`: The path like "gs://bucket" - `data_source_type`: The profile's data source type, like "google/storage/bucket" - `data_storage_location`: The location where the file store's data is stored, like "us-central1" - `sensitivity_level`: HIGH|MODERATE|LOW - `data_risk_level`: HIGH|MODERATE|LOW - `resource_visibility`: PUBLIC|RESTRICTED - `status_code`: an RPC status code as defined in https://github.com/googleapis/googleapis/blob/master/google/rpc/code.proto - `profile_last_generated`: Date and time the profile was last generated * The operator must be `=` or `!=`. The `profile_last_generated` filter also supports `<` and `>`. The syntax is based on https://google.aip.dev/160. Examples: * `project_id = 12345 AND status_code = 1` * `project_id = 12345 AND sensitivity_level = HIGH` * `project_id = 12345 AND resource_visibility = PUBLIC` * `file_store_path = "gs://mybucket"` * `profile_last_generated < "2025-01-01T00:00:00.000Z"` The length of this field should be no more than 500 characters. */
   filter?: string | undefined;
+  /** Optional. Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Only one order field at a time is allowed. Examples: * `project_id asc` * `name` * `sensitivity_level desc` Supported fields are: - `project_id`: The Google Cloud project ID. - `sensitivity_level`: How sensitive the data in a table is, at most. - `data_risk_level`: How much risk is associated with this data. - `profile_last_generated`: When the profile was last updated in epoch seconds. - `last_modified`: The last time the resource was modified. - `resource_visibility`: Visibility restriction for this resource. - `name`: The name of the profile. - `create_time`: The time the file store was first created. */
+  orderBy?: string | undefined;
+  /** Optional. Size of the page. This value can be limited by the server. If zero, server returns a page of max size 100. */
+  pageSize?: number | undefined;
   /** Optional. Page token to continue retrieval. */
   pageToken?: string | undefined;
   /** Required. Resource name of the organization or project, for example `organizations/433245324/locations/europe` or `projects/project-id/locations/asia`. */
   parent: string;
-  /** Optional. Size of the page. This value can be limited by the server. If zero, server returns a page of max size 100. */
-  pageSize?: number | undefined;
-  /** Optional. Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Only one order field at a time is allowed. Examples: * `project_id asc` * `name` * `sensitivity_level desc` Supported fields are: - `project_id`: The Google Cloud project ID. - `sensitivity_level`: How sensitive the data in a table is, at most. - `data_risk_level`: How much risk is associated with this data. - `profile_last_generated`: When the profile was last updated in epoch seconds. - `last_modified`: The last time the resource was modified. - `resource_visibility`: Visibility restriction for this resource. - `name`: The name of the profile. - `create_time`: The time the file store was first created. */
-  orderBy?: string | undefined;
 }
 export interface ListProjectsLocationsInfoTypesRequest {
-  /** Deprecated. This field has no effect. */
-  locationId?: string | undefined;
+  /** BCP-47 language code for localized infoType friendly names. If omitted, or if localized strings are not available, en-US strings will be returned. */
+  languageCode?: string | undefined;
   /** The parent resource name. The format of this value is as follows: `locations/{location_id}` */
   parent: string;
   /** filter to only return infoTypes supported by certain parts of the API. Defaults to supported_by=INSPECT. */
   filter?: string | undefined;
-  /** BCP-47 language code for localized infoType friendly names. If omitted, or if localized strings are not available, en-US strings will be returned. */
-  languageCode?: string | undefined;
-}
-export interface ListProjectsLocationsInspectTemplatesRequest {
-  /** Page token to continue retrieval. Comes from the previous call to `ListInspectTemplates`. */
-  pageToken?: string | undefined;
-  /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Example: `name asc,update_time, create_time desc` Supported fields are: - `create_time`: corresponds to the time the template was created. - `update_time`: corresponds to the time the template was last updated. - `name`: corresponds to the template's name. - `display_name`: corresponds to the template's display name. */
-  orderBy?: string | undefined;
   /** Deprecated. This field has no effect. */
   locationId?: string | undefined;
-  /** Size of the page. This value can be limited by the server. If zero server returns a page of max size 100. */
-  pageSize?: number | undefined;
+}
+export interface ListProjectsLocationsInspectTemplatesRequest {
+  /** Deprecated. This field has no effect. */
+  locationId?: string | undefined;
   /** Required. Parent resource name. The format of this value varies depending on the scope of the request (project or organization) and whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` + Organizations scope, location specified: `organizations/{org_id}/locations/{location_id}` + Organizations scope, no location specified (defaults to global): `organizations/{org_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
   parent: string;
+  /** Size of the page. This value can be limited by the server. If zero server returns a page of max size 100. */
+  pageSize?: number | undefined;
+  /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Example: `name asc,update_time, create_time desc` Supported fields are: - `create_time`: corresponds to the time the template was created. - `update_time`: corresponds to the time the template was last updated. - `name`: corresponds to the template's name. - `display_name`: corresponds to the template's display name. */
+  orderBy?: string | undefined;
+  /** Page token to continue retrieval. Comes from the previous call to `ListInspectTemplates`. */
+  pageToken?: string | undefined;
 }
 export type ListProjectsLocationsJobTriggersTypeEnum =
   | "DLP_JOB_TYPE_UNSPECIFIED"
   | "INSPECT_JOB"
   | "RISK_ANALYSIS_JOB";
 export interface ListProjectsLocationsJobTriggersRequest {
-  /** Size of the page. This value can be limited by a server. */
-  pageSize?: number | undefined;
-  /** Page token to continue retrieval. Comes from the previous call to ListJobTriggers. `order_by` field must not change for subsequent calls. */
-  pageToken?: string | undefined;
   /** Deprecated. This field has no effect. */
   locationId?: string | undefined;
-  /** Required. Parent resource name. The format of this value varies depending on whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
-  parent: string;
-  /** The type of jobs. Will use `DlpJobType.INSPECT` if not set. */
-  type?: ListProjectsLocationsJobTriggersTypeEnum | (string & {}) | undefined;
   /** Comma-separated list of triggeredJob fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Example: `name asc,update_time, create_time desc` Supported fields are: - `create_time`: corresponds to the time the JobTrigger was created. - `update_time`: corresponds to the time the JobTrigger was last updated. - `last_run_time`: corresponds to the last time the JobTrigger ran. - `name`: corresponds to the JobTrigger's name. - `display_name`: corresponds to the JobTrigger's display name. - `status`: corresponds to JobTrigger's status. */
   orderBy?: string | undefined;
+  /** Size of the page. This value can be limited by a server. */
+  pageSize?: number | undefined;
+  /** Required. Parent resource name. The format of this value varies depending on whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
+  parent: string;
+  /** Page token to continue retrieval. Comes from the previous call to ListJobTriggers. `order_by` field must not change for subsequent calls. */
+  pageToken?: string | undefined;
   /** Allows filtering. Supported syntax: * Filter expressions are made up of one or more restrictions. * Restrictions can be combined by `AND` or `OR` logical operators. A sequence of restrictions implicitly uses `AND`. * A restriction has the form of `{field} {operator} {value}`. * Supported fields/values for inspect triggers: - `status` - HEALTHY|PAUSED|CANCELLED - `inspected_storage` - DATASTORE|CLOUD_STORAGE|BIGQUERY - 'last_run_time` - RFC 3339 formatted timestamp, surrounded by quotation marks. Nanoseconds are ignored. - 'error_count' - Number of errors that have occurred while running. * The operator must be `=` or `!=` for status and inspected_storage. The syntax is based on https://google.aip.dev/160. Examples: * inspected_storage = cloud_storage AND status = HEALTHY * inspected_storage = cloud_storage OR inspected_storage = bigquery * inspected_storage = cloud_storage AND (state = PAUSED OR state = HEALTHY) * last_run_time > \"2017-12-12T00:00:00+00:00\" The length of this field should be no more than 500 characters. */
   filter?: string | undefined;
+  /** The type of jobs. Will use `DlpJobType.INSPECT` if not set. */
+  type?: ListProjectsLocationsJobTriggersTypeEnum | (string & {}) | undefined;
 }
 export interface ListProjectsLocationsProjectDataProfilesRequest {
-  /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Only one order field at a time is allowed. Examples: * `project_id` * `sensitivity_level desc` Supported fields: - `project_id`: Google Cloud project ID - `sensitivity_level`: How sensitive the data in a project is, at most - `data_risk_level`: How much risk is associated with this data - `profile_last_generated`: Date and time (in epoch seconds) the profile was last generated */
-  orderBy?: string | undefined;
-  /** Size of the page. This value can be limited by the server. If zero, server returns a page of max size 100. */
-  pageSize?: number | undefined;
-  /** Required. organizations/{org_id}/locations/{loc_id} */
-  parent: string;
   /** Allows filtering. Supported syntax: * Filter expressions are made up of one or more restrictions. * Restrictions can be combined by `AND` or `OR` logical operators. A sequence of restrictions implicitly uses `AND`. * A restriction has the form of `{field} {operator} {value}`. * Supported fields: - `project_id`: the Google Cloud project ID - `sensitivity_level`: HIGH|MODERATE|LOW - `data_risk_level`: HIGH|MODERATE|LOW - `status_code`: an RPC status code as defined in https://github.com/googleapis/googleapis/blob/master/google/rpc/code.proto - `profile_last_generated`: Date and time the profile was last generated * The operator must be `=` or `!=`. The `profile_last_generated` filter also supports `<` and `>`. The syntax is based on https://google.aip.dev/160. Examples: * `project_id = 12345 AND status_code = 1` * `project_id = 12345 AND sensitivity_level = HIGH` * `profile_last_generated < "2025-01-01T00:00:00.000Z"` The length of this field should be no more than 500 characters. */
   filter?: string | undefined;
+  /** Size of the page. This value can be limited by the server. If zero, server returns a page of max size 100. */
+  pageSize?: number | undefined;
+  /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Only one order field at a time is allowed. Examples: * `project_id` * `sensitivity_level desc` Supported fields: - `project_id`: Google Cloud project ID - `sensitivity_level`: How sensitive the data in a project is, at most - `data_risk_level`: How much risk is associated with this data - `profile_last_generated`: Date and time (in epoch seconds) the profile was last generated */
+  orderBy?: string | undefined;
   /** Page token to continue retrieval. */
   pageToken?: string | undefined;
+  /** Required. organizations/{org_id}/locations/{loc_id} */
+  parent: string;
 }
 export interface ListProjectsLocationsStoredInfoTypesRequest {
-  /** Size of the page. This value can be limited by the server. If zero server returns a page of max size 100. */
-  pageSize?: number | undefined;
-  /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Example: `name asc, display_name, create_time desc` Supported fields are: - `create_time`: corresponds to the time the most recent version of the resource was created. - `state`: corresponds to the state of the resource. - `name`: corresponds to resource name. - `display_name`: corresponds to info type's display name. */
-  orderBy?: string | undefined;
   /** Deprecated. This field has no effect. */
   locationId?: string | undefined;
-  /** Page token to continue retrieval. Comes from the previous call to `ListStoredInfoTypes`. */
-  pageToken?: string | undefined;
   /** Required. Parent resource name. The format of this value varies depending on the scope of the request (project or organization) and whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
   parent: string;
+  /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Example: `name asc, display_name, create_time desc` Supported fields are: - `create_time`: corresponds to the time the most recent version of the resource was created. - `state`: corresponds to the state of the resource. - `name`: corresponds to resource name. - `display_name`: corresponds to info type's display name. */
+  orderBy?: string | undefined;
+  /** Size of the page. This value can be limited by the server. If zero server returns a page of max size 100. */
+  pageSize?: number | undefined;
+  /** Page token to continue retrieval. Comes from the previous call to `ListStoredInfoTypes`. */
+  pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsTableDataProfilesRequest {
   /** Allows filtering. Supported syntax: * Filter expressions are made up of one or more restrictions. * Restrictions can be combined by `AND` or `OR` logical operators. A sequence of restrictions implicitly uses `AND`. * A restriction has the form of `{field} {operator} {value}`. * Supported fields: - `project_id`: The Google Cloud project ID - `dataset_id`: The BigQuery dataset ID - `table_id`: The ID of the BigQuery table - `sensitivity_level`: HIGH|MODERATE|LOW - `data_risk_level`: HIGH|MODERATE|LOW - `resource_visibility`: PUBLIC|RESTRICTED - `status_code`: an RPC status code as defined in https://github.com/googleapis/googleapis/blob/master/google/rpc/code.proto - `profile_last_generated`: Date and time the profile was last generated * The operator must be `=` or `!=`. The `profile_last_generated` filter also supports `<` and `>`. The syntax is based on https://google.aip.dev/160. Examples: * `project_id = 12345 AND status_code = 1` * `project_id = 12345 AND sensitivity_level = HIGH` * `project_id = 12345 AND resource_visibility = PUBLIC` * `profile_last_generated < "2025-01-01T00:00:00.000Z"` The length of this field should be no more than 500 characters. */
   filter?: string | undefined;
-  /** Page token to continue retrieval. */
-  pageToken?: string | undefined;
+  /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Only one order field at a time is allowed. Examples: * `project_id asc` * `table_id` * `sensitivity_level desc` Supported fields are: - `project_id`: The Google Cloud project ID. - `dataset_id`: The ID of a BigQuery dataset. - `table_id`: The ID of a BigQuery table. - `sensitivity_level`: How sensitive the data in a table is, at most. - `data_risk_level`: How much risk is associated with this data. - `profile_last_generated`: When the profile was last updated in epoch seconds. - `last_modified`: The last time the resource was modified. - `resource_visibility`: Visibility restriction for this resource. - `row_count`: Number of rows in this resource. */
+  orderBy?: string | undefined;
   /** Size of the page. This value can be limited by the server. If zero, server returns a page of max size 100. */
   pageSize?: number | undefined;
   /** Required. Resource name of the organization or project, for example `organizations/433245324/locations/europe` or `projects/project-id/locations/asia`. */
   parent: string;
-  /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Only one order field at a time is allowed. Examples: * `project_id asc` * `table_id` * `sensitivity_level desc` Supported fields are: - `project_id`: The Google Cloud project ID. - `dataset_id`: The ID of a BigQuery dataset. - `table_id`: The ID of a BigQuery table. - `sensitivity_level`: How sensitive the data in a table is, at most. - `data_risk_level`: How much risk is associated with this data. - `profile_last_generated`: When the profile was last updated in epoch seconds. - `last_modified`: The last time the resource was modified. - `resource_visibility`: Visibility restriction for this resource. - `row_count`: Number of rows in this resource. */
-  orderBy?: string | undefined;
+  /** Page token to continue retrieval. */
+  pageToken?: string | undefined;
 }
 export interface ListProjectsStoredInfoTypesRequest {
-  /** Required. Parent resource name. The format of this value varies depending on the scope of the request (project or organization) and whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
-  parent: string;
+  /** Size of the page. This value can be limited by the server. If zero server returns a page of max size 100. */
+  pageSize?: number | undefined;
   /** Comma-separated list of fields to order by, followed by `asc` or `desc` postfix. This list is case insensitive. The default sorting order is ascending. Redundant space characters are insignificant. Example: `name asc, display_name, create_time desc` Supported fields are: - `create_time`: corresponds to the time the most recent version of the resource was created. - `state`: corresponds to the state of the resource. - `name`: corresponds to resource name. - `display_name`: corresponds to info type's display name. */
   orderBy?: string | undefined;
   /** Deprecated. This field has no effect. */
   locationId?: string | undefined;
+  /** Required. Parent resource name. The format of this value varies depending on the scope of the request (project or organization) and whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
+  parent: string;
   /** Page token to continue retrieval. Comes from the previous call to `ListStoredInfoTypes`. */
   pageToken?: string | undefined;
-  /** Size of the page. This value can be limited by the server. If zero server returns a page of max size 100. */
-  pageSize?: number | undefined;
 }
 /** Request message for UpdateDeidentifyTemplate. */
 export interface GooglePrivacyDlpV2UpdateDeidentifyTemplateRequest {
@@ -4671,10 +4671,10 @@ export interface PatchOrganizationsInspectTemplatesRequest extends GooglePrivacy
 }
 /** Request message for UpdateConnection. */
 export interface GooglePrivacyDlpV2UpdateConnectionRequest {
-  /** Required. The connection with new values for the relevant fields. */
-  connection?: GooglePrivacyDlpV2Connection | undefined;
   /** Optional. Mask to control which fields get updated. */
   updateMask?: string | undefined;
+  /** Required. The connection with new values for the relevant fields. */
+  connection?: GooglePrivacyDlpV2Connection | undefined;
 }
 export interface PatchOrganizationsLocationsConnectionsRequest extends GooglePrivacyDlpV2UpdateConnectionRequest {
   /** Required. Resource name in the format: `projects/{project}/locations/{location}/connections/{connection}`. */
@@ -4701,10 +4701,10 @@ export interface PatchOrganizationsLocationsInspectTemplatesRequest extends Goog
 }
 /** Request message for UpdateJobTrigger. */
 export interface GooglePrivacyDlpV2UpdateJobTriggerRequest {
-  /** Mask to control which fields get updated. */
-  updateMask?: string | undefined;
   /** New JobTrigger value. */
   jobTrigger?: GooglePrivacyDlpV2JobTrigger | undefined;
+  /** Mask to control which fields get updated. */
+  updateMask?: string | undefined;
 }
 export interface PatchOrganizationsLocationsJobTriggersRequest extends GooglePrivacyDlpV2UpdateJobTriggerRequest {
   /** Required. Resource name of the project and the triggeredJob, for example `projects/dlp-test-project/jobTriggers/53234423`. */
@@ -4743,10 +4743,10 @@ export interface PatchProjectsLocationsConnectionsRequest extends GooglePrivacyD
 }
 /** Request message for UpdateContentPolicy. */
 export interface GooglePrivacyDlpV2UpdateContentPolicyRequest {
-  /** Optional. Mask to control which fields get updated. */
-  updateMask?: string | undefined;
   /** Required. The content_policy with new values for the relevant fields. */
   contentPolicy?: GooglePrivacyDlpV2ContentPolicy | undefined;
+  /** Optional. Mask to control which fields get updated. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsContentPoliciesRequest extends GooglePrivacyDlpV2UpdateContentPolicyRequest {
   /** Required. Resource name in the format: `projects/{project}/locations/{location}/contentPolicies/{content_policy}`. */
@@ -4791,18 +4791,18 @@ export type GooglePrivacyDlpV2ImageRedactionConfigList =
 export interface GooglePrivacyDlpV2RedactImageRequest {
   /** Configuration for the inspector. */
   inspectConfig?: GooglePrivacyDlpV2InspectConfig | undefined;
-  /** The full resource name of the de-identification template to use. Settings in the main `image_redaction_configs` field override the corresponding settings in this de-identification template. The request fails if the type of the template's deidentify_config is not image_transformations. */
-  deidentifyTemplate?: string | undefined;
-  /** Whether the response should include findings along with the redacted image. */
-  includeFindings?: boolean | undefined;
-  /** The content must be PNG, JPEG, SVG or BMP. */
-  byteItem?: GooglePrivacyDlpV2ByteContentItem | undefined;
-  /** Deprecated. This field has no effect. */
-  locationId?: string | undefined;
   /** The configuration for specifying what content to redact from images. */
   imageRedactionConfigs?: GooglePrivacyDlpV2ImageRedactionConfigList | undefined;
+  /** Deprecated. This field has no effect. */
+  locationId?: string | undefined;
   /** The full resource name of the inspection template to use. Settings in the main `inspect_config` field override the corresponding settings in this inspection template. The merge behavior is as follows: - Singular field: The main field's value replaces the value of the corresponding field in the template. - Repeated fields: The field values are appended to the list defined in the template. - Sub-messages and groups: The fields are recursively merged. */
   inspectTemplate?: string | undefined;
+  /** The content must be PNG, JPEG, SVG or BMP. */
+  byteItem?: GooglePrivacyDlpV2ByteContentItem | undefined;
+  /** Whether the response should include findings along with the redacted image. */
+  includeFindings?: boolean | undefined;
+  /** The full resource name of the de-identification template to use. Settings in the main `image_redaction_configs` field override the corresponding settings in this de-identification template. The request fails if the type of the template's deidentify_config is not image_transformations. */
+  deidentifyTemplate?: string | undefined;
 }
 export interface RedactProjectsImageRequest extends GooglePrivacyDlpV2RedactImageRequest {
   /** Parent resource name. The format of this value varies depending on whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
@@ -4810,12 +4810,12 @@ export interface RedactProjectsImageRequest extends GooglePrivacyDlpV2RedactImag
 }
 /** Results of redacting an image. */
 export interface GooglePrivacyDlpV2RedactImageResponse {
-  /** If an image was being inspected and the InspectConfig's include_quote was set to true, then this field will include all text, if any, that was found in the image. */
-  extractedText?: string | undefined;
-  /** The redacted image. The type will be the same as the original image. */
-  redactedImage?: string | undefined;
   /** The findings. Populated when include_findings in the request is true. */
   inspectResult?: GooglePrivacyDlpV2InspectResult | undefined;
+  /** The redacted image. The type will be the same as the original image. */
+  redactedImage?: string | undefined;
+  /** If an image was being inspected and the InspectConfig's include_quote was set to true, then this field will include all text, if any, that was found in the image. */
+  extractedText?: string | undefined;
 }
 export interface RedactProjectsLocationsImageRequest extends GooglePrivacyDlpV2RedactImageRequest {
   /** Parent resource name. The format of this value varies depending on whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
@@ -4823,18 +4823,18 @@ export interface RedactProjectsLocationsImageRequest extends GooglePrivacyDlpV2R
 }
 /** Request to re-identify an item. */
 export interface GooglePrivacyDlpV2ReidentifyContentRequest {
-  /** Template to use. References an instance of `DeidentifyTemplate`. Any configuration directly specified in `reidentify_config` or `inspect_config` will override those set in the template. The `DeidentifyTemplate` used must include only reversible transformations. Singular fields that are set in this request will replace their corresponding fields in the template. Repeated fields are appended. Singular sub-messages and groups are recursively merged. */
-  reidentifyTemplateName?: string | undefined;
-  /** The item to re-identify. Will be treated as text. */
-  item?: GooglePrivacyDlpV2ContentItem | undefined;
   /** Configuration for the re-identification of the content item. This field shares the same proto message type that is used for de-identification, however its usage here is for the reversal of the previous de-identification. Re-identification is performed by examining the transformations used to de-identify the items and executing the reverse. This requires that only reversible transformations be provided here. The reversible transformations are: - `CryptoDeterministicConfig` - `CryptoReplaceFfxFpeConfig` */
   reidentifyConfig?: GooglePrivacyDlpV2DeidentifyConfig | undefined;
-  /** Configuration for the inspector. */
-  inspectConfig?: GooglePrivacyDlpV2InspectConfig | undefined;
-  /** Deprecated. This field has no effect. */
-  locationId?: string | undefined;
   /** Template to use. Any configuration directly specified in `inspect_config` will override those set in the template. Singular fields that are set in this request will replace their corresponding fields in the template. Repeated fields are appended. Singular sub-messages and groups are recursively merged. */
   inspectTemplateName?: string | undefined;
+  /** Deprecated. This field has no effect. */
+  locationId?: string | undefined;
+  /** The item to re-identify. Will be treated as text. */
+  item?: GooglePrivacyDlpV2ContentItem | undefined;
+  /** Template to use. References an instance of `DeidentifyTemplate`. Any configuration directly specified in `reidentify_config` or `inspect_config` will override those set in the template. The `DeidentifyTemplate` used must include only reversible transformations. Singular fields that are set in this request will replace their corresponding fields in the template. Repeated fields are appended. Singular sub-messages and groups are recursively merged. */
+  reidentifyTemplateName?: string | undefined;
+  /** Configuration for the inspector. */
+  inspectConfig?: GooglePrivacyDlpV2InspectConfig | undefined;
 }
 export interface ReidentifyProjectsContentRequest extends GooglePrivacyDlpV2ReidentifyContentRequest {
   /** Required. Parent resource name. The format of this value varies depending on whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
@@ -4842,24 +4842,24 @@ export interface ReidentifyProjectsContentRequest extends GooglePrivacyDlpV2Reid
 }
 /** Results of re-identifying an item. */
 export interface GooglePrivacyDlpV2ReidentifyContentResponse {
-  /** An overview of the changes that were made to the `item`. */
-  overview?: GooglePrivacyDlpV2TransformationOverview | undefined;
   /** The re-identified item. */
   item?: GooglePrivacyDlpV2ContentItem | undefined;
+  /** An overview of the changes that were made to the `item`. */
+  overview?: GooglePrivacyDlpV2TransformationOverview | undefined;
 }
 export interface ReidentifyProjectsLocationsContentRequest extends GooglePrivacyDlpV2ReidentifyContentRequest {
   /** Required. Parent resource name. The format of this value varies depending on whether you have [specified a processing location](https://docs.cloud.google.com/sensitive-data-protection/docs/specifying-location): + Projects scope, location specified: `projects/{project_id}/locations/{location_id}` + Projects scope, no location specified (defaults to global): `projects/{project_id}` The following example `parent` string specifies a parent project with the identifier `example-project`, and specifies the `europe-west3` location for processing data: parent=projects/example-project/locations/europe-west3 */
   parent: string;
 }
 export interface SearchOrganizationsLocationsConnectionsRequest {
-  /** Optional. Supported field/value: - `state` - MISSING|AVAILABLE|ERROR The syntax is based on https://google.aip.dev/160. */
-  filter?: string | undefined;
-  /** Optional. Page token from a previous page to return the next set of results. If set, all other request fields must match the original request. */
-  pageToken?: string | undefined;
   /** Optional. Number of results per page, max 1000. */
   pageSize?: number | undefined;
+  /** Optional. Page token from a previous page to return the next set of results. If set, all other request fields must match the original request. */
+  pageToken?: string | undefined;
   /** Required. Resource name of the organization or project with a wildcard location, for example, `organizations/433245324/locations/-` or `projects/project-id/locations/-`. */
   parent: string;
+  /** Optional. Supported field/value: - `state` - MISSING|AVAILABLE|ERROR The syntax is based on https://google.aip.dev/160. */
+  filter?: string | undefined;
 }
 /** Response message for SearchConnections. */
 export interface GooglePrivacyDlpV2SearchConnectionsResponse {
@@ -4869,14 +4869,14 @@ export interface GooglePrivacyDlpV2SearchConnectionsResponse {
   connections?: GooglePrivacyDlpV2ConnectionList | undefined;
 }
 export interface SearchProjectsLocationsConnectionsRequest {
-  /** Required. Resource name of the organization or project with a wildcard location, for example, `organizations/433245324/locations/-` or `projects/project-id/locations/-`. */
-  parent: string;
   /** Optional. Page token from a previous page to return the next set of results. If set, all other request fields must match the original request. */
   pageToken?: string | undefined;
-  /** Optional. Number of results per page, max 1000. */
-  pageSize?: number | undefined;
+  /** Required. Resource name of the organization or project with a wildcard location, for example, `organizations/433245324/locations/-` or `projects/project-id/locations/-`. */
+  parent: string;
   /** Optional. Supported field/value: - `state` - MISSING|AVAILABLE|ERROR The syntax is based on https://google.aip.dev/160. */
   filter?: string | undefined;
+  /** Optional. Number of results per page, max 1000. */
+  pageSize?: number | undefined;
 }
 export type ActivateProjectsJobTriggersError =
   | NotFound
@@ -4892,7 +4892,7 @@ export const activateProjectsJobTriggers: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3712, __c116, 0) as any as S.Schema<ActivateProjectsJobTriggersRequest>,
-  output: __S(4056, __c126, 24) as any as S.Schema<GooglePrivacyDlpV2DlpJob>,
+  output: __S(4058, __c126, 26) as any as S.Schema<GooglePrivacyDlpV2DlpJob>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4916,7 +4916,7 @@ export const activateProjectsLocationsJobTriggers: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5024, __c157, 0) as any as S.Schema<ActivateProjectsLocationsJobTriggersRequest>,
-  output: __S(4056, __c126, 24) as any as S.Schema<GooglePrivacyDlpV2DlpJob>,
+  output: __S(4058, __c126, 26) as any as S.Schema<GooglePrivacyDlpV2DlpJob>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5082,7 +5082,7 @@ export const createOrganizationsLocationsDiscoveryConfigs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(992, __c31, 0) as any as S.Schema<CreateOrganizationsLocationsDiscoveryConfigsRequest>,
-  output: __S(1136, __c35, 16) as any as S.Schema<GooglePrivacyDlpV2DiscoveryConfig>,
+  output: __S(1137, __c35, 17) as any as S.Schema<GooglePrivacyDlpV2DiscoveryConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5225,7 +5225,7 @@ export const createProjectsDlpJobs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2816, __c88, 0) as any as S.Schema<CreateProjectsDlpJobsRequest>,
-  output: __S(4056, __c126, 24) as any as S.Schema<GooglePrivacyDlpV2DlpJob>,
+  output: __S(4058, __c126, 26) as any as S.Schema<GooglePrivacyDlpV2DlpJob>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5367,7 +5367,7 @@ export const createProjectsLocationsDiscoveryConfigs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3072, __c96, 0) as any as S.Schema<CreateProjectsLocationsDiscoveryConfigsRequest>,
-  output: __S(1136, __c35, 16) as any as S.Schema<GooglePrivacyDlpV2DiscoveryConfig>,
+  output: __S(1137, __c35, 17) as any as S.Schema<GooglePrivacyDlpV2DiscoveryConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5391,7 +5391,7 @@ export const createProjectsLocationsDlpJobs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3104, __c97, 0) as any as S.Schema<CreateProjectsLocationsDlpJobsRequest>,
-  output: __S(4056, __c126, 24) as any as S.Schema<GooglePrivacyDlpV2DlpJob>,
+  output: __S(4058, __c126, 26) as any as S.Schema<GooglePrivacyDlpV2DlpJob>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5511,7 +5511,7 @@ export const deidentifyProjectsContent: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3264, __c102, 0) as any as S.Schema<DeidentifyProjectsContentRequest>,
-  output: __S(3297, __c103, 1) as any as S.Schema<GooglePrivacyDlpV2DeidentifyContentResponse>,
+  output: __S(3333, __c104, 5) as any as S.Schema<GooglePrivacyDlpV2DeidentifyContentResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5534,7 +5534,7 @@ export const deidentifyProjectsLocationsContent: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3424, __c107, 0) as any as S.Schema<DeidentifyProjectsLocationsContentRequest>,
-  output: __S(3297, __c103, 1) as any as S.Schema<GooglePrivacyDlpV2DeidentifyContentResponse>,
+  output: __S(3333, __c104, 5) as any as S.Schema<GooglePrivacyDlpV2DeidentifyContentResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6295,7 +6295,7 @@ export const getOrganizationsLocationsDiscoveryConfigs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5632, __c176, 0) as any as S.Schema<GetOrganizationsLocationsDiscoveryConfigsRequest>,
-  output: __S(1136, __c35, 16) as any as S.Schema<GooglePrivacyDlpV2DiscoveryConfig>,
+  output: __S(1137, __c35, 17) as any as S.Schema<GooglePrivacyDlpV2DiscoveryConfig>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6465,7 +6465,7 @@ export const getProjectsDlpJobs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6080, __c190, 0) as any as S.Schema<GetProjectsDlpJobsRequest>,
-  output: __S(4056, __c126, 24) as any as S.Schema<GooglePrivacyDlpV2DlpJob>,
+  output: __S(4058, __c126, 26) as any as S.Schema<GooglePrivacyDlpV2DlpJob>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6591,7 +6591,7 @@ export const getProjectsLocationsDiscoveryConfigs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6368, __c199, 0) as any as S.Schema<GetProjectsLocationsDiscoveryConfigsRequest>,
-  output: __S(1136, __c35, 16) as any as S.Schema<GooglePrivacyDlpV2DiscoveryConfig>,
+  output: __S(1137, __c35, 17) as any as S.Schema<GooglePrivacyDlpV2DiscoveryConfig>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6609,7 +6609,7 @@ export const getProjectsLocationsDlpJobs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6400, __c200, 0) as any as S.Schema<GetProjectsLocationsDlpJobsRequest>,
-  output: __S(4056, __c126, 24) as any as S.Schema<GooglePrivacyDlpV2DlpJob>,
+  output: __S(4058, __c126, 26) as any as S.Schema<GooglePrivacyDlpV2DlpJob>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7673,7 +7673,7 @@ export const patchOrganizationsLocationsDiscoveryConfigs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1664, __c52, 0) as any as S.Schema<PatchOrganizationsLocationsDiscoveryConfigsRequest>,
-  output: __S(1136, __c35, 16) as any as S.Schema<GooglePrivacyDlpV2DiscoveryConfig>,
+  output: __S(1137, __c35, 17) as any as S.Schema<GooglePrivacyDlpV2DiscoveryConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7935,7 +7935,7 @@ export const patchProjectsLocationsDiscoveryConfigs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2208, __c69, 0) as any as S.Schema<PatchProjectsLocationsDiscoveryConfigsRequest>,
-  output: __S(1136, __c35, 16) as any as S.Schema<GooglePrivacyDlpV2DiscoveryConfig>,
+  output: __S(1137, __c35, 17) as any as S.Schema<GooglePrivacyDlpV2DiscoveryConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8096,7 +8096,7 @@ export const reidentifyProjectsContent: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2560, __c80, 0) as any as S.Schema<ReidentifyProjectsContentRequest>,
-  output: __S(2593, __c81, 1) as any as S.Schema<GooglePrivacyDlpV2ReidentifyContentResponse>,
+  output: __S(3333, __c104, 5) as any as S.Schema<GooglePrivacyDlpV2ReidentifyContentResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8119,7 +8119,7 @@ export const reidentifyProjectsLocationsContent: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2624, __c82, 0) as any as S.Schema<ReidentifyProjectsLocationsContentRequest>,
-  output: __S(2593, __c81, 1) as any as S.Schema<GooglePrivacyDlpV2ReidentifyContentResponse>,
+  output: __S(3333, __c104, 5) as any as S.Schema<GooglePrivacyDlpV2ReidentifyContentResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8203,27 +8203,27 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          passwordSecretVersionName: S.optional(S.String),
           username: S.optional(S.String),
+          passwordSecretVersionName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2SecretManagerCredential" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          databaseEngine: S.optional(S.String),
-          cloudSqlIam: S.optional(__S(4064, __c127, 0)),
           connectionName: S.optional(S.String),
           usernamePassword: S.optional(__S(64, __c2, 0)),
           maxConnections: S.optional(S.Number),
+          databaseEngine: S.optional(S.String),
+          cloudSqlIam: S.optional(__S(4064, __c127, 0)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2CloudSqlProperties" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          cloudSql: S.optional(__S(65, __c2, 1)),
-          state: S.optional(S.String),
-          name: S.optional(S.String),
           errors: S.optional(__S(3777, __c118, 1)),
+          cloudSql: S.optional(__S(65, __c2, 1)),
+          name: S.optional(S.String),
+          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2Connection" });
   }
@@ -8233,10 +8233,10 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8250,7 +8250,7 @@ function __c3(j: number): any {
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1136, __c35, 16));
+      return S.Array(__S(1137, __c35, 17));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -8265,13 +8265,13 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String.pipe(T.Query())),
-          locationId: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          locationId: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
+          type: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8285,12 +8285,12 @@ function __c5(j: number): any {
 function __c6(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(4056, __c126, 24));
+      return S.Array(__S(4058, __c126, 26));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           jobs: S.optional(__S(192, __c6, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2ListDlpJobsResponse" });
   }
@@ -8300,11 +8300,11 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8322,8 +8322,8 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          fileStoreDataProfiles: S.optional(__S(256, __c8, 0)),
           nextPageToken: S.optional(S.String),
+          fileStoreDataProfiles: S.optional(__S(256, __c8, 0)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2ListFileStoreDataProfilesResponse" });
   }
@@ -8333,10 +8333,10 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          languageCode: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           locationId: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          languageCode: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8352,11 +8352,11 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           locationId: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8372,13 +8372,13 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
           locationId: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8407,11 +8407,11 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8440,8 +8440,8 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           locationId: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -8462,8 +8462,8 @@ function __c16(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           storedInfoTypes: S.optional(__S(512, __c16, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2ListStoredInfoTypesResponse" });
   }
@@ -8473,11 +8473,11 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8506,11 +8506,11 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          locationId: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          locationId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8545,9 +8545,9 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           locationId: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -8565,13 +8565,13 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          type: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          locationId: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          type: S.optional(S.String.pipe(T.Query())),
+          locationId: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8588,10 +8588,10 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           parent: S.String.pipe(T.Label()),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           locationId: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8607,13 +8607,13 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          type: S.optional(S.String.pipe(T.Query())),
           locationId: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          type: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8631,9 +8631,9 @@ function __c25(j: number): any {
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8649,9 +8649,9 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -8668,8 +8668,8 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8684,8 +8684,8 @@ function __c27(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           contentPolicies: S.optional(__S(865, __c27, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2ListContentPoliciesResponse" });
   }
@@ -8695,11 +8695,11 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          locationId: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          locationId: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8715,10 +8715,10 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8734,13 +8734,13 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          locationId: S.optional(S.String.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          locationId: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8775,8 +8775,8 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          discoveryConfig: S.optional(__S(1137, __c35, 17)),
           configId: S.optional(S.String),
-          discoveryConfig: S.optional(__S(1136, __c35, 16)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2CreateDiscoveryConfigRequest" });
   }
@@ -8786,41 +8786,449 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          frequency: S.optional(S.String),
+          globalProcessing: S.optional(__S(4064, __c127, 0)),
+          multiRegionProcessing: S.optional(__S(4064, __c127, 0)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryInspectTemplateModifiedCadence" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2ImageFallbackLocation" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          frequency: S.optional(S.String),
-          types: S.optional(__S(4544, __c142, 0)),
+          imageFallbackLocation: S.optional(__S(1056, __c33, 0)),
+          documentFallbackLocation: S.optional(__S(1056, __c33, 0)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2SchemaModifiedCadence" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2ProcessingLocation" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          inspectTemplateModifiedCadence: S.optional(__S(1056, __c33, 0)),
-          schemaModifiedCadence: S.optional(__S(1057, __c33, 1)),
-          refreshFrequency: S.optional(S.String),
+          namespacedValue: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryCloudSqlGenerationCadence" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2TagValue" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          databaseEngines: S.optional(__S(4544, __c142, 0)),
-          types: S.optional(__S(4544, __c142, 0)),
+          tag: S.optional(__S(1058, __c33, 2)),
+          sensitivityScore: S.optional(__S(4416, __c138, 0)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryCloudSqlConditions" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2TagCondition" });
+    case 4:
+      return S.Array(__S(1059, __c33, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          lowerDataRiskToLow: S.optional(S.Boolean),
+          tagConditions: S.optional(__S(1060, __c33, 4)),
+          profileGenerationsToTag: S.optional(__S(4544, __c142, 0)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2TagResources" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          lowerDataRiskToLow: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2PublishToDataplexCatalog" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          profileTable: S.optional(__S(3808, __c119, 0)),
+          sampleFindingsTable: S.optional(__S(3808, __c119, 0)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2Export" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          minimumRiskScore: S.optional(S.String),
+          minimumSensitivityScore: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2PubSubCondition" });
+    case 9:
+      return S.Array(__S(1064, __c33, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          logicalOperator: S.optional(S.String),
+          conditions: S.optional(__S(1065, __c33, 9)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2PubSubExpressions" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          expressions: S.optional(__S(1066, __c33, 10)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2DataProfilePubSubCondition" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          topic: S.optional(S.String),
+          detailOfMessage: S.optional(S.String),
+          event: S.optional(S.String),
+          pubsubCondition: S.optional(__S(1067, __c33, 11)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2PubSubNotification" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          tagResources: S.optional(__S(1061, __c33, 5)),
+          publishToScc: S.optional(__S(4064, __c127, 0)),
+          publishToDataplexCatalog: S.optional(__S(1062, __c33, 6)),
+          publishToChronicle: S.optional(__S(4064, __c127, 0)),
+          exportData: S.optional(__S(1063, __c33, 7)),
+          pubSubNotification: S.optional(__S(1068, __c33, 12)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2DataProfileAction" });
+    case 14:
+      return S.Array(__S(1069, __c33, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          dataSource: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2DataSourceType" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          bucketTypes: S.optional(__S(4544, __c142, 0)),
+          objectStorageClasses: S.optional(__S(4544, __c142, 0)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2AmazonS3BucketConditions" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          amazonS3BucketConditions: S.optional(__S(1072, __c33, 16)),
+          minAge: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryOtherCloudConditions" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          frequency: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryInspectTemplateModifiedCadence" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          inspectTemplateModifiedCadence: S.optional(__S(1074, __c33, 18)),
+          refreshFrequency: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryOtherCloudGenerationCadence" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          accountIdRegex: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2AwsAccountRegex" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          awsAccountRegex: S.optional(__S(1076, __c33, 20)),
+          bucketNameRegex: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2AmazonS3BucketRegex" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          amazonS3BucketRegex: S.optional(__S(1077, __c33, 21)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2OtherCloudResourceRegex" });
+    case 23:
+      return S.Array(__S(1078, __c33, 22));
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          patterns: S.optional(__S(1079, __c33, 23)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2OtherCloudResourceRegexes" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          includeRegexes: S.optional(__S(1080, __c33, 24)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2OtherCloudResourceCollection" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2AwsAccount" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          awsAccount: S.optional(__S(1082, __c33, 26)),
+          bucketName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2AmazonS3Bucket" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          amazonS3Bucket: S.optional(__S(1083, __c33, 27)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2OtherCloudSingleResourceReference" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          others: S.optional(__S(4064, __c127, 0)),
+          collection: S.optional(__S(1081, __c33, 25)),
+          singleResource: S.optional(__S(1084, __c33, 28)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryOtherCloudFilter" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          dataSourceType: S.optional(__S(1071, __c33, 15)),
+          conditions: S.optional(__S(1073, __c33, 17)),
+          generationCadence: S.optional(__S(1075, __c33, 19)),
+          disabled: S.optional(__S(4064, __c127, 0)),
+          filter: S.optional(__S(1085, __c33, 29)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2OtherCloudDiscoveryTarget" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          minAge: S.optional(S.String),
+          createdAfter: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryVertexDatasetConditions" });
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectIdRegex: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2VertexDatasetRegex" });
+    case 1:
+      return S.Array(__S(1088, __c34, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          patterns: S.optional(__S(1089, __c34, 1)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2VertexDatasetRegexes" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          vertexDatasetRegexes: S.optional(__S(1090, __c34, 2)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2VertexDatasetCollection" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          instance: S.optional(S.String),
-          databaseResource: S.optional(S.String),
-          database: S.optional(S.String),
+          datasetResourceName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2VertexDatasetResourceReference" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          collection: S.optional(__S(1091, __c34, 3)),
+          vertexDatasetResourceReference: S.optional(__S(1092, __c34, 4)),
+          others: S.optional(__S(4064, __c127, 0)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryVertexDatasetFilter" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          disabled: S.optional(__S(4064, __c127, 0)),
+          conditions: S.optional(__S(1087, __c33, 31)),
+          generationCadence: S.optional(__S(1075, __c33, 19)),
+          filter: S.optional(__S(1093, __c34, 5)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2VertexDatasetDiscoveryTarget" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          datasetId: S.optional(S.String),
           projectId: S.optional(S.String),
+          tableId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2TableReference" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          datasetIdRegex: S.optional(S.String),
+          projectIdRegex: S.optional(S.String),
+          tableIdRegex: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2BigQueryRegex" });
+    case 9:
+      return S.Array(__S(1096, __c34, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          patterns: S.optional(__S(1097, __c34, 9)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2BigQueryRegexes" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          includeRegexes: S.optional(__S(1098, __c34, 10)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2BigQueryTableCollection" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          tableReference: S.optional(__S(1095, __c34, 7)),
+          tables: S.optional(__S(1099, __c34, 11)),
+          otherTables: S.optional(__S(4064, __c127, 0)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryBigQueryFilter" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          types: S.optional(__S(4544, __c142, 0)),
+          frequency: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryTableModifiedCadence" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          frequency: S.optional(S.String),
+          types: S.optional(__S(4544, __c142, 0)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoverySchemaModifiedCadence" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          tableModifiedCadence: S.optional(__S(1101, __c34, 13)),
+          inspectTemplateModifiedCadence: S.optional(__S(1074, __c33, 18)),
+          refreshFrequency: S.optional(S.String),
+          schemaModifiedCadence: S.optional(__S(1102, __c34, 14)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryGenerationCadence" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          types: S.optional(__S(4544, __c142, 0)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2BigQueryTableTypes" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          minRowCount: S.optional(S.Number),
+          minAge: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2OrConditions" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          typeCollection: S.optional(S.String),
+          createdAfter: S.optional(S.String),
+          types: S.optional(__S(1104, __c34, 16)),
+          orConditions: S.optional(__S(1105, __c34, 17)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryBigQueryConditions" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          disabled: S.optional(__S(4064, __c127, 0)),
+          filter: S.optional(__S(1100, __c34, 12)),
+          cadence: S.optional(__S(1103, __c34, 15)),
+          conditions: S.optional(__S(1106, __c34, 18)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2BigQueryDiscoveryTarget" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          includedObjectAttributes: S.optional(__S(4544, __c142, 0)),
+          includedBucketAttributes: S.optional(__S(4544, __c142, 0)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryCloudStorageConditions" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          minAge: S.optional(S.String),
+          createdAfter: S.optional(S.String),
+          cloudStorageConditions: S.optional(__S(1108, __c34, 20)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryFileStoreConditions" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.optional(S.String),
+          bucketName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2CloudStorageResourceReference" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          bucketNameRegex: S.optional(S.String),
+          projectIdRegex: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2CloudStorageRegex" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          cloudStorageRegex: S.optional(__S(1111, __c34, 23)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2FileStoreRegex" });
+    case 25:
+      return S.Array(__S(1112, __c34, 24));
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          patterns: S.optional(__S(1113, __c34, 25)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2FileStoreRegexes" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          namespacedTagKey: S.optional(S.String),
+          namespacedTagValue: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2TagFilter" });
+    case 28:
+      return S.Array(__S(1115, __c34, 27));
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          tagFilters: S.optional(__S(1116, __c34, 28)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2TagFilters" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          includeRegexes: S.optional(__S(1114, __c34, 26)),
+          includeTags: S.optional(__S(1117, __c34, 29)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2FileStoreCollection" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          cloudStorageResourceReference: S.optional(__S(1110, __c34, 22)),
+          collection: S.optional(__S(1118, __c34, 30)),
+          others: S.optional(__S(4064, __c127, 0)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryCloudStorageFilter" });
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          refreshFrequency: S.optional(S.String),
+          inspectTemplateModifiedCadence: S.optional(__S(1074, __c33, 18)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryCloudStorageGenerationCadence" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          conditions: S.optional(__S(1109, __c34, 21)),
+          disabled: S.optional(__S(4064, __c127, 0)),
+          filter: S.optional(__S(1119, __c34, 31)),
+          generationCadence: S.optional(__S(1120, __c35, 0)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2CloudStorageDiscoveryTarget" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          databaseResource: S.optional(S.String),
+          projectId: S.optional(S.String),
+          database: S.optional(S.String),
+          instance: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2DatabaseResourceReference" });
-    case 5:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           databaseResourceNameRegex: S.optional(S.String),
@@ -8829,509 +9237,108 @@ function __c33(j: number): any {
           instanceRegex: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2DatabaseResourceRegex" });
+    case 4:
+      return S.Array(__S(1123, __c35, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          patterns: S.optional(__S(1124, __c35, 4)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2DatabaseResourceRegexes" });
     case 6:
-      return S.Array(__S(1061, __c33, 5));
+      return S.suspend(() =>
+        S.Struct({
+          includeRegexes: S.optional(__S(1125, __c35, 5)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2DatabaseResourceCollection" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          patterns: S.optional(__S(1062, __c33, 6)),
+          others: S.optional(__S(4064, __c127, 0)),
+          databaseResourceReference: S.optional(__S(1122, __c35, 2)),
+          collection: S.optional(__S(1126, __c35, 6)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2DatabaseResourceRegexes" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryCloudSqlFilter" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          includeRegexes: S.optional(__S(1063, __c33, 7)),
+          schemaModifiedCadence: S.optional(__S(1101, __c34, 13)),
+          inspectTemplateModifiedCadence: S.optional(__S(1074, __c33, 18)),
+          refreshFrequency: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2DatabaseResourceCollection" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryCloudSqlGenerationCadence" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          others: S.optional(__S(4064, __c127, 0)),
-          databaseResourceReference: S.optional(__S(1060, __c33, 4)),
-          collection: S.optional(__S(1064, __c33, 8)),
+          databaseEngines: S.optional(__S(4544, __c142, 0)),
+          types: S.optional(__S(4544, __c142, 0)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryCloudSqlFilter" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryCloudSqlConditions" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          generationCadence: S.optional(__S(1058, __c33, 2)),
-          conditions: S.optional(__S(1059, __c33, 3)),
-          filter: S.optional(__S(1065, __c33, 9)),
+          filter: S.optional(__S(1127, __c35, 7)),
+          generationCadence: S.optional(__S(1128, __c35, 8)),
+          conditions: S.optional(__S(1129, __c35, 9)),
           disabled: S.optional(__S(4064, __c127, 0)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2CloudSqlDiscoveryTarget" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          projectIdRegex: S.optional(S.String),
-          tableIdRegex: S.optional(S.String),
-          datasetIdRegex: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2BigQueryRegex" });
-    case 12:
-      return S.Array(__S(1067, __c33, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          patterns: S.optional(__S(1068, __c33, 12)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2BigQueryRegexes" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          includeRegexes: S.optional(__S(1069, __c33, 13)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2BigQueryTableCollection" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          datasetId: S.optional(S.String),
-          projectId: S.optional(S.String),
-          tableId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2TableReference" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          tables: S.optional(__S(1070, __c33, 14)),
-          otherTables: S.optional(__S(4064, __c127, 0)),
-          tableReference: S.optional(__S(1071, __c33, 15)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryBigQueryFilter" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          types: S.optional(__S(4544, __c142, 0)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2BigQueryTableTypes" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          minRowCount: S.optional(S.Number),
-          minAge: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2OrConditions" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          types: S.optional(__S(1073, __c33, 17)),
-          typeCollection: S.optional(S.String),
-          createdAfter: S.optional(S.String),
-          orConditions: S.optional(__S(1074, __c33, 18)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryBigQueryConditions" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          types: S.optional(__S(4544, __c142, 0)),
-          frequency: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoverySchemaModifiedCadence" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          inspectTemplateModifiedCadence: S.optional(__S(1056, __c33, 0)),
-          schemaModifiedCadence: S.optional(__S(1076, __c33, 20)),
-          tableModifiedCadence: S.optional(__S(1057, __c33, 1)),
-          refreshFrequency: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryGenerationCadence" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          disabled: S.optional(__S(4064, __c127, 0)),
-          filter: S.optional(__S(1072, __c33, 16)),
-          conditions: S.optional(__S(1075, __c33, 19)),
-          cadence: S.optional(__S(1077, __c33, 21)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2BigQueryDiscoveryTarget" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          projectIdRegex: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2VertexDatasetRegex" });
-    case 24:
-      return S.Array(__S(1079, __c33, 23));
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          patterns: S.optional(__S(1080, __c33, 24)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2VertexDatasetRegexes" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          vertexDatasetRegexes: S.optional(__S(1081, __c33, 25)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2VertexDatasetCollection" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          datasetResourceName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2VertexDatasetResourceReference" });
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          others: S.optional(__S(4064, __c127, 0)),
-          collection: S.optional(__S(1082, __c33, 26)),
-          vertexDatasetResourceReference: S.optional(__S(1083, __c33, 27)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryVertexDatasetFilter" });
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          refreshFrequency: S.optional(S.String),
-          inspectTemplateModifiedCadence: S.optional(__S(1056, __c33, 0)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryVertexDatasetGenerationCadence" });
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          createdAfter: S.optional(S.String),
-          minAge: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryVertexDatasetConditions" });
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          filter: S.optional(__S(1084, __c33, 28)),
-          generationCadence: S.optional(__S(1085, __c33, 29)),
-          conditions: S.optional(__S(1086, __c33, 30)),
-          disabled: S.optional(__S(4064, __c127, 0)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2VertexDatasetDiscoveryTarget" });
-  }
-}
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          includedObjectAttributes: S.optional(__S(4544, __c142, 0)),
-          includedBucketAttributes: S.optional(__S(4544, __c142, 0)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryCloudStorageConditions" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          minAge: S.optional(S.String),
-          createdAfter: S.optional(S.String),
-          cloudStorageConditions: S.optional(__S(1088, __c34, 0)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryFileStoreConditions" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          projectIdRegex: S.optional(S.String),
-          bucketNameRegex: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2CloudStorageRegex" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          cloudStorageRegex: S.optional(__S(1090, __c34, 2)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2FileStoreRegex" });
-    case 4:
-      return S.Array(__S(1091, __c34, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          patterns: S.optional(__S(1092, __c34, 4)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2FileStoreRegexes" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          namespacedTagKey: S.optional(S.String),
-          namespacedTagValue: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2TagFilter" });
-    case 7:
-      return S.Array(__S(1094, __c34, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          tagFilters: S.optional(__S(1095, __c34, 7)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2TagFilters" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          includeRegexes: S.optional(__S(1093, __c34, 5)),
-          includeTags: S.optional(__S(1096, __c34, 8)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2FileStoreCollection" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          bucketName: S.optional(S.String),
-          projectId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2CloudStorageResourceReference" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          collection: S.optional(__S(1097, __c34, 9)),
-          cloudStorageResourceReference: S.optional(__S(1098, __c34, 10)),
-          others: S.optional(__S(4064, __c127, 0)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryCloudStorageFilter" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: S.optional(__S(1089, __c34, 1)),
-          generationCadence: S.optional(__S(1085, __c33, 29)),
-          filter: S.optional(__S(1099, __c34, 11)),
-          disabled: S.optional(__S(4064, __c127, 0)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2CloudStorageDiscoveryTarget" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2AwsAccount" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          awsAccount: S.optional(__S(1101, __c34, 13)),
-          bucketName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2AmazonS3Bucket" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          amazonS3Bucket: S.optional(__S(1102, __c34, 14)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2OtherCloudSingleResourceReference" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          accountIdRegex: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2AwsAccountRegex" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          awsAccountRegex: S.optional(__S(1104, __c34, 16)),
-          bucketNameRegex: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2AmazonS3BucketRegex" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          amazonS3BucketRegex: S.optional(__S(1105, __c34, 17)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2OtherCloudResourceRegex" });
-    case 19:
-      return S.Array(__S(1106, __c34, 18));
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          patterns: S.optional(__S(1107, __c34, 19)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2OtherCloudResourceRegexes" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          includeRegexes: S.optional(__S(1108, __c34, 20)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2OtherCloudResourceCollection" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          singleResource: S.optional(__S(1103, __c34, 15)),
-          others: S.optional(__S(4064, __c127, 0)),
-          collection: S.optional(__S(1109, __c34, 21)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryOtherCloudFilter" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          dataSource: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2DataSourceType" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          bucketTypes: S.optional(__S(4544, __c142, 0)),
-          objectStorageClasses: S.optional(__S(4544, __c142, 0)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2AmazonS3BucketConditions" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          minAge: S.optional(S.String),
-          amazonS3BucketConditions: S.optional(__S(1112, __c34, 24)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryOtherCloudConditions" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          filter: S.optional(__S(1110, __c34, 22)),
-          disabled: S.optional(__S(4064, __c127, 0)),
-          generationCadence: S.optional(__S(1085, __c33, 29)),
-          dataSourceType: S.optional(__S(1111, __c34, 23)),
-          conditions: S.optional(__S(1113, __c34, 25)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2OtherCloudDiscoveryTarget" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
+          otherCloudTarget: S.optional(__S(1086, __c33, 30)),
+          vertexDatasetTarget: S.optional(__S(1094, __c34, 6)),
+          bigQueryTarget: S.optional(__S(1107, __c34, 19)),
+          cloudStorageTarget: S.optional(__S(1121, __c35, 1)),
+          cloudSqlTarget: S.optional(__S(1130, __c35, 10)),
           secretsTarget: S.optional(__S(4064, __c127, 0)),
-          cloudSqlTarget: S.optional(__S(1066, __c33, 10)),
-          bigQueryTarget: S.optional(__S(1078, __c33, 22)),
-          vertexDatasetTarget: S.optional(__S(1087, __c33, 31)),
-          cloudStorageTarget: S.optional(__S(1100, __c34, 12)),
-          otherCloudTarget: S.optional(__S(1114, __c34, 26)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryTarget" });
-    case 28:
-      return S.Array(__S(1115, __c34, 27));
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          namespacedValue: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2TagValue" });
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          tag: S.optional(__S(1117, __c34, 29)),
-          sensitivityScore: S.optional(__S(4416, __c138, 0)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2TagCondition" });
-    case 31:
-      return S.Array(__S(1118, __c34, 30));
-  }
-}
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          profileGenerationsToTag: S.optional(__S(4544, __c142, 0)),
-          lowerDataRiskToLow: S.optional(S.Boolean),
-          tagConditions: S.optional(__S(1119, __c34, 31)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2TagResources" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          minimumRiskScore: S.optional(S.String),
-          minimumSensitivityScore: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2PubSubCondition" });
-    case 2:
-      return S.Array(__S(1121, __c35, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          logicalOperator: S.optional(S.String),
-          conditions: S.optional(__S(1122, __c35, 2)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2PubSubExpressions" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          expressions: S.optional(__S(1123, __c35, 3)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2DataProfilePubSubCondition" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          topic: S.optional(S.String),
-          event: S.optional(S.String),
-          pubsubCondition: S.optional(__S(1124, __c35, 4)),
-          detailOfMessage: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2PubSubNotification" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          profileTable: S.optional(__S(3808, __c119, 0)),
-          sampleFindingsTable: S.optional(__S(3808, __c119, 0)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2Export" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          lowerDataRiskToLow: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2PublishToDataplexCatalog" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          tagResources: S.optional(__S(1120, __c35, 0)),
-          pubSubNotification: S.optional(__S(1125, __c35, 5)),
-          exportData: S.optional(__S(1126, __c35, 6)),
-          publishToScc: S.optional(__S(4064, __c127, 0)),
-          publishToDataplexCatalog: S.optional(__S(1127, __c35, 7)),
-          publishToChronicle: S.optional(__S(4064, __c127, 0)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2DataProfileAction" });
-    case 9:
-      return S.Array(__S(1128, __c35, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          globalProcessing: S.optional(__S(4064, __c127, 0)),
-          multiRegionProcessing: S.optional(__S(4064, __c127, 0)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2ImageFallbackLocation" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          imageFallbackLocation: S.optional(__S(1130, __c35, 10)),
-          documentFallbackLocation: S.optional(__S(1130, __c35, 10)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2ProcessingLocation" });
     case 12:
-      return S.suspend(() =>
-        S.Struct({
-          allAssetInventoryAssets: S.optional(S.Boolean),
-          accountId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2AwsDiscoveryStartingLocation" });
+      return S.Array(__S(1131, __c35, 11));
     case 13:
-      return S.suspend(() =>
-        S.Struct({
-          awsLocation: S.optional(__S(1132, __c35, 12)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2OtherCloudDiscoveryStartingLocation" });
-    case 14:
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String),
           organizationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryStartingLocation" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          location: S.optional(__S(1133, __c35, 13)),
+          projectId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2OrgConfig" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          projectId: S.optional(S.String),
-          location: S.optional(__S(1134, __c35, 14)),
+          accountId: S.optional(S.String),
+          allAssetInventoryAssets: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2OrgConfig" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2AwsDiscoveryStartingLocation" });
     case 16:
       return S.suspend(() =>
         S.Struct({
+          awsLocation: S.optional(__S(1135, __c35, 15)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2OtherCloudDiscoveryStartingLocation" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          processingLocation: S.optional(__S(1057, __c33, 1)),
+          actions: S.optional(__S(1070, __c33, 14)),
+          targets: S.optional(__S(1132, __c35, 12)),
           displayName: S.optional(S.String),
-          targets: S.optional(__S(1116, __c34, 28)),
-          inspectTemplates: S.optional(__S(4384, __c137, 0)),
-          actions: S.optional(__S(1129, __c35, 9)),
-          status: S.optional(S.String),
-          lastRunTime: S.optional(S.String),
-          processingLocation: S.optional(__S(1131, __c35, 11)),
-          createTime: S.optional(S.String),
-          otherCloudStartingLocation: S.optional(__S(1133, __c35, 13)),
-          errors: S.optional(__S(3777, __c118, 1)),
-          updateTime: S.optional(S.String),
+          orgConfig: S.optional(__S(1134, __c35, 14)),
           name: S.optional(S.String),
-          orgConfig: S.optional(__S(1135, __c35, 15)),
+          lastRunTime: S.optional(S.String),
+          errors: S.optional(__S(3777, __c118, 1)),
+          inspectTemplates: S.optional(__S(4384, __c137, 0)),
+          updateTime: S.optional(S.String),
+          otherCloudStartingLocation: S.optional(__S(1136, __c35, 16)),
+          createTime: S.optional(S.String),
+          status: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryConfig" });
   }
@@ -9342,10 +9349,10 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9361,10 +9368,10 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          locationId: S.optional(S.String.pipe(T.Query())),
+          languageCode: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          languageCode: S.optional(S.String.pipe(T.Query())),
+          locationId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9380,11 +9387,11 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           locationId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9400,13 +9407,13 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           locationId: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          type: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          type: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9422,11 +9429,11 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9442,11 +9449,11 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           locationId: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9463,10 +9470,10 @@ function __c42(j: number): any {
       return S.suspend(() =>
         S.Struct({
           filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9482,11 +9489,11 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           locationId: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9588,8 +9595,8 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          connection: S.optional(__S(66, __c2, 2)),
           updateMask: S.optional(S.String),
+          connection: S.optional(__S(66, __c2, 2)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2UpdateConnectionRequest" });
   }
@@ -9630,7 +9637,7 @@ function __c53(j: number): any {
       return S.suspend(() =>
         S.Struct({
           updateMask: S.optional(S.String),
-          discoveryConfig: S.optional(__S(1136, __c35, 16)),
+          discoveryConfig: S.optional(__S(1137, __c35, 17)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2UpdateDiscoveryConfigRequest" });
   }
@@ -9670,8 +9677,8 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updateMask: S.optional(S.String),
           jobTrigger: S.optional(__S(2083, __c65, 3)),
+          updateMask: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2UpdateJobTriggerRequest" });
   }
@@ -9786,8 +9793,8 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          jobTrigger: S.optional(__S(2083, __c65, 3)),
           triggerId: S.optional(S.String),
+          jobTrigger: S.optional(__S(2083, __c65, 3)),
           locationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2CreateJobTriggerRequest" });
@@ -9804,8 +9811,8 @@ function __c65(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          manual: S.optional(__S(4064, __c127, 0)),
           schedule: S.optional(__S(2080, __c65, 0)),
+          manual: S.optional(__S(4064, __c127, 0)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2Trigger" });
     case 2:
@@ -9813,16 +9820,16 @@ function __c65(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          inspectJob: S.optional(__S(3888, __c121, 16)),
-          status: S.optional(S.String),
           displayName: S.optional(S.String),
-          updateTime: S.optional(S.String),
           description: S.optional(S.String),
-          lastRunTime: S.optional(S.String),
-          errors: S.optional(__S(3777, __c118, 1)),
+          createTime: S.optional(S.String),
+          inspectJob: S.optional(__S(3888, __c121, 16)),
           name: S.optional(S.String),
           triggers: S.optional(__S(2082, __c65, 2)),
-          createTime: S.optional(S.String),
+          status: S.optional(S.String),
+          errors: S.optional(__S(3777, __c118, 1)),
+          updateTime: S.optional(S.String),
+          lastRunTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2JobTrigger" });
   }
@@ -9847,8 +9854,8 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updateMask: S.optional(S.String),
           contentPolicy: S.optional(__S(3017, __c94, 9)),
+          updateMask: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2UpdateContentPolicyRequest" });
     case 1:
@@ -9989,20 +9996,20 @@ function __c75(j: number): any {
       return S.suspend(() =>
         S.Struct({
           inspectConfig: S.optional(__S(4669, __c145, 29)),
-          deidentifyTemplate: S.optional(S.String),
-          includeFindings: S.optional(S.Boolean),
-          byteItem: S.optional(__S(3360, __c105, 0)),
-          locationId: S.optional(S.String),
           imageRedactionConfigs: S.optional(__S(2401, __c75, 1)),
+          locationId: S.optional(S.String),
           inspectTemplate: S.optional(S.String),
+          byteItem: S.optional(__S(3360, __c105, 0)),
+          includeFindings: S.optional(S.Boolean),
+          deidentifyTemplate: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2RedactImageRequest" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          extractedText: S.optional(S.String),
-          redactedImage: S.optional(S.String),
           inspectResult: S.optional(__S(6936, __c216, 24)),
+          redactedImage: S.optional(S.String),
+          extractedText: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2RedactImageResponse" });
   }
@@ -10062,31 +10069,31 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          table: S.optional(__S(3808, __c119, 0)),
-          field: S.optional(__S(4096, __c128, 0)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2BigQueryField" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           url: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2CloudStorageFileSet" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          field: S.optional(__S(4096, __c128, 0)),
+          table: S.optional(__S(3808, __c119, 0)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2BigQueryField" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          outputPath: S.optional(__S(4578, __c143, 2)),
-          bigQueryField: S.optional(__S(2528, __c79, 0)),
-          cloudStorageFileSet: S.optional(__S(2529, __c79, 1)),
+          cloudStorageFileSet: S.optional(__S(2528, __c79, 0)),
+          outputPath: S.optional(__S(4576, __c143, 0)),
+          bigQueryField: S.optional(__S(2529, __c79, 1)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2LargeCustomDictionaryConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          regex: S.optional(__S(4577, __c143, 1)),
-          dictionary: S.optional(__S(4579, __c143, 3)),
           largeCustomDictionary: S.optional(__S(2530, __c79, 2)),
+          dictionary: S.optional(__S(4579, __c143, 3)),
+          regex: S.optional(__S(4578, __c143, 2)),
+          displayName: S.optional(S.String),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2StoredInfoTypeConfig" });
@@ -10105,11 +10112,11 @@ function __c79(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
+          createTime: S.optional(S.String),
           errors: S.optional(__S(3777, __c118, 1)),
           state: S.optional(S.String),
-          createTime: S.optional(S.String),
-          config: S.optional(__S(2531, __c79, 3)),
           stats: S.optional(__S(2533, __c79, 5)),
+          config: S.optional(__S(2531, __c79, 3)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2StoredInfoTypeVersion" });
     case 7:
@@ -10118,8 +10125,8 @@ function __c79(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          currentVersion: S.optional(__S(2534, __c79, 6)),
           pendingVersions: S.optional(__S(2535, __c79, 7)),
+          currentVersion: S.optional(__S(2534, __c79, 6)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2StoredInfoType" });
   }
@@ -10148,21 +10155,14 @@ function __c81(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          reidentifyTemplateName: S.optional(S.String),
-          item: S.optional(__S(3410, __c106, 18)),
           reidentifyConfig: S.optional(__S(4322, __c135, 2)),
-          inspectConfig: S.optional(__S(4669, __c145, 29)),
-          locationId: S.optional(S.String),
           inspectTemplateName: S.optional(S.String),
+          locationId: S.optional(S.String),
+          item: S.optional(__S(3410, __c106, 18)),
+          reidentifyTemplateName: S.optional(S.String),
+          inspectConfig: S.optional(__S(4669, __c145, 29)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2ReidentifyContentRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          overview: S.optional(__S(3332, __c104, 4)),
-          item: S.optional(__S(3410, __c106, 18)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2ReidentifyContentResponse" });
   }
 }
 function __c82(j: number): any {
@@ -10189,10 +10189,10 @@ function __c83(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10219,10 +10219,10 @@ function __c85(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10295,9 +10295,9 @@ function __c89(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          riskJob: S.optional(__S(4047, __c126, 15)),
           inspectJob: S.optional(__S(3888, __c121, 16)),
           locationId: S.optional(S.String),
+          riskJob: S.optional(__S(4044, __c126, 12)),
           jobId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2CreateDlpJobRequest" });
@@ -10365,8 +10365,8 @@ function __c93(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          contentPolicyId: S.optional(S.String),
           contentPolicy: S.optional(__S(3017, __c94, 9)),
+          contentPolicyId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2CreateContentPolicyRequest" });
     case 1:
@@ -10397,57 +10397,57 @@ function __c94(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          logToBigQuery: S.optional(__S(3808, __c119, 0)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2LoggingConfig" });
-    case 2:
-      return S.Array(__S(3009, __c94, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           infoTypeNames: S.optional(__S(4384, __c137, 0)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2InfoTypes" });
-    case 4:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          minCount: S.optional(S.String),
-          infoTypes: S.optional(__S(3011, __c94, 3)),
           anyInfoType: S.optional(__S(4064, __c127, 0)),
+          minCount: S.optional(S.String),
+          infoTypes: S.optional(__S(3009, __c94, 1)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2InfoTypeCondition" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          infoTypeCondition: S.optional(__S(3010, __c94, 2)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2PolicyCondition" });
+    case 4:
+      return S.Array(__S(3011, __c94, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          infoTypeCondition: S.optional(__S(3012, __c94, 4)),
+          conditions: S.optional(__S(3012, __c94, 4)),
+          action: S.optional(__S(3008, __c94, 0)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2PolicyCondition" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2PolicyRule" });
     case 6:
       return S.Array(__S(3013, __c94, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          conditions: S.optional(__S(3014, __c94, 6)),
-          action: S.optional(__S(3008, __c94, 0)),
+          logToBigQuery: S.optional(__S(3808, __c119, 0)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2PolicyRule" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2LoggingConfig" });
     case 8:
       return S.Array(__S(3015, __c94, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          unsupportedFileType: S.optional(__S(3008, __c94, 0)),
-          failedToScanSupportedFileType: S.optional(__S(3008, __c94, 0)),
-          inputTooLarge: S.optional(__S(3008, __c94, 0)),
-          loggingConfigs: S.optional(__S(3010, __c94, 2)),
-          inspectConfig: S.optional(__S(4669, __c145, 29)),
-          errors: S.optional(__S(3777, __c118, 1)),
-          rules: S.optional(__S(3016, __c94, 8)),
-          name: S.optional(S.String),
-          createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          displayName: S.optional(S.String),
+          unsupportedFileType: S.optional(__S(3008, __c94, 0)),
           defaultAction: S.optional(__S(3008, __c94, 0)),
+          displayName: S.optional(S.String),
+          name: S.optional(S.String),
+          rules: S.optional(__S(3014, __c94, 6)),
+          createTime: S.optional(S.String),
+          inspectConfig: S.optional(__S(4669, __c145, 29)),
+          loggingConfigs: S.optional(__S(3016, __c94, 8)),
+          errors: S.optional(__S(3777, __c118, 1)),
+          inputTooLarge: S.optional(__S(3008, __c94, 0)),
+          failedToScanSupportedFileType: S.optional(__S(3008, __c94, 0)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2ContentPolicy" });
   }
@@ -10609,21 +10609,14 @@ function __c103(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          locationId: S.optional(S.String),
-          inspectTemplateName: S.optional(S.String),
           deidentifyConfig: S.optional(__S(4322, __c135, 2)),
+          locationId: S.optional(S.String),
           inspectConfig: S.optional(__S(4669, __c145, 29)),
           deidentifyTemplateName: S.optional(S.String),
           item: S.optional(__S(3410, __c106, 18)),
+          inspectTemplateName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2DeidentifyContentRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          item: S.optional(__S(3410, __c106, 18)),
-          overview: S.optional(__S(3332, __c104, 4)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2DeidentifyContentResponse" });
   }
 }
 function __c104(j: number): any {
@@ -10641,13 +10634,13 @@ function __c104(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          fieldTransformations: S.optional(__S(4318, __c134, 30)),
-          results: S.optional(__S(3329, __c104, 1)),
-          transformedBytes: S.optional(S.String),
-          recordSuppress: S.optional(__S(4319, __c134, 31)),
-          field: S.optional(__S(4096, __c128, 0)),
           transformation: S.optional(__S(4304, __c134, 16)),
+          recordSuppress: S.optional(__S(4319, __c134, 31)),
+          transformedBytes: S.optional(S.String),
           infoType: S.optional(__S(4480, __c140, 0)),
+          fieldTransformations: S.optional(__S(4318, __c134, 30)),
+          field: S.optional(__S(4096, __c128, 0)),
+          results: S.optional(__S(3329, __c104, 1)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2TransformationSummary" });
     case 3:
@@ -10659,6 +10652,13 @@ function __c104(j: number): any {
           transformationSummaries: S.optional(__S(3331, __c104, 3)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2TransformationOverview" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          item: S.optional(__S(3410, __c106, 18)),
+          overview: S.optional(__S(3332, __c104, 4)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2DeidentifyContentResponse" });
   }
 }
 function __c105(j: number): any {
@@ -10686,8 +10686,8 @@ function __c106(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          labelFields: S.optional(__S(3393, __c106, 1)),
           labelId: S.optional(S.String),
+          labelFields: S.optional(__S(3393, __c106, 1)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2GoogleDriveLabelMetadata" });
     case 3:
@@ -10726,8 +10726,8 @@ function __c106(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          messageParts: S.optional(__S(3401, __c106, 9)),
           content: S.optional(S.String),
+          messageParts: S.optional(__S(3401, __c106, 9)),
           messageType: S.optional(S.String),
           participantId: S.optional(S.String),
         }),
@@ -10743,39 +10743,39 @@ function __c106(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(4384, __c137, 0)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2StringValueBatch" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          stringValueBatch: S.optional(__S(3405, __c106, 13)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2BatchContentItem" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
           values: S.optional(__S(3968, __c124, 0)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2Row" });
-    case 16:
-      return S.Array(__S(3407, __c106, 15));
-    case 17:
+    case 14:
+      return S.Array(__S(3405, __c106, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
-          rows: S.optional(__S(3408, __c106, 16)),
+          rows: S.optional(__S(3406, __c106, 14)),
           headers: S.optional(__S(4128, __c129, 0)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2Table" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          values: S.optional(__S(4384, __c137, 0)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2StringValueBatch" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          stringValueBatch: S.optional(__S(3408, __c106, 16)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2BatchContentItem" });
     case 18:
       return S.suspend(() =>
         S.Struct({
           contentMetadata: S.optional(__S(3399, __c106, 7)),
-          value: S.optional(S.String),
           conversation: S.optional(__S(3404, __c106, 12)),
-          batchContentItem: S.optional(__S(3406, __c106, 14)),
+          value: S.optional(S.String),
+          table: S.optional(__S(3407, __c106, 15)),
           byteItem: S.optional(__S(3360, __c105, 0)),
-          table: S.optional(__S(3409, __c106, 17)),
+          batchContentItem: S.optional(__S(3409, __c106, 17)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2ContentItem" });
   }
@@ -10921,9 +10921,9 @@ function __c117(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          details: S.optional(__S(3745, __c117, 1)),
           code: S.optional(S.Number),
           message: S.optional(S.String),
-          details: S.optional(__S(3745, __c117, 1)),
         }),
       ).annotate({ identifier: "GoogleRpcStatus" });
   }
@@ -10965,40 +10965,40 @@ function __c121(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          deidentifyTemplate: S.optional(S.String),
+          outputSchema: S.optional(S.String),
+          table: S.optional(__S(3808, __c119, 0)),
+          storagePath: S.optional(__S(4576, __c143, 0)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2OutputStorageConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          outputConfig: S.optional(__S(3872, __c121, 0)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2SaveFindings" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           imageRedactTemplate: S.optional(S.String),
           structuredDeidentifyTemplate: S.optional(S.String),
+          deidentifyTemplate: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2TransformationConfig" });
-    case 1:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           table: S.optional(__S(3808, __c119, 0)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2TransformationDetailsStorageConfig" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          transformationConfig: S.optional(__S(3872, __c121, 0)),
-          fileTypesToTransform: S.optional(__S(4544, __c142, 0)),
-          cloudStorageOutput: S.optional(S.String),
-          transformationDetailsStorageConfig: S.optional(__S(3873, __c121, 1)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2Deidentify" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          outputSchema: S.optional(S.String),
-          table: S.optional(__S(3808, __c119, 0)),
-          storagePath: S.optional(__S(4578, __c143, 2)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2OutputStorageConfig" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          outputConfig: S.optional(__S(3875, __c121, 3)),
+          transformationConfig: S.optional(__S(3874, __c121, 2)),
+          fileTypesToTransform: S.optional(__S(4544, __c142, 0)),
+          transformationDetailsStorageConfig: S.optional(__S(3875, __c121, 3)),
+          cloudStorageOutput: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2SaveFindings" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2Deidentify" });
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -11008,14 +11008,14 @@ function __c121(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          publishToStackdriver: S.optional(__S(4064, __c127, 0)),
-          publishFindingsToDataplexCatalog: S.optional(__S(4064, __c127, 0)),
+          saveFindings: S.optional(__S(3873, __c121, 1)),
           publishFindingsToCloudDataCatalog: S.optional(__S(4064, __c127, 0)),
+          deidentify: S.optional(__S(3876, __c121, 4)),
           jobNotificationEmails: S.optional(__S(4064, __c127, 0)),
-          deidentify: S.optional(__S(3874, __c121, 2)),
           publishSummaryToCscc: S.optional(__S(4064, __c127, 0)),
-          saveFindings: S.optional(__S(3876, __c121, 4)),
           pubSub: S.optional(__S(3877, __c121, 5)),
+          publishFindingsToDataplexCatalog: S.optional(__S(4064, __c127, 0)),
+          publishToStackdriver: S.optional(__S(4064, __c127, 0)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2Action" });
     case 7:
@@ -11023,83 +11023,83 @@ function __c121(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          includeRegex: S.optional(__S(4384, __c137, 0)),
-          bucketName: S.optional(S.String),
-          excludeRegex: S.optional(__S(4384, __c137, 0)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2CloudStorageRegexFileSet" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          url: S.optional(S.String),
-          regexFileSet: S.optional(__S(3880, __c121, 8)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2FileSet" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          bytesLimitPerFilePercent: S.optional(S.Number),
-          filesLimitPercent: S.optional(S.Number),
-          fileSet: S.optional(__S(3881, __c121, 9)),
-          sampleMethod: S.optional(S.String),
-          bytesLimitPerFile: S.optional(S.String),
-          fileTypes: S.optional(__S(4544, __c142, 0)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2CloudStorageOptions" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          requiredFindingLabelKeys: S.optional(__S(4384, __c137, 0)),
           tableOptions: S.optional(__S(3904, __c122, 0)),
+          requiredFindingLabelKeys: S.optional(__S(4384, __c137, 0)),
           labels: S.optional(__S(3840, __c120, 0)),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2HybridOptions" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          rowsLimit: S.optional(S.String),
+          includedFields: S.optional(__S(4128, __c129, 0)),
+          sampleMethod: S.optional(S.String),
+          identifyingFields: S.optional(__S(4128, __c129, 0)),
+          tableReference: S.optional(__S(3808, __c119, 0)),
+          excludedFields: S.optional(__S(4128, __c129, 0)),
+          rowsLimitPercent: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2BigQueryOptions" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          enableAutoPopulationOfTimespanConfig: S.optional(S.Boolean),
+          timestampField: S.optional(__S(4096, __c128, 0)),
+          startTime: S.optional(S.String),
+          endTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2TimespanConfig" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          excludeRegex: S.optional(__S(4384, __c137, 0)),
+          includeRegex: S.optional(__S(4384, __c137, 0)),
+          bucketName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2CloudStorageRegexFileSet" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          partitionId: S.optional(__S(3936, __c123, 0)),
-          kind: S.optional(__S(4096, __c128, 0)),
+          url: S.optional(S.String),
+          regexFileSet: S.optional(__S(3883, __c121, 11)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2DatastoreOptions" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2FileSet" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          rowsLimitPercent: S.optional(S.Number),
-          includedFields: S.optional(__S(4128, __c129, 0)),
-          tableReference: S.optional(__S(3808, __c119, 0)),
-          identifyingFields: S.optional(__S(4128, __c129, 0)),
-          excludedFields: S.optional(__S(4128, __c129, 0)),
+          fileSet: S.optional(__S(3884, __c121, 12)),
+          bytesLimitPerFilePercent: S.optional(S.Number),
+          bytesLimitPerFile: S.optional(S.String),
           sampleMethod: S.optional(S.String),
-          rowsLimit: S.optional(S.String),
+          fileTypes: S.optional(__S(4544, __c142, 0)),
+          filesLimitPercent: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2BigQueryOptions" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2CloudStorageOptions" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          timestampField: S.optional(__S(4096, __c128, 0)),
-          enableAutoPopulationOfTimespanConfig: S.optional(S.Boolean),
-          endTime: S.optional(S.String),
-          startTime: S.optional(S.String),
+          kind: S.optional(__S(4096, __c128, 0)),
+          partitionId: S.optional(__S(3936, __c123, 0)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2TimespanConfig" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2DatastoreOptions" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          cloudStorageOptions: S.optional(__S(3882, __c121, 10)),
-          hybridOptions: S.optional(__S(3883, __c121, 11)),
-          datastoreOptions: S.optional(__S(3884, __c121, 12)),
-          bigQueryOptions: S.optional(__S(3885, __c121, 13)),
-          timespanConfig: S.optional(__S(3886, __c121, 14)),
+          hybridOptions: S.optional(__S(3880, __c121, 8)),
+          bigQueryOptions: S.optional(__S(3881, __c121, 9)),
+          timespanConfig: S.optional(__S(3882, __c121, 10)),
+          cloudStorageOptions: S.optional(__S(3885, __c121, 13)),
+          datastoreOptions: S.optional(__S(3886, __c121, 14)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2StorageConfig" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          inspectTemplateName: S.optional(S.String),
-          actions: S.optional(__S(3879, __c121, 7)),
           storageConfig: S.optional(__S(3887, __c121, 15)),
+          inspectTemplateName: S.optional(S.String),
           inspectConfig: S.optional(__S(4669, __c145, 29)),
+          actions: S.optional(__S(3879, __c121, 7)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2InspectJobConfig" });
   }
@@ -11119,8 +11119,8 @@ function __c123(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          projectId: S.optional(S.String),
           namespaceId: S.optional(S.String),
+          projectId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2PartitionId" });
   }
@@ -11136,365 +11136,374 @@ function __c125(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          snapshotInspectTemplate: S.optional(__S(4672, __c146, 0)),
-          jobConfig: S.optional(__S(3888, __c121, 16)),
+          field: S.optional(__S(4096, __c128, 0)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2RequestedOptions" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2CategoricalStatsConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          abortedCount: S.optional(S.String),
-          pendingCount: S.optional(S.String),
-          processedCount: S.optional(S.String),
+          sensitiveAttribute: S.optional(__S(4096, __c128, 0)),
+          quasiIds: S.optional(__S(4128, __c129, 0)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2HybridInspectStatistics" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2LDiversityConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.String),
-          infoType: S.optional(__S(4480, __c140, 0)),
+          field: S.optional(__S(4096, __c128, 0)),
+          customTag: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2InfoTypeStats" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2QuasiIdField" });
     case 3:
       return S.Array(__S(4002, __c125, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          numRowsProcessed: S.optional(S.String),
-          processedBytes: S.optional(S.String),
-          hybridStats: S.optional(__S(4001, __c125, 1)),
-          totalEstimatedBytes: S.optional(S.String),
-          infoTypeStats: S.optional(__S(4003, __c125, 3)),
+          table: S.optional(__S(3808, __c119, 0)),
+          quasiIds: S.optional(__S(4003, __c125, 3)),
+          relativeFrequency: S.optional(__S(4096, __c128, 0)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2Result" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2AuxiliaryTable" });
     case 5:
-      return S.suspend(() =>
-        S.Struct({
-          requestedOptions: S.optional(__S(4000, __c125, 0)),
-          result: S.optional(__S(4004, __c125, 4)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2InspectDataSourceDetails" });
+      return S.Array(__S(4004, __c125, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          transformationErrorCount: S.optional(S.String),
-          transformationCount: S.optional(S.String),
-          transformedBytes: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2DeidentifyDataSourceStats" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          snapshotDeidentifyTemplate: S.optional(__S(4352, __c136, 0)),
-          snapshotImageRedactTemplate: S.optional(__S(4352, __c136, 0)),
-          snapshotStructuredDeidentifyTemplate: S.optional(__S(4352, __c136, 0)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2RequestedDeidentifyOptions" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          deidentifyStats: S.optional(__S(4006, __c125, 6)),
-          requestedOptions: S.optional(__S(4007, __c125, 7)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2DeidentifyDataSourceDetails" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          deidentifyDetails: S.optional(__S(4008, __c125, 8)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2ActionDetails" });
-    case 10:
-      return S.Array(__S(4009, __c125, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
           field: S.optional(__S(4096, __c128, 0)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2NumericalStatsConfig" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
           infoType: S.optional(__S(4480, __c140, 0)),
           inferred: S.optional(__S(4064, __c127, 0)),
           customTag: S.optional(S.String),
-          field: S.optional(__S(4096, __c128, 0)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2QuasiId" });
-    case 13:
-      return S.Array(__S(4012, __c125, 12));
-    case 14:
+      ).annotate({ identifier: "GooglePrivacyDlpV2TaggedField" });
+    case 7:
+      return S.Array(__S(4006, __c125, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          auxiliaryTables: S.optional(__S(4005, __c125, 5)),
+          quasiIds: S.optional(__S(4007, __c125, 7)),
+          regionCode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2KMapEstimationConfig" });
+    case 9:
       return S.suspend(() =>
         S.Struct({
           customTag: S.optional(S.String),
           field: S.optional(__S(4096, __c128, 0)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2QuasiIdentifierField" });
+    case 10:
+      return S.Array(__S(4009, __c125, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          relativeFrequency: S.optional(__S(4096, __c128, 0)),
+          table: S.optional(__S(3808, __c119, 0)),
+          quasiIds: S.optional(__S(4010, __c125, 10)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2StatisticalTable" });
+    case 12:
+      return S.Array(__S(4011, __c125, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          inferred: S.optional(__S(4064, __c127, 0)),
+          field: S.optional(__S(4096, __c128, 0)),
+          infoType: S.optional(__S(4480, __c140, 0)),
+          customTag: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2QuasiId" });
+    case 14:
+      return S.Array(__S(4013, __c125, 13));
     case 15:
-      return S.Array(__S(4014, __c125, 14));
+      return S.suspend(() =>
+        S.Struct({
+          auxiliaryTables: S.optional(__S(4012, __c125, 12)),
+          quasiIds: S.optional(__S(4014, __c125, 14)),
+          regionCode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2DeltaPresenceEstimationConfig" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          quasiIds: S.optional(__S(4015, __c125, 15)),
-          table: S.optional(__S(3808, __c119, 0)),
-          relativeFrequency: S.optional(__S(4096, __c128, 0)),
+          quasiIds: S.optional(__S(4128, __c129, 0)),
+          entityId: S.optional(__S(4000, __c125, 0)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2StatisticalTable" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2KAnonymityConfig" });
     case 17:
-      return S.Array(__S(4016, __c125, 16));
+      return S.suspend(() =>
+        S.Struct({
+          categoricalStatsConfig: S.optional(__S(4000, __c125, 0)),
+          lDiversityConfig: S.optional(__S(4001, __c125, 1)),
+          numericalStatsConfig: S.optional(__S(4000, __c125, 0)),
+          kMapEstimationConfig: S.optional(__S(4008, __c125, 8)),
+          deltaPresenceEstimationConfig: S.optional(__S(4015, __c125, 15)),
+          kAnonymityConfig: S.optional(__S(4016, __c125, 16)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2PrivacyMetric" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          regionCode: S.optional(S.String),
-          quasiIds: S.optional(__S(4013, __c125, 13)),
-          auxiliaryTables: S.optional(__S(4017, __c125, 17)),
+          estimatedAnonymity: S.optional(S.String),
+          quasiIdsValues: S.optional(__S(3968, __c124, 0)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2DeltaPresenceEstimationConfig" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2KMapEstimationQuasiIdValues" });
     case 19:
-      return S.suspend(() =>
-        S.Struct({
-          quasiIds: S.optional(__S(4128, __c129, 0)),
-          entityId: S.optional(__S(4011, __c125, 11)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2KAnonymityConfig" });
+      return S.Array(__S(4018, __c125, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
-          quasiIds: S.optional(__S(4128, __c129, 0)),
-          sensitiveAttribute: S.optional(__S(4096, __c128, 0)),
+          bucketValues: S.optional(__S(4019, __c125, 19)),
+          maxAnonymity: S.optional(S.String),
+          bucketSize: S.optional(S.String),
+          minAnonymity: S.optional(S.String),
+          bucketValueCount: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2LDiversityConfig" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2KMapEstimationHistogramBucket" });
     case 21:
+      return S.Array(__S(4020, __c125, 20));
+    case 22:
       return S.suspend(() =>
         S.Struct({
-          customTag: S.optional(S.String),
-          infoType: S.optional(__S(4480, __c140, 0)),
-          inferred: S.optional(__S(4064, __c127, 0)),
-          field: S.optional(__S(4096, __c128, 0)),
+          kMapEstimationHistogram: S.optional(__S(4021, __c125, 21)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2TaggedField" });
-    case 22:
-      return S.Array(__S(4021, __c125, 21));
+      ).annotate({ identifier: "GooglePrivacyDlpV2KMapEstimationResult" });
     case 23:
       return S.suspend(() =>
         S.Struct({
-          quasiIds: S.optional(__S(4015, __c125, 15)),
-          relativeFrequency: S.optional(__S(4096, __c128, 0)),
-          table: S.optional(__S(3808, __c119, 0)),
+          maxValue: S.optional(__S(4192, __c131, 0)),
+          quantileValues: S.optional(__S(3968, __c124, 0)),
+          minValue: S.optional(__S(4192, __c131, 0)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2AuxiliaryTable" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2NumericalStatsResult" });
     case 24:
-      return S.Array(__S(4023, __c125, 23));
-    case 25:
       return S.suspend(() =>
         S.Struct({
-          quasiIds: S.optional(__S(4022, __c125, 22)),
-          regionCode: S.optional(S.String),
-          auxiliaryTables: S.optional(__S(4024, __c125, 24)),
+          quasiIdsValues: S.optional(__S(3968, __c124, 0)),
+          estimatedProbability: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2KMapEstimationConfig" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2DeltaPresenceEstimationQuasiIdValues" });
+    case 25:
+      return S.Array(__S(4024, __c125, 24));
     case 26:
       return S.suspend(() =>
         S.Struct({
-          numericalStatsConfig: S.optional(__S(4011, __c125, 11)),
-          deltaPresenceEstimationConfig: S.optional(__S(4018, __c125, 18)),
-          categoricalStatsConfig: S.optional(__S(4011, __c125, 11)),
-          kAnonymityConfig: S.optional(__S(4019, __c125, 19)),
-          lDiversityConfig: S.optional(__S(4020, __c125, 20)),
-          kMapEstimationConfig: S.optional(__S(4025, __c125, 25)),
+          bucketSize: S.optional(S.String),
+          minProbability: S.optional(S.Number),
+          maxProbability: S.optional(S.Number),
+          bucketValues: S.optional(__S(4025, __c125, 25)),
+          bucketValueCount: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2PrivacyMetric" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2DeltaPresenceEstimationHistogramBucket" });
     case 27:
+      return S.Array(__S(4026, __c125, 26));
+    case 28:
       return S.suspend(() =>
         S.Struct({
-          estimatedProbability: S.optional(S.Number),
-          quasiIdsValues: S.optional(__S(3968, __c124, 0)),
+          deltaPresenceEstimationHistogram: S.optional(__S(4027, __c125, 27)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2DeltaPresenceEstimationQuasiIdValues" });
-    case 28:
-      return S.Array(__S(4027, __c125, 27));
+      ).annotate({ identifier: "GooglePrivacyDlpV2DeltaPresenceEstimationResult" });
     case 29:
       return S.suspend(() =>
         S.Struct({
-          bucketValues: S.optional(__S(4028, __c125, 28)),
-          minProbability: S.optional(S.Number),
-          bucketSize: S.optional(S.String),
-          bucketValueCount: S.optional(S.String),
-          maxProbability: S.optional(S.Number),
+          equivalenceClassSize: S.optional(S.String),
+          quasiIdsValues: S.optional(__S(3968, __c124, 0)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2DeltaPresenceEstimationHistogramBucket" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2KAnonymityEquivalenceClass" });
     case 30:
       return S.Array(__S(4029, __c125, 29));
     case 31:
       return S.suspend(() =>
         S.Struct({
-          deltaPresenceEstimationHistogram: S.optional(__S(4030, __c125, 30)),
+          bucketValues: S.optional(__S(4030, __c125, 30)),
+          equivalenceClassSizeUpperBound: S.optional(S.String),
+          bucketSize: S.optional(S.String),
+          equivalenceClassSizeLowerBound: S.optional(S.String),
+          bucketValueCount: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2DeltaPresenceEstimationResult" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2KAnonymityHistogramBucket" });
   }
 }
 function __c126(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(4031, __c125, 31));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          equivalenceClassHistogramBuckets: S.optional(__S(4032, __c126, 0)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2KAnonymityResult" });
+    case 2:
       return S.suspend(() =>
         S.Struct({
           value: S.optional(__S(4192, __c131, 0)),
           count: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2ValueFrequency" });
-    case 1:
-      return S.Array(__S(4032, __c126, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          bucketValues: S.optional(__S(4033, __c126, 1)),
-          bucketValueCount: S.optional(S.String),
-          valueFrequencyLowerBound: S.optional(S.String),
-          bucketSize: S.optional(S.String),
-          valueFrequencyUpperBound: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2CategoricalStatsHistogramBucket" });
     case 3:
       return S.Array(__S(4034, __c126, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          valueFrequencyHistogramBuckets: S.optional(__S(4035, __c126, 3)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2CategoricalStatsResult" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
           quasiIdsValues: S.optional(__S(3968, __c124, 0)),
-          equivalenceClassSize: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2KAnonymityEquivalenceClass" });
-    case 6:
-      return S.Array(__S(4037, __c126, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          bucketValueCount: S.optional(S.String),
-          bucketValues: S.optional(__S(4038, __c126, 6)),
-          equivalenceClassSizeUpperBound: S.optional(S.String),
-          bucketSize: S.optional(S.String),
-          equivalenceClassSizeLowerBound: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2KAnonymityHistogramBucket" });
-    case 8:
-      return S.Array(__S(4039, __c126, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          equivalenceClassHistogramBuckets: S.optional(__S(4040, __c126, 8)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2KAnonymityResult" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          equivalenceClassSize: S.optional(S.String),
-          quasiIdsValues: S.optional(__S(3968, __c124, 0)),
-          topSensitiveValues: S.optional(__S(4033, __c126, 1)),
+          topSensitiveValues: S.optional(__S(4035, __c126, 3)),
           numDistinctSensitiveValues: S.optional(S.String),
+          equivalenceClassSize: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2LDiversityEquivalenceClass" });
-    case 11:
-      return S.Array(__S(4042, __c126, 10));
-    case 12:
+    case 5:
+      return S.Array(__S(4036, __c126, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          bucketValueCount: S.optional(S.String),
           sensitiveValueFrequencyLowerBound: S.optional(S.String),
           sensitiveValueFrequencyUpperBound: S.optional(S.String),
-          bucketValues: S.optional(__S(4043, __c126, 11)),
+          bucketValueCount: S.optional(S.String),
+          bucketValues: S.optional(__S(4037, __c126, 5)),
           bucketSize: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2LDiversityHistogramBucket" });
+    case 7:
+      return S.Array(__S(4038, __c126, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          sensitiveValueFrequencyHistogramBuckets: S.optional(__S(4039, __c126, 7)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2LDiversityResult" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          bucketValueCount: S.optional(S.String),
+          valueFrequencyLowerBound: S.optional(S.String),
+          valueFrequencyUpperBound: S.optional(S.String),
+          bucketValues: S.optional(__S(4035, __c126, 3)),
+          bucketSize: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2CategoricalStatsHistogramBucket" });
+    case 10:
+      return S.Array(__S(4041, __c126, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          valueFrequencyHistogramBuckets: S.optional(__S(4042, __c126, 10)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2CategoricalStatsResult" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          privacyMetric: S.optional(__S(4017, __c125, 17)),
+          sourceTable: S.optional(__S(3808, __c119, 0)),
+          actions: S.optional(__S(3879, __c121, 7)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2RiskAnalysisJobConfig" });
     case 13:
-      return S.Array(__S(4044, __c126, 12));
+      return S.suspend(() =>
+        S.Struct({
+          jobConfig: S.optional(__S(4044, __c126, 12)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2RequestedRiskAnalysisOptions" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          sensitiveValueFrequencyHistogramBuckets: S.optional(__S(4045, __c126, 13)),
+          requestedPrivacyMetric: S.optional(__S(4017, __c125, 17)),
+          kMapEstimationResult: S.optional(__S(4022, __c125, 22)),
+          requestedSourceTable: S.optional(__S(3808, __c119, 0)),
+          numericalStatsResult: S.optional(__S(4023, __c125, 23)),
+          deltaPresenceEstimationResult: S.optional(__S(4028, __c125, 28)),
+          kAnonymityResult: S.optional(__S(4033, __c126, 1)),
+          lDiversityResult: S.optional(__S(4040, __c126, 8)),
+          categoricalStatsResult: S.optional(__S(4043, __c126, 11)),
+          requestedOptions: S.optional(__S(4045, __c126, 13)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2LDiversityResult" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2AnalyzeDataSourceRiskDetails" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          actions: S.optional(__S(3879, __c121, 7)),
-          privacyMetric: S.optional(__S(4026, __c125, 26)),
-          sourceTable: S.optional(__S(3808, __c119, 0)),
+          transformedBytes: S.optional(S.String),
+          transformationErrorCount: S.optional(S.String),
+          transformationCount: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2RiskAnalysisJobConfig" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2DeidentifyDataSourceStats" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          jobConfig: S.optional(__S(4047, __c126, 15)),
+          snapshotStructuredDeidentifyTemplate: S.optional(__S(4352, __c136, 0)),
+          snapshotDeidentifyTemplate: S.optional(__S(4352, __c136, 0)),
+          snapshotImageRedactTemplate: S.optional(__S(4352, __c136, 0)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2RequestedRiskAnalysisOptions" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2RequestedDeidentifyOptions" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          minValue: S.optional(__S(4192, __c131, 0)),
-          maxValue: S.optional(__S(4192, __c131, 0)),
-          quantileValues: S.optional(__S(3968, __c124, 0)),
+          deidentifyStats: S.optional(__S(4047, __c126, 15)),
+          requestedOptions: S.optional(__S(4048, __c126, 16)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2NumericalStatsResult" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2DeidentifyDataSourceDetails" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          quasiIdsValues: S.optional(__S(3968, __c124, 0)),
-          estimatedAnonymity: S.optional(S.String),
+          deidentifyDetails: S.optional(__S(4049, __c126, 17)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2KMapEstimationQuasiIdValues" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2ActionDetails" });
     case 19:
       return S.Array(__S(4050, __c126, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
-          bucketValueCount: S.optional(S.String),
-          bucketSize: S.optional(S.String),
-          bucketValues: S.optional(__S(4051, __c126, 19)),
-          minAnonymity: S.optional(S.String),
-          maxAnonymity: S.optional(S.String),
+          snapshotInspectTemplate: S.optional(__S(4672, __c146, 0)),
+          jobConfig: S.optional(__S(3888, __c121, 16)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2KMapEstimationHistogramBucket" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2RequestedOptions" });
     case 21:
-      return S.Array(__S(4052, __c126, 20));
+      return S.suspend(() =>
+        S.Struct({
+          processedCount: S.optional(S.String),
+          abortedCount: S.optional(S.String),
+          pendingCount: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2HybridInspectStatistics" });
     case 22:
       return S.suspend(() =>
         S.Struct({
-          kMapEstimationHistogram: S.optional(__S(4053, __c126, 21)),
+          count: S.optional(S.String),
+          infoType: S.optional(__S(4480, __c140, 0)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2KMapEstimationResult" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2InfoTypeStats" });
     case 23:
-      return S.suspend(() =>
-        S.Struct({
-          requestedPrivacyMetric: S.optional(__S(4026, __c125, 26)),
-          deltaPresenceEstimationResult: S.optional(__S(4031, __c125, 31)),
-          categoricalStatsResult: S.optional(__S(4036, __c126, 4)),
-          kAnonymityResult: S.optional(__S(4041, __c126, 9)),
-          lDiversityResult: S.optional(__S(4046, __c126, 14)),
-          requestedOptions: S.optional(__S(4048, __c126, 16)),
-          numericalStatsResult: S.optional(__S(4049, __c126, 17)),
-          kMapEstimationResult: S.optional(__S(4054, __c126, 22)),
-          requestedSourceTable: S.optional(__S(3808, __c119, 0)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2AnalyzeDataSourceRiskDetails" });
+      return S.Array(__S(4054, __c126, 22));
     case 24:
       return S.suspend(() =>
         S.Struct({
-          startTime: S.optional(S.String),
-          inspectDetails: S.optional(__S(4005, __c125, 5)),
-          actionDetails: S.optional(__S(4010, __c125, 10)),
-          errors: S.optional(__S(3777, __c118, 1)),
+          processedBytes: S.optional(S.String),
+          totalEstimatedBytes: S.optional(S.String),
+          numRowsProcessed: S.optional(S.String),
+          hybridStats: S.optional(__S(4053, __c126, 21)),
+          infoTypeStats: S.optional(__S(4055, __c126, 23)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2Result" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          requestedOptions: S.optional(__S(4052, __c126, 20)),
+          result: S.optional(__S(4056, __c126, 24)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2InspectDataSourceDetails" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
           state: S.optional(S.String),
           lastModified: S.optional(S.String),
-          name: S.optional(S.String),
-          jobTriggerName: S.optional(S.String),
+          errors: S.optional(__S(3777, __c118, 1)),
+          startTime: S.optional(S.String),
           type: S.optional(S.String),
-          createTime: S.optional(S.String),
+          riskDetails: S.optional(__S(4046, __c126, 14)),
+          jobTriggerName: S.optional(S.String),
+          actionDetails: S.optional(__S(4051, __c126, 19)),
           endTime: S.optional(S.String),
-          riskDetails: S.optional(__S(4055, __c126, 23)),
+          inspectDetails: S.optional(__S(4057, __c126, 25)),
+          createTime: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2DlpJob" });
   }
@@ -11529,9 +11538,9 @@ function __c130(j: number): any {
       return S.suspend(() =>
         S.Struct({
           minutes: S.optional(S.Number),
-          seconds: S.optional(S.Number),
           hours: S.optional(S.Number),
           nanos: S.optional(S.Number),
+          seconds: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleTypeTimeOfDay" });
     case 1:
@@ -11550,11 +11559,11 @@ function __c131(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dayOfWeekValue: S.optional(S.String),
-          floatValue: S.optional(S.Number),
           timeValue: S.optional(__S(4160, __c130, 0)),
+          integerValue: S.optional(S.String),
           dateValue: S.optional(__S(4161, __c130, 1)),
           stringValue: S.optional(S.String),
-          integerValue: S.optional(S.String),
+          floatValue: S.optional(S.Number),
           booleanValue: S.optional(S.Boolean),
           timestampValue: S.optional(S.String),
         }),
@@ -11576,9 +11585,9 @@ function __c133(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          blue: S.optional(S.Number),
-          green: S.optional(S.Number),
           red: S.optional(S.Number),
+          green: S.optional(S.Number),
+          blue: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2Color" });
   }
@@ -11588,134 +11597,134 @@ function __c134(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lowerBound: S.optional(__S(4192, __c131, 0)),
-          upperBound: S.optional(__S(4192, __c131, 0)),
-          bucketSize: S.optional(S.Number),
+          commonCharactersToIgnore: S.optional(S.String),
+          charactersToSkip: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2FixedSizeBucketingConfig" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2CharsToIgnore" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          partToExtract: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2TimePartConfig" });
+      return S.Array(__S(4288, __c134, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          newValue: S.optional(__S(4192, __c131, 0)),
+          maskingCharacter: S.optional(S.String),
+          numberToMask: S.optional(S.Number),
+          reverseOrder: S.optional(S.Boolean),
+          charactersToIgnore: S.optional(__S(4289, __c134, 1)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2ReplaceValueConfig" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2CharacterMaskConfig" });
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          wordList: S.optional(__S(4448, __c139, 0)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2ReplaceDictionaryConfig" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          min: S.optional(__S(4192, __c131, 0)),
-          max: S.optional(__S(4192, __c131, 0)),
-          replacementValue: S.optional(__S(4192, __c131, 0)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2Bucket" });
-    case 5:
-      return S.Array(__S(4292, __c134, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          buckets: S.optional(__S(4293, __c134, 5)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2BucketingConfig" });
-    case 7:
       return S.suspend(() =>
         S.Struct({
           cryptoKeyName: S.optional(S.String),
           wrappedKey: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2KmsWrappedCryptoKey" });
-    case 8:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           transient: S.optional(__S(4096, __c128, 0)),
           unwrapped: S.optional(__S(4224, __c132, 0)),
-          kmsWrapped: S.optional(__S(4295, __c134, 7)),
+          kmsWrapped: S.optional(__S(4291, __c134, 3)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2CryptoKey" });
-    case 9:
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          cryptoKey: S.optional(__S(4296, __c134, 8)),
-          lowerBoundDays: S.optional(S.Number),
-          upperBoundDays: S.optional(S.Number),
-          context: S.optional(__S(4096, __c128, 0)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2DateShiftConfig" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          context: S.optional(__S(4096, __c128, 0)),
-          surrogateInfoType: S.optional(__S(4480, __c140, 0)),
-          cryptoKey: S.optional(__S(4296, __c134, 8)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2CryptoDeterministicConfig" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          cryptoKey: S.optional(__S(4296, __c134, 8)),
+          cryptoKey: S.optional(__S(4292, __c134, 4)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2CryptoHashConfig" });
-    case 12:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          customAlphabet: S.optional(S.String),
+          upperBound: S.optional(__S(4192, __c131, 0)),
+          bucketSize: S.optional(S.Number),
+          lowerBound: S.optional(__S(4192, __c131, 0)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2FixedSizeBucketingConfig" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
           radix: S.optional(S.Number),
           commonAlphabet: S.optional(S.String),
+          cryptoKey: S.optional(__S(4292, __c134, 4)),
           context: S.optional(__S(4096, __c128, 0)),
-          cryptoKey: S.optional(__S(4296, __c134, 8)),
+          customAlphabet: S.optional(S.String),
           surrogateInfoType: S.optional(__S(4480, __c140, 0)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2CryptoReplaceFfxFpeConfig" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          newValue: S.optional(__S(4192, __c131, 0)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2ReplaceValueConfig" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          wordList: S.optional(__S(4448, __c139, 0)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2ReplaceDictionaryConfig" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          partToExtract: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2TimePartConfig" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          lowerBoundDays: S.optional(S.Number),
+          cryptoKey: S.optional(__S(4292, __c134, 4)),
+          context: S.optional(__S(4096, __c128, 0)),
+          upperBoundDays: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2DateShiftConfig" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          surrogateInfoType: S.optional(__S(4480, __c140, 0)),
+          cryptoKey: S.optional(__S(4292, __c134, 4)),
+          context: S.optional(__S(4096, __c128, 0)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2CryptoDeterministicConfig" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          charactersToSkip: S.optional(S.String),
-          commonCharactersToIgnore: S.optional(S.String),
+          replacementValue: S.optional(__S(4192, __c131, 0)),
+          max: S.optional(__S(4192, __c131, 0)),
+          min: S.optional(__S(4192, __c131, 0)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2CharsToIgnore" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2Bucket" });
     case 14:
       return S.Array(__S(4301, __c134, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          numberToMask: S.optional(S.Number),
-          reverseOrder: S.optional(S.Boolean),
-          charactersToIgnore: S.optional(__S(4302, __c134, 14)),
-          maskingCharacter: S.optional(S.String),
+          buckets: S.optional(__S(4302, __c134, 14)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2CharacterMaskConfig" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2BucketingConfig" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          redactConfig: S.optional(__S(4064, __c127, 0)),
-          fixedSizeBucketingConfig: S.optional(__S(4288, __c134, 0)),
-          timePartConfig: S.optional(__S(4289, __c134, 1)),
-          replaceConfig: S.optional(__S(4290, __c134, 2)),
-          replaceDictionaryConfig: S.optional(__S(4291, __c134, 3)),
-          bucketingConfig: S.optional(__S(4294, __c134, 6)),
-          dateShiftConfig: S.optional(__S(4297, __c134, 9)),
+          characterMaskConfig: S.optional(__S(4290, __c134, 2)),
+          cryptoHashConfig: S.optional(__S(4293, __c134, 5)),
+          fixedSizeBucketingConfig: S.optional(__S(4294, __c134, 6)),
+          cryptoReplaceFfxFpeConfig: S.optional(__S(4295, __c134, 7)),
+          replaceConfig: S.optional(__S(4296, __c134, 8)),
+          replaceDictionaryConfig: S.optional(__S(4297, __c134, 9)),
           replaceWithInfoTypeConfig: S.optional(__S(4064, __c127, 0)),
-          cryptoDeterministicConfig: S.optional(__S(4298, __c134, 10)),
-          cryptoHashConfig: S.optional(__S(4299, __c134, 11)),
-          cryptoReplaceFfxFpeConfig: S.optional(__S(4300, __c134, 12)),
-          characterMaskConfig: S.optional(__S(4303, __c134, 15)),
+          timePartConfig: S.optional(__S(4298, __c134, 10)),
+          dateShiftConfig: S.optional(__S(4299, __c134, 11)),
+          redactConfig: S.optional(__S(4064, __c127, 0)),
+          cryptoDeterministicConfig: S.optional(__S(4300, __c134, 12)),
+          bucketingConfig: S.optional(__S(4303, __c134, 15)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2PrimitiveTransformation" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          infoTypes: S.optional(__S(4512, __c141, 0)),
           primitiveTransformation: S.optional(__S(4304, __c134, 16)),
+          infoTypes: S.optional(__S(4512, __c141, 0)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2InfoTypeTransformation" });
     case 18:
@@ -11729,32 +11738,32 @@ function __c134(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          redactionColor: S.optional(__S(4256, __c133, 0)),
-          allText: S.optional(__S(4064, __c127, 0)),
-          allInfoTypes: S.optional(__S(4064, __c127, 0)),
-          selectedInfoTypes: S.optional(__S(4513, __c141, 1)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2ImageTransformation" });
-    case 21:
-      return S.Array(__S(4308, __c134, 20));
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          transforms: S.optional(__S(4309, __c134, 21)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2ImageTransformations" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
           throwError: S.optional(__S(4064, __c127, 0)),
           leaveUntransformed: S.optional(__S(4064, __c127, 0)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2TransformationErrorHandling" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          allInfoTypes: S.optional(__S(4064, __c127, 0)),
+          selectedInfoTypes: S.optional(__S(4513, __c141, 1)),
+          allText: S.optional(__S(4064, __c127, 0)),
+          redactionColor: S.optional(__S(4256, __c133, 0)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2ImageTransformation" });
+    case 22:
+      return S.Array(__S(4309, __c134, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          transforms: S.optional(__S(4310, __c134, 22)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2ImageTransformations" });
     case 24:
       return S.suspend(() =>
         S.Struct({
-          field: S.optional(__S(4096, __c128, 0)),
           operator: S.optional(S.String),
+          field: S.optional(__S(4096, __c128, 0)),
           value: S.optional(__S(4192, __c131, 0)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2Condition" });
@@ -11769,8 +11778,8 @@ function __c134(j: number): any {
     case 27:
       return S.suspend(() =>
         S.Struct({
-          logicalOperator: S.optional(S.String),
           conditions: S.optional(__S(4314, __c134, 26)),
+          logicalOperator: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2Expressions" });
     case 28:
@@ -11782,9 +11791,9 @@ function __c134(j: number): any {
     case 29:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(4128, __c129, 0)),
-          infoTypeTransformations: S.optional(__S(4307, __c134, 19)),
           primitiveTransformation: S.optional(__S(4304, __c134, 16)),
+          infoTypeTransformations: S.optional(__S(4307, __c134, 19)),
+          fields: S.optional(__S(4128, __c129, 0)),
           condition: S.optional(__S(4316, __c134, 28)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2FieldTransformation" });
@@ -11813,8 +11822,8 @@ function __c135(j: number): any {
       return S.suspend(() =>
         S.Struct({
           infoTypeTransformations: S.optional(__S(4307, __c134, 19)),
-          imageTransformations: S.optional(__S(4310, __c134, 22)),
-          transformationErrorHandling: S.optional(__S(4311, __c134, 23)),
+          transformationErrorHandling: S.optional(__S(4308, __c134, 20)),
+          imageTransformations: S.optional(__S(4311, __c134, 23)),
           recordTransformations: S.optional(__S(4321, __c135, 1)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2DeidentifyConfig" });
@@ -11826,11 +11835,11 @@ function __c136(j: number): any {
       return S.suspend(() =>
         S.Struct({
           updateTime: S.optional(S.String),
-          description: S.optional(S.String),
-          deidentifyConfig: S.optional(__S(4322, __c135, 2)),
           createTime: S.optional(S.String),
+          deidentifyConfig: S.optional(__S(4322, __c135, 2)),
           displayName: S.optional(S.String),
           name: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2DeidentifyTemplate" });
   }
@@ -11867,8 +11876,8 @@ function __c140(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          version: S.optional(S.String),
           sensitivityScore: S.optional(__S(4416, __c138, 0)),
+          version: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2InfoType" });
   }
@@ -11882,7 +11891,7 @@ function __c141(j: number): any {
         S.Struct({
           infoTypes: S.optional(__S(4512, __c141, 0)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2ExcludeInfoTypes" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2SelectedInfoTypes" });
   }
 }
 function __c142(j: number): any {
@@ -11894,25 +11903,25 @@ function __c142(j: number): any {
 function __c143(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Number);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          groupIndexes: S.optional(__S(4576, __c143, 0)),
-          pattern: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2Regex" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           path: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2CloudStoragePath" });
+    case 1:
+      return S.Array(S.Number);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          pattern: S.optional(S.String),
+          groupIndexes: S.optional(__S(4577, __c143, 1)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2Regex" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          cloudStoragePath: S.optional(__S(4578, __c143, 2)),
           wordList: S.optional(__S(4448, __c139, 0)),
+          cloudStoragePath: S.optional(__S(4576, __c143, 0)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2Dictionary" });
   }
@@ -11932,202 +11941,202 @@ function __c145(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          infoType: S.optional(__S(4480, __c140, 0)),
-          maxFindings: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2InfoTypeLimit" });
-    case 1:
-      return S.Array(__S(4640, __c145, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          maxFindingsPerRequest: S.optional(S.Number),
-          maxFindingsPerInfoType: S.optional(__S(4641, __c145, 1)),
-          maxFindingsPerItem: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2FindingLimits" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          createTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2StoredType" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          valueRegex: S.optional(S.String),
-          keyRegex: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2MetadataKeyValueExpression" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.optional(S.String),
-          id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2LabelField" });
-    case 6:
-      return S.Array(__S(4645, __c145, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          labelId: S.optional(S.String),
-          labelFieldsToMatch: S.optional(__S(4646, __c145, 6)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2GoogleDriveLabel" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          sensitivityLabel: S.optional(__S(4608, __c144, 0)),
-          googleDriveLabel: S.optional(__S(4647, __c145, 7)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2FileLabelInfoType" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          windowAfter: S.optional(S.Number),
-          windowBefore: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2Proximity" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
           relativeLikelihood: S.optional(S.Number),
           fixedLikelihood: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2LikelihoodAdjustment" });
-    case 11:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          hotwordRegex: S.optional(__S(4577, __c143, 1)),
-          proximity: S.optional(__S(4649, __c145, 9)),
-          likelihoodAdjustment: S.optional(__S(4650, __c145, 10)),
+          fullyInside: S.optional(__S(4064, __c127, 0)),
+          overlaps: S.optional(__S(4064, __c127, 0)),
+          encloses: S.optional(__S(4064, __c127, 0)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2ImageContainmentType" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          minLikelihood: S.optional(S.String),
+          infoTypes: S.optional(__S(4512, __c141, 0)),
+          imageContainmentType: S.optional(__S(4641, __c145, 1)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2AdjustByImageFindings" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          matchingType: S.optional(S.String),
+          infoTypes: S.optional(__S(4512, __c141, 0)),
+          minLikelihood: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2AdjustByMatchingInfoTypes" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          likelihoodAdjustment: S.optional(__S(4640, __c145, 0)),
+          adjustByImageFindings: S.optional(__S(4642, __c145, 2)),
+          adjustByMatchingInfoTypes: S.optional(__S(4643, __c145, 3)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2AdjustmentRule" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          windowBefore: S.optional(S.Number),
+          windowAfter: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2Proximity" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          likelihoodAdjustment: S.optional(__S(4640, __c145, 0)),
+          proximity: S.optional(__S(4645, __c145, 5)),
+          hotwordRegex: S.optional(__S(4578, __c143, 2)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2HotwordRule" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          proximity: S.optional(__S(4645, __c145, 5)),
+          hotwordRegex: S.optional(__S(4578, __c143, 2)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2ExcludeByHotword" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          imageContainmentType: S.optional(__S(4641, __c145, 1)),
+          infoTypes: S.optional(__S(4512, __c141, 0)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2ExcludeByImageFindings" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          excludeByHotword: S.optional(__S(4647, __c145, 7)),
+          excludeByImageFindings: S.optional(__S(4648, __c145, 8)),
+          matchingType: S.optional(S.String),
+          regex: S.optional(__S(4578, __c143, 2)),
+          dictionary: S.optional(__S(4579, __c143, 3)),
+          excludeInfoTypes: S.optional(__S(4513, __c141, 1)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2ExclusionRule" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          adjustmentRule: S.optional(__S(4644, __c145, 4)),
+          hotwordRule: S.optional(__S(4646, __c145, 6)),
+          exclusionRule: S.optional(__S(4649, __c145, 9)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2InspectionRule" });
+    case 11:
+      return S.Array(__S(4650, __c145, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          hotwordRule: S.optional(__S(4651, __c145, 11)),
+          rules: S.optional(__S(4651, __c145, 11)),
+          infoTypes: S.optional(__S(4512, __c141, 0)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2DetectionRule" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2InspectionRuleSet" });
     case 13:
       return S.Array(__S(4652, __c145, 12));
     case 14:
-      return S.suspend(() =>
-        S.Struct({
-          sensitivityScore: S.optional(__S(4416, __c138, 0)),
-          storedType: S.optional(__S(4643, __c145, 3)),
-          metadataKeyValueExpression: S.optional(__S(4644, __c145, 4)),
-          regex: S.optional(__S(4577, __c143, 1)),
-          fileLabelInfoType: S.optional(__S(4648, __c145, 8)),
-          exclusionType: S.optional(S.String),
-          infoType: S.optional(__S(4480, __c140, 0)),
-          surrogateType: S.optional(__S(4064, __c127, 0)),
-          detectionRules: S.optional(__S(4653, __c145, 13)),
-          likelihood: S.optional(S.String),
-          dictionary: S.optional(__S(4579, __c143, 3)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2CustomInfoType" });
-    case 15:
-      return S.Array(__S(4654, __c145, 14));
-    case 16:
       return S.suspend(() =>
         S.Struct({
           infoType: S.optional(__S(4480, __c140, 0)),
           minLikelihood: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2InfoTypeLikelihood" });
+    case 15:
+      return S.Array(__S(4654, __c145, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          maxFindings: S.optional(S.Number),
+          infoType: S.optional(__S(4480, __c140, 0)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2InfoTypeLimit" });
     case 17:
       return S.Array(__S(4656, __c145, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
-          fullyInside: S.optional(__S(4064, __c127, 0)),
-          encloses: S.optional(__S(4064, __c127, 0)),
-          overlaps: S.optional(__S(4064, __c127, 0)),
+          maxFindingsPerItem: S.optional(S.Number),
+          maxFindingsPerRequest: S.optional(S.Number),
+          maxFindingsPerInfoType: S.optional(__S(4657, __c145, 17)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2ImageContainmentType" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2FindingLimits" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          infoTypes: S.optional(__S(4512, __c141, 0)),
-          imageContainmentType: S.optional(__S(4658, __c145, 18)),
+          id: S.optional(S.String),
+          value: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2ExcludeByImageFindings" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2LabelField" });
     case 20:
-      return S.suspend(() =>
-        S.Struct({
-          proximity: S.optional(__S(4649, __c145, 9)),
-          hotwordRegex: S.optional(__S(4577, __c143, 1)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2ExcludeByHotword" });
+      return S.Array(__S(4659, __c145, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
-          regex: S.optional(__S(4577, __c143, 1)),
-          excludeByImageFindings: S.optional(__S(4659, __c145, 19)),
-          excludeInfoTypes: S.optional(__S(4513, __c141, 1)),
-          matchingType: S.optional(S.String),
-          dictionary: S.optional(__S(4579, __c143, 3)),
-          excludeByHotword: S.optional(__S(4660, __c145, 20)),
+          labelId: S.optional(S.String),
+          labelFieldsToMatch: S.optional(__S(4660, __c145, 20)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2ExclusionRule" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2GoogleDriveLabel" });
     case 22:
       return S.suspend(() =>
         S.Struct({
-          imageContainmentType: S.optional(__S(4658, __c145, 18)),
-          minLikelihood: S.optional(S.String),
-          infoTypes: S.optional(__S(4512, __c141, 0)),
+          sensitivityLabel: S.optional(__S(4608, __c144, 0)),
+          googleDriveLabel: S.optional(__S(4661, __c145, 21)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2AdjustByImageFindings" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2FileLabelInfoType" });
     case 23:
       return S.suspend(() =>
         S.Struct({
-          minLikelihood: S.optional(S.String),
-          matchingType: S.optional(S.String),
-          infoTypes: S.optional(__S(4512, __c141, 0)),
+          hotwordRule: S.optional(__S(4646, __c145, 6)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2AdjustByMatchingInfoTypes" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2DetectionRule" });
     case 24:
-      return S.suspend(() =>
-        S.Struct({
-          adjustByImageFindings: S.optional(__S(4662, __c145, 22)),
-          adjustByMatchingInfoTypes: S.optional(__S(4663, __c145, 23)),
-          likelihoodAdjustment: S.optional(__S(4650, __c145, 10)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2AdjustmentRule" });
+      return S.Array(__S(4663, __c145, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
-          exclusionRule: S.optional(__S(4661, __c145, 21)),
-          adjustmentRule: S.optional(__S(4664, __c145, 24)),
-          hotwordRule: S.optional(__S(4651, __c145, 11)),
+          valueRegex: S.optional(S.String),
+          keyRegex: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2InspectionRule" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2MetadataKeyValueExpression" });
     case 26:
-      return S.Array(__S(4665, __c145, 25));
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          createTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2StoredType" });
     case 27:
       return S.suspend(() =>
         S.Struct({
-          rules: S.optional(__S(4666, __c145, 26)),
-          infoTypes: S.optional(__S(4512, __c141, 0)),
+          fileLabelInfoType: S.optional(__S(4662, __c145, 22)),
+          likelihood: S.optional(S.String),
+          exclusionType: S.optional(S.String),
+          infoType: S.optional(__S(4480, __c140, 0)),
+          sensitivityScore: S.optional(__S(4416, __c138, 0)),
+          surrogateType: S.optional(__S(4064, __c127, 0)),
+          detectionRules: S.optional(__S(4664, __c145, 24)),
+          metadataKeyValueExpression: S.optional(__S(4665, __c145, 25)),
+          storedType: S.optional(__S(4666, __c145, 26)),
+          regex: S.optional(__S(4578, __c143, 2)),
+          dictionary: S.optional(__S(4579, __c143, 3)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2InspectionRuleSet" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2CustomInfoType" });
     case 28:
       return S.Array(__S(4667, __c145, 27));
     case 29:
       return S.suspend(() =>
         S.Struct({
-          limits: S.optional(__S(4642, __c145, 2)),
+          ruleSet: S.optional(__S(4653, __c145, 13)),
+          includeQuote: S.optional(S.Boolean),
+          minLikelihoodPerInfoType: S.optional(__S(4655, __c145, 15)),
+          contentOptions: S.optional(__S(4544, __c142, 0)),
+          limits: S.optional(__S(4658, __c145, 18)),
+          excludeInfoTypes: S.optional(S.Boolean),
+          customInfoTypes: S.optional(__S(4668, __c145, 28)),
           infoTypes: S.optional(__S(4512, __c141, 0)),
           minLikelihood: S.optional(S.String),
-          excludeInfoTypes: S.optional(S.Boolean),
-          customInfoTypes: S.optional(__S(4655, __c145, 15)),
-          includeQuote: S.optional(S.Boolean),
-          minLikelihoodPerInfoType: S.optional(__S(4657, __c145, 17)),
-          contentOptions: S.optional(__S(4544, __c142, 0)),
-          ruleSet: S.optional(__S(4668, __c145, 28)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2InspectConfig" });
   }
@@ -12137,12 +12146,12 @@ function __c146(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          inspectConfig: S.optional(__S(4669, __c145, 29)),
-          updateTime: S.optional(S.String),
+          description: S.optional(S.String),
           displayName: S.optional(S.String),
+          inspectConfig: S.optional(__S(4669, __c145, 29)),
           createTime: S.optional(S.String),
           name: S.optional(S.String),
-          description: S.optional(S.String),
+          updateTime: S.optional(S.String),
           allowLimitedAvailabilityInfoTypes: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2InspectTemplate" });
@@ -12456,8 +12465,8 @@ function __c171(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(__S(3746, __c117, 2)),
           timestamp: S.optional(S.String),
+          status: S.optional(__S(3746, __c117, 2)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2ProfileStatus" });
   }
@@ -12467,20 +12476,20 @@ function __c172(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          infoType: S.optional(__S(4480, __c140, 0)),
-          estimatedPrevalence: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2InfoTypeSummary" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           excludedFromAnalysis: S.optional(S.Boolean),
           infoType: S.optional(__S(4480, __c140, 0)),
           estimatedPrevalence: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2OtherInfoTypeSummary" });
+    case 1:
+      return S.Array(__S(5504, __c172, 0));
     case 2:
-      return S.Array(__S(5505, __c172, 1));
+      return S.suspend(() =>
+        S.Struct({
+          estimatedPrevalence: S.optional(S.Number),
+          infoType: S.optional(__S(4480, __c140, 0)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2InfoTypeSummary" });
   }
 }
 function __c173(j: number): any {
@@ -12488,26 +12497,26 @@ function __c173(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          columnType: S.optional(S.String),
-          columnInfoType: S.optional(__S(5504, __c172, 0)),
-          tableId: S.optional(S.String),
-          estimatedNullPercentage: S.optional(S.String),
-          datasetId: S.optional(S.String),
-          profileLastGenerated: S.optional(S.String),
-          freeTextScore: S.optional(S.Number),
-          tableFullResource: S.optional(S.String),
-          name: S.optional(S.String),
-          profileStatus: S.optional(__S(5472, __c171, 0)),
+          otherMatches: S.optional(__S(5505, __c172, 1)),
           tableDataProfile: S.optional(S.String),
-          datasetLocation: S.optional(S.String),
-          datasetProjectId: S.optional(S.String),
+          name: S.optional(S.String),
+          estimatedNullPercentage: S.optional(S.String),
+          columnType: S.optional(S.String),
           column: S.optional(S.String),
-          otherMatches: S.optional(__S(5506, __c172, 2)),
-          state: S.optional(S.String),
-          dataRiskLevel: S.optional(__S(4416, __c138, 0)),
+          profileLastGenerated: S.optional(S.String),
           policyState: S.optional(S.String),
-          sensitivityScore: S.optional(__S(4416, __c138, 0)),
+          profileStatus: S.optional(__S(5472, __c171, 0)),
+          state: S.optional(S.String),
           estimatedUniquenessScore: S.optional(S.String),
+          datasetProjectId: S.optional(S.String),
+          sensitivityScore: S.optional(__S(4416, __c138, 0)),
+          columnInfoType: S.optional(__S(5506, __c172, 2)),
+          dataRiskLevel: S.optional(__S(4416, __c138, 0)),
+          tableId: S.optional(S.String),
+          tableFullResource: S.optional(S.String),
+          datasetLocation: S.optional(S.String),
+          freeTextScore: S.optional(S.Number),
+          datasetId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2ColumnDataProfile" });
   }
@@ -12565,55 +12574,55 @@ function __c178(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          key: S.optional(S.String),
+          value: S.optional(S.String),
+          namespacedTagValue: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2Tag" });
+    case 1:
+      return S.Array(__S(5696, __c178, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           organizationId: S.optional(S.String),
           folderId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2DataProfileLocation" });
-    case 1:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(5696, __c178, 0)),
+          dataProfileActions: S.optional(__S(1070, __c33, 14)),
+          location: S.optional(__S(5698, __c178, 2)),
           inspectTemplates: S.optional(__S(4384, __c137, 0)),
           projectId: S.optional(S.String),
-          otherCloudStartingLocation: S.optional(__S(1133, __c35, 13)),
-          dataProfileActions: S.optional(__S(1129, __c35, 9)),
+          otherCloudStartingLocation: S.optional(__S(1136, __c35, 16)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2DataProfileJobConfig" });
-    case 2:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           inspectTemplateName: S.optional(S.String),
-          discoveryConfig: S.optional(__S(1136, __c35, 16)),
           inspectTemplateModifiedTime: S.optional(S.String),
-          dataProfileJob: S.optional(__S(5697, __c178, 1)),
+          dataProfileJob: S.optional(__S(5699, __c178, 3)),
+          discoveryConfig: S.optional(__S(1137, __c35, 17)),
           inspectConfig: S.optional(__S(4669, __c145, 29)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2DataProfileConfigSnapshot" });
-    case 3:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           signals: S.optional(__S(4544, __c142, 0)),
           category: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2Domain" });
-    case 4:
-      return S.Array(__S(5699, __c178, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          fullResource: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2RelatedResource" });
     case 6:
       return S.Array(__S(5701, __c178, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          namespacedTagValue: S.optional(S.String),
-          value: S.optional(S.String),
-          key: S.optional(S.String),
+          fullResource: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2Tag" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2RelatedResource" });
     case 8:
       return S.Array(__S(5703, __c178, 7));
   }
@@ -12623,17 +12632,17 @@ function __c179(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fileExtension: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2FileExtensionInfo" });
-    case 1:
-      return S.Array(__S(5728, __c179, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           cluster: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2FileClusterType" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          fileExtension: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2FileExtensionInfo" });
+    case 2:
+      return S.Array(__S(5729, __c179, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -12645,14 +12654,14 @@ function __c179(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          dataRiskLevel: S.optional(__S(4416, __c138, 0)),
-          errors: S.optional(__S(3777, __c118, 1)),
-          fileExtensionsSeen: S.optional(__S(5729, __c179, 1)),
-          fileExtensionsScanned: S.optional(__S(5729, __c179, 1)),
+          fileClusterType: S.optional(__S(5728, __c179, 0)),
           sensitivityScore: S.optional(__S(4416, __c138, 0)),
-          fileClusterType: S.optional(__S(5730, __c179, 2)),
-          noFilesExist: S.optional(S.Boolean),
+          dataRiskLevel: S.optional(__S(4416, __c138, 0)),
+          fileExtensionsSeen: S.optional(__S(5730, __c179, 2)),
           fileStoreInfoTypeSummaries: S.optional(__S(5732, __c179, 4)),
+          fileExtensionsScanned: S.optional(__S(5730, __c179, 2)),
+          noFilesExist: S.optional(S.Boolean),
+          errors: S.optional(__S(3777, __c118, 1)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2FileClusterSummary" });
     case 6:
@@ -12663,32 +12672,32 @@ function __c179(j: number): any {
       return S.suspend(() =>
         S.Struct({
           locationType: S.optional(S.String),
-          projectId: S.optional(S.String),
-          fileStorePath: S.optional(S.String),
+          tags: S.optional(__S(5697, __c178, 1)),
+          configSnapshot: S.optional(__S(5700, __c178, 4)),
           lastModifiedTime: S.optional(S.String),
-          dataSourceType: S.optional(__S(1111, __c34, 23)),
-          configSnapshot: S.optional(__S(5698, __c178, 2)),
-          fileClusterSummaries: S.optional(__S(5734, __c179, 6)),
-          fileStoreIsEmpty: S.optional(S.Boolean),
-          domains: S.optional(__S(5700, __c178, 4)),
-          state: S.optional(S.String),
-          relatedResources: S.optional(__S(5702, __c178, 6)),
-          profileLastGenerated: S.optional(S.String),
-          dataStorageLocations: S.optional(__S(4384, __c137, 0)),
           resourceLabels: S.optional(__S(3840, __c120, 0)),
           sensitivityScore: S.optional(__S(4416, __c138, 0)),
-          tags: S.optional(__S(5704, __c178, 8)),
-          fullResource: S.optional(S.String),
-          dataRiskLevel: S.optional(__S(4416, __c138, 0)),
-          fileStoreInfoTypeSummaries: S.optional(__S(5732, __c179, 4)),
-          resourceVisibility: S.optional(S.String),
-          resourceAttributes: S.optional(__S(5735, __c179, 7)),
-          name: S.optional(S.String),
-          createTime: S.optional(S.String),
-          sampleFindingsTable: S.optional(__S(3808, __c119, 0)),
-          profileStatus: S.optional(__S(5472, __c171, 0)),
-          projectDataProfile: S.optional(S.String),
           fileStoreLocation: S.optional(S.String),
+          fullResource: S.optional(S.String),
+          createTime: S.optional(S.String),
+          fileClusterSummaries: S.optional(__S(5734, __c179, 6)),
+          resourceAttributes: S.optional(__S(5735, __c179, 7)),
+          domains: S.optional(__S(5702, __c178, 6)),
+          state: S.optional(S.String),
+          resourceVisibility: S.optional(S.String),
+          profileLastGenerated: S.optional(S.String),
+          fileStoreInfoTypeSummaries: S.optional(__S(5732, __c179, 4)),
+          dataSourceType: S.optional(__S(1071, __c33, 15)),
+          dataRiskLevel: S.optional(__S(4416, __c138, 0)),
+          projectDataProfile: S.optional(S.String),
+          profileStatus: S.optional(__S(5472, __c171, 0)),
+          fileStoreIsEmpty: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          dataStorageLocations: S.optional(__S(4384, __c137, 0)),
+          fileStorePath: S.optional(S.String),
+          projectId: S.optional(S.String),
+          relatedResources: S.optional(__S(5704, __c178, 8)),
+          sampleFindingsTable: S.optional(__S(3808, __c119, 0)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2FileStoreDataProfile" });
   }
@@ -12734,13 +12743,13 @@ function __c183(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          profileStatus: S.optional(__S(5472, __c171, 0)),
-          fileStoreDataProfileCount: S.optional(S.String),
-          sensitivityScore: S.optional(__S(4416, __c138, 0)),
-          projectId: S.optional(S.String),
-          tableDataProfileCount: S.optional(S.String),
           name: S.optional(S.String),
+          fileStoreDataProfileCount: S.optional(S.String),
+          tableDataProfileCount: S.optional(S.String),
           dataRiskLevel: S.optional(__S(4416, __c138, 0)),
+          projectId: S.optional(S.String),
+          sensitivityScore: S.optional(__S(4416, __c138, 0)),
+          profileStatus: S.optional(__S(5472, __c171, 0)),
           profileLastGenerated: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2ProjectDataProfile" });
@@ -12790,40 +12799,40 @@ function __c186(j: number): any {
 function __c187(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5504, __c172, 0));
+      return S.Array(__S(5506, __c172, 2));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          scannedColumnCount: S.optional(S.String),
-          dataSourceType: S.optional(__S(1111, __c34, 23)),
-          expirationTime: S.optional(S.String),
-          datasetLocation: S.optional(S.String),
-          configSnapshot: S.optional(__S(5698, __c178, 2)),
-          lastModifiedTime: S.optional(S.String),
-          profileLastGenerated: S.optional(S.String),
-          projectDataProfile: S.optional(S.String),
-          predictedInfoTypes: S.optional(__S(5984, __c187, 0)),
           resourceLabels: S.optional(__S(3840, __c120, 0)),
-          fullResource: S.optional(S.String),
-          datasetProjectId: S.optional(S.String),
-          tags: S.optional(__S(5704, __c178, 8)),
-          name: S.optional(S.String),
-          resourceVisibility: S.optional(S.String),
-          state: S.optional(S.String),
-          sensitivityScore: S.optional(__S(4416, __c138, 0)),
-          encryptionStatus: S.optional(S.String),
-          relatedResources: S.optional(__S(5702, __c178, 6)),
-          domains: S.optional(__S(5700, __c178, 4)),
           sampleFindingsTable: S.optional(__S(3808, __c119, 0)),
-          dataRiskLevel: S.optional(__S(4416, __c138, 0)),
-          datasetId: S.optional(S.String),
-          rowCount: S.optional(S.String),
-          createTime: S.optional(S.String),
-          otherInfoTypes: S.optional(__S(5506, __c172, 2)),
-          tableSizeBytes: S.optional(S.String),
-          tableId: S.optional(S.String),
+          lastModifiedTime: S.optional(S.String),
+          configSnapshot: S.optional(__S(5700, __c178, 4)),
+          sensitivityScore: S.optional(__S(4416, __c138, 0)),
+          tags: S.optional(__S(5697, __c178, 1)),
           profileStatus: S.optional(__S(5472, __c171, 0)),
+          dataSourceType: S.optional(__S(1071, __c33, 15)),
+          rowCount: S.optional(S.String),
+          otherInfoTypes: S.optional(__S(5505, __c172, 1)),
+          projectDataProfile: S.optional(S.String),
+          createTime: S.optional(S.String),
+          datasetLocation: S.optional(S.String),
+          dataRiskLevel: S.optional(__S(4416, __c138, 0)),
           failedColumnCount: S.optional(S.String),
+          tableSizeBytes: S.optional(S.String),
+          datasetId: S.optional(S.String),
+          datasetProjectId: S.optional(S.String),
+          resourceVisibility: S.optional(S.String),
+          scannedColumnCount: S.optional(S.String),
+          domains: S.optional(__S(5702, __c178, 6)),
+          expirationTime: S.optional(S.String),
+          profileLastGenerated: S.optional(S.String),
+          state: S.optional(S.String),
+          fullResource: S.optional(S.String),
+          predictedInfoTypes: S.optional(__S(5984, __c187, 0)),
+          tableId: S.optional(S.String),
+          encryptionStatus: S.optional(S.String),
+          name: S.optional(S.String),
+          relatedResources: S.optional(__S(5704, __c178, 8)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2TableDataProfile" });
   }
@@ -12960,9 +12969,9 @@ function __c198(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          locationId: S.optional(S.String),
           templateId: S.optional(S.String),
           deidentifyTemplate: S.optional(__S(4352, __c136, 0)),
-          locationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2CreateDeidentifyTemplateRequest" });
   }
@@ -13099,18 +13108,18 @@ function __c209(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(3840, __c120, 0)),
-          fileOffset: S.optional(S.String),
-          rowOffset: S.optional(S.String),
           containerDetails: S.optional(__S(6720, __c210, 0)),
+          fileOffset: S.optional(S.String),
+          labels: S.optional(__S(3840, __c120, 0)),
           tableOptions: S.optional(__S(3904, __c122, 0)),
+          rowOffset: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2HybridFindingDetails" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          item: S.optional(__S(3410, __c106, 18)),
           findingDetails: S.optional(__S(6688, __c209, 0)),
+          item: S.optional(__S(3410, __c106, 18)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2HybridContentItem" });
     case 2:
@@ -13126,13 +13135,13 @@ function __c210(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          version: S.optional(S.String),
           updateTime: S.optional(S.String),
-          projectId: S.optional(S.String),
+          fullPath: S.optional(S.String),
           rootPath: S.optional(S.String),
           relativePath: S.optional(S.String),
-          version: S.optional(S.String),
           type: S.optional(S.String),
-          fullPath: S.optional(S.String),
+          projectId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2Container" });
   }
@@ -13211,9 +13220,9 @@ function __c215(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          inspectConfig: S.optional(__S(4669, __c145, 29)),
           item: S.optional(__S(3410, __c106, 18)),
           locationId: S.optional(S.String),
-          inspectConfig: S.optional(__S(4669, __c145, 29)),
           inspectTemplateName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2InspectContentRequest" });
@@ -13236,9 +13245,9 @@ function __c216(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          date: S.optional(__S(4161, __c130, 1)),
-          dayOfWeek: S.optional(S.String),
           time: S.optional(__S(4160, __c130, 0)),
+          dayOfWeek: S.optional(S.String),
+          date: S.optional(__S(4161, __c130, 1)),
           timeZone: S.optional(__S(6912, __c216, 0)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2DateTime" });
@@ -13251,56 +13260,24 @@ function __c216(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          fileOffset: S.optional(S.String),
+          end: S.optional(S.String),
+          start: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2DocumentLocation" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2Range" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          left: S.optional(S.Number),
-          width: S.optional(S.Number),
-          top: S.optional(S.Number),
-          height: S.optional(S.Number),
+          rowIndex: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2BoundingBox" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2TableLocation" });
     case 5:
-      return S.Array(__S(6916, __c216, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
-          pageNumber: S.optional(S.Number),
-          boundingBoxes: S.optional(__S(6917, __c216, 5)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2ImageLocation" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          storageLabel: S.optional(__S(4224, __c132, 0)),
-          keyValueMetadataLabel: S.optional(__S(4224, __c132, 0)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2MetadataLocation" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          allMessages: S.optional(__S(4064, __c127, 0)),
-          messageIndex: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2ConversationLocation" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          itemIndex: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2BatchContentLocation" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          tableReference: S.optional(__S(3808, __c119, 0)),
           rowNumber: S.optional(S.String),
+          tableReference: S.optional(__S(3808, __c119, 0)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2BigQueryKey" });
-    case 11:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
@@ -13308,91 +13285,123 @@ function __c216(j: number): any {
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2PathElement" });
-    case 12:
-      return S.Array(__S(6923, __c216, 11));
-    case 13:
+    case 7:
+      return S.Array(__S(6918, __c216, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          path: S.optional(__S(6924, __c216, 12)),
+          path: S.optional(__S(6919, __c216, 7)),
           partitionId: S.optional(__S(3936, __c123, 0)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2Key" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          entityKey: S.optional(__S(6920, __c216, 8)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2DatastoreKey" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          idValues: S.optional(__S(4384, __c137, 0)),
+          bigQueryKey: S.optional(__S(6917, __c216, 5)),
+          datastoreKey: S.optional(__S(6921, __c216, 9)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2RecordKey" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          tableLocation: S.optional(__S(6916, __c216, 4)),
+          recordKey: S.optional(__S(6922, __c216, 10)),
+          fieldId: S.optional(__S(4096, __c128, 0)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2RecordLocation" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          fileOffset: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2DocumentLocation" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          keyValueMetadataLabel: S.optional(__S(4224, __c132, 0)),
+          type: S.optional(S.String),
+          storageLabel: S.optional(__S(4224, __c132, 0)),
+        }),
+      ).annotate({ identifier: "GooglePrivacyDlpV2MetadataLocation" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          entityKey: S.optional(__S(6925, __c216, 13)),
+          itemIndex: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2DatastoreKey" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2BatchContentLocation" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          bigQueryKey: S.optional(__S(6922, __c216, 10)),
-          idValues: S.optional(__S(4384, __c137, 0)),
-          datastoreKey: S.optional(__S(6926, __c216, 14)),
+          allMessages: S.optional(__S(4064, __c127, 0)),
+          messageIndex: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2RecordKey" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2ConversationLocation" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          rowIndex: S.optional(S.String),
+          top: S.optional(S.Number),
+          width: S.optional(S.Number),
+          height: S.optional(S.Number),
+          left: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2TableLocation" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2BoundingBox" });
     case 17:
-      return S.suspend(() =>
-        S.Struct({
-          fieldId: S.optional(__S(4096, __c128, 0)),
-          recordKey: S.optional(__S(6927, __c216, 15)),
-          tableLocation: S.optional(__S(6928, __c216, 16)),
-        }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2RecordLocation" });
+      return S.Array(__S(6928, __c216, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
-          documentLocation: S.optional(__S(6915, __c216, 3)),
-          containerName: S.optional(S.String),
-          containerVersion: S.optional(S.String),
-          imageLocation: S.optional(__S(6918, __c216, 6)),
-          metadataLocation: S.optional(__S(6919, __c216, 7)),
-          conversationLocation: S.optional(__S(6920, __c216, 8)),
-          batchContentLocation: S.optional(__S(6921, __c216, 9)),
-          recordLocation: S.optional(__S(6929, __c216, 17)),
-          containerTimestamp: S.optional(S.String),
+          pageNumber: S.optional(S.Number),
+          boundingBoxes: S.optional(__S(6929, __c216, 17)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2ContentLocation" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2ImageLocation" });
     case 19:
-      return S.Array(__S(6930, __c216, 18));
-    case 20:
       return S.suspend(() =>
         S.Struct({
-          end: S.optional(S.String),
-          start: S.optional(S.String),
+          recordLocation: S.optional(__S(6923, __c216, 11)),
+          containerTimestamp: S.optional(S.String),
+          documentLocation: S.optional(__S(6924, __c216, 12)),
+          containerVersion: S.optional(S.String),
+          metadataLocation: S.optional(__S(6925, __c216, 13)),
+          batchContentLocation: S.optional(__S(6926, __c216, 14)),
+          conversationLocation: S.optional(__S(6927, __c216, 15)),
+          containerName: S.optional(S.String),
+          imageLocation: S.optional(__S(6930, __c216, 18)),
         }),
-      ).annotate({ identifier: "GooglePrivacyDlpV2Range" });
+      ).annotate({ identifier: "GooglePrivacyDlpV2ContentLocation" });
+    case 20:
+      return S.Array(__S(6931, __c216, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
-          contentLocations: S.optional(__S(6931, __c216, 19)),
+          codepointRange: S.optional(__S(6915, __c216, 3)),
+          byteRange: S.optional(__S(6915, __c216, 3)),
+          contentLocations: S.optional(__S(6932, __c216, 20)),
           container: S.optional(__S(6720, __c210, 0)),
-          codepointRange: S.optional(__S(6932, __c216, 20)),
-          byteRange: S.optional(__S(6932, __c216, 20)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2Location" });
     case 22:
       return S.suspend(() =>
         S.Struct({
-          jobName: S.optional(S.String),
-          triggerName: S.optional(S.String),
-          quoteInfo: S.optional(__S(6914, __c216, 2)),
-          jobCreateTime: S.optional(S.String),
-          createTime: S.optional(S.String),
+          labels: S.optional(__S(3840, __c120, 0)),
           quote: S.optional(S.String),
+          createTime: S.optional(S.String),
+          jobCreateTime: S.optional(S.String),
+          jobName: S.optional(S.String),
+          likelihood: S.optional(S.String),
+          quoteInfo: S.optional(__S(6914, __c216, 2)),
+          triggerName: S.optional(S.String),
           name: S.optional(S.String),
           location: S.optional(__S(6933, __c216, 21)),
-          resourceName: S.optional(S.String),
-          infoType: S.optional(__S(4480, __c140, 0)),
-          likelihood: S.optional(S.String),
           findingId: S.optional(S.String),
-          labels: S.optional(__S(3840, __c120, 0)),
+          infoType: S.optional(__S(4480, __c140, 0)),
+          resourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2Finding" });
     case 23:
@@ -13430,10 +13439,10 @@ function __c218(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          languageCode: S.optional(S.String.pipe(T.Query())),
           locationId: S.optional(S.String.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          languageCode: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "v2/infoTypes", baseUrl: "https://dlp.googleapis.com/" }),
         ),
@@ -13445,9 +13454,9 @@ function __c219(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          typeCategory: S.optional(S.String),
           locationCategory: S.optional(S.String),
           industryCategory: S.optional(S.String),
-          typeCategory: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2InfoTypeCategory" });
     case 1:
@@ -13471,17 +13480,17 @@ function __c219(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          supportedBy: S.optional(__S(4544, __c142, 0)),
-          description: S.optional(S.String),
-          categories: S.optional(__S(7009, __c219, 1)),
-          example: S.optional(S.String),
-          specificInfoTypes: S.optional(__S(4384, __c137, 0)),
           sensitivityScore: S.optional(__S(4416, __c138, 0)),
-          locationSupport: S.optional(__S(7010, __c219, 2)),
+          specificInfoTypes: S.optional(__S(4384, __c137, 0)),
+          supportedBy: S.optional(__S(4544, __c142, 0)),
+          categories: S.optional(__S(7009, __c219, 1)),
           launchStatus: S.optional(S.String),
+          example: S.optional(S.String),
+          locationSupport: S.optional(__S(7010, __c219, 2)),
+          description: S.optional(S.String),
           name: S.optional(S.String),
-          displayName: S.optional(S.String),
           versions: S.optional(__S(7012, __c219, 4)),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2InfoTypeDescription" });
     case 6:
@@ -13499,9 +13508,9 @@ function __c220(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          languageCode: S.optional(S.String.pipe(T.Query())),
           locationId: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          languageCode: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -13518,11 +13527,11 @@ function __c221(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          locationId: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          locationId: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13540,8 +13549,8 @@ function __c222(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          deidentifyTemplates: S.optional(__S(7104, __c222, 0)),
           nextPageToken: S.optional(S.String),
+          deidentifyTemplates: S.optional(__S(7104, __c222, 0)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2ListDeidentifyTemplatesResponse" });
   }
@@ -13551,11 +13560,11 @@ function __c223(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          locationId: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          locationId: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13573,8 +13582,8 @@ function __c224(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           inspectTemplates: S.optional(__S(7168, __c224, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2ListInspectTemplatesResponse" });
   }
@@ -13584,11 +13593,11 @@ function __c225(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13617,10 +13626,10 @@ function __c227(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13653,11 +13662,11 @@ function __c230(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           locationId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",

@@ -1,0 +1,13 @@
+{
+  "description": "Android instances carry `metadata.name`, which the spec leaves out (it has it only on macOS). On 2026-12-03, `GET /v1/android_instances/{id}` returned `metadata.name` (`users/<user-id>/<instance-id>`); strict decoding rejected it. iOS, Xcode and Gradle are not patched: no live instance of those kinds was observed.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#AndroidInstanceMetadata/members/name",
+      "before": "organizationId",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    }
+  ]
+}

@@ -62,6 +62,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   // spec-repos/celld/models/ and shipped by the mirror.
   { package: "celld" },
   { package: "chronosphere" },
+  { package: "clawhub" },
   { package: "clerk" },
   { package: "clickhouse-cloud" },
   { package: "cloudflare" },
@@ -72,6 +73,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "customerio" },
   { package: "datadog" },
   { package: "daytona" },
+  { package: "dev-to" },
   { package: "digitalocean" },
   { package: "discord" },
   { package: "docker" },
@@ -81,6 +83,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "elasticsearch" },
   { package: "entire" },
   { package: "exa" },
+  { package: "executor" },
   { package: "expo-eas" },
   { package: "fly-io" },
   { package: "forgejo" },
@@ -89,6 +92,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "grafana" },
   { package: "growthbook" },
   { package: "gusto" },
+  { package: "hashnode" },
   { package: "hetzner" },
   { package: "hostinger" },
   { package: "huggingface" },
@@ -100,6 +104,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "jira" },
   { package: "kubernetes" },
   { package: "launchdarkly" },
+  { package: "limrun" },
   { package: "line" },
   { package: "linear" },
   // Markdown of the learn.microsoft.com/linkedin pages.
@@ -108,6 +113,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   // Mastodon publishes no machine-readable description; the mirror saves the
   // Markdown source of the docs.joinmastodon.org method and entity pages.
   { package: "mastodon" },
+  { package: "mcp-registry" },
   { package: "meilisearch" },
   { package: "mercury" },
   { package: "meta-business" },
@@ -119,6 +125,9 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "modal" },
   { package: "modrinth" },
   { package: "mollie" },
+  // Multica publishes an OpenAPI document only for its Plugin API; the
+  // mirror saves the official TypeScript client of its main REST API.
+  { package: "multica" },
   { package: "mux" },
   { package: "n8n" },
   { package: "namespacelabs" },
@@ -146,6 +155,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   // documentation pages.
   { package: "questrade" },
   { package: "railway" },
+  { package: "reddit-ads" },
   { package: "redis-cloud" },
   { package: "remote" },
   { package: "render" },
@@ -155,6 +165,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "s2" },
   { package: "scaleway" },
   { package: "sentry" },
+  { package: "shotstack" },
   // Slack publishes no OpenAPI document; the mirror snapshots the JSON twins
   // of the docs.slack.dev reference pages.
   { package: "slack" },

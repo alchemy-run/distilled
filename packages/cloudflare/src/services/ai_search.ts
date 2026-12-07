@@ -1218,7 +1218,7 @@ export type InstancesCreateRequestSourceParamsWebCrawlerParseOptionsIncludeHeade
 export type InstancesCreateRequestSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
   Array<string>;
 export interface InstancesCreateRequestSourceParamsWebCrawlerParseOptions {
-  /** Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
+  /** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
   browserRenderingWaitUntil?:
     | InstancesCreateRequestSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
     | (string & {})
@@ -1477,7 +1477,7 @@ export type InstancesCreateResponseSourceParamsWebCrawlerParseOptionsIncludeHead
 export type InstancesCreateResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
   Array<string>;
 export interface InstancesCreateResponseSourceParamsWebCrawlerParseOptions {
-  /** Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
+  /** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
   browserRenderingWaitUntil?:
     | InstancesCreateResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
     | null
@@ -1851,7 +1851,7 @@ export type NamespacesInstancesCreateRequestSourceParamsWebCrawlerParseOptionsIn
 export type NamespacesInstancesCreateRequestSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
   Array<string>;
 export interface NamespacesInstancesCreateRequestSourceParamsWebCrawlerParseOptions {
-  /** Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
+  /** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
   browserRenderingWaitUntil?:
     | NamespacesInstancesCreateRequestSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
     | (string & {})
@@ -2124,7 +2124,7 @@ export type NamespacesInstancesCreateResponseSourceParamsWebCrawlerParseOptionsI
 export type NamespacesInstancesCreateResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
   Array<string>;
 export interface NamespacesInstancesCreateResponseSourceParamsWebCrawlerParseOptions {
-  /** Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
+  /** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
   browserRenderingWaitUntil?:
     | NamespacesInstancesCreateResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
     | null
@@ -2470,7 +2470,7 @@ export type InstancesDeleteResponseSourceParamsWebCrawlerParseOptionsIncludeHead
 export type InstancesDeleteResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
   Array<string>;
 export interface InstancesDeleteResponseSourceParamsWebCrawlerParseOptions {
-  /** Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
+  /** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
   browserRenderingWaitUntil?:
     | InstancesDeleteResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
     | null
@@ -2758,7 +2758,7 @@ export type NamespacesInstancesDeleteResponseSourceParamsWebCrawlerParseOptionsI
 export type NamespacesInstancesDeleteResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
   Array<string>;
 export interface NamespacesInstancesDeleteResponseSourceParamsWebCrawlerParseOptions {
-  /** Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
+  /** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
   browserRenderingWaitUntil?:
     | NamespacesInstancesDeleteResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
     | null
@@ -3955,7 +3955,7 @@ export type InstancesReadResponseSourceParamsWebCrawlerParseOptionsIncludeHeader
 export type InstancesReadResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
   Array<string>;
 export interface InstancesReadResponseSourceParamsWebCrawlerParseOptions {
-  /** Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
+  /** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
   browserRenderingWaitUntil?:
     | InstancesReadResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
     | null
@@ -4286,7 +4286,7 @@ export type NamespacesInstancesReadResponseSourceParamsWebCrawlerParseOptionsInc
 export type NamespacesInstancesReadResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
   Array<string>;
 export interface NamespacesInstancesReadResponseSourceParamsWebCrawlerParseOptions {
-  /** Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
+  /** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
   browserRenderingWaitUntil?:
     | NamespacesInstancesReadResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
     | null
@@ -5196,7 +5196,7 @@ export type InstancesUpdateRequestSourceParamsWebCrawlerParseOptionsIncludeHeade
 export type InstancesUpdateRequestSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
   Array<string>;
 export interface InstancesUpdateRequestSourceParamsWebCrawlerParseOptions {
-  /** Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
+  /** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
   browserRenderingWaitUntil?:
     | InstancesUpdateRequestSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
     | (string & {})
@@ -5441,7 +5441,7 @@ export type InstancesUpdateResponseSourceParamsWebCrawlerParseOptionsIncludeHead
 export type InstancesUpdateResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
   Array<string>;
 export interface InstancesUpdateResponseSourceParamsWebCrawlerParseOptions {
-  /** Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
+  /** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
   browserRenderingWaitUntil?:
     | InstancesUpdateResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
     | null
@@ -5798,7 +5798,7 @@ export type NamespacesInstancesUpdateRequestSourceParamsWebCrawlerParseOptionsIn
 export type NamespacesInstancesUpdateRequestSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
   Array<string>;
 export interface NamespacesInstancesUpdateRequestSourceParamsWebCrawlerParseOptions {
-  /** Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
+  /** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
   browserRenderingWaitUntil?:
     | NamespacesInstancesUpdateRequestSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
     | (string & {})
@@ -6074,7 +6074,7 @@ export type NamespacesInstancesUpdateResponseSourceParamsWebCrawlerParseOptionsI
 export type NamespacesInstancesUpdateResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
   Array<string>;
 export interface NamespacesInstancesUpdateResponseSourceParamsWebCrawlerParseOptions {
-  /** Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
+  /** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
   browserRenderingWaitUntil?:
     | NamespacesInstancesUpdateResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
     | null

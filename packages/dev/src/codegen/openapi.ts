@@ -477,6 +477,17 @@ export interface OpenApiConvertOptions {
    */
   readonly errorShapes?: Readonly<Record<string, any>>;
   /**
+   * Property that names an error variant in a non-2xx JSON body, such as
+   * `_tag` for an Effect `HttpApi` (`{ _tag: "AppNotFound", message }`).
+   * Each response schema branch (a `$ref`, or each member of an
+   * `anyOf`/`oneOf`) whose object fixes this property to one string
+   * (`enum` of one, or `const`) becomes its own error class named after
+   * that value, matched by status and the property's value. A status
+   * with an untyped branch also keeps its {@link statusToErrorClass}
+   * class. Statuses in {@link defaultErrorStatuses} are still skipped.
+   */
+  readonly errorDiscriminator?: string;
+  /**
    * How to turn an OpenAPI `operationId` into the Smithy/SDK operation name.
    * This is a convert policy, not a spec patch — the OpenAPI document is
    * left alone.
@@ -1870,6 +1881,48 @@ const DEFAULT_ERROR_STATUSES = ["401", "429", "500", "503"];
 
 const DEFAULT_SUCCESS_STATUSES = ["200", "201", "204"];
 
+interface TaggedError {
+  readonly tag: string;
+  readonly description: string | undefined;
+}
+
+/**
+ * The discriminated error variants a non-2xx response declares, and whether
+ * any branch (or a missing schema) leaves part of the status untyped.
+ */
+const taggedErrorsOf = (
+  ctx: Ctx,
+  response: unknown,
+  discriminator: string,
+): { readonly tags: readonly TaggedError[]; readonly untyped: boolean } => {
+  const resolved = deref(ctx, response);
+  const schema =
+    ctx.version === "2.0" ? resolved?.schema : resolved?.content?.["application/json"]?.schema;
+  if (schema === undefined) return { tags: [], untyped: true };
+  const root = deref(ctx, schema);
+  const union = root?.anyOf ?? root?.oneOf;
+  const branches: unknown[] = Array.isArray(union) ? union : [schema];
+  const tags: TaggedError[] = [];
+  let untyped = false;
+  for (const branch of branches) {
+    const object = deref(ctx, branch);
+    const property = deref(ctx, object?.properties?.[discriminator]);
+    const tag =
+      typeof property?.const === "string"
+        ? property.const
+        : Array.isArray(property?.enum) &&
+            property.enum.length === 1 &&
+            typeof property.enum[0] === "string"
+          ? property.enum[0]
+          : undefined;
+    if (tag === undefined) untyped = true;
+    else tags.push({ tag, description: trimDescription(object?.description) });
+  }
+  return { tags, untyped };
+};
+
+const jsonPointerToken = (key: string): string => key.replace(/~/g, "~0").replace(/\//g, "~1");
+
 export { RENAME_METADATA_KEY };
 
 export const convertOpenApiToSmithy = (
@@ -1941,7 +1994,33 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
   ];
 
   // Error class names and the service name are reserved up front so schema
-  // components can never steal them.
+  // components can never steal them. A discriminated error's class name is
+  // its wire value, so it is reserved first and must come out unchanged.
+  const discriminator = options.errorDiscriminator;
+  const tagIds = new Map<string, string>(); // discriminator value → shape id
+  if (discriminator !== undefined) {
+    for (const pathItem of Object.values<any>(doc.paths ?? {})) {
+      if (!pathItem || typeof pathItem !== "object") continue;
+      for (const method of httpMethods) {
+        const op = pathItem[method];
+        if (!op || typeof op !== "object") continue;
+        if (skipDeprecated && op.deprecated === true) continue;
+        for (const [status, response] of Object.entries(op.responses ?? {})) {
+          if (!/^[45]\d\d$/.test(status) || defaultErrorStatuses.has(status)) continue;
+          for (const { tag } of taggedErrorsOf(ctx, response, discriminator).tags) {
+            if (tagIds.has(tag)) continue;
+            const name = uniqueName(ctx, tag);
+            if (name !== tag) {
+              throw new Error(
+                `Error ${discriminator} "${tag}" is not a free shape name (it would be "${name}")`,
+              );
+            }
+            tagIds.set(tag, `${ctx.ns}#${name}`);
+          }
+        }
+      }
+    }
+  }
   const errorIds = new Map<string, string>(); // class name → shape id
   for (const cls of new Set(Object.values(statusToErrorClass))) {
     errorIds.set(cls, `${ctx.ns}#${uniqueName(ctx, cls)}`);
@@ -1949,6 +2028,7 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
   const serviceName = uniqueName(ctx, options.serviceName);
 
   const usedErrors = new Map<string, number>(); // class name → first status
+  const usedTags = new Map<string, { statuses: number[]; description: string | undefined }>();
   // A documented error-body schema → its shape (undefined: untyped), so a
   // schema repeated inline across operations becomes one shape.
   const errorBodyShapes = new Map<string, string | undefined>();
@@ -2318,6 +2398,18 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         const body = schema === undefined ? undefined : errorBodyShape(status, schema);
         if (body !== undefined) errorBodies.push({ status: Number(status), target: body });
         if (defaultErrorStatuses.has(status)) continue;
+        if (discriminator !== undefined) {
+          const tagged = taggedErrorsOf(ctx, op.responses[status], discriminator);
+          for (const { tag, description } of tagged.tags) {
+            const id = tagIds.get(tag)!;
+            const used = usedTags.get(tag) ?? { statuses: [], description };
+            if (!used.statuses.includes(Number(status))) used.statuses.push(Number(status));
+            used.description ??= description;
+            usedTags.set(tag, used);
+            if (!errors.some((e) => e.target === id)) errors.push({ target: id });
+          }
+          if (!tagged.untyped) continue;
+        }
         const cls = statusToErrorClass[status];
         if (!cls) continue;
         const id = errorIds.get(cls)!;
@@ -2425,6 +2517,25 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
           traits: { ...base.traits, ...override.traits },
         }
       : base;
+  }
+
+  // ---- Discriminated error shapes (one per used value) ----
+  const tagPointer = discriminator === undefined ? "" : `/${jsonPointerToken(discriminator)}`;
+  for (const [tag, { statuses, description }] of usedTags) {
+    const status = statuses[0]!;
+    ctx.shapes[tagIds.get(tag)!] = {
+      type: "structure",
+      members: { message: { target: PRELUDE.String } },
+      traits: {
+        "smithy.api#error": status < 500 ? "client" : "server",
+        "smithy.api#httpError": status,
+        ...(description ? { "smithy.api#documentation": description } : {}),
+        [ERROR_MATCHERS_TRAIT]: statuses.map((s) => ({
+          status: s,
+          body: { [tagPointer]: tag },
+        })),
+      },
+    };
   }
 
   // ---- Service shape ----

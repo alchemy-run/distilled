@@ -497,6 +497,7 @@ export type MitigationsListRequestEntityType =
   | "account"
   | "zone"
   | "domain"
+  | "workers_script"
   | "custom_expression";
 export type MitigationsListRequestSort =
   | "type,asc"
@@ -538,6 +539,7 @@ export type MitigationsListResponseMitigationsItemEntityType =
   | "account"
   | "zone"
   | "domain"
+  | "workers_script"
   | "custom_expression";
 export type MitigationsListResponseMitigationsItemStatus =
   | "pending"
@@ -715,6 +717,7 @@ export type MitigationsReviewResultItemEntityType =
   | "account"
   | "zone"
   | "domain"
+  | "workers_script"
   | "custom_expression";
 export type MitigationsReviewResultItemStatus =
   | "pending"

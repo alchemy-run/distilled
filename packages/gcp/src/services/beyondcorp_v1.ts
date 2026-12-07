@@ -100,23 +100,6 @@ export interface CancelProjectsLocationsOperationsRequest {
   body?: GoogleLongrunningCancelOperationRequest | undefined;
 }
 export type StringList = Array<string>;
-/** API operation descriptor. */
-export interface GoogleCloudBeyondcorpSecuritygatewaysV1ServiceDiscoveryApiGatewayOperationDescriptor {
-  /** Optional. Contains the URI path fragment where HTTP request is sent. */
-  path?: string | undefined;
-}
-/** If Service Discovery is done through API, defines its settings. */
-export interface GoogleCloudBeyondcorpSecuritygatewaysV1ServiceDiscoveryApiGateway {
-  /** Optional. Enables fetching resource model updates to alter service behavior per Chrome profile. */
-  resourceOverride?:
-    | GoogleCloudBeyondcorpSecuritygatewaysV1ServiceDiscoveryApiGatewayOperationDescriptor
-    | undefined;
-}
-/** Settings related to the Service Discovery. */
-export interface GoogleCloudBeyondcorpSecuritygatewaysV1ServiceDiscovery {
-  /** Optional. External API configuration. */
-  apiGateway?: GoogleCloudBeyondcorpSecuritygatewaysV1ServiceDiscoveryApiGateway | undefined;
-}
 /** Represents the Internet Gateway configuration. */
 export interface GoogleCloudBeyondcorpSecuritygatewaysV1InternetGateway {
   /** Output only. List of IP addresses assigned to the Cloud NAT. */
@@ -130,14 +113,22 @@ export interface GoogleCloudBeyondcorpSecuritygatewaysV1Hub {
 export type GoogleCloudBeyondcorpSecuritygatewaysV1HubMap = {
   [key: string]: GoogleCloudBeyondcorpSecuritygatewaysV1Hub | undefined;
 };
-export type GoogleCloudBeyondcorpSecuritygatewaysV1SecurityGatewayStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "UPDATING"
-  | "DELETING"
-  | "RUNNING"
-  | "DOWN"
-  | "ERROR";
+/** Configuration for Cloud Logging. */
+export type GoogleCloudBeyondcorpSecuritygatewaysV1LoggingConfig =
+  GoogleLongrunningCancelOperationRequest;
+export type GoogleCloudBeyondcorpSecuritygatewaysV1ContextualHeadersDelegatedGroupInfoOutputTypeEnum =
+  | "OUTPUT_TYPE_UNSPECIFIED"
+  | "PROTOBUF"
+  | "JSON"
+  | "NONE";
+/** The delegated group configuration details. */
+export interface GoogleCloudBeyondcorpSecuritygatewaysV1ContextualHeadersDelegatedGroupInfo {
+  /** Optional. The output type of the delegated group information. */
+  outputType?:
+    | GoogleCloudBeyondcorpSecuritygatewaysV1ContextualHeadersDelegatedGroupInfoOutputTypeEnum
+    | (string & {})
+    | undefined;
+}
 export type GoogleCloudBeyondcorpSecuritygatewaysV1ContextualHeadersOutputTypeEnum =
   | "OUTPUT_TYPE_UNSPECIFIED"
   | "PROTOBUF"
@@ -153,19 +144,6 @@ export interface GoogleCloudBeyondcorpSecuritygatewaysV1ContextualHeadersDelegat
   /** Optional. The output type details for the delegated device. */
   outputType?:
     | GoogleCloudBeyondcorpSecuritygatewaysV1ContextualHeadersDelegatedDeviceInfoOutputTypeEnum
-    | (string & {})
-    | undefined;
-}
-export type GoogleCloudBeyondcorpSecuritygatewaysV1ContextualHeadersDelegatedGroupInfoOutputTypeEnum =
-  | "OUTPUT_TYPE_UNSPECIFIED"
-  | "PROTOBUF"
-  | "JSON"
-  | "NONE";
-/** The delegated group configuration details. */
-export interface GoogleCloudBeyondcorpSecuritygatewaysV1ContextualHeadersDelegatedGroupInfo {
-  /** Optional. The output type of the delegated group information. */
-  outputType?:
-    | GoogleCloudBeyondcorpSecuritygatewaysV1ContextualHeadersDelegatedGroupInfoOutputTypeEnum
     | (string & {})
     | undefined;
 }
@@ -197,6 +175,10 @@ export interface GoogleCloudBeyondcorpSecuritygatewaysV1ContextualHeadersDelegat
 }
 /** Contextual headers configuration. */
 export interface GoogleCloudBeyondcorpSecuritygatewaysV1ContextualHeaders {
+  /** Optional. Group details. */
+  groupInfo?:
+    | GoogleCloudBeyondcorpSecuritygatewaysV1ContextualHeadersDelegatedGroupInfo
+    | undefined;
   /** Optional. Default output type for all enabled headers. */
   outputType?:
     | GoogleCloudBeyondcorpSecuritygatewaysV1ContextualHeadersOutputTypeEnum
@@ -205,10 +187,6 @@ export interface GoogleCloudBeyondcorpSecuritygatewaysV1ContextualHeaders {
   /** Optional. The device information configuration. */
   deviceInfo?:
     | GoogleCloudBeyondcorpSecuritygatewaysV1ContextualHeadersDelegatedDeviceInfo
-    | undefined;
-  /** Optional. Group details. */
-  groupInfo?:
-    | GoogleCloudBeyondcorpSecuritygatewaysV1ContextualHeadersDelegatedGroupInfo
     | undefined;
   /** Optional. User details. */
   userInfo?: GoogleCloudBeyondcorpSecuritygatewaysV1ContextualHeadersDelegatedUserInfo | undefined;
@@ -223,56 +201,78 @@ export type GoogleCloudBeyondcorpSecuritygatewaysV1ProxyProtocolConfigGatewayIde
   | "RESOURCE_NAME";
 /** The configuration for the proxy. */
 export interface GoogleCloudBeyondcorpSecuritygatewaysV1ProxyProtocolConfig {
-  /** Optional. Configuration for the contextual headers. */
-  contextualHeaders?: GoogleCloudBeyondcorpSecuritygatewaysV1ContextualHeaders | undefined;
   /** Optional. List of the allowed client header names. */
   allowedClientHeaders?: StringList | undefined;
+  /** Optional. Configuration for the contextual headers. */
+  contextualHeaders?: GoogleCloudBeyondcorpSecuritygatewaysV1ContextualHeaders | undefined;
   /** Optional. Custom resource specific headers along with the values. The names should conform to RFC 9110: >Field names can contain alphanumeric characters, hyphens, and periods, can contain only ASCII-printable characters and tabs, and must start with a letter. */
   metadataHeaders?: StringMap | undefined;
+  /** Optional. Client IP configuration. The client IP address is included if true. */
+  clientIp?: boolean | undefined;
   /** Optional. The security gateway identity configuration. */
   gatewayIdentity?:
     | GoogleCloudBeyondcorpSecuritygatewaysV1ProxyProtocolConfigGatewayIdentityEnum
     | (string & {})
     | undefined;
-  /** Optional. Client IP configuration. The client IP address is included if true. */
-  clientIp?: boolean | undefined;
 }
-/** Configuration for Cloud Logging. */
-export type GoogleCloudBeyondcorpSecuritygatewaysV1LoggingConfig =
-  GoogleLongrunningCancelOperationRequest;
+/** API operation descriptor. */
+export interface GoogleCloudBeyondcorpSecuritygatewaysV1ServiceDiscoveryApiGatewayOperationDescriptor {
+  /** Optional. Contains the URI path fragment where HTTP request is sent. */
+  path?: string | undefined;
+}
+/** If Service Discovery is done through API, defines its settings. */
+export interface GoogleCloudBeyondcorpSecuritygatewaysV1ServiceDiscoveryApiGateway {
+  /** Optional. Enables fetching resource model updates to alter service behavior per Chrome profile. */
+  resourceOverride?:
+    | GoogleCloudBeyondcorpSecuritygatewaysV1ServiceDiscoveryApiGatewayOperationDescriptor
+    | undefined;
+}
+/** Settings related to the Service Discovery. */
+export interface GoogleCloudBeyondcorpSecuritygatewaysV1ServiceDiscovery {
+  /** Optional. External API configuration. */
+  apiGateway?: GoogleCloudBeyondcorpSecuritygatewaysV1ServiceDiscoveryApiGateway | undefined;
+}
+export type GoogleCloudBeyondcorpSecuritygatewaysV1SecurityGatewayStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CREATING"
+  | "UPDATING"
+  | "DELETING"
+  | "RUNNING"
+  | "DOWN"
+  | "ERROR";
 /** The information about a security gateway resource. */
 export interface GoogleCloudBeyondcorpSecuritygatewaysV1SecurityGateway {
-  /** Output only. Service account used for operations that involve resources in consumer projects. */
-  delegatingServiceAccount?: string | undefined;
+  /** Optional. An arbitrary user-provided name for the SecurityGateway. Cannot exceed 64 characters. */
+  displayName?: string | undefined;
+  /** Optional. Map of Hubs that represents regional data path deployment with GCP region as a key. */
+  hubs?: GoogleCloudBeyondcorpSecuritygatewaysV1HubMap | undefined;
+  /** Optional. Configuration for Cloud Logging. If this field is present, the logging will be enabled. */
+  logging?: GoogleLongrunningCancelOperationRequest | undefined;
+  /** Optional. Shared proxy configuration for all apps. */
+  proxyProtocolConfig?: GoogleCloudBeyondcorpSecuritygatewaysV1ProxyProtocolConfig | undefined;
   /** Output only. IP addresses that will be used for establishing connection to the endpoints. */
   externalIps?: StringList | undefined;
   /** Optional. Settings related to the Service Discovery. */
   serviceDiscovery?: GoogleCloudBeyondcorpSecuritygatewaysV1ServiceDiscovery | undefined;
-  /** Optional. Map of Hubs that represents regional data path deployment with GCP region as a key. */
-  hubs?: GoogleCloudBeyondcorpSecuritygatewaysV1HubMap | undefined;
+  /** Output only. Service account used for operations that involve resources in consumer projects. */
+  delegatingServiceAccount?: string | undefined;
   /** Output only. The operational state of the SecurityGateway. */
   state?:
     | GoogleCloudBeyondcorpSecuritygatewaysV1SecurityGatewayStateEnum
     | (string & {})
     | undefined;
-  /** Identifier. Name of the resource. */
-  name?: string | undefined;
-  /** Optional. Shared proxy configuration for all apps. */
-  proxyProtocolConfig?: GoogleCloudBeyondcorpSecuritygatewaysV1ProxyProtocolConfig | undefined;
   /** Output only. Timestamp when the resource was created. */
   createTime?: string | undefined;
-  /** Optional. Configuration for Cloud Logging. If this field is present, the logging will be enabled. */
-  logging?: GoogleLongrunningCancelOperationRequest | undefined;
-  /** Optional. An arbitrary user-provided name for the SecurityGateway. Cannot exceed 64 characters. */
-  displayName?: string | undefined;
+  /** Identifier. Name of the resource. */
+  name?: string | undefined;
   /** Output only. Timestamp when the resource was last modified. */
   updateTime?: string | undefined;
 }
 export interface CreateProjectsLocationsSecurityGatewaysRequest extends GoogleCloudBeyondcorpSecuritygatewaysV1SecurityGateway {
-  /** Required. The resource project name of the SecurityGateway location using the form: `projects/{project_id}/locations/{location_id}` */
-  parent: string;
   /** Optional. User-settable SecurityGateway resource ID. * Must start with a letter. * Must contain between 4-63 characters from `/a-z-/`. * Must end with a number or letter. */
   securityGatewayId?: string | undefined;
+  /** Required. The resource project name of the SecurityGateway location using the form: `projects/{project_id}/locations/{location_id}` */
+  parent: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. */
   requestId?: string | undefined;
 }
@@ -280,25 +280,25 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface GoogleRpcStatus {
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface GoogleLongrunningOperation {
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: GoogleRpcStatus | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: GoogleRpcStatus | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
 }
 /** Internet Gateway endpoint to forward traffic to. */
 export interface GoogleCloudBeyondcorpSecuritygatewaysV1Endpoint {
@@ -314,26 +314,26 @@ export interface GoogleCloudBeyondcorpSecuritygatewaysV1ApplicationUpstreamExter
   /** Required. List of the endpoints to forward traffic to. */
   endpoints?: GoogleCloudBeyondcorpSecuritygatewaysV1EndpointList | undefined;
 }
-/** Network to forward traffic to. */
-export interface GoogleCloudBeyondcorpSecuritygatewaysV1ApplicationUpstreamNetwork {
-  /** Required. Network name is of the format: `projects/{project}/global/networks/{network} */
-  name?: string | undefined;
-}
 /** Routing policy information. */
 export interface GoogleCloudBeyondcorpSecuritygatewaysV1EgressPolicy {
   /** Required. List of the regions where the application sends traffic. */
   regions?: StringList | undefined;
 }
+/** Network to forward traffic to. */
+export interface GoogleCloudBeyondcorpSecuritygatewaysV1ApplicationUpstreamNetwork {
+  /** Required. Network name is of the format: `projects/{project}/global/networks/{network} */
+  name?: string | undefined;
+}
 /** Which upstream resource to forward traffic to. */
 export interface GoogleCloudBeyondcorpSecuritygatewaysV1ApplicationUpstream {
-  /** List of the external endpoints to forward traffic to. */
-  external?: GoogleCloudBeyondcorpSecuritygatewaysV1ApplicationUpstreamExternal | undefined;
   /** Optional. Enables proxy protocol configuration for the upstream. */
   proxyProtocol?: GoogleCloudBeyondcorpSecuritygatewaysV1ProxyProtocolConfig | undefined;
-  /** Network to forward traffic to. */
-  network?: GoogleCloudBeyondcorpSecuritygatewaysV1ApplicationUpstreamNetwork | undefined;
+  /** List of the external endpoints to forward traffic to. */
+  external?: GoogleCloudBeyondcorpSecuritygatewaysV1ApplicationUpstreamExternal | undefined;
   /** Optional. Routing policy information. */
   egressPolicy?: GoogleCloudBeyondcorpSecuritygatewaysV1EgressPolicy | undefined;
+  /** Network to forward traffic to. */
+  network?: GoogleCloudBeyondcorpSecuritygatewaysV1ApplicationUpstreamNetwork | undefined;
 }
 export type GoogleCloudBeyondcorpSecuritygatewaysV1ApplicationUpstreamList =
   Array<GoogleCloudBeyondcorpSecuritygatewaysV1ApplicationUpstream>;
@@ -353,14 +353,14 @@ export type GoogleCloudBeyondcorpSecuritygatewaysV1ApplicationSchemaEnum =
   | "API_GATEWAY";
 /** The information about an application resource. */
 export interface GoogleCloudBeyondcorpSecuritygatewaysV1Application {
-  /** Optional. Which upstream resources to forward traffic to. */
-  upstreams?: GoogleCloudBeyondcorpSecuritygatewaysV1ApplicationUpstreamList | undefined;
-  /** Optional. An array of conditions to match the application's network endpoint. Each element in the array is an EndpointMatcher object, which defines a specific combination of a hostname pattern and one or more ports. The application is considered matched if at least one of the EndpointMatcher conditions in this array is met (the conditions are combined using OR logic). Each EndpointMatcher must contain a hostname pattern, such as "example.com", and one or more port numbers specified as a string, such as "443". Hostname and port number examples: "*.example.com", "443" "example.com" and "22" "example.com" and "22,33" */
-  endpointMatchers?: GoogleCloudBeyondcorpSecuritygatewaysV1EndpointMatcherList | undefined;
-  /** Output only. Timestamp when the resource was last modified. */
-  updateTime?: string | undefined;
   /** Optional. An arbitrary user-provided name for the application resource. Cannot exceed 64 characters. */
   displayName?: string | undefined;
+  /** Optional. Which upstream resources to forward traffic to. */
+  upstreams?: GoogleCloudBeyondcorpSecuritygatewaysV1ApplicationUpstreamList | undefined;
+  /** Output only. Timestamp when the resource was last modified. */
+  updateTime?: string | undefined;
+  /** Optional. An array of conditions to match the application's network endpoint. Each element in the array is an EndpointMatcher object, which defines a specific combination of a hostname pattern and one or more ports. The application is considered matched if at least one of the EndpointMatcher conditions in this array is met (the conditions are combined using OR logic). Each EndpointMatcher must contain a hostname pattern, such as "example.com", and one or more port numbers specified as a string, such as "443". Hostname and port number examples: "*.example.com", "443" "example.com" and "22" "example.com" and "22,33" */
+  endpointMatchers?: GoogleCloudBeyondcorpSecuritygatewaysV1EndpointMatcherList | undefined;
   /** Output only. Timestamp when the resource was created. */
   createTime?: string | undefined;
   /** Identifier. Name of the resource. */
@@ -380,30 +380,6 @@ export interface DeleteOrganizationsLocationsOperationsRequest {
   /** The name of the operation resource to be deleted. */
   name: string;
 }
-export interface DeleteProjectsLocationsAppConnectionsRequest {
-  /** Required. BeyondCorp Connector name using the form: `projects/{project_id}/locations/{location_id}/appConnections/{app_connection_id}` */
-  name: string;
-  /** Optional. If set, validates request by executing a dry-run which would not alter the resource in any way. */
-  validateOnly?: boolean | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
-}
-export interface DeleteProjectsLocationsAppConnectorsRequest {
-  /** Required. BeyondCorp AppConnector name using the form: `projects/{project_id}/locations/{location_id}/appConnectors/{app_connector_id}` */
-  name: string;
-  /** Optional. If set, validates request by executing a dry-run which would not alter the resource in any way. */
-  validateOnly?: boolean | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
-}
-export interface DeleteProjectsLocationsAppGatewaysRequest {
-  /** Optional. If set, validates request by executing a dry-run which would not alter the resource in any way. */
-  validateOnly?: boolean | undefined;
-  /** Required. BeyondCorp AppGateway name using the form: `projects/{project_id}/locations/{location_id}/appGateways/{app_gateway_id}` */
-  name: string;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
-}
 export interface DeleteProjectsLocationsOperationsRequest {
   /** The name of the operation resource to be deleted. */
   name: string;
@@ -417,19 +393,40 @@ export interface DeleteProjectsLocationsSecurityGatewaysRequest {
   requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsSecurityGatewaysApplicationsRequest {
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. Name of the resource. */
   name: string;
   /** Optional. If set, validates request by executing a dry-run which would not alter the resource in any way. */
   validateOnly?: boolean | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
-export interface GetIamPolicyProjectsLocationsAppConnectionsRequest {
-  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
-  resource: string;
+export interface GetIamPolicyProjectsLocationsSecurityGatewaysRequest {
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
+  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
+  resource: string;
 }
+/** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
+export interface GoogleTypeExpr {
+  /** Textual representation of an expression in Common Expression Language syntax. */
+  expression?: string | undefined;
+  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
+  title?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
+  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
+  location?: string | undefined;
+}
+/** Associates `members`, or principals, with a `role`. */
+export interface GoogleIamV1Binding {
+  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
+  role?: string | undefined;
+  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  condition?: GoogleTypeExpr | undefined;
+  /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
+  members?: StringList | undefined;
+}
+export type GoogleIamV1BindingList = Array<GoogleIamV1Binding>;
 export type GoogleIamV1AuditLogConfigLogTypeEnum =
   | "LOG_TYPE_UNSPECIFIED"
   | "ADMIN_READ"
@@ -451,55 +448,16 @@ export interface GoogleIamV1AuditConfig {
   auditLogConfigs?: GoogleIamV1AuditLogConfigList | undefined;
 }
 export type GoogleIamV1AuditConfigList = Array<GoogleIamV1AuditConfig>;
-/** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
-export interface GoogleTypeExpr {
-  /** Textual representation of an expression in Common Expression Language syntax. */
-  expression?: string | undefined;
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
-  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
-  location?: string | undefined;
-  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
-  title?: string | undefined;
-}
-/** Associates `members`, or principals, with a `role`. */
-export interface GoogleIamV1Binding {
-  /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
-  members?: StringList | undefined;
-  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
-  role?: string | undefined;
-  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  condition?: GoogleTypeExpr | undefined;
-}
-export type GoogleIamV1BindingList = Array<GoogleIamV1Binding>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface GoogleIamV1Policy {
+  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
+  bindings?: GoogleIamV1BindingList | undefined;
   /** Specifies cloud audit logging configuration for this policy. */
   auditConfigs?: GoogleIamV1AuditConfigList | undefined;
   /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
   etag?: string | undefined;
-  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
-  bindings?: GoogleIamV1BindingList | undefined;
   /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   version?: number | undefined;
-}
-export interface GetIamPolicyProjectsLocationsAppConnectorsRequest {
-  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  "options.requestedPolicyVersion"?: number | undefined;
-  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
-  resource: string;
-}
-export interface GetIamPolicyProjectsLocationsAppGatewaysRequest {
-  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  "options.requestedPolicyVersion"?: number | undefined;
-  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
-  resource: string;
-}
-export interface GetIamPolicyProjectsLocationsSecurityGatewaysRequest {
-  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
-  resource: string;
-  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  "options.requestedPolicyVersion"?: number | undefined;
 }
 export interface GetIamPolicyProjectsLocationsSecurityGatewaysApplicationsRequest {
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
@@ -517,199 +475,16 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface GoogleCloudLocationLocation {
-  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
-  name?: string | undefined;
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
-  /** The canonical id for this location. For example: `"us-east1"`. */
-  locationId?: string | undefined;
   /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
   displayName?: string | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
-}
-export interface GetProjectsLocationsAppConnectionsRequest {
-  /** Required. BeyondCorp AppConnection name using the form: `projects/{project_id}/locations/{location_id}/appConnections/{app_connection_id}` */
-  name: string;
-}
-/** ApplicationEndpoint represents a remote application endpoint. */
-export interface GoogleCloudBeyondcorpAppconnectionsV1AppConnectionApplicationEndpoint {
-  /** Required. Hostname or IP address of the remote application endpoint. */
-  host?: string | undefined;
-  /** Required. Port of the remote application endpoint. */
-  port?: number | undefined;
-}
-export type GoogleCloudBeyondcorpAppconnectionsV1AppConnectionStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "CREATED"
-  | "UPDATING"
-  | "DELETING"
-  | "DOWN";
-export type GoogleCloudBeyondcorpAppconnectionsV1AppConnectionTypeEnum =
-  | "TYPE_UNSPECIFIED"
-  | "TCP_PROXY";
-export type GoogleCloudBeyondcorpAppconnectionsV1AppConnectionGatewayTypeEnum =
-  | "TYPE_UNSPECIFIED"
-  | "GCP_REGIONAL_MIG";
-/** Gateway represents a user facing component that serves as an entrance to enable connectivity. */
-export interface GoogleCloudBeyondcorpAppconnectionsV1AppConnectionGateway {
-  /** Output only. L7 private service connection for this resource. */
-  l7psc?: string | undefined;
-  /** Output only. Server-defined URI for this resource. */
-  uri?: string | undefined;
-  /** Required. AppGateway name in following format: `projects/{project_id}/locations/{location_id}/appgateways/{gateway_id}` */
-  appGateway?: string | undefined;
-  /** Required. The type of hosting used by the gateway. */
-  type?: GoogleCloudBeyondcorpAppconnectionsV1AppConnectionGatewayTypeEnum | undefined;
-  /** Output only. Ingress port reserved on the gateways for this AppConnection, if not specified or zero, the default port is 19443. */
-  ingressPort?: number | undefined;
-}
-/** A BeyondCorp AppConnection resource represents a BeyondCorp protected AppConnection to a remote application. It creates all the necessary GCP components needed for creating a BeyondCorp protected AppConnection. Multiple connectors can be authorized for a single AppConnection. */
-export interface GoogleCloudBeyondcorpAppconnectionsV1AppConnection {
-  /** Optional. List of [google.cloud.beyondcorp.v1main.Connector.name] that are authorized to be associated with this AppConnection. */
-  connectors?: StringList | undefined;
-  /** Optional. Resource labels to represent user provided metadata. */
-  labels?: StringMap | undefined;
-  /** Required. Address of the remote application endpoint for the BeyondCorp AppConnection. */
-  applicationEndpoint?:
-    | GoogleCloudBeyondcorpAppconnectionsV1AppConnectionApplicationEndpoint
-    | undefined;
-  /** Output only. The current state of the AppConnection. */
-  state?: GoogleCloudBeyondcorpAppconnectionsV1AppConnectionStateEnum | undefined;
-  /** Output only. Timestamp when the resource was created. */
-  createTime?: string | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzs?: boolean | undefined;
-  /** Required. Unique resource name of the AppConnection. The name is ignored when creating a AppConnection. */
+  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
-  /** Optional. An arbitrary user-provided name for the AppConnection. Cannot exceed 64 characters. */
-  displayName?: string | undefined;
-  /** Output only. A unique identifier for the instance generated by the system. */
-  uid?: string | undefined;
-  /** Output only. Timestamp when the resource was last modified. */
-  updateTime?: string | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzi?: boolean | undefined;
-  /** Required. The type of network connectivity used by the AppConnection. */
-  type?: GoogleCloudBeyondcorpAppconnectionsV1AppConnectionTypeEnum | undefined;
-  /** Optional. Gateway used by the AppConnection. */
-  gateway?: GoogleCloudBeyondcorpAppconnectionsV1AppConnectionGateway | undefined;
-}
-export interface GetProjectsLocationsAppConnectorsRequest {
-  /** Required. BeyondCorp AppConnector name using the form: `projects/{project_id}/locations/{location_id}/appConnectors/{app_connector_id}` */
-  name: string;
-}
-/** ServiceAccount represents a GCP service account. */
-export interface GoogleCloudBeyondcorpAppconnectorsV1AppConnectorPrincipalInfoServiceAccount {
-  /** Email address of the service account. */
-  email?: string | undefined;
-}
-/** PrincipalInfo represents an Identity oneof. */
-export interface GoogleCloudBeyondcorpAppconnectorsV1AppConnectorPrincipalInfo {
-  /** A GCP service account. */
-  serviceAccount?:
-    | GoogleCloudBeyondcorpAppconnectorsV1AppConnectorPrincipalInfoServiceAccount
-    | undefined;
-}
-export type GoogleCloudBeyondcorpAppconnectorsV1AppConnectorStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "CREATED"
-  | "UPDATING"
-  | "DELETING"
-  | "DOWN";
-export type GoogleCloudBeyondcorpAppconnectorsV1ResourceInfoStatusEnum =
-  | "HEALTH_STATUS_UNSPECIFIED"
-  | "HEALTHY"
-  | "UNHEALTHY"
-  | "UNRESPONSIVE"
-  | "DEGRADED";
-export type GoogleCloudBeyondcorpAppconnectorsV1ResourceInfoList =
-  Array<GoogleCloudBeyondcorpAppconnectorsV1ResourceInfo>;
-/** ResourceInfo represents the information or status of an app connector resource component that's used to report on various parts of the system. For example, ResourceInfo can be used to convey the status of a remote_agent, including the status of an appgateway for an runtime environment in a container instance. */
-export interface GoogleCloudBeyondcorpAppconnectorsV1ResourceInfo {
-  /** Required. Unique Id for the resource. */
-  id?: string | undefined;
-  /** The timestamp to collect the info. It is suggested to be set by the topmost level resource only. */
-  time?: string | undefined;
-  /** Specific details for the resource. This is for internal use only. */
-  resource?: DocumentMap | undefined;
-  /** Overall health status. Overall status is derived based on the status of each sub level resources. */
-  status?: GoogleCloudBeyondcorpAppconnectorsV1ResourceInfoStatusEnum | undefined;
-  /** List of Info for the sub level resources. */
-  sub?: GoogleCloudBeyondcorpAppconnectorsV1ResourceInfoList | undefined;
-}
-/** A BeyondCorp connector resource that represents an application facing component deployed proximal to and with direct access to the application instances. It is used to establish connectivity between the remote enterprise environment and GCP. It initiates connections to the applications and can proxy the data from users over the connection. */
-export interface GoogleCloudBeyondcorpAppconnectorsV1AppConnector {
-  /** Required. Principal information about the Identity of the AppConnector. */
-  principalInfo?: GoogleCloudBeyondcorpAppconnectorsV1AppConnectorPrincipalInfo | undefined;
-  /** Required. Unique resource name of the AppConnector. The name is ignored when creating a AppConnector. */
-  name?: string | undefined;
-  /** Optional. Resource labels to represent user provided metadata. */
-  labels?: StringMap | undefined;
-  /** Output only. The current state of the AppConnector. */
-  state?: GoogleCloudBeyondcorpAppconnectorsV1AppConnectorStateEnum | undefined;
-  /** Output only. A unique identifier for the instance generated by the system. */
-  uid?: string | undefined;
-  /** Optional. Resource info of the connector. */
-  resourceInfo?: GoogleCloudBeyondcorpAppconnectorsV1ResourceInfo | undefined;
-  /** Output only. Timestamp when the resource was last modified. */
-  updateTime?: string | undefined;
-  /** Output only. Timestamp when the resource was created. */
-  createTime?: string | undefined;
-  /** Optional. An arbitrary user-provided name for the AppConnector. Cannot exceed 64 characters. */
-  displayName?: string | undefined;
-}
-export interface GetProjectsLocationsAppGatewaysRequest {
-  /** Required. BeyondCorp AppGateway name using the form: `projects/{project_id}/locations/{location_id}/appGateways/{app_gateway_id}` */
-  name: string;
-}
-export type AppGatewayStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "CREATED"
-  | "UPDATING"
-  | "DELETING"
-  | "DOWN";
-export type AppGatewayTypeEnum = "TYPE_UNSPECIFIED" | "TCP_PROXY";
-/** Allocated connection of the AppGateway. */
-export interface AllocatedConnection {
-  /** Required. The PSC uri of an allocated connection */
-  pscUri?: string | undefined;
-  /** Required. The ingress port of an allocated connection */
-  ingressPort?: number | undefined;
-}
-export type AllocatedConnectionList = Array<AllocatedConnection>;
-export type AppGatewayHostTypeEnum = "HOST_TYPE_UNSPECIFIED" | "GCP_REGIONAL_MIG";
-/** A BeyondCorp AppGateway resource represents a BeyondCorp protected AppGateway to a remote application. It creates all the necessary GCP components needed for creating a BeyondCorp protected AppGateway. Multiple connectors can be authorised for a single AppGateway. */
-export interface AppGateway {
-  /** Output only. A unique identifier for the instance generated by the system. */
-  uid?: string | undefined;
-  /** Output only. Timestamp when the resource was last modified. */
-  updateTime?: string | undefined;
-  /** Optional. An arbitrary user-provided name for the AppGateway. Cannot exceed 64 characters. */
-  displayName?: string | undefined;
-  /** Output only. Server-defined URI for this resource. */
-  uri?: string | undefined;
-  /** Output only. The current state of the AppGateway. */
-  state?: AppGatewayStateEnum | undefined;
-  /** Required. The type of network connectivity used by the AppGateway. */
-  type?: AppGatewayTypeEnum | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzi?: boolean | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzs?: boolean | undefined;
-  /** Optional. Resource labels to represent user provided metadata. */
-  labels?: StringMap | undefined;
-  /** Required. Unique resource name of the AppGateway. The name is ignored when creating an AppGateway. */
-  name?: string | undefined;
-  /** Output only. A list of connections allocated for the Gateway */
-  allocatedConnections?: AllocatedConnectionList | undefined;
-  /** Output only. Timestamp when the resource was created. */
-  createTime?: string | undefined;
-  /** Required. The type of hosting used by the AppGateway. */
-  hostType?: AppGatewayHostTypeEnum | undefined;
+  /** The canonical id for this location. For example: `"us-east1"`. */
+  locationId?: string | undefined;
 }
 export interface GetProjectsLocationsOperationsRequest {
   /** The name of the operation resource. */
@@ -724,38 +499,38 @@ export interface GetProjectsLocationsSecurityGatewaysApplicationsRequest {
   name: string;
 }
 export interface ListOrganizationsLocationsOperationsRequest {
-  /** The standard list filter. */
-  filter?: string | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
+  /** The standard list filter. */
+  filter?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
 }
 export type GoogleLongrunningOperationList = Array<GoogleLongrunningOperation>;
 /** The response message for Operations.ListOperations. */
 export interface GoogleLongrunningListOperationsResponse {
+  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
+  unreachable?: StringList | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: GoogleLongrunningOperationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
-  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
-  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsRequest {
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
-  /** The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
-  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
-  filter?: string | undefined;
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
+  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
+  filter?: string | undefined;
+  /** The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
 }
 export type GoogleCloudLocationLocationList = Array<GoogleCloudLocationLocation>;
 /** The response message for Locations.ListLocations. */
@@ -765,222 +540,85 @@ export interface GoogleCloudLocationListLocationsResponse {
   /** A list of locations that matches the specified filter in the request. */
   locations?: GoogleCloudLocationLocationList | undefined;
 }
-export interface ListProjectsLocationsAppConnectionsRequest {
-  /** Optional. The maximum number of items to return. If not specified, a default value of 50 will be used by the service. Regardless of the page_size value, the response may include a partial list and a caller should only rely on response's next_page_token to determine if there are more instances left to be queried. */
-  pageSize?: number | undefined;
-  /** Optional. Specifies the ordering of results. See [Sorting order](https://cloud.google.com/apis/design/design_patterns#sorting_order) for more information. */
-  orderBy?: string | undefined;
-  /** Optional. A filter specifying constraints of a list operation. */
-  filter?: string | undefined;
-  /** Optional. The next_page_token value returned from a previous ListAppConnectionsRequest, if any. */
-  pageToken?: string | undefined;
-  /** Required. The resource name of the AppConnection location using the form: `projects/{project_id}/locations/{location_id}` */
-  parent: string;
-}
-export type GoogleCloudBeyondcorpAppconnectionsV1AppConnectionList =
-  Array<GoogleCloudBeyondcorpAppconnectionsV1AppConnection>;
-/** Response message for BeyondCorp.ListAppConnections. */
-export interface GoogleCloudBeyondcorpAppconnectionsV1ListAppConnectionsResponse {
-  /** A token to retrieve the next page of results, or empty if there are no more results in the list. */
-  nextPageToken?: string | undefined;
-  /** A list of BeyondCorp AppConnections in the project. */
-  appConnections?: GoogleCloudBeyondcorpAppconnectionsV1AppConnectionList | undefined;
-  /** A list of locations that could not be reached. */
-  unreachable?: StringList | undefined;
-}
-export interface ListProjectsLocationsAppConnectorsRequest {
-  /** Optional. A filter specifying constraints of a list operation. */
-  filter?: string | undefined;
-  /** Optional. The maximum number of items to return. If not specified, a default value of 50 will be used by the service. Regardless of the page_size value, the response may include a partial list and a caller should only rely on response's next_page_token to determine if there are more instances left to be queried. */
-  pageSize?: number | undefined;
-  /** Optional. Specifies the ordering of results. See [Sorting order](https://cloud.google.com/apis/design/design_patterns#sorting_order) for more information. */
-  orderBy?: string | undefined;
-  /** Optional. The next_page_token value returned from a previous ListAppConnectorsRequest, if any. */
-  pageToken?: string | undefined;
-  /** Required. The resource name of the AppConnector location using the form: `projects/{project_id}/locations/{location_id}` */
-  parent: string;
-}
-export type GoogleCloudBeyondcorpAppconnectorsV1AppConnectorList =
-  Array<GoogleCloudBeyondcorpAppconnectorsV1AppConnector>;
-/** Response message for BeyondCorp.ListAppConnectors. */
-export interface GoogleCloudBeyondcorpAppconnectorsV1ListAppConnectorsResponse {
-  /** A list of BeyondCorp AppConnectors in the project. */
-  appConnectors?: GoogleCloudBeyondcorpAppconnectorsV1AppConnectorList | undefined;
-  /** A token to retrieve the next page of results, or empty if there are no more results in the list. */
-  nextPageToken?: string | undefined;
-  /** A list of locations that could not be reached. */
-  unreachable?: StringList | undefined;
-}
-export interface ListProjectsLocationsAppGatewaysRequest {
-  /** Optional. Specifies the ordering of results. See [Sorting order](https://cloud.google.com/apis/design/design_patterns#sorting_order) for more information. */
-  orderBy?: string | undefined;
-  /** Optional. A filter specifying constraints of a list operation. */
-  filter?: string | undefined;
-  /** Optional. The maximum number of items to return. If not specified, a default value of 50 will be used by the service. Regardless of the page_size value, the response may include a partial list and a caller should only rely on response's next_page_token to determine if there are more instances left to be queried. */
-  pageSize?: number | undefined;
-  /** Optional. The next_page_token value returned from a previous ListAppGatewaysRequest, if any. */
-  pageToken?: string | undefined;
-  /** Required. The resource name of the AppGateway location using the form: `projects/{project_id}/locations/{location_id}` */
-  parent: string;
-}
-export type AppGatewayList = Array<AppGateway>;
-/** Response message for BeyondCorp.ListAppGateways. */
-export interface ListAppGatewaysResponse {
-  /** A list of BeyondCorp AppGateways in the project. */
-  appGateways?: AppGatewayList | undefined;
-  /** A token to retrieve the next page of results, or empty if there are no more results in the list. */
-  nextPageToken?: string | undefined;
-  /** A list of locations that could not be reached. */
-  unreachable?: StringList | undefined;
-}
 export interface ListProjectsLocationsOperationsRequest {
-  /** The standard list page size. */
-  pageSize?: number | undefined;
   /** The name of the operation's parent resource. */
   name: string;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsSecurityGatewaysRequest {
-  /** Optional. A filter specifying constraints of a list operation. All fields in the SecurityGateway message are supported. For example, the following query will return the SecurityGateway with displayName "test-security-gateway" For more information, please refer to https://google.aip.dev/160. */
-  filter?: string | undefined;
-  /** Optional. The next_page_token value returned from a previous ListSecurityGatewayRequest, if any. */
-  pageToken?: string | undefined;
-  /** Optional. The maximum number of items to return. If not specified, a default value of 50 will be used by the service. Regardless of the page_size value, the response may include a partial list and a caller should only rely on response's next_page_token to determine if there are more instances left to be queried. */
-  pageSize?: number | undefined;
-  /** Optional. Specifies the ordering of results. See [Sorting order](https://cloud.google.com/apis/design/design_patterns#sorting_order) for more information. */
-  orderBy?: string | undefined;
   /** Required. The parent location to which the resources belong. `projects/{project_id}/locations/{location_id}/` */
   parent: string;
+  /** Optional. Specifies the ordering of results. See [Sorting order](https://cloud.google.com/apis/design/design_patterns#sorting_order) for more information. */
+  orderBy?: string | undefined;
+  /** Optional. A filter specifying constraints of a list operation. All fields in the SecurityGateway message are supported. For example, the following query will return the SecurityGateway with displayName "test-security-gateway" For more information, please refer to https://google.aip.dev/160. */
+  filter?: string | undefined;
+  /** Optional. The maximum number of items to return. If not specified, a default value of 50 will be used by the service. Regardless of the page_size value, the response may include a partial list and a caller should only rely on response's next_page_token to determine if there are more instances left to be queried. */
+  pageSize?: number | undefined;
+  /** Optional. The next_page_token value returned from a previous ListSecurityGatewayRequest, if any. */
+  pageToken?: string | undefined;
 }
 export type GoogleCloudBeyondcorpSecuritygatewaysV1SecurityGatewayList =
   Array<GoogleCloudBeyondcorpSecuritygatewaysV1SecurityGateway>;
 /** Message for response to listing SecurityGateways. */
 export interface GoogleCloudBeyondcorpSecuritygatewaysV1ListSecurityGatewaysResponse {
-  /** A list of BeyondCorp SecurityGateway in the project. */
-  securityGateways?: GoogleCloudBeyondcorpSecuritygatewaysV1SecurityGatewayList | undefined;
   /** A token to retrieve the next page of results, or empty if there are no more results in the list. */
   nextPageToken?: string | undefined;
   /** A list of locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** A list of BeyondCorp SecurityGateway in the project. */
+  securityGateways?: GoogleCloudBeyondcorpSecuritygatewaysV1SecurityGatewayList | undefined;
 }
 export interface ListProjectsLocationsSecurityGatewaysApplicationsRequest {
-  /** Optional. The maximum number of items to return. If not specified, a default value of 50 will be used by the service. Regardless of the page_size value, the response may include a partial list and a caller should only rely on response's next_page_token to determine if there are more instances left to be queried. */
-  pageSize?: number | undefined;
-  /** Optional. Specifies the ordering of results. See [Sorting order](https://cloud.google.com/apis/design/design_patterns#sorting_order) for more information. */
-  orderBy?: string | undefined;
-  /** Optional. A filter specifying constraints of a list operation. All fields in the Application message are supported. For example, the following query will return the Application with displayName "test-application" For more information, please refer to https://google.aip.dev/160. */
-  filter?: string | undefined;
-  /** Optional. The next_page_token value returned from a previous ListApplicationsRequest, if any. */
-  pageToken?: string | undefined;
   /** Required. The parent location to which the resources belong. `projects/{project_id}/locations/global/securityGateways/{security_gateway_id}` */
   parent: string;
+  /** Optional. Specifies the ordering of results. See [Sorting order](https://cloud.google.com/apis/design/design_patterns#sorting_order) for more information. */
+  orderBy?: string | undefined;
+  /** Optional. The next_page_token value returned from a previous ListApplicationsRequest, if any. */
+  pageToken?: string | undefined;
+  /** Optional. The maximum number of items to return. If not specified, a default value of 50 will be used by the service. Regardless of the page_size value, the response may include a partial list and a caller should only rely on response's next_page_token to determine if there are more instances left to be queried. */
+  pageSize?: number | undefined;
+  /** Optional. A filter specifying constraints of a list operation. All fields in the Application message are supported. For example, the following query will return the Application with displayName "test-application" For more information, please refer to https://google.aip.dev/160. */
+  filter?: string | undefined;
 }
 export type GoogleCloudBeyondcorpSecuritygatewaysV1ApplicationList =
   Array<GoogleCloudBeyondcorpSecuritygatewaysV1Application>;
 /** Message for response to listing Applications. */
 export interface GoogleCloudBeyondcorpSecuritygatewaysV1ListApplicationsResponse {
-  /** A list of BeyondCorp Application in the project. */
-  applications?: GoogleCloudBeyondcorpSecuritygatewaysV1ApplicationList | undefined;
   /** A list of locations that could not be reached. */
   unreachable?: StringList | undefined;
   /** A token to retrieve the next page of results, or empty if there are no more results in the list. */
   nextPageToken?: string | undefined;
+  /** A list of BeyondCorp Application in the project. */
+  applications?: GoogleCloudBeyondcorpSecuritygatewaysV1ApplicationList | undefined;
 }
 export interface PatchProjectsLocationsSecurityGatewaysRequest extends Omit<
   GoogleCloudBeyondcorpSecuritygatewaysV1SecurityGateway,
   "name"
 > {
+  /** Optional. Mutable fields include: display_name, hubs. */
+  updateMask?: string | undefined;
   /** Identifier. Name of the resource. */
   name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request timed out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Optional. Mutable fields include: display_name, hubs. */
-  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsSecurityGatewaysApplicationsRequest extends Omit<
   GoogleCloudBeyondcorpSecuritygatewaysV1Application,
   "name"
 > {
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request timed out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Identifier. Name of the resource. */
   name: string;
-  /** Optional. Mutable fields include: display_name. */
+  /** Optional. Mutable fields include: display_name, endpoint_matchers, upstreams. */
   updateMask?: string | undefined;
-}
-export interface ResolveInstanceConfigProjectsLocationsAppConnectorsRequest {
-  /** Required. BeyondCorp AppConnector name using the form: `projects/{project_id}/locations/{location_id}/appConnectors/{app_connector}` */
-  appConnector: string;
-}
-/** ImageConfig defines the control plane images to run. */
-export interface GoogleCloudBeyondcorpAppconnectorsV1ImageConfig {
-  /** The initial image the remote agent will attempt to run for the control plane. Format would be a gcr image path, e.g.: gcr.io/PROJECT-ID/my-image:tag1 */
-  targetImage?: string | undefined;
-  /** The stable image that the remote agent will fallback to if the target image fails. Format would be a gcr image path, e.g.: gcr.io/PROJECT-ID/my-image:tag1 */
-  stableImage?: string | undefined;
-}
-/** The configuration for Pub/Sub messaging for the AppConnector. */
-export interface GoogleCloudBeyondcorpAppconnectorsV1NotificationConfigCloudPubSubNotificationConfig {
-  /** The Pub/Sub subscription the AppConnector uses to receive notifications. */
-  pubsubSubscription?: string | undefined;
-}
-/** NotificationConfig defines the mechanisms to notify instance agent. */
-export interface GoogleCloudBeyondcorpAppconnectorsV1NotificationConfig {
-  /** Cloud Pub/Sub Configuration to receive notifications. */
-  pubsubNotification?:
-    | GoogleCloudBeyondcorpAppconnectorsV1NotificationConfigCloudPubSubNotificationConfig
-    | undefined;
-}
-/** AppConnectorInstanceConfig defines the instance config of a AppConnector. */
-export interface GoogleCloudBeyondcorpAppconnectorsV1AppConnectorInstanceConfig {
-  /** Required. A monotonically increasing number generated and maintained by the API provider. Every time a config changes in the backend, the sequenceNumber should be bumped up to reflect the change. */
-  sequenceNumber?: string | undefined;
-  /** The SLM instance agent configuration. */
-  instanceConfig?: DocumentMap | undefined;
-  /** ImageConfig defines the GCR images to run for the remote agent's control plane. */
-  imageConfig?: GoogleCloudBeyondcorpAppconnectorsV1ImageConfig | undefined;
-  /** NotificationConfig defines the notification mechanism that the remote instance should subscribe to in order to receive notification. */
-  notificationConfig?: GoogleCloudBeyondcorpAppconnectorsV1NotificationConfig | undefined;
-}
-/** Response message for BeyondCorp.ResolveInstanceConfig. */
-export interface GoogleCloudBeyondcorpAppconnectorsV1ResolveInstanceConfigResponse {
-  /** AppConnectorInstanceConfig. */
-  instanceConfig?: GoogleCloudBeyondcorpAppconnectorsV1AppConnectorInstanceConfig | undefined;
-}
-export interface ResolveProjectsLocationsAppConnectionsRequest {
-  /** Optional. The maximum number of items to return. If not specified, a default value of 50 will be used by the service. Regardless of the page_size value, the response may include a partial list and a caller should only rely on response's next_page_token to determine if there are more instances left to be queried. */
-  pageSize?: number | undefined;
-  /** Optional. The next_page_token value returned from a previous ResolveAppConnectionsResponse, if any. */
-  pageToken?: string | undefined;
-  /** Required. The resource name of the AppConnection location using the form: `projects/{project_id}/locations/{location_id}` */
-  parent: string;
-  /** Required. BeyondCorp Connector name of the connector associated with those AppConnections using the form: `projects/{project_id}/locations/{location_id}/appConnectors/{app_connector_id}` */
-  appConnectorId?: string | undefined;
-}
-/** Details of the AppConnection. */
-export interface GoogleCloudBeyondcorpAppconnectionsV1ResolveAppConnectionsResponseAppConnectionDetails {
-  /** A BeyondCorp AppConnection in the project. */
-  appConnection?: GoogleCloudBeyondcorpAppconnectionsV1AppConnection | undefined;
-  /** If type=GCP_REGIONAL_MIG, contains most recent VM instances, like `https://www.googleapis.com/compute/v1/projects/{project_id}/zones/{zone_id}/instances/{instance_id}`. */
-  recentMigVms?: StringList | undefined;
-}
-export type GoogleCloudBeyondcorpAppconnectionsV1ResolveAppConnectionsResponseAppConnectionDetailsList =
-  Array<GoogleCloudBeyondcorpAppconnectionsV1ResolveAppConnectionsResponseAppConnectionDetails>;
-/** Response message for BeyondCorp.ResolveAppConnections. */
-export interface GoogleCloudBeyondcorpAppconnectionsV1ResolveAppConnectionsResponse {
-  /** A token to retrieve the next page of results, or empty if there are no more results in the list. */
-  nextPageToken?: string | undefined;
-  /** A list of BeyondCorp AppConnections with details in the project. */
-  appConnectionDetails?:
-    | GoogleCloudBeyondcorpAppconnectionsV1ResolveAppConnectionsResponseAppConnectionDetailsList
-    | undefined;
-  /** A list of locations that could not be reached. */
-  unreachable?: StringList | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request timed out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 /** Request message for `SetIamPolicy` method. */
 export interface GoogleIamV1SetIamPolicyRequest {
@@ -988,18 +626,6 @@ export interface GoogleIamV1SetIamPolicyRequest {
   updateMask?: string | undefined;
   /** REQUIRED: The complete policy to be applied to the `resource`. The size of the policy is limited to a few 10s of KB. An empty policy is a valid policy but certain Google Cloud services (such as Projects) might reject them. */
   policy?: GoogleIamV1Policy | undefined;
-}
-export interface SetIamPolicyProjectsLocationsAppConnectionsRequest extends GoogleIamV1SetIamPolicyRequest {
-  /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
-  resource: string;
-}
-export interface SetIamPolicyProjectsLocationsAppConnectorsRequest extends GoogleIamV1SetIamPolicyRequest {
-  /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
-  resource: string;
-}
-export interface SetIamPolicyProjectsLocationsAppGatewaysRequest extends GoogleIamV1SetIamPolicyRequest {
-  /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
-  resource: string;
 }
 export interface SetIamPolicyProjectsLocationsSecurityGatewaysRequest extends GoogleIamV1SetIamPolicyRequest {
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
@@ -1014,7 +640,7 @@ export interface GoogleIamV1TestIamPermissionsRequest {
   /** The set of permissions to check for the `resource`. Permissions with wildcards (such as `*` or `storage.*`) are not allowed. For more information see [IAM Overview](https://cloud.google.com/iam/docs/overview#permissions). */
   permissions?: StringList | undefined;
 }
-export interface TestIamPermissionsProjectsLocationsAppConnectionsRequest extends GoogleIamV1TestIamPermissionsRequest {
+export interface TestIamPermissionsProjectsLocationsSecurityGatewaysRequest extends GoogleIamV1TestIamPermissionsRequest {
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -1022,18 +648,6 @@ export interface TestIamPermissionsProjectsLocationsAppConnectionsRequest extend
 export interface GoogleIamV1TestIamPermissionsResponse {
   /** A subset of `TestPermissionsRequest.permissions` that the caller is allowed. */
   permissions?: StringList | undefined;
-}
-export interface TestIamPermissionsProjectsLocationsAppConnectorsRequest extends GoogleIamV1TestIamPermissionsRequest {
-  /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
-  resource: string;
-}
-export interface TestIamPermissionsProjectsLocationsAppGatewaysRequest extends GoogleIamV1TestIamPermissionsRequest {
-  /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
-  resource: string;
-}
-export interface TestIamPermissionsProjectsLocationsSecurityGatewaysRequest extends GoogleIamV1TestIamPermissionsRequest {
-  /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
-  resource: string;
 }
 export interface TestIamPermissionsProjectsLocationsSecurityGatewaysApplicationsRequest extends GoogleIamV1TestIamPermissionsRequest {
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
@@ -1052,8 +666,8 @@ export const cancelOrganizationsLocationsOperations: API.OperationMethod<
   CancelOrganizationsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<CancelOrganizationsLocationsOperationsRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<Empty>,
+  input: __S(400, __c25, 0) as any as S.Schema<CancelOrganizationsLocationsOperationsRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1075,8 +689,8 @@ export const cancelProjectsLocationsOperations: API.OperationMethod<
   CancelProjectsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<CancelProjectsLocationsOperationsRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<Empty>,
+  input: __S(432, __c27, 0) as any as S.Schema<CancelProjectsLocationsOperationsRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1098,8 +712,8 @@ export const createProjectsLocationsSecurityGateways: API.OperationMethod<
   CreateProjectsLocationsSecurityGatewaysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<CreateProjectsLocationsSecurityGatewaysRequest>,
-  output: __S(914, __c57, 2) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(448, __c28, 0) as any as S.Schema<CreateProjectsLocationsSecurityGatewaysRequest>,
+  output: __S(498, __c31, 2) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1122,11 +736,11 @@ export const createProjectsLocationsSecurityGatewaysApplications: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    928,
-    __c58,
+    560,
+    __c35,
     0,
   ) as any as S.Schema<CreateProjectsLocationsSecurityGatewaysApplicationsRequest>,
-  output: __S(914, __c57, 2) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(498, __c31, 2) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1148,83 +762,14 @@ export const deleteOrganizationsLocationsOperations: API.OperationMethod<
   DeleteOrganizationsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<DeleteOrganizationsLocationsOperationsRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<Empty>,
+  input: __S(592, __c37, 0) as any as S.Schema<DeleteOrganizationsLocationsOperationsRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteOrganizationsLocationsOperations",
-}));
-
-export type DeleteProjectsLocationsAppConnectionsError =
-  | NotFound
-  | Forbidden
-  | BadRequest
-  | Conflict
-  | GcpOpError;
-/** Deletes a single AppConnection. */
-export const deleteProjectsLocationsAppConnections: API.OperationMethod<
-  DeleteProjectsLocationsAppConnectionsRequest,
-  GoogleLongrunningOperation,
-  DeleteProjectsLocationsAppConnectionsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<DeleteProjectsLocationsAppConnectionsRequest>,
-  output: __S(914, __c57, 2) as any as S.Schema<GoogleLongrunningOperation>,
-  errors: [NotFound, Forbidden, BadRequest, Conflict],
-  serviceErrors: GcpServiceErrors,
-  protocol: GcpProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DeleteProjectsLocationsAppConnections",
-}));
-
-export type DeleteProjectsLocationsAppConnectorsError =
-  | NotFound
-  | Forbidden
-  | BadRequest
-  | Conflict
-  | GcpOpError;
-/** Deletes a single AppConnector. */
-export const deleteProjectsLocationsAppConnectors: API.OperationMethod<
-  DeleteProjectsLocationsAppConnectorsRequest,
-  GoogleLongrunningOperation,
-  DeleteProjectsLocationsAppConnectorsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<DeleteProjectsLocationsAppConnectorsRequest>,
-  output: __S(914, __c57, 2) as any as S.Schema<GoogleLongrunningOperation>,
-  errors: [NotFound, Forbidden, BadRequest, Conflict],
-  serviceErrors: GcpServiceErrors,
-  protocol: GcpProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DeleteProjectsLocationsAppConnectors",
-}));
-
-export type DeleteProjectsLocationsAppGatewaysError =
-  | NotFound
-  | Forbidden
-  | BadRequest
-  | Conflict
-  | GcpOpError;
-/** Deletes a single AppGateway. */
-export const deleteProjectsLocationsAppGateways: API.OperationMethod<
-  DeleteProjectsLocationsAppGatewaysRequest,
-  GoogleLongrunningOperation,
-  DeleteProjectsLocationsAppGatewaysError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<DeleteProjectsLocationsAppGatewaysRequest>,
-  output: __S(914, __c57, 2) as any as S.Schema<GoogleLongrunningOperation>,
-  errors: [NotFound, Forbidden, BadRequest, Conflict],
-  serviceErrors: GcpServiceErrors,
-  protocol: GcpProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DeleteProjectsLocationsAppGateways",
 }));
 
 export type DeleteProjectsLocationsOperationsError =
@@ -1240,8 +785,8 @@ export const deleteProjectsLocationsOperations: API.OperationMethod<
   DeleteProjectsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<DeleteProjectsLocationsOperationsRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<Empty>,
+  input: __S(608, __c38, 0) as any as S.Schema<DeleteProjectsLocationsOperationsRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1263,8 +808,8 @@ export const deleteProjectsLocationsSecurityGateways: API.OperationMethod<
   DeleteProjectsLocationsSecurityGatewaysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<DeleteProjectsLocationsSecurityGatewaysRequest>,
-  output: __S(914, __c57, 2) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(0, __c0, 0) as any as S.Schema<DeleteProjectsLocationsSecurityGatewaysRequest>,
+  output: __S(498, __c31, 2) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1287,71 +832,17 @@ export const deleteProjectsLocationsSecurityGatewaysApplications: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    64,
-    __c4,
+    16,
+    __c1,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsSecurityGatewaysApplicationsRequest>,
-  output: __S(914, __c57, 2) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(498, __c31, 2) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteProjectsLocationsSecurityGatewaysApplications",
-}));
-
-export type GetIamPolicyProjectsLocationsAppConnectionsError = NotFound | Forbidden | GcpOpError;
-/** Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set. */
-export const getIamPolicyProjectsLocationsAppConnections: API.OperationMethod<
-  GetIamPolicyProjectsLocationsAppConnectionsRequest,
-  GoogleIamV1Policy,
-  GetIamPolicyProjectsLocationsAppConnectionsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<GetIamPolicyProjectsLocationsAppConnectionsRequest>,
-  output: __S(103, __c6, 7) as any as S.Schema<GoogleIamV1Policy>,
-  errors: [NotFound, Forbidden],
-  serviceErrors: GcpServiceErrors,
-  protocol: GcpProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetIamPolicyProjectsLocationsAppConnections",
-}));
-
-export type GetIamPolicyProjectsLocationsAppConnectorsError = NotFound | Forbidden | GcpOpError;
-/** Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set. */
-export const getIamPolicyProjectsLocationsAppConnectors: API.OperationMethod<
-  GetIamPolicyProjectsLocationsAppConnectorsRequest,
-  GoogleIamV1Policy,
-  GetIamPolicyProjectsLocationsAppConnectorsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<GetIamPolicyProjectsLocationsAppConnectorsRequest>,
-  output: __S(103, __c6, 7) as any as S.Schema<GoogleIamV1Policy>,
-  errors: [NotFound, Forbidden],
-  serviceErrors: GcpServiceErrors,
-  protocol: GcpProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetIamPolicyProjectsLocationsAppConnectors",
-}));
-
-export type GetIamPolicyProjectsLocationsAppGatewaysError = NotFound | Forbidden | GcpOpError;
-/** Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set. */
-export const getIamPolicyProjectsLocationsAppGateways: API.OperationMethod<
-  GetIamPolicyProjectsLocationsAppGatewaysRequest,
-  GoogleIamV1Policy,
-  GetIamPolicyProjectsLocationsAppGatewaysError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<GetIamPolicyProjectsLocationsAppGatewaysRequest>,
-  output: __S(103, __c6, 7) as any as S.Schema<GoogleIamV1Policy>,
-  errors: [NotFound, Forbidden],
-  serviceErrors: GcpServiceErrors,
-  protocol: GcpProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetIamPolicyProjectsLocationsAppGateways",
 }));
 
 export type GetIamPolicyProjectsLocationsSecurityGatewaysError = NotFound | Forbidden | GcpOpError;
@@ -1362,8 +853,8 @@ export const getIamPolicyProjectsLocationsSecurityGateways: API.OperationMethod<
   GetIamPolicyProjectsLocationsSecurityGatewaysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<GetIamPolicyProjectsLocationsSecurityGatewaysRequest>,
-  output: __S(103, __c6, 7) as any as S.Schema<GoogleIamV1Policy>,
+  input: __S(32, __c2, 0) as any as S.Schema<GetIamPolicyProjectsLocationsSecurityGatewaysRequest>,
+  output: __S(55, __c3, 7) as any as S.Schema<GoogleIamV1Policy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1384,11 +875,11 @@ export const getIamPolicyProjectsLocationsSecurityGatewaysApplications: API.Oper
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    160,
-    __c10,
+    64,
+    __c4,
     0,
   ) as any as S.Schema<GetIamPolicyProjectsLocationsSecurityGatewaysApplicationsRequest>,
-  output: __S(103, __c6, 7) as any as S.Schema<GoogleIamV1Policy>,
+  output: __S(55, __c3, 7) as any as S.Schema<GoogleIamV1Policy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1405,8 +896,8 @@ export const getOrganizationsLocationsOperations: API.OperationMethod<
   GetOrganizationsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<GetOrganizationsLocationsOperationsRequest>,
-  output: __S(914, __c57, 2) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(80, __c5, 0) as any as S.Schema<GetOrganizationsLocationsOperationsRequest>,
+  output: __S(498, __c31, 2) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1423,68 +914,14 @@ export const getProjectsLocations: API.OperationMethod<
   GetProjectsLocationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<GetProjectsLocationsRequest>,
-  output: __S(208, __c13, 0) as any as S.Schema<GoogleCloudLocationLocation>,
+  input: __S(96, __c6, 0) as any as S.Schema<GetProjectsLocationsRequest>,
+  output: __S(112, __c7, 0) as any as S.Schema<GoogleCloudLocationLocation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetProjectsLocations",
-}));
-
-export type GetProjectsLocationsAppConnectionsError = NotFound | Forbidden | GcpOpError;
-/** Gets details of a single AppConnection. */
-export const getProjectsLocationsAppConnections: API.OperationMethod<
-  GetProjectsLocationsAppConnectionsRequest,
-  GoogleCloudBeyondcorpAppconnectionsV1AppConnection,
-  GetProjectsLocationsAppConnectionsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<GetProjectsLocationsAppConnectionsRequest>,
-  output: __S(242, __c15, 2) as any as S.Schema<GoogleCloudBeyondcorpAppconnectionsV1AppConnection>,
-  errors: [NotFound, Forbidden],
-  serviceErrors: GcpServiceErrors,
-  protocol: GcpProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetProjectsLocationsAppConnections",
-}));
-
-export type GetProjectsLocationsAppConnectorsError = NotFound | Forbidden | GcpOpError;
-/** Gets details of a single AppConnector. */
-export const getProjectsLocationsAppConnectors: API.OperationMethod<
-  GetProjectsLocationsAppConnectorsRequest,
-  GoogleCloudBeyondcorpAppconnectorsV1AppConnector,
-  GetProjectsLocationsAppConnectorsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<GetProjectsLocationsAppConnectorsRequest>,
-  output: __S(276, __c17, 4) as any as S.Schema<GoogleCloudBeyondcorpAppconnectorsV1AppConnector>,
-  errors: [NotFound, Forbidden],
-  serviceErrors: GcpServiceErrors,
-  protocol: GcpProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetProjectsLocationsAppConnectors",
-}));
-
-export type GetProjectsLocationsAppGatewaysError = NotFound | Forbidden | GcpOpError;
-/** Gets details of a single AppGateway. */
-export const getProjectsLocationsAppGateways: API.OperationMethod<
-  GetProjectsLocationsAppGatewaysRequest,
-  AppGateway,
-  GetProjectsLocationsAppGatewaysError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<GetProjectsLocationsAppGatewaysRequest>,
-  output: __S(306, __c19, 2) as any as S.Schema<AppGateway>,
-  errors: [NotFound, Forbidden],
-  serviceErrors: GcpServiceErrors,
-  protocol: GcpProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetProjectsLocationsAppGateways",
 }));
 
 export type GetProjectsLocationsOperationsError = NotFound | Forbidden | GcpOpError;
@@ -1495,8 +932,8 @@ export const getProjectsLocationsOperations: API.OperationMethod<
   GetProjectsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<GetProjectsLocationsOperationsRequest>,
-  output: __S(914, __c57, 2) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(128, __c8, 0) as any as S.Schema<GetProjectsLocationsOperationsRequest>,
+  output: __S(498, __c31, 2) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1513,10 +950,10 @@ export const getProjectsLocationsSecurityGateways: API.OperationMethod<
   GetProjectsLocationsSecurityGatewaysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<GetProjectsLocationsSecurityGatewaysRequest>,
+  input: __S(144, __c9, 0) as any as S.Schema<GetProjectsLocationsSecurityGatewaysRequest>,
   output: __S(
-    838,
-    __c52,
+    470,
+    __c29,
     6,
   ) as any as S.Schema<GoogleCloudBeyondcorpSecuritygatewaysV1SecurityGateway>,
   errors: [NotFound, Forbidden],
@@ -1539,13 +976,13 @@ export const getProjectsLocationsSecurityGatewaysApplications: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    352,
-    __c22,
+    160,
+    __c10,
     0,
   ) as any as S.Schema<GetProjectsLocationsSecurityGatewaysApplicationsRequest>,
   output: __S(
-    954,
-    __c59,
+    586,
+    __c36,
     10,
   ) as any as S.Schema<GoogleCloudBeyondcorpSecuritygatewaysV1Application>,
   errors: [NotFound, Forbidden],
@@ -1565,8 +1002,8 @@ export const listOrganizationsLocationsOperations: API.PaginatedOperationMethod<
   GcpOpContext,
   GoogleLongrunningListOperationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<ListOrganizationsLocationsOperationsRequest>,
-  output: __S(385, __c24, 1) as any as S.Schema<GoogleLongrunningListOperationsResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<ListOrganizationsLocationsOperationsRequest>,
+  output: __S(193, __c12, 1) as any as S.Schema<GoogleLongrunningListOperationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1585,82 +1022,14 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   GcpOpContext,
   GoogleCloudLocationListLocationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<ListProjectsLocationsRequest>,
-  output: __S(402, __c25, 2) as any as S.Schema<GoogleCloudLocationListLocationsResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<ListProjectsLocationsRequest>,
+  output: __S(210, __c13, 2) as any as S.Schema<GoogleCloudLocationListLocationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
-})) as any;
-
-export type ListProjectsLocationsAppConnectionsError = NotFound | Forbidden | GcpOpError;
-/** Lists AppConnections in a given project and location. */
-export const listProjectsLocationsAppConnections: API.PaginatedOperationMethod<
-  ListProjectsLocationsAppConnectionsRequest,
-  GoogleCloudBeyondcorpAppconnectionsV1ListAppConnectionsResponse,
-  ListProjectsLocationsAppConnectionsError,
-  GcpOpContext,
-  GoogleCloudBeyondcorpAppconnectionsV1ListAppConnectionsResponse
-> = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<ListProjectsLocationsAppConnectionsRequest>,
-  output: __S(
-    418,
-    __c26,
-    2,
-  ) as any as S.Schema<GoogleCloudBeyondcorpAppconnectionsV1ListAppConnectionsResponse>,
-  errors: [NotFound, Forbidden],
-  serviceErrors: GcpServiceErrors,
-  protocol: GcpProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListProjectsLocationsAppConnections",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
-})) as any;
-
-export type ListProjectsLocationsAppConnectorsError = NotFound | Forbidden | GcpOpError;
-/** Lists AppConnectors in a given project and location. */
-export const listProjectsLocationsAppConnectors: API.PaginatedOperationMethod<
-  ListProjectsLocationsAppConnectorsRequest,
-  GoogleCloudBeyondcorpAppconnectorsV1ListAppConnectorsResponse,
-  ListProjectsLocationsAppConnectorsError,
-  GcpOpContext,
-  GoogleCloudBeyondcorpAppconnectorsV1ListAppConnectorsResponse
-> = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<ListProjectsLocationsAppConnectorsRequest>,
-  output: __S(
-    434,
-    __c27,
-    2,
-  ) as any as S.Schema<GoogleCloudBeyondcorpAppconnectorsV1ListAppConnectorsResponse>,
-  errors: [NotFound, Forbidden],
-  serviceErrors: GcpServiceErrors,
-  protocol: GcpProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListProjectsLocationsAppConnectors",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
-})) as any;
-
-export type ListProjectsLocationsAppGatewaysError = NotFound | Forbidden | GcpOpError;
-/** Lists AppGateways in a given project and location. */
-export const listProjectsLocationsAppGateways: API.PaginatedOperationMethod<
-  ListProjectsLocationsAppGatewaysRequest,
-  ListAppGatewaysResponse,
-  ListProjectsLocationsAppGatewaysError,
-  GcpOpContext,
-  ListAppGatewaysResponse
-> = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<ListProjectsLocationsAppGatewaysRequest>,
-  output: __S(450, __c28, 2) as any as S.Schema<ListAppGatewaysResponse>,
-  errors: [NotFound, Forbidden],
-  serviceErrors: GcpServiceErrors,
-  protocol: GcpProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListProjectsLocationsAppGateways",
   pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
 })) as any;
 
@@ -1673,8 +1042,8 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   GcpOpContext,
   GoogleLongrunningListOperationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
-  output: __S(385, __c24, 1) as any as S.Schema<GoogleLongrunningListOperationsResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
+  output: __S(193, __c12, 1) as any as S.Schema<GoogleLongrunningListOperationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1693,10 +1062,10 @@ export const listProjectsLocationsSecurityGateways: API.PaginatedOperationMethod
   GcpOpContext,
   GoogleCloudBeyondcorpSecuritygatewaysV1ListSecurityGatewaysResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<ListProjectsLocationsSecurityGatewaysRequest>,
+  input: __S(240, __c15, 0) as any as S.Schema<ListProjectsLocationsSecurityGatewaysRequest>,
   output: __S(
-    482,
-    __c30,
+    242,
+    __c15,
     2,
   ) as any as S.Schema<GoogleCloudBeyondcorpSecuritygatewaysV1ListSecurityGatewaysResponse>,
   errors: [NotFound, Forbidden],
@@ -1721,13 +1090,13 @@ export const listProjectsLocationsSecurityGatewaysApplications: API.PaginatedOpe
   GoogleCloudBeyondcorpSecuritygatewaysV1ListApplicationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    496,
-    __c31,
+    256,
+    __c16,
     0,
   ) as any as S.Schema<ListProjectsLocationsSecurityGatewaysApplicationsRequest>,
   output: __S(
-    498,
-    __c31,
+    258,
+    __c16,
     2,
   ) as any as S.Schema<GoogleCloudBeyondcorpSecuritygatewaysV1ListApplicationsResponse>,
   errors: [NotFound, Forbidden],
@@ -1752,8 +1121,8 @@ export const patchProjectsLocationsSecurityGateways: API.OperationMethod<
   PatchProjectsLocationsSecurityGatewaysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<PatchProjectsLocationsSecurityGatewaysRequest>,
-  output: __S(914, __c57, 2) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(272, __c17, 0) as any as S.Schema<PatchProjectsLocationsSecurityGatewaysRequest>,
+  output: __S(498, __c31, 2) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1776,139 +1145,17 @@ export const patchProjectsLocationsSecurityGatewaysApplications: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    528,
-    __c33,
+    288,
+    __c18,
     0,
   ) as any as S.Schema<PatchProjectsLocationsSecurityGatewaysApplicationsRequest>,
-  output: __S(914, __c57, 2) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(498, __c31, 2) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PatchProjectsLocationsSecurityGatewaysApplications",
-}));
-
-export type ResolveInstanceConfigProjectsLocationsAppConnectorsError =
-  | NotFound
-  | Forbidden
-  | GcpOpError;
-/** Gets instance configuration for a given AppConnector. An internal method called by a AppConnector to get its container config. */
-export const resolveInstanceConfigProjectsLocationsAppConnectors: API.OperationMethod<
-  ResolveInstanceConfigProjectsLocationsAppConnectorsRequest,
-  GoogleCloudBeyondcorpAppconnectorsV1ResolveInstanceConfigResponse,
-  ResolveInstanceConfigProjectsLocationsAppConnectorsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(
-    544,
-    __c34,
-    0,
-  ) as any as S.Schema<ResolveInstanceConfigProjectsLocationsAppConnectorsRequest>,
-  output: __S(
-    549,
-    __c34,
-    5,
-  ) as any as S.Schema<GoogleCloudBeyondcorpAppconnectorsV1ResolveInstanceConfigResponse>,
-  errors: [NotFound, Forbidden],
-  serviceErrors: GcpServiceErrors,
-  protocol: GcpProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ResolveInstanceConfigProjectsLocationsAppConnectors",
-}));
-
-export type ResolveProjectsLocationsAppConnectionsError = NotFound | Forbidden | GcpOpError;
-/** Resolves AppConnections details for a given AppConnector. An internal method called by a connector to find AppConnections to connect to. */
-export const resolveProjectsLocationsAppConnections: API.PaginatedOperationMethod<
-  ResolveProjectsLocationsAppConnectionsRequest,
-  GoogleCloudBeyondcorpAppconnectionsV1ResolveAppConnectionsResponse,
-  ResolveProjectsLocationsAppConnectionsError,
-  GcpOpContext,
-  GoogleCloudBeyondcorpAppconnectionsV1ResolveAppConnectionsResponse
-> = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<ResolveProjectsLocationsAppConnectionsRequest>,
-  output: __S(
-    563,
-    __c35,
-    3,
-  ) as any as S.Schema<GoogleCloudBeyondcorpAppconnectionsV1ResolveAppConnectionsResponse>,
-  errors: [NotFound, Forbidden],
-  serviceErrors: GcpServiceErrors,
-  protocol: GcpProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ResolveProjectsLocationsAppConnections",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
-})) as any;
-
-export type SetIamPolicyProjectsLocationsAppConnectionsError =
-  | NotFound
-  | Forbidden
-  | BadRequest
-  | Conflict
-  | GcpOpError;
-/** Sets the access control policy on the specified resource. Replaces any existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors. */
-export const setIamPolicyProjectsLocationsAppConnections: API.OperationMethod<
-  SetIamPolicyProjectsLocationsAppConnectionsRequest,
-  GoogleIamV1Policy,
-  SetIamPolicyProjectsLocationsAppConnectionsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<SetIamPolicyProjectsLocationsAppConnectionsRequest>,
-  output: __S(103, __c6, 7) as any as S.Schema<GoogleIamV1Policy>,
-  errors: [NotFound, Forbidden, BadRequest, Conflict],
-  serviceErrors: GcpServiceErrors,
-  protocol: GcpProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "SetIamPolicyProjectsLocationsAppConnections",
-}));
-
-export type SetIamPolicyProjectsLocationsAppConnectorsError =
-  | NotFound
-  | Forbidden
-  | BadRequest
-  | Conflict
-  | GcpOpError;
-/** Sets the access control policy on the specified resource. Replaces any existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors. */
-export const setIamPolicyProjectsLocationsAppConnectors: API.OperationMethod<
-  SetIamPolicyProjectsLocationsAppConnectorsRequest,
-  GoogleIamV1Policy,
-  SetIamPolicyProjectsLocationsAppConnectorsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<SetIamPolicyProjectsLocationsAppConnectorsRequest>,
-  output: __S(103, __c6, 7) as any as S.Schema<GoogleIamV1Policy>,
-  errors: [NotFound, Forbidden, BadRequest, Conflict],
-  serviceErrors: GcpServiceErrors,
-  protocol: GcpProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "SetIamPolicyProjectsLocationsAppConnectors",
-}));
-
-export type SetIamPolicyProjectsLocationsAppGatewaysError =
-  | NotFound
-  | Forbidden
-  | BadRequest
-  | Conflict
-  | GcpOpError;
-/** Sets the access control policy on the specified resource. Replaces any existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors. */
-export const setIamPolicyProjectsLocationsAppGateways: API.OperationMethod<
-  SetIamPolicyProjectsLocationsAppGatewaysRequest,
-  GoogleIamV1Policy,
-  SetIamPolicyProjectsLocationsAppGatewaysError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<SetIamPolicyProjectsLocationsAppGatewaysRequest>,
-  output: __S(103, __c6, 7) as any as S.Schema<GoogleIamV1Policy>,
-  errors: [NotFound, Forbidden, BadRequest, Conflict],
-  serviceErrors: GcpServiceErrors,
-  protocol: GcpProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "SetIamPolicyProjectsLocationsAppGateways",
 }));
 
 export type SetIamPolicyProjectsLocationsSecurityGatewaysError =
@@ -1925,11 +1172,11 @@ export const setIamPolicyProjectsLocationsSecurityGateways: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    672,
-    __c42,
+    304,
+    __c19,
     0,
   ) as any as S.Schema<SetIamPolicyProjectsLocationsSecurityGatewaysRequest>,
-  output: __S(103, __c6, 7) as any as S.Schema<GoogleIamV1Policy>,
+  output: __S(55, __c3, 7) as any as S.Schema<GoogleIamV1Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1952,98 +1199,17 @@ export const setIamPolicyProjectsLocationsSecurityGatewaysApplications: API.Oper
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    688,
-    __c43,
+    336,
+    __c21,
     0,
   ) as any as S.Schema<SetIamPolicyProjectsLocationsSecurityGatewaysApplicationsRequest>,
-  output: __S(103, __c6, 7) as any as S.Schema<GoogleIamV1Policy>,
+  output: __S(55, __c3, 7) as any as S.Schema<GoogleIamV1Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SetIamPolicyProjectsLocationsSecurityGatewaysApplications",
-}));
-
-export type TestIamPermissionsProjectsLocationsAppConnectionsError =
-  | NotFound
-  | Forbidden
-  | BadRequest
-  | Conflict
-  | GcpOpError;
-/** Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may "fail open" without warning. */
-export const testIamPermissionsProjectsLocationsAppConnections: API.OperationMethod<
-  TestIamPermissionsProjectsLocationsAppConnectionsRequest,
-  GoogleIamV1TestIamPermissionsResponse,
-  TestIamPermissionsProjectsLocationsAppConnectionsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(
-    704,
-    __c44,
-    0,
-  ) as any as S.Schema<TestIamPermissionsProjectsLocationsAppConnectionsRequest>,
-  output: __S(720, __c45, 0) as any as S.Schema<GoogleIamV1TestIamPermissionsResponse>,
-  errors: [NotFound, Forbidden, BadRequest, Conflict],
-  serviceErrors: GcpServiceErrors,
-  protocol: GcpProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "TestIamPermissionsProjectsLocationsAppConnections",
-}));
-
-export type TestIamPermissionsProjectsLocationsAppConnectorsError =
-  | NotFound
-  | Forbidden
-  | BadRequest
-  | Conflict
-  | GcpOpError;
-/** Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may "fail open" without warning. */
-export const testIamPermissionsProjectsLocationsAppConnectors: API.OperationMethod<
-  TestIamPermissionsProjectsLocationsAppConnectorsRequest,
-  GoogleIamV1TestIamPermissionsResponse,
-  TestIamPermissionsProjectsLocationsAppConnectorsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(
-    736,
-    __c46,
-    0,
-  ) as any as S.Schema<TestIamPermissionsProjectsLocationsAppConnectorsRequest>,
-  output: __S(720, __c45, 0) as any as S.Schema<GoogleIamV1TestIamPermissionsResponse>,
-  errors: [NotFound, Forbidden, BadRequest, Conflict],
-  serviceErrors: GcpServiceErrors,
-  protocol: GcpProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "TestIamPermissionsProjectsLocationsAppConnectors",
-}));
-
-export type TestIamPermissionsProjectsLocationsAppGatewaysError =
-  | NotFound
-  | Forbidden
-  | BadRequest
-  | Conflict
-  | GcpOpError;
-/** Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may "fail open" without warning. */
-export const testIamPermissionsProjectsLocationsAppGateways: API.OperationMethod<
-  TestIamPermissionsProjectsLocationsAppGatewaysRequest,
-  GoogleIamV1TestIamPermissionsResponse,
-  TestIamPermissionsProjectsLocationsAppGatewaysError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(
-    752,
-    __c47,
-    0,
-  ) as any as S.Schema<TestIamPermissionsProjectsLocationsAppGatewaysRequest>,
-  output: __S(720, __c45, 0) as any as S.Schema<GoogleIamV1TestIamPermissionsResponse>,
-  errors: [NotFound, Forbidden, BadRequest, Conflict],
-  serviceErrors: GcpServiceErrors,
-  protocol: GcpProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "TestIamPermissionsProjectsLocationsAppGateways",
 }));
 
 export type TestIamPermissionsProjectsLocationsSecurityGatewaysError =
@@ -2060,11 +1226,11 @@ export const testIamPermissionsProjectsLocationsSecurityGateways: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    768,
-    __c48,
+    352,
+    __c22,
     0,
   ) as any as S.Schema<TestIamPermissionsProjectsLocationsSecurityGatewaysRequest>,
-  output: __S(720, __c45, 0) as any as S.Schema<GoogleIamV1TestIamPermissionsResponse>,
+  output: __S(368, __c23, 0) as any as S.Schema<GoogleIamV1TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2087,11 +1253,11 @@ export const testIamPermissionsProjectsLocationsSecurityGatewaysApplications: AP
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    784,
-    __c49,
+    384,
+    __c24,
     0,
   ) as any as S.Schema<TestIamPermissionsProjectsLocationsSecurityGatewaysApplicationsRequest>,
-  output: __S(720, __c45, 0) as any as S.Schema<GoogleIamV1TestIamPermissionsResponse>,
+  output: __S(368, __c23, 0) as any as S.Schema<GoogleIamV1TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2116,7 +1282,7 @@ function __c0(j: number): any {
             baseUrl: "https://beyondcorp.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteProjectsLocationsAppConnectorsRequest" });
+      ).annotate({ identifier: "DeleteProjectsLocationsSecurityGatewaysRequest" });
   }
 }
 function __c1(j: number): any {
@@ -2124,61 +1290,9 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          requestId: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "v1/{+name}",
-            baseUrl: "https://beyondcorp.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteProjectsLocationsAppGatewaysRequest" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "v1/{+name}",
-            baseUrl: "https://beyondcorp.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteProjectsLocationsOperationsRequest" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           name: S.String.pipe(T.Label()),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "v1/{+name}",
-            baseUrl: "https://beyondcorp.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteProjectsLocationsSecurityGatewaysRequest" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          requestId: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2189,114 +1303,13 @@ function __c4(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsSecurityGatewaysApplicationsRequest" });
   }
 }
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          resource: S.String.pipe(T.Label()),
-          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1/{+resource}:getIamPolicy",
-            baseUrl: "https://beyondcorp.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "GetIamPolicyProjectsLocationsAppConnectionsRequest" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          exemptedMembers: S.optional(__S(848, __c53, 0)),
-          logType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleIamV1AuditLogConfig" });
-    case 1:
-      return S.Array(__S(96, __c6, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          service: S.optional(S.String),
-          auditLogConfigs: S.optional(__S(97, __c6, 1)),
-        }),
-      ).annotate({ identifier: "GoogleIamV1AuditConfig" });
-    case 3:
-      return S.Array(__S(98, __c6, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          expression: S.optional(S.String),
-          description: S.optional(S.String),
-          location: S.optional(S.String),
-          title: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleTypeExpr" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          members: S.optional(__S(848, __c53, 0)),
-          role: S.optional(S.String),
-          condition: S.optional(__S(100, __c6, 4)),
-        }),
-      ).annotate({ identifier: "GoogleIamV1Binding" });
-    case 6:
-      return S.Array(__S(101, __c6, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          auditConfigs: S.optional(__S(99, __c6, 3)),
-          etag: S.optional(S.String),
-          bindings: S.optional(__S(102, __c6, 6)),
-          version: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GoogleIamV1Policy" });
-  }
-}
-function __c7(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1/{+resource}:getIamPolicy",
-            baseUrl: "https://beyondcorp.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "GetIamPolicyProjectsLocationsAppConnectorsRequest" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
-          resource: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1/{+resource}:getIamPolicy",
-            baseUrl: "https://beyondcorp.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "GetIamPolicyProjectsLocationsAppGatewaysRequest" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          resource: S.String.pipe(T.Label()),
-          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2307,7 +1320,57 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetIamPolicyProjectsLocationsSecurityGatewaysRequest" });
   }
 }
-function __c10(j: number): any {
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          expression: S.optional(S.String),
+          title: S.optional(S.String),
+          description: S.optional(S.String),
+          location: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleTypeExpr" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          role: S.optional(S.String),
+          condition: S.optional(__S(48, __c3, 0)),
+          members: S.optional(__S(512, __c32, 0)),
+        }),
+      ).annotate({ identifier: "GoogleIamV1Binding" });
+    case 2:
+      return S.Array(__S(49, __c3, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          exemptedMembers: S.optional(__S(512, __c32, 0)),
+          logType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleIamV1AuditLogConfig" });
+    case 4:
+      return S.Array(__S(51, __c3, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          service: S.optional(S.String),
+          auditLogConfigs: S.optional(__S(52, __c3, 4)),
+        }),
+      ).annotate({ identifier: "GoogleIamV1AuditConfig" });
+    case 6:
+      return S.Array(__S(53, __c3, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          bindings: S.optional(__S(50, __c3, 2)),
+          auditConfigs: S.optional(__S(54, __c3, 6)),
+          etag: S.optional(S.String),
+          version: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GoogleIamV1Policy" });
+  }
+}
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2326,7 +1389,7 @@ function __c10(j: number): any {
       });
   }
 }
-function __c11(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2342,7 +1405,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetOrganizationsLocationsOperationsRequest" });
   }
 }
-function __c12(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2358,185 +1421,21 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsRequest" });
   }
 }
-function __c13(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          labels: S.optional(__S(864, __c54, 0)),
-          locationId: S.optional(S.String),
           displayName: S.optional(S.String),
-          metadata: S.optional(__S(896, __c56, 0)),
+          labels: S.optional(__S(528, __c33, 0)),
+          metadata: S.optional(__S(480, __c30, 0)),
+          name: S.optional(S.String),
+          locationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudLocationLocation" });
   }
 }
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1/{+name}",
-            baseUrl: "https://beyondcorp.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "GetProjectsLocationsAppConnectionsRequest" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          host: S.optional(S.String),
-          port: S.optional(S.Number),
-        }),
-      ).annotate({
-        identifier: "GoogleCloudBeyondcorpAppconnectionsV1AppConnectionApplicationEndpoint",
-      });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          l7psc: S.optional(S.String),
-          uri: S.optional(S.String),
-          appGateway: S.optional(S.String),
-          type: S.optional(S.String),
-          ingressPort: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GoogleCloudBeyondcorpAppconnectionsV1AppConnectionGateway" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          connectors: S.optional(__S(848, __c53, 0)),
-          labels: S.optional(__S(864, __c54, 0)),
-          applicationEndpoint: S.optional(__S(240, __c15, 0)),
-          state: S.optional(S.String),
-          createTime: S.optional(S.String),
-          satisfiesPzs: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          displayName: S.optional(S.String),
-          uid: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          satisfiesPzi: S.optional(S.Boolean),
-          type: S.optional(S.String),
-          gateway: S.optional(__S(241, __c15, 1)),
-        }),
-      ).annotate({ identifier: "GoogleCloudBeyondcorpAppconnectionsV1AppConnection" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1/{+name}",
-            baseUrl: "https://beyondcorp.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "GetProjectsLocationsAppConnectorsRequest" });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          email: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier: "GoogleCloudBeyondcorpAppconnectorsV1AppConnectorPrincipalInfoServiceAccount",
-      });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          serviceAccount: S.optional(__S(272, __c17, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudBeyondcorpAppconnectorsV1AppConnectorPrincipalInfo" });
-    case 2:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(275, __c17, 3)));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          time: S.optional(S.String),
-          resource: S.optional(__S(896, __c56, 0)),
-          status: S.optional(S.String),
-          sub: S.optional(__S(274, __c17, 2)),
-        }),
-      ).annotate({ identifier: "GoogleCloudBeyondcorpAppconnectorsV1ResourceInfo" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          principalInfo: S.optional(__S(273, __c17, 1)),
-          name: S.optional(S.String),
-          labels: S.optional(__S(864, __c54, 0)),
-          state: S.optional(S.String),
-          uid: S.optional(S.String),
-          resourceInfo: S.optional(__S(275, __c17, 3)),
-          updateTime: S.optional(S.String),
-          createTime: S.optional(S.String),
-          displayName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudBeyondcorpAppconnectorsV1AppConnector" });
-  }
-}
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1/{+name}",
-            baseUrl: "https://beyondcorp.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "GetProjectsLocationsAppGatewaysRequest" });
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pscUri: S.optional(S.String),
-          ingressPort: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "AllocatedConnection" });
-    case 1:
-      return S.Array(__S(304, __c19, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          uid: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          displayName: S.optional(S.String),
-          uri: S.optional(S.String),
-          state: S.optional(S.String),
-          type: S.optional(S.String),
-          satisfiesPzi: S.optional(S.Boolean),
-          satisfiesPzs: S.optional(S.Boolean),
-          labels: S.optional(__S(864, __c54, 0)),
-          name: S.optional(S.String),
-          allocatedConnections: S.optional(__S(305, __c19, 1)),
-          createTime: S.optional(S.String),
-          hostType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AppGateway" });
-  }
-}
-function __c20(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2552,7 +1451,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsOperationsRequest" });
   }
 }
-function __c21(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2568,7 +1467,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsSecurityGatewaysRequest" });
   }
 }
-function __c22(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2584,15 +1483,15 @@ function __c22(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsSecurityGatewaysApplicationsRequest" });
   }
 }
-function __c23(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2604,30 +1503,30 @@ function __c23(j: number): any {
       ).annotate({ identifier: "ListOrganizationsLocationsOperationsRequest" });
   }
 }
-function __c24(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(914, __c57, 2));
+      return S.Array(__S(498, __c31, 2));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(384, __c24, 0)),
+          unreachable: S.optional(__S(512, __c32, 0)),
+          operations: S.optional(__S(192, __c12, 0)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(848, __c53, 0)),
         }),
       ).annotate({ identifier: "GoogleLongrunningListOperationsResponse" });
   }
 }
-function __c25(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(512, __c32, 0).pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          extraLocationTypes: S.optional(__S(848, __c53, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2637,116 +1536,26 @@ function __c25(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsRequest" });
     case 1:
-      return S.Array(__S(208, __c13, 0));
+      return S.Array(__S(112, __c7, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          locations: S.optional(__S(401, __c25, 1)),
+          locations: S.optional(__S(209, __c13, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudLocationListLocationsResponse" });
   }
 }
-function __c26(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1/{+parent}/appConnections",
-            baseUrl: "https://beyondcorp.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ListProjectsLocationsAppConnectionsRequest" });
-    case 1:
-      return S.Array(__S(242, __c15, 2));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          nextPageToken: S.optional(S.String),
-          appConnections: S.optional(__S(417, __c26, 1)),
-          unreachable: S.optional(__S(848, __c53, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudBeyondcorpAppconnectionsV1ListAppConnectionsResponse" });
-  }
-}
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1/{+parent}/appConnectors",
-            baseUrl: "https://beyondcorp.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ListProjectsLocationsAppConnectorsRequest" });
-    case 1:
-      return S.Array(__S(276, __c17, 4));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          appConnectors: S.optional(__S(433, __c27, 1)),
-          nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(848, __c53, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudBeyondcorpAppconnectorsV1ListAppConnectorsResponse" });
-  }
-}
-function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1/{+parent}/appGateways",
-            baseUrl: "https://beyondcorp.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ListProjectsLocationsAppGatewaysRequest" });
-    case 1:
-      return S.Array(__S(306, __c19, 2));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          appGateways: S.optional(__S(449, __c28, 1)),
-          nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(848, __c53, 0)),
-        }),
-      ).annotate({ identifier: "ListAppGatewaysResponse" });
-  }
-}
-function __c29(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2757,16 +1566,16 @@ function __c29(j: number): any {
       ).annotate({ identifier: "ListProjectsLocationsOperationsRequest" });
   }
 }
-function __c30(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2776,29 +1585,29 @@ function __c30(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsSecurityGatewaysRequest" });
     case 1:
-      return S.Array(__S(838, __c52, 6));
+      return S.Array(__S(470, __c29, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          securityGateways: S.optional(__S(481, __c30, 1)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(848, __c53, 0)),
+          unreachable: S.optional(__S(512, __c32, 0)),
+          securityGateways: S.optional(__S(241, __c15, 1)),
         }),
       ).annotate({
         identifier: "GoogleCloudBeyondcorpSecuritygatewaysV1ListSecurityGatewaysResponse",
       });
   }
 }
-function __c31(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2808,27 +1617,27 @@ function __c31(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsSecurityGatewaysApplicationsRequest" });
     case 1:
-      return S.Array(__S(954, __c59, 10));
+      return S.Array(__S(586, __c36, 10));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          applications: S.optional(__S(497, __c31, 1)),
-          unreachable: S.optional(__S(848, __c53, 0)),
+          unreachable: S.optional(__S(512, __c32, 0)),
           nextPageToken: S.optional(S.String),
+          applications: S.optional(__S(257, __c16, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudBeyondcorpSecuritygatewaysV1ListApplicationsResponse" });
   }
 }
-function __c32(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(838, __c52, 6),
+          __S(470, __c29, 6),
           S.Struct({
+            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2840,16 +1649,16 @@ function __c32(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsSecurityGatewaysRequest" });
   }
 }
-function __c33(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(954, __c59, 10),
+          __S(586, __c36, 10),
           S.Struct({
-            requestId: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2861,201 +1670,12 @@ function __c33(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsSecurityGatewaysApplicationsRequest" });
   }
 }
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          appConnector: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1/{+appConnector}:resolveInstanceConfig",
-            baseUrl: "https://beyondcorp.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ResolveInstanceConfigProjectsLocationsAppConnectorsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          targetImage: S.optional(S.String),
-          stableImage: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudBeyondcorpAppconnectorsV1ImageConfig" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          pubsubSubscription: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier:
-          "GoogleCloudBeyondcorpAppconnectorsV1NotificationConfigCloudPubSubNotificationConfig",
-      });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          pubsubNotification: S.optional(__S(546, __c34, 2)),
-        }),
-      ).annotate({ identifier: "GoogleCloudBeyondcorpAppconnectorsV1NotificationConfig" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          sequenceNumber: S.optional(S.String),
-          instanceConfig: S.optional(__S(896, __c56, 0)),
-          imageConfig: S.optional(__S(545, __c34, 1)),
-          notificationConfig: S.optional(__S(547, __c34, 3)),
-        }),
-      ).annotate({ identifier: "GoogleCloudBeyondcorpAppconnectorsV1AppConnectorInstanceConfig" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          instanceConfig: S.optional(__S(548, __c34, 4)),
-        }),
-      ).annotate({
-        identifier: "GoogleCloudBeyondcorpAppconnectorsV1ResolveInstanceConfigResponse",
-      });
-  }
-}
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          appConnectorId: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1/{+parent}/appConnections:resolve",
-            baseUrl: "https://beyondcorp.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ResolveProjectsLocationsAppConnectionsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          appConnection: S.optional(__S(242, __c15, 2)),
-          recentMigVms: S.optional(__S(848, __c53, 0)),
-        }),
-      ).annotate({
-        identifier:
-          "GoogleCloudBeyondcorpAppconnectionsV1ResolveAppConnectionsResponseAppConnectionDetails",
-      });
-    case 2:
-      return S.Array(__S(561, __c35, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          nextPageToken: S.optional(S.String),
-          appConnectionDetails: S.optional(__S(562, __c35, 2)),
-          unreachable: S.optional(__S(848, __c53, 0)),
-        }),
-      ).annotate({
-        identifier: "GoogleCloudBeyondcorpAppconnectionsV1ResolveAppConnectionsResponse",
-      });
-  }
-}
-function __c36(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-          body: S.optional(__S(592, __c37, 0).pipe(T.HttpBody())),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "v1/{+name}:cancel",
-            baseUrl: "https://beyondcorp.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "CancelOrganizationsLocationsOperationsRequest" });
-  }
-}
-function __c37(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({
-        identifier: "GoogleLongrunningCancelOperationRequest",
-      });
-  }
-}
-function __c38(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(624, __c39, 0),
-          S.Struct({
-            resource: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "v1/{+resource}:setIamPolicy",
-            baseUrl: "https://beyondcorp.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "SetIamPolicyProjectsLocationsAppConnectionsRequest" });
-  }
-}
-function __c39(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          updateMask: S.optional(S.String),
-          policy: S.optional(__S(103, __c6, 7)),
-        }),
-      ).annotate({ identifier: "GoogleIamV1SetIamPolicyRequest" });
-  }
-}
-function __c40(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(624, __c39, 0),
-          S.Struct({
-            resource: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "v1/{+resource}:setIamPolicy",
-            baseUrl: "https://beyondcorp.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "SetIamPolicyProjectsLocationsAppConnectorsRequest" });
-  }
-}
-function __c41(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(624, __c39, 0),
-          S.Struct({
-            resource: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "v1/{+resource}:setIamPolicy",
-            baseUrl: "https://beyondcorp.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "SetIamPolicyProjectsLocationsAppGatewaysRequest" });
-  }
-}
-function __c42(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(624, __c39, 0),
+          __S(320, __c20, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -3069,12 +1689,23 @@ function __c42(j: number): any {
       ).annotate({ identifier: "SetIamPolicyProjectsLocationsSecurityGatewaysRequest" });
   }
 }
-function __c43(j: number): any {
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          updateMask: S.optional(S.String),
+          policy: S.optional(__S(55, __c3, 7)),
+        }),
+      ).annotate({ identifier: "GoogleIamV1SetIamPolicyRequest" });
+  }
+}
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(624, __c39, 0),
+          __S(320, __c20, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -3090,79 +1721,12 @@ function __c43(j: number): any {
       });
   }
 }
-function __c44(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(720, __c45, 0),
-          S.Struct({
-            resource: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "v1/{+resource}:testIamPermissions",
-            baseUrl: "https://beyondcorp.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "TestIamPermissionsProjectsLocationsAppConnectionsRequest" });
-  }
-}
-function __c45(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          permissions: S.optional(__S(848, __c53, 0)),
-        }),
-      ).annotate({ identifier: "GoogleIamV1TestIamPermissionsRequest" });
-  }
-}
-function __c46(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(720, __c45, 0),
-          S.Struct({
-            resource: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "v1/{+resource}:testIamPermissions",
-            baseUrl: "https://beyondcorp.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "TestIamPermissionsProjectsLocationsAppConnectorsRequest" });
-  }
-}
-function __c47(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(720, __c45, 0),
-          S.Struct({
-            resource: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "v1/{+resource}:testIamPermissions",
-            baseUrl: "https://beyondcorp.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "TestIamPermissionsProjectsLocationsAppGatewaysRequest" });
-  }
-}
-function __c48(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(720, __c45, 0),
+          __S(368, __c23, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -3176,12 +1740,22 @@ function __c48(j: number): any {
       ).annotate({ identifier: "TestIamPermissionsProjectsLocationsSecurityGatewaysRequest" });
   }
 }
-function __c49(j: number): any {
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          permissions: S.optional(__S(512, __c32, 0)),
+        }),
+      ).annotate({ identifier: "GoogleIamV1TestIamPermissionsRequest" });
+  }
+}
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(720, __c45, 0),
+          __S(368, __c23, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -3197,13 +1771,38 @@ function __c49(j: number): any {
       });
   }
 }
-function __c50(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(592, __c37, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(416, __c26, 0).pipe(T.HttpBody())),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "v1/{+name}:cancel",
+            baseUrl: "https://beyondcorp.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "CancelOrganizationsLocationsOperationsRequest" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "GoogleLongrunningCancelOperationRequest",
+      });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+          body: S.optional(__S(416, __c26, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3214,15 +1813,15 @@ function __c50(j: number): any {
       ).annotate({ identifier: "CancelProjectsLocationsOperationsRequest" });
   }
 }
-function __c51(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(838, __c52, 6),
+          __S(470, __c29, 6),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             securityGatewayId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -3235,9 +1834,23 @@ function __c51(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsSecurityGatewaysRequest" });
   }
 }
-function __c52(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          assignedIps: S.optional(__S(512, __c32, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudBeyondcorpSecuritygatewaysV1InternetGateway" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          internetGateway: S.optional(__S(464, __c29, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudBeyondcorpSecuritygatewaysV1Hub" });
+    case 2:
+      return S.Record(S.String, __S(465, __c29, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           path: S.optional(S.String),
@@ -3246,132 +1859,118 @@ function __c52(j: number): any {
         identifier:
           "GoogleCloudBeyondcorpSecuritygatewaysV1ServiceDiscoveryApiGatewayOperationDescriptor",
       });
-    case 1:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          resourceOverride: S.optional(__S(832, __c52, 0)),
+          resourceOverride: S.optional(__S(467, __c29, 3)),
         }),
       ).annotate({
         identifier: "GoogleCloudBeyondcorpSecuritygatewaysV1ServiceDiscoveryApiGateway",
       });
-    case 2:
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          apiGateway: S.optional(__S(833, __c52, 1)),
+          apiGateway: S.optional(__S(468, __c29, 4)),
         }),
       ).annotate({ identifier: "GoogleCloudBeyondcorpSecuritygatewaysV1ServiceDiscovery" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          assignedIps: S.optional(__S(848, __c53, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudBeyondcorpSecuritygatewaysV1InternetGateway" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          internetGateway: S.optional(__S(835, __c52, 3)),
-        }),
-      ).annotate({ identifier: "GoogleCloudBeyondcorpSecuritygatewaysV1Hub" });
-    case 5:
-      return S.Record(S.String, __S(836, __c52, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          delegatingServiceAccount: S.optional(S.String),
-          externalIps: S.optional(__S(848, __c53, 0)),
-          serviceDiscovery: S.optional(__S(834, __c52, 2)),
-          hubs: S.optional(__S(837, __c52, 5)),
-          state: S.optional(S.String),
-          name: S.optional(S.String),
-          proxyProtocolConfig: S.optional(__S(882, __c55, 2)),
-          createTime: S.optional(S.String),
-          logging: S.optional(__S(592, __c37, 0)),
           displayName: S.optional(S.String),
+          hubs: S.optional(__S(466, __c29, 2)),
+          logging: S.optional(__S(416, __c26, 0)),
+          proxyProtocolConfig: S.optional(__S(546, __c34, 2)),
+          externalIps: S.optional(__S(512, __c32, 0)),
+          serviceDiscovery: S.optional(__S(469, __c29, 5)),
+          delegatingServiceAccount: S.optional(S.String),
+          state: S.optional(S.String),
+          createTime: S.optional(S.String),
+          name: S.optional(S.String),
           updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudBeyondcorpSecuritygatewaysV1SecurityGateway" });
   }
 }
-function __c53(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c54(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.String);
-  }
-}
-function __c55(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          outputType: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier: "GoogleCloudBeyondcorpSecuritygatewaysV1ContextualHeadersDelegatedDeviceInfo",
-      });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          outputType: S.optional(S.String),
-          deviceInfo: S.optional(__S(880, __c55, 0)),
-          groupInfo: S.optional(__S(880, __c55, 0)),
-          userInfo: S.optional(__S(880, __c55, 0)),
-          dispatchInfo: S.optional(__S(880, __c55, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudBeyondcorpSecuritygatewaysV1ContextualHeaders" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          contextualHeaders: S.optional(__S(881, __c55, 1)),
-          allowedClientHeaders: S.optional(__S(848, __c53, 0)),
-          metadataHeaders: S.optional(__S(864, __c54, 0)),
-          gatewayIdentity: S.optional(S.String),
-          clientIp: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GoogleCloudBeyondcorpSecuritygatewaysV1ProxyProtocolConfig" });
-  }
-}
-function __c56(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c57(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(896, __c56, 0));
+      return S.Array(__S(480, __c30, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
+          details: S.optional(__S(496, __c31, 0)),
           code: S.optional(S.Number),
-          details: S.optional(__S(912, __c57, 0)),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleRpcStatus" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          error: S.optional(__S(913, __c57, 1)),
-          response: S.optional(__S(896, __c56, 0)),
-          metadata: S.optional(__S(896, __c56, 0)),
           done: S.optional(S.Boolean),
+          error: S.optional(__S(497, __c31, 1)),
+          name: S.optional(S.String),
+          metadata: S.optional(__S(480, __c30, 0)),
+          response: S.optional(__S(480, __c30, 0)),
         }),
       ).annotate({ identifier: "GoogleLongrunningOperation" });
   }
 }
-function __c58(j: number): any {
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.String);
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          outputType: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "GoogleCloudBeyondcorpSecuritygatewaysV1ContextualHeadersDelegatedGroupInfo",
+      });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          groupInfo: S.optional(__S(544, __c34, 0)),
+          outputType: S.optional(S.String),
+          deviceInfo: S.optional(__S(544, __c34, 0)),
+          userInfo: S.optional(__S(544, __c34, 0)),
+          dispatchInfo: S.optional(__S(544, __c34, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudBeyondcorpSecuritygatewaysV1ContextualHeaders" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          allowedClientHeaders: S.optional(__S(512, __c32, 0)),
+          contextualHeaders: S.optional(__S(545, __c34, 1)),
+          metadataHeaders: S.optional(__S(528, __c33, 0)),
+          clientIp: S.optional(S.Boolean),
+          gatewayIdentity: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudBeyondcorpSecuritygatewaysV1ProxyProtocolConfig" });
+  }
+}
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(954, __c59, 10),
+          __S(586, __c36, 10),
           S.Struct({
             parent: S.String.pipe(T.Label()),
             applicationId: S.optional(S.String.pipe(T.Query())),
@@ -3387,7 +1986,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsSecurityGatewaysApplicationsRequest" });
   }
 }
-function __c59(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3397,11 +1996,11 @@ function __c59(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudBeyondcorpSecuritygatewaysV1Endpoint" });
     case 1:
-      return S.Array(__S(944, __c59, 0));
+      return S.Array(__S(576, __c36, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          endpoints: S.optional(__S(945, __c59, 1)),
+          endpoints: S.optional(__S(577, __c36, 1)),
         }),
       ).annotate({
         identifier: "GoogleCloudBeyondcorpSecuritygatewaysV1ApplicationUpstreamExternal",
@@ -3409,46 +2008,46 @@ function __c59(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          regions: S.optional(__S(512, __c32, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudBeyondcorpSecuritygatewaysV1EgressPolicy" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           name: S.optional(S.String),
         }),
       ).annotate({
         identifier: "GoogleCloudBeyondcorpSecuritygatewaysV1ApplicationUpstreamNetwork",
       });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          regions: S.optional(__S(848, __c53, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudBeyondcorpSecuritygatewaysV1EgressPolicy" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          external: S.optional(__S(946, __c59, 2)),
-          proxyProtocol: S.optional(__S(882, __c55, 2)),
-          network: S.optional(__S(947, __c59, 3)),
-          egressPolicy: S.optional(__S(948, __c59, 4)),
+          proxyProtocol: S.optional(__S(546, __c34, 2)),
+          external: S.optional(__S(578, __c36, 2)),
+          egressPolicy: S.optional(__S(579, __c36, 3)),
+          network: S.optional(__S(580, __c36, 4)),
         }),
       ).annotate({ identifier: "GoogleCloudBeyondcorpSecuritygatewaysV1ApplicationUpstream" });
     case 6:
-      return S.Array(__S(949, __c59, 5));
+      return S.Array(__S(581, __c36, 5));
     case 7:
       return S.Array(S.Number);
     case 8:
       return S.suspend(() =>
         S.Struct({
-          ports: S.optional(__S(951, __c59, 7)),
+          ports: S.optional(__S(583, __c36, 7)),
           hostname: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudBeyondcorpSecuritygatewaysV1EndpointMatcher" });
     case 9:
-      return S.Array(__S(952, __c59, 8));
+      return S.Array(__S(584, __c36, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          upstreams: S.optional(__S(950, __c59, 6)),
-          endpointMatchers: S.optional(__S(953, __c59, 9)),
-          updateTime: S.optional(S.String),
           displayName: S.optional(S.String),
+          upstreams: S.optional(__S(582, __c36, 6)),
+          updateTime: S.optional(S.String),
+          endpointMatchers: S.optional(__S(585, __c36, 9)),
           createTime: S.optional(S.String),
           name: S.optional(S.String),
           schema: S.optional(S.String),
@@ -3456,7 +2055,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "GoogleCloudBeyondcorpSecuritygatewaysV1Application" });
   }
 }
-function __c60(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3472,14 +2071,12 @@ function __c60(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationsLocationsOperationsRequest" });
   }
 }
-function __c61(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-          requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -3487,7 +2084,7 @@ function __c61(j: number): any {
             baseUrl: "https://beyondcorp.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteProjectsLocationsAppConnectionsRequest" });
+      ).annotate({ identifier: "DeleteProjectsLocationsOperationsRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

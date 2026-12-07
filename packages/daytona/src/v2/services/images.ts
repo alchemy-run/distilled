@@ -180,6 +180,24 @@ export class NotSupportedForClass
   declare readonly body?: ErrorBody | string;
 }
 
+/** Daytona error `ORG_SUSPENDED` (HTTP 402, source `DAYTONA_API`). */
+export class OrgSuspended
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<OrgSuspended>()("OrgSuspended", {
+      message: S.String,
+      source: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      trace_id: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withQuotaError),
+    [{ status: 402, body: { "/code": "ORG_SUSPENDED" } }],
+  )
+{
+  declare readonly body?: ErrorBody | string;
+}
+
 /** Daytona error `OVERLOADED` (HTTP 429, source `DAYTONA_API`). */
 export class Overloaded
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -195,6 +213,24 @@ export class Overloaded
       retryAfter: /*@__PURE__*/ S.optional(S.Duration),
     }).pipe(C.withThrottlingError, C.withRetryableError),
     [{ status: 429, body: { "/code": "OVERLOADED" } }],
+  )
+{
+  declare readonly body?: ErrorBody | string;
+}
+
+/** Daytona error `PROJECT_BUDGET_EXCEEDED` (HTTP 402, source `DAYTONA_API`). */
+export class ProjectBudgetExceeded
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<ProjectBudgetExceeded>()("ProjectBudgetExceeded", {
+      message: S.String,
+      source: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      trace_id: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withQuotaError),
+    [{ status: 402, body: { "/code": "PROJECT_BUDGET_EXCEEDED" } }],
   )
 {
   declare readonly body?: ErrorBody | string;
@@ -422,6 +458,52 @@ export interface ImportedFrom {
   /** The source platform. `v0` (Daytona v0) is the only value. */
   platform: string;
 }
+/** Who caused a failed image build: the Dockerfile's build command, the build's time limit, the image size limit, or the platform. */
+export type ImageBuildCause = "build_command" | "build_deadline" | "image_too_large" | "platform";
+/** Where an image build's charge stands. */
+export type ImageBuildChargeStatus =
+  | "pending"
+  | "sent"
+  | "dry_run"
+  | "off"
+  | "not_billable"
+  | "failed"
+  | "reversed";
+/** The status of an image build. */
+export type ImageBuildStatus = "running" | "succeeded" | "failed";
+/** One build of an image: one run of its Dockerfile on a dedicated builder. */
+export interface ImageBuild {
+  /** Whether the build is charged; null while the build is running. A build that failed because of the platform is not charged. */
+  billable?: boolean | null | undefined;
+  /** Who caused the failure; null unless `status` is `failed`. `build_command`, `build_deadline` and `image_too_large` are caused by the image's Dockerfile or size; `platform` is a failure of the platform. */
+  cause?: ImageBuildCause | null | undefined;
+  /** Where the build's charge stands. */
+  charge_status: ImageBuildChargeStatus;
+  /** The builder's reserved CPU, in cores. */
+  cpu: number;
+  /** When the build was recorded. */
+  created_at: string;
+  /** How long the build ran, in seconds; while the build is running, the time elapsed so far. */
+  duration_seconds: number;
+  /** When the build's outcome was decided; null while the build is running. */
+  ended_at?: string | null | undefined;
+  /** Why the build failed; null unless `status` is `failed`. */
+  error?: string | null | undefined;
+  /** The build ID. */
+  id: string;
+  /** The ID of the image the build belongs to. */
+  image_id: string;
+  /** The builder's reserved memory in MiB. */
+  memory_mib: number;
+  /** The region the build ran in. */
+  region_id: string;
+  /** When the builder started. */
+  started_at: string;
+  /** The build status. */
+  status: ImageBuildStatus;
+  /** When the build was last updated. */
+  updated_at: string;
+}
 /** Every region where the image is available. */
 export type ImageRegionIdsList = Array<string>;
 export type ImageRetention = "permanent" | "idle";
@@ -495,6 +577,8 @@ export interface Image {
   id: string;
   /** The source platform and resource ID when this image was imported. */
   imported_from?: ImportedFrom | undefined;
+  /** The image's newest build, or null for an image that was not built from a Dockerfile, including every platform image. In `GET /images/search` results it is read from the search index, so it can briefly lag a build that just started or ended. */
+  last_build?: ImageBuild | null | undefined;
   /** The number of filesystem layers, or null until the build completes. */
   layer_count?: number | null | undefined;
   /** The image name, or null for an anonymous image. */
@@ -526,6 +610,25 @@ export interface GetImageBuildLogsUrlRequest {
 export interface BuildLogsUrl {
   /** The URL for reading the build logs. */
   url: string;
+}
+export interface ListImageBuildsRequest {
+  /** The image ID or name */
+  id: string;
+  /** Resolve the path value strictly as an ID, without a name fallback. */
+  id_only?: boolean | undefined;
+  /** Maximum number of items to return, 1-200 (default 100). A value below 1 is treated as 1, and a value above 200 as 200. */
+  limit?: number | undefined;
+  /** Opaque continuation token returned as `next_cursor` by a previous request */
+  cursor?: string | undefined;
+}
+/** The image builds in this page, newest first. */
+export type ImageBuildPageImageBuildsList = Array<ImageBuild>;
+/** Page of image builds (`GET /images/{id}/builds`). */
+export interface ImageBuildPage {
+  /** The image builds in this page, newest first. */
+  image_builds: ImageBuildPageImageBuildsList;
+  /** Opaque keyset token for the next page; null on the last page. */
+  next_cursor?: string | null | undefined;
 }
 export type ImagePlatformFilter = "true" | "false" | "any";
 export interface ListImagesRequest {
@@ -574,6 +677,8 @@ export interface ImageListItem {
   id: string;
   /** The source platform and resource ID when this image was imported. */
   imported_from?: ImportedFrom | undefined;
+  /** The image's newest build, or null for an image that was not built from a Dockerfile, including every platform image. In `GET /images/search` results it is read from the search index, so it can briefly lag a build that just started or ended. */
+  last_build?: ImageBuild | null | undefined;
   /** The number of filesystem layers, or null until the build completes. */
   layer_count?: number | null | undefined;
   /** The image name, or null for an anonymous image. */
@@ -895,6 +1000,8 @@ export const createBuildContextUpload: API.OperationMethod<
 
 export type CreateImageError =
   | ImageNameReserved
+  | OrgSuspended
+  | ProjectBudgetExceeded
   | ImageNameTaken
   | ImageTooLarge
   | RateLimited
@@ -913,6 +1020,8 @@ export const createImage: API.OperationMethod<
   output: __S(20, __c5, 0) as any as S.Schema<AsyncOperation>,
   errors: [
     ImageNameReserved,
+    OrgSuspended,
+    ProjectBudgetExceeded,
     ImageNameTaken,
     ImageTooLarge,
     RateLimited,
@@ -1007,7 +1116,7 @@ export const getImage: API.OperationMethod<
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c8, 0) as any as S.Schema<GetImageRequest>,
-  output: __S(40, __c10, 0) as any as S.Schema<Image>,
+  output: __S(44, __c11, 0) as any as S.Schema<Image>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1029,8 +1138,8 @@ export const getImageBuildLogsUrl: API.OperationMethod<
   GetImageBuildLogsUrlError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<GetImageBuildLogsUrlRequest>,
-  output: __S(45, __c11, 1) as any as S.Schema<BuildLogsUrl>,
+  input: __S(48, __c12, 0) as any as S.Schema<GetImageBuildLogsUrlRequest>,
+  output: __S(49, __c12, 1) as any as S.Schema<BuildLogsUrl>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1038,6 +1147,40 @@ export const getImageBuildLogsUrl: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "GetImageBuildLogsUrl",
 }));
+
+export type ListImageBuildsError =
+  | RateLimited
+  | Overloaded
+  | LimitExceeded
+  | DeleteLockTimeout
+  | DaytonaOpError;
+/** List an image's builds Each build is one run of the image's Dockerfile on a dedicated builder. Builds are returned newest first. An image that was not built from a Dockerfile has no builds. */
+export const listImageBuilds: API.PaginatedOperationMethod<
+  ListImageBuildsRequest,
+  ImageBuildPage,
+  ListImageBuildsError,
+  DaytonaOpContext,
+  ImageBuild
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(52, __c13, 0) as any as S.Schema<ListImageBuildsRequest>,
+    output: __S(54, __c13, 2) as any as S.Schema<ImageBuildPage>,
+    errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
+    serviceErrors: DaytonaServiceErrors,
+    protocol: DaytonaProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListImageBuilds",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "next_cursor",
+      items: "image_builds",
+      pageSize: "limit",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
 export type ListImagesError =
   | RateLimited
@@ -1054,8 +1197,8 @@ export const listImages: API.PaginatedOperationMethod<
   ImageListItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(48, __c12, 0) as any as S.Schema<ListImagesRequest>,
-    output: __S(49, __c12, 1) as any as S.Schema<ImagePage>,
+    input: __S(56, __c14, 0) as any as S.Schema<ListImagesRequest>,
+    output: __S(57, __c14, 1) as any as S.Schema<ImagePage>,
     errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
     serviceErrors: DaytonaServiceErrors,
     protocol: DaytonaProtocol,
@@ -1090,8 +1233,8 @@ export const searchImages: API.PaginatedOperationMethod<
   ImageListItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(57, __c14, 1) as any as S.Schema<SearchImagesRequest>,
-    output: __S(58, __c14, 2) as any as S.Schema<ImageSearchPage>,
+    input: __S(65, __c16, 1) as any as S.Schema<SearchImagesRequest>,
+    output: __S(66, __c16, 2) as any as S.Schema<ImageSearchPage>,
     errors: [
       RateLimited,
       Overloaded,
@@ -1131,8 +1274,8 @@ export const updateImage: API.OperationMethod<
   UpdateImageError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<UpdateImageRequest>,
-  output: __S(40, __c10, 0) as any as S.Schema<Image>,
+  input: __S(68, __c17, 0) as any as S.Schema<UpdateImageRequest>,
+  output: __S(44, __c11, 0) as any as S.Schema<Image>,
   errors: [
     ImageNameReserved,
     ImageNameTaken,
@@ -1161,7 +1304,7 @@ export const uploadCompleteBuildContext: API.OperationMethod<
   UploadCompleteBuildContextError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<UploadCompleteBuildContextRequest>,
+  input: __S(72, __c18, 0) as any as S.Schema<UploadCompleteBuildContextRequest>,
   output: __S(14, __c3, 2) as any as S.Schema<BuildContextUpload>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
@@ -1329,6 +1472,30 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          billable: S.optional(S.NullOr(S.Boolean)),
+          cause: S.optional(S.NullOr(S.String)),
+          charge_status: S.String,
+          cpu: S.Number,
+          created_at: S.String,
+          duration_seconds: S.Number,
+          ended_at: S.optional(S.NullOr(S.String)),
+          error: S.optional(S.NullOr(S.String)),
+          id: S.String,
+          image_id: S.String,
+          memory_mib: S.Number,
+          region_id: S.String,
+          started_at: S.String,
+          status: S.String,
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "ImageBuild" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String,
           platform: S.String,
         }),
@@ -1337,7 +1504,7 @@ function __c9(j: number): any {
       return S.Array(S.String);
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1354,13 +1521,14 @@ function __c10(j: number): any {
           format_outdated: S.Boolean,
           format_version: S.Number,
           id: S.String,
-          imported_from: S.optional(__S(36, __c9, 0)),
+          imported_from: S.optional(__S(40, __c10, 0)),
+          last_build: S.optional(S.NullOr(__S(36, __c9, 0))),
           layer_count: S.optional(S.NullOr(S.Number)),
           name: S.optional(S.NullOr(S.String)),
           origin: S.String,
           platform: S.Boolean,
           region_id: S.String,
-          region_ids: __S(37, __c9, 1),
+          region_ids: __S(41, __c10, 1),
           retention: S.String,
           source: S.optional(S.NullOr(S.Unknown)),
           status: S.String,
@@ -1369,7 +1537,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "Image" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1386,7 +1554,29 @@ function __c11(j: number): any {
       ).annotate({ identifier: "BuildLogsUrl" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          id_only: S.optional(S.Boolean.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/images/{id}/builds", code: 200 })),
+      ).annotate({ identifier: "ListImageBuildsRequest" });
+    case 1:
+      return S.Array(__S(36, __c9, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          image_builds: __S(53, __c13, 1),
+          next_cursor: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ImageBuildPage" });
+  }
+}
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1402,13 +1592,13 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          images: __S(53, __c13, 1),
+          images: __S(61, __c15, 1),
           next_cursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ImagePage" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1426,13 +1616,14 @@ function __c13(j: number): any {
           format_outdated: S.Boolean,
           format_version: S.Number,
           id: S.String,
-          imported_from: S.optional(__S(36, __c9, 0)),
+          imported_from: S.optional(__S(40, __c10, 0)),
+          last_build: S.optional(S.NullOr(__S(36, __c9, 0))),
           layer_count: S.optional(S.NullOr(S.Number)),
           name: S.optional(S.NullOr(S.String)),
           origin: S.String,
           platform: S.Boolean,
           region_id: S.String,
-          region_ids: __S(37, __c9, 1),
+          region_ids: __S(41, __c10, 1),
           retention: S.String,
           source: S.optional(S.NullOr(S.Unknown)),
           status: S.String,
@@ -1440,10 +1631,10 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "ImageListItem" });
     case 1:
-      return S.Array(__S(52, __c13, 0));
+      return S.Array(__S(60, __c15, 0));
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -1453,9 +1644,9 @@ function __c14(j: number): any {
           q: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
           name_prefix: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(__S(56, __c14, 0).pipe(T.Query())),
-          class: S.optional(__S(56, __c14, 0).pipe(T.Query())),
-          origin: S.optional(__S(56, __c14, 0).pipe(T.Query())),
+          status: S.optional(__S(64, __c16, 0).pipe(T.Query())),
+          class: S.optional(__S(64, __c16, 0).pipe(T.Query())),
+          origin: S.optional(__S(64, __c16, 0).pipe(T.Query())),
           region_ids: S.optional(S.String.pipe(T.Query())),
           sandbox_id: S.optional(S.String.pipe(T.Query())),
           anonymous: S.optional(S.Boolean.pipe(T.Query())),
@@ -1473,7 +1664,7 @@ function __c14(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          images: __S(53, __c13, 1),
+          images: __S(61, __c15, 1),
           next_cursor: S.optional(S.NullOr(S.String)),
           total: S.Number,
           total_relation: S.String,
@@ -1481,7 +1672,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "ImageSearchPage" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1493,7 +1684,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "UpdateImageRequest" });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

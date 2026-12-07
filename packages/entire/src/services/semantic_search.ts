@@ -34,12 +34,12 @@ export type SearchSemanticRequestDate = "week" | "month";
 export type SearchSemanticRequestMode = "hybrid" | "keyword";
 export type SearchSemanticRequestFilterType = "checkpoints" | "commits" | "sessions";
 export type SearchSemanticRequestFilePathList = Array<string>;
-export type SearchSemanticRequestTrailStatusItem = "draft" | "open" | "closed" | "merged";
+export type SearchSemanticRequestTrailStatusItem = "open" | "closed";
 export type SearchSemanticRequestTrailStatusList = Array<
   SearchSemanticRequestTrailStatusItem | (string & {})
 >;
 export interface SearchSemanticRequest {
-  /** Search query (max 500 characters) */
+  /** Search query (max 500 characters). A commit SHA or checkpoint id in the query is looked up exactly and pinned to the top; with trails requested, so is a Trail or Change ID (a ULID), under the trail filters. A project Trail number such as `#166` is matched as text. */
   q: string;
   /** Comma-separated entity types to search. Any of: repos, checkpoints, commits, prs, sessions. Defaults to all of those when omitted. Experimental: where trail search is enabled, `trails` is also accepted. It is never part of the default set; naming it is the opt-in. Where it is not enabled, `trails` is ignored like any unknown type. */
   types?: string | undefined;
@@ -61,12 +61,8 @@ export interface SearchSemanticRequest {
   page?: number | undefined;
   /** Experimental, trails only (requires types to include trails, else 400). Repeatable; a trail matches when it touched any of them. A plain path matches exactly, a trailing "/" matches everything under that directory, and a value containing * ? [ or { is a glob, in which * also matches across "/" (so *.go matches Go files at any depth). Relative to the repo root; ".." is rejected. */
   file_path?: SearchSemanticRequestFilePathList | undefined;
-  /** Experimental, trails only. Repeatable Change status filter. */
+  /** Experimental, trails only. Repeatable filter on the parent Trail's status, not its Changes'. A Change with no parent Trail never matches. Each Change's own status is in changes[].status. */
   trail_status?: SearchSemanticRequestTrailStatusList | undefined;
-  /** Experimental, trails only. A project Trail number, or a ULID that matches either a Trail or one of its Changes. */
-  trail?: string | undefined;
-  /** Experimental, trails only. When true, drops Changes authored by the caller. */
-  exclude_self?: boolean | undefined;
 }
 export type SearchResultType = "repo" | "checkpoint" | "commit" | "pr" | "session" | "trail";
 /** Forge namespace the repo lives in. Clients route and render by it; an entire-native row addressed as GitHub resolves names against the wrong forge. Rollout: servers predating this field omit it -- clients must treat an absent or empty value as "github". */
@@ -171,15 +167,20 @@ export interface SessionResult {
   /** Public visibility, overlaid at query time. */
   isPublic?: boolean | null | undefined;
 }
+/** The Trail's own status, which trail_status filters on. Absent only for a Change indexed before it was recorded, when the live read did not carry it either. */
+export type TrailResultProjectTrailStatus = "open" | "closed";
 export interface TrailResultProjectTrail {
   id: string;
   number: number;
+  /** The Trail's own status, which trail_status filters on. Absent only for a Change indexed before it was recorded, when the live read did not carry it either. */
+  status?: TrailResultProjectTrailStatus | undefined;
   title: string;
   /** The Trail body, cut to at most 16,384 characters. */
   body: string;
   /** True when body was cut. */
   bodyTruncated: boolean;
 }
+/** The Change's own status. Not filterable; trail_status is the Trail's. */
 export type TrailChangeStatus = "draft" | "open" | "closed" | "merged";
 export interface TrailChangeAuthor {
   accountId?: string | undefined;
@@ -197,12 +198,12 @@ export interface TrailChangeMatchedSectionsItem {
   score: number;
 }
 export type TrailChangeMatchedSectionsList = Array<TrailChangeMatchedSectionsItem>;
-/** How the result was matched. "exact" marks a known-item hit resolved by an exact/prefix identifier lookup (a pasted commit SHA) and pinned to the top, rather than ranked by relevance. */
+/** How the result was matched. "exact" marks a known-item hit resolved by an exact/prefix identifier lookup (a pasted commit SHA, checkpoint id or Trail ID) and pinned to the top, rather than ranked by relevance. */
 export type SearchMetaMatchType = "keyword" | "semantic" | "both" | "exact";
 /** Session results only: which evidence matched -- the session's AI/custom title (its session_title doc), its transcript (checkpoint chunks), or both. The server already orders title-matched sessions above transcript-only ones; clients render labels off this field without heuristics. */
 export type SearchMetaMatchedIn = "title" | "transcript" | "both";
 export interface SearchMeta {
-  /** How the result was matched. "exact" marks a known-item hit resolved by an exact/prefix identifier lookup (a pasted commit SHA) and pinned to the top, rather than ranked by relevance. */
+  /** How the result was matched. "exact" marks a known-item hit resolved by an exact/prefix identifier lookup (a pasted commit SHA, checkpoint id or Trail ID) and pinned to the top, rather than ranked by relevance. */
   matchType: SearchMetaMatchType;
   /** Retrieval score, normalized so higher is always better. NOT the field results are ordered by -- when rerankScore is present the cross-encoder decided the order, and sorting by score undoes it. Results are already returned in rank order. */
   score: number;
@@ -228,6 +229,7 @@ export interface TrailChange {
   title: string;
   /** Web page for the Change; empty when the deployment has none. */
   htmlUrl: string;
+  /** The Change's own status. Not filterable; trail_status is the Trail's. */
   status: TrailChangeStatus;
   branch?: string | undefined;
   base?: string | undefined;
@@ -428,8 +430,6 @@ function __c1(j: number): any {
           page: S.optional(S.Number.pipe(T.Query())),
           file_path: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           trail_status: S.optional(__S(17, __c1, 1).pipe(T.Query())),
-          trail: S.optional(S.String.pipe(T.Query())),
-          exclude_self: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/v1/semantic-search/search/v1/search", code: 200 }),
         ),

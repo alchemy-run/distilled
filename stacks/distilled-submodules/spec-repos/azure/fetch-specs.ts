@@ -64,6 +64,21 @@ const COMMON_TYPES = `${ROOT}/common-types/`;
 
 const SPECS_DIR = "../specs";
 
+/**
+ * Documents kept in addition to the latest-stable selection. Azure's merged
+ * TypeSpec layouts put every API of a provider under one `stable/` directory
+ * and version each document on its own, so the latest version directory can
+ * hold one API while the rest live in older ones (Monitor's newest
+ * `Insights/stable/2026-03-01` has only scheduled query rules). Some APIs ship
+ * no stable version at all (diagnostic settings). Mirrors `PINNED_DOCUMENTS`
+ * in the distilled azure converter — keep the two in step.
+ */
+const PINNED_DOCUMENTS = [
+  `${ROOT}/monitor/resource-manager/Microsoft.Insights/Insights/stable/2023-01-01/actionGroups_API.json`,
+  `${ROOT}/monitor/resource-manager/Microsoft.Insights/Insights/preview/2021-05-01-preview/diagnosticsSettings_API.json`,
+  `${ROOT}/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/stable/2020-02-02/components_API.json`,
+];
+
 const git = async (cwd: string, args: string[], stdin?: string) => {
   const proc = spawn("git", args, {
     cwd,
@@ -179,6 +194,11 @@ function selectSpecs(allPaths: string[]): Set<string> {
   for (const versions of dataPlaneStables.values()) {
     const latest = [...versions.keys()].sort(compareDataPlaneVersions).at(-1)!;
     for (const path of versions.get(latest)!) wanted.add(path);
+  }
+
+  for (const path of PINNED_DOCUMENTS) {
+    if (!allPaths.includes(path)) throw new Error(`Pinned document ${path} is gone upstream`);
+    wanted.add(path);
   }
 
   return wanted;

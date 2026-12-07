@@ -1227,6 +1227,10 @@ export type GetSpeedSettingsTransformationResponse = GetSpeedSettingsTransformat
 export interface GetSubscriptionRequest {
   /** The Account ID to use for this endpoint. Mutually exclusive with the Zone ID. */
   accountId: string;
+  /** Page number of paginated results. */
+  page?: number | undefined;
+  /** Number of items per page. */
+  perPage?: number | undefined;
 }
 export type SubscriptionsGetResultItemFrequency = "weekly" | "monthly" | "quarterly" | "yearly";
 export type SubscriptionsGetResultItemRatePlanIdCase0 =
@@ -5089,6 +5093,8 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
         })
           .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/subscriptions", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),

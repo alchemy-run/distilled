@@ -101,6 +101,12 @@
       "path": "./packages/fly-io/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/dev-to/tsconfig.json"
+    },
+    {
+      "path": "./packages/dev-to/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/gcp/tsconfig.json"
     },
     { "path": "./packages/gcp/tsconfig.test.json" },
@@ -112,6 +118,12 @@
     },
     {
       "path": "./packages/github/tsconfig.scripts.json"
+    },
+    {
+      "path": "./packages/hashnode/tsconfig.json"
+    },
+    {
+      "path": "./packages/hashnode/tsconfig.scripts.json"
     },
     {
       "path": "./packages/hetzner/tsconfig.json"
@@ -302,6 +314,12 @@
       "path": "./packages/redis-cloud/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/reddit-ads/tsconfig.json"
+    },
+    {
+      "path": "./packages/reddit-ads/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/xata/tsconfig.json"
     },
     {
@@ -386,6 +404,12 @@
       "path": "./packages/chronosphere/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/clawhub/tsconfig.json"
+    },
+    {
+      "path": "./packages/clawhub/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/customerio/tsconfig.json"
     },
     {
@@ -428,6 +452,12 @@
       "path": "./packages/exa/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/executor/tsconfig.json"
+    },
+    {
+      "path": "./packages/executor/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/gusto/tsconfig.json"
     },
     {
@@ -468,6 +498,12 @@
     },
     {
       "path": "./packages/launchdarkly/tsconfig.scripts.json"
+    },
+    {
+      "path": "./packages/limrun/tsconfig.json"
+    },
+    {
+      "path": "./packages/limrun/tsconfig.scripts.json"
     },
     {
       "path": "./packages/line/tsconfig.json"
@@ -567,6 +603,12 @@
     },
     {
       "path": "./packages/sentry/tsconfig.scripts.json"
+    },
+    {
+      "path": "./packages/shotstack/tsconfig.json"
+    },
+    {
+      "path": "./packages/shotstack/tsconfig.scripts.json"
     },
     {
       "path": "./packages/squarespace/tsconfig.json"
@@ -671,6 +713,8 @@
     {
       "path": "./packages/x/tsconfig.scripts.json"
     },
+    { "path": "./packages/multica/tsconfig.json" },
+    { "path": "./packages/multica/tsconfig.scripts.json" },
     {
       "path": "./packages/mux/tsconfig.json"
     },
@@ -832,6 +876,8 @@
     { "path": "./packages/twitch/tsconfig.json" },
     { "path": "./packages/twitch/tsconfig.scripts.json" },
     { "path": "./packages/unifi/tsconfig.json" },
-    { "path": "./packages/unifi/tsconfig.scripts.json" }
+    { "path": "./packages/unifi/tsconfig.scripts.json" },
+    { "path": "./packages/mcp-registry/tsconfig.json" },
+    { "path": "./packages/mcp-registry/tsconfig.scripts.json" }
   ]
 }

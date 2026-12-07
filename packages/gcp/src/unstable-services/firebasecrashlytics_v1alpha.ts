@@ -85,64 +85,50 @@ export class NotFound
 
 export type StringList = Array<string>;
 export interface BatchGetProjectsAppsEventsRequest {
+  /** Optional. The list of Event fields to include in the response. If omitted, the full event is returned. */
+  readMask?: string | undefined;
   /** Required. The firebase application. Format: "projects/{project}/apps/{app_id}". */
   parent: string;
   /** Required. The resource names of the desired events. A maximum of 100 events can be retrieved in a batch. Format: "projects/{project}/apps/{app_id}/events/{event_id}". The app_id and event_id are required, but project may be "-" to conserve space in long URIs. */
   names?: StringList | undefined;
-  /** Optional. The list of Event fields to include in the response. If omitted, the full event is returned. */
-  readMask?: string | undefined;
+}
+/** Web browser metadata. */
+export interface Browser {
+  /** Browser display version number. */
+  displayVersion?: string | undefined;
+  /** Browser name. */
+  browser?: string | undefined;
+  /** Browser name and version number. Formatted to be suitable for passing to BrowserFilter. */
+  displayName?: string | undefined;
+}
+/** Mobile device memory usage. */
+export interface Memory {
+  /** Bytes free. */
+  free?: string | undefined;
+  /** Bytes in use. */
+  used?: string | undefined;
 }
 /** A frame in a stacktrace. */
 export interface Frame {
-  /** The display name of the library that includes the frame. */
-  library?: string | undefined;
-  /** The frame symbol after it has been deobfuscated or symbolicated. The raw symbol from the device if it could not be hydrated. */
-  symbol?: string | undefined;
-  /** The address in the binary image which contains the code. Present for native frames. */
-  address?: string | undefined;
-  /** The name of the source file in which the frame is found. */
-  file?: string | undefined;
   /** One of DEVELOPER, VENDOR, RUNTIME, PLATFORM, or SYSTEM. */
   owner?: string | undefined;
+  /** The frame symbol after it has been deobfuscated or symbolicated. The raw symbol from the device if it could not be hydrated. */
+  symbol?: string | undefined;
+  /** The byte offset into the binary image that contains the code. Present for native frames. */
+  offset?: string | undefined;
+  /** The address in the binary image which contains the code. Present for native frames. */
+  address?: string | undefined;
+  /** True when the Crashlytics analysis has determined that this frame is likely to be the cause of the error. */
+  blamed?: boolean | undefined;
+  /** The display name of the library that includes the frame. */
+  library?: string | undefined;
   /** The column on the line. */
   column?: string | undefined;
   /** The line number in the file of the frame. */
   line?: string | undefined;
-  /** True when the Crashlytics analysis has determined that this frame is likely to be the cause of the error. */
-  blamed?: boolean | undefined;
-  /** The byte offset into the binary image that contains the code. Present for native frames. */
-  offset?: string | undefined;
+  /** The name of the source file in which the frame is found. */
+  file?: string | undefined;
 }
-/** Developer-provided end user identifiers. */
-export interface User {
-  /** User id if provided by the app developer. */
-  id?: string | undefined;
-}
-/** Developer-provided log lines recorded during the session. */
-export interface Log {
-  /** Log message. */
-  message?: string | undefined;
-  /** Device timestamp when the line was logged. */
-  logTime?: string | undefined;
-}
-export type LogList = Array<Log>;
-/** Mobile device memory usage. */
-export interface Memory {
-  /** Bytes in use. */
-  used?: string | undefined;
-  /** Bytes free. */
-  free?: string | undefined;
-}
-/** A variant is a subgroup of an issue where all events have very similar stack traces. Issues may contain one or more variants. */
-export interface IssueVariant {
-  /** Output only. The resource name for a sample event in this variant. */
-  sampleEvent?: string | undefined;
-  /** Output only. Provides a link to the variant on the Firebase console. When this variant is obtained as part of a Report, then the link will be configured with the same time interval and filters as the request. */
-  uri?: string | undefined;
-  /** Output only. Immutable. Distinct identifier for the variant. */
-  id?: string | undefined;
-}
-export type IssueVariantList = Array<IssueVariant>;
 export type IssueSignalsSignalEnum =
   | "SIGNAL_UNSPECIFIED"
   | "SIGNAL_EARLY"
@@ -151,73 +137,130 @@ export type IssueSignalsSignalEnum =
   | "SIGNAL_REPETITIVE";
 /** Distinctive characteristics assigned by the Crashlytics analyzer. */
 export interface IssueSignals {
-  /** Output only. The signal name. */
-  signal?: IssueSignalsSignalEnum | (string & {}) | undefined;
   /** Output only. Supporting detail information. */
   description?: string | undefined;
+  /** Output only. The signal name. */
+  signal?: IssueSignalsSignalEnum | (string & {}) | undefined;
 }
 export type IssueSignalsList = Array<IssueSignals>;
-export type IssueErrorTypeEnum = "ERROR_TYPE_UNSPECIFIED" | "FATAL" | "NON_FATAL" | "ANR";
 export type IssueStateEnum = "STATE_UNSPECIFIED" | "OPEN" | "CLOSED" | "MUTED";
+export type IssueErrorTypeEnum = "ERROR_TYPE_UNSPECIFIED" | "FATAL" | "NON_FATAL" | "ANR";
+/** A variant is a subgroup of an issue where all events have very similar stack traces. Issues may contain one or more variants. */
+export interface IssueVariant {
+  /** Output only. Immutable. Distinct identifier for the variant. */
+  id?: string | undefined;
+  /** Output only. Provides a link to the variant on the Firebase console. When this variant is obtained as part of a Report, then the link will be configured with the same time interval and filters as the request. */
+  uri?: string | undefined;
+  /** Output only. The resource name for a sample event in this variant. */
+  sampleEvent?: string | undefined;
+}
+export type IssueVariantList = Array<IssueVariant>;
 /** An issue describes a set of similar events that have been analyzed by Crashlytics and grouped together. All events within an issue will be of the same error_type: crash, non-fatal exception or ANR. All events within an issue will contain similar stack traces in their blamed thread. */
 export interface Issue {
   /** Output only. The number of notes attached to an issue. */
   notesCount?: string | undefined;
+  /** Output only. Immutable. Distinctive characteristics assigned by the Crashlytics analyzer. */
+  signals?: IssueSignalsList | undefined;
   /** Output only. The resource name for a sample event in this issue. */
   sampleEvent?: string | undefined;
-  /** Output only. Immutable. The top 12 variants (subgroups) within the issue. Variants group events within an issue that are very similar. A single result implies that the variant is the same as the parent issue. This field will be empty when multiple issues are requested. Request a single issue to list variants. */
-  variants?: IssueVariantList | undefined;
   /** Output only. Provides a link to the Issue on the Firebase console. When this Issue is obtained as part of a Report, then the link will be configured with the same time interval and filters as the request. */
   uri?: string | undefined;
-  /** Output only. Immutable. The first time this issue was seen. */
-  firstSeenTime?: string | undefined;
-  /** Output only. The most recent time this issue was seen. */
-  lastSeenTime?: string | undefined;
   /** Output only. Immutable. The first app display_version in which this issue was seen, populated for mobile issues only. */
   firstSeenVersion?: string | undefined;
-  /** Output only. Immutable. Caption title. This is usually a source file or method name. */
-  title?: string | undefined;
+  /** Output only. Indicates whether this issue is open, closed or muted. For details on how issue states change without user actions, see [Regressed Issues](https://firebase.google.com/docs/crashlytics/troubleshooting?platform=ios#regressed-issues). */
+  state?: IssueStateEnum | (string & {}) | undefined;
+  /** Output only. Immutable. Indicates whether this issue is a crash, non-fatal exception, or ANR. */
+  errorType?: IssueErrorTypeEnum | (string & {}) | undefined;
   /** Required. Output only. Immutable. Identifier. The name of the issue resource. Format: "projects/{project}/apps/{app}/issues/{issue}". */
   name?: string | undefined;
   /** Output only. Immutable. Unique identifier for the issue. */
   id?: string | undefined;
-  /** Output only. The time at which the issue state was last changed. */
-  stateUpdateTime?: string | undefined;
+  /** Output only. The most recent time this issue was seen. */
+  lastSeenTime?: string | undefined;
   /** Output only. The most recent app display_version in which this issue was seen, populated for mobile issues only. */
   lastSeenVersion?: string | undefined;
-  /** Output only. Immutable. Distinctive characteristics assigned by the Crashlytics analyzer. */
-  signals?: IssueSignalsList | undefined;
+  /** Output only. Immutable. The first time this issue was seen. */
+  firstSeenTime?: string | undefined;
+  /** Output only. Immutable. The top 12 variants (subgroups) within the issue. Variants group events within an issue that are very similar. A single result implies that the variant is the same as the parent issue. This field will be empty when multiple issues are requested. Request a single issue to list variants. */
+  variants?: IssueVariantList | undefined;
+  /** Output only. Immutable. Caption title. This is usually a source file or method name. */
+  title?: string | undefined;
+  /** Output only. The time at which the issue state was last changed. */
+  stateUpdateTime?: string | undefined;
   /** Output only. Immutable. Caption subtitle. This is usually a symbol or an exception message. */
   subtitle?: string | undefined;
-  /** Output only. Immutable. Indicates whether this issue is a crash, non-fatal exception, or ANR. */
-  errorType?: IssueErrorTypeEnum | (string & {}) | undefined;
-  /** Output only. Indicates whether this issue is open, closed or muted. For details on how issue states change without user actions, see [Regressed Issues](https://firebase.google.com/docs/crashlytics/troubleshooting?platform=ios#regressed-issues). */
-  state?: IssueStateEnum | (string & {}) | undefined;
-}
-/** Web browser metadata. */
-export interface Browser {
-  /** Browser name and version number. Formatted to be suitable for passing to BrowserFilter. */
-  displayName?: string | undefined;
-  /** Browser display version number. */
-  displayVersion?: string | undefined;
-  /** Browser name. */
-  browser?: string | undefined;
 }
 /** Mobile device operating system metadata. */
 export interface OperatingSystem {
-  /** Operating system name. */
-  os?: string | undefined;
   /** The OS type on Apple platforms (iOS, iPadOS, etc.). */
   type?: string | undefined;
   /** The device category (mobile, tablet, desktop). */
   deviceType?: string | undefined;
+  /** Operating system name. */
+  os?: string | undefined;
+  /** Indicates if the OS has been modified or "jailbroken". */
+  modificationState?: string | undefined;
   /** Name and version number. Formatted to be suitable for passing to OperatingSystemFilter. */
   displayName?: string | undefined;
   /** Operating system display version number. */
   displayVersion?: string | undefined;
-  /** Indicates if the OS has been modified or "jailbroken". */
-  modificationState?: string | undefined;
 }
+/** Mobile device disk/flash usage. Not reported for all devices. */
+export interface Storage {
+  /** Bytes free. */
+  free?: string | undefined;
+  /** Bytes used. */
+  used?: string | undefined;
+}
+export type FrameList = Array<Frame>;
+export type ThreadThreadStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "THREAD_STATE_TERMINATED"
+  | "THREAD_STATE_RUNNABLE"
+  | "THREAD_STATE_TIMED_WAITING"
+  | "THREAD_STATE_BLOCKED"
+  | "THREAD_STATE_WAITING"
+  | "THREAD_STATE_NEW"
+  | "THREAD_STATE_NATIVE_RUNNABLE"
+  | "THREAD_STATE_NATIVE_WAITING";
+/** An application thread. */
+export interface Thread {
+  /** The title of the thread. */
+  title?: string | undefined;
+  /** The frames in the thread's stacktrace. */
+  frames?: FrameList | undefined;
+  /** The queue on which the thread was running. */
+  queue?: string | undefined;
+  /** The name of the thread. */
+  name?: string | undefined;
+  /** The system id of the thread, only available for ANR threads. */
+  sysThreadId?: string | undefined;
+  /** The address of the signal that caused the application to crash. Only present on crashed native threads. */
+  crashAddress?: string | undefined;
+  /** True when the Crashlytics analysis has determined that the stacktrace in this thread is where the fault occurred. */
+  blamed?: boolean | undefined;
+  /** The code of the signal that caused the app to crash. Only present on crashed native threads. */
+  signalCode?: string | undefined;
+  /** The subtitle of the thread. */
+  subtitle?: string | undefined;
+  /** Output only. The state of the thread at the time the ANR occurred. */
+  threadState?: ThreadThreadStateEnum | undefined;
+  /** True when the thread has crashed. */
+  crashed?: boolean | undefined;
+  /** The name of the signal that caused the app to crash. Only present on crashed native threads. */
+  signal?: string | undefined;
+  /** The id of the thread, only available for ANR threads. */
+  threadId?: string | undefined;
+}
+export type ThreadList = Array<Thread>;
+/** Developer-provided log lines recorded during the session. */
+export interface Log {
+  /** Log message. */
+  message?: string | undefined;
+  /** Device timestamp when the line was logged. */
+  logTime?: string | undefined;
+}
+export type LogList = Array<Log>;
 export type StringMap = { [key: string]: string | undefined };
 export type DeviceFormFactorEnum =
   | "FORM_FACTOR_UNSPECIFIED"
@@ -228,40 +271,21 @@ export type DeviceFormFactorEnum =
   | "WATCH";
 /** Mobile device metadata. */
 export interface Device {
-  /** Device brand name which is consistent with android.os.Build.BRAND. */
-  manufacturer?: string | undefined;
-  /** See FormFactor message. */
-  formFactor?: DeviceFormFactorEnum | undefined;
-  /** Device processor architecture. */
-  architecture?: string | undefined;
-  /** An invariant name of the manufacturer that submitted this product in its most recognizable public form, e.g. "Google". */
-  companyName?: string | undefined;
-  /** The model name which is consistent with android.os.Build.MODEL, e.g. ("SPH-L710", "GT-I9300"). */
-  model?: string | undefined;
-  /** Marketing name, most recognizable public form, e.g. "Pixel 6". */
-  marketingName?: string | undefined;
   /** Full device name, suitable for passing to DeviceFilter. Format: "manufacturer (model)". */
   displayName?: string | undefined;
+  /** Marketing name, most recognizable public form, e.g. "Pixel 6". */
+  marketingName?: string | undefined;
+  /** Device processor architecture. */
+  architecture?: string | undefined;
+  /** The model name which is consistent with android.os.Build.MODEL, e.g. ("SPH-L710", "GT-I9300"). */
+  model?: string | undefined;
+  /** Device brand name which is consistent with android.os.Build.BRAND. */
+  manufacturer?: string | undefined;
+  /** An invariant name of the manufacturer that submitted this product in its most recognizable public form, e.g. "Google". */
+  companyName?: string | undefined;
+  /** See FormFactor message. */
+  formFactor?: DeviceFormFactorEnum | undefined;
 }
-export type FrameList = Array<Frame>;
-/** A Java or Javascript exception and its stacktrace. Only from Android or web apps. */
-export interface Exception {
-  /** The title of the exception. */
-  title?: string | undefined;
-  /** True when the Crashlytics analysis has determined that this thread is where the fault occurred. */
-  blamed?: boolean | undefined;
-  /** The subtitle of the exception. */
-  subtitle?: string | undefined;
-  /** True for all but the last-thrown exception (i.e. the first record). */
-  nested?: boolean | undefined;
-  /** The frames in the exception's stacktrace. */
-  frames?: FrameList | undefined;
-  /** The exception type e.g. java.lang.IllegalStateException. */
-  type?: string | undefined;
-  /** A message associated with the exception. */
-  exceptionMessage?: string | undefined;
-}
-export type ExceptionList = Array<Exception>;
 export type PlayTrackTypeEnum =
   | "TRACK_TYPE_UNSPECIFIED"
   | "TRACK_TYPE_PROD"
@@ -279,156 +303,132 @@ export interface PlayTrack {
 export type PlayTrackList = Array<PlayTrack>;
 /** Application software version. */
 export interface Version {
-  /** Readable version string, e.g. "1.2.3". On Android, strictly the same as "version name". On iOS, strictly the same as "version number" or CFBundleShortVersionString. */
-  displayVersion?: string | undefined;
   /** Mobile only. One display_version can have many build_version. On Android, strictly the same as "version code". On iOS, strictly the same as "build number" or CFBundleVersion. */
   buildVersion?: string | undefined;
   /** Indicates releases which have artifacts that are currently available in the Play Store to the target audience of the track. Versions may be available in multiple tracks. */
   tracks?: PlayTrackList | undefined;
   /** Compound readable string containing both display and build versions. Format: "display_version (build_version)" e.g. "1.2.3 (456)". This string can be used for filtering with the VersionFilter.display_name field. */
   displayName?: string | undefined;
+  /** Readable version string, e.g. "1.2.3". On Android, strictly the same as "version name". On iOS, strictly the same as "version number" or CFBundleShortVersionString. */
+  displayVersion?: string | undefined;
 }
-export type ThreadThreadStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "THREAD_STATE_TERMINATED"
-  | "THREAD_STATE_RUNNABLE"
-  | "THREAD_STATE_TIMED_WAITING"
-  | "THREAD_STATE_BLOCKED"
-  | "THREAD_STATE_WAITING"
-  | "THREAD_STATE_NEW"
-  | "THREAD_STATE_NATIVE_RUNNABLE"
-  | "THREAD_STATE_NATIVE_WAITING";
-/** An application thread. */
-export interface Thread {
-  /** The system id of the thread, only available for ANR threads. */
-  sysThreadId?: string | undefined;
-  /** The id of the thread, only available for ANR threads. */
-  threadId?: string | undefined;
-  /** The title of the thread. */
-  title?: string | undefined;
-  /** True when the Crashlytics analysis has determined that the stacktrace in this thread is where the fault occurred. */
-  blamed?: boolean | undefined;
-  /** The frames in the thread's stacktrace. */
-  frames?: FrameList | undefined;
-  /** The subtitle of the thread. */
-  subtitle?: string | undefined;
-  /** Output only. The state of the thread at the time the ANR occurred. */
-  threadState?: ThreadThreadStateEnum | undefined;
-  /** The name of the thread. */
-  name?: string | undefined;
-  /** The name of the signal that caused the app to crash. Only present on crashed native threads. */
-  signal?: string | undefined;
-  /** The queue on which the thread was running. */
-  queue?: string | undefined;
-  /** The code of the signal that caused the app to crash. Only present on crashed native threads. */
-  signalCode?: string | undefined;
-  /** The address of the signal that caused the application to crash. Only present on crashed native threads. */
-  crashAddress?: string | undefined;
-  /** True when the thread has crashed. */
-  crashed?: boolean | undefined;
-}
-export type ThreadList = Array<Thread>;
-/** Analytics events recorded during the session. */
-export interface Breadcrumb {
-  /** Device timestamp for the event. */
-  eventTime?: string | undefined;
-  /** Event parameters. */
-  params?: StringMap | undefined;
-  /** Analytic event name. */
-  title?: string | undefined;
-}
-export type BreadcrumbList = Array<Breadcrumb>;
 /** A non-fatal error and its stacktrace, only from Apple apps. */
 export interface Firebasecrashlytics_Error {
-  /** The subtitle of the error. */
-  subtitle?: string | undefined;
-  /** Error code associated with the app's custom logged NSError. */
-  code?: string | undefined;
-  /** The frames in the error's stacktrace. */
-  frames?: FrameList | undefined;
   /** The title of the error. */
   title?: string | undefined;
   /** The queue on which the thread was running. */
   queue?: string | undefined;
   /** True when the Crashlytics analysis has determined that the stacktrace in this error is where the fault occurred. */
   blamed?: boolean | undefined;
+  /** The frames in the error's stacktrace. */
+  frames?: FrameList | undefined;
+  /** The subtitle of the error. */
+  subtitle?: string | undefined;
+  /** Error code associated with the app's custom logged NSError. */
+  code?: string | undefined;
 }
 export type Firebasecrashlytics_ErrorList = Array<Firebasecrashlytics_Error>;
-/** Mobile device disk/flash usage. Not reported for all devices. */
-export interface Storage {
-  /** Bytes used. */
-  used?: string | undefined;
-  /** Bytes free. */
-  free?: string | undefined;
+/** A Java or Javascript exception and its stacktrace. Only from Android or web apps. */
+export interface Exception {
+  /** True for all but the last-thrown exception (i.e. the first record). */
+  nested?: boolean | undefined;
+  /** The frames in the exception's stacktrace. */
+  frames?: FrameList | undefined;
+  /** A message associated with the exception. */
+  exceptionMessage?: string | undefined;
+  /** True when the Crashlytics analysis has determined that this thread is where the fault occurred. */
+  blamed?: boolean | undefined;
+  /** The subtitle of the exception. */
+  subtitle?: string | undefined;
+  /** The title of the exception. */
+  title?: string | undefined;
+  /** The exception type e.g. java.lang.IllegalStateException. */
+  type?: string | undefined;
 }
+export type ExceptionList = Array<Exception>;
+/** Developer-provided end user identifiers. */
+export interface User {
+  /** User id if provided by the app developer. */
+  id?: string | undefined;
+}
+/** Analytics events recorded during the session. */
+export interface Breadcrumb {
+  /** Analytic event name. */
+  title?: string | undefined;
+  /** Event parameters. */
+  params?: StringMap | undefined;
+  /** Device timestamp for the event. */
+  eventTime?: string | undefined;
+}
+export type BreadcrumbList = Array<Breadcrumb>;
 /** The message describing a single Crashlytics event. Related to BigQuery export schema, which can be found at [Export Crashlytics data to BigQuery](https://firebase.google.com/docs/crashlytics/bigquery-export#dataset-schema-crashlytics) */
 export interface Event {
-  /** The stack trace frame blamed by Crashlytics processing. May not be present in future analyzer. */
-  blameFrame?: Frame | undefined;
-  /** End user identifiers for the device owner. */
-  user?: User | undefined;
-  /** Log messages recorded by the developer during the session. */
-  logs?: LogList | undefined;
-  /** Mobile device memory usage. */
-  memory?: Memory | undefined;
-  /** Output only. Mobile only. Unique identifier for the Crashlytics device session. */
-  crashlyticsSessionId?: string | undefined;
-  /** ANDROID, IOS, or WEB. */
-  platform?: string | undefined;
+  /** Browser and version. */
+  browser?: Browser | undefined;
   /** Device orientation at the time of the crash (portrait or landscape). */
   deviceOrientation?: string | undefined;
   /** App orientation at the time of the crash (portrait or landscape). */
   appOrientation?: string | undefined;
+  /** Mobile device memory usage. */
+  memory?: Memory | undefined;
+  /** The stack trace frame blamed by Crashlytics processing. May not be present in future analyzer. */
+  blameFrame?: Frame | undefined;
   /** Details for the [Issue] assigned to this [Event]. */
   issue?: Issue | undefined;
-  /** Crashlytics SDK version. */
-  crashlyticsSdkVersion?: string | undefined;
-  /** Browser and version. */
-  browser?: Browser | undefined;
-  /** Operating system and version. */
-  operatingSystem?: OperatingSystem | undefined;
-  /** Custom keys set by the developer during the session. */
-  customKeys?: StringMap | undefined;
-  /** The subtitle of the issue in which the event was grouped. This is usually a symbol or an exception message. */
-  issueSubtitle?: string | undefined;
-  /** Details for the [IssueVariant] assigned to this [Event]. */
-  issueVariant?: IssueVariant | undefined;
-  /** Output only. Immutable. The unique event identifier is assigned during processing. */
-  eventId?: string | undefined;
   /** Output only. Web only. The route path of the web application when the event occurred, excluding query parameters and fragment. */
   routePath?: string | undefined;
-  /** Required. Output only. Immutable. Identifier. The name of the event resource. Format: "projects/{project}/apps/{app_id}/events/{event}". */
-  name?: string | undefined;
-  /** Device timestamp that the event was recorded. */
-  eventTime?: string | undefined;
-  /** Mobile device metadata. */
-  device?: Device | undefined;
-  /** The state of the app process at the time of the event. */
-  processState?: string | undefined;
-  /** Unique identifier for the Firebase session. */
-  sessionId?: string | undefined;
-  /** Server timestamp that the event was received by Crashlytics. */
-  receivedTime?: string | undefined;
+  /** Operating system and version. */
+  operatingSystem?: OperatingSystem | undefined;
   /** The title of the issue in which the event was grouped. This is usually a source file or method name. */
   issueTitle?: string | undefined;
-  /** The bundle name for iOS apps or the package name of Android apps. Format: "com.mycompany.myapp". */
-  bundleOrPackage?: string | undefined;
-  /** Android and web only. Exceptions that occurred during this event. Nested exceptions are presented in reverse chronological order, so that the last record is the first exception thrown. */
-  exceptions?: ExceptionList | undefined;
-  /** Mobile application version. */
-  version?: Version | undefined;
-  /** Application threads present at the time the event was recorded. Each contains a stacktrace. One thread will be blamed for the error. */
-  threads?: ThreadList | undefined;
-  /** Analytics events recorded by the analytics SDK during the session. */
-  breadcrumbs?: BreadcrumbList | undefined;
-  /** Apple only. A non-fatal error captured by the iOS SDK and its stacktrace. */
-  errors?: Firebasecrashlytics_ErrorList | undefined;
   /** Mobile device disk/flash usage. */
   storage?: Storage | undefined;
-  /** Unique identifier for the device-app installation. This field is used to compute the unique number of impacted users. */
-  installationUuid?: string | undefined;
+  /** Required. Output only. Immutable. Identifier. The name of the event resource. Format: "projects/{project}/apps/{app_id}/events/{event}". */
+  name?: string | undefined;
+  /** ANDROID, IOS, or WEB. */
+  platform?: string | undefined;
+  /** Application threads present at the time the event was recorded. Each contains a stacktrace. One thread will be blamed for the error. */
+  threads?: ThreadList | undefined;
+  /** The state of the app process at the time of the event. */
+  processState?: string | undefined;
+  /** The subtitle of the issue in which the event was grouped. This is usually a symbol or an exception message. */
+  issueSubtitle?: string | undefined;
+  /** Unique identifier for the Firebase session. */
+  sessionId?: string | undefined;
+  /** Details for the [IssueVariant] assigned to this [Event]. */
+  issueVariant?: IssueVariant | undefined;
+  /** Log messages recorded by the developer during the session. */
+  logs?: LogList | undefined;
+  /** Custom keys set by the developer during the session. */
+  customKeys?: StringMap | undefined;
+  /** Mobile device metadata. */
+  device?: Device | undefined;
+  /** Mobile application version. */
+  version?: Version | undefined;
+  /** Device timestamp that the event was recorded. */
+  eventTime?: string | undefined;
+  /** Output only. Mobile only. Unique identifier for the Crashlytics device session. */
+  crashlyticsSessionId?: string | undefined;
+  /** The bundle name for iOS apps or the package name of Android apps. Format: "com.mycompany.myapp". */
+  bundleOrPackage?: string | undefined;
+  /** Output only. Immutable. The unique event identifier is assigned during processing. */
+  eventId?: string | undefined;
+  /** Apple only. A non-fatal error captured by the iOS SDK and its stacktrace. */
+  errors?: Firebasecrashlytics_ErrorList | undefined;
+  /** Server timestamp that the event was received by Crashlytics. */
+  receivedTime?: string | undefined;
+  /** Android and web only. Exceptions that occurred during this event. Nested exceptions are presented in reverse chronological order, so that the last record is the first exception thrown. */
+  exceptions?: ExceptionList | undefined;
   /** Metadata provided by the app's build system, including version control repository info. */
   buildStamp?: string | undefined;
+  /** Unique identifier for the device-app installation. This field is used to compute the unique number of impacted users. */
+  installationUuid?: string | undefined;
+  /** Crashlytics SDK version. */
+  crashlyticsSdkVersion?: string | undefined;
+  /** End user identifiers for the device owner. */
+  user?: User | undefined;
+  /** Analytics events recorded by the analytics SDK during the session. */
+  breadcrumbs?: BreadcrumbList | undefined;
 }
 export type EventList = Array<Event>;
 /** Response message for the BatchGetEvents method. */
@@ -438,18 +438,18 @@ export interface BatchGetEventsResponse {
 }
 /** Request message for the UpdateIssue method. */
 export interface UpdateIssueRequest {
-  /** Optional. The list of Issue fields to update. Currently only "state" is mutable. */
-  updateMask?: string | undefined;
   /** Required. The issue to update. The issue's `name` field is used to identify the issue to update. Format: "projects/{project}/apps/{app}/issues/{issue}". */
   issue?: Issue | undefined;
+  /** Optional. The list of Issue fields to update. Currently only "state" is mutable. */
+  updateMask?: string | undefined;
 }
 export type UpdateIssueRequestList = Array<UpdateIssueRequest>;
 /** Request message for the BatchUpdateIssues method. */
 export interface BatchUpdateIssuesRequest {
-  /** Required. The request message specifying the resources to update. A maximum of 100 issues can be modified in a batch. */
-  requests?: UpdateIssueRequestList | undefined;
   /** Optional. The list of Issue fields to update. If this is set, the update_mask field in the UpdateIssueRequest messages must either be empty or match this field. */
   updateMask?: string | undefined;
+  /** Required. The request message specifying the resources to update. A maximum of 100 issues can be modified in a batch. */
+  requests?: UpdateIssueRequestList | undefined;
 }
 export interface BatchUpdateProjectsAppsIssuesRequest extends BatchUpdateIssuesRequest {
   /** Required. The parent resource shared by all issues being updated. Format: projects/{project}/apps/{app}. If this is set, the parent field in the UpdateIssueRequest messages must either be empty or match this field. */
@@ -491,21 +491,21 @@ export interface DeleteProjectsAppsIssuesNotesRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
-export type GenerateAlertPolicyRequestLanguageEnum = "USER_PREFERENCE" | "EN_US";
 export type GenerateAlertPolicyRequestChannelFormatEnum =
   | "CHANNEL_FORMAT_UNSPECIFIED"
   | "EMAIL"
   | "INTEGRATION";
+export type GenerateAlertPolicyRequestLanguageEnum = "USER_PREFERENCE" | "EN_US";
 export type GenerateAlertPolicyRequestAlertTypeEnum =
   | "ALERT_TYPE_UNSPECIFIED"
   | "ALERT_TYPE_NEW_ISSUE"
   | "ALERT_TYPE_REGRESSED_ISSUE";
 /** Request message for the GenerateAlertPolicy method. */
 export interface GenerateAlertPolicyRequest {
-  /** Optional. Language to use for the alert policy. Defaults to USER_PREFERENCE for `EMAIL` policies (can be set to `EN_US` for shared email channels such as PagerDuty email integrations). `INTEGRATION` policies always use `en-US`. */
-  language?: GenerateAlertPolicyRequestLanguageEnum | (string & {}) | undefined;
   /** Optional. Channel format to generate the alert policy for. `EMAIL` renders a rich HTML template (using `language`, defaulting to the requester's language preference), and `INTEGRATION` always uses en-US with a concise Markdown template. Defaults to EMAIL behavior when unspecified. */
   channelFormat?: GenerateAlertPolicyRequestChannelFormatEnum | (string & {}) | undefined;
+  /** Optional. Language to use for the alert policy. Defaults to USER_PREFERENCE for `EMAIL` policies (can be set to `EN_US` for shared email channels such as PagerDuty email integrations). `INTEGRATION` policies always use `en-US`. */
+  language?: GenerateAlertPolicyRequestLanguageEnum | (string & {}) | undefined;
   /** Required. The type of alert to create. */
   alertType?: GenerateAlertPolicyRequestAlertTypeEnum | (string & {}) | undefined;
 }
@@ -524,43 +524,24 @@ export interface GetProfilingManagerConfigProjectsAppsRequest {
 }
 /** Represents the Android Profiling Manager configuration for a Firebase application, used to manage Crashlytics heap dump collection. */
 export interface ProfilingManagerConfig {
-  /** Optional. Whether Crashlytics heap dump collection is enabled for the app. */
-  heapDumpCollectionEnabled?: boolean | undefined;
-  /** Optional. Resource name of the Google Cloud Storage bucket where enriched heap dumps are stored. Format: "projects/{project}/buckets/{bucket}" (use `_` as `{project}` for global buckets, for example "projects/_/buckets/my-global-bucket"). */
-  bucket?: string | undefined;
   /** Identifier. The resource name of the Profiling Manager configuration. Format: "projects/{project}/apps/{app}/profilingManagerConfig". */
   name?: string | undefined;
+  /** Optional. Resource name of the Google Cloud Storage bucket where enriched heap dumps are stored. Format: "projects/{project}/buckets/{bucket}" (use `_` as `{project}` for global buckets, for example "projects/_/buckets/my-global-bucket"). */
+  bucket?: string | undefined;
+  /** Optional. Whether Crashlytics heap dump collection is enabled for the app. */
+  heapDumpCollectionEnabled?: boolean | undefined;
 }
 export interface GetProjectsAppsIssuesRequest {
   /** Required. The name of the issue to retrieve. Format: "projects/{project}/apps/{app}/issues/{issue}". */
   name: string;
 }
-export type GetProjectsAppsReportsFilter_issue_signalsEnum =
-  | "SIGNAL_UNSPECIFIED"
-  | "SIGNAL_EARLY"
-  | "SIGNAL_FRESH"
-  | "SIGNAL_REGRESSED"
-  | "SIGNAL_REPETITIVE";
-export type GetProjectsAppsReportsFilter_issue_signalsEnumList = Array<
-  GetProjectsAppsReportsFilter_issue_signalsEnum | (string & {})
->;
-export type GetProjectsAppsReportsFilter_device_formFactorsEnum =
-  | "FORM_FACTOR_UNSPECIFIED"
-  | "PHONE"
-  | "TABLET"
-  | "DESKTOP"
-  | "TV"
-  | "WATCH";
-export type GetProjectsAppsReportsFilter_device_formFactorsEnumList = Array<
-  GetProjectsAppsReportsFilter_device_formFactorsEnum | (string & {})
->;
-export type GetProjectsAppsReportsFilter_issue_errorTypesEnum =
-  | "ERROR_TYPE_UNSPECIFIED"
-  | "FATAL"
-  | "NON_FATAL"
-  | "ANR";
-export type GetProjectsAppsReportsFilter_issue_errorTypesEnumList = Array<
-  GetProjectsAppsReportsFilter_issue_errorTypesEnum | (string & {})
+export type GetProjectsAppsReportsFilter_issue_statesEnum =
+  | "STATE_UNSPECIFIED"
+  | "OPEN"
+  | "CLOSED"
+  | "MUTED";
+export type GetProjectsAppsReportsFilter_issue_statesEnumList = Array<
+  GetProjectsAppsReportsFilter_issue_statesEnum | (string & {})
 >;
 export type GetProjectsAppsReportsViewEnum =
   | "REPORT_VIEW_UNSPECIFIED"
@@ -575,13 +556,32 @@ export type GetProjectsAppsReportsFilter_issue_stateEnum =
   | "OPEN"
   | "CLOSED"
   | "MUTED";
-export type GetProjectsAppsReportsFilter_issue_statesEnum =
-  | "STATE_UNSPECIFIED"
-  | "OPEN"
-  | "CLOSED"
-  | "MUTED";
-export type GetProjectsAppsReportsFilter_issue_statesEnumList = Array<
-  GetProjectsAppsReportsFilter_issue_statesEnum | (string & {})
+export type GetProjectsAppsReportsFilter_issue_signalsEnum =
+  | "SIGNAL_UNSPECIFIED"
+  | "SIGNAL_EARLY"
+  | "SIGNAL_FRESH"
+  | "SIGNAL_REGRESSED"
+  | "SIGNAL_REPETITIVE";
+export type GetProjectsAppsReportsFilter_issue_signalsEnumList = Array<
+  GetProjectsAppsReportsFilter_issue_signalsEnum | (string & {})
+>;
+export type GetProjectsAppsReportsFilter_issue_errorTypesEnum =
+  | "ERROR_TYPE_UNSPECIFIED"
+  | "FATAL"
+  | "NON_FATAL"
+  | "ANR";
+export type GetProjectsAppsReportsFilter_issue_errorTypesEnumList = Array<
+  GetProjectsAppsReportsFilter_issue_errorTypesEnum | (string & {})
+>;
+export type GetProjectsAppsReportsFilter_device_formFactorsEnum =
+  | "FORM_FACTOR_UNSPECIFIED"
+  | "PHONE"
+  | "TABLET"
+  | "DESKTOP"
+  | "TV"
+  | "WATCH";
+export type GetProjectsAppsReportsFilter_device_formFactorsEnumList = Array<
+  GetProjectsAppsReportsFilter_device_formFactorsEnum | (string & {})
 >;
 export type GetProjectsAppsReportsGranularityEnum =
   | "TIME_GRANULARITY_UNSPECIFIED"
@@ -589,123 +589,123 @@ export type GetProjectsAppsReportsGranularityEnum =
   | "TIME_GRANULARITY_HOUR"
   | "TIME_GRANULARITY_DAY";
 export interface GetProjectsAppsReportsRequest {
-  /** Optional. Only returns issues currently marked with the given signals. This field matches [Issue.signals.signal]. */
-  "filter.issue.signals"?: GetProjectsAppsReportsFilter_issue_signalsEnumList | undefined;
-  /** Optional. Filters the events counted in the report by custom keys. Not all reports support this filter. It is currently only supported for web apps; see the report's `usage` field for whether `filter_expression` is supported. Requests for other apps or unsupported reports that set this field are rejected with `INVALID_ARGUMENT`. Supported forms: * Equality: `custom_keys.level = "vip"` * Has: `custom_keys.level:"vip"` (matches the same events as equality) * Presence: `custom_keys.level:*` * OR across values of one key: `custom_keys.level = "vip" OR custom_keys.level = "enterprise"` * AND across different keys: `custom_keys.level = "vip" AND custom_keys.region = "us"` Keys are case-sensitive. Keys and values containing spaces must be double-quoted, for example `custom_keys."app state" = "background"`. OR across different keys, repeating a key within an AND, NOT, and comparators other than `=` and `:` are rejected with INVALID_ARGUMENT. Wildcards are not supported in values; use `custom_keys.:*` to match events that set a key to any value. This filter expression applies in addition to the `filter` field above. The syntax is a subset of AIP-160 (https://google.aip.dev/160). */
-  filterExpression?: string | undefined;
-  /** Optional. A page token, received from a previous call. The page token is only valid for the exact same set of filters, which must also be sent in subsequent requests. This token is valid for 10 minutes after the first request. */
-  pageToken?: string | undefined;
-  /** Only counts events from devices with the given form factor (e.g. phone or tablet). */
-  "filter.device.formFactors"?: GetProjectsAppsReportsFilter_device_formFactorsEnumList | undefined;
-  /** Optional. Only counts events of the given error types. This field matches [Issue.error_type]. */
-  "filter.issue.errorTypes"?: GetProjectsAppsReportsFilter_issue_errorTypesEnumList | undefined;
-  /** Required. The report name. Format: "projects/{project}/apps/{app_id}/reports/{report}". */
-  name: string;
-  /** Optional. Response view. If not set, defaults to `REPORT_VIEW_FULL`. */
-  view?: GetProjectsAppsReportsViewEnum | (string & {}) | undefined;
-  /** Only counts events in the given app version. This string matches Version.display_name. Format: "display_version (build_version)" e.g. "1.2.3 (456)". */
-  "filter.version.displayNames"?: StringList | undefined;
-  /** Optional. Controls whether metrics are raw observed values (mobile and web) or extrapolated values (web only). If omitted, defaults to OBSERVED. */
-  metricsMode?: GetProjectsAppsReportsMetricsModeEnum | (string & {}) | undefined;
-  /** Optional. A space separated list of filter terms matched against the contents of the issue. Contents include the title and the stack trace. Matches must begin at alphanumeric tokens, i.e., 'util.Sorted' matches 'java.util.SortedSet' but not 'myutil.SortedArray'. The filter matches if all filter terms match. All non-alphanumeric characters are ignored for matching. Filtering is assumed to be prefix-search and order-independent unless phrases are surrounded by "". Any terms contained in quotes are searched using exact-match (given filter term "foo", we will not return "foobar"), and must appear in the order given exactly. To get order-dependence but prefix-search, use a * within the quotes ("abc foo*" will match "abc foobar", but not "foo abc" "abcd foobar", or "abc xyz foobar"). */
-  "filter.issue.content"?: string | undefined;
-  /** Only counts events in the given operating system and version. This string matches OperatingSystem.display_name. Format: "osName (osVersion)" e.g. "Android (11)". or just "osName" for all versions, e.g. simply "iPadOS". */
-  "filter.operatingSystem.displayNames"?: StringList | undefined;
-  /** Optional. The maximum number of result groups to return. The maximum value is 100; values above 100 will be coerced to 100. If omitted, defaults to 25. */
-  pageSize?: number | undefined;
-  /** Optional. Deprecated: Prefer `states` field. Only includes events for issues with the given issue state. Only available for `topIssues` reports. */
-  "filter.issue.state"?: GetProjectsAppsReportsFilter_issue_stateEnum | (string & {}) | undefined;
   /** Optional. Only includes events for issues with the given issue states. Only available for `topIssues` reports. */
   "filter.issue.states"?: GetProjectsAppsReportsFilter_issue_statesEnumList | undefined;
   /** Optional. Only count events from the given browser. This string matches Browser.display_name. Format: "name (display_version)" e.g. "Chrome (123)", or just "name" for all possible versions, e.g. simply "Chrome". */
   "filter.browser.displayNames"?: StringList | undefined;
+  /** Optional. Response view. If not set, defaults to `REPORT_VIEW_FULL`. */
+  view?: GetProjectsAppsReportsViewEnum | (string & {}) | undefined;
+  /** Optional. A space separated list of filter terms matched against the contents of the issue. Contents include the title and the stack trace. Matches must begin at alphanumeric tokens, i.e., 'util.Sorted' matches 'java.util.SortedSet' but not 'myutil.SortedArray'. The filter matches if all filter terms match. All non-alphanumeric characters are ignored for matching. Filtering is assumed to be prefix-search and order-independent unless phrases are surrounded by "". Any terms contained in quotes are searched using exact-match (given filter term "foo", we will not return "foobar"), and must appear in the order given exactly. To get order-dependence but prefix-search, use a * within the quotes ("abc foo*" will match "abc foobar", but not "foo abc" "abcd foobar", or "abc xyz foobar"). */
+  "filter.issue.content"?: string | undefined;
   /** Optional. Only counts events in the given issue ID. This field matches [Issue.id]. */
   "filter.issue.id"?: string | undefined;
-  /** Optional. The report response will contain one data point per time grain. If omitted, the report will contain a single data point for the complete interval. */
-  granularity?: GetProjectsAppsReportsGranularityEnum | (string & {}) | undefined;
-  /** Optional. Inclusive start of the interval. If specified, a Timestamp matching this interval will have to be the same or after the start. */
-  "filter.interval.startTime"?: string | undefined;
-  /** Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will have to be before the end. */
-  "filter.interval.endTime"?: string | undefined;
   /** Only counts events from the given Device model. This string matches Device.display_name. Format: "manufacturer (model)" e.g. "Google (Pixel 6)", or just "manufacturer" for all possible models, e.g. simply "Google". Note that a device's marketing_name field can not be used for filtering. */
   "filter.device.displayNames"?: StringList | undefined;
   /** Optional. Only counts events for the given issue variant ID. This field matches [IssueVariant.id]. */
   "filter.issue.variantId"?: string | undefined;
+  /** Optional. Controls whether metrics are raw observed values (mobile and web) or extrapolated values (web only). If omitted, defaults to OBSERVED. */
+  metricsMode?: GetProjectsAppsReportsMetricsModeEnum | (string & {}) | undefined;
+  /** Optional. Deprecated: Prefer `states` field. Only includes events for issues with the given issue state. Only available for `topIssues` reports. */
+  "filter.issue.state"?: GetProjectsAppsReportsFilter_issue_stateEnum | (string & {}) | undefined;
+  /** Optional. Only returns issues currently marked with the given signals. This field matches [Issue.signals.signal]. */
+  "filter.issue.signals"?: GetProjectsAppsReportsFilter_issue_signalsEnumList | undefined;
+  /** Optional. A page token, received from a previous call. The page token is only valid for the exact same set of filters, which must also be sent in subsequent requests. This token is valid for 10 minutes after the first request. */
+  pageToken?: string | undefined;
+  /** Optional. Only counts events of the given error types. This field matches [Issue.error_type]. */
+  "filter.issue.errorTypes"?: GetProjectsAppsReportsFilter_issue_errorTypesEnumList | undefined;
+  /** Only counts events in the given operating system and version. This string matches OperatingSystem.display_name. Format: "osName (osVersion)" e.g. "Android (11)". or just "osName" for all versions, e.g. simply "iPadOS". */
+  "filter.operatingSystem.displayNames"?: StringList | undefined;
+  /** Optional. The maximum number of result groups to return. The maximum value is 100; values above 100 will be coerced to 100. If omitted, defaults to 25. */
+  pageSize?: number | undefined;
+  /** Only counts events in the given app version. This string matches Version.display_name. Format: "display_version (build_version)" e.g. "1.2.3 (456)". */
+  "filter.version.displayNames"?: StringList | undefined;
+  /** Only counts events from devices with the given form factor (e.g. phone or tablet). */
+  "filter.device.formFactors"?: GetProjectsAppsReportsFilter_device_formFactorsEnumList | undefined;
+  /** Required. The report name. Format: "projects/{project}/apps/{app_id}/reports/{report}". */
+  name: string;
+  /** Optional. Filters the events counted in the report by custom keys. Not all reports support this filter. It is currently only supported for web apps; see the report's `usage` field for whether `filter_expression` is supported. Requests for other apps or unsupported reports that set this field are rejected with `INVALID_ARGUMENT`. Supported forms: * Equality: `custom_keys.level = "vip"` * Has: `custom_keys.level:"vip"` (matches the same events as equality) * Presence: `custom_keys.level:*` * OR across values of one key: `custom_keys.level = "vip" OR custom_keys.level = "enterprise"` * AND across different keys: `custom_keys.level = "vip" AND custom_keys.region = "us"` Keys are case-sensitive. Keys and values containing spaces must be double-quoted, for example `custom_keys."app state" = "background"`. OR across different keys, repeating a key within an AND, NOT, and comparators other than `=` and `:` are rejected with INVALID_ARGUMENT. Wildcards are not supported in values; use `custom_keys.:*` to match events that set a key to any value. This filter expression applies in addition to the `filter` field above. The syntax is a subset of AIP-160 (https://google.aip.dev/160). */
+  filterExpression?: string | undefined;
+  /** Optional. The report response will contain one data point per time grain. If omitted, the report will contain a single data point for the complete interval. */
+  granularity?: GetProjectsAppsReportsGranularityEnum | (string & {}) | undefined;
+  /** Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will have to be before the end. */
+  "filter.interval.endTime"?: string | undefined;
+  /** Optional. Inclusive start of the interval. If specified, a Timestamp matching this interval will have to be the same or after the start. */
+  "filter.interval.startTime"?: string | undefined;
 }
+/** Developer-provided custom key-value pair metadata. */
+export interface CustomAttribute {
+  /** Output only. Custom attribute value. */
+  value?: string | undefined;
+  /** Output only. Custom attribute key name. */
+  key?: string | undefined;
+}
+/** A set of computed metric values for a time interval */
+export interface IntervalMetrics {
+  /** The number of distinct sessions in the set of events. */
+  impactedSessionsCount?: string | undefined;
+  /** The end of the interval covered by the computation. */
+  endTime?: string | undefined;
+  /** The number of distinct users in the set of events. */
+  impactedUsersCount?: string | undefined;
+  /** The total count of events in the interval. */
+  eventsCount?: string | undefined;
+  /** Mobile only. Percentage of crash-free sessions. (total_sessions_count - impacted_sessions_count) / total_sessions_count * 100. */
+  crashFreeSessionsPercentage?: number | undefined;
+  /** The number of distinct sessions. */
+  totalSessionsCount?: string | undefined;
+  /** The number of distinct users. */
+  totalUsersCount?: string | undefined;
+  /** Deprecated: Prefer `impacted_sessions_count`. The number of distinct sessions in the set of events. */
+  sessionsCount?: string | undefined;
+  /** Mobile only. Percentage of crash-free users. (total_users_count - impacted_users_count) / total_users_count * 100 */
+  crashFreeUsersPercentage?: number | undefined;
+  /** The start of the interval covered by the computation. */
+  startTime?: string | undefined;
+}
+export type IntervalMetricsList = Array<IntervalMetrics>;
 /** Represents a grouping for metrics specific to web applications. */
 export interface WebMetricsGroup {
   /** The id of the web metrics group */
   id?: string | undefined;
 }
-/** Developer-provided custom key-value pair metadata. */
-export interface CustomAttribute {
-  /** Output only. Custom attribute key name. */
-  key?: string | undefined;
-  /** Output only. Custom attribute value. */
-  value?: string | undefined;
-}
-/** A set of computed metric values for a time interval */
-export interface IntervalMetrics {
-  /** Mobile only. Percentage of crash-free sessions. (total_sessions_count - impacted_sessions_count) / total_sessions_count * 100. */
-  crashFreeSessionsPercentage?: number | undefined;
-  /** The number of distinct sessions in the set of events. */
-  impactedSessionsCount?: string | undefined;
-  /** The number of distinct users. */
-  totalUsersCount?: string | undefined;
-  /** Deprecated: Prefer `impacted_sessions_count`. The number of distinct sessions in the set of events. */
-  sessionsCount?: string | undefined;
-  /** The start of the interval covered by the computation. */
-  startTime?: string | undefined;
-  /** The number of distinct users in the set of events. */
-  impactedUsersCount?: string | undefined;
-  /** Mobile only. Percentage of crash-free users. (total_users_count - impacted_users_count) / total_users_count * 100 */
-  crashFreeUsersPercentage?: number | undefined;
-  /** The end of the interval covered by the computation. */
-  endTime?: string | undefined;
-  /** The number of distinct sessions. */
-  totalSessionsCount?: string | undefined;
-  /** The total count of events in the interval. */
-  eventsCount?: string | undefined;
-}
-export type IntervalMetricsList = Array<IntervalMetrics>;
 /** A group of results in an EventReport. In any report, the group_parent field is strictly the same type for all of the groups in any collection. */
 export interface ReportGroup {
   /** Operating system metrics group. */
   operatingSystem?: OperatingSystem | undefined;
-  /** Version metrics group. */
-  version?: Version | undefined;
-  /** Web metrics group. */
-  webMetricsGroup?: WebMetricsGroup | undefined;
-  /** Custom attribute metrics group. */
-  customAttribute?: CustomAttribute | undefined;
-  /** Browser metrics group. */
-  browser?: Browser | undefined;
-  /** Device metrics group. */
-  device?: Device | undefined;
-  /** Issue variant metrics group. */
-  variant?: IssueVariant | undefined;
-  /** Scalar metrics will contain a single object covering the entire interval, while time-dimensioned graphs will contain one per time grain. */
-  metrics?: IntervalMetricsList | undefined;
   /** Issue metrics group. */
   issue?: Issue | undefined;
   /** When applicable, this field contains additional nested groupings. For example, events can be grouped by operating system and by operating system version. */
   subgroups?: ReportGroupList | undefined;
+  /** Browser metrics group. */
+  browser?: Browser | undefined;
+  /** Device metrics group. */
+  device?: Device | undefined;
+  /** Custom attribute metrics group. */
+  customAttribute?: CustomAttribute | undefined;
+  /** Issue variant metrics group. */
+  variant?: IssueVariant | undefined;
+  /** Scalar metrics will contain a single object covering the entire interval, while time-dimensioned graphs will contain one per time grain. */
+  metrics?: IntervalMetricsList | undefined;
+  /** Web metrics group. */
+  webMetricsGroup?: WebMetricsGroup | undefined;
+  /** Version metrics group. */
+  version?: Version | undefined;
 }
 export type ReportGroupList = Array<ReportGroup>;
 /** Response message for the GetReport method. A report consists of the results of a query over an application's events. The events may be filtered by various criteria defined in the filters proto. The result will consist of a number of paginated groups, of a type relevant to the report such as issues or device models. */
 export interface Report {
   /** Output only. The displayable title of the report. */
   displayName?: string | undefined;
-  /** The name of the report. Format: "projects/{project}/apps/{app_id}/reports/{report}". */
-  name?: string | undefined;
-  /** Aggregate event statistics in the report will be grouped by a dimension, such as by issue or by version. The response contains one element per group, and all ReportGroup messages will have the same parent field. */
-  groups?: ReportGroupList | undefined;
+  /** Output only. The total number of groups retrievable by the request. */
+  totalSize?: number | undefined;
   /** Usage instructions for the report with a description of the result metrics. This field contains a description of the underlying query and describes the expected response data with any known caveats. This string can be displayed in the UI of any integration that offers comprehensive access to all Crashlytics reports. */
   usage?: string | undefined;
   /** Output only. A page token used to retrieve additional report groups. If this field is not present, there are no subsequent pages available to retrieve. */
   nextPageToken?: string | undefined;
-  /** Output only. The total number of groups retrievable by the request. */
-  totalSize?: number | undefined;
+  /** The name of the report. Format: "projects/{project}/apps/{app_id}/reports/{report}". */
+  name?: string | undefined;
+  /** Aggregate event statistics in the report will be grouped by a dimension, such as by issue or by version. The response contains one element per group, and all ReportGroup messages will have the same parent field. */
+  groups?: ReportGroupList | undefined;
 }
 export type ListProjectsAppsEventsFilter_issue_errorTypesEnum =
   | "ERROR_TYPE_UNSPECIFIED"
@@ -714,6 +714,16 @@ export type ListProjectsAppsEventsFilter_issue_errorTypesEnum =
   | "ANR";
 export type ListProjectsAppsEventsFilter_issue_errorTypesEnumList = Array<
   ListProjectsAppsEventsFilter_issue_errorTypesEnum | (string & {})
+>;
+export type ListProjectsAppsEventsFilter_device_formFactorsEnum =
+  | "FORM_FACTOR_UNSPECIFIED"
+  | "PHONE"
+  | "TABLET"
+  | "DESKTOP"
+  | "TV"
+  | "WATCH";
+export type ListProjectsAppsEventsFilter_device_formFactorsEnumList = Array<
+  ListProjectsAppsEventsFilter_device_formFactorsEnum | (string & {})
 >;
 export type ListProjectsAppsEventsFilter_issue_signalsEnum =
   | "SIGNAL_UNSPECIFIED"
@@ -732,75 +742,65 @@ export type ListProjectsAppsEventsFilter_issue_statesEnum =
 export type ListProjectsAppsEventsFilter_issue_statesEnumList = Array<
   ListProjectsAppsEventsFilter_issue_statesEnum | (string & {})
 >;
-export type ListProjectsAppsEventsFilter_device_formFactorsEnum =
-  | "FORM_FACTOR_UNSPECIFIED"
-  | "PHONE"
-  | "TABLET"
-  | "DESKTOP"
-  | "TV"
-  | "WATCH";
-export type ListProjectsAppsEventsFilter_device_formFactorsEnumList = Array<
-  ListProjectsAppsEventsFilter_device_formFactorsEnum | (string & {})
->;
 export type ListProjectsAppsEventsFilter_issue_stateEnum =
   | "STATE_UNSPECIFIED"
   | "OPEN"
   | "CLOSED"
   | "MUTED";
 export interface ListProjectsAppsEventsRequest {
-  /** Optional. A page token, received from a previous calls. */
-  pageToken?: string | undefined;
-  /** Optional. Only counts events of the given error types. This field matches [Issue.error_type]. */
-  "filter.issue.errorTypes"?: ListProjectsAppsEventsFilter_issue_errorTypesEnumList | undefined;
-  /** Optional. Only returns issues currently marked with the given signals. This field matches [Issue.signals.signal]. */
-  "filter.issue.signals"?: ListProjectsAppsEventsFilter_issue_signalsEnumList | undefined;
   /** Optional. Inclusive start of the interval. If specified, a Timestamp matching this interval will have to be the same or after the start. */
   "filter.interval.startTime"?: string | undefined;
+  /** Optional. Only counts events of the given error types. This field matches [Issue.error_type]. */
+  "filter.issue.errorTypes"?: ListProjectsAppsEventsFilter_issue_errorTypesEnumList | undefined;
   /** Only counts events from the given Device model. This string matches Device.display_name. Format: "manufacturer (model)" e.g. "Google (Pixel 6)", or just "manufacturer" for all possible models, e.g. simply "Google". Note that a device's marketing_name field can not be used for filtering. */
   "filter.device.displayNames"?: StringList | undefined;
+  /** Only counts events from devices with the given form factor (e.g. phone or tablet). */
+  "filter.device.formFactors"?: ListProjectsAppsEventsFilter_device_formFactorsEnumList | undefined;
   /** Optional. Only count events from the given browser. This string matches Browser.display_name. Format: "name (display_version)" e.g. "Chrome (123)", or just "name" for all possible versions, e.g. simply "Chrome". */
   "filter.browser.displayNames"?: StringList | undefined;
+  /** Optional. Only returns issues currently marked with the given signals. This field matches [Issue.signals.signal]. */
+  "filter.issue.signals"?: ListProjectsAppsEventsFilter_issue_signalsEnumList | undefined;
   /** Required. The Firebase application. Format: "projects/{project}/apps/{app_id}". */
   parent: string;
-  /** Optional. A space separated list of filter terms matched against the contents of the issue. Contents include the title and the stack trace. Matches must begin at alphanumeric tokens, i.e., 'util.Sorted' matches 'java.util.SortedSet' but not 'myutil.SortedArray'. The filter matches if all filter terms match. All non-alphanumeric characters are ignored for matching. Filtering is assumed to be prefix-search and order-independent unless phrases are surrounded by "". Any terms contained in quotes are searched using exact-match (given filter term "foo", we will not return "foobar"), and must appear in the order given exactly. To get order-dependence but prefix-search, use a * within the quotes ("abc foo*" will match "abc foobar", but not "foo abc" "abcd foobar", or "abc xyz foobar"). */
-  "filter.issue.content"?: string | undefined;
-  /** Optional. Filters events by `crashlytics_session_id` and/or `custom_keys` (https://firebase.google.com/docs/crashlytics/customize-crash-reports#add-keys). Supported fields and forms: * `crashlytics_session_id` (mobile apps only; matches Event.crashlytics_session_id): * Equality: `crashlytics_session_id = "abc"` * Has: `crashlytics_session_id:"abc"` (matches the same events as equality) * OR across session IDs: `crashlytics_session_id = "abc" OR crashlytics_session_id = "def"` * `custom_keys.` (matches Event.custom_keys): * Equality: `custom_keys.level = "vip"` * Has: `custom_keys.level:"vip"` (matches the same events as equality) * Presence: `custom_keys.level:*` * OR across values of one key: `custom_keys.level = "vip" OR custom_keys.level = "enterprise"` * AND across different fields or custom keys: * `(crashlytics_session_id = "abc" OR crashlytics_session_id = "def") AND custom_keys.level = "vip"` * `custom_keys.level = "vip" AND custom_keys.region = "us"` Filtering by `crashlytics_session_id` is supported only for mobile apps; requests for web apps that specify `crashlytics_session_id` are rejected with INVALID_ARGUMENT. Custom keys and values are case-sensitive. Keys and values containing spaces must be double-quoted, for example `custom_keys."app state" = "background"`. Empty `crashlytics_session_id` values, OR across different fields or keys, repeating the same field or key within an AND, NOT, and comparators other than `=` and `:` are rejected with INVALID_ARGUMENT. Wildcards are not supported in values; for custom keys, use `custom_keys.:*` to match events that set a key to any value. This filter expression applies in addition to the `filter` field above. The syntax is a subset of AIP-160 (https://google.aip.dev/160). */
-  filterExpression?: string | undefined;
+  /** Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will have to be before the end. */
+  "filter.interval.endTime"?: string | undefined;
   /** Optional. Only counts events for the given issue variant ID. This field matches [IssueVariant.id]. */
   "filter.issue.variantId"?: string | undefined;
   /** Optional. Only includes events for issues with the given issue states. Only available for `topIssues` reports. */
   "filter.issue.states"?: ListProjectsAppsEventsFilter_issue_statesEnumList | undefined;
-  /** Optional. The list of Event fields to include in the response. If omitted, the full event is returned. */
-  readMask?: string | undefined;
-  /** Only counts events from devices with the given form factor (e.g. phone or tablet). */
-  "filter.device.formFactors"?: ListProjectsAppsEventsFilter_device_formFactorsEnumList | undefined;
-  /** Only counts events in the given app version. This string matches Version.display_name. Format: "display_version (build_version)" e.g. "1.2.3 (456)". */
-  "filter.version.displayNames"?: StringList | undefined;
-  /** Optional. The maximum number of events per page. If omitted, defaults to 10. */
-  pageSize?: number | undefined;
-  /** Optional. Deprecated: Prefer `states` field. Only includes events for issues with the given issue state. Only available for `topIssues` reports. */
-  "filter.issue.state"?: ListProjectsAppsEventsFilter_issue_stateEnum | (string & {}) | undefined;
-  /** Only counts events in the given operating system and version. This string matches OperatingSystem.display_name. Format: "osName (osVersion)" e.g. "Android (11)". or just "osName" for all versions, e.g. simply "iPadOS". */
-  "filter.operatingSystem.displayNames"?: StringList | undefined;
   /** Optional. Only counts events in the given issue ID. This field matches [Issue.id]. */
   "filter.issue.id"?: string | undefined;
-  /** Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will have to be before the end. */
-  "filter.interval.endTime"?: string | undefined;
+  /** Optional. A page token, received from a previous calls. */
+  pageToken?: string | undefined;
+  /** Optional. A space separated list of filter terms matched against the contents of the issue. Contents include the title and the stack trace. Matches must begin at alphanumeric tokens, i.e., 'util.Sorted' matches 'java.util.SortedSet' but not 'myutil.SortedArray'. The filter matches if all filter terms match. All non-alphanumeric characters are ignored for matching. Filtering is assumed to be prefix-search and order-independent unless phrases are surrounded by "". Any terms contained in quotes are searched using exact-match (given filter term "foo", we will not return "foobar"), and must appear in the order given exactly. To get order-dependence but prefix-search, use a * within the quotes ("abc foo*" will match "abc foobar", but not "foo abc" "abcd foobar", or "abc xyz foobar"). */
+  "filter.issue.content"?: string | undefined;
+  /** Optional. Deprecated: Prefer `states` field. Only includes events for issues with the given issue state. Only available for `topIssues` reports. */
+  "filter.issue.state"?: ListProjectsAppsEventsFilter_issue_stateEnum | (string & {}) | undefined;
+  /** Optional. The list of Event fields to include in the response. If omitted, the full event is returned. */
+  readMask?: string | undefined;
+  /** Optional. The maximum number of events per page. If omitted, defaults to 10. */
+  pageSize?: number | undefined;
+  /** Optional. Filters events by `crashlytics_session_id` and/or `custom_keys` (https://firebase.google.com/docs/crashlytics/customize-crash-reports#add-keys). Supported fields and forms: * `crashlytics_session_id` (mobile apps only; matches Event.crashlytics_session_id): * Equality: `crashlytics_session_id = "abc"` * Has: `crashlytics_session_id:"abc"` (matches the same events as equality) * OR across session IDs: `crashlytics_session_id = "abc" OR crashlytics_session_id = "def"` * `custom_keys.` (matches Event.custom_keys): * Equality: `custom_keys.level = "vip"` * Has: `custom_keys.level:"vip"` (matches the same events as equality) * Presence: `custom_keys.level:*` * OR across values of one key: `custom_keys.level = "vip" OR custom_keys.level = "enterprise"` * AND across different fields or custom keys: * `(crashlytics_session_id = "abc" OR crashlytics_session_id = "def") AND custom_keys.level = "vip"` * `custom_keys.level = "vip" AND custom_keys.region = "us"` Filtering by `crashlytics_session_id` is supported only for mobile apps; requests for web apps that specify `crashlytics_session_id` are rejected with INVALID_ARGUMENT. Custom keys and values are case-sensitive. Keys and values containing spaces must be double-quoted, for example `custom_keys."app state" = "background"`. Empty `crashlytics_session_id` values, OR across different fields or keys, repeating the same field or key within an AND, NOT, and comparators other than `=` and `:` are rejected with INVALID_ARGUMENT. Wildcards are not supported in values; for custom keys, use `custom_keys.:*` to match events that set a key to any value. This filter expression applies in addition to the `filter` field above. The syntax is a subset of AIP-160 (https://google.aip.dev/160). */
+  filterExpression?: string | undefined;
+  /** Only counts events in the given app version. This string matches Version.display_name. Format: "display_version (build_version)" e.g. "1.2.3 (456)". */
+  "filter.version.displayNames"?: StringList | undefined;
+  /** Only counts events in the given operating system and version. This string matches OperatingSystem.display_name. Format: "osName (osVersion)" e.g. "Android (11)". or just "osName" for all versions, e.g. simply "iPadOS". */
+  "filter.operatingSystem.displayNames"?: StringList | undefined;
 }
 /** Response message for the ListEvents method. */
 export interface ListEventsResponse {
-  /** Returns one element per event, in descending order the by event timestamp. */
-  events?: EventList | undefined;
   /** A pagination token to retrieve the next page of events. The next page will have earlier or later events depending on the request's ordering. If this field is not present, there are no subsequent events. */
   nextPageToken?: string | undefined;
+  /** Returns one element per event, in descending order the by event timestamp. */
+  events?: EventList | undefined;
 }
 export interface ListProjectsAppsIssuesNotesRequest {
+  /** Optional. A page token, received from a previous calls. */
+  pageToken?: string | undefined;
   /** Optional. The maximum number of notes per page. If omitted, defaults to 10. */
   pageSize?: number | undefined;
   /** Required. The issue the notes belongs to. Format: "projects/{project}/apps/{app}/issues/{issue}". */
   parent: string;
-  /** Optional. A page token, received from a previous calls. */
-  pageToken?: string | undefined;
 }
 export type NoteList = Array<Note>;
 /** Response message for the ListNotes method. */
@@ -836,10 +836,10 @@ export interface UpdateProfilingManagerConfigProjectsAppsRequest extends Omit<
   ProfilingManagerConfig,
   "name"
 > {
-  /** Optional. The list of ProfilingManagerConfig fields to update (`gcs_bucket`, `heap_dump_collection_enabled`). If omitted, all populated (non-default) fields are updated; specify an explicit `update_mask` (or `*`) when clearing a field to its default value (such as `""` or `false`). */
-  updateMask?: string | undefined;
   /** Identifier. The resource name of the Profiling Manager configuration. Format: "projects/{project}/apps/{app}/profilingManagerConfig". */
   name: string;
+  /** Optional. The list of ProfilingManagerConfig fields to update (`gcs_bucket`, `heap_dump_collection_enabled`). If omitted, all populated (non-default) fields are updated; specify an explicit `update_mask` (or `*`) when clearing a field to its default value (such as `""` or `false`). */
+  updateMask?: string | undefined;
 }
 export type BatchGetProjectsAppsEventsError = NotFound | Forbidden | GcpOpError;
 /** Fetch a batch of up to 100 events by name. */
@@ -1156,9 +1156,9 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          heapDumpCollectionEnabled: S.optional(S.Boolean),
-          bucket: S.optional(S.String),
           name: S.optional(S.String),
+          bucket: S.optional(S.String),
+          heapDumpCollectionEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ProfilingManagerConfig" });
   }
@@ -1184,27 +1184,27 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          "filter.issue.signals": S.optional(__S(64, __c4, 0).pipe(T.Query())),
-          filterExpression: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          "filter.device.formFactors": S.optional(__S(64, __c4, 0).pipe(T.Query())),
-          "filter.issue.errorTypes": S.optional(__S(64, __c4, 0).pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          view: S.optional(S.String.pipe(T.Query())),
-          "filter.version.displayNames": S.optional(__S(192, __c12, 0).pipe(T.Query())),
-          metricsMode: S.optional(S.String.pipe(T.Query())),
-          "filter.issue.content": S.optional(S.String.pipe(T.Query())),
-          "filter.operatingSystem.displayNames": S.optional(__S(192, __c12, 0).pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          "filter.issue.state": S.optional(S.String.pipe(T.Query())),
           "filter.issue.states": S.optional(__S(64, __c4, 0).pipe(T.Query())),
           "filter.browser.displayNames": S.optional(__S(192, __c12, 0).pipe(T.Query())),
+          view: S.optional(S.String.pipe(T.Query())),
+          "filter.issue.content": S.optional(S.String.pipe(T.Query())),
           "filter.issue.id": S.optional(S.String.pipe(T.Query())),
-          granularity: S.optional(S.String.pipe(T.Query())),
-          "filter.interval.startTime": S.optional(S.String.pipe(T.Query())),
-          "filter.interval.endTime": S.optional(S.String.pipe(T.Query())),
           "filter.device.displayNames": S.optional(__S(192, __c12, 0).pipe(T.Query())),
           "filter.issue.variantId": S.optional(S.String.pipe(T.Query())),
+          metricsMode: S.optional(S.String.pipe(T.Query())),
+          "filter.issue.state": S.optional(S.String.pipe(T.Query())),
+          "filter.issue.signals": S.optional(__S(64, __c4, 0).pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          "filter.issue.errorTypes": S.optional(__S(64, __c4, 0).pipe(T.Query())),
+          "filter.operatingSystem.displayNames": S.optional(__S(192, __c12, 0).pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          "filter.version.displayNames": S.optional(__S(192, __c12, 0).pipe(T.Query())),
+          "filter.device.formFactors": S.optional(__S(64, __c4, 0).pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          filterExpression: S.optional(S.String.pipe(T.Query())),
+          granularity: S.optional(S.String.pipe(T.Query())),
+          "filter.interval.endTime": S.optional(S.String.pipe(T.Query())),
+          "filter.interval.startTime": S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1226,23 +1226,23 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.String),
           value: S.optional(S.String),
+          key: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomAttribute" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          crashFreeSessionsPercentage: S.optional(S.Number),
           impactedSessionsCount: S.optional(S.String),
+          endTime: S.optional(S.String),
+          impactedUsersCount: S.optional(S.String),
+          eventsCount: S.optional(S.String),
+          crashFreeSessionsPercentage: S.optional(S.Number),
+          totalSessionsCount: S.optional(S.String),
           totalUsersCount: S.optional(S.String),
           sessionsCount: S.optional(S.String),
-          startTime: S.optional(S.String),
-          impactedUsersCount: S.optional(S.String),
           crashFreeUsersPercentage: S.optional(S.Number),
-          endTime: S.optional(S.String),
-          totalSessionsCount: S.optional(S.String),
-          eventsCount: S.optional(S.String),
+          startTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "IntervalMetrics" });
     case 2:
@@ -1250,16 +1250,16 @@ function __c5(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          operatingSystem: S.optional(__S(210, __c13, 2)),
-          version: S.optional(__S(214, __c13, 6)),
-          webMetricsGroup: S.optional(__S(208, __c13, 0)),
-          customAttribute: S.optional(__S(80, __c5, 0)),
-          browser: S.optional(__S(209, __c13, 1)),
-          device: S.optional(__S(211, __c13, 3)),
-          variant: S.optional(__S(240, __c15, 0)),
-          metrics: S.optional(__S(82, __c5, 2)),
+          operatingSystem: S.optional(__S(209, __c13, 1)),
           issue: S.optional(__S(244, __c15, 4)),
           subgroups: S.optional(S.suspend(() => __S(84, __c5, 4))),
+          browser: S.optional(__S(208, __c13, 0)),
+          device: S.optional(__S(210, __c13, 2)),
+          customAttribute: S.optional(__S(80, __c5, 0)),
+          variant: S.optional(__S(242, __c15, 2)),
+          metrics: S.optional(__S(82, __c5, 2)),
+          webMetricsGroup: S.optional(__S(214, __c13, 6)),
+          version: S.optional(__S(213, __c13, 5)),
         }),
       ).annotate({ identifier: "ReportGroup" });
     case 4:
@@ -1268,11 +1268,11 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           displayName: S.optional(S.String),
-          name: S.optional(S.String),
-          groups: S.optional(__S(84, __c5, 4)),
+          totalSize: S.optional(S.Number),
           usage: S.optional(S.String),
           nextPageToken: S.optional(S.String),
-          totalSize: S.optional(S.Number),
+          name: S.optional(S.String),
+          groups: S.optional(__S(84, __c5, 4)),
         }),
       ).annotate({ identifier: "Report" });
   }
@@ -1282,25 +1282,25 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          "filter.issue.errorTypes": S.optional(__S(64, __c4, 0).pipe(T.Query())),
-          "filter.issue.signals": S.optional(__S(64, __c4, 0).pipe(T.Query())),
           "filter.interval.startTime": S.optional(S.String.pipe(T.Query())),
+          "filter.issue.errorTypes": S.optional(__S(64, __c4, 0).pipe(T.Query())),
           "filter.device.displayNames": S.optional(__S(192, __c12, 0).pipe(T.Query())),
+          "filter.device.formFactors": S.optional(__S(64, __c4, 0).pipe(T.Query())),
           "filter.browser.displayNames": S.optional(__S(192, __c12, 0).pipe(T.Query())),
+          "filter.issue.signals": S.optional(__S(64, __c4, 0).pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          "filter.issue.content": S.optional(S.String.pipe(T.Query())),
-          filterExpression: S.optional(S.String.pipe(T.Query())),
+          "filter.interval.endTime": S.optional(S.String.pipe(T.Query())),
           "filter.issue.variantId": S.optional(S.String.pipe(T.Query())),
           "filter.issue.states": S.optional(__S(64, __c4, 0).pipe(T.Query())),
-          readMask: S.optional(S.String.pipe(T.Query())),
-          "filter.device.formFactors": S.optional(__S(64, __c4, 0).pipe(T.Query())),
-          "filter.version.displayNames": S.optional(__S(192, __c12, 0).pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          "filter.issue.state": S.optional(S.String.pipe(T.Query())),
-          "filter.operatingSystem.displayNames": S.optional(__S(192, __c12, 0).pipe(T.Query())),
           "filter.issue.id": S.optional(S.String.pipe(T.Query())),
-          "filter.interval.endTime": S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          "filter.issue.content": S.optional(S.String.pipe(T.Query())),
+          "filter.issue.state": S.optional(S.String.pipe(T.Query())),
+          readMask: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filterExpression: S.optional(S.String.pipe(T.Query())),
+          "filter.version.displayNames": S.optional(__S(192, __c12, 0).pipe(T.Query())),
+          "filter.operatingSystem.displayNames": S.optional(__S(192, __c12, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1312,8 +1312,8 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          events: S.optional(__S(239, __c14, 15)),
           nextPageToken: S.optional(S.String),
+          events: S.optional(__S(239, __c14, 15)),
         }),
       ).annotate({ identifier: "ListEventsResponse" });
   }
@@ -1323,9 +1323,9 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1397,8 +1397,8 @@ function __c10(j: number): any {
         S.Extend(
           __S(16, __c1, 0),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1415,9 +1415,9 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          readMask: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           names: S.optional(__S(192, __c12, 0).pipe(T.Query())),
-          readMask: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1445,58 +1445,58 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
+          displayVersion: S.optional(S.String),
+          browser: S.optional(S.String),
+          displayName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "User" });
+      ).annotate({ identifier: "Browser" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          type: S.optional(S.String),
+          deviceType: S.optional(S.String),
+          os: S.optional(S.String),
+          modificationState: S.optional(S.String),
           displayName: S.optional(S.String),
           displayVersion: S.optional(S.String),
-          browser: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Browser" });
+      ).annotate({ identifier: "OperatingSystem" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          os: S.optional(S.String),
-          type: S.optional(S.String),
-          deviceType: S.optional(S.String),
           displayName: S.optional(S.String),
-          displayVersion: S.optional(S.String),
-          modificationState: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OperatingSystem" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          manufacturer: S.optional(S.String),
-          formFactor: S.optional(S.String),
-          architecture: S.optional(S.String),
-          companyName: S.optional(S.String),
-          model: S.optional(S.String),
           marketingName: S.optional(S.String),
-          displayName: S.optional(S.String),
+          architecture: S.optional(S.String),
+          model: S.optional(S.String),
+          manufacturer: S.optional(S.String),
+          companyName: S.optional(S.String),
+          formFactor: S.optional(S.String),
         }),
       ).annotate({ identifier: "Device" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           title: S.optional(S.String),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "PlayTrack" });
+    case 4:
+      return S.Array(__S(211, __c13, 3));
     case 5:
-      return S.Array(__S(212, __c13, 4));
+      return S.suspend(() =>
+        S.Struct({
+          buildVersion: S.optional(S.String),
+          tracks: S.optional(__S(212, __c13, 4)),
+          displayName: S.optional(S.String),
+          displayVersion: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Version" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          displayVersion: S.optional(S.String),
-          buildVersion: S.optional(S.String),
-          tracks: S.optional(__S(213, __c13, 5)),
-          displayName: S.optional(S.String),
+          id: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Version" });
+      ).annotate({ identifier: "User" });
   }
 }
 function __c14(j: number): any {
@@ -1504,130 +1504,130 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          library: S.optional(S.String),
-          symbol: S.optional(S.String),
-          address: S.optional(S.String),
-          file: S.optional(S.String),
+          free: S.optional(S.String),
+          used: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Memory" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           owner: S.optional(S.String),
+          symbol: S.optional(S.String),
+          offset: S.optional(S.String),
+          address: S.optional(S.String),
+          blamed: S.optional(S.Boolean),
+          library: S.optional(S.String),
           column: S.optional(S.String),
           line: S.optional(S.String),
-          blamed: S.optional(S.Boolean),
-          offset: S.optional(S.String),
+          file: S.optional(S.String),
         }),
       ).annotate({ identifier: "Frame" });
-    case 1:
+    case 2:
+      return S.Array(__S(225, __c14, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          title: S.optional(S.String),
+          frames: S.optional(__S(226, __c14, 2)),
+          queue: S.optional(S.String),
+          name: S.optional(S.String),
+          sysThreadId: S.optional(S.String),
+          crashAddress: S.optional(S.String),
+          blamed: S.optional(S.Boolean),
+          signalCode: S.optional(S.String),
+          subtitle: S.optional(S.String),
+          threadState: S.optional(S.String),
+          crashed: S.optional(S.Boolean),
+          signal: S.optional(S.String),
+          threadId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Thread" });
+    case 4:
+      return S.Array(__S(227, __c14, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           message: S.optional(S.String),
           logTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Log" });
-    case 2:
-      return S.Array(__S(225, __c14, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          used: S.optional(S.String),
-          free: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Memory" });
-    case 4:
-      return S.Record(S.String, S.String);
-    case 5:
-      return S.Array(__S(224, __c14, 0));
     case 6:
-      return S.suspend(() =>
-        S.Struct({
-          title: S.optional(S.String),
-          blamed: S.optional(S.Boolean),
-          subtitle: S.optional(S.String),
-          nested: S.optional(S.Boolean),
-          frames: S.optional(__S(229, __c14, 5)),
-          type: S.optional(S.String),
-          exceptionMessage: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Exception" });
+      return S.Array(__S(229, __c14, 5));
     case 7:
-      return S.Array(__S(230, __c14, 6));
+      return S.Record(S.String, S.String);
     case 8:
       return S.suspend(() =>
         S.Struct({
-          sysThreadId: S.optional(S.String),
-          threadId: S.optional(S.String),
           title: S.optional(S.String),
-          blamed: S.optional(S.Boolean),
-          frames: S.optional(__S(229, __c14, 5)),
-          subtitle: S.optional(S.String),
-          threadState: S.optional(S.String),
-          name: S.optional(S.String),
-          signal: S.optional(S.String),
           queue: S.optional(S.String),
-          signalCode: S.optional(S.String),
-          crashAddress: S.optional(S.String),
-          crashed: S.optional(S.Boolean),
+          blamed: S.optional(S.Boolean),
+          frames: S.optional(__S(226, __c14, 2)),
+          subtitle: S.optional(S.String),
+          code: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Thread" });
+      ).annotate({ identifier: "Firebasecrashlytics_Error" });
     case 9:
       return S.Array(__S(232, __c14, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          eventTime: S.optional(S.String),
-          params: S.optional(__S(228, __c14, 4)),
+          nested: S.optional(S.Boolean),
+          frames: S.optional(__S(226, __c14, 2)),
+          exceptionMessage: S.optional(S.String),
+          blamed: S.optional(S.Boolean),
+          subtitle: S.optional(S.String),
           title: S.optional(S.String),
+          type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Breadcrumb" });
+      ).annotate({ identifier: "Exception" });
     case 11:
       return S.Array(__S(234, __c14, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          subtitle: S.optional(S.String),
-          code: S.optional(S.String),
-          frames: S.optional(__S(229, __c14, 5)),
           title: S.optional(S.String),
-          queue: S.optional(S.String),
-          blamed: S.optional(S.Boolean),
+          params: S.optional(__S(231, __c14, 7)),
+          eventTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Firebasecrashlytics_Error" });
+      ).annotate({ identifier: "Breadcrumb" });
     case 13:
       return S.Array(__S(236, __c14, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
-          blameFrame: S.optional(__S(224, __c14, 0)),
-          user: S.optional(__S(208, __c13, 0)),
-          logs: S.optional(__S(226, __c14, 2)),
-          memory: S.optional(__S(227, __c14, 3)),
-          crashlyticsSessionId: S.optional(S.String),
-          platform: S.optional(S.String),
+          browser: S.optional(__S(208, __c13, 0)),
           deviceOrientation: S.optional(S.String),
           appOrientation: S.optional(S.String),
+          memory: S.optional(__S(224, __c14, 0)),
+          blameFrame: S.optional(__S(225, __c14, 1)),
           issue: S.optional(__S(244, __c15, 4)),
-          crashlyticsSdkVersion: S.optional(S.String),
-          browser: S.optional(__S(209, __c13, 1)),
-          operatingSystem: S.optional(__S(210, __c13, 2)),
-          customKeys: S.optional(__S(228, __c14, 4)),
-          issueSubtitle: S.optional(S.String),
-          issueVariant: S.optional(__S(240, __c15, 0)),
-          eventId: S.optional(S.String),
           routePath: S.optional(S.String),
-          name: S.optional(S.String),
-          eventTime: S.optional(S.String),
-          device: S.optional(__S(211, __c13, 3)),
-          processState: S.optional(S.String),
-          sessionId: S.optional(S.String),
-          receivedTime: S.optional(S.String),
+          operatingSystem: S.optional(__S(209, __c13, 1)),
           issueTitle: S.optional(S.String),
+          storage: S.optional(__S(224, __c14, 0)),
+          name: S.optional(S.String),
+          platform: S.optional(S.String),
+          threads: S.optional(__S(228, __c14, 4)),
+          processState: S.optional(S.String),
+          issueSubtitle: S.optional(S.String),
+          sessionId: S.optional(S.String),
+          issueVariant: S.optional(__S(242, __c15, 2)),
+          logs: S.optional(__S(230, __c14, 6)),
+          customKeys: S.optional(__S(231, __c14, 7)),
+          device: S.optional(__S(210, __c13, 2)),
+          version: S.optional(__S(213, __c13, 5)),
+          eventTime: S.optional(S.String),
+          crashlyticsSessionId: S.optional(S.String),
           bundleOrPackage: S.optional(S.String),
-          exceptions: S.optional(__S(231, __c14, 7)),
-          version: S.optional(__S(214, __c13, 6)),
-          threads: S.optional(__S(233, __c14, 9)),
-          breadcrumbs: S.optional(__S(235, __c14, 11)),
-          errors: S.optional(__S(237, __c14, 13)),
-          storage: S.optional(__S(227, __c14, 3)),
-          installationUuid: S.optional(S.String),
+          eventId: S.optional(S.String),
+          errors: S.optional(__S(233, __c14, 9)),
+          receivedTime: S.optional(S.String),
+          exceptions: S.optional(__S(235, __c14, 11)),
           buildStamp: S.optional(S.String),
+          installationUuid: S.optional(S.String),
+          crashlyticsSdkVersion: S.optional(S.String),
+          user: S.optional(__S(214, __c13, 6)),
+          breadcrumbs: S.optional(__S(237, __c14, 13)),
         }),
       ).annotate({ identifier: "Event" });
     case 15:
@@ -1639,41 +1639,41 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sampleEvent: S.optional(S.String),
-          uri: S.optional(S.String),
-          id: S.optional(S.String),
+          description: S.optional(S.String),
+          signal: S.optional(S.String),
         }),
-      ).annotate({ identifier: "IssueVariant" });
+      ).annotate({ identifier: "IssueSignals" });
     case 1:
       return S.Array(__S(240, __c15, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          signal: S.optional(S.String),
-          description: S.optional(S.String),
+          id: S.optional(S.String),
+          uri: S.optional(S.String),
+          sampleEvent: S.optional(S.String),
         }),
-      ).annotate({ identifier: "IssueSignals" });
+      ).annotate({ identifier: "IssueVariant" });
     case 3:
       return S.Array(__S(242, __c15, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           notesCount: S.optional(S.String),
+          signals: S.optional(__S(241, __c15, 1)),
           sampleEvent: S.optional(S.String),
-          variants: S.optional(__S(241, __c15, 1)),
           uri: S.optional(S.String),
-          firstSeenTime: S.optional(S.String),
-          lastSeenTime: S.optional(S.String),
           firstSeenVersion: S.optional(S.String),
-          title: S.optional(S.String),
+          state: S.optional(S.String),
+          errorType: S.optional(S.String),
           name: S.optional(S.String),
           id: S.optional(S.String),
-          stateUpdateTime: S.optional(S.String),
+          lastSeenTime: S.optional(S.String),
           lastSeenVersion: S.optional(S.String),
-          signals: S.optional(__S(243, __c15, 3)),
+          firstSeenTime: S.optional(S.String),
+          variants: S.optional(__S(243, __c15, 3)),
+          title: S.optional(S.String),
+          stateUpdateTime: S.optional(S.String),
           subtitle: S.optional(S.String),
-          errorType: S.optional(S.String),
-          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "Issue" });
   }
@@ -1683,8 +1683,8 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updateMask: S.optional(S.String),
           issue: S.optional(__S(244, __c15, 4)),
+          updateMask: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateIssueRequest" });
     case 1:
@@ -1692,8 +1692,8 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          requests: S.optional(__S(257, __c16, 1)),
           updateMask: S.optional(S.String),
+          requests: S.optional(__S(257, __c16, 1)),
         }),
       ).annotate({ identifier: "BatchUpdateIssuesRequest" });
     case 3:
@@ -1798,8 +1798,8 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          language: S.optional(S.String),
           channelFormat: S.optional(S.String),
+          language: S.optional(S.String),
           alertType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GenerateAlertPolicyRequest" });

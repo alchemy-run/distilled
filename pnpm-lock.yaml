@@ -203,6 +203,9 @@ catalogs:
     mitata:
       specifier: ^1.0.34
       version: 1.0.34
+    oxc-parser:
+      specifier: ^0.141.0
+      version: 0.141.0
     oxfmt:
       specifier: ^0.79.0
       version: 0.79.0
@@ -825,6 +828,22 @@ importers:
         specifier: 'catalog:'
         version: 26.6.5
 
+  packages/clawhub:
+    dependencies:
+      '@distilled.cloud/core':
+        specifier: workspace:*
+        version: link:../core
+      effect:
+        specifier: 'catalog:'
+        version: 4.2.0
+    devDependencies:
+      '@distilled.cloud/dev':
+        specifier: workspace:*
+        version: link:../dev
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.5
+
   packages/clerk:
     dependencies:
       '@distilled.cloud/core':
@@ -1028,6 +1047,22 @@ importers:
         specifier: 'catalog:'
         version: 5.0.4(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))
 
+  packages/dev-to:
+    dependencies:
+      '@distilled.cloud/core':
+        specifier: workspace:*
+        version: link:../core
+      effect:
+        specifier: 'catalog:'
+        version: 4.2.0
+    devDependencies:
+      '@distilled.cloud/dev':
+        specifier: workspace:*
+        version: link:../dev
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.5
+
   packages/digitalocean:
     dependencies:
       '@distilled.cloud/core':
@@ -1184,6 +1219,22 @@ importers:
         specifier: 'catalog:'
         version: 2.9.1
 
+  packages/executor:
+    dependencies:
+      '@distilled.cloud/core':
+        specifier: workspace:*
+        version: link:../core
+      effect:
+        specifier: 'catalog:'
+        version: 4.2.0
+    devDependencies:
+      '@distilled.cloud/dev':
+        specifier: workspace:*
+        version: link:../dev
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.5
+
   packages/expo-eas:
     dependencies:
       '@distilled.cloud/core':
@@ -1300,6 +1351,22 @@ importers:
         version: 26.6.5
 
   packages/gusto:
+    dependencies:
+      '@distilled.cloud/core':
+        specifier: workspace:*
+        version: link:../core
+      effect:
+        specifier: 'catalog:'
+        version: 4.2.0
+    devDependencies:
+      '@distilled.cloud/dev':
+        specifier: workspace:*
+        version: link:../dev
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.5
+
+  packages/hashnode:
     dependencies:
       '@distilled.cloud/core':
         specifier: workspace:*
@@ -1494,6 +1561,25 @@ importers:
         specifier: 'catalog:'
         version: 26.6.5
 
+  packages/limrun:
+    dependencies:
+      '@distilled.cloud/core':
+        specifier: workspace:*
+        version: link:../core
+      effect:
+        specifier: 'catalog:'
+        version: 4.2.0
+    devDependencies:
+      '@distilled.cloud/dev':
+        specifier: workspace:*
+        version: link:../dev
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.5
+      yaml:
+        specifier: 'catalog:'
+        version: 2.9.1
+
   packages/line:
     dependencies:
       '@distilled.cloud/core':
@@ -1562,6 +1648,22 @@ importers:
         version: 26.6.5
 
   packages/mastodon:
+    dependencies:
+      '@distilled.cloud/core':
+        specifier: workspace:*
+        version: link:../core
+      effect:
+        specifier: 'catalog:'
+        version: 4.2.0
+    devDependencies:
+      '@distilled.cloud/dev':
+        specifier: workspace:*
+        version: link:../dev
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.5
+
+  packages/mcp-registry:
     dependencies:
       '@distilled.cloud/core':
         specifier: workspace:*
@@ -1745,6 +1847,25 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.5
+
+  packages/multica:
+    dependencies:
+      '@distilled.cloud/core':
+        specifier: workspace:*
+        version: link:../core
+      effect:
+        specifier: 'catalog:'
+        version: 4.2.0
+    devDependencies:
+      '@distilled.cloud/dev':
+        specifier: workspace:*
+        version: link:../dev
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.5
+      oxc-parser:
+        specifier: 'catalog:'
+        version: 0.141.0
 
   packages/mux:
     dependencies:
@@ -2154,6 +2275,22 @@ importers:
         specifier: 'catalog:'
         version: 26.6.5
 
+  packages/reddit-ads:
+    dependencies:
+      '@distilled.cloud/core':
+        specifier: workspace:*
+        version: link:../core
+      effect:
+        specifier: 'catalog:'
+        version: 4.2.0
+    devDependencies:
+      '@distilled.cloud/dev':
+        specifier: workspace:*
+        version: link:../dev
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.5
+
   packages/redis-cloud:
     dependencies:
       '@distilled.cloud/core':
@@ -2305,6 +2442,22 @@ importers:
         version: 26.6.5
 
   packages/sentry:
+    dependencies:
+      '@distilled.cloud/core':
+        specifier: workspace:*
+        version: link:../core
+      effect:
+        specifier: 'catalog:'
+        version: 4.2.0
+    devDependencies:
+      '@distilled.cloud/dev':
+        specifier: workspace:*
+        version: link:../dev
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.5
+
+  packages/shotstack:
     dependencies:
       '@distilled.cloud/core':
         specifier: workspace:*

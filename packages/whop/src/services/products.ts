@@ -178,7 +178,7 @@ export interface CreateProductRequest {
   redirect_purchase_url?: string | null | undefined;
   /** The URL slug for the product's public link. */
   route?: string | null | undefined;
-  /** Whether to send an automated welcome message via support chat when a user joins this product. Defaults to true. */
+  /** Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product. */
   send_welcome_message?: boolean | null | undefined;
   /** The display name of the product. Maximum 80 characters. */
   title: string;
@@ -684,7 +684,7 @@ export interface UpdateProductRequest {
   metadata?: unknown | null | undefined;
   /** The unique identifier of the tax classification code. See the available [product categories](https://docs.numeral.com/essentials/product-categories). */
   product_tax_code_id?: string | null | undefined;
-  /** Whether to send an automated welcome message via support chat when a user joins this product. */
+  /** Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product. */
   send_welcome_message?: boolean | null | undefined;
   /** The display name of the product. Maximum 80 characters. */
   title?: string | undefined;

@@ -411,7 +411,7 @@ export interface ActionsRuleRestrictActionEvents {
   parameters?: ActionsRuleRestrictActionEventsParameters | undefined;
 }
 export type ActionsRuleRequireLockfileType = "require_lockfile";
-/** > [!NOTE] > `require_lockfile` is in beta and subject to change. Require workflows to use a lockfile. */
+/** Require workflows to use a lockfile. */
 export interface ActionsRuleRequireLockfile {
   type: ActionsRuleRequireLockfileType;
 }

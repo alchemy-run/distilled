@@ -1079,7 +1079,7 @@ export type SearchMonitorWebhookEventsItem =
 /** Which events to subscribe to. Defaults to all events if not specified. */
 export type SearchMonitorWebhookEventsList = Array<SearchMonitorWebhookEventsItem | (string & {})>;
 export interface SearchMonitorWebhook {
-  /** The HTTPS URL to receive webhook events. Must not point to localhost or private IP ranges. */
+  /** The HTTPS URL to receive webhook events. Must be a public host. Localhost, private IP ranges, `.local` domains, `example.com` and its subdomains are rejected. */
   url: string;
   /** Which events to subscribe to. Defaults to all events if not specified. */
   events?: SearchMonitorWebhookEventsList | undefined;
@@ -1223,7 +1223,7 @@ export type SearchMonitorWebhookOutputEventsItem =
 /** Which events to subscribe to. Defaults to all events if not specified. */
 export type SearchMonitorWebhookOutputEventsList = Array<SearchMonitorWebhookOutputEventsItem>;
 export interface SearchMonitorWebhookOutput {
-  /** The HTTPS URL to receive webhook events. Must not point to localhost or private IP ranges. */
+  /** The HTTPS URL to receive webhook events. Must be a public host. Localhost, private IP ranges, `.local` domains, `example.com` and its subdomains are rejected. */
   url: string;
   /** Which events to subscribe to. Defaults to all events if not specified. */
   events?: SearchMonitorWebhookOutputEventsList | undefined;
@@ -3422,7 +3422,7 @@ export type UpdateMonitorRequestWebhookEventsList = Array<
 >;
 /** Partial webhook params to merge. All fields are optional for updates. */
 export interface UpdateMonitorRequestWebhook {
-  /** The HTTPS URL to receive webhook events. Must not point to localhost or private IP ranges. */
+  /** The HTTPS URL to receive webhook events. Must be a public host. Localhost, private IP ranges, `.local` domains, `example.com` and its subdomains are rejected. */
   url?: string | undefined;
   /** Which events to subscribe to. Defaults to all events if not specified. */
   events?: UpdateMonitorRequestWebhookEventsList | undefined;

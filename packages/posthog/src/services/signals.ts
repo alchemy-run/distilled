@@ -2230,6 +2230,8 @@ export interface SignalScoutConfigOptions {
   max_report_actions_per_day?: number | undefined;
   /** Messages this scout may send in any 24 hours. Null uses the project default, 0 stops sending. At most the project ceiling. Changing it needs skill editor access. */
   max_messages_per_day?: number | null | undefined;
+  /** Whether a run's messages to the same Slack channel or member go out as one post, up to five messages a post. Null uses the default, which is on. Each message still counts toward `max_messages_per_day`. */
+  combine_messages?: boolean | null | undefined;
   /** Opt-in guard on this scout's lifecycle. Off by default, so anyone with scout write access may pause, resume, switch the scout to dry run, or delete it. On, only the person the scout's runs act as or a project admin may do any of those, or change this flag. Use it on a scout whose output people depend on: `signal_scout:write` is a project-wide scope held by people and by unattended agents alike, and a resume has to pass the project's enabled-scout maximum that a pause does not, so a bulk pause is not undone in one step. The lock never stops an automatic pause, such as the inactivity sweep or the repeated-failure breaker. */
   lifecycle_locked?: boolean | undefined;
   /** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means no tool restriction; an empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
@@ -2446,13 +2448,15 @@ export interface SignalScoutConfig {
   max_report_actions_per_day: number;
   /** Messages this scout may send in any 24 hours. Null uses the project default, 0 stops sending. At most the project ceiling. Changing it needs skill editor access. */
   max_messages_per_day: number | null;
+  /** Whether a run's messages to the same Slack channel or member go out as one post, up to five messages a post. Null uses the default, which is on. Each message still counts toward `max_messages_per_day`. */
+  combine_messages: boolean | null;
   /** The message limit this scout's runs apply in any 24 hours: `max_messages_per_day`, or the project default when it is null, capped at the project's ceiling. */
   message_cap: number;
   /** The project default message limit, which applies while `max_messages_per_day` is null. */
   message_cap_default: number;
   /** The highest `max_messages_per_day` this project allows. */
   message_cap_ceiling: number;
-  /** The most this scout may spend in its window, in USD. Null means no limit. The limit is soft: it is checked before each run starts, so one run can take the scout over it. Set it together with `spend_limit_window`, or set both to null. */
+  /** The most this scout may spend in its window, in USD. Null means no limit. The limit is soft: it is checked before each run starts and never during a run, so the scout can go over it by the cost of one run. Set it together with `spend_limit_window`, or set both to null. */
   spend_limit_usd: number | null;
   /** The rolling window `spend_limit_usd` covers: `day` (the last 24 hours), `week` (the last 7 days), or `month` (the last 30 days). Set it together with `spend_limit_usd`, or set both to null. * `day` - Day * `week` - Week * `month` - Month */
   spend_limit_window: CalendarUnitEnum | null;
@@ -2582,6 +2586,8 @@ export interface CreateSignalsScoutConfigRequest {
   max_report_actions_per_day?: number | undefined;
   /** Messages this scout may send in any 24 hours. Null uses the project default, 0 stops sending. At most the project ceiling. Changing it needs skill editor access. */
   max_messages_per_day?: number | null | undefined;
+  /** Whether a run's messages to the same Slack channel or member go out as one post, up to five messages a post. Null uses the default, which is on. Each message still counts toward `max_messages_per_day`. */
+  combine_messages?: boolean | null | undefined;
   /** Opt-in guard on this scout's lifecycle. Off by default, so anyone with scout write access may pause, resume, switch the scout to dry run, or delete it. On, only the person the scout's runs act as or a project admin may do any of those, or change this flag. Use it on a scout whose output people depend on: `signal_scout:write` is a project-wide scope held by people and by unattended agents alike, and a resume has to pass the project's enabled-scout maximum that a pause does not, so a bulk pause is not undone in one step. The lock never stops an automatic pause, such as the inactivity sweep or the repeated-failure breaker. */
   lifecycle_locked?: boolean | undefined;
   /** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means no tool restriction; an empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
@@ -6679,6 +6685,8 @@ export interface ListSignalsReportsRequest {
   created_before?: string | undefined;
   /** Report ids to leave out of the results and counts, for example the reports a client already shows, as repeated parameters or comma-separated. The other reports keep their order. At most 100. */
   exclude?: ListSignalsReportsRequestExcludeList | undefined;
+  /** Put the reports `view=for_you` returns before every other report, each part in the requested order. Lets a client that shows a For you group page through it before the rest. Defaults to false. */
+  for_you_first?: boolean | undefined;
   /** Filter reports by whether an implementation pull request is attached. 'true' keeps only reports with a PR; 'false' keeps only those without. Pair with count_only=true to return only the filtered total. */
   has_implementation_pr?: boolean | undefined;
   /** When true, the list includes reports in every status with no default exclusions applied -- currently that adds suppressed (dismissed) reports, which are otherwise hidden. Use it to see the full inbox state (e.g. deduplicating before creating a report) and read each row's status (plus dismissal_reason/dismissal_note on dismissed rows) before acting. Deleted reports are terminal and never returned. Defaults to false, which keeps the existing default exclusions. Ignored when an explicit 'status' filter is set -- that filter alone decides which statuses are returned. */
@@ -7061,6 +7069,8 @@ export interface SignalReportList {
   personal_tier: string | null;
   /** Why your personal ranking put this report where it is, when the list response's ranker is personal. Null when the language model did not rank the report, and for every other ranker. */
   personal_reason: string | null;
+  /** How many reviewers the report's newest reviewer suggestion names. */
+  suggested_reviewer_count: number;
   /** Progress of the current Monitoring period, for the inbox row. Null unless the report is in Monitoring with follow-up checks, or, with `view=monitoring_recent`, left Monitoring in the last 14 days. */
   monitoring_summary: ReportMonitoringSummary | null;
   /** How Monitoring ended, for a resolved or closed report that went through it. Null otherwise, and when Monitoring is disabled. */
@@ -7801,7 +7811,7 @@ export type SearchSignalsReportRequestSearchMode = "hybrid" | "semantic" | "keyw
 export interface SearchSignalsReportRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
-  /** ISO 8601 datetime. Keeps reports created at or after this time. */
+  /** ISO 8601 datetime. Keeps reports created at or after this time. Defaults to 30 days ago. Pass an earlier time to search older reports. */
   created_after?: string | undefined;
   /** Include reports kept out of the shared inbox. A report is kept out when the scout that authored it turned off its `inbox` output destination. Defaults to false. */
   include_unlisted?: boolean | undefined;
@@ -9637,7 +9647,9 @@ export interface UpdateSignalsScoutConfigRequest {
   max_report_actions_per_day?: number | undefined;
   /** Messages this scout may send in any 24 hours. Null uses the project default, 0 stops sending. At most the project ceiling. Changing it needs skill editor access. */
   max_messages_per_day?: number | null | undefined;
-  /** The most this scout may spend in its window, in USD. Null means no limit. The limit is soft: it is checked before each run starts, so one run can take the scout over it. Set it together with `spend_limit_window`, or set both to null. */
+  /** Whether a run's messages to the same Slack channel or member go out as one post, up to five messages a post. Null uses the default, which is on. Each message still counts toward `max_messages_per_day`. */
+  combine_messages?: boolean | null | undefined;
+  /** The most this scout may spend in its window, in USD. Null means no limit. The limit is soft: it is checked before each run starts and never during a run, so the scout can go over it by the cost of one run. Set it together with `spend_limit_window`, or set both to null. */
   spend_limit_usd?: number | null | undefined;
   /** The rolling window `spend_limit_usd` covers: `day` (the last 24 hours), `week` (the last 7 days), or `month` (the last 30 days). Set it together with `spend_limit_usd`, or set both to null. * `day` - Day * `week` - Week * `month` - Month */
   spend_limit_window?: CalendarUnitEnum | (string & {}) | null | undefined;
@@ -11494,7 +11506,7 @@ export const searchSignalsActivitySummaryMember: API.OperationMethod<
 }));
 
 export type SearchSignalsReportError = NotFound | PosthogOpError;
-/** Search inbox reports Rank the project's inbox reports by how well they match a query, best match first. A hybrid search merges keyword matches on the title and summary with semantic matches on the report's meaning. Reports older than 3 months can match on keywords only. Returns at most 25 results, with no total count and no pages: rephrase the query for different results. */
+/** Search inbox reports Rank the project's inbox reports by how well they match a query, best match first. A hybrid search merges keyword matches on the title and summary with semantic matches on the report's meaning. Covers reports created in the last 30 days unless `created_after` sets an earlier start. Reports older than 3 months can match on keywords only. Returns at most 25 results, with no total count and no pages: rephrase the query for different results. */
 export const searchSignalsReport: API.OperationMethod<
   SearchSignalsReportRequest,
   SignalReportSearchResponse,
@@ -15170,6 +15182,7 @@ function __c84(j: number): any {
           report_actions: S.optional(__S(4000, __c125, 0)),
           max_report_actions_per_day: S.optional(S.Number),
           max_messages_per_day: S.optional(S.NullOr(S.Number)),
+          combine_messages: S.optional(S.NullOr(S.Boolean)),
           spend_limit_usd: S.optional(S.NullOr(S.Number)),
           spend_limit_window: S.optional(S.NullOr(S.String)),
           precheck_query: S.optional(S.NullOr(S.String)),
@@ -15716,6 +15729,7 @@ function __c108(j: number): any {
           report_actions: S.optional(__S(4000, __c125, 0)),
           max_report_actions_per_day: S.optional(S.Number),
           max_messages_per_day: S.optional(S.NullOr(S.Number)),
+          combine_messages: S.optional(S.NullOr(S.Boolean)),
           lifecycle_locked: S.optional(S.Boolean),
           allowed_mcp_tools: S.optional(S.NullOr(__S(4000, __c125, 0))),
           tool_preset: S.optional(S.String),
@@ -15876,6 +15890,7 @@ function __c111(j: number): any {
           report_actions: __S(4000, __c125, 0),
           max_report_actions_per_day: S.Number,
           max_messages_per_day: S.NullOr(S.Number),
+          combine_messages: S.NullOr(S.Boolean),
           message_cap: S.Number,
           message_cap_default: S.Number,
           message_cap_ceiling: S.Number,
@@ -15960,6 +15975,7 @@ function __c113(j: number): any {
           report_actions: S.optional(__S(4000, __c125, 0)),
           max_report_actions_per_day: S.optional(S.Number),
           max_messages_per_day: S.optional(S.NullOr(S.Number)),
+          combine_messages: S.optional(S.NullOr(S.Boolean)),
           lifecycle_locked: S.optional(S.Boolean),
           allowed_mcp_tools: S.optional(S.NullOr(__S(4000, __c125, 0))),
           tool_preset: S.optional(S.String),
@@ -18553,6 +18569,7 @@ function __c181(j: number): any {
           created_after: S.optional(S.String.pipe(T.Query())),
           created_before: S.optional(S.String.pipe(T.Query())),
           exclude: S.optional(__S(4000, __c125, 0).pipe(T.Query())),
+          for_you_first: S.optional(S.Boolean.pipe(T.Query())),
           has_implementation_pr: S.optional(S.Boolean.pipe(T.Query())),
           include_all_statuses: S.optional(S.Boolean.pipe(T.Query())),
           include_source_metadata: S.optional(S.Boolean.pipe(T.Query())),
@@ -18758,6 +18775,7 @@ function __c181(j: number): any {
           inbox_merge_key: S.NullOr(S.Number),
           personal_tier: S.NullOr(S.String),
           personal_reason: S.NullOr(S.String),
+          suggested_reviewer_count: S.Number,
           monitoring_summary: S.NullOr(__S(5798, __c181, 6)),
           monitoring_outcome: S.NullOr(__S(5800, __c181, 8)),
           link_summary: S.NullOr(__S(5807, __c181, 15)),

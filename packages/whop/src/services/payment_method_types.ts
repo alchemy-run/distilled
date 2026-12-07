@@ -71,13 +71,13 @@ export type CreateCardPresentPaymentMethodTypeSessionResponseObject = "payment_m
 /** The platform the session was created for. */
 export type PaymentMethodTypeSessionCardPresentReaderPlatform = "ios" | "android";
 export interface PaymentMethodTypeSessionCardPresentReader {
-  /** The location the reader registers against. Pass it with `secret` when the reader connects. */
+  /** The location the reader registers against. Pass it with `secret` when the reader connects. Treat the value as opaque. */
   location_id: string;
-  /** The account the reader settles payments on. Pass it with `secret` when the reader connects. `null` when Whop settles the payment in the seller's country. */
+  /** The account the reader settles payments on. Pass it with `secret` when the reader connects. `null` when Whop settles the payment in the seller's country. Treat the value as opaque. */
   on_behalf_of_account: string | null;
   /** The platform the session was created for. */
   platform: PaymentMethodTypeSessionCardPresentReaderPlatform;
-  /** The short-lived secret the reader connects with. It expires after one hour. Create a new session for each reader connection. */
+  /** The short-lived secret the reader connects with. It expires after one hour. Create a new session for each reader connection. Treat the value as opaque. */
   secret: string | Redacted.Redacted<string>;
 }
 export type CreateCardPresentPaymentMethodTypeSessionResponseType = "card_present";
