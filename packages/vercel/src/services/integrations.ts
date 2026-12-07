@@ -1775,6 +1775,7 @@ export interface CreateIntegrationStoreDirectResponseStoreProductIntegrationCapa
   mcp?: boolean | undefined;
   mcpConfiguration?: boolean | undefined;
   mcpReadonly?: boolean | undefined;
+  multipleConnectedAccounts?: boolean | undefined;
   nativeImportResource?: boolean | undefined;
   provisioning?: boolean | undefined;
   requiresBrowserInstall?: boolean | undefined;
@@ -4605,6 +4606,7 @@ function __c7(j: number): any {
           mcp: S.optional(S.Boolean),
           mcpConfiguration: S.optional(S.Boolean),
           mcpReadonly: S.optional(S.Boolean),
+          multipleConnectedAccounts: S.optional(S.Boolean),
           nativeImportResource: S.optional(S.Boolean),
           provisioning: S.optional(S.Boolean),
           requiresBrowserInstall: S.optional(S.Boolean),
