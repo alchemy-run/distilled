@@ -654,7 +654,7 @@ export interface PaymentNextActionAwaitConfirmation {
   type: PaymentNextActionAwaitConfirmationType;
 }
 export interface PaymentNextActionCollectCardPresentData {
-  /** The client secret the reader collects and confirms this payment with. Treat it as a secret. */
+  /** The client secret the reader collects and confirms this payment with. Treat it as a secret, and treat the value as opaque. */
   client_secret: string | Redacted.Redacted<string>;
 }
 /** Always `collect_card_present`: the buyer taps on the seller's reader. Pass `data.client_secret` to the reader to collect the payment. Then read `status` until it changes. */
