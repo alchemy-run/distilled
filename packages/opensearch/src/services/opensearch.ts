@@ -31811,11 +31811,11 @@ export interface SearchShardsRequest {
 export type CommonNodeAttributesAttributesMap = { [key: string]: string | undefined };
 export interface CommonNodeAttributes {
   /** A list of node attributes. */
-  attributes: CommonNodeAttributesAttributesMap;
+  attributes?: CommonNodeAttributesAttributesMap | undefined;
   ephemeral_id: string;
   id?: string | undefined;
   name: string;
-  transport_address: string;
+  transport_address?: string | undefined;
   roles?: CommonNodeRoles | undefined;
   /** The roles of the node. */
   external_id?: string | undefined;
@@ -68419,11 +68419,11 @@ function __c622(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          attributes: __S(23808, __c744, 0),
+          attributes: S.optional(__S(23808, __c744, 0)),
           ephemeral_id: S.String,
           id: S.optional(S.String),
           name: S.String,
-          transport_address: S.String,
+          transport_address: S.optional(S.String),
           roles: S.optional(__S(32, __c1, 0)),
           external_id: S.optional(S.String),
         }),
