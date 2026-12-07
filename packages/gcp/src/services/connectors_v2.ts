@@ -110,17 +110,17 @@ export interface CheckStatusProjectsLocationsConnectionsRequest {
   "executionConfig.headers"?: string | undefined;
   name: string;
 }
+export type CheckStatusResponseStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "ERROR" | "AUTH_ERROR";
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapMap = { [key: string]: DocumentMap | undefined };
-export type CheckStatusResponseStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "ERROR" | "AUTH_ERROR";
 /** The status of the connector. */
 export interface CheckStatusResponse {
-  /** Metadata like service latency, etc. */
-  metadata?: DocumentMapMap | undefined;
   /** When the connector is not in ACTIVE state, the description must be populated to specify the reason why it's not in ACTIVE state. */
   description?: string | undefined;
   /** State of the connector. */
   state?: CheckStatusResponseStateEnum | undefined;
+  /** Metadata like service latency, etc. */
+  metadata?: DocumentMapMap | undefined;
 }
 /** 'Entity row'/ 'Entity' refers to a single row of an entity type. */
 export interface Entity {
@@ -190,18 +190,18 @@ export type DeleteEntitiesWithConditionsProjectsLocationsConnectionsEntityTypesE
   >;
 export type StringList = Array<string>;
 export interface DeleteEntitiesWithConditionsProjectsLocationsConnectionsEntityTypesEntitiesRequest {
-  /** headers to be used for the request. For example: headers:'{"x-integration-connectors-managed-connection-id":"conn-id","x-integration-connectors-runtime-config":"runtime-cfg"}' */
-  "executionConfig.headers"?: string | undefined;
   /** Optional. Data types for each entry in `condition_parameter_values`. Must be empty or the same length as `condition_parameter_values`; empty lists and `DATA_TYPE_UNSPECIFIED` entries default to `VARCHAR`. */
   conditionParameterTypes?:
     | DeleteEntitiesWithConditionsProjectsLocationsConnectionsEntityTypesEntitiesConditionParameterTypesEnumList
     | undefined;
   /** Required. Conditions to be used when deleting entities. From a proto standpoint, There are no restrictions on what can be passed using this field. The connector documentation should have information about what format of filters/conditions are supported. Note: If this conditions field is left empty, an exception is thrown. We don't want to consider 'empty conditions' to be a match-all case. Connector developers can determine and document what a match-all case constraint would be. */
   conditions?: string | undefined;
-  /** Required. Resource name of the Entity Type. Format: projects/{project}/locations/{location}/connections/{connection}/entityTypes/{type} */
-  entityType: string;
   /** Optional. Values bound, in order, to the `?` placeholders in `conditions`. */
   conditionParameterValues?: StringList | undefined;
+  /** Required. Resource name of the Entity Type. Format: projects/{project}/locations/{location}/connections/{connection}/entityTypes/{type} */
+  entityType: string;
+  /** headers to be used for the request. For example: headers:'{"x-integration-connectors-managed-connection-id":"conn-id","x-integration-connectors-runtime-config":"runtime-cfg"}' */
+  "executionConfig.headers"?: string | undefined;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
@@ -213,54 +213,62 @@ export interface DeleteProjectsLocationsConnectionsEntityTypesEntitiesRequest {
 }
 /** AuthCodeData contains the data the runtime plane will give the connector backend in exchange for access and refresh tokens. */
 export interface AuthCodeData {
-  /** OAuth redirect URI passed in during the auth code flow, required by some OAuth backends. */
-  redirectUri?: string | undefined;
   /** Scopes the connection will request when the user performs the auth code flow. */
   scopes?: StringList | undefined;
   /** OAuth PKCE verifier, needed if PKCE is enabled for this particular connection. */
   pkceVerifier?: string | undefined;
   /** OAuth authorization code. */
   authCode?: string | undefined;
-}
-export interface OAuth2Config {
-  /** Client ID for the OAuth2 flow. */
-  clientId?: string | undefined;
-  /** Authorization Server URL/Token Endpoint for Authorization Code Flow */
-  authUri?: string | undefined;
-  /** Client secret for the OAuth2 flow. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  /** OAuth redirect URI passed in during the auth code flow, required by some OAuth backends. */
+  redirectUri?: string | undefined;
 }
 export interface ExecutionConfig {
   /** headers to be used for the request. For example: headers:'{"x-integration-connectors-managed-connection-id":"conn-id","x-integration-connectors-runtime-config":"runtime-cfg"}' */
   headers?: string | undefined;
 }
+export interface OAuth2Config {
+  /** Client secret for the OAuth2 flow. */
+  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  /** Authorization Server URL/Token Endpoint for Authorization Code Flow */
+  authUri?: string | undefined;
+  /** Client ID for the OAuth2 flow. */
+  clientId?: string | undefined;
+}
 /** ExchangeAuthCodeRequest currently includes the auth code data. */
 export interface ExchangeAuthCodeRequest {
   /** Optional. AuthCodeData contains the data the runtime requires to exchange for access and refresh tokens. If the data is not provided, the runtime will read the data from the secret manager. */
   authCodeData?: AuthCodeData | undefined;
-  /** OAuth2Config contains the OAuth2 config for the connection. */
-  oauth2Config?: OAuth2Config | undefined;
   /** ExecutionConfig contains the configuration for the execution of the request. */
   executionConfig?: ExecutionConfig | undefined;
+  /** OAuth2Config contains the OAuth2 config for the connection. */
+  oauth2Config?: OAuth2Config | undefined;
 }
 export interface ExchangeAuthCodeProjectsLocationsConnectionsRequest extends ExchangeAuthCodeRequest {
   name: string;
 }
 /** AccessCredentials includes the OAuth access token, and the other fields returned along with it. */
 export interface AccessCredentials {
-  /** OAuth refresh token. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
   /** Duration till the access token expires. */
   expiresIn?: string | undefined;
   /** OAuth access token. */
   accessToken?: string | Redacted.Redacted<string> | undefined;
+  /** OAuth refresh token. */
+  refreshToken?: string | Redacted.Redacted<string> | undefined;
 }
 /** ExchangeAuthCodeResponse includes the returned access token and its associated credentials. */
 export interface ExchangeAuthCodeResponse {
-  accessCredentials?: AccessCredentials | undefined;
   /** Metadata like service latency, etc. */
   metadata?: DocumentMapMap | undefined;
+  accessCredentials?: AccessCredentials | undefined;
 }
+/** A single HTTP header. Keys are case-insensitive. Multiple headers with the same key may be present. */
+export interface HttpHeader {
+  /** The header name. */
+  key?: string | undefined;
+  /** The header value. */
+  value?: string | undefined;
+}
+export type HttpHeaderList = Array<HttpHeader>;
 export type ExecuteHttpRequestRequestHttpMethodEnum =
   | "HTTP_METHOD_UNSPECIFIED"
   | "HTTP_METHOD_GET"
@@ -270,21 +278,13 @@ export type ExecuteHttpRequestRequestHttpMethodEnum =
   | "HTTP_METHOD_DELETE"
   | "HTTP_METHOD_HEAD"
   | "HTTP_METHOD_OPTIONS";
-/** A single HTTP header. Keys are case-insensitive. Multiple headers with the same key may be present. */
-export interface HttpHeader {
-  /** The header value. */
-  value?: string | undefined;
-  /** The header name. */
-  key?: string | undefined;
-}
-export type HttpHeaderList = Array<HttpHeader>;
 export interface ExecuteHttpRequestRequest {
+  /** HTTP headers to send with the request (e.g., Content-Type: application/json). Order is preserved and duplicate keys are allowed. */
+  headers?: HttpHeaderList | undefined;
   /** Required. The fully resolved absolute target URL. Callers must pre-encode any query parameters. */
   url?: string | undefined;
   /** Required. The HTTP method to use for the request. */
   httpMethod?: ExecuteHttpRequestRequestHttpMethodEnum | (string & {}) | undefined;
-  /** HTTP headers to send with the request (e.g., Content-Type: application/json). Order is preserved and duplicate keys are allowed. */
-  headers?: HttpHeaderList | undefined;
   /** Raw byte payload. Used for all pre-serialized formats including JSON, XML, GraphQL, and Multipart. */
   rawBody?: string | undefined;
 }
@@ -293,14 +293,14 @@ export interface ExecuteHttpRequestProjectsLocationsConnectionsRequest extends E
   name: string;
 }
 export interface ExecuteHttpRequestResponse {
-  /** The HTTP status code received from the backend. */
-  statusCode?: number | undefined;
   /** HTTP headers received in the response. Order is preserved and duplicate keys are allowed (e.g., multiple Set-Cookie headers). */
   headers?: HttpHeaderList | undefined;
-  /** The raw response body. */
-  body?: string | undefined;
   /** The HTTP status reason phrase received from the backend (e.g., "Not Found"). May be empty if the backend did not provide one. */
   reason?: string | undefined;
+  /** The HTTP status code received from the backend. */
+  statusCode?: number | undefined;
+  /** The raw response body. */
+  body?: string | undefined;
 }
 /** Request message for ActionService.ExecuteAction */
 export interface ExecuteActionRequest {
@@ -323,12 +323,12 @@ export interface ExecuteActionResponse {
 }
 /** Request message for ConnectorAgentService.ExecuteTool */
 export interface ExecuteToolRequest {
-  /** Input parameters for the tool. */
-  parameters?: DocumentMap | undefined;
   /** execution config for the request. */
   executionConfig?: ExecutionConfig | undefined;
   /** Tool definition for the tool to be executed. */
   toolDefinition?: DocumentMap | undefined;
+  /** Input parameters for the tool. */
+  parameters?: DocumentMap | undefined;
 }
 export interface ExecuteProjectsLocationsConnectionsToolsRequest extends ExecuteToolRequest {
   /** Required. Resource name of the Tool. Format: projects/{project}/locations/{location}/connections/{connection}/tools/{tool} */
@@ -338,10 +338,10 @@ export interface ExecuteProjectsLocationsConnectionsToolsRequest extends Execute
 export interface ExecuteToolResponse {
   /** Metadata for the tool execution result. */
   _meta?: DocumentMap | undefined;
-  /** Output from the tool execution. */
-  result?: DocumentMap | undefined;
   /** Metadata like service latency, etc. */
   metadata?: DocumentMapMap | undefined;
+  /** Output from the tool execution. */
+  result?: DocumentMap | undefined;
 }
 export type QueryParameterDataTypeEnum =
   | "DATA_TYPE_UNSPECIFIED"
@@ -391,18 +391,18 @@ export type QueryParameterDataTypeEnum =
   | "TIMESTAMP_WITH_TIMEZONE";
 /** Query parameter definition */
 export interface QueryParameter {
-  dataType?: QueryParameterDataTypeEnum | (string & {}) | undefined;
   value?: unknown | undefined;
+  dataType?: QueryParameterDataTypeEnum | (string & {}) | undefined;
 }
 export type QueryParameterList = Array<QueryParameter>;
 /** A wrapper around the SQL query statement. This is needed so that the JSON representation of ExecuteSqlQueryRequest has the following format: `{"query":"select *"}`. */
 export interface Query {
-  /** Required. Sql query to execute. */
-  query?: string | undefined;
-  /** In the struct, the value corresponds to the value of query parameter and date type corresponds to the date type of the query parameter. */
-  queryParameters?: QueryParameterList | undefined;
   /** Sets the limit for the maximum number of rows returned after the query execution. */
   maxRows?: string | undefined;
+  /** In the struct, the value corresponds to the value of query parameter and date type corresponds to the date type of the query parameter. */
+  queryParameters?: QueryParameterList | undefined;
+  /** Required. Sql query to execute. */
+  query?: string | undefined;
   /** Sets the number of seconds the driver will wait for a query to execute. */
   timeout?: string | undefined;
 }
@@ -428,12 +428,12 @@ export type ToolNameOperationEnum =
   | "UPDATE"
   | "DELETE";
 export interface ToolName {
-  /** Operation for which the tool was generated. */
-  operation?: ToolNameOperationEnum | (string & {}) | undefined;
   /** Entity name for which the tool was generated. */
   entityName?: string | undefined;
   /** Tool name that was generated in the list tools call. */
   name?: string | undefined;
+  /** Operation for which the tool was generated. */
+  operation?: ToolNameOperationEnum | (string & {}) | undefined;
 }
 export type ToolNameList = Array<ToolName>;
 export interface GenerateCustomToolspecRequest {
@@ -445,10 +445,10 @@ export interface GenerateConnectionToolspecOverrideProjectsLocationsConnectionsR
   name: string;
 }
 export interface ToolSpec {
-  /** List of tool definitions. */
-  toolDefinitions?: DocumentMapList | undefined;
   /** Version of the tool spec. Format: providerId/connectorId/versionId/toolSpecId */
   toolSpecVersion?: string | undefined;
+  /** List of tool definitions. */
+  toolDefinitions?: DocumentMapList | undefined;
 }
 export interface GenerateCustomToolspecResponse {
   /** tool spec that has tool_defitions array containing the tools for all sted tool_names. */
@@ -459,16 +459,16 @@ export type GetProjectsLocationsConnectionsActionsViewEnum =
   | "ACTION_SCHEMA_VIEW_BASIC"
   | "ACTION_SCHEMA_VIEW_ENRICHED";
 export interface GetProjectsLocationsConnectionsActionsRequest {
-  /** headers to be used for the request. For example: headers:'{"x-integration-connectors-managed-connection-id":"conn-id","x-integration-connectors-runtime-config":"runtime-cfg"}' */
-  "executionConfig.headers"?: string | undefined;
-  /** Required. Resource name of the Action. Format: projects/{project}/locations/{location}/connections/{connection}/actions/{action} */
-  name: string;
   /** Specified view of the action schema. */
   view?: GetProjectsLocationsConnectionsActionsViewEnum | (string & {}) | undefined;
+  /** Required. Resource name of the Action. Format: projects/{project}/locations/{location}/connections/{connection}/actions/{action} */
+  name: string;
+  /** headers to be used for the request. For example: headers:'{"x-integration-connectors-managed-connection-id":"conn-id","x-integration-connectors-runtime-config":"runtime-cfg"}' */
+  "executionConfig.headers"?: string | undefined;
 }
 export type JsonSchemaMap = { [key: string]: JsonSchema | undefined };
-export type JsonSchemaList = Array<JsonSchema>;
 export type DocumentList = Array<unknown>;
+export type JsonSchemaList = Array<JsonSchema>;
 export type JsonSchemaJdbcTypeEnum =
   | "DATA_TYPE_UNSPECIFIED"
   | "INT"
@@ -517,167 +517,105 @@ export type JsonSchemaJdbcTypeEnum =
   | "TIMESTAMP_WITH_TIMEZONE";
 /** JsonSchema representation of schema metadata */
 export interface JsonSchema {
-  /** Minimum number of properties. */
-  minProperties?: number | undefined;
-  /** The URI defining the core schema meta-schema. */
-  $id?: string | undefined;
-  /** Whether the value is write-only. */
-  writeOnly?: boolean | undefined;
-  /** Schema that must not be valid. */
-  not?: JsonSchema | undefined;
-  /** Maximum number of items in the array field. */
-  maxItems?: number | undefined;
-  /** Schema for property names. */
-  propertyNames?: JsonSchema | undefined;
-  /** Definitions for the schema. */
-  definitions?: JsonSchemaMap | undefined;
-  /** Format of the value as per https://json-schema.org/understanding-json-schema/reference/string.html#format */
-  format?: string | undefined;
-  /** Schema that must be valid against all of the sub-schemas. */
-  allOf?: JsonSchemaList | undefined;
-  /** Schema that applies to array values, applicable only if this is of type `array`. */
-  items?: JsonSchema | undefined;
-  /** Schema that applies to at least one item in an array. */
-  contains?: JsonSchema | undefined;
-  /** Const value that the data must match. */
-  const?: unknown | undefined;
-  /** Examples of the value. */
-  examples?: DocumentList | undefined;
-  /** Minimum length of the string field. */
-  minLength?: number | undefined;
-  /** The default value of the field or object described by this schema. */
-  default?: unknown | undefined;
-  /** Media type of the content. */
-  contentMediaType?: string | undefined;
-  /** The child schemas, applicable only if this is of type `object`. The key is the name of the property and the value is the json schema that describes that property */
-  properties?: JsonSchemaMap | undefined;
-  /** A title of the schema. */
-  title?: string | undefined;
-  /** Maximum number of properties. */
-  maxProperties?: number | undefined;
-  /** Whether the maximum number value is exclusive. */
-  exclusiveMaximum?: unknown | undefined;
-  /** Schema that must be valid against at least one of the sub-schemas. */
-  oneOf?: JsonSchemaList | undefined;
-  /** JSON Schema Validation: A Vocabulary for Structural Validation of JSON */
-  type?: StringList | undefined;
-  /** Possible values for an enumeration. This works in conjunction with `type` to represent types with a fixed set of legal values */
-  enum?: DocumentList | undefined;
-  /** Whether the items in the array field are unique. */
-  uniqueItems?: boolean | undefined;
-  /** Additional details apart from standard json schema fields, this gives flexibility to store metadata about the schema */
-  additionalDetails?: DocumentMap | undefined;
-  /** Schema that must be valid if the "if" schema is valid. */
-  then?: JsonSchema | undefined;
-  /** Schema for additional properties. */
-  additionalProperties?: JsonSchema | undefined;
-  /** Minimum value of the number field. */
-  minimum?: unknown | undefined;
-  /** Schema that must be valid if the "if" schema is invalid. */
-  else?: JsonSchema | undefined;
-  /** Number must be a multiple of this value. */
-  multipleOf?: number | undefined;
-  /** Schema for additional items. */
-  additionalItems?: JsonSchema | undefined;
-  /** A description of this schema. */
-  description?: string | undefined;
   /** Whether the minimum number value is exclusive. */
   exclusiveMinimum?: unknown | undefined;
-  /** Definitions for the schema. */
-  $defs?: JsonSchemaMap | undefined;
-  /** Whether this property is required. */
-  required?: StringList | undefined;
-  /** Minimum number of items in the array field. */
-  minItems?: number | undefined;
-  /** Maximum length of the string field. */
-  maxLength?: number | undefined;
-  /** Schema that must be valid against at least one of the sub-schemas. */
-  anyOf?: JsonSchemaList | undefined;
-  /** JDBC datatype of the field. */
-  jdbcType?: JsonSchemaJdbcTypeEnum | undefined;
-  /** Pattern properties for the schema. */
-  patternProperties?: JsonSchemaMap | undefined;
-  /** Encoding of the content. */
-  contentEncoding?: string | undefined;
-  /** Schema that must be valid if the "if" schema is valid. */
-  if?: JsonSchema | undefined;
+  /** Whether the maximum number value is exclusive. */
+  exclusiveMaximum?: unknown | undefined;
+  /** The child schemas, applicable only if this is of type `object`. The key is the name of the property and the value is the json schema that describes that property */
+  properties?: JsonSchemaMap | undefined;
+  /** Maximum number of items in the array field. */
+  maxItems?: number | undefined;
+  /** Schema for additional properties. */
+  additionalProperties?: JsonSchema | undefined;
+  /** Regex pattern of the string field. This is a string value that describes the regular expression that the string value should match. */
+  pattern?: string | undefined;
   /** Maximum value of the number field. */
   maximum?: unknown | undefined;
   /** Whether the value is read-only. */
   readOnly?: boolean | undefined;
-  /** The URI defining the schema. */
-  $schema?: string | undefined;
-  /** A comment on the schema. */
-  $comment?: string | undefined;
+  /** The URI defining the core schema meta-schema. */
+  $id?: string | undefined;
+  /** Examples of the value. */
+  examples?: DocumentList | undefined;
+  /** Additional details apart from standard json schema fields, this gives flexibility to store metadata about the schema */
+  additionalDetails?: DocumentMap | undefined;
+  /** Schema that applies to array values, applicable only if this is of type `array`. */
+  items?: JsonSchema | undefined;
+  /** Maximum length of the string field. */
+  maxLength?: number | undefined;
+  /** Schema that must be valid against at least one of the sub-schemas. */
+  anyOf?: JsonSchemaList | undefined;
+  /** Schema that must be valid against all of the sub-schemas. */
+  allOf?: JsonSchemaList | undefined;
+  /** Minimum number of properties. */
+  minProperties?: number | undefined;
+  /** Schema that must be valid if the "if" schema is invalid. */
+  else?: JsonSchema | undefined;
+  /** A title of the schema. */
+  title?: string | undefined;
   /** Dependencies for the schema. */
   dependencies?: DocumentMap | undefined;
   /** A reference to another schema. */
   $ref?: string | undefined;
-  /** Regex pattern of the string field. This is a string value that describes the regular expression that the string value should match. */
-  pattern?: string | undefined;
-}
-export type ResultMetadataDataTypeEnum =
-  | "DATA_TYPE_UNSPECIFIED"
-  | "INT"
-  | "SMALLINT"
-  | "DOUBLE"
-  | "DATE"
-  | "DATETIME"
-  | "TIME"
-  | "STRING"
-  | "LONG"
-  | "BOOLEAN"
-  | "DECIMAL"
-  | "UUID"
-  | "BLOB"
-  | "BIT"
-  | "TINYINT"
-  | "INTEGER"
-  | "BIGINT"
-  | "FLOAT"
-  | "REAL"
-  | "NUMERIC"
-  | "CHAR"
-  | "VARCHAR"
-  | "LONGVARCHAR"
-  | "TIMESTAMP"
-  | "NCHAR"
-  | "NVARCHAR"
-  | "LONGNVARCHAR"
-  | "NULL"
-  | "OTHER"
-  | "JAVA_OBJECT"
-  | "DISTINCT"
-  | "STRUCT"
-  | "ARRAY"
-  | "CLOB"
-  | "REF"
-  | "DATALINK"
-  | "ROWID"
-  | "BINARY"
-  | "VARBINARY"
-  | "LONGVARBINARY"
-  | "NCLOB"
-  | "SQLXML"
-  | "REF_CURSOR"
-  | "TIME_WITH_TIMEZONE"
-  | "TIMESTAMP_WITH_TIMEZONE";
-/** Result Metadata message contains metadata about the result returned after executing an Action. */
-export interface ResultMetadata {
-  /** JsonSchema of the result, applicable only if parameter is of type `STRUCT` */
-  jsonSchema?: JsonSchema | undefined;
-  /** A brief description of the metadata field. */
+  /** Minimum length of the string field. */
+  minLength?: number | undefined;
+  /** Maximum number of properties. */
+  maxProperties?: number | undefined;
+  /** Whether this property is required. */
+  required?: StringList | undefined;
+  /** Format of the value as per https://json-schema.org/understanding-json-schema/reference/string.html#format */
+  format?: string | undefined;
+  /** A description of this schema. */
   description?: string | undefined;
-  /** Specifies whether a null value is allowed. */
-  nullable?: boolean | undefined;
-  /** The following field specifies the default value of the Parameter provided by the external system if a value is not provided. */
-  defaultValue?: unknown | undefined;
-  /** Name of the metadata field. */
-  name?: string | undefined;
-  /** The data type of the metadata field */
-  dataType?: ResultMetadataDataTypeEnum | undefined;
+  /** Const value that the data must match. */
+  const?: unknown | undefined;
+  /** Minimum number of items in the array field. */
+  minItems?: number | undefined;
+  /** The URI defining the schema. */
+  $schema?: string | undefined;
+  /** Whether the items in the array field are unique. */
+  uniqueItems?: boolean | undefined;
+  /** Media type of the content. */
+  contentMediaType?: string | undefined;
+  /** Schema that must not be valid. */
+  not?: JsonSchema | undefined;
+  /** Definitions for the schema. */
+  $defs?: JsonSchemaMap | undefined;
+  /** Schema for property names. */
+  propertyNames?: JsonSchema | undefined;
+  /** Encoding of the content. */
+  contentEncoding?: string | undefined;
+  /** Schema that must be valid if the "if" schema is valid. */
+  if?: JsonSchema | undefined;
+  /** A comment on the schema. */
+  $comment?: string | undefined;
+  /** Schema that must be valid against at least one of the sub-schemas. */
+  oneOf?: JsonSchemaList | undefined;
+  /** Pattern properties for the schema. */
+  patternProperties?: JsonSchemaMap | undefined;
+  /** Definitions for the schema. */
+  definitions?: JsonSchemaMap | undefined;
+  /** Minimum value of the number field. */
+  minimum?: unknown | undefined;
+  /** JSON Schema Validation: A Vocabulary for Structural Validation of JSON */
+  type?: StringList | undefined;
+  /** Number must be a multiple of this value. */
+  multipleOf?: number | undefined;
+  /** Whether the value is write-only. */
+  writeOnly?: boolean | undefined;
+  /** Schema that must be valid if the "if" schema is valid. */
+  then?: JsonSchema | undefined;
+  /** Schema for additional items. */
+  additionalItems?: JsonSchema | undefined;
+  /** JDBC datatype of the field. */
+  jdbcType?: JsonSchemaJdbcTypeEnum | undefined;
+  /** Possible values for an enumeration. This works in conjunction with `type` to represent types with a fixed set of legal values */
+  enum?: DocumentList | undefined;
+  /** The default value of the field or object described by this schema. */
+  default?: unknown | undefined;
+  /** Schema that applies to at least one item in an array. */
+  contains?: JsonSchema | undefined;
 }
-export type ResultMetadataList = Array<ResultMetadata>;
 export type InputParameterDataTypeEnum =
   | "DATA_TYPE_UNSPECIFIED"
   | "INT"
@@ -728,58 +666,114 @@ export type InputParameterDataTypeEnum =
 export interface InputParameter {
   /** Name of the Parameter. */
   name?: string | undefined;
-  /** The data type of the Parameter */
-  dataType?: InputParameterDataTypeEnum | undefined;
-  /** Specifies whether a null value is allowed. */
-  nullable?: boolean | undefined;
-  /** JsonSchema of the parameter, applicable only if parameter is of type `STRUCT` */
-  jsonSchema?: JsonSchema | undefined;
   /** The following field specifies the default value of the Parameter provided by the external system if a value is not provided. */
   defaultValue?: unknown | undefined;
+  /** JsonSchema of the parameter, applicable only if parameter is of type `STRUCT` */
+  jsonSchema?: JsonSchema | undefined;
+  /** Specifies whether a null value is allowed. */
+  nullable?: boolean | undefined;
   /** The following map contains fields that are not explicitly mentioned above,this give connectors the flexibility to add new metadata fields. */
   additionalDetails?: DocumentMap | undefined;
+  /** The data type of the Parameter */
+  dataType?: InputParameterDataTypeEnum | undefined;
   /** A brief description of the Parameter. */
   description?: string | undefined;
 }
 export type InputParameterList = Array<InputParameter>;
+export type ResultMetadataDataTypeEnum =
+  | "DATA_TYPE_UNSPECIFIED"
+  | "INT"
+  | "SMALLINT"
+  | "DOUBLE"
+  | "DATE"
+  | "DATETIME"
+  | "TIME"
+  | "STRING"
+  | "LONG"
+  | "BOOLEAN"
+  | "DECIMAL"
+  | "UUID"
+  | "BLOB"
+  | "BIT"
+  | "TINYINT"
+  | "INTEGER"
+  | "BIGINT"
+  | "FLOAT"
+  | "REAL"
+  | "NUMERIC"
+  | "CHAR"
+  | "VARCHAR"
+  | "LONGVARCHAR"
+  | "TIMESTAMP"
+  | "NCHAR"
+  | "NVARCHAR"
+  | "LONGNVARCHAR"
+  | "NULL"
+  | "OTHER"
+  | "JAVA_OBJECT"
+  | "DISTINCT"
+  | "STRUCT"
+  | "ARRAY"
+  | "CLOB"
+  | "REF"
+  | "DATALINK"
+  | "ROWID"
+  | "BINARY"
+  | "VARBINARY"
+  | "LONGVARBINARY"
+  | "NCLOB"
+  | "SQLXML"
+  | "REF_CURSOR"
+  | "TIME_WITH_TIMEZONE"
+  | "TIMESTAMP_WITH_TIMEZONE";
+/** Result Metadata message contains metadata about the result returned after executing an Action. */
+export interface ResultMetadata {
+  /** The following field specifies the default value of the Parameter provided by the external system if a value is not provided. */
+  defaultValue?: unknown | undefined;
+  /** The data type of the metadata field */
+  dataType?: ResultMetadataDataTypeEnum | undefined;
+  /** Specifies whether a null value is allowed. */
+  nullable?: boolean | undefined;
+  /** JsonSchema of the result, applicable only if parameter is of type `STRUCT` */
+  jsonSchema?: JsonSchema | undefined;
+  /** A brief description of the metadata field. */
+  description?: string | undefined;
+  /** Name of the metadata field. */
+  name?: string | undefined;
+}
+export type ResultMetadataList = Array<ResultMetadata>;
 /** Action message contains metadata information about a single action present in the external system. */
 export interface Action {
-  /** Name of the action. */
-  name?: string | undefined;
   /** Display Name of action to be shown on client side */
   displayName?: string | undefined;
-  /** List containing the metadata of result fields. */
-  resultMetadata?: ResultMetadataList | undefined;
-  /** List containing input parameter metadata. */
-  inputParameters?: InputParameterList | undefined;
-  /** JsonSchema representation of this actions's input schema */
-  inputJsonSchema?: JsonSchema | undefined;
-  /** Brief Description of action */
-  description?: string | undefined;
-  /** JsonSchema representation of this actions's result schema */
-  resultJsonSchema?: JsonSchema | undefined;
+  /** Name of the action. */
+  name?: string | undefined;
   /** Metadata like service latency, etc. */
   metadata?: DocumentMapMap | undefined;
+  /** JsonSchema representation of this actions's input schema */
+  inputJsonSchema?: JsonSchema | undefined;
+  /** JsonSchema representation of this actions's result schema */
+  resultJsonSchema?: JsonSchema | undefined;
+  /** Brief Description of action */
+  description?: string | undefined;
+  /** List containing input parameter metadata. */
+  inputParameters?: InputParameterList | undefined;
+  /** List containing the metadata of result fields. */
+  resultMetadata?: ResultMetadataList | undefined;
 }
 export type GetProjectsLocationsConnectionsEntityTypesViewEnum =
   | "ENTITY_TYPE_SCHEMA_VIEW_UNSPECIFIED"
   | "ENTITY_TYPE_SCHEMA_VIEW_BASIC"
   | "ENTITY_TYPE_SCHEMA_VIEW_ENRICHED";
 export interface GetProjectsLocationsConnectionsEntityTypesRequest {
-  /** Required. Resource name of the Entity Type. Format: projects/{project}/locations/{location}/connections/{connection}/entityTypes/{entityType} */
-  name: string;
-  /** Specifies view for entity type schema. */
-  view?: GetProjectsLocationsConnectionsEntityTypesViewEnum | (string & {}) | undefined;
   /** Context metadata for request could be used to fetch customization of entity type schema. */
   contextMetadata?: string | undefined;
+  /** Specifies view for entity type schema. */
+  view?: GetProjectsLocationsConnectionsEntityTypesViewEnum | (string & {}) | undefined;
   /** headers to be used for the request. For example: headers:'{"x-integration-connectors-managed-connection-id":"conn-id","x-integration-connectors-runtime-config":"runtime-cfg"}' */
   "executionConfig.headers"?: string | undefined;
-}
-export interface Reference {
-  /** Name of the reference field. */
-  name?: string | undefined;
-  /** Name of reference entity type. */
-  type?: string | undefined;
+  /** Required. Resource name of the Entity Type. Format: projects/{project}/locations/{location}/connections/{connection}/entityTypes/{entityType} */
+  name: string;
 }
 export type FieldDataTypeEnum =
   | "DATA_TYPE_UNSPECIFIED"
@@ -827,26 +821,32 @@ export type FieldDataTypeEnum =
   | "REF_CURSOR"
   | "TIME_WITH_TIMEZONE"
   | "TIMESTAMP_WITH_TIMEZONE";
+export interface Reference {
+  /** Name of reference entity type. */
+  type?: string | undefined;
+  /** Name of the reference field. */
+  name?: string | undefined;
+}
 /** Message contains EntityType's Field metadata. */
 export interface Field {
-  /** Specifies whether a null value is allowed. */
-  nullable?: boolean | undefined;
-  /** A brief description of the Field. */
-  description?: string | undefined;
-  /** Reference captures the association between two different entity types. Value links to the reference of another entity type. */
-  reference?: Reference | undefined;
-  /** The following map contains fields that are not explicitly mentioned above,this give connectors the flexibility to add new metadata fields. */
-  additionalDetails?: DocumentMap | undefined;
   /** JsonSchema of the field, applicable only if field is of type `STRUCT` */
   jsonSchema?: JsonSchema | undefined;
-  /** The following field specifies the default value of the Field provided by the external system if a value is not provided. */
-  defaultValue?: unknown | undefined;
-  /** Name of the Field. */
-  name?: string | undefined;
   /** The data type of the Field. */
   dataType?: FieldDataTypeEnum | undefined;
+  /** Name of the Field. */
+  name?: string | undefined;
+  /** Reference captures the association between two different entity types. Value links to the reference of another entity type. */
+  reference?: Reference | undefined;
+  /** Specifies whether a null value is allowed. */
+  nullable?: boolean | undefined;
+  /** The following field specifies the default value of the Field provided by the external system if a value is not provided. */
+  defaultValue?: unknown | undefined;
+  /** The following map contains fields that are not explicitly mentioned above,this give connectors the flexibility to add new metadata fields. */
+  additionalDetails?: DocumentMap | undefined;
   /** The following boolean field specifies if the current Field acts as a primary key or id if the parent is of type entity. */
   key?: boolean | undefined;
+  /** A brief description of the Field. */
+  description?: string | undefined;
 }
 export type FieldList = Array<Field>;
 export type EntityTypeOperationsItemEnum =
@@ -859,16 +859,16 @@ export type EntityTypeOperationsItemEnum =
 export type EntityTypeOperationsItemEnumList = Array<EntityTypeOperationsItemEnum>;
 /** EntityType message contains metadata information about a single entity type present in the external system. */
 export interface EntityType {
-  /** The name of the entity type. */
-  name?: string | undefined;
-  defaultSortBy?: string | undefined;
   /** List containing metadata information about each field of the entity type. */
   fields?: FieldList | undefined;
-  operations?: EntityTypeOperationsItemEnumList | undefined;
   /** Metadata like service latency, etc. */
   metadata?: DocumentMapMap | undefined;
+  /** The name of the entity type. */
+  name?: string | undefined;
+  operations?: EntityTypeOperationsItemEnumList | undefined;
   /** JsonSchema representation of this entity's schema */
   jsonSchema?: JsonSchema | undefined;
+  defaultSortBy?: string | undefined;
 }
 export interface GetProjectsLocationsConnectionsEntityTypesEntitiesRequest {
   /** Required. Resource name of the Entity Type. Format: projects/{project}/locations/{location}/connections/{connection}/entityTypes/{type}/entities/{id} */
@@ -877,20 +877,20 @@ export interface GetProjectsLocationsConnectionsEntityTypesEntitiesRequest {
   "executionConfig.headers"?: string | undefined;
 }
 export interface GetProjectsLocationsConnectionsResourcesRequest {
-  /** headers to be used for the request. For example: headers:'{"x-integration-connectors-managed-connection-id":"conn-id","x-integration-connectors-runtime-config":"runtime-cfg"}' */
-  "executionConfig.headers"?: string | undefined;
   /** Required. Resource name of the Resource. Format: projects/{project}/locations/{location}/connections/{connection}/resources/{resource} */
   name: string;
+  /** headers to be used for the request. For example: headers:'{"x-integration-connectors-managed-connection-id":"conn-id","x-integration-connectors-runtime-config":"runtime-cfg"}' */
+  "executionConfig.headers"?: string | undefined;
 }
 export interface GetResourceResponse {
-  /** Metadata for the resource. */
-  _meta?: DocumentMap | undefined;
-  /** The content of the resource. */
-  data?: string | undefined;
   /** The MIME type of the resource. */
   mimeType?: string | undefined;
+  /** The content of the resource. */
+  data?: string | undefined;
   /** Metadata like service latency, etc. */
   metadata?: DocumentMapMap | undefined;
+  /** Metadata for the resource. */
+  _meta?: DocumentMap | undefined;
 }
 /** Request message for ConnectorAgentService.GetResourcePost */
 export interface GetResourcePostRequest {
@@ -916,26 +916,26 @@ export type ListProjectsLocationsConnectionsActionsViewEnum =
   | "ACTION_VIEW_BASIC"
   | "ACTION_VIEW_FULL";
 export interface ListProjectsLocationsConnectionsActionsRequest {
-  /** Required. Parent resource name of the Action. Format: projects/{project}/locations/{location}/connections/{connection} */
-  parent: string;
-  /** headers to be used for the request. For example: headers:'{"x-integration-connectors-managed-connection-id":"conn-id","x-integration-connectors-runtime-config":"runtime-cfg"}' */
-  "executionConfig.headers"?: string | undefined;
-  /** Page token, return from a previous ListActions call, that can be used retrieve the next page of content. If unspecified, the request returns the first page of actions. */
-  pageToken?: string | undefined;
   /** Specifies which fields of the Action are returned in the response. */
   view?: ListProjectsLocationsConnectionsActionsViewEnum | (string & {}) | undefined;
+  /** headers to be used for the request. For example: headers:'{"x-integration-connectors-managed-connection-id":"conn-id","x-integration-connectors-runtime-config":"runtime-cfg"}' */
+  "executionConfig.headers"?: string | undefined;
+  /** Required. Parent resource name of the Action. Format: projects/{project}/locations/{location}/connections/{connection} */
+  parent: string;
+  /** Page token, return from a previous ListActions call, that can be used retrieve the next page of content. If unspecified, the request returns the first page of actions. */
+  pageToken?: string | undefined;
   /** Number of Actions to return. Defaults to 25. */
   pageSize?: number | undefined;
 }
 export type ActionList = Array<Action>;
 /** Response message for ActionService.ListActions */
 export interface ListActionsResponse {
+  /** List of actions which contain unsupported Datatypes. Check datatype.proto for more information. */
+  unsupportedActionNames?: StringList | undefined;
   /** Metadata like service latency, etc. */
   metadata?: DocumentMapMap | undefined;
   /** List of action metadata. */
   actions?: ActionList | undefined;
-  /** List of actions which contain unsupported Datatypes. Check datatype.proto for more information. */
-  unsupportedActionNames?: StringList | undefined;
   /** Next page token if more actions available. */
   nextPageToken?: string | undefined;
 }
@@ -944,26 +944,26 @@ export type ListProjectsLocationsConnectionsEntityTypesViewEnum =
   | "ENTITY_TYPE_VIEW_BASIC"
   | "ENTITY_TYPE_VIEW_FULL";
 export interface ListProjectsLocationsConnectionsEntityTypesRequest {
-  /** Specifies which fields of the Entity Type are returned in the response. */
-  view?: ListProjectsLocationsConnectionsEntityTypesViewEnum | (string & {}) | undefined;
   /** Number of entity types to return. Defaults to 25. */
   pageSize?: number | undefined;
-  /** Page token, return from a previous ListEntityTypes call, that can be used retrieve the next page of content. If unspecified, the request returns the first page of entity types. */
-  pageToken?: string | undefined;
-  /** Required. Resource name of the Entity Type. Format: projects/{project}/locations/{location}/connections/{connection} */
-  parent: string;
+  /** Specifies which fields of the Entity Type are returned in the response. */
+  view?: ListProjectsLocationsConnectionsEntityTypesViewEnum | (string & {}) | undefined;
   /** headers to be used for the request. For example: headers:'{"x-integration-connectors-managed-connection-id":"conn-id","x-integration-connectors-runtime-config":"runtime-cfg"}' */
   "executionConfig.headers"?: string | undefined;
+  /** Required. Resource name of the Entity Type. Format: projects/{project}/locations/{location}/connections/{connection} */
+  parent: string;
+  /** Page token, return from a previous ListEntityTypes call, that can be used retrieve the next page of content. If unspecified, the request returns the first page of entity types. */
+  pageToken?: string | undefined;
 }
 export type EntityTypeList = Array<EntityType>;
 /** Response message for EntityService.ListEntityTypes */
 export interface ListEntityTypesResponse {
   /** List of metadata related to all entity types. */
   types?: EntityTypeList | undefined;
-  /** Next page token if more entity types available. */
-  nextPageToken?: string | undefined;
   /** List of entity type names which contain unsupported Datatypes. Check datatype.proto for more information. */
   unsupportedTypeNames?: StringList | undefined;
+  /** Next page token if more entity types available. */
+  nextPageToken?: string | undefined;
   /** Metadata like service latency, etc. */
   metadata?: DocumentMapMap | undefined;
 }
@@ -1018,161 +1018,161 @@ export type ListProjectsLocationsConnectionsEntityTypesEntitiesConditionParamete
     ListProjectsLocationsConnectionsEntityTypesEntitiesConditionParameterTypesEnum | (string & {})
   >;
 export interface ListProjectsLocationsConnectionsEntityTypesEntitiesRequest {
+  /** Optional. Values bound, in order, to the `?` placeholders in `conditions`. */
+  conditionParameterValues?: StringList | undefined;
+  /** Page token value if available from a previous request. */
+  pageToken?: string | undefined;
+  /** List of 'sort_order' columns to use when returning the results. */
+  sortOrder?: StringList | undefined;
+  /** List of 'sort_by' columns to use when returning the results. */
+  sortBy?: StringList | undefined;
+  /** Number of entity rows to return. Defaults page size = 25. Max page size = 200. */
+  pageSize?: number | undefined;
+  /** Conditions to be used when listing entities. From a proto standpoint, There are no restrictions on what can be passed using this field. The connector documentation should have information about what format of filters/conditions are supported. */
+  conditions?: string | undefined;
   /** Optional. Data types for each entry in `condition_parameter_values`. Must be empty or the same length as `condition_parameter_values`; empty lists and `DATA_TYPE_UNSPECIFIED` entries default to `VARCHAR`. */
   conditionParameterTypes?:
     | ListProjectsLocationsConnectionsEntityTypesEntitiesConditionParameterTypesEnumList
     | undefined;
-  /** Page token value if available from a previous request. */
-  pageToken?: string | undefined;
-  /** Optional. Values bound, in order, to the `?` placeholders in `conditions`. */
-  conditionParameterValues?: StringList | undefined;
-  /** Number of entity rows to return. Defaults page size = 25. Max page size = 200. */
-  pageSize?: number | undefined;
-  /** List of 'sort_by' columns to use when returning the results. */
-  sortBy?: StringList | undefined;
   /** headers to be used for the request. For example: headers:'{"x-integration-connectors-managed-connection-id":"conn-id","x-integration-connectors-runtime-config":"runtime-cfg"}' */
   "executionConfig.headers"?: string | undefined;
-  /** Conditions to be used when listing entities. From a proto standpoint, There are no restrictions on what can be passed using this field. The connector documentation should have information about what format of filters/conditions are supported. */
-  conditions?: string | undefined;
   /** Required. Resource name of the Entity Type. Format: projects/{project}/locations/{location}/connections/{connection}/entityTypes/{type} */
   parent: string;
-  /** List of 'sort_order' columns to use when returning the results. */
-  sortOrder?: StringList | undefined;
 }
 export type EntityList = Array<Entity>;
 /** Response message for EntityService.ListEntities */
 export interface ListEntitiesResponse {
+  /** Metadata like service latency, etc. */
+  metadata?: DocumentMapMap | undefined;
   /** List containing entity rows. */
   entities?: EntityList | undefined;
   /** Next page token if more records are available. */
   nextPageToken?: string | undefined;
-  /** Metadata like service latency, etc. */
-  metadata?: DocumentMapMap | undefined;
 }
 export interface ListProjectsLocationsConnectionsResourcesRequest {
   /** Optional. Page token for the request. */
   pageToken?: string | undefined;
-  /** Required. Resource name of the connection. Format: projects/{project}/locations/{location}/connections/{connection} */
-  parent: string;
   /** headers to be used for the request. For example: headers:'{"x-integration-connectors-managed-connection-id":"conn-id","x-integration-connectors-runtime-config":"runtime-cfg"}' */
   "executionConfig.headers"?: string | undefined;
   /** Optional. Page size for the request. */
   pageSize?: number | undefined;
+  /** Required. Resource name of the connection. Format: projects/{project}/locations/{location}/connections/{connection} */
+  parent: string;
 }
 export interface Resource {
-  /** The size of the raw resource content, in bytes, if known. */
-  size?: string | undefined;
-  /** The URI of this resource. */
-  uri?: string | undefined;
+  /** A human-readable name for this resource. */
+  name?: string | undefined;
   /** Metadata for the resource. */
   _meta?: DocumentMap | undefined;
   /** A description of what this resource represents. */
   description?: string | undefined;
   /** The MIME type of this resource, if known. */
   mimeType?: string | undefined;
-  /** A human-readable name for this resource. */
-  name?: string | undefined;
+  /** The size of the raw resource content, in bytes, if known. */
+  size?: string | undefined;
+  /** The URI of this resource. */
+  uri?: string | undefined;
 }
 export type ResourceList = Array<Resource>;
 export interface ListResourcesResponse {
-  /** List of available resources. */
-  resources?: ResourceList | undefined;
   /** Metadata like service latency, etc. */
   metadata?: DocumentMapMap | undefined;
   /** Next page token if more resources available. */
   nextPageToken?: string | undefined;
+  /** List of available resources. */
+  resources?: ResourceList | undefined;
 }
 export interface ListProjectsLocationsConnectionsToolsRequest {
-  /** Page size. */
-  pageSize?: number | undefined;
-  /** List of tool names for selective tool fetching. */
-  toolNames?: StringList | undefined;
   /** headers to be used for the request. For example: headers:'{"x-integration-connectors-managed-connection-id":"conn-id","x-integration-connectors-runtime-config":"runtime-cfg"}' */
   "executionConfig.headers"?: string | undefined;
-  /** Required. Resource name of the Connection. Format: projects/{project}/locations/{location}/connections/{connection} */
-  parent: string;
+  /** List of tool names for selective tool fetching. */
+  toolNames?: StringList | undefined;
   /** Page token. */
   pageToken?: string | undefined;
+  /** Page size. */
+  pageSize?: number | undefined;
+  /** Required. Resource name of the Connection. Format: projects/{project}/locations/{location}/connections/{connection} */
+  parent: string;
 }
 /** ToolAnnotations holds annotations for a tool. */
 export interface ToolAnnotations {
-  /** A human-readable title for the tool. */
-  title?: string | undefined;
-  /** If true, calling the tool repeatedly with the same arguments will have no additional effect on the environment. (This property is meaningful only when `read_only_hint == false`) */
-  idempotentHint?: boolean | undefined;
-  /** If true, the tool does not modify its environment. */
-  readOnlyHint?: boolean | undefined;
   /** If true, the tool may perform destructive updates to its environment. If false, the tool performs only additive updates. (This property is meaningful only when `read_only_hint == false`) */
   destructiveHint?: boolean | undefined;
   /** If true, this tool may interact with an "open world" of external entities. If false, the tool's domain of interaction is closed. For example, the world of a web search tool is open, whereas that of a memory tool is not. */
   openWorldHint?: boolean | undefined;
+  /** A human-readable title for the tool. */
+  title?: string | undefined;
+  /** If true, the tool does not modify its environment. */
+  readOnlyHint?: boolean | undefined;
+  /** If true, calling the tool repeatedly with the same arguments will have no additional effect on the environment. (This property is meaningful only when `read_only_hint == false`) */
+  idempotentHint?: boolean | undefined;
 }
 /** Message representing a single tool. */
 export interface Tool {
-  /** JSON schema for the input parameters of the tool. */
-  inputSchema?: JsonSchema | undefined;
-  /** List of tool names that this tool depends on. */
-  dependsOn?: StringList | undefined;
-  /** Description of the tool. */
-  description?: string | undefined;
-  /** Metadata for the tool. */
-  _meta?: DocumentMap | undefined;
   /** Name of the tool. */
   name?: string | undefined;
+  /** JSON schema for the input parameters of the tool. */
+  inputSchema?: JsonSchema | undefined;
+  /** Metadata for the tool. */
+  _meta?: DocumentMap | undefined;
+  /** List of tool names that this tool depends on. */
+  dependsOn?: StringList | undefined;
   /** Annotations for the tool. */
   annotations?: ToolAnnotations | undefined;
+  /** Description of the tool. */
+  description?: string | undefined;
   /** JSON schema for the output of the tool. */
   outputSchema?: JsonSchema | undefined;
 }
 export type ToolList = Array<Tool>;
 /** Response message for ConnectorAgentService.ListTools */
 export interface ListToolsResponse {
+  /** Next page token. */
+  nextPageToken?: string | undefined;
   /** Metadata like service latency, etc. */
   metadata?: DocumentMapMap | undefined;
   /** List of available tools. */
   tools?: ToolList | undefined;
-  /** Next page token. */
-  nextPageToken?: string | undefined;
 }
 export interface PatchProjectsLocationsConnectionsEntityTypesEntitiesRequest extends Omit<
   Entity,
   "name"
 > {
-  /** Output only. Resource name of the Entity. Format: projects/{project}/locations/{location}/connections/{connection}/entityTypes/{type}/entities/{id} */
-  name: string;
   /** headers to be used for the request. For example: headers:'{"x-integration-connectors-managed-connection-id":"conn-id","x-integration-connectors-runtime-config":"runtime-cfg"}' */
   "executionConfig.headers"?: string | undefined;
+  /** Output only. Resource name of the Entity. Format: projects/{project}/locations/{location}/connections/{connection}/entityTypes/{type}/entities/{id} */
+  name: string;
 }
 /** RefreshAccessTokenRequest includes the refresh token. */
 export interface RefreshAccessTokenRequest {
-  /** ExecutionConfig contains the configuration for the execution of the request. */
-  executionConfig?: ExecutionConfig | undefined;
   /** Optional. Refresh Token String. If the Refresh Token is not provided, the runtime will read the data from the secret manager. */
   refreshToken?: string | Redacted.Redacted<string> | undefined;
   /** OAuth2Config contains the OAuth2 config for the connection. */
   oauth2Config?: OAuth2Config | undefined;
+  /** ExecutionConfig contains the configuration for the execution of the request. */
+  executionConfig?: ExecutionConfig | undefined;
 }
 export interface RefreshAccessTokenProjectsLocationsConnectionsRequest extends RefreshAccessTokenRequest {
   name: string;
 }
 /** RefreshAccessTokenResponse includes the returned access token and its associated credentials. */
 export interface RefreshAccessTokenResponse {
+  accessCredentials?: AccessCredentials | undefined;
   /** Metadata like service latency, etc. */
   metadata?: DocumentMapMap | undefined;
-  accessCredentials?: AccessCredentials | undefined;
 }
 /** Request message for ConnectorAgentService.ListToolsPost */
 export interface ListToolsPostRequest {
+  /** List of tool specifications. */
+  toolSpec?: ToolSpec | undefined;
   /** execution config for the request. */
   executionConfig?: ExecutionConfig | undefined;
+  /** Page token. */
+  pageToken?: string | undefined;
   /** Page size. */
   pageSize?: number | undefined;
   /** List of tool names to for selective tool fetching. */
   toolNames?: StringList | undefined;
-  /** List of tool specifications. */
-  toolSpec?: ToolSpec | undefined;
-  /** Page token. */
-  pageToken?: string | undefined;
 }
 export interface ToolsProjectsLocationsConnectionsRequest extends ListToolsPostRequest {
   /** Required. Resource name of the Connection. Format: projects/{project}/locations/{location}/connections/{connection} */
@@ -1230,25 +1230,25 @@ export type UpdateEntitiesWithConditionsProjectsLocationsConnectionsEntityTypesE
     | (string & {})
   >;
 export interface UpdateEntitiesWithConditionsProjectsLocationsConnectionsEntityTypesEntitiesRequest extends Entity {
-  /** Required. Resource name of the Entity Type. Format: projects/{project}/locations/{location}/connections/{connection}/entityTypes/{type} */
-  entityType: string;
   /** Optional. Values bound, in order, to the `?` placeholders in `conditions`. */
   conditionParameterValues?: StringList | undefined;
+  /** Required. Resource name of the Entity Type. Format: projects/{project}/locations/{location}/connections/{connection}/entityTypes/{type} */
+  entityType: string;
   /** headers to be used for the request. For example: headers:'{"x-integration-connectors-managed-connection-id":"conn-id","x-integration-connectors-runtime-config":"runtime-cfg"}' */
   "executionConfig.headers"?: string | undefined;
+  /** Required. Conditions to be used when updating entities. From a proto standpoint, There are no restrictions on what can be passed using this field. The connector documentation should have information about what format of filters/conditions are supported. Note: If this conditions field is left empty, an exception is thrown. We don't want to consider 'empty conditions' to be a match-all case. Connector developers can determine and document what a match-all case constraint would be. */
+  conditions?: string | undefined;
   /** Optional. Data types for each entry in `condition_parameter_values`. Must be empty or the same length as `condition_parameter_values`; empty lists and `DATA_TYPE_UNSPECIFIED` entries default to `VARCHAR`. */
   conditionParameterTypes?:
     | UpdateEntitiesWithConditionsProjectsLocationsConnectionsEntityTypesEntitiesConditionParameterTypesEnumList
     | undefined;
-  /** Required. Conditions to be used when updating entities. From a proto standpoint, There are no restrictions on what can be passed using this field. The connector documentation should have information about what format of filters/conditions are supported. Note: If this conditions field is left empty, an exception is thrown. We don't want to consider 'empty conditions' to be a match-all case. Connector developers can determine and document what a match-all case constraint would be. */
-  conditions?: string | undefined;
 }
 /** Response message for EntityService.UpdateEntitiesWithConditions */
 export interface UpdateEntitiesWithConditionsResponse {
-  /** Metadata like service latency, etc. */
-  metadata?: DocumentMapMap | undefined;
   /** Response returned by the external system. */
   response?: DocumentMap | undefined;
+  /** Metadata like service latency, etc. */
+  metadata?: DocumentMapMap | undefined;
 }
 export type CheckReadinessProjectsLocationsConnectionsError = NotFound | Forbidden | GcpOpError;
 /** Reports readiness status of the connector. Similar logic to GetStatus but modified for kubernetes health check to understand. */
@@ -1862,18 +1862,18 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          redirectUri: S.optional(S.String),
           scopes: S.optional(__S(304, __c38, 0)),
           pkceVerifier: S.optional(S.String),
           authCode: S.optional(S.String),
+          redirectUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuthCodeData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           authCodeData: S.optional(__S(0, __c0, 0)),
-          oauth2Config: S.optional(__S(16, __c2, 0)),
           executionConfig: S.optional(__S(8, __c1, 0)),
+          oauth2Config: S.optional(__S(16, __c2, 0)),
         }),
       ).annotate({ identifier: "ExchangeAuthCodeRequest" });
     case 2:
@@ -1894,8 +1894,8 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          accessCredentials: S.optional(__S(17, __c2, 1)),
           metadata: S.optional(__S(272, __c34, 0)),
+          accessCredentials: S.optional(__S(17, __c2, 1)),
         }),
       ).annotate({ identifier: "ExchangeAuthCodeResponse" });
   }
@@ -1915,17 +1915,17 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          clientId: S.optional(S.String),
-          authUri: S.optional(S.String),
           clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          authUri: S.optional(S.String),
+          clientId: S.optional(S.String),
         }),
       ).annotate({ identifier: "OAuth2Config" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          refreshToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           expiresIn: S.optional(S.String),
           accessToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          refreshToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "AccessCredentials" });
   }
@@ -1935,8 +1935,8 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
           key: S.optional(S.String),
+          value: S.optional(S.String),
         }),
       ).annotate({ identifier: "HttpHeader" });
     case 1:
@@ -1944,9 +1944,9 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          headers: S.optional(__S(25, __c3, 1)),
           url: S.optional(S.String),
           httpMethod: S.optional(S.String),
-          headers: S.optional(__S(25, __c3, 1)),
           rawBody: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExecuteHttpRequestRequest" });
@@ -1968,10 +1968,10 @@ function __c3(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          statusCode: S.optional(S.Number),
           headers: S.optional(__S(25, __c3, 1)),
-          body: S.optional(S.String),
           reason: S.optional(S.String),
+          statusCode: S.optional(S.Number),
+          body: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExecuteHttpRequestResponse" });
   }
@@ -2020,9 +2020,9 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parameters: S.optional(__S(264, __c33, 0)),
           executionConfig: S.optional(__S(8, __c1, 0)),
           toolDefinition: S.optional(__S(264, __c33, 0)),
+          parameters: S.optional(__S(264, __c33, 0)),
         }),
       ).annotate({ identifier: "ExecuteToolRequest" });
     case 1:
@@ -2044,8 +2044,8 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _meta: S.optional(__S(264, __c33, 0)),
-          result: S.optional(__S(264, __c33, 0)),
           metadata: S.optional(__S(272, __c34, 0)),
+          result: S.optional(__S(264, __c33, 0)),
         }),
       ).annotate({ identifier: "ExecuteToolResponse" });
   }
@@ -2055,8 +2055,8 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dataType: S.optional(S.String),
           value: S.optional(S.Unknown),
+          dataType: S.optional(S.String),
         }),
       ).annotate({ identifier: "QueryParameter" });
     case 1:
@@ -2064,9 +2064,9 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          query: S.optional(S.String),
-          queryParameters: S.optional(__S(57, __c7, 1)),
           maxRows: S.optional(S.String),
+          queryParameters: S.optional(__S(57, __c7, 1)),
+          query: S.optional(S.String),
           timeout: S.optional(S.String),
         }),
       ).annotate({ identifier: "Query" });
@@ -2131,8 +2131,8 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          toolDefinitions: S.optional(__S(40, __c5, 0)),
           toolSpecVersion: S.optional(S.String),
+          toolDefinitions: S.optional(__S(40, __c5, 0)),
         }),
       ).annotate({ identifier: "ToolSpec" });
   }
@@ -2142,9 +2142,9 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          operation: S.optional(S.String),
           entityName: S.optional(S.String),
           name: S.optional(S.String),
+          operation: S.optional(S.String),
         }),
       ).annotate({ identifier: "ToolName" });
     case 1:
@@ -2162,9 +2162,9 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          "executionConfig.headers": S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          "executionConfig.headers": S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2183,61 +2183,61 @@ function __c12(j: number): any {
         /*@__PURE__*/ S.suspend(() => __S(99, __c12, 3)),
       );
     case 1:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(99, __c12, 3)));
-    case 2:
       return S.Array(S.Unknown);
+    case 2:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(99, __c12, 3)));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          minProperties: S.optional(S.Number),
-          $id: S.optional(S.String),
-          writeOnly: S.optional(S.Boolean),
-          not: S.optional(__S(99, __c12, 3)),
-          maxItems: S.optional(S.Number),
-          propertyNames: S.optional(__S(99, __c12, 3)),
-          definitions: S.optional(__S(96, __c12, 0)),
-          format: S.optional(S.String),
-          allOf: S.optional(__S(97, __c12, 1)),
-          items: S.optional(__S(99, __c12, 3)),
-          contains: S.optional(__S(99, __c12, 3)),
-          const: S.optional(S.Unknown),
-          examples: S.optional(__S(98, __c12, 2)),
-          minLength: S.optional(S.Number),
-          default: S.optional(S.Unknown),
-          contentMediaType: S.optional(S.String),
-          properties: S.optional(__S(96, __c12, 0)),
-          title: S.optional(S.String),
-          maxProperties: S.optional(S.Number),
-          exclusiveMaximum: S.optional(S.Unknown),
-          oneOf: S.optional(__S(97, __c12, 1)),
-          type: S.optional(__S(304, __c38, 0)),
-          enum: S.optional(__S(98, __c12, 2)),
-          uniqueItems: S.optional(S.Boolean),
-          additionalDetails: S.optional(__S(264, __c33, 0)),
-          then: S.optional(__S(99, __c12, 3)),
-          additionalProperties: S.optional(__S(99, __c12, 3)),
-          minimum: S.optional(S.Unknown),
-          else: S.optional(__S(99, __c12, 3)),
-          multipleOf: S.optional(S.Number),
-          additionalItems: S.optional(__S(99, __c12, 3)),
-          description: S.optional(S.String),
           exclusiveMinimum: S.optional(S.Unknown),
-          $defs: S.optional(__S(96, __c12, 0)),
-          required: S.optional(__S(304, __c38, 0)),
-          minItems: S.optional(S.Number),
-          maxLength: S.optional(S.Number),
-          anyOf: S.optional(__S(97, __c12, 1)),
-          jdbcType: S.optional(S.String),
-          patternProperties: S.optional(__S(96, __c12, 0)),
-          contentEncoding: S.optional(S.String),
-          if: S.optional(__S(99, __c12, 3)),
+          exclusiveMaximum: S.optional(S.Unknown),
+          properties: S.optional(__S(96, __c12, 0)),
+          maxItems: S.optional(S.Number),
+          additionalProperties: S.optional(__S(99, __c12, 3)),
+          pattern: S.optional(S.String),
           maximum: S.optional(S.Unknown),
           readOnly: S.optional(S.Boolean),
-          $schema: S.optional(S.String),
-          $comment: S.optional(S.String),
+          $id: S.optional(S.String),
+          examples: S.optional(__S(97, __c12, 1)),
+          additionalDetails: S.optional(__S(264, __c33, 0)),
+          items: S.optional(__S(99, __c12, 3)),
+          maxLength: S.optional(S.Number),
+          anyOf: S.optional(__S(98, __c12, 2)),
+          allOf: S.optional(__S(98, __c12, 2)),
+          minProperties: S.optional(S.Number),
+          else: S.optional(__S(99, __c12, 3)),
+          title: S.optional(S.String),
           dependencies: S.optional(__S(264, __c33, 0)),
           $ref: S.optional(S.String),
-          pattern: S.optional(S.String),
+          minLength: S.optional(S.Number),
+          maxProperties: S.optional(S.Number),
+          required: S.optional(__S(304, __c38, 0)),
+          format: S.optional(S.String),
+          description: S.optional(S.String),
+          const: S.optional(S.Unknown),
+          minItems: S.optional(S.Number),
+          $schema: S.optional(S.String),
+          uniqueItems: S.optional(S.Boolean),
+          contentMediaType: S.optional(S.String),
+          not: S.optional(__S(99, __c12, 3)),
+          $defs: S.optional(__S(96, __c12, 0)),
+          propertyNames: S.optional(__S(99, __c12, 3)),
+          contentEncoding: S.optional(S.String),
+          if: S.optional(__S(99, __c12, 3)),
+          $comment: S.optional(S.String),
+          oneOf: S.optional(__S(98, __c12, 2)),
+          patternProperties: S.optional(__S(96, __c12, 0)),
+          definitions: S.optional(__S(96, __c12, 0)),
+          minimum: S.optional(S.Unknown),
+          type: S.optional(__S(304, __c38, 0)),
+          multipleOf: S.optional(S.Number),
+          writeOnly: S.optional(S.Boolean),
+          then: S.optional(__S(99, __c12, 3)),
+          additionalItems: S.optional(__S(99, __c12, 3)),
+          jdbcType: S.optional(S.String),
+          enum: S.optional(__S(97, __c12, 1)),
+          default: S.optional(S.Unknown),
+          contains: S.optional(__S(99, __c12, 3)),
         }),
       ).annotate({ identifier: "JsonSchema" });
   }
@@ -2247,41 +2247,41 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          jsonSchema: S.optional(__S(99, __c12, 3)),
-          description: S.optional(S.String),
-          nullable: S.optional(S.Boolean),
-          defaultValue: S.optional(S.Unknown),
           name: S.optional(S.String),
+          defaultValue: S.optional(S.Unknown),
+          jsonSchema: S.optional(__S(99, __c12, 3)),
+          nullable: S.optional(S.Boolean),
+          additionalDetails: S.optional(__S(264, __c33, 0)),
           dataType: S.optional(S.String),
+          description: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ResultMetadata" });
+      ).annotate({ identifier: "InputParameter" });
     case 1:
       return S.Array(__S(104, __c13, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          defaultValue: S.optional(S.Unknown),
           dataType: S.optional(S.String),
           nullable: S.optional(S.Boolean),
           jsonSchema: S.optional(__S(99, __c12, 3)),
-          defaultValue: S.optional(S.Unknown),
-          additionalDetails: S.optional(__S(264, __c33, 0)),
           description: S.optional(S.String),
+          name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "InputParameter" });
+      ).annotate({ identifier: "ResultMetadata" });
     case 3:
       return S.Array(__S(106, __c13, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           displayName: S.optional(S.String),
-          resultMetadata: S.optional(__S(105, __c13, 1)),
-          inputParameters: S.optional(__S(107, __c13, 3)),
-          inputJsonSchema: S.optional(__S(99, __c12, 3)),
-          description: S.optional(S.String),
-          resultJsonSchema: S.optional(__S(99, __c12, 3)),
+          name: S.optional(S.String),
           metadata: S.optional(__S(272, __c34, 0)),
+          inputJsonSchema: S.optional(__S(99, __c12, 3)),
+          resultJsonSchema: S.optional(__S(99, __c12, 3)),
+          description: S.optional(S.String),
+          inputParameters: S.optional(__S(105, __c13, 1)),
+          resultMetadata: S.optional(__S(107, __c13, 3)),
         }),
       ).annotate({ identifier: "Action" });
   }
@@ -2291,10 +2291,10 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
-          view: S.optional(S.String.pipe(T.Query())),
           contextMetadata: S.optional(S.String.pipe(T.Query())),
+          view: S.optional(S.String.pipe(T.Query())),
           "executionConfig.headers": S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2310,22 +2310,22 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           type: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Reference" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nullable: S.optional(S.Boolean),
-          description: S.optional(S.String),
-          reference: S.optional(__S(120, __c15, 0)),
-          additionalDetails: S.optional(__S(264, __c33, 0)),
           jsonSchema: S.optional(__S(99, __c12, 3)),
-          defaultValue: S.optional(S.Unknown),
-          name: S.optional(S.String),
           dataType: S.optional(S.String),
+          name: S.optional(S.String),
+          reference: S.optional(__S(120, __c15, 0)),
+          nullable: S.optional(S.Boolean),
+          defaultValue: S.optional(S.Unknown),
+          additionalDetails: S.optional(__S(264, __c33, 0)),
           key: S.optional(S.Boolean),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "Field" });
     case 2:
@@ -2333,12 +2333,12 @@ function __c15(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          defaultSortBy: S.optional(S.String),
           fields: S.optional(__S(122, __c15, 2)),
-          operations: S.optional(__S(312, __c39, 0)),
           metadata: S.optional(__S(272, __c34, 0)),
+          name: S.optional(S.String),
+          operations: S.optional(__S(312, __c39, 0)),
           jsonSchema: S.optional(__S(99, __c12, 3)),
+          defaultSortBy: S.optional(S.String),
         }),
       ).annotate({ identifier: "EntityType" });
   }
@@ -2365,8 +2365,8 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          "executionConfig.headers": S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          "executionConfig.headers": S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2382,10 +2382,10 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          _meta: S.optional(__S(264, __c33, 0)),
-          data: S.optional(S.String),
           mimeType: S.optional(S.String),
+          data: S.optional(S.String),
           metadata: S.optional(__S(272, __c34, 0)),
+          _meta: S.optional(__S(264, __c33, 0)),
         }),
       ).annotate({ identifier: "GetResourceResponse" });
   }
@@ -2437,10 +2437,10 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          "executionConfig.headers": S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
+          "executionConfig.headers": S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2455,9 +2455,9 @@ function __c21(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          unsupportedActionNames: S.optional(__S(304, __c38, 0)),
           metadata: S.optional(__S(272, __c34, 0)),
           actions: S.optional(__S(169, __c21, 1)),
-          unsupportedActionNames: S.optional(__S(304, __c38, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListActionsResponse" });
@@ -2468,11 +2468,11 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          view: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          view: S.optional(S.String.pipe(T.Query())),
           "executionConfig.headers": S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2487,8 +2487,8 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           types: S.optional(__S(177, __c22, 1)),
-          nextPageToken: S.optional(S.String),
           unsupportedTypeNames: S.optional(__S(304, __c38, 0)),
+          nextPageToken: S.optional(S.String),
           metadata: S.optional(__S(272, __c34, 0)),
         }),
       ).annotate({ identifier: "ListEntityTypesResponse" });
@@ -2499,15 +2499,15 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          conditionParameterTypes: S.optional(__S(312, __c39, 0).pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           conditionParameterValues: S.optional(__S(304, __c38, 0).pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          sortBy: S.optional(__S(304, __c38, 0).pipe(T.Query())),
-          "executionConfig.headers": S.optional(S.String.pipe(T.Query())),
-          conditions: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           sortOrder: S.optional(__S(304, __c38, 0).pipe(T.Query())),
+          sortBy: S.optional(__S(304, __c38, 0).pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          conditions: S.optional(S.String.pipe(T.Query())),
+          conditionParameterTypes: S.optional(__S(312, __c39, 0).pipe(T.Query())),
+          "executionConfig.headers": S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2521,9 +2521,9 @@ function __c23(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          metadata: S.optional(__S(272, __c34, 0)),
           entities: S.optional(__S(185, __c23, 1)),
           nextPageToken: S.optional(S.String),
-          metadata: S.optional(__S(272, __c34, 0)),
         }),
       ).annotate({ identifier: "ListEntitiesResponse" });
   }
@@ -2534,9 +2534,9 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           "executionConfig.headers": S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2548,12 +2548,12 @@ function __c24(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          size: S.optional(S.String),
-          uri: S.optional(S.String),
+          name: S.optional(S.String),
           _meta: S.optional(__S(264, __c33, 0)),
           description: S.optional(S.String),
           mimeType: S.optional(S.String),
-          name: S.optional(S.String),
+          size: S.optional(S.String),
+          uri: S.optional(S.String),
         }),
       ).annotate({ identifier: "Resource" });
     case 2:
@@ -2561,9 +2561,9 @@ function __c24(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(194, __c24, 2)),
           metadata: S.optional(__S(272, __c34, 0)),
           nextPageToken: S.optional(S.String),
+          resources: S.optional(__S(194, __c24, 2)),
         }),
       ).annotate({ identifier: "ListResourcesResponse" });
   }
@@ -2573,11 +2573,11 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          toolNames: S.optional(__S(304, __c38, 0).pipe(T.Query())),
           "executionConfig.headers": S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          toolNames: S.optional(__S(304, __c38, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2593,22 +2593,22 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(S.String),
-          idempotentHint: S.optional(S.Boolean),
-          readOnlyHint: S.optional(S.Boolean),
           destructiveHint: S.optional(S.Boolean),
           openWorldHint: S.optional(S.Boolean),
+          title: S.optional(S.String),
+          readOnlyHint: S.optional(S.Boolean),
+          idempotentHint: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ToolAnnotations" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          inputSchema: S.optional(__S(99, __c12, 3)),
-          dependsOn: S.optional(__S(304, __c38, 0)),
-          description: S.optional(S.String),
-          _meta: S.optional(__S(264, __c33, 0)),
           name: S.optional(S.String),
+          inputSchema: S.optional(__S(99, __c12, 3)),
+          _meta: S.optional(__S(264, __c33, 0)),
+          dependsOn: S.optional(__S(304, __c38, 0)),
           annotations: S.optional(__S(208, __c26, 0)),
+          description: S.optional(S.String),
           outputSchema: S.optional(__S(99, __c12, 3)),
         }),
       ).annotate({ identifier: "Tool" });
@@ -2617,9 +2617,9 @@ function __c26(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          nextPageToken: S.optional(S.String),
           metadata: S.optional(__S(272, __c34, 0)),
           tools: S.optional(__S(210, __c26, 2)),
-          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListToolsResponse" });
   }
@@ -2631,8 +2631,8 @@ function __c27(j: number): any {
         S.Extend(
           __S(288, __c36, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             "executionConfig.headers": S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2649,9 +2649,9 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          executionConfig: S.optional(__S(8, __c1, 0)),
           refreshToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           oauth2Config: S.optional(__S(16, __c2, 0)),
+          executionConfig: S.optional(__S(8, __c1, 0)),
         }),
       ).annotate({ identifier: "RefreshAccessTokenRequest" });
     case 1:
@@ -2672,8 +2672,8 @@ function __c28(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(272, __c34, 0)),
           accessCredentials: S.optional(__S(17, __c2, 1)),
+          metadata: S.optional(__S(272, __c34, 0)),
         }),
       ).annotate({ identifier: "RefreshAccessTokenResponse" });
   }
@@ -2683,11 +2683,11 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          toolSpec: S.optional(__S(72, __c9, 0)),
           executionConfig: S.optional(__S(8, __c1, 0)),
+          pageToken: S.optional(S.String),
           pageSize: S.optional(S.Number),
           toolNames: S.optional(__S(304, __c38, 0)),
-          toolSpec: S.optional(__S(72, __c9, 0)),
-          pageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListToolsPostRequest" });
     case 1:
@@ -2714,11 +2714,11 @@ function __c30(j: number): any {
         S.Extend(
           __S(288, __c36, 0),
           S.Struct({
-            entityType: S.String.pipe(T.Label()),
             conditionParameterValues: S.optional(__S(304, __c38, 0).pipe(T.Query())),
+            entityType: S.String.pipe(T.Label()),
             "executionConfig.headers": S.optional(S.String.pipe(T.Query())),
-            conditionParameterTypes: S.optional(__S(312, __c39, 0).pipe(T.Query())),
             conditions: S.optional(S.String.pipe(T.Query())),
+            conditionParameterTypes: S.optional(__S(312, __c39, 0).pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2734,8 +2734,8 @@ function __c30(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(272, __c34, 0)),
           response: S.optional(__S(264, __c33, 0)),
+          metadata: S.optional(__S(272, __c34, 0)),
         }),
       ).annotate({ identifier: "UpdateEntitiesWithConditionsResponse" });
   }
@@ -2780,9 +2780,9 @@ function __c32(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(272, __c34, 0)),
           description: S.optional(S.String),
           state: S.optional(S.String),
+          metadata: S.optional(__S(272, __c34, 0)),
         }),
       ).annotate({ identifier: "CheckStatusResponse" });
   }
@@ -2836,11 +2836,11 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          "executionConfig.headers": S.optional(S.String.pipe(T.Query())),
           conditionParameterTypes: S.optional(__S(312, __c39, 0).pipe(T.Query())),
           conditions: S.optional(S.String.pipe(T.Query())),
-          entityType: S.String.pipe(T.Label()),
           conditionParameterValues: S.optional(__S(304, __c38, 0).pipe(T.Query())),
+          entityType: S.String.pipe(T.Label()),
+          "executionConfig.headers": S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "POST",

@@ -156,6 +156,10 @@ export interface ProviderImportRun {
   /** The settings the run started with, by setting key. */
   settings: ProviderImportRunSettingsMap;
 }
+/** The same `settings` you'd start the import with, such as Mailgun's `region`. */
+export type CreateMessagingProviderImportsDomainSetupCheckRequestSettingsMap = {
+  [key: string]: string | undefined;
+};
 export interface CreateMessagingProviderImportsDomainSetupCheckRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -163,6 +167,8 @@ export interface CreateMessagingProviderImportsDomainSetupCheckRequest {
   provider: ImportProviderKeyEnum | (string & {});
   /** The provider's API key, the same one you'd start the import with. It isn't stored. */
   api_key: string | Redacted.Redacted<string>;
+  /** The same `settings` you'd start the import with, such as Mailgun's `region`. */
+  settings?: CreateMessagingProviderImportsDomainSetupCheckRequestSettingsMap | undefined;
 }
 /** Domains the Add sending domains step would add, in the order it adds them. */
 export type DomainSetupCheckFitsList = Array<string>;
@@ -271,7 +277,7 @@ export const createMessagingProviderImport: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateMessagingProviderImportRequest>,
-  output: __S(39, __c2, 7) as any as S.Schema<ProviderImportRun>,
+  output: __S(54, __c3, 6) as any as S.Schema<ProviderImportRun>,
   errors: [BadRequest, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -288,8 +294,8 @@ export const createMessagingProviderImportsDomainSetupCheck: API.OperationMethod
   CreateMessagingProviderImportsDomainSetupCheckError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<CreateMessagingProviderImportsDomainSetupCheckRequest>,
-  output: __S(49, __c3, 1) as any as S.Schema<DomainSetupCheck>,
+  input: __S(64, __c4, 0) as any as S.Schema<CreateMessagingProviderImportsDomainSetupCheckRequest>,
+  output: __S(65, __c4, 1) as any as S.Schema<DomainSetupCheck>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -306,8 +312,8 @@ export const getMessagingProviderImport: API.OperationMethod<
   GetMessagingProviderImportError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<GetMessagingProviderImportRequest>,
-  output: __S(39, __c2, 7) as any as S.Schema<ProviderImportRun>,
+  input: __S(80, __c5, 0) as any as S.Schema<GetMessagingProviderImportRequest>,
+  output: __S(54, __c3, 6) as any as S.Schema<ProviderImportRun>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -324,8 +330,8 @@ export const listMessagingProviderImports: API.OperationMethod<
   ListMessagingProviderImportsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<ListMessagingProviderImportsRequest>,
-  output: __S(82, __c5, 2) as any as S.Schema<ListMessagingProviderImportsResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<ListMessagingProviderImportsRequest>,
+  output: __S(98, __c6, 2) as any as S.Schema<ListMessagingProviderImportsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -342,8 +348,8 @@ export const listMessagingProviderImportsProviders: API.OperationMethod<
   ListMessagingProviderImportsProvidersError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<ListMessagingProviderImportsProvidersRequest>,
-  output: __S(105, __c6, 9) as any as S.Schema<ListMessagingProviderImportsProvidersResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<ListMessagingProviderImportsProvidersRequest>,
+  output: __S(121, __c7, 9) as any as S.Schema<ListMessagingProviderImportsProvidersResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -360,9 +366,9 @@ function __c0(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           provider: S.String,
-          steps: __S(16, __c1, 0),
+          steps: __S(32, __c2, 0),
           api_key: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          settings: S.optional(__S(32, __c2, 0)),
+          settings: S.optional(__S(16, __c1, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -376,68 +382,13 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.Record(S.String, S.String);
   }
 }
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.String,
-          label: S.String,
-          value: S.Number,
-        }),
-      ).annotate({ identifier: "ImportStepCount" });
-    case 2:
-      return S.Array(__S(33, __c2, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          label: S.String,
-          status: S.String,
-          url: S.NullOr(S.String),
-          notes: __S(16, __c1, 0),
-        }),
-      ).annotate({ identifier: "ImportStepItem" });
-    case 4:
-      return S.Array(__S(35, __c2, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.String,
-          label: S.String,
-          status: S.String,
-          processed: S.Number,
-          imported: S.Number,
-          warnings: __S(16, __c1, 0),
-          last_error: S.NullOr(S.String),
-          counts: __S(34, __c2, 2),
-          items: __S(36, __c2, 4),
-          warnings_omitted: S.Number,
-          items_omitted: S.Number,
-          total: S.NullOr(S.Number),
-          seconds_left: S.NullOr(S.Number),
-          skipped: S.Boolean,
-        }),
-      ).annotate({ identifier: "ImportStepProgress" });
-    case 6:
-      return S.Array(__S(37, __c2, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          provider: S.String,
-          status: S.String,
-          steps: __S(38, __c2, 6),
-          created_at: S.String,
-          started_at: S.NullOr(S.String),
-          finished_at: S.NullOr(S.String),
-          settings: __S(32, __c2, 0),
-        }),
-      ).annotate({ identifier: "ProviderImportRun" });
+      return S.Array(S.String);
   }
 }
 function __c3(j: number): any {
@@ -445,9 +396,69 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          key: S.String,
+          label: S.String,
+          value: S.Number,
+        }),
+      ).annotate({ identifier: "ImportStepCount" });
+    case 1:
+      return S.Array(__S(48, __c3, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          label: S.String,
+          status: S.String,
+          url: S.NullOr(S.String),
+          notes: __S(32, __c2, 0),
+        }),
+      ).annotate({ identifier: "ImportStepItem" });
+    case 3:
+      return S.Array(__S(50, __c3, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          label: S.String,
+          status: S.String,
+          processed: S.Number,
+          imported: S.Number,
+          warnings: __S(32, __c2, 0),
+          last_error: S.NullOr(S.String),
+          counts: __S(49, __c3, 1),
+          items: __S(51, __c3, 3),
+          warnings_omitted: S.Number,
+          items_omitted: S.Number,
+          total: S.NullOr(S.Number),
+          seconds_left: S.NullOr(S.Number),
+          skipped: S.Boolean,
+        }),
+      ).annotate({ identifier: "ImportStepProgress" });
+    case 5:
+      return S.Array(__S(52, __c3, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          provider: S.String,
+          status: S.String,
+          steps: __S(53, __c3, 5),
+          created_at: S.String,
+          started_at: S.NullOr(S.String),
+          finished_at: S.NullOr(S.String),
+          settings: __S(16, __c1, 0),
+        }),
+      ).annotate({ identifier: "ProviderImportRun" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           project_id: S.String.pipe(T.Label()),
           provider: S.String,
           api_key: S.String.pipe(T.SensitiveValue({})),
+          settings: S.optional(__S(16, __c1, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -459,8 +470,8 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          fits: __S(16, __c1, 0),
-          wont_fit: __S(16, __c1, 0),
+          fits: __S(32, __c2, 0),
+          wont_fit: __S(32, __c2, 0),
           unverified_slots_left: S.Number,
           unverified_limit: S.Number,
           checked_all: S.Boolean,
@@ -468,7 +479,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "DomainSetupCheck" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -485,7 +496,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetMessagingProviderImportRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -500,14 +511,14 @@ function __c5(j: number): any {
         ),
       ).annotate({ identifier: "ListMessagingProviderImportsRequest" });
     case 1:
-      return S.Array(__S(39, __c2, 7));
+      return S.Array(__S(54, __c3, 6));
     case 2:
-      return S.suspend(() => __S(81, __c5, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(97, __c6, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListMessagingProviderImportsResponse",
       });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -528,12 +539,12 @@ function __c6(j: number): any {
           label: S.String,
           description: S.String,
           opt_in: S.Boolean,
-          needs: __S(16, __c1, 0),
+          needs: __S(32, __c2, 0),
           counts_as_events: S.Boolean,
         }),
       ).annotate({ identifier: "ImportStepOption" });
     case 2:
-      return S.Array(__S(97, __c6, 1));
+      return S.Array(__S(113, __c7, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -542,38 +553,38 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "ImportSettingChoice" });
     case 4:
-      return S.Array(__S(99, __c6, 3));
+      return S.Array(__S(115, __c7, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
           label: S.String,
           help: S.String,
-          choices: __S(100, __c6, 4),
+          choices: __S(116, __c7, 4),
           default: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ImportSettingOption" });
     case 6:
-      return S.Array(__S(101, __c6, 5));
+      return S.Array(__S(117, __c7, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
           label: S.String,
-          steps: __S(98, __c6, 2),
+          steps: __S(114, __c7, 2),
           retains_credentials: S.Boolean,
           api_key_label: S.String,
           api_key_help: S.String,
           api_key_url: S.NullOr(S.String),
           not_imported: S.String,
-          next_steps: __S(16, __c1, 0),
-          settings: __S(102, __c6, 6),
+          next_steps: __S(32, __c2, 0),
+          settings: __S(118, __c7, 6),
         }),
       ).annotate({ identifier: "ImportProviderOption" });
     case 8:
-      return S.Array(__S(103, __c6, 7));
+      return S.Array(__S(119, __c7, 7));
     case 9:
-      return S.suspend(() => __S(104, __c6, 8).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(120, __c7, 8).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListMessagingProviderImportsProvidersResponse",
       });
   }

@@ -103,27 +103,27 @@ export interface CancelProjectsLocationsRepositoriesWorkflowInvocationsRequest {
 }
 /** `CancelWorkflowInvocation` response message. */
 export interface CancelWorkflowInvocationResponse {}
-/** Represents the delete file operation. */
-export type DeleteFile = CancelOperationRequest;
 /** Represents the write file operation (for files added or modified). */
 export interface WriteFile {
   /** The file's contents. */
   contents?: string | undefined;
 }
+/** Represents the delete file operation. */
+export type DeleteFile = CancelOperationRequest;
 /** Represents a single file operation to the repository. */
 export interface FileOperation {
-  /** Represents the delete operation. */
-  deleteFile?: CancelOperationRequest | undefined;
   /** Represents the write operation. */
   writeFile?: WriteFile | undefined;
+  /** Represents the delete operation. */
+  deleteFile?: CancelOperationRequest | undefined;
 }
 export type FileOperationMap = { [key: string]: FileOperation | undefined };
 /** Represents the author of a Git commit. */
 export interface CommitAuthor {
-  /** Required. The commit author's name. */
-  name?: string | undefined;
   /** Required. The commit author's email address. */
   emailAddress?: string | undefined;
+  /** Required. The commit author's name. */
+  name?: string | undefined;
 }
 /** Represents a Dataform Git commit. */
 export interface CommitMetadata {
@@ -134,12 +134,12 @@ export interface CommitMetadata {
 }
 /** `CommitRepositoryChanges` request message. */
 export interface CommitRepositoryChangesRequest {
-  /** Optional. The commit SHA which must be the repository's current HEAD before applying this commit; otherwise this request will fail. If unset, no validation on the current HEAD commit SHA is performed. */
-  requiredHeadCommitSha?: string | undefined;
   /** Optional. A map to the path of the file to the operation. The path is the full file path including filename, from repository root. */
   fileOperations?: FileOperationMap | undefined;
   /** Required. The changes to commit to the repository. */
   commitMetadata?: CommitMetadata | undefined;
+  /** Optional. The commit SHA which must be the repository's current HEAD before applying this commit; otherwise this request will fail. If unset, no validation on the current HEAD commit SHA is performed. */
+  requiredHeadCommitSha?: string | undefined;
 }
 export interface CommitProjectsLocationsRepositoriesRequest extends CommitRepositoryChangesRequest {
   /** Required. The repository's name. */
@@ -153,10 +153,10 @@ export interface CommitRepositoryChangesResponse {
 export type StringList = Array<string>;
 /** `CommitWorkspaceChanges` request message. */
 export interface CommitWorkspaceChangesRequest {
-  /** Optional. The commit's message. */
-  commitMessage?: string | undefined;
   /** Optional. Full file paths to commit including filename, rooted at workspace root. If left empty, all files will be committed. */
   paths?: StringList | undefined;
+  /** Optional. The commit's message. */
+  commitMessage?: string | undefined;
   /** Required. The commit's author. */
   author?: CommitAuthor | undefined;
 }
@@ -185,30 +185,10 @@ export interface ComputeRepositoryAccessTokenStatusResponse {
 export interface GcsRepositorySnapshotMetadata {
   /** Output only. The Google Cloud Storage URI of the repository snapshot. */
   repositorySnapshotUri?: string | undefined;
-  /** Output only. The generation number of the Cloud Storage object. See https://cloud.google.com/storage/docs/metadata#generation-number. */
-  generation?: string | undefined;
   /** Output only. The crc32c checksum of the repository snapshot, big-endian base64 encoded. */
   crc32cChecksum?: string | undefined;
-}
-/** Describes encryption state of a resource. */
-export interface DataEncryptionState {
-  /** Required. The KMS key version name with which data of a resource is encrypted. */
-  kmsKeyVersionName?: string | undefined;
-}
-export type StringMap = { [key: string]: string | undefined };
-/** Configures the destination for a repository snapshot. */
-export interface GcsRepositorySnapshotDestination {
-  /** Optional. The Google Cloud Storage destination to upload the repository snapshot to. Format: `gs://bucket-name/path/`. */
-  repositorySnapshotUri?: string | undefined;
-}
-/** Configures various aspects of Dataform notebook runtime. */
-export interface NotebookRuntimeOptions {
-  /** Optional. The resource name of the [Colab runtime template] (https://cloud.google.com/colab/docs/runtimes), from which a runtime is created for notebook executions. If not specified, a runtime is created with Colab's default specifications. */
-  aiPlatformNotebookRuntimeTemplate?: string | undefined;
-  /** Optional. The Google Cloud Storage destination to upload the snapshot to. For empty URI it defaults to the provided gcs_output_bucket. Format: `gs://bucket-name/path/`. */
-  gcsRepositorySnapshotDestination?: GcsRepositorySnapshotDestination | undefined;
-  /** Optional. The Google Cloud Storage location to upload the result to. Format: `gs://bucket-name`. */
-  gcsOutputBucket?: string | undefined;
+  /** Output only. The generation number of the Cloud Storage object. See https://cloud.google.com/storage/docs/metadata#generation-number. */
+  generation?: string | undefined;
 }
 export type PipelineConfigPipelineTypeEnum =
   | "PIPELINE_TYPE_UNSPECIFIED"
@@ -222,39 +202,64 @@ export interface PipelineConfig {
   /** Required. The relative path within the Git repository where the pipeline is defined. For example, for a Dataform pipeline, it is a path to the folder where `workflow_settings.yaml` or `dataform.json` is located. */
   path?: string | undefined;
 }
+export type StringMap = { [key: string]: string | undefined };
+/** Configures the destination for a repository snapshot. */
+export interface GcsRepositorySnapshotDestination {
+  /** Optional. The Google Cloud Storage destination to upload the repository snapshot to. Format: `gs://bucket-name/path/`. */
+  repositorySnapshotUri?: string | undefined;
+}
+/** Configures various aspects of Dataform notebook runtime. */
+export interface NotebookRuntimeOptions {
+  /** Optional. The Google Cloud Storage location to upload the result to. Format: `gs://bucket-name`. */
+  gcsOutputBucket?: string | undefined;
+  /** Optional. The resource name of the [Colab runtime template] (https://cloud.google.com/colab/docs/runtimes), from which a runtime is created for notebook executions. If not specified, a runtime is created with Colab's default specifications. */
+  aiPlatformNotebookRuntimeTemplate?: string | undefined;
+  /** Optional. The Google Cloud Storage destination to upload the snapshot to. For empty URI it defaults to the provided gcs_output_bucket. Format: `gs://bucket-name/path/`. */
+  gcsRepositorySnapshotDestination?: GcsRepositorySnapshotDestination | undefined;
+}
 /** Configures various aspects of Dataform code compilation. */
 export interface CodeCompilationConfig {
+  /** Optional. The pipeline options which defines the pipeline type and path within the Git repository. */
+  pipelineConfig?: PipelineConfig | undefined;
+  /** Optional. The suffix that should be appended to all database (Google Cloud project ID) names. */
+  databaseSuffix?: string | undefined;
+  /** Optional. User-defined variables that are made available to project code during compilation. */
+  vars?: StringMap | undefined;
+  /** Optional. The default notebook runtime options. */
+  defaultNotebookRuntimeOptions?: NotebookRuntimeOptions | undefined;
+  /** Optional. The default database (Google Cloud project ID). */
+  defaultDatabase?: string | undefined;
+  /** Optional. The prefix that should be prepended to all table names. */
+  tablePrefix?: string | undefined;
+  /** Optional. The default schema (BigQuery dataset ID). */
+  defaultSchema?: string | undefined;
+  /** Optional. The default schema (BigQuery dataset ID) for assertions. */
+  assertionSchema?: string | undefined;
   /** Optional. The prefix to prepend to built-in assertion names. */
   builtinAssertionNamePrefix?: string | undefined;
   /** Optional. The default BigQuery location to use. Defaults to "US". See the BigQuery docs for a full list of locations: https://cloud.google.com/bigquery/docs/locations. */
   defaultLocation?: string | undefined;
-  /** Optional. The suffix that should be appended to all database (Google Cloud project ID) names. */
-  databaseSuffix?: string | undefined;
   /** Optional. The suffix that should be appended to all schema (BigQuery dataset ID) names. */
   schemaSuffix?: string | undefined;
-  /** Optional. The default schema (BigQuery dataset ID) for assertions. */
-  assertionSchema?: string | undefined;
-  /** Optional. The prefix that should be prepended to all table names. */
-  tablePrefix?: string | undefined;
-  /** Optional. The default database (Google Cloud project ID). */
-  defaultDatabase?: string | undefined;
-  /** Optional. User-defined variables that are made available to project code during compilation. */
-  vars?: StringMap | undefined;
-  /** Optional. The default schema (BigQuery dataset ID). */
-  defaultSchema?: string | undefined;
-  /** Optional. The default notebook runtime options. */
-  defaultNotebookRuntimeOptions?: NotebookRuntimeOptions | undefined;
-  /** Optional. The pipeline options which defines the pipeline type and path within the Git repository. */
-  pipelineConfig?: PipelineConfig | undefined;
+}
+/** Describes encryption state of a resource. */
+export interface DataEncryptionState {
+  /** Required. The KMS key version name with which data of a resource is encrypted. */
+  kmsKeyVersionName?: string | undefined;
+}
+/** Metadata used to identify if a resource is user scoped. */
+export interface PrivateResourceMetadata {
+  /** Output only. If true, this resource is user-scoped, meaning it is either a workspace or sourced from a workspace. */
+  userScoped?: boolean | undefined;
 }
 /** Represents an action identifier. If the action writes output, the output will be written to the referenced database object. */
 export interface Target {
-  /** Optional. The action's name, within `database` and `schema`. */
-  name?: string | undefined;
-  /** Optional. The action's schema (BigQuery dataset ID), within `database`. */
-  schema?: string | undefined;
   /** Optional. The action's database (Google Cloud project ID) . */
   database?: string | undefined;
+  /** Optional. The action's schema (BigQuery dataset ID), within `database`. */
+  schema?: string | undefined;
+  /** Optional. The action's name, within `database` and `schema`. */
+  name?: string | undefined;
 }
 /** An error encountered when attempting to compile a Dataform project. */
 export interface CompilationError {
@@ -268,39 +273,34 @@ export interface CompilationError {
   message?: string | undefined;
 }
 export type CompilationErrorList = Array<CompilationError>;
-/** Metadata used to identify if a resource is user scoped. */
-export interface PrivateResourceMetadata {
-  /** Output only. If true, this resource is user-scoped, meaning it is either a workspace or sourced from a workspace. */
-  userScoped?: boolean | undefined;
-}
 /** Represents the result of compiling a Dataform project. */
 export interface CompilationResult {
-  /** Output only. The version of `@dataform/core` that was used for compilation. */
-  dataformCoreVersion?: string | undefined;
-  /** Immutable. Git commit/tag/branch name at which the repository should be compiled. Must exist in the remote repository. Examples: - a commit SHA: `12ade345` - a tag: `tag1` - a branch name: `branch1` */
-  gitCommitish?: string | undefined;
-  /** Output only. The compilation result's name. */
-  name?: string | undefined;
-  /** Output only. The timestamp of when the compilation result was created. */
-  createTime?: string | undefined;
   /** Output only. Metadata about the repository snapshot used by scheduled notebooks. */
   gcsRepositorySnapshotMetadata?: GcsRepositorySnapshotMetadata | undefined;
-  /** Immutable. The name of the workspace to compile. Must be in the format `projects/*\/locations/*\/repositories/*\/workspaces/*`. */
-  workspace?: string | undefined;
-  /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
-  internalMetadata?: string | undefined;
-  /** Output only. Only set if the repository has a KMS Key. */
-  dataEncryptionState?: DataEncryptionState | undefined;
-  /** Immutable. The name of the release config to compile. Must be in the format `projects/*\/locations/*\/repositories/*\/releaseConfigs/*`. */
-  releaseConfig?: string | undefined;
   /** Immutable. If set, fields of `code_compilation_config` override the default compilation settings that are specified in dataform.json. */
   codeCompilationConfig?: CodeCompilationConfig | undefined;
+  /** Immutable. The name of the workspace to compile. Must be in the format `projects/*\/locations/*\/repositories/*\/workspaces/*`. */
+  workspace?: string | undefined;
+  /** Output only. Only set if the repository has a KMS Key. */
+  dataEncryptionState?: DataEncryptionState | undefined;
+  /** Immutable. Git commit/tag/branch name at which the repository should be compiled. Must exist in the remote repository. Examples: - a commit SHA: `12ade345` - a tag: `tag1` - a branch name: `branch1` */
+  gitCommitish?: string | undefined;
   /** Output only. The fully resolved Git commit SHA of the code that was compiled. Not set for compilation results whose source is a workspace. */
   resolvedGitCommitSha?: string | undefined;
-  /** Output only. Errors encountered during project compilation. */
-  compilationErrors?: CompilationErrorList | undefined;
   /** Output only. Metadata indicating whether this resource is user-scoped. `CompilationResult` resource is `user_scoped` only if it is sourced from a workspace. */
   privateResourceMetadata?: PrivateResourceMetadata | undefined;
+  /** Output only. The timestamp of when the compilation result was created. */
+  createTime?: string | undefined;
+  /** Output only. Errors encountered during project compilation. */
+  compilationErrors?: CompilationErrorList | undefined;
+  /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
+  internalMetadata?: string | undefined;
+  /** Output only. The version of `@dataform/core` that was used for compilation. */
+  dataformCoreVersion?: string | undefined;
+  /** Immutable. The name of the release config to compile. Must be in the format `projects/*\/locations/*\/repositories/*\/releaseConfigs/*`. */
+  releaseConfig?: string | undefined;
+  /** Output only. The compilation result's name. */
+  name?: string | undefined;
 }
 export interface CreateLongRunningProjectsLocationsRepositoriesCompilationResultsRequest extends CompilationResult {
   /** Required. The repository in which to create the compilation result. Must be in the format `projects/*\/locations/*\/repositories/*`. */
@@ -310,40 +310,40 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
 }
 /** Represents a Dataform Git workspace. */
 export interface Workspace {
-  /** Output only. The timestamp of when the workspace was created. */
-  createTime?: string | undefined;
+  /** Optional. If set to true, workspaces will not be moved if its linked Repository is moved. Instead, it will be deleted. */
+  disableMoves?: boolean | undefined;
   /** Identifier. The workspace's name. */
   name?: string | undefined;
+  /** Output only. The timestamp of when the workspace was created. */
+  createTime?: string | undefined;
   /** Output only. Metadata indicating whether this resource is user-scoped. For `Workspace` resources, the `user_scoped` field is always `true`. */
   privateResourceMetadata?: PrivateResourceMetadata | undefined;
   /** Output only. A data encryption state of a Git repository if this Workspace is protected by a KMS key. */
   dataEncryptionState?: DataEncryptionState | undefined;
   /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
   internalMetadata?: string | undefined;
-  /** Optional. If set to true, workspaces will not be moved if its linked Repository is moved. Instead, it will be deleted. */
-  disableMoves?: boolean | undefined;
 }
 export interface CreateLongRunningProjectsLocationsRepositoriesWorkspacesRequest extends Workspace {
   /** Required. The repository in which to create the workspace. Must be in the format `projects/*\/locations/*\/repositories/*`. */
@@ -353,64 +353,26 @@ export interface CreateLongRunningProjectsLocationsRepositoriesWorkspacesRequest
 }
 /** Represents a Dataform Folder. This is a resource that is used to organize Files and other Folders and provide hierarchical access controls. */
 export interface Folder {
-  /** Output only. The timestamp of when the Folder was created. */
-  createTime?: string | undefined;
-  /** Identifier. The Folder's name. */
-  name?: string | undefined;
   /** Required. The Folder's user-friendly name. */
   displayName?: string | undefined;
-  /** Output only. The IAM principal identifier of the creator of the Folder. */
-  creatorIamPrincipal?: string | undefined;
-  /** Optional. The containing Folder resource name. This should take the format: projects/{project}/locations/{location}/folders/{folder}, projects/{project}/locations/{location}/teamFolders/{teamFolder}, or just "" if this is a root Folder. This field can only be updated through MoveFolder. */
-  containingFolder?: string | undefined;
   /** Output only. The timestamp of when the Folder was last updated. */
   updateTime?: string | undefined;
   /** Output only. The resource name of the TeamFolder that this Folder is associated with. This should take the format: projects/{project}/locations/{location}/teamFolders/{teamFolder}. If this is not set, the Folder is not associated with a TeamFolder and is a UserFolder. */
   teamFolderName?: string | undefined;
+  /** Identifier. The Folder's name. */
+  name?: string | undefined;
+  /** Output only. The IAM principal identifier of the creator of the Folder. */
+  creatorIamPrincipal?: string | undefined;
   /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
   internalMetadata?: string | undefined;
+  /** Output only. The timestamp of when the Folder was created. */
+  createTime?: string | undefined;
+  /** Optional. The containing Folder resource name. This should take the format: projects/{project}/locations/{location}/folders/{folder}, projects/{project}/locations/{location}/teamFolders/{teamFolder}, or just "" if this is a root Folder. This field can only be updated through MoveFolder. */
+  containingFolder?: string | undefined;
 }
 export interface CreateProjectsLocationsFoldersRequest extends Folder {
   /** Required. The location in which to create the Folder. Must be in the format `projects/*\/locations/*`. */
   parent: string;
-}
-/** Configures fields for performing SSH authentication. */
-export interface SshAuthenticationConfig {
-  /** Required. The name of the Secret Manager secret version to use as a ssh private key for Git operations. Must be in the format `projects/*\/secrets/*\/versions/*`. */
-  userPrivateKeySecretVersion?: string | undefined;
-  /** Required. Content of a public SSH key to verify an identity of a remote Git host. */
-  hostPublicKey?: string | undefined;
-}
-export type GitRemoteSettingsTokenStatusEnum =
-  | "TOKEN_STATUS_UNSPECIFIED"
-  | "NOT_FOUND"
-  | "INVALID"
-  | "VALID";
-/** Controls Git remote configuration for a repository. */
-export interface GitRemoteSettings {
-  /** Required. The Git remote's URL. */
-  url?: string | undefined;
-  /** Optional. Authentication fields for remote uris using SSH protocol. */
-  sshAuthenticationConfig?: SshAuthenticationConfig | undefined;
-  /** Output only. Deprecated: The field does not contain any token status information. */
-  tokenStatus?: GitRemoteSettingsTokenStatusEnum | (string & {}) | undefined;
-  /** Optional. Resource name for the `GitRepositoryLink` used for machine credentials. Must be in the format `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*` */
-  gitRepositoryLink?: string | undefined;
-  /** Optional. The Git remote's default branch name. If not set, `main` will be used. */
-  defaultBranch?: string | undefined;
-  /** Output only. The Git remote's effective default branch name. This is the default branch name of the Git remote if it is set, otherwise it is `main`. */
-  effectiveDefaultBranch?: string | undefined;
-  /** Optional. The name of the Secret Manager secret version to use as an authentication token for Git operations. Must be in the format `projects/*\/secrets/*\/versions/*`. */
-  authenticationTokenSecretVersion?: string | undefined;
-}
-/** Configures workspace compilation overrides for a repository. */
-export interface WorkspaceCompilationOverrides {
-  /** Optional. The default database (Google Cloud project ID). */
-  defaultDatabase?: string | undefined;
-  /** Optional. The prefix that should be prepended to all table names. */
-  tablePrefix?: string | undefined;
-  /** Optional. The suffix that should be appended to all schema (BigQuery dataset ID) names. */
-  schemaSuffix?: string | undefined;
 }
 /** OAuth configuration for end user authentication. */
 export interface OAuthConfig {
@@ -422,44 +384,82 @@ export interface EndUserAuthConfig {
   /** Optional. OAuth configuration for repository end user authentication. */
   oauthConfig?: OAuthConfig | undefined;
 }
+/** Configures fields for performing SSH authentication. */
+export interface SshAuthenticationConfig {
+  /** Required. Content of a public SSH key to verify an identity of a remote Git host. */
+  hostPublicKey?: string | undefined;
+  /** Required. The name of the Secret Manager secret version to use as a ssh private key for Git operations. Must be in the format `projects/*\/secrets/*\/versions/*`. */
+  userPrivateKeySecretVersion?: string | undefined;
+}
+export type GitRemoteSettingsTokenStatusEnum =
+  | "TOKEN_STATUS_UNSPECIFIED"
+  | "NOT_FOUND"
+  | "INVALID"
+  | "VALID";
+/** Controls Git remote configuration for a repository. */
+export interface GitRemoteSettings {
+  /** Output only. The Git remote's effective default branch name. This is the default branch name of the Git remote if it is set, otherwise it is `main`. */
+  effectiveDefaultBranch?: string | undefined;
+  /** Optional. Resource name for the `GitRepositoryLink` used for machine credentials. Must be in the format `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*` */
+  gitRepositoryLink?: string | undefined;
+  /** Optional. The name of the Secret Manager secret version to use as an authentication token for Git operations. Must be in the format `projects/*\/secrets/*\/versions/*`. */
+  authenticationTokenSecretVersion?: string | undefined;
+  /** Optional. The Git remote's default branch name. If not set, `main` will be used. */
+  defaultBranch?: string | undefined;
+  /** Optional. Authentication fields for remote uris using SSH protocol. */
+  sshAuthenticationConfig?: SshAuthenticationConfig | undefined;
+  /** Required. The Git remote's URL. */
+  url?: string | undefined;
+  /** Output only. Deprecated: The field does not contain any token status information. */
+  tokenStatus?: GitRemoteSettingsTokenStatusEnum | (string & {}) | undefined;
+}
+/** Configures workspace compilation overrides for a repository. */
+export interface WorkspaceCompilationOverrides {
+  /** Optional. The suffix that should be appended to all schema (BigQuery dataset ID) names. */
+  schemaSuffix?: string | undefined;
+  /** Optional. The prefix that should be prepended to all table names. */
+  tablePrefix?: string | undefined;
+  /** Optional. The default database (Google Cloud project ID). */
+  defaultDatabase?: string | undefined;
+}
 /** Represents a Dataform Git repository. */
 export interface Repository {
+  /** Optional. The reference to a KMS encryption key. If provided, it will be used to encrypt user data in the repository and all child resources. It is not possible to add or update the encryption key after the repository is created. Example: `projects/{kms_project}/locations/{location}/keyRings/{key_location}/cryptoKeys/{key}` */
+  kmsKeyName?: string | undefined;
+  /** Optional. Includes configuration options for end user authentication. */
+  endUserAuthConfig?: EndUserAuthConfig | undefined;
+  /** Optional. If set, configures this repository to be linked to a Git remote. */
+  gitRemoteSettings?: GitRemoteSettings | undefined;
   /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
   internalMetadata?: string | undefined;
-  /** Optional. The name of the containing folder of the repository. The field is immutable and it can be modified via a MoveRepository operation. Format: `projects/*\/locations/*\/folders/*`. or `projects/*\/locations/*\/teamFolders/*`. */
-  containingFolder?: string | undefined;
   /** Optional. Input only. If set to true, the authenticated user will be granted the roles/dataform.admin role on the created repository. */
   setAuthenticatedUserAdmin?: boolean | undefined;
   /** Output only. The resource name of the TeamFolder that this Repository is associated with. This should take the format: projects/{project}/locations/{location}/teamFolders/{teamFolder}. If this is not set, the Repository is not associated with a TeamFolder. */
   teamFolderName?: string | undefined;
-  /** Optional. Repository user labels. */
-  labels?: StringMap | undefined;
-  /** Optional. If set, configures this repository to be linked to a Git remote. */
-  gitRemoteSettings?: GitRemoteSettings | undefined;
-  /** Optional. If set, fields of `workspace_compilation_overrides` override the default compilation settings that are specified in dataform.json when creating workspace-scoped compilation results. See documentation for `WorkspaceCompilationOverrides` for more information. */
-  workspaceCompilationOverrides?: WorkspaceCompilationOverrides | undefined;
+  /** Optional. The service account to run workflow invocations under. */
+  serviceAccount?: string | undefined;
+  /** Optional. The name of the containing folder of the repository. The field is immutable and it can be modified via a MoveRepository operation. Format: `projects/*\/locations/*\/folders/*`. or `projects/*\/locations/*\/teamFolders/*`. */
+  containingFolder?: string | undefined;
   /** Optional. The repository's user-friendly name. */
   displayName?: string | undefined;
-  /** Optional. The reference to a KMS encryption key. If provided, it will be used to encrypt user data in the repository and all child resources. It is not possible to add or update the encryption key after the repository is created. Example: `projects/{kms_project}/locations/{location}/keyRings/{key_location}/cryptoKeys/{key}` */
-  kmsKeyName?: string | undefined;
-  /** Optional. The name of the Secret Manager secret version to be used to interpolate variables into the .npmrc file for package installation operations. Must be in the format `projects/*\/secrets/*\/versions/*`. The file itself must be in a JSON format. */
-  npmrcEnvironmentVariablesSecretVersion?: string | undefined;
+  /** Optional. Repository user labels. */
+  labels?: StringMap | undefined;
   /** Output only. The timestamp of when the repository was created. */
   createTime?: string | undefined;
   /** Output only. A data encryption state of a Git repository if this Repository is protected by a KMS key. */
   dataEncryptionState?: DataEncryptionState | undefined;
-  /** Optional. The service account to run workflow invocations under. */
-  serviceAccount?: string | undefined;
+  /** Optional. The name of the Secret Manager secret version to be used to interpolate variables into the .npmrc file for package installation operations. Must be in the format `projects/*\/secrets/*\/versions/*`. The file itself must be in a JSON format. */
+  npmrcEnvironmentVariablesSecretVersion?: string | undefined;
+  /** Optional. If set, fields of `workspace_compilation_overrides` override the default compilation settings that are specified in dataform.json when creating workspace-scoped compilation results. See documentation for `WorkspaceCompilationOverrides` for more information. */
+  workspaceCompilationOverrides?: WorkspaceCompilationOverrides | undefined;
   /** Identifier. The repository's name. */
   name?: string | undefined;
-  /** Optional. Includes configuration options for end user authentication. */
-  endUserAuthConfig?: EndUserAuthConfig | undefined;
 }
 export interface CreateProjectsLocationsRepositoriesRequest extends Repository {
-  /** Required. The ID to use for the repository, which will become the final component of the repository's resource name. */
-  repositoryId?: string | undefined;
   /** Required. The location in which to create the repository. Must be in the format `projects/*\/locations/*`. */
   parent: string;
+  /** Required. The ID to use for the repository, which will become the final component of the repository's resource name. */
+  repositoryId?: string | undefined;
 }
 export interface CreateProjectsLocationsRepositoriesCompilationResultsRequest extends CompilationResult {
   /** Required. The repository in which to create the compilation result. Must be in the format `projects/*\/locations/*\/repositories/*`. */
@@ -477,103 +477,103 @@ export interface ScheduledReleaseRecord {
 export type ScheduledReleaseRecordList = Array<ScheduledReleaseRecord>;
 /** Represents a Dataform release configuration. */
 export interface ReleaseConfig {
-  /** Optional. Disables automatic creation of compilation results. */
-  disabled?: boolean | undefined;
   /** Identifier. The release config's name. */
   name?: string | undefined;
-  /** Optional. Optional schedule (in cron format) for automatic creation of compilation results. */
-  cronSchedule?: string | undefined;
-  /** Output only. Records of the 10 most recent scheduled release attempts, ordered in descending order of `release_time`. Updated whenever automatic creation of a compilation result is triggered by cron_schedule. */
-  recentScheduledReleaseRecords?: ScheduledReleaseRecordList | undefined;
-  /** Optional. Specifies the time zone to be used when interpreting cron_schedule. Must be a time zone name from the [time zone database](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). If left unspecified, the default is `UTC`. */
-  timeZone?: string | undefined;
+  /** Optional. Disables automatic creation of compilation results. */
+  disabled?: boolean | undefined;
   /** Optional. If set, fields of `code_compilation_config` override the default compilation settings that are specified in dataform.json. */
   codeCompilationConfig?: CodeCompilationConfig | undefined;
-  /** Optional. The name of the currently released compilation result for this release config. This value is updated when a compilation result is automatically created from this release config (using cron_schedule), or when this resource is updated by API call (perhaps to roll back to an earlier release). The compilation result must have been created using this release config. Must be in the format `projects/*\/locations/*\/repositories/*\/compilationResults/*`. */
-  releaseCompilationResult?: string | undefined;
+  /** Optional. Specifies the time zone to be used when interpreting cron_schedule. Must be a time zone name from the [time zone database](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). If left unspecified, the default is `UTC`. */
+  timeZone?: string | undefined;
+  /** Optional. Optional schedule (in cron format) for automatic creation of compilation results. */
+  cronSchedule?: string | undefined;
   /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
   internalMetadata?: string | undefined;
   /** Required. Git commit/tag/branch name at which the repository should be compiled. Must exist in the remote repository. Examples: - a commit SHA: `12ade345` - a tag: `tag1` - a branch name: `branch1` */
   gitCommitish?: string | undefined;
+  /** Output only. Records of the 10 most recent scheduled release attempts, ordered in descending order of `release_time`. Updated whenever automatic creation of a compilation result is triggered by cron_schedule. */
+  recentScheduledReleaseRecords?: ScheduledReleaseRecordList | undefined;
+  /** Optional. The name of the currently released compilation result for this release config. This value is updated when a compilation result is automatically created from this release config (using cron_schedule), or when this resource is updated by API call (perhaps to roll back to an earlier release). The compilation result must have been created using this release config. Must be in the format `projects/*\/locations/*\/repositories/*\/compilationResults/*`. */
+  releaseCompilationResult?: string | undefined;
 }
 export interface CreateProjectsLocationsRepositoriesReleaseConfigsRequest extends ReleaseConfig {
-  /** Required. The repository in which to create the release config. Must be in the format `projects/*\/locations/*\/repositories/*`. */
-  parent: string;
   /** Required. The ID to use for the release config, which will become the final component of the release config's resource name. */
   releaseConfigId?: string | undefined;
-}
-export type InvocationConfigExecutionModeEnum =
-  | "EXECUTION_MODE_UNSPECIFIED"
-  | "DEFAULT"
-  | "ALL_EXCEPT_UNIT_TESTS"
-  | "UNIT_TESTS_ONLY";
-export type TargetList = Array<Target>;
-/** Includes configuration options for end user authentication. */
-export interface EndUserAuthenticationConfig {
-  /** Output only. Email address of the user to run workflow invocations under. */
-  userEmail?: string | undefined;
-  /** Optional. OAuth configuration for end user authentication. */
-  oauthConfig?: OAuthConfig | undefined;
-}
-export type InvocationConfigQueryPriorityEnum =
-  | "QUERY_PRIORITY_UNSPECIFIED"
-  | "INTERACTIVE"
-  | "BATCH";
-/** Includes various configuration options for a workflow invocation. If both `included_targets` and `included_tags` are unset, all actions will be included. */
-export interface InvocationConfig {
-  /** Optional. Specifies the execution mode for the workflow invocation. */
-  executionMode?: InvocationConfigExecutionModeEnum | (string & {}) | undefined;
-  /** Optional. When set to true, any incremental tables will be fully refreshed. */
-  fullyRefreshIncrementalTablesEnabled?: boolean | undefined;
-  /** Optional. When set to true, transitive dependents of included actions will be executed. */
-  transitiveDependentsIncluded?: boolean | undefined;
-  /** Optional. The set of action identifiers to include. */
-  includedTargets?: TargetList | undefined;
-  /** Optional. The set of tags to include. */
-  includedTags?: StringList | undefined;
-  /** Optional. Configuration for end user authentication. Do not set if `service_account` is used. */
-  endUserAuthConfig?: EndUserAuthenticationConfig | undefined;
-  /** Optional. Specifies the priority for query execution in BigQuery. More information can be found at https://cloud.google.com/bigquery/docs/running-queries#queries. */
-  queryPriority?: InvocationConfigQueryPriorityEnum | (string & {}) | undefined;
-  /** Optional. When set to true, transitive dependencies of included actions will be executed. */
-  transitiveDependenciesIncluded?: boolean | undefined;
-  /** Optional. Maximum number of actions that can be executed concurrently. */
-  concurrentActionsLimit?: number | undefined;
-  /** Optional. The service account to run workflow invocations under. */
-  serviceAccount?: string | undefined;
+  /** Required. The repository in which to create the release config. Must be in the format `projects/*\/locations/*\/repositories/*`. */
+  parent: string;
 }
 /** A record of an attempt to create a workflow invocation for this workflow config. */
 export interface ScheduledExecutionRecord {
   /** The error status encountered upon this attempt to create the workflow invocation, if the attempt was unsuccessful. */
   errorStatus?: Status | undefined;
-  /** The name of the created workflow invocation, if one was successfully created. Must be in the format `projects/*\/locations/*\/repositories/*\/workflowInvocations/*`. */
-  workflowInvocation?: string | undefined;
   /** Output only. The timestamp of this execution attempt. */
   executionTime?: string | undefined;
+  /** The name of the created workflow invocation, if one was successfully created. Must be in the format `projects/*\/locations/*\/repositories/*\/workflowInvocations/*`. */
+  workflowInvocation?: string | undefined;
 }
 export type ScheduledExecutionRecordList = Array<ScheduledExecutionRecord>;
+export type InvocationConfigQueryPriorityEnum =
+  | "QUERY_PRIORITY_UNSPECIFIED"
+  | "INTERACTIVE"
+  | "BATCH";
+export type InvocationConfigExecutionModeEnum =
+  | "EXECUTION_MODE_UNSPECIFIED"
+  | "DEFAULT"
+  | "ALL_EXCEPT_UNIT_TESTS"
+  | "UNIT_TESTS_ONLY";
+/** Includes configuration options for end user authentication. */
+export interface EndUserAuthenticationConfig {
+  /** Optional. OAuth configuration for end user authentication. */
+  oauthConfig?: OAuthConfig | undefined;
+  /** Output only. Email address of the user to run workflow invocations under. */
+  userEmail?: string | undefined;
+}
+export type TargetList = Array<Target>;
+/** Includes various configuration options for a workflow invocation. If both `included_targets` and `included_tags` are unset, all actions will be included. */
+export interface InvocationConfig {
+  /** Optional. Maximum number of actions that can be executed concurrently. */
+  concurrentActionsLimit?: number | undefined;
+  /** Optional. Specifies the priority for query execution in BigQuery. More information can be found at https://cloud.google.com/bigquery/docs/running-queries#queries. */
+  queryPriority?: InvocationConfigQueryPriorityEnum | (string & {}) | undefined;
+  /** Optional. Specifies the execution mode for the workflow invocation. */
+  executionMode?: InvocationConfigExecutionModeEnum | (string & {}) | undefined;
+  /** Optional. The service account to run workflow invocations under. */
+  serviceAccount?: string | undefined;
+  /** Optional. When set to true, transitive dependents of included actions will be executed. */
+  transitiveDependentsIncluded?: boolean | undefined;
+  /** Optional. Configuration for end user authentication. Do not set if `service_account` is used. */
+  endUserAuthConfig?: EndUserAuthenticationConfig | undefined;
+  /** Optional. When set to true, transitive dependencies of included actions will be executed. */
+  transitiveDependenciesIncluded?: boolean | undefined;
+  /** Optional. The set of tags to include. */
+  includedTags?: StringList | undefined;
+  /** Optional. When set to true, any incremental tables will be fully refreshed. */
+  fullyRefreshIncrementalTablesEnabled?: boolean | undefined;
+  /** Optional. The set of action identifiers to include. */
+  includedTargets?: TargetList | undefined;
+}
 /** Represents a Dataform workflow configuration. */
 export interface WorkflowConfig {
-  /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
-  internalMetadata?: string | undefined;
-  /** Optional. If left unset, a default InvocationConfig will be used. */
-  invocationConfig?: InvocationConfig | undefined;
-  /** Optional. Optional schedule (in cron format) for automatic execution of this workflow config. */
-  cronSchedule?: string | undefined;
   /** Required. The name of the release config whose release_compilation_result should be executed. Must be in the format `projects/*\/locations/*\/repositories/*\/releaseConfigs/*`. */
   releaseConfig?: string | undefined;
-  /** Output only. The timestamp of when the WorkflowConfig was created. */
-  createTime?: string | undefined;
   /** Optional. Specifies the time zone to be used when interpreting cron_schedule. Must be a time zone name from the [time zone database](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). If left unspecified, the default is `UTC`. */
   timeZone?: string | undefined;
   /** Identifier. The workflow config's name. */
   name?: string | undefined;
-  /** Output only. The timestamp of when the WorkflowConfig was last updated. */
-  updateTime?: string | undefined;
-  /** Output only. Records of the 10 most recent scheduled execution attempts, ordered in descending order of `execution_time`. Updated whenever automatic creation of a workflow invocation is triggered by cron_schedule. */
-  recentScheduledExecutionRecords?: ScheduledExecutionRecordList | undefined;
   /** Optional. Disables automatic creation of workflow invocations. */
   disabled?: boolean | undefined;
+  /** Output only. Records of the 10 most recent scheduled execution attempts, ordered in descending order of `execution_time`. Updated whenever automatic creation of a workflow invocation is triggered by cron_schedule. */
+  recentScheduledExecutionRecords?: ScheduledExecutionRecordList | undefined;
+  /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
+  internalMetadata?: string | undefined;
+  /** Output only. The timestamp of when the WorkflowConfig was created. */
+  createTime?: string | undefined;
+  /** Output only. The timestamp of when the WorkflowConfig was last updated. */
+  updateTime?: string | undefined;
+  /** Optional. If left unset, a default InvocationConfig will be used. */
+  invocationConfig?: InvocationConfig | undefined;
+  /** Optional. Optional schedule (in cron format) for automatic execution of this workflow config. */
+  cronSchedule?: string | undefined;
 }
 export interface CreateProjectsLocationsRepositoriesWorkflowConfigsRequest extends WorkflowConfig {
   /** Required. The repository in which to create the workflow config. Must be in the format `projects/*\/locations/*\/repositories/*`. */
@@ -583,10 +583,10 @@ export interface CreateProjectsLocationsRepositoriesWorkflowConfigsRequest exten
 }
 /** Represents a time interval, encoded as a Timestamp start (inclusive) and a Timestamp end (exclusive). The start must be less than or equal to the end. When the start equals the end, the interval is empty (matches no time). When both start and end are unspecified, the interval matches any time. */
 export interface Interval {
-  /** Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will have to be before the end. */
-  endTime?: string | undefined;
   /** Optional. Inclusive start of the interval. If specified, a Timestamp matching this interval will have to be the same or after the start. */
   startTime?: string | undefined;
+  /** Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will have to be before the end. */
+  endTime?: string | undefined;
 }
 export type WorkflowInvocationStateEnum =
   | "STATE_UNSPECIFIED"
@@ -597,28 +597,28 @@ export type WorkflowInvocationStateEnum =
   | "CANCELING";
 /** Represents a single invocation of a compilation result. */
 export interface WorkflowInvocation {
-  /** Immutable. The name of the compilation result to use for this invocation. Must be in the format `projects/*\/locations/*\/repositories/*\/compilationResults/*`. */
-  compilationResult?: string | undefined;
   /** Output only. This workflow invocation's timing details. */
   invocationTiming?: Interval | undefined;
-  /** Output only. Metadata indicating whether this resource is user-scoped. `WorkflowInvocation` resource is `user_scoped` only if it is sourced from a compilation result and the compilation result is user-scoped. */
-  privateResourceMetadata?: PrivateResourceMetadata | undefined;
-  /** Output only. The pipeline options which defines the pipeline type and path within the Git repository. */
-  pipelineConfig?: PipelineConfig | undefined;
-  /** Output only. This workflow invocation's current state. */
-  state?: WorkflowInvocationStateEnum | (string & {}) | undefined;
-  /** Immutable. The name of the workflow config to invoke. Must be in the format `projects/*\/locations/*\/repositories/*\/workflowConfigs/*`. */
-  workflowConfig?: string | undefined;
   /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
   internalMetadata?: string | undefined;
-  /** Immutable. If left unset, a default InvocationConfig will be used. */
-  invocationConfig?: InvocationConfig | undefined;
-  /** Output only. Only set if the repository has a KMS Key. */
-  dataEncryptionState?: DataEncryptionState | undefined;
+  /** Output only. Metadata indicating whether this resource is user-scoped. `WorkflowInvocation` resource is `user_scoped` only if it is sourced from a compilation result and the compilation result is user-scoped. */
+  privateResourceMetadata?: PrivateResourceMetadata | undefined;
   /** Output only. The resolved compilation result that was used to create this invocation. Will be in the format `projects/*\/locations/*\/repositories/*\/compilationResults/*`. */
   resolvedCompilationResult?: string | undefined;
+  /** Output only. This workflow invocation's current state. */
+  state?: WorkflowInvocationStateEnum | (string & {}) | undefined;
+  /** Output only. The pipeline options which defines the pipeline type and path within the Git repository. */
+  pipelineConfig?: PipelineConfig | undefined;
+  /** Immutable. The name of the compilation result to use for this invocation. Must be in the format `projects/*\/locations/*\/repositories/*\/compilationResults/*`. */
+  compilationResult?: string | undefined;
   /** Output only. The workflow invocation's name. */
   name?: string | undefined;
+  /** Immutable. If left unset, a default InvocationConfig will be used. */
+  invocationConfig?: InvocationConfig | undefined;
+  /** Immutable. The name of the workflow config to invoke. Must be in the format `projects/*\/locations/*\/repositories/*\/workflowConfigs/*`. */
+  workflowConfig?: string | undefined;
+  /** Output only. Only set if the repository has a KMS Key. */
+  dataEncryptionState?: DataEncryptionState | undefined;
 }
 export interface CreateProjectsLocationsRepositoriesWorkflowInvocationsRequest extends WorkflowInvocation {
   /** Required. The repository in which to create the workflow invocation. Must be in the format `projects/*\/locations/*\/repositories/*`. */
@@ -632,18 +632,18 @@ export interface CreateProjectsLocationsRepositoriesWorkspacesRequest extends Wo
 }
 /** Represents a Dataform TeamFolder. This is a resource that sits at the project level and is used to organize Repositories and Folders with hierarchical access controls. They provide a team context and stricter access controls. */
 export interface TeamFolder {
-  /** Output only. The timestamp of when the TeamFolder was last updated. */
-  updateTime?: string | undefined;
-  /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
-  internalMetadata?: string | undefined;
-  /** Output only. The IAM principal identifier of the creator of the TeamFolder. */
-  creatorIamPrincipal?: string | undefined;
-  /** Identifier. The TeamFolder's name. */
-  name?: string | undefined;
   /** Output only. The timestamp of when the TeamFolder was created. */
   createTime?: string | undefined;
   /** Required. The TeamFolder's user-friendly name. */
   displayName?: string | undefined;
+  /** Output only. The timestamp of when the TeamFolder was last updated. */
+  updateTime?: string | undefined;
+  /** Identifier. The TeamFolder's name. */
+  name?: string | undefined;
+  /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
+  internalMetadata?: string | undefined;
+  /** Output only. The IAM principal identifier of the creator of the TeamFolder. */
+  creatorIamPrincipal?: string | undefined;
 }
 export interface CreateProjectsLocationsTeamFoldersRequest extends TeamFolder {
   /** Required. The location in which to create the TeamFolder. Must be in the format `projects/*\/locations/*`. */
@@ -658,10 +658,10 @@ export interface DeleteProjectsLocationsOperationsRequest {
   name: string;
 }
 export interface DeleteProjectsLocationsRepositoriesRequest {
-  /** Required. The repository's name. */
-  name: string;
   /** Optional. If set to true, child resources of this repository (compilation results and workflow invocations) will also be deleted. Otherwise, the request will only succeed if the repository has no child resources. **Note:** *This flag doesn't support deletion of workspaces, release configs or workflow configs. If any of such resources exists in the repository, the request will fail.*. */
   force?: boolean | undefined;
+  /** Required. The repository's name. */
+  name: string;
 }
 export interface DeleteProjectsLocationsRepositoriesReleaseConfigsRequest {
   /** Required. The release config's name. */
@@ -699,10 +699,10 @@ export interface DeleteTreeProjectsLocationsTeamFoldersRequest extends DeleteFol
   name: string;
 }
 export interface FetchFileDiffProjectsLocationsRepositoriesWorkspacesRequest {
-  /** Required. The file's full path including filename, relative to the workspace root. */
-  path?: string | undefined;
   /** Required. The workspace's name. */
   workspace: string;
+  /** Required. The file's full path including filename, relative to the workspace root. */
+  path?: string | undefined;
 }
 /** `FetchFileDiff` response message. */
 export interface FetchFileDiffResponse {
@@ -721,10 +721,10 @@ export type UncommittedFileChangeStateEnum =
   | "HAS_CONFLICTS";
 /** Represents the Git state of a file with uncommitted changes. */
 export interface UncommittedFileChange {
-  /** The file's full path including filename, relative to the workspace root. */
-  path?: string | undefined;
   /** Output only. Indicates the status of the file. */
   state?: UncommittedFileChangeStateEnum | undefined;
+  /** The file's full path including filename, relative to the workspace root. */
+  path?: string | undefined;
 }
 export type UncommittedFileChangeList = Array<UncommittedFileChange>;
 /** `FetchFileGitStatuses` response message. */
@@ -746,31 +746,31 @@ export interface FetchGitAheadBehindResponse {
   commitsBehind?: number | undefined;
 }
 export interface FetchHistoryProjectsLocationsRepositoriesRequest {
-  /** Optional. Page token received from a previous `FetchRepositoryHistory` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `FetchRepositoryHistory`, with the exception of `page_size`, must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Required. The repository's name. */
   name: string;
   /** Optional. Maximum number of commits to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Optional. Page token received from a previous `FetchRepositoryHistory` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `FetchRepositoryHistory`, with the exception of `page_size`, must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 /** Represents a single commit log. */
 export interface CommitLogEntry {
-  /** The commit SHA for this commit log entry. */
-  commitSha?: string | undefined;
-  /** The commit author for this commit log entry. */
-  author?: CommitAuthor | undefined;
-  /** Commit timestamp. */
-  commitTime?: string | undefined;
   /** The commit message for this commit log entry. */
   commitMessage?: string | undefined;
+  /** The commit author for this commit log entry. */
+  author?: CommitAuthor | undefined;
+  /** The commit SHA for this commit log entry. */
+  commitSha?: string | undefined;
+  /** Commit timestamp. */
+  commitTime?: string | undefined;
 }
 export type CommitLogEntryList = Array<CommitLogEntry>;
 /** `FetchRepositoryHistory` response message. */
 export interface FetchRepositoryHistoryResponse {
-  /** A list of commit logs, ordered by 'git log' default order. */
-  commits?: CommitLogEntryList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** A list of commit logs, ordered by 'git log' default order. */
+  commits?: CommitLogEntryList | undefined;
 }
 export interface FetchRemoteBranchesProjectsLocationsRepositoriesRequest {
   /** Required. The repository's name. */
@@ -787,12 +787,12 @@ export interface GetConfigProjectsLocationsRequest {
 }
 /** Config for all repositories in a given project and location. */
 export interface Config {
-  /** Identifier. The config name. */
-  name?: string | undefined;
   /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
   internalMetadata?: string | undefined;
   /** Optional. The default KMS key that is used if no encryption key is provided when a repository is created. */
   defaultKmsKeyName?: string | undefined;
+  /** Identifier. The config name. */
+  name?: string | undefined;
 }
 export interface GetIamPolicyProjectsLocationsFoldersRequest {
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
@@ -802,12 +802,12 @@ export interface GetIamPolicyProjectsLocationsFoldersRequest {
 }
 /** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
 export interface Expr {
-  /** Textual representation of an expression in Common Expression Language syntax. */
-  expression?: string | undefined;
-  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
-  title?: string | undefined;
   /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
   location?: string | undefined;
+  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
+  title?: string | undefined;
+  /** Textual representation of an expression in Common Expression Language syntax. */
+  expression?: string | undefined;
   /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
   description?: string | undefined;
 }
@@ -823,10 +823,10 @@ export interface Binding {
 export type BindingList = Array<Binding>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface Policy {
-  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
-  bindings?: BindingList | undefined;
   /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
   etag?: string | undefined;
+  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
+  bindings?: BindingList | undefined;
   /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   version?: number | undefined;
 }
@@ -854,16 +854,16 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
-  name?: string | undefined;
-  /** Service-specific metadata. For example the available capacity at the given location. */
-  metadata?: DocumentMap | undefined;
   /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
   displayName?: string | undefined;
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
+  /** Service-specific metadata. For example the available capacity at the given location. */
+  metadata?: DocumentMap | undefined;
+  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
+  name?: string | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
 }
 export interface GetProjectsLocationsFoldersRequest {
   /** Required. The Folder's name. */
@@ -913,32 +913,32 @@ export interface InstallNpmPackagesProjectsLocationsRepositoriesWorkspacesReques
 /** `InstallNpmPackages` response message. */
 export interface InstallNpmPackagesResponse {}
 export interface ListProjectsLocationsRequest {
-  /** The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
+  /** The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
   /** A list of locations that matches the specified filter in the request. */
   locations?: LocationList | undefined;
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
-  /** The name of the operation's parent resource. */
-  name: string;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
   /** The standard list page size. */
   pageSize?: number | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
@@ -959,12 +959,12 @@ export interface ListProjectsLocationsRepositoriesRequest {
   parent: string;
   /** Optional. Filter for the returned list. */
   filter?: string | undefined;
+  /** Optional. This field only supports ordering by `name`. If unspecified, the server will choose the ordering. If specified, the default order is ascending for the `name` field. */
+  orderBy?: string | undefined;
   /** Optional. Maximum number of repositories to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Optional. Page token received from a previous `ListRepositories` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListRepositories`, with the exception of `page_size`, must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** Optional. This field only supports ordering by `name`. If unspecified, the server will choose the ordering. If specified, the default order is ascending for the `name` field. */
-  orderBy?: string | undefined;
 }
 export type RepositoryList = Array<Repository>;
 /** `ListRepositories` response message. */
@@ -977,72 +977,72 @@ export interface ListRepositoriesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsRepositoriesCompilationResultsRequest {
+  /** Optional. Page token received from a previous `ListCompilationResults` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListCompilationResults`, with the exception of `page_size`, must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Optional. Maximum number of compilation results to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Optional. This field only supports ordering by `name` and `create_time`. If unspecified, the server will choose the ordering. If specified, the default order is ascending for the `name` field. */
   orderBy?: string | undefined;
-  /** Optional. Page token received from a previous `ListCompilationResults` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListCompilationResults`, with the exception of `page_size`, must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Optional. Filter for the returned list. */
-  filter?: string | undefined;
   /** Required. The repository in which to list compilation results. Must be in the format `projects/*\/locations/*\/repositories/*`. */
   parent: string;
+  /** Optional. Filter for the returned list. */
+  filter?: string | undefined;
 }
 export type CompilationResultList = Array<CompilationResult>;
 /** `ListCompilationResults` response message. */
 export interface ListCompilationResultsResponse {
+  /** List of compilation results. */
+  compilationResults?: CompilationResultList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
   /** Locations which could not be reached. */
   unreachable?: StringList | undefined;
-  /** List of compilation results. */
-  compilationResults?: CompilationResultList | undefined;
 }
 export interface ListProjectsLocationsRepositoriesReleaseConfigsRequest {
+  /** Optional. Page token received from a previous `ListReleaseConfigs` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListReleaseConfigs`, with the exception of `page_size`, must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Required. The repository in which to list release configs. Must be in the format `projects/*\/locations/*\/repositories/*`. */
   parent: string;
   /** Optional. Maximum number of release configs to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
-  /** Optional. Page token received from a previous `ListReleaseConfigs` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListReleaseConfigs`, with the exception of `page_size`, must match the call that provided the page token. */
-  pageToken?: string | undefined;
 }
 export type ReleaseConfigList = Array<ReleaseConfig>;
 /** `ListReleaseConfigs` response message. */
 export interface ListReleaseConfigsResponse {
-  /** List of release configs. */
-  releaseConfigs?: ReleaseConfigList | undefined;
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** Locations which could not be reached. */
   unreachable?: StringList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
+  /** List of release configs. */
+  releaseConfigs?: ReleaseConfigList | undefined;
 }
 export interface ListProjectsLocationsRepositoriesWorkflowConfigsRequest {
   /** Optional. Maximum number of workflow configs to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
-  /** Required. The repository in which to list workflow configs. Must be in the format `projects/*\/locations/*\/repositories/*`. */
-  parent: string;
   /** Optional. Page token received from a previous `ListWorkflowConfigs` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListWorkflowConfigs`, with the exception of `page_size`, must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Required. The repository in which to list workflow configs. Must be in the format `projects/*\/locations/*\/repositories/*`. */
+  parent: string;
 }
 export type WorkflowConfigList = Array<WorkflowConfig>;
 /** `ListWorkflowConfigs` response message. */
 export interface ListWorkflowConfigsResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** List of workflow configs. */
   workflowConfigs?: WorkflowConfigList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
   /** Locations which could not be reached. */
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsRepositoriesWorkflowInvocationsRequest {
+  /** Optional. Page token received from a previous `ListWorkflowInvocations` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListWorkflowInvocations`, with the exception of `page_size`, must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Optional. Maximum number of workflow invocations to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
   /** Required. The parent resource of the WorkflowInvocation type. Must be in the format `projects/*\/locations/*\/repositories/*`. */
   parent: string;
   /** Optional. Filter for the returned list. */
   filter?: string | undefined;
-  /** Optional. Maximum number of workflow invocations to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
-  /** Optional. Page token received from a previous `ListWorkflowInvocations` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListWorkflowInvocations`, with the exception of `page_size`, must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. This field only supports ordering by `name`. If unspecified, the server will choose the ordering. If specified, the default order is ascending for the `name` field. */
   orderBy?: string | undefined;
 }
@@ -1057,24 +1057,24 @@ export interface ListWorkflowInvocationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsRepositoriesWorkspacesRequest {
-  /** Optional. Filter for the returned list. */
-  filter?: string | undefined;
-  /** Optional. Page token received from a previous `ListWorkspaces` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListWorkspaces`, with the exception of `page_size`, must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Optional. This field only supports ordering by `name`. If unspecified, the server will choose the ordering. If specified, the default order is ascending for the `name` field. */
-  orderBy?: string | undefined;
-  /** Optional. Maximum number of workspaces to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Required. The repository in which to list workspaces. Must be in the format `projects/*\/locations/*\/repositories/*`. */
   parent: string;
+  /** Optional. Filter for the returned list. */
+  filter?: string | undefined;
+  /** Optional. Maximum number of workspaces to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
+  /** Optional. This field only supports ordering by `name`. If unspecified, the server will choose the ordering. If specified, the default order is ascending for the `name` field. */
+  orderBy?: string | undefined;
+  /** Optional. Page token received from a previous `ListWorkspaces` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListWorkspaces`, with the exception of `page_size`, must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type WorkspaceList = Array<Workspace>;
 /** `ListWorkspaces` response message. */
 export interface ListWorkspacesResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** Locations which could not be reached. */
   unreachable?: StringList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
   /** List of workspaces. */
   workspaces?: WorkspaceList | undefined;
 }
@@ -1091,10 +1091,10 @@ export interface MakeDirectoryProjectsLocationsRepositoriesWorkspacesRequest ext
 export interface MakeDirectoryResponse {}
 /** `MoveDirectory` request message. */
 export interface MoveDirectoryRequest {
-  /** Required. The directory's full path including directory name, relative to the workspace root. */
-  path?: string | undefined;
   /** Required. The new path for the directory including directory name, rooted at workspace root. */
   newPath?: string | undefined;
+  /** Required. The directory's full path including directory name, relative to the workspace root. */
+  path?: string | undefined;
 }
 export interface MoveDirectoryProjectsLocationsRepositoriesWorkspacesRequest extends MoveDirectoryRequest {
   /** Required. The workspace's name. */
@@ -1134,10 +1134,10 @@ export interface MoveProjectsLocationsRepositoriesRequest extends MoveRepository
   name: string;
 }
 export interface PatchProjectsLocationsFoldersRequest extends Omit<Folder, "name"> {
-  /** Identifier. The Folder's name. */
-  name: string;
   /** Optional. Specifies the fields to be updated in the Folder. If left unset, all fields that can be updated, will be updated. A few fields cannot be updated and will be ignored if specified in the update_mask (e.g. parent_name, team_folder_name). */
   updateMask?: string | undefined;
+  /** Identifier. The Folder's name. */
+  name: string;
 }
 export interface PatchProjectsLocationsRepositoriesRequest extends Omit<Repository, "name"> {
   /** Identifier. The repository's name. */
@@ -1149,19 +1149,19 @@ export interface PatchProjectsLocationsRepositoriesReleaseConfigsRequest extends
   ReleaseConfig,
   "name"
 > {
-  /** Identifier. The release config's name. */
-  name: string;
   /** Optional. Specifies the fields to be updated in the release config. If left unset, all fields will be updated. */
   updateMask?: string | undefined;
+  /** Identifier. The release config's name. */
+  name: string;
 }
 export interface PatchProjectsLocationsRepositoriesWorkflowConfigsRequest extends Omit<
   WorkflowConfig,
   "name"
 > {
-  /** Identifier. The workflow config's name. */
-  name: string;
   /** Optional. Specifies the fields to be updated in the workflow config. If left unset, all fields will be updated. */
   updateMask?: string | undefined;
+  /** Identifier. The workflow config's name. */
+  name: string;
 }
 export interface PatchProjectsLocationsTeamFoldersRequest extends Omit<TeamFolder, "name"> {
   /** Identifier. The TeamFolder's name. */
@@ -1171,10 +1171,10 @@ export interface PatchProjectsLocationsTeamFoldersRequest extends Omit<TeamFolde
 }
 /** `PullGitCommits` request message. */
 export interface PullGitCommitsRequest {
-  /** Optional. The name of the branch in the Git remote from which to pull commits. If left unset, the repository's default branch name will be used. */
-  remoteBranch?: string | undefined;
   /** Required. The author of any merge commit which may be created as a result of merging fetched Git commits into this workspace. */
   author?: CommitAuthor | undefined;
+  /** Optional. The name of the branch in the Git remote from which to pull commits. If left unset, the repository's default branch name will be used. */
+  remoteBranch?: string | undefined;
 }
 export interface PullProjectsLocationsRepositoriesWorkspacesRequest extends PullGitCommitsRequest {
   /** Required. The workspace's name. */
@@ -1194,43 +1194,43 @@ export interface PushProjectsLocationsRepositoriesWorkspacesRequest extends Push
 /** `PushGitCommits` response message. */
 export interface PushGitCommitsResponse {}
 export interface QueryContentsProjectsLocationsTeamFoldersRequest {
-  /** Optional. Optional filtering for the returned list. Filtering is currently only supported on the `display_name` field. Example: * `filter="display_name="MyFolder""` */
-  filter?: string | undefined;
-  /** Optional. Field to additionally sort results by. Will order Folders before Repositories, and then by `order_by` in ascending order. Supported keywords: `display_name` (default), `create_time`, last_modified_time. Examples: * `orderBy="display_name"` * `orderBy="display_name desc"` */
-  orderBy?: string | undefined;
-  /** Optional. Page token received from a previous `QueryTeamFolderContents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryTeamFolderContents`, with the exception of `page_size`, must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. Maximum number of paths to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Optional. Page token received from a previous `QueryTeamFolderContents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryTeamFolderContents`, with the exception of `page_size`, must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Optional. Optional filtering for the returned list. Filtering is currently only supported on the `display_name` field. Example: * `filter="display_name="MyFolder""` */
+  filter?: string | undefined;
   /** Required. Resource name of the TeamFolder to list contents for. Format: `projects/*\/locations/*\/teamFolders/*`. */
   teamFolder: string;
+  /** Optional. Field to additionally sort results by. Will order Folders before Repositories, and then by `order_by` in ascending order. Supported keywords: `display_name` (default), `create_time`, last_modified_time. Examples: * `orderBy="display_name"` * `orderBy="display_name desc"` */
+  orderBy?: string | undefined;
 }
 /** Represents a single content entry. */
 export interface TeamFolderContentsEntry {
-  /** A repository. */
-  repository?: Repository | undefined;
   /** A subfolder. */
   folder?: Folder | undefined;
+  /** A repository. */
+  repository?: Repository | undefined;
 }
 export type TeamFolderContentsEntryList = Array<TeamFolderContentsEntry>;
 /** `QueryTeamFolderContents` response message. */
 export interface QueryTeamFolderContentsResponse {
-  /** List of entries in the TeamFolder. */
-  entries?: TeamFolderContentsEntryList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** List of entries in the TeamFolder. */
+  entries?: TeamFolderContentsEntryList | undefined;
 }
 export interface QueryDirectoryContentsProjectsLocationsRepositoriesRequest {
-  /** Optional. Page token received from a previous `QueryRepositoryDirectoryContents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryRepositoryDirectoryContents`, with the exception of `page_size`, must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Optional. The directory's full path including directory name, relative to root. If left unset, the root is used. */
-  path?: string | undefined;
-  /** Optional. The Commit SHA for the commit to query from. If unset, the directory will be queried from HEAD. */
-  commitSha?: string | undefined;
   /** Optional. Maximum number of paths to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Required. The repository's name. */
   name: string;
+  /** Optional. The directory's full path including directory name, relative to root. If left unset, the root is used. */
+  path?: string | undefined;
+  /** Optional. Page token received from a previous `QueryRepositoryDirectoryContents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryRepositoryDirectoryContents`, with the exception of `page_size`, must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Optional. The Commit SHA for the commit to query from. If unset, the directory will be queried from HEAD. */
+  commitSha?: string | undefined;
 }
 /** Represents metadata for a single entry in a filesystem. */
 export interface FilesystemEntryMetadata {
@@ -1251,10 +1251,10 @@ export interface DirectoryEntry {
 export type DirectoryEntryList = Array<DirectoryEntry>;
 /** `QueryRepositoryDirectoryContents` response message. */
 export interface QueryRepositoryDirectoryContentsResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** List of entries in the directory. */
   directoryEntries?: DirectoryEntryList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export type QueryDirectoryContentsProjectsLocationsRepositoriesWorkspacesViewEnum =
   | "DIRECTORY_CONTENTS_VIEW_UNSPECIFIED"
@@ -1265,38 +1265,43 @@ export interface QueryDirectoryContentsProjectsLocationsRepositoriesWorkspacesRe
   workspace: string;
   /** Optional. The directory's full path including directory name, relative to the workspace root. If left unset, the workspace root is used. */
   path?: string | undefined;
-  /** Optional. Maximum number of paths to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
+  /** Optional. Page token received from a previous `QueryDirectoryContents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryDirectoryContents`, with the exception of `page_size`, must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Optional. Specifies the metadata to return for each directory entry. If unspecified, the default is `DIRECTORY_CONTENTS_VIEW_BASIC`. Currently the `DIRECTORY_CONTENTS_VIEW_METADATA` view is not supported by CMEK-protected workspaces. */
   view?:
     | QueryDirectoryContentsProjectsLocationsRepositoriesWorkspacesViewEnum
     | (string & {})
     | undefined;
-  /** Optional. Page token received from a previous `QueryDirectoryContents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryDirectoryContents`, with the exception of `page_size`, must match the call that provided the page token. */
-  pageToken?: string | undefined;
+  /** Optional. Maximum number of paths to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
 }
 /** `QueryDirectoryContents` response message. */
 export interface QueryDirectoryContentsResponse {
-  /** List of entries in the directory. */
-  directoryEntries?: DirectoryEntryList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** List of entries in the directory. */
+  directoryEntries?: DirectoryEntryList | undefined;
 }
 export interface QueryFolderContentsProjectsLocationsFoldersRequest {
-  /** Optional. Optional filtering for the returned list. Filtering is currently only supported on the `display_name` field. Example: * `filter="display_name="MyFolder""` */
-  filter?: string | undefined;
-  /** Optional. Maximum number of paths to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Required. Resource name of the Folder to list contents for. Format: projects/*\/locations/*\/folders/* */
   folder: string;
+  /** Optional. Optional filtering for the returned list. Filtering is currently only supported on the `display_name` field. Example: * `filter="display_name="MyFolder""` */
+  filter?: string | undefined;
   /** Optional. Field to additionally sort results by. Will order Folders before Repositories, and then by `order_by` in ascending order. Supported keywords: display_name (default), create_time, last_modified_time. Examples: * `orderBy="display_name"` * `orderBy="display_name desc"` */
   orderBy?: string | undefined;
   /** Optional. Page token received from a previous `QueryFolderContents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryFolderContents`, with the exception of `page_size`, must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Optional. Maximum number of paths to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
 }
 /** Represents a single content entry. */
-export type FolderContentsEntry = TeamFolderContentsEntry;
-export type FolderContentsEntryList = Array<TeamFolderContentsEntry>;
+export interface FolderContentsEntry {
+  /** A repository. */
+  repository?: Repository | undefined;
+  /** A subfolder. */
+  folder?: Folder | undefined;
+}
+export type FolderContentsEntryList = Array<FolderContentsEntry>;
 /** `QueryFolderContents` response message. */
 export interface QueryFolderContentsResponse {
   /** List of entries in the folder. */
@@ -1305,21 +1310,130 @@ export interface QueryFolderContentsResponse {
   nextPageToken?: string | undefined;
 }
 export interface QueryProjectsLocationsRepositoriesCompilationResultsRequest {
-  /** Optional. Maximum number of compilation results to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Optional. Optional filter for the returned list. Filtering is only currently supported on the `file_path` field. */
   filter?: string | undefined;
+  /** Optional. Maximum number of compilation results to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
   /** Required. The compilation result's name. */
   name: string;
   /** Optional. Page token received from a previous `QueryCompilationResultActions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryCompilationResultActions`, with the exception of `page_size`, must match the call that provided the page token. */
   pageToken?: string | undefined;
 }
-/** Error table information, used to write error data into a BigQuery table. */
-export interface ErrorTable {
-  /** Error Table target. */
-  target?: Target | undefined;
-  /** Error table partition expiration in days. Only positive values are allowed. */
-  retentionDays?: number | undefined;
+/** Describes a column. */
+export interface ColumnDescriptor {
+  /** A list of BigQuery policy tags that will be applied to the column. */
+  bigqueryPolicyTags?: StringList | undefined;
+  /** The identifier for the column. Each entry in `path` represents one level of nesting. */
+  path?: StringList | undefined;
+  /** A textual description of the column. */
+  description?: string | undefined;
+}
+export type ColumnDescriptorList = Array<ColumnDescriptor>;
+/** Describes a relation and its columns. */
+export interface RelationDescriptor {
+  /** A set of BigQuery labels that should be applied to the relation. */
+  bigqueryLabels?: StringMap | undefined;
+  /** A text description of the relation. */
+  description?: string | undefined;
+  /** A list of descriptions of columns within the relation. */
+  columns?: ColumnDescriptorList | undefined;
+}
+/** Represents a relation which is not managed by Dataform but which may be referenced by Dataform actions. */
+export interface Declaration {
+  /** Descriptor for the relation and its columns. Used as documentation only, i.e. values here will result in no changes to the relation's metadata. */
+  relationDescriptor?: RelationDescriptor | undefined;
+}
+export type RelationFileFormatEnum = "FILE_FORMAT_UNSPECIFIED" | "PARQUET";
+export type RelationTableFormatEnum = "TABLE_FORMAT_UNSPECIFIED" | "ICEBERG";
+/** Contains settings for relations of type `INCREMENTAL_TABLE`. */
+export interface IncrementalTableConfig {
+  /** A SQL expression conditional used to limit the set of existing rows considered for a merge operation (see `unique_key_parts` for more information). */
+  updatePartitionFilter?: string | undefined;
+  /** The SELECT query which returns rows which should be inserted into the relation if it already exists and is not being refreshed. */
+  incrementalSelectQuery?: string | undefined;
+  /** SQL statements to be executed after inserting new rows into the relation. */
+  incrementalPostOperations?: StringList | undefined;
+  /** SQL statements to be executed before inserting new rows into the relation. */
+  incrementalPreOperations?: StringList | undefined;
+  /** A set of columns or SQL expressions used to define row uniqueness. If any duplicates are discovered (as defined by `unique_key_parts`), only the newly selected rows (as defined by `incremental_select_query`) will be included in the relation. */
+  uniqueKeyParts?: StringList | undefined;
+  /** Whether this table should be protected from being refreshed. */
+  refreshDisabled?: boolean | undefined;
+}
+export type RelationRelationTypeEnum =
+  | "RELATION_TYPE_UNSPECIFIED"
+  | "TABLE"
+  | "VIEW"
+  | "INCREMENTAL_TABLE"
+  | "MATERIALIZED_VIEW";
+/** Represents a database relation. */
+export interface Relation {
+  /** Additional options that will be provided as key/value pairs into the options clause of a create table/view statement. See https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language for more information on which options are supported. */
+  additionalOptions?: StringMap | undefined;
+  /** Optional. The file format for the BigQuery table. */
+  fileFormat?: RelationFileFormatEnum | undefined;
+  /** Specifies whether queries on this table must include a predicate filter that filters on the partitioning column. */
+  requirePartitionFilter?: boolean | undefined;
+  /** Descriptor for the relation and its columns. */
+  relationDescriptor?: RelationDescriptor | undefined;
+  /** The SELECT query which returns rows which this relation should contain. */
+  selectQuery?: string | undefined;
+  /** SQL statements to be executed before creating the relation. */
+  preOperations?: StringList | undefined;
+  /** Optional. The connection specifying the credentials to be used to read and write to external storage, such as Cloud Storage. The connection can have the form `{project}.{location}.{connection_id}` or `projects/{project}/locations/{location}/connections/{connection_id}`, or be set to DEFAULT. */
+  connection?: string | undefined;
+  /** A list of actions that this action depends on. */
+  dependencyTargets?: TargetList | undefined;
+  /** SQL statements to be executed after creating the relation. */
+  postOperations?: StringList | undefined;
+  /** The SQL expression used to partition the relation. */
+  partitionExpression?: string | undefined;
+  /** Whether this action is disabled (i.e. should not be run). */
+  disabled?: boolean | undefined;
+  /** Optional. The fully qualified location prefix of the external folder where table data is stored. The URI should be in the format `gs://bucket/path_to_table/`. */
+  storageUri?: string | undefined;
+  /** Arbitrary, user-defined tags on this action. */
+  tags?: StringList | undefined;
+  /** Optional. The table format for the BigQuery table. */
+  tableFormat?: RelationTableFormatEnum | undefined;
+  /** Configures `INCREMENTAL_TABLE` settings for this relation. Only set if `relation_type` is `INCREMENTAL_TABLE`. */
+  incrementalTableConfig?: IncrementalTableConfig | undefined;
+  /** A list of columns or SQL expressions used to cluster the table. */
+  clusterExpressions?: StringList | undefined;
+  /** Sets the partition expiration in days. */
+  partitionExpirationDays?: number | undefined;
+  /** The type of this relation. */
+  relationType?: RelationRelationTypeEnum | undefined;
+}
+/** Represents a BigQuery unit test. */
+export interface BigQueryUnitTest {
+  /** A list of actions that this action depends on. */
+  dependencyTargets?: TargetList | undefined;
+  /** Expected output query to compare against the test query. */
+  expectedOutputQuery?: string | undefined;
+  /** Whether this action is disabled (i.e. should not be run). */
+  disabled?: boolean | undefined;
+  /** The name of the unit test. */
+  displayName?: string | undefined;
+  /** Test query to execute. */
+  testQuery?: string | undefined;
+  /** Arbitrary, user-defined tags on this action. */
+  tags?: StringList | undefined;
+}
+/** Represents a list of arbitrary database operations. */
+export interface Operations {
+  /** A list of actions that this action depends on. */
+  dependencyTargets?: TargetList | undefined;
+  /** Whether these operations produce an output relation. */
+  hasOutput?: boolean | undefined;
+  /** A list of arbitrary SQL statements that will be executed without alteration. */
+  queries?: StringList | undefined;
+  /** Descriptor for any output relation and its columns. Only set if `has_output` is true. */
+  relationDescriptor?: RelationDescriptor | undefined;
+  /** Whether this action is disabled (i.e. should not be run). */
+  disabled?: boolean | undefined;
+  /** Arbitrary, user-defined tags on this action. */
+  tags?: StringList | undefined;
 }
 /** Simple load definition */
 export type SimpleLoadMode = CancelOperationRequest;
@@ -1334,199 +1448,90 @@ export interface LoadConfig {
   append?: CancelOperationRequest | undefined;
   /** Insert records where the value of a column is not already present in the destination table */
   unique?: IncrementalLoadMode | undefined;
-  /** Replace destination table */
-  replace?: CancelOperationRequest | undefined;
   /** Insert records where the value exceeds the previous maximum value for a column in the destination table */
   maximum?: IncrementalLoadMode | undefined;
+  /** Replace destination table */
+  replace?: CancelOperationRequest | undefined;
+}
+/** Error table information, used to write error data into a BigQuery table. */
+export interface ErrorTable {
+  /** Error table partition expiration in days. Only positive values are allowed. */
+  retentionDays?: number | undefined;
+  /** Error Table target. */
+  target?: Target | undefined;
 }
 /** Definition of a SQL Data Preparation */
 export interface SqlDefinition {
   /** The SQL query representing the data preparation steps. Formatted as a Pipe SQL query statement. */
   query?: string | undefined;
-  /** Error table configuration, */
-  errorTable?: ErrorTable | undefined;
   /** Load configuration. */
   load?: LoadConfig | undefined;
+  /** Error table configuration, */
+  errorTable?: ErrorTable | undefined;
 }
 /** Defines a compiled Data Preparation entity */
 export interface DataPreparation {
-  /** Whether this action is disabled (i.e. should not be run). */
-  disabled?: boolean | undefined;
   /** SQL definition for a Data Preparation. Contains a SQL query and additional context information. */
   contentsSql?: SqlDefinition | undefined;
   /** The data preparation definition, stored as a YAML string. */
   contentsYaml?: string | undefined;
-  /** Arbitrary, user-defined tags on this action. */
-  tags?: StringList | undefined;
   /** A list of actions that this action depends on. */
   dependencyTargets?: TargetList | undefined;
+  /** Arbitrary, user-defined tags on this action. */
+  tags?: StringList | undefined;
+  /** Whether this action is disabled (i.e. should not be run). */
+  disabled?: boolean | undefined;
 }
-/** Describes a column. */
-export interface ColumnDescriptor {
-  /** A list of BigQuery policy tags that will be applied to the column. */
-  bigqueryPolicyTags?: StringList | undefined;
-  /** A textual description of the column. */
-  description?: string | undefined;
-  /** The identifier for the column. Each entry in `path` represents one level of nesting. */
-  path?: StringList | undefined;
-}
-export type ColumnDescriptorList = Array<ColumnDescriptor>;
-/** Describes a relation and its columns. */
-export interface RelationDescriptor {
-  /** A set of BigQuery labels that should be applied to the relation. */
-  bigqueryLabels?: StringMap | undefined;
-  /** A text description of the relation. */
-  description?: string | undefined;
-  /** A list of descriptions of columns within the relation. */
-  columns?: ColumnDescriptorList | undefined;
+/** Represents a notebook. */
+export interface Notebook {
+  /** Whether this action is disabled (i.e. should not be run). */
+  disabled?: boolean | undefined;
+  /** The contents of the notebook. */
+  contents?: string | undefined;
+  /** A list of actions that this action depends on. */
+  dependencyTargets?: TargetList | undefined;
+  /** Arbitrary, user-defined tags on this action. */
+  tags?: StringList | undefined;
 }
 /** Represents an assertion upon a SQL query which is required return zero rows. */
 export interface Assertion {
+  /** A list of actions that this action depends on. */
+  dependencyTargets?: TargetList | undefined;
   /** The SELECT query which must return zero rows in order for this assertion to succeed. */
   selectQuery?: string | undefined;
   /** Descriptor for the assertion's automatically-generated view and its columns. */
   relationDescriptor?: RelationDescriptor | undefined;
   /** Arbitrary, user-defined tags on this action. */
   tags?: StringList | undefined;
-  /** Whether this action is disabled (i.e. should not be run). */
-  disabled?: boolean | undefined;
-  /** A list of actions that this action depends on. */
-  dependencyTargets?: TargetList | undefined;
   /** The parent action of this assertion. Only set if this assertion was automatically generated. */
   parentAction?: Target | undefined;
-}
-/** Represents a BigQuery unit test. */
-export interface BigQueryUnitTest {
-  /** Arbitrary, user-defined tags on this action. */
-  tags?: StringList | undefined;
-  /** Test query to execute. */
-  testQuery?: string | undefined;
-  /** The name of the unit test. */
-  displayName?: string | undefined;
   /** Whether this action is disabled (i.e. should not be run). */
   disabled?: boolean | undefined;
-  /** Expected output query to compare against the test query. */
-  expectedOutputQuery?: string | undefined;
-  /** A list of actions that this action depends on. */
-  dependencyTargets?: TargetList | undefined;
-}
-/** Represents a relation which is not managed by Dataform but which may be referenced by Dataform actions. */
-export interface Declaration {
-  /** Descriptor for the relation and its columns. Used as documentation only, i.e. values here will result in no changes to the relation's metadata. */
-  relationDescriptor?: RelationDescriptor | undefined;
-}
-/** Represents a list of arbitrary database operations. */
-export interface Operations {
-  /** Descriptor for any output relation and its columns. Only set if `has_output` is true. */
-  relationDescriptor?: RelationDescriptor | undefined;
-  /** A list of arbitrary SQL statements that will be executed without alteration. */
-  queries?: StringList | undefined;
-  /** Arbitrary, user-defined tags on this action. */
-  tags?: StringList | undefined;
-  /** Whether these operations produce an output relation. */
-  hasOutput?: boolean | undefined;
-  /** A list of actions that this action depends on. */
-  dependencyTargets?: TargetList | undefined;
-  /** Whether this action is disabled (i.e. should not be run). */
-  disabled?: boolean | undefined;
-}
-export type RelationRelationTypeEnum =
-  | "RELATION_TYPE_UNSPECIFIED"
-  | "TABLE"
-  | "VIEW"
-  | "INCREMENTAL_TABLE"
-  | "MATERIALIZED_VIEW";
-/** Contains settings for relations of type `INCREMENTAL_TABLE`. */
-export interface IncrementalTableConfig {
-  /** SQL statements to be executed before inserting new rows into the relation. */
-  incrementalPreOperations?: StringList | undefined;
-  /** A SQL expression conditional used to limit the set of existing rows considered for a merge operation (see `unique_key_parts` for more information). */
-  updatePartitionFilter?: string | undefined;
-  /** The SELECT query which returns rows which should be inserted into the relation if it already exists and is not being refreshed. */
-  incrementalSelectQuery?: string | undefined;
-  /** A set of columns or SQL expressions used to define row uniqueness. If any duplicates are discovered (as defined by `unique_key_parts`), only the newly selected rows (as defined by `incremental_select_query`) will be included in the relation. */
-  uniqueKeyParts?: StringList | undefined;
-  /** SQL statements to be executed after inserting new rows into the relation. */
-  incrementalPostOperations?: StringList | undefined;
-  /** Whether this table should be protected from being refreshed. */
-  refreshDisabled?: boolean | undefined;
-}
-export type RelationFileFormatEnum = "FILE_FORMAT_UNSPECIFIED" | "PARQUET";
-export type RelationTableFormatEnum = "TABLE_FORMAT_UNSPECIFIED" | "ICEBERG";
-/** Represents a database relation. */
-export interface Relation {
-  /** Sets the partition expiration in days. */
-  partitionExpirationDays?: number | undefined;
-  /** The SELECT query which returns rows which this relation should contain. */
-  selectQuery?: string | undefined;
-  /** A list of actions that this action depends on. */
-  dependencyTargets?: TargetList | undefined;
-  /** Additional options that will be provided as key/value pairs into the options clause of a create table/view statement. See https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language for more information on which options are supported. */
-  additionalOptions?: StringMap | undefined;
-  /** The type of this relation. */
-  relationType?: RelationRelationTypeEnum | undefined;
-  /** Optional. The connection specifying the credentials to be used to read and write to external storage, such as Cloud Storage. The connection can have the form `{project}.{location}.{connection_id}` or `projects/{project}/locations/{location}/connections/{connection_id}`, or be set to DEFAULT. */
-  connection?: string | undefined;
-  /** Whether this action is disabled (i.e. should not be run). */
-  disabled?: boolean | undefined;
-  /** The SQL expression used to partition the relation. */
-  partitionExpression?: string | undefined;
-  /** Optional. The fully qualified location prefix of the external folder where table data is stored. The URI should be in the format `gs://bucket/path_to_table/`. */
-  storageUri?: string | undefined;
-  /** Descriptor for the relation and its columns. */
-  relationDescriptor?: RelationDescriptor | undefined;
-  /** Configures `INCREMENTAL_TABLE` settings for this relation. Only set if `relation_type` is `INCREMENTAL_TABLE`. */
-  incrementalTableConfig?: IncrementalTableConfig | undefined;
-  /** Optional. The file format for the BigQuery table. */
-  fileFormat?: RelationFileFormatEnum | undefined;
-  /** Optional. The table format for the BigQuery table. */
-  tableFormat?: RelationTableFormatEnum | undefined;
-  /** SQL statements to be executed before creating the relation. */
-  preOperations?: StringList | undefined;
-  /** Arbitrary, user-defined tags on this action. */
-  tags?: StringList | undefined;
-  /** A list of columns or SQL expressions used to cluster the table. */
-  clusterExpressions?: StringList | undefined;
-  /** Specifies whether queries on this table must include a predicate filter that filters on the partitioning column. */
-  requirePartitionFilter?: boolean | undefined;
-  /** SQL statements to be executed after creating the relation. */
-  postOperations?: StringList | undefined;
-}
-/** Represents a notebook. */
-export interface Notebook {
-  /** Arbitrary, user-defined tags on this action. */
-  tags?: StringList | undefined;
-  /** A list of actions that this action depends on. */
-  dependencyTargets?: TargetList | undefined;
-  /** Whether this action is disabled (i.e. should not be run). */
-  disabled?: boolean | undefined;
-  /** The contents of the notebook. */
-  contents?: string | undefined;
 }
 /** Represents a single Dataform action in a compilation result. */
 export interface CompilationResultAction {
-  /** The data preparation executed by this action. */
-  dataPreparation?: DataPreparation | undefined;
-  /** The assertion executed by this action. */
-  assertion?: Assertion | undefined;
-  /** The full path including filename in which this action is located, relative to the workspace root. */
-  filePath?: string | undefined;
-  /** The action's identifier if the project had been compiled without any overrides configured. Unique within the compilation result. */
-  canonicalTarget?: Target | undefined;
-  /** The unit test executed by this action. */
-  bigqueryUnitTest?: BigQueryUnitTest | undefined;
   /** The declaration declared by this action. */
   declaration?: Declaration | undefined;
-  /** The database operations executed by this action. */
-  operations?: Operations | undefined;
-  /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
-  internalMetadata?: string | undefined;
-  /** This action's identifier. Unique within the compilation result. */
-  target?: Target | undefined;
+  /** The action's identifier if the project had been compiled without any overrides configured. Unique within the compilation result. */
+  canonicalTarget?: Target | undefined;
   /** The database relation created/updated by this action. */
   relation?: Relation | undefined;
+  /** The unit test executed by this action. */
+  bigqueryUnitTest?: BigQueryUnitTest | undefined;
+  /** The database operations executed by this action. */
+  operations?: Operations | undefined;
+  /** The data preparation executed by this action. */
+  dataPreparation?: DataPreparation | undefined;
+  /** This action's identifier. Unique within the compilation result. */
+  target?: Target | undefined;
+  /** The full path including filename in which this action is located, relative to the workspace root. */
+  filePath?: string | undefined;
   /** The notebook executed by this action. */
   notebook?: Notebook | undefined;
+  /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
+  internalMetadata?: string | undefined;
+  /** The assertion executed by this action. */
+  assertion?: Assertion | undefined;
 }
 export type CompilationResultActionList = Array<CompilationResultAction>;
 /** `QueryCompilationResultActions` response message. */
@@ -1539,10 +1544,19 @@ export interface QueryCompilationResultActionsResponse {
 export interface QueryProjectsLocationsRepositoriesWorkflowInvocationsRequest {
   /** Optional. Maximum number of workflow invocations to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
-  /** Required. The workflow invocation's name. */
-  name: string;
   /** Optional. Page token received from a previous `QueryWorkflowInvocationActions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryWorkflowInvocationActions`, with the exception of `page_size`, must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Required. The workflow invocation's name. */
+  name: string;
+}
+/** Represents a workflow action that will run against a Notebook runtime. */
+export interface NotebookAction {
+  /** Output only. The ID of the Gemini Enterprise Agent Platform job that executed the notebook in contents and also the ID used for the outputs created in Google Cloud Storage buckets. Only set once the job has started to run. */
+  jobId?: string | undefined;
+  /** Output only. The code contents of a Notebook to be run. */
+  contents?: string | undefined;
+  /** Output only. The path to the notebook file in the repository. */
+  filePath?: string | undefined;
 }
 export type WorkflowInvocationActionStateEnum =
   | "PENDING"
@@ -1553,19 +1567,43 @@ export type WorkflowInvocationActionStateEnum =
   | "CANCELLED"
   | "FAILED"
   | "QUEUED";
+/** Represents a workflow action that will run a BigQuery unit test. */
+export interface BigQueryUnitTestAction {
+  /** Output only. SQL script for the expected results. */
+  expectedResultsSqlScript?: string | undefined;
+  /** Output only. SQL script for the actual results. */
+  actualResultsSqlScript?: string | undefined;
+  /** Output only. Total bytes billed for this action. Combined total for actual and expected jobs. */
+  totalBilledBytes?: string | undefined;
+  /** Output only. Total bytes processed for this action. Combined total for actual and expected jobs. */
+  totalProcessedBytes?: string | undefined;
+  /** Output only. Job ID for the actual results. */
+  actualResultsJobId?: string | undefined;
+  /** Output only. Job ID for the expected results. */
+  expectedResultsJobId?: string | undefined;
+}
 /** Represents a workflow action that will run against BigQuery. */
 export interface BigQueryAction {
-  /** Output only. The generated BigQuery SQL script that will be executed. */
-  sqlScript?: string | undefined;
   /** Output only. The ID of the BigQuery job that executed the SQL in sql_script. Only set once the job has started to run. */
   jobId?: string | undefined;
+  /** Output only. The generated BigQuery SQL script that will be executed. */
+  sqlScript?: string | undefined;
 }
-/** Simple load definition */
-export type ActionSimpleLoadMode = CancelOperationRequest;
 /** Load definition for incremental load modes */
 export type ActionIncrementalLoadMode = IncrementalLoadMode;
+/** Simple load definition */
+export type ActionSimpleLoadMode = CancelOperationRequest;
 /** Simplified load configuration for actions */
-export type ActionLoadConfig = LoadConfig;
+export interface ActionLoadConfig {
+  /** Insert records where the value exceeds the previous maximum value for a column in the destination table */
+  maximum?: IncrementalLoadMode | undefined;
+  /** Replace destination table */
+  replace?: CancelOperationRequest | undefined;
+  /** Append into destination table */
+  append?: CancelOperationRequest | undefined;
+  /** Insert records where the value of a column is not already present in the destination table */
+  unique?: IncrementalLoadMode | undefined;
+}
 /** Error table information, used to write error data into a BigQuery table. */
 export type ActionErrorTable = ErrorTable;
 /** Definition of a SQL Data Preparation */
@@ -1573,67 +1611,43 @@ export interface ActionSqlDefinition {
   /** The SQL query representing the data preparation steps. Formatted as a Pipe SQL query statement. */
   query?: string | undefined;
   /** Load configuration. */
-  loadConfig?: LoadConfig | undefined;
+  loadConfig?: ActionLoadConfig | undefined;
   /** Error table configuration, */
   errorTable?: ErrorTable | undefined;
 }
 /** Represents a workflow action that will run a Data Preparation. */
 export interface DataPreparationAction {
-  /** Output only. The ID of the BigQuery job that executed the SQL in sql_script. Only set once the job has started to run. */
-  jobId?: string | undefined;
-  /** SQL definition for a Data Preparation. Contains a SQL query and additional context information. */
-  contentsSql?: ActionSqlDefinition | undefined;
-  /** Output only. YAML representing the contents of the data preparation. Can be used to show the customer what the input was to their workflow. */
-  contentsYaml?: string | undefined;
   /** Output only. The generated BigQuery SQL script that will be executed. For reference only. */
   generatedSql?: string | undefined;
-}
-/** Represents a workflow action that will run against a Notebook runtime. */
-export interface NotebookAction {
-  /** Output only. The path to the notebook file in the repository. */
-  filePath?: string | undefined;
-  /** Output only. The ID of the Gemini Enterprise Agent Platform job that executed the notebook in contents and also the ID used for the outputs created in Google Cloud Storage buckets. Only set once the job has started to run. */
+  /** SQL definition for a Data Preparation. Contains a SQL query and additional context information. */
+  contentsSql?: ActionSqlDefinition | undefined;
+  /** Output only. The ID of the BigQuery job that executed the SQL in sql_script. Only set once the job has started to run. */
   jobId?: string | undefined;
-  /** Output only. The code contents of a Notebook to be run. */
-  contents?: string | undefined;
-}
-/** Represents a workflow action that will run a BigQuery unit test. */
-export interface BigQueryUnitTestAction {
-  /** Output only. Total bytes billed for this action. Combined total for actual and expected jobs. */
-  totalBilledBytes?: string | undefined;
-  /** Output only. Total bytes processed for this action. Combined total for actual and expected jobs. */
-  totalProcessedBytes?: string | undefined;
-  /** Output only. Job ID for the expected results. */
-  expectedResultsJobId?: string | undefined;
-  /** Output only. Job ID for the actual results. */
-  actualResultsJobId?: string | undefined;
-  /** Output only. SQL script for the actual results. */
-  actualResultsSqlScript?: string | undefined;
-  /** Output only. SQL script for the expected results. */
-  expectedResultsSqlScript?: string | undefined;
+  /** Output only. YAML representing the contents of the data preparation. Can be used to show the customer what the input was to their workflow. */
+  contentsYaml?: string | undefined;
 }
 /** Represents a single action in a workflow invocation. */
 export interface WorkflowInvocationAction {
   /** Output only. This action's timing details. `start_time` will be set if the action is in [RUNNING, SUCCEEDED, CANCELLED, FAILED] state. `end_time` will be set if the action is in [SUCCEEDED, CANCELLED, FAILED] state. */
   invocationTiming?: Interval | undefined;
+  /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
+  internalMetadata?: string | undefined;
+  /** Output only. If and only if action's state is FAILED a failure reason is set. */
+  failureReason?: string | undefined;
+  /** Output only. The workflow action's notebook action details. */
+  notebookAction?: NotebookAction | undefined;
   /** Output only. This action's current state. */
   state?: WorkflowInvocationActionStateEnum | undefined;
+  /** Output only. The workflow action's unit test details. */
+  bigqueryUnitTestAction?: BigQueryUnitTestAction | undefined;
   /** Output only. The workflow action's bigquery action details. */
   bigqueryAction?: BigQueryAction | undefined;
   /** Output only. The action's identifier if the project had been compiled without any overrides configured. Unique within the compilation result. */
   canonicalTarget?: Target | undefined;
   /** Output only. The workflow action's data preparation action details. */
   dataPreparationAction?: DataPreparationAction | undefined;
-  /** Output only. If and only if action's state is FAILED a failure reason is set. */
-  failureReason?: string | undefined;
   /** Output only. This action's identifier. Unique within the workflow invocation. */
   target?: Target | undefined;
-  /** Output only. The workflow action's notebook action details. */
-  notebookAction?: NotebookAction | undefined;
-  /** Output only. The workflow action's unit test details. */
-  bigqueryUnitTestAction?: BigQueryUnitTestAction | undefined;
-  /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
-  internalMetadata?: string | undefined;
 }
 export type WorkflowInvocationActionList = Array<WorkflowInvocationAction>;
 /** `QueryWorkflowInvocationActions` response message. */
@@ -1644,34 +1658,34 @@ export interface QueryWorkflowInvocationActionsResponse {
   workflowInvocationActions?: WorkflowInvocationActionList | undefined;
 }
 export interface QueryUserRootContentsProjectsLocationsRequest {
-  /** Required. Location of the user root folder to list contents for. Format: projects/*\/locations/* */
-  location: string;
+  /** Optional. Page token received from a previous `QueryUserRootContents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryUserRootFolderContents`, with the exception of `page_size`, must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Optional. Maximum number of paths to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Optional. Field to additionally sort results by. Will order Folders before Repositories, and then by `order_by` in ascending order. Supported keywords: display_name (default), created_at, last_modified_at. Examples: * `orderBy="display_name"` * `orderBy="display_name desc"` */
   orderBy?: string | undefined;
-  /** Optional. Page token received from a previous `QueryUserRootContents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryUserRootFolderContents`, with the exception of `page_size`, must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. Optional filtering for the returned list. Filtering is currently only supported on the `display_name` field. Example: * `filter="display_name="MyFolder""` */
   filter?: string | undefined;
+  /** Required. Location of the user root folder to list contents for. Format: projects/*\/locations/* */
+  location: string;
 }
 /** Represents a single content entry. */
 export type RootContentsEntry = TeamFolderContentsEntry;
 export type RootContentsEntryList = Array<TeamFolderContentsEntry>;
 /** `QueryUserRootContents` response message. */
 export interface QueryUserRootContentsResponse {
-  /** List of entries in the folder. */
-  entries?: RootContentsEntryList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** List of entries in the folder. */
+  entries?: RootContentsEntryList | undefined;
 }
 export interface ReadFileProjectsLocationsRepositoriesRequest {
   /** Required. The repository's name. */
   name: string;
-  /** Optional. The commit SHA for the commit to read from. If unset, the file will be read from HEAD. */
-  commitSha?: string | undefined;
   /** Required. Full file path to read including filename, from repository root. */
   path?: string | undefined;
+  /** Optional. The commit SHA for the commit to read from. If unset, the file will be read from HEAD. */
+  commitSha?: string | undefined;
 }
 /** `ReadRepositoryFile` response message. */
 export interface ReadRepositoryFileResponse {
@@ -1681,10 +1695,10 @@ export interface ReadRepositoryFileResponse {
 export interface ReadFileProjectsLocationsRepositoriesWorkspacesRequest {
   /** Required. The file's full path including filename, relative to the workspace root. */
   path?: string | undefined;
-  /** Required. The workspace's name. */
-  workspace: string;
   /** Optional. The Git revision of the file to return. If left empty, the current contents of `path` will be returned. */
   revision?: string | undefined;
+  /** Required. The workspace's name. */
+  workspace: string;
 }
 /** `ReadFile` response message. */
 export interface ReadFileResponse {
@@ -1724,31 +1738,31 @@ export interface ResetProjectsLocationsRepositoriesWorkspacesRequest extends Res
 /** `ResetWorkspaceChanges` response message. */
 export interface ResetWorkspaceChangesResponse {}
 export interface SearchFilesProjectsLocationsRepositoriesWorkspacesRequest {
+  /** Optional. Optional filter for the returned list in filtering format. Filtering is only currently supported on the `path` field. See https://google.aip.dev/160 for details. */
+  filter?: string | undefined;
   /** Optional. Maximum number of search results to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Optional. Page token received from a previous `SearchFilesRequest` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `SearchFilesRequest`, with the exception of `page_size`, must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** Optional. Optional filter for the returned list in filtering format. Filtering is only currently supported on the `path` field. See https://google.aip.dev/160 for details. */
-  filter?: string | undefined;
   /** Required. The workspace's name. */
   workspace: string;
-}
-/** Client-facing representation of a file entry in search results. */
-export interface FileSearchResult {
-  /** File system path relative to the file tree root. */
-  path?: string | undefined;
 }
 /** Client-facing representation of a directory entry in search results. */
 export interface DirectorySearchResult {
   /** File system path relative to the workspace root. */
   path?: string | undefined;
 }
+/** Client-facing representation of a file entry in search results. */
+export interface FileSearchResult {
+  /** File system path relative to the file tree root. */
+  path?: string | undefined;
+}
 /** Client-facing representation of a search result entry. */
 export interface SearchResult {
-  /** Details when search result is a file. */
-  file?: FileSearchResult | undefined;
   /** Details when search result is a directory. */
   directory?: DirectorySearchResult | undefined;
+  /** Details when search result is a file. */
+  file?: FileSearchResult | undefined;
 }
 export type SearchResultList = Array<SearchResult>;
 /** Client-facing representation of a file search response. */
@@ -1761,14 +1775,14 @@ export interface SearchFilesResponse {
 export interface SearchProjectsLocationsTeamFoldersRequest {
   /** Required. Location in which to query TeamFolders. Format: `projects/*\/locations/*`. */
   location: string;
-  /** Optional. Maximum number of `TeamFolders` to return. The server may return fewer items than requested. If unspecified, the server will pick a default of `page_size` = 50. */
-  pageSize?: number | undefined;
-  /** Optional. Page token received from a previous `SearchTeamFolders` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `SearchTeamFolders`, with the exception of `page_size`, must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. Optional filtering for the returned list. Filtering is currently only supported on the `display_name` field. Example: * `filter="display_name="MyFolder""` */
   filter?: string | undefined;
   /** Optional. Field to additionally sort results by. Supported keywords: `display_name` (default), `create_time`, `last_modified_time`. Examples: * `orderBy="display_name"` * `orderBy="display_name desc"` */
   orderBy?: string | undefined;
+  /** Optional. Maximum number of `TeamFolders` to return. The server may return fewer items than requested. If unspecified, the server will pick a default of `page_size` = 50. */
+  pageSize?: number | undefined;
+  /** Optional. Page token received from a previous `SearchTeamFolders` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `SearchTeamFolders`, with the exception of `page_size`, must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 /** Represents a single content entry. */
 export interface TeamFolderSearchResult {
@@ -1838,10 +1852,10 @@ export interface UpdateConfigProjectsLocationsRequest extends Omit<Config, "name
 }
 /** `WriteFile` request message. */
 export interface WriteFileRequest {
-  /** Required. The file's contents. */
-  contents?: string | undefined;
   /** Required. The file. */
   path?: string | undefined;
+  /** Required. The file's contents. */
+  contents?: string | undefined;
 }
 export interface WriteFileProjectsLocationsRepositoriesWorkspacesRequest extends WriteFileRequest {
   /** Required. The workspace's name. */
@@ -1862,8 +1876,8 @@ export const cancelProjectsLocationsOperations: API.OperationMethod<
   CancelProjectsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<CancelProjectsLocationsOperationsRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<Empty>,
+  input: __S(1440, __c45, 0) as any as S.Schema<CancelProjectsLocationsOperationsRequest>,
+  output: __S(1472, __c46, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1886,11 +1900,11 @@ export const cancelProjectsLocationsRepositoriesWorkflowInvocations: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    912,
+    1824,
     __c57,
     0,
   ) as any as S.Schema<CancelProjectsLocationsRepositoriesWorkflowInvocationsRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<CancelWorkflowInvocationResponse>,
+  output: __S(1472, __c46, 0) as any as S.Schema<CancelWorkflowInvocationResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1912,8 +1926,8 @@ export const commitProjectsLocationsRepositories: API.OperationMethod<
   CommitProjectsLocationsRepositoriesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1108, __c69, 4) as any as S.Schema<CommitProjectsLocationsRepositoriesRequest>,
-  output: __S(1109, __c69, 5) as any as S.Schema<CommitRepositoryChangesResponse>,
+  input: __S(2244, __c70, 4) as any as S.Schema<CommitProjectsLocationsRepositoriesRequest>,
+  output: __S(2245, __c70, 5) as any as S.Schema<CommitRepositoryChangesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1936,11 +1950,11 @@ export const commitProjectsLocationsRepositoriesWorkspaces: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1329,
-    __c83,
+    2689,
+    __c84,
     1,
   ) as any as S.Schema<CommitProjectsLocationsRepositoriesWorkspacesRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<CommitWorkspaceChangesResponse>,
+  output: __S(1472, __c46, 0) as any as S.Schema<CommitWorkspaceChangesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1961,11 +1975,11 @@ export const computeAccessTokenStatusProjectsLocationsRepositories: API.Operatio
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1568,
-    __c98,
+    3168,
+    __c99,
     0,
   ) as any as S.Schema<ComputeAccessTokenStatusProjectsLocationsRepositoriesRequest>,
-  output: __S(1569, __c98, 1) as any as S.Schema<ComputeRepositoryAccessTokenStatusResponse>,
+  output: __S(3169, __c99, 1) as any as S.Schema<ComputeRepositoryAccessTokenStatusResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1988,11 +2002,11 @@ export const createLongRunningProjectsLocationsRepositoriesCompilationResults: A
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1776,
-    __c111,
+    3584,
+    __c112,
     0,
   ) as any as S.Schema<CreateLongRunningProjectsLocationsRepositoriesCompilationResultsRequest>,
-  output: __S(1856, __c116, 0) as any as S.Schema<Operation>,
+  output: __S(3744, __c117, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2019,7 +2033,7 @@ export const createLongRunningProjectsLocationsRepositoriesWorkspaces: API.Opera
     __c0,
     0,
   ) as any as S.Schema<CreateLongRunningProjectsLocationsRepositoriesWorkspacesRequest>,
-  output: __S(1856, __c116, 0) as any as S.Schema<Operation>,
+  output: __S(3744, __c117, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2041,8 +2055,8 @@ export const createProjectsLocationsFolders: API.OperationMethod<
   CreateProjectsLocationsFoldersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<CreateProjectsLocationsFoldersRequest>,
-  output: __S(48, __c3, 0) as any as S.Schema<Folder>,
+  input: __S(64, __c2, 0) as any as S.Schema<CreateProjectsLocationsFoldersRequest>,
+  output: __S(96, __c3, 0) as any as S.Schema<Folder>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2064,8 +2078,8 @@ export const createProjectsLocationsRepositories: API.OperationMethod<
   CreateProjectsLocationsRepositoriesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<CreateProjectsLocationsRepositoriesRequest>,
-  output: __S(100, __c6, 4) as any as S.Schema<Repository>,
+  input: __S(128, __c4, 0) as any as S.Schema<CreateProjectsLocationsRepositoriesRequest>,
+  output: __S(196, __c6, 4) as any as S.Schema<Repository>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2088,11 +2102,11 @@ export const createProjectsLocationsRepositoriesCompilationResults: API.Operatio
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    112,
+    224,
     __c7,
     0,
   ) as any as S.Schema<CreateProjectsLocationsRepositoriesCompilationResultsRequest>,
-  output: __S(1939, __c121, 3) as any as S.Schema<CompilationResult>,
+  output: __S(3907, __c122, 3) as any as S.Schema<CompilationResult>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2115,11 +2129,11 @@ export const createProjectsLocationsRepositoriesReleaseConfigs: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    128,
+    256,
     __c8,
     0,
   ) as any as S.Schema<CreateProjectsLocationsRepositoriesReleaseConfigsRequest>,
-  output: __S(146, __c9, 2) as any as S.Schema<ReleaseConfig>,
+  output: __S(290, __c9, 2) as any as S.Schema<ReleaseConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2142,11 +2156,11 @@ export const createProjectsLocationsRepositoriesWorkflowConfigs: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    160,
+    320,
     __c10,
     0,
   ) as any as S.Schema<CreateProjectsLocationsRepositoriesWorkflowConfigsRequest>,
-  output: __S(210, __c13, 2) as any as S.Schema<WorkflowConfig>,
+  output: __S(418, __c13, 2) as any as S.Schema<WorkflowConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2169,11 +2183,11 @@ export const createProjectsLocationsRepositoriesWorkflowInvocations: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    224,
+    448,
     __c14,
     0,
   ) as any as S.Schema<CreateProjectsLocationsRepositoriesWorkflowInvocationsRequest>,
-  output: __S(240, __c15, 0) as any as S.Schema<WorkflowInvocation>,
+  output: __S(480, __c15, 0) as any as S.Schema<WorkflowInvocation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2196,11 +2210,11 @@ export const createProjectsLocationsRepositoriesWorkspaces: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    272,
+    544,
     __c17,
     0,
   ) as any as S.Schema<CreateProjectsLocationsRepositoriesWorkspacesRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<Workspace>,
+  output: __S(32, __c1, 0) as any as S.Schema<Workspace>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2222,8 +2236,8 @@ export const createProjectsLocationsTeamFolders: API.OperationMethod<
   CreateProjectsLocationsTeamFoldersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<CreateProjectsLocationsTeamFoldersRequest>,
-  output: __S(304, __c19, 0) as any as S.Schema<TeamFolder>,
+  input: __S(576, __c18, 0) as any as S.Schema<CreateProjectsLocationsTeamFoldersRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<TeamFolder>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2245,8 +2259,8 @@ export const deleteProjectsLocationsFolders: API.OperationMethod<
   DeleteProjectsLocationsFoldersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<DeleteProjectsLocationsFoldersRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<Empty>,
+  input: __S(640, __c20, 0) as any as S.Schema<DeleteProjectsLocationsFoldersRequest>,
+  output: __S(1472, __c46, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2268,8 +2282,8 @@ export const deleteProjectsLocationsOperations: API.OperationMethod<
   DeleteProjectsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<DeleteProjectsLocationsOperationsRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<Empty>,
+  input: __S(672, __c21, 0) as any as S.Schema<DeleteProjectsLocationsOperationsRequest>,
+  output: __S(1472, __c46, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2291,8 +2305,8 @@ export const deleteProjectsLocationsRepositories: API.OperationMethod<
   DeleteProjectsLocationsRepositoriesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<DeleteProjectsLocationsRepositoriesRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<Empty>,
+  input: __S(704, __c22, 0) as any as S.Schema<DeleteProjectsLocationsRepositoriesRequest>,
+  output: __S(1472, __c46, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2315,11 +2329,11 @@ export const deleteProjectsLocationsRepositoriesReleaseConfigs: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    368,
+    736,
     __c23,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsRepositoriesReleaseConfigsRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<Empty>,
+  output: __S(1472, __c46, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2342,11 +2356,11 @@ export const deleteProjectsLocationsRepositoriesWorkflowConfigs: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    384,
+    768,
     __c24,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsRepositoriesWorkflowConfigsRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<Empty>,
+  output: __S(1472, __c46, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2369,11 +2383,11 @@ export const deleteProjectsLocationsRepositoriesWorkflowInvocations: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    400,
+    800,
     __c25,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsRepositoriesWorkflowInvocationsRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<Empty>,
+  output: __S(1472, __c46, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2396,11 +2410,11 @@ export const deleteProjectsLocationsRepositoriesWorkspaces: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    416,
+    832,
     __c26,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsRepositoriesWorkspacesRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<Empty>,
+  output: __S(1472, __c46, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2422,8 +2436,8 @@ export const deleteProjectsLocationsTeamFolders: API.OperationMethod<
   DeleteProjectsLocationsTeamFoldersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<DeleteProjectsLocationsTeamFoldersRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<Empty>,
+  input: __S(864, __c27, 0) as any as S.Schema<DeleteProjectsLocationsTeamFoldersRequest>,
+  output: __S(1472, __c46, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2445,8 +2459,8 @@ export const deleteTreeProjectsLocationsFolders: API.OperationMethod<
   DeleteTreeProjectsLocationsFoldersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<DeleteTreeProjectsLocationsFoldersRequest>,
-  output: __S(1856, __c116, 0) as any as S.Schema<Operation>,
+  input: __S(896, __c28, 0) as any as S.Schema<DeleteTreeProjectsLocationsFoldersRequest>,
+  output: __S(3744, __c117, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2468,8 +2482,8 @@ export const deleteTreeProjectsLocationsTeamFolders: API.OperationMethod<
   DeleteTreeProjectsLocationsTeamFoldersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<DeleteTreeProjectsLocationsTeamFoldersRequest>,
-  output: __S(1856, __c116, 0) as any as S.Schema<Operation>,
+  input: __S(960, __c30, 0) as any as S.Schema<DeleteTreeProjectsLocationsTeamFoldersRequest>,
+  output: __S(3744, __c117, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2490,11 +2504,11 @@ export const fetchFileDiffProjectsLocationsRepositoriesWorkspaces: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    496,
+    992,
     __c31,
     0,
   ) as any as S.Schema<FetchFileDiffProjectsLocationsRepositoriesWorkspacesRequest>,
-  output: __S(497, __c31, 1) as any as S.Schema<FetchFileDiffResponse>,
+  output: __S(993, __c31, 1) as any as S.Schema<FetchFileDiffResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2515,11 +2529,11 @@ export const fetchFileGitStatusesProjectsLocationsRepositoriesWorkspaces: API.Op
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    512,
+    1024,
     __c32,
     0,
   ) as any as S.Schema<FetchFileGitStatusesProjectsLocationsRepositoriesWorkspacesRequest>,
-  output: __S(515, __c32, 3) as any as S.Schema<FetchFileGitStatusesResponse>,
+  output: __S(1027, __c32, 3) as any as S.Schema<FetchFileGitStatusesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2540,11 +2554,11 @@ export const fetchGitAheadBehindProjectsLocationsRepositoriesWorkspaces: API.Ope
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    528,
+    1056,
     __c33,
     0,
   ) as any as S.Schema<FetchGitAheadBehindProjectsLocationsRepositoriesWorkspacesRequest>,
-  output: __S(529, __c33, 1) as any as S.Schema<FetchGitAheadBehindResponse>,
+  output: __S(1057, __c33, 1) as any as S.Schema<FetchGitAheadBehindResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2562,8 +2576,8 @@ export const fetchHistoryProjectsLocationsRepositories: API.PaginatedOperationMe
   GcpOpContext,
   FetchRepositoryHistoryResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<FetchHistoryProjectsLocationsRepositoriesRequest>,
-  output: __S(547, __c34, 3) as any as S.Schema<FetchRepositoryHistoryResponse>,
+  input: __S(1088, __c34, 0) as any as S.Schema<FetchHistoryProjectsLocationsRepositoriesRequest>,
+  output: __S(1091, __c34, 3) as any as S.Schema<FetchRepositoryHistoryResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2585,11 +2599,11 @@ export const fetchRemoteBranchesProjectsLocationsRepositories: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    560,
+    1120,
     __c35,
     0,
   ) as any as S.Schema<FetchRemoteBranchesProjectsLocationsRepositoriesRequest>,
-  output: __S(561, __c35, 1) as any as S.Schema<FetchRemoteBranchesResponse>,
+  output: __S(1121, __c35, 1) as any as S.Schema<FetchRemoteBranchesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2606,8 +2620,8 @@ export const getConfigProjectsLocations: API.OperationMethod<
   GetConfigProjectsLocationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<GetConfigProjectsLocationsRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<Config>,
+  input: __S(1152, __c36, 0) as any as S.Schema<GetConfigProjectsLocationsRequest>,
+  output: __S(1184, __c37, 0) as any as S.Schema<Config>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2624,8 +2638,8 @@ export const getIamPolicyProjectsLocationsFolders: API.OperationMethod<
   GetIamPolicyProjectsLocationsFoldersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<GetIamPolicyProjectsLocationsFoldersRequest>,
-  output: __S(627, __c39, 3) as any as S.Schema<Policy>,
+  input: __S(1216, __c38, 0) as any as S.Schema<GetIamPolicyProjectsLocationsFoldersRequest>,
+  output: __S(1251, __c39, 3) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2642,8 +2656,8 @@ export const getIamPolicyProjectsLocationsRepositories: API.OperationMethod<
   GetIamPolicyProjectsLocationsRepositoriesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<GetIamPolicyProjectsLocationsRepositoriesRequest>,
-  output: __S(627, __c39, 3) as any as S.Schema<Policy>,
+  input: __S(1280, __c40, 0) as any as S.Schema<GetIamPolicyProjectsLocationsRepositoriesRequest>,
+  output: __S(1251, __c39, 3) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2664,11 +2678,11 @@ export const getIamPolicyProjectsLocationsRepositoriesWorkspaces: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    656,
+    1312,
     __c41,
     0,
   ) as any as S.Schema<GetIamPolicyProjectsLocationsRepositoriesWorkspacesRequest>,
-  output: __S(627, __c39, 3) as any as S.Schema<Policy>,
+  output: __S(1251, __c39, 3) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2685,8 +2699,8 @@ export const getIamPolicyProjectsLocationsTeamFolders: API.OperationMethod<
   GetIamPolicyProjectsLocationsTeamFoldersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<GetIamPolicyProjectsLocationsTeamFoldersRequest>,
-  output: __S(627, __c39, 3) as any as S.Schema<Policy>,
+  input: __S(1344, __c42, 0) as any as S.Schema<GetIamPolicyProjectsLocationsTeamFoldersRequest>,
+  output: __S(1251, __c39, 3) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2703,8 +2717,8 @@ export const getProjectsLocations: API.OperationMethod<
   GetProjectsLocationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<GetProjectsLocationsRequest>,
-  output: __S(704, __c44, 0) as any as S.Schema<Location>,
+  input: __S(1376, __c43, 0) as any as S.Schema<GetProjectsLocationsRequest>,
+  output: __S(1408, __c44, 0) as any as S.Schema<Location>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2721,8 +2735,8 @@ export const getProjectsLocationsFolders: API.OperationMethod<
   GetProjectsLocationsFoldersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<GetProjectsLocationsFoldersRequest>,
-  output: __S(48, __c3, 0) as any as S.Schema<Folder>,
+  input: __S(1504, __c47, 0) as any as S.Schema<GetProjectsLocationsFoldersRequest>,
+  output: __S(96, __c3, 0) as any as S.Schema<Folder>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2739,8 +2753,8 @@ export const getProjectsLocationsOperations: API.OperationMethod<
   GetProjectsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<GetProjectsLocationsOperationsRequest>,
-  output: __S(1856, __c116, 0) as any as S.Schema<Operation>,
+  input: __S(1536, __c48, 0) as any as S.Schema<GetProjectsLocationsOperationsRequest>,
+  output: __S(3744, __c117, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2757,8 +2771,8 @@ export const getProjectsLocationsRepositories: API.OperationMethod<
   GetProjectsLocationsRepositoriesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<GetProjectsLocationsRepositoriesRequest>,
-  output: __S(100, __c6, 4) as any as S.Schema<Repository>,
+  input: __S(1568, __c49, 0) as any as S.Schema<GetProjectsLocationsRepositoriesRequest>,
+  output: __S(196, __c6, 4) as any as S.Schema<Repository>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2779,11 +2793,11 @@ export const getProjectsLocationsRepositoriesCompilationResults: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    800,
+    1600,
     __c50,
     0,
   ) as any as S.Schema<GetProjectsLocationsRepositoriesCompilationResultsRequest>,
-  output: __S(1939, __c121, 3) as any as S.Schema<CompilationResult>,
+  output: __S(3907, __c122, 3) as any as S.Schema<CompilationResult>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2801,11 +2815,11 @@ export const getProjectsLocationsRepositoriesReleaseConfigs: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    816,
+    1632,
     __c51,
     0,
   ) as any as S.Schema<GetProjectsLocationsRepositoriesReleaseConfigsRequest>,
-  output: __S(146, __c9, 2) as any as S.Schema<ReleaseConfig>,
+  output: __S(290, __c9, 2) as any as S.Schema<ReleaseConfig>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2826,11 +2840,11 @@ export const getProjectsLocationsRepositoriesWorkflowConfigs: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    832,
+    1664,
     __c52,
     0,
   ) as any as S.Schema<GetProjectsLocationsRepositoriesWorkflowConfigsRequest>,
-  output: __S(210, __c13, 2) as any as S.Schema<WorkflowConfig>,
+  output: __S(418, __c13, 2) as any as S.Schema<WorkflowConfig>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2851,11 +2865,11 @@ export const getProjectsLocationsRepositoriesWorkflowInvocations: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    848,
+    1696,
     __c53,
     0,
   ) as any as S.Schema<GetProjectsLocationsRepositoriesWorkflowInvocationsRequest>,
-  output: __S(240, __c15, 0) as any as S.Schema<WorkflowInvocation>,
+  output: __S(480, __c15, 0) as any as S.Schema<WorkflowInvocation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2872,8 +2886,8 @@ export const getProjectsLocationsRepositoriesWorkspaces: API.OperationMethod<
   GetProjectsLocationsRepositoriesWorkspacesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<GetProjectsLocationsRepositoriesWorkspacesRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<Workspace>,
+  input: __S(1728, __c54, 0) as any as S.Schema<GetProjectsLocationsRepositoriesWorkspacesRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<Workspace>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2890,8 +2904,8 @@ export const getProjectsLocationsTeamFolders: API.OperationMethod<
   GetProjectsLocationsTeamFoldersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<GetProjectsLocationsTeamFoldersRequest>,
-  output: __S(304, __c19, 0) as any as S.Schema<TeamFolder>,
+  input: __S(1760, __c55, 0) as any as S.Schema<GetProjectsLocationsTeamFoldersRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<TeamFolder>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2914,11 +2928,11 @@ export const installNpmPackagesProjectsLocationsRepositoriesWorkspaces: API.Oper
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    897,
+    1793,
     __c56,
     1,
   ) as any as S.Schema<InstallNpmPackagesProjectsLocationsRepositoriesWorkspacesRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<InstallNpmPackagesResponse>,
+  output: __S(1472, __c46, 0) as any as S.Schema<InstallNpmPackagesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2936,8 +2950,8 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   GcpOpContext,
   ListLocationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<ListProjectsLocationsRequest>,
-  output: __S(930, __c58, 2) as any as S.Schema<ListLocationsResponse>,
+  input: __S(1856, __c58, 0) as any as S.Schema<ListProjectsLocationsRequest>,
+  output: __S(1858, __c58, 2) as any as S.Schema<ListLocationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2956,8 +2970,8 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   GcpOpContext,
   ListOperationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
-  output: __S(946, __c59, 2) as any as S.Schema<ListOperationsResponse>,
+  input: __S(1888, __c59, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
+  output: __S(1890, __c59, 2) as any as S.Schema<ListOperationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2976,8 +2990,8 @@ export const listProjectsLocationsRepositories: API.PaginatedOperationMethod<
   GcpOpContext,
   ListRepositoriesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<ListProjectsLocationsRepositoriesRequest>,
-  output: __S(962, __c60, 2) as any as S.Schema<ListRepositoriesResponse>,
+  input: __S(1920, __c60, 0) as any as S.Schema<ListProjectsLocationsRepositoriesRequest>,
+  output: __S(1922, __c60, 2) as any as S.Schema<ListRepositoriesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3000,11 +3014,11 @@ export const listProjectsLocationsRepositoriesCompilationResults: API.PaginatedO
   ListCompilationResultsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    976,
+    1952,
     __c61,
     0,
   ) as any as S.Schema<ListProjectsLocationsRepositoriesCompilationResultsRequest>,
-  output: __S(978, __c61, 2) as any as S.Schema<ListCompilationResultsResponse>,
+  output: __S(1954, __c61, 2) as any as S.Schema<ListCompilationResultsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3027,11 +3041,11 @@ export const listProjectsLocationsRepositoriesReleaseConfigs: API.PaginatedOpera
   ListReleaseConfigsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    992,
+    1984,
     __c62,
     0,
   ) as any as S.Schema<ListProjectsLocationsRepositoriesReleaseConfigsRequest>,
-  output: __S(994, __c62, 2) as any as S.Schema<ListReleaseConfigsResponse>,
+  output: __S(1986, __c62, 2) as any as S.Schema<ListReleaseConfigsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3054,11 +3068,11 @@ export const listProjectsLocationsRepositoriesWorkflowConfigs: API.PaginatedOper
   ListWorkflowConfigsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    1008,
+    2016,
     __c63,
     0,
   ) as any as S.Schema<ListProjectsLocationsRepositoriesWorkflowConfigsRequest>,
-  output: __S(1010, __c63, 2) as any as S.Schema<ListWorkflowConfigsResponse>,
+  output: __S(2018, __c63, 2) as any as S.Schema<ListWorkflowConfigsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3081,11 +3095,11 @@ export const listProjectsLocationsRepositoriesWorkflowInvocations: API.Paginated
   ListWorkflowInvocationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    1024,
+    2048,
     __c64,
     0,
   ) as any as S.Schema<ListProjectsLocationsRepositoriesWorkflowInvocationsRequest>,
-  output: __S(1026, __c64, 2) as any as S.Schema<ListWorkflowInvocationsResponse>,
+  output: __S(2050, __c64, 2) as any as S.Schema<ListWorkflowInvocationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3104,8 +3118,8 @@ export const listProjectsLocationsRepositoriesWorkspaces: API.PaginatedOperation
   GcpOpContext,
   ListWorkspacesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<ListProjectsLocationsRepositoriesWorkspacesRequest>,
-  output: __S(1042, __c65, 2) as any as S.Schema<ListWorkspacesResponse>,
+  input: __S(2080, __c65, 0) as any as S.Schema<ListProjectsLocationsRepositoriesWorkspacesRequest>,
+  output: __S(2082, __c65, 2) as any as S.Schema<ListWorkspacesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3129,11 +3143,11 @@ export const makeDirectoryProjectsLocationsRepositoriesWorkspaces: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1056,
+    2112,
     __c66,
     0,
   ) as any as S.Schema<MakeDirectoryProjectsLocationsRepositoriesWorkspacesRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<MakeDirectoryResponse>,
+  output: __S(1472, __c46, 0) as any as S.Schema<MakeDirectoryResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3156,11 +3170,11 @@ export const moveDirectoryProjectsLocationsRepositoriesWorkspaces: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1089,
+    2176,
     __c68,
-    1,
+    0,
   ) as any as S.Schema<MoveDirectoryProjectsLocationsRepositoriesWorkspacesRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<MoveDirectoryResponse>,
+  output: __S(1472, __c46, 0) as any as S.Schema<MoveDirectoryResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3183,11 +3197,11 @@ export const moveFileProjectsLocationsRepositoriesWorkspaces: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1153,
-    __c72,
-    1,
+    2336,
+    __c73,
+    0,
   ) as any as S.Schema<MoveFileProjectsLocationsRepositoriesWorkspacesRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<MoveFileResponse>,
+  output: __S(1472, __c46, 0) as any as S.Schema<MoveFileResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3209,8 +3223,8 @@ export const moveProjectsLocationsFolders: API.OperationMethod<
   MoveProjectsLocationsFoldersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c73, 0) as any as S.Schema<MoveProjectsLocationsFoldersRequest>,
-  output: __S(1856, __c116, 0) as any as S.Schema<Operation>,
+  input: __S(2368, __c74, 0) as any as S.Schema<MoveProjectsLocationsFoldersRequest>,
+  output: __S(3744, __c117, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3232,8 +3246,8 @@ export const moveProjectsLocationsRepositories: API.OperationMethod<
   MoveProjectsLocationsRepositoriesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1200, __c75, 0) as any as S.Schema<MoveProjectsLocationsRepositoriesRequest>,
-  output: __S(1856, __c116, 0) as any as S.Schema<Operation>,
+  input: __S(2432, __c76, 0) as any as S.Schema<MoveProjectsLocationsRepositoriesRequest>,
+  output: __S(3744, __c117, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3255,8 +3269,8 @@ export const patchProjectsLocationsFolders: API.OperationMethod<
   PatchProjectsLocationsFoldersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c76, 0) as any as S.Schema<PatchProjectsLocationsFoldersRequest>,
-  output: __S(48, __c3, 0) as any as S.Schema<Folder>,
+  input: __S(2464, __c77, 0) as any as S.Schema<PatchProjectsLocationsFoldersRequest>,
+  output: __S(96, __c3, 0) as any as S.Schema<Folder>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3278,8 +3292,8 @@ export const patchProjectsLocationsRepositories: API.OperationMethod<
   PatchProjectsLocationsRepositoriesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c77, 0) as any as S.Schema<PatchProjectsLocationsRepositoriesRequest>,
-  output: __S(100, __c6, 4) as any as S.Schema<Repository>,
+  input: __S(2496, __c78, 0) as any as S.Schema<PatchProjectsLocationsRepositoriesRequest>,
+  output: __S(196, __c6, 4) as any as S.Schema<Repository>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3302,11 +3316,11 @@ export const patchProjectsLocationsRepositoriesReleaseConfigs: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1248,
-    __c78,
+    2528,
+    __c79,
     0,
   ) as any as S.Schema<PatchProjectsLocationsRepositoriesReleaseConfigsRequest>,
-  output: __S(146, __c9, 2) as any as S.Schema<ReleaseConfig>,
+  output: __S(290, __c9, 2) as any as S.Schema<ReleaseConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3329,11 +3343,11 @@ export const patchProjectsLocationsRepositoriesWorkflowConfigs: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1264,
-    __c79,
+    2560,
+    __c80,
     0,
   ) as any as S.Schema<PatchProjectsLocationsRepositoriesWorkflowConfigsRequest>,
-  output: __S(210, __c13, 2) as any as S.Schema<WorkflowConfig>,
+  output: __S(418, __c13, 2) as any as S.Schema<WorkflowConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3355,8 +3369,8 @@ export const patchProjectsLocationsTeamFolders: API.OperationMethod<
   PatchProjectsLocationsTeamFoldersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c80, 0) as any as S.Schema<PatchProjectsLocationsTeamFoldersRequest>,
-  output: __S(304, __c19, 0) as any as S.Schema<TeamFolder>,
+  input: __S(2592, __c81, 0) as any as S.Schema<PatchProjectsLocationsTeamFoldersRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<TeamFolder>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3378,8 +3392,8 @@ export const pullProjectsLocationsRepositoriesWorkspaces: API.OperationMethod<
   PullProjectsLocationsRepositoriesWorkspacesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1297, __c81, 1) as any as S.Schema<PullProjectsLocationsRepositoriesWorkspacesRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<PullGitCommitsResponse>,
+  input: __S(2625, __c82, 1) as any as S.Schema<PullProjectsLocationsRepositoriesWorkspacesRequest>,
+  output: __S(1472, __c46, 0) as any as S.Schema<PullGitCommitsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3401,8 +3415,8 @@ export const pushProjectsLocationsRepositoriesWorkspaces: API.OperationMethod<
   PushProjectsLocationsRepositoriesWorkspacesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1313, __c82, 1) as any as S.Schema<PushProjectsLocationsRepositoriesWorkspacesRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<PushGitCommitsResponse>,
+  input: __S(2657, __c83, 1) as any as S.Schema<PushProjectsLocationsRepositoriesWorkspacesRequest>,
+  output: __S(1472, __c46, 0) as any as S.Schema<PushGitCommitsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3420,8 +3434,8 @@ export const queryContentsProjectsLocationsTeamFolders: API.PaginatedOperationMe
   GcpOpContext,
   QueryTeamFolderContentsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1360, __c85, 0) as any as S.Schema<QueryContentsProjectsLocationsTeamFoldersRequest>,
-  output: __S(1378, __c86, 2) as any as S.Schema<QueryTeamFolderContentsResponse>,
+  input: __S(2752, __c86, 0) as any as S.Schema<QueryContentsProjectsLocationsTeamFoldersRequest>,
+  output: __S(2786, __c87, 2) as any as S.Schema<QueryTeamFolderContentsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3444,11 +3458,11 @@ export const queryDirectoryContentsProjectsLocationsRepositories: API.PaginatedO
   QueryRepositoryDirectoryContentsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    1392,
-    __c87,
+    2816,
+    __c88,
     0,
   ) as any as S.Schema<QueryDirectoryContentsProjectsLocationsRepositoriesRequest>,
-  output: __S(1393, __c87, 1) as any as S.Schema<QueryRepositoryDirectoryContentsResponse>,
+  output: __S(2817, __c88, 1) as any as S.Schema<QueryRepositoryDirectoryContentsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3471,11 +3485,11 @@ export const queryDirectoryContentsProjectsLocationsRepositoriesWorkspaces: API.
   QueryDirectoryContentsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    1424,
-    __c89,
+    2880,
+    __c90,
     0,
   ) as any as S.Schema<QueryDirectoryContentsProjectsLocationsRepositoriesWorkspacesRequest>,
-  output: __S(1425, __c89, 1) as any as S.Schema<QueryDirectoryContentsResponse>,
+  output: __S(2881, __c90, 1) as any as S.Schema<QueryDirectoryContentsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3494,8 +3508,8 @@ export const queryFolderContentsProjectsLocationsFolders: API.PaginatedOperation
   GcpOpContext,
   QueryFolderContentsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1440, __c90, 0) as any as S.Schema<QueryFolderContentsProjectsLocationsFoldersRequest>,
-  output: __S(1378, __c86, 2) as any as S.Schema<QueryFolderContentsResponse>,
+  input: __S(2912, __c91, 0) as any as S.Schema<QueryFolderContentsProjectsLocationsFoldersRequest>,
+  output: __S(2915, __c91, 3) as any as S.Schema<QueryFolderContentsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3518,11 +3532,11 @@ export const queryProjectsLocationsRepositoriesCompilationResults: API.Paginated
   QueryCompilationResultActionsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    1456,
-    __c91,
+    2944,
+    __c92,
     0,
   ) as any as S.Schema<QueryProjectsLocationsRepositoriesCompilationResultsRequest>,
-  output: __S(1471, __c91, 15) as any as S.Schema<QueryCompilationResultActionsResponse>,
+  output: __S(2960, __c92, 16) as any as S.Schema<QueryCompilationResultActionsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3545,11 +3559,11 @@ export const queryProjectsLocationsRepositoriesWorkflowInvocations: API.Paginate
   QueryWorkflowInvocationActionsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    1488,
-    __c93,
+    3008,
+    __c94,
     0,
   ) as any as S.Schema<QueryProjectsLocationsRepositoriesWorkflowInvocationsRequest>,
-  output: __S(1496, __c93, 8) as any as S.Schema<QueryWorkflowInvocationActionsResponse>,
+  output: __S(3017, __c94, 9) as any as S.Schema<QueryWorkflowInvocationActionsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3568,8 +3582,8 @@ export const queryUserRootContentsProjectsLocations: API.PaginatedOperationMetho
   GcpOpContext,
   QueryUserRootContentsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1504, __c94, 0) as any as S.Schema<QueryUserRootContentsProjectsLocationsRequest>,
-  output: __S(1378, __c86, 2) as any as S.Schema<QueryUserRootContentsResponse>,
+  input: __S(3040, __c95, 0) as any as S.Schema<QueryUserRootContentsProjectsLocationsRequest>,
+  output: __S(2786, __c87, 2) as any as S.Schema<QueryUserRootContentsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3587,8 +3601,8 @@ export const readFileProjectsLocationsRepositories: API.OperationMethod<
   ReadFileProjectsLocationsRepositoriesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1520, __c95, 0) as any as S.Schema<ReadFileProjectsLocationsRepositoriesRequest>,
-  output: __S(1136, __c71, 0) as any as S.Schema<ReadRepositoryFileResponse>,
+  input: __S(3072, __c96, 0) as any as S.Schema<ReadFileProjectsLocationsRepositoriesRequest>,
+  output: __S(2304, __c72, 0) as any as S.Schema<ReadRepositoryFileResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3609,11 +3623,11 @@ export const readFileProjectsLocationsRepositoriesWorkspaces: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1536,
-    __c96,
+    3104,
+    __c97,
     0,
   ) as any as S.Schema<ReadFileProjectsLocationsRepositoriesWorkspacesRequest>,
-  output: __S(1537, __c96, 1) as any as S.Schema<ReadFileResponse>,
+  output: __S(3105, __c97, 1) as any as S.Schema<ReadFileResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3636,11 +3650,11 @@ export const removeDirectoryProjectsLocationsRepositoriesWorkspaces: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1552,
-    __c97,
+    3136,
+    __c98,
     0,
   ) as any as S.Schema<RemoveDirectoryProjectsLocationsRepositoriesWorkspacesRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<RemoveDirectoryResponse>,
+  output: __S(1472, __c46, 0) as any as S.Schema<RemoveDirectoryResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3663,11 +3677,11 @@ export const removeFileProjectsLocationsRepositoriesWorkspaces: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1584,
-    __c99,
+    3200,
+    __c100,
     0,
   ) as any as S.Schema<RemoveFileProjectsLocationsRepositoriesWorkspacesRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<RemoveFileResponse>,
+  output: __S(1472, __c46, 0) as any as S.Schema<RemoveFileResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3690,11 +3704,11 @@ export const resetProjectsLocationsRepositoriesWorkspaces: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1601,
-    __c100,
+    3233,
+    __c101,
     1,
   ) as any as S.Schema<ResetProjectsLocationsRepositoriesWorkspacesRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<ResetWorkspaceChangesResponse>,
+  output: __S(1472, __c46, 0) as any as S.Schema<ResetWorkspaceChangesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3716,11 +3730,11 @@ export const searchFilesProjectsLocationsRepositoriesWorkspaces: API.PaginatedOp
   SearchFilesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    1616,
-    __c101,
+    3264,
+    __c102,
     0,
   ) as any as S.Schema<SearchFilesProjectsLocationsRepositoriesWorkspacesRequest>,
-  output: __S(1619, __c101, 3) as any as S.Schema<SearchFilesResponse>,
+  output: __S(3267, __c102, 3) as any as S.Schema<SearchFilesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3739,8 +3753,8 @@ export const searchProjectsLocationsTeamFolders: API.PaginatedOperationMethod<
   GcpOpContext,
   SearchTeamFoldersResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1632, __c102, 0) as any as S.Schema<SearchProjectsLocationsTeamFoldersRequest>,
-  output: __S(1635, __c102, 3) as any as S.Schema<SearchTeamFoldersResponse>,
+  input: __S(3296, __c103, 0) as any as S.Schema<SearchProjectsLocationsTeamFoldersRequest>,
+  output: __S(3299, __c103, 3) as any as S.Schema<SearchTeamFoldersResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3763,8 +3777,8 @@ export const setIamPolicyProjectsLocationsFolders: API.OperationMethod<
   SetIamPolicyProjectsLocationsFoldersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1648, __c103, 0) as any as S.Schema<SetIamPolicyProjectsLocationsFoldersRequest>,
-  output: __S(627, __c39, 3) as any as S.Schema<Policy>,
+  input: __S(3328, __c104, 0) as any as S.Schema<SetIamPolicyProjectsLocationsFoldersRequest>,
+  output: __S(1251, __c39, 3) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3786,8 +3800,8 @@ export const setIamPolicyProjectsLocationsRepositories: API.OperationMethod<
   SetIamPolicyProjectsLocationsRepositoriesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1680, __c105, 0) as any as S.Schema<SetIamPolicyProjectsLocationsRepositoriesRequest>,
-  output: __S(627, __c39, 3) as any as S.Schema<Policy>,
+  input: __S(3392, __c106, 0) as any as S.Schema<SetIamPolicyProjectsLocationsRepositoriesRequest>,
+  output: __S(1251, __c39, 3) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3810,11 +3824,11 @@ export const setIamPolicyProjectsLocationsRepositoriesWorkspaces: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1696,
-    __c106,
+    3424,
+    __c107,
     0,
   ) as any as S.Schema<SetIamPolicyProjectsLocationsRepositoriesWorkspacesRequest>,
-  output: __S(627, __c39, 3) as any as S.Schema<Policy>,
+  output: __S(1251, __c39, 3) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3836,8 +3850,8 @@ export const setIamPolicyProjectsLocationsTeamFolders: API.OperationMethod<
   SetIamPolicyProjectsLocationsTeamFoldersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1712, __c107, 0) as any as S.Schema<SetIamPolicyProjectsLocationsTeamFoldersRequest>,
-  output: __S(627, __c39, 3) as any as S.Schema<Policy>,
+  input: __S(3456, __c108, 0) as any as S.Schema<SetIamPolicyProjectsLocationsTeamFoldersRequest>,
+  output: __S(1251, __c39, 3) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3859,8 +3873,8 @@ export const testIamPermissionsProjectsLocationsFolders: API.OperationMethod<
   TestIamPermissionsProjectsLocationsFoldersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c108, 0) as any as S.Schema<TestIamPermissionsProjectsLocationsFoldersRequest>,
-  output: __S(1744, __c109, 0) as any as S.Schema<TestIamPermissionsResponse>,
+  input: __S(3488, __c109, 0) as any as S.Schema<TestIamPermissionsProjectsLocationsFoldersRequest>,
+  output: __S(3520, __c110, 0) as any as S.Schema<TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3883,11 +3897,11 @@ export const testIamPermissionsProjectsLocationsRepositories: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1760,
-    __c110,
+    3552,
+    __c111,
     0,
   ) as any as S.Schema<TestIamPermissionsProjectsLocationsRepositoriesRequest>,
-  output: __S(1744, __c109, 0) as any as S.Schema<TestIamPermissionsResponse>,
+  output: __S(3520, __c110, 0) as any as S.Schema<TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3910,11 +3924,11 @@ export const testIamPermissionsProjectsLocationsRepositoriesWorkspaces: API.Oper
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1952,
-    __c122,
+    3936,
+    __c123,
     0,
   ) as any as S.Schema<TestIamPermissionsProjectsLocationsRepositoriesWorkspacesRequest>,
-  output: __S(1744, __c109, 0) as any as S.Schema<TestIamPermissionsResponse>,
+  output: __S(3520, __c110, 0) as any as S.Schema<TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3937,11 +3951,11 @@ export const testIamPermissionsProjectsLocationsTeamFolders: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1968,
-    __c123,
+    3968,
+    __c124,
     0,
   ) as any as S.Schema<TestIamPermissionsProjectsLocationsTeamFoldersRequest>,
-  output: __S(1744, __c109, 0) as any as S.Schema<TestIamPermissionsResponse>,
+  output: __S(3520, __c110, 0) as any as S.Schema<TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3963,8 +3977,8 @@ export const updateConfigProjectsLocations: API.OperationMethod<
   UpdateConfigProjectsLocationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c124, 0) as any as S.Schema<UpdateConfigProjectsLocationsRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<Config>,
+  input: __S(4000, __c125, 0) as any as S.Schema<UpdateConfigProjectsLocationsRequest>,
+  output: __S(1184, __c37, 0) as any as S.Schema<Config>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3987,11 +4001,11 @@ export const writeFileProjectsLocationsRepositoriesWorkspaces: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2001,
-    __c125,
+    4033,
+    __c126,
     1,
   ) as any as S.Schema<WriteFileProjectsLocationsRepositoriesWorkspacesRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<WriteFileResponse>,
+  output: __S(1472, __c46, 0) as any as S.Schema<WriteFileResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4006,7 +4020,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(16, __c1, 0),
+          __S(32, __c1, 0),
           S.Struct({
             parent: S.String.pipe(T.Label()),
             workspaceId: S.optional(S.String.pipe(T.Query())),
@@ -4026,12 +4040,12 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          name: S.optional(S.String),
-          privateResourceMetadata: S.optional(__S(1808, __c113, 0)),
-          dataEncryptionState: S.optional(__S(1792, __c112, 0)),
-          internalMetadata: S.optional(S.String),
           disableMoves: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          createTime: S.optional(S.String),
+          privateResourceMetadata: S.optional(__S(3648, __c114, 0)),
+          dataEncryptionState: S.optional(__S(3616, __c113, 0)),
+          internalMetadata: S.optional(S.String),
         }),
       ).annotate({ identifier: "Workspace" });
   }
@@ -4041,7 +4055,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(48, __c3, 0),
+          __S(96, __c3, 0),
           S.Struct({
             parent: S.String.pipe(T.Label()),
           }),
@@ -4060,14 +4074,14 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          name: S.optional(S.String),
           displayName: S.optional(S.String),
-          creatorIamPrincipal: S.optional(S.String),
-          containingFolder: S.optional(S.String),
           updateTime: S.optional(S.String),
           teamFolderName: S.optional(S.String),
+          name: S.optional(S.String),
+          creatorIamPrincipal: S.optional(S.String),
           internalMetadata: S.optional(S.String),
+          createTime: S.optional(S.String),
+          containingFolder: S.optional(S.String),
         }),
       ).annotate({ identifier: "Folder" });
   }
@@ -4077,10 +4091,10 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(100, __c6, 4),
+          __S(196, __c6, 4),
           S.Struct({
-            repositoryId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            repositoryId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4097,7 +4111,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          additionalOauthScopes: S.optional(__S(1344, __c84, 0)),
+          additionalOauthScopes: S.optional(__S(2720, __c85, 0)),
         }),
       ).annotate({ identifier: "OAuthConfig" });
   }
@@ -4107,54 +4121,54 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          userPrivateKeySecretVersion: S.optional(S.String),
-          hostPublicKey: S.optional(S.String),
+          oauthConfig: S.optional(__S(160, __c5, 0)),
         }),
-      ).annotate({ identifier: "SshAuthenticationConfig" });
+      ).annotate({ identifier: "EndUserAuthConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.String),
-          sshAuthenticationConfig: S.optional(__S(96, __c6, 0)),
-          tokenStatus: S.optional(S.String),
-          gitRepositoryLink: S.optional(S.String),
-          defaultBranch: S.optional(S.String),
-          effectiveDefaultBranch: S.optional(S.String),
-          authenticationTokenSecretVersion: S.optional(S.String),
+          hostPublicKey: S.optional(S.String),
+          userPrivateKeySecretVersion: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GitRemoteSettings" });
+      ).annotate({ identifier: "SshAuthenticationConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          defaultDatabase: S.optional(S.String),
-          tablePrefix: S.optional(S.String),
-          schemaSuffix: S.optional(S.String),
+          effectiveDefaultBranch: S.optional(S.String),
+          gitRepositoryLink: S.optional(S.String),
+          authenticationTokenSecretVersion: S.optional(S.String),
+          defaultBranch: S.optional(S.String),
+          sshAuthenticationConfig: S.optional(__S(193, __c6, 1)),
+          url: S.optional(S.String),
+          tokenStatus: S.optional(S.String),
         }),
-      ).annotate({ identifier: "WorkspaceCompilationOverrides" });
+      ).annotate({ identifier: "GitRemoteSettings" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          oauthConfig: S.optional(__S(80, __c5, 0)),
+          schemaSuffix: S.optional(S.String),
+          tablePrefix: S.optional(S.String),
+          defaultDatabase: S.optional(S.String),
         }),
-      ).annotate({ identifier: "EndUserAuthConfig" });
+      ).annotate({ identifier: "WorkspaceCompilationOverrides" });
     case 4:
       return S.suspend(() =>
         S.Struct({
+          kmsKeyName: S.optional(S.String),
+          endUserAuthConfig: S.optional(__S(192, __c6, 0)),
+          gitRemoteSettings: S.optional(__S(194, __c6, 2)),
           internalMetadata: S.optional(S.String),
-          containingFolder: S.optional(S.String),
           setAuthenticatedUserAdmin: S.optional(S.Boolean),
           teamFolderName: S.optional(S.String),
-          labels: S.optional(__S(1872, __c117, 0)),
-          gitRemoteSettings: S.optional(__S(97, __c6, 1)),
-          workspaceCompilationOverrides: S.optional(__S(98, __c6, 2)),
-          displayName: S.optional(S.String),
-          kmsKeyName: S.optional(S.String),
-          npmrcEnvironmentVariablesSecretVersion: S.optional(S.String),
-          createTime: S.optional(S.String),
-          dataEncryptionState: S.optional(__S(1792, __c112, 0)),
           serviceAccount: S.optional(S.String),
+          containingFolder: S.optional(S.String),
+          displayName: S.optional(S.String),
+          labels: S.optional(__S(3776, __c118, 0)),
+          createTime: S.optional(S.String),
+          dataEncryptionState: S.optional(__S(3616, __c113, 0)),
+          npmrcEnvironmentVariablesSecretVersion: S.optional(S.String),
+          workspaceCompilationOverrides: S.optional(__S(195, __c6, 3)),
           name: S.optional(S.String),
-          endUserAuthConfig: S.optional(__S(99, __c6, 3)),
         }),
       ).annotate({ identifier: "Repository" });
   }
@@ -4164,7 +4178,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1939, __c121, 3),
+          __S(3907, __c122, 3),
           S.Struct({
             parent: S.String.pipe(T.Label()),
           }),
@@ -4183,10 +4197,10 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(146, __c9, 2),
+          __S(290, __c9, 2),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             releaseConfigId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4205,23 +4219,23 @@ function __c9(j: number): any {
         S.Struct({
           releaseTime: S.optional(S.String),
           compilationResult: S.optional(S.String),
-          errorStatus: S.optional(__S(1841, __c115, 1)),
+          errorStatus: S.optional(__S(3713, __c116, 1)),
         }),
       ).annotate({ identifier: "ScheduledReleaseRecord" });
     case 1:
-      return S.Array(__S(144, __c9, 0));
+      return S.Array(__S(288, __c9, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          disabled: S.optional(S.Boolean),
           name: S.optional(S.String),
-          cronSchedule: S.optional(S.String),
-          recentScheduledReleaseRecords: S.optional(__S(145, __c9, 1)),
+          disabled: S.optional(S.Boolean),
+          codeCompilationConfig: S.optional(__S(3842, __c120, 2)),
           timeZone: S.optional(S.String),
-          codeCompilationConfig: S.optional(__S(1906, __c119, 2)),
-          releaseCompilationResult: S.optional(S.String),
+          cronSchedule: S.optional(S.String),
           internalMetadata: S.optional(S.String),
           gitCommitish: S.optional(S.String),
+          recentScheduledReleaseRecords: S.optional(__S(289, __c9, 1)),
+          releaseCompilationResult: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReleaseConfig" });
   }
@@ -4231,7 +4245,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(210, __c13, 2),
+          __S(418, __c13, 2),
           S.Struct({
             parent: S.String.pipe(T.Label()),
             workflowConfigId: S.optional(S.String.pipe(T.Query())),
@@ -4251,23 +4265,23 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          oauthConfig: S.optional(__S(160, __c5, 0)),
           userEmail: S.optional(S.String),
-          oauthConfig: S.optional(__S(80, __c5, 0)),
         }),
       ).annotate({ identifier: "EndUserAuthenticationConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          executionMode: S.optional(S.String),
-          fullyRefreshIncrementalTablesEnabled: S.optional(S.Boolean),
-          transitiveDependentsIncluded: S.optional(S.Boolean),
-          includedTargets: S.optional(__S(192, __c12, 0)),
-          includedTags: S.optional(__S(1344, __c84, 0)),
-          endUserAuthConfig: S.optional(__S(176, __c11, 0)),
-          queryPriority: S.optional(S.String),
-          transitiveDependenciesIncluded: S.optional(S.Boolean),
           concurrentActionsLimit: S.optional(S.Number),
+          queryPriority: S.optional(S.String),
+          executionMode: S.optional(S.String),
           serviceAccount: S.optional(S.String),
+          transitiveDependentsIncluded: S.optional(S.Boolean),
+          endUserAuthConfig: S.optional(__S(352, __c11, 0)),
+          transitiveDependenciesIncluded: S.optional(S.Boolean),
+          includedTags: S.optional(__S(2720, __c85, 0)),
+          fullyRefreshIncrementalTablesEnabled: S.optional(S.Boolean),
+          includedTargets: S.optional(__S(384, __c12, 0)),
         }),
       ).annotate({ identifier: "InvocationConfig" });
   }
@@ -4275,7 +4289,7 @@ function __c11(j: number): any {
 function __c12(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1920, __c120, 0));
+      return S.Array(__S(3872, __c121, 0));
   }
 }
 function __c13(j: number): any {
@@ -4283,26 +4297,26 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          errorStatus: S.optional(__S(1841, __c115, 1)),
-          workflowInvocation: S.optional(S.String),
+          errorStatus: S.optional(__S(3713, __c116, 1)),
           executionTime: S.optional(S.String),
+          workflowInvocation: S.optional(S.String),
         }),
       ).annotate({ identifier: "ScheduledExecutionRecord" });
     case 1:
-      return S.Array(__S(208, __c13, 0));
+      return S.Array(__S(416, __c13, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          internalMetadata: S.optional(S.String),
-          invocationConfig: S.optional(__S(177, __c11, 1)),
-          cronSchedule: S.optional(S.String),
           releaseConfig: S.optional(S.String),
-          createTime: S.optional(S.String),
           timeZone: S.optional(S.String),
           name: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          recentScheduledExecutionRecords: S.optional(__S(209, __c13, 1)),
           disabled: S.optional(S.Boolean),
+          recentScheduledExecutionRecords: S.optional(__S(417, __c13, 1)),
+          internalMetadata: S.optional(S.String),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          invocationConfig: S.optional(__S(353, __c11, 1)),
+          cronSchedule: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkflowConfig" });
   }
@@ -4312,7 +4326,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(240, __c15, 0),
+          __S(480, __c15, 0),
           S.Struct({
             parent: S.String.pipe(T.Label()),
           }),
@@ -4331,17 +4345,17 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          compilationResult: S.optional(S.String),
-          invocationTiming: S.optional(__S(256, __c16, 0)),
-          privateResourceMetadata: S.optional(__S(1808, __c113, 0)),
-          pipelineConfig: S.optional(__S(1888, __c118, 0)),
-          state: S.optional(S.String),
-          workflowConfig: S.optional(S.String),
+          invocationTiming: S.optional(__S(512, __c16, 0)),
           internalMetadata: S.optional(S.String),
-          invocationConfig: S.optional(__S(177, __c11, 1)),
-          dataEncryptionState: S.optional(__S(1792, __c112, 0)),
+          privateResourceMetadata: S.optional(__S(3648, __c114, 0)),
           resolvedCompilationResult: S.optional(S.String),
+          state: S.optional(S.String),
+          pipelineConfig: S.optional(__S(3808, __c119, 0)),
+          compilationResult: S.optional(S.String),
           name: S.optional(S.String),
+          invocationConfig: S.optional(__S(353, __c11, 1)),
+          workflowConfig: S.optional(S.String),
+          dataEncryptionState: S.optional(__S(3616, __c113, 0)),
         }),
       ).annotate({ identifier: "WorkflowInvocation" });
   }
@@ -4351,8 +4365,8 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          endTime: S.optional(S.String),
           startTime: S.optional(S.String),
+          endTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Interval" });
   }
@@ -4362,7 +4376,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(16, __c1, 0),
+          __S(32, __c1, 0),
           S.Struct({
             parent: S.String.pipe(T.Label()),
             workspaceId: S.optional(S.String.pipe(T.Query())),
@@ -4382,7 +4396,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(304, __c19, 0),
+          __S(608, __c19, 0),
           S.Struct({
             parent: S.String.pipe(T.Label()),
           }),
@@ -4401,12 +4415,12 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
-          internalMetadata: S.optional(S.String),
-          creatorIamPrincipal: S.optional(S.String),
-          name: S.optional(S.String),
           createTime: S.optional(S.String),
           displayName: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          name: S.optional(S.String),
+          internalMetadata: S.optional(S.String),
+          creatorIamPrincipal: S.optional(S.String),
         }),
       ).annotate({ identifier: "TeamFolder" });
   }
@@ -4448,8 +4462,8 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -4545,7 +4559,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(464, __c29, 0),
+          __S(928, __c29, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -4574,7 +4588,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(464, __c29, 0),
+          __S(928, __c29, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -4593,8 +4607,8 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          path: S.optional(S.String.pipe(T.Query())),
           workspace: S.String.pipe(T.Label()),
+          path: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4630,16 +4644,16 @@ function __c32(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          path: S.optional(S.String),
           state: S.optional(S.String),
+          path: S.optional(S.String),
         }),
       ).annotate({ identifier: "UncommittedFileChange" });
     case 2:
-      return S.Array(__S(513, __c32, 1));
+      return S.Array(__S(1025, __c32, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          uncommittedFileChanges: S.optional(__S(514, __c32, 2)),
+          uncommittedFileChanges: S.optional(__S(1026, __c32, 2)),
         }),
       ).annotate({ identifier: "FetchFileGitStatusesResponse" });
   }
@@ -4675,9 +4689,9 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4689,19 +4703,19 @@ function __c34(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          commitSha: S.optional(S.String),
-          author: S.optional(__S(1120, __c70, 0)),
-          commitTime: S.optional(S.String),
           commitMessage: S.optional(S.String),
+          author: S.optional(__S(2272, __c71, 0)),
+          commitSha: S.optional(S.String),
+          commitTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "CommitLogEntry" });
     case 2:
-      return S.Array(__S(545, __c34, 1));
+      return S.Array(__S(1089, __c34, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          commits: S.optional(__S(546, __c34, 2)),
           nextPageToken: S.optional(S.String),
+          commits: S.optional(__S(1090, __c34, 2)),
         }),
       ).annotate({ identifier: "FetchRepositoryHistoryResponse" });
   }
@@ -4723,7 +4737,7 @@ function __c35(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          branches: S.optional(__S(1344, __c84, 0)),
+          branches: S.optional(__S(2720, __c85, 0)),
         }),
       ).annotate({ identifier: "FetchRemoteBranchesResponse" });
   }
@@ -4745,9 +4759,9 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           internalMetadata: S.optional(S.String),
           defaultKmsKeyName: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Config" });
   }
@@ -4774,27 +4788,27 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          expression: S.optional(S.String),
-          title: S.optional(S.String),
           location: S.optional(S.String),
+          title: S.optional(S.String),
+          expression: S.optional(S.String),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          members: S.optional(__S(1344, __c84, 0)),
+          members: S.optional(__S(2720, __c85, 0)),
           role: S.optional(S.String),
-          condition: S.optional(__S(624, __c39, 0)),
+          condition: S.optional(__S(1248, __c39, 0)),
         }),
       ).annotate({ identifier: "Binding" });
     case 2:
-      return S.Array(__S(625, __c39, 1));
+      return S.Array(__S(1249, __c39, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          bindings: S.optional(__S(626, __c39, 2)),
           etag: S.optional(S.String),
+          bindings: S.optional(__S(1250, __c39, 2)),
           version: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Policy" });
@@ -4868,11 +4882,11 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          metadata: S.optional(__S(1824, __c114, 0)),
           displayName: S.optional(S.String),
-          labels: S.optional(__S(1872, __c117, 0)),
           locationId: S.optional(S.String),
+          metadata: S.optional(__S(3680, __c115, 0)),
+          name: S.optional(S.String),
+          labels: S.optional(__S(3776, __c118, 0)),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -4883,7 +4897,7 @@ function __c45(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(736, __c46, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(1472, __c46, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -5013,13 +5027,13 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pipelineConfig: S.optional(__S(1888, __c118, 0)),
+          pipelineConfig: S.optional(__S(3808, __c119, 0)),
         }),
       ).annotate({ identifier: "InstallNpmPackagesRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(896, __c56, 0),
+          __S(1792, __c56, 0),
           S.Struct({
             workspace: S.String.pipe(T.Label()),
           }),
@@ -5041,7 +5055,7 @@ function __c57(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(736, __c46, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(1472, __c46, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -5057,11 +5071,11 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          extraLocationTypes: S.optional(__S(1344, __c84, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          extraLocationTypes: S.optional(__S(2720, __c85, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5071,12 +5085,12 @@ function __c58(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsRequest" });
     case 1:
-      return S.Array(__S(704, __c44, 0));
+      return S.Array(__S(1408, __c44, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          locations: S.optional(__S(1857, __c58, 1)),
           nextPageToken: S.optional(S.String),
-          locations: S.optional(__S(929, __c58, 1)),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
@@ -5086,9 +5100,9 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -5100,13 +5114,13 @@ function __c59(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsOperationsRequest" });
     case 1:
-      return S.Array(__S(1856, __c116, 0));
+      return S.Array(__S(3744, __c117, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(1344, __c84, 0)),
+          unreachable: S.optional(__S(2720, __c85, 0)),
           nextPageToken: S.optional(S.String),
-          operations: S.optional(__S(945, __c59, 1)),
+          operations: S.optional(__S(1889, __c59, 1)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -5118,9 +5132,9 @@ function __c60(j: number): any {
         S.Struct({
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5130,12 +5144,12 @@ function __c60(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsRepositoriesRequest" });
     case 1:
-      return S.Array(__S(100, __c6, 4));
+      return S.Array(__S(196, __c6, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          repositories: S.optional(__S(961, __c60, 1)),
-          unreachable: S.optional(__S(1344, __c84, 0)),
+          repositories: S.optional(__S(1921, __c60, 1)),
+          unreachable: S.optional(__S(2720, __c85, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListRepositoriesResponse" });
@@ -5146,11 +5160,11 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5160,13 +5174,13 @@ function __c61(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsRepositoriesCompilationResultsRequest" });
     case 1:
-      return S.Array(__S(1939, __c121, 3));
+      return S.Array(__S(3907, __c122, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          compilationResults: S.optional(__S(1953, __c61, 1)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(1344, __c84, 0)),
-          compilationResults: S.optional(__S(977, __c61, 1)),
+          unreachable: S.optional(__S(2720, __c85, 0)),
         }),
       ).annotate({ identifier: "ListCompilationResultsResponse" });
   }
@@ -5176,9 +5190,9 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5188,13 +5202,13 @@ function __c62(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsRepositoriesReleaseConfigsRequest" });
     case 1:
-      return S.Array(__S(146, __c9, 2));
+      return S.Array(__S(290, __c9, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          releaseConfigs: S.optional(__S(993, __c62, 1)),
+          unreachable: S.optional(__S(2720, __c85, 0)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(1344, __c84, 0)),
+          releaseConfigs: S.optional(__S(1985, __c62, 1)),
         }),
       ).annotate({ identifier: "ListReleaseConfigsResponse" });
   }
@@ -5205,8 +5219,8 @@ function __c63(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5216,13 +5230,13 @@ function __c63(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsRepositoriesWorkflowConfigsRequest" });
     case 1:
-      return S.Array(__S(210, __c13, 2));
+      return S.Array(__S(418, __c13, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          workflowConfigs: S.optional(__S(2017, __c63, 1)),
           nextPageToken: S.optional(S.String),
-          workflowConfigs: S.optional(__S(1009, __c63, 1)),
-          unreachable: S.optional(__S(1344, __c84, 0)),
+          unreachable: S.optional(__S(2720, __c85, 0)),
         }),
       ).annotate({ identifier: "ListWorkflowConfigsResponse" });
   }
@@ -5232,10 +5246,10 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5246,12 +5260,12 @@ function __c64(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsRepositoriesWorkflowInvocationsRequest" });
     case 1:
-      return S.Array(__S(240, __c15, 0));
+      return S.Array(__S(480, __c15, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(1344, __c84, 0)),
-          workflowInvocations: S.optional(__S(1025, __c64, 1)),
+          unreachable: S.optional(__S(2720, __c85, 0)),
+          workflowInvocations: S.optional(__S(2049, __c64, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListWorkflowInvocationsResponse" });
@@ -5262,11 +5276,11 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5276,13 +5290,13 @@ function __c65(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsRepositoriesWorkspacesRequest" });
     case 1:
-      return S.Array(__S(16, __c1, 0));
+      return S.Array(__S(32, __c1, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(2720, __c85, 0)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(1344, __c84, 0)),
-          workspaces: S.optional(__S(1041, __c65, 1)),
+          workspaces: S.optional(__S(2081, __c65, 1)),
         }),
       ).annotate({ identifier: "ListWorkspacesResponse" });
   }
@@ -5292,7 +5306,7 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1072, __c67, 0),
+          __S(2144, __c67, 0),
           S.Struct({
             workspace: S.String.pipe(T.Label()),
           }),
@@ -5320,15 +5334,8 @@ function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          path: S.optional(S.String),
-          newPath: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MoveDirectoryRequest" });
-    case 1:
-      return S.suspend(() =>
         S.Extend(
-          __S(1088, __c68, 0),
+          __S(2208, __c69, 0),
           S.Struct({
             workspace: S.String.pipe(T.Label()),
           }),
@@ -5347,31 +5354,42 @@ function __c69(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          deleteFile: S.optional(__S(736, __c46, 0)),
-          writeFile: S.optional(__S(1136, __c71, 0)),
+          newPath: S.optional(S.String),
+          path: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MoveDirectoryRequest" });
+  }
+}
+function __c70(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          writeFile: S.optional(__S(2304, __c72, 0)),
+          deleteFile: S.optional(__S(1472, __c46, 0)),
         }),
       ).annotate({ identifier: "FileOperation" });
     case 1:
-      return S.Record(S.String, __S(1104, __c69, 0));
+      return S.Record(S.String, __S(2240, __c70, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           commitMessage: S.optional(S.String),
-          author: S.optional(__S(1120, __c70, 0)),
+          author: S.optional(__S(2272, __c71, 0)),
         }),
       ).annotate({ identifier: "CommitMetadata" });
     case 3:
       return S.suspend(() =>
         S.Struct({
+          fileOperations: S.optional(__S(2241, __c70, 1)),
+          commitMetadata: S.optional(__S(2242, __c70, 2)),
           requiredHeadCommitSha: S.optional(S.String),
-          fileOperations: S.optional(__S(1105, __c69, 1)),
-          commitMetadata: S.optional(__S(1106, __c69, 2)),
         }),
       ).annotate({ identifier: "CommitRepositoryChangesRequest" });
     case 4:
       return S.suspend(() =>
         S.Extend(
-          __S(1107, __c69, 3),
+          __S(2243, __c70, 3),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -5391,18 +5409,18 @@ function __c69(j: number): any {
       ).annotate({ identifier: "CommitRepositoryChangesResponse" });
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           emailAddress: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "CommitAuthor" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5412,19 +5430,12 @@ function __c71(j: number): any {
       ).annotate({ identifier: "WriteFile" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          newPath: S.optional(S.String),
-          path: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MoveFileRequest" });
-    case 1:
-      return S.suspend(() =>
         S.Extend(
-          __S(1152, __c72, 0),
+          __S(2208, __c69, 0),
           S.Struct({
             workspace: S.String.pipe(T.Label()),
           }),
@@ -5438,12 +5449,12 @@ function __c72(j: number): any {
       ).annotate({ identifier: "MoveFileProjectsLocationsRepositoriesWorkspacesRequest" });
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1184, __c74, 0),
+          __S(2400, __c75, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -5457,7 +5468,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "MoveProjectsLocationsFoldersRequest" });
   }
 }
-function __c74(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5467,12 +5478,12 @@ function __c74(j: number): any {
       ).annotate({ identifier: "MoveFolderRequest" });
   }
 }
-function __c75(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1184, __c74, 0),
+          __S(2400, __c75, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -5486,15 +5497,15 @@ function __c75(j: number): any {
       ).annotate({ identifier: "MoveProjectsLocationsRepositoriesRequest" });
   }
 }
-function __c76(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(48, __c3, 0),
+          __S(96, __c3, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5506,12 +5517,12 @@ function __c76(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsFoldersRequest" });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(100, __c6, 4),
+          __S(196, __c6, 4),
           S.Struct({
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -5526,15 +5537,15 @@ function __c77(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsRepositoriesRequest" });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(146, __c9, 2),
+          __S(290, __c9, 2),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5546,15 +5557,15 @@ function __c78(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsRepositoriesReleaseConfigsRequest" });
   }
 }
-function __c79(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(210, __c13, 2),
+          __S(418, __c13, 2),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5566,12 +5577,12 @@ function __c79(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsRepositoriesWorkflowConfigsRequest" });
   }
 }
-function __c80(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(304, __c19, 0),
+          __S(608, __c19, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -5586,19 +5597,19 @@ function __c80(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsTeamFoldersRequest" });
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          author: S.optional(__S(2272, __c71, 0)),
           remoteBranch: S.optional(S.String),
-          author: S.optional(__S(1120, __c70, 0)),
         }),
       ).annotate({ identifier: "PullGitCommitsRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(1296, __c81, 0),
+          __S(2624, __c82, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -5612,7 +5623,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "PullProjectsLocationsRepositoriesWorkspacesRequest" });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5623,7 +5634,7 @@ function __c82(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(1312, __c82, 0),
+          __S(2656, __c83, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -5637,20 +5648,20 @@ function __c82(j: number): any {
       ).annotate({ identifier: "PushProjectsLocationsRepositoriesWorkspacesRequest" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          paths: S.optional(__S(2720, __c85, 0)),
           commitMessage: S.optional(S.String),
-          paths: S.optional(__S(1344, __c84, 0)),
-          author: S.optional(__S(1120, __c70, 0)),
+          author: S.optional(__S(2272, __c71, 0)),
         }),
       ).annotate({ identifier: "CommitWorkspaceChangesRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(1328, __c83, 0),
+          __S(2688, __c84, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -5664,22 +5675,22 @@ function __c83(j: number): any {
       ).annotate({ identifier: "CommitProjectsLocationsRepositoriesWorkspacesRequest" });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           teamFolder: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5690,36 +5701,36 @@ function __c85(j: number): any {
       ).annotate({ identifier: "QueryContentsProjectsLocationsTeamFoldersRequest" });
   }
 }
-function __c86(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          repository: S.optional(__S(100, __c6, 4)),
-          folder: S.optional(__S(48, __c3, 0)),
-        }),
-      ).annotate({ identifier: "TeamFolderContentsEntry" });
-    case 1:
-      return S.Array(__S(1376, __c86, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          entries: S.optional(__S(1377, __c86, 1)),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "QueryTeamFolderContentsResponse" });
-  }
-}
 function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          path: S.optional(S.String.pipe(T.Query())),
-          commitSha: S.optional(S.String.pipe(T.Query())),
+          folder: S.optional(__S(96, __c3, 0)),
+          repository: S.optional(__S(196, __c6, 4)),
+        }),
+      ).annotate({ identifier: "TeamFolderContentsEntry" });
+    case 1:
+      return S.Array(__S(2784, __c87, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          nextPageToken: S.optional(S.String),
+          entries: S.optional(__S(2785, __c87, 1)),
+        }),
+      ).annotate({ identifier: "QueryTeamFolderContentsResponse" });
+  }
+}
+function __c88(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          path: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          commitSha: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5731,13 +5742,13 @@ function __c87(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          directoryEntries: S.optional(__S(2850, __c89, 2)),
           nextPageToken: S.optional(S.String),
-          directoryEntries: S.optional(__S(1410, __c88, 2)),
         }),
       ).annotate({ identifier: "QueryRepositoryDirectoryContentsResponse" });
   }
 }
-function __c88(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5751,23 +5762,23 @@ function __c88(j: number): any {
         S.Struct({
           directory: S.optional(S.String),
           file: S.optional(S.String),
-          metadata: S.optional(__S(1408, __c88, 0)),
+          metadata: S.optional(__S(2848, __c89, 0)),
         }),
       ).annotate({ identifier: "DirectoryEntry" });
     case 2:
-      return S.Array(__S(1409, __c88, 1));
+      return S.Array(__S(2849, __c89, 1));
   }
 }
-function __c89(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           workspace: S.String.pipe(T.Label()),
           path: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          view: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          view: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5781,22 +5792,22 @@ function __c89(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          directoryEntries: S.optional(__S(1410, __c88, 2)),
           nextPageToken: S.optional(S.String),
+          directoryEntries: S.optional(__S(2850, __c89, 2)),
         }),
       ).annotate({ identifier: "QueryDirectoryContentsResponse" });
   }
 }
-function __c90(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           folder: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5805,15 +5816,31 @@ function __c90(j: number): any {
           }),
         ),
       ).annotate({ identifier: "QueryFolderContentsProjectsLocationsFoldersRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          repository: S.optional(__S(196, __c6, 4)),
+          folder: S.optional(__S(96, __c3, 0)),
+        }),
+      ).annotate({ identifier: "FolderContentsEntry" });
+    case 2:
+      return S.Array(__S(2913, __c91, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          entries: S.optional(__S(2914, __c91, 2)),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "QueryFolderContentsResponse" });
   }
 }
-function __c91(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -5827,172 +5854,155 @@ function __c91(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          query: S.optional(S.String),
-          errorTable: S.optional(__S(1472, __c92, 0)),
-          load: S.optional(__S(1474, __c92, 2)),
+          bigqueryPolicyTags: S.optional(__S(2720, __c85, 0)),
+          path: S.optional(__S(2720, __c85, 0)),
+          description: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SqlDefinition" });
+      ).annotate({ identifier: "ColumnDescriptor" });
     case 2:
-      return S.suspend(() =>
-        S.Struct({
-          disabled: S.optional(S.Boolean),
-          contentsSql: S.optional(__S(1457, __c91, 1)),
-          contentsYaml: S.optional(S.String),
-          tags: S.optional(__S(1344, __c84, 0)),
-          dependencyTargets: S.optional(__S(192, __c12, 0)),
-        }),
-      ).annotate({ identifier: "DataPreparation" });
+      return S.Array(__S(2945, __c92, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          bigqueryPolicyTags: S.optional(__S(1344, __c84, 0)),
+          bigqueryLabels: S.optional(__S(3776, __c118, 0)),
           description: S.optional(S.String),
-          path: S.optional(__S(1344, __c84, 0)),
+          columns: S.optional(__S(2946, __c92, 2)),
         }),
-      ).annotate({ identifier: "ColumnDescriptor" });
+      ).annotate({ identifier: "RelationDescriptor" });
     case 4:
-      return S.Array(__S(1459, __c91, 3));
+      return S.suspend(() =>
+        S.Struct({
+          relationDescriptor: S.optional(__S(2947, __c92, 3)),
+        }),
+      ).annotate({ identifier: "Declaration" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          bigqueryLabels: S.optional(__S(1872, __c117, 0)),
-          description: S.optional(S.String),
-          columns: S.optional(__S(1460, __c91, 4)),
+          updatePartitionFilter: S.optional(S.String),
+          incrementalSelectQuery: S.optional(S.String),
+          incrementalPostOperations: S.optional(__S(2720, __c85, 0)),
+          incrementalPreOperations: S.optional(__S(2720, __c85, 0)),
+          uniqueKeyParts: S.optional(__S(2720, __c85, 0)),
+          refreshDisabled: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "RelationDescriptor" });
+      ).annotate({ identifier: "IncrementalTableConfig" });
     case 6:
       return S.suspend(() =>
         S.Struct({
+          additionalOptions: S.optional(__S(3776, __c118, 0)),
+          fileFormat: S.optional(S.String),
+          requirePartitionFilter: S.optional(S.Boolean),
+          relationDescriptor: S.optional(__S(2947, __c92, 3)),
           selectQuery: S.optional(S.String),
-          relationDescriptor: S.optional(__S(1461, __c91, 5)),
-          tags: S.optional(__S(1344, __c84, 0)),
+          preOperations: S.optional(__S(2720, __c85, 0)),
+          connection: S.optional(S.String),
+          dependencyTargets: S.optional(__S(384, __c12, 0)),
+          postOperations: S.optional(__S(2720, __c85, 0)),
+          partitionExpression: S.optional(S.String),
           disabled: S.optional(S.Boolean),
-          dependencyTargets: S.optional(__S(192, __c12, 0)),
-          parentAction: S.optional(__S(1920, __c120, 0)),
+          storageUri: S.optional(S.String),
+          tags: S.optional(__S(2720, __c85, 0)),
+          tableFormat: S.optional(S.String),
+          incrementalTableConfig: S.optional(__S(2949, __c92, 5)),
+          clusterExpressions: S.optional(__S(2720, __c85, 0)),
+          partitionExpirationDays: S.optional(S.Number),
+          relationType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Assertion" });
+      ).annotate({ identifier: "Relation" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          tags: S.optional(__S(1344, __c84, 0)),
-          testQuery: S.optional(S.String),
-          displayName: S.optional(S.String),
-          disabled: S.optional(S.Boolean),
+          dependencyTargets: S.optional(__S(384, __c12, 0)),
           expectedOutputQuery: S.optional(S.String),
-          dependencyTargets: S.optional(__S(192, __c12, 0)),
+          disabled: S.optional(S.Boolean),
+          displayName: S.optional(S.String),
+          testQuery: S.optional(S.String),
+          tags: S.optional(__S(2720, __c85, 0)),
         }),
       ).annotate({ identifier: "BigQueryUnitTest" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          relationDescriptor: S.optional(__S(1461, __c91, 5)),
+          dependencyTargets: S.optional(__S(384, __c12, 0)),
+          hasOutput: S.optional(S.Boolean),
+          queries: S.optional(__S(2720, __c85, 0)),
+          relationDescriptor: S.optional(__S(2947, __c92, 3)),
+          disabled: S.optional(S.Boolean),
+          tags: S.optional(__S(2720, __c85, 0)),
         }),
-      ).annotate({ identifier: "Declaration" });
+      ).annotate({ identifier: "Operations" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          relationDescriptor: S.optional(__S(1461, __c91, 5)),
-          queries: S.optional(__S(1344, __c84, 0)),
-          tags: S.optional(__S(1344, __c84, 0)),
-          hasOutput: S.optional(S.Boolean),
-          dependencyTargets: S.optional(__S(192, __c12, 0)),
-          disabled: S.optional(S.Boolean),
+          append: S.optional(__S(1472, __c46, 0)),
+          unique: S.optional(__S(2976, __c93, 0)),
+          maximum: S.optional(__S(2976, __c93, 0)),
+          replace: S.optional(__S(1472, __c46, 0)),
         }),
-      ).annotate({ identifier: "Operations" });
+      ).annotate({ identifier: "LoadConfig" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          incrementalPreOperations: S.optional(__S(1344, __c84, 0)),
-          updatePartitionFilter: S.optional(S.String),
-          incrementalSelectQuery: S.optional(S.String),
-          uniqueKeyParts: S.optional(__S(1344, __c84, 0)),
-          incrementalPostOperations: S.optional(__S(1344, __c84, 0)),
-          refreshDisabled: S.optional(S.Boolean),
+          query: S.optional(S.String),
+          load: S.optional(__S(2953, __c92, 9)),
+          errorTable: S.optional(__S(2977, __c93, 1)),
         }),
-      ).annotate({ identifier: "IncrementalTableConfig" });
+      ).annotate({ identifier: "SqlDefinition" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          partitionExpirationDays: S.optional(S.Number),
-          selectQuery: S.optional(S.String),
-          dependencyTargets: S.optional(__S(192, __c12, 0)),
-          additionalOptions: S.optional(__S(1872, __c117, 0)),
-          relationType: S.optional(S.String),
-          connection: S.optional(S.String),
+          contentsSql: S.optional(__S(2954, __c92, 10)),
+          contentsYaml: S.optional(S.String),
+          dependencyTargets: S.optional(__S(384, __c12, 0)),
+          tags: S.optional(__S(2720, __c85, 0)),
           disabled: S.optional(S.Boolean),
-          partitionExpression: S.optional(S.String),
-          storageUri: S.optional(S.String),
-          relationDescriptor: S.optional(__S(1461, __c91, 5)),
-          incrementalTableConfig: S.optional(__S(1466, __c91, 10)),
-          fileFormat: S.optional(S.String),
-          tableFormat: S.optional(S.String),
-          preOperations: S.optional(__S(1344, __c84, 0)),
-          tags: S.optional(__S(1344, __c84, 0)),
-          clusterExpressions: S.optional(__S(1344, __c84, 0)),
-          requirePartitionFilter: S.optional(S.Boolean),
-          postOperations: S.optional(__S(1344, __c84, 0)),
         }),
-      ).annotate({ identifier: "Relation" });
+      ).annotate({ identifier: "DataPreparation" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          tags: S.optional(__S(1344, __c84, 0)),
-          dependencyTargets: S.optional(__S(192, __c12, 0)),
           disabled: S.optional(S.Boolean),
           contents: S.optional(S.String),
+          dependencyTargets: S.optional(__S(384, __c12, 0)),
+          tags: S.optional(__S(2720, __c85, 0)),
         }),
       ).annotate({ identifier: "Notebook" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          dataPreparation: S.optional(__S(1458, __c91, 2)),
-          assertion: S.optional(__S(1462, __c91, 6)),
-          filePath: S.optional(S.String),
-          canonicalTarget: S.optional(__S(1920, __c120, 0)),
-          bigqueryUnitTest: S.optional(__S(1463, __c91, 7)),
-          declaration: S.optional(__S(1464, __c91, 8)),
-          operations: S.optional(__S(1465, __c91, 9)),
-          internalMetadata: S.optional(S.String),
-          target: S.optional(__S(1920, __c120, 0)),
-          relation: S.optional(__S(1467, __c91, 11)),
-          notebook: S.optional(__S(1468, __c91, 12)),
+          dependencyTargets: S.optional(__S(384, __c12, 0)),
+          selectQuery: S.optional(S.String),
+          relationDescriptor: S.optional(__S(2947, __c92, 3)),
+          tags: S.optional(__S(2720, __c85, 0)),
+          parentAction: S.optional(__S(3872, __c121, 0)),
+          disabled: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "CompilationResultAction" });
+      ).annotate({ identifier: "Assertion" });
     case 14:
-      return S.Array(__S(1469, __c91, 13));
-    case 15:
       return S.suspend(() =>
         S.Struct({
-          compilationResultActions: S.optional(__S(1470, __c91, 14)),
+          declaration: S.optional(__S(2948, __c92, 4)),
+          canonicalTarget: S.optional(__S(3872, __c121, 0)),
+          relation: S.optional(__S(2950, __c92, 6)),
+          bigqueryUnitTest: S.optional(__S(2951, __c92, 7)),
+          operations: S.optional(__S(2952, __c92, 8)),
+          dataPreparation: S.optional(__S(2955, __c92, 11)),
+          target: S.optional(__S(3872, __c121, 0)),
+          filePath: S.optional(S.String),
+          notebook: S.optional(__S(2956, __c92, 12)),
+          internalMetadata: S.optional(S.String),
+          assertion: S.optional(__S(2957, __c92, 13)),
+        }),
+      ).annotate({ identifier: "CompilationResultAction" });
+    case 15:
+      return S.Array(__S(2958, __c92, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          compilationResultActions: S.optional(__S(2959, __c92, 15)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "QueryCompilationResultActionsResponse" });
-  }
-}
-function __c92(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          target: S.optional(__S(1920, __c120, 0)),
-          retentionDays: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ErrorTable" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          column: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "IncrementalLoadMode" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          append: S.optional(__S(736, __c46, 0)),
-          unique: S.optional(__S(1473, __c92, 1)),
-          replace: S.optional(__S(736, __c46, 0)),
-          maximum: S.optional(__S(1473, __c92, 1)),
-        }),
-      ).annotate({ identifier: "LoadConfig" });
   }
 }
 function __c93(j: number): any {
@@ -6000,9 +6010,26 @@ function __c93(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          column: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "IncrementalLoadMode" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          retentionDays: S.optional(S.Number),
+          target: S.optional(__S(3872, __c121, 0)),
+        }),
+      ).annotate({ identifier: "ErrorTable" });
+  }
+}
+function __c94(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6014,82 +6041,91 @@ function __c93(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sqlScript: S.optional(S.String),
           jobId: S.optional(S.String),
+          contents: S.optional(S.String),
+          filePath: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BigQueryAction" });
+      ).annotate({ identifier: "NotebookAction" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          query: S.optional(S.String),
-          loadConfig: S.optional(__S(1474, __c92, 2)),
-          errorTable: S.optional(__S(1472, __c92, 0)),
+          expectedResultsSqlScript: S.optional(S.String),
+          actualResultsSqlScript: S.optional(S.String),
+          totalBilledBytes: S.optional(S.String),
+          totalProcessedBytes: S.optional(S.String),
+          actualResultsJobId: S.optional(S.String),
+          expectedResultsJobId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ActionSqlDefinition" });
+      ).annotate({ identifier: "BigQueryUnitTestAction" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           jobId: S.optional(S.String),
-          contentsSql: S.optional(__S(1490, __c93, 2)),
-          contentsYaml: S.optional(S.String),
-          generatedSql: S.optional(S.String),
+          sqlScript: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DataPreparationAction" });
+      ).annotate({ identifier: "BigQueryAction" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          filePath: S.optional(S.String),
-          jobId: S.optional(S.String),
-          contents: S.optional(S.String),
+          maximum: S.optional(__S(2976, __c93, 0)),
+          replace: S.optional(__S(1472, __c46, 0)),
+          append: S.optional(__S(1472, __c46, 0)),
+          unique: S.optional(__S(2976, __c93, 0)),
         }),
-      ).annotate({ identifier: "NotebookAction" });
+      ).annotate({ identifier: "ActionLoadConfig" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          totalBilledBytes: S.optional(S.String),
-          totalProcessedBytes: S.optional(S.String),
-          expectedResultsJobId: S.optional(S.String),
-          actualResultsJobId: S.optional(S.String),
-          actualResultsSqlScript: S.optional(S.String),
-          expectedResultsSqlScript: S.optional(S.String),
+          query: S.optional(S.String),
+          loadConfig: S.optional(__S(3012, __c94, 4)),
+          errorTable: S.optional(__S(2977, __c93, 1)),
         }),
-      ).annotate({ identifier: "BigQueryUnitTestAction" });
+      ).annotate({ identifier: "ActionSqlDefinition" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          invocationTiming: S.optional(__S(256, __c16, 0)),
-          state: S.optional(S.String),
-          bigqueryAction: S.optional(__S(1489, __c93, 1)),
-          canonicalTarget: S.optional(__S(1920, __c120, 0)),
-          dataPreparationAction: S.optional(__S(1491, __c93, 3)),
-          failureReason: S.optional(S.String),
-          target: S.optional(__S(1920, __c120, 0)),
-          notebookAction: S.optional(__S(1492, __c93, 4)),
-          bigqueryUnitTestAction: S.optional(__S(1493, __c93, 5)),
+          generatedSql: S.optional(S.String),
+          contentsSql: S.optional(__S(3013, __c94, 5)),
+          jobId: S.optional(S.String),
+          contentsYaml: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DataPreparationAction" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          invocationTiming: S.optional(__S(512, __c16, 0)),
           internalMetadata: S.optional(S.String),
+          failureReason: S.optional(S.String),
+          notebookAction: S.optional(__S(3009, __c94, 1)),
+          state: S.optional(S.String),
+          bigqueryUnitTestAction: S.optional(__S(3010, __c94, 2)),
+          bigqueryAction: S.optional(__S(3011, __c94, 3)),
+          canonicalTarget: S.optional(__S(3872, __c121, 0)),
+          dataPreparationAction: S.optional(__S(3014, __c94, 6)),
+          target: S.optional(__S(3872, __c121, 0)),
         }),
       ).annotate({ identifier: "WorkflowInvocationAction" });
-    case 7:
-      return S.Array(__S(1494, __c93, 6));
     case 8:
+      return S.Array(__S(3015, __c94, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          workflowInvocationActions: S.optional(__S(1495, __c93, 7)),
+          workflowInvocationActions: S.optional(__S(3016, __c94, 8)),
         }),
       ).annotate({ identifier: "QueryWorkflowInvocationActionsResponse" });
   }
 }
-function __c94(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          location: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6100,14 +6136,14 @@ function __c94(j: number): any {
       ).annotate({ identifier: "QueryUserRootContentsProjectsLocationsRequest" });
   }
 }
-function __c95(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          commitSha: S.optional(S.String.pipe(T.Query())),
           path: S.optional(S.String.pipe(T.Query())),
+          commitSha: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6118,14 +6154,14 @@ function __c95(j: number): any {
       ).annotate({ identifier: "ReadFileProjectsLocationsRepositoriesRequest" });
   }
 }
-function __c96(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           path: S.optional(S.String.pipe(T.Query())),
-          workspace: S.String.pipe(T.Label()),
           revision: S.optional(S.String.pipe(T.Query())),
+          workspace: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6142,12 +6178,12 @@ function __c96(j: number): any {
       ).annotate({ identifier: "ReadFileResponse" });
   }
 }
-function __c97(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1072, __c67, 0),
+          __S(2144, __c67, 0),
           S.Struct({
             workspace: S.String.pipe(T.Label()),
           }),
@@ -6161,7 +6197,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "RemoveDirectoryProjectsLocationsRepositoriesWorkspacesRequest" });
   }
 }
-function __c98(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6183,12 +6219,12 @@ function __c98(j: number): any {
       ).annotate({ identifier: "ComputeRepositoryAccessTokenStatusResponse" });
   }
 }
-function __c99(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1072, __c67, 0),
+          __S(2144, __c67, 0),
           S.Struct({
             workspace: S.String.pipe(T.Label()),
           }),
@@ -6202,19 +6238,19 @@ function __c99(j: number): any {
       ).annotate({ identifier: "RemoveFileProjectsLocationsRepositoriesWorkspacesRequest" });
   }
 }
-function __c100(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          paths: S.optional(__S(1344, __c84, 0)),
+          paths: S.optional(__S(2720, __c85, 0)),
           clean: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ResetWorkspaceChangesRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(1600, __c100, 0),
+          __S(3232, __c101, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -6228,14 +6264,14 @@ function __c100(j: number): any {
       ).annotate({ identifier: "ResetProjectsLocationsRepositoriesWorkspacesRequest" });
   }
 }
-function __c101(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           workspace: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6248,31 +6284,31 @@ function __c101(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          file: S.optional(__S(1072, __c67, 0)),
-          directory: S.optional(__S(1072, __c67, 0)),
+          directory: S.optional(__S(2144, __c67, 0)),
+          file: S.optional(__S(2144, __c67, 0)),
         }),
       ).annotate({ identifier: "SearchResult" });
     case 2:
-      return S.Array(__S(1617, __c101, 1));
+      return S.Array(__S(3265, __c102, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          searchResults: S.optional(__S(1618, __c101, 2)),
+          searchResults: S.optional(__S(3266, __c102, 2)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchFilesResponse" });
   }
 }
-function __c102(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           location: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6284,26 +6320,26 @@ function __c102(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          teamFolder: S.optional(__S(304, __c19, 0)),
+          teamFolder: S.optional(__S(608, __c19, 0)),
         }),
       ).annotate({ identifier: "TeamFolderSearchResult" });
     case 2:
-      return S.Array(__S(1633, __c102, 1));
+      return S.Array(__S(3297, __c103, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(1634, __c102, 2)),
+          results: S.optional(__S(3298, __c103, 2)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchTeamFoldersResponse" });
   }
 }
-function __c103(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1664, __c104, 0),
+          __S(3360, __c105, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -6317,22 +6353,22 @@ function __c103(j: number): any {
       ).annotate({ identifier: "SetIamPolicyProjectsLocationsFoldersRequest" });
   }
 }
-function __c104(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          policy: S.optional(__S(627, __c39, 3)),
-        }),
-      ).annotate({ identifier: "SetIamPolicyRequest" });
-  }
-}
 function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          policy: S.optional(__S(1251, __c39, 3)),
+        }),
+      ).annotate({ identifier: "SetIamPolicyRequest" });
+  }
+}
+function __c106(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(1664, __c104, 0),
+          __S(3360, __c105, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -6346,12 +6382,12 @@ function __c105(j: number): any {
       ).annotate({ identifier: "SetIamPolicyProjectsLocationsRepositoriesRequest" });
   }
 }
-function __c106(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1664, __c104, 0),
+          __S(3360, __c105, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -6365,12 +6401,12 @@ function __c106(j: number): any {
       ).annotate({ identifier: "SetIamPolicyProjectsLocationsRepositoriesWorkspacesRequest" });
   }
 }
-function __c107(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1664, __c104, 0),
+          __S(3360, __c105, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -6384,12 +6420,12 @@ function __c107(j: number): any {
       ).annotate({ identifier: "SetIamPolicyProjectsLocationsTeamFoldersRequest" });
   }
 }
-function __c108(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1744, __c109, 0),
+          __S(3520, __c110, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -6403,22 +6439,22 @@ function __c108(j: number): any {
       ).annotate({ identifier: "TestIamPermissionsProjectsLocationsFoldersRequest" });
   }
 }
-function __c109(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          permissions: S.optional(__S(1344, __c84, 0)),
-        }),
-      ).annotate({ identifier: "TestIamPermissionsRequest" });
-  }
-}
 function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          permissions: S.optional(__S(2720, __c85, 0)),
+        }),
+      ).annotate({ identifier: "TestIamPermissionsRequest" });
+  }
+}
+function __c111(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(1744, __c109, 0),
+          __S(3520, __c110, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -6432,12 +6468,12 @@ function __c110(j: number): any {
       ).annotate({ identifier: "TestIamPermissionsProjectsLocationsRepositoriesRequest" });
   }
 }
-function __c111(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1939, __c121, 3),
+          __S(3907, __c122, 3),
           S.Struct({
             parent: S.String.pipe(T.Label()),
           }),
@@ -6453,7 +6489,7 @@ function __c111(j: number): any {
       });
   }
 }
-function __c112(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6463,7 +6499,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "DataEncryptionState" });
   }
 }
-function __c113(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6473,47 +6509,47 @@ function __c113(j: number): any {
       ).annotate({ identifier: "PrivateResourceMetadata" });
   }
 }
-function __c114(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c115(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(1824, __c114, 0));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          message: S.optional(S.String),
-          code: S.optional(S.Number),
-          details: S.optional(__S(1840, __c115, 0)),
-        }),
-      ).annotate({ identifier: "Status" });
-  }
-}
 function __c116(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(3680, __c115, 0));
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          done: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          metadata: S.optional(__S(1824, __c114, 0)),
-          response: S.optional(__S(1824, __c114, 0)),
-          error: S.optional(__S(1841, __c115, 1)),
+          code: S.optional(S.Number),
+          details: S.optional(__S(3712, __c116, 0)),
+          message: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Operation" });
+      ).annotate({ identifier: "Status" });
   }
 }
 function __c117(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
+      return S.suspend(() =>
+        S.Struct({
+          metadata: S.optional(__S(3680, __c115, 0)),
+          error: S.optional(__S(3713, __c116, 1)),
+          response: S.optional(__S(3680, __c115, 0)),
+          name: S.optional(S.String),
+          done: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "Operation" });
   }
 }
 function __c118(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.String);
+  }
+}
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6524,7 +6560,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "PipelineConfig" });
   }
 }
-function __c119(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6535,39 +6571,27 @@ function __c119(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          aiPlatformNotebookRuntimeTemplate: S.optional(S.String),
-          gcsRepositorySnapshotDestination: S.optional(__S(1904, __c119, 0)),
           gcsOutputBucket: S.optional(S.String),
+          aiPlatformNotebookRuntimeTemplate: S.optional(S.String),
+          gcsRepositorySnapshotDestination: S.optional(__S(3840, __c120, 0)),
         }),
       ).annotate({ identifier: "NotebookRuntimeOptions" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          pipelineConfig: S.optional(__S(3808, __c119, 0)),
+          databaseSuffix: S.optional(S.String),
+          vars: S.optional(__S(3776, __c118, 0)),
+          defaultNotebookRuntimeOptions: S.optional(__S(3841, __c120, 1)),
+          defaultDatabase: S.optional(S.String),
+          tablePrefix: S.optional(S.String),
+          defaultSchema: S.optional(S.String),
+          assertionSchema: S.optional(S.String),
           builtinAssertionNamePrefix: S.optional(S.String),
           defaultLocation: S.optional(S.String),
-          databaseSuffix: S.optional(S.String),
           schemaSuffix: S.optional(S.String),
-          assertionSchema: S.optional(S.String),
-          tablePrefix: S.optional(S.String),
-          defaultDatabase: S.optional(S.String),
-          vars: S.optional(__S(1872, __c117, 0)),
-          defaultSchema: S.optional(S.String),
-          defaultNotebookRuntimeOptions: S.optional(__S(1905, __c119, 1)),
-          pipelineConfig: S.optional(__S(1888, __c118, 0)),
         }),
       ).annotate({ identifier: "CodeCompilationConfig" });
-  }
-}
-function __c120(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          schema: S.optional(S.String),
-          database: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Target" });
   }
 }
 function __c121(j: number): any {
@@ -6575,9 +6599,21 @@ function __c121(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          database: S.optional(S.String),
+          schema: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Target" });
+  }
+}
+function __c122(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           repositorySnapshotUri: S.optional(S.String),
-          generation: S.optional(S.String),
           crc32cChecksum: S.optional(S.String),
+          generation: S.optional(S.String),
         }),
       ).annotate({ identifier: "GcsRepositorySnapshotMetadata" });
     case 1:
@@ -6585,38 +6621,38 @@ function __c121(j: number): any {
         S.Struct({
           path: S.optional(S.String),
           stack: S.optional(S.String),
-          actionTarget: S.optional(__S(1920, __c120, 0)),
+          actionTarget: S.optional(__S(3872, __c121, 0)),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "CompilationError" });
     case 2:
-      return S.Array(__S(1937, __c121, 1));
+      return S.Array(__S(3905, __c122, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          dataformCoreVersion: S.optional(S.String),
-          gitCommitish: S.optional(S.String),
-          name: S.optional(S.String),
-          createTime: S.optional(S.String),
-          gcsRepositorySnapshotMetadata: S.optional(__S(1936, __c121, 0)),
+          gcsRepositorySnapshotMetadata: S.optional(__S(3904, __c122, 0)),
+          codeCompilationConfig: S.optional(__S(3842, __c120, 2)),
           workspace: S.optional(S.String),
-          internalMetadata: S.optional(S.String),
-          dataEncryptionState: S.optional(__S(1792, __c112, 0)),
-          releaseConfig: S.optional(S.String),
-          codeCompilationConfig: S.optional(__S(1906, __c119, 2)),
+          dataEncryptionState: S.optional(__S(3616, __c113, 0)),
+          gitCommitish: S.optional(S.String),
           resolvedGitCommitSha: S.optional(S.String),
-          compilationErrors: S.optional(__S(1938, __c121, 2)),
-          privateResourceMetadata: S.optional(__S(1808, __c113, 0)),
+          privateResourceMetadata: S.optional(__S(3648, __c114, 0)),
+          createTime: S.optional(S.String),
+          compilationErrors: S.optional(__S(3906, __c122, 2)),
+          internalMetadata: S.optional(S.String),
+          dataformCoreVersion: S.optional(S.String),
+          releaseConfig: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "CompilationResult" });
   }
 }
-function __c122(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1744, __c109, 0),
+          __S(3520, __c110, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -6632,12 +6668,12 @@ function __c122(j: number): any {
       });
   }
 }
-function __c123(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1744, __c109, 0),
+          __S(3520, __c110, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -6651,12 +6687,12 @@ function __c123(j: number): any {
       ).annotate({ identifier: "TestIamPermissionsProjectsLocationsTeamFoldersRequest" });
   }
 }
-function __c124(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(592, __c37, 0),
+          __S(1184, __c37, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -6671,19 +6707,19 @@ function __c124(j: number): any {
       ).annotate({ identifier: "UpdateConfigProjectsLocationsRequest" });
   }
 }
-function __c125(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          contents: S.optional(S.String),
           path: S.optional(S.String),
+          contents: S.optional(S.String),
         }),
       ).annotate({ identifier: "WriteFileRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(2000, __c125, 0),
+          __S(4032, __c126, 0),
           S.Struct({
             workspace: S.String.pipe(T.Label()),
           }),

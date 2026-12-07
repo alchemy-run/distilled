@@ -99,216 +99,44 @@ export type CancelSubscriptionRequestCancellationReasonEnum =
   | "CANCELLATION_REASON_OTHER";
 /** Request to cancel a subscription. */
 export interface CancelSubscriptionRequest {
-  /** Specifies the reason for the cancellation. */
-  cancellationReason?: CancelSubscriptionRequestCancellationReasonEnum | (string & {}) | undefined;
   /** Optional. If true, Google will cancel the subscription immediately, and may or may not (based on the contract) issue a prorated refund for the remainder of the billing cycle. Otherwise, Google defers the cancellation at renewal_time, and will not issue a refund. - YouTube subscriptions must use this option currently. However, the user will still have access to the subscription until the end of the billing cycle. */
   cancelImmediately?: boolean | undefined;
+  /** Specifies the reason for the cancellation. */
+  cancellationReason?: CancelSubscriptionRequestCancellationReasonEnum | (string & {}) | undefined;
 }
 export interface CancelPartnersSubscriptionsRequest extends CancelSubscriptionRequest {
   /** Required. The name of the subscription resource to be cancelled. It will have the format of "partners/{partner_id}/subscriptions/{subscription_id}" */
   name: string;
 }
-export type SubscriptionLineItemRecurrenceTypeEnum =
-  | "LINE_ITEM_RECURRENCE_TYPE_UNSPECIFIED"
-  | "LINE_ITEM_RECURRENCE_TYPE_PERIODIC"
-  | "LINE_ITEM_RECURRENCE_TYPE_ONE_TIME";
-export type SubscriptionLineItemStateEnum =
-  | "LINE_ITEM_STATE_UNSPECIFIED"
-  | "LINE_ITEM_STATE_ACTIVE"
-  | "LINE_ITEM_STATE_INACTIVE"
-  | "LINE_ITEM_STATE_NEW"
-  | "LINE_ITEM_STATE_ACTIVATING"
-  | "LINE_ITEM_STATE_DEACTIVATING"
-  | "LINE_ITEM_STATE_WAITING_TO_DEACTIVATE"
-  | "LINE_ITEM_STATE_OFF_CYCLE_CHARGING";
-export type SubscriptionLineItemPlanTypeEnum =
-  | "LINE_ITEM_PLAN_TYPE_UNSPECIFIED"
-  | "LINE_ITEM_PLAN_TYPE_BASE"
-  | "LINE_ITEM_PLAN_TYPE_ADDON";
-/** Describes the amount unit including the currency code. */
-export interface Amount {
-  /** Required. Amount in micros (1_000_000 micros = 1 currency unit) */
-  amountMicros?: string | undefined;
-  /** Required. Currency codes in accordance with [ISO-4217 Currency Codes] (https://en.wikipedia.org/wiki/ISO_4217). For example, USD. */
-  currencyCode?: string | undefined;
-}
-/** The duration of an introductory pricing promotion. */
-export interface PromotionIntroductoryPricingDetailsIntroductoryPricingSpec {
-  /** Output only. 2-letter ISO region code where the product is available in. Ex. "US". */
-  regionCode?: string | undefined;
-  /** Output only. The discount amount. The value is positive. */
-  discountAmount?: Amount | undefined;
-  /** Output only. The duration of an introductory offer in billing cycles. */
-  recurrenceCount?: number | undefined;
-  /** Output only. The discount percentage in micros. For example, 50,000 represents 5%. */
-  discountRatioMicros?: string | undefined;
-}
-export type PromotionIntroductoryPricingDetailsIntroductoryPricingSpecList =
-  Array<PromotionIntroductoryPricingDetailsIntroductoryPricingSpec>;
-/** The details of a introductory pricing promotion. */
-export interface PromotionIntroductoryPricingDetails {
-  /** Output only. Specifies the introductory pricing periods. */
-  introductoryPricingSpecs?:
-    | PromotionIntroductoryPricingDetailsIntroductoryPricingSpecList
-    | undefined;
-}
-export type SubscriptionPromotionSpecTypeEnum =
-  | "PROMOTION_TYPE_UNSPECIFIED"
-  | "PROMOTION_TYPE_FREE_TRIAL"
-  | "PROMOTION_TYPE_INTRODUCTORY_PRICING";
-export type DurationUnitEnum = "UNIT_UNSPECIFIED" | "MONTH" | "DAY" | "HOUR";
-/** Describes the length of a period of a time. */
-export interface Duration {
-  /** The unit used for the duration */
-  unit?: DurationUnitEnum | (string & {}) | undefined;
-  /** number of duration units to be included. */
-  count?: number | undefined;
-}
-/** Describes the spec for one promotion. */
-export interface SubscriptionPromotionSpec {
-  /** Required. Promotion resource name that identifies a promotion. The format is 'partners/{partner_id}/promotions/{promotion_id}'. */
-  promotion?: string | undefined;
-  /** Output only. The details of the introductory pricing spec if the promotion is of type INTRODUCTORY_PRICING. */
-  introductoryPricingDetails?: PromotionIntroductoryPricingDetails | undefined;
-  /** Output only. The type of the promotion for the spec. */
-  type?: SubscriptionPromotionSpecTypeEnum | (string & {}) | undefined;
-  /** Output only. The duration of the free trial if the promotion is of type FREE_TRIAL. */
-  freeTrialDuration?: Duration | undefined;
-}
-export type SubscriptionPromotionSpecList = Array<SubscriptionPromotionSpec>;
-/** Details for a subscription line item with finite billing cycles. */
-export interface FiniteBillingCycleDetails {
-  /** The number of a subscription line item billing cycles after which billing will stop automatically. */
-  billingCycleCountLimit?: string | undefined;
-}
-export type StringList = Array<string>;
-export type GoogleOnePayloadSalesChannelEnum =
-  | "CHANNEL_UNSPECIFIED"
-  | "CHANNEL_RETAIL"
-  | "CHANNEL_ONLINE_WEB"
-  | "CHANNEL_ONLINE_ANDROID_APP"
-  | "CHANNEL_ONLINE_IOS_APP";
-export type GoogleOnePayloadOfferingEnum =
-  | "OFFERING_UNSPECIFIED"
-  | "OFFERING_VAS_BUNDLE"
-  | "OFFERING_VAS_STANDALONE"
-  | "OFFERING_HARD_BUNDLE"
-  | "OFFERING_SOFT_BUNDLE";
-/** Payload specific to Google One products. */
-export interface GoogleOnePayload {
-  /** Campaign attributed to sales of this subscription. */
-  campaigns?: StringList | undefined;
-  /** The identifier for the partner store where the subscription was sold. */
-  storeId?: string | undefined;
-  /** The type of sales channel through which the subscription was sold. */
-  salesChannel?: GoogleOnePayloadSalesChannelEnum | (string & {}) | undefined;
-  /** The type of offering the subscription was sold by the partner. e.g. VAS. */
-  offering?: GoogleOnePayloadOfferingEnum | (string & {}) | undefined;
-}
-/** Payload specific for Google Home products. */
-export interface GoogleHomePayload {
-  /** Optional. This identifies the structure ID on partner side that the subscription should be applied to. Only required when the partner requires structure mapping. */
-  partnerStructureId?: string | undefined;
-  /** Optional. Structure identifier on Google side. */
-  googleStructureId?: string | undefined;
-  /** Output only. This identifies whether the subscription is attached to a Google Home structure. */
-  attachedToGoogleStructure?: boolean | undefined;
-}
-export type YoutubePayloadPartnerPlanTypeEnum =
-  | "PARTNER_PLAN_TYPE_UNSPECIFIED"
-  | "PARTNER_PLAN_TYPE_STANDALONE"
-  | "PARTNER_PLAN_TYPE_HARD_BUNDLE"
-  | "PARTNER_PLAN_TYPE_SOFT_BUNDLE";
-/** Payload specific to Youtube products. */
-export interface YoutubePayload {
-  /** The list of eligibility_ids which are applicable for the line item. */
-  partnerEligibilityIds?: StringList | undefined;
-  /** Output only. The access expiration time for this line item. */
-  accessEndTime?: string | undefined;
-  /** Optional. Specifies the plan type offered to the end user by the partner. */
-  partnerPlanType?: YoutubePayloadPartnerPlanTypeEnum | (string & {}) | undefined;
-}
-/** Specifies product specific payload. */
-export interface ProductPayload {
-  /** Product-specific payloads. Payload specific to Google One products. */
-  googleOnePayload?: GoogleOnePayload | undefined;
-  /** Payload specific to Google Home products. */
-  googleHomePayload?: GoogleHomePayload | undefined;
-  /** Payload specific to Youtube products. */
-  youtubePayload?: YoutubePayload | undefined;
-}
-/** The details for an element in the hard bundle. */
-export interface SubscriptionLineItemBundleDetailsBundleElementDetails {
-  /** Output only. Product resource name that identifies the bundle element. The format is 'partners/{partner_id}/products/{product_id}'. */
-  product?: string | undefined;
-  /** Output only. The time when this product is linked to an end user. */
-  userAccountLinkedTime?: string | undefined;
-}
-export type SubscriptionLineItemBundleDetailsBundleElementDetailsList =
-  Array<SubscriptionLineItemBundleDetailsBundleElementDetails>;
-/** The bundle details for a line item corresponding to a hard bundle. */
-export interface SubscriptionLineItemBundleDetails {
-  /** Output only. The details for each element in the hard bundle. */
-  bundleElementDetails?: SubscriptionLineItemBundleDetailsBundleElementDetailsList | undefined;
-}
-/** A description of what time period or moment in time the product or service is being delivered over. */
-export interface ServicePeriod {
-  /** Required. The start time of the service period. Time is inclusive. */
-  startTime?: string | undefined;
-  /** Optional. The end time of the service period. Time is exclusive. */
-  endTime?: string | undefined;
-}
-/** Details for a ONE_TIME recurrence line item. */
-export interface SubscriptionLineItemOneTimeRecurrenceDetails {
-  /** Output only. The service period of the ONE_TIME line item. */
-  servicePeriod?: ServicePeriod | undefined;
-}
-/** Individual line item definition of a subscription. */
-export interface SubscriptionLineItem {
-  /** Output only. The free trial end time will be populated after the line item is successfully processed. End time of the line item free trial period, in ISO 8061 format. For example, "2019-08-31T17:28:54.564Z". It will be set the same as createTime if no free trial promotion is specified. */
-  lineItemFreeTrialEndTime?: string | undefined;
-  /** Output only. The recurrence type of the line item. */
-  recurrenceType?: SubscriptionLineItemRecurrenceTypeEnum | (string & {}) | undefined;
-  /** Required. Product resource name that identifies the product associated with this line item. The format is 'partners/{partner_id}/products/{product_id}'. */
-  product?: string | undefined;
-  /** Output only. The state of the line item. */
-  state?: SubscriptionLineItemStateEnum | (string & {}) | undefined;
-  /** Identifier. Resource name of the line item. Format: partners/{partner}/subscriptions/{subscription}/lineItems/{lineItem} */
-  name?: string | undefined;
-  /** Optional. Output only. The plan type of the line item. */
-  planType?: SubscriptionLineItemPlanTypeEnum | (string & {}) | undefined;
-  /** Optional. The promotions applied on the line item. It can be: - an introductory pricing promotion. - a free trial promotion. This feature is not enabled. If used, the request will be rejected. When used as input in Create or Provision API, specify its resource name only. */
-  lineItemPromotionSpecs?: SubscriptionPromotionSpecList | undefined;
-  /** Output only. Description of this line item. */
-  description?: string | undefined;
-  /** Optional. Details for a subscription line item with finite billing cycles. If unset, the line item will be charged indefinitely. Used only with LINE_ITEM_RECURRENCE_TYPE_PERIODIC. */
-  finiteBillingCycleDetails?: FiniteBillingCycleDetails | undefined;
-  /** Optional. Product specific payload for this line item. */
-  productPayload?: ProductPayload | undefined;
-  /** Output only. A unique index of the subscription line item. */
-  lineItemIndex?: number | undefined;
-  /** Output only. The bundle details for the line item. Only populated if the line item corresponds to a hard bundle. */
-  bundleDetails?: SubscriptionLineItemBundleDetails | undefined;
-  /** Output only. The price of the product/service in this line item. The amount could be the wholesale price, or it can include a cost of sale based on the contract. */
-  amount?: Amount | undefined;
-  /** Output only. Details only set for a ONE_TIME recurrence line item. */
-  oneTimeRecurrenceDetails?: SubscriptionLineItemOneTimeRecurrenceDetails | undefined;
-}
-export type SubscriptionLineItemList = Array<SubscriptionLineItem>;
 export type SubscriptionProcessingStateEnum =
   | "PROCESSING_STATE_UNSPECIFIED"
   | "PROCESSING_STATE_CANCELLING"
   | "PROCESSING_STATE_RECURRING"
   | "PROCESSING_STATE_RESUMING"
   | "PROCESSING_STATE_SUSPENDING";
-export type SubscriptionStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "STATE_CREATED"
-  | "STATE_ACTIVE"
-  | "STATE_CANCELLED"
-  | "STATE_IN_GRACE_PERIOD"
-  | "STATE_CANCEL_AT_END_OF_CYCLE"
-  | "STATE_SUSPENDED";
+/** Describes a location of an end user. */
+export interface Location {
+  /** The postal code this location refers to. Ex. "94043" */
+  postalCode?: string | undefined;
+  /** 2-letter ISO region code for current content region. Ex. "US" Please refers to: https://en.wikipedia.org/wiki/ISO_3166-1 */
+  regionCode?: string | undefined;
+}
+export type StringList = Array<string>;
+export type SubscriptionUpgradeDowngradeDetailsBillingCycleSpecEnum =
+  | "BILLING_CYCLE_SPEC_UNSPECIFIED"
+  | "BILLING_CYCLE_SPEC_ALIGN_WITH_PREVIOUS_SUBSCRIPTION"
+  | "BILLING_CYCLE_SPEC_START_IMMEDIATELY"
+  | "BILLING_CYCLE_SPEC_DEFERRED_TO_NEXT_RECURRENCE";
+/** Details about the previous subscription that this new subscription upgrades/downgrades from. */
+export interface SubscriptionUpgradeDowngradeDetails {
+  /** Required. Specifies the billing cycle spec for the new upgraded/downgraded subscription. */
+  billingCycleSpec?:
+    | SubscriptionUpgradeDowngradeDetailsBillingCycleSpecEnum
+    | (string & {})
+    | undefined;
+  /** Required. The previous subscription id to be replaced. The format can be one of the following: 1. `subscription_id`: the old subscription id under the same partner_id. 2. `partners/{partner_id}/subscriptions/{subscription_id}`. A different partner_id is allowed. But they must be under the same partner group. */
+  previousSubscriptionId?: string | undefined;
+}
 export type SubscriptionCancellationDetailsReasonEnum =
   | "CANCELLATION_REASON_UNSPECIFIED"
   | "CANCELLATION_REASON_FRAUD"
@@ -329,75 +157,247 @@ export interface SubscriptionCancellationDetails {
 }
 /** Describes the details of the migrated subscription. */
 export interface SubscriptionMigrationDetails {
-  /** Output only. The migrated subscription id in the legacy system. */
-  migratedSubscriptionId?: string | undefined;
   /** Output only. The creation time of the migrated subscription in the legacy system. */
   legacyCreationTime?: string | undefined;
+  /** Output only. The migrated subscription id in the legacy system. */
+  migratedSubscriptionId?: string | undefined;
 }
-/** Describes a location of an end user. */
-export interface Location {
-  /** The postal code this location refers to. Ex. "94043" */
-  postalCode?: string | undefined;
-  /** 2-letter ISO region code for current content region. Ex. "US" Please refers to: https://en.wikipedia.org/wiki/ISO_3166-1 */
+/** Describes the amount unit including the currency code. */
+export interface Amount {
+  /** Required. Currency codes in accordance with [ISO-4217 Currency Codes] (https://en.wikipedia.org/wiki/ISO_4217). For example, USD. */
+  currencyCode?: string | undefined;
+  /** Required. Amount in micros (1_000_000 micros = 1 currency unit) */
+  amountMicros?: string | undefined;
+}
+/** The duration of an introductory pricing promotion. */
+export interface PromotionIntroductoryPricingDetailsIntroductoryPricingSpec {
+  /** Output only. The discount amount. The value is positive. */
+  discountAmount?: Amount | undefined;
+  /** Output only. The discount percentage in micros. For example, 50,000 represents 5%. */
+  discountRatioMicros?: string | undefined;
+  /** Output only. The duration of an introductory offer in billing cycles. */
+  recurrenceCount?: number | undefined;
+  /** Output only. 2-letter ISO region code where the product is available in. Ex. "US". */
   regionCode?: string | undefined;
 }
-export type SubscriptionUpgradeDowngradeDetailsBillingCycleSpecEnum =
-  | "BILLING_CYCLE_SPEC_UNSPECIFIED"
-  | "BILLING_CYCLE_SPEC_ALIGN_WITH_PREVIOUS_SUBSCRIPTION"
-  | "BILLING_CYCLE_SPEC_START_IMMEDIATELY"
-  | "BILLING_CYCLE_SPEC_DEFERRED_TO_NEXT_RECURRENCE";
-/** Details about the previous subscription that this new subscription upgrades/downgrades from. */
-export interface SubscriptionUpgradeDowngradeDetails {
-  /** Required. The previous subscription id to be replaced. The format can be one of the following: 1. `subscription_id`: the old subscription id under the same partner_id. 2. `partners/{partner_id}/subscriptions/{subscription_id}`. A different partner_id is allowed. But they must be under the same partner group. */
-  previousSubscriptionId?: string | undefined;
-  /** Required. Specifies the billing cycle spec for the new upgraded/downgraded subscription. */
-  billingCycleSpec?:
-    | SubscriptionUpgradeDowngradeDetailsBillingCycleSpecEnum
-    | (string & {})
+export type PromotionIntroductoryPricingDetailsIntroductoryPricingSpecList =
+  Array<PromotionIntroductoryPricingDetailsIntroductoryPricingSpec>;
+/** The details of a introductory pricing promotion. */
+export interface PromotionIntroductoryPricingDetails {
+  /** Output only. Specifies the introductory pricing periods. */
+  introductoryPricingSpecs?:
+    | PromotionIntroductoryPricingDetailsIntroductoryPricingSpecList
     | undefined;
 }
+export type DurationUnitEnum = "UNIT_UNSPECIFIED" | "MONTH" | "DAY" | "HOUR";
+/** Describes the length of a period of a time. */
+export interface Duration {
+  /** number of duration units to be included. */
+  count?: number | undefined;
+  /** The unit used for the duration */
+  unit?: DurationUnitEnum | (string & {}) | undefined;
+}
+export type SubscriptionPromotionSpecTypeEnum =
+  | "PROMOTION_TYPE_UNSPECIFIED"
+  | "PROMOTION_TYPE_FREE_TRIAL"
+  | "PROMOTION_TYPE_INTRODUCTORY_PRICING";
+/** Describes the spec for one promotion. */
+export interface SubscriptionPromotionSpec {
+  /** Output only. The details of the introductory pricing spec if the promotion is of type INTRODUCTORY_PRICING. */
+  introductoryPricingDetails?: PromotionIntroductoryPricingDetails | undefined;
+  /** Required. Promotion resource name that identifies a promotion. The format is 'partners/{partner_id}/promotions/{promotion_id}'. */
+  promotion?: string | undefined;
+  /** Output only. The duration of the free trial if the promotion is of type FREE_TRIAL. */
+  freeTrialDuration?: Duration | undefined;
+  /** Output only. The type of the promotion for the spec. */
+  type?: SubscriptionPromotionSpecTypeEnum | (string & {}) | undefined;
+}
+export type SubscriptionPromotionSpecList = Array<SubscriptionPromotionSpec>;
+/** A description of what time period or moment in time the product or service is being delivered over. */
+export interface ServicePeriod {
+  /** Required. The start time of the service period. Time is inclusive. */
+  startTime?: string | undefined;
+  /** Optional. The end time of the service period. Time is exclusive. */
+  endTime?: string | undefined;
+}
+/** Details for a ONE_TIME recurrence line item. */
+export interface SubscriptionLineItemOneTimeRecurrenceDetails {
+  /** Output only. The service period of the ONE_TIME line item. */
+  servicePeriod?: ServicePeriod | undefined;
+}
+/** The details for an element in the hard bundle. */
+export interface SubscriptionLineItemBundleDetailsBundleElementDetails {
+  /** Output only. The time when this product is linked to an end user. */
+  userAccountLinkedTime?: string | undefined;
+  /** Output only. Product resource name that identifies the bundle element. The format is 'partners/{partner_id}/products/{product_id}'. */
+  product?: string | undefined;
+}
+export type SubscriptionLineItemBundleDetailsBundleElementDetailsList =
+  Array<SubscriptionLineItemBundleDetailsBundleElementDetails>;
+/** The bundle details for a line item corresponding to a hard bundle. */
+export interface SubscriptionLineItemBundleDetails {
+  /** Output only. The details for each element in the hard bundle. */
+  bundleElementDetails?: SubscriptionLineItemBundleDetailsBundleElementDetailsList | undefined;
+}
+export type SubscriptionLineItemRecurrenceTypeEnum =
+  | "LINE_ITEM_RECURRENCE_TYPE_UNSPECIFIED"
+  | "LINE_ITEM_RECURRENCE_TYPE_PERIODIC"
+  | "LINE_ITEM_RECURRENCE_TYPE_ONE_TIME";
+/** Details for a subscription line item with finite billing cycles. */
+export interface FiniteBillingCycleDetails {
+  /** The number of a subscription line item billing cycles after which billing will stop automatically. */
+  billingCycleCountLimit?: string | undefined;
+}
+/** Payload specific for Google Home products. */
+export interface GoogleHomePayload {
+  /** Optional. This identifies the structure ID on partner side that the subscription should be applied to. Only required when the partner requires structure mapping. */
+  partnerStructureId?: string | undefined;
+  /** Optional. Structure identifier on Google side. */
+  googleStructureId?: string | undefined;
+  /** Output only. This identifies whether the subscription is attached to a Google Home structure. */
+  attachedToGoogleStructure?: boolean | undefined;
+}
+export type GoogleOnePayloadSalesChannelEnum =
+  | "CHANNEL_UNSPECIFIED"
+  | "CHANNEL_RETAIL"
+  | "CHANNEL_ONLINE_WEB"
+  | "CHANNEL_ONLINE_ANDROID_APP"
+  | "CHANNEL_ONLINE_IOS_APP";
+export type GoogleOnePayloadOfferingEnum =
+  | "OFFERING_UNSPECIFIED"
+  | "OFFERING_VAS_BUNDLE"
+  | "OFFERING_VAS_STANDALONE"
+  | "OFFERING_HARD_BUNDLE"
+  | "OFFERING_SOFT_BUNDLE";
+/** Payload specific to Google One products. */
+export interface GoogleOnePayload {
+  /** The identifier for the partner store where the subscription was sold. */
+  storeId?: string | undefined;
+  /** The type of sales channel through which the subscription was sold. */
+  salesChannel?: GoogleOnePayloadSalesChannelEnum | (string & {}) | undefined;
+  /** The type of offering the subscription was sold by the partner. e.g. VAS. */
+  offering?: GoogleOnePayloadOfferingEnum | (string & {}) | undefined;
+  /** Campaign attributed to sales of this subscription. */
+  campaigns?: StringList | undefined;
+}
+export type YoutubePayloadPartnerPlanTypeEnum =
+  | "PARTNER_PLAN_TYPE_UNSPECIFIED"
+  | "PARTNER_PLAN_TYPE_STANDALONE"
+  | "PARTNER_PLAN_TYPE_HARD_BUNDLE"
+  | "PARTNER_PLAN_TYPE_SOFT_BUNDLE";
+/** Payload specific to Youtube products. */
+export interface YoutubePayload {
+  /** Output only. The access expiration time for this line item. */
+  accessEndTime?: string | undefined;
+  /** Optional. Specifies the plan type offered to the end user by the partner. */
+  partnerPlanType?: YoutubePayloadPartnerPlanTypeEnum | (string & {}) | undefined;
+  /** The list of eligibility_ids which are applicable for the line item. */
+  partnerEligibilityIds?: StringList | undefined;
+}
+/** Specifies product specific payload. */
+export interface ProductPayload {
+  /** Payload specific to Google Home products. */
+  googleHomePayload?: GoogleHomePayload | undefined;
+  /** Product-specific payloads. Payload specific to Google One products. */
+  googleOnePayload?: GoogleOnePayload | undefined;
+  /** Payload specific to Youtube products. */
+  youtubePayload?: YoutubePayload | undefined;
+}
+export type SubscriptionLineItemStateEnum =
+  | "LINE_ITEM_STATE_UNSPECIFIED"
+  | "LINE_ITEM_STATE_ACTIVE"
+  | "LINE_ITEM_STATE_INACTIVE"
+  | "LINE_ITEM_STATE_NEW"
+  | "LINE_ITEM_STATE_ACTIVATING"
+  | "LINE_ITEM_STATE_DEACTIVATING"
+  | "LINE_ITEM_STATE_WAITING_TO_DEACTIVATE"
+  | "LINE_ITEM_STATE_OFF_CYCLE_CHARGING";
+export type SubscriptionLineItemPlanTypeEnum =
+  | "LINE_ITEM_PLAN_TYPE_UNSPECIFIED"
+  | "LINE_ITEM_PLAN_TYPE_BASE"
+  | "LINE_ITEM_PLAN_TYPE_ADDON";
+/** Individual line item definition of a subscription. */
+export interface SubscriptionLineItem {
+  /** Output only. Description of this line item. */
+  description?: string | undefined;
+  /** Output only. Details only set for a ONE_TIME recurrence line item. */
+  oneTimeRecurrenceDetails?: SubscriptionLineItemOneTimeRecurrenceDetails | undefined;
+  /** Output only. The bundle details for the line item. Only populated if the line item corresponds to a hard bundle. */
+  bundleDetails?: SubscriptionLineItemBundleDetails | undefined;
+  /** Output only. The recurrence type of the line item. */
+  recurrenceType?: SubscriptionLineItemRecurrenceTypeEnum | (string & {}) | undefined;
+  /** Optional. Details for a subscription line item with finite billing cycles. If unset, the line item will be charged indefinitely. Used only with LINE_ITEM_RECURRENCE_TYPE_PERIODIC. */
+  finiteBillingCycleDetails?: FiniteBillingCycleDetails | undefined;
+  /** Optional. Product specific payload for this line item. */
+  productPayload?: ProductPayload | undefined;
+  /** Optional. The promotions applied on the line item. It can be: - an introductory pricing promotion. - a free trial promotion. This feature is not enabled. If used, the request will be rejected. When used as input in Create or Provision API, specify its resource name only. */
+  lineItemPromotionSpecs?: SubscriptionPromotionSpecList | undefined;
+  /** Output only. The free trial end time will be populated after the line item is successfully processed. End time of the line item free trial period, in ISO 8061 format. For example, "2019-08-31T17:28:54.564Z". It will be set the same as createTime if no free trial promotion is specified. */
+  lineItemFreeTrialEndTime?: string | undefined;
+  /** Required. Product resource name that identifies the product associated with this line item. The format is 'partners/{partner_id}/products/{product_id}'. */
+  product?: string | undefined;
+  /** Output only. The state of the line item. */
+  state?: SubscriptionLineItemStateEnum | (string & {}) | undefined;
+  /** Output only. A unique index of the subscription line item. */
+  lineItemIndex?: number | undefined;
+  /** Optional. Output only. The plan type of the line item. */
+  planType?: SubscriptionLineItemPlanTypeEnum | (string & {}) | undefined;
+  /** Identifier. Resource name of the line item. Format: partners/{partner}/subscriptions/{subscription}/lineItems/{lineItem} */
+  name?: string | undefined;
+  /** Output only. The price of the product/service in this line item. The amount could be the wholesale price, or it can include a cost of sale based on the contract. */
+  amount?: Amount | undefined;
+}
+export type SubscriptionLineItemList = Array<SubscriptionLineItem>;
+export type SubscriptionStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "STATE_CREATED"
+  | "STATE_ACTIVE"
+  | "STATE_CANCELLED"
+  | "STATE_IN_GRACE_PERIOD"
+  | "STATE_CANCEL_AT_END_OF_CYCLE"
+  | "STATE_SUSPENDED";
 /** Acts as a central billing entity between an external partner and Google. Google services use the subscription state to grant or revoke the user's service entitlement. Note: The subscription state might not perfectly align with the user's service entitlement. Some services might continue providing access until the current cycle ends, even if the subscription is immediately canceled. Consult the relevant contract or product policy for specific details. */
 export interface Subscription {
-  /** Optional. The timestamp when the user transaction was made with the Partner. Specify for the case of "bundle with choice", and it must be before the provision_time (when the user makes a selection). */
-  purchaseTime?: string | undefined;
-  /** Required. The line items of the subscription. */
-  lineItems?: SubscriptionLineItemList | undefined;
-  /** Output only. The time at which the subscription is expected to be renewed by Google - a new charge will be incurred and the service entitlement will be renewed. A non-immediate cancellation will take place at this time too, before which, the service entitlement for the end user will remain valid. UTC timezone in ISO 8061 format. For example: "2019-08-31T17:28:54.564Z" */
-  renewalTime?: string | undefined;
   /** Identifier. Resource name of the subscription. It will have the format of "partners/{partner_id}/subscriptions/{subscription_id}". This is available for authorizeAddon, but otherwise is response only. */
   name?: string | undefined;
-  /** Required. Identifier of the end-user in partner's system. The value is restricted to 63 ASCII characters at the maximum. */
-  partnerUserToken?: string | undefined;
-  /** Output only. System generated timestamp when the subscription is created. UTC timezone. */
-  createTime?: string | undefined;
-  /** Output only. The time at which the subscription is expected to be extended, in ISO 8061 format. UTC timezone. For example: "2019-08-31T17:28:54.564Z" */
-  cycleEndTime?: string | undefined;
   /** Output only. Describes the processing state of the subscription. See more details at [the lifecycle of a subscription](/payments/reseller/subscription/reference/index/Receive.Notifications#payments-subscription-lifecycle). */
   processingState?: SubscriptionProcessingStateEnum | (string & {}) | undefined;
-  /** Output only. Describes the state of the subscription. See more details at [the lifecycle of a subscription](/payments/reseller/subscription/reference/index/Receive.Notifications#payments-subscription-lifecycle). */
-  state?: SubscriptionStateEnum | (string & {}) | undefined;
-  /** Optional. Deprecated: consider using `line_items` as the input. Required. Resource name that identifies the purchased products. The format will be 'partners/{partner_id}/products/{product_id}'. */
-  products?: StringList | undefined;
-  /** Output only. Describes the details of a cancelled subscription. Only applicable to subscription of state `STATE_CANCELLED`. */
-  cancellationDetails?: SubscriptionCancellationDetails | undefined;
-  /** Output only. System generated timestamp when the subscription is most recently updated. UTC timezone. */
-  updateTime?: string | undefined;
-  /** Output only. End of the free trial period, in ISO 8061 format. For example, "2019-08-31T17:28:54.564Z". It will be set the same as createTime if no free trial promotion is specified. */
-  freeTrialEndTime?: string | undefined;
-  /** Optional. Deprecated: consider using the top-level `promotion_specs` as the input. Optional. Resource name that identifies one or more promotions that can be applied on the product. A typical promotion for a subscription is Free trial. The format will be 'partners/{partner_id}/promotions/{promotion_id}'. */
-  promotions?: StringList | undefined;
-  /** Output only. Indicates if the subscription is entitled to the end user. */
-  endUserEntitled?: boolean | undefined;
-  /** Optional. Subscription-level promotions. Only free trial is supported on this level. It determines the first renewal time of the subscription to be the end of the free trial period. Specify the promotion resource name only when used as input. */
-  promotionSpecs?: SubscriptionPromotionSpecList | undefined;
-  /** Output only. The place where partners should redirect the end-user to after creation. This field might also be populated when creation failed. However, Partners should always prepare a default URL to redirect the user in case this field is empty. */
-  redirectUri?: string | undefined;
-  /** Output only. Describes the details of the migrated subscription. Only populated if this subscription is migrated from another system. */
-  migrationDetails?: SubscriptionMigrationDetails | undefined;
   /** Required. The location that the service is provided as indicated by the partner. */
   serviceLocation?: Location | undefined;
+  /** Output only. End of the free trial period, in ISO 8061 format. For example, "2019-08-31T17:28:54.564Z". It will be set the same as createTime if no free trial promotion is specified. */
+  freeTrialEndTime?: string | undefined;
+  /** Optional. Deprecated: consider using `line_items` as the input. Required. Resource name that identifies the purchased products. The format will be 'partners/{partner_id}/products/{product_id}'. */
+  products?: StringList | undefined;
+  /** Output only. The place where partners should redirect the end-user to after creation. This field might also be populated when creation failed. However, Partners should always prepare a default URL to redirect the user in case this field is empty. */
+  redirectUri?: string | undefined;
   /** Optional. Details about the previous subscription that this new subscription upgrades/downgrades from. Only populated if this subscription is an upgrade/downgrade from another subscription. */
   upgradeDowngradeDetails?: SubscriptionUpgradeDowngradeDetails | undefined;
+  /** Output only. Describes the details of a cancelled subscription. Only applicable to subscription of state `STATE_CANCELLED`. */
+  cancellationDetails?: SubscriptionCancellationDetails | undefined;
+  /** Optional. The timestamp when the user transaction was made with the Partner. Specify for the case of "bundle with choice", and it must be before the provision_time (when the user makes a selection). */
+  purchaseTime?: string | undefined;
+  /** Output only. Describes the details of the migrated subscription. Only populated if this subscription is migrated from another system. */
+  migrationDetails?: SubscriptionMigrationDetails | undefined;
+  /** Output only. The time at which the subscription is expected to be extended, in ISO 8061 format. UTC timezone. For example: "2019-08-31T17:28:54.564Z" */
+  cycleEndTime?: string | undefined;
+  /** Output only. System generated timestamp when the subscription is created. UTC timezone. */
+  createTime?: string | undefined;
+  /** Output only. The time at which the subscription is expected to be renewed by Google - a new charge will be incurred and the service entitlement will be renewed. A non-immediate cancellation will take place at this time too, before which, the service entitlement for the end user will remain valid. UTC timezone in ISO 8061 format. For example: "2019-08-31T17:28:54.564Z" */
+  renewalTime?: string | undefined;
+  /** Optional. Subscription-level promotions. Only free trial is supported on this level. It determines the first renewal time of the subscription to be the end of the free trial period. Specify the promotion resource name only when used as input. */
+  promotionSpecs?: SubscriptionPromotionSpecList | undefined;
+  /** Required. Identifier of the end-user in partner's system. The value is restricted to 63 ASCII characters at the maximum. */
+  partnerUserToken?: string | undefined;
+  /** Output only. Indicates if the subscription is entitled to the end user. */
+  endUserEntitled?: boolean | undefined;
+  /** Optional. Deprecated: consider using the top-level `promotion_specs` as the input. Optional. Resource name that identifies one or more promotions that can be applied on the product. A typical promotion for a subscription is Free trial. The format will be 'partners/{partner_id}/promotions/{promotion_id}'. */
+  promotions?: StringList | undefined;
+  /** Required. The line items of the subscription. */
+  lineItems?: SubscriptionLineItemList | undefined;
+  /** Output only. Describes the state of the subscription. See more details at [the lifecycle of a subscription](/payments/reseller/subscription/reference/index/Receive.Notifications#payments-subscription-lifecycle). */
+  state?: SubscriptionStateEnum | (string & {}) | undefined;
+  /** Output only. System generated timestamp when the subscription is most recently updated. UTC timezone. */
+  updateTime?: string | undefined;
 }
 /** Response that contains the cancelled subscription resource. */
 export interface CancelSubscriptionResponse {
@@ -405,10 +405,10 @@ export interface CancelSubscriptionResponse {
   subscription?: Subscription | undefined;
 }
 export interface CreatePartnersSubscriptionsRequest extends Subscription {
-  /** Required. The parent resource name, which is the identifier of the partner. It will have the format of "partners/{partner_id}". */
-  parent: string;
   /** Required. Identifies the subscription resource on the Partner side. The value is restricted to 63 ASCII characters at the maximum. If a subscription with the same ID already exists, the creation fails with an `ALREADY_EXISTS` error. */
   subscriptionId?: string | undefined;
+  /** Required. The parent resource name, which is the identifier of the partner. It will have the format of "partners/{partner_id}". */
+  parent: string;
 }
 /** The details of the line item to be entitled. */
 export interface EntitleSubscriptionRequestLineItemEntitlementDetails {
@@ -435,17 +435,17 @@ export interface EntitleSubscriptionResponse {
 }
 /** Describes the details of an extension request. */
 export interface Extension {
-  /** Required. Identifier of the end-user in partner's system. */
-  partnerUserToken?: string | undefined;
   /** Required. Specifies the period of access the subscription should grant. */
   duration?: Duration | undefined;
+  /** Required. Identifier of the end-user in partner's system. */
+  partnerUserToken?: string | undefined;
 }
 /** Request message for extending a Subscription resource. A new recurrence will be made based on the subscription schedule defined by the original product. */
 export interface ExtendSubscriptionRequest {
-  /** Required. Restricted to 36 ASCII characters. A random UUID is recommended. The idempotency key for the request. The ID generation logic is controlled by the partner. request_id should be the same as on retries of the same request. A different request_id must be used for a extension of a different cycle. */
-  requestId?: string | undefined;
   /** Required. Specifies details of the extension. Currently, the duration of the extension must be exactly one billing cycle of the original subscription. */
   extension?: Extension | undefined;
+  /** Required. Restricted to 36 ASCII characters. A random UUID is recommended. The idempotency key for the request. The ID generation logic is controlled by the partner. request_id should be the same as on retries of the same request. A different request_id must be used for a extension of a different cycle. */
+  requestId?: string | undefined;
 }
 export interface ExtendPartnersSubscriptionsRequest extends ExtendSubscriptionRequest {
   /** Required. The name of the subscription resource to be extended. It will have the format of "partners/{partner_id}/subscriptions/{subscription_id}". */
@@ -462,12 +462,12 @@ export interface ExtendSubscriptionResponse {
 }
 /** Request to find eligible promotions for the current user. */
 export interface FindEligiblePromotionsRequest {
-  /** Optional. A page token, received from a previous `FindEligiblePromotions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `FindEligiblePromotions` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. The maximum number of promotions to return. The service may return fewer than this value. If unspecified, at most 50 promotions will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
   /** Optional. Specifies the filters for the promotion results. The syntax is defined in https://google.aip.dev/160 with the following caveats: 1. Only the following features are supported: - Logical operator `AND` - Comparison operator `=` (no wildcards `*`) - Traversal operator `.` - Has operator `:` (no wildcards `*`) 2. Only the following fields are supported: - `applicableProducts` - `regionCodes` - `youtubePayload.partnerEligibilityId` - `youtubePayload.postalCode` 3. Unless explicitly mentioned above, other features are not supported. Example: `applicableProducts:partners/partner1/products/product1 AND regionCodes:US AND youtubePayload.postalCode=94043 AND youtubePayload.partnerEligibilityId=eligibility-id` */
   filter?: string | undefined;
+  /** Optional. A page token, received from a previous `FindEligiblePromotions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `FindEligiblePromotions` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export interface FindEligiblePartnersPromotionsRequest extends FindEligiblePromotionsRequest {
   /** Required. The parent, the partner that can resell. Format: partners/{partner} */
@@ -489,40 +489,30 @@ export type PromotionPromotionTypeEnum =
 export interface Promotion {
   /** Optional. Specifies the introductory pricing details when the promotion_type is PROMOTION_TYPE_INTRODUCTORY_PRICING. */
   introductoryPricingDetails?: PromotionIntroductoryPricingDetails | undefined;
-  /** Optional. Specifies the start time (inclusive) of the period that the promotion is available in. */
-  startTime?: string | undefined;
   /** Output only. Localized human readable name of the promotion. */
   titles?: GoogleTypeLocalizedTextList | undefined;
-  /** Optional. Specifies the duration of the free trial of the subscription when promotion_type is PROMOTION_TYPE_FREE_TRIAL */
-  freeTrialDuration?: Duration | undefined;
-  /** Output only. Specifies the type of the promotion. */
-  promotionType?: PromotionPromotionTypeEnum | undefined;
+  /** Output only. 2-letter ISO region code where the promotion is available in. Ex. "US" Please refer to: https://en.wikipedia.org/wiki/ISO_3166-1 */
+  regionCodes?: StringList | undefined;
   /** Optional. Specifies the end time (exclusive) of the period that the promotion is available in. If unset, the promotion is available indefinitely. */
   endTime?: string | undefined;
   /** Output only. The product ids this promotion can be applied to. */
   applicableProducts?: StringList | undefined;
+  /** Optional. Specifies the duration of the free trial of the subscription when promotion_type is PROMOTION_TYPE_FREE_TRIAL */
+  freeTrialDuration?: Duration | undefined;
+  /** Output only. Specifies the type of the promotion. */
+  promotionType?: PromotionPromotionTypeEnum | undefined;
   /** Identifier. Response only. Resource name of the subscription promotion. It will have the format of "partners/{partner_id}/promotion/{promotion_id}" */
   name?: string | undefined;
-  /** Output only. 2-letter ISO region code where the promotion is available in. Ex. "US" Please refer to: https://en.wikipedia.org/wiki/ISO_3166-1 */
-  regionCodes?: StringList | undefined;
+  /** Optional. Specifies the start time (inclusive) of the period that the promotion is available in. */
+  startTime?: string | undefined;
 }
 export type PromotionList = Array<Promotion>;
 /** Response containing the found promotions for the current user. */
 export interface FindEligiblePromotionsResponse {
-  /** The promotions for the current user. */
-  promotions?: PromotionList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is empty, there are no subsequent pages. */
   nextPageToken?: string | undefined;
-}
-/** The options for the intent. */
-export interface IntentPayloadIntentOptions {
-  /** Optional. If true, Google may use a different product and promotion id from the ones in the `create_intent` based on the user's eligibility. Only applicable for certain YouTube free trial offers. */
-  enableOfferOverride?: boolean | undefined;
-}
-/** Intent for entitling the previously provisioned subscription to an end user. */
-export interface EntitleSubscriptionIntent {
-  /** Required. The name of the subscription resource that is entitled to the current end user. It is in the format of "partners/{partner_id}/subscriptions/{subscriptionId}". */
-  name?: string | undefined;
+  /** The promotions for the current user. */
+  promotions?: PromotionList | undefined;
 }
 /** The cycle options when starting and resuming a subscription. */
 export interface CycleOptions {
@@ -533,21 +523,31 @@ export interface CycleOptions {
 export interface CreateSubscriptionIntent {
   /** Required. Identifies the subscription resource on the Partner side. The value is restricted to 63 ASCII characters at the maximum. If a subscription was previously created with the same subscription_id, we will directly return that one. */
   subscriptionId?: string | undefined;
-  /** Optional. Deprecated: Use the `parent` field in `GenerateUserSessionRequest` instead. The parent resource name, which is the identifier of the partner. */
-  parent?: string | undefined;
   /** Required. The Subscription to be created. */
   subscription?: Subscription | undefined;
   /** Optional. The cycle options for the subscription. */
   cycleOptions?: CycleOptions | undefined;
+  /** Optional. Deprecated: Use the `parent` field in `GenerateUserSessionRequest` instead. The parent resource name, which is the identifier of the partner. */
+  parent?: string | undefined;
+}
+/** Intent for entitling the previously provisioned subscription to an end user. */
+export interface EntitleSubscriptionIntent {
+  /** Required. The name of the subscription resource that is entitled to the current end user. It is in the format of "partners/{partner_id}/subscriptions/{subscriptionId}". */
+  name?: string | undefined;
+}
+/** The options for the intent. */
+export interface IntentPayloadIntentOptions {
+  /** Optional. If true, Google may use a different product and promotion id from the ones in the `create_intent` based on the user's eligibility. Only applicable for certain YouTube free trial offers. */
+  enableOfferOverride?: boolean | undefined;
 }
 /** The payload that describes the user intent. */
 export interface IntentPayload {
-  /** Optional. The additional features for the intent. */
-  intentOptions?: IntentPayloadIntentOptions | undefined;
-  /** The request to entitle a subscription. */
-  entitleIntent?: EntitleSubscriptionIntent | undefined;
   /** The request to create a subscription. */
   createIntent?: CreateSubscriptionIntent | undefined;
+  /** The request to entitle a subscription. */
+  entitleIntent?: EntitleSubscriptionIntent | undefined;
+  /** Optional. The additional features for the intent. */
+  intentOptions?: IntentPayloadIntentOptions | undefined;
 }
 /** Request to generate a user session. */
 export interface GenerateUserSessionRequest {
@@ -575,39 +575,39 @@ export interface GetPartnersSubscriptionsRequest {
   name: string;
 }
 export interface ListPartnersProductsRequest {
-  /** Optional. Specifies the filters for the product results. The syntax is defined in https://google.aip.dev/160 with the following caveats: 1. Only the following features are supported: - Logical operator `AND` - Comparison operator `=` (no wildcards `*`) - Traversal operator `.` - Has operator `:` (no wildcards `*`) 2. Only the following fields are supported: - `regionCodes` - `youtubePayload.partnerEligibilityId` - `youtubePayload.postalCode` 3. Unless explicitly mentioned above, other features are not supported. Example: `regionCodes:US AND youtubePayload.postalCode=94043 AND youtubePayload.partnerEligibilityId=eligibility-id` */
-  filter?: string | undefined;
-  /** Optional. A page token, received from a previous `ListProducts` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListProducts` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Required. The parent, the partner that can resell. Format: partners/{partner} */
   parent: string;
+  /** Optional. A page token, received from a previous `ListProducts` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListProducts` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Optional. Specifies the filters for the product results. The syntax is defined in https://google.aip.dev/160 with the following caveats: 1. Only the following features are supported: - Logical operator `AND` - Comparison operator `=` (no wildcards `*`) - Traversal operator `.` - Has operator `:` (no wildcards `*`) 2. Only the following fields are supported: - `regionCodes` - `youtubePayload.partnerEligibilityId` - `youtubePayload.postalCode` 3. Unless explicitly mentioned above, other features are not supported. Example: `regionCodes:US AND youtubePayload.postalCode=94043 AND youtubePayload.partnerEligibilityId=eligibility-id` */
+  filter?: string | undefined;
   /** Optional. The maximum number of products to return. The service may return fewer than this value. If unspecified, at most 50 products will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
 }
 /** Configs the prices in an available region. */
 export interface ProductPriceConfig {
-  /** Output only. 2-letter ISO region code where the product is available in. Ex. "US". */
-  regionCode?: string | undefined;
   /** Output only. The price in the region. */
   amount?: Amount | undefined;
+  /** Output only. 2-letter ISO region code where the product is available in. Ex. "US". */
+  regionCode?: string | undefined;
 }
 export type ProductPriceConfigList = Array<ProductPriceConfig>;
-export type ProductBundleDetailsEntitlementModeEnum =
-  | "ENTITLEMENT_MODE_UNSPECIFIED"
-  | "ENTITLEMENT_MODE_FULL"
-  | "ENTITLEMENT_MODE_INCREMENTAL";
 /** The individual product that is included in the bundle. */
 export interface ProductBundleDetailsBundleElement {
   /** Required. Output only. Product resource name that identifies the bundle element. The format is 'partners/{partner_id}/products/{product_id}'. */
   product?: string | undefined;
 }
 export type ProductBundleDetailsBundleElementList = Array<ProductBundleDetailsBundleElement>;
+export type ProductBundleDetailsEntitlementModeEnum =
+  | "ENTITLEMENT_MODE_UNSPECIFIED"
+  | "ENTITLEMENT_MODE_FULL"
+  | "ENTITLEMENT_MODE_INCREMENTAL";
 /** Details for a bundle product. */
 export interface ProductBundleDetails {
-  /** The entitlement mode of the bundle product. */
-  entitlementMode?: ProductBundleDetailsEntitlementModeEnum | undefined;
   /** The individual products that are included in the bundle. */
   bundleElements?: ProductBundleDetailsBundleElementList | undefined;
+  /** The entitlement mode of the bundle product. */
+  entitlementMode?: ProductBundleDetailsEntitlementModeEnum | undefined;
 }
 export type ProductProductTypeEnum =
   | "PRODUCT_TYPE_UNSPECIFIED"
@@ -619,18 +619,18 @@ export interface Product {
   priceConfigs?: ProductPriceConfigList | undefined;
   /** Output only. Specifies the details for a bundle product. */
   bundleDetails?: ProductBundleDetails | undefined;
+  /** Output only. Specifies the length of the billing cycle of the subscription. */
+  subscriptionBillingCycleDuration?: Duration | undefined;
   /** Output only. Localized human readable name of the product. */
   titles?: GoogleTypeLocalizedTextList | undefined;
+  /** Optional. Details for a subscription line item with finite billing cycles. If unset, the line item will be charged indefinitely. */
+  finiteBillingCycleDetails?: FiniteBillingCycleDetails | undefined;
+  /** Identifier. Response only. Resource name of the product. It will have the format of "partners/{partner_id}/products/{product_id}" */
+  name?: string | undefined;
   /** Output only. 2-letter ISO region code where the product is available in. Ex. "US" Please refer to: https://en.wikipedia.org/wiki/ISO_3166-1 */
   regionCodes?: StringList | undefined;
   /** Output only. Specifies the type of the product. */
   productType?: ProductProductTypeEnum | undefined;
-  /** Output only. Specifies the length of the billing cycle of the subscription. */
-  subscriptionBillingCycleDuration?: Duration | undefined;
-  /** Identifier. Response only. Resource name of the product. It will have the format of "partners/{partner_id}/products/{product_id}" */
-  name?: string | undefined;
-  /** Optional. Details for a subscription line item with finite billing cycles. If unset, the line item will be charged indefinitely. */
-  finiteBillingCycleDetails?: FiniteBillingCycleDetails | undefined;
 }
 export type ProductList = Array<Product>;
 /** Response that contains the products. */
@@ -645,26 +645,26 @@ export interface ListPartnersPromotionsRequest {
   parent: string;
   /** Optional. The maximum number of promotions to return. The service may return fewer than this value. If unspecified, at most 50 promotions will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
-  /** Optional. A page token, received from a previous `ListPromotions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListPromotions` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. Specifies the filters for the promotion results. The syntax is defined in https://google.aip.dev/160 with the following caveats: 1. Only the following features are supported: - Logical operator `AND` - Comparison operator `=` (no wildcards `*`) - Traversal operator `.` - Has operator `:` (no wildcards `*`) 2. Only the following fields are supported: - `applicableProducts` - `regionCodes` - `youtubePayload.partnerEligibilityId` - `youtubePayload.postalCode` 3. Unless explicitly mentioned above, other features are not supported. Example: `applicableProducts:partners/partner1/products/product1 AND regionCodes:US AND youtubePayload.postalCode=94043 AND youtubePayload.partnerEligibilityId=eligibility-id` */
   filter?: string | undefined;
+  /** Optional. A page token, received from a previous `ListPromotions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListPromotions` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 /** Response that contains the promotions. */
 export interface ListPromotionsResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is empty, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The promotions for the specified partner. */
   promotions?: PromotionList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is empty, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface PatchPartnersSubscriptionsLineItemsRequest extends Omit<
   SubscriptionLineItem,
   "name"
 > {
-  /** Identifier. Resource name of the line item. Format: partners/{partner}/subscriptions/{subscription}/lineItems/{lineItem} */
-  name: string;
   /** Required. The list of fields to update. Only a limited set of fields can be updated. The allowed fields are the following: - `product_payload.googleHomePayload.googleStructureId` */
   updateMask?: string | undefined;
+  /** Identifier. Resource name of the line item. Format: partners/{partner}/subscriptions/{subscription}/lineItems/{lineItem} */
+  name: string;
   /** Optional. An idempotency ID for the request. A random UUID is recommended. Restricted to 36 ASCII characters. */
   requestId?: string | undefined;
 }
@@ -679,12 +679,12 @@ export interface ProvisionPartnersSubscriptionsRequest extends Subscription {
     | ProvisionPartnersSubscriptionsCycleOptions_initialCycleDuration_unitEnum
     | (string & {})
     | undefined;
+  /** Required. The parent resource name, which is the identifier of the partner. It will have the format of "partners/{partner_id}". */
+  parent: string;
   /** number of duration units to be included. */
   "cycleOptions.initialCycleDuration.count"?: number | undefined;
   /** Required. Identifies the subscription resource on the Partner side. The value is restricted to 63 ASCII characters at the maximum. If a subscription with the same ID already exists, the creation fails with an `ALREADY_EXISTS` error. */
   subscriptionId?: string | undefined;
-  /** Required. The parent resource name, which is the identifier of the partner. It will have the format of "partners/{partner_id}". */
-  parent: string;
 }
 export type ResumeSubscriptionRequestResumeModeEnum =
   | "RESUME_MODE_UNSPECIFIED"
@@ -693,10 +693,10 @@ export type ResumeSubscriptionRequestResumeModeEnum =
   | "RESUME_MODE_IMMEDIATE_NEW_CYCLE";
 /** Request to resume a suspended subscription. */
 export interface ResumeSubscriptionRequest {
-  /** Optional. The cycle options for the subscription. */
-  cycleOptions?: CycleOptions | undefined;
   /** Required. The mode to resume the subscription. */
   resumeMode?: ResumeSubscriptionRequestResumeModeEnum | (string & {}) | undefined;
+  /** Optional. The cycle options for the subscription. */
+  cycleOptions?: CycleOptions | undefined;
 }
 export interface ResumePartnersSubscriptionsRequest extends ResumeSubscriptionRequest {
   /** Required. The name of the subscription resource to be resumed. It will have the format of "partners/{partner_id}/subscriptions/{subscription_id}" */
@@ -1071,9 +1071,9 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1086,8 +1086,8 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          amount: S.optional(__S(161, __c10, 1)),
           regionCode: S.optional(S.String),
-          amount: S.optional(__S(160, __c10, 0)),
         }),
       ).annotate({ identifier: "ProductPriceConfig" });
     case 2:
@@ -1103,8 +1103,8 @@ function __c1(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          entitlementMode: S.optional(S.String),
           bundleElements: S.optional(__S(20, __c1, 4)),
+          entitlementMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProductBundleDetails" });
     case 6:
@@ -1112,12 +1112,12 @@ function __c1(j: number): any {
         S.Struct({
           priceConfigs: S.optional(__S(18, __c1, 2)),
           bundleDetails: S.optional(__S(21, __c1, 5)),
-          titles: S.optional(__S(321, __c20, 1)),
-          regionCodes: S.optional(__S(161, __c10, 1)),
-          productType: S.optional(S.String),
           subscriptionBillingCycleDuration: S.optional(__S(144, __c9, 0)),
-          name: S.optional(S.String),
+          titles: S.optional(__S(321, __c20, 1)),
           finiteBillingCycleDetails: S.optional(__S(192, __c12, 0)),
+          name: S.optional(S.String),
+          regionCodes: S.optional(__S(160, __c10, 0)),
+          productType: S.optional(S.String),
         }),
       ).annotate({ identifier: "Product" });
     case 7:
@@ -1138,8 +1138,8 @@ function __c2(j: number): any {
         S.Struct({
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1151,8 +1151,8 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           promotions: S.optional(__S(337, __c21, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListPromotionsResponse" });
   }
@@ -1164,8 +1164,8 @@ function __c3(j: number): any {
         S.Extend(
           __S(219, __c13, 11),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -1186,9 +1186,9 @@ function __c4(j: number): any {
           __S(229, __c14, 5),
           S.Struct({
             "cycleOptions.initialCycleDuration.unit": S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
             "cycleOptions.initialCycleDuration.count": S.optional(S.Number.pipe(T.Query())),
             subscriptionId: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1205,8 +1205,8 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cycleOptions: S.optional(__S(368, __c23, 0)),
           resumeMode: S.optional(S.String),
+          cycleOptions: S.optional(__S(368, __c23, 0)),
         }),
       ).annotate({ identifier: "ResumeSubscriptionRequest" });
     case 1:
@@ -1277,8 +1277,8 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cancellationReason: S.optional(S.String),
           cancelImmediately: S.optional(S.Boolean),
+          cancellationReason: S.optional(S.String),
         }),
       ).annotate({ identifier: "CancelSubscriptionRequest" });
     case 1:
@@ -1303,8 +1303,8 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          unit: S.optional(S.String),
           count: S.optional(S.Number),
+          unit: S.optional(S.String),
         }),
       ).annotate({ identifier: "Duration" });
   }
@@ -1312,14 +1312,14 @@ function __c9(j: number): any {
 function __c10(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          amountMicros: S.optional(S.String),
           currencyCode: S.optional(S.String),
+          amountMicros: S.optional(S.String),
         }),
       ).annotate({ identifier: "Amount" });
-    case 1:
-      return S.Array(S.String);
   }
 }
 function __c11(j: number): any {
@@ -1327,10 +1327,10 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          regionCode: S.optional(S.String),
-          discountAmount: S.optional(__S(160, __c10, 0)),
-          recurrenceCount: S.optional(S.Number),
+          discountAmount: S.optional(__S(161, __c10, 1)),
           discountRatioMicros: S.optional(S.String),
+          recurrenceCount: S.optional(S.Number),
+          regionCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "PromotionIntroductoryPricingDetailsIntroductoryPricingSpec" });
     case 1:
@@ -1358,10 +1358,10 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          promotion: S.optional(S.String),
           introductoryPricingDetails: S.optional(__S(178, __c11, 2)),
-          type: S.optional(S.String),
+          promotion: S.optional(S.String),
           freeTrialDuration: S.optional(__S(144, __c9, 0)),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "SubscriptionPromotionSpec" });
     case 1:
@@ -1369,13 +1369,32 @@ function __c13(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          campaigns: S.optional(__S(161, __c10, 1)),
-          storeId: S.optional(S.String),
-          salesChannel: S.optional(S.String),
-          offering: S.optional(S.String),
+          startTime: S.optional(S.String),
+          endTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleOnePayload" });
+      ).annotate({ identifier: "ServicePeriod" });
     case 3:
+      return S.suspend(() =>
+        S.Struct({
+          servicePeriod: S.optional(__S(210, __c13, 2)),
+        }),
+      ).annotate({ identifier: "SubscriptionLineItemOneTimeRecurrenceDetails" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          userAccountLinkedTime: S.optional(S.String),
+          product: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SubscriptionLineItemBundleDetailsBundleElementDetails" });
+    case 5:
+      return S.Array(__S(212, __c13, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          bundleElementDetails: S.optional(__S(213, __c13, 5)),
+        }),
+      ).annotate({ identifier: "SubscriptionLineItemBundleDetails" });
+    case 7:
       return S.suspend(() =>
         S.Struct({
           partnerStructureId: S.optional(S.String),
@@ -1383,67 +1402,48 @@ function __c13(j: number): any {
           attachedToGoogleStructure: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleHomePayload" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          partnerEligibilityIds: S.optional(__S(161, __c10, 1)),
-          accessEndTime: S.optional(S.String),
-          partnerPlanType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "YoutubePayload" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          googleOnePayload: S.optional(__S(210, __c13, 2)),
-          googleHomePayload: S.optional(__S(211, __c13, 3)),
-          youtubePayload: S.optional(__S(212, __c13, 4)),
-        }),
-      ).annotate({ identifier: "ProductPayload" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          product: S.optional(S.String),
-          userAccountLinkedTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SubscriptionLineItemBundleDetailsBundleElementDetails" });
-    case 7:
-      return S.Array(__S(214, __c13, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          bundleElementDetails: S.optional(__S(215, __c13, 7)),
+          storeId: S.optional(S.String),
+          salesChannel: S.optional(S.String),
+          offering: S.optional(S.String),
+          campaigns: S.optional(__S(160, __c10, 0)),
         }),
-      ).annotate({ identifier: "SubscriptionLineItemBundleDetails" });
+      ).annotate({ identifier: "GoogleOnePayload" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          startTime: S.optional(S.String),
-          endTime: S.optional(S.String),
+          accessEndTime: S.optional(S.String),
+          partnerPlanType: S.optional(S.String),
+          partnerEligibilityIds: S.optional(__S(160, __c10, 0)),
         }),
-      ).annotate({ identifier: "ServicePeriod" });
+      ).annotate({ identifier: "YoutubePayload" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          servicePeriod: S.optional(__S(217, __c13, 9)),
+          googleHomePayload: S.optional(__S(215, __c13, 7)),
+          googleOnePayload: S.optional(__S(216, __c13, 8)),
+          youtubePayload: S.optional(__S(217, __c13, 9)),
         }),
-      ).annotate({ identifier: "SubscriptionLineItemOneTimeRecurrenceDetails" });
+      ).annotate({ identifier: "ProductPayload" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          lineItemFreeTrialEndTime: S.optional(S.String),
+          description: S.optional(S.String),
+          oneTimeRecurrenceDetails: S.optional(__S(211, __c13, 3)),
+          bundleDetails: S.optional(__S(214, __c13, 6)),
           recurrenceType: S.optional(S.String),
+          finiteBillingCycleDetails: S.optional(__S(192, __c12, 0)),
+          productPayload: S.optional(__S(218, __c13, 10)),
+          lineItemPromotionSpecs: S.optional(__S(209, __c13, 1)),
+          lineItemFreeTrialEndTime: S.optional(S.String),
           product: S.optional(S.String),
           state: S.optional(S.String),
-          name: S.optional(S.String),
-          planType: S.optional(S.String),
-          lineItemPromotionSpecs: S.optional(__S(209, __c13, 1)),
-          description: S.optional(S.String),
-          finiteBillingCycleDetails: S.optional(__S(192, __c12, 0)),
-          productPayload: S.optional(__S(213, __c13, 5)),
           lineItemIndex: S.optional(S.Number),
-          bundleDetails: S.optional(__S(216, __c13, 8)),
-          amount: S.optional(__S(160, __c10, 0)),
-          oneTimeRecurrenceDetails: S.optional(__S(218, __c13, 10)),
+          planType: S.optional(S.String),
+          name: S.optional(S.String),
+          amount: S.optional(__S(161, __c10, 1)),
         }),
       ).annotate({ identifier: "SubscriptionLineItem" });
   }
@@ -1451,57 +1451,57 @@ function __c13(j: number): any {
 function __c14(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(219, __c13, 11));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          reason: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SubscriptionCancellationDetails" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          migratedSubscriptionId: S.optional(S.String),
-          legacyCreationTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SubscriptionMigrationDetails" });
-    case 3:
       return S.suspend(() =>
         S.Struct({
           postalCode: S.optional(S.String),
           regionCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "Location" });
-    case 4:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          previousSubscriptionId: S.optional(S.String),
           billingCycleSpec: S.optional(S.String),
+          previousSubscriptionId: S.optional(S.String),
         }),
       ).annotate({ identifier: "SubscriptionUpgradeDowngradeDetails" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          reason: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SubscriptionCancellationDetails" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          legacyCreationTime: S.optional(S.String),
+          migratedSubscriptionId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SubscriptionMigrationDetails" });
+    case 4:
+      return S.Array(__S(219, __c13, 11));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          purchaseTime: S.optional(S.String),
-          lineItems: S.optional(__S(224, __c14, 0)),
-          renewalTime: S.optional(S.String),
           name: S.optional(S.String),
-          partnerUserToken: S.optional(S.String),
-          createTime: S.optional(S.String),
-          cycleEndTime: S.optional(S.String),
           processingState: S.optional(S.String),
-          state: S.optional(S.String),
-          products: S.optional(__S(161, __c10, 1)),
-          cancellationDetails: S.optional(__S(225, __c14, 1)),
-          updateTime: S.optional(S.String),
+          serviceLocation: S.optional(__S(224, __c14, 0)),
           freeTrialEndTime: S.optional(S.String),
-          promotions: S.optional(__S(161, __c10, 1)),
-          endUserEntitled: S.optional(S.Boolean),
-          promotionSpecs: S.optional(__S(209, __c13, 1)),
+          products: S.optional(__S(160, __c10, 0)),
           redirectUri: S.optional(S.String),
-          migrationDetails: S.optional(__S(226, __c14, 2)),
-          serviceLocation: S.optional(__S(227, __c14, 3)),
-          upgradeDowngradeDetails: S.optional(__S(228, __c14, 4)),
+          upgradeDowngradeDetails: S.optional(__S(225, __c14, 1)),
+          cancellationDetails: S.optional(__S(226, __c14, 2)),
+          purchaseTime: S.optional(S.String),
+          migrationDetails: S.optional(__S(227, __c14, 3)),
+          cycleEndTime: S.optional(S.String),
+          createTime: S.optional(S.String),
+          renewalTime: S.optional(S.String),
+          promotionSpecs: S.optional(__S(209, __c13, 1)),
+          partnerUserToken: S.optional(S.String),
+          endUserEntitled: S.optional(S.Boolean),
+          promotions: S.optional(__S(160, __c10, 0)),
+          lineItems: S.optional(__S(228, __c14, 4)),
+          state: S.optional(S.String),
+          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Subscription" });
   }
@@ -1523,8 +1523,8 @@ function __c16(j: number): any {
         S.Extend(
           __S(229, __c14, 5),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             subscriptionId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1541,7 +1541,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          products: S.optional(__S(161, __c10, 1)),
+          products: S.optional(__S(160, __c10, 0)),
           lineItemIndex: S.optional(S.Number),
         }),
       ).annotate({ identifier: "EntitleSubscriptionRequestLineItemEntitlementDetails" });
@@ -1575,15 +1575,15 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          partnerUserToken: S.optional(S.String),
           duration: S.optional(__S(144, __c9, 0)),
+          partnerUserToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "Extension" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          requestId: S.optional(S.String),
           extension: S.optional(__S(288, __c18, 0)),
+          requestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExtendSubscriptionRequest" });
     case 2:
@@ -1616,9 +1616,9 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String),
           pageSize: S.optional(S.Number),
           filter: S.optional(S.String),
+          pageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "FindEligiblePromotionsRequest" });
     case 1:
@@ -1639,8 +1639,8 @@ function __c19(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          promotions: S.optional(__S(337, __c21, 1)),
           nextPageToken: S.optional(S.String),
+          promotions: S.optional(__S(337, __c21, 1)),
         }),
       ).annotate({ identifier: "FindEligiblePromotionsResponse" });
   }
@@ -1664,14 +1664,14 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           introductoryPricingDetails: S.optional(__S(178, __c11, 2)),
-          startTime: S.optional(S.String),
           titles: S.optional(__S(321, __c20, 1)),
+          regionCodes: S.optional(__S(160, __c10, 0)),
+          endTime: S.optional(S.String),
+          applicableProducts: S.optional(__S(160, __c10, 0)),
           freeTrialDuration: S.optional(__S(144, __c9, 0)),
           promotionType: S.optional(S.String),
-          endTime: S.optional(S.String),
-          applicableProducts: S.optional(__S(161, __c10, 1)),
           name: S.optional(S.String),
-          regionCodes: S.optional(__S(161, __c10, 1)),
+          startTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Promotion" });
     case 1:
@@ -1683,9 +1683,12 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          enableOfferOverride: S.optional(S.Boolean),
+          subscriptionId: S.optional(S.String),
+          subscription: S.optional(__S(229, __c14, 5)),
+          cycleOptions: S.optional(__S(368, __c23, 0)),
+          parent: S.optional(S.String),
         }),
-      ).annotate({ identifier: "IntentPayloadIntentOptions" });
+      ).annotate({ identifier: "CreateSubscriptionIntent" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -1695,18 +1698,15 @@ function __c22(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          subscriptionId: S.optional(S.String),
-          parent: S.optional(S.String),
-          subscription: S.optional(__S(229, __c14, 5)),
-          cycleOptions: S.optional(__S(368, __c23, 0)),
+          enableOfferOverride: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "CreateSubscriptionIntent" });
+      ).annotate({ identifier: "IntentPayloadIntentOptions" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          intentOptions: S.optional(__S(352, __c22, 0)),
+          createIntent: S.optional(__S(352, __c22, 0)),
           entitleIntent: S.optional(__S(353, __c22, 1)),
-          createIntent: S.optional(__S(354, __c22, 2)),
+          intentOptions: S.optional(__S(354, __c22, 2)),
         }),
       ).annotate({ identifier: "IntentPayload" });
     case 4:

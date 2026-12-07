@@ -367,6 +367,12 @@ export interface ResourcePersonDirectGrant {
   source: ResourcePersonDirectGrantSource;
   [key: string]: unknown;
 }
+export interface ResourcePersonSourceCapabilities {
+  /** Whether the caller can view the team. */
+  can_view: boolean;
+  [key: string]: unknown;
+}
+export type ResourcePersonSourceGranteeType = "account" | "team";
 export type ResourcePersonSourceRole =
   | "owner"
   | "admin"
@@ -383,10 +389,18 @@ export type ResourcePersonSourceSource =
   | "owner"
   | "github";
 export interface ResourcePersonSource {
+  /** Present only when the grantee is a team. */
+  capabilities?: ResourcePersonSourceCapabilities | undefined;
+  /** Account ID or team ID. */
+  grantee_id: string;
+  /** The account's handle as provider:handle, or the team's name. Omitted when the grantee has no showable name. */
+  grantee_name?: string | undefined;
+  grantee_type: ResourcePersonSourceGranteeType;
   role: ResourcePersonSourceRole;
   source: ResourcePersonSourceSource;
   [key: string]: unknown;
 }
+/** Strongest role first, then by source. Sources with the same role and source are ordered by grantee name, then grantee ID. */
 export type ResourcePersonSourcesList = Array<ResourcePersonSource>;
 export interface ResourcePerson {
   accountId: string;
@@ -398,6 +412,7 @@ export interface ResourcePerson {
   joinedAt?: string | undefined;
   provider?: string | undefined;
   role: string;
+  /** Strongest role first, then by source. Sources with the same role and source are ordered by grantee name, then grantee ID. */
   sources: ResourcePersonSourcesList;
   /** The account's Entire username. Omitted until claimed. */
   username?: string | undefined;
@@ -738,7 +753,7 @@ export const listProjectPeople: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(16, __c2, 0) as any as S.Schema<ListProjectPeopleRequest>,
-    output: __S(21, __c2, 5) as any as S.Schema<ResourcePeopleOutputBody>,
+    output: __S(23, __c2, 7) as any as S.Schema<ResourcePeopleOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -971,8 +986,31 @@ function __c2(j: number): any {
         ),
       ).annotate({ identifier: "ResourcePersonDirectGrant" });
     case 2:
-      return S.Array(__S(17, __c2, 1));
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            can_view: S.Boolean,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ResourcePersonSourceCapabilities" });
     case 3:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            capabilities: S.optional(__S(18, __c2, 2)),
+            grantee_id: S.String,
+            grantee_name: S.optional(S.String),
+            grantee_type: S.String,
+            role: S.String,
+            source: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ResourcePersonSource" });
+    case 4:
+      return S.Array(__S(19, __c2, 3));
+    case 5:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -984,21 +1022,21 @@ function __c2(j: number): any {
             joinedAt: S.optional(S.String),
             provider: S.optional(S.String),
             role: S.String,
-            sources: __S(18, __c2, 2),
+            sources: __S(20, __c2, 4),
             username: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ResourcePerson" });
-    case 4:
-      return S.Array(__S(19, __c2, 3));
-    case 5:
+    case 6:
+      return S.Array(__S(21, __c2, 5));
+    case 7:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
             invitations: S.optional(__S(176, __c22, 0)),
-            items: __S(20, __c2, 4),
+            items: __S(22, __c2, 6),
             nextPageToken: S.optional(S.String),
             totalCount: S.Number,
           }),

@@ -66,6 +66,17 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
+export class CustomHostnameAlreadyExists
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<CustomHostnameAlreadyExists>()("CustomHostnameAlreadyExists", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ code: 1406 }],
+  ) {}
+
 export class CustomHostnameNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<CustomHostnameNotFound>()("CustomHostnameNotFound", {
@@ -97,6 +108,17 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 403 }],
+  ) {}
+
+export class InvalidCustomHostname
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<InvalidCustomHostname>()("InvalidCustomHostname", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ code: 1411 }, { code: 1409 }],
   ) {}
 
 export class SaasAccessNotGranted
@@ -1420,7 +1442,11 @@ export interface PutFallbackOriginResponse {
   /** This is the time the fallback origin was updated. */
   updatedAt?: string | null | undefined;
 }
-export type CreateCustomHostnameError = SaasQuotaNotAllocated | CloudflareOpError;
+export type CreateCustomHostnameError =
+  | SaasQuotaNotAllocated
+  | CustomHostnameAlreadyExists
+  | InvalidCustomHostname
+  | CloudflareOpError;
 /** Add a new custom hostname and request that an SSL certificate be issued for it. One of three validation methods--http, txt, email--should be used, with 'http' recommended if the CNAME is already in place (or will be soon). Specifying 'email' will send an email to the WHOIS contacts on file for the base domain plus hostmaster, postmaster, webmaster, admin, administrator. If http is used and the domain is not already pointing to the Managed CNAME host, the PATCH method must be used once it is (to complete validation). Enable bundling of certificates using the custom_cert_bundle field. The bundling process requires the following condition One certificate in the bundle must use an RSA, and the other must use an ECDSA. */
 export const createCustomHostname: API.OperationMethod<
   CreateCustomHostnameRequest,
@@ -1428,9 +1454,9 @@ export const createCustomHostname: API.OperationMethod<
   CreateCustomHostnameError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<CreateCustomHostnameRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<CreateCustomHostnameResponse>,
-  errors: [SaasQuotaNotAllocated],
+  input: __S(144, __c9, 0) as any as S.Schema<CreateCustomHostnameRequest>,
+  output: __S(192, __c12, 0) as any as S.Schema<CreateCustomHostnameResponse>,
+  errors: [SaasQuotaNotAllocated, CustomHostnameAlreadyExists, InvalidCustomHostname],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -1446,8 +1472,8 @@ export const deleteCertificatePackCertificate: API.OperationMethod<
   DeleteCertificatePackCertificateError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<DeleteCertificatePackCertificateRequest>,
-  output: __S(192, __c12, 0) as any as S.Schema<DeleteCertificatePackCertificateResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<DeleteCertificatePackCertificateRequest>,
+  output: __S(240, __c15, 0) as any as S.Schema<DeleteCertificatePackCertificateResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1467,8 +1493,8 @@ export const deleteCustomHostname: API.OperationMethod<
   DeleteCustomHostnameError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<DeleteCustomHostnameRequest>,
-  output: __S(192, __c12, 0) as any as S.Schema<DeleteCustomHostnameResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<DeleteCustomHostnameRequest>,
+  output: __S(240, __c15, 0) as any as S.Schema<DeleteCustomHostnameResponse>,
   errors: [CustomHostnameNotFound, SaasQuotaNotAllocated],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1488,8 +1514,8 @@ export const deleteFallbackOrigin: API.OperationMethod<
   DeleteFallbackOriginError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<DeleteFallbackOriginRequest>,
-  output: __S(240, __c15, 0) as any as S.Schema<DeleteFallbackOriginResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<DeleteFallbackOriginRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<DeleteFallbackOriginResponse>,
   errors: [FallbackOriginNotFound, SaasAccessNotGranted],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1510,8 +1536,8 @@ export const getCustomHostname: API.OperationMethod<
   GetCustomHostnameError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<GetCustomHostnameRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<GetCustomHostnameResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<GetCustomHostnameRequest>,
+  output: __S(192, __c12, 0) as any as S.Schema<GetCustomHostnameResponse>,
   errors: [CustomHostnameNotFound, SaasQuotaNotAllocated, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1532,8 +1558,8 @@ export const getFallbackOrigin: API.OperationMethod<
   GetFallbackOriginError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<GetFallbackOriginRequest>,
-  output: __S(240, __c15, 0) as any as S.Schema<GetFallbackOriginResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<GetFallbackOriginRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<GetFallbackOriginResponse>,
   errors: [FallbackOriginNotFound, SaasAccessNotGranted, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1550,8 +1576,8 @@ export const getQuota: API.OperationMethod<
   GetQuotaError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<GetQuotaRequest>,
-  output: __S(17, __c1, 1) as any as S.Schema<GetQuotaResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<GetQuotaRequest>,
+  output: __S(65, __c4, 1) as any as S.Schema<GetQuotaResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1570,8 +1596,8 @@ export const listCustomHostnames: API.PaginatedOperationMethod<
   ListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(33, __c2, 1) as any as S.Schema<ListCustomHostnamesRequest>,
-    output: __S(36, __c2, 4) as any as S.Schema<ListCustomHostnamesResponse>,
+    input: __S(81, __c5, 1) as any as S.Schema<ListCustomHostnamesRequest>,
+    output: __S(84, __c5, 4) as any as S.Schema<ListCustomHostnamesResponse>,
     errors: [SaasQuotaNotAllocated, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1600,8 +1626,8 @@ export const patchCustomHostname: API.OperationMethod<
   PatchCustomHostnameError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<PatchCustomHostnameRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<PatchCustomHostnameResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<PatchCustomHostnameRequest>,
+  output: __S(192, __c12, 0) as any as S.Schema<PatchCustomHostnameResponse>,
   errors: [CustomHostnameNotFound, SaasQuotaNotAllocated],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1618,8 +1644,8 @@ export const putCertificatePackCertificate: API.OperationMethod<
   PutCertificatePackCertificateError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<PutCertificatePackCertificateRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<PutCertificatePackCertificateResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<PutCertificatePackCertificateRequest>,
+  output: __S(192, __c12, 0) as any as S.Schema<PutCertificatePackCertificateResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1636,8 +1662,8 @@ export const putFallbackOrigin: API.OperationMethod<
   PutFallbackOriginError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<PutFallbackOriginRequest>,
-  output: __S(240, __c15, 0) as any as S.Schema<PutFallbackOriginResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<PutFallbackOriginRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<PutFallbackOriginResponse>,
   errors: [SaasAccessNotGranted],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1656,6 +1682,57 @@ function __c0(j: number): any {
         })
           .pipe(
             T.Http({
+              method: "DELETE",
+              uri: "/zones/{zone_id}/custom_hostnames/fallback_origin",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteFallbackOriginRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          errors: S.optional(S.NullOr(__S(160, __c10, 0))),
+          origin: S.optional(S.NullOr(S.String)),
+          status: S.optional(S.NullOr(S.String)),
+          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteFallbackOriginResponse" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          customHostnameId: S.String.pipe(T.Label("custom_hostname_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/zones/{zone_id}/custom_hostnames/{custom_hostname_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetCustomHostnameRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+        })
+          .pipe(
+            T.Http({
               method: "GET",
               uri: "/zones/{zone_id}/custom_hostnames/fallback_origin",
               code: 200,
@@ -1665,7 +1742,7 @@ function __c0(j: number): any {
       ).annotate({ identifier: "GetFallbackOriginRequest" });
   }
 }
-function __c1(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1688,7 +1765,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "GetQuotaResponse" });
   }
 }
-function __c2(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1706,7 +1783,7 @@ function __c2(j: number): any {
           certificateAuthority: S.optional(S.String.pipe(T.Query("certificate_authority"))),
           customOriginServer: S.optional(S.String.pipe(T.Query("custom_origin_server"))),
           direction: S.optional(S.String.pipe(T.Query())),
-          hostname: S.optional(__S(32, __c2, 0).pipe(T.DeepQuery("hostname"))),
+          hostname: S.optional(__S(80, __c5, 0).pipe(T.DeepQuery("hostname"))),
           hostnameStatus: S.optional(S.String.pipe(T.Query("hostname_status"))),
           order: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
@@ -1724,44 +1801,44 @@ function __c2(j: number): any {
           id: S.String,
           hostname: S.String,
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          customMetadata: S.optional(S.NullOr(__S(144, __c9, 0)).pipe(T.Body("custom_metadata"))),
+          customMetadata: S.optional(S.NullOr(__S(176, __c11, 0)).pipe(T.Body("custom_metadata"))),
           customOriginServer: S.optional(S.NullOr(S.String).pipe(T.Body("custom_origin_server"))),
           customOriginSni: S.optional(S.NullOr(S.String).pipe(T.Body("custom_origin_sni"))),
           ownershipVerification: S.optional(
-            S.NullOr(__S(145, __c9, 1)).pipe(T.Body("ownership_verification")),
+            S.NullOr(__S(177, __c11, 1)).pipe(T.Body("ownership_verification")),
           ),
           ownershipVerificationHttp: S.optional(
-            S.NullOr(__S(146, __c9, 2)).pipe(T.Body("ownership_verification_http")),
+            S.NullOr(__S(178, __c11, 2)).pipe(T.Body("ownership_verification_http")),
           ),
-          ssl: S.optional(S.NullOr(__S(152, __c9, 8))),
+          ssl: S.optional(S.NullOr(__S(184, __c11, 8))),
           status: S.optional(S.NullOr(S.String)),
           verificationErrors: S.optional(
-            S.NullOr(__S(128, __c8, 0)).pipe(T.Body("verification_errors")),
+            S.NullOr(__S(160, __c10, 0)).pipe(T.Body("verification_errors")),
           ),
         }),
       ).annotate({ identifier: "ListResultItem" });
     case 3:
-      return S.Array(__S(34, __c2, 2));
+      return S.Array(__S(82, __c5, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          result: __S(35, __c2, 3).pipe(T.EnvelopePayload()),
+          result: __S(83, __c5, 3).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListCustomHostnamesResponse" });
   }
 }
-function __c3(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           customHostnameId: S.String.pipe(T.Label("custom_hostname_id")),
-          customMetadata: S.optional(__S(144, __c9, 0).pipe(T.Body("custom_metadata"))),
+          customMetadata: S.optional(__S(176, __c11, 0).pipe(T.Body("custom_metadata"))),
           customOriginServer: S.optional(S.String.pipe(T.Body("custom_origin_server"))),
           customOriginSni: S.optional(S.String.pipe(T.Body("custom_origin_sni"))),
-          ssl: S.optional(__S(115, __c7, 3)),
+          ssl: S.optional(__S(211, __c13, 3)),
         })
           .pipe(
             T.Http({
@@ -1774,7 +1851,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "PatchCustomHostnameRequest" });
   }
 }
-function __c4(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1797,7 +1874,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "PutCertificatePackCertificateRequest" });
   }
 }
-function __c5(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1816,69 +1893,30 @@ function __c5(j: number): any {
       ).annotate({ identifier: "PutFallbackOriginRequest" });
   }
 }
-function __c6(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           hostname: S.String,
-          customMetadata: S.optional(__S(144, __c9, 0).pipe(T.Body("custom_metadata"))),
+          customMetadata: S.optional(__S(176, __c11, 0).pipe(T.Body("custom_metadata"))),
           customOriginServer: S.optional(S.String.pipe(T.Body("custom_origin_server"))),
           customOriginSni: S.optional(S.String.pipe(T.Body("custom_origin_sni"))),
-          ssl: S.optional(__S(115, __c7, 3)),
+          ssl: S.optional(__S(211, __c13, 3)),
         })
           .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/custom_hostnames", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateCustomHostnameRequest" });
   }
 }
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          customCertificate: S.String.pipe(T.Body("custom_certificate")),
-          customKey: S.String.pipe(T.Body("custom_key")),
-        }),
-      ).annotate({ identifier: "CreateRequestSslCustomCertBundleItem" });
-    case 1:
-      return S.Array(__S(112, __c7, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          ciphers: S.optional(__S(128, __c8, 0)),
-          earlyHints: S.optional(S.String.pipe(T.Body("early_hints"))),
-          http2: S.optional(S.String),
-          minTlsVersion: S.optional(S.String.pipe(T.Body("min_tls_version"))),
-          tls_1_3: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateRequestSslSettings" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          bundleMethod: S.optional(S.String.pipe(T.Body("bundle_method"))),
-          certificateAuthority: S.optional(S.String.pipe(T.Body("certificate_authority"))),
-          cloudflareBranding: S.optional(S.Boolean.pipe(T.Body("cloudflare_branding"))),
-          customCertBundle: S.optional(__S(113, __c7, 1).pipe(T.Body("custom_cert_bundle"))),
-          customCertificate: S.optional(S.String.pipe(T.Body("custom_certificate"))),
-          customCsrId: S.optional(S.String.pipe(T.Body("custom_csr_id"))),
-          customKey: S.optional(S.String.pipe(T.Body("custom_key"))),
-          method: S.optional(S.String),
-          settings: S.optional(__S(114, __c7, 2)),
-          type: S.optional(S.String),
-          wildcard: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "CreateRequestSsl" });
-  }
-}
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -1902,7 +1940,7 @@ function __c9(j: number): any {
         S.Struct({
           cname: S.optional(S.NullOr(S.String)),
           cnameTarget: S.optional(S.NullOr(S.String).pipe(T.Body("cname_target"))),
-          emails: S.optional(S.NullOr(__S(128, __c8, 0))),
+          emails: S.optional(S.NullOr(__S(160, __c10, 0))),
           httpBody: S.optional(S.NullOr(S.String).pipe(T.Body("http_body"))),
           httpUrl: S.optional(S.NullOr(S.String).pipe(T.Body("http_url"))),
           status: S.optional(S.NullOr(S.String)),
@@ -1911,11 +1949,11 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "CreateResponseSslDcvDelegationRecordsItem" });
     case 4:
-      return S.Array(__S(147, __c9, 3));
+      return S.Array(__S(179, __c11, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          ciphers: S.optional(S.NullOr(__S(128, __c8, 0))),
+          ciphers: S.optional(S.NullOr(__S(160, __c10, 0))),
           earlyHints: S.optional(S.NullOr(S.String).pipe(T.Body("early_hints"))),
           http2: S.optional(S.NullOr(S.String)),
           minTlsVersion: S.optional(S.NullOr(S.String).pipe(T.Body("min_tls_version"))),
@@ -1929,7 +1967,7 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "CreateResponseSslValidationErrorsItem" });
     case 7:
-      return S.Array(__S(150, __c9, 6));
+      return S.Array(__S(182, __c11, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -1940,30 +1978,30 @@ function __c9(j: number): any {
           ),
           customCsrId: S.optional(S.NullOr(S.String).pipe(T.Body("custom_csr_id"))),
           dcvDelegationRecords: S.optional(
-            S.NullOr(__S(148, __c9, 4)).pipe(T.Body("dcv_delegation_records")),
+            S.NullOr(__S(180, __c11, 4)).pipe(T.Body("dcv_delegation_records")),
           ),
           expiresOn: S.optional(S.NullOr(S.String).pipe(T.Body("expires_on"))),
-          hosts: S.optional(S.NullOr(__S(128, __c8, 0))),
+          hosts: S.optional(S.NullOr(__S(160, __c10, 0))),
           issuer: S.optional(S.NullOr(S.String)),
           method: S.optional(S.NullOr(S.String)),
           serialNumber: S.optional(S.NullOr(S.String).pipe(T.Body("serial_number"))),
-          settings: S.optional(S.NullOr(__S(149, __c9, 5))),
+          settings: S.optional(S.NullOr(__S(181, __c11, 5))),
           signature: S.optional(S.NullOr(S.String)),
           status: S.optional(S.NullOr(S.String)),
           type: S.optional(S.NullOr(S.String)),
           uploadedOn: S.optional(S.NullOr(S.String).pipe(T.Body("uploaded_on"))),
           validationErrors: S.optional(
-            S.NullOr(__S(151, __c9, 7)).pipe(T.Body("validation_errors")),
+            S.NullOr(__S(183, __c11, 7)).pipe(T.Body("validation_errors")),
           ),
           validationRecords: S.optional(
-            S.NullOr(__S(148, __c9, 4)).pipe(T.Body("validation_records")),
+            S.NullOr(__S(180, __c11, 4)).pipe(T.Body("validation_records")),
           ),
           wildcard: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "CreateResponseSsl" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1971,25 +2009,64 @@ function __c10(j: number): any {
           id: S.String,
           hostname: S.String,
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          customMetadata: S.optional(S.NullOr(__S(144, __c9, 0)).pipe(T.Body("custom_metadata"))),
+          customMetadata: S.optional(S.NullOr(__S(176, __c11, 0)).pipe(T.Body("custom_metadata"))),
           customOriginServer: S.optional(S.NullOr(S.String).pipe(T.Body("custom_origin_server"))),
           customOriginSni: S.optional(S.NullOr(S.String).pipe(T.Body("custom_origin_sni"))),
           ownershipVerification: S.optional(
-            S.NullOr(__S(145, __c9, 1)).pipe(T.Body("ownership_verification")),
+            S.NullOr(__S(177, __c11, 1)).pipe(T.Body("ownership_verification")),
           ),
           ownershipVerificationHttp: S.optional(
-            S.NullOr(__S(146, __c9, 2)).pipe(T.Body("ownership_verification_http")),
+            S.NullOr(__S(178, __c11, 2)).pipe(T.Body("ownership_verification_http")),
           ),
-          ssl: S.optional(S.NullOr(__S(152, __c9, 8))),
+          ssl: S.optional(S.NullOr(__S(184, __c11, 8))),
           status: S.optional(S.NullOr(S.String)),
           verificationErrors: S.optional(
-            S.NullOr(__S(128, __c8, 0)).pipe(T.Body("verification_errors")),
+            S.NullOr(__S(160, __c10, 0)).pipe(T.Body("verification_errors")),
           ),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateCustomHostnameResponse" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          customCertificate: S.String.pipe(T.Body("custom_certificate")),
+          customKey: S.String.pipe(T.Body("custom_key")),
+        }),
+      ).annotate({ identifier: "CreateRequestSslCustomCertBundleItem" });
+    case 1:
+      return S.Array(__S(208, __c13, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          ciphers: S.optional(__S(160, __c10, 0)),
+          earlyHints: S.optional(S.String.pipe(T.Body("early_hints"))),
+          http2: S.optional(S.String),
+          minTlsVersion: S.optional(S.String.pipe(T.Body("min_tls_version"))),
+          tls_1_3: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRequestSslSettings" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          bundleMethod: S.optional(S.String.pipe(T.Body("bundle_method"))),
+          certificateAuthority: S.optional(S.String.pipe(T.Body("certificate_authority"))),
+          cloudflareBranding: S.optional(S.Boolean.pipe(T.Body("cloudflare_branding"))),
+          customCertBundle: S.optional(__S(209, __c13, 1).pipe(T.Body("custom_cert_bundle"))),
+          customCertificate: S.optional(S.String.pipe(T.Body("custom_certificate"))),
+          customCsrId: S.optional(S.String.pipe(T.Body("custom_csr_id"))),
+          customKey: S.optional(S.String.pipe(T.Body("custom_key"))),
+          method: S.optional(S.String),
+          settings: S.optional(__S(210, __c13, 2)),
+          type: S.optional(S.String),
+          wildcard: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CreateRequestSsl" });
+  }
+}
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2010,7 +2087,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "DeleteCertificatePackCertificateRequest" });
   }
 }
-function __c12(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2020,7 +2097,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "DeleteCertificatePackCertificateResponse" });
   }
 }
-function __c13(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2037,57 +2114,6 @@ function __c13(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteCustomHostnameRequest" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/zones/{zone_id}/custom_hostnames/fallback_origin",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteFallbackOriginRequest" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          errors: S.optional(S.NullOr(__S(128, __c8, 0))),
-          origin: S.optional(S.NullOr(S.String)),
-          status: S.optional(S.NullOr(S.String)),
-          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteFallbackOriginResponse" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          customHostnameId: S.String.pipe(T.Label("custom_hostname_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/zones/{zone_id}/custom_hostnames/{custom_hostname_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetCustomHostnameRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

@@ -6679,6 +6679,8 @@ export interface ListSignalsReportsRequest {
   created_before?: string | undefined;
   /** Report ids to leave out of the results and counts, for example the reports a client already shows, as repeated parameters or comma-separated. The other reports keep their order. At most 100. */
   exclude?: ListSignalsReportsRequestExcludeList | undefined;
+  /** Put the reports `view=for_you` returns before every other report, each part in the requested order. Lets a client that shows a For you group page through it before the rest. Defaults to false. */
+  for_you_first?: boolean | undefined;
   /** Filter reports by whether an implementation pull request is attached. 'true' keeps only reports with a PR; 'false' keeps only those without. Pair with count_only=true to return only the filtered total. */
   has_implementation_pr?: boolean | undefined;
   /** When true, the list includes reports in every status with no default exclusions applied -- currently that adds suppressed (dismissed) reports, which are otherwise hidden. Use it to see the full inbox state (e.g. deduplicating before creating a report) and read each row's status (plus dismissal_reason/dismissal_note on dismissed rows) before acting. Deleted reports are terminal and never returned. Defaults to false, which keeps the existing default exclusions. Ignored when an explicit 'status' filter is set -- that filter alone decides which statuses are returned. */
@@ -7061,6 +7063,8 @@ export interface SignalReportList {
   personal_tier: string | null;
   /** Why your personal ranking put this report where it is, when the list response's ranker is personal. Null when the language model did not rank the report, and for every other ranker. */
   personal_reason: string | null;
+  /** How many reviewers the report's newest reviewer suggestion names. */
+  suggested_reviewer_count: number;
   /** Progress of the current Monitoring period, for the inbox row. Null unless the report is in Monitoring with follow-up checks, or, with `view=monitoring_recent`, left Monitoring in the last 14 days. */
   monitoring_summary: ReportMonitoringSummary | null;
   /** How Monitoring ended, for a resolved or closed report that went through it. Null otherwise, and when Monitoring is disabled. */
@@ -7801,7 +7805,7 @@ export type SearchSignalsReportRequestSearchMode = "hybrid" | "semantic" | "keyw
 export interface SearchSignalsReportRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
-  /** ISO 8601 datetime. Keeps reports created at or after this time. */
+  /** ISO 8601 datetime. Keeps reports created at or after this time. Defaults to 30 days ago. Pass an earlier time to search older reports. */
   created_after?: string | undefined;
   /** Include reports kept out of the shared inbox. A report is kept out when the scout that authored it turned off its `inbox` output destination. Defaults to false. */
   include_unlisted?: boolean | undefined;
@@ -11494,7 +11498,7 @@ export const searchSignalsActivitySummaryMember: API.OperationMethod<
 }));
 
 export type SearchSignalsReportError = NotFound | PosthogOpError;
-/** Search inbox reports Rank the project's inbox reports by how well they match a query, best match first. A hybrid search merges keyword matches on the title and summary with semantic matches on the report's meaning. Reports older than 3 months can match on keywords only. Returns at most 25 results, with no total count and no pages: rephrase the query for different results. */
+/** Search inbox reports Rank the project's inbox reports by how well they match a query, best match first. A hybrid search merges keyword matches on the title and summary with semantic matches on the report's meaning. Covers reports created in the last 30 days unless `created_after` sets an earlier start. Reports older than 3 months can match on keywords only. Returns at most 25 results, with no total count and no pages: rephrase the query for different results. */
 export const searchSignalsReport: API.OperationMethod<
   SearchSignalsReportRequest,
   SignalReportSearchResponse,
@@ -18553,6 +18557,7 @@ function __c181(j: number): any {
           created_after: S.optional(S.String.pipe(T.Query())),
           created_before: S.optional(S.String.pipe(T.Query())),
           exclude: S.optional(__S(4000, __c125, 0).pipe(T.Query())),
+          for_you_first: S.optional(S.Boolean.pipe(T.Query())),
           has_implementation_pr: S.optional(S.Boolean.pipe(T.Query())),
           include_all_statuses: S.optional(S.Boolean.pipe(T.Query())),
           include_source_metadata: S.optional(S.Boolean.pipe(T.Query())),
@@ -18758,6 +18763,7 @@ function __c181(j: number): any {
           inbox_merge_key: S.NullOr(S.Number),
           personal_tier: S.NullOr(S.String),
           personal_reason: S.NullOr(S.String),
+          suggested_reviewer_count: S.Number,
           monitoring_summary: S.NullOr(__S(5798, __c181, 6)),
           monitoring_outcome: S.NullOr(__S(5800, __c181, 8)),
           link_summary: S.NullOr(__S(5807, __c181, 15)),

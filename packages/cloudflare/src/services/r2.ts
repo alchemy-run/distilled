@@ -1680,6 +1680,8 @@ export type BucketsListResponseBucketsList = Array<BucketsListResponseBucketsIte
 /** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface ListBucketsResponse {
   buckets: BucketsListResponseBucketsList;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
 }
 export type ListBucketsJobsRequestJobType = "prefixDelete" | "storageClassMigration";
 export type ListBucketsJobsRequestStatus =
@@ -3202,21 +3204,32 @@ export const listBucketObjects: API.PaginatedOperationMethod<
 
 export type ListBucketsError = InvalidRoute | CloudflareOpError;
 /** Lists a page of R2 buckets in the account and selected jurisdiction. Use the returned cursor to retrieve the next page. */
-export const listBuckets: API.OperationMethod<
+export const listBuckets: API.PaginatedOperationMethod<
   ListBucketsRequest,
   ListBucketsResponse,
   ListBucketsError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<ListBucketsRequest>,
-  output: __S(755, __c47, 3) as any as S.Schema<ListBucketsResponse>,
-  errors: [InvalidRoute],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListBuckets",
-}));
+  CloudflareOpContext,
+  BucketsListResponseBucketsItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(752, __c47, 0) as any as S.Schema<ListBucketsRequest>,
+    output: __S(755, __c47, 3) as any as S.Schema<ListBucketsResponse>,
+    errors: [InvalidRoute],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListBuckets",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "resultInfo.cursor",
+      items: "buckets",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
 
 export type ListBucketsJobsError = CloudflareOpError;
 /** Lists background jobs for an R2 bucket, including prefix-delete (and bucket-emptying) jobs and storage-class migration jobs. Jobs of every type are returned unless `jobType` is provided. */
@@ -4900,6 +4913,7 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           buckets: __S(754, __c47, 2),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListBucketsResponse" });
   }

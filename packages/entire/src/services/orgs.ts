@@ -820,7 +820,7 @@ export const getOrgPersonAccess: API.OperationMethod<
 }));
 
 export type GetTeamError = EntireOpError;
-/** Get a team Requires organization view permission. A team of another organization answers 404. */
+/** Get a team Requires team view permission, or organization view permission. A team of another organization answers 404. */
 export const getTeam: API.OperationMethod<GetTeamRequest, Team, GetTeamError, EntireOpContext> =
   /*@__PURE__*/ API.make(() => ({
     input: __S(48, __c6, 0) as any as S.Schema<GetTeamRequest>,
@@ -946,7 +946,7 @@ export const listOrgs: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListTeamMembersError = EntireOpError;
-/** List members of a team Requires organization view permission. Returns members with their global public profile. Each member carries the status of its organization membership: a pending or inactive member stays listed and can be removed. */
+/** List members of a team Requires team view permission, or organization view permission. Returns members with their global public profile. Each member carries the status of its organization membership: a pending or inactive member stays listed and can be removed. */
 export const listTeamMembers: API.PaginatedOperationMethod<
   ListTeamMembersRequest,
   ListTeamMembersOutputBody,
@@ -974,7 +974,7 @@ export const listTeamMembers: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListTeamsError = EntireOpError;
-/** List teams of an organization Requires organization view permission. Returns teams in name order, directory-sync teams included. */
+/** List teams of an organization Returns teams in name order, directory-sync teams included. A caller with organization view permission sees every team. Any other caller sees the teams it belongs to and receives 403 when there are none. */
 export const listTeams: API.PaginatedOperationMethod<
   ListTeamsRequest,
   ListTeamsOutputBody,

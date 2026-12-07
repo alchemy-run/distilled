@@ -394,15 +394,51 @@ export interface ClaimViewResponseOrganizationsItem {
 }
 /** Organizations the user belongs to, offered as placement choices. */
 export type ClaimViewResponseOrganizationsList = Array<ClaimViewResponseOrganizationsItem>;
+/** The agent client asking for access. Present when consent is required. */
+export interface ClaimViewResponseAgentClient {
+  /** The agent client application ID. */
+  id: string;
+  /** The agent client name. */
+  name: string;
+}
+export interface ClaimViewResponseResource {
+  /** The URI of the resource the agent asks to access. */
+  uri: string;
+}
+export type ClaimViewResponseOrganization = ClaimViewResponseOrganizationsItem;
+/** How the profile enforces its permissions. */
+export type ClaimViewResponseAgentProfilesItemPermissionsEnforcement = "rbac" | "static";
+/** Permission slugs the user may grant. */
+export type ClaimViewResponseAgentProfilesItemPermissionsList = Array<string>;
+export interface ClaimViewResponseAgentProfilesItem {
+  /** The agent blueprint ID. */
+  id: string;
+  /** The agent blueprint name. */
+  name: string;
+  /** How the profile enforces its permissions. */
+  permissions_enforcement: ClaimViewResponseAgentProfilesItemPermissionsEnforcement;
+  /** Permission slugs the user may grant. */
+  permissions: ClaimViewResponseAgentProfilesItemPermissionsList;
+}
+/** Agent profiles the user may grant in the organization. Empty when none is eligible. Present when consent is required. */
+export type ClaimViewResponseAgentProfilesList = Array<ClaimViewResponseAgentProfilesItem>;
 export interface ClaimViewResponse {
   /** The agent registration ID. */
   id: string;
   /** Current status of the agent registration. */
   status: ClaimViewResponseStatus;
-  /** The user code the agent needs to complete the claim. */
-  user_code: string | Redacted.Redacted<string>;
+  /** The user code the agent needs to complete the claim. Null while the user must first consent at claim/approve. */
+  user_code: string | Redacted.Redacted<string> | null;
   /** Organizations the user belongs to, offered as placement choices. */
   organizations: ClaimViewResponseOrganizationsList;
+  /** The agent client asking for access. Present when consent is required. */
+  agent_client?: ClaimViewResponseAgentClient | undefined;
+  /** The resource the agent asks to access. Present when consent is required. */
+  resource?: ClaimViewResponseResource | null | undefined;
+  /** The selected (or only) organization. Null while the user must choose one. Present when consent is required. */
+  organization?: ClaimViewResponseOrganizationsItem | null | undefined;
+  /** Agent profiles the user may grant in the organization. Empty when none is eligible. Present when consent is required. */
+  agent_profiles?: ClaimViewResponseAgentProfilesList | undefined;
 }
 export interface AgentBlueprintsTokenControllerMintTokenRequestBodyCase0 {
   /** How the session is minted: `user_delegated`, `autonomous`, `agent_delegated`, or `refresh`. */
@@ -1182,11 +1218,20 @@ export interface Connection {
 }
 /** How delegated access token permissions are derived: `rbac` keeps only the permissions the user's current roles still hold, `static` keeps every delegated permission regardless of the user's roles. Defaults to `rbac`. `static` is only available to teams in the protected resources beta. */
 export type CreateAgentBlueprintsControllerRequestPermissionsEnforcement = "rbac" | "static";
+export type CreateAgentBlueprintsControllerRequestAllowedAuthMethodsItem =
+  | "api_key"
+  | "mcp"
+  | "ema"
+  | "agent_registration";
+/** Authorization methods that may mint grants or sessions for this blueprint, within what the environment allows: `api_key`, `mcp`, `ema`, and `agent_registration`. Defaults to `api_key`, `mcp` and `ema`. An empty list allows none. */
+export type CreateAgentBlueprintsControllerRequestAllowedAuthMethodsList = Array<
+  CreateAgentBlueprintsControllerRequestAllowedAuthMethodsItem | (string & {})
+>;
 export type CreateAgentBlueprintsControllerRequestPermissionsItemCase0InstanceTypesItem =
   | "delegated"
   | "autonomous"
   | "anonymous";
-/** Instance types whose sessions receive the permission: `delegated`, `autonomous`, or both. Agent-delegated chaining and refreshes use the type of the presenting instance. */
+/** Instance types whose sessions receive the permission: any of `delegated`, `autonomous`, and `anonymous`. Agent-delegated chaining and refreshes use the type of the presenting instance. */
 export type CreateAgentBlueprintsControllerRequestPermissionsItemCase0InstanceTypesList = Array<
   CreateAgentBlueprintsControllerRequestPermissionsItemCase0InstanceTypesItem | (string & {})
 >;
@@ -1194,7 +1239,7 @@ export type CreateAgentBlueprintsControllerRequestPermissionsItemCase0InstanceTy
 export interface CreateAgentBlueprintsControllerRequestPermissionsItemCase0 {
   /** Slug of a permission in the environment. */
   slug: string;
-  /** Instance types whose sessions receive the permission: `delegated`, `autonomous`, or both. Agent-delegated chaining and refreshes use the type of the presenting instance. */
+  /** Instance types whose sessions receive the permission: any of `delegated`, `autonomous`, and `anonymous`. Agent-delegated chaining and refreshes use the type of the presenting instance. */
   instance_types: CreateAgentBlueprintsControllerRequestPermissionsItemCase0InstanceTypesList;
 }
 export type CreateAgentBlueprintsControllerRequestPermissionsItem =
@@ -1248,6 +1293,8 @@ export interface CreateAgentBlueprintsControllerRequest {
     | CreateAgentBlueprintsControllerRequestPermissionsEnforcement
     | (string & {})
     | undefined;
+  /** Authorization methods that may mint grants or sessions for this blueprint, within what the environment allows: `api_key`, `mcp`, `ema`, and `agent_registration`. Defaults to `api_key`, `mcp` and `ema`. An empty list allows none. */
+  allowed_auth_methods?: CreateAgentBlueprintsControllerRequestAllowedAuthMethodsList | undefined;
   /** Permissions forming the ceiling on what sessions minted from this blueprint may do. Each slug must exist in the environment and may appear once. */
   permissions?: CreateAgentBlueprintsControllerRequestPermissionsList | undefined;
   /** Who may mint sessions from this blueprint. */
@@ -1259,19 +1306,22 @@ export interface CreateAgentBlueprintsControllerRequest {
 }
 /** How delegated access token permissions are derived: `rbac` keeps only the permissions the user's current roles still hold, `static` keeps every delegated permission regardless of the user's roles. */
 export type AgentBlueprintPermissionsEnforcement = "rbac" | "static";
+export type AgentBlueprintAllowedAuthMethodsItem = "api_key" | "mcp" | "ema" | "agent_registration";
+/** Authorization methods that may mint grants or sessions for this blueprint, within what the environment allows: `api_key`, `mcp`, `ema`, and/or `agent_registration`. */
+export type AgentBlueprintAllowedAuthMethodsList = Array<AgentBlueprintAllowedAuthMethodsItem>;
 /** Deprecated: use `scoped_permissions`. Slugs of every permission in the ceiling, across all instance types. */
 export type AgentBlueprintPermissionsList = Array<string>;
 export type AgentBlueprintScopedPermissionsItemInstanceTypesItem =
   | "delegated"
   | "autonomous"
   | "anonymous";
-/** Instance types whose sessions receive the permission: `delegated`, `autonomous`, or both. */
+/** Instance types whose sessions receive the permission: any of `delegated`, `autonomous`, and `anonymous`. */
 export type AgentBlueprintScopedPermissionsItemInstanceTypesList =
   Array<AgentBlueprintScopedPermissionsItemInstanceTypesItem>;
 export interface AgentBlueprintScopedPermissionsItem {
   /** Slug of the permission. */
   slug: string;
-  /** Instance types whose sessions receive the permission: `delegated`, `autonomous`, or both. */
+  /** Instance types whose sessions receive the permission: any of `delegated`, `autonomous`, and `anonymous`. */
   instance_types: AgentBlueprintScopedPermissionsItemInstanceTypesList;
 }
 /** Permissions forming the ceiling on what sessions minted from this blueprint may do, with the instance types that receive each one. */
@@ -1288,12 +1338,12 @@ export interface AgentBlueprintInvocableBy {
   organization_ids: AgentBlueprintInvocableByOrganizationIdsList;
 }
 export type AgentBlueprintInvocableAsInstanceTypesItem = "delegated" | "autonomous" | "anonymous";
-/** Instance types that may be minted from this blueprint: `delegated` and/or `autonomous`. */
+/** Instance types that may be minted from this blueprint: any of `delegated`, `autonomous`, and `anonymous`. */
 export type AgentBlueprintInvocableAsInstanceTypesList =
   Array<AgentBlueprintInvocableAsInstanceTypesItem>;
 /** How sessions may be minted from this blueprint. */
 export interface AgentBlueprintInvocableAs {
-  /** Instance types that may be minted from this blueprint: `delegated` and/or `autonomous`. */
+  /** Instance types that may be minted from this blueprint: any of `delegated`, `autonomous`, and `anonymous`. */
   instance_types: AgentBlueprintInvocableAsInstanceTypesList;
 }
 /** Token and session lifetimes for sessions minted from this blueprint. */
@@ -1316,6 +1366,8 @@ export interface AgentBlueprint {
   description: string | null;
   /** How delegated access token permissions are derived: `rbac` keeps only the permissions the user's current roles still hold, `static` keeps every delegated permission regardless of the user's roles. */
   permissions_enforcement: AgentBlueprintPermissionsEnforcement;
+  /** Authorization methods that may mint grants or sessions for this blueprint, within what the environment allows: `api_key`, `mcp`, `ema`, and/or `agent_registration`. */
+  allowed_auth_methods: AgentBlueprintAllowedAuthMethodsList;
   /** Deprecated: use `scoped_permissions`. Slugs of every permission in the ceiling, across all instance types. */
   permissions: AgentBlueprintPermissionsList;
   /** Permissions forming the ceiling on what sessions minted from this blueprint may do, with the instance types that receive each one. */
@@ -5944,6 +5996,13 @@ export interface ListEventsControllerRequest {
 }
 /** How delegated access token permissions are derived: `rbac` keeps only the permissions the user's current roles still hold, `static` keeps every delegated permission regardless of the user's roles. Absent from events emitted before this field was added. */
 export type EventSchemaDataPermissionsEnforcement = "rbac" | "static";
+export type EventSchemaDataAllowedAuthMethodsItem =
+  | "api_key"
+  | "mcp"
+  | "ema"
+  | "agent_registration";
+/** Authorization methods that may mint grants or sessions for this blueprint: `api_key`, `mcp`, `ema`, and/or `agent_registration`. Absent from events emitted before this field was added. */
+export type EventSchemaDataAllowedAuthMethodsList = Array<EventSchemaDataAllowedAuthMethodsItem>;
 /** Deprecated: use `scoped_permissions`. Slugs of every permission in the ceiling, across all instance types. */
 export type EventSchemaDataPermissionsList = Array<string>;
 export type EventSchemaDataScopedPermissionsItemInstanceTypesItem =
@@ -6352,6 +6411,8 @@ export interface EventSchemaData {
   description?: string | null | undefined;
   /** How delegated access token permissions are derived: `rbac` keeps only the permissions the user's current roles still hold, `static` keeps every delegated permission regardless of the user's roles. Absent from events emitted before this field was added. */
   permissions_enforcement?: EventSchemaDataPermissionsEnforcement | undefined;
+  /** Authorization methods that may mint grants or sessions for this blueprint: `api_key`, `mcp`, `ema`, and/or `agent_registration`. Absent from events emitted before this field was added. */
+  allowed_auth_methods?: EventSchemaDataAllowedAuthMethodsList | undefined;
   /** Deprecated: use `scoped_permissions`. Slugs of every permission in the ceiling, across all instance types. */
   permissions?: EventSchemaDataPermissionsList | undefined;
   /** Permissions forming the ceiling on what sessions minted from this blueprint may do, with the instance types that receive each one. Absent from events emitted before this field was added. */
@@ -8830,11 +8891,20 @@ export interface UnlinkProtectedResourcesControllerPermissionRequest {
 export interface UnlinkProtectedResourcesControllerPermissionResponse {}
 /** How delegated access token permissions are derived: `rbac` keeps only the permissions the user's current roles still hold, `static` keeps every delegated permission regardless of the user's roles. `static` is only available to teams in the protected resources beta. */
 export type UpdateAgentBlueprintsControllerRequestPermissionsEnforcement = "rbac" | "static";
+export type UpdateAgentBlueprintsControllerRequestAllowedAuthMethodsItem =
+  | "api_key"
+  | "mcp"
+  | "ema"
+  | "agent_registration";
+/** Authorization methods that may mint grants or sessions for this blueprint. Removing a method refuses new grants and sessions through it at once; grants already issued through it stay live unless `revoke_existing_grants` is `true`. */
+export type UpdateAgentBlueprintsControllerRequestAllowedAuthMethodsList = Array<
+  UpdateAgentBlueprintsControllerRequestAllowedAuthMethodsItem | (string & {})
+>;
 export type UpdateAgentBlueprintsControllerRequestPermissionsItemCase0InstanceTypesItem =
   | "delegated"
   | "autonomous"
   | "anonymous";
-/** Instance types whose sessions receive the permission: `delegated`, `autonomous`, or both. Agent-delegated chaining and refreshes use the type of the presenting instance. */
+/** Instance types whose sessions receive the permission: any of `delegated`, `autonomous`, and `anonymous`. Agent-delegated chaining and refreshes use the type of the presenting instance. */
 export type UpdateAgentBlueprintsControllerRequestPermissionsItemCase0InstanceTypesList = Array<
   UpdateAgentBlueprintsControllerRequestPermissionsItemCase0InstanceTypesItem | (string & {})
 >;
@@ -8842,7 +8912,7 @@ export type UpdateAgentBlueprintsControllerRequestPermissionsItemCase0InstanceTy
 export interface UpdateAgentBlueprintsControllerRequestPermissionsItemCase0 {
   /** Slug of a permission in the environment. */
   slug: string;
-  /** Instance types whose sessions receive the permission: `delegated`, `autonomous`, or both. Agent-delegated chaining and refreshes use the type of the presenting instance. */
+  /** Instance types whose sessions receive the permission: any of `delegated`, `autonomous`, and `anonymous`. Agent-delegated chaining and refreshes use the type of the presenting instance. */
   instance_types: UpdateAgentBlueprintsControllerRequestPermissionsItemCase0InstanceTypesList;
 }
 export type UpdateAgentBlueprintsControllerRequestPermissionsItem =
@@ -8868,13 +8938,13 @@ export type UpdateAgentBlueprintsControllerRequestInvocableAsInstanceTypesItem =
   | "delegated"
   | "autonomous"
   | "anonymous";
-/** Instance types that may be minted from this blueprint: `delegated` and/or `autonomous`. At least one is required; existing sessions of a removed type are refused at their next refresh. */
+/** Instance types that may be minted from this blueprint: any of `delegated`, `autonomous`, and `anonymous`. At least one is required; existing sessions of a removed type are refused at their next refresh. */
 export type UpdateAgentBlueprintsControllerRequestInvocableAsInstanceTypesList = Array<
   UpdateAgentBlueprintsControllerRequestInvocableAsInstanceTypesItem | (string & {})
 >;
 /** How sessions may be minted from this blueprint. Omitted lists are left unchanged. */
 export interface UpdateAgentBlueprintsControllerRequestInvocableAs {
-  /** Instance types that may be minted from this blueprint: `delegated` and/or `autonomous`. At least one is required; existing sessions of a removed type are refused at their next refresh. */
+  /** Instance types that may be minted from this blueprint: any of `delegated`, `autonomous`, and `anonymous`. At least one is required; existing sessions of a removed type are refused at their next refresh. */
   instance_types?: UpdateAgentBlueprintsControllerRequestInvocableAsInstanceTypesList | undefined;
 }
 /** Token and session lifetimes for sessions minted from this blueprint. Omitted fields are left unchanged. */
@@ -8898,6 +8968,10 @@ export interface UpdateAgentBlueprintsControllerRequest {
     | UpdateAgentBlueprintsControllerRequestPermissionsEnforcement
     | (string & {})
     | undefined;
+  /** Authorization methods that may mint grants or sessions for this blueprint. Removing a method refuses new grants and sessions through it at once; grants already issued through it stay live unless `revoke_existing_grants` is `true`. */
+  allowed_auth_methods?: UpdateAgentBlueprintsControllerRequestAllowedAuthMethodsList | undefined;
+  /** When `true`, revokes the live grants of this blueprint's agents that were issued through an authorization method the blueprint no longer allows after this update. Defaults to `false`. */
+  revoke_existing_grants?: boolean | undefined;
   /** Permissions forming the ceiling on what sessions minted from this blueprint may do. Each slug must exist in the environment and may appear once. */
   permissions?: UpdateAgentBlueprintsControllerRequestPermissionsList | undefined;
   /** Who may mint sessions from this blueprint. Omitted lists are left unchanged. */
@@ -10724,6 +10798,7 @@ export type ErrorBodyCode =
   | "application_consent_required"
   | "auth_method_disabled"
   | "auth_method_mismatch"
+  | "auth_method_not_allowed"
   | "authentication_method_not_allowed"
   | "authorization_resource_external_id_conflict"
   | "bad_request"
@@ -11322,8 +11397,8 @@ export const AddAuthorizationOrganizationRolePermissionsControllerPermission: AP
     0,
   ) as any as S.Schema<AddAuthorizationOrganizationRolePermissionsControllerPermissionRequest>,
   output: __S(
-    11264,
-    __c352,
+    11232,
+    __c351,
     0,
   ) as any as S.Schema<AddAuthorizationOrganizationRolePermissionsControllerPermissionResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
@@ -11353,8 +11428,8 @@ export const AddAuthorizationRolePermissionsControllerPermission: API.OperationM
     0,
   ) as any as S.Schema<AddAuthorizationRolePermissionsControllerPermissionRequest>,
   output: __S(
-    11264,
-    __c352,
+    11232,
+    __c351,
     0,
   ) as any as S.Schema<AddAuthorizationRolePermissionsControllerPermissionResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
@@ -11405,7 +11480,7 @@ export const AgentAdminControllerLinkClaimAttemptToExternalUser: API.OperationMe
     __c394,
     1,
   ) as any as S.Schema<AgentAdminControllerLinkClaimAttemptToExternalUserRequest>,
-  output: __S(12610, __c394, 2) as any as S.Schema<ClaimViewResponse>,
+  output: __S(12613, __c394, 5) as any as S.Schema<ClaimViewResponse>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12011,8 +12086,8 @@ export const CreateAuthorizationOrganizationRolesController: API.OperationMethod
     0,
   ) as any as S.Schema<CreateAuthorizationOrganizationRolesControllerRequest>,
   output: __S(
-    11264,
-    __c352,
+    11232,
+    __c351,
     0,
   ) as any as S.Schema<CreateAuthorizationOrganizationRolesControllerResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
@@ -12085,7 +12160,7 @@ export const CreateAuthorizationRolesController: API.OperationMethod<
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10016, __c313, 0) as any as S.Schema<CreateAuthorizationRolesControllerRequest>,
-  output: __S(11264, __c352, 0) as any as S.Schema<CreateAuthorizationRolesControllerResponse>,
+  output: __S(11232, __c351, 0) as any as S.Schema<CreateAuthorizationRolesControllerResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -13914,8 +13989,8 @@ export const GetAuthorizationOrganizationRolesController: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1504, __c47, 0) as any as S.Schema<GetAuthorizationOrganizationRolesControllerRequest>,
   output: __S(
-    11264,
-    __c352,
+    11232,
+    __c351,
     0,
   ) as any as S.Schema<GetAuthorizationOrganizationRolesControllerResponse>,
   errors: [Forbidden, NotFound],
@@ -16644,8 +16719,8 @@ export const SetAuthorizationOrganizationRolePermissionsControllerPermissions: A
     0,
   ) as any as S.Schema<SetAuthorizationOrganizationRolePermissionsControllerPermissionsRequest>,
   output: __S(
-    11264,
-    __c352,
+    11232,
+    __c351,
     0,
   ) as any as S.Schema<SetAuthorizationOrganizationRolePermissionsControllerPermissionsResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
@@ -16675,8 +16750,8 @@ export const SetAuthorizationRolePermissionsControllerPermissions: API.Operation
     0,
   ) as any as S.Schema<SetAuthorizationRolePermissionsControllerPermissionsRequest>,
   output: __S(
-    11264,
-    __c352,
+    11232,
+    __c351,
     0,
   ) as any as S.Schema<SetAuthorizationRolePermissionsControllerPermissionsResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
@@ -16901,8 +16976,8 @@ export const UpdateAuthorizationOrganizationRolesController: API.OperationMethod
     0,
   ) as any as S.Schema<UpdateAuthorizationOrganizationRolesControllerRequest>,
   output: __S(
-    11264,
-    __c352,
+    11232,
+    __c351,
     0,
   ) as any as S.Schema<UpdateAuthorizationOrganizationRolesControllerResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
@@ -17005,7 +17080,7 @@ export const UpdateAuthorizationRolesController: API.OperationMethod<
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7872, __c246, 0) as any as S.Schema<UpdateAuthorizationRolesControllerRequest>,
-  output: __S(11264, __c352, 0) as any as S.Schema<UpdateAuthorizationRolesControllerResponse>,
+  output: __S(11232, __c351, 0) as any as S.Schema<UpdateAuthorizationRolesControllerResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -18028,7 +18103,7 @@ function __c6(j: number): any {
           agent_instance_id: S.String,
           new_instance: S.Boolean,
           agent_instance_session_id: S.String,
-          permissions: __S(11232, __c351, 0),
+          permissions: __S(11264, __c352, 0),
         }),
       ).annotate({ identifier: "AgentToken" });
   }
@@ -18187,7 +18262,7 @@ function __c18(j: number): any {
           obfuscated_value: S.optional(S.String),
           last_used_at: S.optional(S.NullOr(S.String)),
           expires_at: S.optional(S.NullOr(S.String)),
-          permissions: S.optional(__S(11232, __c351, 0)),
+          permissions: S.optional(__S(11264, __c352, 0)),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.String),
         }),
@@ -18380,7 +18455,7 @@ function __c29(j: number): any {
           name: S.String,
           description: S.NullOr(S.String),
           owner: S.NullOr(__S(960, __c30, 0)),
-          tags: __S(11232, __c351, 0),
+          tags: __S(11264, __c352, 0),
           enabled: S.Boolean,
           default_value: S.Boolean,
           created_at: S.String,
@@ -18444,7 +18519,7 @@ function __c34(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.NullOr(S.String)),
           owner: S.optional(S.NullOr(__S(960, __c30, 0))),
-          tags: S.optional(__S(11232, __c351, 0)),
+          tags: S.optional(__S(11264, __c352, 0)),
           enabled: S.optional(S.Boolean),
           default_value: S.optional(S.Boolean),
           created_at: S.optional(S.String),
@@ -18539,12 +18614,12 @@ function __c38(j: number): any {
           client_id: S.String,
           description: S.NullOr(S.String),
           name: S.String,
-          scopes: __S(11232, __c351, 0),
+          scopes: __S(11264, __c352, 0),
           created_at: S.String,
           updated_at: S.String,
           application_type: S.optional(S.String),
           redirect_uris: S.optional(__S(1217, __c38, 1)),
-          cors_origins: S.optional(__S(11232, __c351, 0)),
+          cors_origins: S.optional(__S(11264, __c352, 0)),
           uses_pkce: S.optional(S.Boolean),
           is_first_party: S.optional(S.Boolean),
           was_dynamically_registered: S.optional(S.Boolean),
@@ -18731,7 +18806,7 @@ function __c50(j: number): any {
           description: S.optional(S.NullOr(S.String)),
           type: S.optional(S.String),
           resource_type_slug: S.optional(S.String),
-          permissions: S.optional(__S(11232, __c351, 0)),
+          permissions: S.optional(__S(11264, __c352, 0)),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.String),
         }),
@@ -18873,7 +18948,7 @@ function __c59(j: number): any {
           account_display_name: S.NullOr(S.String),
           user_id: S.NullOr(S.String),
           organization_id: S.NullOr(S.String),
-          scopes: __S(11232, __c351, 0),
+          scopes: __S(11264, __c352, 0),
           auth_method: S.optional(S.String),
           api_key_last_4: S.optional(S.NullOr(S.String)),
           client_id: S.optional(S.NullOr(S.String)),
@@ -18903,7 +18978,7 @@ function __c59(j: number): any {
           slug: S.String,
           integration_type: S.String,
           credentials_type: S.String,
-          scopes: S.NullOr(__S(11232, __c351, 0)),
+          scopes: S.NullOr(__S(11264, __c352, 0)),
           auth_methods: S.optional(__S(8832, __c276, 0)),
           connection_owner: S.String,
           ownership: S.String,
@@ -19253,7 +19328,7 @@ function __c79(j: number): any {
           name: S.optional(S.NullOr(S.String)),
           role: S.optional(S.NullOr(__S(2304, __c72, 0))),
           roles: S.optional(S.NullOr(__S(11680, __c365, 0))),
-          groups: S.optional(__S(11232, __c351, 0)),
+          groups: S.optional(__S(11264, __c352, 0)),
           custom_attributes: S.optional(__S(4288, __c134, 0)),
           raw_attributes: S.optional(__S(4288, __c134, 0)),
         }),
@@ -19569,11 +19644,11 @@ function __c100(j: number): any {
           organization_id: S.optional(S.String),
           range_start: S.optional(S.String),
           range_end: S.optional(S.String),
-          actions: S.optional(__S(11232, __c351, 0)),
-          actors: S.optional(__S(11232, __c351, 0)),
-          actor_names: S.optional(__S(11232, __c351, 0)),
-          actor_ids: S.optional(__S(11232, __c351, 0)),
-          targets: S.optional(__S(11232, __c351, 0)),
+          actions: S.optional(__S(11264, __c352, 0)),
+          actors: S.optional(__S(11264, __c352, 0)),
+          actor_names: S.optional(__S(11264, __c352, 0)),
+          actor_ids: S.optional(__S(11264, __c352, 0)),
+          targets: S.optional(__S(11264, __c352, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/audit_logs/exports", code: 200 })),
       ).annotate({ identifier: "AuditLogExportsControllerExportsRequest" });
   }
@@ -19706,7 +19781,7 @@ function __c107(j: number): any {
           key_rotation: S.optional(S.NullOr(__S(3424, __c107, 0))),
           provider: S.String,
           ready: S.Boolean,
-          rotations: S.optional(S.NullOr(__S(11232, __c351, 0))),
+          rotations: S.optional(S.NullOr(__S(11264, __c352, 0))),
           scheduled_deletion: S.optional(S.NullOr(S.String)),
           state: S.String,
           type: S.optional(S.NullOr(S.String)),
@@ -20443,7 +20518,7 @@ function __c144(j: number): any {
         S.Struct({
           object: S.String,
           id: S.String,
-          granted_scopes: __S(11232, __c351, 0),
+          granted_scopes: __S(11264, __c352, 0),
           oauth_resource: S.optional(S.String),
           application: __S(1218, __c38, 2),
         }),
@@ -20647,7 +20722,7 @@ function __c153(j: number): any {
         S.Struct({
           after: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          events: __S(11232, __c351, 0).pipe(T.Query()),
+          events: __S(11264, __c352, 0).pipe(T.Query()),
           range_start: S.optional(S.String.pipe(T.Query())),
           range_end: S.optional(S.String.pipe(T.Query())),
           organization_id: S.optional(S.String.pipe(T.Query())),
@@ -20771,7 +20846,8 @@ function __c153(j: number): any {
             name: S.optional(S.String),
             description: S.optional(S.NullOr(S.String)),
             permissions_enforcement: S.optional(S.String),
-            permissions: S.optional(__S(11232, __c351, 0)),
+            allowed_auth_methods: S.optional(__S(8832, __c276, 0)),
+            permissions: S.optional(__S(11264, __c352, 0)),
             scoped_permissions: S.optional(__S(8738, __c273, 2)),
             invocable_by: S.optional(__S(8739, __c273, 3)),
             invocable_as: S.optional(__S(8740, __c273, 4)),
@@ -20789,7 +20865,7 @@ function __c153(j: number): any {
             agent_instance_id: S.optional(S.String),
             expires_at: S.optional(S.String),
             revoked_at: S.optional(S.NullOr(S.String)),
-            permission_slugs: S.optional(__S(11232, __c351, 0)),
+            permission_slugs: S.optional(__S(11264, __c352, 0)),
             agent_registration_claim_id: S.optional(S.String),
             login_hint: S.optional(S.String),
             agent_identity_id: S.optional(S.String),
@@ -20821,11 +20897,11 @@ function __c153(j: number): any {
             application_consent_id: S.optional(S.NullOr(S.String)),
             application_authorization: S.optional(__S(4901, __c153, 5)),
             authkit_oauth_resource: S.optional(__S(4902, __c153, 6)),
-            scopes: S.optional(__S(11232, __c351, 0)),
+            scopes: S.optional(__S(11264, __c352, 0)),
             application_actor_id: S.optional(S.String),
             application_authorization_id: S.optional(S.String),
             authkit_oauth_resource_id: S.optional(S.String),
-            removed_scopes: S.optional(__S(11232, __c351, 0)),
+            removed_scopes: S.optional(__S(11264, __c352, 0)),
             grant_type: S.optional(S.String),
             issuer: S.optional(S.NullOr(S.String)),
             unverified_email_domain: S.optional(S.NullOr(S.String)),
@@ -20864,7 +20940,7 @@ function __c153(j: number): any {
             role: S.optional(__S(2304, __c72, 0)),
             roles: S.optional(__S(11680, __c365, 0)),
             slug: S.optional(S.String),
-            tags: S.optional(__S(11232, __c351, 0)),
+            tags: S.optional(__S(11264, __c352, 0)),
             enabled: S.optional(S.Boolean),
             default_value: S.optional(S.Boolean),
             flag_id: S.optional(S.String),
@@ -20917,7 +20993,7 @@ function __c153(j: number): any {
             kv_name: S.optional(S.String),
             key_id: S.optional(S.String),
             key_context: S.optional(__S(1728, __c54, 0)),
-            key_ids: S.optional(__S(11232, __c351, 0)),
+            key_ids: S.optional(__S(11264, __c352, 0)),
             key_name: S.optional(S.String),
             approved_at: S.optional(S.NullOr(S.String)),
             additional_fields: S.optional(__S(1728, __c54, 0)),
@@ -20950,7 +21026,7 @@ function __c153(j: number): any {
           value: S.optional(S.Boolean),
           name: S.optional(S.String),
           description: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(11232, __c351, 0)),
+          tags: S.optional(__S(11264, __c352, 0)),
           owner: S.optional(S.NullOr(__S(960, __c30, 0))),
           enabled: S.optional(S.Boolean),
           default_value: S.optional(S.Boolean),
@@ -21276,7 +21352,7 @@ function __c166(j: number): any {
           obfuscated_value: S.String,
           last_used_at: S.NullOr(S.String),
           expires_at: S.NullOr(S.String),
-          permissions: __S(11232, __c351, 0),
+          permissions: __S(11264, __c352, 0),
           created_at: S.String,
           updated_at: S.String,
         }),
@@ -21316,7 +21392,7 @@ function __c167(j: number): any {
         S.Struct({
           object: S.String,
           id: S.String,
-          granted_scopes: __S(11232, __c351, 0),
+          granted_scopes: __S(11264, __c352, 0),
           oauth_resource: S.optional(S.String),
           application: __S(1218, __c38, 2),
           user_id: S.String,
@@ -21383,7 +21459,7 @@ function __c170(j: number): any {
           after: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
-          domains: S.optional(__S(11232, __c351, 0).pipe(T.Query())),
+          domains: S.optional(__S(11264, __c352, 0).pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/organizations", code: 200 })),
       ).annotate({ identifier: "ListOrganizationsControllerRequest" });
@@ -21518,7 +21594,7 @@ function __c175(j: number): any {
           slug: S.String,
           name: S.String,
           enabled: S.Boolean,
-          scopes: S.NullOr(__S(11232, __c351, 0)),
+          scopes: S.NullOr(__S(11264, __c352, 0)),
           config: __S(1728, __c54, 0),
           created_at: S.String,
           updated_at: S.String,
@@ -21651,7 +21727,7 @@ function __c182(j: number): any {
           obfuscated_value: S.String,
           last_used_at: S.NullOr(S.String),
           expires_at: S.NullOr(S.String),
-          permissions: __S(11232, __c351, 0),
+          permissions: __S(11264, __c352, 0),
           created_at: S.String,
           updated_at: S.String,
         }),
@@ -21847,7 +21923,7 @@ function __c190(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          provider_scopes: S.optional(__S(11232, __c351, 0).pipe(T.Query())),
+          provider_scopes: S.optional(__S(11264, __c352, 0).pipe(T.Query())),
           provider_query_params: S.optional(__S(1728, __c54, 0).pipe(T.Query())),
           client_id: S.String.pipe(T.Query()),
           domain: S.optional(S.String.pipe(T.Query())),
@@ -22086,7 +22162,7 @@ function __c202(j: number): any {
           domain_hint: S.optional(S.String.pipe(T.Query())),
           connection_id: S.optional(S.String.pipe(T.Query())),
           provider_query_params: S.optional(__S(1728, __c54, 0).pipe(T.Query())),
-          provider_scopes: S.optional(__S(11232, __c351, 0).pipe(T.Query())),
+          provider_scopes: S.optional(__S(11264, __c352, 0).pipe(T.Query())),
           invitation_token: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
           max_age: S.optional(S.Number.pipe(T.Query())),
           screen_hint: S.optional(S.String.pipe(T.Query())),
@@ -22111,7 +22187,7 @@ function __c203(j: number): any {
           slug: S.String.pipe(T.Label()),
           ownership: S.optional(S.String.pipe(T.Query())),
           enabled: S.optional(S.Boolean),
-          scopes: S.optional(S.NullOr(__S(11232, __c351, 0))),
+          scopes: S.optional(S.NullOr(__S(11264, __c352, 0))),
           client_id: S.optional(S.String),
           client_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           config: S.optional(__S(1728, __c54, 0)),
@@ -22207,7 +22283,7 @@ function __c204(j: number): any {
           matched_on: S.optional(S.String),
           list_id: S.optional(S.String),
           list: S.optional(S.NullOr(__S(6529, __c204, 1))),
-          also_matched_list_ids: S.optional(__S(11232, __c351, 0)),
+          also_matched_list_ids: S.optional(__S(11264, __c352, 0)),
           also_matched_lists: S.optional(__S(6535, __c204, 7)),
           matched_domain: S.optional(S.String),
           previous: S.optional(__S(6537, __c204, 9)),
@@ -22678,7 +22754,7 @@ function __c229(j: number): any {
         S.Struct({
           organizationId: S.String.pipe(T.Label()),
           slug: S.String.pipe(T.Label()),
-          permissions: S.optional(__S(11232, __c351, 0)),
+          permissions: S.optional(__S(11264, __c352, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -22697,7 +22773,7 @@ function __c230(j: number): any {
       return S.suspend(() =>
         S.Struct({
           slug: S.String.pipe(T.Label()),
-          permissions: S.optional(__S(11232, __c351, 0)),
+          permissions: S.optional(__S(11264, __c352, 0)),
         }).pipe(
           T.Http({ method: "PUT", uri: "/authorization/roles/{slug}/permissions", code: 200 }),
         ),
@@ -22718,7 +22794,7 @@ function __c231(j: number): any {
           alg: S.String,
           kty: S.String,
           use: S.String,
-          x5c: __S(11232, __c351, 0),
+          x5c: __S(11264, __c352, 0),
           n: S.String,
           e: S.String,
           kid: S.String,
@@ -22788,7 +22864,7 @@ function __c234(j: number): any {
           refresh_token: S.String.pipe(T.SensitiveValue({})),
           access_token: S.String.pipe(T.SensitiveValue({})),
           expires_at: S.Number,
-          scopes: __S(11232, __c351, 0),
+          scopes: __S(11264, __c352, 0),
         }),
       ).annotate({ identifier: "SsoTokenResponseOauthTokens" });
   }
@@ -22906,6 +22982,8 @@ function __c239(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.NullOr(S.String)),
           permissions_enforcement: S.optional(S.String),
+          allowed_auth_methods: S.optional(__S(8832, __c276, 0)),
+          revoke_existing_grants: S.optional(S.Boolean),
           permissions: S.optional(__S(7648, __c239, 0)),
           invocable_by: S.optional(__S(8800, __c275, 0)),
           invocable_as: S.optional(__S(8801, __c275, 1)),
@@ -22933,9 +23011,9 @@ function __c240(j: number): any {
           id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
           description: S.optional(S.NullOr(S.String)),
-          scopes: S.optional(S.NullOr(__S(11232, __c351, 0))),
+          scopes: S.optional(S.NullOr(__S(11264, __c352, 0))),
           redirect_uris: S.optional(S.NullOr(__S(7681, __c240, 1))),
-          cors_origins: S.optional(S.NullOr(__S(11232, __c351, 0))),
+          cors_origins: S.optional(S.NullOr(__S(11264, __c352, 0))),
         }).pipe(T.Http({ method: "PUT", uri: "/connect/applications/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateApplicationsControllerRequest" });
   }
@@ -23046,7 +23124,7 @@ function __c247(j: number): any {
           slug: S.String.pipe(T.Label()),
           description: S.optional(S.NullOr(S.String)),
           enabled: S.optional(S.Boolean),
-          scopes: S.optional(S.NullOr(__S(11232, __c351, 0))),
+          scopes: S.optional(S.NullOr(__S(11264, __c352, 0))),
           credentials: S.optional(__S(10336, __c323, 0)),
           api_key: S.optional(__S(10337, __c323, 1)),
           custom_provider: S.optional(__S(7936, __c248, 0)),
@@ -23127,7 +23205,7 @@ function __c250(j: number): any {
           slug: S.String.pipe(T.Label()),
           description: S.optional(S.NullOr(S.String)),
           enabled: S.optional(S.Boolean),
-          scopes: S.optional(S.NullOr(__S(11232, __c351, 0))),
+          scopes: S.optional(S.NullOr(__S(11264, __c352, 0))),
           credentials: S.optional(__S(10336, __c323, 0)),
           api_key: S.optional(__S(10337, __c323, 1)),
           custom_provider: S.optional(__S(7936, __c248, 0)),
@@ -23155,7 +23233,7 @@ function __c251(j: number): any {
           access_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           refresh_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           expires_at: S.optional(S.String),
-          scopes: S.optional(__S(11232, __c351, 0)),
+          scopes: S.optional(__S(11264, __c352, 0)),
           state: S.optional(S.String),
           user_id: S.String,
         }).pipe(
@@ -23188,7 +23266,7 @@ function __c252(j: number): any {
           access_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           refresh_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           expires_at: S.optional(S.String),
-          scopes: S.optional(__S(11232, __c351, 0)),
+          scopes: S.optional(__S(11264, __c352, 0)),
           state: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -23209,8 +23287,8 @@ function __c253(j: number): any {
         S.Struct({
           organizationId: S.String.pipe(T.Label()),
           groupId: S.String.pipe(T.Label()),
-          add: S.optional(__S(11232, __c351, 0)),
-          remove: S.optional(__S(11232, __c351, 0)),
+          add: S.optional(__S(11264, __c352, 0)),
+          remove: S.optional(__S(11264, __c352, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -23305,7 +23383,7 @@ function __c259(j: number): any {
           id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
           allow_profiles_outside_organization: S.optional(S.Boolean),
-          domains: S.optional(__S(11232, __c351, 0)),
+          domains: S.optional(__S(11264, __c352, 0)),
           domain_data: S.optional(__S(10977, __c343, 1)),
           stripe_customer_id: S.optional(S.String),
           metadata: S.optional(S.NullOr(__S(1728, __c54, 0))),
@@ -23541,6 +23619,7 @@ function __c272(j: number): any {
           name: S.String,
           description: S.optional(S.String),
           permissions_enforcement: S.optional(S.String),
+          allowed_auth_methods: S.optional(__S(8832, __c276, 0)),
           permissions: S.optional(__S(8704, __c272, 0)),
           invocable_by: S.optional(__S(8800, __c275, 0)),
           invocable_as: S.optional(__S(8801, __c275, 1)),
@@ -23571,8 +23650,8 @@ function __c273(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          role_slugs: __S(11232, __c351, 0),
-          organization_ids: __S(11232, __c351, 0),
+          role_slugs: __S(11264, __c352, 0),
+          organization_ids: __S(11264, __c352, 0),
         }),
       ).annotate({ identifier: "AgentBlueprintInvocableBy" });
     case 4:
@@ -23593,7 +23672,8 @@ function __c274(j: number): any {
           name: S.String,
           description: S.NullOr(S.String),
           permissions_enforcement: S.String,
-          permissions: __S(11232, __c351, 0),
+          allowed_auth_methods: __S(8832, __c276, 0),
+          permissions: __S(11264, __c352, 0),
           scoped_permissions: __S(8738, __c273, 2),
           invocable_by: __S(8739, __c273, 3),
           invocable_as: __S(8740, __c273, 4),
@@ -23609,8 +23689,8 @@ function __c275(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          role_slugs: S.optional(__S(11232, __c351, 0)),
-          organization_ids: S.optional(__S(11232, __c351, 0)),
+          role_slugs: S.optional(__S(11264, __c352, 0)),
+          organization_ids: S.optional(__S(11264, __c352, 0)),
         }),
       ).annotate({ identifier: "CreateAgentBlueprintsControllerRequestInvocableBy" });
     case 1:
@@ -23931,7 +24011,7 @@ function __c291(j: number): any {
           agent_instance_session_id: S.String,
           application_grant_id: S.optional(S.NullOr(S.String)),
           organization_id: S.String,
-          permissions: __S(11232, __c351, 0),
+          permissions: __S(11264, __c352, 0),
           intent: S.NullOr(S.String),
           acting_user_id: S.NullOr(S.String),
           session_expires_at: S.String,
@@ -24368,7 +24448,7 @@ function __c314(j: number): any {
           sp_entity_id: S.optional(S.String),
           idp_entity_id: S.optional(S.String),
           idp_sso_url: S.optional(S.String),
-          idp_signing_certs: S.optional(__S(11232, __c351, 0)),
+          idp_signing_certs: S.optional(__S(11264, __c352, 0)),
           sp_signing_key_pair: S.optional(__S(10049, __c314, 1)),
           sp_encryption_key_pairs: S.optional(__S(10050, __c314, 2)),
         }),
@@ -24469,7 +24549,7 @@ function __c319(j: number): any {
           account_display_name: S.optional(S.NullOr(S.String)),
           user_id: S.optional(S.NullOr(S.String)),
           organization_id: S.optional(S.NullOr(S.String)),
-          scopes: S.optional(__S(11232, __c351, 0)),
+          scopes: S.optional(__S(11264, __c352, 0)),
           auth_method: S.optional(S.String),
           api_key_last_4: S.optional(S.NullOr(S.String)),
           client_id: S.optional(S.NullOr(S.String)),
@@ -24537,7 +24617,7 @@ function __c321(j: number): any {
           ownership: S.optional(S.String),
           description: S.optional(S.NullOr(S.String)),
           enabled: S.optional(S.Boolean),
-          scopes: S.optional(S.NullOr(__S(11232, __c351, 0))),
+          scopes: S.optional(S.NullOr(__S(11264, __c352, 0))),
           auth_methods: S.optional(__S(8832, __c276, 0)),
           config: S.optional(__S(1728, __c54, 0)),
           credentials: S.optional(__S(10336, __c323, 0)),
@@ -24598,7 +24678,7 @@ function __c322(j: number): any {
           description: S.NullOr(S.String),
           enabled: S.Boolean,
           state: S.String,
-          scopes: S.NullOr(__S(11232, __c351, 0)),
+          scopes: S.NullOr(__S(11264, __c352, 0)),
           redirect_uri: S.String,
           auth_methods: __S(8832, __c276, 0),
           credentials: S.NullOr(__S(10304, __c322, 0)),
@@ -24644,7 +24724,7 @@ function __c324(j: number): any {
           access_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           refresh_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           expires_at: S.optional(S.String),
-          scopes: S.optional(__S(11232, __c351, 0)),
+          scopes: S.optional(__S(11264, __c352, 0)),
           state: S.optional(S.String),
           user_id: S.String,
           metadata: S.optional(__S(4288, __c134, 0)),
@@ -24676,7 +24756,7 @@ function __c325(j: number): any {
           access_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           refresh_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           expires_at: S.optional(S.String),
-          scopes: S.optional(__S(11232, __c351, 0)),
+          scopes: S.optional(__S(11264, __c352, 0)),
           state: S.optional(S.String),
           metadata: S.optional(__S(4288, __c134, 0)),
           connection_intent: S.optional(S.String),
@@ -24866,7 +24946,7 @@ function __c337(j: number): any {
         S.Struct({
           organizationId: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          permissions: S.optional(__S(11232, __c351, 0)),
+          permissions: S.optional(__S(11264, __c352, 0)),
           expires_at: S.optional(S.String),
         }).pipe(
           T.Http({ method: "POST", uri: "/organizations/{organizationId}/api_keys", code: 200 }),
@@ -24882,7 +24962,7 @@ function __c337(j: number): any {
           obfuscated_value: S.String,
           last_used_at: S.NullOr(S.String),
           expires_at: S.NullOr(S.String),
-          permissions: __S(11232, __c351, 0),
+          permissions: __S(11264, __c352, 0),
           created_at: S.String,
           updated_at: S.String,
           value: S.String.pipe(T.SensitiveValue({})),
@@ -24938,7 +25018,7 @@ function __c341(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           allow_profiles_outside_organization: S.optional(S.Boolean),
-          domains: S.optional(__S(11232, __c351, 0)),
+          domains: S.optional(__S(11264, __c352, 0)),
           domain_data: S.optional(__S(10977, __c343, 1)),
           metadata: S.optional(S.NullOr(__S(1728, __c54, 0))),
           external_id: S.optional(S.NullOr(S.String)),
@@ -24990,7 +25070,7 @@ function __c344(j: number): any {
           organization: S.optional(S.String),
           external_user_id: S.optional(S.String),
           intent: S.optional(S.String),
-          it_contact_emails: S.optional(__S(11232, __c351, 0)),
+          it_contact_emails: S.optional(__S(11264, __c352, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/portal/generate_link", code: 200 })),
       ).annotate({ identifier: "CreatePortalSessionsControllerRequest" });
     case 1:
@@ -25089,12 +25169,6 @@ function __c350(j: number): any {
 function __c351(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-  }
-}
-function __c352(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
           slug: S.String,
@@ -25104,13 +25178,19 @@ function __c352(j: number): any {
           description: S.NullOr(S.String),
           type: S.String,
           resource_type_slug: S.String,
-          permissions: __S(11232, __c351, 0),
+          permissions: __S(11264, __c352, 0),
           created_at: S.String,
           updated_at: S.String,
         }),
       ).annotate({
         identifier: "AddAuthorizationOrganizationRolePermissionsControllerPermissionResponse",
       });
+  }
+}
+function __c352(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
   }
 }
 function __c353(j: number): any {
@@ -25212,7 +25292,7 @@ function __c359(j: number): any {
           userId: S.String.pipe(T.Label()),
           name: S.String,
           organization_id: S.String,
-          permissions: S.optional(__S(11232, __c351, 0)),
+          permissions: S.optional(__S(11264, __c352, 0)),
           expires_at: S.optional(S.String),
         }).pipe(
           T.Http({ method: "POST", uri: "/user_management/users/{userId}/api_keys", code: 200 }),
@@ -25228,7 +25308,7 @@ function __c359(j: number): any {
           obfuscated_value: S.String,
           last_used_at: S.NullOr(S.String),
           expires_at: S.NullOr(S.String),
-          permissions: __S(11232, __c351, 0),
+          permissions: __S(11264, __c352, 0),
           created_at: S.String,
           updated_at: S.String,
           value: S.String.pipe(T.SensitiveValue({})),
@@ -25295,7 +25375,7 @@ function __c363(j: number): any {
           user_id: S.String,
           organization_id: S.String,
           role_slug: S.optional(S.String),
-          role_slugs: S.optional(__S(11232, __c351, 0)),
+          role_slugs: S.optional(__S(11264, __c352, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/user_management/organization_memberships", code: 200 }),
         ),
@@ -25389,7 +25469,7 @@ function __c369(j: number): any {
           endpoint_url: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           status: S.optional(S.String),
-          events: S.optional(__S(11232, __c351, 0)),
+          events: S.optional(__S(11264, __c352, 0)),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.String),
         }),
@@ -25767,10 +25847,31 @@ function __c394(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          uri: S.String,
+        }),
+      ).annotate({ identifier: "ClaimViewResponseResource" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          permissions_enforcement: S.String,
+          permissions: __S(11264, __c352, 0),
+        }),
+      ).annotate({ identifier: "ClaimViewResponseAgentProfilesItem" });
+    case 4:
+      return S.Array(__S(12611, __c394, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String,
           status: S.String,
-          user_code: S.String.pipe(T.SensitiveValue({})),
+          user_code: S.NullOr(S.String).pipe(T.SensitiveValue({})),
           organizations: __S(12672, __c396, 0),
+          agent_client: S.optional(__S(12640, __c395, 0)),
+          resource: S.optional(S.NullOr(__S(12610, __c394, 2))),
+          organization: S.optional(S.NullOr(__S(12640, __c395, 0))),
+          agent_profiles: S.optional(__S(12612, __c394, 4)),
         }),
       ).annotate({ identifier: "ClaimViewResponse" });
   }
