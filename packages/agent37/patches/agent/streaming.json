@@ -1,0 +1,86 @@
+{
+  "description": "Stream a turn's Server-Sent Events (https://www.agent37.com/docs/agents-api/streaming): \"Send `stream: true` on a message and the reply comes back as Server-Sent Events. Each event is named\". `GET /v1/responses/{id}/stream` and `POST /v1/responses` with `stream: true` answer such a stream, one `AgentStreamEvent` per event; a live run on 2026-12-04 read `response.created`, `response.output_text.delta` and `response.completed`, and the run of 2026-12-07 decoded the streamed `createResponse` and the `streamResponse` replay under `ResponseValidation.strict`. The converter reads only JSON bodies, so streamResponse is marked server-streaming with `AgentStreamEvents` (rooted by scripts/convert.ts) as its output, and createResponse streaming when `stream` is set, so both generate as API.makeStreaming over src/sse.ts's framing, as packages/boat-dev does for its NDJSON streams. The event table's prose: on `response.completed`, \"`usage`, `context` and `reasoning_effort` can be `null`, and `cost_usd` inside `usage` is absent or `null` when the provider reports no cost. `reasoning_effort` is the level applied to the turn [...] it needs gateway `0.18.0`\", and of the same field https://www.agent37.com/docs/agents-api/chat says \"It also rides the terminal `response.completed` event\" and \"Needs gateway `0.18.0`; older instances omit the field.\", so it is optional; on `response.tool_call.started`, \"`arguments` the tool's actual input as an object\", a map and not the one key of the example.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.agent#AgentStreamEvents/traits/smithy.api#output",
+      "value": {}
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.agent#StreamResponse/output/target",
+      "value": "com.agent37.agent#AgentStreamEvents"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.agent#StreamResponse/traits/com.distilled.grpc#serverStreaming",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.agent#CreateResponse/traits/com.distilled.openapi#streamWhen",
+      "value": {
+        "input": {
+          "stream": true
+        },
+        "items": "com.agent37.agent#AgentStreamEvent"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.agent#CreateResponseRequest/members/stream/traits/smithy.api#documentation",
+      "value": "Stream the turn as Server-Sent Events instead of one JSON body. `createResponse.stream(input)` sends it for you and emits each `AgentStreamEvent`; a plain call with it set fails to decode the stream."
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.agent#AgentStreamEventCompleted/members/usage/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.agent#AgentStreamEventCompleted/members/context/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.agent#AgentStreamEventCompleted/members/reasoning_effort/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.agent37.agent#AgentStreamEventCompleted/members/reasoning_effort/traits/smithy.api#required"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.agent#AgentUsage/members/cost_usd/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.agent37.agent#AgentUsage/members/cost_usd/traits/smithy.api#required"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.agent#AgentStreamEventToolCallStartedArgumentsMap",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "smithy.api#Document"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.agent#AgentStreamEventToolCallStarted/members/arguments/target",
+      "value": "com.agent37.agent#AgentStreamEventToolCallStartedArgumentsMap"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.agent37.agent#AgentStreamEventToolCallStartedArguments"
+    }
+  ]
+}

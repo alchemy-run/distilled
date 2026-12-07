@@ -1,12 +1,13 @@
 #!/usr/bin/env -S node --conditions=bun
 /**
  * generate — compile the Agent37 Smithy models (converted in-process by
- * scripts/convert.ts) into the Agent37 Effect SDK.
+ * scripts/convert.ts from the mirrored documentation pages) into the Agent37
+ * Effect SDK.
  *
  * Output: src/services/sandbox.ts  +  src/services/agent.ts  +  src/services/index.ts
  *
  * The Sandbox API takes the workspace key as a bearer token, except `signup`,
- * which mints it: patches/sandbox/signup-auth.json gives it an empty
+ * which mints it: patches/sandbox/signup.json gives it an empty
  * `smithy.api#auth` trait, and such operations go through
  * `Agent37PublicProtocol`. The Agent API runs on each instance's own host:
  * every operation takes an optional `instanceId` member that is not sent
@@ -77,7 +78,7 @@ const base: SdkSpec = {
     },
   },
 
-  sourceNote: ".generated-specs (manual-specs)",
+  sourceNote: ".generated-specs (specs/spec-mirror-agent37/specs)",
 
   postProcess: (code) => importRedacted(code),
 };
@@ -111,7 +112,7 @@ const sandbox: SdkSpec = {
 const agent: SdkSpec = {
   ...base,
   // A turn streams as Server-Sent Events: createResponse with `stream: true`
-  // and streamResponse (patches/agent/stream-events.json) generate as
+  // and streamResponse (patches/agent/streaming.json) generate as
   // API.makeStreaming with src/sse.ts's framing in their config.
   streams: true,
   operationDecl: {

@@ -1,0 +1,54 @@
+{
+  "description": "Public port facts the pages give in prose (https://www.agent37.com/docs/agents-api/public-ports). The list has no example: \"The entries also ride on every instance read as `public_ports`, and `GET /v1/instances/{id}/public-ports` lists them on their own\"; the live run of 2026-12-07 decoded it as `{ data: [...] }` of those entries under `ResponseValidation.strict`. `url` is a credential: \"With no `prefix`, the hostname is a server-minted 20-character random slug: unguessable, so the URL itself is the only credential. Treat it like one\". A port to expose always names its `port` (https://www.agent37.com/docs/agents-api/instances/create): \"each `{ port, prefix?, label? }`\". The `{port}` of `DELETE /v1/instances/{id}/public-ports/{port}` is the entry's port number: the example calls `/public-ports/8644` and answers `{ \"port\": 8644, \"deleted\": true }`, and the live run of 2026-12-07 deleted an entry by that number.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#ListInstancePublicPortsResponseDataList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.agent37.sandbox#InstancePublicPort"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#ListInstancePublicPortsResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "data": {
+            "target": "com.agent37.sandbox#ListInstancePublicPortsResponseDataList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#ListInstancePublicPorts/output/target",
+      "value": "com.agent37.sandbox#ListInstancePublicPortsResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#InstancePublicPort/members/url/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#CreateInstancePublicPortRequest/members/port/traits",
+      "value": {
+        "smithy.api#required": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#DeleteInstancePublicPortRequest/members/port/target",
+      "value": "smithy.api#Integer"
+    }
+  ]
+}

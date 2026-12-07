@@ -1,0 +1,39 @@
+{
+  "description": "`env` is a map of secret strings, and an edit can unset a variable. https://www.agent37.com/docs/agents-api/instances/edit: \"The keys you send are set, a `null` value unsets that one variable, and the rest of the stored environment is left alone. [...] Write-only, so `env` is never returned.\" https://www.agent37.com/docs/agents-api/instance-environment: \"`env` is write-only: it is not returned by `GET /v1/instances/{id}`, so a token you put here lives in the container alone and nothing reads it back out of the API.\" The edit page describes the map without the words the parser reads a map from, so its example's two variables came out as members.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#EditInstanceRequestEnvMap",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "smithy.api#String",
+          "traits": {
+            "com.distilled.openapi#nullable": {},
+            "smithy.api#sensitive": {}
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#EditInstanceRequest/members/env/target",
+      "value": "com.agent37.sandbox#EditInstanceRequestEnvMap"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.agent37.sandbox#EditInstanceRequestEnv"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#CreateInstanceRequestEnvMap/value/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    }
+  ]
+}

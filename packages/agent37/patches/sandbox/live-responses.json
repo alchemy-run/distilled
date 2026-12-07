@@ -1,0 +1,21 @@
+{
+  "description": "Where the live API differs from the pages, as observed on 2026-12-07 with `ResponseValidation.strict`. `POST /v1/instances/{id}/signed-url` with no `port` answers `400 {\"error\":{\"code\":\"invalid_request\",\"message\":\"port is required and must be an integer between 1 and 65535.\"}}`; the page (https://www.agent37.com/docs/agents-api/urls) leaves the field line unmarked and says the same in prose: \"A missing or invalid port, or a `ttl_seconds` that is not a positive integer, returns `400`\". A cron created with no `name` reads back `\"name\": null` on `POST` and `GET /v1/instances/{id}/crons`; the page (https://www.agent37.com/docs/agents-api/crons) types it `string`. `GET /v1/templates` answers the eleven system templates with no `entrypoint` key; the page (https://www.agent37.com/docs/agents-api/templates) says \"or `null` when the image decides\".",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#CreateInstanceSignedUrlRequest/members/port/traits",
+      "value": {
+        "smithy.api#required": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#Cron/members/name/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.agent37.sandbox#Template/members/entrypoint/traits/smithy.api#required"
+    }
+  ]
+}

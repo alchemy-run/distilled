@@ -71,6 +71,8 @@
     "build": "tsrs -b",
     "convert": "node --conditions=bun scripts/convert.ts",
     "generate": "node --conditions=bun scripts/generate.ts",
+    "specs:fetch": "git submodule update --force --init --depth=1 specs/spec-mirror-agent37",
+    "specs:update": "git submodule update --remote --force --depth=1 specs/spec-mirror-agent37",
     "typecheck": "tsrs -p tsconfig.json"
   },
   "dependencies": {
@@ -84,6 +86,6 @@
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-12-04"
+    "generatedAt": "2026-12-07"
   }
 }

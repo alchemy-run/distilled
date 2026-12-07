@@ -1,6 +1,6 @@
 # @distilled.cloud/agent37
 
-Effect-native SDK for [Agent37](https://www.agent37.com). Agent37 publishes no OpenAPI document, so this SDK is generated from a description hand-authored from its public docs at https://www.agent37.com/docs.
+Effect-native SDK for [Agent37](https://www.agent37.com). Agent37 publishes no OpenAPI document, so this SDK is generated from the Agent37 API documentation at https://www.agent37.com/docs: the documentation serves every page as Markdown, and the generator reads the reference pages.
 
 ## Installation
 
