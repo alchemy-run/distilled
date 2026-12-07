@@ -113,6 +113,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   // Mastodon publishes no machine-readable description; the mirror saves the
   // Markdown source of the docs.joinmastodon.org method and entity pages.
   { package: "mastodon" },
+  { package: "mcp-registry" },
   { package: "meilisearch" },
   { package: "mercury" },
   { package: "meta-business" },
