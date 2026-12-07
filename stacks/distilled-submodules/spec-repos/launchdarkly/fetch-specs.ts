@@ -50,17 +50,40 @@ const DOCS: ReadonlyArray<{ url: string; output: string }> = [
 mkdirSync(SPECS_DIR, { recursive: true });
 mkdirSync(DOCS_DIR, { recursive: true });
 
-const fetchText = async (url: string, accept: string): Promise<string> => {
-  const response = await fetch(url, {
-    headers: {
-      accept,
-      "user-agent": USER_AGENT,
-    },
-  });
-  if (!response.ok) {
-    throw new Error(`Failed to fetch ${url}: ${response.status} ${response.statusText}`);
+const MAX_ATTEMPTS = 3;
+
+class HttpError extends Error {
+  readonly status: number;
+  constructor(status: number, statusText: string) {
+    super(`HTTP ${status} ${statusText}`);
+    this.status = status;
   }
-  return await response.text();
+}
+
+// launchdarkly.com sometimes closes the connection mid-request ("other side
+// closed"), so retry network errors, 408, 429 and 5xx a few times.
+const isTransient = (e: unknown): boolean =>
+  !(e instanceof HttpError) || e.status === 408 || e.status === 429 || e.status >= 500;
+
+const fetchText = async (url: string, accept: string): Promise<string> => {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const response = await fetch(url, {
+        headers: {
+          accept,
+          "user-agent": USER_AGENT,
+        },
+      });
+      if (!response.ok) throw new HttpError(response.status, response.statusText);
+      return await response.text();
+    } catch (e) {
+      if (attempt >= MAX_ATTEMPTS || !isTransient(e)) {
+        throw new Error(`Failed to fetch ${url}: ${(e as Error).message}`, { cause: e });
+      }
+      console.log(`  attempt ${attempt} failed (${(e as Error).message}), retrying...`);
+      await new Promise((r) => setTimeout(r, 2000 * attempt));
+    }
+  }
 };
 
 async function main() {
