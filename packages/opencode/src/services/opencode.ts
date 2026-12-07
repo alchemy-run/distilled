@@ -1305,6 +1305,10 @@ export type ConfigInfoEncodedExperimentalImageGenerate =
   | boolean
   | ConfigInfoEncodedExperimentalImageGenerateCase1;
 export type ConfigInfoEncodedExperimentalLocationIdleTimeout = string | boolean;
+export type ConfigInfoEncodedExperimentalMachineRelaysCase0List = Array<string>;
+export type ConfigInfoEncodedExperimentalMachineRelays =
+  | ConfigInfoEncodedExperimentalMachineRelaysCase0List
+  | boolean;
 export type ConfigInfoEncodedExperimentalPoliciesItemAction =
   | "provider.use"
   | "tool.use"
@@ -1332,8 +1336,8 @@ export interface ConfigInfoEncodedExperimental {
   media_blob?: boolean | undefined;
   artifacts?: boolean | undefined;
   console_watches?: boolean | undefined;
-  model_speeds?: boolean | undefined;
   full_codemode?: boolean | undefined;
+  codemode_repl?: boolean | undefined;
   codemode_agents?: boolean | undefined;
   machines?: boolean | undefined;
   home_memory?: boolean | undefined;
@@ -1344,11 +1348,13 @@ export interface ConfigInfoEncodedExperimental {
   sqlite_fts?: boolean | undefined;
   google_ai_plan?: boolean | undefined;
   browser_stream_tunnel?: boolean | undefined;
+  rich_media?: boolean | undefined;
   video_generate?: ConfigInfoEncodedExperimentalVideoGenerate | undefined;
   part_rows?: boolean | undefined;
   image_generate?: ConfigInfoEncodedExperimentalImageGenerate | undefined;
   subagent_depth?: number | undefined;
   location_idle_timeout?: ConfigInfoEncodedExperimentalLocationIdleTimeout | undefined;
+  machine_relays?: ConfigInfoEncodedExperimentalMachineRelays | undefined;
   policies?: ConfigInfoEncodedExperimentalPoliciesList | undefined;
 }
 export interface ConfigInfoEncoded {
@@ -2291,14 +2297,6 @@ export interface ModelVariant {
   body?: unknown | undefined;
 }
 export type ModelInfoVariantsList = Array<ModelVariant>;
-export interface ModelSpeed {
-  base: string;
-  id: string;
-  faster: boolean;
-}
-export interface ModelInfoExperimental {
-  speed?: ModelSpeed | undefined;
-}
 export interface ModelInfoTime {
   released: number;
 }
@@ -2336,7 +2334,6 @@ export interface ModelInfo {
   body?: unknown | undefined;
   capabilities: ModelCapabilities;
   variants: ModelInfoVariantsList;
-  experimental?: ModelInfoExperimental | undefined;
   time: ModelInfoTime;
   cost: ModelInfoCostList;
   status: ModelInfoStatus;
@@ -7482,7 +7479,7 @@ function __c103(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/model", code: 200 })),
       ).annotate({ identifier: "ListModelRequest" });
     case 1:
-      return S.Array(__S(1678, __c104, 14));
+      return S.Array(__S(1676, __c104, 12));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7566,24 +7563,10 @@ function __c104(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          base: S.String,
-          id: S.String,
-          faster: S.Boolean,
-        }),
-      ).annotate({ identifier: "ModelSpeed" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          speed: S.optional(__S(1672, __c104, 8)),
-        }),
-      ).annotate({ identifier: "ModelInfoExperimental" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
           released: S.Number,
         }),
       ).annotate({ identifier: "ModelInfoTime" });
-    case 11:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           tier: S.optional(__S(1670, __c104, 6)),
@@ -7592,9 +7575,9 @@ function __c104(j: number): any {
           cache: __S(688, __c43, 0),
         }),
       ).annotate({ identifier: "ModelCost" });
-    case 12:
-      return S.Array(__S(1675, __c104, 11));
-    case 13:
+    case 10:
+      return S.Array(__S(1673, __c104, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
           context: S.Number,
@@ -7602,7 +7585,7 @@ function __c104(j: number): any {
           output: S.Number,
         }),
       ).annotate({ identifier: "ModelInfoLimit" });
-    case 14:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -7619,12 +7602,11 @@ function __c104(j: number): any {
           body: S.optional(S.Unknown),
           capabilities: __S(1671, __c104, 7),
           variants: __S(1669, __c104, 5),
-          experimental: S.optional(__S(1673, __c104, 9)),
-          time: __S(1674, __c104, 10),
-          cost: __S(1676, __c104, 12),
+          time: __S(1672, __c104, 8),
+          cost: __S(1674, __c104, 10),
           status: S.String,
           enabled: S.Boolean,
-          limit: __S(1677, __c104, 13),
+          limit: __S(1675, __c104, 11),
         }),
       ).annotate({ identifier: "ModelInfo" });
   }
@@ -8130,7 +8112,7 @@ function __c130(j: number): any {
       return S.suspend(() =>
         S.Struct({
           location: __S(1040, __c65, 0),
-          data: S.NullOr(__S(1678, __c104, 14)),
+          data: S.NullOr(__S(1676, __c104, 12)),
         }),
       ).annotate({ identifier: "ModelDefaultResponse" });
   }
