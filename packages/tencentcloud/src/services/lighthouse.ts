@@ -1781,7 +1781,7 @@ export interface ResetInstanceResponse {
 export interface ResetInstancesPasswordRequest {
   InstanceIds: StringList;
   Password: string | Redacted.Redacted<string>;
-  UserName?: string | undefined;
+  Username?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -4152,7 +4152,7 @@ function __c12(j: number): any {
         S.Struct({
           InstanceIds: __S(1024, __c64, 0),
           Password: S.String.pipe(T.SensitiveValue({})),
-          UserName: S.optional(S.String),
+          Username: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({

@@ -7283,6 +7283,14 @@ export interface SubmitHunyuan3DTaskRequest {
   ResultFormat?: string | undefined;
   Seed?: number | undefined;
   Style?: string | undefined;
+  FaceStrictMode?: boolean | undefined;
+  SeamLess?: boolean | undefined;
+  TexRes?: string | undefined;
+  TexFmt?: string | undefined;
+  BakeLighting?: boolean | undefined;
+  AoStrength?: number | undefined;
+  AddRma?: boolean | undefined;
+  Footnote?: string | undefined;
   StoreCosParam?: AgentStoreCosParam | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -18258,6 +18266,14 @@ function __c170(j: number): any {
           ResultFormat: S.optional(S.String),
           Seed: S.optional(S.Number),
           Style: S.optional(S.String),
+          FaceStrictMode: S.optional(S.Boolean),
+          SeamLess: S.optional(S.Boolean),
+          TexRes: S.optional(S.String),
+          TexFmt: S.optional(S.String),
+          BakeLighting: S.optional(S.Boolean),
+          AoStrength: S.optional(S.Number),
+          AddRma: S.optional(S.Boolean),
+          Footnote: S.optional(S.String),
           StoreCosParam: S.optional(__S(128, __c4, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "mps", version: "2019-06-12", action: "SubmitHunyuan3DTask" })),
