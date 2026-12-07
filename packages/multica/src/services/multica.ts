@@ -1248,7 +1248,7 @@ export interface CreateAutopilotRequest {
   assignee_type?: AutopilotAssigneeType | (string & {}) | undefined;
   assignee_id: string;
   execution_mode: AutopilotExecutionMode | (string & {});
-  issue_title_template?: string | undefined;
+  issue_title_template?: string | null | undefined;
   subscribers?: CreateAutopilotRequestSubscribersList | undefined;
 }
 export type AutopilotStatus = "active" | "paused" | "archived";
@@ -2213,7 +2213,7 @@ export type ProjectResourceRef =
 export interface CreateProjectResourceRequest {
   resource_type: ProjectResourceType | (string & {});
   resource_ref: ProjectResourceRef;
-  label?: string | undefined;
+  label?: string | null | undefined;
   position?: number | undefined;
 }
 export type CreateProjectRequestResourcesList = Array<CreateProjectResourceRequest>;
@@ -2224,7 +2224,7 @@ export interface CreateProjectRequest {
   visibility?: ProjectVisibility | (string & {}) | undefined;
   member_ids?: CreateProjectRequestMemberIdsList | undefined;
   description?: string | undefined;
-  icon?: string | undefined;
+  icon?: string | null | undefined;
   status?: ProjectStatus | (string & {}) | undefined;
   priority?: ProjectPriority | (string & {}) | undefined;
   lead_type?: CreateProjectRequestLeadType | (string & {}) | undefined;
@@ -2276,7 +2276,7 @@ export interface CreateProjectResourceRequest2 {
   xWorkspaceID?: string | undefined;
   resource_type: ProjectResourceType | (string & {});
   resource_ref: ProjectResourceRef;
-  label?: string | undefined;
+  label?: string | null | undefined;
   position?: number | undefined;
 }
 export interface ProjectResource {
@@ -8167,7 +8167,7 @@ export interface SetAgentRuntimeSkillEnabledRequest {
   runtime_id: string;
   root: SetAgentRuntimeSkillEnabledRequestRoot | (string & {});
   key: string;
-  name: string;
+  name?: string | undefined;
   plugin?: string | undefined;
   enabled: boolean;
 }
@@ -8480,7 +8480,7 @@ export interface UpdateAgentRequest {
 export interface UpdateAgentAppsRequestAppsItem {
   toolkit_slug: string;
   account_scope: AppAccountScope | (string & {});
-  level: AppAccessLevel | (string & {});
+  level?: AppAccessLevel | (string & {}) | undefined;
 }
 export type UpdateAgentAppsRequestAppsList = Array<UpdateAgentAppsRequestAppsItem>;
 export interface UpdateAgentAppsRequest {
@@ -25038,7 +25038,7 @@ function __c348(j: number): any {
           assignee_type: S.optional(S.String),
           assignee_id: S.String,
           execution_mode: S.String,
-          issue_title_template: S.optional(S.String),
+          issue_title_template: S.optional(S.NullOr(S.String)),
           subscribers: S.optional(__S(5601, __c350, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/api/autopilots", code: 200 })),
       ).annotate({ identifier: "CreateAutopilotRequest" });
@@ -26426,7 +26426,7 @@ function __c420(j: number): any {
           runtime_id: S.String,
           root: S.String,
           key: S.String,
-          name: S.String,
+          name: S.optional(S.String),
           plugin: S.optional(S.String),
           enabled: S.Boolean,
         }).pipe(
@@ -27144,7 +27144,7 @@ function __c463(j: number): any {
         S.Struct({
           toolkit_slug: S.String,
           account_scope: S.String,
-          level: S.String,
+          level: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateAgentAppsRequestAppsItem" });
     case 1:
@@ -28360,7 +28360,7 @@ function __c520(j: number): any {
         S.Struct({
           resource_type: S.String,
           resource_ref: S.Unknown,
-          label: S.optional(S.String),
+          label: S.optional(S.NullOr(S.String)),
           position: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CreateProjectResourceRequest" });
@@ -28374,7 +28374,7 @@ function __c520(j: number): any {
           visibility: S.optional(S.String),
           member_ids: S.optional(__S(16, __c1, 0)),
           description: S.optional(S.String),
-          icon: S.optional(S.String),
+          icon: S.optional(S.NullOr(S.String)),
           status: S.optional(S.String),
           priority: S.optional(S.String),
           lead_type: S.optional(S.String),
@@ -28430,7 +28430,7 @@ function __c522(j: number): any {
           xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
           resource_type: S.String,
           resource_ref: S.Unknown,
-          label: S.optional(S.String),
+          label: S.optional(S.NullOr(S.String)),
           position: S.optional(S.Number),
         }).pipe(T.Http({ method: "POST", uri: "/api/projects/{projectId}/resources", code: 200 })),
       ).annotate({ identifier: "CreateProjectResourceRequest2" });
