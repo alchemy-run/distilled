@@ -710,6 +710,8 @@
     {
       "path": "./packages/x/tsconfig.scripts.json"
     },
+    { "path": "./packages/multica/tsconfig.json" },
+    { "path": "./packages/multica/tsconfig.scripts.json" },
     {
       "path": "./packages/mux/tsconfig.json"
     },
