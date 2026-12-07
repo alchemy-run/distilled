@@ -175,8 +175,10 @@ export interface AddExperimentalMachineRequest {
   replace?: boolean | null | undefined;
 }
 export type MachineInviteReachItemCase1Type = "iroh";
+export type MachineInviteReachItemCase1RelaysList = Array<string>;
 export interface MachineInviteReachItemCase1 {
   type: MachineInviteReachItemCase1Type;
+  relays?: MachineInviteReachItemCase1RelaysList | undefined;
 }
 export type MachineInviteReachItem = MachineReach | MachineInviteReachItemCase1;
 export type MachineInviteReachList = Array<MachineInviteReachItem>;
