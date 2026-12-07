@@ -1,3 +1,8 @@
+import type * as AST from "effect/SchemaAST";
+import { getAnn } from "./annotations.ts";
+import { toBase64 } from "./base64.ts";
+import { SdkError } from "./sdk-error.ts";
+
 export const annotationMetaSymbol = /*@__PURE__*/ Symbol.for(
   "@distilled.cloud/core/annotation-meta",
 );
@@ -103,6 +108,155 @@ export const httpSymbol = /*@__PURE__*/ Symbol.for("@distilled.cloud/core/http")
  * are filled from members marked with `Label()`.
  */
 export const Http = (trait: HttpTrait) => makeAnnotation(httpSymbol, trait);
+
+/**
+ * How an operation authenticates, when not with the SDK's credentials:
+ *
+ * - `"none"`: the request carries no `Authorization` header (a route that
+ *   authenticates by a token in its path, or not at all).
+ * - `"basic"`: the request carries `Authorization: Basic base64(user:pass)`
+ *   (RFC 7617), from the input members marked {@link BasicAuth}, in place of
+ *   the credentials' header (an OAuth token route that takes the client id
+ *   and secret).
+ *
+ * An operation without the trait authenticates with the credentials, as the
+ * SDK's protocol sets them.
+ */
+export type AuthScheme = "none" | "basic";
+
+/** Which half of HTTP Basic authentication a member supplies ({@link BasicAuth}). */
+export type BasicAuthPart = "username" | "password";
+
+/**
+ * Precomputed per-schema auth hook returned by {@link AuthAnnotation.prepare}.
+ * Keeping the planning and header-encoding logic behind {@link Auth} ensures
+ * SDKs that never call {@link Auth} tree-shake `./base64.ts` and all Basic
+ * auth code out completely.
+ */
+export interface PreparedAuth {
+  /** True when the scheme consumes `BasicAuth()` members (skipping body/query binding). */
+  readonly skip?: boolean | undefined;
+  /** Mutates `headers`; returns an `InvalidInput` payload when input is invalid. */
+  readonly apply: (
+    headers: Record<string, string>,
+    input: Record<string, unknown>,
+  ) => { readonly member: string; readonly message: string } | undefined;
+}
+
+/** Stored under {@link authSymbol}. */
+export interface AuthAnnotation {
+  readonly scheme: AuthScheme;
+  readonly prepare: (props: ReadonlyArray<AST.PropertySignature>) => PreparedAuth | SdkError;
+}
+
+const dropAuthorization = (headers: Record<string, string>): void => {
+  for (const name of Object.keys(headers)) {
+    if (name.toLowerCase() === "authorization") delete headers[name];
+  }
+};
+
+const prepareNone = (): PreparedAuth => ({
+  apply: (headers) => {
+    dropAuthorization(headers);
+    return undefined;
+  },
+});
+
+const prepareBasic = (props: ReadonlyArray<AST.PropertySignature>): PreparedAuth | SdkError => {
+  let usernameKey: string | undefined;
+  let passwordKey: string | undefined;
+  for (const prop of props) {
+    const part = getAnn(prop.type, basicAuthSymbol);
+    if (part === undefined) continue;
+    const key = String(prop.name);
+    if (
+      getAnn(prop.type, labelSymbol) !== undefined ||
+      getAnn(prop.type, headerSymbol) !== undefined ||
+      getAnn(prop.type, querySymbol) !== undefined ||
+      getAnn(prop.type, deepQuerySymbol) !== undefined ||
+      getAnn(prop.type, formDataFileSymbol) !== undefined ||
+      getAnn(prop.type, httpBodySymbol) !== undefined
+    ) {
+      return new SdkError({ message: `BasicAuth member ${key} cannot also bind to the request` });
+    }
+    if (part === "username") {
+      if (usernameKey !== undefined) {
+        return new SdkError({
+          message: `Auth("basic") has duplicate BasicAuth("username") member: ${key}`,
+        });
+      }
+      usernameKey = key;
+    } else if (part === "password") {
+      if (passwordKey !== undefined) {
+        return new SdkError({
+          message: `Auth("basic") has duplicate BasicAuth("password") member: ${key}`,
+        });
+      }
+      passwordKey = key;
+    } else {
+      return new SdkError({ message: `BasicAuth member ${key} has invalid part: ${String(part)}` });
+    }
+  }
+  if (usernameKey === undefined) {
+    return new SdkError({ message: 'Auth("basic") missing BasicAuth("username")' });
+  }
+  const userKey = usernameKey;
+  const passKey = passwordKey;
+  return {
+    skip: true,
+    apply: (headers, input) => {
+      dropAuthorization(headers);
+      const rawUser = input[userKey];
+      if (rawUser === undefined) {
+        return {
+          member: userKey,
+          message: `Input member ${userKey} is required: it is the user id of the operation's HTTP Basic authentication`,
+        };
+      }
+      const user = String(rawUser);
+      if (user.includes(":")) {
+        return {
+          member: userKey,
+          message: `Input member ${userKey} cannot hold ":": HTTP Basic authentication ends the user id there`,
+        };
+      }
+      const rawPass = passKey === undefined ? undefined : input[passKey];
+      const pass = rawPass === undefined ? "" : String(rawPass);
+      headers.authorization = `Basic ${toBase64(`${user}:${pass}`)}`;
+      return undefined;
+    },
+  };
+};
+
+export const authSymbol = /*@__PURE__*/ Symbol.for("@distilled.cloud/core/http/auth");
+/**
+ * Operation-level authentication scheme ({@link AuthScheme}), stamped on the
+ * input schema. `buildRequest` drops the `Authorization` header the
+ * protocol's credentials give, and for `"basic"` sets its own.
+ */
+export const Auth = (scheme: AuthScheme) =>
+  makeAnnotation<AuthAnnotation>(
+    authSymbol,
+    scheme === "basic"
+      ? { scheme: "basic", prepare: prepareBasic }
+      : { scheme: "none", prepare: prepareNone },
+  );
+
+export const basicAuthSymbol = /*@__PURE__*/ Symbol.for("@distilled.cloud/core/http/basic-auth");
+/**
+ * Marks the input member that holds the user id (`"username"`) or the
+ * password (`"password"`) of an operation's HTTP Basic authentication
+ * (`Auth("basic")`). The member goes only into the `Authorization` header,
+ * never into the path, query or body.
+ */
+export const BasicAuth = (part: BasicAuthPart) =>
+  all(
+    makeAnnotation(basicAuthSymbol, part),
+    makeAnnotation(
+      authSymbol,
+      (key: string) => new SdkError({ message: `BasicAuth on non-basic op: ${key}` }),
+    ),
+  );
 
 export const labelSymbol = /*@__PURE__*/ Symbol.for("@distilled.cloud/core/http/label");
 /** Bind a member to a `{name}` placeholder in the operation's URI template. */

@@ -61,6 +61,63 @@ import {
 } from "./telemetry.ts";
 
 const PAGINATED_TRAIT = "smithy.api#paginated";
+const AUTH_SCHEME_TRAIT = "distilled.auth#scheme";
+const AUTH_BASIC_TRAIT = "distilled.auth#basic";
+
+/**
+ * Validate `distilled.auth#scheme` on an operation and `distilled.auth#basic`
+ * on its input members, returning the `T.Auth(...)` pipe to attach to the
+ * input schema (empty when the operation uses the SDK's default credentials).
+ * Fails generation on any invalid pairing so bad auth config never ships.
+ */
+const authPipes = (
+  shapeId: string,
+  opTraits: Record<string, unknown> | undefined,
+  members: ReadonlyArray<EmittedMember>,
+  hasCustomMemberPipes: boolean,
+): string[] => {
+  const scheme = opTraits?.[AUTH_SCHEME_TRAIT];
+  if (scheme !== undefined && scheme !== "none" && scheme !== "basic") {
+    throw new Error(
+      `${shapeId}: ${AUTH_SCHEME_TRAIT} must be "none" or "basic" (got ${JSON.stringify(scheme)})`,
+    );
+  }
+  const seen = new Set<string>();
+  for (const info of members) {
+    if (!(AUTH_BASIC_TRAIT in info.traits)) continue;
+    const part = info.traits[AUTH_BASIC_TRAIT];
+    if (scheme !== "basic") {
+      throw new Error(
+        `${shapeId}.${info.name}: ${AUTH_BASIC_TRAIT} requires ${AUTH_SCHEME_TRAIT}: "basic"`,
+      );
+    }
+    if (hasCustomMemberPipes) {
+      throw new Error(
+        `${shapeId}.${info.name}: ${AUTH_BASIC_TRAIT} is not supported with a custom spec.memberPipes`,
+      );
+    }
+    if (part !== "username" && part !== "password") {
+      throw new Error(
+        `${shapeId}.${info.name}: ${AUTH_BASIC_TRAIT} must be "username" or "password" (got ${JSON.stringify(part)})`,
+      );
+    }
+    if (info.binding !== "body") {
+      throw new Error(
+        `${shapeId}.${info.name}: ${AUTH_BASIC_TRAIT} member cannot also bind to the request (${info.binding})`,
+      );
+    }
+    if (seen.has(part)) {
+      throw new Error(`${shapeId}.${info.name}: duplicate ${AUTH_BASIC_TRAIT} "${part}" member`);
+    }
+    seen.add(part);
+  }
+  if (scheme === "basic" && !seen.has("username")) {
+    throw new Error(
+      `${shapeId}: ${AUTH_SCHEME_TRAIT}: "basic" requires a member with ${AUTH_BASIC_TRAIT}: "username"`,
+    );
+  }
+  return scheme !== undefined ? [`T.Auth(${JSON.stringify(scheme)})`] : [];
+};
 
 /**
  * Error categories, derived from the STANDARD Smithy error traits.
@@ -970,11 +1027,15 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
   const memberPipes =
     spec.memberPipes ??
     ((info: EmittedMember) => [
-      ...genericPipes(info),
-      // The binding table's pipe (envelope payloads, file uploads, …).
-      ...(spec.extraBindings ?? [])
-        .filter((b) => b.binding === info.binding && b.trait in info.traits)
-        .map((b) => b.pipe),
+      ...(AUTH_BASIC_TRAIT in info.traits
+        ? [`T.BasicAuth(${JSON.stringify(info.traits[AUTH_BASIC_TRAIT])})`]
+        : [
+            ...genericPipes(info),
+            // The binding table's pipe (envelope payloads, file uploads, …).
+            ...(spec.extraBindings ?? [])
+              .filter((b) => b.binding === info.binding && b.trait in info.traits)
+              .map((b) => b.pipe),
+          ]),
       ...traitTablePipes(info),
       ...(STRING_ENCODED_TRAIT in info.traits ? ["T.StringEncoded()"] : []),
       // Core fills a missing token once per call, before the retry.
@@ -1277,9 +1338,15 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         httpTrait: httpFor[id],
         opTraits: opTraitsFor[id],
       };
-      const pipes = spec.structPipes?.(structCtx) ?? [
-        ...(structCtx.httpTrait ? [`T.Http(${JSON.stringify(structCtx.httpTrait)})`] : []),
-        ...(spec.rootKeyDictionary && structCtx.isOpIo ? [`T.KeyDictionary(KEY_DICTIONARY)`] : []),
+      const pipes = [
+        ...(spec.structPipes?.(structCtx) ?? [
+          ...(structCtx.httpTrait ? [`T.Http(${JSON.stringify(structCtx.httpTrait)})`] : []),
+          ...(spec.rootKeyDictionary && structCtx.isOpIo
+            ? [`T.KeyDictionary(KEY_DICTIONARY)`]
+            : []),
+        ]),
+        // How the operation authenticates, when not with the credentials.
+        ...authPipes(id, structCtx.opTraits, allInfos, spec.memberPipes !== undefined),
       ];
       const tail = pipes.map((p) => `.pipe(${p})`).join("");
 

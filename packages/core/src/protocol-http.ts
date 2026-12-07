@@ -23,6 +23,7 @@ import * as Schema from "./schema-lite-typed.ts";
 import { SdkError } from "./sdk-error.ts";
 import { restoreStack, suppressStack } from "./telemetry.ts";
 import {
+  authSymbol,
   bodySymbol,
   commaDelimitedSymbol,
   deepQuerySymbol,
@@ -37,10 +38,12 @@ import {
   querySymbol,
   stringEncodedSymbol,
   unionCasesSymbol,
+  type AuthAnnotation,
   type ErrorMatcher,
   type ErrorTextMatcher,
   type HttpTrait,
   type KeyDictionaryEntries,
+  type PreparedAuth,
   type UnionDiscriminator,
 } from "./trait.ts";
 
@@ -641,6 +644,8 @@ interface RequestPlan {
   readonly known: ReadonlySet<string>;
   /** The schema declares a member that is sent in the body. */
   readonly hasBodyMembers: boolean;
+  /** The operation's own authentication (`Auth()`), when it has one. */
+  readonly auth: PreparedAuth | undefined;
 }
 
 const plans = /*@__PURE__*/ new WeakMap<AST.AST, RequestPlan>();
@@ -652,13 +657,21 @@ const planFor = (inputAst: AST.AST): RequestPlan | SdkError => {
   if (!http) {
     return new SdkError({ message: "operation input is missing the Http() trait" });
   }
+  const props = getProps(inputAst);
+  const auth = (getAnn(inputAst, authSymbol) as AuthAnnotation | undefined)?.prepare(props);
+  if (auth instanceof SdkError) return auth;
   const rootDict = getAnn(inputAst, keyDictionarySymbol) as KeyDictionaryEntries | undefined;
   const members: MemberPlan[] = [];
   const known = new Set<string>();
   let hasBodyMembers = false;
-  for (const prop of getProps(inputAst)) {
+  for (const prop of props) {
     const key = String(prop.name);
     known.add(key);
+    const memberAuth = getPropAnn(prop, authSymbol) as ((k: string) => SdkError) | undefined;
+    if (memberAuth) {
+      if (auth?.skip) continue;
+      return memberAuth(key);
+    }
     let bind: Bind;
     let name: string;
     let greedy = false;
@@ -699,7 +712,7 @@ const planFor = (inputAst: AST.AST): RequestPlan | SdkError => {
       binary: hasPropAnn(prop, binaryBodySymbol),
     });
   }
-  plan = { http, rootDict, members, known, hasBodyMembers };
+  plan = { http, rootDict, members, known, hasBodyMembers, auth };
   plans.set(inputAst, plan);
   return plan;
 };
@@ -903,6 +916,12 @@ export const originFromConfig = (
  * `FormDataFile()` members become multipart file parts, and everything else
  * is a JSON body field (wire-named via `Body()` / `KeyDictionary`).
  *
+ * An operation marked `Auth("none")` or `Auth("basic")` drops the
+ * `Authorization` header from `headers` (the credentials'), so every
+ * protocol built on this function honors it. `Auth("basic")` then sends
+ * `Authorization: Basic base64(user:password)` from its `BasicAuth()`
+ * members, which go nowhere else.
+ *
  * The schema is read once per input schema (see `planFor`); later calls only
  * walk the input value.
  *
@@ -912,10 +931,12 @@ export const originFromConfig = (
  * Fails with {@link InvalidInput}, before anything is sent, when a label is
  * `.` or `..` (for a greedy `{name+}` label, when any of its segments is),
  * is `""` and the schema marks it required, or has a lone UTF-16 surrogate,
- * and when a JSON body holds a value JSON cannot carry (a `BigInt`, an
- * object that contains itself).
+ * when a JSON body holds a value JSON cannot carry (a `BigInt`, an
+ * object that contains itself), and for `Auth("basic")` when the user id is
+ * left out or holds `:`.
  * Fails with {@link SdkError} when the input schema is missing the `Http()`
- * trait (a codegen bug the generator refuses).
+ * trait, or pairs `Auth("basic")` and `BasicAuth()` members wrongly (codegen
+ * bugs the generator refuses).
  */
 export const buildRequest = (
   options: BuildRequestOptions,
@@ -943,6 +964,8 @@ const requestOrInvalid = ({
   let hasBodyMembers = plan.hasBodyMembers;
 
   const headers: Record<string, string> = { ...baseHeaders };
+  const authErr = plan.auth?.apply(headers, inputObj);
+  if (authErr) return new InvalidInput(authErr);
   const body: Record<string, unknown> = {};
   let bodyKeys = 0;
   let rawBody: unknown; // whole-body member (T.HttpBody) -- sent as-is
