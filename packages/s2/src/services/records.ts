@@ -46,7 +46,7 @@ export interface AppendRequest {
   s2Format?: Format | (string & {}) | undefined;
   /** Encryption key material for append and read operations. Provide base64-encoded key when stream encryption is enabled. */
   s2EncryptionKey?: string | Redacted.Redacted<string> | undefined;
-  /** JSON-encoded `StreamConfig` to apply if the stream is created on append or read. Unset fields inherit the basin's default stream configuration. Ignored if the stream already exists. Compact JSON is preferred. */
+  /** JSON-encoded `StreamConfig` to apply if the stream is created on append, read, or check-tail. Unset fields inherit the basin's default stream configuration. Ignored if the stream already exists. Compact JSON is preferred. */
   s2StreamConfig?: string | undefined;
   fencing_token?: string | Redacted.Redacted<string> | null | undefined;
   match_seq_num?: number | null | undefined;
@@ -72,6 +72,8 @@ export interface AppendAck {
 export interface CheckTailRequest {
   /** Stream name. */
   stream: string;
+  /** JSON-encoded `StreamConfig` to apply if the stream is created on append, read, or check-tail. Unset fields inherit the basin's default stream configuration. Ignored if the stream already exists. Compact JSON is preferred. */
+  s2StreamConfig?: string | undefined;
 }
 export interface TailResponse {
   /** Sequence number that will be assigned to the next record on the stream, and timestamp of the last record. */
@@ -88,20 +90,22 @@ export interface ReadRequest {
   tail_offset?: number | undefined;
   /** Start reading from the tail if the requested position is beyond it (`seq_num > tail.seq_num` or `timestamp > tail.timestamp`). Without `clamp`, such a request returns `416 Range Not Satisfiable`. */
   clamp?: boolean | undefined;
-  /** Record count limit. Single-batch reads are capped at 1000 records. */
+  /** Record count limit. Single-batch reads cap at 1000 records. */
   count?: number | undefined;
-  /** Metered bytes limit. Single-batch reads are capped at 1 MiB. */
+  /** Metered bytes limit. Single-batch reads cap at 1 MiB. */
   bytes?: number | undefined;
-  /** Exclusive timestamp to read until. Since record timestamps never decrease, a read at the tail stops without waiting once `tail.timestamp >= until`. */
+  /** Exclusive timestamp to read until (must exceed `timestamp` when both are set). Since record timestamps never decrease, a read at the tail stops without waiting once `tail.timestamp >= until`. */
   until?: number | undefined;
-  /** Duration in seconds to wait for new records at the tail. Defaults to 0 when bounded by `count`, `bytes`, or `until`, and infinite otherwise. Single-batch reads are always bounded by `count` and `bytes`, and support long polling with `wait` up to 60 seconds. Read sessions (SSE or S2S) apply `wait` as the maximum idle time between records across the session. */
+  /** Duration in seconds to wait for new records at the tail. Defaults to 0 when bounded by `count`, `bytes`, or `until`, and infinite otherwise. Single-batch reads are always bounded and support long polling with `wait` capped at 60 seconds. Read sessions apply `wait` as the maximum idle time between records. */
   wait?: number | undefined;
   /** Defines the interpretation of record data (header name, header value, and body) with the JSON content type. Use `raw` (default) for efficient transmission and storage of Unicode data -- storage will be in UTF-8. Use `base64` for safe transmission with efficient storage of binary data. */
   s2Format?: Format | (string & {}) | undefined;
   /** Encryption key material for append and read operations. Provide base64-encoded key when stream encryption is enabled. */
   s2EncryptionKey?: string | Redacted.Redacted<string> | undefined;
-  /** JSON-encoded `StreamConfig` to apply if the stream is created on append or read. Unset fields inherit the basin's default stream configuration. Ignored if the stream already exists. Compact JSON is preferred. */
+  /** JSON-encoded `StreamConfig` to apply if the stream is created on append, read, or check-tail. Unset fields inherit the basin's default stream configuration. Ignored if the stream already exists. Compact JSON is preferred. */
   s2StreamConfig?: string | undefined;
+  /** Resume an SSE read session from the `id` of the last delivered `batch` event (`seq_num,count,bytes`), continuing at `seq_num + 1` with remaining `count` and `bytes` bounds. Ignored for non-SSE reads. */
+  lastEventId?: string | undefined;
 }
 /** Series of name-value pairs for this record. */
 export type SequencedRecordHeadersList = Array<Header>;
@@ -116,10 +120,10 @@ export interface SequencedRecord {
   /** Timestamp for this record. */
   timestamp: number;
 }
-/** Records that are durably sequenced on the stream, retrieved based on the requested criteria. Never empty on an SSE `batch` event. On a single-batch read, empty when no records match before reaching the tail (including after `wait` elapses) or hitting a `count`, `bytes`, or `until` bound. */
+/** Records that are durably sequenced on the stream, retrieved based on the requested criteria. Never empty on an SSE `batch` event. On a single-batch read, empty when no records match before reaching the tail (including after `wait` elapses) or hitting a `bytes` or `until` bound. */
 export type ReadBatchRecordsList = Array<SequencedRecord>;
 export interface ReadBatch {
-  /** Records that are durably sequenced on the stream, retrieved based on the requested criteria. Never empty on an SSE `batch` event. On a single-batch read, empty when no records match before reaching the tail (including after `wait` elapses) or hitting a `count`, `bytes`, or `until` bound. */
+  /** Records that are durably sequenced on the stream, retrieved based on the requested criteria. Never empty on an SSE `batch` event. On a single-batch read, empty when no records match before reaching the tail (including after `wait` elapses) or hitting a `bytes` or `until` bound. */
   records: ReadBatchRecordsList;
   tail?: StreamPosition | null | undefined;
 }
@@ -138,7 +142,7 @@ export const append: API.OperationMethod<AppendRequest, AppendAck, AppendError, 
   }));
 
 export type CheckTailError = S2OpError;
-/** Check the tail. */
+/** Check the tail. Creates a missing stream if `create_stream_on_read` is enabled, applying `s2-stream-config`. */
 export const checkTail: API.OperationMethod<
   CheckTailRequest,
   TailResponse,
@@ -231,6 +235,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           stream: S.String.pipe(T.Label()),
+          s2StreamConfig: S.optional(S.String.pipe(T.Header("s2-stream-config"))),
         }).pipe(T.Http({ method: "GET", uri: "/streams/{stream}/records/tail", code: 200 })),
       ).annotate({ identifier: "CheckTailRequest" });
     case 1:
@@ -260,6 +265,7 @@ function __c4(j: number): any {
             S.String.pipe(T.Header("s2-encryption-key"), T.SensitiveValue({})),
           ),
           s2StreamConfig: S.optional(S.String.pipe(T.Header("s2-stream-config"))),
+          lastEventId: S.optional(S.String.pipe(T.Header("last-event-id"))),
         }).pipe(T.Http({ method: "GET", uri: "/streams/{stream}/records", code: 200 })),
       ).annotate({ identifier: "ReadRequest" });
     case 1:
