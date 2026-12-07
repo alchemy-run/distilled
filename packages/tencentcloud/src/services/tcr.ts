@@ -1309,6 +1309,7 @@ export interface ReplicationPolicyInfo {
   Description?: string | null | undefined;
   Filters?: PolicyFilterList | null | undefined;
   Override?: boolean | null | undefined;
+  Deletion?: boolean | undefined;
   Enabled?: boolean | null | undefined;
   SrcResource?: string | null | undefined;
   DestResource?: string | null | undefined;
@@ -7020,6 +7021,7 @@ function __c123(j: number): any {
           Description: S.optional(S.NullOr(S.String)),
           Filters: S.optional(S.NullOr(__S(986, __c123, 2))),
           Override: S.optional(S.NullOr(S.Boolean)),
+          Deletion: S.optional(S.Boolean),
           Enabled: S.optional(S.NullOr(S.Boolean)),
           SrcResource: S.optional(S.NullOr(S.String)),
           DestResource: S.optional(S.NullOr(S.String)),

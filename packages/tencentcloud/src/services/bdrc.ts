@@ -644,6 +644,7 @@ export interface BackupPlan {
   BackupCount?: number | undefined;
   LastTriggerTime?: string | null | undefined;
   LastTriggerError?: string | null | undefined;
+  LatestBackupState?: string | null | undefined;
 }
 export type BackupPlanList = Array<BackupPlan>;
 export interface DescribeBackupPlansResponse {
@@ -1186,6 +1187,7 @@ export interface PlanInfo {
   EnableObjectAcl?: boolean | null | undefined;
   EnableObjectTags?: boolean | null | undefined;
   ProductType?: string | null | undefined;
+  LatestBackupState?: string | null | undefined;
 }
 export type PlanInfoList = Array<PlanInfo>;
 export interface DescribeFileBackupPlansResponse {
@@ -3805,6 +3807,7 @@ function __c36(j: number): any {
           BackupCount: S.optional(S.Number),
           LastTriggerTime: S.optional(S.NullOr(S.String)),
           LastTriggerError: S.optional(S.NullOr(S.String)),
+          LatestBackupState: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BackupPlan" });
     case 2:
@@ -4684,6 +4687,7 @@ function __c54(j: number): any {
           EnableObjectAcl: S.optional(S.NullOr(S.Boolean)),
           EnableObjectTags: S.optional(S.NullOr(S.Boolean)),
           ProductType: S.optional(S.NullOr(S.String)),
+          LatestBackupState: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PlanInfo" });
     case 5:

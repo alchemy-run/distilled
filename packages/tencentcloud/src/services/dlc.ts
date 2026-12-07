@@ -1907,6 +1907,8 @@ export interface CreatePartitionQueueRequest {
   QueueName?: string | undefined;
   Alias?: string | undefined;
   Description?: string | undefined;
+  HybridElasticEnabled?: boolean | undefined;
+  MaxElasticCu?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -4475,6 +4477,8 @@ export interface QueueInfo {
   Description?: string | null | undefined;
   IsDefault?: number | undefined;
   QueueType?: number | undefined;
+  HybridElasticStatus?: string | undefined;
+  MaxElasticCu?: number | null | undefined;
 }
 export type QueueInfoList = Array<QueueInfo>;
 export interface DescribePartitionQueuesResponse {
@@ -4504,6 +4508,7 @@ export interface PartitionInfo {
   CreateTime?: string | null | undefined;
   UpdateTime?: string | null | undefined;
   ExpireTime?: string | null | undefined;
+  IsolatedTime?: string | null | undefined;
   ResourcePoolKind?: string | null | undefined;
   ExternalClusterId?: string | null | undefined;
   Tags?: CloudTagList | null | undefined;
@@ -7849,6 +7854,8 @@ export interface ModifyPartitionQueueRequest {
   Description?: string | undefined;
   ResourceUsages?: ResourceUsageList | undefined;
   QueueType?: number | undefined;
+  MaxElasticCu?: number | undefined;
+  HybridElasticEnabled?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -19319,6 +19326,8 @@ function __c113(j: number): any {
           Description: S.optional(S.NullOr(S.String)),
           IsDefault: S.optional(S.Number),
           QueueType: S.optional(S.Number),
+          HybridElasticStatus: S.optional(S.String),
+          MaxElasticCu: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "QueueInfo" });
     case 4:
@@ -19361,6 +19370,7 @@ function __c114(j: number): any {
           CreateTime: S.optional(S.NullOr(S.String)),
           UpdateTime: S.optional(S.NullOr(S.String)),
           ExpireTime: S.optional(S.NullOr(S.String)),
+          IsolatedTime: S.optional(S.NullOr(S.String)),
           ResourcePoolKind: S.optional(S.NullOr(S.String)),
           ExternalClusterId: S.optional(S.NullOr(S.String)),
           Tags: S.optional(S.NullOr(__S(3555, __c111, 3))),
@@ -24797,6 +24807,8 @@ function __c301(j: number): any {
           Description: S.optional(S.String),
           ResourceUsages: S.optional(__S(13825, __c432, 1)),
           QueueType: S.optional(S.Number),
+          MaxElasticCu: S.optional(S.Number),
+          HybridElasticEnabled: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "dlc", version: "2021-01-25", action: "ModifyPartitionQueue" }),
@@ -28295,6 +28307,8 @@ function __c431(j: number): any {
           QueueName: S.optional(S.String),
           Alias: S.optional(S.String),
           Description: S.optional(S.String),
+          HybridElasticEnabled: S.optional(S.Boolean),
+          MaxElasticCu: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "dlc", version: "2021-01-25", action: "CreatePartitionQueue" }),
