@@ -1,5 +1,5 @@
 {
-  "description": "Script content GET: the response is the script's modules as a raw multipart/form-data body (one part per module, the boundary in content-type) plus the cf-entrypoint header naming the main module and the etag header (the script's etag, quoted). The docs model no response for this endpoint (output: Unit), which generated an empty struct, so a read decoded to `{}` and the multipart body was lost. Measured on a namespaced script: 200, `content-type: multipart/form-data; boundary=…`, `cf-entrypoint: probe.js`, `etag: \"<64 hex>\"` equal to the script object's `etag` (a hash of the code alone: the same modules under another binding keep it, measured 2026-11-07), parts `probe.js` and `probe.js.map`. Mirrors the kv getNamespaceValueBody and r2 getObjectBody patches. The three headers are required: every measured response carries them.",
+  "description": "Script content GET: the response is the script's raw content plus the etag header (the script's etag, quoted). The official OpenAPI (cloudflare/api-schemas, namespace-worker-get-script-content) gives two formats, told apart by content-type: `multipart/form-data` for an ES module Worker (one part per module and any source maps; the cf-entrypoint header names the main module) and `application/javascript` for a service worker syntax Worker. The docs model no response for this endpoint (output: Unit), which generated an empty struct, so a read decoded to `{}` and the body was lost. Measured on a namespaced module script: 200, `content-type: multipart/form-data; boundary=…`, `cf-entrypoint: probe.js`, `etag: \"<64 hex>\"` equal to the script object's `etag` (a hash of the code alone: the same modules under another binding keep it, measured 2026-11-07), parts `probe.js` and `probe.js.map`. Mirrors the kv getNamespaceValueBody and r2 getObjectBody patches. cf-entrypoint is optional: OpenAPI names it only for the multipart format.",
   "patches": [
     {
       "op": "add",
@@ -12,7 +12,7 @@
             "traits": {
               "smithy.api#required": {},
               "com.cloudflare.protocols#binaryResponseBody": {},
-              "smithy.api#documentation": "Raw multipart/form-data body, one part per module, as an Effect Stream."
+              "smithy.api#documentation": "Raw script content as an Effect Stream: a multipart/form-data body with one part per module for an ES module Worker, or the script itself for a service worker syntax Worker."
             }
           },
           "content_type": {
@@ -20,15 +20,14 @@
             "traits": {
               "smithy.api#required": {},
               "smithy.api#httpHeader": "content-type",
-              "smithy.api#documentation": "`multipart/form-data` with the boundary that separates the module parts."
+              "smithy.api#documentation": "Format of the body: `multipart/form-data` with the boundary that separates the module parts, or `application/javascript`."
             }
           },
           "cf_entrypoint": {
             "target": "smithy.api#String",
             "traits": {
-              "smithy.api#required": {},
               "smithy.api#httpHeader": "cf-entrypoint",
-              "smithy.api#documentation": "Name of the script's main module."
+              "smithy.api#documentation": "Name of the script's main module, for a multipart body."
             }
           },
           "etag": {

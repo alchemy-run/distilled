@@ -1547,12 +1547,12 @@ export interface GetDispatchNamespaceScriptContentRequest {
   scriptName: string;
 }
 export interface GetDispatchNamespaceScriptContentResponse {
-  /** Raw multipart/form-data body, one part per module, as an Effect Stream. */
+  /** Raw script content as an Effect Stream: a multipart/form-data body with one part per module for an ES module Worker, or the script itself for a service worker syntax Worker. */
   body: T.BinaryResponseBody;
-  /** `multipart/form-data` with the boundary that separates the module parts. */
+  /** Format of the body: `multipart/form-data` with the boundary that separates the module parts, or `application/javascript`. */
   contentType: string;
-  /** Name of the script's main module. */
-  cfEntrypoint: string;
+  /** Name of the script's main module, for a multipart body. */
+  cfEntrypoint?: string | undefined;
   /** The script's etag, a hash of its modules, in double quotes. */
   etag: string;
 }
@@ -7533,7 +7533,7 @@ function __c18(j: number): any {
         S.Struct({
           body: S.Unknown.pipe(T.BinaryResponseBody()),
           contentType: S.String.pipe(T.Header("content-type")),
-          cfEntrypoint: S.String.pipe(T.Header("cf-entrypoint")),
+          cfEntrypoint: S.optional(S.String.pipe(T.Header("cf-entrypoint"))),
           etag: S.String.pipe(T.Header()),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetDispatchNamespaceScriptContentResponse" });
