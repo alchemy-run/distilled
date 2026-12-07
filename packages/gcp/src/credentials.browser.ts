@@ -4,7 +4,7 @@
  * in its provider's own file under `credential-providers/`.
  */
 export * from "./credentials-service.ts";
-export { fromAccessToken } from "./credential-providers/from-access-token.ts";
+export { anonymous, fromAccessToken } from "./credential-providers/from-access-token.ts";
 export {
   type AuthorizedUserConfig,
   fromAuthorizedUser,

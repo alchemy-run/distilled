@@ -152,6 +152,37 @@ Each layer caches its own token, so keep one layer per user. Without
 `subject`, `fromImpersonatedServiceAccount` returns the service account's own
 token.
 
+### Signing users in
+
+`@distilled.cloud/gcp/oauth2_v2` includes `exchangeAuthorizationCode`
+(`POST https://oauth2.googleapis.com/token`) and `revokeToken`
+(`POST https://oauth2.googleapis.com/revoke`) for Google's
+[OAuth 2.0 for web server apps](https://developers.google.com/identity/protocols/oauth2/web-server).
+Use `Gcp.anonymous()` before a bearer token exists; returned tokens come back
+`Redacted`, and the refresh token feeds `fromAuthorizedUser`:
+
+```ts
+import * as Effect from "effect/Effect";
+import * as Layer from "effect/Layer";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as Redacted from "effect/Redacted";
+import * as Gcp from "@distilled.cloud/gcp";
+import * as Oauth2 from "@distilled.cloud/gcp/oauth2_v2";
+
+const program = Oauth2.exchangeAuthorizationCode({
+  grant_type: "authorization_code",
+  client_id: "123-abc.apps.googleusercontent.com",
+  client_secret: Redacted.make(secret),
+  code: Redacted.make(code),
+  redirect_uri: "https://example.com/oauth/callback",
+}).pipe(Effect.catchTag("InvalidGrant", () => restartLogin));
+
+program.pipe(
+  Effect.provide(Layer.mergeAll(FetchHttpClient.layer, Gcp.anonymous())),
+  Effect.runPromise,
+);
+```
+
 ## Uploading files
 
 A method that takes a file (its discovery entry has `mediaUpload`: YouTube's

@@ -130,7 +130,17 @@ const extractGCPErrorEnvelope = (
   if (typeof errorBody !== "object" || errorBody === null || !("error" in errorBody)) {
     return none;
   }
-  const err = (errorBody as { error?: unknown }).error;
+  const body = errorBody as { error?: unknown; error_description?: unknown };
+  // OAuth 2.0 (RFC 6749): `{ error: "invalid_grant", error_description: "..." }`.
+  if (typeof body.error === "string") {
+    return {
+      code: undefined,
+      message: typeof body.error_description === "string" ? body.error_description : body.error,
+      status: body.error,
+      details: undefined,
+    };
+  }
+  const err = body.error;
   if (typeof err !== "object" || err === null) return none;
   const e = err as {
     code?: unknown;
@@ -186,13 +196,14 @@ export const build = (
   session?: SessionFile,
 ) =>
   Effect.gen(function* () {
-    const headers = yield* authHeaders;
     const http = getAnn(inputAst, httpSymbol) as GcpHttpTrait | undefined;
     if (!http) {
       return yield* Effect.fail(
         new SdkError({ message: "operation input is missing the Http() trait" }),
       );
     }
+    const headers: Record<string, string> =
+      http.baseUrl === "https://oauth2.googleapis.com/" ? {} : yield* authHeaders;
     // Sensitive members accept `string | Redacted<string>`; the wire wants the string.
     const inputObj = unwrapRedactedDeep(input ?? {}) as Record<string, unknown>;
 

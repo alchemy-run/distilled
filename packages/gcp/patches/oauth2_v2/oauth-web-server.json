@@ -1,0 +1,261 @@
+{
+  "description": "Add Google OAuth 2.0 web-server token exchange (`POST https://oauth2.googleapis.com/token`) and token revocation (`POST https://oauth2.googleapis.com/revoke`, https://developers.google.com/identity/protocols/oauth2/web-server), which no Google Discovery document describes. Live probes on 2026-12-07 confirmed both endpoints accept JSON bodies and return RFC 6749 `{ error, error_description }` failures (`401 invalid_client`, `400 invalid_grant`, `400 invalid_token`). Secret inputs (`client_secret`, `code`, `code_verifier`, `token`) and returned tokens (`access_token`, `refresh_token`, `id_token`) are marked sensitive (`Redacted`).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.oauth2_v2#InvalidGrant",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.gcp.protocols#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/error": "invalid_grant"
+              }
+            }
+          ],
+          "smithy.api#documentation": "The authorization code is wrong, already used, or expired."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.oauth2_v2#InvalidClient",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 401,
+          "com.gcp.protocols#errorMatchers": [
+            {
+              "status": 401,
+              "body": {
+                "/error": "invalid_client"
+              }
+            }
+          ],
+          "smithy.api#documentation": "The OAuth client_id is unknown or client_secret is wrong."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.oauth2_v2#InvalidToken",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.gcp.protocols#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/error": "invalid_token"
+              }
+            }
+          ],
+          "smithy.api#documentation": "The token to revoke is unknown, expired, or already revoked."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.oauth2_v2#ExchangeAuthorizationCodeRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "grant_type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Set to `authorization_code`."
+            }
+          },
+          "code": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "The authorization code Google redirected back with."
+            }
+          },
+          "client_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The OAuth 2.0 client ID."
+            }
+          },
+          "client_secret": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "The OAuth 2.0 client secret. Optional for iOS, Android, and other public clients."
+            }
+          },
+          "redirect_uri": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The redirect URI sent in the authorization request."
+            }
+          },
+          "code_verifier": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "The PKCE verifier whose challenge the authorization request sent."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.oauth2_v2#ExchangeAuthorizationCodeResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "access_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          },
+          "expires_in": {
+            "target": "smithy.api#Integer"
+          },
+          "token_type": {
+            "target": "smithy.api#String"
+          },
+          "scope": {
+            "target": "smithy.api#String"
+          },
+          "refresh_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {}
+            }
+          },
+          "refresh_token_expires_in": {
+            "target": "smithy.api#Integer"
+          },
+          "id_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.oauth2_v2#ExchangeAuthorizationCode",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.gcp.oauth2_v2#ExchangeAuthorizationCodeRequest"
+        },
+        "output": {
+          "target": "com.gcp.oauth2_v2#ExchangeAuthorizationCodeResponse"
+        },
+        "errors": [
+          {
+            "target": "com.gcp.oauth2_v2#InvalidGrant"
+          },
+          {
+            "target": "com.gcp.oauth2_v2#InvalidClient"
+          },
+          {
+            "target": "com.gcp.oauth2_v2#BadRequest"
+          },
+          {
+            "target": "com.gcp.oauth2_v2#Forbidden"
+          }
+        ],
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "token",
+            "baseUrl": "https://oauth2.googleapis.com/"
+          },
+          "smithy.api#documentation": "Exchange a Google OAuth 2.0 authorization code for user access and refresh tokens."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.oauth2_v2#RevokeTokenRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "The access token or refresh token to revoke."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.oauth2_v2#RevokeTokenResponse",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.oauth2_v2#RevokeToken",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.gcp.oauth2_v2#RevokeTokenRequest"
+        },
+        "output": {
+          "target": "com.gcp.oauth2_v2#RevokeTokenResponse"
+        },
+        "errors": [
+          {
+            "target": "com.gcp.oauth2_v2#InvalidToken"
+          },
+          {
+            "target": "com.gcp.oauth2_v2#BadRequest"
+          }
+        ],
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "revoke",
+            "baseUrl": "https://oauth2.googleapis.com/"
+          },
+          "smithy.api#documentation": "Revoke a Google OAuth 2.0 access token or refresh token."
+        }
+      }
+    }
+  ]
+}

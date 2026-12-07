@@ -70,6 +70,48 @@ export class Forbidden
     [{ status: 403 }],
   ) {}
 
+/** The OAuth client_id is unknown or client_secret is wrong. */
+export class InvalidClient
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<InvalidClient>()("InvalidClient", {
+      code: /*@__PURE__*/ S.optional(S.Number),
+      message: S.String,
+      status: /*@__PURE__*/ S.optional(S.String),
+      details: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Array(S.Unknown)),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withAuthError),
+    [{ status: 401, body: { "/error": "invalid_client" } }],
+  ) {}
+
+/** The authorization code is wrong, already used, or expired. */
+export class InvalidGrant
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<InvalidGrant>()("InvalidGrant", {
+      code: /*@__PURE__*/ S.optional(S.Number),
+      message: S.String,
+      status: /*@__PURE__*/ S.optional(S.String),
+      details: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Array(S.Unknown)),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [{ status: 400, body: { "/error": "invalid_grant" } }],
+  ) {}
+
+/** The token to revoke is unknown, expired, or already revoked. */
+export class InvalidToken
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<InvalidToken>()("InvalidToken", {
+      code: /*@__PURE__*/ S.optional(S.Number),
+      message: S.String,
+      status: /*@__PURE__*/ S.optional(S.String),
+      details: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Array(S.Unknown)),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [{ status: 400, body: { "/error": "invalid_token" } }],
+  ) {}
+
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<NotFound>()("NotFound", {
@@ -83,6 +125,29 @@ export class NotFound
     [{ status: 404 }],
   ) {}
 
+export interface ExchangeAuthorizationCodeRequest {
+  /** Set to `authorization_code`. */
+  grant_type: string;
+  /** The authorization code Google redirected back with. */
+  code: string | Redacted.Redacted<string>;
+  /** The OAuth 2.0 client ID. */
+  client_id: string;
+  /** The OAuth 2.0 client secret. Optional for iOS, Android, and other public clients. */
+  client_secret?: string | Redacted.Redacted<string> | undefined;
+  /** The redirect URI sent in the authorization request. */
+  redirect_uri: string;
+  /** The PKCE verifier whose challenge the authorization request sent. */
+  code_verifier?: string | Redacted.Redacted<string> | undefined;
+}
+export interface ExchangeAuthorizationCodeResponse {
+  access_token: string | Redacted.Redacted<string>;
+  expires_in?: number | undefined;
+  token_type?: string | undefined;
+  scope?: string | undefined;
+  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token_expires_in?: number | undefined;
+  id_token?: string | Redacted.Redacted<string> | undefined;
+}
 export interface GetUserinfoRequest {}
 export interface Userinfo {
   /** The user's email address. */
@@ -109,6 +174,11 @@ export interface Userinfo {
   verified_email?: boolean | undefined;
 }
 export interface GetUserinfoV2MeRequest {}
+export interface RevokeTokenRequest {
+  /** The access token or refresh token to revoke. */
+  token: string | Redacted.Redacted<string>;
+}
+export interface RevokeTokenResponse {}
 export interface TokeninfoRequest {
   id_token?: string | Redacted.Redacted<string> | undefined;
 }
@@ -128,6 +198,29 @@ export interface Tokeninfo {
   /** Boolean flag which is true if the email address is verified. Present only if the email scope is present in the request. */
   verified_email?: boolean | undefined;
 }
+export type ExchangeAuthorizationCodeError =
+  | InvalidGrant
+  | InvalidClient
+  | BadRequest
+  | Forbidden
+  | GcpOpError;
+/** Exchange a Google OAuth 2.0 authorization code for user access and refresh tokens. */
+export const exchangeAuthorizationCode: API.OperationMethod<
+  ExchangeAuthorizationCodeRequest,
+  ExchangeAuthorizationCodeResponse,
+  ExchangeAuthorizationCodeError,
+  GcpOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4, __c2, 0) as any as S.Schema<ExchangeAuthorizationCodeRequest>,
+  output: __S(5, __c2, 1) as any as S.Schema<ExchangeAuthorizationCodeResponse>,
+  errors: [InvalidGrant, InvalidClient, BadRequest, Forbidden],
+  serviceErrors: GcpServiceErrors,
+  protocol: GcpProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ExchangeAuthorizationCode",
+}));
+
 export type GetUserinfoError = NotFound | Forbidden | GcpOpError;
 export const getUserinfo: API.OperationMethod<
   GetUserinfoRequest,
@@ -135,8 +228,8 @@ export const getUserinfo: API.OperationMethod<
   GetUserinfoError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<GetUserinfoRequest>,
-  output: __S(2, __c1, 0) as any as S.Schema<Userinfo>,
+  input: __S(6, __c3, 0) as any as S.Schema<GetUserinfoRequest>,
+  output: __S(8, __c4, 0) as any as S.Schema<Userinfo>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -152,14 +245,32 @@ export const getUserinfoV2Me: API.OperationMethod<
   GetUserinfoV2MeError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c2, 0) as any as S.Schema<GetUserinfoV2MeRequest>,
-  output: __S(2, __c1, 0) as any as S.Schema<Userinfo>,
+  input: __S(10, __c5, 0) as any as S.Schema<GetUserinfoV2MeRequest>,
+  output: __S(8, __c4, 0) as any as S.Schema<Userinfo>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetUserinfoV2Me",
+}));
+
+export type RevokeTokenError = InvalidToken | BadRequest | GcpOpError;
+/** Revoke a Google OAuth 2.0 access token or refresh token. */
+export const revokeToken: API.OperationMethod<
+  RevokeTokenRequest,
+  RevokeTokenResponse,
+  RevokeTokenError,
+  GcpOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<RevokeTokenRequest>,
+  output: __S(1, __c0, 1) as any as S.Schema<RevokeTokenResponse>,
+  errors: [InvalidToken, BadRequest],
+  serviceErrors: GcpServiceErrors,
+  protocol: GcpProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RevokeToken",
 }));
 
 export type Tokeninfo_Error = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
@@ -169,8 +280,8 @@ export const tokeninfo: API.OperationMethod<
   Tokeninfo_Error,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6, __c3, 0) as any as S.Schema<TokeninfoRequest>,
-  output: __S(7, __c3, 1) as any as S.Schema<Tokeninfo>,
+  input: __S(2, __c1, 0) as any as S.Schema<TokeninfoRequest>,
+  output: __S(3, __c1, 1) as any as S.Schema<Tokeninfo>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -184,47 +295,17 @@ function __c0(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
-          T.Http({
-            method: "GET",
-            uri: "oauth2/v2/userinfo",
-            baseUrl: "https://www.googleapis.com/",
-          }),
+        S.Struct({
+          token: S.String.pipe(T.SensitiveValue({})),
+        }).pipe(
+          T.Http({ method: "POST", uri: "revoke", baseUrl: "https://oauth2.googleapis.com/" }),
         ),
-      ).annotate({ identifier: "GetUserinfoRequest" });
+      ).annotate({ identifier: "RevokeTokenRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "RevokeTokenResponse" });
   }
 }
 function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          email: S.optional(S.String),
-          family_name: S.optional(S.String),
-          gender: S.optional(S.String),
-          given_name: S.optional(S.String),
-          hd: S.optional(S.String),
-          id: S.optional(S.String),
-          link: S.optional(S.String),
-          locale: S.optional(S.String),
-          name: S.optional(S.String),
-          picture: S.optional(S.String),
-          verified_email: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "Userinfo" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(
-          T.Http({ method: "GET", uri: "userinfo/v2/me", baseUrl: "https://www.googleapis.com/" }),
-        ),
-      ).annotate({ identifier: "GetUserinfoV2MeRequest" });
-  }
-}
-function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -250,6 +331,79 @@ function __c3(j: number): any {
           verified_email: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Tokeninfo" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          grant_type: S.String,
+          code: S.String.pipe(T.SensitiveValue({})),
+          client_id: S.String,
+          client_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          redirect_uri: S.String,
+          code_verifier: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }).pipe(
+          T.Http({ method: "POST", uri: "token", baseUrl: "https://oauth2.googleapis.com/" }),
+        ),
+      ).annotate({ identifier: "ExchangeAuthorizationCodeRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          access_token: S.String.pipe(T.SensitiveValue({})),
+          expires_in: S.optional(S.Number),
+          token_type: S.optional(S.String),
+          scope: S.optional(S.String),
+          refresh_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          refresh_token_expires_in: S.optional(S.Number),
+          id_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "ExchangeAuthorizationCodeResponse" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({
+            method: "GET",
+            uri: "oauth2/v2/userinfo",
+            baseUrl: "https://www.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "GetUserinfoRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          email: S.optional(S.String),
+          family_name: S.optional(S.String),
+          gender: S.optional(S.String),
+          given_name: S.optional(S.String),
+          hd: S.optional(S.String),
+          id: S.optional(S.String),
+          link: S.optional(S.String),
+          locale: S.optional(S.String),
+          name: S.optional(S.String),
+          picture: S.optional(S.String),
+          verified_email: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "Userinfo" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({ method: "GET", uri: "userinfo/v2/me", baseUrl: "https://www.googleapis.com/" }),
+        ),
+      ).annotate({ identifier: "GetUserinfoV2MeRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

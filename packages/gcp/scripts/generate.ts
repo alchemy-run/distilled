@@ -84,7 +84,7 @@ const makeGcpSpec = (metadata: { baseUrl?: string }): SdkSpec => ({
       ? [
           `T.Http(${JSON.stringify({
             ...(httpTrait as Record<string, unknown>),
-            baseUrl: metadata.baseUrl ?? "",
+            baseUrl: (httpTrait as Record<string, unknown>).baseUrl ?? metadata.baseUrl ?? "",
             ...(opTraits?.[MEDIA_UPLOAD_TRAIT] !== undefined
               ? { media: opTraits[MEDIA_UPLOAD_TRAIT] }
               : {}),
