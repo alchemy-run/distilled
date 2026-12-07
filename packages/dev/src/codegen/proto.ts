@@ -70,6 +70,7 @@ const WKT_TARGETS: Record<string, string> = {
   "google.protobuf.Any": PRELUDE.Document,
   "google.protobuf.Struct": PRELUDE.Document,
   "google.protobuf.Value": PRELUDE.Document,
+  "google.protobuf.NullValue": PRELUDE.Document,
   "google.protobuf.ListValue": PRELUDE.Document,
   "google.protobuf.BoolValue": PRELUDE.Boolean,
   "google.protobuf.StringValue": PRELUDE.String,

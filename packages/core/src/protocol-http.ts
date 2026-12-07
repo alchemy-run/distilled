@@ -31,6 +31,7 @@ import {
   headerSymbol,
   httpBodySymbol,
   httpSymbol,
+  jsonResponseDefaultSymbol,
   keyDictionarySymbol,
   labelSymbol,
   labelEncodingSymbol,
@@ -245,7 +246,8 @@ export const mapsVerbatim = (root: AST.AST, direction: "encode" | "decode"): boo
       for (const p of (node as any).propertySignatures as readonly AST.PropertySignature[]) {
         if (
           nameOf(p, bodySymbol) !== String(p.name) ||
-          (direction === "encode" && hasPropAnn(p, stringEncodedSymbol))
+          (direction === "encode" && hasPropAnn(p, stringEncodedSymbol)) ||
+          (direction === "decode" && hasPropAnn(p, jsonResponseDefaultSymbol))
         ) {
           result = false;
           break walk;
@@ -275,8 +277,8 @@ interface NodeFacts {
   readonly dict: KeyDictionaryEntries | undefined;
   readonly unionCases: UnionCasesValue | undefined;
   readonly node: AST.AST;
-  /** A struct's members: TS name, wire name, type, and whether it is `StringEncoded()`. */
-  readonly members: ReadonlyArray<readonly [string, string, AST.AST, boolean]>;
+  /** TS name, wire name, type, string-encoded flag, and response default. */
+  readonly members: ReadonlyArray<readonly [string, string, AST.AST, boolean, unknown]>;
   /** The keys the members take: TS names (encode) and wire names (decode). */
   readonly tsNames: ReadonlySet<string>;
   readonly wireNames: ReadonlySet<string>;
@@ -295,6 +297,7 @@ const factsOf = (ast: AST.AST): NodeFacts => {
                 nameOf(p, bodySymbol),
                 p.type,
                 hasPropAnn(p, stringEncodedSymbol),
+                getPropAnn(p, jsonResponseDefaultSymbol),
               ] as const,
           )
         : [];
@@ -463,10 +466,15 @@ const walkKeys = (
     }
     const out: Record<string, unknown> = {};
     const consumed = direction === "encode" ? facts.tsNames : facts.wireNames;
-    for (const [tsName, wire, type, stringEncoded] of members) {
+    for (const [tsName, wire, type, stringEncoded, responseDefault] of members) {
       const from = direction === "encode" ? tsName : wire;
       const to = direction === "encode" ? wire : tsName;
       const v = (value as Record<string, unknown>)[from];
+      if (direction === "decode" && v == null && responseDefault !== undefined) {
+        out[to] =
+          typeof responseDefault === "object" ? structuredClone(responseDefault) : responseDefault;
+        continue;
+      }
       if (v === undefined) continue;
       // A `StringEncoded()` member nested in a body struct (e.g. Azure's
       // `hardwareProfile.dynamicMemoryEnabled`) stringifies here -- the
