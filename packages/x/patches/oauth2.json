@@ -1,0 +1,362 @@
+{
+  "description": "Add X OAuth 2.0 Authorization Code Flow with PKCE token routes (`POST /2/oauth2/token` and `POST /2/oauth2/revoke`, https://docs.x.com/resources/fundamentals/authentication/oauth-2-0/user-access-token), which X's OpenAPI description leaves out. `CreateOauth2Token` handles both authorization code exchange (`grant_type: \"authorization_code\"`, `code`, `redirect_uri`, `code_verifier`) and refresh token exchange (`grant_type: \"refresh_token\"`, `refresh_token`); `RevokeOauth2Token` invalidates an access or refresh token (`token`, optional `token_type_hint`). Both use `application/x-www-form-urlencoded` bodies and return JSON; `client_secret`, `code`, `code_verifier`, `refresh_token`, `token`, and returned `access_token` / `refresh_token` are sensitive. Live probes on 2026-12-01 and 2026-12-07 confirmed X answers a bad code or refresh token with 400 `invalid_request` (distinguished by `error_description`), bad or missing client auth on a confidential app with 401 `unauthorized_client`, and other refusals with `{ error, error_description }`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.x#InvalidAuthorizationCode",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/error": "invalid_request",
+                "/error_description": {
+                  "includes": "authorization code was invalid"
+                }
+              }
+            }
+          ],
+          "smithy.api#documentation": "The authorization code is wrong, already used, or expired."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#InvalidRefreshToken",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/error": "invalid_request",
+                "/error_description": {
+                  "includes": "Value passed for the token was invalid"
+                }
+              }
+            }
+          ],
+          "smithy.api#documentation": "The refresh token (or token to revoke) is wrong, already used, expired, or revoked."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#UnauthorizedClient",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 401,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 401,
+              "body": {
+                "/error": "unauthorized_client"
+              }
+            }
+          ],
+          "smithy.api#documentation": "Client authentication is missing or wrong."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#XOAuthError",
+      "value": {
+        "type": "structure",
+        "members": {
+          "error": {
+            "target": "smithy.api#String"
+          },
+          "error_description": {
+            "target": "smithy.api#String"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/error": {
+                  "matches": ".+"
+                }
+              }
+            },
+            {
+              "status": 401,
+              "body": {
+                "/error": {
+                  "matches": ".+"
+                }
+              }
+            }
+          ],
+          "smithy.api#documentation": "An OAuth 2.0 refusal whose error code has no dedicated class."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#CreateOauth2TokenRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "grant_type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Set to `authorization_code` to trade an authorization code, or `refresh_token` to refresh a user access token."
+            }
+          },
+          "client_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Your X OAuth 2.0 client ID. Sent as the HTTP Basic user id when `client_secret` is provided, or as a form field for a public client."
+            }
+          },
+          "client_secret": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "A confidential client's secret, sent as HTTP Basic. Leave it out for a public client."
+            }
+          },
+          "code": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "The authorization code X redirected back with (`grant_type: \"authorization_code\"`)."
+            }
+          },
+          "redirect_uri": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The redirect URI sent in the authorize request (`grant_type: \"authorization_code\"`)."
+            }
+          },
+          "code_verifier": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "The PKCE verifier whose challenge the authorize request sent (`grant_type: \"authorization_code\"`)."
+            }
+          },
+          "refresh_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "The refresh token to trade for a new pair (`grant_type: \"refresh_token\"`)."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#CreateOauth2TokenResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "access_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          },
+          "token_type": {
+            "target": "smithy.api#String"
+          },
+          "scope": {
+            "target": "smithy.api#String"
+          },
+          "expires_in": {
+            "target": "smithy.api#Integer"
+          },
+          "refresh_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#X/operations/-",
+      "value": {
+        "target": "com.x#CreateOauth2Token"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#CreateOauth2Token",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.x#CreateOauth2TokenRequest"
+        },
+        "output": {
+          "target": "com.x#CreateOauth2TokenResponse"
+        },
+        "errors": [
+          {
+            "target": "com.x#InvalidAuthorizationCode"
+          },
+          {
+            "target": "com.x#InvalidRefreshToken"
+          },
+          {
+            "target": "com.x#UnauthorizedClient"
+          },
+          {
+            "target": "com.x#XOAuthError"
+          }
+        ],
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/2/oauth2/token",
+            "code": 200,
+            "contentType": "form-urlencoded"
+          },
+          "smithy.api#documentation": "Exchange an OAuth 2.0 authorization code (PKCE) or refresh token for a user access token."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#RevokeOauth2TokenRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "client_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Your X OAuth 2.0 client ID. Sent as the HTTP Basic user id when `client_secret` is provided, or as a form field for a public client."
+            }
+          },
+          "client_secret": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "A confidential client's secret, sent as HTTP Basic. Leave it out for a public client."
+            }
+          },
+          "token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "The access token or refresh token to invalidate."
+            }
+          },
+          "token_type_hint": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Optional hint: `access_token` or `refresh_token`."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#RevokeOauth2TokenResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "revoked": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#X/operations/-",
+      "value": {
+        "target": "com.x#RevokeOauth2Token"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#RevokeOauth2Token",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.x#RevokeOauth2TokenRequest"
+        },
+        "output": {
+          "target": "com.x#RevokeOauth2TokenResponse"
+        },
+        "errors": [
+          {
+            "target": "com.x#InvalidRefreshToken"
+          },
+          {
+            "target": "com.x#UnauthorizedClient"
+          },
+          {
+            "target": "com.x#XOAuthError"
+          }
+        ],
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/2/oauth2/revoke",
+            "code": 200,
+            "contentType": "form-urlencoded"
+          },
+          "smithy.api#documentation": "Invalidate an OAuth 2.0 access token or refresh token."
+        }
+      }
+    }
+  ]
+}

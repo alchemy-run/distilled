@@ -87,6 +87,32 @@ to refresh it, provide your own `X.Credentials` layer, whose effect runs on
 every request. OAuth 1.0a request signing is not supported: every operation
 also accepts one of the two bearer tokens.
 
+OAuth 2.0 token exchange, refresh (`POST /2/oauth2/token`) and revocation
+(`POST /2/oauth2/revoke`) are generated operations (`createOauth2Token`,
+`revokeOauth2Token`). Pass `client_secret` for a confidential client (HTTP
+Basic); leave it out for a public client. Use `X.anonymous()` when calling
+them before a bearer token exists:
+
+```ts
+import * as Effect from "effect/Effect";
+import * as Layer from "effect/Layer";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as Redacted from "effect/Redacted";
+import * as X from "@distilled.cloud/x";
+
+const program = X.createOauth2Token({
+  grant_type: "refresh_token",
+  client_id,
+  client_secret: Redacted.make(secret),
+  refresh_token: Redacted.make(storedRefreshToken),
+}).pipe(Effect.catchTag("InvalidRefreshToken", () => askTheUserToReconnect));
+
+program.pipe(
+  Effect.provide(Layer.mergeAll(FetchHttpClient.layer, X.anonymous())),
+  Effect.runPromise,
+);
+```
+
 ## Pagination
 
 Lists that answer `meta.next_token` are paginated: `.pages(input)` streams

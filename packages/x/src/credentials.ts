@@ -77,3 +77,12 @@ export const fromBearerToken = (config: {
   readonly baseUrl?: string;
 }): Layer.Layer<Credentials, ConfigError> =>
   Layer.effect(Credentials, check(config.bearerToken, config.baseUrl));
+
+/**
+ * Unauthenticated credentials for OAuth 2.0 token routes (`createOauth2Token`,
+ * `revokeOauth2Token`) called before a bearer token exists.
+ */
+export const anonymous = (config?: {
+  readonly baseUrl?: string;
+}): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(Credentials, check(Redacted.make(""), config?.baseUrl));
