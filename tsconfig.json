@@ -311,10 +311,10 @@
       "path": "./packages/redis-cloud/tsconfig.scripts.json"
     },
     {
-      "path": "./packages/reddit-ads/tsconfig.json"
+      "path": "./packages/reddit/tsconfig.json"
     },
     {
-      "path": "./packages/reddit-ads/tsconfig.scripts.json"
+      "path": "./packages/reddit/tsconfig.scripts.json"
     },
     {
       "path": "./packages/xata/tsconfig.json"

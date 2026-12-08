@@ -1,16 +1,16 @@
 /**
- * Reddit Ads retry configuration.
+ * Reddit retry configuration.
  *
  * Defines the per-SDK `Retry` Context.Service tag that generated operations
  * wire into `API.make`. Callers can install a blanket retry policy at the
- * layer level and have every Reddit Ads API call below it pick it up:
+ * layer level and have every Reddit API call below it pick it up:
  *
  * @example
  * ```ts
- * import * as RedditAds from "@distilled.cloud/reddit-ads";
+ * import * as Reddit from "@distilled.cloud/reddit";
  *
- * myEffect.pipe(RedditAds.Retry.transient);
- * Effect.provide(myEffect, Layer.succeed(RedditAds.Retry.Retry, customPolicy));
+ * myEffect.pipe(Reddit.Retry.transient);
+ * Effect.provide(myEffect, Layer.succeed(Reddit.Retry.Retry, customPolicy));
  * ```
  */
 import { type Policy, throttlingFactory, transientFactory } from "@distilled.cloud/core/retry";
@@ -31,10 +31,10 @@ export {
   transientFactory,
 } from "@distilled.cloud/core/retry";
 
-/** Context tag for configuring retry behavior of Reddit Ads API calls. */
-export class Retry extends /*@__PURE__*/ Context.Service<Retry, Policy>()("RedditAdsRetry") {}
+/** Context tag for configuring retry behavior of Reddit API calls. */
+export class Retry extends /*@__PURE__*/ Context.Service<Retry, Policy>()("RedditRetry") {}
 
-/** Provides a custom retry policy to every Reddit Ads API call below it. */
+/** Provides a custom retry policy to every Reddit API call below it. */
 export const policy = (optionsOrFactory: Policy) =>
   Effect.provide(Layer.succeed(Retry, optionsOrFactory));
 

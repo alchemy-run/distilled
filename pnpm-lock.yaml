@@ -2259,7 +2259,7 @@ importers:
         specifier: 'catalog:'
         version: 26.6.5
 
-  packages/reddit-ads:
+  packages/reddit:
     dependencies:
       '@distilled.cloud/core':
         specifier: workspace:*
