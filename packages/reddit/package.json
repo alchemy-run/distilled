@@ -1,11 +1,11 @@
 {
-  "name": "@distilled.cloud/reddit-ads",
+  "name": "@distilled.cloud/reddit",
   "version": "1.0.0-rc.23",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/alchemy-run/distilled",
-    "directory": "packages/reddit-ads"
+    "directory": "packages/reddit"
   },
   "files": [
     "lib",
@@ -78,7 +78,7 @@
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-12-05",
+    "generatedAt": "2026-12-08",
     "specUpdatedAt": "2026-12-05"
   }
 }

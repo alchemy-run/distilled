@@ -3,8 +3,8 @@
  * generate — turn the Smithy JSON model in .generated-specs into the Reddit Ads
  * Effect SDK.
  *
- * Input:  .generated-specs/reddit-ads.json  (written by scripts/convert.ts)
- * Output: src/services/reddit-ads.ts  +  src/services/index.ts
+ * Input:  .generated-specs/ads.json  (written by scripts/convert.ts)
+ * Output: src/services/ads.ts  +  src/services/index.ts
  *
  * RFC-6902 patches in patches/*.json apply to the Smithy model via
  * runOpenApiConvert in scripts/convert.ts — never here.
@@ -20,11 +20,11 @@ import { JSON_PRELUDE, TS_JSON_PRELUDE } from "@distilled.cloud/dev/codegen/prel
 
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
 
-/** `reddit-ads` -> `redditAds` (the barrel's export name). */
+/** A service's file name -> the barrel's export name (`ads` -> `ads`). */
 const camel = (slug: string): string =>
   slug.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
 
-const redditAdsSpec: SdkSpec = {
+const redditSpec: SdkSpec = {
   nullableTrait: NULLABLE_TRAIT,
   errorMatchersTrait: ERROR_MATCHERS_TRAIT,
   prelude: {
@@ -61,10 +61,10 @@ const redditAdsSpec: SdkSpec = {
   sourceNote: ".generated-specs (specs/spec-mirror-reddit-ads/specs/openapi.json)",
 
   operationDecl: {
-    contextType: "RedditAdsOpContext",
-    commonErrorType: "RedditAdsOpError",
-    serviceErrors: "RedditAdsServiceErrors",
-    protocol: "RedditAdsProtocol",
+    contextType: "RedditOpContext",
+    commonErrorType: "RedditOpError",
+    serviceErrors: "RedditServiceErrors",
+    protocol: "RedditProtocol",
     retry: "Retry.Retry",
   },
 
@@ -83,5 +83,5 @@ runGeneratorCli({
   root: `${import.meta.dirname}/..`,
   patchesDir: false,
   barrelExportName: camel,
-  spec: () => redditAdsSpec,
+  spec: () => redditSpec,
 });
