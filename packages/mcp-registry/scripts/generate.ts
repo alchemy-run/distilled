@@ -1,13 +1,13 @@
 #!/usr/bin/env -S node --conditions=bun
 /**
- * generate — turn the Smithy JSON model in .generated-specs into the Reddit Ads
- * Effect SDK.
+ * generate -- turn the Smithy JSON model in .generated-specs into the Official
+ * MCP Registry Effect SDK.
  *
- * Input:  .generated-specs/reddit-ads.json  (written by scripts/convert.ts)
- * Output: src/services/reddit-ads.ts  +  src/services/index.ts
+ * Input:  .generated-specs/mcp-registry.json  (written by scripts/convert.ts)
+ * Output: src/services/mcp-registry.ts  +  src/services/index.ts
  *
- * RFC-6902 patches in patches/*.json apply to the Smithy model via
- * runOpenApiConvert in scripts/convert.ts — never here.
+ * The RFC-6902 patches in patches/*.json apply to the Smithy model via
+ * finalizeConvert in scripts/convert.ts -- never here.
  */
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
@@ -20,24 +20,20 @@ import { JSON_PRELUDE, TS_JSON_PRELUDE } from "@distilled.cloud/dev/codegen/prel
 
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
 
-/** `reddit-ads` -> `redditAds` (the barrel's export name). */
-const camel = (slug: string): string =>
-  slug.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
-
-const redditAdsSpec: SdkSpec = {
+const mcpRegistrySpec: SdkSpec = {
   nullableTrait: NULLABLE_TRAIT,
   errorMatchersTrait: ERROR_MATCHERS_TRAIT,
   prelude: {
     ...JSON_PRELUDE,
-    Blob: "S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)])",
   },
   tsPrelude: {
     ...TS_JSON_PRELUDE,
-    Blob: "Blob | Uint8Array | ArrayBuffer",
   },
 
   extraBindings: [
     {
+      // Sole member of a synthesized wrapper for bare array/scalar response
+      // bodies -- as a response's sole member, the response IS the payload.
       trait: RAW_RESPONSE_TRAIT,
       binding: "rawResponse",
       pipe: "T.RawResponse()",
@@ -58,13 +54,20 @@ const redditAdsSpec: SdkSpec = {
     `export const ${name} = /*@__PURE__*/ S.Unknown as any as S.Schema<${name}>;\n`,
   ],
 
-  sourceNote: ".generated-specs (specs/spec-mirror-reddit-ads/specs/openapi.json)",
+  paginationProfiles: {
+    cursor: {
+      strategy: "paginateCursor",
+      itemsFallback: "servers",
+    },
+  },
+
+  sourceNote: ".generated-specs (specs/spec-mirror-mcp-registry/specs/openapi.json)",
 
   operationDecl: {
-    contextType: "RedditAdsOpContext",
-    commonErrorType: "RedditAdsOpError",
-    serviceErrors: "RedditAdsServiceErrors",
-    protocol: "RedditAdsProtocol",
+    contextType: "McpRegistryOpContext",
+    commonErrorType: "McpRegistryOpError",
+    serviceErrors: "McpRegistryServiceErrors",
+    protocol: "McpRegistryProtocol",
     retry: "Retry.Retry",
   },
 
@@ -78,10 +81,10 @@ const redditAdsSpec: SdkSpec = {
 };
 
 runGeneratorCli({
-  description: "Generate the Reddit Ads Effect SDK from the Smithy model",
+  description: "Generate the Official MCP Registry Effect SDK from the Smithy model",
   convert: () => import("./convert.ts"),
   root: `${import.meta.dirname}/..`,
   patchesDir: false,
-  barrelExportName: camel,
-  spec: () => redditAdsSpec,
+  barrelExportName: (slug) => slug.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase()),
+  spec: () => mcpRegistrySpec,
 });

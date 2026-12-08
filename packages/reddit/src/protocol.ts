@@ -1,5 +1,5 @@
 /**
- * RedditAdsProtocol -- hand-written.
+ * RedditProtocol -- hand-written.
  *
  * Reddit Ads API v3 speaks JSON REST:
  *
@@ -11,7 +11,7 @@
  *   response: 2xx JSON is decoded directly; non-2xx JSON error bodies
  *             (`{ error: { code, message, fields? } }`) map to the operation's
  *             typed errors, then core's HTTP status classes, then
- *             {@link UnknownRedditAdsError}.
+ *             {@link UnknownRedditError}.
  */
 import type { ErrorOf } from "@distilled.cloud/core/protocol";
 import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
@@ -19,20 +19,16 @@ import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
 import { Credentials } from "./credentials.ts";
-import {
-  RedditAdsParseError,
-  UnknownRedditAdsError,
-  type RedditAdsServiceError,
-} from "./errors.ts";
+import { RedditParseError, UnknownRedditError, type RedditServiceError } from "./errors.ts";
 
 /**
- * What every generated Reddit Ads operation fails with besides its own errors:
+ * What every generated Reddit operation fails with besides its own errors:
  * the service's errors and the protocol's.
  */
-export type RedditAdsOpError = RedditAdsServiceError | ErrorOf<typeof RedditAdsProtocol>;
+export type RedditOpError = RedditServiceError | ErrorOf<typeof RedditProtocol>;
 
-/** Context (requirements) shared by every generated Reddit Ads operation. */
-export type RedditAdsOpContext = Credentials | HttpClient.HttpClient;
+/** Context (requirements) shared by every generated Reddit operation. */
+export type RedditOpContext = Credentials | HttpClient.HttpClient;
 
 const extractErrorEnvelope = (body: unknown) => {
   if (typeof body !== "object" || body === null) return undefined;
@@ -59,7 +55,7 @@ const extractErrorEnvelope = (body: unknown) => {
   return code !== undefined || message !== undefined ? { code, message } : undefined;
 };
 
-export const RedditAdsProtocol = /*@__PURE__*/ restProtocol({
+export const RedditProtocol = /*@__PURE__*/ restProtocol({
   credentials: /*@__PURE__*/ Effect.flatten(Credentials),
   baseUrl: (creds) => creds.apiBaseUrl,
   headers: (creds): Record<string, string> => ({
@@ -67,6 +63,6 @@ export const RedditAdsProtocol = /*@__PURE__*/ restProtocol({
     ...(creds.userAgent !== undefined ? { "User-Agent": creds.userAgent } : {}),
   }),
   errorEnvelope: extractErrorEnvelope,
-  unknownError: (info) => new UnknownRedditAdsError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new RedditAdsParseError({ body, cause }),
+  unknownError: (info) => new UnknownRedditError(unknownErrorProps(info)),
+  parseError: ({ body, cause }) => new RedditParseError({ body, cause }),
 });

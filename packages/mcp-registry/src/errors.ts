@@ -1,8 +1,8 @@
 /**
- * Reddit Ads-specific error types.
+ * MCP Registry-specific error types.
  *
- * Re-exports the common HTTP errors from core and adds the Reddit Ads fallback
- * and parse errors.
+ * Re-exports the common HTTP errors from core and adds the MCP Registry
+ * fallback and parse errors.
  */
 export {
   BadGateway,
@@ -28,23 +28,23 @@ import * as Category from "@distilled.cloud/core/category";
 import { API_ERRORS, UnknownErrorFields } from "@distilled.cloud/core/errors";
 import * as Schema from "@distilled.cloud/core/schema-lite-typed";
 
-/** Unknown Reddit Ads error -- returned when nothing else matches a non-5xx failure. */
-export class UnknownRedditAdsError
-  extends /*@__PURE__*/ Schema.TaggedError<UnknownRedditAdsError>()(
-    "UnknownRedditAdsError",
+/** Unknown MCP Registry error -- returned when nothing else matches a non-5xx failure. */
+export class UnknownMcpRegistryError
+  extends /*@__PURE__*/ Schema.TaggedError<UnknownMcpRegistryError>()(
+    "UnknownMcpRegistryError",
     UnknownErrorFields,
   ) {}
 
 /** Response schema parse error -- raised under `ResponseValidation.strict` or `additionalProperties`. */
-export class RedditAdsParseError
-  extends /*@__PURE__*/ Schema.TaggedError<RedditAdsParseError>()("RedditAdsParseError", {
+export class McpRegistryParseError
+  extends /*@__PURE__*/ Schema.TaggedError<McpRegistryParseError>()("McpRegistryParseError", {
     body: Schema.Unknown,
     cause: Schema.Unknown,
   }).pipe(Category.withParseError) {}
 
 /**
- * Errors declared on the Reddit Ads service: any operation can return them,
+ * Errors declared on the MCP Registry service: any operation can return them,
  * and every generated operation lists them as its `serviceErrors`.
  */
-export const RedditAdsServiceErrors = API_ERRORS;
-export type RedditAdsServiceError = InstanceType<(typeof RedditAdsServiceErrors)[number]>;
+export const McpRegistryServiceErrors = API_ERRORS;
+export type McpRegistryServiceError = InstanceType<(typeof McpRegistryServiceErrors)[number]>;
