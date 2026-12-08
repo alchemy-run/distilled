@@ -1312,6 +1312,8 @@ export interface CreateAutopilotTriggerRequest {
   timezone?: string | undefined;
   label?: string | undefined;
   event_filters?: CreateAutopilotTriggerRequestEventFiltersList | undefined;
+  /** Webhook signing and dedupe convention: `generic` (the default) or `github`. Webhook triggers only. */
+  provider?: string | undefined;
 }
 export type AutopilotTriggerEventFiltersList = Array<WebhookEventFilter>;
 export interface AutopilotTrigger {
@@ -1323,8 +1325,14 @@ export interface AutopilotTrigger {
   timezone: string | null;
   next_run_at: string | null;
   webhook_token: Redacted.Redacted<string> | null;
-  webhook_path?: string | null | undefined;
-  webhook_url?: string | null | undefined;
+  webhook_path?: Redacted.Redacted<string> | null | undefined;
+  webhook_url?: Redacted.Redacted<string> | null | undefined;
+  /** `generic` or `github` for a webhook trigger; absent or null otherwise. */
+  provider?: string | null | undefined;
+  /** Whether a signing secret is set. Always false for non-webhook triggers. */
+  has_signing_secret?: boolean | undefined;
+  /** The last 4 characters of the signing secret, or null when none is set. */
+  signing_secret_hint?: string | null | undefined;
   label: string | null;
   event_filters?: AutopilotTriggerEventFiltersList | null | undefined;
   last_fired_at: string | null;
@@ -8257,6 +8265,14 @@ export interface SetAgentSkillsRequest {
   skill_ids: SetAgentSkillsRequestSkillIdsList;
 }
 export interface SetAgentSkillsResponse {}
+export interface SetAutopilotTriggerSigningSecretRequest {
+  autopilotId: string;
+  triggerId: string;
+  /** The workspace this call acts on. Defaults to the credentials' workspace (MULTICA_WORKSPACE_ID). */
+  xWorkspaceID?: string | undefined;
+  /** The HMAC key, at least 16 characters. An empty string clears it. */
+  signing_secret: Redacted.Redacted<string>;
+}
 export interface SetChatSessionArchivedRequest {
   id: string;
   /** The workspace this call acts on. Defaults to the credentials' workspace (MULTICA_WORKSPACE_ID). */
@@ -9073,8 +9089,8 @@ export const addReaction: API.OperationMethod<
   AddReactionError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8272, __c517, 0) as any as S.Schema<AddReactionRequest>,
-  output: __S(8288, __c518, 0) as any as S.Schema<Reaction>,
+  input: __S(8288, __c518, 0) as any as S.Schema<AddReactionRequest>,
+  output: __S(8304, __c519, 0) as any as S.Schema<Reaction>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -9090,8 +9106,8 @@ export const addSquadMember: API.OperationMethod<
   AddSquadMemberError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8576, __c536, 0) as any as S.Schema<AddSquadMemberRequest>,
-  output: __S(8592, __c537, 0) as any as S.Schema<SquadMember>,
+  input: __S(8592, __c537, 0) as any as S.Schema<AddSquadMemberRequest>,
+  output: __S(8608, __c538, 0) as any as S.Schema<SquadMember>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -9107,8 +9123,8 @@ export const approveAppRequest: API.OperationMethod<
   ApproveAppRequestError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8912, __c557, 0) as any as S.Schema<ApproveAppRequestRequest>,
-  output: __S(8944, __c559, 0) as any as S.Schema<ApproveAppRequestResponse>,
+  input: __S(8928, __c558, 0) as any as S.Schema<ApproveAppRequestRequest>,
+  output: __S(8960, __c560, 0) as any as S.Schema<ApproveAppRequestResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -9125,8 +9141,8 @@ export const approvePluginMCPTools: API.OperationMethod<
   ApprovePluginMCPToolsError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9136, __c571, 0) as any as S.Schema<ApprovePluginMCPToolsRequest>,
-  output: __S(9175, __c573, 7) as any as S.Schema<PluginInstallation>,
+  input: __S(9152, __c572, 0) as any as S.Schema<ApprovePluginMCPToolsRequest>,
+  output: __S(9191, __c574, 7) as any as S.Schema<PluginInstallation>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -9142,8 +9158,8 @@ export const archiveAgent: API.OperationMethod<
   ArchiveAgentError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9360, __c585, 0) as any as S.Schema<ArchiveAgentRequest>,
-  output: __S(9376, __c586, 0) as any as S.Schema<Agent>,
+  input: __S(9376, __c586, 0) as any as S.Schema<ArchiveAgentRequest>,
+  output: __S(9392, __c587, 0) as any as S.Schema<Agent>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -9502,7 +9518,7 @@ export const configurePlugin: API.OperationMethod<
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4592, __c287, 0) as any as S.Schema<ConfigurePluginRequest>,
-  output: __S(9175, __c573, 7) as any as S.Schema<PluginInstallation>,
+  output: __S(9191, __c574, 7) as any as S.Schema<PluginInstallation>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -9554,7 +9570,7 @@ export const createAgent: API.OperationMethod<
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5232, __c327, 0) as any as S.Schema<CreateAgentRequest>,
-  output: __S(9376, __c586, 0) as any as S.Schema<Agent>,
+  output: __S(9392, __c587, 0) as any as S.Schema<Agent>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -9827,7 +9843,7 @@ export const createIssueStatus: API.OperationMethod<
   CreateIssueStatusError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8256, __c516, 0) as any as S.Schema<CreateIssueStatusRequest>,
+  input: __S(8272, __c517, 0) as any as S.Schema<CreateIssueStatusRequest>,
   output: __S(976, __c61, 0) as any as S.Schema<IssueStatusEntry>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -9844,8 +9860,8 @@ export const createIssueView: API.OperationMethod<
   CreateIssueViewError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8304, __c519, 0) as any as S.Schema<CreateIssueViewRequest>,
-  output: __S(8320, __c520, 0) as any as S.Schema<CreateIssueViewResponse>,
+  input: __S(8320, __c520, 0) as any as S.Schema<CreateIssueViewRequest>,
+  output: __S(8336, __c521, 0) as any as S.Schema<CreateIssueViewResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -9861,7 +9877,7 @@ export const createIssueWakeup: API.OperationMethod<
   CreateIssueWakeupError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8336, __c521, 0) as any as S.Schema<CreateIssueWakeupRequest>,
+  input: __S(8352, __c522, 0) as any as S.Schema<CreateIssueWakeupRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<CreateIssueWakeupResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -9878,8 +9894,8 @@ export const createIssueWorkflow: API.OperationMethod<
   CreateIssueWorkflowError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8352, __c522, 0) as any as S.Schema<CreateIssueWorkflowRequest>,
-  output: __S(8371, __c523, 3) as any as S.Schema<IssueWorkflow>,
+  input: __S(8368, __c523, 0) as any as S.Schema<CreateIssueWorkflowRequest>,
+  output: __S(8387, __c524, 3) as any as S.Schema<IssueWorkflow>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -9895,7 +9911,7 @@ export const createLabel: API.OperationMethod<
   CreateLabelError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8400, __c525, 0) as any as S.Schema<CreateLabelRequest>,
+  input: __S(8416, __c526, 0) as any as S.Schema<CreateLabelRequest>,
   output: __S(1456, __c91, 0) as any as S.Schema<Label>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -9912,8 +9928,8 @@ export const createMember: API.OperationMethod<
   CreateMemberError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8416, __c526, 0) as any as S.Schema<CreateMemberRequest>,
-  output: __S(8432, __c527, 0) as any as S.Schema<Invitation>,
+  input: __S(8432, __c527, 0) as any as S.Schema<CreateMemberRequest>,
+  output: __S(8448, __c528, 0) as any as S.Schema<Invitation>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -9930,8 +9946,8 @@ export const createMikaAgent: API.OperationMethod<
   CreateMikaAgentError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8448, __c528, 0) as any as S.Schema<CreateMikaAgentRequest>,
-  output: __S(8449, __c528, 1) as any as S.Schema<MikaBootstrapResponse>,
+  input: __S(8464, __c529, 0) as any as S.Schema<CreateMikaAgentRequest>,
+  output: __S(8465, __c529, 1) as any as S.Schema<MikaBootstrapResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -9947,8 +9963,8 @@ export const createPersonalAccessToken: API.OperationMethod<
   CreatePersonalAccessTokenError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8464, __c529, 0) as any as S.Schema<CreatePersonalAccessTokenRequest>,
-  output: __S(8465, __c529, 1) as any as S.Schema<CreatePersonalAccessTokenResponse>,
+  input: __S(8480, __c530, 0) as any as S.Schema<CreatePersonalAccessTokenRequest>,
+  output: __S(8481, __c530, 1) as any as S.Schema<CreatePersonalAccessTokenResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -9964,8 +9980,8 @@ export const createPin: API.OperationMethod<
   CreatePinError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8480, __c530, 0) as any as S.Schema<CreatePinRequest>,
-  output: __S(8496, __c531, 0) as any as S.Schema<PinnedItem>,
+  input: __S(8496, __c531, 0) as any as S.Schema<CreatePinRequest>,
+  output: __S(8512, __c532, 0) as any as S.Schema<PinnedItem>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -9981,8 +9997,8 @@ export const createProject: API.OperationMethod<
   CreateProjectError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8514, __c532, 2) as any as S.Schema<CreateProjectRequest>,
-  output: __S(8528, __c533, 0) as any as S.Schema<Project>,
+  input: __S(8530, __c533, 2) as any as S.Schema<CreateProjectRequest>,
+  output: __S(8544, __c534, 0) as any as S.Schema<Project>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -9998,8 +10014,8 @@ export const createProjectFolder: API.OperationMethod<
   CreateProjectFolderError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8544, __c534, 0) as any as S.Schema<CreateProjectFolderRequest>,
-  output: __S(8560, __c535, 0) as any as S.Schema<ProjectFolder>,
+  input: __S(8560, __c535, 0) as any as S.Schema<CreateProjectFolderRequest>,
+  output: __S(8576, __c536, 0) as any as S.Schema<ProjectFolder>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -10015,8 +10031,8 @@ export const createProjectResource: API.OperationMethod<
   CreateProjectResourceError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8608, __c538, 0) as any as S.Schema<CreateProjectResourceRequest2>,
-  output: __S(8624, __c539, 0) as any as S.Schema<ProjectResource>,
+  input: __S(8624, __c539, 0) as any as S.Schema<CreateProjectResourceRequest2>,
+  output: __S(8640, __c540, 0) as any as S.Schema<ProjectResource>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -10032,8 +10048,8 @@ export const createProperty: API.OperationMethod<
   CreatePropertyError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8640, __c540, 0) as any as S.Schema<CreatePropertyRequest>,
-  output: __S(8659, __c541, 3) as any as S.Schema<IssueProperty>,
+  input: __S(8656, __c541, 0) as any as S.Schema<CreatePropertyRequest>,
+  output: __S(8675, __c542, 3) as any as S.Schema<IssueProperty>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -10049,8 +10065,8 @@ export const createQuickAction: API.OperationMethod<
   CreateQuickActionError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8672, __c542, 0) as any as S.Schema<CreateQuickActionRequest>,
-  output: __S(8688, __c543, 0) as any as S.Schema<QuickAction>,
+  input: __S(8688, __c543, 0) as any as S.Schema<CreateQuickActionRequest>,
+  output: __S(8704, __c544, 0) as any as S.Schema<QuickAction>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -10066,8 +10082,8 @@ export const createRuntimeProfile: API.OperationMethod<
   CreateRuntimeProfileError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8704, __c544, 0) as any as S.Schema<CreateRuntimeProfileRequest>,
-  output: __S(8720, __c545, 0) as any as S.Schema<RuntimeProfile>,
+  input: __S(8720, __c545, 0) as any as S.Schema<CreateRuntimeProfileRequest>,
+  output: __S(8736, __c546, 0) as any as S.Schema<RuntimeProfile>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -10083,8 +10099,8 @@ export const createShareLink: API.OperationMethod<
   CreateShareLinkError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8736, __c546, 0) as any as S.Schema<CreateShareLinkRequest>,
-  output: __S(8752, __c547, 0) as any as S.Schema<ShareLink>,
+  input: __S(8752, __c547, 0) as any as S.Schema<CreateShareLinkRequest>,
+  output: __S(8768, __c548, 0) as any as S.Schema<ShareLink>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -10100,8 +10116,8 @@ export const createSkill: API.OperationMethod<
   CreateSkillError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8768, __c548, 0) as any as S.Schema<CreateSkillRequest>,
-  output: __S(8786, __c549, 2) as any as S.Schema<Skill>,
+  input: __S(8784, __c549, 0) as any as S.Schema<CreateSkillRequest>,
+  output: __S(8802, __c550, 2) as any as S.Schema<Skill>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -10117,8 +10133,8 @@ export const createSquad: API.OperationMethod<
   CreateSquadError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8816, __c551, 0) as any as S.Schema<CreateSquadRequest>,
-  output: __S(8834, __c552, 2) as any as S.Schema<Squad>,
+  input: __S(8832, __c552, 0) as any as S.Schema<CreateSquadRequest>,
+  output: __S(8850, __c553, 2) as any as S.Schema<Squad>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -10134,8 +10150,8 @@ export const createWorkspace: API.OperationMethod<
   CreateWorkspaceError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8848, __c553, 0) as any as S.Schema<CreateWorkspaceRequest>,
-  output: __S(8866, __c554, 2) as any as S.Schema<Workspace>,
+  input: __S(8864, __c554, 0) as any as S.Schema<CreateWorkspaceRequest>,
+  output: __S(8882, __c555, 2) as any as S.Schema<Workspace>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -10151,8 +10167,8 @@ export const createWorkspaceAutopilotAddonCheckout: API.OperationMethod<
   CreateWorkspaceAutopilotAddonCheckoutError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8880, __c555, 0) as any as S.Schema<CreateWorkspaceAutopilotAddonCheckoutRequest>,
-  output: __S(8882, __c555, 2) as any as S.Schema<CreateWorkspaceAutopilotAddonCheckoutResponse2>,
+  input: __S(8896, __c556, 0) as any as S.Schema<CreateWorkspaceAutopilotAddonCheckoutRequest>,
+  output: __S(8898, __c556, 2) as any as S.Schema<CreateWorkspaceAutopilotAddonCheckoutResponse2>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -10169,7 +10185,7 @@ export const createWorkspaceMcpServer: API.OperationMethod<
   CreateWorkspaceMcpServerError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8896, __c556, 0) as any as S.Schema<CreateWorkspaceMcpServerRequest>,
+  input: __S(8912, __c557, 0) as any as S.Schema<CreateWorkspaceMcpServerRequest>,
   output: __S(80, __c5, 0) as any as S.Schema<WorkspaceMcpServer>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -10186,8 +10202,8 @@ export const createWorkspaceSubscriptionCheckout: API.OperationMethod<
   CreateWorkspaceSubscriptionCheckoutError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8976, __c561, 0) as any as S.Schema<CreateWorkspaceSubscriptionCheckoutRequest>,
-  output: __S(8978, __c561, 2) as any as S.Schema<CreateWorkspaceSubscriptionCheckoutResponse2>,
+  input: __S(8992, __c562, 0) as any as S.Schema<CreateWorkspaceSubscriptionCheckoutRequest>,
+  output: __S(8994, __c562, 2) as any as S.Schema<CreateWorkspaceSubscriptionCheckoutResponse2>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -10203,8 +10219,8 @@ export const createWorkspaceSubscriptionPortal: API.OperationMethod<
   CreateWorkspaceSubscriptionPortalError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8992, __c562, 0) as any as S.Schema<CreateWorkspaceSubscriptionPortalRequest>,
-  output: __S(8993, __c562, 1) as any as S.Schema<CreateWorkspaceSubscriptionPortalResponse2>,
+  input: __S(9008, __c563, 0) as any as S.Schema<CreateWorkspaceSubscriptionPortalRequest>,
+  output: __S(9009, __c563, 1) as any as S.Schema<CreateWorkspaceSubscriptionPortalResponse2>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -10220,7 +10236,7 @@ export const declineInvitation: API.OperationMethod<
   DeclineInvitationError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9008, __c563, 0) as any as S.Schema<DeclineInvitationRequest>,
+  input: __S(9024, __c564, 0) as any as S.Schema<DeclineInvitationRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<DeclineInvitationResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -10238,7 +10254,7 @@ export const deleteAccount: API.OperationMethod<
   DeleteAccountError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9024, __c564, 0) as any as S.Schema<DeleteAccountRequest>,
+  input: __S(9040, __c565, 0) as any as S.Schema<DeleteAccountRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<DeleteAccountResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -10255,7 +10271,7 @@ export const deleteAutopilot: API.OperationMethod<
   DeleteAutopilotError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9040, __c565, 0) as any as S.Schema<DeleteAutopilotRequest>,
+  input: __S(9056, __c566, 0) as any as S.Schema<DeleteAutopilotRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<DeleteAutopilotResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -10272,7 +10288,7 @@ export const deleteAutopilotTrigger: API.OperationMethod<
   DeleteAutopilotTriggerError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9056, __c566, 0) as any as S.Schema<DeleteAutopilotTriggerRequest>,
+  input: __S(9072, __c567, 0) as any as S.Schema<DeleteAutopilotTriggerRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<DeleteAutopilotTriggerResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -10289,7 +10305,7 @@ export const deleteChatSession: API.OperationMethod<
   DeleteChatSessionError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9072, __c567, 0) as any as S.Schema<DeleteChatSessionRequest>,
+  input: __S(9088, __c568, 0) as any as S.Schema<DeleteChatSessionRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<DeleteChatSessionResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -10307,7 +10323,7 @@ export const deleteComposioConnection: API.OperationMethod<
   DeleteComposioConnectionError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9088, __c568, 0) as any as S.Schema<DeleteComposioConnectionRequest>,
+  input: __S(9104, __c569, 0) as any as S.Schema<DeleteComposioConnectionRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<DeleteComposioConnectionResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -10324,7 +10340,7 @@ export const deleteDingTalkInstallation: API.OperationMethod<
   DeleteDingTalkInstallationError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9104, __c569, 0) as any as S.Schema<DeleteDingTalkInstallationRequest>,
+  input: __S(9120, __c570, 0) as any as S.Schema<DeleteDingTalkInstallationRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<DeleteDingTalkInstallationResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -10341,7 +10357,7 @@ export const deleteDoc: API.OperationMethod<
   DeleteDocError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9120, __c570, 0) as any as S.Schema<DeleteDocRequest>,
+  input: __S(9136, __c571, 0) as any as S.Schema<DeleteDocRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<DeleteDocResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -10358,7 +10374,7 @@ export const deleteDocComment: API.OperationMethod<
   DeleteDocCommentError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9184, __c574, 0) as any as S.Schema<DeleteDocCommentRequest>,
+  input: __S(9200, __c575, 0) as any as S.Schema<DeleteDocCommentRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<DeleteDocCommentResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -10375,7 +10391,7 @@ export const deleteDocFolder: API.OperationMethod<
   DeleteDocFolderError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9200, __c575, 0) as any as S.Schema<DeleteDocFolderRequest>,
+  input: __S(9216, __c576, 0) as any as S.Schema<DeleteDocFolderRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<DeleteDocFolderResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -10392,7 +10408,7 @@ export const deleteGitHubInstallation: API.OperationMethod<
   DeleteGitHubInstallationError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9216, __c576, 0) as any as S.Schema<DeleteGitHubInstallationRequest>,
+  input: __S(9232, __c577, 0) as any as S.Schema<DeleteGitHubInstallationRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<DeleteGitHubInstallationResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -10409,8 +10425,8 @@ export const deleteInbox: API.OperationMethod<
   DeleteInboxError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9232, __c577, 0) as any as S.Schema<DeleteInboxRequest>,
-  output: __S(9248, __c578, 0) as any as S.Schema<DeleteInboxResponse>,
+  input: __S(9248, __c578, 0) as any as S.Schema<DeleteInboxRequest>,
+  output: __S(9264, __c579, 0) as any as S.Schema<DeleteInboxResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -10426,7 +10442,7 @@ export const deleteIssue: API.OperationMethod<
   DeleteIssueError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9264, __c579, 0) as any as S.Schema<DeleteIssueRequest>,
+  input: __S(9280, __c580, 0) as any as S.Schema<DeleteIssueRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<DeleteIssueResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -10443,7 +10459,7 @@ export const deleteIssueView: API.OperationMethod<
   DeleteIssueViewError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9280, __c580, 0) as any as S.Schema<DeleteIssueViewRequest>,
+  input: __S(9296, __c581, 0) as any as S.Schema<DeleteIssueViewRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<DeleteIssueViewResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -10460,7 +10476,7 @@ export const deleteIssueWakeup: API.OperationMethod<
   DeleteIssueWakeupError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9296, __c581, 0) as any as S.Schema<DeleteIssueWakeupRequest>,
+  input: __S(9312, __c582, 0) as any as S.Schema<DeleteIssueWakeupRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<DeleteIssueWakeupResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -10477,7 +10493,7 @@ export const deleteIssueWorkflow: API.OperationMethod<
   DeleteIssueWorkflowError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9312, __c582, 0) as any as S.Schema<DeleteIssueWorkflowRequest>,
+  input: __S(9328, __c583, 0) as any as S.Schema<DeleteIssueWorkflowRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<DeleteIssueWorkflowResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -10494,7 +10510,7 @@ export const deleteLabel: API.OperationMethod<
   DeleteLabelError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9328, __c583, 0) as any as S.Schema<DeleteLabelRequest>,
+  input: __S(9344, __c584, 0) as any as S.Schema<DeleteLabelRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<DeleteLabelResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -10511,7 +10527,7 @@ export const deleteLarkInstallation: API.OperationMethod<
   DeleteLarkInstallationError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9344, __c584, 0) as any as S.Schema<DeleteLarkInstallationRequest>,
+  input: __S(9360, __c585, 0) as any as S.Schema<DeleteLarkInstallationRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<DeleteLarkInstallationResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -10528,7 +10544,7 @@ export const deleteMember: API.OperationMethod<
   DeleteMemberError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9424, __c589, 0) as any as S.Schema<DeleteMemberRequest>,
+  input: __S(9440, __c590, 0) as any as S.Schema<DeleteMemberRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<DeleteMemberResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -10545,7 +10561,7 @@ export const deletePin: API.OperationMethod<
   DeletePinError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9440, __c590, 0) as any as S.Schema<DeletePinRequest>,
+  input: __S(9456, __c591, 0) as any as S.Schema<DeletePinRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<DeletePinResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -10562,7 +10578,7 @@ export const deletePluginPackage: API.OperationMethod<
   DeletePluginPackageError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9456, __c591, 0) as any as S.Schema<DeletePluginPackageRequest>,
+  input: __S(9472, __c592, 0) as any as S.Schema<DeletePluginPackageRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<DeletePluginPackageResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -10579,7 +10595,7 @@ export const deleteProject: API.OperationMethod<
   DeleteProjectError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9472, __c592, 0) as any as S.Schema<DeleteProjectRequest>,
+  input: __S(9488, __c593, 0) as any as S.Schema<DeleteProjectRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<DeleteProjectResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -10596,7 +10612,7 @@ export const deleteProjectFolder: API.OperationMethod<
   DeleteProjectFolderError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9488, __c593, 0) as any as S.Schema<DeleteProjectFolderRequest>,
+  input: __S(9504, __c594, 0) as any as S.Schema<DeleteProjectFolderRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<DeleteProjectFolderResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -10613,7 +10629,7 @@ export const deleteProjectResource: API.OperationMethod<
   DeleteProjectResourceError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9504, __c594, 0) as any as S.Schema<DeleteProjectResourceRequest>,
+  input: __S(9520, __c595, 0) as any as S.Schema<DeleteProjectResourceRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<DeleteProjectResourceResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -10630,7 +10646,7 @@ export const deleteQuickAction: API.OperationMethod<
   DeleteQuickActionError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9520, __c595, 0) as any as S.Schema<DeleteQuickActionRequest>,
+  input: __S(9536, __c596, 0) as any as S.Schema<DeleteQuickActionRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<DeleteQuickActionResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -10647,7 +10663,7 @@ export const deleteRuntime: API.OperationMethod<
   DeleteRuntimeError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9536, __c596, 0) as any as S.Schema<DeleteRuntimeRequest>,
+  input: __S(9552, __c597, 0) as any as S.Schema<DeleteRuntimeRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<DeleteRuntimeResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -10664,7 +10680,7 @@ export const deleteRuntimeProfile: API.OperationMethod<
   DeleteRuntimeProfileError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9552, __c597, 0) as any as S.Schema<DeleteRuntimeProfileRequest>,
+  input: __S(9568, __c598, 0) as any as S.Schema<DeleteRuntimeProfileRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<DeleteRuntimeProfileResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -10681,7 +10697,7 @@ export const deleteSkill: API.OperationMethod<
   DeleteSkillError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9568, __c598, 0) as any as S.Schema<DeleteSkillRequest>,
+  input: __S(9584, __c599, 0) as any as S.Schema<DeleteSkillRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<DeleteSkillResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -11044,7 +11060,7 @@ export const getAgent: API.OperationMethod<
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c30, 0) as any as S.Schema<GetAgentRequest>,
-  output: __S(9376, __c586, 0) as any as S.Schema<Agent>,
+  output: __S(9392, __c587, 0) as any as S.Schema<Agent>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -11602,7 +11618,7 @@ export const getInvitation: API.OperationMethod<
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1296, __c81, 0) as any as S.Schema<GetInvitationRequest>,
-  output: __S(8432, __c527, 0) as any as S.Schema<Invitation>,
+  output: __S(8448, __c528, 0) as any as S.Schema<Invitation>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -11670,7 +11686,7 @@ export const getIssueView: API.OperationMethod<
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1376, __c86, 0) as any as S.Schema<GetIssueViewRequest>,
-  output: __S(8320, __c520, 0) as any as S.Schema<GetIssueViewResponse>,
+  output: __S(8336, __c521, 0) as any as S.Schema<GetIssueViewResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -11704,7 +11720,7 @@ export const getIssueWorkflow: API.OperationMethod<
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1408, __c88, 0) as any as S.Schema<GetIssueWorkflowRequest>,
-  output: __S(8371, __c523, 3) as any as S.Schema<IssueWorkflow>,
+  output: __S(8387, __c524, 3) as any as S.Schema<IssueWorkflow>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -11889,7 +11905,7 @@ export const getProject: API.OperationMethod<
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1712, __c107, 0) as any as S.Schema<GetProjectRequest>,
-  output: __S(8528, __c533, 0) as any as S.Schema<Project>,
+  output: __S(8544, __c534, 0) as any as S.Schema<Project>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -11974,7 +11990,7 @@ export const getRuntimeProfile: API.OperationMethod<
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1808, __c113, 0) as any as S.Schema<GetRuntimeProfileRequest>,
-  output: __S(8720, __c545, 0) as any as S.Schema<RuntimeProfile>,
+  output: __S(8736, __c546, 0) as any as S.Schema<RuntimeProfile>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -12127,7 +12143,7 @@ export const getSkill: API.OperationMethod<
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1984, __c124, 0) as any as S.Schema<GetSkillRequest>,
-  output: __S(8786, __c549, 2) as any as S.Schema<Skill>,
+  output: __S(8802, __c550, 2) as any as S.Schema<Skill>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -12161,7 +12177,7 @@ export const getSquad: API.OperationMethod<
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2016, __c126, 0) as any as S.Schema<GetSquadRequest>,
-  output: __S(8834, __c552, 2) as any as S.Schema<Squad>,
+  output: __S(8850, __c553, 2) as any as S.Schema<Squad>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -12468,7 +12484,7 @@ export const importSkill: API.OperationMethod<
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2448, __c153, 0) as any as S.Schema<ImportSkillRequest>,
-  output: __S(8786, __c549, 2) as any as S.Schema<Skill>,
+  output: __S(8802, __c550, 2) as any as S.Schema<Skill>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -12570,7 +12586,7 @@ export const installPlugin: API.OperationMethod<
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2560, __c160, 0) as any as S.Schema<InstallPluginRequest>,
-  output: __S(9175, __c573, 7) as any as S.Schema<PluginInstallation>,
+  output: __S(9191, __c574, 7) as any as S.Schema<PluginInstallation>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -12656,7 +12672,7 @@ export const joinPrivateProject: API.OperationMethod<
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2640, __c165, 0) as any as S.Schema<JoinPrivateProjectRequest>,
-  output: __S(8528, __c533, 0) as any as S.Schema<Project>,
+  output: __S(8544, __c534, 0) as any as S.Schema<Project>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -15046,7 +15062,7 @@ export const readMarkIssueInbox: API.OperationMethod<
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5712, __c357, 0) as any as S.Schema<ReadMarkIssueInboxRequest>,
-  output: __S(9248, __c578, 0) as any as S.Schema<ReadMarkIssueInboxResponse>,
+  output: __S(9264, __c579, 0) as any as S.Schema<ReadMarkIssueInboxResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -15183,7 +15199,7 @@ export const refreshSkill: API.OperationMethod<
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5888, __c368, 0) as any as S.Schema<RefreshSkillRequest>,
-  output: __S(8786, __c549, 2) as any as S.Schema<Skill>,
+  output: __S(8802, __c550, 2) as any as S.Schema<Skill>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -15285,7 +15301,7 @@ export const rejectAppRequest: API.OperationMethod<
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5984, __c374, 0) as any as S.Schema<RejectAppRequestRequest>,
-  output: __S(8944, __c559, 0) as any as S.Schema<RejectAppRequestResponse>,
+  output: __S(8960, __c560, 0) as any as S.Schema<RejectAppRequestResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -15421,7 +15437,7 @@ export const renameProjectFolder: API.OperationMethod<
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6144, __c384, 0) as any as S.Schema<RenameProjectFolderRequest>,
-  output: __S(8560, __c535, 0) as any as S.Schema<ProjectFolder>,
+  output: __S(8576, __c536, 0) as any as S.Schema<ProjectFolder>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -15595,7 +15611,7 @@ export const restoreAgent: API.OperationMethod<
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6320, __c395, 0) as any as S.Schema<RestoreAgentRequest>,
-  output: __S(9376, __c586, 0) as any as S.Schema<Agent>,
+  output: __S(9392, __c587, 0) as any as S.Schema<Agent>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -15630,7 +15646,7 @@ export const restoreProject: API.OperationMethod<
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6352, __c397, 0) as any as S.Schema<RestoreProjectRequest>,
-  output: __S(8528, __c533, 0) as any as S.Schema<Project>,
+  output: __S(8544, __c534, 0) as any as S.Schema<Project>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -15647,7 +15663,7 @@ export const restoreSkillVersion: API.OperationMethod<
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6368, __c398, 0) as any as S.Schema<RestoreSkillVersionRequest>,
-  output: __S(8786, __c549, 2) as any as S.Schema<Skill>,
+  output: __S(8802, __c550, 2) as any as S.Schema<Skill>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -16101,6 +16117,24 @@ export const setAgentSkills: API.OperationMethod<
   span: "SetAgentSkills",
 }));
 
+export type SetAutopilotTriggerSigningSecretError = MulticaOpError;
+/** Sets or clears a webhook trigger's signing secret. */
+export const setAutopilotTriggerSigningSecret: API.OperationMethod<
+  SetAutopilotTriggerSigningSecretRequest,
+  AutopilotTrigger,
+  SetAutopilotTriggerSigningSecretError,
+  MulticaOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(6944, __c434, 0) as any as S.Schema<SetAutopilotTriggerSigningSecretRequest>,
+  output: __S(5843, __c365, 3) as any as S.Schema<AutopilotTrigger>,
+  errors: [],
+  serviceErrors: MulticaServiceErrors,
+  protocol: MulticaProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SetAutopilotTriggerSigningSecret",
+}));
+
 export type SetChatSessionArchivedError = MulticaOpError;
 export const setChatSessionArchived: API.OperationMethod<
   SetChatSessionArchivedRequest,
@@ -16108,7 +16142,7 @@ export const setChatSessionArchived: API.OperationMethod<
   SetChatSessionArchivedError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6944, __c434, 0) as any as S.Schema<SetChatSessionArchivedRequest>,
+  input: __S(6960, __c435, 0) as any as S.Schema<SetChatSessionArchivedRequest>,
   output: __S(6034, __c377, 2) as any as S.Schema<ChatSession>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16125,7 +16159,7 @@ export const setChatSessionPinned: API.OperationMethod<
   SetChatSessionPinnedError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6960, __c435, 0) as any as S.Schema<SetChatSessionPinnedRequest>,
+  input: __S(6976, __c436, 0) as any as S.Schema<SetChatSessionPinnedRequest>,
   output: __S(6034, __c377, 2) as any as S.Schema<ChatSession>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16142,7 +16176,7 @@ export const setDocCommentResolved: API.OperationMethod<
   SetDocCommentResolvedError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6976, __c436, 0) as any as S.Schema<SetDocCommentResolvedRequest>,
+  input: __S(6992, __c437, 0) as any as S.Schema<SetDocCommentResolvedRequest>,
   output: __S(7424, __c464, 0) as any as S.Schema<DocComment>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16160,7 +16194,7 @@ export const setIssuePRAutoComplete: API.OperationMethod<
   SetIssuePRAutoCompleteError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6992, __c437, 0) as any as S.Schema<SetIssuePRAutoCompleteRequest>,
+  input: __S(7040, __c440, 0) as any as S.Schema<SetIssuePRAutoCompleteRequest>,
   output: __S(2691, __c168, 3) as any as S.Schema<IssuePullRequestsResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16177,8 +16211,8 @@ export const setIssueProperty: API.OperationMethod<
   SetIssuePropertyError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7040, __c440, 0) as any as S.Schema<SetIssuePropertyRequest>,
-  output: __S(7056, __c441, 0) as any as S.Schema<IssuePropertiesResponse>,
+  input: __S(7056, __c441, 0) as any as S.Schema<SetIssuePropertyRequest>,
+  output: __S(7072, __c442, 0) as any as S.Schema<IssuePropertiesResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -16194,7 +16228,7 @@ export const setMemberProjects: API.OperationMethod<
   SetMemberProjectsError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7072, __c442, 0) as any as S.Schema<SetMemberProjectsRequest>,
+  input: __S(7088, __c443, 0) as any as S.Schema<SetMemberProjectsRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<MemberWithUser>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16211,8 +16245,8 @@ export const setPluginEnabled: API.OperationMethod<
   SetPluginEnabledError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7088, __c443, 0) as any as S.Schema<SetPluginEnabledRequest>,
-  output: __S(9175, __c573, 7) as any as S.Schema<PluginInstallation>,
+  input: __S(7104, __c444, 0) as any as S.Schema<SetPluginEnabledRequest>,
+  output: __S(9191, __c574, 7) as any as S.Schema<PluginInstallation>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -16229,7 +16263,7 @@ export const setProjectWorkflow: API.OperationMethod<
   SetProjectWorkflowError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7104, __c444, 0) as any as S.Schema<SetProjectWorkflowRequest>,
+  input: __S(7120, __c445, 0) as any as S.Schema<SetProjectWorkflowRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<SetProjectWorkflowResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16247,8 +16281,8 @@ export const setWorkflowHandoff: API.OperationMethod<
   SetWorkflowHandoffError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7120, __c445, 0) as any as S.Schema<SetWorkflowHandoffRequest>,
-  output: __S(8371, __c523, 3) as any as S.Schema<IssueWorkflow>,
+  input: __S(7136, __c446, 0) as any as S.Schema<SetWorkflowHandoffRequest>,
+  output: __S(8387, __c524, 3) as any as S.Schema<IssueWorkflow>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -16264,8 +16298,8 @@ export const setWorkspacePinned: API.OperationMethod<
   SetWorkspacePinnedError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7136, __c446, 0) as any as S.Schema<SetWorkspacePinnedRequest>,
-  output: __S(7137, __c446, 1) as any as S.Schema<SetWorkspacePinnedResponse>,
+  input: __S(7152, __c447, 0) as any as S.Schema<SetWorkspacePinnedRequest>,
+  output: __S(7153, __c447, 1) as any as S.Schema<SetWorkspacePinnedResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -16281,8 +16315,8 @@ export const snoozeInbox: API.OperationMethod<
   SnoozeInboxError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7152, __c447, 0) as any as S.Schema<SnoozeInboxRequest>,
-  output: __S(7153, __c447, 1) as any as S.Schema<SnoozeInboxResponse>,
+  input: __S(7168, __c448, 0) as any as S.Schema<SnoozeInboxRequest>,
+  output: __S(7169, __c448, 1) as any as S.Schema<SnoozeInboxResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -16299,7 +16333,7 @@ export const startIssueEnvironment: API.OperationMethod<
   StartIssueEnvironmentError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7168, __c448, 0) as any as S.Schema<StartIssueEnvironmentRequest>,
+  input: __S(7184, __c449, 0) as any as S.Schema<StartIssueEnvironmentRequest>,
   output: __S(1344, __c84, 0) as any as S.Schema<IssueEnvironmentCommand>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16316,8 +16350,8 @@ export const startMikaOnboarding: API.OperationMethod<
   StartMikaOnboardingError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7184, __c449, 0) as any as S.Schema<StartMikaOnboardingRequest>,
-  output: __S(7185, __c449, 1) as any as S.Schema<StartMikaOnboardingResponse>,
+  input: __S(7200, __c450, 0) as any as S.Schema<StartMikaOnboardingRequest>,
+  output: __S(7201, __c450, 1) as any as S.Schema<StartMikaOnboardingResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -16333,7 +16367,7 @@ export const startWorkspaceTrial: API.OperationMethod<
   StartWorkspaceTrialError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7200, __c450, 0) as any as S.Schema<StartWorkspaceTrialRequest>,
+  input: __S(7248, __c453, 0) as any as S.Schema<StartWorkspaceTrialRequest>,
   output: __S(2377, __c148, 9) as any as S.Schema<StartWorkspaceTrialResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16351,7 +16385,7 @@ export const stopIssueEnvironment: API.OperationMethod<
   StopIssueEnvironmentError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7248, __c453, 0) as any as S.Schema<StopIssueEnvironmentRequest>,
+  input: __S(7264, __c454, 0) as any as S.Schema<StopIssueEnvironmentRequest>,
   output: __S(1344, __c84, 0) as any as S.Schema<IssueEnvironmentCommand>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16368,7 +16402,7 @@ export const stopQoderConnection: API.OperationMethod<
   StopQoderConnectionError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7264, __c454, 0) as any as S.Schema<StopQoderConnectionRequest>,
+  input: __S(7280, __c455, 0) as any as S.Schema<StopQoderConnectionRequest>,
   output: __S(7616, __c476, 0) as any as S.Schema<StopQoderConnectionResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16385,7 +16419,7 @@ export const subscribeToIssue: API.OperationMethod<
   SubscribeToIssueError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7280, __c455, 0) as any as S.Schema<SubscribeToIssueRequest>,
+  input: __S(7296, __c456, 0) as any as S.Schema<SubscribeToIssueRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<SubscribeToIssueResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16402,7 +16436,7 @@ export const subscribeToProject: API.OperationMethod<
   SubscribeToProjectError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7296, __c456, 0) as any as S.Schema<SubscribeToProjectRequest>,
+  input: __S(7312, __c457, 0) as any as S.Schema<SubscribeToProjectRequest>,
   output: __S(1776, __c111, 0) as any as S.Schema<ProjectSubscription>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16420,8 +16454,8 @@ export const switchAgentBuilderRuntime: API.OperationMethod<
   SwitchAgentBuilderRuntimeError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7312, __c457, 0) as any as S.Schema<SwitchAgentBuilderRuntimeRequest>,
-  output: __S(7313, __c457, 1) as any as S.Schema<AgentBuilderRuntimeSwitch>,
+  input: __S(7328, __c458, 0) as any as S.Schema<SwitchAgentBuilderRuntimeRequest>,
+  output: __S(7329, __c458, 1) as any as S.Schema<AgentBuilderRuntimeSwitch>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -16437,7 +16471,7 @@ export const triggerAutopilot: API.OperationMethod<
   TriggerAutopilotError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7328, __c458, 0) as any as S.Schema<TriggerAutopilotRequest>,
+  input: __S(7344, __c459, 0) as any as S.Schema<TriggerAutopilotRequest>,
   output: __S(816, __c51, 0) as any as S.Schema<AutopilotRun>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16454,7 +16488,7 @@ export const triggerIssueWakeup: API.OperationMethod<
   TriggerIssueWakeupError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7344, __c459, 0) as any as S.Schema<TriggerIssueWakeupRequest>,
+  input: __S(7360, __c460, 0) as any as S.Schema<TriggerIssueWakeupRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<TriggerIssueWakeupResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16472,8 +16506,8 @@ export const triggerPreviewIssue: API.OperationMethod<
   TriggerPreviewIssueError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7360, __c460, 0) as any as S.Schema<TriggerPreviewIssueRequest>,
-  output: __S(7363, __c460, 3) as any as S.Schema<IssueTriggerPreview>,
+  input: __S(7376, __c461, 0) as any as S.Schema<TriggerPreviewIssueRequest>,
+  output: __S(7379, __c461, 3) as any as S.Schema<IssueTriggerPreview>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -16489,7 +16523,7 @@ export const unarchiveInbox: API.OperationMethod<
   UnarchiveInboxError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7376, __c461, 0) as any as S.Schema<UnarchiveInboxRequest>,
+  input: __S(7392, __c462, 0) as any as S.Schema<UnarchiveInboxRequest>,
   output: __S(752, __c47, 0) as any as S.Schema<InboxItem>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16506,8 +16540,8 @@ export const unbindAgentsAndDeleteRuntime: API.OperationMethod<
   UnbindAgentsAndDeleteRuntimeError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7392, __c462, 0) as any as S.Schema<UnbindAgentsAndDeleteRuntimeRequest>,
-  output: __S(7393, __c462, 1) as any as S.Schema<UnbindAgentsAndDeleteRuntimeResponse>,
+  input: __S(7440, __c465, 0) as any as S.Schema<UnbindAgentsAndDeleteRuntimeRequest>,
+  output: __S(7441, __c465, 1) as any as S.Schema<UnbindAgentsAndDeleteRuntimeResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -16524,7 +16558,7 @@ export const undoUnsubscribeFromIssue: API.OperationMethod<
   UndoUnsubscribeFromIssueError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7440, __c465, 0) as any as S.Schema<UndoUnsubscribeFromIssueRequest>,
+  input: __S(7456, __c466, 0) as any as S.Schema<UndoUnsubscribeFromIssueRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<UndoUnsubscribeFromIssueResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16541,7 +16575,7 @@ export const uninstallPlugin: API.OperationMethod<
   UninstallPluginError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7456, __c466, 0) as any as S.Schema<UninstallPluginRequest>,
+  input: __S(7472, __c467, 0) as any as S.Schema<UninstallPluginRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<UninstallPluginResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16559,7 +16593,7 @@ export const unlinkIssuePullRequest: API.OperationMethod<
   UnlinkIssuePullRequestError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7472, __c467, 0) as any as S.Schema<UnlinkIssuePullRequestRequest>,
+  input: __S(7488, __c468, 0) as any as S.Schema<UnlinkIssuePullRequestRequest>,
   output: __S(2691, __c168, 3) as any as S.Schema<IssuePullRequestsResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16576,7 +16610,7 @@ export const unpinChatAgent: API.OperationMethod<
   UnpinChatAgentError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7488, __c468, 0) as any as S.Schema<UnpinChatAgentRequest>,
+  input: __S(7504, __c469, 0) as any as S.Schema<UnpinChatAgentRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<UnpinChatAgentResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16593,7 +16627,7 @@ export const unpinComment: API.OperationMethod<
   UnpinCommentError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7504, __c469, 0) as any as S.Schema<UnpinCommentRequest>,
+  input: __S(7520, __c470, 0) as any as S.Schema<UnpinCommentRequest>,
   output: __S(6656, __c416, 0) as any as S.Schema<Comment>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16610,7 +16644,7 @@ export const unresolveComment: API.OperationMethod<
   UnresolveCommentError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7520, __c470, 0) as any as S.Schema<UnresolveCommentRequest>,
+  input: __S(7536, __c471, 0) as any as S.Schema<UnresolveCommentRequest>,
   output: __S(6656, __c416, 0) as any as S.Schema<Comment>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16627,8 +16661,8 @@ export const unsetIssueProperty: API.OperationMethod<
   UnsetIssuePropertyError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7536, __c471, 0) as any as S.Schema<UnsetIssuePropertyRequest>,
-  output: __S(7056, __c441, 0) as any as S.Schema<IssuePropertiesResponse>,
+  input: __S(7552, __c472, 0) as any as S.Schema<UnsetIssuePropertyRequest>,
+  output: __S(7072, __c442, 0) as any as S.Schema<IssuePropertiesResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -16644,8 +16678,8 @@ export const unsnoozeInbox: API.OperationMethod<
   UnsnoozeInboxError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7552, __c472, 0) as any as S.Schema<UnsnoozeInboxRequest>,
-  output: __S(7553, __c472, 1) as any as S.Schema<UnsnoozeInboxResponse>,
+  input: __S(7568, __c473, 0) as any as S.Schema<UnsnoozeInboxRequest>,
+  output: __S(7569, __c473, 1) as any as S.Schema<UnsnoozeInboxResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -16661,7 +16695,7 @@ export const unsubscribeFromProject: API.OperationMethod<
   UnsubscribeFromProjectError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7568, __c473, 0) as any as S.Schema<UnsubscribeFromProjectRequest>,
+  input: __S(7584, __c474, 0) as any as S.Schema<UnsubscribeFromProjectRequest>,
   output: __S(1776, __c111, 0) as any as S.Schema<ProjectSubscription>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16678,8 +16712,8 @@ export const updateAgent: API.OperationMethod<
   UpdateAgentError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7584, __c474, 0) as any as S.Schema<UpdateAgentRequest>,
-  output: __S(9376, __c586, 0) as any as S.Schema<Agent>,
+  input: __S(7632, __c477, 0) as any as S.Schema<UpdateAgentRequest>,
+  output: __S(9392, __c587, 0) as any as S.Schema<Agent>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -16695,7 +16729,7 @@ export const updateAgentApps: API.OperationMethod<
   UpdateAgentAppsError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7634, __c477, 2) as any as S.Schema<UpdateAgentAppsRequest>,
+  input: __S(7650, __c478, 2) as any as S.Schema<UpdateAgentAppsRequest>,
   output: __S(2720, __c170, 0) as any as S.Schema<UpdateAgentAppsResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16713,7 +16747,7 @@ export const updateAgentEnv: API.OperationMethod<
   UpdateAgentEnvError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7648, __c478, 0) as any as S.Schema<UpdateAgentEnvRequest>,
+  input: __S(7664, __c479, 0) as any as S.Schema<UpdateAgentEnvRequest>,
   output: __S(512, __c32, 0) as any as S.Schema<AgentEnvResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16730,8 +16764,8 @@ export const updateAppRules: API.OperationMethod<
   UpdateAppRulesError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7666, __c479, 2) as any as S.Schema<UpdateAppRulesRequest>,
-  output: __S(7669, __c479, 5) as any as S.Schema<UpdateAppRulesResponse>,
+  input: __S(7682, __c480, 2) as any as S.Schema<UpdateAppRulesRequest>,
+  output: __S(7685, __c480, 5) as any as S.Schema<UpdateAppRulesResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -16747,8 +16781,8 @@ export const updateAppSettings: API.OperationMethod<
   UpdateAppSettingsError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7680, __c480, 0) as any as S.Schema<UpdateAppSettingsRequest>,
-  output: __S(7681, __c480, 1) as any as S.Schema<UpdateAppSettingsResponse>,
+  input: __S(7696, __c481, 0) as any as S.Schema<UpdateAppSettingsRequest>,
+  output: __S(7697, __c481, 1) as any as S.Schema<UpdateAppSettingsResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -16764,7 +16798,7 @@ export const updateAutopilot: API.OperationMethod<
   UpdateAutopilotError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7696, __c481, 0) as any as S.Schema<UpdateAutopilotRequest>,
+  input: __S(7712, __c482, 0) as any as S.Schema<UpdateAutopilotRequest>,
   output: __S(5618, __c351, 2) as any as S.Schema<Autopilot>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16781,7 +16815,7 @@ export const updateAutopilotTrigger: API.OperationMethod<
   UpdateAutopilotTriggerError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7712, __c482, 0) as any as S.Schema<UpdateAutopilotTriggerRequest>,
+  input: __S(7728, __c483, 0) as any as S.Schema<UpdateAutopilotTriggerRequest>,
   output: __S(5843, __c365, 3) as any as S.Schema<AutopilotTrigger>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16798,7 +16832,7 @@ export const updateChatSession: API.OperationMethod<
   UpdateChatSessionError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7728, __c483, 0) as any as S.Schema<UpdateChatSessionRequest>,
+  input: __S(7744, __c484, 0) as any as S.Schema<UpdateChatSessionRequest>,
   output: __S(6034, __c377, 2) as any as S.Schema<ChatSession>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16815,7 +16849,7 @@ export const updateComment: API.OperationMethod<
   UpdateCommentError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7744, __c484, 0) as any as S.Schema<UpdateCommentRequest>,
+  input: __S(7760, __c485, 0) as any as S.Schema<UpdateCommentRequest>,
   output: __S(6656, __c416, 0) as any as S.Schema<Comment>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16832,7 +16866,7 @@ export const updateDoc: API.OperationMethod<
   UpdateDocError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7760, __c485, 0) as any as S.Schema<UpdateDocRequest>,
+  input: __S(7776, __c486, 0) as any as S.Schema<UpdateDocRequest>,
   output: __S(7024, __c439, 0) as any as S.Schema<Doc>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16849,7 +16883,7 @@ export const updateInitiate: API.OperationMethod<
   UpdateInitiateError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7776, __c486, 0) as any as S.Schema<UpdateInitiateRequest>,
+  input: __S(7808, __c488, 0) as any as S.Schema<UpdateInitiateRequest>,
   output: __S(3344, __c209, 0) as any as S.Schema<RuntimeUpdate>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16866,7 +16900,7 @@ export const updateIssue: API.OperationMethod<
   UpdateIssueError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7808, __c488, 0) as any as S.Schema<UpdateIssueRequest>,
+  input: __S(7824, __c489, 0) as any as S.Schema<UpdateIssueRequest>,
   output: __S(8016, __c501, 0) as any as S.Schema<Issue>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16883,7 +16917,7 @@ export const updateIssueStatus: API.OperationMethod<
   UpdateIssueStatusError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7824, __c489, 0) as any as S.Schema<UpdateIssueStatusRequest>,
+  input: __S(7840, __c490, 0) as any as S.Schema<UpdateIssueStatusRequest>,
   output: __S(976, __c61, 0) as any as S.Schema<IssueStatusEntry>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16900,7 +16934,7 @@ export const updateIssueSystemWakeup: API.OperationMethod<
   UpdateIssueSystemWakeupError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7840, __c490, 0) as any as S.Schema<UpdateIssueSystemWakeupRequest>,
+  input: __S(7856, __c491, 0) as any as S.Schema<UpdateIssueSystemWakeupRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<UpdateIssueSystemWakeupResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16917,8 +16951,8 @@ export const updateIssueView: API.OperationMethod<
   UpdateIssueViewError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7856, __c491, 0) as any as S.Schema<UpdateIssueViewRequest>,
-  output: __S(8320, __c520, 0) as any as S.Schema<UpdateIssueViewResponse>,
+  input: __S(7872, __c492, 0) as any as S.Schema<UpdateIssueViewRequest>,
+  output: __S(8336, __c521, 0) as any as S.Schema<UpdateIssueViewResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -16935,8 +16969,8 @@ export const updateIssueWorkflow: API.OperationMethod<
   UpdateIssueWorkflowError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7872, __c492, 0) as any as S.Schema<UpdateIssueWorkflowRequest>,
-  output: __S(8371, __c523, 3) as any as S.Schema<IssueWorkflow>,
+  input: __S(7888, __c493, 0) as any as S.Schema<UpdateIssueWorkflowRequest>,
+  output: __S(8387, __c524, 3) as any as S.Schema<IssueWorkflow>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -16952,7 +16986,7 @@ export const updateLabel: API.OperationMethod<
   UpdateLabelError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7888, __c493, 0) as any as S.Schema<UpdateLabelRequest>,
+  input: __S(7904, __c494, 0) as any as S.Schema<UpdateLabelRequest>,
   output: __S(1456, __c91, 0) as any as S.Schema<Label>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16965,7 +16999,7 @@ export const updateLabel: API.OperationMethod<
 export type UpdateMeError = MulticaOpError;
 export const updateMe: API.OperationMethod<UpdateMeRequest, User, UpdateMeError, MulticaOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(7904, __c494, 0) as any as S.Schema<UpdateMeRequest>,
+    input: __S(7920, __c495, 0) as any as S.Schema<UpdateMeRequest>,
     output: __S(4176, __c261, 0) as any as S.Schema<User>,
     errors: [],
     serviceErrors: MulticaServiceErrors,
@@ -16982,7 +17016,7 @@ export const updateMember: API.OperationMethod<
   UpdateMemberError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7920, __c495, 0) as any as S.Schema<UpdateMemberRequest>,
+  input: __S(7936, __c496, 0) as any as S.Schema<UpdateMemberRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<MemberWithUser>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -16999,7 +17033,7 @@ export const updateNotificationPreferences: API.OperationMethod<
   UpdateNotificationPreferencesError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7936, __c496, 0) as any as S.Schema<UpdateNotificationPreferencesRequest>,
+  input: __S(7952, __c497, 0) as any as S.Schema<UpdateNotificationPreferencesRequest>,
   output: __S(1633, __c102, 1) as any as S.Schema<NotificationPreferenceResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -17016,8 +17050,8 @@ export const updateProject: API.OperationMethod<
   UpdateProjectError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7952, __c497, 0) as any as S.Schema<UpdateProjectRequest>,
-  output: __S(8528, __c533, 0) as any as S.Schema<Project>,
+  input: __S(8032, __c502, 0) as any as S.Schema<UpdateProjectRequest>,
+  output: __S(8544, __c534, 0) as any as S.Schema<Project>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -17033,8 +17067,8 @@ export const updateProjectResource: API.OperationMethod<
   UpdateProjectResourceError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8032, __c502, 0) as any as S.Schema<UpdateProjectResourceRequest>,
-  output: __S(8624, __c539, 0) as any as S.Schema<ProjectResource>,
+  input: __S(8048, __c503, 0) as any as S.Schema<UpdateProjectResourceRequest>,
+  output: __S(8640, __c540, 0) as any as S.Schema<ProjectResource>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -17050,8 +17084,8 @@ export const updateProperty: API.OperationMethod<
   UpdatePropertyError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8048, __c503, 0) as any as S.Schema<UpdatePropertyRequest>,
-  output: __S(8659, __c541, 3) as any as S.Schema<IssueProperty>,
+  input: __S(8064, __c504, 0) as any as S.Schema<UpdatePropertyRequest>,
+  output: __S(8675, __c542, 3) as any as S.Schema<IssueProperty>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -17067,8 +17101,8 @@ export const updateQuickAction: API.OperationMethod<
   UpdateQuickActionError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8064, __c504, 0) as any as S.Schema<UpdateQuickActionRequest>,
-  output: __S(8688, __c543, 0) as any as S.Schema<QuickAction>,
+  input: __S(8080, __c505, 0) as any as S.Schema<UpdateQuickActionRequest>,
+  output: __S(8704, __c544, 0) as any as S.Schema<QuickAction>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -17084,7 +17118,7 @@ export const updateRuntime: API.OperationMethod<
   UpdateRuntimeError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8080, __c505, 0) as any as S.Schema<UpdateRuntimeRequest>,
+  input: __S(8096, __c506, 0) as any as S.Schema<UpdateRuntimeRequest>,
   output: __S(4624, __c289, 0) as any as S.Schema<RuntimeDevice>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -17101,8 +17135,8 @@ export const updateRuntimeProfile: API.OperationMethod<
   UpdateRuntimeProfileError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8096, __c506, 0) as any as S.Schema<UpdateRuntimeProfileRequest>,
-  output: __S(8720, __c545, 0) as any as S.Schema<RuntimeProfile>,
+  input: __S(8112, __c507, 0) as any as S.Schema<UpdateRuntimeProfileRequest>,
+  output: __S(8736, __c546, 0) as any as S.Schema<RuntimeProfile>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -17118,8 +17152,8 @@ export const updateSkill: API.OperationMethod<
   UpdateSkillError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8112, __c507, 0) as any as S.Schema<UpdateSkillRequest>,
-  output: __S(8786, __c549, 2) as any as S.Schema<Skill>,
+  input: __S(8128, __c508, 0) as any as S.Schema<UpdateSkillRequest>,
+  output: __S(8802, __c550, 2) as any as S.Schema<Skill>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -17135,8 +17169,8 @@ export const updateSquad: API.OperationMethod<
   UpdateSquadError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8128, __c508, 0) as any as S.Schema<UpdateSquadRequest>,
-  output: __S(8834, __c552, 2) as any as S.Schema<Squad>,
+  input: __S(8144, __c509, 0) as any as S.Schema<UpdateSquadRequest>,
+  output: __S(8850, __c553, 2) as any as S.Schema<Squad>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -17152,8 +17186,8 @@ export const updateSquadMemberRole: API.OperationMethod<
   UpdateSquadMemberRoleError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8144, __c509, 0) as any as S.Schema<UpdateSquadMemberRoleRequest>,
-  output: __S(8592, __c537, 0) as any as S.Schema<SquadMember>,
+  input: __S(8160, __c510, 0) as any as S.Schema<UpdateSquadMemberRoleRequest>,
+  output: __S(8608, __c538, 0) as any as S.Schema<SquadMember>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -17169,8 +17203,8 @@ export const updateWorkspace: API.OperationMethod<
   UpdateWorkspaceError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8160, __c510, 0) as any as S.Schema<UpdateWorkspaceRequest>,
-  output: __S(8866, __c554, 2) as any as S.Schema<Workspace>,
+  input: __S(8176, __c511, 0) as any as S.Schema<UpdateWorkspaceRequest>,
+  output: __S(8882, __c555, 2) as any as S.Schema<Workspace>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -17187,7 +17221,7 @@ export const updateWorkspaceMcpServer: API.OperationMethod<
   UpdateWorkspaceMcpServerError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8176, __c511, 0) as any as S.Schema<UpdateWorkspaceMcpServerRequest>,
+  input: __S(8208, __c513, 0) as any as S.Schema<UpdateWorkspaceMcpServerRequest>,
   output: __S(80, __c5, 0) as any as S.Schema<WorkspaceMcpServer>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -17204,7 +17238,7 @@ export const updateWorkspaceSystemWakeup: API.OperationMethod<
   UpdateWorkspaceSystemWakeupError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8208, __c513, 0) as any as S.Schema<UpdateWorkspaceSystemWakeupRequest>,
+  input: __S(8224, __c514, 0) as any as S.Schema<UpdateWorkspaceSystemWakeupRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<UpdateWorkspaceSystemWakeupResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -17221,7 +17255,7 @@ export const upsertClientUsage: API.OperationMethod<
   UpsertClientUsageError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8225, __c514, 1) as any as S.Schema<UpsertClientUsageRequest>,
+  input: __S(8241, __c515, 1) as any as S.Schema<UpsertClientUsageRequest>,
   output: __S(2320, __c145, 0) as any as S.Schema<UpsertClientUsageResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -17238,7 +17272,7 @@ export const verifyCode: API.OperationMethod<
   VerifyCodeError,
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8240, __c515, 0) as any as S.Schema<VerifyCodeRequest>,
+  input: __S(8256, __c516, 0) as any as S.Schema<VerifyCodeRequest>,
   output: __S(5120, __c320, 0) as any as S.Schema<LoginResponse>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
@@ -18014,7 +18048,7 @@ function __c45(j: number): any {
           received_at: S.String,
           last_attempt_at: S.String,
           created_at: S.String,
-          selected_headers: S.optional(S.NullOr(__S(8960, __c560, 0))),
+          selected_headers: S.optional(S.NullOr(__S(8976, __c561, 0))),
           raw_body: S.optional(S.NullOr(S.String)),
           response_body: S.optional(S.NullOr(S.String)),
         }),
@@ -18835,7 +18869,7 @@ function __c79(j: number): any {
           target_skill_id: S.optional(S.String),
           supports_conflict: S.optional(S.Boolean),
           status: S.String,
-          skill: S.optional(__S(8786, __c549, 2)),
+          skill: S.optional(__S(8802, __c550, 2)),
           conflict: S.optional(__S(1264, __c79, 0)),
           error: S.optional(S.String),
           created_at: S.String,
@@ -19914,7 +19948,7 @@ function __c125(j: number): any {
           created_at: S.String,
           description: S.String,
           content: S.String,
-          files: __S(8801, __c550, 1),
+          files: __S(8817, __c551, 1),
         }),
       ).annotate({ identifier: "SkillVersion" });
   }
@@ -21012,7 +21046,7 @@ function __c172(j: number): any {
           name: S.String,
           description: S.String,
           instructions: S.String,
-          conversation_starters: __S(9393, __c587, 1),
+          conversation_starters: __S(9409, __c588, 1),
           avatar_url: S.NullOr(S.String),
           model: S.String,
           thinking_level: S.String,
@@ -21230,7 +21264,7 @@ function __c180(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/agents", code: 200 })),
       ).annotate({ identifier: "ListAgentsRequest" });
     case 1:
-      return S.Array(__S(9376, __c586, 0));
+      return S.Array(__S(9392, __c587, 0));
     case 2:
       return S.suspend(() => __S(2881, __c180, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListAgentsResponse",
@@ -21257,7 +21291,7 @@ function __c182(j: number): any {
           workspace_id: S.String,
           name: S.String,
           description: S.String,
-          config: __S(8960, __c560, 0),
+          config: __S(8976, __c561, 0),
           created_by: S.NullOr(S.String),
           created_at: S.String,
           updated_at: S.String,
@@ -21354,7 +21388,7 @@ function __c185(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/app-requests", code: 200 })),
       ).annotate({ identifier: "ListAppRequestsRequest" });
     case 1:
-      return S.Array(__S(8928, __c558, 0));
+      return S.Array(__S(8944, __c559, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -21766,7 +21800,7 @@ function __c203(j: number): any {
           title: S.String,
           instruction: S.String,
           kind: S.String,
-          condition: S.optional(S.NullOr(__S(8960, __c560, 0))),
+          condition: S.optional(S.NullOr(__S(8976, __c561, 0))),
           interval_seconds: S.NullOr(S.Number),
           fire_at: S.NullOr(S.String),
           next_eval_at: S.String,
@@ -21996,7 +22030,7 @@ function __c213(j: number): any {
           balance_after: S.Number,
           reference_id: S.String,
           description: S.String,
-          metadata: __S(8960, __c560, 0),
+          metadata: __S(8976, __c561, 0),
           created_at: S.String,
         }),
       ).annotate({ identifier: "BillingTransaction" });
@@ -23199,7 +23233,7 @@ function __c254(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/issue-workflows", code: 200 })),
       ).annotate({ identifier: "ListIssueWorkflowsRequest" });
     case 1:
-      return S.Array(__S(8371, __c523, 3));
+      return S.Array(__S(8387, __c524, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -23334,7 +23368,7 @@ function __c261(j: number): any {
           email: S.String,
           avatar_url: S.NullOr(S.String),
           onboarded_at: S.NullOr(S.String),
-          onboarding_questionnaire: __S(8960, __c560, 0),
+          onboarding_questionnaire: __S(8976, __c561, 0),
           language: S.NullOr(S.String),
           profile_description: S.String,
           timezone: S.NullOr(S.String),
@@ -23371,7 +23405,7 @@ function __c263(j: number): any {
 function __c264(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(8432, __c527, 0));
+      return S.Array(__S(8448, __c528, 0));
     case 1:
       return S.suspend(() => __S(4224, __c264, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListMyInvitationsResponse",
@@ -23466,7 +23500,7 @@ function __c268(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/pins", code: 200 })),
       ).annotate({ identifier: "ListPinsRequest" });
     case 1:
-      return S.Array(__S(8496, __c531, 0));
+      return S.Array(__S(8512, __c532, 0));
     case 2:
       return S.suspend(() => __S(4289, __c268, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListPinsResponse",
@@ -23483,7 +23517,7 @@ function __c269(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/workspaces/{workspaceId}/plugins", code: 200 })),
       ).annotate({ identifier: "ListPluginInstallationsRequest" });
     case 1:
-      return S.Array(__S(9175, __c573, 7));
+      return S.Array(__S(9191, __c574, 7));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -23702,7 +23736,7 @@ function __c276(j: number): any {
           actor_type: S.String,
           actor_id: S.String,
           action: S.String,
-          details: __S(8960, __c560, 0),
+          details: __S(8976, __c561, 0),
           created_at: S.String,
         }),
       ).annotate({ identifier: "ProjectActivityEntry" });
@@ -23726,7 +23760,7 @@ function __c277(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/project-folders", code: 200 })),
       ).annotate({ identifier: "ListProjectFoldersRequest" });
     case 1:
-      return S.Array(__S(8560, __c535, 0));
+      return S.Array(__S(8576, __c536, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -23755,7 +23789,7 @@ function __c278(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/projects/{projectId}/resources", code: 200 })),
       ).annotate({ identifier: "ListProjectResourcesRequest" });
     case 1:
-      return S.Array(__S(8624, __c539, 0));
+      return S.Array(__S(8640, __c540, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -23776,7 +23810,7 @@ function __c279(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/projects", code: 200 })),
       ).annotate({ identifier: "ListProjectsRequest" });
     case 1:
-      return S.Array(__S(8528, __c533, 0));
+      return S.Array(__S(8544, __c534, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -23797,7 +23831,7 @@ function __c280(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/properties", code: 200 })),
       ).annotate({ identifier: "ListPropertiesRequest" });
     case 1:
-      return S.Array(__S(8659, __c541, 3));
+      return S.Array(__S(8675, __c542, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -23843,7 +23877,7 @@ function __c283(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/quick-actions", code: 200 })),
       ).annotate({ identifier: "ListQuickActionsRequest" });
     case 1:
-      return S.Array(__S(8688, __c543, 0));
+      return S.Array(__S(8704, __c544, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -23868,7 +23902,7 @@ function __c284(j: number): any {
         ),
       ).annotate({ identifier: "ListRuntimeProfilesRequest" });
     case 1:
-      return S.Array(__S(8720, __c545, 0));
+      return S.Array(__S(8736, __c546, 0));
     case 2:
       return S.suspend(() => __S(4545, __c284, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListRuntimeProfilesResponse",
@@ -23911,7 +23945,7 @@ function __c287(j: number): any {
           workspaceId: S.String.pipe(T.Label()),
           installationId: S.String.pipe(T.Label()),
           xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
-          values: __S(8960, __c560, 0),
+          values: __S(8976, __c561, 0),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -23955,7 +23989,7 @@ function __c289(j: number): any {
           launch_header: S.String,
           status: S.String,
           device_info: S.String,
-          metadata: __S(8960, __c560, 0),
+          metadata: __S(8976, __c561, 0),
           owner_id: S.NullOr(S.String),
           visibility: S.String,
           shared_with: S.optional(__S(16, __c1, 0)),
@@ -23980,7 +24014,7 @@ function __c290(j: number): any {
         ),
       ).annotate({ identifier: "ListShareLinksRequest" });
     case 1:
-      return S.Array(__S(8752, __c547, 0));
+      return S.Array(__S(8768, __c548, 0));
     case 2:
       return S.suspend(() => __S(4641, __c290, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListShareLinksResponse",
@@ -24112,7 +24146,7 @@ function __c296(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/squads/{squadId}/members", code: 200 })),
       ).annotate({ identifier: "ListSquadMembersRequest" });
     case 1:
-      return S.Array(__S(8592, __c537, 0));
+      return S.Array(__S(8608, __c538, 0));
     case 2:
       return S.suspend(() => __S(4737, __c296, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListSquadMembersResponse",
@@ -24128,7 +24162,7 @@ function __c297(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/squads", code: 200 })),
       ).annotate({ identifier: "ListSquadsRequest" });
     case 1:
-      return S.Array(__S(8834, __c552, 2));
+      return S.Array(__S(8850, __c553, 2));
     case 2:
       return S.suspend(() => __S(4753, __c297, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListSquadsResponse",
@@ -24217,7 +24251,7 @@ function __c301(j: number): any {
           type: S.String,
           tool: S.optional(S.String),
           content: S.optional(S.String),
-          input: S.optional(__S(8960, __c560, 0)),
+          input: S.optional(__S(8976, __c561, 0)),
           output: S.optional(S.String),
           output_truncated: S.optional(S.Boolean),
           created_at: S.optional(S.String),
@@ -24311,7 +24345,7 @@ function __c305(j: number): any {
           actor_name: S.optional(S.String),
           actor_avatar_url: S.optional(S.String),
           action: S.optional(S.String),
-          details: S.optional(__S(8960, __c560, 0)),
+          details: S.optional(__S(8976, __c561, 0)),
           content: S.optional(S.String),
           parent_id: S.optional(S.NullOr(S.String)),
           updated_at: S.optional(S.String),
@@ -24504,7 +24538,7 @@ function __c312(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/workspaces", code: 200 })),
       ).annotate({ identifier: "ListWorkspacesRequest" });
     case 1:
-      return S.Array(__S(8866, __c554, 2));
+      return S.Array(__S(8882, __c555, 2));
     case 2:
       return S.suspend(() => __S(4993, __c312, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListWorkspacesResponse",
@@ -24770,10 +24804,10 @@ function __c327(j: number): any {
           name: S.String,
           description: S.optional(S.String),
           instructions: S.optional(S.String),
-          conversation_starters: S.optional(__S(9393, __c587, 1)),
+          conversation_starters: S.optional(__S(9409, __c588, 1)),
           avatar_url: S.optional(S.String),
           runtime_id: S.String,
-          runtime_config: S.optional(__S(8960, __c560, 0)),
+          runtime_config: S.optional(__S(8976, __c561, 0)),
           custom_env: S.optional(__S(768, __c48, 0)),
           custom_args: S.optional(__S(16, __c1, 0)),
           visibility: S.optional(S.String),
@@ -24851,7 +24885,7 @@ function __c332(j: number): any {
       return S.suspend(() =>
         S.Struct({
           xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
-          questionnaire: S.optional(__S(8960, __c560, 0)),
+          questionnaire: S.optional(__S(8976, __c561, 0)),
         }).pipe(T.Http({ method: "PATCH", uri: "/api/me/onboarding", code: 200 })),
       ).annotate({ identifier: "PatchOnboardingRequest" });
   }
@@ -24985,7 +25019,7 @@ function __c338(j: number): any {
           key: S.String,
           name: S.String,
           triggers: __S(5410, __c338, 2),
-          schedule: S.optional(__S(9154, __c572, 2)),
+          schedule: S.optional(__S(9170, __c573, 2)),
         }),
       ).annotate({ identifier: "PluginManifestSummaryContributesHooksItem" });
     case 4:
@@ -25012,7 +25046,7 @@ function __c338(j: number): any {
         S.Struct({
           manifest: __S(5414, __c338, 6),
           scopes: __S(16, __c1, 0),
-          config_schema: __S(9153, __c572, 1),
+          config_schema: __S(9169, __c573, 1),
           version_id: S.String,
           version: S.String,
           digest: S.String,
@@ -25260,7 +25294,7 @@ function __c347(j: number): any {
           xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
           scope_type: S.String,
           scope_id: S.optional(S.NullOr(S.String)),
-          prefs: __S(8960, __c560, 0),
+          prefs: __S(8976, __c561, 0),
         }).pipe(T.Http({ method: "PUT", uri: "/api/issue-view-preferences", code: 200 })),
       ).annotate({ identifier: "PutIssueViewPreferenceRequest" });
   }
@@ -25545,6 +25579,7 @@ function __c363(j: number): any {
           timezone: S.optional(S.String),
           label: S.optional(S.String),
           event_filters: S.optional(__S(5842, __c365, 2)),
+          provider: S.optional(S.String),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/autopilots/{autopilotId}/triggers", code: 200 }),
         ),
@@ -25592,8 +25627,11 @@ function __c365(j: number): any {
           timezone: S.NullOr(S.String),
           next_run_at: S.NullOr(S.String),
           webhook_token: S.NullOr(S.String).pipe(T.SensitiveValue({})),
-          webhook_path: S.optional(S.NullOr(S.String)),
-          webhook_url: S.optional(S.NullOr(S.String)),
+          webhook_path: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          webhook_url: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          provider: S.optional(S.NullOr(S.String)),
+          has_signing_secret: S.optional(S.Boolean),
+          signing_secret_hint: S.optional(S.NullOr(S.String)),
           label: S.NullOr(S.String),
           event_filters: S.optional(S.NullOr(__S(5842, __c365, 2))),
           last_fired_at: S.NullOr(S.String),
@@ -26393,7 +26431,7 @@ function __c413(j: number): any {
 function __c414(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(8288, __c518, 0));
+      return S.Array(__S(8304, __c519, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -26879,6 +26917,25 @@ function __c434(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          autopilotId: S.String.pipe(T.Label()),
+          triggerId: S.String.pipe(T.Label()),
+          xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
+          signing_secret: S.String.pipe(T.SensitiveValue({})),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/api/autopilots/{autopilotId}/triggers/{triggerId}/signing-secret",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "SetAutopilotTriggerSigningSecretRequest" });
+  }
+}
+function __c435(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String.pipe(T.Label()),
           xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
           archived: S.Boolean,
@@ -26886,7 +26943,7 @@ function __c434(j: number): any {
       ).annotate({ identifier: "SetChatSessionArchivedRequest" });
   }
 }
-function __c435(j: number): any {
+function __c436(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26898,7 +26955,7 @@ function __c435(j: number): any {
       ).annotate({ identifier: "SetChatSessionPinnedRequest" });
   }
 }
-function __c436(j: number): any {
+function __c437(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26915,20 +26972,6 @@ function __c436(j: number): any {
           }),
         ),
       ).annotate({ identifier: "SetDocCommentResolvedRequest" });
-  }
-}
-function __c437(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          issueId: S.String.pipe(T.Label()),
-          xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
-          disabled: S.Boolean,
-        }).pipe(
-          T.Http({ method: "PUT", uri: "/api/issues/{issueId}/pr-auto-complete", code: 200 }),
-        ),
-      ).annotate({ identifier: "SetIssuePRAutoCompleteRequest" });
   }
 }
 function __c438(j: number): any {
@@ -26973,6 +27016,20 @@ function __c440(j: number): any {
       return S.suspend(() =>
         S.Struct({
           issueId: S.String.pipe(T.Label()),
+          xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
+          disabled: S.Boolean,
+        }).pipe(
+          T.Http({ method: "PUT", uri: "/api/issues/{issueId}/pr-auto-complete", code: 200 }),
+        ),
+      ).annotate({ identifier: "SetIssuePRAutoCompleteRequest" });
+  }
+}
+function __c441(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          issueId: S.String.pipe(T.Label()),
           propertyId: S.String.pipe(T.Label()),
           xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
           value: S.Unknown,
@@ -26986,7 +27043,7 @@ function __c440(j: number): any {
       ).annotate({ identifier: "SetIssuePropertyRequest" });
   }
 }
-function __c441(j: number): any {
+function __c442(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26997,7 +27054,7 @@ function __c441(j: number): any {
       ).annotate({ identifier: "IssuePropertiesResponse" });
   }
 }
-function __c442(j: number): any {
+function __c443(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27016,7 +27073,7 @@ function __c442(j: number): any {
       ).annotate({ identifier: "SetMemberProjectsRequest" });
   }
 }
-function __c443(j: number): any {
+function __c444(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27035,7 +27092,7 @@ function __c443(j: number): any {
       ).annotate({ identifier: "SetPluginEnabledRequest" });
   }
 }
-function __c444(j: number): any {
+function __c445(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27049,7 +27106,7 @@ function __c444(j: number): any {
       ).annotate({ identifier: "SetProjectWorkflowRequest" });
   }
 }
-function __c445(j: number): any {
+function __c446(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27057,7 +27114,7 @@ function __c445(j: number): any {
           workflowId: S.String.pipe(T.Label()),
           statusKey: S.String.pipe(T.Label()),
           xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
-          handler: __S(8368, __c523, 0),
+          handler: __S(8384, __c524, 0),
           instructions: S.optional(S.String),
           next_status_key: S.optional(S.String),
           back_status_key: S.optional(S.String),
@@ -27071,7 +27128,7 @@ function __c445(j: number): any {
       ).annotate({ identifier: "SetWorkflowHandoffRequest" });
   }
 }
-function __c446(j: number): any {
+function __c447(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27089,7 +27146,7 @@ function __c446(j: number): any {
       ).annotate({ identifier: "SetWorkspacePinnedResponse" });
   }
 }
-function __c447(j: number): any {
+function __c448(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27108,7 +27165,7 @@ function __c447(j: number): any {
       ).annotate({ identifier: "SnoozeInboxResponse" });
   }
 }
-function __c448(j: number): any {
+function __c449(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27124,7 +27181,7 @@ function __c448(j: number): any {
       ).annotate({ identifier: "StartIssueEnvironmentRequest" });
   }
 }
-function __c449(j: number): any {
+function __c450(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27144,16 +27201,6 @@ function __c449(j: number): any {
           created_at: S.optional(S.String),
         }),
       ).annotate({ identifier: "StartMikaOnboardingResponse" });
-  }
-}
-function __c450(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
-        }).pipe(T.Http({ method: "POST", uri: "/api/cloud-subscriptions/trial", code: 200 })),
-      ).annotate({ identifier: "StartWorkspaceTrialRequest" });
   }
 }
 function __c451(j: number): any {
@@ -27180,6 +27227,16 @@ function __c453(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
+        }).pipe(T.Http({ method: "POST", uri: "/api/cloud-subscriptions/trial", code: 200 })),
+      ).annotate({ identifier: "StartWorkspaceTrialRequest" });
+  }
+}
+function __c454(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           issueId: S.String.pipe(T.Label()),
           environmentId: S.String.pipe(T.Label()),
           xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
@@ -27193,7 +27250,7 @@ function __c453(j: number): any {
       ).annotate({ identifier: "StopIssueEnvironmentRequest" });
   }
 }
-function __c454(j: number): any {
+function __c455(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27204,7 +27261,7 @@ function __c454(j: number): any {
       ).annotate({ identifier: "StopQoderConnectionRequest" });
   }
 }
-function __c455(j: number): any {
+function __c456(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27216,7 +27273,7 @@ function __c455(j: number): any {
       ).annotate({ identifier: "SubscribeToIssueRequest" });
   }
 }
-function __c456(j: number): any {
+function __c457(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27227,7 +27284,7 @@ function __c456(j: number): any {
       ).annotate({ identifier: "SubscribeToProjectRequest" });
   }
 }
-function __c457(j: number): any {
+function __c458(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27251,7 +27308,7 @@ function __c457(j: number): any {
       ).annotate({ identifier: "AgentBuilderRuntimeSwitch" });
   }
 }
-function __c458(j: number): any {
+function __c459(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27262,7 +27319,7 @@ function __c458(j: number): any {
       ).annotate({ identifier: "TriggerAutopilotRequest" });
   }
 }
-function __c459(j: number): any {
+function __c460(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27280,7 +27337,7 @@ function __c459(j: number): any {
       ).annotate({ identifier: "TriggerIssueWakeupRequest" });
   }
 }
-function __c460(j: number): any {
+function __c461(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27302,17 +27359,17 @@ function __c460(j: number): any {
         }),
       ).annotate({ identifier: "IssueTriggerPreviewItem" });
     case 2:
-      return S.Array(__S(7361, __c460, 1));
+      return S.Array(__S(7377, __c461, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          triggers: __S(7362, __c460, 2),
+          triggers: __S(7378, __c461, 2),
           total_count: S.Number,
         }),
       ).annotate({ identifier: "IssueTriggerPreview" });
   }
 }
-function __c461(j: number): any {
+function __c462(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27321,34 +27378,6 @@ function __c461(j: number): any {
           xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
         }).pipe(T.Http({ method: "POST", uri: "/api/inbox/{id}/unarchive", code: 200 })),
       ).annotate({ identifier: "UnarchiveInboxRequest" });
-  }
-}
-function __c462(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          runtimeId: S.String.pipe(T.Label()),
-          xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
-          expected_active_agent_ids: __S(16, __c1, 0),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/runtimes/{runtimeId}/unbind-agents-and-delete",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UnbindAgentsAndDeleteRuntimeRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          status: S.String,
-          agents_unbound: S.optional(S.Number),
-          agents_archived: S.optional(S.Number),
-          tasks_cancelled: S.Number,
-          autopilots_paused: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "UnbindAgentsAndDeleteRuntimeResponse" });
   }
 }
 function __c463(j: number): any {
@@ -27395,6 +27424,34 @@ function __c465(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          runtimeId: S.String.pipe(T.Label()),
+          xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
+          expected_active_agent_ids: __S(16, __c1, 0),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/runtimes/{runtimeId}/unbind-agents-and-delete",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UnbindAgentsAndDeleteRuntimeRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.String,
+          agents_unbound: S.optional(S.Number),
+          agents_archived: S.optional(S.Number),
+          tasks_cancelled: S.Number,
+          autopilots_paused: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "UnbindAgentsAndDeleteRuntimeResponse" });
+  }
+}
+function __c466(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           issueId: S.String.pipe(T.Label()),
           xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
         }).pipe(
@@ -27403,7 +27460,7 @@ function __c465(j: number): any {
       ).annotate({ identifier: "UndoUnsubscribeFromIssueRequest" });
   }
 }
-function __c466(j: number): any {
+function __c467(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27421,7 +27478,7 @@ function __c466(j: number): any {
       ).annotate({ identifier: "UninstallPluginRequest" });
   }
 }
-function __c467(j: number): any {
+function __c468(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27439,7 +27496,7 @@ function __c467(j: number): any {
       ).annotate({ identifier: "UnlinkIssuePullRequestRequest" });
   }
 }
-function __c468(j: number): any {
+function __c469(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27450,7 +27507,7 @@ function __c468(j: number): any {
       ).annotate({ identifier: "UnpinChatAgentRequest" });
   }
 }
-function __c469(j: number): any {
+function __c470(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27461,7 +27518,7 @@ function __c469(j: number): any {
       ).annotate({ identifier: "UnpinCommentRequest" });
   }
 }
-function __c470(j: number): any {
+function __c471(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27472,7 +27529,7 @@ function __c470(j: number): any {
       ).annotate({ identifier: "UnresolveCommentRequest" });
   }
 }
-function __c471(j: number): any {
+function __c472(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27490,7 +27547,7 @@ function __c471(j: number): any {
       ).annotate({ identifier: "UnsetIssuePropertyRequest" });
   }
 }
-function __c472(j: number): any {
+function __c473(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27508,7 +27565,7 @@ function __c472(j: number): any {
       ).annotate({ identifier: "UnsnoozeInboxResponse" });
   }
 }
-function __c473(j: number): any {
+function __c474(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27517,36 +27574,6 @@ function __c473(j: number): any {
           xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
         }).pipe(T.Http({ method: "DELETE", uri: "/api/projects/{id}/subscription", code: 200 })),
       ).annotate({ identifier: "UnsubscribeFromProjectRequest" });
-  }
-}
-function __c474(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
-          name: S.optional(S.String),
-          description: S.optional(S.String),
-          instructions: S.optional(S.String),
-          tool_details_visibility: S.optional(S.String),
-          conversation_starters: S.optional(__S(9393, __c587, 1)),
-          avatar_url: S.optional(S.String),
-          runtime_id: S.optional(S.String),
-          runtime_config: S.optional(__S(8960, __c560, 0)),
-          custom_args: S.optional(__S(16, __c1, 0)),
-          mcp_config: S.optional(S.NullOr(S.Unknown)),
-          composio_toolkit_allowlist: S.optional(S.NullOr(__S(16, __c1, 0))),
-          visibility: S.optional(S.String),
-          permission_mode: S.optional(S.String),
-          invocation_targets: S.optional(__S(5249, __c328, 1)),
-          status: S.optional(S.String),
-          max_concurrent_tasks: S.optional(S.Number),
-          model: S.optional(S.String),
-          thinking_level: S.optional(S.String),
-          service_tier: S.optional(S.String),
-        }).pipe(T.Http({ method: "PUT", uri: "/api/agents/{id}", code: 200 })),
-      ).annotate({ identifier: "UpdateAgentRequest" });
   }
 }
 function __c475(j: number): any {
@@ -27574,24 +27601,54 @@ function __c477(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String.pipe(T.Label()),
+          xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
+          name: S.optional(S.String),
+          description: S.optional(S.String),
+          instructions: S.optional(S.String),
+          tool_details_visibility: S.optional(S.String),
+          conversation_starters: S.optional(__S(9409, __c588, 1)),
+          avatar_url: S.optional(S.String),
+          runtime_id: S.optional(S.String),
+          runtime_config: S.optional(__S(8976, __c561, 0)),
+          custom_args: S.optional(__S(16, __c1, 0)),
+          mcp_config: S.optional(S.NullOr(S.Unknown)),
+          composio_toolkit_allowlist: S.optional(S.NullOr(__S(16, __c1, 0))),
+          visibility: S.optional(S.String),
+          permission_mode: S.optional(S.String),
+          invocation_targets: S.optional(__S(5249, __c328, 1)),
+          status: S.optional(S.String),
+          max_concurrent_tasks: S.optional(S.Number),
+          model: S.optional(S.String),
+          thinking_level: S.optional(S.String),
+          service_tier: S.optional(S.String),
+        }).pipe(T.Http({ method: "PUT", uri: "/api/agents/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdateAgentRequest" });
+  }
+}
+function __c478(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           toolkit_slug: S.String,
           account_scope: S.String,
           level: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateAgentAppsRequestAppsItem" });
     case 1:
-      return S.Array(__S(7632, __c477, 0));
+      return S.Array(__S(7648, __c478, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           agentId: S.String.pipe(T.Label()),
           xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
-          apps: __S(7633, __c477, 1),
+          apps: __S(7649, __c478, 1),
         }).pipe(T.Http({ method: "PUT", uri: "/api/agents/{agentId}/apps", code: 200 })),
       ).annotate({ identifier: "UpdateAgentAppsRequest" });
   }
 }
-function __c478(j: number): any {
+function __c479(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27603,7 +27660,7 @@ function __c478(j: number): any {
       ).annotate({ identifier: "UpdateAgentEnvRequest" });
   }
 }
-function __c479(j: number): any {
+function __c480(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27613,14 +27670,14 @@ function __c479(j: number): any {
         }),
       ).annotate({ identifier: "UpdateAppRulesRequestRulesItem" });
     case 1:
-      return S.Array(__S(7664, __c479, 0));
+      return S.Array(__S(7680, __c480, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           toolkit_slug: S.optional(S.String.pipe(T.Query())),
           scope: S.optional(S.String.pipe(T.Query())),
           xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
-          rules: __S(7665, __c479, 1),
+          rules: __S(7681, __c480, 1),
         }).pipe(T.Http({ method: "PUT", uri: "/api/apps/rules", code: 200 })),
       ).annotate({ identifier: "UpdateAppRulesRequest" });
     case 3:
@@ -27633,16 +27690,16 @@ function __c479(j: number): any {
         }),
       ).annotate({ identifier: "AppRule" });
     case 4:
-      return S.Array(__S(7667, __c479, 3));
+      return S.Array(__S(7683, __c480, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          rules: __S(7668, __c479, 4),
+          rules: __S(7684, __c480, 4),
         }),
       ).annotate({ identifier: "UpdateAppRulesResponse" });
   }
 }
-function __c480(j: number): any {
+function __c481(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27661,7 +27718,7 @@ function __c480(j: number): any {
       ).annotate({ identifier: "UpdateAppSettingsResponse" });
   }
 }
-function __c481(j: number): any {
+function __c482(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27681,7 +27738,7 @@ function __c481(j: number): any {
       ).annotate({ identifier: "UpdateAutopilotRequest" });
   }
 }
-function __c482(j: number): any {
+function __c483(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27704,7 +27761,7 @@ function __c482(j: number): any {
       ).annotate({ identifier: "UpdateAutopilotTriggerRequest" });
   }
 }
-function __c483(j: number): any {
+function __c484(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27716,7 +27773,7 @@ function __c483(j: number): any {
       ).annotate({ identifier: "UpdateChatSessionRequest" });
   }
 }
-function __c484(j: number): any {
+function __c485(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27732,7 +27789,7 @@ function __c484(j: number): any {
       ).annotate({ identifier: "UpdateCommentRequest" });
   }
 }
-function __c485(j: number): any {
+function __c486(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27747,19 +27804,6 @@ function __c485(j: number): any {
           action_ref: S.optional(S.Number),
         }).pipe(T.Http({ method: "PATCH", uri: "/api/docs/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateDocRequest" });
-  }
-}
-function __c486(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          runtimeId: S.String.pipe(T.Label()),
-          xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
-          target_version: S.String,
-          queue_when_busy: S.Boolean,
-        }).pipe(T.Http({ method: "POST", uri: "/api/runtimes/{runtimeId}/update", code: 200 })),
-      ).annotate({ identifier: "UpdateInitiateRequest" });
   }
 }
 function __c487(j: number): any {
@@ -27805,6 +27849,19 @@ function __c488(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          runtimeId: S.String.pipe(T.Label()),
+          xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
+          target_version: S.String,
+          queue_when_busy: S.Boolean,
+        }).pipe(T.Http({ method: "POST", uri: "/api/runtimes/{runtimeId}/update", code: 200 })),
+      ).annotate({ identifier: "UpdateInitiateRequest" });
+  }
+}
+function __c489(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String.pipe(T.Label()),
           xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
           blocked_by: S.optional(__S(16, __c1, 0)),
@@ -27833,7 +27890,7 @@ function __c488(j: number): any {
       ).annotate({ identifier: "UpdateIssueRequest" });
   }
 }
-function __c489(j: number): any {
+function __c490(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27849,7 +27906,7 @@ function __c489(j: number): any {
       ).annotate({ identifier: "UpdateIssueStatusRequest" });
   }
 }
-function __c490(j: number): any {
+function __c491(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27865,7 +27922,7 @@ function __c490(j: number): any {
       ).annotate({ identifier: "UpdateIssueSystemWakeupRequest" });
   }
 }
-function __c491(j: number): any {
+function __c492(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27875,14 +27932,14 @@ function __c491(j: number): any {
           name: S.optional(S.String),
           visibility: S.optional(S.String),
           scope_variant: S.optional(S.NullOr(S.String)),
-          query: S.optional(__S(8960, __c560, 0)),
-          display: S.optional(__S(8960, __c560, 0)),
+          query: S.optional(__S(8976, __c561, 0)),
+          display: S.optional(__S(8976, __c561, 0)),
           expected_revision: S.Number,
         }).pipe(T.Http({ method: "PATCH", uri: "/api/issue-views/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateIssueViewRequest" });
   }
 }
-function __c492(j: number): any {
+function __c493(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27891,14 +27948,14 @@ function __c492(j: number): any {
           xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
           name: S.optional(S.String),
           description: S.optional(S.String),
-          steps: S.optional(__S(8384, __c524, 0)),
+          steps: S.optional(__S(8400, __c525, 0)),
           status_mapping: S.optional(__S(768, __c48, 0)),
           dry_run: S.Boolean,
         }).pipe(T.Http({ method: "PATCH", uri: "/api/issue-workflows/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateIssueWorkflowRequest" });
   }
 }
-function __c493(j: number): any {
+function __c494(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27912,7 +27969,7 @@ function __c493(j: number): any {
       ).annotate({ identifier: "UpdateLabelRequest" });
   }
 }
-function __c494(j: number): any {
+function __c495(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27927,7 +27984,7 @@ function __c494(j: number): any {
       ).annotate({ identifier: "UpdateMeRequest" });
   }
 }
-function __c495(j: number): any {
+function __c496(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27947,7 +28004,7 @@ function __c495(j: number): any {
       ).annotate({ identifier: "UpdateMemberRequest" });
   }
 }
-function __c496(j: number): any {
+function __c497(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27956,28 +28013,6 @@ function __c496(j: number): any {
           preferences: __S(1632, __c102, 0),
         }).pipe(T.Http({ method: "PATCH", uri: "/api/notification-preferences", code: 200 })),
       ).annotate({ identifier: "UpdateNotificationPreferencesRequest" });
-  }
-}
-function __c497(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
-          title: S.optional(S.String),
-          visibility: S.optional(S.String),
-          member_ids: S.optional(__S(16, __c1, 0)),
-          description: S.optional(S.NullOr(S.String)),
-          icon: S.optional(S.NullOr(S.String)),
-          status: S.optional(S.String),
-          priority: S.optional(S.String),
-          lead_type: S.optional(S.NullOr(S.String)),
-          lead_id: S.optional(S.NullOr(S.String)),
-          start_date: S.optional(S.NullOr(S.String)),
-          due_date: S.optional(S.NullOr(S.String)),
-        }).pipe(T.Http({ method: "PUT", uri: "/api/projects/{id}", code: 200 })),
-      ).annotate({ identifier: "UpdateProjectRequest" });
   }
 }
 function __c498(j: number): any {
@@ -28212,6 +28247,28 @@ function __c502(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String.pipe(T.Label()),
+          xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
+          title: S.optional(S.String),
+          visibility: S.optional(S.String),
+          member_ids: S.optional(__S(16, __c1, 0)),
+          description: S.optional(S.NullOr(S.String)),
+          icon: S.optional(S.NullOr(S.String)),
+          status: S.optional(S.String),
+          priority: S.optional(S.String),
+          lead_type: S.optional(S.NullOr(S.String)),
+          lead_id: S.optional(S.NullOr(S.String)),
+          start_date: S.optional(S.NullOr(S.String)),
+          due_date: S.optional(S.NullOr(S.String)),
+        }).pipe(T.Http({ method: "PUT", uri: "/api/projects/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdateProjectRequest" });
+  }
+}
+function __c503(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           projectId: S.String.pipe(T.Label()),
           resourceId: S.String.pipe(T.Label()),
           xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
@@ -28228,7 +28285,7 @@ function __c502(j: number): any {
       ).annotate({ identifier: "UpdateProjectResourceRequest" });
   }
 }
-function __c503(j: number): any {
+function __c504(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28238,13 +28295,13 @@ function __c503(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           icon: S.optional(S.String),
-          config: S.optional(__S(8658, __c541, 2)),
+          config: S.optional(__S(8674, __c542, 2)),
           archived: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "PATCH", uri: "/api/properties/{id}", code: 200 })),
       ).annotate({ identifier: "UpdatePropertyRequest" });
   }
 }
-function __c504(j: number): any {
+function __c505(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28262,7 +28319,7 @@ function __c504(j: number): any {
       ).annotate({ identifier: "UpdateQuickActionRequest" });
   }
 }
-function __c505(j: number): any {
+function __c506(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28278,7 +28335,7 @@ function __c505(j: number): any {
       ).annotate({ identifier: "UpdateRuntimeRequest" });
   }
 }
-function __c506(j: number): any {
+function __c507(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28303,7 +28360,7 @@ function __c506(j: number): any {
       ).annotate({ identifier: "UpdateRuntimeProfileRequest" });
   }
 }
-function __c507(j: number): any {
+function __c508(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28313,13 +28370,13 @@ function __c507(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           content: S.optional(S.String),
-          config: S.optional(__S(8960, __c560, 0)),
-          files: S.optional(__S(8801, __c550, 1)),
+          config: S.optional(__S(8976, __c561, 0)),
+          files: S.optional(__S(8817, __c551, 1)),
         }).pipe(T.Http({ method: "PUT", uri: "/api/skills/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateSkillRequest" });
   }
 }
-function __c508(j: number): any {
+function __c509(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28336,7 +28393,7 @@ function __c508(j: number): any {
       ).annotate({ identifier: "UpdateSquadRequest" });
   }
 }
-function __c509(j: number): any {
+function __c510(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28350,7 +28407,7 @@ function __c509(j: number): any {
       ).annotate({ identifier: "UpdateSquadMemberRoleRequest" });
   }
 }
-function __c510(j: number): any {
+function __c511(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28360,32 +28417,12 @@ function __c510(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           context: S.optional(S.String),
-          settings: S.optional(__S(8960, __c560, 0)),
-          repos: S.optional(__S(8865, __c554, 1)),
+          settings: S.optional(__S(8976, __c561, 0)),
+          repos: S.optional(__S(8881, __c555, 1)),
           issue_prefix: S.optional(S.String),
           avatar_url: S.optional(S.String),
         }).pipe(T.Http({ method: "PATCH", uri: "/api/workspaces/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateWorkspaceRequest" });
-  }
-}
-function __c511(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          workspaceId: S.String.pipe(T.Label()),
-          serverId: S.String.pipe(T.Label()),
-          xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
-          name: S.optional(S.String),
-          config: S.optional(__S(8960, __c560, 0)),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/api/workspaces/{workspaceId}/mcp-servers/{serverId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateWorkspaceMcpServerRequest" });
   }
 }
 function __c512(j: number): any {
@@ -28404,6 +28441,26 @@ function __c513(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          workspaceId: S.String.pipe(T.Label()),
+          serverId: S.String.pipe(T.Label()),
+          xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
+          name: S.optional(S.String),
+          config: S.optional(__S(8976, __c561, 0)),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/api/workspaces/{workspaceId}/mcp-servers/{serverId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateWorkspaceMcpServerRequest" });
+  }
+}
+function __c514(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           rule: S.String.pipe(T.Label()),
           xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
           enabled: S.optional(S.Boolean),
@@ -28412,7 +28469,7 @@ function __c513(j: number): any {
       ).annotate({ identifier: "UpdateWorkspaceSystemWakeupRequest" });
   }
 }
-function __c514(j: number): any {
+function __c515(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28429,12 +28486,12 @@ function __c514(j: number): any {
         S.Struct({
           xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
           install_id: S.String,
-          runtime: S.optional(__S(8224, __c514, 0)),
+          runtime: S.optional(__S(8240, __c515, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/api/client-usage", code: 200 })),
       ).annotate({ identifier: "UpsertClientUsageRequest" });
   }
 }
-function __c515(j: number): any {
+function __c516(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28445,7 +28502,7 @@ function __c515(j: number): any {
       ).annotate({ identifier: "VerifyCodeRequest" });
   }
 }
-function __c516(j: number): any {
+function __c517(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28461,7 +28518,7 @@ function __c516(j: number): any {
       ).annotate({ identifier: "CreateIssueStatusRequest" });
   }
 }
-function __c517(j: number): any {
+function __c518(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28473,7 +28530,7 @@ function __c517(j: number): any {
       ).annotate({ identifier: "AddReactionRequest" });
   }
 }
-function __c518(j: number): any {
+function __c519(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28489,7 +28546,7 @@ function __c518(j: number): any {
       ).annotate({ identifier: "Reaction" });
   }
 }
-function __c519(j: number): any {
+function __c520(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28501,13 +28558,13 @@ function __c519(j: number): any {
           scope_variant: S.optional(S.NullOr(S.String)),
           visibility: S.String,
           definition_version: S.Number,
-          query: __S(8960, __c560, 0),
-          display: __S(8960, __c560, 0),
+          query: __S(8976, __c561, 0),
+          display: __S(8976, __c561, 0),
         }).pipe(T.Http({ method: "POST", uri: "/api/issue-views", code: 200 })),
       ).annotate({ identifier: "CreateIssueViewRequest" });
   }
 }
-function __c520(j: number): any {
+function __c521(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.NullOr(S.Unknown).pipe(T.RawResponseRoot())).annotate({
@@ -28515,7 +28572,7 @@ function __c520(j: number): any {
       });
   }
 }
-function __c521(j: number): any {
+function __c522(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28543,7 +28600,7 @@ function __c521(j: number): any {
       ).annotate({ identifier: "CreateIssueWakeupRequest" });
   }
 }
-function __c522(j: number): any {
+function __c523(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28551,14 +28608,14 @@ function __c522(j: number): any {
           xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
           name: S.optional(S.String),
           description: S.optional(S.String),
-          steps: S.optional(__S(8384, __c524, 0)),
+          steps: S.optional(__S(8400, __c525, 0)),
           status_mapping: S.optional(__S(768, __c48, 0)),
           dry_run: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/api/issue-workflows", code: 200 })),
       ).annotate({ identifier: "CreateIssueWorkflowRequest" });
   }
 }
-function __c523(j: number): any {
+function __c524(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28571,14 +28628,14 @@ function __c523(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status_key: S.String,
-          handler: __S(8368, __c523, 0),
+          handler: __S(8384, __c524, 0),
           instructions: S.String,
           next_status_key: S.optional(S.String),
           back_status_key: S.optional(S.String),
         }),
       ).annotate({ identifier: "IssueWorkflowStep" });
     case 2:
-      return S.Array(__S(8369, __c523, 1));
+      return S.Array(__S(8385, __c524, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -28588,7 +28645,7 @@ function __c523(j: number): any {
           description: S.String,
           is_default: S.Boolean,
           owner_id: S.NullOr(S.String),
-          steps: __S(8370, __c523, 2),
+          steps: __S(8386, __c524, 2),
           project_ids: __S(16, __c1, 0),
           created_at: S.String,
           updated_at: S.String,
@@ -28596,13 +28653,13 @@ function __c523(j: number): any {
       ).annotate({ identifier: "IssueWorkflow" });
   }
 }
-function __c524(j: number): any {
+function __c525(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
   }
 }
-function __c525(j: number): any {
+function __c526(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28616,7 +28673,7 @@ function __c525(j: number): any {
       ).annotate({ identifier: "CreateLabelRequest" });
   }
 }
-function __c526(j: number): any {
+function __c527(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28632,7 +28689,7 @@ function __c526(j: number): any {
       ).annotate({ identifier: "CreateMemberRequest" });
   }
 }
-function __c527(j: number): any {
+function __c528(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28655,7 +28712,7 @@ function __c527(j: number): any {
       ).annotate({ identifier: "Invitation" });
   }
 }
-function __c528(j: number): any {
+function __c529(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28678,12 +28735,12 @@ function __c528(j: number): any {
           name: S.String,
           description: S.String,
           instructions: S.String,
-          conversation_starters: S.optional(__S(9393, __c587, 1)),
+          conversation_starters: S.optional(__S(9409, __c588, 1)),
           system_key: S.optional(S.String),
           system_instructions: S.optional(S.String),
           avatar_url: S.NullOr(S.String),
           runtime_mode: S.String,
-          runtime_config: __S(8960, __c560, 0),
+          runtime_config: __S(8976, __c561, 0),
           custom_args: __S(16, __c1, 0),
           custom_args_redacted: S.optional(S.Boolean),
           has_custom_env: S.optional(S.Boolean),
@@ -28695,15 +28752,15 @@ function __c528(j: number): any {
           tool_details_visibility: S.optional(S.String),
           visibility: S.String,
           permission_mode: S.String,
-          invocation_targets: __S(9409, __c588, 1),
+          invocation_targets: __S(9425, __c589, 1),
           status: S.String,
           max_concurrent_tasks: S.Number,
           model: S.String,
           thinking_level: S.optional(S.String),
           service_tier: S.optional(S.String),
           owner_id: S.NullOr(S.String),
-          skills: __S(9411, __c588, 3),
-          disabled_runtime_skills: S.optional(__S(9413, __c588, 5)),
+          skills: __S(9427, __c589, 3),
+          disabled_runtime_skills: S.optional(__S(9429, __c589, 5)),
           created_at: S.String,
           updated_at: S.String,
           archived_at: S.NullOr(S.String),
@@ -28713,7 +28770,7 @@ function __c528(j: number): any {
       ).annotate({ identifier: "MikaBootstrapResponse" });
   }
 }
-function __c529(j: number): any {
+function __c530(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28737,7 +28794,7 @@ function __c529(j: number): any {
       ).annotate({ identifier: "CreatePersonalAccessTokenResponse" });
   }
 }
-function __c530(j: number): any {
+function __c531(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28749,7 +28806,7 @@ function __c530(j: number): any {
       ).annotate({ identifier: "CreatePinRequest" });
   }
 }
-function __c531(j: number): any {
+function __c532(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28765,7 +28822,7 @@ function __c531(j: number): any {
       ).annotate({ identifier: "PinnedItem" });
   }
 }
-function __c532(j: number): any {
+function __c533(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28777,7 +28834,7 @@ function __c532(j: number): any {
         }),
       ).annotate({ identifier: "CreateProjectResourceRequest" });
     case 1:
-      return S.Array(__S(8512, __c532, 0));
+      return S.Array(__S(8528, __c533, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -28794,12 +28851,12 @@ function __c532(j: number): any {
           start_date: S.optional(S.String),
           due_date: S.optional(S.String),
           workflow_id: S.optional(S.NullOr(S.String)),
-          resources: S.optional(__S(8513, __c532, 1)),
+          resources: S.optional(__S(8529, __c533, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/api/projects", code: 200 })),
       ).annotate({ identifier: "CreateProjectRequest" });
   }
 }
-function __c533(j: number): any {
+function __c534(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28833,7 +28890,7 @@ function __c533(j: number): any {
       ).annotate({ identifier: "Project" });
   }
 }
-function __c534(j: number): any {
+function __c535(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28844,7 +28901,7 @@ function __c534(j: number): any {
       ).annotate({ identifier: "CreateProjectFolderRequest" });
   }
 }
-function __c535(j: number): any {
+function __c536(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28860,7 +28917,7 @@ function __c535(j: number): any {
       ).annotate({ identifier: "ProjectFolder" });
   }
 }
-function __c536(j: number): any {
+function __c537(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28874,7 +28931,7 @@ function __c536(j: number): any {
       ).annotate({ identifier: "AddSquadMemberRequest" });
   }
 }
-function __c537(j: number): any {
+function __c538(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28889,7 +28946,7 @@ function __c537(j: number): any {
       ).annotate({ identifier: "SquadMember" });
   }
 }
-function __c538(j: number): any {
+function __c539(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28904,7 +28961,7 @@ function __c538(j: number): any {
       ).annotate({ identifier: "CreateProjectResourceRequest2" });
   }
 }
-function __c539(j: number): any {
+function __c540(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28922,7 +28979,7 @@ function __c539(j: number): any {
       ).annotate({ identifier: "ProjectResource" });
   }
 }
-function __c540(j: number): any {
+function __c541(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28932,12 +28989,12 @@ function __c540(j: number): any {
           type: S.String,
           description: S.optional(S.String),
           icon: S.optional(S.String),
-          config: S.optional(__S(8658, __c541, 2)),
+          config: S.optional(__S(8674, __c542, 2)),
         }).pipe(T.Http({ method: "POST", uri: "/api/properties", code: 200 })),
       ).annotate({ identifier: "CreatePropertyRequest" });
   }
 }
-function __c541(j: number): any {
+function __c542(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28948,11 +29005,11 @@ function __c541(j: number): any {
         }),
       ).annotate({ identifier: "IssuePropertyOption" });
     case 1:
-      return S.Array(__S(8656, __c541, 0));
+      return S.Array(__S(8672, __c542, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          options: S.optional(__S(8657, __c541, 1)),
+          options: S.optional(__S(8673, __c542, 1)),
         }),
       ).annotate({ identifier: "IssuePropertyConfig" });
     case 3:
@@ -28964,7 +29021,7 @@ function __c541(j: number): any {
           type: S.String,
           description: S.optional(S.String),
           icon: S.optional(S.String),
-          config: __S(8658, __c541, 2),
+          config: __S(8674, __c542, 2),
           position: S.Number,
           archived: S.Boolean,
           archived_at: S.optional(S.NullOr(S.String)),
@@ -28975,7 +29032,7 @@ function __c541(j: number): any {
       ).annotate({ identifier: "IssueProperty" });
   }
 }
-function __c542(j: number): any {
+function __c543(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28991,7 +29048,7 @@ function __c542(j: number): any {
       ).annotate({ identifier: "CreateQuickActionRequest" });
   }
 }
-function __c543(j: number): any {
+function __c544(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29017,7 +29074,7 @@ function __c543(j: number): any {
       ).annotate({ identifier: "QuickAction" });
   }
 }
-function __c544(j: number): any {
+function __c545(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29043,7 +29100,7 @@ function __c544(j: number): any {
       ).annotate({ identifier: "CreateRuntimeProfileRequest" });
   }
 }
-function __c545(j: number): any {
+function __c546(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29066,7 +29123,7 @@ function __c545(j: number): any {
       ).annotate({ identifier: "RuntimeProfile" });
   }
 }
-function __c546(j: number): any {
+function __c547(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29082,7 +29139,7 @@ function __c546(j: number): any {
       ).annotate({ identifier: "CreateShareLinkRequest" });
   }
 }
-function __c547(j: number): any {
+function __c548(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29103,7 +29160,7 @@ function __c547(j: number): any {
       ).annotate({ identifier: "ShareLink" });
   }
 }
-function __c548(j: number): any {
+function __c549(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29112,13 +29169,13 @@ function __c548(j: number): any {
           name: S.String,
           description: S.optional(S.String),
           content: S.optional(S.String),
-          config: S.optional(__S(8960, __c560, 0)),
-          files: S.optional(__S(8801, __c550, 1)),
+          config: S.optional(__S(8976, __c561, 0)),
+          files: S.optional(__S(8817, __c551, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/api/skills", code: 200 })),
       ).annotate({ identifier: "CreateSkillRequest" });
   }
 }
-function __c549(j: number): any {
+function __c550(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29132,7 +29189,7 @@ function __c549(j: number): any {
         }),
       ).annotate({ identifier: "SkillFile" });
     case 1:
-      return S.Array(__S(8784, __c549, 0));
+      return S.Array(__S(8800, __c550, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -29140,19 +29197,19 @@ function __c549(j: number): any {
           workspace_id: S.String,
           name: S.String,
           description: S.String,
-          config: __S(8960, __c560, 0),
+          config: __S(8976, __c561, 0),
           created_by: S.NullOr(S.String),
           created_at: S.String,
           updated_at: S.String,
           enabled: S.optional(S.Boolean),
           labels: S.optional(__S(1472, __c92, 0)),
           content: S.String,
-          files: __S(8785, __c549, 1),
+          files: __S(8801, __c550, 1),
         }),
       ).annotate({ identifier: "Skill" });
   }
 }
-function __c550(j: number): any {
+function __c551(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29162,10 +29219,10 @@ function __c550(j: number): any {
         }),
       ).annotate({ identifier: "CreateSkillRequestFilesItem" });
     case 1:
-      return S.Array(__S(8800, __c550, 0));
+      return S.Array(__S(8816, __c551, 0));
   }
 }
-function __c551(j: number): any {
+function __c552(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29179,7 +29236,7 @@ function __c551(j: number): any {
       ).annotate({ identifier: "CreateSquadRequest" });
   }
 }
-function __c552(j: number): any {
+function __c553(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29190,7 +29247,7 @@ function __c552(j: number): any {
         }),
       ).annotate({ identifier: "SquadMemberPreview" });
     case 1:
-      return S.Array(__S(8832, __c552, 0));
+      return S.Array(__S(8848, __c553, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -29207,13 +29264,13 @@ function __c552(j: number): any {
           archived_at: S.NullOr(S.String),
           archived_by: S.NullOr(S.String),
           member_count: S.optional(S.Number),
-          member_preview: S.optional(__S(8833, __c552, 1)),
+          member_preview: S.optional(__S(8849, __c553, 1)),
           handoff_mode: S.optional(S.String),
         }),
       ).annotate({ identifier: "Squad" });
   }
 }
-function __c553(j: number): any {
+function __c554(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29228,7 +29285,7 @@ function __c553(j: number): any {
       ).annotate({ identifier: "CreateWorkspaceRequest" });
   }
 }
-function __c554(j: number): any {
+function __c555(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29238,7 +29295,7 @@ function __c554(j: number): any {
         }),
       ).annotate({ identifier: "WorkspaceRepo" });
     case 1:
-      return S.Array(__S(8864, __c554, 0));
+      return S.Array(__S(8880, __c555, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -29247,8 +29304,8 @@ function __c554(j: number): any {
           slug: S.String,
           description: S.NullOr(S.String),
           context: S.NullOr(S.String),
-          settings: __S(8960, __c560, 0),
-          repos: __S(8865, __c554, 1),
+          settings: __S(8976, __c561, 0),
+          repos: __S(8881, __c555, 1),
           issue_prefix: S.String,
           avatar_url: S.NullOr(S.String),
           created_at: S.String,
@@ -29258,7 +29315,7 @@ function __c554(j: number): any {
       ).annotate({ identifier: "Workspace" });
   }
 }
-function __c555(j: number): any {
+function __c556(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29284,24 +29341,9 @@ function __c555(j: number): any {
         }),
       ).annotate({ identifier: "CreateWorkspaceAutopilotAddonCheckoutResponse" });
     case 2:
-      return S.suspend(() => S.NullOr(__S(8881, __c555, 1)).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => S.NullOr(__S(8897, __c556, 1)).pipe(T.RawResponseRoot())).annotate({
         identifier: "CreateWorkspaceAutopilotAddonCheckoutResponse2",
       });
-  }
-}
-function __c556(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          workspaceId: S.String.pipe(T.Label()),
-          xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
-          name: S.String,
-          config: __S(8960, __c560, 0),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/api/workspaces/{workspaceId}/mcp-servers", code: 200 }),
-        ),
-      ).annotate({ identifier: "CreateWorkspaceMcpServerRequest" });
   }
 }
 function __c557(j: number): any {
@@ -29309,16 +29351,31 @@ function __c557(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          workspaceId: S.String.pipe(T.Label()),
+          xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
+          name: S.String,
+          config: __S(8976, __c561, 0),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/api/workspaces/{workspaceId}/mcp-servers", code: 200 }),
+        ),
+      ).annotate({ identifier: "CreateWorkspaceMcpServerRequest" });
+  }
+}
+function __c558(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           requestId: S.String.pipe(T.Label()),
           xWorkspaceID: S.optional(S.String.pipe(T.Header("X-Workspace-ID"))),
-          arguments: S.optional(__S(8960, __c560, 0)),
+          arguments: S.optional(__S(8976, __c561, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/app-requests/{requestId}/approve", code: 200 }),
         ),
       ).annotate({ identifier: "ApproveAppRequestRequest" });
   }
 }
-function __c558(j: number): any {
+function __c559(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29335,8 +29392,8 @@ function __c558(j: number): any {
           tool_slug: S.String,
           action_class: S.Unknown,
           summary: S.String,
-          arguments: S.optional(__S(8960, __c560, 0)),
-          approved_arguments: S.optional(__S(8960, __c560, 0)),
+          arguments: S.optional(__S(8976, __c561, 0)),
+          approved_arguments: S.optional(__S(8976, __c561, 0)),
           result: S.optional(S.Unknown),
           error: S.NullOr(S.String),
           reason: S.NullOr(S.String),
@@ -29351,21 +29408,21 @@ function __c558(j: number): any {
       ).annotate({ identifier: "AppRequest" });
   }
 }
-function __c559(j: number): any {
+function __c560(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.NullOr(__S(8928, __c558, 0)).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => S.NullOr(__S(8944, __c559, 0)).pipe(T.RawResponseRoot())).annotate({
         identifier: "ApproveAppRequestResponse",
       });
   }
 }
-function __c560(j: number): any {
+function __c561(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c561(j: number): any {
+function __c562(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29388,12 +29445,12 @@ function __c561(j: number): any {
         }),
       ).annotate({ identifier: "CreateWorkspaceSubscriptionCheckoutResponse" });
     case 2:
-      return S.suspend(() => S.NullOr(__S(8977, __c561, 1)).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => S.NullOr(__S(8993, __c562, 1)).pipe(T.RawResponseRoot())).annotate({
         identifier: "CreateWorkspaceSubscriptionCheckoutResponse2",
       });
   }
 }
-function __c562(j: number): any {
+function __c563(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29409,7 +29466,7 @@ function __c562(j: number): any {
       });
   }
 }
-function __c563(j: number): any {
+function __c564(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29422,7 +29479,7 @@ function __c563(j: number): any {
       ).annotate({ identifier: "DeclineInvitationRequest" });
   }
 }
-function __c564(j: number): any {
+function __c565(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29435,7 +29492,7 @@ function __c564(j: number): any {
       ).annotate({ identifier: "DeleteAccountRequest" });
   }
 }
-function __c565(j: number): any {
+function __c566(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29446,7 +29503,7 @@ function __c565(j: number): any {
       ).annotate({ identifier: "DeleteAutopilotRequest" });
   }
 }
-function __c566(j: number): any {
+function __c567(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29464,7 +29521,7 @@ function __c566(j: number): any {
       ).annotate({ identifier: "DeleteAutopilotTriggerRequest" });
   }
 }
-function __c567(j: number): any {
+function __c568(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29475,7 +29532,7 @@ function __c567(j: number): any {
       ).annotate({ identifier: "DeleteChatSessionRequest" });
   }
 }
-function __c568(j: number): any {
+function __c569(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29492,7 +29549,7 @@ function __c568(j: number): any {
       ).annotate({ identifier: "DeleteComposioConnectionRequest" });
   }
 }
-function __c569(j: number): any {
+function __c570(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29510,7 +29567,7 @@ function __c569(j: number): any {
       ).annotate({ identifier: "DeleteDingTalkInstallationRequest" });
   }
 }
-function __c570(j: number): any {
+function __c571(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29521,7 +29578,7 @@ function __c570(j: number): any {
       ).annotate({ identifier: "DeleteDocRequest" });
   }
 }
-function __c571(j: number): any {
+function __c572(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29541,7 +29598,7 @@ function __c571(j: number): any {
       ).annotate({ identifier: "ApprovePluginMCPToolsRequest" });
   }
 }
-function __c572(j: number): any {
+function __c573(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29557,7 +29614,7 @@ function __c572(j: number): any {
         }),
       ).annotate({ identifier: "PluginConfigField" });
     case 1:
-      return S.Array(__S(9152, __c572, 0));
+      return S.Array(__S(9168, __c573, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -29568,7 +29625,7 @@ function __c572(j: number): any {
       ).annotate({ identifier: "PluginHookSchedule" });
   }
 }
-function __c573(j: number): any {
+function __c574(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29581,7 +29638,7 @@ function __c573(j: number): any {
         }),
       ).annotate({ identifier: "PluginSurface" });
     case 1:
-      return S.Array(__S(9168, __c573, 0));
+      return S.Array(__S(9184, __c574, 0));
     case 2:
       return S.Array(S.Unknown);
     case 3:
@@ -29590,14 +29647,14 @@ function __c573(j: number): any {
           key: S.String,
           name: S.String,
           description: S.String,
-          triggers: __S(9170, __c573, 2),
+          triggers: __S(9186, __c574, 2),
           events: S.optional(__S(16, __c1, 0)),
-          schedule: S.optional(__S(9154, __c572, 2)),
+          schedule: S.optional(__S(9170, __c573, 2)),
           transport: S.String,
         }),
       ).annotate({ identifier: "PluginHook" });
     case 4:
-      return S.Array(__S(9171, __c573, 3));
+      return S.Array(__S(9187, __c574, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -29607,7 +29664,7 @@ function __c573(j: number): any {
         }),
       ).annotate({ identifier: "PluginResource" });
     case 6:
-      return S.Array(__S(9173, __c573, 5));
+      return S.Array(__S(9189, __c574, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -29619,19 +29676,19 @@ function __c573(j: number): any {
           package_version_id: S.String,
           enabled: S.Boolean,
           granted_scopes: __S(16, __c1, 0),
-          config_schema: __S(9153, __c572, 1),
-          config: __S(8960, __c560, 0),
+          config_schema: __S(9169, __c573, 1),
+          config: __S(8976, __c561, 0),
           configured_secrets: __S(16, __c1, 0),
-          surfaces: __S(9169, __c573, 1),
-          hooks: __S(9172, __c573, 4),
-          resources: __S(9174, __c573, 6),
+          surfaces: __S(9185, __c574, 1),
+          hooks: __S(9188, __c574, 4),
+          resources: __S(9190, __c574, 6),
           created_at: S.String,
           updated_at: S.String,
         }),
       ).annotate({ identifier: "PluginInstallation" });
   }
 }
-function __c574(j: number): any {
+function __c575(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29645,7 +29702,7 @@ function __c574(j: number): any {
       ).annotate({ identifier: "DeleteDocCommentRequest" });
   }
 }
-function __c575(j: number): any {
+function __c576(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29656,7 +29713,7 @@ function __c575(j: number): any {
       ).annotate({ identifier: "DeleteDocFolderRequest" });
   }
 }
-function __c576(j: number): any {
+function __c577(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29674,7 +29731,7 @@ function __c576(j: number): any {
       ).annotate({ identifier: "DeleteGitHubInstallationRequest" });
   }
 }
-function __c577(j: number): any {
+function __c578(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29685,7 +29742,7 @@ function __c577(j: number): any {
       ).annotate({ identifier: "DeleteInboxRequest" });
   }
 }
-function __c578(j: number): any {
+function __c579(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29695,7 +29752,7 @@ function __c578(j: number): any {
       ).annotate({ identifier: "DeleteInboxResponse" });
   }
 }
-function __c579(j: number): any {
+function __c580(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29706,7 +29763,7 @@ function __c579(j: number): any {
       ).annotate({ identifier: "DeleteIssueRequest" });
   }
 }
-function __c580(j: number): any {
+function __c581(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29717,7 +29774,7 @@ function __c580(j: number): any {
       ).annotate({ identifier: "DeleteIssueViewRequest" });
   }
 }
-function __c581(j: number): any {
+function __c582(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29731,7 +29788,7 @@ function __c581(j: number): any {
       ).annotate({ identifier: "DeleteIssueWakeupRequest" });
   }
 }
-function __c582(j: number): any {
+function __c583(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29742,7 +29799,7 @@ function __c582(j: number): any {
       ).annotate({ identifier: "DeleteIssueWorkflowRequest" });
   }
 }
-function __c583(j: number): any {
+function __c584(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29753,7 +29810,7 @@ function __c583(j: number): any {
       ).annotate({ identifier: "DeleteLabelRequest" });
   }
 }
-function __c584(j: number): any {
+function __c585(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29771,7 +29828,7 @@ function __c584(j: number): any {
       ).annotate({ identifier: "DeleteLarkInstallationRequest" });
   }
 }
-function __c585(j: number): any {
+function __c586(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29782,7 +29839,7 @@ function __c585(j: number): any {
       ).annotate({ identifier: "ArchiveAgentRequest" });
   }
 }
-function __c586(j: number): any {
+function __c587(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29795,12 +29852,12 @@ function __c586(j: number): any {
           name: S.String,
           description: S.String,
           instructions: S.String,
-          conversation_starters: S.optional(__S(9393, __c587, 1)),
+          conversation_starters: S.optional(__S(9409, __c588, 1)),
           system_key: S.optional(S.String),
           system_instructions: S.optional(S.String),
           avatar_url: S.NullOr(S.String),
           runtime_mode: S.String,
-          runtime_config: __S(8960, __c560, 0),
+          runtime_config: __S(8976, __c561, 0),
           custom_args: __S(16, __c1, 0),
           custom_args_redacted: S.optional(S.Boolean),
           has_custom_env: S.optional(S.Boolean),
@@ -29812,15 +29869,15 @@ function __c586(j: number): any {
           tool_details_visibility: S.optional(S.String),
           visibility: S.String,
           permission_mode: S.String,
-          invocation_targets: __S(9409, __c588, 1),
+          invocation_targets: __S(9425, __c589, 1),
           status: S.String,
           max_concurrent_tasks: S.Number,
           model: S.String,
           thinking_level: S.optional(S.String),
           service_tier: S.optional(S.String),
           owner_id: S.NullOr(S.String),
-          skills: __S(9411, __c588, 3),
-          disabled_runtime_skills: S.optional(__S(9413, __c588, 5)),
+          skills: __S(9427, __c589, 3),
+          disabled_runtime_skills: S.optional(__S(9429, __c589, 5)),
           created_at: S.String,
           updated_at: S.String,
           archived_at: S.NullOr(S.String),
@@ -29829,7 +29886,7 @@ function __c586(j: number): any {
       ).annotate({ identifier: "Agent" });
   }
 }
-function __c587(j: number): any {
+function __c588(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29839,10 +29896,10 @@ function __c587(j: number): any {
         }),
       ).annotate({ identifier: "AgentConversationStarter" });
     case 1:
-      return S.Array(__S(9392, __c587, 0));
+      return S.Array(__S(9408, __c588, 0));
   }
 }
-function __c588(j: number): any {
+function __c589(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29852,7 +29909,7 @@ function __c588(j: number): any {
         }),
       ).annotate({ identifier: "AgentInvocationTarget" });
     case 1:
-      return S.Array(__S(9408, __c588, 0));
+      return S.Array(__S(9424, __c589, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -29863,7 +29920,7 @@ function __c588(j: number): any {
         }),
       ).annotate({ identifier: "AgentSkillSummary" });
     case 3:
-      return S.Array(__S(9410, __c588, 2));
+      return S.Array(__S(9426, __c589, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -29876,10 +29933,10 @@ function __c588(j: number): any {
         }),
       ).annotate({ identifier: "DisabledRuntimeSkill" });
     case 5:
-      return S.Array(__S(9412, __c588, 4));
+      return S.Array(__S(9428, __c589, 4));
   }
 }
-function __c589(j: number): any {
+function __c590(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29897,7 +29954,7 @@ function __c589(j: number): any {
       ).annotate({ identifier: "DeleteMemberRequest" });
   }
 }
-function __c590(j: number): any {
+function __c591(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29909,7 +29966,7 @@ function __c590(j: number): any {
       ).annotate({ identifier: "DeletePinRequest" });
   }
 }
-function __c591(j: number): any {
+function __c592(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29927,7 +29984,7 @@ function __c591(j: number): any {
       ).annotate({ identifier: "DeletePluginPackageRequest" });
   }
 }
-function __c592(j: number): any {
+function __c593(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29938,7 +29995,7 @@ function __c592(j: number): any {
       ).annotate({ identifier: "DeleteProjectRequest" });
   }
 }
-function __c593(j: number): any {
+function __c594(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29949,7 +30006,7 @@ function __c593(j: number): any {
       ).annotate({ identifier: "DeleteProjectFolderRequest" });
   }
 }
-function __c594(j: number): any {
+function __c595(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29967,7 +30024,7 @@ function __c594(j: number): any {
       ).annotate({ identifier: "DeleteProjectResourceRequest" });
   }
 }
-function __c595(j: number): any {
+function __c596(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29978,7 +30035,7 @@ function __c595(j: number): any {
       ).annotate({ identifier: "DeleteQuickActionRequest" });
   }
 }
-function __c596(j: number): any {
+function __c597(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29989,7 +30046,7 @@ function __c596(j: number): any {
       ).annotate({ identifier: "DeleteRuntimeRequest" });
   }
 }
-function __c597(j: number): any {
+function __c598(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30007,7 +30064,7 @@ function __c597(j: number): any {
       ).annotate({ identifier: "DeleteRuntimeProfileRequest" });
   }
 }
-function __c598(j: number): any {
+function __c599(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
