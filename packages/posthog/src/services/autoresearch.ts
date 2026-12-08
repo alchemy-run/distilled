@@ -1052,8 +1052,8 @@ export interface GetAutoresearchLimitRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
 }
-/** * `project` - Project * `default` - Default * `code` - Code */
-export type LimitSourceEnum = "project" | "default" | "code";
+/** * `project` - Project * `default` - Default * `code` - Code * `project_setting` - Project Setting */
+export type LimitSourceEnum = "project" | "default" | "code" | "project_setting";
 export interface ProjectLimits {
   /** The project's daily limit of sandbox training runs, across all its pipelines. 0 means training is turned off. */
   max_training_runs_per_day: number;
@@ -1073,13 +1073,13 @@ export interface ProjectLimits {
   training_spend_usd: number;
   /** When training_spend_usd resets to 0: the start of the next UTC calendar month. */
   training_spend_resets_at: string;
-  /** Where max_training_runs_per_day comes from. project: an override for this project. default: the fleet-wide default. code: the built-in default, because no override is set or no override was readable. * `project` - Project * `default` - Default * `code` - Code */
+  /** Where max_training_runs_per_day comes from. project: an override for this project. default: the fleet-wide default. code: the built-in default, because no override is set or no override was readable. project_setting: the training spend cap this project chose, below the staff ceiling. * `project` - Project * `default` - Default * `code` - Code * `project_setting` - Project Setting */
   max_training_runs_per_day_source: LimitSourceEnum;
-  /** Where max_iterations_per_run comes from. project: an override for this project. default: the fleet-wide default. code: the built-in default, because no override is set or no override was readable. * `project` - Project * `default` - Default * `code` - Code */
+  /** Where max_iterations_per_run comes from. project: an override for this project. default: the fleet-wide default. code: the built-in default, because no override is set or no override was readable. project_setting: the training spend cap this project chose, below the staff ceiling. * `project` - Project * `default` - Default * `code` - Code * `project_setting` - Project Setting */
   max_iterations_per_run_source: LimitSourceEnum;
-  /** Where max_live_pipelines comes from. project: an override for this project. default: the fleet-wide default. code: the built-in default, because no override is set or no override was readable. * `project` - Project * `default` - Default * `code` - Code */
+  /** Where max_live_pipelines comes from. project: an override for this project. default: the fleet-wide default. code: the built-in default, because no override is set or no override was readable. project_setting: the training spend cap this project chose, below the staff ceiling. * `project` - Project * `default` - Default * `code` - Code * `project_setting` - Project Setting */
   max_live_pipelines_source: LimitSourceEnum;
-  /** Where max_training_spend_usd_per_month comes from. project: an override for this project. default: the fleet-wide default. code: the built-in default, because no override is set or no override was readable. * `project` - Project * `default` - Default * `code` - Code */
+  /** Where max_training_spend_usd_per_month comes from. project: an override for this project. default: the fleet-wide default. code: the built-in default, because no override is set or no override was readable. project_setting: the training spend cap this project chose, below the staff ceiling. * `project` - Project * `default` - Default * `code` - Code * `project_setting` - Project Setting */
   max_training_spend_usd_per_month_source: LimitSourceEnum;
 }
 export interface GetAutoresearchModelRequest {

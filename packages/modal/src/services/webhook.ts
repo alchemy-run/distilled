@@ -80,6 +80,7 @@ export interface WebhookToken {
   scoped: boolean;
   name: string;
   createdBy?: UserIdentity | undefined;
+  createdByAvatarUrl: string;
 }
 export type WebhookTokenList2 = Array<WebhookToken>;
 export interface ListWebhookTokenResponse {
@@ -106,6 +107,7 @@ export interface UpdateWebhookTokenResponse {
   scoped: boolean;
   name: string;
   createdBy?: UserIdentity | undefined;
+  createdByAvatarUrl: string;
 }
 export interface WebhookTokenListForEnvironmentRequest {
   environmentName?: string | undefined;
@@ -351,6 +353,7 @@ function __c6(j: number): any {
           scoped: S.Boolean,
           name: S.String,
           createdBy: S.optional(__S(12, __c6, 0)),
+          createdByAvatarUrl: S.String,
         }),
       ).annotate({ identifier: "WebhookToken" });
   }

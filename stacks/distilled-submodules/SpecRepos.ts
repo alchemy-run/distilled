@@ -113,6 +113,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   // Mastodon publishes no machine-readable description; the mirror saves the
   // Markdown source of the docs.joinmastodon.org method and entity pages.
   { package: "mastodon" },
+  { package: "mcp-registry" },
   { package: "meilisearch" },
   { package: "mercury" },
   { package: "meta-business" },
@@ -124,6 +125,9 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "modal" },
   { package: "modrinth" },
   { package: "mollie" },
+  // Multica publishes an OpenAPI document only for its Plugin API; the
+  // mirror saves the official TypeScript client of its main REST API.
+  { package: "multica" },
   { package: "mux" },
   { package: "n8n" },
   { package: "namespacelabs" },
@@ -151,7 +155,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   // documentation pages.
   { package: "questrade" },
   { package: "railway" },
-  { package: "reddit-ads" },
+  { package: "reddit", mirror: "reddit-ads" },
   { package: "redis-cloud" },
   { package: "remote" },
   { package: "render" },

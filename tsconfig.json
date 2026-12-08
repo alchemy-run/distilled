@@ -311,10 +311,10 @@
       "path": "./packages/redis-cloud/tsconfig.scripts.json"
     },
     {
-      "path": "./packages/reddit-ads/tsconfig.json"
+      "path": "./packages/reddit/tsconfig.json"
     },
     {
-      "path": "./packages/reddit-ads/tsconfig.scripts.json"
+      "path": "./packages/reddit/tsconfig.scripts.json"
     },
     {
       "path": "./packages/xata/tsconfig.json"
@@ -710,6 +710,8 @@
     {
       "path": "./packages/x/tsconfig.scripts.json"
     },
+    { "path": "./packages/multica/tsconfig.json" },
+    { "path": "./packages/multica/tsconfig.scripts.json" },
     {
       "path": "./packages/mux/tsconfig.json"
     },
@@ -871,6 +873,8 @@
     { "path": "./packages/twitch/tsconfig.json" },
     { "path": "./packages/twitch/tsconfig.scripts.json" },
     { "path": "./packages/unifi/tsconfig.json" },
-    { "path": "./packages/unifi/tsconfig.scripts.json" }
+    { "path": "./packages/unifi/tsconfig.scripts.json" },
+    { "path": "./packages/mcp-registry/tsconfig.json" },
+    { "path": "./packages/mcp-registry/tsconfig.scripts.json" }
   ]
 }

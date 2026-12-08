@@ -160,6 +160,7 @@ export interface ContributorIdentity {
   avatar_url: string | null;
   display_name: string | null;
   handles: ContributorIdentityHandlesList | null;
+  /** What sort of principal this is: account, forgeUser, gitAuthor, agent, automation, service_account, or unknown. Clients must tolerate values not listed here. */
   kind: string;
   /** The agent run that acted (GET .../runs/{id}). */
   run_id?: string | undefined;

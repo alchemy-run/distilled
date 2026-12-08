@@ -2478,6 +2478,7 @@ export interface DescribeTDEMBusinessSystemsRequest {
   Offset?: number | undefined;
   Limit?: number | undefined;
   DemoMode?: boolean | undefined;
+  Keyword?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -3179,6 +3180,7 @@ export type MetricSummaryBatchItemList = Array<MetricSummaryBatchItem>;
 export interface DescribeTDEMMetricSummaryResponse {
   Metrics?: FloatNameValueList | null | undefined;
   Results?: MetricSummaryBatchItemList | null | undefined;
+  MaybeUncollected?: boolean | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeTDEMMetricTrendRequest {
@@ -3213,6 +3215,7 @@ export interface DescribeTDEMMetricTrendResponse {
   Granularity?: string | undefined;
   Series?: MetricTrendPointList | null | undefined;
   Results?: MetricTrendBatchItemList | null | undefined;
+  MaybeUncollected?: boolean | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeTDEMOverviewScoresRequest {
@@ -7437,6 +7440,7 @@ function __c22(j: number): any {
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           DemoMode: S.optional(S.Boolean),
+          Keyword: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -8458,6 +8462,7 @@ function __c47(j: number): any {
         S.Struct({
           Metrics: S.optional(S.NullOr(__S(769, __c48, 1))),
           Results: S.optional(S.NullOr(__S(754, __c47, 2))),
+          MaybeUncollected: S.optional(S.Boolean),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTDEMMetricSummaryResponse" });
@@ -8524,6 +8529,7 @@ function __c49(j: number): any {
           Granularity: S.optional(S.String),
           Series: S.optional(S.NullOr(__S(786, __c49, 2))),
           Results: S.optional(S.NullOr(__S(788, __c49, 4))),
+          MaybeUncollected: S.optional(S.Boolean),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTDEMMetricTrendResponse" });

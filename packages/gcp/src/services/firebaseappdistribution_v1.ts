@@ -111,12 +111,12 @@ export interface BatchAddProjectsTestersRequest extends GoogleFirebaseAppdistroV
 }
 /** A person that can be invited to test apps in a Firebase project. */
 export interface GoogleFirebaseAppdistroV1Tester {
+  /** The name of the tester resource. Format: `projects/{project_number}/testers/{email_address}` */
+  name?: string | undefined;
   /** Output only. The time the tester was last active. This is the most recent time the tester installed one of the apps. If they've never installed one or if the release no longer exists, this is the time the tester was added to the project. */
   lastActivityTime?: string | undefined;
   /** The resource names of the groups this tester belongs to. */
   groups?: StringList | undefined;
-  /** The name of the tester resource. Format: `projects/{project_number}/testers/{email_address}` */
-  name?: string | undefined;
   /** The name of the tester associated with the Google account used to accept the tester invitation. */
   displayName?: string | undefined;
 }
@@ -181,16 +181,16 @@ export interface CancelProjectsAppsReleasesOperationsRequest {
 }
 /** A group which can contain testers. A group can be invited to test apps in a Firebase project. */
 export interface GoogleFirebaseAppdistroV1Group {
-  /** The name of the group resource. Format: `projects/{project_number}/groups/{group_alias}` */
-  name?: string | undefined;
-  /** Output only. The number of releases this group is permitted to access. */
-  releaseCount?: number | undefined;
   /** Output only. The number of invite links for this group. */
   inviteLinkCount?: number | undefined;
   /** Required. The display name of the group. */
   displayName?: string | undefined;
+  /** Output only. The number of releases this group is permitted to access. */
+  releaseCount?: number | undefined;
   /** Output only. The number of testers who are members of this group. */
   testerCount?: number | undefined;
+  /** The name of the group resource. Format: `projects/{project_number}/groups/{group_alias}` */
+  name?: string | undefined;
 }
 export interface CreateProjectsGroupsRequest extends GoogleFirebaseAppdistroV1Group {
   /** Required. The name of the project resource, which is the parent of the group resource. Format: `projects/{project_number}` */
@@ -227,6 +227,15 @@ export interface GetAabInfoProjectsAppsRequest {
   /** Required. The name of the `AabInfo` resource to retrieve. Format: `projects/{project_number}/apps/{app}/aabInfo` */
   name: string;
 }
+/** App bundle test certificate */
+export interface GoogleFirebaseAppdistroV1TestCertificate {
+  /** Hex string of MD5 hash of the test certificate used to resign the AAB */
+  hashMd5?: string | undefined;
+  /** Hex string of SHA1 hash of the test certificate used to resign the AAB */
+  hashSha1?: string | undefined;
+  /** Hex string of SHA256 hash of the test certificate used to resign the AAB */
+  hashSha256?: string | undefined;
+}
 export type GoogleFirebaseAppdistroV1AabInfoIntegrationStateEnum =
   | "AAB_INTEGRATION_STATE_UNSPECIFIED"
   | "INTEGRATED"
@@ -239,28 +248,24 @@ export type GoogleFirebaseAppdistroV1AabInfoIntegrationStateEnum =
   | "ADHOC_SHARING_KEY_NOT_REGISTERED"
   | "PLAY_ANDROID_DEVELOPER_CONSOLE_ACCOUNT_NOT_FOUND"
   | "PLAY_ANDROID_DEVELOPER_CONSOLE_PACKAGE_NOT_FOUND";
-/** App bundle test certificate */
-export interface GoogleFirebaseAppdistroV1TestCertificate {
-  /** Hex string of MD5 hash of the test certificate used to resign the AAB */
-  hashMd5?: string | undefined;
-  /** Hex string of SHA1 hash of the test certificate used to resign the AAB */
-  hashSha1?: string | undefined;
-  /** Hex string of SHA256 hash of the test certificate used to resign the AAB */
-  hashSha256?: string | undefined;
-}
 /** Android App Bundle (AAB) information for a Firebase app. */
 export interface GoogleFirebaseAppdistroV1AabInfo {
-  /** The name of the `AabInfo` resource. Format: `projects/{project_number}/apps/{app}/aabInfo` */
-  name?: string | undefined;
-  /** App bundle integration state. Only valid for android apps. */
-  integrationState?: GoogleFirebaseAppdistroV1AabInfoIntegrationStateEnum | undefined;
   /** App bundle test certificate generated for the app. Set after the first app bundle is uploaded for this app. */
   testCertificate?: GoogleFirebaseAppdistroV1TestCertificate | undefined;
+  /** App bundle integration state. Only valid for android apps. */
+  integrationState?: GoogleFirebaseAppdistroV1AabInfoIntegrationStateEnum | undefined;
+  /** The name of the `AabInfo` resource. Format: `projects/{project_number}/apps/{app}/aabInfo` */
+  name?: string | undefined;
 }
 export interface GetProjectsAppsReleasesRequest {
   /** Required. The name of the release resource to retrieve. Format: projects/{project_number}/apps/{app}/releases/{release} */
   name: string;
 }
+export type GoogleFirebaseAppdistroV1ReleaseAndroidPackageRegistrationStateEnum =
+  | "ANDROID_PACKAGE_REGISTRATION_STATE_UNSPECIFIED"
+  | "REGISTERED"
+  | "NOT_REGISTERED"
+  | "REGISTERED_WITH_ANOTHER_CERTIFICATE_FINGERPRINT";
 /** Notes that belong to a release. */
 export interface GoogleFirebaseAppdistroV1ReleaseNotes {
   /** The text of the release notes. */
@@ -278,50 +283,45 @@ export type GoogleFirebaseAppdistroV1ReleaseTestStateEnum =
   | "PASSED"
   | "FAILED"
   | "INCONCLUSIVE";
-export type GoogleFirebaseAppdistroV1ReleaseAndroidPackageRegistrationStateEnum =
-  | "ANDROID_PACKAGE_REGISTRATION_STATE_UNSPECIFIED"
-  | "REGISTERED"
-  | "NOT_REGISTERED"
-  | "REGISTERED_WITH_ANOTHER_CERTIFICATE_FINGERPRINT";
 /** A release of a Firebase app. */
 export interface GoogleFirebaseAppdistroV1Release {
-  /** Output only. A link to the release in the tester web clip or Android app that lets testers (which were granted access to the app) view release notes and install the app onto their devices. */
-  testingUri?: string | undefined;
-  /** Notes about the release. */
-  releaseNotes?: GoogleFirebaseAppdistroV1ReleaseNotes | undefined;
-  /** Output only. The time the release will expire. */
-  expireTime?: string | undefined;
-  /** Output only. Number of testers who were invited (incl. expired invitations), but did not (yet) accept the invitation. */
-  openInvitationCount?: number | undefined;
-  /** Output only. Display version of the release. For an Android release, the display version is the `versionName`. For an iOS release, the display version is the `CFBundleShortVersionString`. */
-  displayVersion?: string | undefined;
-  /** The name of the release resource. Format: `projects/{project_number}/apps/{app}/releases/{release}` */
-  name?: string | undefined;
-  /** Output only. Number of testers who have downloaded this release. */
-  installationCount?: number | undefined;
-  /** Output only. Type of binary. */
-  binaryType?: GoogleFirebaseAppdistroV1ReleaseBinaryTypeEnum | (string & {}) | undefined;
-  /** Output only. A link to the Firebase console displaying a single release. */
-  firebaseConsoleUri?: string | undefined;
-  /** Output only. A signed link (which expires in one hour) to directly download the app binary (IPA/APK/AAB) file. */
-  binaryDownloadUri?: string | undefined;
-  /** Output only. Number of testers with accepted invitations. */
-  acceptedInvitationCount?: number | undefined;
-  /** Output only. Number of feedback reports left by testers. */
-  feedbackCount?: number | undefined;
-  /** Output only. The time the release was created. */
-  createTime?: string | undefined;
   /** Output only. The time the release was last updated. */
   updateTime?: string | undefined;
-  /** Output only. Build version of the release. For an Android release, the build version is the `versionCode`. For an iOS release, the build version is the `CFBundleVersion`. */
-  buildVersion?: string | undefined;
-  /** Output only. The overall state of tests run on this release */
-  testState?: GoogleFirebaseAppdistroV1ReleaseTestStateEnum | (string & {}) | undefined;
+  /** Output only. Number of testers who were invited (incl. expired invitations), but did not (yet) accept the invitation. */
+  openInvitationCount?: number | undefined;
   /** Output only. Registration state of the Android package (BinaryType.APK). */
   androidPackageRegistrationState?:
     | GoogleFirebaseAppdistroV1ReleaseAndroidPackageRegistrationStateEnum
     | (string & {})
     | undefined;
+  /** Output only. A signed link (which expires in one hour) to directly download the app binary (IPA/APK/AAB) file. */
+  binaryDownloadUri?: string | undefined;
+  /** Output only. Number of feedback reports left by testers. */
+  feedbackCount?: number | undefined;
+  /** Output only. Display version of the release. For an Android release, the display version is the `versionName`. For an iOS release, the display version is the `CFBundleShortVersionString`. */
+  displayVersion?: string | undefined;
+  /** Output only. The time the release was created. */
+  createTime?: string | undefined;
+  /** Output only. Number of testers who have downloaded this release. */
+  installationCount?: number | undefined;
+  /** Output only. Build version of the release. For an Android release, the build version is the `versionCode`. For an iOS release, the build version is the `CFBundleVersion`. */
+  buildVersion?: string | undefined;
+  /** Notes about the release. */
+  releaseNotes?: GoogleFirebaseAppdistroV1ReleaseNotes | undefined;
+  /** Output only. Type of binary. */
+  binaryType?: GoogleFirebaseAppdistroV1ReleaseBinaryTypeEnum | (string & {}) | undefined;
+  /** Output only. The overall state of tests run on this release */
+  testState?: GoogleFirebaseAppdistroV1ReleaseTestStateEnum | (string & {}) | undefined;
+  /** Output only. A link to the release in the tester web clip or Android app that lets testers (which were granted access to the app) view release notes and install the app onto their devices. */
+  testingUri?: string | undefined;
+  /** Output only. The time the release will expire. */
+  expireTime?: string | undefined;
+  /** Output only. A link to the Firebase console displaying a single release. */
+  firebaseConsoleUri?: string | undefined;
+  /** The name of the release resource. Format: `projects/{project_number}/apps/{app}/releases/{release}` */
+  name?: string | undefined;
+  /** Output only. Number of testers with accepted invitations. */
+  acceptedInvitationCount?: number | undefined;
 }
 export interface GetProjectsAppsReleasesFeedbackReportsRequest {
   /** Required. The name of the feedback report to retrieve. Format: projects/{project_number}/apps/{app}/releases/{release}/feedbackReports/{feedback_report} */
@@ -329,18 +329,18 @@ export interface GetProjectsAppsReleasesFeedbackReportsRequest {
 }
 /** A feedback report submitted by a tester for a release. */
 export interface GoogleFirebaseAppdistroV1FeedbackReport {
-  /** Output only. The time when the feedback report was created. */
-  createTime?: string | undefined;
-  /** Output only. The text of the feedback report. */
-  text?: string | undefined;
-  /** Output only. A signed link (which expires in one hour) that lets you directly download the screenshot. */
-  screenshotUri?: string | undefined;
   /** Output only. A link to the Firebase console displaying the feedback report. */
   firebaseConsoleUri?: string | undefined;
-  /** Output only. The resource name of the tester who submitted the feedback report. */
-  tester?: string | undefined;
   /** The name of the feedback report resource. Format: `projects/{project_number}/apps/{app}/releases/{release}/feedbackReports/{feedback_report}` */
   name?: string | undefined;
+  /** Output only. The text of the feedback report. */
+  text?: string | undefined;
+  /** Output only. The resource name of the tester who submitted the feedback report. */
+  tester?: string | undefined;
+  /** Output only. The time when the feedback report was created. */
+  createTime?: string | undefined;
+  /** Output only. A signed link (which expires in one hour) that lets you directly download the screenshot. */
+  screenshotUri?: string | undefined;
 }
 export interface GetProjectsAppsReleasesOperationsRequest {
   /** The name of the operation resource. */
@@ -359,30 +359,30 @@ export interface GoogleRpcStatus {
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface GoogleLongrunningOperation {
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: GoogleRpcStatus | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: GoogleRpcStatus | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
 }
 export interface GetProjectsGroupsRequest {
   /** Required. The name of the group resource to retrieve. Format: `projects/{project_number}/groups/{group_alias}` */
   name: string;
 }
 export interface ListProjectsAppsReleasesRequest {
+  /** Optional. A page token, received from a previous `ListReleases` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListReleases` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Optional. The expression to filter releases listed in the response. To learn more about filtering, refer to the [AIP-160 standard](http://aip.dev/160). Supported fields: - Time fields supporting `<`, `<=`, `>` and `>=`; expecting an RFC-3339 formatted string: - `create_time` (or `createTime`) - `update_time` (or `updateTime`) - `expire_time` (or `expireTime`) - Text fields supporting `=`. The compared text can contain a wildcard character (`*`) at the beginning and/or end of the string which also enables case-insensitive matching: - `release_notes.text` (or `releaseNotes.text`) - `display_version` (or `displayVersion`) - `build_version` (or `buildVersion`). Examples: - `createTime <= "2021-09-08T00:00:00+04:00"` - `expire_time > "2021-09-08T00:00:00+04:00"` - `releaseNotes.text="fixes" AND createTime >= "2021-09-08T00:00:00.0Z"` - `releaseNotes.text="*v1.0.0-rc*"` - `(display_version = "v1.0.0-rc2" AND `build_version = "123") OR release_notes = "*v1.0.0-rc2 (123)*"` */
+  filter?: string | undefined;
   /** Optional. The maximum number of releases to return. The service may return fewer than this value. The valid range is [1-100]; If unspecified (0), at most 25 releases are returned. Values above 100 are coerced to 100. */
   pageSize?: number | undefined;
   /** Required. The name of the app resource, which is the parent of the release resources. Format: `projects/{project_number}/apps/{app}` */
   parent: string;
-  /** Optional. The expression to filter releases listed in the response. To learn more about filtering, refer to the [AIP-160 standard](http://aip.dev/160). Supported fields: - Time fields supporting `<`, `<=`, `>` and `>=`; expecting an RFC-3339 formatted string: - `create_time` (or `createTime`) - `update_time` (or `updateTime`) - `expire_time` (or `expireTime`) - Text fields supporting `=`. The compared text can contain a wildcard character (`*`) at the beginning and/or end of the string which also enables case-insensitive matching: - `release_notes.text` (or `releaseNotes.text`) - `display_version` (or `displayVersion`) - `build_version` (or `buildVersion`). Examples: - `createTime <= "2021-09-08T00:00:00+04:00"` - `expire_time > "2021-09-08T00:00:00+04:00"` - `releaseNotes.text="fixes" AND createTime >= "2021-09-08T00:00:00.0Z"` - `releaseNotes.text="*v1.0.0-rc*"` - `(display_version = "v1.0.0-rc2" AND `build_version = "123") OR release_notes = "*v1.0.0-rc2 (123)*"` */
-  filter?: string | undefined;
-  /** Optional. A page token, received from a previous `ListReleases` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListReleases` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. The fields used to order releases. Supported fields: - `create_time` (or `createTime`) - `update_time` (or `updateTime`) - `expire_time` (or `expireTime`) To specify descending order for a field, append a "desc" suffix, for example, `createTime desc`. If this parameter is not set, releases are ordered by `createTime` in descending order. */
   orderBy?: string | undefined;
 }
@@ -391,18 +391,18 @@ export type GoogleFirebaseAppdistroV1ReleaseList = Array<GoogleFirebaseAppdistro
 export interface GoogleFirebaseAppdistroV1ListReleasesResponse {
   /** A short-lived token, which can be sent as `pageToken` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
-  /** The releases */
-  releases?: GoogleFirebaseAppdistroV1ReleaseList | undefined;
   /** The total number of releases. */
   totalSize?: number | undefined;
+  /** The releases */
+  releases?: GoogleFirebaseAppdistroV1ReleaseList | undefined;
 }
 export interface ListProjectsAppsReleasesFeedbackReportsRequest {
+  /** Output only. The maximum number of feedback reports to return. The service may return fewer than this value. The valid range is [1-100]; If unspecified (0), at most 25 feedback reports are returned. Values above 100 are coerced to 100. */
+  pageSize?: number | undefined;
   /** Output only. A page token, received from a previous `ListFeedbackReports` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListFeedbackReports` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. The name of the release resource, which is the parent of the feedback report resources. Format: `projects/{project_number}/apps/{app}/releases/{release}` */
   parent: string;
-  /** Output only. The maximum number of feedback reports to return. The service may return fewer than this value. The valid range is [1-100]; If unspecified (0), at most 25 feedback reports are returned. Values above 100 are coerced to 100. */
-  pageSize?: number | undefined;
 }
 export type GoogleFirebaseAppdistroV1FeedbackReportList =
   Array<GoogleFirebaseAppdistroV1FeedbackReport>;
@@ -414,12 +414,12 @@ export interface GoogleFirebaseAppdistroV1ListFeedbackReportsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsAppsReleasesOperationsRequest {
+  /** The name of the operation's parent resource. */
+  name: string;
   /** The standard list page size. */
   pageSize?: number | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
   /** The standard list page token. */
@@ -428,20 +428,20 @@ export interface ListProjectsAppsReleasesOperationsRequest {
 export type GoogleLongrunningOperationList = Array<GoogleLongrunningOperation>;
 /** The response message for Operations.ListOperations. */
 export interface GoogleLongrunningListOperationsResponse {
+  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
+  unreachable?: StringList | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: GoogleLongrunningOperationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
-  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
-  unreachable?: StringList | undefined;
 }
 export interface ListProjectsGroupsRequest {
-  /** Optional. A page token, received from a previous `ListGroups` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListGroups` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. The maximum number of groups to return. The service may return fewer than this value. The valid range is [1-1000]; If unspecified (0), at most 25 groups are returned. Values above 1000 are coerced to 1000. */
   pageSize?: number | undefined;
   /** Required. The name of the project resource, which is the parent of the group resources. Format: `projects/{project_number}` */
   parent: string;
+  /** Optional. A page token, received from a previous `ListGroups` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListGroups` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type GoogleFirebaseAppdistroV1GroupList = Array<GoogleFirebaseAppdistroV1Group>;
 /** The response message for `ListGroups`. */
@@ -456,17 +456,17 @@ export interface ListProjectsTestersRequest {
   parent: string;
   /** Optional. The expression to filter testers listed in the response. To learn more about filtering, refer to [Google's AIP-160 standard](http://aip.dev/160). Supported fields: - `name` - `displayName` - `groups` Example: - `name = "projects/-/testers/*@example.com"` - `displayName = "Joe Sixpack"` - `groups = "projects/*\/groups/qa-team"` */
   filter?: string | undefined;
-  /** Optional. A page token, received from a previous `ListTesters` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListTesters` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. The maximum number of testers to return. The service may return fewer than this value. The valid range is [1-1000]; If unspecified (0), at most 10 testers are returned. Values above 1000 are coerced to 1000. */
   pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListTesters` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListTesters` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 /** The response message for `ListTesters`. */
 export interface GoogleFirebaseAppdistroV1ListTestersResponse {
-  /** A short-lived token, which can be sent as `pageToken` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The testers listed. */
   testers?: GoogleFirebaseAppdistroV1TesterList | undefined;
+  /** A short-lived token, which can be sent as `pageToken` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface PatchProjectsAppsReleasesRequest extends Omit<
   GoogleFirebaseAppdistroV1Release,
@@ -489,23 +489,6 @@ export interface PatchProjectsTestersRequest extends Omit<GoogleFirebaseAppdistr
   /** The name of the tester resource. Format: `projects/{project_number}/testers/{email_address}` */
   name: string;
 }
-/** Information to read/write to blobstore2. */
-export interface GdataBlobstore2Info {
-  /** The blob generation id. */
-  blobGeneration?: string | undefined;
-  /** A serialized Object Fragment List Creation Info passed from Bigstore -> Scotty for a GCS upload. This field must never be consumed outside of Bigstore, and is not applicable to non-GCS media uploads. */
-  uploadFragmentListCreationInfo?: string | undefined;
-  /** The blob id, e.g., /blobstore/prod/playground/scotty */
-  blobId?: string | undefined;
-  /** A serialized External Read Token passed from Bigstore -> Scotty for a GCS download. This field must never be consumed outside of Bigstore, and is not applicable to non-GCS media uploads. */
-  downloadExternalReadToken?: string | Redacted.Redacted<string> | undefined;
-  /** Metadata passed from Blobstore -> Scotty for a new GCS upload. This is a signed, serialized blobstore2.BlobMetadataContainer proto which must never be consumed outside of Bigstore, and is not applicable to non-GCS media uploads. */
-  uploadMetadataContainer?: string | undefined;
-  /** Read handle passed from Bigstore -> Scotty for a GCS download. This is a signed, serialized blobstore2.ReadHandle proto which must never be set outside of Bigstore, and is not applicable to non-GCS media downloads. */
-  downloadReadHandle?: string | undefined;
-  /** The blob read token. Needed to read blobs that have not been replicated. Might not be available until the final call. */
-  readToken?: string | Redacted.Redacted<string> | undefined;
-}
 /** This is a copy of the tech.blob.ObjectId proto, which could not be used directly here due to transitive closure issues with JavaScript support; see http://b/8801763. */
 export interface GdataObjectId {
   /** The name of the object. */
@@ -514,6 +497,23 @@ export interface GdataObjectId {
   bucketName?: string | undefined;
   /** Generation of the object. Generations are monotonically increasing across writes, allowing them to be be compared to determine which generation is newer. If this is omitted in a request, then you are requesting the live object. See http://go/bigstore-versions */
   generation?: string | undefined;
+}
+/** Information to read/write to blobstore2. */
+export interface GdataBlobstore2Info {
+  /** Read handle passed from Bigstore -> Scotty for a GCS download. This is a signed, serialized blobstore2.ReadHandle proto which must never be set outside of Bigstore, and is not applicable to non-GCS media downloads. */
+  downloadReadHandle?: string | undefined;
+  /** The blob read token. Needed to read blobs that have not been replicated. Might not be available until the final call. */
+  readToken?: string | Redacted.Redacted<string> | undefined;
+  /** A serialized External Read Token passed from Bigstore -> Scotty for a GCS download. This field must never be consumed outside of Bigstore, and is not applicable to non-GCS media uploads. */
+  downloadExternalReadToken?: string | Redacted.Redacted<string> | undefined;
+  /** The blob id, e.g., /blobstore/prod/playground/scotty */
+  blobId?: string | undefined;
+  /** The blob generation id. */
+  blobGeneration?: string | undefined;
+  /** A serialized Object Fragment List Creation Info passed from Bigstore -> Scotty for a GCS upload. This field must never be consumed outside of Bigstore, and is not applicable to non-GCS media uploads. */
+  uploadFragmentListCreationInfo?: string | undefined;
+  /** Metadata passed from Blobstore -> Scotty for a new GCS upload. This is a signed, serialized blobstore2.BlobMetadataContainer proto which must never be consumed outside of Bigstore, and is not applicable to non-GCS media uploads. */
+  uploadMetadataContainer?: string | undefined;
 }
 export type GdataCompositeMediaReferenceTypeEnum =
   | "PATH"
@@ -527,33 +527,62 @@ export interface GdataCompositeMedia {
   path?: string | undefined;
   /** crc32.c hash for the payload. */
   crc32cHash?: number | undefined;
-  /** Size of the data, in bytes */
-  length?: string | undefined;
-  /** Blobstore v2 info, set if reference_type is BLOBSTORE_REF and it refers to a v2 blob. */
-  blobstore2Info?: GdataBlobstore2Info | undefined;
-  /** MD5 hash for the payload. */
-  md5Hash?: string | undefined;
-  /** Reference to a TI Blob, set if reference_type is BIGSTORE_REF. */
-  objectId?: GdataObjectId | undefined;
-  /** SHA-1 hash for the payload. */
-  sha1Hash?: string | undefined;
-  /** Describes what the field reference contains. */
-  referenceType?: GdataCompositeMediaReferenceTypeEnum | (string & {}) | undefined;
   /** Blobstore v1 reference, set if reference_type is BLOBSTORE_REF This should be the byte representation of a blobstore.BlobRef. Since Blobstore is deprecating v1, use blobstore2_info instead. For now, any v2 blob will also be represented in this field as v1 BlobRef. */
   blobRef?: string | undefined;
-  /** Media data, set if reference_type is INLINE */
-  inline?: string | undefined;
   /** A binary data reference for a media download. Serves as a technology-agnostic binary reference in some Google infrastructure. This value is a serialized storage_cosmo.BinaryReference proto. Storing it as bytes is a hack to get around the fact that the cosmo proto (as well as others it includes) doesn't support JavaScript. This prevents us from including the actual type of this field. */
   cosmoBinaryReference?: string | undefined;
+  /** SHA-1 hash for the payload. */
+  sha1Hash?: string | undefined;
+  /** Reference to a TI Blob, set if reference_type is BIGSTORE_REF. */
+  objectId?: GdataObjectId | undefined;
+  /** Blobstore v2 info, set if reference_type is BLOBSTORE_REF and it refers to a v2 blob. */
+  blobstore2Info?: GdataBlobstore2Info | undefined;
+  /** Describes what the field reference contains. */
+  referenceType?: GdataCompositeMediaReferenceTypeEnum | (string & {}) | undefined;
+  /** MD5 hash for the payload. */
+  md5Hash?: string | undefined;
+  /** Size of the data, in bytes */
+  length?: string | undefined;
+  /** Media data, set if reference_type is INLINE */
+  inline?: string | undefined;
 }
-/** A Diff upload request. For details on the Scotty Diff protocol, visit http://go/scotty-diff-protocol. */
-export interface GdataDiffUploadRequest {
-  /** The location of the checksums for the new object. Agents must clone the object located here, as the upload server will delete the contents once a response is received. For details on the format of the checksums, see http://go/scotty-diff-protocol. */
-  checksumsInfo?: GdataCompositeMedia | undefined;
-  /** The location of the new object. Agents must clone the object located here, as the upload server will delete the contents once a response is received. */
-  objectInfo?: GdataCompositeMedia | undefined;
-  /** The object version of the object that is the base version the incoming diff script will be applied to. This field will always be filled in. */
+export type GdataCompositeMediaList = Array<GdataCompositeMedia>;
+/** Backend response for a Diff get checksums response. For details on the Scotty Diff protocol, visit http://go/scotty-diff-protocol. */
+export interface GdataDiffChecksumsResponse {
+  /** If set, calculate the checksums based on the contents and return them to the caller. */
+  objectLocation?: GdataCompositeMedia | undefined;
+  /** The object version of the object the checksums are being returned for. */
   objectVersion?: string | undefined;
+  /** The chunk size of checksums. Must be a multiple of 256KB. */
+  chunkSizeBytes?: string | undefined;
+  /** Exactly one of these fields must be populated. If checksums_location is filled, the server will return the corresponding contents to the user. If object_location is filled, the server will calculate the checksums based on the content there and return that to the user. For details on the format of the checksums, see http://go/scotty-diff-protocol. */
+  checksumsLocation?: GdataCompositeMedia | undefined;
+  /** The total size of the server object. */
+  objectSizeBytes?: string | undefined;
+}
+/** Backend response for a Diff upload request. For details on the Scotty Diff protocol, visit http://go/scotty-diff-protocol. */
+export interface GdataDiffUploadResponse {
+  /** The object version of the object at the server. Must be included in the end notification response. The version in the end notification response must correspond to the new version of the object that is now stored at the server, after the upload. */
+  objectVersion?: string | undefined;
+  /** The location of the original file for a diff upload request. Must be filled in if responding to an upload start notification. */
+  originalObject?: GdataCompositeMedia | undefined;
+}
+/** Detailed Content-Type information from Scotty. The Content-Type of the media will typically be filled in by the header or Scotty's best_guess, but this extended information provides the backend with more information so that it can make a better decision if needed. This is only used on media upload requests from Scotty. */
+export interface GdataContentTypeInfo {
+  /** Scotty's best guess of what the content type of the file is. */
+  bestGuess?: string | undefined;
+  /** The content type of the file derived from the file extension of the original file name used by the client. */
+  fromFileName?: string | undefined;
+  /** The content type of the file derived from the file extension of the URL path. The URL path is assumed to represent a file name (which is typically only true for agents that are providing a REST API). */
+  fromUrlPath?: string | undefined;
+  /** Metadata information from Fusion ID detection. Serialized FusionIdDetectionMetadata proto. Only set if from_fusion_id is set. */
+  fusionIdDetectionMetadata?: string | undefined;
+  /** The content type of the file as specified in the request headers, multipart headers, or RUPIO start request. */
+  fromHeader?: string | undefined;
+  /** The content type of the file detected by Fusion ID. go/fusionid */
+  fromFusionId?: string | undefined;
+  /** The content type of the file derived by looking at specific bytes (i.e. "magic bytes") of the actual file. */
+  fromBytes?: string | undefined;
 }
 /** Parameters specific to media downloads. */
 export interface GdataDownloadParameters {
@@ -562,19 +591,12 @@ export interface GdataDownloadParameters {
   /** Determining whether or not Apiary should skip the inclusion of any Content-Range header on its response to Scotty. */
   ignoreRange?: boolean | undefined;
 }
-/** Backend response for a Diff upload request. For details on the Scotty Diff protocol, visit http://go/scotty-diff-protocol. */
-export interface GdataDiffUploadResponse {
-  /** The location of the original file for a diff upload request. Must be filled in if responding to an upload start notification. */
-  originalObject?: GdataCompositeMedia | undefined;
-  /** The object version of the object at the server. Must be included in the end notification response. The version in the end notification response must correspond to the new version of the object that is now stored at the server, after the upload. */
-  objectVersion?: string | undefined;
-}
 /** Backend response for a Diff get version response. For details on the Scotty Diff protocol, visit http://go/scotty-diff-protocol. */
 export interface GdataDiffVersionResponse {
-  /** The total size of the server object. */
-  objectSizeBytes?: string | undefined;
   /** The version of the object stored at the server. */
   objectVersion?: string | undefined;
+  /** The total size of the server object. */
+  objectSizeBytes?: string | undefined;
 }
 export type GdataMediaReferenceTypeEnum =
   | "PATH"
@@ -590,106 +612,84 @@ export type GdataMediaReferenceTypeEnum =
   | "DIFF_UPLOAD_RESPONSE"
   | "COSMO_BINARY_REFERENCE"
   | "ARBITRARY_BYTES";
-/** Detailed Content-Type information from Scotty. The Content-Type of the media will typically be filled in by the header or Scotty's best_guess, but this extended information provides the backend with more information so that it can make a better decision if needed. This is only used on media upload requests from Scotty. */
-export interface GdataContentTypeInfo {
-  /** Scotty's best guess of what the content type of the file is. */
-  bestGuess?: string | undefined;
-  /** The content type of the file as specified in the request headers, multipart headers, or RUPIO start request. */
-  fromHeader?: string | undefined;
-  /** The content type of the file derived from the file extension of the original file name used by the client. */
-  fromFileName?: string | undefined;
-  /** The content type of the file derived from the file extension of the URL path. The URL path is assumed to represent a file name (which is typically only true for agents that are providing a REST API). */
-  fromUrlPath?: string | undefined;
-  /** The content type of the file derived by looking at specific bytes (i.e. "magic bytes") of the actual file. */
-  fromBytes?: string | undefined;
-  /** The content type of the file detected by Fusion ID. go/fusionid */
-  fromFusionId?: string | undefined;
-  /** Metadata information from Fusion ID detection. Serialized FusionIdDetectionMetadata proto. Only set if from_fusion_id is set. */
-  fusionIdDetectionMetadata?: string | undefined;
+/** A Diff upload request. For details on the Scotty Diff protocol, visit http://go/scotty-diff-protocol. */
+export interface GdataDiffUploadRequest {
+  /** The location of the new object. Agents must clone the object located here, as the upload server will delete the contents once a response is received. */
+  objectInfo?: GdataCompositeMedia | undefined;
+  /** The object version of the object that is the base version the incoming diff script will be applied to. This field will always be filled in. */
+  objectVersion?: string | undefined;
+  /** The location of the checksums for the new object. Agents must clone the object located here, as the upload server will delete the contents once a response is received. For details on the format of the checksums, see http://go/scotty-diff-protocol. */
+  checksumsInfo?: GdataCompositeMedia | undefined;
 }
-export type GdataCompositeMediaList = Array<GdataCompositeMedia>;
 /** Backend response for a Diff download response. For details on the Scotty Diff protocol, visit http://go/scotty-diff-protocol. */
 export interface GdataDiffDownloadResponse {
   /** The original object location. */
   objectLocation?: GdataCompositeMedia | undefined;
 }
-/** Backend response for a Diff get checksums response. For details on the Scotty Diff protocol, visit http://go/scotty-diff-protocol. */
-export interface GdataDiffChecksumsResponse {
-  /** The total size of the server object. */
-  objectSizeBytes?: string | undefined;
-  /** Exactly one of these fields must be populated. If checksums_location is filled, the server will return the corresponding contents to the user. If object_location is filled, the server will calculate the checksums based on the content there and return that to the user. For details on the format of the checksums, see http://go/scotty-diff-protocol. */
-  checksumsLocation?: GdataCompositeMedia | undefined;
-  /** The object version of the object the checksums are being returned for. */
-  objectVersion?: string | undefined;
-  /** The chunk size of checksums. Must be a multiple of 256KB. */
-  chunkSizeBytes?: string | undefined;
-  /** If set, calculate the checksums based on the contents and return them to the caller. */
-  objectLocation?: GdataCompositeMedia | undefined;
-}
 /** A reference to data stored on the filesystem, on GFS or in blobstore. */
 export interface GdataMedia {
-  /** Set if reference_type is DIFF_UPLOAD_REQUEST. */
-  diffUploadRequest?: GdataDiffUploadRequest | undefined;
-  /** Path to the data, set if reference_type is PATH */
-  path?: string | undefined;
-  /** Parameters for a media download. */
-  downloadParameters?: GdataDownloadParameters | undefined;
-  /** For Scotty uploads only. If a user sends a hash code and the backend has requested that Scotty verify the upload against the client hash, Scotty will perform the check on behalf of the backend and will reject it if the hashes don't match. This is set to true if Scotty performed this verification. */
-  hashVerified?: boolean | undefined;
-  /** Set if reference_type is DIFF_UPLOAD_RESPONSE. */
-  diffUploadResponse?: GdataDiffUploadResponse | undefined;
-  /** Scotty-provided SHA256 hash for an upload. */
-  sha256Hash?: string | undefined;
-  /** Time at which the media data was last updated, in milliseconds since UNIX epoch */
-  timestamp?: string | undefined;
-  /** Deprecated, use one of explicit hash type fields instead. These two hash related fields will only be populated on Scotty based media uploads and will contain the content of the hash group in the NotificationRequest: http://cs/#google3/blobstore2/api/scotty/service/proto/upload_listener.proto&q=class:Hash Hex encoded hash value of the uploaded media. */
-  hash?: string | undefined;
-  /** MIME type of the data */
-  contentType?: string | undefined;
-  /** A binary data reference for a media download. Serves as a technology-agnostic binary reference in some Google infrastructure. This value is a serialized storage_cosmo.BinaryReference proto. Storing it as bytes is a hack to get around the fact that the cosmo proto (as well as others it includes) doesn't support JavaScript. This prevents us from including the actual type of this field. */
-  cosmoBinaryReference?: string | undefined;
-  /** Scotty-provided MD5 hash for an upload. */
-  md5Hash?: string | undefined;
-  /** Media data, set if reference_type is INLINE */
-  inline?: string | undefined;
-  /** Set if reference_type is DIFF_VERSION_RESPONSE. */
-  diffVersionResponse?: GdataDiffVersionResponse | undefined;
-  /** |is_potential_retry| is set false only when Scotty is certain that it has not sent the request before. When a client resumes an upload, this field must be set true in agent calls, because Scotty cannot be certain that it has never sent the request before due to potential failure in the session state persistence. */
-  isPotentialRetry?: boolean | undefined;
-  /** Describes what the field reference contains. */
-  referenceType?: GdataMediaReferenceTypeEnum | (string & {}) | undefined;
-  /** Deprecated, use one of explicit hash type fields instead. Algorithm used for calculating the hash. As of 2011/01/21, "MD5" is the only possible value for this field. New values may be added at any time. */
-  algorithm?: string | undefined;
-  /** A unique fingerprint/version id for the media data */
-  token?: string | undefined;
-  /** Media id to forward to the operation GetMedia. Can be set if reference_type is GET_MEDIA. */
-  mediaId?: string | undefined;
-  /** Reference to a TI Blob, set if reference_type is BIGSTORE_REF. */
-  objectId?: GdataObjectId | undefined;
-  /** Extended content type information provided for Scotty uploads. */
-  contentTypeInfo?: GdataContentTypeInfo | undefined;
   /** A composite media composed of one or more media objects, set if reference_type is COMPOSITE_MEDIA. The media length field must be set to the sum of the lengths of all composite media objects. Note: All composite media must have length specified. */
   compositeMedia?: GdataCompositeMediaList | undefined;
-  /** Blobstore v1 reference, set if reference_type is BLOBSTORE_REF This should be the byte representation of a blobstore.BlobRef. Since Blobstore is deprecating v1, use blobstore2_info instead. For now, any v2 blob will also be represented in this field as v1 BlobRef. */
-  blobRef?: string | undefined;
-  /** Scotty-provided SHA1 hash for an upload. */
-  sha1Hash?: string | undefined;
-  /** Set if reference_type is DIFF_DOWNLOAD_RESPONSE. */
-  diffDownloadResponse?: GdataDiffDownloadResponse | undefined;
+  /** Deprecated, use one of explicit hash type fields instead. Algorithm used for calculating the hash. As of 2011/01/21, "MD5" is the only possible value for this field. New values may be added at any time. */
+  algorithm?: string | undefined;
   /** Set if reference_type is DIFF_CHECKSUMS_RESPONSE. */
   diffChecksumsResponse?: GdataDiffChecksumsResponse | undefined;
+  /** A unique fingerprint/version id for the media data */
+  token?: string | undefined;
+  /** Scotty-provided MD5 hash for an upload. */
+  md5Hash?: string | undefined;
+  /** Set if reference_type is DIFF_UPLOAD_RESPONSE. */
+  diffUploadResponse?: GdataDiffUploadResponse | undefined;
+  /** Media id to forward to the operation GetMedia. Can be set if reference_type is GET_MEDIA. */
+  mediaId?: string | undefined;
+  /** For Scotty uploads only. If a user sends a hash code and the backend has requested that Scotty verify the upload against the client hash, Scotty will perform the check on behalf of the backend and will reject it if the hashes don't match. This is set to true if Scotty performed this verification. */
+  hashVerified?: boolean | undefined;
+  /** Path to the data, set if reference_type is PATH */
+  path?: string | undefined;
   /** Original file name */
   filename?: string | undefined;
+  /** Extended content type information provided for Scotty uploads. */
+  contentTypeInfo?: GdataContentTypeInfo | undefined;
+  /** Scotty-provided SHA1 hash for an upload. */
+  sha1Hash?: string | undefined;
+  /** Parameters for a media download. */
+  downloadParameters?: GdataDownloadParameters | undefined;
+  /** Time at which the media data was last updated, in milliseconds since UNIX epoch */
+  timestamp?: string | undefined;
+  /** Blobstore v1 reference, set if reference_type is BLOBSTORE_REF This should be the byte representation of a blobstore.BlobRef. Since Blobstore is deprecating v1, use blobstore2_info instead. For now, any v2 blob will also be represented in this field as v1 BlobRef. */
+  blobRef?: string | undefined;
+  /** |is_potential_retry| is set false only when Scotty is certain that it has not sent the request before. When a client resumes an upload, this field must be set true in agent calls, because Scotty cannot be certain that it has never sent the request before due to potential failure in the session state persistence. */
+  isPotentialRetry?: boolean | undefined;
+  /** Set if reference_type is DIFF_VERSION_RESPONSE. */
+  diffVersionResponse?: GdataDiffVersionResponse | undefined;
+  /** Scotty-provided SHA256 hash for an upload. */
+  sha256Hash?: string | undefined;
+  /** Media data, set if reference_type is INLINE */
+  inline?: string | undefined;
+  /** A binary data reference for a media download. Serves as a technology-agnostic binary reference in some Google infrastructure. This value is a serialized storage_cosmo.BinaryReference proto. Storing it as bytes is a hack to get around the fact that the cosmo proto (as well as others it includes) doesn't support JavaScript. This prevents us from including the actual type of this field. */
+  cosmoBinaryReference?: string | undefined;
+  /** Describes what the field reference contains. */
+  referenceType?: GdataMediaReferenceTypeEnum | (string & {}) | undefined;
   /** Blobstore v2 info, set if reference_type is BLOBSTORE_REF and it refers to a v2 blob. */
   blobstore2Info?: GdataBlobstore2Info | undefined;
+  /** For Scotty Uploads: Scotty-provided hashes for uploads For Scotty Downloads: (WARNING: DO NOT USE WITHOUT PERMISSION FROM THE SCOTTY TEAM.) A Hash provided by the agent to be used to verify the data being downloaded. Currently only supported for inline payloads. Further, only crc32c_hash is currently supported. */
+  crc32cHash?: number | undefined;
+  /** Deprecated, use one of explicit hash type fields instead. These two hash related fields will only be populated on Scotty based media uploads and will contain the content of the hash group in the NotificationRequest: http://cs/#google3/blobstore2/api/scotty/service/proto/upload_listener.proto&q=class:Hash Hex encoded hash value of the uploaded media. */
+  hash?: string | undefined;
   /** Scotty-provided SHA512 hash for an upload. */
   sha512Hash?: string | undefined;
+  /** Set if reference_type is DIFF_UPLOAD_REQUEST. */
+  diffUploadRequest?: GdataDiffUploadRequest | undefined;
+  /** Reference to a TI Blob, set if reference_type is BIGSTORE_REF. */
+  objectId?: GdataObjectId | undefined;
+  /** MIME type of the data */
+  contentType?: string | undefined;
+  /** Set if reference_type is DIFF_DOWNLOAD_RESPONSE. */
+  diffDownloadResponse?: GdataDiffDownloadResponse | undefined;
   /** Use object_id instead. */
   bigstoreObjectRef?: string | undefined;
   /** Size of the data, in bytes */
   length?: string | undefined;
-  /** For Scotty Uploads: Scotty-provided hashes for uploads For Scotty Downloads: (WARNING: DO NOT USE WITHOUT PERMISSION FROM THE SCOTTY TEAM.) A Hash provided by the agent to be used to verify the data being downloaded. Currently only supported for inline payloads. Further, only crc32c_hash is currently supported. */
-  crc32cHash?: number | undefined;
 }
 /** Request message for `UploadRelease`. */
 export interface GoogleFirebaseAppdistroV1UploadReleaseRequest {
@@ -1354,11 +1354,11 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          releaseCount: S.optional(S.Number),
           inviteLinkCount: S.optional(S.Number),
           displayName: S.optional(S.String),
+          releaseCount: S.optional(S.Number),
           testerCount: S.optional(S.Number),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleFirebaseAppdistroV1Group" });
   }
@@ -1462,9 +1462,9 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          integrationState: S.optional(S.String),
           testCertificate: S.optional(__S(113, __c7, 1)),
+          integrationState: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleFirebaseAppdistroV1AabInfo" });
   }
@@ -1496,23 +1496,23 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          testingUri: S.optional(S.String),
-          releaseNotes: S.optional(__S(144, __c9, 0)),
-          expireTime: S.optional(S.String),
-          openInvitationCount: S.optional(S.Number),
-          displayVersion: S.optional(S.String),
-          name: S.optional(S.String),
-          installationCount: S.optional(S.Number),
-          binaryType: S.optional(S.String),
-          firebaseConsoleUri: S.optional(S.String),
-          binaryDownloadUri: S.optional(S.String),
-          acceptedInvitationCount: S.optional(S.Number),
-          feedbackCount: S.optional(S.Number),
-          createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          buildVersion: S.optional(S.String),
-          testState: S.optional(S.String),
+          openInvitationCount: S.optional(S.Number),
           androidPackageRegistrationState: S.optional(S.String),
+          binaryDownloadUri: S.optional(S.String),
+          feedbackCount: S.optional(S.Number),
+          displayVersion: S.optional(S.String),
+          createTime: S.optional(S.String),
+          installationCount: S.optional(S.Number),
+          buildVersion: S.optional(S.String),
+          releaseNotes: S.optional(__S(144, __c9, 0)),
+          binaryType: S.optional(S.String),
+          testState: S.optional(S.String),
+          testingUri: S.optional(S.String),
+          expireTime: S.optional(S.String),
+          firebaseConsoleUri: S.optional(S.String),
+          name: S.optional(S.String),
+          acceptedInvitationCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleFirebaseAppdistroV1Release" });
   }
@@ -1538,12 +1538,12 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          text: S.optional(S.String),
-          screenshotUri: S.optional(S.String),
           firebaseConsoleUri: S.optional(S.String),
-          tester: S.optional(S.String),
           name: S.optional(S.String),
+          text: S.optional(S.String),
+          tester: S.optional(S.String),
+          createTime: S.optional(S.String),
+          screenshotUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleFirebaseAppdistroV1FeedbackReport" });
   }
@@ -1581,11 +1581,11 @@ function __c13(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          response: S.optional(__S(208, __c13, 0)),
+          error: S.optional(__S(210, __c13, 2)),
           done: S.optional(S.Boolean),
           name: S.optional(S.String),
-          error: S.optional(__S(210, __c13, 2)),
           metadata: S.optional(__S(208, __c13, 0)),
+          response: S.optional(__S(208, __c13, 0)),
         }),
       ).annotate({ identifier: "GoogleLongrunningOperation" });
   }
@@ -1611,10 +1611,10 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1630,8 +1630,8 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          releases: S.optional(__S(241, __c15, 1)),
           totalSize: S.optional(S.Number),
+          releases: S.optional(__S(241, __c15, 1)),
         }),
       ).annotate({ identifier: "GoogleFirebaseAppdistroV1ListReleasesResponse" });
   }
@@ -1641,9 +1641,9 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1668,9 +1668,9 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1686,9 +1686,9 @@ function __c17(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(448, __c28, 0)),
           operations: S.optional(__S(273, __c17, 1)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(448, __c28, 0)),
         }),
       ).annotate({ identifier: "GoogleLongrunningListOperationsResponse" });
   }
@@ -1698,9 +1698,9 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1727,8 +1727,8 @@ function __c19(j: number): any {
         S.Struct({
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1740,8 +1740,8 @@ function __c19(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           testers: S.optional(__S(416, __c26, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleFirebaseAppdistroV1ListTestersResponse" });
   }
@@ -1811,132 +1811,132 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          blobGeneration: S.optional(S.String),
-          uploadFragmentListCreationInfo: S.optional(S.String),
-          blobId: S.optional(S.String),
-          downloadExternalReadToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          uploadMetadataContainer: S.optional(S.String),
-          downloadReadHandle: S.optional(S.String),
-          readToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "GdataBlobstore2Info" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           objectName: S.optional(S.String),
           bucketName: S.optional(S.String),
           generation: S.optional(S.String),
         }),
       ).annotate({ identifier: "GdataObjectId" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          downloadReadHandle: S.optional(S.String),
+          readToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          downloadExternalReadToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          blobId: S.optional(S.String),
+          blobGeneration: S.optional(S.String),
+          uploadFragmentListCreationInfo: S.optional(S.String),
+          uploadMetadataContainer: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GdataBlobstore2Info" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           path: S.optional(S.String),
           crc32cHash: S.optional(S.Number),
-          length: S.optional(S.String),
-          blobstore2Info: S.optional(__S(368, __c23, 0)),
-          md5Hash: S.optional(S.String),
-          objectId: S.optional(__S(369, __c23, 1)),
-          sha1Hash: S.optional(S.String),
-          referenceType: S.optional(S.String),
           blobRef: S.optional(S.String),
-          inline: S.optional(S.String),
           cosmoBinaryReference: S.optional(S.String),
+          sha1Hash: S.optional(S.String),
+          objectId: S.optional(__S(368, __c23, 0)),
+          blobstore2Info: S.optional(__S(369, __c23, 1)),
+          referenceType: S.optional(S.String),
+          md5Hash: S.optional(S.String),
+          length: S.optional(S.String),
+          inline: S.optional(S.String),
         }),
       ).annotate({ identifier: "GdataCompositeMedia" });
     case 3:
+      return S.Array(__S(370, __c23, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          checksumsInfo: S.optional(__S(370, __c23, 2)),
-          objectInfo: S.optional(__S(370, __c23, 2)),
+          objectLocation: S.optional(__S(370, __c23, 2)),
           objectVersion: S.optional(S.String),
+          chunkSizeBytes: S.optional(S.String),
+          checksumsLocation: S.optional(__S(370, __c23, 2)),
+          objectSizeBytes: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GdataDiffUploadRequest" });
-    case 4:
+      ).annotate({ identifier: "GdataDiffChecksumsResponse" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          objectVersion: S.optional(S.String),
+          originalObject: S.optional(__S(370, __c23, 2)),
+        }),
+      ).annotate({ identifier: "GdataDiffUploadResponse" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          bestGuess: S.optional(S.String),
+          fromFileName: S.optional(S.String),
+          fromUrlPath: S.optional(S.String),
+          fusionIdDetectionMetadata: S.optional(S.String),
+          fromHeader: S.optional(S.String),
+          fromFusionId: S.optional(S.String),
+          fromBytes: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GdataContentTypeInfo" });
+    case 7:
       return S.suspend(() =>
         S.Struct({
           allowGzipCompression: S.optional(S.Boolean),
           ignoreRange: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GdataDownloadParameters" });
-    case 5:
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          originalObject: S.optional(__S(370, __c23, 2)),
           objectVersion: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GdataDiffUploadResponse" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
           objectSizeBytes: S.optional(S.String),
-          objectVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "GdataDiffVersionResponse" });
-    case 7:
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          bestGuess: S.optional(S.String),
-          fromHeader: S.optional(S.String),
-          fromFileName: S.optional(S.String),
-          fromUrlPath: S.optional(S.String),
-          fromBytes: S.optional(S.String),
-          fromFusionId: S.optional(S.String),
-          fusionIdDetectionMetadata: S.optional(S.String),
+          objectInfo: S.optional(__S(370, __c23, 2)),
+          objectVersion: S.optional(S.String),
+          checksumsInfo: S.optional(__S(370, __c23, 2)),
         }),
-      ).annotate({ identifier: "GdataContentTypeInfo" });
-    case 8:
-      return S.Array(__S(370, __c23, 2));
-    case 9:
+      ).annotate({ identifier: "GdataDiffUploadRequest" });
+    case 10:
       return S.suspend(() =>
         S.Struct({
           objectLocation: S.optional(__S(370, __c23, 2)),
         }),
       ).annotate({ identifier: "GdataDiffDownloadResponse" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          objectSizeBytes: S.optional(S.String),
-          checksumsLocation: S.optional(__S(370, __c23, 2)),
-          objectVersion: S.optional(S.String),
-          chunkSizeBytes: S.optional(S.String),
-          objectLocation: S.optional(__S(370, __c23, 2)),
-        }),
-      ).annotate({ identifier: "GdataDiffChecksumsResponse" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          diffUploadRequest: S.optional(__S(371, __c23, 3)),
-          path: S.optional(S.String),
-          downloadParameters: S.optional(__S(372, __c23, 4)),
-          hashVerified: S.optional(S.Boolean),
-          diffUploadResponse: S.optional(__S(373, __c23, 5)),
-          sha256Hash: S.optional(S.String),
-          timestamp: S.optional(S.String),
-          hash: S.optional(S.String),
-          contentType: S.optional(S.String),
-          cosmoBinaryReference: S.optional(S.String),
-          md5Hash: S.optional(S.String),
-          inline: S.optional(S.String),
-          diffVersionResponse: S.optional(__S(374, __c23, 6)),
-          isPotentialRetry: S.optional(S.Boolean),
-          referenceType: S.optional(S.String),
+          compositeMedia: S.optional(__S(371, __c23, 3)),
           algorithm: S.optional(S.String),
+          diffChecksumsResponse: S.optional(__S(372, __c23, 4)),
           token: S.optional(S.String),
+          md5Hash: S.optional(S.String),
+          diffUploadResponse: S.optional(__S(373, __c23, 5)),
           mediaId: S.optional(S.String),
-          objectId: S.optional(__S(369, __c23, 1)),
-          contentTypeInfo: S.optional(__S(375, __c23, 7)),
-          compositeMedia: S.optional(__S(376, __c23, 8)),
-          blobRef: S.optional(S.String),
-          sha1Hash: S.optional(S.String),
-          diffDownloadResponse: S.optional(__S(377, __c23, 9)),
-          diffChecksumsResponse: S.optional(__S(378, __c23, 10)),
+          hashVerified: S.optional(S.Boolean),
+          path: S.optional(S.String),
           filename: S.optional(S.String),
-          blobstore2Info: S.optional(__S(368, __c23, 0)),
+          contentTypeInfo: S.optional(__S(374, __c23, 6)),
+          sha1Hash: S.optional(S.String),
+          downloadParameters: S.optional(__S(375, __c23, 7)),
+          timestamp: S.optional(S.String),
+          blobRef: S.optional(S.String),
+          isPotentialRetry: S.optional(S.Boolean),
+          diffVersionResponse: S.optional(__S(376, __c23, 8)),
+          sha256Hash: S.optional(S.String),
+          inline: S.optional(S.String),
+          cosmoBinaryReference: S.optional(S.String),
+          referenceType: S.optional(S.String),
+          blobstore2Info: S.optional(__S(369, __c23, 1)),
+          crc32cHash: S.optional(S.Number),
+          hash: S.optional(S.String),
           sha512Hash: S.optional(S.String),
+          diffUploadRequest: S.optional(__S(377, __c23, 9)),
+          objectId: S.optional(__S(368, __c23, 0)),
+          contentType: S.optional(S.String),
+          diffDownloadResponse: S.optional(__S(378, __c23, 10)),
           bigstoreObjectRef: S.optional(S.String),
           length: S.optional(S.String),
-          crc32cHash: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GdataMedia" });
     case 12:
@@ -2030,9 +2030,9 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
           lastActivityTime: S.optional(S.String),
           groups: S.optional(__S(448, __c28, 0)),
-          name: S.optional(S.String),
           displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleFirebaseAppdistroV1Tester" });

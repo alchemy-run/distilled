@@ -154,7 +154,7 @@ export interface ChecksSnapshot {
   [key: string]: unknown;
 }
 export type GetBranchChecksError = EntireOpError;
-/** Newest finished CI build per required check on a branch Every check the branch requires, with the newest build on the branch at any commit that ran to an answer (passed, failed, or blocked at a block step, which reads as success; canceled, skipped and not_run builds are passed over), normalized to GitHub check-run semantics. Takes the caller's own account access token, authorized against repo#pull or repo#manage_ci, or a repo-bound ops token. */
+/** Newest finished CI build per required check on a branch Every check the branch requires, with the newest build on the branch at any commit that ran to an answer (passed, failed, or blocked at a block step, which reads as success; canceled, skipped and not_run builds are passed over), normalized to GitHub check-run semantics. Takes the caller's own account access token, authorized against repo#pull or repo#manage_ci. */
 export const getBranchChecks: API.OperationMethod<
   GetBranchChecksRequest,
   BranchChecksSnapshot,
@@ -172,7 +172,7 @@ export const getBranchChecks: API.OperationMethod<
 }));
 
 export type GetChecksError = EntireOpError;
-/** Normalized CI checks for a commit on a branch Every check the branch requires, with the newest attempt at the commit, normalized to GitHub check-run semantics. Takes the caller's own account access token, authorized against repo#pull or repo#manage_ci, or a repo-bound ops token. */
+/** Normalized CI checks for a commit on a branch Every check the branch requires, with the newest attempt at the commit, normalized to GitHub check-run semantics. Takes the caller's own account access token, authorized against repo#pull or repo#manage_ci. */
 export const getChecks: API.OperationMethod<
   GetChecksRequest,
   ChecksSnapshot,

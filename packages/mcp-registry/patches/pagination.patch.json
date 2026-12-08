@@ -1,0 +1,27 @@
+{
+  "description": "Page the Official MCP Registry's two cursor-paginated server listing operations (`GET /v0.1/servers` and `GET /v0/servers`), which the OpenAPI converter's default pagination detection does not recognize because `nextCursor` is nested under `metadata.nextCursor`. Each takes `cursor` and `limit` query parameters and returns `{ servers, metadata: { count, nextCursor } }`, per https://registry.modelcontextprotocol.io/openapi.yaml; verified live on 2026-12-07 (`GET /v0.1/servers?limit=2` returns `metadata.nextCursor` that the next request accepts as `cursor`).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/io.modelcontextprotocol.registry#ListServersV01/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "metadata.nextCursor",
+        "items": "servers",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/io.modelcontextprotocol.registry#ListServersV0/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "metadata.nextCursor",
+        "items": "servers",
+        "pageSize": "limit"
+      }
+    }
+  ]
+}

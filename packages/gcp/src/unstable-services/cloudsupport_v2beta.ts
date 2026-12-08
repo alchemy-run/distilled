@@ -108,61 +108,61 @@ export interface Product {
 }
 /** A Case Classification represents the topic that a case is about. It's very important to use accurate classifications, because they're used to route your cases to specialists who can help you. A classification always has an ID that is its unique identifier. A valid ID is required when creating a case. */
 export interface CaseClassification {
-  /** A display name for the classification. The display name is not static and can change. To uniquely and consistently identify classifications, use the `CaseClassification.id` field. */
-  displayName?: string | undefined;
-  /** The full product the classification corresponds to. */
-  product?: Product | undefined;
   /** The unique ID for a classification. Must be specified for case creation. To retrieve valid classification IDs for case creation, use `caseClassifications.search`. Classification IDs returned by `caseClassifications.search` are guaranteed to be valid for at least 6 months. If a given classification is deactiveated, it will immediately stop being returned. After 6 months, `case.create` requests using the classification ID will fail. */
   id?: string | undefined;
+  /** The full product the classification corresponds to. */
+  product?: Product | undefined;
+  /** A display name for the classification. The display name is not static and can change. To uniquely and consistently identify classifications, use the `CaseClassification.id` field. */
+  displayName?: string | undefined;
 }
-export type StringList = Array<string>;
 /** An Actor represents an entity that performed an action. For example, an actor could be a user who posted a comment on a support case, a user who uploaded an attachment, or a service account that created a support case. */
 export interface Actor {
+  /** Output only. The username of the actor. It may look like an email or other format provided by the identity provider. If not provided, it is inferred from the credentials supplied. When a name is provided, a username must also be provided. If the user is a Google Support agent, this will not be set. */
+  username?: string | undefined;
+  /** The name to display for the actor. If not provided, it is inferred from credentials supplied during case creation. When an email is provided, a display name must also be provided. This will be obfuscated if the user is a Google Support agent. */
+  displayName?: string | undefined;
   /** The email address of the actor. If not provided, it is inferred from the credentials supplied during case creation. When a name is provided, an email must also be provided. If the user is a Google Support agent, this is obfuscated. This field is deprecated. Use `username` instead. */
   email?: string | undefined;
   /** Output only. Whether the actor is a Google support actor. */
   googleSupport?: boolean | undefined;
-  /** The name to display for the actor. If not provided, it is inferred from credentials supplied during case creation. When an email is provided, a display name must also be provided. This will be obfuscated if the user is a Google Support agent. */
-  displayName?: string | undefined;
-  /** Output only. The username of the actor. It may look like an email or other format provided by the identity provider. If not provided, it is inferred from the credentials supplied. When a name is provided, a username must also be provided. If the user is a Google Support agent, this will not be set. */
-  username?: string | undefined;
 }
+export type StringList = Array<string>;
 export type CaseSeverityEnum = "SEVERITY_UNSPECIFIED" | "S0" | "S1" | "S2" | "S3" | "S4";
 export type CasePriorityEnum = "PRIORITY_UNSPECIFIED" | "P0" | "P1" | "P2" | "P3" | "P4";
 /** A Case is an object that contains the details of a support case. It contains fields for the time it was created, its priority, its classification, and more. Cases can also have comments and attachments that get added over time. A case is parented by a Google Cloud organization or project. Organizations are identified by a number, so the name of a case parented by an organization would look like this: ``` organizations/123/cases/456 ``` Projects have two unique identifiers, an ID and a number, and they look like this: ``` projects/abc/cases/456 ``` ``` projects/123/cases/456 ``` You can use either of them when calling the API. To learn more about project identifiers, see [AIP-2510](https://google.aip.dev/cloud/2510). */
 export interface Case {
+  /** Identifier. The resource name for the case. */
+  name?: string | undefined;
+  /** A broad description of the issue. */
+  description?: string | undefined;
   /** Output only. The current status of the support case. */
   state?: CaseStateEnum | (string & {}) | undefined;
-  /** The issue classification applicable to this case. */
-  classification?: CaseClassification | undefined;
+  /** The language the user has requested to receive support in. This should be a BCP 47 language code (e.g., `"en"`, `"zh-CN"`, `"zh-TW"`, `"ja"`, `"ko"`). If no language or an unsupported language is specified, this field defaults to English (en). Language selection during case creation may affect your available support options. For a list of supported languages and their support working hours, see: https://cloud.google.com/support/docs/language-working-hours */
+  languageCode?: string | undefined;
   /** Whether the case is currently escalated. */
   escalated?: boolean | undefined;
-  /** The email addresses to receive updates on this case. */
-  subscriberEmailAddresses?: StringList | undefined;
-  /** The timezone of the user who created the support case. It should be in a format IANA recognizes: https://www.iana.org/time-zones. There is no additional validation done by the API. */
-  timeZone?: string | undefined;
-  /** The short summary of the issue reported in this case. */
-  displayName?: string | undefined;
+  /** The issue classification applicable to this case. */
+  classification?: CaseClassification | undefined;
+  /** Output only. The time this case was last updated. */
+  updateTime?: string | undefined;
   /** The user who created the case. This field is ignored on input. Note: The name and email will be obfuscated if the case was created by Google Support. */
   creator?: Actor | undefined;
   /** A user-supplied email address to send case update notifications for. This field must be set when the request is authenticated using a Workforce Identity Federation (BYOID) flow and must not be set otherwise. When unset, the contact email is inferred from the authenticated user's credentials. If you use a service account to create the case and its inferred email address cannot receive emails, you should add appropriate contact emails in the `subscriber_email_addresses` field. */
   contactEmail?: string | undefined;
   /** Output only. The time this case was created. */
   createTime?: string | undefined;
+  /** The timezone of the user who created the support case. It should be in a format IANA recognizes: https://www.iana.org/time-zones. There is no additional validation done by the API. */
+  timeZone?: string | undefined;
+  /** The email addresses to receive updates on this case. */
+  subscriberEmailAddresses?: StringList | undefined;
+  /** The short summary of the issue reported in this case. */
+  displayName?: string | undefined;
   /** REMOVED. The severity of this case. Use priority instead. */
   severity?: CaseSeverityEnum | (string & {}) | undefined;
   /** Whether this case was created for internal API testing and should not be acted on by the support team. */
   testCase?: boolean | undefined;
-  /** The language the user has requested to receive support in. This should be a BCP 47 language code (e.g., `"en"`, `"zh-CN"`, `"zh-TW"`, `"ja"`, `"ko"`). If no language or an unsupported language is specified, this field defaults to English (en). Language selection during case creation may affect your available support options. For a list of supported languages and their support working hours, see: https://cloud.google.com/support/docs/language-working-hours */
-  languageCode?: string | undefined;
   /** The priority of this case. */
   priority?: CasePriorityEnum | (string & {}) | undefined;
-  /** Output only. The time this case was last updated. */
-  updateTime?: string | undefined;
-  /** Identifier. The resource name for the case. */
-  name?: string | undefined;
-  /** A broad description of the issue. */
-  description?: string | undefined;
 }
 export interface CreateCasesRequest extends Case {
   /** Required. The name of the parent under which the case should be created. */
@@ -170,16 +170,16 @@ export interface CreateCasesRequest extends Case {
 }
 /** A comment associated with a support case. Case comments are the primary way for Google Support to communicate with a user who has opened a case. When a user responds to Google Support, the user's responses also appear as comments. */
 export interface Comment {
-  /** Output only. Identifier. The resource name of the comment. */
-  name?: string | undefined;
   /** Output only. DEPRECATED. DO NOT USE. A duplicate of the `body` field. This field is only present for legacy reasons. */
   plainTextBody?: string | undefined;
-  /** The full comment body. Maximum of 12800 characters. */
-  body?: string | undefined;
   /** Output only. The user or Google Support agent who created the comment. */
   creator?: Actor | undefined;
+  /** The full comment body. Maximum of 12800 characters. */
+  body?: string | undefined;
   /** Output only. The time when the comment was created. */
   createTime?: string | undefined;
+  /** Output only. Identifier. The resource name of the comment. */
+  name?: string | undefined;
 }
 export interface CreateCasesCommentsRequest extends Comment {
   /** Required. The name of the case to which the comment should be added. */
@@ -199,20 +199,20 @@ export type SupportEventSubscriptionFailureReasonEnum =
 export interface SupportEventSubscription {
   /** Output only. The time at which the subscription was deleted. */
   deleteTime?: string | undefined;
+  /** Required. The name of the Pub/Sub topic to publish notifications to. Format: projects/{project}/topics/{topic} */
+  pubSubTopic?: string | undefined;
   /** Output only. The state of the subscription. */
   state?: SupportEventSubscriptionStateEnum | (string & {}) | undefined;
+  /** Output only. The time at which the subscription will be purged. */
+  purgeTime?: string | undefined;
+  /** Output only. Reason why subscription is failing. State of subscription must be FAILING in order for this to have a value. */
+  failureReason?: SupportEventSubscriptionFailureReasonEnum | (string & {}) | undefined;
   /** Output only. The time at which the subscription was last updated. */
   updateTime?: string | undefined;
   /** Output only. The time at which the subscription was created. */
   createTime?: string | undefined;
   /** Identifier. The resource name of the support event subscription. */
   name?: string | undefined;
-  /** Output only. Reason why subscription is failing. State of subscription must be FAILING in order for this to have a value. */
-  failureReason?: SupportEventSubscriptionFailureReasonEnum | (string & {}) | undefined;
-  /** Output only. The time at which the subscription will be purged. */
-  purgeTime?: string | undefined;
-  /** Required. The name of the Pub/Sub topic to publish notifications to. Format: projects/{project}/topics/{topic} */
-  pubSubTopic?: string | undefined;
 }
 export interface CreateOrganizationsSupportEventSubscriptionsRequest extends SupportEventSubscription {
   /** Required. The parent resource name where the support event subscription will be created. Format: organizations/{organization_id} */
@@ -227,13 +227,11 @@ export interface DownloadMediaRequest {
   name: string;
 }
 /** # gdata.* are outside protos with mising documentation */
-export interface ObjectId {
+export interface DiffVersionResponse {
   /** # gdata.* are outside protos with mising documentation */
-  objectName?: string | undefined;
+  objectVersion?: string | undefined;
   /** # gdata.* are outside protos with mising documentation */
-  generation?: string | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  bucketName?: string | undefined;
+  objectSizeBytes?: string | undefined;
 }
 export type CompositeMediaReferenceTypeEnum =
   | "PATH"
@@ -244,96 +242,86 @@ export type CompositeMediaReferenceTypeEnum =
 /** # gdata.* are outside protos with mising documentation */
 export interface Blobstore2Info {
   /** # gdata.* are outside protos with mising documentation */
-  blobId?: string | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  uploadFragmentListCreationInfo?: string | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  blobGeneration?: string | undefined;
-  /** # gdata.* are outside protos with mising documentation */
   downloadReadHandle?: string | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  uploadMetadataContainer?: string | undefined;
   /** # gdata.* are outside protos with mising documentation */
   downloadExternalReadToken?: string | Redacted.Redacted<string> | undefined;
   /** # gdata.* are outside protos with mising documentation */
   readToken?: string | Redacted.Redacted<string> | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  blobGeneration?: string | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  uploadFragmentListCreationInfo?: string | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  blobId?: string | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  uploadMetadataContainer?: string | undefined;
+}
+/** # gdata.* are outside protos with mising documentation */
+export interface ObjectId {
+  /** # gdata.* are outside protos with mising documentation */
+  bucketName?: string | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  objectName?: string | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  generation?: string | undefined;
 }
 /** # gdata.* are outside protos with mising documentation */
 export interface CompositeMedia {
   /** # gdata.* are outside protos with mising documentation */
-  inline?: string | undefined;
+  cosmoBinaryReference?: string | undefined;
   /** # gdata.* are outside protos with mising documentation */
-  objectId?: ObjectId | undefined;
+  md5Hash?: string | undefined;
   /** # gdata.* are outside protos with mising documentation */
-  path?: string | undefined;
+  referenceType?: CompositeMediaReferenceTypeEnum | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  length?: string | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  blobstore2Info?: Blobstore2Info | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  crc32cHash?: number | undefined;
   /** # gdata.* are outside protos with mising documentation */
   sha1Hash?: string | undefined;
   /** # gdata.* are outside protos with mising documentation */
   blobRef?: string | undefined;
   /** # gdata.* are outside protos with mising documentation */
-  cosmoBinaryReference?: string | undefined;
+  path?: string | undefined;
   /** # gdata.* are outside protos with mising documentation */
-  length?: string | undefined;
+  objectId?: ObjectId | undefined;
   /** # gdata.* are outside protos with mising documentation */
-  referenceType?: CompositeMediaReferenceTypeEnum | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  crc32cHash?: number | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  blobstore2Info?: Blobstore2Info | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  md5Hash?: string | undefined;
+  inline?: string | undefined;
 }
-/** # gdata.* are outside protos with mising documentation */
-export interface DiffUploadResponse {
-  /** # gdata.* are outside protos with mising documentation */
-  objectVersion?: string | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  originalObject?: CompositeMedia | undefined;
-}
-/** # gdata.* are outside protos with mising documentation */
-export interface DiffDownloadResponse {
-  /** # gdata.* are outside protos with mising documentation */
-  objectLocation?: CompositeMedia | undefined;
-}
-/** # gdata.* are outside protos with mising documentation */
-export interface DiffChecksumsResponse {
-  /** # gdata.* are outside protos with mising documentation */
-  checksumsLocation?: CompositeMedia | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  chunkSizeBytes?: string | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  objectVersion?: string | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  objectLocation?: CompositeMedia | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  objectSizeBytes?: string | undefined;
-}
-export type CompositeMediaList = Array<CompositeMedia>;
 /** # gdata.* are outside protos with mising documentation */
 export interface DiffUploadRequest {
+  /** # gdata.* are outside protos with mising documentation */
+  checksumsInfo?: CompositeMedia | undefined;
   /** # gdata.* are outside protos with mising documentation */
   objectInfo?: CompositeMedia | undefined;
   /** # gdata.* are outside protos with mising documentation */
   objectVersion?: string | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  checksumsInfo?: CompositeMedia | undefined;
 }
 /** # gdata.* are outside protos with mising documentation */
 export interface ContentTypeInfo {
   /** # gdata.* are outside protos with mising documentation */
   fromFusionId?: string | undefined;
   /** # gdata.* are outside protos with mising documentation */
-  fusionIdDetectionMetadata?: string | undefined;
-  /** # gdata.* are outside protos with mising documentation */
   fromUrlPath?: string | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  bestGuess?: string | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  fromFileName?: string | undefined;
   /** # gdata.* are outside protos with mising documentation */
   fromHeader?: string | undefined;
   /** # gdata.* are outside protos with mising documentation */
+  fusionIdDetectionMetadata?: string | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  fromFileName?: string | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  bestGuess?: string | undefined;
+  /** # gdata.* are outside protos with mising documentation */
   fromBytes?: string | undefined;
+}
+/** # gdata.* are outside protos with mising documentation */
+export interface DownloadParameters {
+  /** # gdata.* are outside protos with mising documentation */
+  allowGzipCompression?: boolean | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  ignoreRange?: boolean | undefined;
 }
 export type MediaReferenceTypeEnum =
   | "PATH"
@@ -350,83 +338,95 @@ export type MediaReferenceTypeEnum =
   | "COSMO_BINARY_REFERENCE"
   | "ARBITRARY_BYTES";
 /** # gdata.* are outside protos with mising documentation */
-export interface DiffVersionResponse {
+export interface DiffChecksumsResponse {
   /** # gdata.* are outside protos with mising documentation */
-  objectVersion?: string | undefined;
+  chunkSizeBytes?: string | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  checksumsLocation?: CompositeMedia | undefined;
   /** # gdata.* are outside protos with mising documentation */
   objectSizeBytes?: string | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  objectLocation?: CompositeMedia | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  objectVersion?: string | undefined;
+}
+export type CompositeMediaList = Array<CompositeMedia>;
+/** # gdata.* are outside protos with mising documentation */
+export interface DiffUploadResponse {
+  /** # gdata.* are outside protos with mising documentation */
+  originalObject?: CompositeMedia | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  objectVersion?: string | undefined;
 }
 /** # gdata.* are outside protos with mising documentation */
-export interface DownloadParameters {
+export interface DiffDownloadResponse {
   /** # gdata.* are outside protos with mising documentation */
-  allowGzipCompression?: boolean | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  ignoreRange?: boolean | undefined;
+  objectLocation?: CompositeMedia | undefined;
 }
 /** # gdata.* are outside protos with mising documentation */
 export interface Media {
   /** # gdata.* are outside protos with mising documentation */
-  blobRef?: string | undefined;
+  mediaId?: string | undefined;
   /** # gdata.* are outside protos with mising documentation */
-  sha1Hash?: string | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  diffUploadResponse?: DiffUploadResponse | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  diffDownloadResponse?: DiffDownloadResponse | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  algorithm?: string | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  diffChecksumsResponse?: DiffChecksumsResponse | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  filename?: string | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  sha256Hash?: string | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  cosmoBinaryReference?: string | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  hash?: string | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  compositeMedia?: CompositeMediaList | undefined;
+  diffVersionResponse?: DiffVersionResponse | undefined;
   /** # gdata.* are outside protos with mising documentation */
   diffUploadRequest?: DiffUploadRequest | undefined;
   /** # gdata.* are outside protos with mising documentation */
   objectId?: ObjectId | undefined;
   /** # gdata.* are outside protos with mising documentation */
-  contentTypeInfo?: ContentTypeInfo | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  isPotentialRetry?: boolean | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  path?: string | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  hashVerified?: boolean | undefined;
+  blobstore2Info?: Blobstore2Info | undefined;
   /** # gdata.* are outside protos with mising documentation */
   inline?: string | undefined;
   /** # gdata.* are outside protos with mising documentation */
-  mediaId?: string | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  timestamp?: string | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  token?: string | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  bigstoreObjectRef?: string | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  referenceType?: MediaReferenceTypeEnum | undefined;
-  /** # gdata.* are outside protos with mising documentation */
   md5Hash?: string | undefined;
   /** # gdata.* are outside protos with mising documentation */
-  diffVersionResponse?: DiffVersionResponse | undefined;
+  contentTypeInfo?: ContentTypeInfo | undefined;
   /** # gdata.* are outside protos with mising documentation */
-  sha512Hash?: string | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  contentType?: string | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  blobstore2Info?: Blobstore2Info | undefined;
-  /** # gdata.* are outside protos with mising documentation */
-  crc32cHash?: number | undefined;
+  hash?: string | undefined;
   /** # gdata.* are outside protos with mising documentation */
   downloadParameters?: DownloadParameters | undefined;
   /** # gdata.* are outside protos with mising documentation */
+  sha1Hash?: string | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  referenceType?: MediaReferenceTypeEnum | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  algorithm?: string | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  path?: string | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  filename?: string | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  diffChecksumsResponse?: DiffChecksumsResponse | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  sha256Hash?: string | undefined;
+  /** # gdata.* are outside protos with mising documentation */
   length?: string | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  blobRef?: string | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  token?: string | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  compositeMedia?: CompositeMediaList | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  crc32cHash?: number | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  diffUploadResponse?: DiffUploadResponse | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  contentType?: string | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  hashVerified?: boolean | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  cosmoBinaryReference?: string | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  timestamp?: string | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  isPotentialRetry?: boolean | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  sha512Hash?: string | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  bigstoreObjectRef?: string | undefined;
+  /** # gdata.* are outside protos with mising documentation */
+  diffDownloadResponse?: DiffDownloadResponse | undefined;
 }
 export type EscalationReasonEnum =
   | "REASON_UNSPECIFIED"
@@ -469,32 +469,32 @@ export interface GetCasesAttachmentsRequest {
 }
 /** An Attachment contains metadata about a file that was uploaded to a case - it is NOT a file itself. That being said, the name of an Attachment object can be used to download its accompanying file through the `media.download` endpoint. While attachments can be uploaded in the console at the same time as a comment, they're associated on a "case" level, not a "comment" level. */
 export interface Attachment {
+  /** Output only. The size of the attachment in bytes. */
+  sizeBytes?: string | undefined;
+  /** Output only. The user who uploaded the attachment. Note, the name and email will be obfuscated if the attachment was uploaded by Google support. */
+  creator?: Actor | undefined;
   /** Output only. Identifier. The resource name of the attachment. */
   name?: string | undefined;
   /** The filename of the attachment (e.g. `"graph.jpg"`). */
   filename?: string | undefined;
-  /** Output only. The time at which the attachment was created. */
-  createTime?: string | undefined;
   /** Output only. The MIME type of the attachment (e.g. text/plain). */
   mimeType?: string | undefined;
-  /** Output only. The user who uploaded the attachment. Note, the name and email will be obfuscated if the attachment was uploaded by Google support. */
-  creator?: Actor | undefined;
-  /** Output only. The size of the attachment in bytes. */
-  sizeBytes?: string | undefined;
+  /** Output only. The time at which the attachment was created. */
+  createTime?: string | undefined;
 }
 export interface GetCasesCommentsRequest {
   /** Required. The name of the comment to retrieve. */
   name: string;
 }
 export interface GetFeedCasesRequest {
-  /** Optional. A token identifying the page of results to return. If unspecified, it retrieves the first page. */
-  pageToken?: string | undefined;
-  /** Required. The resource name of the case for which feed items should be listed. */
-  parent: string;
-  /** Optional. Field to order feed items by, followed by `asc` or `desc` postfix. The only valid field is `creation_time`. This list is case-insensitive, default sorting order is ascending, and the redundant space characters are insignificant. Example: `creation_time desc` */
-  orderBy?: string | undefined;
   /** Optional. The maximum number of feed items fetched with each request. */
   pageSize?: number | undefined;
+  /** Required. The resource name of the case for which feed items should be listed. */
+  parent: string;
+  /** Optional. A token identifying the page of results to return. If unspecified, it retrieves the first page. */
+  pageToken?: string | undefined;
+  /** Optional. Field to order feed items by, followed by `asc` or `desc` postfix. The only valid field is `creation_time`. This list is case-insensitive, default sorting order is ascending, and the redundant space characters are insignificant. Example: `creation_time desc` */
+  orderBy?: string | undefined;
 }
 /** Stores text attached to a support object. */
 export interface TextContent {
@@ -503,41 +503,41 @@ export interface TextContent {
 }
 /** An email associated with a support case. */
 export interface EmailMessage {
-  /** Output only. Email addresses CCed on the email. */
-  ccEmailAddresses?: StringList | undefined;
-  /** Output only. Subject of the email. */
-  subject?: string | undefined;
-  /** Identifier. Resource name for the email message. */
-  name?: string | undefined;
   /** Output only. The user or Google Support agent that created this email message. This is inferred from the headers on the email message. */
   actor?: Actor | undefined;
-  /** Output only. The full email message body. A best-effort attempt is made to remove extraneous reply threads. */
-  bodyContent?: TextContent | undefined;
   /** Output only. Time when this email message object was created. */
   createTime?: string | undefined;
+  /** Output only. The full email message body. A best-effort attempt is made to remove extraneous reply threads. */
+  bodyContent?: TextContent | undefined;
+  /** Output only. Subject of the email. */
+  subject?: string | undefined;
+  /** Output only. Email addresses CCed on the email. */
+  ccEmailAddresses?: StringList | undefined;
+  /** Identifier. Resource name for the email message. */
+  name?: string | undefined;
   /** Output only. Email addresses the email was sent to. */
   recipientEmailAddresses?: StringList | undefined;
 }
 /** A feed item associated with a support case. */
 export interface FeedItem {
-  /** Output only. Time corresponding to the event of this item. */
-  eventTime?: string | undefined;
-  /** Output only. An email message received in reply to the case. */
-  emailMessage?: EmailMessage | undefined;
-  /** Output only. A comment added to the case. */
-  comment?: Comment | undefined;
   /** Output only. An attachment attached to the case. */
   attachment?: Attachment | undefined;
+  /** Output only. A comment added to the case. */
+  comment?: Comment | undefined;
+  /** Output only. Time corresponding to the event of this item. */
+  eventTime?: string | undefined;
   /** Output only. A deleted attachment that used to be associated with the support case. */
   deletedAttachment?: Attachment | undefined;
+  /** Output only. An email message received in reply to the case. */
+  emailMessage?: EmailMessage | undefined;
 }
 export type FeedItemList = Array<FeedItem>;
 /** The response message for the ShowFeed endpoint. */
 export interface ShowFeedResponse {
-  /** The list of feed items associated with the given Case. */
-  feedItems?: FeedItemList | undefined;
   /** A token to retrieve the next page of results. This should be set in the `page_token` field of subsequent `ShowFeedRequests`. If unspecified, there are no more results to retrieve. */
   nextPageToken?: string | undefined;
+  /** The list of feed items associated with the given Case. */
+  feedItems?: FeedItemList | undefined;
 }
 export interface GetOrganizationsSupportEventSubscriptionsRequest {
   /** Required. The name of the support event subscription to retrieve. Format: organizations/{organization_id}/supportEventSubscriptions/{subscription_id} */
@@ -545,16 +545,16 @@ export interface GetOrganizationsSupportEventSubscriptionsRequest {
 }
 export type ListCasesProductLineEnum = "PRODUCT_LINE_UNSPECIFIED" | "GOOGLE_CLOUD" | "GOOGLE_MAPS";
 export interface ListCasesRequest {
-  /** A token identifying the page of results to return. If unspecified, the first page is retrieved. */
-  pageToken?: string | undefined;
+  /** The maximum number of cases fetched with each request. Defaults to 10. */
+  pageSize?: number | undefined;
   /** An expression used to filter cases. If it's an empty string, then no filtering happens. Otherwise, the endpoint returns the cases that match the filter. Expressions use the following fields separated by `AND` and specified with `=`: - `state`: Can be `OPEN` or `CLOSED`. - `priority`: Can be `P0`, `P1`, `P2`, `P3`, or `P4`. You can specify multiple values for priority using the `OR` operator. For example, `priority=P1 OR priority=P2`. - `creator.email`: The email address of the case creator. EXAMPLES: - `state=CLOSED` - `state=OPEN AND creator.email="tester@example.com"` - `state=OPEN AND (priority=P0 OR priority=P1)` */
   filter?: string | undefined;
   /** The product line to request cases for. If unspecified, only Google Cloud cases will be returned. */
   productLine?: ListCasesProductLineEnum | (string & {}) | undefined;
-  /** The maximum number of cases fetched with each request. Defaults to 10. */
-  pageSize?: number | undefined;
   /** Required. The name of a parent to list cases under. */
   parent: string;
+  /** A token identifying the page of results to return. If unspecified, the first page is retrieved. */
+  pageToken?: string | undefined;
 }
 export type CaseList = Array<Case>;
 /** The response message for the ListCases endpoint. */
@@ -565,62 +565,62 @@ export interface ListCasesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListCasesAttachmentsRequest {
-  /** Required. The name of the case for which attachments should be listed. */
-  parent: string;
   /** A token identifying the page of results to return. If unspecified, the first page is retrieved. */
   pageToken?: string | undefined;
+  /** Required. The name of the case for which attachments should be listed. */
+  parent: string;
   /** The maximum number of attachments fetched with each request. If not provided, the default is 10. The maximum page size that will be returned is 100. The size of each page can be smaller than the requested page size and can include zero. For example, you could request 100 attachments on one page, receive 0, and then on the next page, receive 90. */
   pageSize?: number | undefined;
 }
 export type AttachmentList = Array<Attachment>;
 /** The response message for the ListAttachments endpoint. */
 export interface ListAttachmentsResponse {
-  /** The list of attachments associated with a case. */
-  attachments?: AttachmentList | undefined;
   /** A token to retrieve the next page of results. Set this in the `page_token` field of subsequent `cases.attachments.list` requests. If unspecified, there are no more results to retrieve. */
   nextPageToken?: string | undefined;
+  /** The list of attachments associated with a case. */
+  attachments?: AttachmentList | undefined;
 }
 export interface ListCasesCommentsRequest {
   /** Required. The name of the case for which to list comments. */
   parent: string;
-  /** The maximum number of comments to fetch. Defaults to 10. */
-  pageSize?: number | undefined;
   /** A token identifying the page of results to return. If unspecified, the first page is returned. */
   pageToken?: string | undefined;
+  /** The maximum number of comments to fetch. Defaults to 10. */
+  pageSize?: number | undefined;
 }
 export type CommentList = Array<Comment>;
 /** The response message for the ListComments endpoint. */
 export interface ListCommentsResponse {
-  /** A token to retrieve the next page of results. Set this in the `page_token` field of subsequent `cases.comments.list` requests. If unspecified, there are no more results to retrieve. */
-  nextPageToken?: string | undefined;
   /** List of the comments associated with the case. */
   comments?: CommentList | undefined;
+  /** A token to retrieve the next page of results. Set this in the `page_token` field of subsequent `cases.comments.list` requests. If unspecified, there are no more results to retrieve. */
+  nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsSupportEventSubscriptionsRequest {
   /** Optional. Filter expression based on AIP-160. Supported fields: - pub_sub_topic - state Examples: - `pub_sub_topic="projects/example-project/topics/example-topic"` - `state=WORKING` - `pub_sub_topic="projects/example-project/topics/example-topic" AND state=WORKING` */
   filter?: string | undefined;
+  /** Optional. The maximum number of support event subscriptions to return. */
+  pageSize?: number | undefined;
+  /** Optional. Whether to show deleted subscriptions. By default, deleted subscriptions are not returned. */
+  showDeleted?: boolean | undefined;
   /** Required. The fully qualified name of the Cloud resource to list support event subscriptions under. Format: organizations/{organization_id} */
   parent: string;
   /** Optional. A token identifying the page of results to return. If unspecified, the first page is retrieved. When paginating, all other parameters provided to `ListSupportEventSubscriptions` must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** Optional. Whether to show deleted subscriptions. By default, deleted subscriptions are not returned. */
-  showDeleted?: boolean | undefined;
-  /** Optional. The maximum number of support event subscriptions to return. */
-  pageSize?: number | undefined;
 }
 export type SupportEventSubscriptionList = Array<SupportEventSubscription>;
 /** Response message for ListSupportEventSubscriptions. */
 export interface ListSupportEventSubscriptionsResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The support event subscriptions. */
   supportEventSubscriptions?: SupportEventSubscriptionList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface PatchCasesRequest extends Omit<Case, "name"> {
-  /** A list of attributes of the case that should be updated. Supported values are `priority`, `display_name`, and `subscriber_email_addresses`. If no fields are specified, all supported fields are updated. Be careful - if you do not provide a field mask, then you might accidentally clear some fields. For example, if you leave the field mask empty and do not provide a value for `subscriber_email_addresses`, then `subscriber_email_addresses` is updated to empty. */
-  updateMask?: string | undefined;
   /** Identifier. The resource name for the case. */
   name: string;
+  /** A list of attributes of the case that should be updated. Supported values are `priority`, `display_name`, and `subscriber_email_addresses`. If no fields are specified, all supported fields are updated. Be careful - if you do not provide a field mask, then you might accidentally clear some fields. For example, if you leave the field mask empty and do not provide a value for `subscriber_email_addresses`, then `subscriber_email_addresses` is updated to empty. */
+  updateMask?: string | undefined;
 }
 export interface PatchOrganizationsSupportEventSubscriptionsRequest extends Omit<
   SupportEventSubscription,
@@ -668,10 +668,10 @@ export interface SearchCasesRequest {
 }
 /** The response message for the SearchCases endpoint. */
 export interface SearchCasesResponse {
-  /** The list of cases associated with the parent after any filters have been applied. */
-  cases?: CaseList | undefined;
   /** A token to retrieve the next page of results. Set this in the `page_token` field of subsequent `cases.search` requests. If unspecified, there are no more results to retrieve. */
   nextPageToken?: string | undefined;
+  /** The list of cases associated with the parent after any filters have been applied. */
+  cases?: CaseList | undefined;
 }
 /** Request message for UndeleteSupportEventSubscription. */
 export type UndeleteSupportEventSubscriptionRequest = CloseCaseRequest;
@@ -951,7 +951,7 @@ export const listCases: API.PaginatedOperationMethod<
   ListCasesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(128, __c8, 0) as any as S.Schema<ListCasesRequest>,
-  output: __S(145, __c9, 1) as any as S.Schema<ListCasesResponse>,
+  output: __S(129, __c8, 1) as any as S.Schema<ListCasesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1092,7 +1092,7 @@ export const searchCases: API.PaginatedOperationMethod<
   SearchCasesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(256, __c16, 0) as any as S.Schema<SearchCasesRequest>,
-  output: __S(145, __c9, 1) as any as S.Schema<SearchCasesResponse>,
+  output: __S(257, __c16, 1) as any as S.Schema<SearchCasesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1234,12 +1234,12 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          sizeBytes: S.optional(S.String),
+          creator: S.optional(__S(384, __c24, 0)),
           name: S.optional(S.String),
           filename: S.optional(S.String),
-          createTime: S.optional(S.String),
           mimeType: S.optional(S.String),
-          creator: S.optional(__S(384, __c24, 0)),
-          sizeBytes: S.optional(S.String),
+          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Attachment" });
   }
@@ -1265,10 +1265,10 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1286,23 +1286,23 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          ccEmailAddresses: S.optional(__S(336, __c21, 0)),
-          subject: S.optional(S.String),
-          name: S.optional(S.String),
           actor: S.optional(__S(384, __c24, 0)),
-          bodyContent: S.optional(__S(97, __c6, 1)),
           createTime: S.optional(S.String),
+          bodyContent: S.optional(__S(97, __c6, 1)),
+          subject: S.optional(S.String),
+          ccEmailAddresses: S.optional(__S(336, __c21, 0)),
+          name: S.optional(S.String),
           recipientEmailAddresses: S.optional(__S(336, __c21, 0)),
         }),
       ).annotate({ identifier: "EmailMessage" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          eventTime: S.optional(S.String),
-          emailMessage: S.optional(__S(98, __c6, 2)),
-          comment: S.optional(__S(432, __c27, 0)),
           attachment: S.optional(__S(64, __c4, 0)),
+          comment: S.optional(__S(432, __c27, 0)),
+          eventTime: S.optional(S.String),
           deletedAttachment: S.optional(__S(64, __c4, 0)),
+          emailMessage: S.optional(__S(98, __c6, 2)),
         }),
       ).annotate({ identifier: "FeedItem" });
     case 4:
@@ -1310,8 +1310,8 @@ function __c6(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          feedItems: S.optional(__S(100, __c6, 4)),
           nextPageToken: S.optional(S.String),
+          feedItems: S.optional(__S(100, __c6, 4)),
         }),
       ).annotate({ identifier: "ShowFeedResponse" });
   }
@@ -1337,11 +1337,11 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           productLine: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1350,12 +1350,6 @@ function __c8(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListCasesRequest" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(368, __c23, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -1365,13 +1359,19 @@ function __c9(j: number): any {
       ).annotate({ identifier: "ListCasesResponse" });
   }
 }
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(368, __c23, 0));
+  }
+}
 function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1386,8 +1386,8 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          attachments: S.optional(__S(161, __c10, 1)),
           nextPageToken: S.optional(S.String),
+          attachments: S.optional(__S(161, __c10, 1)),
         }),
       ).annotate({ identifier: "ListAttachmentsResponse" });
   }
@@ -1398,8 +1398,8 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1413,8 +1413,8 @@ function __c11(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           comments: S.optional(__S(177, __c11, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListCommentsResponse" });
   }
@@ -1425,10 +1425,10 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1442,8 +1442,8 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           supportEventSubscriptions: S.optional(__S(193, __c12, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListSupportEventSubscriptionsResponse" });
   }
@@ -1455,8 +1455,8 @@ function __c13(j: number): any {
         S.Extend(
           __S(368, __c23, 0),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1533,6 +1533,13 @@ function __c16(j: number): any {
           }),
         ),
       ).annotate({ identifier: "SearchCasesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          nextPageToken: S.optional(S.String),
+          cases: S.optional(__S(144, __c9, 0)),
+        }),
+      ).annotate({ identifier: "SearchCasesResponse" });
   }
 }
 function __c17(j: number): any {
@@ -1624,9 +1631,9 @@ function __c22(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          product: S.optional(__S(352, __c22, 0)),
           id: S.optional(S.String),
+          product: S.optional(__S(352, __c22, 0)),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "CaseClassification" });
   }
@@ -1636,22 +1643,22 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
+          description: S.optional(S.String),
           state: S.optional(S.String),
-          classification: S.optional(__S(353, __c22, 1)),
+          languageCode: S.optional(S.String),
           escalated: S.optional(S.Boolean),
-          subscriberEmailAddresses: S.optional(__S(336, __c21, 0)),
-          timeZone: S.optional(S.String),
-          displayName: S.optional(S.String),
+          classification: S.optional(__S(353, __c22, 1)),
+          updateTime: S.optional(S.String),
           creator: S.optional(__S(384, __c24, 0)),
           contactEmail: S.optional(S.String),
           createTime: S.optional(S.String),
+          timeZone: S.optional(S.String),
+          subscriberEmailAddresses: S.optional(__S(336, __c21, 0)),
+          displayName: S.optional(S.String),
           severity: S.optional(S.String),
           testCase: S.optional(S.Boolean),
-          languageCode: S.optional(S.String),
           priority: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          name: S.optional(S.String),
-          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "Case" });
   }
@@ -1661,10 +1668,10 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          username: S.optional(S.String),
+          displayName: S.optional(S.String),
           email: S.optional(S.String),
           googleSupport: S.optional(S.Boolean),
-          displayName: S.optional(S.String),
-          username: S.optional(S.String),
         }),
       ).annotate({ identifier: "Actor" });
   }
@@ -1712,11 +1719,11 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           plainTextBody: S.optional(S.String),
-          body: S.optional(S.String),
           creator: S.optional(__S(384, __c24, 0)),
+          body: S.optional(S.String),
           createTime: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Comment" });
   }
@@ -1746,13 +1753,13 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           deleteTime: S.optional(S.String),
+          pubSubTopic: S.optional(S.String),
           state: S.optional(S.String),
+          purgeTime: S.optional(S.String),
+          failureReason: S.optional(S.String),
           updateTime: S.optional(S.String),
           createTime: S.optional(S.String),
           name: S.optional(S.String),
-          failureReason: S.optional(S.String),
-          purgeTime: S.optional(S.String),
-          pubSubTopic: S.optional(S.String),
         }),
       ).annotate({ identifier: "SupportEventSubscription" });
   }
@@ -1790,132 +1797,132 @@ function __c31(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          objectName: S.optional(S.String),
-          generation: S.optional(S.String),
-          bucketName: S.optional(S.String),
+          objectVersion: S.optional(S.String),
+          objectSizeBytes: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ObjectId" });
+      ).annotate({ identifier: "DiffVersionResponse" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          blobId: S.optional(S.String),
-          uploadFragmentListCreationInfo: S.optional(S.String),
-          blobGeneration: S.optional(S.String),
           downloadReadHandle: S.optional(S.String),
-          uploadMetadataContainer: S.optional(S.String),
           downloadExternalReadToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           readToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          blobGeneration: S.optional(S.String),
+          uploadFragmentListCreationInfo: S.optional(S.String),
+          blobId: S.optional(S.String),
+          uploadMetadataContainer: S.optional(S.String),
         }),
       ).annotate({ identifier: "Blobstore2Info" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          inline: S.optional(S.String),
-          objectId: S.optional(__S(497, __c31, 1)),
-          path: S.optional(S.String),
-          sha1Hash: S.optional(S.String),
-          blobRef: S.optional(S.String),
-          cosmoBinaryReference: S.optional(S.String),
-          length: S.optional(S.String),
-          referenceType: S.optional(S.String),
-          crc32cHash: S.optional(S.Number),
-          blobstore2Info: S.optional(__S(498, __c31, 2)),
-          md5Hash: S.optional(S.String),
+          bucketName: S.optional(S.String),
+          objectName: S.optional(S.String),
+          generation: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CompositeMedia" });
+      ).annotate({ identifier: "ObjectId" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          objectVersion: S.optional(S.String),
-          originalObject: S.optional(__S(499, __c31, 3)),
+          cosmoBinaryReference: S.optional(S.String),
+          md5Hash: S.optional(S.String),
+          referenceType: S.optional(S.String),
+          length: S.optional(S.String),
+          blobstore2Info: S.optional(__S(498, __c31, 2)),
+          crc32cHash: S.optional(S.Number),
+          sha1Hash: S.optional(S.String),
+          blobRef: S.optional(S.String),
+          path: S.optional(S.String),
+          objectId: S.optional(__S(499, __c31, 3)),
+          inline: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DiffUploadResponse" });
+      ).annotate({ identifier: "CompositeMedia" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          objectLocation: S.optional(__S(499, __c31, 3)),
+          checksumsInfo: S.optional(__S(500, __c31, 4)),
+          objectInfo: S.optional(__S(500, __c31, 4)),
+          objectVersion: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DiffDownloadResponse" });
+      ).annotate({ identifier: "DiffUploadRequest" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          checksumsLocation: S.optional(__S(499, __c31, 3)),
-          chunkSizeBytes: S.optional(S.String),
-          objectVersion: S.optional(S.String),
-          objectLocation: S.optional(__S(499, __c31, 3)),
-          objectSizeBytes: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DiffChecksumsResponse" });
-    case 7:
-      return S.Array(__S(499, __c31, 3));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          objectInfo: S.optional(__S(499, __c31, 3)),
-          objectVersion: S.optional(S.String),
-          checksumsInfo: S.optional(__S(499, __c31, 3)),
-        }),
-      ).annotate({ identifier: "DiffUploadRequest" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
           fromFusionId: S.optional(S.String),
-          fusionIdDetectionMetadata: S.optional(S.String),
           fromUrlPath: S.optional(S.String),
-          bestGuess: S.optional(S.String),
-          fromFileName: S.optional(S.String),
           fromHeader: S.optional(S.String),
+          fusionIdDetectionMetadata: S.optional(S.String),
+          fromFileName: S.optional(S.String),
+          bestGuess: S.optional(S.String),
           fromBytes: S.optional(S.String),
         }),
       ).annotate({ identifier: "ContentTypeInfo" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          objectVersion: S.optional(S.String),
-          objectSizeBytes: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DiffVersionResponse" });
-    case 11:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           allowGzipCompression: S.optional(S.Boolean),
           ignoreRange: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DownloadParameters" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          chunkSizeBytes: S.optional(S.String),
+          checksumsLocation: S.optional(__S(500, __c31, 4)),
+          objectSizeBytes: S.optional(S.String),
+          objectLocation: S.optional(__S(500, __c31, 4)),
+          objectVersion: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DiffChecksumsResponse" });
+    case 9:
+      return S.Array(__S(500, __c31, 4));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          originalObject: S.optional(__S(500, __c31, 4)),
+          objectVersion: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DiffUploadResponse" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          objectLocation: S.optional(__S(500, __c31, 4)),
+        }),
+      ).annotate({ identifier: "DiffDownloadResponse" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          blobRef: S.optional(S.String),
-          sha1Hash: S.optional(S.String),
-          diffUploadResponse: S.optional(__S(500, __c31, 4)),
-          diffDownloadResponse: S.optional(__S(501, __c31, 5)),
-          algorithm: S.optional(S.String),
-          diffChecksumsResponse: S.optional(__S(502, __c31, 6)),
-          filename: S.optional(S.String),
-          sha256Hash: S.optional(S.String),
-          cosmoBinaryReference: S.optional(S.String),
-          hash: S.optional(S.String),
-          compositeMedia: S.optional(__S(503, __c31, 7)),
-          diffUploadRequest: S.optional(__S(504, __c31, 8)),
-          objectId: S.optional(__S(497, __c31, 1)),
-          contentTypeInfo: S.optional(__S(505, __c31, 9)),
-          isPotentialRetry: S.optional(S.Boolean),
-          path: S.optional(S.String),
-          hashVerified: S.optional(S.Boolean),
-          inline: S.optional(S.String),
           mediaId: S.optional(S.String),
-          timestamp: S.optional(S.String),
-          token: S.optional(S.String),
-          bigstoreObjectRef: S.optional(S.String),
-          referenceType: S.optional(S.String),
-          md5Hash: S.optional(S.String),
-          diffVersionResponse: S.optional(__S(506, __c31, 10)),
-          sha512Hash: S.optional(S.String),
-          contentType: S.optional(S.String),
+          diffVersionResponse: S.optional(__S(497, __c31, 1)),
+          diffUploadRequest: S.optional(__S(501, __c31, 5)),
+          objectId: S.optional(__S(499, __c31, 3)),
           blobstore2Info: S.optional(__S(498, __c31, 2)),
-          crc32cHash: S.optional(S.Number),
-          downloadParameters: S.optional(__S(507, __c31, 11)),
+          inline: S.optional(S.String),
+          md5Hash: S.optional(S.String),
+          contentTypeInfo: S.optional(__S(502, __c31, 6)),
+          hash: S.optional(S.String),
+          downloadParameters: S.optional(__S(503, __c31, 7)),
+          sha1Hash: S.optional(S.String),
+          referenceType: S.optional(S.String),
+          algorithm: S.optional(S.String),
+          path: S.optional(S.String),
+          filename: S.optional(S.String),
+          diffChecksumsResponse: S.optional(__S(504, __c31, 8)),
+          sha256Hash: S.optional(S.String),
           length: S.optional(S.String),
+          blobRef: S.optional(S.String),
+          token: S.optional(S.String),
+          compositeMedia: S.optional(__S(505, __c31, 9)),
+          crc32cHash: S.optional(S.Number),
+          diffUploadResponse: S.optional(__S(506, __c31, 10)),
+          contentType: S.optional(S.String),
+          hashVerified: S.optional(S.Boolean),
+          cosmoBinaryReference: S.optional(S.String),
+          timestamp: S.optional(S.String),
+          isPotentialRetry: S.optional(S.Boolean),
+          sha512Hash: S.optional(S.String),
+          bigstoreObjectRef: S.optional(S.String),
+          diffDownloadResponse: S.optional(__S(507, __c31, 11)),
         }),
       ).annotate({ identifier: "Media" });
   }

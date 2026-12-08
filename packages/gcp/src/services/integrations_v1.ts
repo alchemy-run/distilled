@@ -100,38 +100,38 @@ export interface GoogleCloudIntegrationsV1alphaCancelExecutionResponse {
 }
 /** Configuration information for Client's Cloud KMS information */
 export interface GoogleCloudIntegrationsV1alphaCloudKmsConfig {
-  /** Optional. Each version of a key contains key material used for encryption or signing. A key's version is represented by an integer, starting at 1. To decrypt data or verify a signature, you must use the same key version that was used to encrypt or sign the data. */
-  keyVersion?: string | undefined;
-  /** Required. A Cloud KMS key is a named object containing one or more key versions, along with metadata for the key. A key exists on exactly one key ring tied to a specific location. */
-  key?: string | undefined;
   /** Required. A key ring organizes keys in a specific Google Cloud location and allows you to manage access control on groups of keys. A key ring's name does not need to be unique across a Google Cloud project, but must be unique within a given location. */
   kmsRing?: string | undefined;
-  /** Optional. The gcp project id of the project where the kms key stored. If empty, the kms key is stored at the same project as customer's project and ecrypted with CMEK, otherwise, the kms key is stored in the tenant project and encrypted with GMEK */
-  kmsProjectId?: string | undefined;
   /** Required. Location name of the key ring, e.g. "us-west1". */
   kmsLocation?: string | undefined;
+  /** Optional. The gcp project id of the project where the kms key stored. If empty, the kms key is stored at the same project as customer's project and ecrypted with CMEK, otherwise, the kms key is stored in the tenant project and encrypted with GMEK */
+  kmsProjectId?: string | undefined;
+  /** Required. A Cloud KMS key is a named object containing one or more key versions, along with metadata for the key. A key exists on exactly one key ring tied to a specific location. */
+  key?: string | undefined;
+  /** Optional. Each version of a key contains key material used for encryption or signing. A key's version is represented by an integer, starting at 1. To decrypt data or verify a signature, you must use the same key version that was used to encrypt or sign the data. */
+  keyVersion?: string | undefined;
 }
 /** Customer configuration information for the given client */
 export interface GoogleCloudIntegrationsV1alphaCustomerConfig {
   /** Optional. Run-as service account to be updated for the provisioned client. */
   runAsServiceAccount?: string | undefined;
-  /** Optional. Indicates if the client should be allowed to make HTTP calls. True if http call feature should be turned on for this region. */
-  enableHttpCall?: boolean | undefined;
-  /** Optional. True if every integration in this region should run under the hardened end-user-credential flow. See go/ip-euc-harden. */
-  enableEucHardenedFlow?: boolean | undefined;
-  /** Optional. Indicates if the client should be allowed to use managed AI features, i.e. using Cloud Companion APIs of the tenant project. This will allow the customers to use features like Troubleshooting, OpenAPI spec enrichment, etc. for free. */
-  enableManagedAiFeatures?: boolean | undefined;
-  /** Optional. Cloud KMS config for Auth Module to encrypt/decrypt credentials. */
-  cloudKmsConfig?: GoogleCloudIntegrationsV1alphaCloudKmsConfig | undefined;
   /** Optional. True if variable masking feature should be turned on for this region. */
   enableVariableMasking?: boolean | undefined;
+  /** Optional. True if every integration in this region should run under the hardened end-user-credential flow. See go/ip-euc-harden. */
+  enableEucHardenedFlow?: boolean | undefined;
+  /** Optional. Indicates if the client should be allowed to make HTTP calls. True if http call feature should be turned on for this region. */
+  enableHttpCall?: boolean | undefined;
+  /** Optional. Cloud KMS config for Auth Module to encrypt/decrypt credentials. */
+  cloudKmsConfig?: GoogleCloudIntegrationsV1alphaCloudKmsConfig | undefined;
+  /** Optional. Indicates if the client should be allowed to use managed AI features, i.e. using Cloud Companion APIs of the tenant project. This will allow the customers to use features like Troubleshooting, OpenAPI spec enrichment, etc. for free. */
+  enableManagedAiFeatures?: boolean | undefined;
 }
 /** Request for the ChangeCustomerConfig rpc */
 export interface GoogleCloudIntegrationsV1alphaChangeCustomerConfigRequest {
-  /** Optional. The customer configuration to be updated. */
-  customerConfig?: GoogleCloudIntegrationsV1alphaCustomerConfig | undefined;
   /** Required. Field mask specifying the fields in the customer config that have been modified and must be updated. If absent or empty, no fields are updated. */
   updateMask?: string | undefined;
+  /** Optional. The customer configuration to be updated. */
+  customerConfig?: GoogleCloudIntegrationsV1alphaCustomerConfig | undefined;
 }
 export interface ChangeConfigProjectsLocationsClientsRequest extends GoogleCloudIntegrationsV1alphaChangeCustomerConfigRequest {
   /** Required. Required: Format - projects/{project}/locations/{location} */
@@ -144,10 +144,10 @@ export interface GoogleCloudIntegrationsV1alphaChangeCustomerConfigResponse {
 }
 /** Request for CreateAppsScriptProject rpc call. */
 export interface GoogleCloudIntegrationsV1alphaCreateAppsScriptProjectRequest {
-  /** The name of the Apps Script project to be created. */
-  appsScriptProject?: string | undefined;
   /** The auth config id necessary to fetch the necessary credentials to create the project for external clients */
   authConfigId?: string | undefined;
+  /** The name of the Apps Script project to be created. */
+  appsScriptProject?: string | undefined;
 }
 export interface CreateProjectsLocationsAppsScriptProjectsRequest extends GoogleCloudIntegrationsV1alphaCreateAppsScriptProjectRequest {
   /** Required. The project that the executed integration belongs to. */
@@ -171,52 +171,35 @@ export type GoogleCloudIntegrationsV1alphaAuthConfigCredentialTypeEnum =
   | "SERVICE_ACCOUNT"
   | "CLIENT_CERTIFICATE_ONLY"
   | "OIDC_TOKEN";
-export type GoogleCloudIntegrationsV1alphaAuthConfigVisibilityEnum =
-  | "AUTH_CONFIG_VISIBILITY_UNSPECIFIED"
-  | "PRIVATE"
-  | "CLIENT_VISIBLE";
-export type GoogleCloudIntegrationsV1alphaAuthConfigStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "VALID"
-  | "INVALID"
-  | "SOFT_DELETED"
-  | "EXPIRED"
-  | "UNAUTHORIZED"
-  | "UNSUPPORTED";
+export type GoogleCloudIntegrationsV1alphaCredentialCredentialTypeEnum =
+  | "CREDENTIAL_TYPE_UNSPECIFIED"
+  | "USERNAME_AND_PASSWORD"
+  | "API_KEY"
+  | "OAUTH2_AUTHORIZATION_CODE"
+  | "OAUTH2_IMPLICIT"
+  | "OAUTH2_CLIENT_CREDENTIALS"
+  | "OAUTH2_RESOURCE_OWNER_CREDENTIALS"
+  | "JWT"
+  | "AUTH_TOKEN"
+  | "SERVICE_ACCOUNT"
+  | "CLIENT_CERTIFICATE_ONLY"
+  | "OIDC_TOKEN";
 /** OIDC Token */
 export interface GoogleCloudIntegrationsV1alphaOidcToken {
+  /** ID token obtained for the service account */
+  token?: string | Redacted.Redacted<string> | undefined;
+  /** The approximate time until the token retrieved is valid. */
+  tokenExpireTime?: string | undefined;
   /** The service account email to be used as the identity for the token. */
   serviceAccountEmail?: string | undefined;
   /** Audience to be used when generating OIDC token. The audience claim identifies the recipients that the JWT is intended for. */
   audience?: string | undefined;
-  /** The approximate time until the token retrieved is valid. */
-  tokenExpireTime?: string | undefined;
-  /** ID token obtained for the service account */
-  token?: string | Redacted.Redacted<string> | undefined;
 }
-/** The access token represents the authorization of a specific application to access specific parts of a user's data. */
-export interface GoogleCloudIntegrationsV1alphaAccessToken {
-  /** The access token encapsulating the security identity of a process or thread. */
-  accessToken?: string | Redacted.Redacted<string> | undefined;
-  /** The approximate time until the refresh token retrieved is valid. */
-  refreshTokenExpireTime?: string | undefined;
-  /** Only support "bearer" token in v1 as bearer token is the predominant type used with OAuth 2.0. */
-  tokenType?: string | undefined;
-  /** Required. The approximate time until the access token retrieved is valid. */
-  accessTokenExpireTime?: string | undefined;
-  /** If the access token will expire, use the refresh token to obtain another access token. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
-}
-export type GoogleCloudIntegrationsV1alphaOAuth2ClientCredentialsRequestTypeEnum =
-  | "REQUEST_TYPE_UNSPECIFIED"
-  | "REQUEST_BODY"
-  | "QUERY_PARAMETERS"
-  | "ENCODED_HEADER";
-export type BooleanList = Array<boolean>;
-/** This message only contains a field of boolean array. */
-export interface GoogleCloudIntegrationsV1alphaBooleanParameterArray {
-  /** Boolean array. */
-  booleanValues?: BooleanList | undefined;
+export type DoubleList = Array<number>;
+/** This message only contains a field of double number array. */
+export interface GoogleCloudIntegrationsV1alphaDoubleParameterArray {
+  /** Double number array. */
+  doubleValues?: DoubleList | undefined;
 }
 export type StringList = Array<string>;
 /** This message only contains a field of string array. */
@@ -229,32 +212,32 @@ export interface GoogleCloudIntegrationsV1alphaIntParameterArray {
   /** Integer array. */
   intValues?: StringList | undefined;
 }
-export type DoubleList = Array<number>;
-/** This message only contains a field of double number array. */
-export interface GoogleCloudIntegrationsV1alphaDoubleParameterArray {
-  /** Double number array. */
-  doubleValues?: DoubleList | undefined;
+export type BooleanList = Array<boolean>;
+/** This message only contains a field of boolean array. */
+export interface GoogleCloudIntegrationsV1alphaBooleanParameterArray {
+  /** Boolean array. */
+  booleanValues?: BooleanList | undefined;
 }
 /** The type of the parameter. */
 export interface GoogleCloudIntegrationsV1alphaValueType {
-  /** Json. */
-  jsonValue?: string | undefined;
-  /** String. */
-  stringValue?: string | undefined;
-  /** Boolean Array. */
-  booleanArray?: GoogleCloudIntegrationsV1alphaBooleanParameterArray | undefined;
-  /** String Array. */
-  stringArray?: GoogleCloudIntegrationsV1alphaStringParameterArray | undefined;
-  /** Double Number. */
-  doubleValue?: number | undefined;
-  /** Integer. */
-  intValue?: string | undefined;
-  /** Integer Array. */
-  intArray?: GoogleCloudIntegrationsV1alphaIntParameterArray | undefined;
   /** Double Number Array. */
   doubleArray?: GoogleCloudIntegrationsV1alphaDoubleParameterArray | undefined;
+  /** String Array. */
+  stringArray?: GoogleCloudIntegrationsV1alphaStringParameterArray | undefined;
+  /** Integer Array. */
+  intArray?: GoogleCloudIntegrationsV1alphaIntParameterArray | undefined;
   /** Boolean. */
   booleanValue?: boolean | undefined;
+  /** String. */
+  stringValue?: string | undefined;
+  /** Integer. */
+  intValue?: string | undefined;
+  /** Boolean Array. */
+  booleanArray?: GoogleCloudIntegrationsV1alphaBooleanParameterArray | undefined;
+  /** Json. */
+  jsonValue?: string | undefined;
+  /** Double Number. */
+  doubleValue?: number | undefined;
 }
 /** Field represents either the key or value in an entry. */
 export interface GoogleCloudIntegrationsV1alphaParameterMapField {
@@ -265,10 +248,10 @@ export interface GoogleCloudIntegrationsV1alphaParameterMapField {
 }
 /** Entry is a pair of key and value. */
 export interface GoogleCloudIntegrationsV1alphaParameterMapEntry {
-  /** Value of the map entry. */
-  value?: GoogleCloudIntegrationsV1alphaParameterMapField | undefined;
   /** Key of the map entry. */
   key?: GoogleCloudIntegrationsV1alphaParameterMapField | undefined;
+  /** Value of the map entry. */
+  value?: GoogleCloudIntegrationsV1alphaParameterMapField | undefined;
 }
 export type GoogleCloudIntegrationsV1alphaParameterMapEntryList =
   Array<GoogleCloudIntegrationsV1alphaParameterMapEntry>;
@@ -319,25 +302,43 @@ export interface GoogleCloudIntegrationsV1alphaParameterMap {
   /** Option to specify key type for all entries of the map. If provided then field types for all entries must conform to this. */
   keyType?: GoogleCloudIntegrationsV1alphaParameterMapKeyTypeEnum | (string & {}) | undefined;
 }
+export type GoogleCloudIntegrationsV1alphaOAuth2ClientCredentialsRequestTypeEnum =
+  | "REQUEST_TYPE_UNSPECIFIED"
+  | "REQUEST_BODY"
+  | "QUERY_PARAMETERS"
+  | "ENCODED_HEADER";
+/** The access token represents the authorization of a specific application to access specific parts of a user's data. */
+export interface GoogleCloudIntegrationsV1alphaAccessToken {
+  /** Required. The approximate time until the access token retrieved is valid. */
+  accessTokenExpireTime?: string | undefined;
+  /** Only support "bearer" token in v1 as bearer token is the predominant type used with OAuth 2.0. */
+  tokenType?: string | undefined;
+  /** The access token encapsulating the security identity of a process or thread. */
+  accessToken?: string | Redacted.Redacted<string> | undefined;
+  /** If the access token will expire, use the refresh token to obtain another access token. */
+  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  /** The approximate time until the refresh token retrieved is valid. */
+  refreshTokenExpireTime?: string | undefined;
+}
 /** For client credentials grant, the client sends a POST request with grant_type as 'client_credentials' to the authorization server. The authorization server will respond with a JSON object containing the access token. */
 export interface GoogleCloudIntegrationsV1alphaOAuth2ClientCredentials {
-  /** Access token fetched from the authorization server. */
-  accessToken?: GoogleCloudIntegrationsV1alphaAccessToken | undefined;
+  /** Token parameters for the auth request. */
+  tokenParams?: GoogleCloudIntegrationsV1alphaParameterMap | undefined;
+  /** The client's ID. */
+  clientId?: string | undefined;
+  /** The token endpoint is used by the client to obtain an access token by presenting its authorization grant or refresh token. */
+  tokenEndpoint?: string | undefined;
   /** Represent how to pass parameters to fetch access token */
   requestType?:
     | GoogleCloudIntegrationsV1alphaOAuth2ClientCredentialsRequestTypeEnum
     | (string & {})
     | undefined;
-  /** The client's secret. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
   /** A space-delimited list of requested scope permissions. */
   scope?: string | undefined;
-  /** The token endpoint is used by the client to obtain an access token by presenting its authorization grant or refresh token. */
-  tokenEndpoint?: string | undefined;
-  /** The client's ID. */
-  clientId?: string | undefined;
-  /** Token parameters for the auth request. */
-  tokenParams?: GoogleCloudIntegrationsV1alphaParameterMap | undefined;
+  /** Access token fetched from the authorization server. */
+  accessToken?: GoogleCloudIntegrationsV1alphaAccessToken | undefined;
+  /** The client's secret. */
+  clientSecret?: string | Redacted.Redacted<string> | undefined;
 }
 /** Username and password pair. */
 export interface GoogleCloudIntegrationsV1alphaUsernameAndPassword {
@@ -346,72 +347,12 @@ export interface GoogleCloudIntegrationsV1alphaUsernameAndPassword {
   /** Username to be used */
   username?: string | undefined;
 }
-export type GoogleCloudIntegrationsV1alphaCredentialCredentialTypeEnum =
-  | "CREDENTIAL_TYPE_UNSPECIFIED"
-  | "USERNAME_AND_PASSWORD"
-  | "API_KEY"
-  | "OAUTH2_AUTHORIZATION_CODE"
-  | "OAUTH2_IMPLICIT"
-  | "OAUTH2_CLIENT_CREDENTIALS"
-  | "OAUTH2_RESOURCE_OWNER_CREDENTIALS"
-  | "JWT"
-  | "AUTH_TOKEN"
-  | "SERVICE_ACCOUNT"
-  | "CLIENT_CERTIFICATE_ONLY"
-  | "OIDC_TOKEN";
 /** The credentials to authenticate a user agent with a server that is put in HTTP Authorization request header. */
 export interface GoogleCloudIntegrationsV1alphaAuthToken {
-  /** Authentication type, e.g. "Basic", "Bearer", etc. */
-  type?: string | undefined;
   /** The token for the auth type. */
   token?: string | Redacted.Redacted<string> | undefined;
-}
-/** Represents JSON web token(JWT), which is a compact, URL-safe means of representing claims to be transferred between two parties, enabling the claims to be digitally signed or integrity protected. */
-export interface GoogleCloudIntegrationsV1alphaJwt {
-  /** The token calculated by the header, payload and signature. */
-  jwt?: string | undefined;
-  /** Identifies which algorithm is used to generate the signature. */
-  jwtHeader?: string | undefined;
-  /** Contains a set of claims. The JWT specification defines seven Registered Claim Names which are the standard fields commonly included in tokens. Custom claims are usually also included, depending on the purpose of the token. */
-  jwtPayload?: string | undefined;
-  /** User's pre-shared secret to sign the token. */
-  secret?: string | Redacted.Redacted<string> | undefined;
-}
-export type GoogleCloudIntegrationsV1alphaOAuth2ResourceOwnerCredentialsRequestTypeEnum =
-  | "REQUEST_TYPE_UNSPECIFIED"
-  | "REQUEST_BODY"
-  | "QUERY_PARAMETERS"
-  | "ENCODED_HEADER";
-/** For resource owner credentials grant, the client will ask the user for their authorization credentials (ususally a username and password) and send a POST request to the authorization server. The authorization server will respond with a JSON object containing the access token. */
-export interface GoogleCloudIntegrationsV1alphaOAuth2ResourceOwnerCredentials {
-  /** Access token fetched from the authorization server. */
-  accessToken?: GoogleCloudIntegrationsV1alphaAccessToken | undefined;
-  /** A space-delimited list of requested scope permissions. */
-  scope?: string | undefined;
-  /** Token parameters for the auth request. */
-  tokenParams?: GoogleCloudIntegrationsV1alphaParameterMap | undefined;
-  /** The token endpoint is used by the client to obtain an access token by presenting its authorization grant or refresh token. */
-  tokenEndpoint?: string | undefined;
-  /** Represent how to pass parameters to fetch access token */
-  requestType?:
-    | GoogleCloudIntegrationsV1alphaOAuth2ResourceOwnerCredentialsRequestTypeEnum
-    | (string & {})
-    | undefined;
-  /** The client's ID. */
-  clientId?: string | undefined;
-  /** The client's secret. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
-  /** The user's password. */
-  password?: string | Redacted.Redacted<string> | undefined;
-  /** The user's username. */
-  username?: string | undefined;
-}
-/** Represents the service account which can be used to generate access token for authenticating the service call. */
-export interface GoogleCloudIntegrationsV1alphaServiceAccountCredentials {
-  /** A space-delimited list of requested scope permissions. */
-  scope?: string | undefined;
-  /** Name of the service account that has the permission to make the request. */
-  serviceAccount?: string | undefined;
+  /** Authentication type, e.g. "Basic", "Bearer", etc. */
+  type?: string | undefined;
 }
 export type GoogleCloudIntegrationsV1alphaOAuth2AuthorizationCodeRequestTypeEnum =
   | "REQUEST_TYPE_UNSPECIFIED"
@@ -420,97 +361,156 @@ export type GoogleCloudIntegrationsV1alphaOAuth2AuthorizationCodeRequestTypeEnum
   | "ENCODED_HEADER";
 /** The OAuth Type where the client sends request with the client id and requested scopes to auth endpoint. User sees a consent screen and auth code is received at specified redirect url afterwards. The auth code is then combined with the client id and secret and sent to the token endpoint in exchange for the access and refresh token. The refresh token can be used to fetch new access tokens. */
 export interface GoogleCloudIntegrationsV1alphaOAuth2AuthorizationCode {
+  /** The client's secret. */
+  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  /** The access token received from the token endpoint. */
+  accessToken?: GoogleCloudIntegrationsV1alphaAccessToken | undefined;
+  /** The token url endpoint to send the token request to. */
+  tokenEndpoint?: string | undefined;
+  /** Represent how to pass parameters to fetch access token */
+  requestType?:
+    | GoogleCloudIntegrationsV1alphaOAuth2AuthorizationCodeRequestTypeEnum
+    | (string & {})
+    | undefined;
+  /** A space-delimited list of requested scope permissions. */
+  scope?: string | undefined;
+  /** The Auth Code that is used to initially retrieve the access token. */
+  authCode?: string | undefined;
+  /** Indicates if the user has opted in Google Reauth Policy. If opted in, the refresh token will be valid for 20 hours, after which time users must re-authenticate in order to obtain a new one. */
+  applyReauthPolicy?: boolean | undefined;
   /** The token parameters sent along with the token request. */
   tokenParams?: GoogleCloudIntegrationsV1alphaParameterMap | undefined;
   /** The auth parameters sent along with the auth code request. */
   authParams?: GoogleCloudIntegrationsV1alphaParameterMap | undefined;
   /** The client's id. */
   clientId?: string | undefined;
-  /** The access token received from the token endpoint. */
-  accessToken?: GoogleCloudIntegrationsV1alphaAccessToken | undefined;
-  /** The Auth Code that is used to initially retrieve the access token. */
-  authCode?: string | undefined;
-  /** The client's secret. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
-  /** The token url endpoint to send the token request to. */
-  tokenEndpoint?: string | undefined;
   /** The auth url endpoint to send the auth code request to. */
   authEndpoint?: string | undefined;
+}
+/** Represents the service account which can be used to generate access token for authenticating the service call. */
+export interface GoogleCloudIntegrationsV1alphaServiceAccountCredentials {
   /** A space-delimited list of requested scope permissions. */
   scope?: string | undefined;
-  /** Indicates if the user has opted in Google Reauth Policy. If opted in, the refresh token will be valid for 20 hours, after which time users must re-authenticate in order to obtain a new one. */
-  applyReauthPolicy?: boolean | undefined;
+  /** Name of the service account that has the permission to make the request. */
+  serviceAccount?: string | undefined;
+}
+/** Represents JSON web token(JWT), which is a compact, URL-safe means of representing claims to be transferred between two parties, enabling the claims to be digitally signed or integrity protected. */
+export interface GoogleCloudIntegrationsV1alphaJwt {
+  /** User's pre-shared secret to sign the token. */
+  secret?: string | Redacted.Redacted<string> | undefined;
+  /** Identifies which algorithm is used to generate the signature. */
+  jwtHeader?: string | undefined;
+  /** Contains a set of claims. The JWT specification defines seven Registered Claim Names which are the standard fields commonly included in tokens. Custom claims are usually also included, depending on the purpose of the token. */
+  jwtPayload?: string | undefined;
+  /** The token calculated by the header, payload and signature. */
+  jwt?: string | undefined;
+}
+export type GoogleCloudIntegrationsV1alphaOAuth2ResourceOwnerCredentialsRequestTypeEnum =
+  | "REQUEST_TYPE_UNSPECIFIED"
+  | "REQUEST_BODY"
+  | "QUERY_PARAMETERS"
+  | "ENCODED_HEADER";
+/** For resource owner credentials grant, the client will ask the user for their authorization credentials (ususally a username and password) and send a POST request to the authorization server. The authorization server will respond with a JSON object containing the access token. */
+export interface GoogleCloudIntegrationsV1alphaOAuth2ResourceOwnerCredentials {
+  /** The user's password. */
+  password?: string | Redacted.Redacted<string> | undefined;
+  /** The user's username. */
+  username?: string | undefined;
+  /** Token parameters for the auth request. */
+  tokenParams?: GoogleCloudIntegrationsV1alphaParameterMap | undefined;
+  /** Access token fetched from the authorization server. */
+  accessToken?: GoogleCloudIntegrationsV1alphaAccessToken | undefined;
+  /** The token endpoint is used by the client to obtain an access token by presenting its authorization grant or refresh token. */
+  tokenEndpoint?: string | undefined;
   /** Represent how to pass parameters to fetch access token */
   requestType?:
-    | GoogleCloudIntegrationsV1alphaOAuth2AuthorizationCodeRequestTypeEnum
+    | GoogleCloudIntegrationsV1alphaOAuth2ResourceOwnerCredentialsRequestTypeEnum
     | (string & {})
     | undefined;
+  /** A space-delimited list of requested scope permissions. */
+  scope?: string | undefined;
+  /** The client's ID. */
+  clientId?: string | undefined;
+  /** The client's secret. */
+  clientSecret?: string | Redacted.Redacted<string> | undefined;
 }
 /** Defines parameters for a single, canonical credential. */
 export interface GoogleCloudIntegrationsV1alphaCredential {
+  /** Credential type associated with auth config. */
+  credentialType?:
+    | GoogleCloudIntegrationsV1alphaCredentialCredentialTypeEnum
+    | (string & {})
+    | undefined;
   /** Google OIDC ID Token */
   oidcToken?: GoogleCloudIntegrationsV1alphaOidcToken | undefined;
   /** OAuth2Implicit oauth2_implicit = 5; OAuth2 client credentials */
   oauth2ClientCredentials?: GoogleCloudIntegrationsV1alphaOAuth2ClientCredentials | undefined;
   /** Username and password credential */
   usernameAndPassword?: GoogleCloudIntegrationsV1alphaUsernameAndPassword | undefined;
-  /** Credential type associated with auth config. */
-  credentialType?:
-    | GoogleCloudIntegrationsV1alphaCredentialCredentialTypeEnum
-    | (string & {})
-    | undefined;
   /** Auth token credential */
   authToken?: GoogleCloudIntegrationsV1alphaAuthToken | undefined;
+  /** The api_key and oauth2_implicit are not covered in v1 and will be picked up once v1 is implemented. ApiKey api_key = 3; OAuth2 authorization code credential */
+  oauth2AuthorizationCode?: GoogleCloudIntegrationsV1alphaOAuth2AuthorizationCode | undefined;
+  /** Service account credential */
+  serviceAccountCredentials?: GoogleCloudIntegrationsV1alphaServiceAccountCredentials | undefined;
   /** JWT credential */
   jwt?: GoogleCloudIntegrationsV1alphaJwt | undefined;
   /** OAuth2 resource owner credentials */
   oauth2ResourceOwnerCredentials?:
     | GoogleCloudIntegrationsV1alphaOAuth2ResourceOwnerCredentials
     | undefined;
-  /** Service account credential */
-  serviceAccountCredentials?: GoogleCloudIntegrationsV1alphaServiceAccountCredentials | undefined;
-  /** The api_key and oauth2_implicit are not covered in v1 and will be picked up once v1 is implemented. ApiKey api_key = 3; OAuth2 authorization code credential */
-  oauth2AuthorizationCode?: GoogleCloudIntegrationsV1alphaOAuth2AuthorizationCode | undefined;
 }
+export type GoogleCloudIntegrationsV1alphaAuthConfigStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "VALID"
+  | "INVALID"
+  | "SOFT_DELETED"
+  | "EXPIRED"
+  | "UNAUTHORIZED"
+  | "UNSUPPORTED";
+export type GoogleCloudIntegrationsV1alphaAuthConfigVisibilityEnum =
+  | "AUTH_CONFIG_VISIBILITY_UNSPECIFIED"
+  | "PRIVATE"
+  | "CLIENT_VISIBLE";
 /** The AuthConfig resource use to hold channels and connection config data. */
 export interface GoogleCloudIntegrationsV1alphaAuthConfig {
-  /** Optional. A description of the auth config. */
-  description?: string | undefined;
   /** Output only. The reason / details of the current status. */
   reason?: string | undefined;
+  /** The last modifier's email address. Generated based on the End User Credentials/LOAS role of the user making the call. */
+  lastModifierEmail?: string | undefined;
   /** Required. Credential type of the encrypted credential. */
   credentialType?:
     | GoogleCloudIntegrationsV1alphaAuthConfigCredentialTypeEnum
     | (string & {})
     | undefined;
-  /** Output only. The timestamp when the auth config is created. */
-  createTime?: string | undefined;
-  /** Optional. The visibility of the auth config. */
-  visibility?: GoogleCloudIntegrationsV1alphaAuthConfigVisibilityEnum | (string & {}) | undefined;
-  /** Optional. The time until the auth config is valid. Empty or max value is considered the auth config won't expire. */
-  validTime?: string | undefined;
-  /** Output only. The status of the auth config. */
-  state?: GoogleCloudIntegrationsV1alphaAuthConfigStateEnum | (string & {}) | undefined;
   /** Raw auth credentials. */
   decryptedCredential?: GoogleCloudIntegrationsV1alphaCredential | undefined;
   /** Optional. User can define the time to receive notification after which the auth config becomes invalid. Support up to 30 days. Support granularity in hours. */
   expiryNotificationDuration?: StringList | undefined;
-  /** Optional. User provided expiry time to override. For the example of Salesforce, username/password credentials can be valid for 6 months depending on the instance settings. */
-  overrideValidTime?: string | undefined;
-  /** Certificate id for client certificate */
-  certificateId?: string | undefined;
-  /** The last modifier's email address. Generated based on the End User Credentials/LOAS role of the user making the call. */
-  lastModifierEmail?: string | undefined;
-  /** Required. The name of the auth config. */
-  displayName?: string | undefined;
-  /** The creator's email address. Generated based on the End User Credentials/LOAS role of the user making the call. */
-  creatorEmail?: string | undefined;
   /** Output only. The timestamp when the auth config is modified. */
   updateTime?: string | undefined;
+  /** Output only. The timestamp when the auth config is created. */
+  createTime?: string | undefined;
+  /** Optional. User provided expiry time to override. For the example of Salesforce, username/password credentials can be valid for 6 months depending on the instance settings. */
+  overrideValidTime?: string | undefined;
   /** Auth credential encrypted by Cloud KMS. Can be decrypted as Credential with proper KMS key. */
   encryptedCredential?: string | Redacted.Redacted<string> | undefined;
   /** Resource name of the auth config. For more information, see Manage authentication profiles. projects/{project}/locations/{location}/authConfigs/{authConfig}. */
   name?: string | undefined;
+  /** The creator's email address. Generated based on the End User Credentials/LOAS role of the user making the call. */
+  creatorEmail?: string | undefined;
+  /** Optional. The time until the auth config is valid. Empty or max value is considered the auth config won't expire. */
+  validTime?: string | undefined;
+  /** Required. The name of the auth config. */
+  displayName?: string | undefined;
+  /** Optional. A description of the auth config. */
+  description?: string | undefined;
+  /** Output only. The status of the auth config. */
+  state?: GoogleCloudIntegrationsV1alphaAuthConfigStateEnum | (string & {}) | undefined;
+  /** Optional. The visibility of the auth config. */
+  visibility?: GoogleCloudIntegrationsV1alphaAuthConfigVisibilityEnum | (string & {}) | undefined;
+  /** Certificate id for client certificate */
+  certificateId?: string | undefined;
 }
 export interface CreateProjectsLocationsAuthConfigsRequest extends GoogleCloudIntegrationsV1alphaAuthConfig {
   /** 'passphrase' should be left unset if private key is not encrypted. Note that 'passphrase' is not the password for web server, but an extra layer of security to protected private key. */
@@ -518,9 +518,9 @@ export interface CreateProjectsLocationsAuthConfigsRequest extends GoogleCloudIn
   /** Required. "projects/{project}/locations/{location}" format. */
   parent: string;
   /** The ssl certificate encoded in PEM format. This string must include the begin header and end footer lines. For example, -----BEGIN CERTIFICATE----- MIICTTCCAbagAwIBAgIJAPT0tSKNxan/MA0GCSqGSIb3DQEBCwUAMCoxFzAVBgNV BAoTDkdvb2dsZSBURVNUSU5HMQ8wDQYDVQQDEwZ0ZXN0Q0EwHhcNMTUwMTAxMDAw MDAwWhcNMjUwMTAxMDAwMDAwWjAuMRcwFQYDVQQKEw5Hb29nbGUgVEVTVElORzET MBEGA1UEAwwKam9lQGJhbmFuYTCBnzANBgkqhkiG9w0BAQEFAAOBjQAwgYkCgYEA vDYFgMgxi5W488d9J7UpCInl0NXmZQpJDEHE4hvkaRlH7pnC71H0DLt0/3zATRP1 JzY2+eqBmbGl4/sgZKYv8UrLnNyQNUTsNx1iZAfPUflf5FwgVsai8BM0pUciq1NB xD429VFcrGZNucvFLh72RuRFIKH8WUpiK/iZNFkWhZ0CAwEAAaN3MHUwDgYDVR0P AQH/BAQDAgWgMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAMBgNVHRMB Af8EAjAAMBkGA1UdDgQSBBCVgnFBCWgL/iwCqnGrhTPQMBsGA1UdIwQUMBKAEKey Um2o4k2WiEVA0ldQvNYwDQYJKoZIhvcNAQELBQADgYEAYK986R4E3L1v+Q6esBtW JrUwA9UmJRSQr0N5w3o9XzarU37/bkjOP0Fw0k/A6Vv1n3vlciYfBFaBIam1qRHr 5dMsYf4CZS6w50r7hyzqyrwDoyNxkLnd2PdcHT/sym1QmflsjEs7pejtnohO6N2H wQW6M0H7Zt8claGRla4fKkg= -----END CERTIFICATE----- */
-  "clientCertificate.sslCertificate"?: string | undefined;
-  /** The ssl certificate encoded in PEM format. This string must include the begin header and end footer lines. For example, -----BEGIN CERTIFICATE----- MIICTTCCAbagAwIBAgIJAPT0tSKNxan/MA0GCSqGSIb3DQEBCwUAMCoxFzAVBgNV BAoTDkdvb2dsZSBURVNUSU5HMQ8wDQYDVQQDEwZ0ZXN0Q0EwHhcNMTUwMTAxMDAw MDAwWhcNMjUwMTAxMDAwMDAwWjAuMRcwFQYDVQQKEw5Hb29nbGUgVEVTVElORzET MBEGA1UEAwwKam9lQGJhbmFuYTCBnzANBgkqhkiG9w0BAQEFAAOBjQAwgYkCgYEA vDYFgMgxi5W488d9J7UpCInl0NXmZQpJDEHE4hvkaRlH7pnC71H0DLt0/3zATRP1 JzY2+eqBmbGl4/sgZKYv8UrLnNyQNUTsNx1iZAfPUflf5FwgVsai8BM0pUciq1NB xD429VFcrGZNucvFLh72RuRFIKH8WUpiK/iZNFkWhZ0CAwEAAaN3MHUwDgYDVR0P AQH/BAQDAgWgMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAMBgNVHRMB Af8EAjAAMBkGA1UdDgQSBBCVgnFBCWgL/iwCqnGrhTPQMBsGA1UdIwQUMBKAEKey Um2o4k2WiEVA0ldQvNYwDQYJKoZIhvcNAQELBQADgYEAYK986R4E3L1v+Q6esBtW JrUwA9UmJRSQr0N5w3o9XzarU37/bkjOP0Fw0k/A6Vv1n3vlciYfBFaBIam1qRHr 5dMsYf4CZS6w50r7hyzqyrwDoyNxkLnd2PdcHT/sym1QmflsjEs7pejtnohO6N2H wQW6M0H7Zt8claGRla4fKkg= -----END CERTIFICATE----- */
   "clientCertificate.encryptedPrivateKey"?: string | Redacted.Redacted<string> | undefined;
+  /** The ssl certificate encoded in PEM format. This string must include the begin header and end footer lines. For example, -----BEGIN CERTIFICATE----- MIICTTCCAbagAwIBAgIJAPT0tSKNxan/MA0GCSqGSIb3DQEBCwUAMCoxFzAVBgNV BAoTDkdvb2dsZSBURVNUSU5HMQ8wDQYDVQQDEwZ0ZXN0Q0EwHhcNMTUwMTAxMDAw MDAwWhcNMjUwMTAxMDAwMDAwWjAuMRcwFQYDVQQKEw5Hb29nbGUgVEVTVElORzET MBEGA1UEAwwKam9lQGJhbmFuYTCBnzANBgkqhkiG9w0BAQEFAAOBjQAwgYkCgYEA vDYFgMgxi5W488d9J7UpCInl0NXmZQpJDEHE4hvkaRlH7pnC71H0DLt0/3zATRP1 JzY2+eqBmbGl4/sgZKYv8UrLnNyQNUTsNx1iZAfPUflf5FwgVsai8BM0pUciq1NB xD429VFcrGZNucvFLh72RuRFIKH8WUpiK/iZNFkWhZ0CAwEAAaN3MHUwDgYDVR0P AQH/BAQDAgWgMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAMBgNVHRMB Af8EAjAAMBkGA1UdDgQSBBCVgnFBCWgL/iwCqnGrhTPQMBsGA1UdIwQUMBKAEKey Um2o4k2WiEVA0ldQvNYwDQYJKoZIhvcNAQELBQADgYEAYK986R4E3L1v+Q6esBtW JrUwA9UmJRSQr0N5w3o9XzarU37/bkjOP0Fw0k/A6Vv1n3vlciYfBFaBIam1qRHr 5dMsYf4CZS6w50r7hyzqyrwDoyNxkLnd2PdcHT/sym1QmflsjEs7pejtnohO6N2H wQW6M0H7Zt8claGRla4fKkg= -----END CERTIFICATE----- */
+  "clientCertificate.sslCertificate"?: string | undefined;
 }
 export type GoogleCloudIntegrationsV1alphaCertificateCertificateStatusEnum =
   | "STATE_UNSPECIFIED"
@@ -529,35 +529,35 @@ export type GoogleCloudIntegrationsV1alphaCertificateCertificateStatusEnum =
 /** Contains client certificate information */
 export interface GoogleCloudIntegrationsV1alphaClientCertificate {
   /** The ssl certificate encoded in PEM format. This string must include the begin header and end footer lines. For example, -----BEGIN CERTIFICATE----- MIICTTCCAbagAwIBAgIJAPT0tSKNxan/MA0GCSqGSIb3DQEBCwUAMCoxFzAVBgNV BAoTDkdvb2dsZSBURVNUSU5HMQ8wDQYDVQQDEwZ0ZXN0Q0EwHhcNMTUwMTAxMDAw MDAwWhcNMjUwMTAxMDAwMDAwWjAuMRcwFQYDVQQKEw5Hb29nbGUgVEVTVElORzET MBEGA1UEAwwKam9lQGJhbmFuYTCBnzANBgkqhkiG9w0BAQEFAAOBjQAwgYkCgYEA vDYFgMgxi5W488d9J7UpCInl0NXmZQpJDEHE4hvkaRlH7pnC71H0DLt0/3zATRP1 JzY2+eqBmbGl4/sgZKYv8UrLnNyQNUTsNx1iZAfPUflf5FwgVsai8BM0pUciq1NB xD429VFcrGZNucvFLh72RuRFIKH8WUpiK/iZNFkWhZ0CAwEAAaN3MHUwDgYDVR0P AQH/BAQDAgWgMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAMBgNVHRMB Af8EAjAAMBkGA1UdDgQSBBCVgnFBCWgL/iwCqnGrhTPQMBsGA1UdIwQUMBKAEKey Um2o4k2WiEVA0ldQvNYwDQYJKoZIhvcNAQELBQADgYEAYK986R4E3L1v+Q6esBtW JrUwA9UmJRSQr0N5w3o9XzarU37/bkjOP0Fw0k/A6Vv1n3vlciYfBFaBIam1qRHr 5dMsYf4CZS6w50r7hyzqyrwDoyNxkLnd2PdcHT/sym1QmflsjEs7pejtnohO6N2H wQW6M0H7Zt8claGRla4fKkg= -----END CERTIFICATE----- */
-  sslCertificate?: string | undefined;
-  /** The ssl certificate encoded in PEM format. This string must include the begin header and end footer lines. For example, -----BEGIN CERTIFICATE----- MIICTTCCAbagAwIBAgIJAPT0tSKNxan/MA0GCSqGSIb3DQEBCwUAMCoxFzAVBgNV BAoTDkdvb2dsZSBURVNUSU5HMQ8wDQYDVQQDEwZ0ZXN0Q0EwHhcNMTUwMTAxMDAw MDAwWhcNMjUwMTAxMDAwMDAwWjAuMRcwFQYDVQQKEw5Hb29nbGUgVEVTVElORzET MBEGA1UEAwwKam9lQGJhbmFuYTCBnzANBgkqhkiG9w0BAQEFAAOBjQAwgYkCgYEA vDYFgMgxi5W488d9J7UpCInl0NXmZQpJDEHE4hvkaRlH7pnC71H0DLt0/3zATRP1 JzY2+eqBmbGl4/sgZKYv8UrLnNyQNUTsNx1iZAfPUflf5FwgVsai8BM0pUciq1NB xD429VFcrGZNucvFLh72RuRFIKH8WUpiK/iZNFkWhZ0CAwEAAaN3MHUwDgYDVR0P AQH/BAQDAgWgMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAMBgNVHRMB Af8EAjAAMBkGA1UdDgQSBBCVgnFBCWgL/iwCqnGrhTPQMBsGA1UdIwQUMBKAEKey Um2o4k2WiEVA0ldQvNYwDQYJKoZIhvcNAQELBQADgYEAYK986R4E3L1v+Q6esBtW JrUwA9UmJRSQr0N5w3o9XzarU37/bkjOP0Fw0k/A6Vv1n3vlciYfBFaBIam1qRHr 5dMsYf4CZS6w50r7hyzqyrwDoyNxkLnd2PdcHT/sym1QmflsjEs7pejtnohO6N2H wQW6M0H7Zt8claGRla4fKkg= -----END CERTIFICATE----- */
   encryptedPrivateKey?: string | Redacted.Redacted<string> | undefined;
   /** 'passphrase' should be left unset if private key is not encrypted. Note that 'passphrase' is not the password for web server, but an extra layer of security to protected private key. */
   passphrase?: string | Redacted.Redacted<string> | undefined;
+  /** The ssl certificate encoded in PEM format. This string must include the begin header and end footer lines. For example, -----BEGIN CERTIFICATE----- MIICTTCCAbagAwIBAgIJAPT0tSKNxan/MA0GCSqGSIb3DQEBCwUAMCoxFzAVBgNV BAoTDkdvb2dsZSBURVNUSU5HMQ8wDQYDVQQDEwZ0ZXN0Q0EwHhcNMTUwMTAxMDAw MDAwWhcNMjUwMTAxMDAwMDAwWjAuMRcwFQYDVQQKEw5Hb29nbGUgVEVTVElORzET MBEGA1UEAwwKam9lQGJhbmFuYTCBnzANBgkqhkiG9w0BAQEFAAOBjQAwgYkCgYEA vDYFgMgxi5W488d9J7UpCInl0NXmZQpJDEHE4hvkaRlH7pnC71H0DLt0/3zATRP1 JzY2+eqBmbGl4/sgZKYv8UrLnNyQNUTsNx1iZAfPUflf5FwgVsai8BM0pUciq1NB xD429VFcrGZNucvFLh72RuRFIKH8WUpiK/iZNFkWhZ0CAwEAAaN3MHUwDgYDVR0P AQH/BAQDAgWgMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAMBgNVHRMB Af8EAjAAMBkGA1UdDgQSBBCVgnFBCWgL/iwCqnGrhTPQMBsGA1UdIwQUMBKAEKey Um2o4k2WiEVA0ldQvNYwDQYJKoZIhvcNAQELBQADgYEAYK986R4E3L1v+Q6esBtW JrUwA9UmJRSQr0N5w3o9XzarU37/bkjOP0Fw0k/A6Vv1n3vlciYfBFaBIam1qRHr 5dMsYf4CZS6w50r7hyzqyrwDoyNxkLnd2PdcHT/sym1QmflsjEs7pejtnohO6N2H wQW6M0H7Zt8claGRla4fKkg= -----END CERTIFICATE----- */
+  sslCertificate?: string | undefined;
 }
 /** The certificate definition */
 export interface GoogleCloudIntegrationsV1alphaCertificate {
-  /** Required. Name of the certificate */
-  displayName?: string | undefined;
-  /** Output only. The timestamp after which certificate will be valid */
-  validStartTime?: string | undefined;
-  /** Output only. The timestamp after which certificate will expire */
-  validEndTime?: string | undefined;
-  /** Description of the certificate */
-  description?: string | undefined;
   /** Status of the certificate */
   certificateStatus?:
     | GoogleCloudIntegrationsV1alphaCertificateCertificateStatusEnum
     | (string & {})
     | undefined;
-  /** Output only. Server-generated requestor ID used to register the certificate with trawler. Caller-supplied values are ignored. */
-  requestorId?: string | undefined;
+  /** Description of the certificate */
+  description?: string | undefined;
+  /** Required. Name of the certificate */
+  displayName?: string | undefined;
   /** Output only. Server-generated credential ID used to register the certificate with trawler. Caller-supplied values are ignored. */
   credentialId?: string | undefined;
+  /** Output only. The timestamp after which certificate will be valid */
+  validStartTime?: string | undefined;
   /** Input only. Raw client certificate which would be registered with trawler */
   rawCertificate?: GoogleCloudIntegrationsV1alphaClientCertificate | undefined;
+  /** Output only. The timestamp after which certificate will expire */
+  validEndTime?: string | undefined;
   /** Output only. Auto generated primary key */
   name?: string | undefined;
+  /** Output only. Server-generated requestor ID used to register the certificate with trawler. Caller-supplied values are ignored. */
+  requestorId?: string | undefined;
 }
 export interface CreateProjectsLocationsCertificatesRequest extends GoogleCloudIntegrationsV1alphaCertificate {
   /** Required. "projects/{project}/locations/{location}" format. */
@@ -573,13 +573,13 @@ export interface GoogleCloudIntegrationsV1alphaCreateCloudFunctionRequest {
   functionName?: string | undefined;
   /** The function region of CF to be created */
   functionRegion?: string | undefined;
+  /** Indicates the id of the GCP project that the function will be created in. */
+  projectId?: string | undefined;
   /** Optional. The api version of CF to be created */
   gcfApiVersion?:
     | GoogleCloudIntegrationsV1alphaCreateCloudFunctionRequestGcfApiVersionEnum
     | (string & {})
     | undefined;
-  /** Indicates the id of the GCP project that the function will be created in. */
-  projectId?: string | undefined;
 }
 export interface CreateProjectsLocationsCloudFunctionsRequest extends GoogleCloudIntegrationsV1alphaCreateCloudFunctionRequest {
   /** Required. The project that the executed integration belongs to. */
@@ -590,305 +590,172 @@ export interface GoogleCloudIntegrationsV1alphaCreateCloudFunctionResponse {
   /** The trigger url that will be returned */
   triggerUrl?: string | undefined;
 }
-export type GoogleCloudIntegrationsV1alphaCloudLoggingDetailsCloudLoggingSeverityEnum =
-  | "CLOUD_LOGGING_SEVERITY_UNSPECIFIED"
-  | "INFO"
-  | "ERROR"
-  | "WARNING";
-/** Cloud Logging details for execution info */
-export interface GoogleCloudIntegrationsV1alphaCloudLoggingDetails {
-  /** Optional. Severity selected by the customer for the logs to be sent to Cloud Logging, for the integration version getting executed. */
-  cloudLoggingSeverity?:
-    | GoogleCloudIntegrationsV1alphaCloudLoggingDetailsCloudLoggingSeverityEnum
-    | (string & {})
-    | undefined;
-  /** Optional. Status of whether Cloud Logging is enabled or not for the integration version getting executed. */
-  enableCloudLogging?: boolean | undefined;
+/** Represents two-dimensional positions. */
+export interface EnterpriseCrmEventbusProtoCoordinate {
+  x?: number | undefined;
+  y?: number | undefined;
 }
-export type GoogleCloudIntegrationsV1alphaIntegrationVersionDatabasePersistencePolicyEnum =
-  | "DATABASE_PERSISTENCE_POLICY_UNSPECIFIED"
-  | "DATABASE_PERSISTENCE_DISABLED"
-  | "DATABASE_PERSISTENCE_ASYNC";
-/** This message is used for processing and persisting (when applicable) key value pair parameters for each event in the event bus. Next available id: 4 */
-export interface GoogleCloudIntegrationsV1alphaEventParameter {
-  /** Values for the defined keys. Each value can either be string, int, double or any proto message. */
-  value?: GoogleCloudIntegrationsV1alphaValueType | undefined;
-  /** Key is used to retrieve the corresponding parameter value. This should be unique for a given fired event. These parameters must be predefined in the integration definition. */
-  key?: string | undefined;
-  /** True if this parameter should be masked in the logs */
-  masked?: boolean | undefined;
+export type EnterpriseCrmEventbusProtoSuccessPolicyFinalStateEnum =
+  | "UNSPECIFIED"
+  | "SUCCEEDED"
+  | "SUSPENDED";
+/** Policy that dictates the behavior for the task after it completes successfully. */
+export interface EnterpriseCrmEventbusProtoSuccessPolicy {
+  /** State to which the execution snapshot status will be set if the task succeeds. */
+  finalState?: EnterpriseCrmEventbusProtoSuccessPolicyFinalStateEnum | (string & {}) | undefined;
 }
-export type GoogleCloudIntegrationsV1alphaEventParameterMap = {
-  [key: string]: GoogleCloudIntegrationsV1alphaEventParameter | undefined;
-};
-export type GoogleCloudIntegrationsV1alphaTaskConfigNextTasksExecutionPolicyEnum =
-  | "NEXT_TASKS_EXECUTION_POLICY_UNSPECIFIED"
-  | "RUN_ALL_MATCH"
-  | "RUN_FIRST_MATCH";
-export type GoogleCloudIntegrationsV1alphaTaskConfigJsonValidationOptionEnum =
-  | "JSON_VALIDATION_OPTION_UNSPECIFIED"
+export type EnterpriseCrmFrontendsEventbusProtoTaskConfigJsonValidationOptionEnum =
+  | "UNSPECIFIED_JSON_VALIDATION_OPTION"
   | "SKIP"
   | "PRE_EXECUTION"
   | "POST_EXECUTION"
   | "PRE_POST_EXECUTION";
-export type GoogleCloudIntegrationsV1alphaTaskConfigTaskExecutionStrategyEnum =
-  | "TASK_EXECUTION_STRATEGY_UNSPECIFIED"
-  | "WHEN_ALL_SUCCEED"
-  | "WHEN_ANY_SUCCEED"
-  | "WHEN_ALL_TASKS_AND_CONDITIONS_SUCCEED";
-export type GoogleCloudIntegrationsV1alphaFailurePolicyRetryStrategyEnum =
-  | "RETRY_STRATEGY_UNSPECIFIED"
-  | "IGNORE"
-  | "NONE"
-  | "FATAL"
-  | "FIXED_INTERVAL"
-  | "LINEAR_BACKOFF"
-  | "EXPONENTIAL_BACKOFF"
-  | "RESTART_INTEGRATION_WITH_BACKOFF";
-/** Policy that defines the task retry logic and failure type. If no FailurePolicy is defined for a task, all its dependent tasks will not be executed (i.e, a `retry_strategy` of NONE will be applied). */
-export interface GoogleCloudIntegrationsV1alphaFailurePolicy {
-  /** Defines what happens to the task upon failure. */
-  retryStrategy?:
-    | GoogleCloudIntegrationsV1alphaFailurePolicyRetryStrategyEnum
-    | (string & {})
-    | undefined;
-  /** Required if retry_strategy is FIXED_INTERVAL or LINEAR/EXPONENTIAL_BACKOFF/RESTART_INTEGRATION_WITH_BACKOFF. Defines the number of times the task will be retried if failed. */
-  maxRetries?: number | undefined;
-  /** Optional. The string condition that will be evaluated to determine if the task should be retried with this failure policy. */
-  condition?: string | undefined;
-  /** Required if retry_strategy is FIXED_INTERVAL or LINEAR/EXPONENTIAL_BACKOFF/RESTART_INTEGRATION_WITH_BACKOFF. Defines the initial interval in seconds for backoff. */
-  intervalTime?: string | undefined;
-}
-/** The task that is next in line to be executed, if the condition specified evaluated to true. */
-export interface GoogleCloudIntegrationsV1alphaNextTask {
-  /** User-provided description intended to give additional business context about the task. */
-  description?: string | undefined;
-  /** Standard filter expression for this task to become an eligible next task. */
-  condition?: string | undefined;
-  /** ID of the next task. */
-  taskConfigId?: string | undefined;
-  /** User-provided label that is attached to this edge in the UI. */
-  displayName?: string | undefined;
-  /** Task number of the next task. */
-  taskId?: string | undefined;
-}
-export type GoogleCloudIntegrationsV1alphaNextTaskList =
-  Array<GoogleCloudIntegrationsV1alphaNextTask>;
-export type GoogleCloudIntegrationsV1alphaTaskConfigExternalTaskTypeEnum =
-  | "EXTERNAL_TASK_TYPE_UNSPECIFIED"
-  | "NORMAL_TASK"
-  | "ERROR_TASK";
-export type GoogleCloudIntegrationsV1alphaFailurePolicyList =
-  Array<GoogleCloudIntegrationsV1alphaFailurePolicy>;
-/** Conditional task failur retry strategies */
-export interface GoogleCloudIntegrationsV1alphaConditionalFailurePolicies {
-  /** The list of failure policies that will be applied to the task in order. */
-  failurePolicies?: GoogleCloudIntegrationsV1alphaFailurePolicyList | undefined;
-  /** The default failure policy to be applied if no conditional failure policy matches. */
-  defaultFailurePolicy?: GoogleCloudIntegrationsV1alphaFailurePolicy | undefined;
-}
-/** Configuration detail of coordinate, it used for UI */
-export interface GoogleCloudIntegrationsV1alphaCoordinate {
-  /** Required. X axis of the coordinate */
-  x?: number | undefined;
-  /** Required. Y axis of the coordinate */
-  y?: number | undefined;
-}
-export type GoogleCloudIntegrationsV1alphaSuccessPolicyFinalStateEnum =
-  | "FINAL_STATE_UNSPECIFIED"
-  | "SUCCEEDED"
-  | "SUSPENDED";
-/** Policy that dictates the behavior for the task after it completes successfully. */
-export interface GoogleCloudIntegrationsV1alphaSuccessPolicy {
-  /** State to which the execution snapshot status will be set if the task succeeds. */
-  finalState?:
-    | GoogleCloudIntegrationsV1alphaSuccessPolicyFinalStateEnum
+export type EnterpriseCrmFrontendsEventbusProtoTaskConfigNextTasksExecutionPolicyEnum =
+  | "UNSPECIFIED"
+  | "RUN_ALL_MATCH"
+  | "RUN_FIRST_MATCH";
+export type EnterpriseCrmEventbusProtoTaskAlertConfigThresholdTypeEnum =
+  | "UNSPECIFIED_THRESHOLD_TYPE"
+  | "EXPECTED_MIN"
+  | "EXPECTED_MAX";
+export type EnterpriseCrmEventbusProtoTaskAlertConfigMetricTypeEnum =
+  | "METRIC_TYPE_UNSPECIFIED"
+  | "TASK_ERROR_RATE"
+  | "TASK_WARNING_RATE"
+  | "TASK_RATE"
+  | "TASK_AVERAGE_DURATION"
+  | "TASK_PERCENTILE_DURATION";
+export type EnterpriseCrmEventbusProtoBaseAlertConfigErrorEnumListFilterTypeEnum =
+  | "DEFAULT_INCLUSIVE"
+  | "EXCLUSIVE";
+/** List of error enums for alerts. */
+export interface EnterpriseCrmEventbusProtoBaseAlertConfigErrorEnumList {
+  enumStrings?: StringList | undefined;
+  filterType?:
+    | EnterpriseCrmEventbusProtoBaseAlertConfigErrorEnumListFilterTypeEnum
     | (string & {})
     | undefined;
 }
-/** The task configuration details. This is not the implementation of Task. There might be multiple TaskConfigs for the same Task. */
-export interface GoogleCloudIntegrationsV1alphaTaskConfig {
-  /** Optional. The customized parameters the user can pass to this task. */
-  parameters?: GoogleCloudIntegrationsV1alphaEventParameterMap | undefined;
-  /** Optional. The policy dictating the execution of the next set of tasks for the current task. */
-  nextTasksExecutionPolicy?:
-    | GoogleCloudIntegrationsV1alphaTaskConfigNextTasksExecutionPolicyEnum
-    | (string & {})
-    | undefined;
-  /** Optional. If set, overrides the option configured in the Task implementation class. */
-  jsonValidationOption?:
-    | GoogleCloudIntegrationsV1alphaTaskConfigJsonValidationOptionEnum
-    | (string & {})
-    | undefined;
-  /** Optional. User-provided description intended to give additional business context about the task. */
-  description?: string | undefined;
-  /** Optional. The policy dictating the execution strategy of this task. */
-  taskExecutionStrategy?:
-    | GoogleCloudIntegrationsV1alphaTaskConfigTaskExecutionStrategyEnum
-    | (string & {})
-    | undefined;
-  /** Optional. Determines the number of times the task will be retried on failure and with what retry strategy. This is applicable for synchronous calls to Eventbus alone (Post). */
-  synchronousCallFailurePolicy?: GoogleCloudIntegrationsV1alphaFailurePolicy | undefined;
-  /** Optional. Optional Error catcher id of the error catch flow which will be executed when execution error happens in the task */
-  errorCatcherId?: string | undefined;
-  /** Optional. The set of tasks that are next in line to be executed as per the execution graph defined for the parent event, specified by `event_config_id`. Each of these next tasks are executed only if the condition associated with them evaluates to true. */
-  nextTasks?: GoogleCloudIntegrationsV1alphaNextTaskList | undefined;
-  /** Optional. External task type of the task */
-  externalTaskType?:
-    | GoogleCloudIntegrationsV1alphaTaskConfigExternalTaskTypeEnum
-    | (string & {})
-    | undefined;
-  /** Optional. Used to define task-template name if task is of type task-template */
-  taskTemplate?: string | undefined;
-  /** Optional. The list of conditional failure policies that will be applied to the task in order. */
-  conditionalFailurePolicies?: GoogleCloudIntegrationsV1alphaConditionalFailurePolicies | undefined;
-  /** Required. The identifier of this task within its parent event config, specified by the client. This should be unique among all the tasks belong to the same event config. We use this field as the identifier to find next tasks (via field `next_tasks.task_id`). */
-  taskId?: string | undefined;
-  /** Optional. The name for the task. */
-  task?: string | undefined;
-  /** Optional. Informs the front-end application where to draw this error catcher config on the UI. */
-  position?: GoogleCloudIntegrationsV1alphaCoordinate | undefined;
-  /** Optional. User-provided label that is attached to this TaskConfig in the UI. */
-  displayName?: string | undefined;
-  /** Optional. Determines the number of times the task will be retried on failure and with what retry strategy. This is applicable for asynchronous calls to Eventbus alone (Post To Queue, Schedule etc.). */
-  failurePolicy?: GoogleCloudIntegrationsV1alphaFailurePolicy | undefined;
-  /** Optional. Determines what action to take upon successful task completion. */
-  successPolicy?: GoogleCloudIntegrationsV1alphaSuccessPolicy | undefined;
+/** The threshold value of the metric, above or below which the alert should be triggered. See EventAlertConfig or TaskAlertConfig for the different alert metric types in each case. For the *RATE metrics, one or both of these fields may be set. Zero is the default value and can be left at that. For *PERCENTILE_DURATION metrics, one or both of these fields may be set, and also, the duration threshold value should be specified in the threshold_duration_ms member below. For *AVERAGE_DURATION metrics, these fields should not be set at all. A different member, threshold_duration_ms, must be set in the EventAlertConfig or the TaskAlertConfig. */
+export interface EnterpriseCrmEventbusProtoBaseAlertConfigThresholdValue {
+  absolute?: string | undefined;
+  percentage?: number | undefined;
 }
-export type GoogleCloudIntegrationsV1alphaTaskConfigList =
-  Array<GoogleCloudIntegrationsV1alphaTaskConfig>;
+/** Message to be used to configure alerting in the {@code TaskConfig} protos for tasks in an event. */
+export interface EnterpriseCrmEventbusProtoTaskAlertConfig {
+  /** The threshold type for which this alert is being configured. If value falls below expected_min or exceeds expected_max, an alert will be fired. */
+  thresholdType?:
+    | EnterpriseCrmEventbusProtoTaskAlertConfigThresholdTypeEnum
+    | (string & {})
+    | undefined;
+  /** Client associated with this alert configuration. Must be a client enabled in one of the containing workflow's triggers. */
+  clientId?: string | undefined;
+  metricType?: EnterpriseCrmEventbusProtoTaskAlertConfigMetricTypeEnum | (string & {}) | undefined;
+  /** The period over which the metric value should be aggregated and evaluated. Format is , where integer should be a positive integer and unit should be one of (s,m,h,d,w) meaning (second, minute, hour, day, week). */
+  aggregationPeriod?: string | undefined;
+  errorEnumList?: EnterpriseCrmEventbusProtoBaseAlertConfigErrorEnumList | undefined;
+  /** Set to false by default. When set to true, the metrics are not aggregated or pushed to Monarch for this workflow alert. */
+  alertDisabled?: boolean | undefined;
+  /** For how many contiguous aggregation periods should the expected min or max be violated for the alert to be fired. */
+  numAggregationPeriods?: number | undefined;
+  /** The metric value, above or below which the alert should be triggered. */
+  thresholdValue?: EnterpriseCrmEventbusProtoBaseAlertConfigThresholdValue | undefined;
+  /** A name to identify this alert. This will be displayed in the alert subject. If set, this name should be unique in within the scope of the containing workflow. */
+  alertName?: string | undefined;
+  /** Link to a playbook for resolving the issue that triggered this alert. */
+  playbookUrl?: string | undefined;
+  /** Should be specified only for TASK_AVERAGE_DURATION and TASK_PERCENTILE_DURATION metrics. This member should be used to specify what duration value the metrics should exceed for the alert to trigger. */
+  durationThresholdMs?: string | undefined;
+  warningEnumList?: EnterpriseCrmEventbusProtoBaseAlertConfigErrorEnumList | undefined;
+  /** Only count final task attempts, not retries. */
+  onlyFinalAttempt?: boolean | undefined;
+}
+export type EnterpriseCrmEventbusProtoTaskAlertConfigList =
+  Array<EnterpriseCrmEventbusProtoTaskAlertConfig>;
+export type EnterpriseCrmFrontendsEventbusProtoParameterEntryDataTypeEnum =
+  | "DATA_TYPE_UNSPECIFIED"
+  | "STRING_VALUE"
+  | "INT_VALUE"
+  | "DOUBLE_VALUE"
+  | "BOOLEAN_VALUE"
+  | "PROTO_VALUE"
+  | "SERIALIZED_OBJECT_VALUE"
+  | "STRING_ARRAY"
+  | "INT_ARRAY"
+  | "DOUBLE_ARRAY"
+  | "PROTO_ARRAY"
+  | "PROTO_ENUM"
+  | "BOOLEAN_ARRAY"
+  | "PROTO_ENUM_ARRAY"
+  | "BYTES"
+  | "BYTES_ARRAY"
+  | "NON_SERIALIZABLE_OBJECT"
+  | "JSON_VALUE";
+export interface EnterpriseCrmFrontendsEventbusProtoStringParameterArray {
+  stringValues?: StringList | undefined;
+}
 export type DocumentMap = { [key: string]: unknown | undefined };
-export interface EnterpriseCrmEventbusProtoBooleanParameterArray {
-  booleanValues?: BooleanList | undefined;
-}
-export interface EnterpriseCrmEventbusProtoDoubleParameterArray {
-  doubleValues?: DoubleList | undefined;
-}
-export interface EnterpriseCrmEventbusProtoSerializedObjectParameter {
-  objectValue?: string | undefined;
-}
-export interface EnterpriseCrmEventbusProtoIntParameterArray {
+export interface EnterpriseCrmFrontendsEventbusProtoIntParameterArray {
   intValues?: StringList | undefined;
 }
 export type DocumentMapList = Array<DocumentMap>;
-export interface EnterpriseCrmEventbusProtoProtoParameterArray {
+export interface EnterpriseCrmFrontendsEventbusProtoProtoParameterArray {
   protoValues?: DocumentMapList | undefined;
 }
-export interface EnterpriseCrmEventbusProtoStringParameterArray {
-  stringValues?: StringList | undefined;
+export interface EnterpriseCrmFrontendsEventbusProtoDoubleParameterArray {
+  doubleValues?: DoubleList | undefined;
 }
-/** LINT.IfChange To support various types of parameter values. Next available id: 14 */
-export interface EnterpriseCrmEventbusProtoParameterValueType {
+export interface EnterpriseCrmFrontendsEventbusProtoBooleanParameterArray {
+  booleanValues?: BooleanList | undefined;
+}
+export interface EnterpriseCrmFrontendsEventbusProtoSerializedObjectParameter {
+  objectValue?: string | undefined;
+}
+/** To support various types of parameter values. Next available id: 14 */
+export interface EnterpriseCrmFrontendsEventbusProtoParameterValueType {
+  stringArray?: EnterpriseCrmFrontendsEventbusProtoStringParameterArray | undefined;
   protoValue?: DocumentMap | undefined;
-  booleanArray?: EnterpriseCrmEventbusProtoBooleanParameterArray | undefined;
-  doubleArray?: EnterpriseCrmEventbusProtoDoubleParameterArray | undefined;
-  booleanValue?: boolean | undefined;
-  serializedObjectValue?: EnterpriseCrmEventbusProtoSerializedObjectParameter | undefined;
-  intValue?: string | undefined;
-  intArray?: EnterpriseCrmEventbusProtoIntParameterArray | undefined;
+  intArray?: EnterpriseCrmFrontendsEventbusProtoIntParameterArray | undefined;
+  protoArray?: EnterpriseCrmFrontendsEventbusProtoProtoParameterArray | undefined;
+  doubleArray?: EnterpriseCrmFrontendsEventbusProtoDoubleParameterArray | undefined;
+  jsonValue?: string | undefined;
+  booleanArray?: EnterpriseCrmFrontendsEventbusProtoBooleanParameterArray | undefined;
   stringValue?: string | undefined;
-  protoArray?: EnterpriseCrmEventbusProtoProtoParameterArray | undefined;
+  intValue?: string | undefined;
+  booleanValue?: boolean | undefined;
+  serializedObjectValue?: EnterpriseCrmFrontendsEventbusProtoSerializedObjectParameter | undefined;
   doubleValue?: number | undefined;
-  stringArray?: EnterpriseCrmEventbusProtoStringParameterArray | undefined;
 }
 /** Key-value pair of EventBus parameters. */
-export interface EnterpriseCrmEventbusProtoParameterEntry {
-  /** Key is used to retrieve the corresponding parameter value. This should be unique for a given fired event. These parameters must be predefined in the integration definition. */
-  key?: string | undefined;
-  /** Values for the defined keys. Each value can either be string, int, double or any proto message. */
-  value?: EnterpriseCrmEventbusProtoParameterValueType | undefined;
+export interface EnterpriseCrmFrontendsEventbusProtoParameterEntry {
+  /** Explicitly getting the type of the parameter. */
+  dataType?:
+    | EnterpriseCrmFrontendsEventbusProtoParameterEntryDataTypeEnum
+    | (string & {})
+    | undefined;
   /** True if this parameter should be masked in the logs */
   masked?: boolean | undefined;
-}
-export type EnterpriseCrmEventbusProtoParameterEntryList =
-  Array<EnterpriseCrmEventbusProtoParameterEntry>;
-/** LINT.IfChange This message is used for processing and persisting (when applicable) key value pair parameters for each event in the event bus. Please see */
-export interface EnterpriseCrmEventbusProtoEventParameters {
-  /** Parameters are a part of Event and can be used to communicate between different tasks that are part of the same integration execution. */
-  parameters?: EnterpriseCrmEventbusProtoParameterEntryList | undefined;
-}
-export interface EnterpriseCrmEventbusProtoStringArray {
-  values?: StringList | undefined;
-}
-export interface EnterpriseCrmEventbusProtoDoubleArray {
-  values?: DoubleList | undefined;
-}
-export type EnterpriseCrmEventbusProtoIntArray = EnterpriseCrmEventbusProtoStringArray;
-/** Used for define type for values. Currently supported value types include int, string, double, array, and any proto message. */
-export interface EnterpriseCrmEventbusProtoValueType {
-  doubleValue?: number | undefined;
-  stringArray?: EnterpriseCrmEventbusProtoStringArray | undefined;
-  doubleArray?: EnterpriseCrmEventbusProtoDoubleArray | undefined;
-  protoValue?: DocumentMap | undefined;
-  stringValue?: string | undefined;
-  booleanValue?: boolean | undefined;
-  intValue?: string | undefined;
-  intArray?: EnterpriseCrmEventbusProtoStringArray | undefined;
-}
-/** Key-value pair of EventBus property. */
-export interface EnterpriseCrmEventbusProtoPropertyEntry {
-  /** Values for the defined keys. Each value can either be string, int, double or any proto message. */
-  value?: EnterpriseCrmEventbusProtoValueType | undefined;
-  /** Key is used to retrieve the corresponding property value. This should be unique for a given fired event. The Tasks should be aware of the keys used while firing the events for them to be able to retrieve the values. */
+  /** Key is used to retrieve the corresponding parameter value. This should be unique for a given fired event. These parameters must be predefined in the workflow definition. */
   key?: string | undefined;
+  /** Values for the defined keys. Each value can either be string, int, double or any proto message. */
+  value?: EnterpriseCrmFrontendsEventbusProtoParameterValueType | undefined;
 }
-export type EnterpriseCrmEventbusProtoPropertyEntryList =
-  Array<EnterpriseCrmEventbusProtoPropertyEntry>;
-/** LINT.IfChange This message is used for storing key value pair properties for each Event / Task in the EventBus. */
-export interface EnterpriseCrmEventbusProtoEventBusProperties {
-  /** An unordered list of property entries. */
-  properties?: EnterpriseCrmEventbusProtoPropertyEntryList | undefined;
+export type EnterpriseCrmFrontendsEventbusProtoParameterEntryList =
+  Array<EnterpriseCrmFrontendsEventbusProtoParameterEntry>;
+/** LINT.IfChange This message is used for processing and persisting (when applicable) key value pair parameters for each event in the event bus. Please see */
+export interface EnterpriseCrmFrontendsEventbusProtoEventParameters {
+  /** Parameters are a part of Event and can be used to communicate between different tasks that are part of the same workflow execution. */
+  parameters?: EnterpriseCrmFrontendsEventbusProtoParameterEntryList | undefined;
 }
-/** The teardown task that is next in line to be executed. We support only sequential execution of teardown tasks (i.e. no branching). */
-export interface EnterpriseCrmEventbusProtoNextTeardownTask {
-  /** Required. Name of the next teardown task. */
-  name?: string | undefined;
+/** Next available id: 4 */
+export interface EnterpriseCrmFrontendsEventbusProtoRollbackStrategy {
+  /** Optional. The customized parameters the user can pass to this task. */
+  parameters?: EnterpriseCrmFrontendsEventbusProtoEventParameters | undefined;
+  /** Required. This is the name of the task that needs to be executed upon rollback of this task. */
+  rollbackTaskImplementationClassName?: string | undefined;
+  /** Required. These are the tasks numbers of the tasks whose `rollback_strategy.rollback_task_implementation_class_name` needs to be executed upon failure of this task. */
+  taskNumbersToRollback?: StringList | undefined;
 }
-export interface EnterpriseCrmEventbusProtoTeardownTaskConfig {
-  /** Required. Unique identifier of the teardown task within this Config. We use this field as the identifier to find next teardown tasks. */
-  name?: string | undefined;
-  /** Required. Implementation class name. */
-  teardownTaskImplementationClassName?: string | undefined;
-  /** The creator's email address. */
-  creatorEmail?: string | undefined;
-  /** The parameters the user can pass to this task. */
-  parameters?: EnterpriseCrmEventbusProtoEventParameters | undefined;
-  properties?: EnterpriseCrmEventbusProtoEventBusProperties | undefined;
-  nextTeardownTask?: EnterpriseCrmEventbusProtoNextTeardownTask | undefined;
-}
-export type EnterpriseCrmEventbusProtoTeardownTaskConfigList =
-  Array<EnterpriseCrmEventbusProtoTeardownTaskConfig>;
-export interface EnterpriseCrmEventbusProtoTeardown {
-  /** Required. */
-  teardownTaskConfigs?: EnterpriseCrmEventbusProtoTeardownTaskConfigList | undefined;
-}
-/** Configuration detail of a error catch task */
-export interface GoogleCloudIntegrationsV1alphaErrorCatcherConfig {
-  /** Required. An error catcher id is string representation for the error catcher config. Within a workflow, error_catcher_id uniquely identifies an error catcher config among all error catcher configs for the workflow */
-  errorCatcherId?: string | undefined;
-  /** Required. The set of start tasks that are to be executed for the error catch flow */
-  startErrorTasks?: GoogleCloudIntegrationsV1alphaNextTaskList | undefined;
-  /** Required. A number to uniquely identify each error catcher config within the workflow on UI. */
-  errorCatcherNumber?: string | undefined;
-  /** Optional. User-provided description intended to give more business context about the error catcher config. */
-  description?: string | undefined;
-  /** Optional. The user created label for a particular error catcher. Optional. */
-  label?: string | undefined;
-  /** Optional. Informs the front-end application where to draw this error catcher config on the UI. */
-  position?: GoogleCloudIntegrationsV1alphaCoordinate | undefined;
-}
-export type GoogleCloudIntegrationsV1alphaErrorCatcherConfigList =
-  Array<GoogleCloudIntegrationsV1alphaErrorCatcherConfig>;
-export type GoogleCloudIntegrationsV1alphaIntegrationVersionStateEnum =
-  | "INTEGRATION_STATE_UNSPECIFIED"
-  | "DRAFT"
-  | "ACTIVE"
-  | "ARCHIVED"
-  | "SNAPSHOT";
-export type GoogleCloudIntegrationsV1alphaIntegrationVersionEucHardeningDispositionEnum =
-  | "EUC_HARDENING_DISPOSITION_UNSPECIFIED"
-  | "LEGACY"
-  | "HARDENED";
 export type EnterpriseCrmEventbusProtoFailurePolicyRetryStrategyEnum =
   | "UNSPECIFIED"
   | "IGNORE"
@@ -900,10 +767,10 @@ export type EnterpriseCrmEventbusProtoFailurePolicyRetryStrategyEnum =
   | "RESTART_WORKFLOW_WITH_BACKOFF";
 /** Policy that defines the task retry logic and failure type. If no FailurePolicy is defined for a task, all its dependent tasks will not be executed (i.e, a `retry_strategy` of NONE will be applied). */
 export interface EnterpriseCrmEventbusProtoFailurePolicy {
-  /** Required if retry_strategy is FIXED_INTERVAL or LINEAR/EXPONENTIAL_BACKOFF/RESTART_WORKFLOW_WITH_BACKOFF. Defines the number of times the task will be retried if failed. */
-  maxNumRetries?: number | undefined;
   /** Required if retry_strategy is FIXED_INTERVAL or LINEAR/EXPONENTIAL_BACKOFF/RESTART_WORKFLOW_WITH_BACKOFF. Defines the initial interval for backoff. */
   intervalInSeconds?: string | undefined;
+  /** Required if retry_strategy is FIXED_INTERVAL or LINEAR/EXPONENTIAL_BACKOFF/RESTART_WORKFLOW_WITH_BACKOFF. Defines the number of times the task will be retried if failed. */
+  maxNumRetries?: number | undefined;
   /** Defines what happens to the task upon failure. */
   retryStrategy?:
     | EnterpriseCrmEventbusProtoFailurePolicyRetryStrategyEnum
@@ -912,153 +779,53 @@ export interface EnterpriseCrmEventbusProtoFailurePolicy {
   /** Optional. The retry condition that will be evaluated for this failure policy with the corresponding retry strategy. */
   retryCondition?: string | undefined;
 }
-export type EnterpriseCrmEventbusProtoSuccessPolicyFinalStateEnum =
-  | "UNSPECIFIED"
-  | "SUCCEEDED"
-  | "SUSPENDED";
-/** Policy that dictates the behavior for the task after it completes successfully. */
-export interface EnterpriseCrmEventbusProtoSuccessPolicy {
-  /** State to which the execution snapshot status will be set if the task succeeds. */
-  finalState?: EnterpriseCrmEventbusProtoSuccessPolicyFinalStateEnum | (string & {}) | undefined;
+export type EnterpriseCrmEventbusProtoFailurePolicyList =
+  Array<EnterpriseCrmEventbusProtoFailurePolicy>;
+export interface EnterpriseCrmEventbusProtoConditionalFailurePolicies {
+  /** The default failure policy to be applied if no conditional failure policy matches */
+  defaultFailurePolicy?: EnterpriseCrmEventbusProtoFailurePolicy | undefined;
+  /** The list of failure policies that will be applied to the task in order. */
+  failurePolicies?: EnterpriseCrmEventbusProtoFailurePolicyList | undefined;
 }
-export type EnterpriseCrmFrontendsEventbusProtoTaskConfigNextTasksExecutionPolicyEnum =
-  | "UNSPECIFIED"
-  | "RUN_ALL_MATCH"
-  | "RUN_FIRST_MATCH";
-export type EnterpriseCrmEventbusProtoTaskMetadataCategoryEnum =
-  | "UNSPECIFIED_CATEGORY"
-  | "CUSTOM"
-  | "FLOW_CONTROL"
-  | "DATA_MANIPULATION"
-  | "SCRIPTING"
-  | "CONNECTOR"
-  | "HIDDEN"
-  | "CLOUD_SYSTEMS"
-  | "CUSTOM_TASK_TEMPLATE"
-  | "TASK_RECOMMENDATIONS";
-export type EnterpriseCrmEventbusProtoTaskMetadataDefaultJsonValidationOptionEnum =
-  | "UNSPECIFIED_JSON_VALIDATION_OPTION"
-  | "SKIP"
-  | "PRE_EXECUTION"
-  | "POST_EXECUTION"
-  | "PRE_POST_EXECUTION";
-export type EnterpriseCrmEventbusProtoTaskMetadataStatusEnum =
-  | "UNSPECIFIED_STATUS"
-  | "DEFAULT_INACTIVE"
-  | "ACTIVE";
-export type EnterpriseCrmEventbusProtoTaskMetadataExternalCategoryEnum =
-  | "UNSPECIFIED_EXTERNAL_CATEGORY"
-  | "CORE"
-  | "CONNECTORS"
-  | "EXTERNAL_HTTP"
-  | "EXTERNAL_INTEGRATION_SERVICES"
-  | "EXTERNAL_CUSTOMER_ACTIONS"
-  | "EXTERNAL_FLOW_CONTROL"
-  | "EXTERNAL_WORKSPACE"
-  | "EXTERNAL_SECURITY"
-  | "EXTERNAL_DATABASES"
-  | "EXTERNAL_ANALYTICS"
-  | "EXTERNAL_BYOC"
-  | "EXTERNAL_BYOT"
-  | "EXTERNAL_ARTIFICIAL_INTELIGENCE"
-  | "EXTERNAL_DATA_MANIPULATION";
-export type EnterpriseCrmEventbusProtoTaskMetadataSystemEnum =
-  | "UNSPECIFIED_SYSTEM"
-  | "GENERIC"
-  | "BUGANIZER"
-  | "SALESFORCE"
-  | "CLOUD_SQL"
-  | "PLX"
-  | "SHEETS"
-  | "GOOGLE_GROUPS"
-  | "EMAIL"
-  | "SPANNER"
-  | "DATA_BRIDGE";
-/** Admins are owners of a Task, and have all permissions on a particular task identified by the task name. By default, Eventbus periodically scans all task metadata and syncs (adds) any new admins defined here to Zanzibar. */
-export interface EnterpriseCrmEventbusProtoTaskMetadataAdmin {
-  userEmail?: string | undefined;
-  googleGroupEmail?: string | undefined;
-}
-export type EnterpriseCrmEventbusProtoTaskMetadataAdminList =
-  Array<EnterpriseCrmEventbusProtoTaskMetadataAdmin>;
-/** TaskMetadata are attributes that are associated to every common Task we have. */
-export interface EnterpriseCrmEventbusProtoTaskMetadata {
-  /** The deprecation status of the current task. Default value is false; */
-  isDeprecated?: boolean | undefined;
-  /** A set of tags that pertain to a particular task. This can be used to improve the searchability of tasks with several names ("REST Caller" vs. "Call REST Endpoint") or to help users find tasks based on related words. */
-  tags?: StringList | undefined;
-  /** Sequence with which the task in specific category to be displayed in task discovery panel for external users. */
-  externalCategorySequence?: number | undefined;
-  category?: EnterpriseCrmEventbusProtoTaskMetadataCategoryEnum | (string & {}) | undefined;
-  /** External-facing documention embedded in the RHP for this task. */
-  externalDocHtml?: string | undefined;
-  /** External-facing documention for standalone IP in pantheon embedded in the RHP for this task. Non null only if different from external_doc_html */
-  standaloneExternalDocHtml?: string | undefined;
-  /** Controls whether JSON workflow parameters are validated against provided schemas before and/or after this task's execution. */
-  defaultJsonValidationOption?:
-    | EnterpriseCrmEventbusProtoTaskMetadataDefaultJsonValidationOptionEnum
-    | (string & {})
-    | undefined;
-  /** Allows author to indicate if the task is ready to use or not. If not set, then it will default to INACTIVE. */
-  status?: EnterpriseCrmEventbusProtoTaskMetadataStatusEnum | (string & {}) | undefined;
-  /** URL to the associated G3 Doc for the task if available */
-  g3DocLink?: string | undefined;
-  /** The string name to show on the task list on the Workflow editor screen. This should be a very short, one to two words name for the task. (e.g. "Send Mail") */
-  descriptiveName?: string | undefined;
-  /** DEPRECATED: Use external_doc_html. */
-  externalDocMarkdown?: string | undefined;
-  externalCategory?:
-    | EnterpriseCrmEventbusProtoTaskMetadataExternalCategoryEnum
-    | (string & {})
-    | undefined;
-  /** The Code Search link to the Task Java file. */
-  codeSearchLink?: string | undefined;
-  system?: EnterpriseCrmEventbusProtoTaskMetadataSystemEnum | (string & {}) | undefined;
-  /** URL to gstatic image icon for this task. This icon shows up on the task list panel along with the task name in the Workflow Editor screen. Use the 24p, 2x, gray color icon image format. */
-  iconLink?: string | undefined;
-  /** Contains the initial configuration of the task with default values set. For now, The string should be compatible to an ASCII-proto format. */
-  defaultSpec?: string | undefined;
-  /** The actual class name or the annotated name of the task. Task Author should initialize this field with value from the getName() method of the Task class. */
-  name?: string | undefined;
-  admins?: EnterpriseCrmEventbusProtoTaskMetadataAdminList | undefined;
-  /** In a few sentences, describe the purpose and usage of the task. */
-  description?: string | undefined;
-  /** Doc link for external-facing documentation (separate from g3doc). */
-  externalDocLink?: string | undefined;
-  /** The new task name to replace the current task if it is deprecated. Otherwise, it is the same as the current task name. */
-  activeTaskName?: string | undefined;
-  /** Snippet of markdown documentation to embed in the RHP for this task. */
-  docMarkdown?: string | undefined;
-}
+export type EnterpriseCrmFrontendsEventbusProtoTaskConfigTaskExecutionStrategyEnum =
+  | "WHEN_ALL_SUCCEED"
+  | "WHEN_ANY_SUCCEED"
+  | "WHEN_ALL_TASKS_AND_CONDITIONS_SUCCEED";
 export type EnterpriseCrmFrontendsEventbusProtoTaskEntityTaskTypeEnum =
   | "TASK"
   | "ASIS_TEMPLATE"
   | "IO_TEMPLATE";
 /** Range used to validate longs and ints. */
 export interface EnterpriseCrmEventbusProtoParamSpecEntryValidationRuleIntRange {
-  /** The inclusive maximum of the acceptable range. */
-  max?: string | undefined;
   /** The inclusive minimum of the acceptable range. */
   min?: string | undefined;
+  /** The inclusive maximum of the acceptable range. */
+  max?: string | undefined;
 }
 /** Range used to validate doubles and floats. */
 export interface EnterpriseCrmEventbusProtoParamSpecEntryValidationRuleDoubleRange {
-  /** The inclusive maximum of the acceptable range. */
-  max?: number | undefined;
   /** The inclusive minimum of the acceptable range. */
   min?: number | undefined;
+  /** The inclusive maximum of the acceptable range. */
+  max?: number | undefined;
 }
 /** Rule used to validate strings. */
 export interface EnterpriseCrmEventbusProtoParamSpecEntryValidationRuleStringRegex {
-  /** The regex applied to the input value(s). */
-  regex?: string | undefined;
   /** Whether the regex matcher is applied exclusively (if true, matching values will be rejected). */
   exclusive?: boolean | undefined;
+  /** The regex applied to the input value(s). */
+  regex?: string | undefined;
 }
 export interface EnterpriseCrmEventbusProtoParamSpecEntryValidationRule {
   intRange?: EnterpriseCrmEventbusProtoParamSpecEntryValidationRuleIntRange | undefined;
   doubleRange?: EnterpriseCrmEventbusProtoParamSpecEntryValidationRuleDoubleRange | undefined;
   stringRegex?: EnterpriseCrmEventbusProtoParamSpecEntryValidationRuleStringRegex | undefined;
+}
+export interface EnterpriseCrmEventbusProtoParamSpecEntryProtoDefinition {
+  /** The fully-qualified proto name. This message, for example, would be "enterprise.crm.eventbus.proto.ParamSpecEntry.ProtoDefinition". */
+  fullName?: string | undefined;
+  /** Path to the proto file that contains the message type's definition. */
+  path?: string | undefined;
 }
 export type EnterpriseCrmFrontendsEventbusProtoParamSpecEntryDataTypeEnum =
   | "DATA_TYPE_UNSPECIFIED"
@@ -1079,79 +846,54 @@ export type EnterpriseCrmFrontendsEventbusProtoParamSpecEntryDataTypeEnum =
   | "BYTES_ARRAY"
   | "NON_SERIALIZABLE_OBJECT"
   | "JSON_VALUE";
-export interface EnterpriseCrmEventbusProtoParamSpecEntryProtoDefinition {
-  /** Path to the proto file that contains the message type's definition. */
-  path?: string | undefined;
-  /** The fully-qualified proto name. This message, for example, would be "enterprise.crm.eventbus.proto.ParamSpecEntry.ProtoDefinition". */
-  fullName?: string | undefined;
-}
-export type EnterpriseCrmFrontendsEventbusProtoBooleanParameterArray =
-  EnterpriseCrmEventbusProtoBooleanParameterArray;
-export type EnterpriseCrmFrontendsEventbusProtoIntParameterArray =
-  EnterpriseCrmEventbusProtoIntParameterArray;
-export type EnterpriseCrmFrontendsEventbusProtoSerializedObjectParameter =
-  EnterpriseCrmEventbusProtoSerializedObjectParameter;
-export type EnterpriseCrmFrontendsEventbusProtoDoubleParameterArray =
-  EnterpriseCrmEventbusProtoDoubleParameterArray;
-export type EnterpriseCrmFrontendsEventbusProtoProtoParameterArray =
-  EnterpriseCrmEventbusProtoProtoParameterArray;
-export type EnterpriseCrmFrontendsEventbusProtoStringParameterArray =
-  EnterpriseCrmEventbusProtoStringParameterArray;
-/** To support various types of parameter values. Next available id: 14 */
-export interface EnterpriseCrmFrontendsEventbusProtoParameterValueType {
-  booleanArray?: EnterpriseCrmEventbusProtoBooleanParameterArray | undefined;
-  intValue?: string | undefined;
-  intArray?: EnterpriseCrmEventbusProtoIntParameterArray | undefined;
-  serializedObjectValue?: EnterpriseCrmEventbusProtoSerializedObjectParameter | undefined;
-  doubleArray?: EnterpriseCrmEventbusProtoDoubleParameterArray | undefined;
-  protoArray?: EnterpriseCrmEventbusProtoProtoParameterArray | undefined;
-  stringArray?: EnterpriseCrmEventbusProtoStringParameterArray | undefined;
-  protoValue?: DocumentMap | undefined;
-  doubleValue?: number | undefined;
-  stringValue?: string | undefined;
-  jsonValue?: string | undefined;
-  booleanValue?: boolean | undefined;
-}
-export type EnterpriseCrmEventbusProtoParamSpecEntryConfigInputDisplayOptionEnum =
-  | "DEFAULT"
-  | "STRING_MULTI_LINE"
-  | "NUMBER_SLIDER"
-  | "BOOLEAN_TOGGLE";
 export type EnterpriseCrmEventbusProtoParamSpecEntryConfigParameterNameOptionEnum =
   | "DEFAULT_NOT_PARAMETER_NAME"
   | "IS_PARAMETER_NAME"
   | "KEY_IS_PARAMETER_NAME"
   | "VALUE_IS_PARAMETER_NAME";
+export type EnterpriseCrmEventbusProtoParamSpecEntryConfigInputDisplayOptionEnum =
+  | "DEFAULT"
+  | "STRING_MULTI_LINE"
+  | "NUMBER_SLIDER"
+  | "BOOLEAN_TOGGLE";
 export interface EnterpriseCrmEventbusProtoParamSpecEntryConfig {
-  /** Detailed help text for this parameter containing information not provided elsewhere. For example, instructions on how to migrate from a deprecated parameter. */
-  helpText?: string | undefined;
-  /** A user-friendly label for subSection under which the parameter will be displayed. */
-  subSectionLabel?: string | undefined;
-  /** A user-friendly label for the parameter. */
-  label?: string | undefined;
-  /** Whether the default value is hidden in the UI. */
-  hideDefaultValue?: boolean | undefined;
-  inputDisplayOption?:
-    | EnterpriseCrmEventbusProtoParamSpecEntryConfigInputDisplayOptionEnum
-    | (string & {})
-    | undefined;
-  /** Placeholder text which will appear in the UI input form for this parameter. */
-  uiPlaceholderText?: string | undefined;
   /** Whether this field is hidden in the UI. */
   isHidden?: boolean | undefined;
-  /** A short phrase to describe what this parameter contains. */
-  descriptivePhrase?: string | undefined;
+  /** Detailed help text for this parameter containing information not provided elsewhere. For example, instructions on how to migrate from a deprecated parameter. */
+  helpText?: string | undefined;
   parameterNameOption?:
     | EnterpriseCrmEventbusProtoParamSpecEntryConfigParameterNameOptionEnum
     | (string & {})
     | undefined;
+  inputDisplayOption?:
+    | EnterpriseCrmEventbusProtoParamSpecEntryConfigInputDisplayOptionEnum
+    | (string & {})
+    | undefined;
+  /** Whether the default value is hidden in the UI. */
+  hideDefaultValue?: boolean | undefined;
+  /** A user-friendly label for the parameter. */
+  label?: string | undefined;
+  /** Placeholder text which will appear in the UI input form for this parameter. */
+  uiPlaceholderText?: string | undefined;
+  /** A short phrase to describe what this parameter contains. */
+  descriptivePhrase?: string | undefined;
+  /** A user-friendly label for subSection under which the parameter will be displayed. */
+  subSectionLabel?: string | undefined;
 }
 /** Key-value pair of EventBus task parameters. Next id: 13 */
 export interface EnterpriseCrmFrontendsEventbusProtoParamSpecEntry {
+  /** Default values for the defined keys. Each value can either be string, int, double or any proto message or a serialized object. */
+  defaultValue?: EnterpriseCrmFrontendsEventbusProtoParameterValueType | undefined;
   /** Rule used to validate inputs (individual values and collection elements) for this parameter. */
   validationRule?: EnterpriseCrmEventbusProtoParamSpecEntryValidationRule | undefined;
+  /** If set, the user must provide an input value for this parameter. */
+  required?: boolean | undefined;
   /** If set, this entry is deprecated, so further use of this parameter should be prohibited. */
   isDeprecated?: boolean | undefined;
+  /** If it is a collection of objects, this would be the FCQN of every individual element in the collection. If this is "java.lang.Object", the parameter is a collection of any type. */
+  collectionElementClassName?: string | undefined;
+  /** Populated if this represents a proto or proto array. */
+  protoDef?: EnterpriseCrmEventbusProtoParamSpecEntryProtoDefinition | undefined;
   /** If the data_type is JSON_VALUE, then this will define its schema. */
   jsonSchema?: string | undefined;
   /** The data type of the parameter. */
@@ -1159,15 +901,7 @@ export interface EnterpriseCrmFrontendsEventbusProtoParamSpecEntry {
     | EnterpriseCrmFrontendsEventbusProtoParamSpecEntryDataTypeEnum
     | (string & {})
     | undefined;
-  /** Populated if this represents a proto or proto array. */
-  protoDef?: EnterpriseCrmEventbusProtoParamSpecEntryProtoDefinition | undefined;
-  /** If set, the user must provide an input value for this parameter. */
-  required?: boolean | undefined;
-  /** If it is a collection of objects, this would be the FCQN of every individual element in the collection. If this is "java.lang.Object", the parameter is a collection of any type. */
-  collectionElementClassName?: string | undefined;
   isOutput?: boolean | undefined;
-  /** Default values for the defined keys. Each value can either be string, int, double or any proto message or a serialized object. */
-  defaultValue?: EnterpriseCrmFrontendsEventbusProtoParameterValueType | undefined;
   /** Optional fields, such as help text and other useful info. */
   config?: EnterpriseCrmEventbusProtoParamSpecEntryConfig | undefined;
   /** The FQCN of the Java object this represents. A string, for example, would be "java.lang.String". If this is "java.lang.Object", the parameter can be of any type. */
@@ -1180,43 +914,110 @@ export type EnterpriseCrmFrontendsEventbusProtoParamSpecEntryList =
 export interface EnterpriseCrmFrontendsEventbusProtoParamSpecsMessage {
   parameters?: EnterpriseCrmFrontendsEventbusProtoParamSpecEntryList | undefined;
 }
-export type EnterpriseCrmEventbusStatsDimensionsRetryAttemptEnum =
-  | "UNSPECIFIED"
-  | "FINAL"
-  | "RETRYABLE"
-  | "CANCELED";
-export type EnterpriseCrmEventbusStatsDimensionsEnumFilterTypeEnum =
-  | "DEFAULT_INCLUSIVE"
-  | "EXCLUSIVE";
-export interface EnterpriseCrmEventbusStatsDimensions {
-  taskNumber?: string | undefined;
-  /** Stats have been or will be aggregated on set fields for any semantically-meaningful combination. */
-  triggerId?: string | undefined;
-  errorEnumString?: string | undefined;
-  clientId?: string | undefined;
-  retryAttempt?: EnterpriseCrmEventbusStatsDimensionsRetryAttemptEnum | (string & {}) | undefined;
-  /** Whether to include or exclude the enums matching the regex. */
-  enumFilterType?:
-    | EnterpriseCrmEventbusStatsDimensionsEnumFilterTypeEnum
+export type EnterpriseCrmEventbusProtoTaskMetadataCategoryEnum =
+  | "UNSPECIFIED_CATEGORY"
+  | "CUSTOM"
+  | "FLOW_CONTROL"
+  | "DATA_MANIPULATION"
+  | "SCRIPTING"
+  | "CONNECTOR"
+  | "HIDDEN"
+  | "CLOUD_SYSTEMS"
+  | "CUSTOM_TASK_TEMPLATE"
+  | "TASK_RECOMMENDATIONS";
+export type EnterpriseCrmEventbusProtoTaskMetadataExternalCategoryEnum =
+  | "UNSPECIFIED_EXTERNAL_CATEGORY"
+  | "CORE"
+  | "CONNECTORS"
+  | "EXTERNAL_HTTP"
+  | "EXTERNAL_INTEGRATION_SERVICES"
+  | "EXTERNAL_CUSTOMER_ACTIONS"
+  | "EXTERNAL_FLOW_CONTROL"
+  | "EXTERNAL_WORKSPACE"
+  | "EXTERNAL_SECURITY"
+  | "EXTERNAL_DATABASES"
+  | "EXTERNAL_ANALYTICS"
+  | "EXTERNAL_BYOC"
+  | "EXTERNAL_BYOT"
+  | "EXTERNAL_ARTIFICIAL_INTELIGENCE"
+  | "EXTERNAL_DATA_MANIPULATION";
+/** Admins are owners of a Task, and have all permissions on a particular task identified by the task name. By default, Eventbus periodically scans all task metadata and syncs (adds) any new admins defined here to Zanzibar. */
+export interface EnterpriseCrmEventbusProtoTaskMetadataAdmin {
+  userEmail?: string | undefined;
+  googleGroupEmail?: string | undefined;
+}
+export type EnterpriseCrmEventbusProtoTaskMetadataAdminList =
+  Array<EnterpriseCrmEventbusProtoTaskMetadataAdmin>;
+export type EnterpriseCrmEventbusProtoTaskMetadataStatusEnum =
+  | "UNSPECIFIED_STATUS"
+  | "DEFAULT_INACTIVE"
+  | "ACTIVE";
+export type EnterpriseCrmEventbusProtoTaskMetadataSystemEnum =
+  | "UNSPECIFIED_SYSTEM"
+  | "GENERIC"
+  | "BUGANIZER"
+  | "SALESFORCE"
+  | "CLOUD_SQL"
+  | "PLX"
+  | "SHEETS"
+  | "GOOGLE_GROUPS"
+  | "EMAIL"
+  | "SPANNER"
+  | "DATA_BRIDGE";
+export type EnterpriseCrmEventbusProtoTaskMetadataDefaultJsonValidationOptionEnum =
+  | "UNSPECIFIED_JSON_VALIDATION_OPTION"
+  | "SKIP"
+  | "PRE_EXECUTION"
+  | "POST_EXECUTION"
+  | "PRE_POST_EXECUTION";
+/** TaskMetadata are attributes that are associated to every common Task we have. */
+export interface EnterpriseCrmEventbusProtoTaskMetadata {
+  /** In a few sentences, describe the purpose and usage of the task. */
+  description?: string | undefined;
+  category?: EnterpriseCrmEventbusProtoTaskMetadataCategoryEnum | (string & {}) | undefined;
+  /** Contains the initial configuration of the task with default values set. For now, The string should be compatible to an ASCII-proto format. */
+  defaultSpec?: string | undefined;
+  /** Sequence with which the task in specific category to be displayed in task discovery panel for external users. */
+  externalCategorySequence?: number | undefined;
+  /** Doc link for external-facing documentation (separate from g3doc). */
+  externalDocLink?: string | undefined;
+  /** A set of tags that pertain to a particular task. This can be used to improve the searchability of tasks with several names ("REST Caller" vs. "Call REST Endpoint") or to help users find tasks based on related words. */
+  tags?: StringList | undefined;
+  externalCategory?:
+    | EnterpriseCrmEventbusProtoTaskMetadataExternalCategoryEnum
     | (string & {})
     | undefined;
-  taskName?: string | undefined;
-  workflowId?: string | undefined;
-  workflowName?: string | undefined;
-  warningEnumString?: string | undefined;
-}
-/** Stats for the requested dimensions: QPS, duration, and error/warning rate */
-export interface EnterpriseCrmEventbusStats {
-  /** Dimensions that these stats have been aggregated on. */
-  dimensions?: EnterpriseCrmEventbusStatsDimensions | undefined;
-  /** Average warning rate. */
-  warningRate?: number | undefined;
-  /** Queries per second. */
-  qps?: number | undefined;
-  /** Average error rate. */
-  errorRate?: number | undefined;
-  /** Average duration in seconds. */
-  durationInSeconds?: number | undefined;
+  /** The new task name to replace the current task if it is deprecated. Otherwise, it is the same as the current task name. */
+  activeTaskName?: string | undefined;
+  /** Snippet of markdown documentation to embed in the RHP for this task. */
+  docMarkdown?: string | undefined;
+  admins?: EnterpriseCrmEventbusProtoTaskMetadataAdminList | undefined;
+  /** URL to gstatic image icon for this task. This icon shows up on the task list panel along with the task name in the Workflow Editor screen. Use the 24p, 2x, gray color icon image format. */
+  iconLink?: string | undefined;
+  /** Allows author to indicate if the task is ready to use or not. If not set, then it will default to INACTIVE. */
+  status?: EnterpriseCrmEventbusProtoTaskMetadataStatusEnum | (string & {}) | undefined;
+  /** The Code Search link to the Task Java file. */
+  codeSearchLink?: string | undefined;
+  /** DEPRECATED: Use external_doc_html. */
+  externalDocMarkdown?: string | undefined;
+  system?: EnterpriseCrmEventbusProtoTaskMetadataSystemEnum | (string & {}) | undefined;
+  /** Controls whether JSON workflow parameters are validated against provided schemas before and/or after this task's execution. */
+  defaultJsonValidationOption?:
+    | EnterpriseCrmEventbusProtoTaskMetadataDefaultJsonValidationOptionEnum
+    | (string & {})
+    | undefined;
+  /** URL to the associated G3 Doc for the task if available */
+  g3DocLink?: string | undefined;
+  /** External-facing documention embedded in the RHP for this task. */
+  externalDocHtml?: string | undefined;
+  /** The string name to show on the task list on the Workflow editor screen. This should be a very short, one to two words name for the task. (e.g. "Send Mail") */
+  descriptiveName?: string | undefined;
+  /** The deprecation status of the current task. Default value is false; */
+  isDeprecated?: boolean | undefined;
+  /** External-facing documention for standalone IP in pantheon embedded in the RHP for this task. Non null only if different from external_doc_html */
+  standaloneExternalDocHtml?: string | undefined;
+  /** The actual class name or the annotated name of the task. Task Author should initialize this field with value from the getName() method of the Task class. */
+  name?: string | undefined;
 }
 export type EnterpriseCrmEventbusProtoTaskUiModuleConfigModuleIdEnum =
   | "UNSPECIFIED_TASK_MODULE"
@@ -1251,151 +1052,77 @@ export interface EnterpriseCrmEventbusProtoTaskUiConfig {
   /** Configurations of included config modules. */
   taskUiModuleConfigs?: EnterpriseCrmEventbusProtoTaskUiModuleConfigList | undefined;
 }
-/** Contains a task's metadata and associated information. Next available id: 7 */
-export interface EnterpriseCrmFrontendsEventbusProtoTaskEntity {
-  /** True if the task has conflict with vpcsc */
-  disabledForVpcSc?: boolean | undefined;
-  /** Metadata inclueds the task name, author and so on. */
-  metadata?: EnterpriseCrmEventbusProtoTaskMetadata | undefined;
-  /** Defines the type of the task */
-  taskType?: EnterpriseCrmFrontendsEventbusProtoTaskEntityTaskTypeEnum | (string & {}) | undefined;
-  /** Declarations for inputs/outputs for a TypedTask. This is also associated with the METADATA mask. */
-  paramSpecs?: EnterpriseCrmFrontendsEventbusProtoParamSpecsMessage | undefined;
-  /** Deprecated - statistics from the Monarch query. */
-  stats?: EnterpriseCrmEventbusStats | undefined;
-  /** UI configuration for this task Also associated with the METADATA mask. */
-  uiConfig?: EnterpriseCrmEventbusProtoTaskUiConfig | undefined;
-}
-export type EnterpriseCrmFrontendsEventbusProtoTaskConfigTaskExecutionStrategyEnum =
-  | "WHEN_ALL_SUCCEED"
-  | "WHEN_ANY_SUCCEED"
-  | "WHEN_ALL_TASKS_AND_CONDITIONS_SUCCEED";
-export type EnterpriseCrmEventbusProtoFailurePolicyList =
-  Array<EnterpriseCrmEventbusProtoFailurePolicy>;
-export interface EnterpriseCrmEventbusProtoConditionalFailurePolicies {
-  /** The default failure policy to be applied if no conditional failure policy matches */
-  defaultFailurePolicy?: EnterpriseCrmEventbusProtoFailurePolicy | undefined;
-  /** The list of failure policies that will be applied to the task in order. */
-  failurePolicies?: EnterpriseCrmEventbusProtoFailurePolicyList | undefined;
-}
-export type EnterpriseCrmFrontendsEventbusProtoTaskConfigExternalTaskTypeEnum =
-  | "EXTERNAL_TASK_TYPE_UNSPECIFIED"
-  | "NORMAL_TASK"
-  | "ERROR_TASK";
-export type EnterpriseCrmFrontendsEventbusProtoTaskConfigTaskTypeEnum =
-  | "TASK"
-  | "ASIS_TEMPLATE"
-  | "IO_TEMPLATE";
-export type EnterpriseCrmFrontendsEventbusProtoParameterEntryDataTypeEnum =
-  | "DATA_TYPE_UNSPECIFIED"
-  | "STRING_VALUE"
-  | "INT_VALUE"
-  | "DOUBLE_VALUE"
-  | "BOOLEAN_VALUE"
-  | "PROTO_VALUE"
-  | "SERIALIZED_OBJECT_VALUE"
-  | "STRING_ARRAY"
-  | "INT_ARRAY"
-  | "DOUBLE_ARRAY"
-  | "PROTO_ARRAY"
-  | "PROTO_ENUM"
-  | "BOOLEAN_ARRAY"
-  | "PROTO_ENUM_ARRAY"
-  | "BYTES"
-  | "BYTES_ARRAY"
-  | "NON_SERIALIZABLE_OBJECT"
-  | "JSON_VALUE";
-/** Key-value pair of EventBus parameters. */
-export interface EnterpriseCrmFrontendsEventbusProtoParameterEntry {
-  /** Key is used to retrieve the corresponding parameter value. This should be unique for a given fired event. These parameters must be predefined in the workflow definition. */
-  key?: string | undefined;
-  /** Values for the defined keys. Each value can either be string, int, double or any proto message. */
-  value?: EnterpriseCrmFrontendsEventbusProtoParameterValueType | undefined;
-  /** Explicitly getting the type of the parameter. */
-  dataType?:
-    | EnterpriseCrmFrontendsEventbusProtoParameterEntryDataTypeEnum
-    | (string & {})
-    | undefined;
-  /** True if this parameter should be masked in the logs */
-  masked?: boolean | undefined;
-}
-export type EnterpriseCrmFrontendsEventbusProtoParameterEntryMap = {
-  [key: string]: EnterpriseCrmFrontendsEventbusProtoParameterEntry | undefined;
-};
-export type EnterpriseCrmFrontendsEventbusProtoParameterEntryList =
-  Array<EnterpriseCrmFrontendsEventbusProtoParameterEntry>;
-/** LINT.IfChange This message is used for processing and persisting (when applicable) key value pair parameters for each event in the event bus. Please see */
-export interface EnterpriseCrmFrontendsEventbusProtoEventParameters {
-  /** Parameters are a part of Event and can be used to communicate between different tasks that are part of the same workflow execution. */
-  parameters?: EnterpriseCrmFrontendsEventbusProtoParameterEntryList | undefined;
-}
-/** Next available id: 4 */
-export interface EnterpriseCrmFrontendsEventbusProtoRollbackStrategy {
-  /** Required. This is the name of the task that needs to be executed upon rollback of this task. */
-  rollbackTaskImplementationClassName?: string | undefined;
-  /** Optional. The customized parameters the user can pass to this task. */
-  parameters?: EnterpriseCrmFrontendsEventbusProtoEventParameters | undefined;
-  /** Required. These are the tasks numbers of the tasks whose `rollback_strategy.rollback_task_implementation_class_name` needs to be executed upon failure of this task. */
-  taskNumbersToRollback?: StringList | undefined;
-}
-/** The threshold value of the metric, above or below which the alert should be triggered. See EventAlertConfig or TaskAlertConfig for the different alert metric types in each case. For the *RATE metrics, one or both of these fields may be set. Zero is the default value and can be left at that. For *PERCENTILE_DURATION metrics, one or both of these fields may be set, and also, the duration threshold value should be specified in the threshold_duration_ms member below. For *AVERAGE_DURATION metrics, these fields should not be set at all. A different member, threshold_duration_ms, must be set in the EventAlertConfig or the TaskAlertConfig. */
-export interface EnterpriseCrmEventbusProtoBaseAlertConfigThresholdValue {
-  absolute?: string | undefined;
-  percentage?: number | undefined;
-}
-export type EnterpriseCrmEventbusProtoBaseAlertConfigErrorEnumListFilterTypeEnum =
+export type EnterpriseCrmEventbusStatsDimensionsRetryAttemptEnum =
+  | "UNSPECIFIED"
+  | "FINAL"
+  | "RETRYABLE"
+  | "CANCELED";
+export type EnterpriseCrmEventbusStatsDimensionsEnumFilterTypeEnum =
   | "DEFAULT_INCLUSIVE"
   | "EXCLUSIVE";
-/** List of error enums for alerts. */
-export interface EnterpriseCrmEventbusProtoBaseAlertConfigErrorEnumList {
-  filterType?:
-    | EnterpriseCrmEventbusProtoBaseAlertConfigErrorEnumListFilterTypeEnum
+export interface EnterpriseCrmEventbusStatsDimensions {
+  taskNumber?: string | undefined;
+  warningEnumString?: string | undefined;
+  retryAttempt?: EnterpriseCrmEventbusStatsDimensionsRetryAttemptEnum | (string & {}) | undefined;
+  /** Stats have been or will be aggregated on set fields for any semantically-meaningful combination. */
+  triggerId?: string | undefined;
+  workflowId?: string | undefined;
+  workflowName?: string | undefined;
+  errorEnumString?: string | undefined;
+  /** Whether to include or exclude the enums matching the regex. */
+  enumFilterType?:
+    | EnterpriseCrmEventbusStatsDimensionsEnumFilterTypeEnum
     | (string & {})
     | undefined;
-  enumStrings?: StringList | undefined;
-}
-export type EnterpriseCrmEventbusProtoTaskAlertConfigMetricTypeEnum =
-  | "METRIC_TYPE_UNSPECIFIED"
-  | "TASK_ERROR_RATE"
-  | "TASK_WARNING_RATE"
-  | "TASK_RATE"
-  | "TASK_AVERAGE_DURATION"
-  | "TASK_PERCENTILE_DURATION";
-export type EnterpriseCrmEventbusProtoTaskAlertConfigThresholdTypeEnum =
-  | "UNSPECIFIED_THRESHOLD_TYPE"
-  | "EXPECTED_MIN"
-  | "EXPECTED_MAX";
-/** Message to be used to configure alerting in the {@code TaskConfig} protos for tasks in an event. */
-export interface EnterpriseCrmEventbusProtoTaskAlertConfig {
-  /** The metric value, above or below which the alert should be triggered. */
-  thresholdValue?: EnterpriseCrmEventbusProtoBaseAlertConfigThresholdValue | undefined;
-  /** Set to false by default. When set to true, the metrics are not aggregated or pushed to Monarch for this workflow alert. */
-  alertDisabled?: boolean | undefined;
-  /** The period over which the metric value should be aggregated and evaluated. Format is , where integer should be a positive integer and unit should be one of (s,m,h,d,w) meaning (second, minute, hour, day, week). */
-  aggregationPeriod?: string | undefined;
-  warningEnumList?: EnterpriseCrmEventbusProtoBaseAlertConfigErrorEnumList | undefined;
-  /** Only count final task attempts, not retries. */
-  onlyFinalAttempt?: boolean | undefined;
-  /** Should be specified only for TASK_AVERAGE_DURATION and TASK_PERCENTILE_DURATION metrics. This member should be used to specify what duration value the metrics should exceed for the alert to trigger. */
-  durationThresholdMs?: string | undefined;
-  /** A name to identify this alert. This will be displayed in the alert subject. If set, this name should be unique in within the scope of the containing workflow. */
-  alertName?: string | undefined;
-  metricType?: EnterpriseCrmEventbusProtoTaskAlertConfigMetricTypeEnum | (string & {}) | undefined;
-  /** The threshold type for which this alert is being configured. If value falls below expected_min or exceeds expected_max, an alert will be fired. */
-  thresholdType?:
-    | EnterpriseCrmEventbusProtoTaskAlertConfigThresholdTypeEnum
-    | (string & {})
-    | undefined;
-  errorEnumList?: EnterpriseCrmEventbusProtoBaseAlertConfigErrorEnumList | undefined;
-  /** For how many contiguous aggregation periods should the expected min or max be violated for the alert to be fired. */
-  numAggregationPeriods?: number | undefined;
-  /** Client associated with this alert configuration. Must be a client enabled in one of the containing workflow's triggers. */
+  taskName?: string | undefined;
   clientId?: string | undefined;
-  /** Link to a playbook for resolving the issue that triggered this alert. */
-  playbookUrl?: string | undefined;
 }
-export type EnterpriseCrmEventbusProtoTaskAlertConfigList =
-  Array<EnterpriseCrmEventbusProtoTaskAlertConfig>;
+/** Stats for the requested dimensions: QPS, duration, and error/warning rate */
+export interface EnterpriseCrmEventbusStats {
+  /** Dimensions that these stats have been aggregated on. */
+  dimensions?: EnterpriseCrmEventbusStatsDimensions | undefined;
+  /** Average error rate. */
+  errorRate?: number | undefined;
+  /** Average duration in seconds. */
+  durationInSeconds?: number | undefined;
+  /** Average warning rate. */
+  warningRate?: number | undefined;
+  /** Queries per second. */
+  qps?: number | undefined;
+}
+/** Contains a task's metadata and associated information. Next available id: 7 */
+export interface EnterpriseCrmFrontendsEventbusProtoTaskEntity {
+  /** Defines the type of the task */
+  taskType?: EnterpriseCrmFrontendsEventbusProtoTaskEntityTaskTypeEnum | (string & {}) | undefined;
+  /** True if the task has conflict with vpcsc */
+  disabledForVpcSc?: boolean | undefined;
+  /** Declarations for inputs/outputs for a TypedTask. This is also associated with the METADATA mask. */
+  paramSpecs?: EnterpriseCrmFrontendsEventbusProtoParamSpecsMessage | undefined;
+  /** Metadata inclueds the task name, author and so on. */
+  metadata?: EnterpriseCrmEventbusProtoTaskMetadata | undefined;
+  /** UI configuration for this task Also associated with the METADATA mask. */
+  uiConfig?: EnterpriseCrmEventbusProtoTaskUiConfig | undefined;
+  /** Deprecated - statistics from the Monarch query. */
+  stats?: EnterpriseCrmEventbusStats | undefined;
+}
+export interface EnterpriseCrmEventbusProtoIntArray {
+  values?: StringList | undefined;
+}
+export interface EnterpriseCrmEventbusProtoDoubleArray {
+  values?: DoubleList | undefined;
+}
+export type EnterpriseCrmEventbusProtoStringArray = EnterpriseCrmEventbusProtoIntArray;
+/** Used for define type for values. Currently supported value types include int, string, double, array, and any proto message. */
+export interface EnterpriseCrmEventbusProtoValueType {
+  intArray?: EnterpriseCrmEventbusProtoIntArray | undefined;
+  doubleArray?: EnterpriseCrmEventbusProtoDoubleArray | undefined;
+  protoValue?: DocumentMap | undefined;
+  intValue?: string | undefined;
+  stringArray?: EnterpriseCrmEventbusProtoIntArray | undefined;
+  booleanValue?: boolean | undefined;
+  stringValue?: string | undefined;
+  doubleValue?: number | undefined;
+}
 export type EnterpriseCrmEventbusProtoConditionOperatorEnum =
   | "UNSET"
   | "EQUALS"
@@ -1408,10 +1135,10 @@ export type EnterpriseCrmEventbusProtoConditionOperatorEnum =
   | "IS_NOT_EMPTY";
 /** Condition that uses `operator` to evaluate the key against the value. */
 export interface EnterpriseCrmEventbusProtoCondition {
-  /** Key that's evaluated against the `value`. Please note the data type of the runtime value associated with the key should match the data type of `value`, else an IllegalArgumentException is thrown. */
-  eventPropertyKey?: string | undefined;
   /** Value that's checked for the key. */
   value?: EnterpriseCrmEventbusProtoValueType | undefined;
+  /** Key that's evaluated against the `value`. Please note the data type of the runtime value associated with the key should match the data type of `value`, else an IllegalArgumentException is thrown. */
+  eventPropertyKey?: string | undefined;
   /** Operator used to evaluate the condition. Please note that an operator with an inappropriate key/value operand will result in IllegalArgumentException, e.g. CONTAINS with boolean key/value pair. */
   operator?: EnterpriseCrmEventbusProtoConditionOperatorEnum | (string & {}) | undefined;
 }
@@ -1427,103 +1154,496 @@ export type EnterpriseCrmEventbusProtoCombinedConditionList =
 export interface EnterpriseCrmEventbusProtoNextTask {
   /** Combined condition for this task to become an eligible next task. Each of these combined_conditions are joined with logical OR. DEPRECATED: use `condition` */
   combinedConditions?: EnterpriseCrmEventbusProtoCombinedConditionList | undefined;
-  /** Standard filter expression for this task to become an eligible next task. */
-  condition?: string | undefined;
-  /** ID of the next task. */
-  taskConfigId?: string | undefined;
-  /** Task number of the next task. */
-  taskNumber?: string | undefined;
   /** User-provided label that is attached to this edge in the UI. */
   label?: string | undefined;
+  /** Task number of the next task. */
+  taskNumber?: string | undefined;
+  /** ID of the next task. */
+  taskConfigId?: string | undefined;
+  /** Standard filter expression for this task to become an eligible next task. */
+  condition?: string | undefined;
   /** User-provided description intended to give more business context about the next task edge or condition. */
   description?: string | undefined;
 }
 export type EnterpriseCrmEventbusProtoNextTaskList = Array<EnterpriseCrmEventbusProtoNextTask>;
-/** Represents two-dimensional positions. */
-export interface EnterpriseCrmEventbusProtoCoordinate {
-  y?: number | undefined;
-  x?: number | undefined;
-}
-export type EnterpriseCrmFrontendsEventbusProtoTaskConfigJsonValidationOptionEnum =
-  | "UNSPECIFIED_JSON_VALIDATION_OPTION"
-  | "SKIP"
-  | "PRE_EXECUTION"
-  | "POST_EXECUTION"
-  | "PRE_POST_EXECUTION";
+export type EnterpriseCrmFrontendsEventbusProtoTaskConfigExternalTaskTypeEnum =
+  | "EXTERNAL_TASK_TYPE_UNSPECIFIED"
+  | "NORMAL_TASK"
+  | "ERROR_TASK";
+export type EnterpriseCrmFrontendsEventbusProtoParameterEntryMap = {
+  [key: string]: EnterpriseCrmFrontendsEventbusProtoParameterEntry | undefined;
+};
+export type EnterpriseCrmFrontendsEventbusProtoTaskConfigTaskTypeEnum =
+  | "TASK"
+  | "ASIS_TEMPLATE"
+  | "IO_TEMPLATE";
 /** The task configuration details. This is not the implementation of Task. There might be multiple TaskConfigs for the same Task. */
 export interface EnterpriseCrmFrontendsEventbusProtoTaskConfig {
-  /** The creator's email address. Auto-generated from the user's email. */
-  creatorEmail?: string | undefined;
-  /** User-provided description intended to give more business context about the task. */
-  description?: string | undefined;
-  /** Used to define task-template name if task is of type task-template */
-  taskTemplateName?: string | undefined;
-  /** Auto-generated. */
-  lastModifiedTime?: string | undefined;
-  /** Optional. Determines the number of times the task will be retried on failure and with what retry strategy. This is applicable for asynchronous calls to Eventbus alone (Post To Queue, Schedule etc.). */
-  failurePolicy?: EnterpriseCrmEventbusProtoFailurePolicy | undefined;
-  /** Determines what action to take upon successful task completion. */
-  successPolicy?: EnterpriseCrmEventbusProtoSuccessPolicy | undefined;
-  /** The policy dictating the execution of the next set of tasks for the current task. */
-  nextTasksExecutionPolicy?:
-    | EnterpriseCrmFrontendsEventbusProtoTaskConfigNextTasksExecutionPolicyEnum
-    | (string & {})
-    | undefined;
-  /** The number of edges leading into this TaskConfig. */
-  incomingEdgeCount?: number | undefined;
-  /** User-provided label that is attached to this TaskConfig in the UI. */
-  label?: string | undefined;
-  /** A string template that allows user to configure task parameters (with either literal default values or tokens which will be resolved at execution time) for the task. It will eventually replace the old "parameters" field. */
-  taskSpec?: string | undefined;
-  /** Copy of the task entity that this task config is an instance of. */
-  taskEntity?: EnterpriseCrmFrontendsEventbusProtoTaskEntity | undefined;
-  /** Optional Error catcher id of the error catch flow which will be executed when execution error happens in the task */
-  errorCatcherId?: string | undefined;
-  /** Optional. Determines the number of times the task will be retried on failure and with what retry strategy. This is applicable for synchronous calls to Eventbus alone (Post). */
-  synchronousCallFailurePolicy?: EnterpriseCrmEventbusProtoFailurePolicy | undefined;
-  /** Optional. Standard filter expression evaluated before execution. Independent of other conditions and tasks. Can be used to enable rollout. e.g. "rollout(5)" will only allow 5% of incoming traffic to task. */
-  precondition?: string | undefined;
-  /** The policy dictating the execution strategy of this task. */
-  taskExecutionStrategy?:
-    | EnterpriseCrmFrontendsEventbusProtoTaskConfigTaskExecutionStrategyEnum
-    | (string & {})
-    | undefined;
   /** Auto-generated. */
   createTime?: string | undefined;
-  /** Optional. Determines the number of times the task will be retried on failure and with what retry strategy. This is applicable for synchronous calls to Eventbus alone (Post). */
-  conditionalFailurePolicies?: EnterpriseCrmEventbusProtoConditionalFailurePolicies | undefined;
-  /** If this config contains a TypedTask, allow validation to succeed if an input is read from the output of another TypedTask whose output type is declared as a superclass of the requested input type. For instance, if the previous task declares an output of type Message, any task with this flag enabled will pass validation when attempting to read any proto Message type from the resultant Event parameter. */
-  disableStrictTypeValidation?: boolean | undefined;
-  /** REQUIRED: the identifier of this task within its parent event config, specified by the client. This should be unique among all the tasks belong to the same event config. We use this field as the identifier to find next tasks (via field `next_tasks.task_number`). */
-  taskNumber?: string | undefined;
-  externalTaskType?:
-    | EnterpriseCrmFrontendsEventbusProtoTaskConfigExternalTaskTypeEnum
-    | (string & {})
-    | undefined;
-  /** Defines the type of the task */
-  taskType?: EnterpriseCrmFrontendsEventbusProtoTaskConfigTaskTypeEnum | (string & {}) | undefined;
-  /** The customized parameters the user can pass to this task. */
-  parameters?: EnterpriseCrmFrontendsEventbusProtoParameterEntryMap | undefined;
-  /** Optional. Contains information about what needs to be done upon failure (either a permanent error or after it has been retried too many times). */
-  rollbackStrategy?: EnterpriseCrmFrontendsEventbusProtoRollbackStrategy | undefined;
-  /** Alert configurations on error rate, warning rate, number of runs, durations, etc. */
-  alertConfigs?: EnterpriseCrmEventbusProtoTaskAlertConfigList | undefined;
-  /** The set of tasks that are next in line to be executed as per the execution graph defined for the parent event, specified by `event_config_id`. Each of these next tasks are executed only if the condition associated with them evaluates to true. */
-  nextTasks?: EnterpriseCrmEventbusProtoNextTaskList | undefined;
-  /** Optional. User-provided label that is attached to precondition in the UI. */
-  preconditionLabel?: string | undefined;
-  /** The name for the task. */
-  taskName?: string | undefined;
+  /** The number of edges leading into this TaskConfig. */
+  incomingEdgeCount?: number | undefined;
+  /** Optional Error catcher id of the error catch flow which will be executed when execution error happens in the task */
+  errorCatcherId?: string | undefined;
   /** Optional. Informs the front-end application where to draw this task config on the UI. */
   position?: EnterpriseCrmEventbusProtoCoordinate | undefined;
+  /** User-provided description intended to give more business context about the task. */
+  description?: string | undefined;
+  /** Determines what action to take upon successful task completion. */
+  successPolicy?: EnterpriseCrmEventbusProtoSuccessPolicy | undefined;
+  /** Auto-generated. */
+  lastModifiedTime?: string | undefined;
+  /** A string template that allows user to configure task parameters (with either literal default values or tokens which will be resolved at execution time) for the task. It will eventually replace the old "parameters" field. */
+  taskSpec?: string | undefined;
   /** If set, overrides the option configured in the Task implementation class. */
   jsonValidationOption?:
     | EnterpriseCrmFrontendsEventbusProtoTaskConfigJsonValidationOptionEnum
     | (string & {})
     | undefined;
+  /** The policy dictating the execution of the next set of tasks for the current task. */
+  nextTasksExecutionPolicy?:
+    | EnterpriseCrmFrontendsEventbusProtoTaskConfigNextTasksExecutionPolicyEnum
+    | (string & {})
+    | undefined;
+  /** Alert configurations on error rate, warning rate, number of runs, durations, etc. */
+  alertConfigs?: EnterpriseCrmEventbusProtoTaskAlertConfigList | undefined;
+  /** Optional. Standard filter expression evaluated before execution. Independent of other conditions and tasks. Can be used to enable rollout. e.g. "rollout(5)" will only allow 5% of incoming traffic to task. */
+  precondition?: string | undefined;
+  /** Optional. Contains information about what needs to be done upon failure (either a permanent error or after it has been retried too many times). */
+  rollbackStrategy?: EnterpriseCrmFrontendsEventbusProtoRollbackStrategy | undefined;
+  /** Optional. Determines the number of times the task will be retried on failure and with what retry strategy. This is applicable for synchronous calls to Eventbus alone (Post). */
+  conditionalFailurePolicies?: EnterpriseCrmEventbusProtoConditionalFailurePolicies | undefined;
+  /** The policy dictating the execution strategy of this task. */
+  taskExecutionStrategy?:
+    | EnterpriseCrmFrontendsEventbusProtoTaskConfigTaskExecutionStrategyEnum
+    | (string & {})
+    | undefined;
+  /** Optional. Determines the number of times the task will be retried on failure and with what retry strategy. This is applicable for synchronous calls to Eventbus alone (Post). */
+  synchronousCallFailurePolicy?: EnterpriseCrmEventbusProtoFailurePolicy | undefined;
+  /** If this config contains a TypedTask, allow validation to succeed if an input is read from the output of another TypedTask whose output type is declared as a superclass of the requested input type. For instance, if the previous task declares an output of type Message, any task with this flag enabled will pass validation when attempting to read any proto Message type from the resultant Event parameter. */
+  disableStrictTypeValidation?: boolean | undefined;
+  /** Copy of the task entity that this task config is an instance of. */
+  taskEntity?: EnterpriseCrmFrontendsEventbusProtoTaskEntity | undefined;
+  /** The name for the task. */
+  taskName?: string | undefined;
+  /** Optional. Determines the number of times the task will be retried on failure and with what retry strategy. This is applicable for asynchronous calls to Eventbus alone (Post To Queue, Schedule etc.). */
+  failurePolicy?: EnterpriseCrmEventbusProtoFailurePolicy | undefined;
+  /** REQUIRED: the identifier of this task within its parent event config, specified by the client. This should be unique among all the tasks belong to the same event config. We use this field as the identifier to find next tasks (via field `next_tasks.task_number`). */
+  taskNumber?: string | undefined;
+  /** The creator's email address. Auto-generated from the user's email. */
+  creatorEmail?: string | undefined;
+  /** The set of tasks that are next in line to be executed as per the execution graph defined for the parent event, specified by `event_config_id`. Each of these next tasks are executed only if the condition associated with them evaluates to true. */
+  nextTasks?: EnterpriseCrmEventbusProtoNextTaskList | undefined;
+  externalTaskType?:
+    | EnterpriseCrmFrontendsEventbusProtoTaskConfigExternalTaskTypeEnum
+    | (string & {})
+    | undefined;
+  /** Used to define task-template name if task is of type task-template */
+  taskTemplateName?: string | undefined;
+  /** User-provided label that is attached to this TaskConfig in the UI. */
+  label?: string | undefined;
+  /** The customized parameters the user can pass to this task. */
+  parameters?: EnterpriseCrmFrontendsEventbusProtoParameterEntryMap | undefined;
+  /** Optional. User-provided label that is attached to precondition in the UI. */
+  preconditionLabel?: string | undefined;
+  /** Defines the type of the task */
+  taskType?: EnterpriseCrmFrontendsEventbusProtoTaskConfigTaskTypeEnum | (string & {}) | undefined;
 }
 export type EnterpriseCrmFrontendsEventbusProtoTaskConfigList =
   Array<EnterpriseCrmFrontendsEventbusProtoTaskConfig>;
+export type GoogleCloudIntegrationsV1alphaTaskConfigTaskExecutionStrategyEnum =
+  | "TASK_EXECUTION_STRATEGY_UNSPECIFIED"
+  | "WHEN_ALL_SUCCEED"
+  | "WHEN_ANY_SUCCEED"
+  | "WHEN_ALL_TASKS_AND_CONDITIONS_SUCCEED";
+export type GoogleCloudIntegrationsV1alphaFailurePolicyRetryStrategyEnum =
+  | "RETRY_STRATEGY_UNSPECIFIED"
+  | "IGNORE"
+  | "NONE"
+  | "FATAL"
+  | "FIXED_INTERVAL"
+  | "LINEAR_BACKOFF"
+  | "EXPONENTIAL_BACKOFF"
+  | "RESTART_INTEGRATION_WITH_BACKOFF";
+/** Policy that defines the task retry logic and failure type. If no FailurePolicy is defined for a task, all its dependent tasks will not be executed (i.e, a `retry_strategy` of NONE will be applied). */
+export interface GoogleCloudIntegrationsV1alphaFailurePolicy {
+  /** Required if retry_strategy is FIXED_INTERVAL or LINEAR/EXPONENTIAL_BACKOFF/RESTART_INTEGRATION_WITH_BACKOFF. Defines the number of times the task will be retried if failed. */
+  maxRetries?: number | undefined;
+  /** Optional. The string condition that will be evaluated to determine if the task should be retried with this failure policy. */
+  condition?: string | undefined;
+  /** Required if retry_strategy is FIXED_INTERVAL or LINEAR/EXPONENTIAL_BACKOFF/RESTART_INTEGRATION_WITH_BACKOFF. Defines the initial interval in seconds for backoff. */
+  intervalTime?: string | undefined;
+  /** Defines what happens to the task upon failure. */
+  retryStrategy?:
+    | GoogleCloudIntegrationsV1alphaFailurePolicyRetryStrategyEnum
+    | (string & {})
+    | undefined;
+}
+export type GoogleCloudIntegrationsV1alphaFailurePolicyList =
+  Array<GoogleCloudIntegrationsV1alphaFailurePolicy>;
+/** Conditional task failur retry strategies */
+export interface GoogleCloudIntegrationsV1alphaConditionalFailurePolicies {
+  /** The list of failure policies that will be applied to the task in order. */
+  failurePolicies?: GoogleCloudIntegrationsV1alphaFailurePolicyList | undefined;
+  /** The default failure policy to be applied if no conditional failure policy matches. */
+  defaultFailurePolicy?: GoogleCloudIntegrationsV1alphaFailurePolicy | undefined;
+}
+export type GoogleCloudIntegrationsV1alphaTaskConfigJsonValidationOptionEnum =
+  | "JSON_VALIDATION_OPTION_UNSPECIFIED"
+  | "SKIP"
+  | "PRE_EXECUTION"
+  | "POST_EXECUTION"
+  | "PRE_POST_EXECUTION";
+export type GoogleCloudIntegrationsV1alphaTaskConfigNextTasksExecutionPolicyEnum =
+  | "NEXT_TASKS_EXECUTION_POLICY_UNSPECIFIED"
+  | "RUN_ALL_MATCH"
+  | "RUN_FIRST_MATCH";
+/** Configuration detail of coordinate, it used for UI */
+export interface GoogleCloudIntegrationsV1alphaCoordinate {
+  /** Required. Y axis of the coordinate */
+  y?: number | undefined;
+  /** Required. X axis of the coordinate */
+  x?: number | undefined;
+}
+export type GoogleCloudIntegrationsV1alphaSuccessPolicyFinalStateEnum =
+  | "FINAL_STATE_UNSPECIFIED"
+  | "SUCCEEDED"
+  | "SUSPENDED";
+/** Policy that dictates the behavior for the task after it completes successfully. */
+export interface GoogleCloudIntegrationsV1alphaSuccessPolicy {
+  /** State to which the execution snapshot status will be set if the task succeeds. */
+  finalState?:
+    | GoogleCloudIntegrationsV1alphaSuccessPolicyFinalStateEnum
+    | (string & {})
+    | undefined;
+}
+export type GoogleCloudIntegrationsV1alphaTaskConfigExternalTaskTypeEnum =
+  | "EXTERNAL_TASK_TYPE_UNSPECIFIED"
+  | "NORMAL_TASK"
+  | "ERROR_TASK";
+/** The task that is next in line to be executed, if the condition specified evaluated to true. */
+export interface GoogleCloudIntegrationsV1alphaNextTask {
+  /** ID of the next task. */
+  taskConfigId?: string | undefined;
+  /** Task number of the next task. */
+  taskId?: string | undefined;
+  /** User-provided description intended to give additional business context about the task. */
+  description?: string | undefined;
+  /** Standard filter expression for this task to become an eligible next task. */
+  condition?: string | undefined;
+  /** User-provided label that is attached to this edge in the UI. */
+  displayName?: string | undefined;
+}
+export type GoogleCloudIntegrationsV1alphaNextTaskList =
+  Array<GoogleCloudIntegrationsV1alphaNextTask>;
+/** This message is used for processing and persisting (when applicable) key value pair parameters for each event in the event bus. Next available id: 4 */
+export interface GoogleCloudIntegrationsV1alphaEventParameter {
+  /** Key is used to retrieve the corresponding parameter value. This should be unique for a given fired event. These parameters must be predefined in the integration definition. */
+  key?: string | undefined;
+  /** Values for the defined keys. Each value can either be string, int, double or any proto message. */
+  value?: GoogleCloudIntegrationsV1alphaValueType | undefined;
+  /** True if this parameter should be masked in the logs */
+  masked?: boolean | undefined;
+}
+export type GoogleCloudIntegrationsV1alphaEventParameterMap = {
+  [key: string]: GoogleCloudIntegrationsV1alphaEventParameter | undefined;
+};
+/** The task configuration details. This is not the implementation of Task. There might be multiple TaskConfigs for the same Task. */
+export interface GoogleCloudIntegrationsV1alphaTaskConfig {
+  /** Optional. The policy dictating the execution strategy of this task. */
+  taskExecutionStrategy?:
+    | GoogleCloudIntegrationsV1alphaTaskConfigTaskExecutionStrategyEnum
+    | (string & {})
+    | undefined;
+  /** Optional. The list of conditional failure policies that will be applied to the task in order. */
+  conditionalFailurePolicies?: GoogleCloudIntegrationsV1alphaConditionalFailurePolicies | undefined;
+  /** Optional. Determines the number of times the task will be retried on failure and with what retry strategy. This is applicable for synchronous calls to Eventbus alone (Post). */
+  synchronousCallFailurePolicy?: GoogleCloudIntegrationsV1alphaFailurePolicy | undefined;
+  /** Optional. Optional Error catcher id of the error catch flow which will be executed when execution error happens in the task */
+  errorCatcherId?: string | undefined;
+  /** Optional. If set, overrides the option configured in the Task implementation class. */
+  jsonValidationOption?:
+    | GoogleCloudIntegrationsV1alphaTaskConfigJsonValidationOptionEnum
+    | (string & {})
+    | undefined;
+  /** Optional. The policy dictating the execution of the next set of tasks for the current task. */
+  nextTasksExecutionPolicy?:
+    | GoogleCloudIntegrationsV1alphaTaskConfigNextTasksExecutionPolicyEnum
+    | (string & {})
+    | undefined;
+  /** Optional. User-provided description intended to give additional business context about the task. */
+  description?: string | undefined;
+  /** Optional. Informs the front-end application where to draw this error catcher config on the UI. */
+  position?: GoogleCloudIntegrationsV1alphaCoordinate | undefined;
+  /** Optional. User-provided label that is attached to this TaskConfig in the UI. */
+  displayName?: string | undefined;
+  /** Optional. The name for the task. */
+  task?: string | undefined;
+  /** Optional. Determines what action to take upon successful task completion. */
+  successPolicy?: GoogleCloudIntegrationsV1alphaSuccessPolicy | undefined;
+  /** Optional. Used to define task-template name if task is of type task-template */
+  taskTemplate?: string | undefined;
+  /** Optional. External task type of the task */
+  externalTaskType?:
+    | GoogleCloudIntegrationsV1alphaTaskConfigExternalTaskTypeEnum
+    | (string & {})
+    | undefined;
+  /** Optional. The set of tasks that are next in line to be executed as per the execution graph defined for the parent event, specified by `event_config_id`. Each of these next tasks are executed only if the condition associated with them evaluates to true. */
+  nextTasks?: GoogleCloudIntegrationsV1alphaNextTaskList | undefined;
+  /** Required. The identifier of this task within its parent event config, specified by the client. This should be unique among all the tasks belong to the same event config. We use this field as the identifier to find next tasks (via field `next_tasks.task_id`). */
+  taskId?: string | undefined;
+  /** Optional. Determines the number of times the task will be retried on failure and with what retry strategy. This is applicable for asynchronous calls to Eventbus alone (Post To Queue, Schedule etc.). */
+  failurePolicy?: GoogleCloudIntegrationsV1alphaFailurePolicy | undefined;
+  /** Optional. The customized parameters the user can pass to this task. */
+  parameters?: GoogleCloudIntegrationsV1alphaEventParameterMap | undefined;
+}
+export type GoogleCloudIntegrationsV1alphaTaskConfigList =
+  Array<GoogleCloudIntegrationsV1alphaTaskConfig>;
+export type GoogleCloudIntegrationsV1alphaCloudLoggingDetailsCloudLoggingSeverityEnum =
+  | "CLOUD_LOGGING_SEVERITY_UNSPECIFIED"
+  | "INFO"
+  | "ERROR"
+  | "WARNING";
+/** Cloud Logging details for execution info */
+export interface GoogleCloudIntegrationsV1alphaCloudLoggingDetails {
+  /** Optional. Severity selected by the customer for the logs to be sent to Cloud Logging, for the integration version getting executed. */
+  cloudLoggingSeverity?:
+    | GoogleCloudIntegrationsV1alphaCloudLoggingDetailsCloudLoggingSeverityEnum
+    | (string & {})
+    | undefined;
+  /** Optional. Status of whether Cloud Logging is enabled or not for the integration version getting executed. */
+  enableCloudLogging?: boolean | undefined;
+}
+export type GoogleCloudIntegrationsV1alphaIntegrationVersionStatusEnum =
+  | "UNKNOWN"
+  | "DRAFT"
+  | "ACTIVE"
+  | "ARCHIVED"
+  | "SNAPSHOT";
+export type GoogleCloudIntegrationsV1alphaIntegrationVersionEucHardeningDispositionEnum =
+  | "EUC_HARDENING_DISPOSITION_UNSPECIFIED"
+  | "LEGACY"
+  | "HARDENED";
+/** The teardown task that is next in line to be executed. We support only sequential execution of teardown tasks (i.e. no branching). */
+export interface EnterpriseCrmEventbusProtoNextTeardownTask {
+  /** Required. Name of the next teardown task. */
+  name?: string | undefined;
+}
+/** Key-value pair of EventBus property. */
+export interface EnterpriseCrmEventbusProtoPropertyEntry {
+  /** Key is used to retrieve the corresponding property value. This should be unique for a given fired event. The Tasks should be aware of the keys used while firing the events for them to be able to retrieve the values. */
+  key?: string | undefined;
+  /** Values for the defined keys. Each value can either be string, int, double or any proto message. */
+  value?: EnterpriseCrmEventbusProtoValueType | undefined;
+}
+export type EnterpriseCrmEventbusProtoPropertyEntryList =
+  Array<EnterpriseCrmEventbusProtoPropertyEntry>;
+/** LINT.IfChange This message is used for storing key value pair properties for each Event / Task in the EventBus. */
+export interface EnterpriseCrmEventbusProtoEventBusProperties {
+  /** An unordered list of property entries. */
+  properties?: EnterpriseCrmEventbusProtoPropertyEntryList | undefined;
+}
+export type EnterpriseCrmEventbusProtoBooleanParameterArray =
+  EnterpriseCrmFrontendsEventbusProtoBooleanParameterArray;
+export type EnterpriseCrmEventbusProtoSerializedObjectParameter =
+  EnterpriseCrmFrontendsEventbusProtoSerializedObjectParameter;
+export type EnterpriseCrmEventbusProtoIntParameterArray =
+  EnterpriseCrmFrontendsEventbusProtoIntParameterArray;
+export type EnterpriseCrmEventbusProtoStringParameterArray =
+  EnterpriseCrmFrontendsEventbusProtoStringParameterArray;
+export type EnterpriseCrmEventbusProtoDoubleParameterArray =
+  EnterpriseCrmFrontendsEventbusProtoDoubleParameterArray;
+export type EnterpriseCrmEventbusProtoProtoParameterArray =
+  EnterpriseCrmFrontendsEventbusProtoProtoParameterArray;
+/** LINT.IfChange To support various types of parameter values. Next available id: 14 */
+export interface EnterpriseCrmEventbusProtoParameterValueType {
+  booleanArray?: EnterpriseCrmFrontendsEventbusProtoBooleanParameterArray | undefined;
+  stringValue?: string | undefined;
+  serializedObjectValue?: EnterpriseCrmFrontendsEventbusProtoSerializedObjectParameter | undefined;
+  intArray?: EnterpriseCrmFrontendsEventbusProtoIntParameterArray | undefined;
+  stringArray?: EnterpriseCrmFrontendsEventbusProtoStringParameterArray | undefined;
+  doubleArray?: EnterpriseCrmFrontendsEventbusProtoDoubleParameterArray | undefined;
+  doubleValue?: number | undefined;
+  protoArray?: EnterpriseCrmFrontendsEventbusProtoProtoParameterArray | undefined;
+  protoValue?: DocumentMap | undefined;
+  booleanValue?: boolean | undefined;
+  intValue?: string | undefined;
+}
+/** Key-value pair of EventBus parameters. */
+export interface EnterpriseCrmEventbusProtoParameterEntry {
+  /** True if this parameter should be masked in the logs */
+  masked?: boolean | undefined;
+  /** Values for the defined keys. Each value can either be string, int, double or any proto message. */
+  value?: EnterpriseCrmEventbusProtoParameterValueType | undefined;
+  /** Key is used to retrieve the corresponding parameter value. This should be unique for a given fired event. These parameters must be predefined in the integration definition. */
+  key?: string | undefined;
+}
+export type EnterpriseCrmEventbusProtoParameterEntryList =
+  Array<EnterpriseCrmEventbusProtoParameterEntry>;
+/** LINT.IfChange This message is used for processing and persisting (when applicable) key value pair parameters for each event in the event bus. Please see */
+export interface EnterpriseCrmEventbusProtoEventParameters {
+  /** Parameters are a part of Event and can be used to communicate between different tasks that are part of the same integration execution. */
+  parameters?: EnterpriseCrmEventbusProtoParameterEntryList | undefined;
+}
+export interface EnterpriseCrmEventbusProtoTeardownTaskConfig {
+  nextTeardownTask?: EnterpriseCrmEventbusProtoNextTeardownTask | undefined;
+  /** Required. Unique identifier of the teardown task within this Config. We use this field as the identifier to find next teardown tasks. */
+  name?: string | undefined;
+  properties?: EnterpriseCrmEventbusProtoEventBusProperties | undefined;
+  /** Required. Implementation class name. */
+  teardownTaskImplementationClassName?: string | undefined;
+  /** The parameters the user can pass to this task. */
+  parameters?: EnterpriseCrmEventbusProtoEventParameters | undefined;
+  /** The creator's email address. */
+  creatorEmail?: string | undefined;
+}
+export type EnterpriseCrmEventbusProtoTeardownTaskConfigList =
+  Array<EnterpriseCrmEventbusProtoTeardownTaskConfig>;
+export interface EnterpriseCrmEventbusProtoTeardown {
+  /** Required. */
+  teardownTaskConfigs?: EnterpriseCrmEventbusProtoTeardownTaskConfigList | undefined;
+}
+export type EnterpriseCrmFrontendsEventbusProtoTriggerConfigTriggerTypeEnum =
+  | "UNKNOWN"
+  | "CLOUD_PUBSUB"
+  | "GOOPS"
+  | "SFDC_SYNC"
+  | "CRON"
+  | "API"
+  | "MANIFOLD_TRIGGER"
+  | "DATALAYER_DATA_CHANGE"
+  | "SFDC_CHANNEL"
+  | "CLOUD_PUBSUB_EXTERNAL"
+  | "SFDC_CDC_CHANNEL"
+  | "SFDC_PLATFORM_EVENTS_CHANNEL"
+  | "CLOUD_SCHEDULER"
+  | "INTEGRATION_CONNECTOR_TRIGGER"
+  | "PRIVATE_TRIGGER"
+  | "EVENTARC_TRIGGER";
+/** Cloud Scheduler Trigger configuration */
+export interface EnterpriseCrmEventbusProtoCloudSchedulerConfig {
+  /** Required. The location where associated cloud scheduler job will be created */
+  location?: string | undefined;
+  /** Required. The cron tab of cloud scheduler trigger. */
+  cronTab?: string | undefined;
+  /** Optional. When the job was deleted from Pantheon UI, error_message will be populated when Get/List integrations */
+  errorMessage?: string | undefined;
+  /** Required. Service account used by Cloud Scheduler to trigger the integration at scheduled time */
+  serviceAccountEmail?: string | undefined;
+}
+/** Variables names mapped to api trigger. */
+export interface EnterpriseCrmFrontendsEventbusProtoTriggerConfigVariables {
+  /** Optional. List of variable names. */
+  names?: StringList | undefined;
+}
+export interface EnterpriseCrmEventbusProtoTriggerCriteria {
+  /** Required. Standard filter expression, when true the workflow will be executed. If there's no trigger_criteria_task_implementation_class_name specified, the condition will be validated directly. */
+  condition?: string | undefined;
+  /** Optional. To be used in TaskConfig for the implementation class. */
+  parameters?: EnterpriseCrmEventbusProtoEventParameters | undefined;
+  /** Optional. Implementation class name. The class should implement the "TypedTask" interface. */
+  triggerCriteriaTaskImplementationClassName?: string | undefined;
+}
+export type EnterpriseCrmEventbusProtoWorkflowAlertConfigMetricTypeEnum =
+  | "METRIC_TYPE_UNSPECIFIED"
+  | "EVENT_ERROR_RATE"
+  | "EVENT_WARNING_RATE"
+  | "TASK_ERROR_RATE"
+  | "TASK_WARNING_RATE"
+  | "TASK_RATE"
+  | "EVENT_RATE"
+  | "EVENT_AVERAGE_DURATION"
+  | "EVENT_PERCENTILE_DURATION"
+  | "TASK_AVERAGE_DURATION"
+  | "TASK_PERCENTILE_DURATION";
+export type EnterpriseCrmEventbusProtoWorkflowAlertConfigThresholdTypeEnum =
+  | "UNSPECIFIED_THRESHOLD_TYPE"
+  | "EXPECTED_MIN"
+  | "EXPECTED_MAX";
+/** Message to be used to configure custom alerting in the {@code EventConfig} protos for an event. */
+export interface EnterpriseCrmEventbusProtoWorkflowAlertConfig {
+  warningEnumList?: EnterpriseCrmEventbusProtoBaseAlertConfigErrorEnumList | undefined;
+  /** The metric value, above or below which the alert should be triggered. */
+  thresholdValue?: EnterpriseCrmEventbusProtoBaseAlertConfigThresholdValue | undefined;
+  /** Link to a playbook for resolving the issue that triggered this alert. */
+  playbookUrl?: string | undefined;
+  /** A name to identify this alert. This will be displayed in the alert subject. If set, this name should be unique within the scope of the workflow. */
+  alertName?: string | undefined;
+  /** For how many contiguous aggregation periods should the expected min or max be violated for the alert to be fired. */
+  numAggregationPeriods?: number | undefined;
+  /** Client associated with this alert configuration. */
+  clientId?: string | undefined;
+  /** Set to false by default. When set to true, the metrics are not aggregated or pushed to Monarch for this workflow alert. */
+  alertDisabled?: boolean | undefined;
+  metricType?:
+    | EnterpriseCrmEventbusProtoWorkflowAlertConfigMetricTypeEnum
+    | (string & {})
+    | undefined;
+  /** For either events or tasks, depending on the type of alert, count only final attempts, not retries. */
+  onlyFinalAttempt?: boolean | undefined;
+  /** Should be specified only for *AVERAGE_DURATION and *PERCENTILE_DURATION metrics. This member should be used to specify what duration value the metrics should exceed for the alert to trigger. */
+  durationThresholdMs?: string | undefined;
+  errorEnumList?: EnterpriseCrmEventbusProtoBaseAlertConfigErrorEnumList | undefined;
+  /** The threshold type, whether lower(expected_min) or upper(expected_max), for which this alert is being configured. If value falls below expected_min or exceeds expected_max, an alert will be fired. */
+  thresholdType?:
+    | EnterpriseCrmEventbusProtoWorkflowAlertConfigThresholdTypeEnum
+    | (string & {})
+    | undefined;
+  /** For an EXPECTED_MIN threshold, this aggregation_period must be lesser than 24 hours. */
+  aggregationPeriod?: string | undefined;
+}
+export type EnterpriseCrmEventbusProtoWorkflowAlertConfigList =
+  Array<EnterpriseCrmEventbusProtoWorkflowAlertConfig>;
+export type EnterpriseCrmFrontendsEventbusProtoTriggerConfigNextTasksExecutionPolicyEnum =
+  | "UNSPECIFIED"
+  | "RUN_ALL_MATCH"
+  | "RUN_FIRST_MATCH";
+export type StringMap = { [key: string]: string | undefined };
+/** Configuration detail of a trigger. Next available id: 22 */
+export interface EnterpriseCrmFrontendsEventbusProtoTriggerConfig {
+  triggerType?:
+    | EnterpriseCrmFrontendsEventbusProtoTriggerConfigTriggerTypeEnum
+    | (string & {})
+    | undefined;
+  /** Optional Error catcher id of the error catch flow which will be executed when execution error happens in the task */
+  errorCatcherId?: string | undefined;
+  cloudSchedulerConfig?: EnterpriseCrmEventbusProtoCloudSchedulerConfig | undefined;
+  /** Optional. List of input variables for the api trigger. */
+  inputVariables?: EnterpriseCrmFrontendsEventbusProtoTriggerConfigVariables | undefined;
+  /** Optional. If set to true, any upcoming requests for this trigger config will be paused and the executions will be resumed later when the flag is reset. The workflow to which this trigger config belongs has to be in ACTIVE status for the executions to be paused or resumed. */
+  pauseWorkflowExecutions?: boolean | undefined;
+  /** Optional. Informs the front-end application where to draw this trigger config on the UI. */
+  position?: EnterpriseCrmEventbusProtoCoordinate | undefined;
+  /** The backend trigger ID. */
+  triggerId?: string | undefined;
+  /** Optional. Name of the trigger This is added to identify the type of trigger. This is avoid the logic on triggerId to identify the trigger_type and push the same to monitoring. */
+  triggerName?: string | undefined;
+  /** The user created label for a particular trigger. */
+  label?: string | undefined;
+  /** User-provided description intended to give more business context about the task. */
+  description?: string | undefined;
+  /** Optional. List of output variables for the api trigger. */
+  outputVariables?: EnterpriseCrmFrontendsEventbusProtoTriggerConfigVariables | undefined;
+  /** Optional. When set, Eventbus will run the task specified in the trigger_criteria and validate the result using the trigger_criteria.condition, and only execute the workflow when result is true. */
+  triggerCriteria?: EnterpriseCrmEventbusProtoTriggerCriteria | undefined;
+  /** An alert threshold configuration for the [trigger + client + workflow] tuple. If these values are not specified in the trigger config, default values will be populated by the system. Note that there must be exactly one alert threshold configured per [client + trigger + workflow] when published. */
+  alertConfig?: EnterpriseCrmEventbusProtoWorkflowAlertConfigList | undefined;
+  /** Dictates how next tasks will be executed. */
+  nextTasksExecutionPolicy?:
+    | EnterpriseCrmFrontendsEventbusProtoTriggerConfigNextTasksExecutionPolicyEnum
+    | (string & {})
+    | undefined;
+  /** Required. The list of client ids which are enabled to execute the workflow using this trigger. In other words, these clients have the workflow execution privledges for this trigger. For API trigger, the client id in the incoming request is validated against the list of enabled clients. For non-API triggers, one workflow execution is triggered on behalf of each enabled client. */
+  enabledClients?: StringList | undefined;
+  /** Set of tasks numbers from where the workflow execution is started by this trigger. If this is empty, then workflow is executed with default start tasks. In the list of start tasks, none of two tasks can have direct ancestor-descendant relationships (i.e. in a same workflow execution graph). */
+  startTasks?: EnterpriseCrmEventbusProtoNextTaskList | undefined;
+  /** Required. A number to uniquely identify each trigger config within the workflow on UI. */
+  triggerNumber?: string | undefined;
+  /** Configurable properties of the trigger, not to be confused with workflow parameters. E.g. "name" is a property for API triggers and "subscription" is a property for Cloud Pubsub triggers. */
+  properties?: StringMap | undefined;
+}
+export type EnterpriseCrmFrontendsEventbusProtoTriggerConfigList =
+  Array<EnterpriseCrmFrontendsEventbusProtoTriggerConfig>;
 export type GoogleCloudIntegrationsV1alphaIntegrationParameterInputOutputTypeEnum =
   | "IN_OUT_TYPE_UNSPECIFIED"
   | "IN"
@@ -1552,105 +1672,73 @@ export type GoogleCloudIntegrationsV1alphaIntegrationParameterDataTypeEnum =
 export interface GoogleCloudIntegrationsV1alphaIntegrationParameter {
   /** The name (without prefix) to be displayed in the UI for this parameter. E.g. if the key is "foo.bar.myName", then the name would be "myName". */
   displayName?: string | undefined;
+  /** Optional. Description of the parameter. */
+  description?: string | undefined;
+  /** Indicates whether this variable contains large data and need to be uploaded to Cloud Storage. */
+  containsLargeData?: boolean | undefined;
+  /** Key is used to retrieve the corresponding parameter value. This should be unique for a given fired event. These parameters must be predefined in the integration definition. */
+  key?: string | undefined;
   /** Specifies the input/output type for the parameter. */
   inputOutputType?:
     | GoogleCloudIntegrationsV1alphaIntegrationParameterInputOutputTypeEnum
     | (string & {})
     | undefined;
+  /** This schema will be used to validate runtime JSON-typed values of this parameter. */
+  jsonSchema?: string | undefined;
+  /** The identifier of the node (TaskConfig/TriggerConfig) this parameter was produced by, if it is a transient param or a copy of an input param. */
+  producer?: string | undefined;
+  /** True if this parameter should be masked in the logs */
+  masked?: boolean | undefined;
   /** Type of the parameter. */
   dataType?:
     | GoogleCloudIntegrationsV1alphaIntegrationParameterDataTypeEnum
     | (string & {})
     | undefined;
-  /** The identifier of the node (TaskConfig/TriggerConfig) this parameter was produced by, if it is a transient param or a copy of an input param. */
-  producer?: string | undefined;
-  /** Optional. Description of the parameter. */
-  description?: string | undefined;
-  /** Searchable in the execution log or not. */
-  searchable?: boolean | undefined;
-  /** True if this parameter should be masked in the logs */
-  masked?: boolean | undefined;
-  /** This schema will be used to validate runtime JSON-typed values of this parameter. */
-  jsonSchema?: string | undefined;
-  /** Key is used to retrieve the corresponding parameter value. This should be unique for a given fired event. These parameters must be predefined in the integration definition. */
-  key?: string | undefined;
-  /** Whether this parameter is a transient parameter. */
-  isTransient?: boolean | undefined;
-  /** Indicates whether this variable contains large data and need to be uploaded to Cloud Storage. */
-  containsLargeData?: boolean | undefined;
   /** Default values for the defined keys. Each value can either be string, int, double or any proto message or a serialized object. */
   defaultValue?: GoogleCloudIntegrationsV1alphaValueType | undefined;
+  /** Whether this parameter is a transient parameter. */
+  isTransient?: boolean | undefined;
+  /** Searchable in the execution log or not. */
+  searchable?: boolean | undefined;
 }
 export type GoogleCloudIntegrationsV1alphaIntegrationParameterList =
   Array<GoogleCloudIntegrationsV1alphaIntegrationParameter>;
-export type GoogleCloudIntegrationsV1alphaIntegrationVersionOriginEnum =
-  | "UNSPECIFIED"
-  | "UI"
-  | "PIPER_V2"
-  | "PIPER_V3"
-  | "APPLICATION_IP_PROVISIONING"
-  | "TEST_CASE";
-export type EnterpriseCrmEventbusProtoLogSettingsSeedScopeEnum =
-  | "SEED_SCOPE_UNSPECIFIED"
-  | "EVENT_NAME"
-  | "TIME_PERIOD"
-  | "PARAM_NAME";
-export type EnterpriseCrmEventbusProtoLogSettingsSeedPeriodEnum =
-  | "SEED_PERIOD_UNSPECIFIED"
-  | "DAY"
-  | "WEEK"
-  | "MONTH";
-/** The LogSettings define the logging attributes for an event property. These attributes are used to map the property to the parameter in the log proto. Also used to define scrubbing/truncation behavior and PII information. */
-export interface EnterpriseCrmEventbusProtoLogSettings {
-  seedScope?: EnterpriseCrmEventbusProtoLogSettingsSeedScopeEnum | (string & {}) | undefined;
-  /** The name of corresponding logging field of the event property. If omitted, assumes the same name as the event property key. */
-  logFieldName?: string | undefined;
-  seedPeriod?: EnterpriseCrmEventbusProtoLogSettingsSeedPeriodEnum | (string & {}) | undefined;
+/** Configuration detail of a error catch task */
+export interface GoogleCloudIntegrationsV1alphaErrorCatcherConfig {
+  /** Optional. User-provided description intended to give more business context about the error catcher config. */
+  description?: string | undefined;
+  /** Optional. The user created label for a particular error catcher. Optional. */
+  label?: string | undefined;
+  /** Optional. Informs the front-end application where to draw this error catcher config on the UI. */
+  position?: GoogleCloudIntegrationsV1alphaCoordinate | undefined;
+  /** Required. An error catcher id is string representation for the error catcher config. Within a workflow, error_catcher_id uniquely identifies an error catcher config among all error catcher configs for the workflow */
+  errorCatcherId?: string | undefined;
+  /** Required. A number to uniquely identify each error catcher config within the workflow on UI. */
+  errorCatcherNumber?: string | undefined;
+  /** Required. The set of start tasks that are to be executed for the error catch flow */
+  startErrorTasks?: GoogleCloudIntegrationsV1alphaNextTaskList | undefined;
 }
-export type EnterpriseCrmEventbusProtoAttributesSearchableEnum = "UNSPECIFIED" | "YES" | "NO";
-export type EnterpriseCrmEventbusProtoAttributesDataTypeEnum =
-  | "DATA_TYPE_UNSPECIFIED"
-  | "EMAIL"
-  | "URL"
-  | "CURRENCY"
-  | "TIMESTAMP"
-  | "DOMAIN_NAME";
-/** Attributes are additional options that can be associated with each event property. For more information, see */
-export interface EnterpriseCrmEventbusProtoAttributes {
-  /** Used to indicate if a ParameterEntry should be converted to ParamIndexes for ST-Spanner full-text search. DEPRECATED: use searchable. */
-  isSearchable?: boolean | undefined;
-  /** True if this workflow parameter should be masked in the logs */
-  masked?: boolean | undefined;
-  /** Used to define defaults. */
-  defaultValue?: EnterpriseCrmEventbusProtoValueType | undefined;
-  /** See */
-  logSettings?: EnterpriseCrmEventbusProtoLogSettings | undefined;
-  searchable?: EnterpriseCrmEventbusProtoAttributesSearchableEnum | (string & {}) | undefined;
-  /** Used to indicate if the ParameterEntry is a read only field or not. */
-  readOnly?: boolean | undefined;
-  /** Things like URL, Email, Currency, Timestamp (rather than string, int64...) */
-  dataType?: EnterpriseCrmEventbusProtoAttributesDataTypeEnum | (string & {}) | undefined;
-  /** Required for event execution. The validation will be done by the event bus when the event is triggered. */
-  isRequired?: boolean | undefined;
-  /** List of tasks that can view this property, if empty then all. */
-  taskVisibility?: StringList | undefined;
+export type GoogleCloudIntegrationsV1alphaErrorCatcherConfigList =
+  Array<GoogleCloudIntegrationsV1alphaErrorCatcherConfig>;
+/** Integration Config Parameter is defined in the integration config and are used to provide external configuration for integration. It provide information about data types of the expected parameters and provide any default values or value. They can also be used to add custom attributes. */
+export interface GoogleCloudIntegrationsV1alphaIntegrationConfigParameter {
+  /** Optional. Integration Parameter to provide the default value, data type and attributes required for the Integration config variables. */
+  parameter?: GoogleCloudIntegrationsV1alphaIntegrationParameter | undefined;
+  /** Values for the defined keys. Each value can either be string, int, double or any proto message or a serialized object. */
+  value?: GoogleCloudIntegrationsV1alphaValueType | undefined;
 }
-export type EnterpriseCrmFrontendsEventbusProtoWorkflowParameterEntryInOutTypeEnum =
-  | "IN_OUT_TYPE_UNSPECIFIED"
-  | "IN"
-  | "OUT"
-  | "IN_OUT";
-export type EnterpriseCrmEventbusProtoNodeIdentifierElementTypeEnum =
-  | "UNKNOWN_TYPE"
-  | "TASK_CONFIG"
-  | "TRIGGER_CONFIG";
-/** Represents a node identifier (type + id). Next highest id: 3 */
-export interface EnterpriseCrmEventbusProtoNodeIdentifier {
-  /** Destination node where the edge ends. It can only be a task config. */
-  elementType?: EnterpriseCrmEventbusProtoNodeIdentifierElementTypeEnum | (string & {}) | undefined;
-  /** Configuration of the edge. */
-  elementIdentifier?: string | undefined;
-}
+export type GoogleCloudIntegrationsV1alphaIntegrationConfigParameterList =
+  Array<GoogleCloudIntegrationsV1alphaIntegrationConfigParameter>;
+export type GoogleCloudIntegrationsV1alphaIntegrationVersionStateEnum =
+  | "INTEGRATION_STATE_UNSPECIFIED"
+  | "DRAFT"
+  | "ACTIVE"
+  | "ARCHIVED"
+  | "SNAPSHOT";
+export type GoogleCloudIntegrationsV1alphaIntegrationVersionDatabasePersistencePolicyEnum =
+  | "DATABASE_PERSISTENCE_POLICY_UNSPECIFIED"
+  | "DATABASE_PERSISTENCE_DISABLED"
+  | "DATABASE_PERSISTENCE_ASYNC";
 export type EnterpriseCrmFrontendsEventbusProtoWorkflowParameterEntryDataTypeEnum =
   | "DATA_TYPE_UNSPECIFIED"
   | "STRING_VALUE"
@@ -1670,43 +1758,104 @@ export type EnterpriseCrmFrontendsEventbusProtoWorkflowParameterEntryDataTypeEnu
   | "BYTES_ARRAY"
   | "NON_SERIALIZABLE_OBJECT"
   | "JSON_VALUE";
+export type EnterpriseCrmEventbusProtoNodeIdentifierElementTypeEnum =
+  | "UNKNOWN_TYPE"
+  | "TASK_CONFIG"
+  | "TRIGGER_CONFIG";
+/** Represents a node identifier (type + id). Next highest id: 3 */
+export interface EnterpriseCrmEventbusProtoNodeIdentifier {
+  /** Configuration of the edge. */
+  elementIdentifier?: string | undefined;
+  /** Destination node where the edge ends. It can only be a task config. */
+  elementType?: EnterpriseCrmEventbusProtoNodeIdentifierElementTypeEnum | (string & {}) | undefined;
+}
+export type EnterpriseCrmEventbusProtoAttributesSearchableEnum = "UNSPECIFIED" | "YES" | "NO";
+export type EnterpriseCrmEventbusProtoAttributesDataTypeEnum =
+  | "DATA_TYPE_UNSPECIFIED"
+  | "EMAIL"
+  | "URL"
+  | "CURRENCY"
+  | "TIMESTAMP"
+  | "DOMAIN_NAME";
+export type EnterpriseCrmEventbusProtoLogSettingsSeedScopeEnum =
+  | "SEED_SCOPE_UNSPECIFIED"
+  | "EVENT_NAME"
+  | "TIME_PERIOD"
+  | "PARAM_NAME";
+export type EnterpriseCrmEventbusProtoLogSettingsSeedPeriodEnum =
+  | "SEED_PERIOD_UNSPECIFIED"
+  | "DAY"
+  | "WEEK"
+  | "MONTH";
+/** The LogSettings define the logging attributes for an event property. These attributes are used to map the property to the parameter in the log proto. Also used to define scrubbing/truncation behavior and PII information. */
+export interface EnterpriseCrmEventbusProtoLogSettings {
+  /** The name of corresponding logging field of the event property. If omitted, assumes the same name as the event property key. */
+  logFieldName?: string | undefined;
+  seedScope?: EnterpriseCrmEventbusProtoLogSettingsSeedScopeEnum | (string & {}) | undefined;
+  seedPeriod?: EnterpriseCrmEventbusProtoLogSettingsSeedPeriodEnum | (string & {}) | undefined;
+}
+/** Attributes are additional options that can be associated with each event property. For more information, see */
+export interface EnterpriseCrmEventbusProtoAttributes {
+  /** Used to indicate if a ParameterEntry should be converted to ParamIndexes for ST-Spanner full-text search. DEPRECATED: use searchable. */
+  isSearchable?: boolean | undefined;
+  /** Used to indicate if the ParameterEntry is a read only field or not. */
+  readOnly?: boolean | undefined;
+  /** List of tasks that can view this property, if empty then all. */
+  taskVisibility?: StringList | undefined;
+  /** Used to define defaults. */
+  defaultValue?: EnterpriseCrmEventbusProtoValueType | undefined;
+  searchable?: EnterpriseCrmEventbusProtoAttributesSearchableEnum | (string & {}) | undefined;
+  /** Things like URL, Email, Currency, Timestamp (rather than string, int64...) */
+  dataType?: EnterpriseCrmEventbusProtoAttributesDataTypeEnum | (string & {}) | undefined;
+  /** See */
+  logSettings?: EnterpriseCrmEventbusProtoLogSettings | undefined;
+  /** Required for event execution. The validation will be done by the event bus when the event is triggered. */
+  isRequired?: boolean | undefined;
+  /** True if this workflow parameter should be masked in the logs */
+  masked?: boolean | undefined;
+}
+export type EnterpriseCrmFrontendsEventbusProtoWorkflowParameterEntryInOutTypeEnum =
+  | "IN_OUT_TYPE_UNSPECIFIED"
+  | "IN"
+  | "OUT"
+  | "IN_OUT";
 export interface EnterpriseCrmFrontendsEventbusProtoWorkflowParameterEntry {
-  /** Child parameters nested within this parameter. This field only applies to protobuf parameters */
-  children?: EnterpriseCrmFrontendsEventbusProtoWorkflowParameterEntryList | undefined;
   /** Whether this parameter is a transient parameter. */
   isTransient?: boolean | undefined;
-  /** The name (without prefix) to be displayed in the UI for this parameter. E.g. if the key is "foo.bar.myName", then the name would be "myName". */
-  name?: string | undefined;
-  /** Metadata information about the parameters. */
-  attributes?: EnterpriseCrmEventbusProtoAttributes | undefined;
-  /** This schema will be used to validate runtime JSON-typed values of this parameter. */
-  jsonSchema?: string | undefined;
-  /** Indicates whether this variable contains large data and need to be uploaded to Cloud Storage. */
-  containsLargeData?: boolean | undefined;
-  /** Specifies the input/output type for the parameter. */
-  inOutType?:
-    | EnterpriseCrmFrontendsEventbusProtoWorkflowParameterEntryInOutTypeEnum
-    | (string & {})
-    | undefined;
-  required?: boolean | undefined;
-  /** The identifier of the node (TaskConfig/TriggerConfig) this parameter was produced by, if it is a transient param or a copy of an input param. */
-  producedBy?: EnterpriseCrmEventbusProtoNodeIdentifier | undefined;
   /** If the data type is of type proto or proto array, this field needs to be populated with the fully qualified proto name. This message, for example, would be "enterprise.crm.frontends.eventbus.proto.WorkflowParameterEntry". */
   protoDefPath?: string | undefined;
-  /** Key is used to retrieve the corresponding parameter value. This should be unique for a given fired event. These parameters must be predefined in the workflow definition. */
-  key?: string | undefined;
-  /** Default values for the defined keys. Each value can either be string, int, double or any proto message or a serialized object. */
-  defaultValue?: EnterpriseCrmFrontendsEventbusProtoParameterValueType | undefined;
   /** The data type of the parameter. */
   dataType?:
     | EnterpriseCrmFrontendsEventbusProtoWorkflowParameterEntryDataTypeEnum
     | (string & {})
     | undefined;
+  /** The identifier of the node (TaskConfig/TriggerConfig) this parameter was produced by, if it is a transient param or a copy of an input param. */
+  producedBy?: EnterpriseCrmEventbusProtoNodeIdentifier | undefined;
+  /** Metadata information about the parameters. */
+  attributes?: EnterpriseCrmEventbusProtoAttributes | undefined;
+  /** Default values for the defined keys. Each value can either be string, int, double or any proto message or a serialized object. */
+  defaultValue?: EnterpriseCrmFrontendsEventbusProtoParameterValueType | undefined;
   /** The name of the protobuf type if the parameter has a protobuf data type. */
   protoDefName?: string | undefined;
+  /** The name (without prefix) to be displayed in the UI for this parameter. E.g. if the key is "foo.bar.myName", then the name would be "myName". */
+  name?: string | undefined;
+  /** This schema will be used to validate runtime JSON-typed values of this parameter. */
+  jsonSchema?: string | undefined;
+  /** Child parameters nested within this parameter. This field only applies to protobuf parameters */
+  children?: EnterpriseCrmFrontendsEventbusProtoWorkflowParameterEntryList | undefined;
   producer?: string | undefined;
+  /** Specifies the input/output type for the parameter. */
+  inOutType?:
+    | EnterpriseCrmFrontendsEventbusProtoWorkflowParameterEntryInOutTypeEnum
+    | (string & {})
+    | undefined;
   /** Optional. The description about the parameter */
   description?: string | undefined;
+  /** Key is used to retrieve the corresponding parameter value. This should be unique for a given fired event. These parameters must be predefined in the workflow definition. */
+  key?: string | undefined;
+  /** Indicates whether this variable contains large data and need to be uploaded to Cloud Storage. */
+  containsLargeData?: boolean | undefined;
+  required?: boolean | undefined;
 }
 export type EnterpriseCrmFrontendsEventbusProtoWorkflowParameterEntryList =
   Array<EnterpriseCrmFrontendsEventbusProtoWorkflowParameterEntry>;
@@ -1715,167 +1864,24 @@ export interface EnterpriseCrmFrontendsEventbusProtoWorkflowParameters {
   /** Parameters are a part of Event and can be used to communiticate between different tasks that are part of the same workflow execution. */
   parameters?: EnterpriseCrmFrontendsEventbusProtoWorkflowParameterEntryList | undefined;
 }
-/** Variables names mapped to api trigger. */
-export interface EnterpriseCrmFrontendsEventbusProtoTriggerConfigVariables {
-  /** Optional. List of variable names. */
-  names?: StringList | undefined;
-}
-/** Cloud Scheduler Trigger configuration */
-export interface EnterpriseCrmEventbusProtoCloudSchedulerConfig {
-  /** Required. Service account used by Cloud Scheduler to trigger the integration at scheduled time */
-  serviceAccountEmail?: string | undefined;
-  /** Required. The cron tab of cloud scheduler trigger. */
-  cronTab?: string | undefined;
-  /** Required. The location where associated cloud scheduler job will be created */
-  location?: string | undefined;
-  /** Optional. When the job was deleted from Pantheon UI, error_message will be populated when Get/List integrations */
-  errorMessage?: string | undefined;
-}
-export type StringMap = { [key: string]: string | undefined };
-export type EnterpriseCrmEventbusProtoWorkflowAlertConfigMetricTypeEnum =
-  | "METRIC_TYPE_UNSPECIFIED"
-  | "EVENT_ERROR_RATE"
-  | "EVENT_WARNING_RATE"
-  | "TASK_ERROR_RATE"
-  | "TASK_WARNING_RATE"
-  | "TASK_RATE"
-  | "EVENT_RATE"
-  | "EVENT_AVERAGE_DURATION"
-  | "EVENT_PERCENTILE_DURATION"
-  | "TASK_AVERAGE_DURATION"
-  | "TASK_PERCENTILE_DURATION";
-export type EnterpriseCrmEventbusProtoWorkflowAlertConfigThresholdTypeEnum =
-  | "UNSPECIFIED_THRESHOLD_TYPE"
-  | "EXPECTED_MIN"
-  | "EXPECTED_MAX";
-/** Message to be used to configure custom alerting in the {@code EventConfig} protos for an event. */
-export interface EnterpriseCrmEventbusProtoWorkflowAlertConfig {
-  /** Set to false by default. When set to true, the metrics are not aggregated or pushed to Monarch for this workflow alert. */
-  alertDisabled?: boolean | undefined;
-  metricType?:
-    | EnterpriseCrmEventbusProtoWorkflowAlertConfigMetricTypeEnum
-    | (string & {})
-    | undefined;
-  /** For either events or tasks, depending on the type of alert, count only final attempts, not retries. */
-  onlyFinalAttempt?: boolean | undefined;
-  errorEnumList?: EnterpriseCrmEventbusProtoBaseAlertConfigErrorEnumList | undefined;
-  /** Link to a playbook for resolving the issue that triggered this alert. */
-  playbookUrl?: string | undefined;
-  /** Should be specified only for *AVERAGE_DURATION and *PERCENTILE_DURATION metrics. This member should be used to specify what duration value the metrics should exceed for the alert to trigger. */
-  durationThresholdMs?: string | undefined;
-  /** For how many contiguous aggregation periods should the expected min or max be violated for the alert to be fired. */
-  numAggregationPeriods?: number | undefined;
-  /** A name to identify this alert. This will be displayed in the alert subject. If set, this name should be unique within the scope of the workflow. */
-  alertName?: string | undefined;
-  /** For an EXPECTED_MIN threshold, this aggregation_period must be lesser than 24 hours. */
-  aggregationPeriod?: string | undefined;
-  warningEnumList?: EnterpriseCrmEventbusProtoBaseAlertConfigErrorEnumList | undefined;
-  /** The metric value, above or below which the alert should be triggered. */
-  thresholdValue?: EnterpriseCrmEventbusProtoBaseAlertConfigThresholdValue | undefined;
-  /** Client associated with this alert configuration. */
-  clientId?: string | undefined;
-  /** The threshold type, whether lower(expected_min) or upper(expected_max), for which this alert is being configured. If value falls below expected_min or exceeds expected_max, an alert will be fired. */
-  thresholdType?:
-    | EnterpriseCrmEventbusProtoWorkflowAlertConfigThresholdTypeEnum
-    | (string & {})
-    | undefined;
-}
-export type EnterpriseCrmEventbusProtoWorkflowAlertConfigList =
-  Array<EnterpriseCrmEventbusProtoWorkflowAlertConfig>;
-export type EnterpriseCrmFrontendsEventbusProtoTriggerConfigTriggerTypeEnum =
-  | "UNKNOWN"
-  | "CLOUD_PUBSUB"
-  | "GOOPS"
-  | "SFDC_SYNC"
-  | "CRON"
-  | "API"
-  | "MANIFOLD_TRIGGER"
-  | "DATALAYER_DATA_CHANGE"
-  | "SFDC_CHANNEL"
-  | "CLOUD_PUBSUB_EXTERNAL"
-  | "SFDC_CDC_CHANNEL"
-  | "SFDC_PLATFORM_EVENTS_CHANNEL"
-  | "CLOUD_SCHEDULER"
-  | "INTEGRATION_CONNECTOR_TRIGGER"
-  | "PRIVATE_TRIGGER"
-  | "EVENTARC_TRIGGER";
-export interface EnterpriseCrmEventbusProtoTriggerCriteria {
-  /** Optional. Implementation class name. The class should implement the "TypedTask" interface. */
-  triggerCriteriaTaskImplementationClassName?: string | undefined;
-  /** Required. Standard filter expression, when true the workflow will be executed. If there's no trigger_criteria_task_implementation_class_name specified, the condition will be validated directly. */
-  condition?: string | undefined;
-  /** Optional. To be used in TaskConfig for the implementation class. */
-  parameters?: EnterpriseCrmEventbusProtoEventParameters | undefined;
-}
-export type EnterpriseCrmFrontendsEventbusProtoTriggerConfigNextTasksExecutionPolicyEnum =
+export type GoogleCloudIntegrationsV1alphaIntegrationVersionOriginEnum =
   | "UNSPECIFIED"
-  | "RUN_ALL_MATCH"
-  | "RUN_FIRST_MATCH";
-/** Configuration detail of a trigger. Next available id: 22 */
-export interface EnterpriseCrmFrontendsEventbusProtoTriggerConfig {
-  /** Optional. If set to true, any upcoming requests for this trigger config will be paused and the executions will be resumed later when the flag is reset. The workflow to which this trigger config belongs has to be in ACTIVE status for the executions to be paused or resumed. */
-  pauseWorkflowExecutions?: boolean | undefined;
-  /** The backend trigger ID. */
-  triggerId?: string | undefined;
-  /** Optional. List of output variables for the api trigger. */
-  outputVariables?: EnterpriseCrmFrontendsEventbusProtoTriggerConfigVariables | undefined;
-  /** User-provided description intended to give more business context about the task. */
-  description?: string | undefined;
-  /** Optional. Informs the front-end application where to draw this trigger config on the UI. */
-  position?: EnterpriseCrmEventbusProtoCoordinate | undefined;
-  cloudSchedulerConfig?: EnterpriseCrmEventbusProtoCloudSchedulerConfig | undefined;
-  /** Configurable properties of the trigger, not to be confused with workflow parameters. E.g. "name" is a property for API triggers and "subscription" is a property for Cloud Pubsub triggers. */
-  properties?: StringMap | undefined;
-  /** Optional. Name of the trigger This is added to identify the type of trigger. This is avoid the logic on triggerId to identify the trigger_type and push the same to monitoring. */
-  triggerName?: string | undefined;
-  /** The user created label for a particular trigger. */
-  label?: string | undefined;
-  /** Required. A number to uniquely identify each trigger config within the workflow on UI. */
-  triggerNumber?: string | undefined;
-  /** An alert threshold configuration for the [trigger + client + workflow] tuple. If these values are not specified in the trigger config, default values will be populated by the system. Note that there must be exactly one alert threshold configured per [client + trigger + workflow] when published. */
-  alertConfig?: EnterpriseCrmEventbusProtoWorkflowAlertConfigList | undefined;
-  /** Optional. List of input variables for the api trigger. */
-  inputVariables?: EnterpriseCrmFrontendsEventbusProtoTriggerConfigVariables | undefined;
-  triggerType?:
-    | EnterpriseCrmFrontendsEventbusProtoTriggerConfigTriggerTypeEnum
-    | (string & {})
-    | undefined;
-  /** Optional. When set, Eventbus will run the task specified in the trigger_criteria and validate the result using the trigger_criteria.condition, and only execute the workflow when result is true. */
-  triggerCriteria?: EnterpriseCrmEventbusProtoTriggerCriteria | undefined;
-  /** Optional Error catcher id of the error catch flow which will be executed when execution error happens in the task */
-  errorCatcherId?: string | undefined;
-  /** Set of tasks numbers from where the workflow execution is started by this trigger. If this is empty, then workflow is executed with default start tasks. In the list of start tasks, none of two tasks can have direct ancestor-descendant relationships (i.e. in a same workflow execution graph). */
-  startTasks?: EnterpriseCrmEventbusProtoNextTaskList | undefined;
-  /** Dictates how next tasks will be executed. */
-  nextTasksExecutionPolicy?:
-    | EnterpriseCrmFrontendsEventbusProtoTriggerConfigNextTasksExecutionPolicyEnum
-    | (string & {})
-    | undefined;
-  /** Required. The list of client ids which are enabled to execute the workflow using this trigger. In other words, these clients have the workflow execution privledges for this trigger. For API trigger, the client id in the incoming request is validated against the list of enabled clients. For non-API triggers, one workflow execution is triggered on behalf of each enabled client. */
-  enabledClients?: StringList | undefined;
-}
-export type EnterpriseCrmFrontendsEventbusProtoTriggerConfigList =
-  Array<EnterpriseCrmFrontendsEventbusProtoTriggerConfig>;
-export type GoogleCloudIntegrationsV1alphaIntegrationVersionStatusEnum =
-  | "UNKNOWN"
-  | "DRAFT"
-  | "ACTIVE"
-  | "ARCHIVED"
-  | "SNAPSHOT";
+  | "UI"
+  | "PIPER_V2"
+  | "PIPER_V3"
+  | "APPLICATION_IP_PROVISIONING"
+  | "TEST_CASE";
 /** Cloud Scheduler Trigger configuration */
 export interface GoogleCloudIntegrationsV1alphaCloudSchedulerConfig {
-  /** Required. The location where associated cloud scheduler job will be created */
-  location?: string | undefined;
-  /** Required. Service account used by Cloud Scheduler to trigger the integration at scheduled time */
-  serviceAccountEmail?: string | undefined;
   /** Optional. When the job was deleted from Pantheon UI, error_message will be populated when Get/List integrations */
   errorMessage?: string | undefined;
   /** Required. The cron tab of cloud scheduler trigger. */
   cronTab?: string | undefined;
+  /** Required. The location where associated cloud scheduler job will be created */
+  location?: string | undefined;
+  /** Required. Service account used by Cloud Scheduler to trigger the integration at scheduled time */
+  serviceAccountEmail?: string | undefined;
 }
-/** Variables names mapped to api trigger. */
-export type GoogleCloudIntegrationsV1alphaTriggerConfigVariables =
-  EnterpriseCrmFrontendsEventbusProtoTriggerConfigVariables;
 export type GoogleCloudIntegrationsV1alphaTriggerConfigTriggerTypeEnum =
   | "TRIGGER_TYPE_UNSPECIFIED"
   | "CRON"
@@ -1888,10 +1894,13 @@ export type GoogleCloudIntegrationsV1alphaTriggerConfigTriggerTypeEnum =
   | "PRIVATE_TRIGGER"
   | "CLOUD_PUBSUB"
   | "EVENTARC_TRIGGER";
-export type GoogleCloudIntegrationsV1alphaIntegrationAlertConfigThresholdTypeEnum =
-  | "THRESHOLD_TYPE_UNSPECIFIED"
-  | "EXPECTED_MIN"
-  | "EXPECTED_MAX";
+/** Variables names mapped to api trigger. */
+export type GoogleCloudIntegrationsV1alphaTriggerConfigVariables =
+  EnterpriseCrmFrontendsEventbusProtoTriggerConfigVariables;
+export type GoogleCloudIntegrationsV1alphaTriggerConfigNextTasksExecutionPolicyEnum =
+  | "NEXT_TASKS_EXECUTION_POLICY_UNSPECIFIED"
+  | "RUN_ALL_MATCH"
+  | "RUN_FIRST_MATCH";
 /** The threshold value of the metric, above or below which the alert should be triggered. See EventAlertConfig or TaskAlertConfig for the different alert metric types in each case. For the *RATE metrics, one or both of these fields may be set. Zero is the default value and can be left at that. For *PERCENTILE_DURATION metrics, one or both of these fields may be set, and also, the duration threshold value should be specified in the threshold_duration_ms member below. For *AVERAGE_DURATION metrics, these fields should not be set at all. A different member, threshold_duration_ms, must be set in the EventAlertConfig or the TaskAlertConfig. */
 export interface GoogleCloudIntegrationsV1alphaIntegrationAlertConfigThresholdValue {
   /** Absolute value threshold. */
@@ -1911,155 +1920,146 @@ export type GoogleCloudIntegrationsV1alphaIntegrationAlertConfigMetricTypeEnum =
   | "EVENT_PERCENTILE_DURATION"
   | "TASK_AVERAGE_DURATION"
   | "TASK_PERCENTILE_DURATION";
+export type GoogleCloudIntegrationsV1alphaIntegrationAlertConfigThresholdTypeEnum =
+  | "THRESHOLD_TYPE_UNSPECIFIED"
+  | "EXPECTED_MIN"
+  | "EXPECTED_MAX";
 /** Message to be used to configure custom alerting in the {@code EventConfig} protos for an event. */
 export interface GoogleCloudIntegrationsV1alphaIntegrationAlertConfig {
   /** For either events or tasks, depending on the type of alert, count only final attempts, not retries. */
   onlyFinalAttempt?: boolean | undefined;
-  /** The threshold type, whether lower(expected_min) or upper(expected_max), for which this alert is being configured. If value falls below expected_min or exceeds expected_max, an alert will be fired. */
-  thresholdType?:
-    | GoogleCloudIntegrationsV1alphaIntegrationAlertConfigThresholdTypeEnum
-    | (string & {})
-    | undefined;
-  /** The period over which the metric value should be aggregated and evaluated. Format is , where integer should be a positive integer and unit should be one of (s,m,h,d,w) meaning (second, minute, hour, day, week). For an EXPECTED_MIN threshold, this aggregation_period must be lesser than 24 hours. */
-  aggregationPeriod?: string | undefined;
   /** Name of the alert. This will be displayed in the alert subject. If set, this name should be unique within the scope of the integration. */
   displayName?: string | undefined;
-  /** Should be specified only for *AVERAGE_DURATION and *PERCENTILE_DURATION metrics. This member should be used to specify what duration value the metrics should exceed for the alert to trigger. */
-  durationThreshold?: string | undefined;
-  /** Set to false by default. When set to true, the metrics are not aggregated or pushed to Monarch for this integration alert. */
-  disableAlert?: boolean | undefined;
   /** The metric value, above or below which the alert should be triggered. */
   thresholdValue?: GoogleCloudIntegrationsV1alphaIntegrationAlertConfigThresholdValue | undefined;
+  /** For how many contiguous aggregation periods should the expected min or max be violated for the alert to be fired. */
+  alertThreshold?: number | undefined;
+  /** Set to false by default. When set to true, the metrics are not aggregated or pushed to Monarch for this integration alert. */
+  disableAlert?: boolean | undefined;
+  /** Should be specified only for *AVERAGE_DURATION and *PERCENTILE_DURATION metrics. This member should be used to specify what duration value the metrics should exceed for the alert to trigger. */
+  durationThreshold?: string | undefined;
   /** The type of metric. */
   metricType?:
     | GoogleCloudIntegrationsV1alphaIntegrationAlertConfigMetricTypeEnum
     | (string & {})
     | undefined;
-  /** For how many contiguous aggregation periods should the expected min or max be violated for the alert to be fired. */
-  alertThreshold?: number | undefined;
+  /** The period over which the metric value should be aggregated and evaluated. Format is , where integer should be a positive integer and unit should be one of (s,m,h,d,w) meaning (second, minute, hour, day, week). For an EXPECTED_MIN threshold, this aggregation_period must be lesser than 24 hours. */
+  aggregationPeriod?: string | undefined;
+  /** The threshold type, whether lower(expected_min) or upper(expected_max), for which this alert is being configured. If value falls below expected_min or exceeds expected_max, an alert will be fired. */
+  thresholdType?:
+    | GoogleCloudIntegrationsV1alphaIntegrationAlertConfigThresholdTypeEnum
+    | (string & {})
+    | undefined;
 }
 export type GoogleCloudIntegrationsV1alphaIntegrationAlertConfigList =
   Array<GoogleCloudIntegrationsV1alphaIntegrationAlertConfig>;
-export type GoogleCloudIntegrationsV1alphaTriggerConfigNextTasksExecutionPolicyEnum =
-  | "NEXT_TASKS_EXECUTION_POLICY_UNSPECIFIED"
-  | "RUN_ALL_MATCH"
-  | "RUN_FIRST_MATCH";
 /** Configuration detail of a trigger. */
 export interface GoogleCloudIntegrationsV1alphaTriggerConfig {
-  /** Optional. Set of tasks numbers from where the integration execution is started by this trigger. If this is empty, then integration is executed with default start tasks. In the list of start tasks, none of two tasks can have direct ancestor-descendant relationships (i.e. in a same integration execution graph). */
-  startTasks?: GoogleCloudIntegrationsV1alphaNextTaskList | undefined;
-  /** Optional. The user created label for a particular trigger. */
-  label?: string | undefined;
-  /** Optional. User-provided description intended to give additional business context about the task. */
-  description?: string | undefined;
-  /** Optional. Informs the front-end application where to draw this error catcher config on the UI. */
-  position?: GoogleCloudIntegrationsV1alphaCoordinate | undefined;
-  /** Optional. Cloud Scheduler Trigger related metadata */
-  cloudSchedulerConfig?: GoogleCloudIntegrationsV1alphaCloudSchedulerConfig | undefined;
   /** Optional. Auto-generated trigger ID. The ID is based on the properties that you define in the trigger config. For example, for an API trigger, the trigger ID follows the format: api_trigger/TRIGGER_NAME Where trigger config has properties with value {"Trigger name": TRIGGER_NAME} */
   triggerId?: string | undefined;
-  /** Optional. Name of the trigger. Example: "API Trigger", "Cloud Pub Sub Trigger" When set will be sent out to monitoring dashabord for tracking purpose. */
-  trigger?: string | undefined;
-  /** Optional. Optional Error catcher id of the error catch flow which will be executed when execution error happens in the task */
-  errorCatcherId?: string | undefined;
-  /** Optional. List of input variables for the api trigger. */
-  inputVariables?: EnterpriseCrmFrontendsEventbusProtoTriggerConfigVariables | undefined;
-  /** Required. A number to uniquely identify each trigger config within the integration on UI. */
-  triggerNumber?: string | undefined;
-  /** Optional. Configurable properties of the trigger, not to be confused with integration parameters. E.g. "name" is a property for API triggers and "subscription" is a property for Pub/sub triggers. */
-  properties?: StringMap | undefined;
+  /** Optional. Cloud Scheduler Trigger related metadata */
+  cloudSchedulerConfig?: GoogleCloudIntegrationsV1alphaCloudSchedulerConfig | undefined;
+  /** Optional. Informs the front-end application where to draw this error catcher config on the UI. */
+  position?: GoogleCloudIntegrationsV1alphaCoordinate | undefined;
   /** Optional. Type of trigger */
   triggerType?:
     | GoogleCloudIntegrationsV1alphaTriggerConfigTriggerTypeEnum
     | (string & {})
     | undefined;
-  /** Optional. An alert threshold configuration for the [trigger + client + integration] tuple. If these values are not specified in the trigger config, default values will be populated by the system. Note that there must be exactly one alert threshold configured per [client + trigger + integration] when published. */
-  alertConfig?: GoogleCloudIntegrationsV1alphaIntegrationAlertConfigList | undefined;
+  /** Optional. The user created label for a particular trigger. */
+  label?: string | undefined;
+  /** Required. A number to uniquely identify each trigger config within the integration on UI. */
+  triggerNumber?: string | undefined;
+  /** Optional. Set of tasks numbers from where the integration execution is started by this trigger. If this is empty, then integration is executed with default start tasks. In the list of start tasks, none of two tasks can have direct ancestor-descendant relationships (i.e. in a same integration execution graph). */
+  startTasks?: GoogleCloudIntegrationsV1alphaNextTaskList | undefined;
+  /** Optional. List of output variables for the api trigger. */
+  outputVariables?: EnterpriseCrmFrontendsEventbusProtoTriggerConfigVariables | undefined;
+  /** Optional. User-provided description intended to give additional business context about the task. */
+  description?: string | undefined;
+  /** Optional. List of input variables for the api trigger. */
+  inputVariables?: EnterpriseCrmFrontendsEventbusProtoTriggerConfigVariables | undefined;
+  /** Optional. Configurable properties of the trigger, not to be confused with integration parameters. E.g. "name" is a property for API triggers and "subscription" is a property for Pub/sub triggers. */
+  properties?: StringMap | undefined;
+  /** Optional. Optional Error catcher id of the error catch flow which will be executed when execution error happens in the task */
+  errorCatcherId?: string | undefined;
   /** Optional. Dictates how next tasks will be executed. */
   nextTasksExecutionPolicy?:
     | GoogleCloudIntegrationsV1alphaTriggerConfigNextTasksExecutionPolicyEnum
     | (string & {})
     | undefined;
-  /** Optional. List of output variables for the api trigger. */
-  outputVariables?: EnterpriseCrmFrontendsEventbusProtoTriggerConfigVariables | undefined;
+  /** Optional. Name of the trigger. Example: "API Trigger", "Cloud Pub Sub Trigger" When set will be sent out to monitoring dashabord for tracking purpose. */
+  trigger?: string | undefined;
+  /** Optional. An alert threshold configuration for the [trigger + client + integration] tuple. If these values are not specified in the trigger config, default values will be populated by the system. Note that there must be exactly one alert threshold configured per [client + trigger + integration] when published. */
+  alertConfig?: GoogleCloudIntegrationsV1alphaIntegrationAlertConfigList | undefined;
 }
 export type GoogleCloudIntegrationsV1alphaTriggerConfigList =
   Array<GoogleCloudIntegrationsV1alphaTriggerConfig>;
-/** Integration Config Parameter is defined in the integration config and are used to provide external configuration for integration. It provide information about data types of the expected parameters and provide any default values or value. They can also be used to add custom attributes. */
-export interface GoogleCloudIntegrationsV1alphaIntegrationConfigParameter {
-  /** Values for the defined keys. Each value can either be string, int, double or any proto message or a serialized object. */
-  value?: GoogleCloudIntegrationsV1alphaValueType | undefined;
-  /** Optional. Integration Parameter to provide the default value, data type and attributes required for the Integration config variables. */
-  parameter?: GoogleCloudIntegrationsV1alphaIntegrationParameter | undefined;
-}
-export type GoogleCloudIntegrationsV1alphaIntegrationConfigParameterList =
-  Array<GoogleCloudIntegrationsV1alphaIntegrationConfigParameter>;
 /** The integration version definition. */
 export interface GoogleCloudIntegrationsV1alphaIntegrationVersion {
-  /** Optional. Cloud Logging details for the integration version */
-  cloudLoggingDetails?: GoogleCloudIntegrationsV1alphaCloudLoggingDetails | undefined;
-  /** Optional. Flag to disable database persistence for execution data, including event execution info, execution export info, execution metadata index and execution param index. */
-  databasePersistencePolicy?:
-    | GoogleCloudIntegrationsV1alphaIntegrationVersionDatabasePersistencePolicyEnum
-    | (string & {})
-    | undefined;
-  /** Optional. Task configuration for the integration. It's optional, but the integration doesn't do anything without task_configs. */
-  taskConfigs?: GoogleCloudIntegrationsV1alphaTaskConfigList | undefined;
+  /** Output only. An increasing sequence that is set when a new snapshot is created. The last created snapshot can be identified by [workflow_name, org_id latest(snapshot_number)]. However, last created snapshot need not be same as the HEAD. So users should always use "HEAD" tag to identify the head. */
+  snapshotNumber?: string | undefined;
   /** Optional. The edit lock holder's email address. Generated based on the End User Credentials/LOAS role of the user making the call. */
   lockHolder?: string | undefined;
-  /** Optional. True if variable masking feature should be turned on for this version */
-  enableVariableMasking?: boolean | undefined;
-  /** Optional. The run-as service account email, if set and auth config is not configured, that will be used to generate auth token to be used in Connector task, Rest caller task and Cloud function task. */
-  runAsServiceAccount?: string | undefined;
+  /** Optional. Deprecated: Use `task_configs` instead. Task configuration for the integration. It's optional, but the integration doesn't do anything without task_configs. */
+  taskConfigsInternal?: EnterpriseCrmFrontendsEventbusProtoTaskConfigList | undefined;
   /** Output only. Auto-generated primary key. */
   name?: string | undefined;
-  /** Optional. Contains a graph of tasks that will be executed before putting the event in a terminal state (SUCCEEDED/FAILED/FATAL), regardless of success or failure, similar to "finally" in code. */
-  teardown?: EnterpriseCrmEventbusProtoTeardown | undefined;
-  /** Optional. Error Catch Task configuration for the integration. It's optional. */
-  errorCatcherConfigs?: GoogleCloudIntegrationsV1alphaErrorCatcherConfigList | undefined;
-  /** Output only. User should not set it as an input. */
-  state?: GoogleCloudIntegrationsV1alphaIntegrationVersionStateEnum | (string & {}) | undefined;
+  /** Optional. The run-as service account email, if set and auth config is not configured, that will be used to generate auth token to be used in Connector task, Rest caller task and Cloud function task. */
+  runAsServiceAccount?: string | undefined;
+  /** Optional. The integration description. */
+  description?: string | undefined;
+  /** Optional. Task configuration for the integration. It's optional, but the integration doesn't do anything without task_configs. */
+  taskConfigs?: GoogleCloudIntegrationsV1alphaTaskConfigList | undefined;
+  /** Optional. A user-defined label that annotates an integration version. Typically, this is only set when the integration version is created. */
+  userLabel?: string | undefined;
+  /** Optional. Cloud Logging details for the integration version */
+  cloudLoggingDetails?: GoogleCloudIntegrationsV1alphaCloudLoggingDetails | undefined;
+  /** Output only. Generated by eventbus. User should not set it as an input. */
+  status?: GoogleCloudIntegrationsV1alphaIntegrationVersionStatusEnum | (string & {}) | undefined;
+  /** Optional. The id of the template which was used to create this integration_version. */
+  parentTemplateId?: string | undefined;
+  /** Optional. Optional. The resource name of the template from which the integration is created. */
+  createdFromTemplate?: string | undefined;
   /** Output only. The EUC hardening disposition of this version. Set by the service when the integration is first created and inherited unchanged by every later version, so all versions of an integration report the same value. */
   eucHardeningDisposition?:
     | GoogleCloudIntegrationsV1alphaIntegrationVersionEucHardeningDispositionEnum
     | (string & {})
     | undefined;
-  /** Optional. Deprecated: Use `task_configs` instead. Task configuration for the integration. It's optional, but the integration doesn't do anything without task_configs. */
-  taskConfigsInternal?: EnterpriseCrmFrontendsEventbusProtoTaskConfigList | undefined;
-  /** Optional. A user-defined label that annotates an integration version. Typically, this is only set when the integration version is created. */
-  userLabel?: string | undefined;
-  /** Optional. Parameters that are expected to be passed to the integration when an event is triggered. This consists of all the parameters that are expected in the integration execution. This gives the user the ability to provide default values, add information like PII and also provide data types of each parameter. */
-  integrationParameters?: GoogleCloudIntegrationsV1alphaIntegrationParameterList | undefined;
-  /** Optional. The origin that indicates where this integration is coming from. */
-  origin?: GoogleCloudIntegrationsV1alphaIntegrationVersionOriginEnum | (string & {}) | undefined;
-  /** Optional. The last modifier's email address. Generated based on the End User Credentials/LOAS role of the user making the call. */
-  lastModifierEmail?: string | undefined;
-  /** Output only. Auto-generated. */
-  updateTime?: string | undefined;
-  /** Optional. Optional. The resource name of the template from which the integration is created. */
-  createdFromTemplate?: string | undefined;
-  /** Optional. Deprecated: Use `integration_parameters` instead. Parameters that are expected to be passed to the integration when an event is triggered. This consists of all the parameters that are expected in the integration execution. This gives the user the ability to provide default values, add information like PII and also provide data types of each parameter. */
-  integrationParametersInternal?: EnterpriseCrmFrontendsEventbusProtoWorkflowParameters | undefined;
-  /** Optional. Cloud KMS resource name for the CMEK encryption key. */
-  cloudKmsKey?: string | undefined;
-  /** Optional. The id of the template which was used to create this integration_version. */
-  parentTemplateId?: string | undefined;
+  /** Optional. Contains a graph of tasks that will be executed before putting the event in a terminal state (SUCCEEDED/FAILED/FATAL), regardless of success or failure, similar to "finally" in code. */
+  teardown?: EnterpriseCrmEventbusProtoTeardown | undefined;
   /** Optional. Deprecated: Use `trigger_configs` instead. Trigger configurations. */
   triggerConfigsInternal?: EnterpriseCrmFrontendsEventbusProtoTriggerConfigList | undefined;
-  /** Output only. An increasing sequence that is set when a new snapshot is created. The last created snapshot can be identified by [workflow_name, org_id latest(snapshot_number)]. However, last created snapshot need not be same as the HEAD. So users should always use "HEAD" tag to identify the head. */
-  snapshotNumber?: string | undefined;
-  /** Optional. The integration description. */
-  description?: string | undefined;
-  /** Output only. Auto-generated. */
-  createTime?: string | undefined;
-  /** Output only. Generated by eventbus. User should not set it as an input. */
-  status?: GoogleCloudIntegrationsV1alphaIntegrationVersionStatusEnum | (string & {}) | undefined;
-  /** Optional. Trigger configurations. */
-  triggerConfigs?: GoogleCloudIntegrationsV1alphaTriggerConfigList | undefined;
+  /** Optional. Parameters that are expected to be passed to the integration when an event is triggered. This consists of all the parameters that are expected in the integration execution. This gives the user the ability to provide default values, add information like PII and also provide data types of each parameter. */
+  integrationParameters?: GoogleCloudIntegrationsV1alphaIntegrationParameterList | undefined;
+  /** Optional. Error Catch Task configuration for the integration. It's optional. */
+  errorCatcherConfigs?: GoogleCloudIntegrationsV1alphaErrorCatcherConfigList | undefined;
+  /** Optional. The last modifier's email address. Generated based on the End User Credentials/LOAS role of the user making the call. */
+  lastModifierEmail?: string | undefined;
+  /** Optional. True if variable masking feature should be turned on for this version */
+  enableVariableMasking?: boolean | undefined;
+  /** Optional. Cloud KMS resource name for the CMEK encryption key. */
+  cloudKmsKey?: string | undefined;
   /** Optional. Config Parameters that are expected to be passed to the integration when an integration is published. This consists of all the parameters that are expected to provide configuration in the integration execution. This gives the user the ability to provide default values, value, add information like connection url, project based configuration value and also provide data types of each parameter. */
   integrationConfigParameters?:
     | GoogleCloudIntegrationsV1alphaIntegrationConfigParameterList
     | undefined;
+  /** Output only. User should not set it as an input. */
+  state?: GoogleCloudIntegrationsV1alphaIntegrationVersionStateEnum | (string & {}) | undefined;
+  /** Output only. Auto-generated. */
+  updateTime?: string | undefined;
+  /** Optional. Flag to disable database persistence for execution data, including event execution info, execution export info, execution metadata index and execution param index. */
+  databasePersistencePolicy?:
+    | GoogleCloudIntegrationsV1alphaIntegrationVersionDatabasePersistencePolicyEnum
+    | (string & {})
+    | undefined;
+  /** Optional. Deprecated: Use `integration_parameters` instead. Parameters that are expected to be passed to the integration when an event is triggered. This consists of all the parameters that are expected in the integration execution. This gives the user the ability to provide default values, add information like PII and also provide data types of each parameter. */
+  integrationParametersInternal?: EnterpriseCrmFrontendsEventbusProtoWorkflowParameters | undefined;
+  /** Output only. Auto-generated. */
+  createTime?: string | undefined;
+  /** Optional. The origin that indicates where this integration is coming from. */
+  origin?: GoogleCloudIntegrationsV1alphaIntegrationVersionOriginEnum | (string & {}) | undefined;
+  /** Optional. Trigger configurations. */
+  triggerConfigs?: GoogleCloudIntegrationsV1alphaTriggerConfigList | undefined;
 }
 export interface CreateProjectsLocationsIntegrationsVersionsRequest extends GoogleCloudIntegrationsV1alphaIntegrationVersion {
   /** Optional. Optional. Indicates if sample workflow should be created. */
@@ -2080,17 +2080,17 @@ export type GoogleCloudIntegrationsV1alphaAssertionAssertionStrategyEnum =
   | "ASSERT_CONDITION";
 /** An assertion which will check for a condition over task execution status or an expression for task output variables */
 export interface GoogleCloudIntegrationsV1alphaAssertion {
-  /** Optional. Key-value pair for ASSERT_EQUALS, ASSERT_NOT_EQUALS, ASSERT_CONTAINS to succeed */
-  parameter?: GoogleCloudIntegrationsV1alphaEventParameter | undefined;
   /** Number of times given task should be retried in case of ASSERT_FAILED_EXECUTION */
   retryCount?: number | undefined;
-  /** Optional. Standard filter expression for ASSERT_CONDITION to succeed */
-  condition?: string | undefined;
   /** Optional. The type of assertion to perform. */
   assertionStrategy?:
     | GoogleCloudIntegrationsV1alphaAssertionAssertionStrategyEnum
     | (string & {})
     | undefined;
+  /** Optional. Key-value pair for ASSERT_EQUALS, ASSERT_NOT_EQUALS, ASSERT_CONTAINS to succeed */
+  parameter?: GoogleCloudIntegrationsV1alphaEventParameter | undefined;
+  /** Optional. Standard filter expression for ASSERT_CONDITION to succeed */
+  condition?: string | undefined;
 }
 export type GoogleCloudIntegrationsV1alphaAssertionList =
   Array<GoogleCloudIntegrationsV1alphaAssertion>;
@@ -2116,16 +2116,16 @@ export interface GoogleCloudIntegrationsV1alphaMockConfig {
 }
 /** The task mock configuration details and assertions for functional tests. Next available id: 6 */
 export interface GoogleCloudIntegrationsV1alphaTestTaskConfig {
-  /** Optional. List of conditions or expressions which should be evaluated to true unless there is a bug/problem in the integration. These are evaluated one the task execution is completed as per the mock strategy in test case */
-  assertions?: GoogleCloudIntegrationsV1alphaAssertionList | undefined;
   /** Required. This defines in the test case, the task in integration which will be mocked by this test task config */
   taskNumber?: string | undefined;
+  /** Optional. List of conditions or expressions which should be evaluated to true unless there is a bug/problem in the integration. These are evaluated one the task execution is completed as per the mock strategy in test case */
+  assertions?: GoogleCloudIntegrationsV1alphaAssertionList | undefined;
+  /** Optional. Auto-generated. */
+  taskConfig?: GoogleCloudIntegrationsV1alphaTaskConfig | undefined;
   /** Optional. Defines how to mock the given task during test execution */
   mockConfig?: GoogleCloudIntegrationsV1alphaMockConfig | undefined;
   /** Required. This defines in the test case, the task name in integration which will be mocked by this test task config */
   task?: string | undefined;
-  /** Optional. Auto-generated. */
-  taskConfig?: GoogleCloudIntegrationsV1alphaTaskConfig | undefined;
 }
 export type GoogleCloudIntegrationsV1alphaTestTaskConfigList =
   Array<GoogleCloudIntegrationsV1alphaTestTaskConfig>;
@@ -2135,35 +2135,35 @@ export type GoogleCloudIntegrationsV1alphaTestCaseDatabasePersistencePolicyEnum 
   | "DATABASE_PERSISTENCE_ASYNC";
 /** Defines the functional test case for Application Integration. Next available id: 15 */
 export interface GoogleCloudIntegrationsV1alphaTestCase {
-  /** Optional. Parameters that are expected to be passed to the test case when the test case is triggered. This gives the user the ability to provide default values. This should include all the output variables of the trigger as input variables. */
-  testInputParameters?: GoogleCloudIntegrationsV1alphaIntegrationParameterList | undefined;
-  /** Auto-generated. */
-  createTime?: string | undefined;
+  /** Required. The display name of test case. */
+  displayName?: string | undefined;
   /** Required. This defines the trigger ID in workflow which is considered to be executed as starting point of the test case */
   triggerId?: string | undefined;
   /** Optional. Description of the test case. */
   description?: string | undefined;
+  /** Auto-generated. */
+  updateTime?: string | undefined;
+  /** Optional. The creator's email address. Generated based on the End User Credentials/LOAS role of the user making the call. */
+  creatorEmail?: string | undefined;
   /** Optional. However, the test case doesn't mock or assert anything without test_task_configs. */
   testTaskConfigs?: GoogleCloudIntegrationsV1alphaTestTaskConfigList | undefined;
-  /** The last modifier's email address. Generated based on the End User Credentials/LOAS role of the user making the call. */
-  lastModifierEmail?: string | undefined;
-  /** Optional. The edit lock holder's email address. Generated based on the End User Credentials/LOAS role of the user making the call. */
-  lockHolderEmail?: string | undefined;
   /** Optional. Various policies for how to persist the test execution info including execution info, execution export info, execution metadata index and execution param index.. */
   databasePersistencePolicy?:
     | GoogleCloudIntegrationsV1alphaTestCaseDatabasePersistencePolicyEnum
     | (string & {})
     | undefined;
+  /** The last modifier's email address. Generated based on the End User Credentials/LOAS role of the user making the call. */
+  lastModifierEmail?: string | undefined;
   /** Output only. Auto-generated primary key. */
   name?: string | undefined;
-  /** Optional. The creator's email address. Generated based on the End User Credentials/LOAS role of the user making the call. */
-  creatorEmail?: string | undefined;
-  /** Required. The display name of test case. */
-  displayName?: string | undefined;
-  /** Auto-generated. */
-  updateTime?: string | undefined;
   /** Optional. Auto-generated. */
   triggerConfig?: GoogleCloudIntegrationsV1alphaTriggerConfig | undefined;
+  /** Optional. Parameters that are expected to be passed to the test case when the test case is triggered. This gives the user the ability to provide default values. This should include all the output variables of the trigger as input variables. */
+  testInputParameters?: GoogleCloudIntegrationsV1alphaIntegrationParameterList | undefined;
+  /** Auto-generated. */
+  createTime?: string | undefined;
+  /** Optional. The edit lock holder's email address. Generated based on the End User Credentials/LOAS role of the user making the call. */
+  lockHolderEmail?: string | undefined;
 }
 export interface CreateProjectsLocationsIntegrationsVersionsTestCasesRequest extends GoogleCloudIntegrationsV1alphaTestCase {
   /** Required. The parent resource where this test case will be created. Format: projects/{project}/locations/{location}/integrations/{integration}/versions/{integration_version} */
@@ -2176,10 +2176,10 @@ export interface CreateProjectsLocationsProductsAuthConfigsRequest extends Googl
   "clientCertificate.encryptedPrivateKey"?: string | Redacted.Redacted<string> | undefined;
   /** 'passphrase' should be left unset if private key is not encrypted. Note that 'passphrase' is not the password for web server, but an extra layer of security to protected private key. */
   "clientCertificate.passphrase"?: string | Redacted.Redacted<string> | undefined;
-  /** Required. "projects/{project}/locations/{location}" format. */
-  parent: string;
   /** The ssl certificate encoded in PEM format. This string must include the begin header and end footer lines. For example, -----BEGIN CERTIFICATE----- MIICTTCCAbagAwIBAgIJAPT0tSKNxan/MA0GCSqGSIb3DQEBCwUAMCoxFzAVBgNV BAoTDkdvb2dsZSBURVNUSU5HMQ8wDQYDVQQDEwZ0ZXN0Q0EwHhcNMTUwMTAxMDAw MDAwWhcNMjUwMTAxMDAwMDAwWjAuMRcwFQYDVQQKEw5Hb29nbGUgVEVTVElORzET MBEGA1UEAwwKam9lQGJhbmFuYTCBnzANBgkqhkiG9w0BAQEFAAOBjQAwgYkCgYEA vDYFgMgxi5W488d9J7UpCInl0NXmZQpJDEHE4hvkaRlH7pnC71H0DLt0/3zATRP1 JzY2+eqBmbGl4/sgZKYv8UrLnNyQNUTsNx1iZAfPUflf5FwgVsai8BM0pUciq1NB xD429VFcrGZNucvFLh72RuRFIKH8WUpiK/iZNFkWhZ0CAwEAAaN3MHUwDgYDVR0P AQH/BAQDAgWgMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAMBgNVHRMB Af8EAjAAMBkGA1UdDgQSBBCVgnFBCWgL/iwCqnGrhTPQMBsGA1UdIwQUMBKAEKey Um2o4k2WiEVA0ldQvNYwDQYJKoZIhvcNAQELBQADgYEAYK986R4E3L1v+Q6esBtW JrUwA9UmJRSQr0N5w3o9XzarU37/bkjOP0Fw0k/A6Vv1n3vlciYfBFaBIam1qRHr 5dMsYf4CZS6w50r7hyzqyrwDoyNxkLnd2PdcHT/sym1QmflsjEs7pejtnohO6N2H wQW6M0H7Zt8claGRla4fKkg= -----END CERTIFICATE----- */
   "clientCertificate.sslCertificate"?: string | undefined;
+  /** Required. "projects/{project}/locations/{location}" format. */
+  parent: string;
 }
 export interface CreateProjectsLocationsProductsCertificatesRequest extends GoogleCloudIntegrationsV1alphaCertificate {
   /** Required. "projects/{project}/locations/{location}" format. */
@@ -2192,31 +2192,31 @@ export interface CreateProjectsLocationsProductsCloudFunctionsRequest extends Go
 export interface CreateProjectsLocationsProductsIntegrationsVersionsRequest extends GoogleCloudIntegrationsV1alphaIntegrationVersion {
   /** Optional. Optional. Indicates if sample workflow should be created. */
   createSampleIntegrations?: boolean | undefined;
-  /** Required. The parent resource where this version will be created. Format: projects/{project}/locations/{location}/integrations/{integration} */
-  parent: string;
   /** Set this flag to true, if draft version is to be created for a brand new integration. False, if the request is for an existing integration. For backward compatibility reasons, even if this flag is set to `false` and no existing integration is found, a new draft integration will still be created. */
   newIntegration?: boolean | undefined;
+  /** Required. The parent resource where this version will be created. Format: projects/{project}/locations/{location}/integrations/{integration} */
+  parent: string;
 }
 /** The SfdcInstance resource use to hold channels and connection config data. */
 export interface GoogleCloudIntegrationsV1alphaSfdcInstance {
-  /** Output only. Time when the instance is created */
-  createTime?: string | undefined;
-  /** Optional. A description of the sfdc instance. */
-  description?: string | undefined;
-  /** Optional. User selected unique name/alias to easily reference an instance. */
-  displayName?: string | undefined;
-  /** Output only. Time when the instance was last updated */
-  updateTime?: string | undefined;
-  /** A list of AuthConfigs that can be tried to open the channel to SFDC */
-  authConfigId?: StringList | undefined;
-  /** The SFDC Org Id. This is defined in salesforce. */
-  sfdcOrgId?: string | undefined;
-  /** Resource name of the SFDC instance projects/{project}/locations/{location}/sfdcInstances/{sfdcInstance}. */
-  name?: string | undefined;
   /** Optional. URL used for API calls after authentication (the login authority is configured within the referenced AuthConfig). */
   serviceAuthority?: string | undefined;
   /** Output only. Time when the instance was deleted. Empty if not deleted. */
   deleteTime?: string | undefined;
+  /** Output only. Time when the instance was last updated */
+  updateTime?: string | undefined;
+  /** A list of AuthConfigs that can be tried to open the channel to SFDC */
+  authConfigId?: StringList | undefined;
+  /** Optional. A description of the sfdc instance. */
+  description?: string | undefined;
+  /** Optional. User selected unique name/alias to easily reference an instance. */
+  displayName?: string | undefined;
+  /** The SFDC Org Id. This is defined in salesforce. */
+  sfdcOrgId?: string | undefined;
+  /** Resource name of the SFDC instance projects/{project}/locations/{location}/sfdcInstances/{sfdcInstance}. */
+  name?: string | undefined;
+  /** Output only. Time when the instance is created */
+  createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsProductsSfdcInstancesRequest extends GoogleCloudIntegrationsV1alphaSfdcInstance {
   /** Required. "projects/{project}/locations/{location}" format. */
@@ -2226,22 +2226,22 @@ export interface CreateProjectsLocationsProductsSfdcInstancesRequest extends Goo
 export interface GoogleCloudIntegrationsV1alphaSfdcChannel {
   /** Optional. Client level unique name/alias to easily reference a channel. */
   displayName?: string | undefined;
-  /** Output only. Time when the channel was last updated */
-  updateTime?: string | undefined;
-  /** Optional. The description for this channel */
-  description?: string | undefined;
-  /** Output only. Time when the channel was deleted. Empty if not deleted. */
-  deleteTime?: string | undefined;
-  /** Output only. Time when the channel is created */
-  createTime?: string | undefined;
   /** Output only. Indicated if a channel has any active integrations referencing it. Set to false when the channel is created, and set to true if there is any integration published with the channel configured in it. */
   isActive?: boolean | undefined;
-  /** Resource name of the SFDC channel projects/{project}/locations/{location}/sfdcInstances/{sfdc_instance}/sfdcChannels/{sfdc_channel}. */
-  name?: string | undefined;
-  /** Output only. Last sfdc messsage replay id for channel */
-  lastReplayId?: string | undefined;
   /** Required. The Channel topic defined by salesforce once an channel is opened */
   channelTopic?: string | undefined;
+  /** Output only. Time when the channel is created */
+  createTime?: string | undefined;
+  /** Optional. The description for this channel */
+  description?: string | undefined;
+  /** Output only. Last sfdc messsage replay id for channel */
+  lastReplayId?: string | undefined;
+  /** Output only. Time when the channel was last updated */
+  updateTime?: string | undefined;
+  /** Output only. Time when the channel was deleted. Empty if not deleted. */
+  deleteTime?: string | undefined;
+  /** Resource name of the SFDC channel projects/{project}/locations/{location}/sfdcInstances/{sfdc_instance}/sfdcChannels/{sfdc_channel}. */
+  name?: string | undefined;
 }
 export interface CreateProjectsLocationsProductsSfdcInstancesSfdcChannelsRequest extends GoogleCloudIntegrationsV1alphaSfdcChannel {
   /** Required. "projects/{project}/locations/{location}" format. */
@@ -2292,12 +2292,12 @@ export type GoogleCloudIntegrationsV1alphaIntegrationVersionTemplateList =
   Array<GoogleCloudIntegrationsV1alphaIntegrationVersionTemplate>;
 /** Define the bundle of the template. */
 export interface GoogleCloudIntegrationsV1alphaTemplateBundle {
+  /** Required. Main integration templates of the template bundle. */
+  integrationVersionTemplate?: GoogleCloudIntegrationsV1alphaIntegrationVersionTemplate | undefined;
   /** Optional. Sub integration templates which would be added along with main integration. */
   subIntegrationVersionTemplates?:
     | GoogleCloudIntegrationsV1alphaIntegrationVersionTemplateList
     | undefined;
-  /** Required. Main integration templates of the template bundle. */
-  integrationVersionTemplate?: GoogleCloudIntegrationsV1alphaIntegrationVersionTemplate | undefined;
 }
 export type GoogleCloudIntegrationsV1alphaTemplateComponentTypeEnum =
   | "TYPE_UNSPECIFIED"
@@ -2306,47 +2306,47 @@ export type GoogleCloudIntegrationsV1alphaTemplateComponentTypeEnum =
   | "CONNECTOR";
 /** Define the components that are present in a template. */
 export interface GoogleCloudIntegrationsV1alphaTemplateComponent {
-  /** Optional. Type of the component. */
-  type?: GoogleCloudIntegrationsV1alphaTemplateComponentTypeEnum | (string & {}) | undefined;
   /** Optional. Name of the component. */
   name?: string | undefined;
+  /** Optional. Type of the component. */
+  type?: GoogleCloudIntegrationsV1alphaTemplateComponentTypeEnum | (string & {}) | undefined;
 }
 export type GoogleCloudIntegrationsV1alphaTemplateComponentList =
   Array<GoogleCloudIntegrationsV1alphaTemplateComponent>;
 /** Defines the template for Application Integration */
 export interface GoogleCloudIntegrationsV1alphaTemplate {
-  /** Required. The name of the template */
-  displayName?: string | undefined;
-  /** Required. Visibility of the template. */
-  visibility?: GoogleCloudIntegrationsV1alphaTemplateVisibilityEnum | (string & {}) | undefined;
-  /** Optional. Number of template usages. */
-  usageCount?: string | undefined;
-  /** Optional. Information on how to use the template. This should contain detailed information about usage of the template. */
-  usageInfo?: string | undefined;
-  /** Optional. Link to template documentation. */
-  docLink?: string | undefined;
-  /** Required. Tags which are used to identify templates. These tags could be for business use case, connectors etc. */
-  tags?: StringList | undefined;
-  /** Optional. Creator of the template. */
-  author?: string | undefined;
-  /** Required. Categories associated with the Template. The categories listed below will be utilized for the Template listing. */
-  categories?: GoogleCloudIntegrationsV1alphaTemplateCategoriesItemEnumList | undefined;
-  /** Output only. Auto-generated. */
-  createTime?: string | undefined;
   /** Optional. Description of the template. The length should not be more than 255 characters */
   description?: string | undefined;
-  /** Output only. Auto-generated */
-  updateTime?: string | undefined;
-  /** Required. Resource names with which the template is shared for example ProjectNumber/Ord id */
-  sharedWith?: StringList | undefined;
-  /** Required. Bundle which is part of the templates. The template entities in the bundle would be converted to an actual entity. */
-  templateBundle?: GoogleCloudIntegrationsV1alphaTemplateBundle | undefined;
-  /** Optional. Components being used in the template. This could be used to categorize and filter. */
-  components?: GoogleCloudIntegrationsV1alphaTemplateComponentList | undefined;
-  /** Optional. Time the template was last used. */
-  lastUsedTime?: string | undefined;
   /** Identifier. Resource name of the template. */
   name?: string | undefined;
+  /** Required. Visibility of the template. */
+  visibility?: GoogleCloudIntegrationsV1alphaTemplateVisibilityEnum | (string & {}) | undefined;
+  /** Required. The name of the template */
+  displayName?: string | undefined;
+  /** Optional. Number of template usages. */
+  usageCount?: string | undefined;
+  /** Required. Categories associated with the Template. The categories listed below will be utilized for the Template listing. */
+  categories?: GoogleCloudIntegrationsV1alphaTemplateCategoriesItemEnumList | undefined;
+  /** Optional. Time the template was last used. */
+  lastUsedTime?: string | undefined;
+  /** Required. Bundle which is part of the templates. The template entities in the bundle would be converted to an actual entity. */
+  templateBundle?: GoogleCloudIntegrationsV1alphaTemplateBundle | undefined;
+  /** Optional. Link to template documentation. */
+  docLink?: string | undefined;
+  /** Output only. Auto-generated. */
+  createTime?: string | undefined;
+  /** Required. Resource names with which the template is shared for example ProjectNumber/Ord id */
+  sharedWith?: StringList | undefined;
+  /** Optional. Components being used in the template. This could be used to categorize and filter. */
+  components?: GoogleCloudIntegrationsV1alphaTemplateComponentList | undefined;
+  /** Optional. Creator of the template. */
+  author?: string | undefined;
+  /** Output only. Auto-generated */
+  updateTime?: string | undefined;
+  /** Required. Tags which are used to identify templates. These tags could be for business use case, connectors etc. */
+  tags?: StringList | undefined;
+  /** Optional. Information on how to use the template. This should contain detailed information about usage of the template. */
+  usageInfo?: string | undefined;
 }
 export interface CreateProjectsLocationsTemplatesRequest extends GoogleCloudIntegrationsV1alphaTemplate {
   /** Required. "projects/{project}/locations/{location}" format. */
@@ -2422,10 +2422,10 @@ export type DownloadJsonPackageProjectsLocationsIntegrationsVersionsFilesEnumLis
   DownloadJsonPackageProjectsLocationsIntegrationsVersionsFilesEnum | (string & {})
 >;
 export interface DownloadJsonPackageProjectsLocationsIntegrationsVersionsRequest {
-  /** Required. Integration version name Format: projects/{project}/locations/{location}/integrations/{integration}/versions/{version} */
-  name: string;
   /** Optional. Integration related file to download like Integration Version, Config variable, testcase etc. */
   files?: DownloadJsonPackageProjectsLocationsIntegrationsVersionsFilesEnumList | undefined;
+  /** Required. Integration version name Format: projects/{project}/locations/{location}/integrations/{integration}/versions/{version} */
+  name: string;
 }
 export type GoogleCloudIntegrationsV1alphaFileTypeEnum =
   | "INTEGRATION_FILE_UNSPECIFIED"
@@ -2433,12 +2433,12 @@ export type GoogleCloudIntegrationsV1alphaFileTypeEnum =
   | "INTEGRATION_CONFIG_VARIABLES";
 /** To store Integration version related file i.e. Integration Version, Config variable etc. */
 export interface GoogleCloudIntegrationsV1alphaFile {
+  /** Integration version config file */
+  integrationConfig?: DocumentMap | undefined;
   /** File information like Integration version, Integration Config variables etc. */
   type?: GoogleCloudIntegrationsV1alphaFileTypeEnum | undefined;
   /** Integration version */
   integrationVersion?: GoogleCloudIntegrationsV1alphaIntegrationVersion | undefined;
-  /** Integration version config file */
-  integrationConfig?: DocumentMap | undefined;
 }
 export type GoogleCloudIntegrationsV1alphaFileList = Array<GoogleCloudIntegrationsV1alphaFile>;
 /** Response for DownloadJsonPackage. */
@@ -2468,10 +2468,10 @@ export type DownloadProjectsLocationsIntegrationsVersionsFileFormatEnum =
   | "YAML"
   | "WORKFLOW_TEXTPROTO";
 export interface DownloadProjectsLocationsIntegrationsVersionsRequest {
-  /** Required. The version to download. Format: projects/{project}/locations/{location}/integrations/{integration}/versions/{version} */
-  name: string;
   /** Optional. Integration related file to download like Integration Json, Config variable, testcase etc. */
   files?: DownloadProjectsLocationsIntegrationsVersionsFilesEnumList | undefined;
+  /** Required. The version to download. Format: projects/{project}/locations/{location}/integrations/{integration}/versions/{version} */
+  name: string;
   /** File format for download request. */
   fileFormat?:
     | DownloadProjectsLocationsIntegrationsVersionsFileFormatEnum
@@ -2484,10 +2484,10 @@ export type GoogleCloudIntegrationsV1alphaSerializedFileFileEnum =
   | "INTEGRATION_CONFIG_VARIABLES";
 /** To store string representation of Integration file. */
 export interface GoogleCloudIntegrationsV1alphaSerializedFile {
-  /** File information like Integration version, Integration Config variables etc. */
-  file?: GoogleCloudIntegrationsV1alphaSerializedFileFileEnum | undefined;
   /** String representation of the file content. */
   content?: string | undefined;
+  /** File information like Integration version, Integration Config variables etc. */
+  file?: GoogleCloudIntegrationsV1alphaSerializedFileFileEnum | undefined;
 }
 export type GoogleCloudIntegrationsV1alphaSerializedFileList =
   Array<GoogleCloudIntegrationsV1alphaSerializedFile>;
@@ -2539,10 +2539,10 @@ export interface DownloadProjectsLocationsProductsIntegrationsVersionsRequest {
     | DownloadProjectsLocationsProductsIntegrationsVersionsFileFormatEnum
     | (string & {})
     | undefined;
-  /** Optional. Integration related file to download like Integration Json, Config variable, testcase etc. */
-  files?: DownloadProjectsLocationsProductsIntegrationsVersionsFilesEnumList | undefined;
   /** Required. The version to download. Format: projects/{project}/locations/{location}/integrations/{integration}/versions/{version} */
   name: string;
+  /** Optional. Integration related file to download like Integration Json, Config variable, testcase etc. */
+  files?: DownloadProjectsLocationsProductsIntegrationsVersionsFilesEnumList | undefined;
 }
 export type DownloadProjectsLocationsTemplatesFileFormatEnum =
   | "FILE_FORMAT_UNSPECIFIED"
@@ -2550,10 +2550,10 @@ export type DownloadProjectsLocationsTemplatesFileFormatEnum =
   | "YAML"
   | "WORKFLOW_TEXTPROTO";
 export interface DownloadProjectsLocationsTemplatesRequest {
-  /** Required. File format for download request. */
-  fileFormat?: DownloadProjectsLocationsTemplatesFileFormatEnum | (string & {}) | undefined;
   /** Required. The template to download. Format: projects/{project}/locations/{location}/template/{template_id} */
   name: string;
+  /** Required. File format for download request. */
+  fileFormat?: DownloadProjectsLocationsTemplatesFileFormatEnum | (string & {}) | undefined;
 }
 /** Response for DownloadTemplate. */
 export interface GoogleCloudIntegrationsV1alphaDownloadTemplateResponse {
@@ -2582,20 +2582,20 @@ export type GoogleCloudIntegrationsV1alphaValueTypeMap = {
 };
 /** The request for executing an integration. */
 export interface GoogleCloudIntegrationsV1alphaExecuteIntegrationsRequest {
-  /** Optional. Flag to determine how to should propagate errors. If this flag is set to be true, it will not throw an exception. Instead, it will return a {@link ExecuteIntegrationsResponse} with an execution id and error messages as PostWithTriggerIdExecutionException in {@link EventParameters}. The flag is set to be false by default. */
-  doNotPropagateError?: boolean | undefined;
-  /** Optional. The id of the ON_HOLD execution to be resumed. */
-  executionId?: string | undefined;
   /** Optional. Parameters are a part of Event and can be used to communicate between different tasks that are part of the same integration execution. */
   parameterEntries?: EnterpriseCrmFrontendsEventbusProtoParameterEntryList | undefined;
   /** Required. Matched against all {@link TriggerConfig}s across all integrations. i.e. TriggerConfig.trigger_id.equals(trigger_id). The trigger_id is in the format of `api_trigger/TRIGGER_NAME`. */
   triggerId?: string | undefined;
-  /** Optional. This is used to de-dup incoming request: if the duplicate request was detected, the response from the previous execution is returned. */
-  requestId?: string | undefined;
-  /** Optional. Input parameters used by integration execution. */
-  inputParameters?: GoogleCloudIntegrationsV1alphaValueTypeMap | undefined;
+  /** Optional. The id of the ON_HOLD execution to be resumed. */
+  executionId?: string | undefined;
+  /** Optional. Flag to determine how to should propagate errors. If this flag is set to be true, it will not throw an exception. Instead, it will return a {@link ExecuteIntegrationsResponse} with an execution id and error messages as PostWithTriggerIdExecutionException in {@link EventParameters}. The flag is set to be false by default. */
+  doNotPropagateError?: boolean | undefined;
   /** Optional. Passed in as parameters to each integration execution. Redacted */
   parameters?: EnterpriseCrmFrontendsEventbusProtoEventParameters | undefined;
+  /** Optional. Input parameters used by integration execution. */
+  inputParameters?: GoogleCloudIntegrationsV1alphaValueTypeMap | undefined;
+  /** Optional. This is used to de-dup incoming request: if the duplicate request was detected, the response from the previous execution is returned. */
+  requestId?: string | undefined;
 }
 export interface ExecuteProjectsLocationsIntegrationsRequest extends GoogleCloudIntegrationsV1alphaExecuteIntegrationsRequest {
   /** Required. The integration resource name. */
@@ -2603,18 +2603,18 @@ export interface ExecuteProjectsLocationsIntegrationsRequest extends GoogleCloud
 }
 /** The response for executing an integration. */
 export interface GoogleCloudIntegrationsV1alphaExecuteIntegrationsResponse {
-  /** Is true if any execution in the integration failed. False otherwise. */
-  executionFailed?: boolean | undefined;
   /** OUTPUT parameters in format of Map. Where Key is the name of the parameter. Note: Name of the system generated parameters are wrapped by backtick(`) to distinguish them from the user defined parameters. */
   outputParameters?: DocumentMap | undefined;
-  /** The id of the execution corresponding to this run of integration. */
-  executionId?: string | undefined;
-  /** Details for the integration that were executed. */
-  eventParameters?: EnterpriseCrmFrontendsEventbusProtoEventParameters | undefined;
   /** Parameters are a part of Event and can be used to communicate between different tasks that are part of the same integration execution. */
   parameterEntries?: EnterpriseCrmFrontendsEventbusProtoParameterEntryList | undefined;
   /** Optional. OUTPUT parameters from integration execution. */
   parameters?: GoogleCloudIntegrationsV1alphaValueTypeMap | undefined;
+  /** The id of the execution corresponding to this run of integration. */
+  executionId?: string | undefined;
+  /** Is true if any execution in the integration failed. False otherwise. */
+  executionFailed?: boolean | undefined;
+  /** Details for the integration that were executed. */
+  eventParameters?: EnterpriseCrmFrontendsEventbusProtoEventParameters | undefined;
 }
 /** Request for ExecuteTestCases. */
 export type GoogleCloudIntegrationsV1alphaExecuteTestCasesRequest =
@@ -2637,27 +2637,27 @@ export type GoogleCloudIntegrationsV1alphaAssertionResultStatusEnum =
 export interface GoogleCloudIntegrationsV1alphaAssertionResult {
   /** Status of assertion to signify if the assertion succeeded or failed */
   status?: GoogleCloudIntegrationsV1alphaAssertionResultStatusEnum | undefined;
-  /** Task number of task where the assertion was run. */
-  taskNumber?: string | undefined;
-  /** Details of the assertion failure */
-  failureMessage?: string | undefined;
-  /** Assertion that was run. */
-  assertion?: GoogleCloudIntegrationsV1alphaAssertion | undefined;
   /** Task name of task where the assertion was run. */
   taskName?: string | undefined;
+  /** Task number of task where the assertion was run. */
+  taskNumber?: string | undefined;
+  /** Assertion that was run. */
+  assertion?: GoogleCloudIntegrationsV1alphaAssertion | undefined;
+  /** Details of the assertion failure */
+  failureMessage?: string | undefined;
 }
 export type GoogleCloudIntegrationsV1alphaAssertionResultList =
   Array<GoogleCloudIntegrationsV1alphaAssertionResult>;
 /** The response for executing a functional test. */
 export interface GoogleCloudIntegrationsV1alphaExecuteTestCaseResponse {
-  /** OUTPUT parameters in format of Map. Where Key is the name of the parameter. Note: Name of the system generated parameters are wrapped by backtick(`) to distinguish them from the user defined parameters. */
-  outputParameters?: DocumentMap | undefined;
+  /** The id of the execution corresponding to this run of integration. */
+  executionId?: string | undefined;
   /** State of the test case execution */
   testExecutionState?:
     | GoogleCloudIntegrationsV1alphaExecuteTestCaseResponseTestExecutionStateEnum
     | undefined;
-  /** The id of the execution corresponding to this run of integration. */
-  executionId?: string | undefined;
+  /** OUTPUT parameters in format of Map. Where Key is the name of the parameter. Note: Name of the system generated parameters are wrapped by backtick(`) to distinguish them from the user defined parameters. */
+  outputParameters?: DocumentMap | undefined;
   /** Results of each assertions ran during execution of test case. */
   assertionResults?: GoogleCloudIntegrationsV1alphaAssertionResultList | undefined;
 }
@@ -2681,29 +2681,29 @@ export interface ExecuteTestProjectsLocationsIntegrationsVersionsTestCasesReques
   /** Required. Test case resource name */
   testCaseName: string;
 }
-/** List of API triggerID and their workflow resource name. */
-export interface GoogleCloudIntegrationsV1alphaApiTriggerResource {
-  /** Required. Trigger Id of the API trigger(s) in the integration */
-  triggerId?: StringList | undefined;
-  /** Required. Integration where the API is published */
-  integrationResource?: string | undefined;
-}
-export type GoogleCloudIntegrationsV1alphaApiTriggerResourceList =
-  Array<GoogleCloudIntegrationsV1alphaApiTriggerResource>;
 export type GoogleCloudIntegrationsV1alphaGenerateOpenApiSpecRequestFileFormatEnum =
   | "FILE_FORMAT_UNSPECIFIED"
   | "JSON"
   | "YAML"
   | "WORKFLOW_TEXTPROTO";
+/** List of API triggerID and their workflow resource name. */
+export interface GoogleCloudIntegrationsV1alphaApiTriggerResource {
+  /** Required. Integration where the API is published */
+  integrationResource?: string | undefined;
+  /** Required. Trigger Id of the API trigger(s) in the integration */
+  triggerId?: StringList | undefined;
+}
+export type GoogleCloudIntegrationsV1alphaApiTriggerResourceList =
+  Array<GoogleCloudIntegrationsV1alphaApiTriggerResource>;
 /** Request for GenerateOpenApiSpec. */
 export interface GoogleCloudIntegrationsV1alphaGenerateOpenApiSpecRequest {
-  /** Required. List of api triggers */
-  apiTriggerResources?: GoogleCloudIntegrationsV1alphaApiTriggerResourceList | undefined;
   /** Required. File format for generated spec. */
   fileFormat?:
     | GoogleCloudIntegrationsV1alphaGenerateOpenApiSpecRequestFileFormatEnum
     | (string & {})
     | undefined;
+  /** Required. List of api triggers */
+  apiTriggerResources?: GoogleCloudIntegrationsV1alphaApiTriggerResourceList | undefined;
 }
 export interface GenerateOpenApiSpecProjectsLocationsRequest extends GoogleCloudIntegrationsV1alphaGenerateOpenApiSpecRequest {
   /** Required. Project and location from which the integrations should be fetched. Format: projects/{project}/location/{location} */
@@ -2716,16 +2716,16 @@ export interface GoogleCloudIntegrationsV1alphaGenerateOpenApiSpecResponse {
 }
 export type GenerateTokenCallbackProductEnum = "UNSPECIFIED_PRODUCT" | "IP" | "APIGEE" | "SECURITY";
 export interface GenerateTokenCallbackRequest {
-  /** The auth code for the given request */
-  code?: string | undefined;
-  /** The auth config id for the given request */
-  state?: string | undefined;
-  /** Which product sends the request */
-  product?: GenerateTokenCallbackProductEnum | (string & {}) | undefined;
-  /** The gcp project id of the request */
-  gcpProjectId?: string | undefined;
   /** Redirect uri of the auth code request */
   redirectUri?: string | undefined;
+  /** The gcp project id of the request */
+  gcpProjectId?: string | undefined;
+  /** The auth config id for the given request */
+  state?: string | undefined;
+  /** The auth code for the given request */
+  code?: string | undefined;
+  /** Which product sends the request */
+  product?: GenerateTokenCallbackProductEnum | (string & {}) | undefined;
 }
 /** Returns success or error message */
 export interface GoogleCloudIntegrationsV1alphaGenerateTokenResponse {
@@ -2768,47 +2768,47 @@ export interface GetClientsProjectsLocationsRequest {
   /** Required. Required: The ID of the GCP Project to be provisioned. */
   parent: string;
 }
-export type GoogleCloudIntegrationsV1alphaClientConfigClientStateEnum =
-  | "CLIENT_STATE_UNSPECIFIED"
-  | "CLIENT_STATE_ACTIVE"
-  | "CLIENT_STATE_DISABLED";
 export type GoogleCloudIntegrationsV1alphaClientConfigBillingTypeEnum =
   | "BILLING_TYPE_UNSPECIFIED"
   | "BILLING_TYPE_APIGEE_TRIALS"
   | "BILLING_TYPE_APIGEE_SUBSCRIPTION"
   | "BILLING_TYPE_PAYG";
+export type GoogleCloudIntegrationsV1alphaClientConfigClientStateEnum =
+  | "CLIENT_STATE_UNSPECIFIED"
+  | "CLIENT_STATE_ACTIVE"
+  | "CLIENT_STATE_DISABLED";
 /** The configuration information for the Client */
 export interface GoogleCloudIntegrationsV1alphaClientConfig {
-  /** Optional. */
-  enableVariableMasking?: boolean | undefined;
-  /** Optional. Indicates the client enables internal IP feature, this is applicable for internal clients only. */
-  enableInternalIp?: boolean | undefined;
-  /** Indicates the activity state the client */
-  clientState?: GoogleCloudIntegrationsV1alphaClientConfigClientStateEnum | undefined;
-  /** The region the client is linked to. */
-  region?: string | undefined;
-  /** The service agent associated with this client */
-  p4ServiceAccount?: string | undefined;
   /** Indicates the billing type of the client */
   billingType?: GoogleCloudIntegrationsV1alphaClientConfigBillingTypeEnum | undefined;
-  cloudKmsConfig?: GoogleCloudIntegrationsV1alphaCloudKmsConfig | undefined;
-  runAsServiceAccount?: string | undefined;
+  /** The region the client is linked to. */
+  region?: string | undefined;
   /** Description of what the client is used for */
   description?: string | undefined;
-  /** The timestamp when the client was first created. */
-  createTime?: string | undefined;
-  /** Globally unique ID (project_id + region) */
-  id?: string | undefined;
-  /** Optional. Customer configuration information for the given client. */
-  customerConfig?: GoogleCloudIntegrationsV1alphaCustomerConfig | undefined;
-  /** The GCP project id of the client associated with */
-  projectId?: string | undefined;
-  /** Optional. */
-  enableManagedAiFeatures?: boolean | undefined;
-  /** Optional. */
-  enableHttpCall?: boolean | undefined;
   /** Optional. Indicates the client is provisioned with CMEK or GMEK. */
   isGmek?: boolean | undefined;
+  /** Indicates the activity state the client */
+  clientState?: GoogleCloudIntegrationsV1alphaClientConfigClientStateEnum | undefined;
+  /** The service agent associated with this client */
+  p4ServiceAccount?: string | undefined;
+  /** Optional. Customer configuration information for the given client. */
+  customerConfig?: GoogleCloudIntegrationsV1alphaCustomerConfig | undefined;
+  /** Optional. */
+  enableManagedAiFeatures?: boolean | undefined;
+  /** The GCP project id of the client associated with */
+  projectId?: string | undefined;
+  /** The timestamp when the client was first created. */
+  createTime?: string | undefined;
+  /** Optional. Indicates the client enables internal IP feature, this is applicable for internal clients only. */
+  enableInternalIp?: boolean | undefined;
+  runAsServiceAccount?: string | undefined;
+  cloudKmsConfig?: GoogleCloudIntegrationsV1alphaCloudKmsConfig | undefined;
+  /** Optional. */
+  enableHttpCall?: boolean | undefined;
+  /** Optional. */
+  enableVariableMasking?: boolean | undefined;
+  /** Globally unique ID (project_id + region) */
+  id?: string | undefined;
 }
 /** Response for the GetClient rpc */
 export interface GoogleCloudIntegrationsV1alphaGetClientResponse {
@@ -2838,96 +2838,6 @@ export interface GetProjectsLocationsIntegrationsExecutionsRequest {
   /** Required. The execution resource name. Format: projects/{gcp_project_id}/locations/{location}/products/{product}/integrations/{integration_id}/executions/{execution_id} */
   name: string;
 }
-/** Status for the execution attempt. */
-export interface GoogleCloudIntegrationsV1alphaAttemptStats {
-  /** The end time of the integration execution for current attempt. */
-  endTime?: string | undefined;
-  /** The start time of the integration execution for current attempt. This could be in the future if it's been scheduled. */
-  startTime?: string | undefined;
-}
-export type GoogleCloudIntegrationsV1alphaAttemptStatsList =
-  Array<GoogleCloudIntegrationsV1alphaAttemptStats>;
-export type GoogleCloudIntegrationsV1alphaExecutionDetailsStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "PENDING"
-  | "PROCESSING"
-  | "SUCCEEDED"
-  | "FAILED"
-  | "CANCELLED"
-  | "RETRY_ON_HOLD"
-  | "SUSPENDED";
-export type GoogleCloudIntegrationsV1alphaTaskExecutionDetailsTaskExecutionStateEnum =
-  | "TASK_EXECUTION_STATE_UNSPECIFIED"
-  | "PENDING_EXECUTION"
-  | "IN_PROCESS"
-  | "SUCCEED"
-  | "FAILED"
-  | "FATAL"
-  | "RETRY_ON_HOLD"
-  | "SKIPPED"
-  | "CANCELLED"
-  | "PENDING_ROLLBACK"
-  | "ROLLBACK_IN_PROCESS"
-  | "ROLLEDBACK"
-  | "SUSPENDED";
-/** Contains the details of the execution of this task. */
-export interface GoogleCloudIntegrationsV1alphaTaskExecutionDetails {
-  /** The execution state of this task. */
-  taskExecutionState?:
-    | GoogleCloudIntegrationsV1alphaTaskExecutionDetailsTaskExecutionStateEnum
-    | undefined;
-  /** Status for the current task execution attempt. */
-  taskAttemptStats?: GoogleCloudIntegrationsV1alphaAttemptStatsList | undefined;
-  /** Pointer to the task config it used for execution. */
-  taskNumber?: string | undefined;
-}
-export type GoogleCloudIntegrationsV1alphaTaskExecutionDetailsList =
-  Array<GoogleCloudIntegrationsV1alphaTaskExecutionDetails>;
-/** Metadata of the execution snapshot. */
-export interface GoogleCloudIntegrationsV1alphaExecutionSnapshotExecutionSnapshotMetadata {
-  /** Ancestor task number for the task(it will only be non-empty if the task is under 'private workflow') */
-  ancestorTaskNumbers?: StringList | undefined;
-  /** The direct integration which the event execution snapshots belongs to */
-  integrationName?: string | undefined;
-  /** the task label associated with this snapshot. Could be empty. */
-  taskLabel?: string | undefined;
-  /** the execution attempt number this snapshot belongs to. */
-  executionAttempt?: number | undefined;
-  /** the task attempt number this snapshot belongs to. */
-  taskAttempt?: number | undefined;
-  /** The task number associated with this snapshot. */
-  taskNumber?: string | undefined;
-  /** the task name associated with this snapshot. */
-  task?: string | undefined;
-  /** Ancestor iteration number for the task(it will only be non-empty if the task is under 'private workflow') */
-  ancestorIterationNumbers?: StringList | undefined;
-}
-/** Contains the snapshot of the execution for a given checkpoint. */
-export interface GoogleCloudIntegrationsV1alphaExecutionSnapshot {
-  /** Parameters used during the execution. */
-  params?: GoogleCloudIntegrationsV1alphaValueTypeMap | undefined;
-  /** Indicates "after which checkpoint task's execution" this snapshot is taken. */
-  checkpointTaskNumber?: string | undefined;
-  /** All of the task execution details at the given point of time. */
-  taskExecutionDetails?: GoogleCloudIntegrationsV1alphaTaskExecutionDetailsList | undefined;
-  /** Metadata of the execution snapshot. */
-  executionSnapshotMetadata?:
-    | GoogleCloudIntegrationsV1alphaExecutionSnapshotExecutionSnapshotMetadata
-    | undefined;
-}
-export type GoogleCloudIntegrationsV1alphaExecutionSnapshotList =
-  Array<GoogleCloudIntegrationsV1alphaExecutionSnapshot>;
-/** Contains the details of the execution info: this includes the tasks execution details plus the event execution statistics. */
-export interface GoogleCloudIntegrationsV1alphaExecutionDetails {
-  /** List of Start and end time of the execution attempts. */
-  attemptStats?: GoogleCloudIntegrationsV1alphaAttemptStatsList | undefined;
-  /** Status of the execution. */
-  state?: GoogleCloudIntegrationsV1alphaExecutionDetailsStateEnum | undefined;
-  /** Total size of all event_execution_snapshots for an execution */
-  eventExecutionSnapshotsSize?: string | undefined;
-  /** List of snapshots taken during the execution. */
-  executionSnapshots?: GoogleCloudIntegrationsV1alphaExecutionSnapshotList | undefined;
-}
 /** Contains the combined condition calculation results. */
 export interface EnterpriseCrmEventbusProtoConditionResult {
   /** the current task number. */
@@ -2939,6 +2849,24 @@ export interface EnterpriseCrmEventbusProtoConditionResult {
 }
 export type EnterpriseCrmEventbusProtoConditionResultList =
   Array<EnterpriseCrmEventbusProtoConditionResult>;
+export interface EnterpriseCrmEventbusProtoEventExecutionSnapshotEventExecutionSnapshotMetadata {
+  /** the task label associated with this snapshot. Could be empty. */
+  taskLabel?: string | undefined;
+  /** Ancestor iteration number for the task(it will only be non-empty if the task is under 'private workflow') */
+  ancestorIterationNumbers?: StringList | undefined;
+  /** the task name associated with this snapshot. Could be empty. */
+  taskName?: string | undefined;
+  /** The task number associated with this snapshot. Could be empty. */
+  taskNumber?: string | undefined;
+  /** the task attempt number this snapshot belongs to. Could be empty. */
+  taskAttemptNum?: number | undefined;
+  /** Ancestor task number for the task(it will only be non-empty if the task is under 'private workflow') */
+  ancestorTaskNumbers?: StringList | undefined;
+  /** the event attempt number this snapshot belongs to. */
+  eventAttemptNum?: number | undefined;
+  /** The direct integration which the event execution snapshots belongs to */
+  integrationName?: string | undefined;
+}
 export type EnterpriseCrmEventbusProtoTaskExecutionDetailsTaskExecutionStateEnum =
   | "UNSPECIFIED"
   | "PENDING_EXECUTION"
@@ -2954,10 +2882,10 @@ export type EnterpriseCrmEventbusProtoTaskExecutionDetailsTaskExecutionStateEnum
   | "ROLLEDBACK"
   | "SUSPENDED";
 export interface EnterpriseCrmEventbusProtoTaskExecutionDetailsTaskAttemptStats {
-  /** The start time of the task execution for current attempt. This could be in the future if it's been scheduled. */
-  startTime?: string | undefined;
   /** The end time of the task execution for current attempt. */
   endTime?: string | undefined;
+  /** The start time of the task execution for current attempt. This could be in the future if it's been scheduled. */
+  startTime?: string | undefined;
 }
 export type EnterpriseCrmEventbusProtoTaskExecutionDetailsTaskAttemptStatsList =
   Array<EnterpriseCrmEventbusProtoTaskExecutionDetailsTaskAttemptStats>;
@@ -2966,64 +2894,54 @@ export interface EnterpriseCrmEventbusProtoTaskExecutionDetails {
   taskExecutionState?:
     | EnterpriseCrmEventbusProtoTaskExecutionDetailsTaskExecutionStateEnum
     | undefined;
-  /** Indicates whether the task was skipped on failure. Only relevant if the task is in SKIPPED state. */
-  skippedOnFailure?: boolean | undefined;
   taskAttemptStats?: EnterpriseCrmEventbusProtoTaskExecutionDetailsTaskAttemptStatsList | undefined;
   /** Pointer to the task config it used for execution. */
   taskNumber?: string | undefined;
+  /** Indicates whether the task was skipped on failure. Only relevant if the task is in SKIPPED state. */
+  skippedOnFailure?: boolean | undefined;
 }
 export type EnterpriseCrmEventbusProtoTaskExecutionDetailsList =
   Array<EnterpriseCrmEventbusProtoTaskExecutionDetails>;
-export interface EnterpriseCrmEventbusProtoEventExecutionSnapshotEventExecutionSnapshotMetadata {
-  /** the task name associated with this snapshot. Could be empty. */
-  taskName?: string | undefined;
-  /** Ancestor task number for the task(it will only be non-empty if the task is under 'private workflow') */
-  ancestorTaskNumbers?: StringList | undefined;
-  /** the task attempt number this snapshot belongs to. Could be empty. */
-  taskAttemptNum?: number | undefined;
-  /** the event attempt number this snapshot belongs to. */
-  eventAttemptNum?: number | undefined;
-  /** the task label associated with this snapshot. Could be empty. */
-  taskLabel?: string | undefined;
-  /** The direct integration which the event execution snapshots belongs to */
-  integrationName?: string | undefined;
-  /** The task number associated with this snapshot. Could be empty. */
-  taskNumber?: string | undefined;
-  /** Ancestor iteration number for the task(it will only be non-empty if the task is under 'private workflow') */
-  ancestorIterationNumbers?: StringList | undefined;
-}
 /** Contains the snapshot of the event execution for a given checkpoint. Next available id: 15 */
 export interface EnterpriseCrmEventbusProtoEventExecutionSnapshot {
   /** The parameters in Event object that differs from last snapshot. */
   diffParams?: EnterpriseCrmEventbusProtoEventParameters | undefined;
-  /** Client that the execution snapshot is associated to. */
-  clientId?: string | undefined;
-  /** Indicates when this snapshot is taken. */
-  snapshotTime?: string | undefined;
-  /** Auto-generated. Used as primary key for EventExecutionSnapshots table. */
-  eventExecutionSnapshotId?: string | undefined;
-  /** Name of the workflow this event execution snapshot belongs to. */
-  workflowName?: string | undefined;
   /** All of the computed conditions that been calculated. */
   conditionResults?: EnterpriseCrmEventbusProtoConditionResultList | undefined;
-  /** All of the task execution details at the given point of time. */
-  taskExecutionDetails?: EnterpriseCrmEventbusProtoTaskExecutionDetailsList | undefined;
-  /** The parameters in Event object. */
-  eventParams?: EnterpriseCrmEventbusProtoEventParameters | undefined;
-  /** The task name associated with this snapshot. Could be empty. */
-  taskName?: string | undefined;
-  /** indicate whether snapshot exceeded maximum size before clean up */
-  exceedMaxSize?: boolean | undefined;
-  /** Indicates "right after which checkpoint task's execution" this snapshot is taken. */
-  checkpointTaskNumber?: string | undefined;
-  /** Points to the event execution info this snapshot belongs to. */
-  eventExecutionInfoId?: string | undefined;
+  /** Client that the execution snapshot is associated to. */
+  clientId?: string | undefined;
   eventExecutionSnapshotMetadata?:
     | EnterpriseCrmEventbusProtoEventExecutionSnapshotEventExecutionSnapshotMetadata
     | undefined;
+  /** The task name associated with this snapshot. Could be empty. */
+  taskName?: string | undefined;
+  /** Indicates when this snapshot is taken. */
+  snapshotTime?: string | undefined;
+  /** Name of the workflow this event execution snapshot belongs to. */
+  workflowName?: string | undefined;
+  /** indicate whether snapshot exceeded maximum size before clean up */
+  exceedMaxSize?: boolean | undefined;
+  /** The parameters in Event object. */
+  eventParams?: EnterpriseCrmEventbusProtoEventParameters | undefined;
+  /** Indicates "right after which checkpoint task's execution" this snapshot is taken. */
+  checkpointTaskNumber?: string | undefined;
+  /** All of the task execution details at the given point of time. */
+  taskExecutionDetails?: EnterpriseCrmEventbusProtoTaskExecutionDetailsList | undefined;
+  /** Points to the event execution info this snapshot belongs to. */
+  eventExecutionInfoId?: string | undefined;
+  /** Auto-generated. Used as primary key for EventExecutionSnapshots table. */
+  eventExecutionSnapshotId?: string | undefined;
 }
 export type EnterpriseCrmEventbusProtoEventExecutionSnapshotList =
   Array<EnterpriseCrmEventbusProtoEventExecutionSnapshot>;
+export interface EnterpriseCrmEventbusProtoEventExecutionDetailsEventAttemptStats {
+  /** The start time of the event execution for current attempt. This could be in the future if it's been scheduled. */
+  startTime?: string | undefined;
+  /** The end time of the event execution for current attempt. */
+  endTime?: string | undefined;
+}
+export type EnterpriseCrmEventbusProtoEventExecutionDetailsEventAttemptStatsList =
+  Array<EnterpriseCrmEventbusProtoEventExecutionDetailsEventAttemptStats>;
 export type EnterpriseCrmEventbusProtoEventExecutionDetailsEventExecutionStateEnum =
   | "UNSPECIFIED"
   | "ON_HOLD"
@@ -3033,44 +2951,125 @@ export type EnterpriseCrmEventbusProtoEventExecutionDetailsEventExecutionStateEn
   | "CANCELED"
   | "RETRY_ON_HOLD"
   | "SUSPENDED";
-export interface EnterpriseCrmEventbusProtoEventExecutionDetailsEventAttemptStats {
-  /** The start time of the event execution for current attempt. This could be in the future if it's been scheduled. */
-  startTime?: string | undefined;
-  /** The end time of the event execution for current attempt. */
-  endTime?: string | undefined;
-}
-export type EnterpriseCrmEventbusProtoEventExecutionDetailsEventAttemptStatsList =
-  Array<EnterpriseCrmEventbusProtoEventExecutionDetailsEventAttemptStats>;
 /** Contains the details of the execution info of this event: this includes the tasks execution details plus the event execution statistics. Next available id: 12 */
 export interface EnterpriseCrmEventbusProtoEventExecutionDetails {
-  /** Total size of all event_execution_snapshots for an execution */
-  eventExecutionSnapshotsSize?: string | undefined;
-  /** Indicates the number of times the execution has restarted from the beginning. */
-  eventRetriesFromBeginningCount?: number | undefined;
-  /** The network address (aka. bns address) that indicates where the event executor is running. */
-  networkAddress?: string | undefined;
   /** Next scheduled execution time in case the execution status was RETRY_ON_HOLD. */
   nextExecutionTime?: string | undefined;
-  eventExecutionSnapshot?: EnterpriseCrmEventbusProtoEventExecutionSnapshotList | undefined;
-  eventExecutionState?:
-    | EnterpriseCrmEventbusProtoEventExecutionDetailsEventExecutionStateEnum
-    | undefined;
-  eventAttemptStats?:
-    | EnterpriseCrmEventbusProtoEventExecutionDetailsEventAttemptStatsList
-    | undefined;
   /** Used internally and shouldn't be exposed to users. A counter for the cron job to record how many times this event is in in_process state but don't have a lock consecutively/ */
   ryeLockUnheldCount?: number | undefined;
   /** If the execution is manually canceled, this field will contain the reason for cancellation. */
   cancelReason?: string | undefined;
+  eventExecutionSnapshot?: EnterpriseCrmEventbusProtoEventExecutionSnapshotList | undefined;
+  eventAttemptStats?:
+    | EnterpriseCrmEventbusProtoEventExecutionDetailsEventAttemptStatsList
+    | undefined;
+  /** The network address (aka. bns address) that indicates where the event executor is running. */
+  networkAddress?: string | undefined;
   /** The log file path (aka. cns address) for this event. */
   logFilePath?: string | undefined;
+  /** Indicates the number of times the execution has restarted from the beginning. */
+  eventRetriesFromBeginningCount?: number | undefined;
+  eventExecutionState?:
+    | EnterpriseCrmEventbusProtoEventExecutionDetailsEventExecutionStateEnum
+    | undefined;
+  /** Total size of all event_execution_snapshots for an execution */
+  eventExecutionSnapshotsSize?: string | undefined;
 }
-export type GoogleCloudIntegrationsV1alphaExecutionIntegrationVersionStateEnum =
-  | "INTEGRATION_STATE_UNSPECIFIED"
-  | "DRAFT"
-  | "ACTIVE"
-  | "ARCHIVED"
-  | "SNAPSHOT";
+export type GoogleCloudIntegrationsV1alphaExecutionExecutionMethodEnum =
+  | "EXECUTION_METHOD_UNSPECIFIED"
+  | "POST"
+  | "POST_TO_QUEUE"
+  | "SCHEDULE";
+export type GoogleCloudIntegrationsV1alphaExecutionDetailsStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "PENDING"
+  | "PROCESSING"
+  | "SUCCEEDED"
+  | "FAILED"
+  | "CANCELLED"
+  | "RETRY_ON_HOLD"
+  | "SUSPENDED";
+/** Metadata of the execution snapshot. */
+export interface GoogleCloudIntegrationsV1alphaExecutionSnapshotExecutionSnapshotMetadata {
+  /** The direct integration which the event execution snapshots belongs to */
+  integrationName?: string | undefined;
+  /** the task name associated with this snapshot. */
+  task?: string | undefined;
+  /** the execution attempt number this snapshot belongs to. */
+  executionAttempt?: number | undefined;
+  /** Ancestor iteration number for the task(it will only be non-empty if the task is under 'private workflow') */
+  ancestorIterationNumbers?: StringList | undefined;
+  /** Ancestor task number for the task(it will only be non-empty if the task is under 'private workflow') */
+  ancestorTaskNumbers?: StringList | undefined;
+  /** The task number associated with this snapshot. */
+  taskNumber?: string | undefined;
+  /** the task attempt number this snapshot belongs to. */
+  taskAttempt?: number | undefined;
+  /** the task label associated with this snapshot. Could be empty. */
+  taskLabel?: string | undefined;
+}
+export type GoogleCloudIntegrationsV1alphaTaskExecutionDetailsTaskExecutionStateEnum =
+  | "TASK_EXECUTION_STATE_UNSPECIFIED"
+  | "PENDING_EXECUTION"
+  | "IN_PROCESS"
+  | "SUCCEED"
+  | "FAILED"
+  | "FATAL"
+  | "RETRY_ON_HOLD"
+  | "SKIPPED"
+  | "CANCELLED"
+  | "PENDING_ROLLBACK"
+  | "ROLLBACK_IN_PROCESS"
+  | "ROLLEDBACK"
+  | "SUSPENDED";
+/** Status for the execution attempt. */
+export interface GoogleCloudIntegrationsV1alphaAttemptStats {
+  /** The start time of the integration execution for current attempt. This could be in the future if it's been scheduled. */
+  startTime?: string | undefined;
+  /** The end time of the integration execution for current attempt. */
+  endTime?: string | undefined;
+}
+export type GoogleCloudIntegrationsV1alphaAttemptStatsList =
+  Array<GoogleCloudIntegrationsV1alphaAttemptStats>;
+/** Contains the details of the execution of this task. */
+export interface GoogleCloudIntegrationsV1alphaTaskExecutionDetails {
+  /** The execution state of this task. */
+  taskExecutionState?:
+    | GoogleCloudIntegrationsV1alphaTaskExecutionDetailsTaskExecutionStateEnum
+    | undefined;
+  /** Pointer to the task config it used for execution. */
+  taskNumber?: string | undefined;
+  /** Status for the current task execution attempt. */
+  taskAttemptStats?: GoogleCloudIntegrationsV1alphaAttemptStatsList | undefined;
+}
+export type GoogleCloudIntegrationsV1alphaTaskExecutionDetailsList =
+  Array<GoogleCloudIntegrationsV1alphaTaskExecutionDetails>;
+/** Contains the snapshot of the execution for a given checkpoint. */
+export interface GoogleCloudIntegrationsV1alphaExecutionSnapshot {
+  /** Indicates "after which checkpoint task's execution" this snapshot is taken. */
+  checkpointTaskNumber?: string | undefined;
+  /** Parameters used during the execution. */
+  params?: GoogleCloudIntegrationsV1alphaValueTypeMap | undefined;
+  /** Metadata of the execution snapshot. */
+  executionSnapshotMetadata?:
+    | GoogleCloudIntegrationsV1alphaExecutionSnapshotExecutionSnapshotMetadata
+    | undefined;
+  /** All of the task execution details at the given point of time. */
+  taskExecutionDetails?: GoogleCloudIntegrationsV1alphaTaskExecutionDetailsList | undefined;
+}
+export type GoogleCloudIntegrationsV1alphaExecutionSnapshotList =
+  Array<GoogleCloudIntegrationsV1alphaExecutionSnapshot>;
+/** Contains the details of the execution info: this includes the tasks execution details plus the event execution statistics. */
+export interface GoogleCloudIntegrationsV1alphaExecutionDetails {
+  /** Status of the execution. */
+  state?: GoogleCloudIntegrationsV1alphaExecutionDetailsStateEnum | undefined;
+  /** List of snapshots taken during the execution. */
+  executionSnapshots?: GoogleCloudIntegrationsV1alphaExecutionSnapshotList | undefined;
+  /** List of Start and end time of the execution attempts. */
+  attemptStats?: GoogleCloudIntegrationsV1alphaAttemptStatsList | undefined;
+  /** Total size of all event_execution_snapshots for an execution */
+  eventExecutionSnapshotsSize?: string | undefined;
+}
 export type GoogleCloudIntegrationsV1alphaExecutionList =
   Array<GoogleCloudIntegrationsV1alphaExecution>;
 export type GoogleCloudIntegrationsV1alphaExecutionReplayInfoReplayModeEnum =
@@ -3079,57 +3078,58 @@ export type GoogleCloudIntegrationsV1alphaExecutionReplayInfoReplayModeEnum =
   | "REPLAY_MODE_POINT_OF_FAILURE";
 /** Contains the details of the execution info: this includes the replay reason and replay tree connecting executions in a parent-child relationship */
 export interface GoogleCloudIntegrationsV1alphaExecutionReplayInfo {
-  /** If this execution has been replayed, then this field contains the execution ids of the replayed executions. */
-  replayedExecutionInfoIds?: StringList | undefined;
   /** reason for replay */
   replayReason?: string | undefined;
-  /** If this execution is a replay of another execution, then this field contains the original execution id. */
-  originalExecutionInfoId?: string | undefined;
   /** Replay mode for the execution */
   replayMode?: GoogleCloudIntegrationsV1alphaExecutionReplayInfoReplayModeEnum | undefined;
+  /** If this execution has been replayed, then this field contains the execution ids of the replayed executions. */
+  replayedExecutionInfoIds?: StringList | undefined;
+  /** If this execution is a replay of another execution, then this field contains the original execution id. */
+  originalExecutionInfoId?: string | undefined;
 }
-export type GoogleCloudIntegrationsV1alphaExecutionExecutionMethodEnum =
-  | "EXECUTION_METHOD_UNSPECIFIED"
-  | "POST"
-  | "POST_TO_QUEUE"
-  | "SCHEDULE";
+export type GoogleCloudIntegrationsV1alphaExecutionIntegrationVersionStateEnum =
+  | "INTEGRATION_STATE_UNSPECIFIED"
+  | "DRAFT"
+  | "ACTIVE"
+  | "ARCHIVED"
+  | "SNAPSHOT";
 /** The Execution resource contains detailed information of an individual integration execution. */
 export interface GoogleCloudIntegrationsV1alphaExecution {
+  /** Event parameters returned as part of the response. In the case of error, the `ErrorInfo` field is returned in the following format: { "ErrorInfo": { "message": String, "code": Number } } */
+  responseParameters?: GoogleCloudIntegrationsV1alphaValueTypeMap | undefined;
+  /** The execution info about this event. */
+  eventExecutionDetails?: EnterpriseCrmEventbusProtoEventExecutionDetails | undefined;
+  /** The ways user posts this event. */
+  executionMethod?: GoogleCloudIntegrationsV1alphaExecutionExecutionMethodEnum | undefined;
+  /** Detailed info of this execution. */
+  executionDetails?: GoogleCloudIntegrationsV1alphaExecutionDetails | undefined;
+  /** Direct sub executions of the following Execution. */
+  directSubExecutions?: GoogleCloudIntegrationsV1alphaExecutionList | undefined;
+  responseParams?: EnterpriseCrmFrontendsEventbusProtoParameterEntryList | undefined;
+  /** Optional. Cloud KMS resource name for the CMEK encryption key. */
+  cloudKmsKey?: string | undefined;
+  /** Output only. Created time of the execution. */
+  createTime?: string | undefined;
+  /** Event parameters come in as part of the request. */
+  requestParams?: EnterpriseCrmFrontendsEventbusProtoParameterEntryList | undefined;
+  /** Output only. Last modified time of the execution. */
+  updateTime?: string | undefined;
+  /** Output only. Replay info for the execution */
+  replayInfo?: GoogleCloudIntegrationsV1alphaExecutionReplayInfo | undefined;
+  /** The trigger id of the integration trigger config. If both trigger_id and client_id is present, the integration is executed from the start tasks provided by the matching trigger config otherwise it is executed from the default start tasks. */
+  triggerId?: string | undefined;
   /** Event parameters come in as part of the request. */
   requestParameters?: GoogleCloudIntegrationsV1alphaValueTypeMap | undefined;
+  /** Cloud Logging details for the integration version */
+  cloudLoggingDetails?: GoogleCloudIntegrationsV1alphaCloudLoggingDetails | undefined;
   /** Auto-generated primary key. */
   name?: string | undefined;
   /** Output only. An increasing sequence that is set when a new snapshot is created */
   snapshotNumber?: string | undefined;
-  /** Cloud Logging details for the integration version */
-  cloudLoggingDetails?: GoogleCloudIntegrationsV1alphaCloudLoggingDetails | undefined;
-  /** Detailed info of this execution. */
-  executionDetails?: GoogleCloudIntegrationsV1alphaExecutionDetails | undefined;
-  /** The trigger id of the integration trigger config. If both trigger_id and client_id is present, the integration is executed from the start tasks provided by the matching trigger config otherwise it is executed from the default start tasks. */
-  triggerId?: string | undefined;
-  /** Output only. Created time of the execution. */
-  createTime?: string | undefined;
-  /** The execution info about this event. */
-  eventExecutionDetails?: EnterpriseCrmEventbusProtoEventExecutionDetails | undefined;
-  /** Event parameters come in as part of the request. */
-  requestParams?: EnterpriseCrmFrontendsEventbusProtoParameterEntryList | undefined;
-  /** Optional. Cloud KMS resource name for the CMEK encryption key. */
-  cloudKmsKey?: string | undefined;
-  responseParams?: EnterpriseCrmFrontendsEventbusProtoParameterEntryList | undefined;
   /** Output only. State of the integration version */
   integrationVersionState?:
     | GoogleCloudIntegrationsV1alphaExecutionIntegrationVersionStateEnum
     | undefined;
-  /** Direct sub executions of the following Execution. */
-  directSubExecutions?: GoogleCloudIntegrationsV1alphaExecutionList | undefined;
-  /** Output only. Last modified time of the execution. */
-  updateTime?: string | undefined;
-  /** Event parameters returned as part of the response. In the case of error, the `ErrorInfo` field is returned in the following format: { "ErrorInfo": { "message": String, "code": Number } } */
-  responseParameters?: GoogleCloudIntegrationsV1alphaValueTypeMap | undefined;
-  /** Output only. Replay info for the execution */
-  replayInfo?: GoogleCloudIntegrationsV1alphaExecutionReplayInfo | undefined;
-  /** The ways user posts this event. */
-  executionMethod?: GoogleCloudIntegrationsV1alphaExecutionExecutionMethodEnum | undefined;
 }
 export interface GetProjectsLocationsIntegrationsVersionsRequest {
   /** Required. The version to retrieve. Format: projects/{project}/locations/{location}/integrations/{integration}/versions/{version} */
@@ -3177,22 +3177,22 @@ export interface GetProjectsLocationsTemplatesRequest {
 }
 /** Sub Integration which would be created via templates. */
 export interface GoogleCloudIntegrationsV1alphaUseTemplateRequestIntegrationDetails {
-  /** Optional. Description of the sub integration which would be created via templates. */
-  integrationDescription?: string | undefined;
   /** Required. Name of the sub integration which would be created via templates. */
   integration?: string | undefined;
+  /** Optional. Description of the sub integration which would be created via templates. */
+  integrationDescription?: string | undefined;
 }
 export type GoogleCloudIntegrationsV1alphaUseTemplateRequestIntegrationDetailsMap = {
   [key: string]: GoogleCloudIntegrationsV1alphaUseTemplateRequestIntegrationDetails | undefined;
 };
 /** Request to Import template */
 export interface GoogleCloudIntegrationsV1alphaImportTemplateRequest {
+  /** Required. Resource Name of the integration where template needs to be imported/inserted. */
+  integration?: string | undefined;
   /** Optional. Sub Integration which would be created via templates. */
   subIntegrations?:
     | GoogleCloudIntegrationsV1alphaUseTemplateRequestIntegrationDetailsMap
     | undefined;
-  /** Required. Resource Name of the integration where template needs to be imported/inserted. */
-  integration?: string | undefined;
 }
 export interface ImportProjectsLocationsTemplatesRequest extends GoogleCloudIntegrationsV1alphaImportTemplateRequest {
   /** Required. The name that is associated with the Template. */
@@ -3240,219 +3240,58 @@ export interface GoogleCloudIntegrationsV1alphaLinkAppsScriptProjectResponse {
   scriptId?: string | undefined;
 }
 export interface ListProjectsLocationsAuthConfigsRequest {
-  /** The mask which specifies fields that need to be returned in the AuthConfig's response. */
-  readMask?: string | undefined;
-  /** Filtering as supported in https://developers.google.com/authorized-buyers/apis/guides/list-filters. */
-  filter?: string | undefined;
   /** The size of entries in the response. If unspecified, defaults to 100. */
   pageSize?: number | undefined;
-  /** The token returned in the previous response. */
-  pageToken?: string | undefined;
   /** Required. The client, which owns this collection of AuthConfigs. */
   parent: string;
+  /** The token returned in the previous response. */
+  pageToken?: string | undefined;
+  /** Filtering as supported in https://developers.google.com/authorized-buyers/apis/guides/list-filters. */
+  filter?: string | undefined;
+  /** The mask which specifies fields that need to be returned in the AuthConfig's response. */
+  readMask?: string | undefined;
 }
 export type GoogleCloudIntegrationsV1alphaAuthConfigList =
   Array<GoogleCloudIntegrationsV1alphaAuthConfig>;
 /** Response to list AuthConfigs. */
 export interface GoogleCloudIntegrationsV1alphaListAuthConfigsResponse {
-  /** The list of AuthConfigs retrieved. */
-  authConfigs?: GoogleCloudIntegrationsV1alphaAuthConfigList | undefined;
   /** The token used to retrieve the next page of results. */
   nextPageToken?: string | undefined;
+  /** The list of AuthConfigs retrieved. */
+  authConfigs?: GoogleCloudIntegrationsV1alphaAuthConfigList | undefined;
 }
 export interface ListProjectsLocationsCertificatesRequest {
-  /** Required. The client, which owns this collection of Certificates. */
-  parent: string;
-  /** The size of entries in the response. If unspecified, defaults to 100. */
-  pageSize?: number | undefined;
-  /** The mask which specifies fields that need to be returned in the Certificate's response. */
-  readMask?: string | undefined;
   /** The token returned in the previous response. */
   pageToken?: string | undefined;
+  /** The size of entries in the response. If unspecified, defaults to 100. */
+  pageSize?: number | undefined;
   /** Filtering as supported in https://developers.google.com/authorized-buyers/apis/guides/list-filters. */
   filter?: string | undefined;
+  /** The mask which specifies fields that need to be returned in the Certificate's response. */
+  readMask?: string | undefined;
+  /** Required. The client, which owns this collection of Certificates. */
+  parent: string;
 }
 export type GoogleCloudIntegrationsV1alphaCertificateList =
   Array<GoogleCloudIntegrationsV1alphaCertificate>;
 /** Response to list Certificates. */
 export interface GoogleCloudIntegrationsV1alphaListCertificatesResponse {
-  /** The list of Certificates retrieved. */
-  certificates?: GoogleCloudIntegrationsV1alphaCertificateList | undefined;
   /** The token used to retrieve the next page of results. */
   nextPageToken?: string | undefined;
+  /** The list of Certificates retrieved. */
+  certificates?: GoogleCloudIntegrationsV1alphaCertificateList | undefined;
 }
 export interface ListProjectsLocationsConnectionsRequest {
-  /** Filter. */
-  filter?: string | undefined;
-  /** Page token. */
-  pageToken?: string | undefined;
   /** Page size. */
   pageSize?: number | undefined;
   /** Order by parameters. */
   orderBy?: string | undefined;
+  /** Page token. */
+  pageToken?: string | undefined;
   /** Required. Parent resource of the Connection, of the form: `projects/*\/locations/*` */
   parent: string;
-}
-export type GoogleCloudConnectorsV1ConnectionConnectorVersionLaunchStageEnum =
-  | "LAUNCH_STAGE_UNSPECIFIED"
-  | "PREVIEW"
-  | "GA"
-  | "DEPRECATED"
-  | "TEST"
-  | "PRIVATE_PREVIEW";
-export type GoogleCloudConnectorsV1EncryptionKeyTypeEnum =
-  | "TYPE_UNSPECIFIED"
-  | "GOOGLE_MANAGED"
-  | "CUSTOMER_MANAGED";
-/** Encryption Key value. */
-export interface GoogleCloudConnectorsV1EncryptionKey {
-  /** Optional. The [KMS key name] with which the content of the Operation is encrypted. The expected format: `projects/*\/locations/*\/keyRings/*\/cryptoKeys/*`. Will be empty string if google managed. */
-  kmsKeyName?: string | undefined;
-  /** Optional. Specifies the type of the encryption key. */
-  type?: GoogleCloudConnectorsV1EncryptionKeyTypeEnum | undefined;
-}
-/** Secret provides a reference to entries in Secret Manager. */
-export interface GoogleCloudConnectorsV1Secret {
-  /** Optional. The resource name of the secret version in the format, format as: `projects/*\/secrets/*\/versions/*`. */
-  secretVersion?: string | undefined;
-}
-/** ConfigVariable represents a configuration variable present in a Connection. or AuthConfig. */
-export interface GoogleCloudConnectorsV1ConfigVariable {
-  /** Optional. Value is an integer */
-  intValue?: string | undefined;
-  /** Optional. Value is a string. */
-  stringValue?: string | undefined;
-  /** Optional. Key of the config variable. */
-  key?: string | undefined;
-  /** Optional. Value is a Encryption Key. */
-  encryptionKeyValue?: GoogleCloudConnectorsV1EncryptionKey | undefined;
-  /** Optional. Value is a bool. */
-  boolValue?: boolean | undefined;
-  /** Optional. Value is a secret. */
-  secretValue?: GoogleCloudConnectorsV1Secret | undefined;
-}
-export type GoogleCloudConnectorsV1ConfigVariableList =
-  Array<GoogleCloudConnectorsV1ConfigVariable>;
-/** StringListValues is a message to store a list of string values. */
-export interface GoogleCloudConnectorsV1AdminFiltersStringListValues {
-  /** Required. The list of string values. */
-  listValues?: StringList | undefined;
-}
-export type GoogleCloudConnectorsV1AdminFiltersFilterTypeEnum =
-  | "FILTER_TYPE_UNSPECIFIED"
-  | "INCLUSION"
-  | "EXCLUSION";
-/** * AdminFilters defines a set of filters that can be applied to a connection. These are currently used by Gemini Enterprise connections. */
-export interface GoogleCloudConnectorsV1AdminFilters {
-  /** Required. Unique name for the filter, e.g., "SharePointSiteURL", "DocumentType", "ChatSpaceName". */
-  filterKey?: string | undefined;
-  /** Optional. A single integer value. */
-  intValue?: string | undefined;
-  /** Optional. List of string values. */
-  stringListValues?: GoogleCloudConnectorsV1AdminFiltersStringListValues | undefined;
-  /** Required. Type of the filter. */
-  filterType?: GoogleCloudConnectorsV1AdminFiltersFilterTypeEnum | undefined;
-  /** Optional. A single string value. */
-  stringValue?: string | undefined;
-}
-export type GoogleCloudConnectorsV1AdminFiltersList = Array<GoogleCloudConnectorsV1AdminFilters>;
-export type GoogleCloudConnectorsV1ConnectionSubscriptionTypeEnum =
-  | "SUBSCRIPTION_TYPE_UNSPECIFIED"
-  | "PAY_G"
-  | "PAID";
-export type GoogleCloudConnectorsV1ConnectionEventingEnablementTypeEnum =
-  | "EVENTING_ENABLEMENT_TYPE_UNSPECIFIED"
-  | "EVENTING_AND_CONNECTION"
-  | "ONLY_EVENTING";
-export type GoogleCloudConnectorsV1LogConfigLevelEnum =
-  | "LOG_LEVEL_UNSPECIFIED"
-  | "ERROR"
-  | "INFO"
-  | "DEBUG";
-/** Log configuration for the connection. */
-export interface GoogleCloudConnectorsV1LogConfig {
-  /** Optional. Enabled represents whether logging is enabled or not for a connection. */
-  enabled?: boolean | undefined;
-  /** Optional. Log configuration level. */
-  level?: GoogleCloudConnectorsV1LogConfigLevelEnum | undefined;
-}
-/** WebhookData has details of webhook configuration. */
-export interface GoogleCloudConnectorsV1EventingRuntimeDataWebhookData {
-  /** Output only. Name of the Webhook */
-  name?: string | undefined;
-  /** Output only. ID to uniquely identify webhook. */
-  id?: string | undefined;
-  /** Output only. List of event types for the webhook. This is the event types subscribed by the current webhook. */
-  eventTypes?: StringList | undefined;
-  /** Output only. Timestamp when the webhook was last updated. */
-  updateTime?: string | undefined;
-  /** Output only. Timestamp when the webhook was created. */
-  createTime?: string | undefined;
-  /** Output only. Next webhook refresh time. Will be null if refresh is not supported. */
-  nextRefreshTime?: string | undefined;
-  /** Output only. Additional webhook related field values. */
-  additionalVariables?: GoogleCloudConnectorsV1ConfigVariableList | undefined;
-  /** Output only. List of event subscriptions which are using the webhook. */
-  eventSubscriptions?: StringList | undefined;
-}
-export type GoogleCloudConnectorsV1EventingRuntimeDataWebhookDataList =
-  Array<GoogleCloudConnectorsV1EventingRuntimeDataWebhookData>;
-/** WebhookSubscriptions has details of webhook subscriptions. */
-export interface GoogleCloudConnectorsV1EventingRuntimeDataWebhookSubscriptions {
-  /** Output only. Webhook data. */
-  webhookData?: GoogleCloudConnectorsV1EventingRuntimeDataWebhookDataList | undefined;
-}
-export type GoogleCloudConnectorsV1EventingStatusStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "ACTIVE"
-  | "ERROR"
-  | "INGRESS_ENDPOINT_REQUIRED";
-/** EventingStatus indicates the state of eventing. */
-export interface GoogleCloudConnectorsV1EventingStatus {
-  /** Output only. Description of error if State is set to "ERROR". */
-  description?: string | undefined;
-  /** Output only. State. */
-  state?: GoogleCloudConnectorsV1EventingStatusStateEnum | undefined;
-}
-/** Eventing runtime data has the details related to eventing managed by the system. */
-export interface GoogleCloudConnectorsV1EventingRuntimeData {
-  /** Output only. Webhook subscriptions. */
-  webhookSubscriptions?: GoogleCloudConnectorsV1EventingRuntimeDataWebhookSubscriptions | undefined;
-  /** Output only. Webhook data. */
-  webhookData?: GoogleCloudConnectorsV1EventingRuntimeDataWebhookData | undefined;
-  /** Output only. Current status of eventing. */
-  status?: GoogleCloudConnectorsV1EventingStatus | undefined;
-  /** Output only. Events listener PSC Service attachment. The value will be populated after provisioning the events listener with private connectivity enabled. */
-  eventsListenerPscSa?: string | undefined;
-  /** Output only. Events listener endpoint. The value will populated after provisioning the events listener. */
-  eventsListenerEndpoint?: string | undefined;
-}
-export type GoogleCloudConnectorsV1SslConfigServerCertTypeEnum = "CERT_TYPE_UNSPECIFIED" | "PEM";
-export type GoogleCloudConnectorsV1SslConfigTypeEnum = "SSL_TYPE_UNSPECIFIED" | "TLS" | "MTLS";
-export type GoogleCloudConnectorsV1SslConfigTrustModelEnum = "PUBLIC" | "PRIVATE" | "INSECURE";
-export type GoogleCloudConnectorsV1SslConfigClientCertTypeEnum = "CERT_TYPE_UNSPECIFIED" | "PEM";
-/** SSL Configuration of a connection */
-export interface GoogleCloudConnectorsV1SslConfig {
-  /** Optional. Type of Server Cert (PEM/JKS/.. etc.) */
-  serverCertType?: GoogleCloudConnectorsV1SslConfigServerCertTypeEnum | undefined;
-  /** Optional. Secret containing the passphrase protecting the Client Private Key */
-  clientPrivateKeyPass?: GoogleCloudConnectorsV1Secret | undefined;
-  /** Optional. Controls the ssl type for the given connector version. */
-  type?: GoogleCloudConnectorsV1SslConfigTypeEnum | undefined;
-  /** Optional. Additional SSL related field values */
-  additionalVariables?: GoogleCloudConnectorsV1ConfigVariableList | undefined;
-  /** Optional. Bool for enabling SSL */
-  useSsl?: boolean | undefined;
-  /** Optional. Trust Model of the SSL connection */
-  trustModel?: GoogleCloudConnectorsV1SslConfigTrustModelEnum | undefined;
-  /** Optional. Client Private Key */
-  clientPrivateKey?: GoogleCloudConnectorsV1Secret | undefined;
-  /** Optional. Private Server Certificate. Needs to be specified if trust model is `PRIVATE`. */
-  privateServerCertificate?: GoogleCloudConnectorsV1Secret | undefined;
-  /** Optional. Type of Client Cert (PEM/JKS/.. etc.) */
-  clientCertType?: GoogleCloudConnectorsV1SslConfigClientCertTypeEnum | undefined;
-  /** Optional. Client Certificate */
-  clientCertificate?: GoogleCloudConnectorsV1Secret | undefined;
+  /** Filter. */
+  filter?: string | undefined;
 }
 export type GoogleCloudConnectorsV1ConnectionStatusStateEnum =
   | "STATE_UNSPECIFIED"
@@ -3467,64 +3306,221 @@ export type GoogleCloudConnectorsV1ConnectionStatusStateEnum =
 export interface GoogleCloudConnectorsV1ConnectionStatus {
   /** Description. */
   description?: string | undefined;
-  /** State. */
-  state?: GoogleCloudConnectorsV1ConnectionStatusStateEnum | undefined;
   /** Status provides detailed information for the state. */
   status?: string | undefined;
+  /** State. */
+  state?: GoogleCloudConnectorsV1ConnectionStatusStateEnum | undefined;
 }
-export interface GoogleCloudConnectorsV1Destination {
-  /** PSC service attachments. Format: projects/*\/regions/*\/serviceAttachments/* */
-  serviceAttachment?: string | undefined;
-  /** For publicly routable host. */
-  host?: string | undefined;
-  /** Optional. The port is the target port number that is accepted by the destination. */
-  port?: number | undefined;
+/** Resource limits defined for connection pods of a given connector type. */
+export interface GoogleCloudConnectorsV1ResourceLimits {
+  /** Output only. CPU limit. */
+  cpu?: string | undefined;
+  /** Output only. Memory limit. */
+  memory?: string | undefined;
 }
-export type GoogleCloudConnectorsV1DestinationList = Array<GoogleCloudConnectorsV1Destination>;
-/** Define the Connectors target endpoint. */
-export interface GoogleCloudConnectorsV1DestinationConfig {
-  /** Optional. The key is the destination identifier that is supported by the Connector. */
+export type GoogleCloudConnectorsV1ConnectorVersionInfraConfigTlsMigrationStateEnum =
+  | "TLS_MIGRATION_STATE_UNSPECIFIED"
+  | "TLS_MIGRATION_NOT_STARTED"
+  | "TLS_MIGRATION_COMPLETED";
+export type GoogleCloudConnectorsV1ConnectorVersionInfraConfigDeploymentModelMigrationStateEnum =
+  | "DEPLOYMENT_MODEL_MIGRATION_STATE_UNSPECIFIED"
+  | "IN_PROGRESS"
+  | "COMPLETED"
+  | "ROLLEDBACK"
+  | "ROLLBACK_IN_PROGRESS";
+/** Autoscaling config for connector deployment system metrics. */
+export interface GoogleCloudConnectorsV1HPAConfig {
+  /** Output only. Percent CPU utilization where HPA triggers autoscaling. */
+  cpuUtilizationThreshold?: string | undefined;
+  /** Output only. Percent Memory utilization where HPA triggers autoscaling. */
+  memoryUtilizationThreshold?: string | undefined;
+}
+export type GoogleCloudConnectorsV1ConnectorVersionInfraConfigDeploymentModelEnum =
+  | "DEPLOYMENT_MODEL_UNSPECIFIED"
+  | "GKE_MST"
+  | "CLOUD_RUN_MST";
+/** Resource requests defined for connection pods of a given connector type. */
+export interface GoogleCloudConnectorsV1ResourceRequests {
+  /** Output only. CPU request. */
+  cpu?: string | undefined;
+  /** Output only. Memory request. */
+  memory?: string | undefined;
+}
+/** This configuration provides infra configs like rate limit threshold which need to be configurable for every connector version */
+export interface GoogleCloudConnectorsV1ConnectorVersionInfraConfig {
+  /** Output only. The name of shared connector deployment. */
+  sharedDeployment?: string | undefined;
+  /** Output only. System resource limits. */
+  resourceLimits?: GoogleCloudConnectorsV1ResourceLimits | undefined;
+  /** Output only. Status of the TLS migration. */
+  tlsMigrationState?:
+    | GoogleCloudConnectorsV1ConnectorVersionInfraConfigTlsMigrationStateEnum
+    | undefined;
+  /** Output only. Max QPS supported for internal requests originating from Connd. */
+  internalclientRatelimitThreshold?: string | undefined;
+  /** Output only. Status of the deployment model migration. */
+  deploymentModelMigrationState?:
+    | GoogleCloudConnectorsV1ConnectorVersionInfraConfigDeploymentModelMigrationStateEnum
+    | undefined;
+  /** Output only. HPA autoscaling config. */
+  hpaConfig?: GoogleCloudConnectorsV1HPAConfig | undefined;
+  /** Output only. Indicates whether connector is deployed on GKE/CloudRun */
+  deploymentModel?:
+    | GoogleCloudConnectorsV1ConnectorVersionInfraConfigDeploymentModelEnum
+    | undefined;
+  /** Output only. The window used for ratelimiting runtime requests to connections. */
+  connectionRatelimitWindowSeconds?: string | undefined;
+  /** Output only. Max QPS supported by the connector version before throttling of requests. */
+  ratelimitThreshold?: string | undefined;
+  /** Output only. Max instance request concurrency. */
+  maxInstanceRequestConcurrency?: number | undefined;
+  /** Output only. System resource requests. */
+  resourceRequests?: GoogleCloudConnectorsV1ResourceRequests | undefined;
+}
+export type GoogleCloudConnectorsV1EventingStatusStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "ACTIVE"
+  | "ERROR"
+  | "INGRESS_ENDPOINT_REQUIRED";
+/** EventingStatus indicates the state of eventing. */
+export interface GoogleCloudConnectorsV1EventingStatus {
+  /** Output only. State. */
+  state?: GoogleCloudConnectorsV1EventingStatusStateEnum | undefined;
+  /** Output only. Description of error if State is set to "ERROR". */
+  description?: string | undefined;
+}
+export type GoogleCloudConnectorsV1EncryptionKeyTypeEnum =
+  | "TYPE_UNSPECIFIED"
+  | "GOOGLE_MANAGED"
+  | "CUSTOMER_MANAGED";
+/** Encryption Key value. */
+export interface GoogleCloudConnectorsV1EncryptionKey {
+  /** Optional. Specifies the type of the encryption key. */
+  type?: GoogleCloudConnectorsV1EncryptionKeyTypeEnum | undefined;
+  /** Optional. The [KMS key name] with which the content of the Operation is encrypted. The expected format: `projects/*\/locations/*\/keyRings/*\/cryptoKeys/*`. Will be empty string if google managed. */
+  kmsKeyName?: string | undefined;
+}
+/** Secret provides a reference to entries in Secret Manager. */
+export interface GoogleCloudConnectorsV1Secret {
+  /** Optional. The resource name of the secret version in the format, format as: `projects/*\/secrets/*\/versions/*`. */
+  secretVersion?: string | undefined;
+}
+/** ConfigVariable represents a configuration variable present in a Connection. or AuthConfig. */
+export interface GoogleCloudConnectorsV1ConfigVariable {
+  /** Optional. Value is a Encryption Key. */
+  encryptionKeyValue?: GoogleCloudConnectorsV1EncryptionKey | undefined;
+  /** Optional. Value is an integer */
+  intValue?: string | undefined;
+  /** Optional. Key of the config variable. */
   key?: string | undefined;
-  /** Optional. The destinations for the key. */
-  destinations?: GoogleCloudConnectorsV1DestinationList | undefined;
+  /** Optional. Value is a string. */
+  stringValue?: string | undefined;
+  /** Optional. Value is a secret. */
+  secretValue?: GoogleCloudConnectorsV1Secret | undefined;
+  /** Optional. Value is a bool. */
+  boolValue?: boolean | undefined;
 }
-export type GoogleCloudConnectorsV1DestinationConfigList =
-  Array<GoogleCloudConnectorsV1DestinationConfig>;
-/** * TrafficShapingConfig defines the configuration for shaping API traffic by specifying a quota limit and the duration over which this limit is enforced. This configuration helps to control and manage the rate at which API calls are made on the client side, preventing service overload on the backend. For example: - if the quota limit is 100 calls per 10 seconds, then the message would be: { quota_limit: 100 duration: { seconds: 10 } } - if the quota limit is 100 calls per 5 minutes, then the message would be: { quota_limit: 100 duration: { seconds: 300 } } - if the quota limit is 10000 calls per day, then the message would be: { quota_limit: 10000 duration: { seconds: 86400 } and so on. */
-export interface GoogleCloudConnectorsV1TrafficShapingConfig {
-  /** Required. Specifies the duration over which the API call quota limits are calculated. This duration is used to define the time window for evaluating if the number of API calls made by a user is within the allowed quota limits. For example: - To define a quota sampled over 16 seconds, set `seconds` to 16 - To define a quota sampled over 5 minutes, set `seconds` to 300 (5 * 60) - To define a quota sampled over 1 day, set `seconds` to 86400 (24 * 60 * 60) and so on. It is important to note that this duration is not the time the quota is valid for, but rather the time window over which the quota is evaluated. For example, if the quota is 100 calls per 10 seconds, then this duration field would be set to 10 seconds. */
-  duration?: string | undefined;
-  /** Required. Maximum number of api calls allowed. */
-  quotaLimit?: string | undefined;
+export type GoogleCloudConnectorsV1ConfigVariableList =
+  Array<GoogleCloudConnectorsV1ConfigVariable>;
+/** WebhookData has details of webhook configuration. */
+export interface GoogleCloudConnectorsV1EventingRuntimeDataWebhookData {
+  /** Output only. Timestamp when the webhook was last updated. */
+  updateTime?: string | undefined;
+  /** Output only. List of event types for the webhook. This is the event types subscribed by the current webhook. */
+  eventTypes?: StringList | undefined;
+  /** Output only. ID to uniquely identify webhook. */
+  id?: string | undefined;
+  /** Output only. Timestamp when the webhook was created. */
+  createTime?: string | undefined;
+  /** Output only. Next webhook refresh time. Will be null if refresh is not supported. */
+  nextRefreshTime?: string | undefined;
+  /** Output only. Name of the Webhook */
+  name?: string | undefined;
+  /** Output only. Additional webhook related field values. */
+  additionalVariables?: GoogleCloudConnectorsV1ConfigVariableList | undefined;
+  /** Output only. List of event subscriptions which are using the webhook. */
+  eventSubscriptions?: StringList | undefined;
 }
-export type GoogleCloudConnectorsV1TrafficShapingConfigList =
-  Array<GoogleCloudConnectorsV1TrafficShapingConfig>;
-/** Parameters to support Oauth 2.0 Auth Code Grant Authentication. See https://www.rfc-editor.org/rfc/rfc6749#section-1.3.1 for more details. */
-export interface GoogleCloudConnectorsV1AuthConfigOauth2AuthCodeFlow {
-  /** Optional. PKCE verifier to be used during the auth code exchange. */
-  pkceVerifier?: string | undefined;
-  /** Optional. Auth URL for Authorization Code Flow */
-  authUri?: string | undefined;
-  /** Optional. Redirect URI to be provided during the auth code exchange. */
-  redirectUri?: string | undefined;
-  /** Optional. Client ID for user-provided OAuth app. */
-  clientId?: string | undefined;
-  /** Optional. Scopes the connection will request when the user performs the auth code flow. */
-  scopes?: StringList | undefined;
-  /** Optional. Whether to enable PKCE when the user performs the auth code flow. */
-  enablePkce?: boolean | undefined;
-  /** Optional. Client secret for user-provided OAuth app. */
-  clientSecret?: GoogleCloudConnectorsV1Secret | undefined;
-  /** Optional. Authorization code to be exchanged for access and refresh tokens. */
-  authCode?: string | undefined;
+export type GoogleCloudConnectorsV1EventingRuntimeDataWebhookDataList =
+  Array<GoogleCloudConnectorsV1EventingRuntimeDataWebhookData>;
+/** WebhookSubscriptions has details of webhook subscriptions. */
+export interface GoogleCloudConnectorsV1EventingRuntimeDataWebhookSubscriptions {
+  /** Output only. Webhook data. */
+  webhookData?: GoogleCloudConnectorsV1EventingRuntimeDataWebhookDataList | undefined;
 }
-/** Parameters to support Username and Password Authentication. */
-export interface GoogleCloudConnectorsV1AuthConfigUserPassword {
-  /** Optional. Secret version reference containing the password. */
-  password?: GoogleCloudConnectorsV1Secret | undefined;
-  /** Optional. Username. */
-  username?: string | undefined;
+/** Eventing runtime data has the details related to eventing managed by the system. */
+export interface GoogleCloudConnectorsV1EventingRuntimeData {
+  /** Output only. Events listener endpoint. The value will populated after provisioning the events listener. */
+  eventsListenerEndpoint?: string | undefined;
+  /** Output only. Current status of eventing. */
+  status?: GoogleCloudConnectorsV1EventingStatus | undefined;
+  /** Output only. Webhook data. */
+  webhookData?: GoogleCloudConnectorsV1EventingRuntimeDataWebhookData | undefined;
+  /** Output only. Webhook subscriptions. */
+  webhookSubscriptions?: GoogleCloudConnectorsV1EventingRuntimeDataWebhookSubscriptions | undefined;
+  /** Output only. Events listener PSC Service attachment. The value will be populated after provisioning the events listener with private connectivity enabled. */
+  eventsListenerPscSa?: string | undefined;
 }
+export type GoogleCloudConnectorsV1ConnectionEventingEnablementTypeEnum =
+  | "EVENTING_ENABLEMENT_TYPE_UNSPECIFIED"
+  | "EVENTING_AND_CONNECTION"
+  | "ONLY_EVENTING";
+/** Determines whether or no a connection is locked. If locked, a reason must be specified. */
+export interface GoogleCloudConnectorsV1LockConfig {
+  /** Optional. Indicates whether or not the connection is locked. */
+  locked?: boolean | undefined;
+  /** Optional. Describes why a connection is locked. */
+  reason?: string | undefined;
+}
+export type GoogleCloudConnectorsV1ConnectionConnectorVersionLaunchStageEnum =
+  | "LAUNCH_STAGE_UNSPECIFIED"
+  | "PREVIEW"
+  | "GA"
+  | "DEPRECATED"
+  | "TEST"
+  | "PRIVATE_PREVIEW";
+/** Node configuration for the connection. */
+export interface GoogleCloudConnectorsV1NodeConfig {
+  /** Optional. Minimum number of nodes in the runtime nodes. */
+  minNodeCount?: number | undefined;
+  /** Optional. Maximum number of nodes in the runtime nodes. */
+  maxNodeCount?: number | undefined;
+}
+export type GoogleCloudConnectorsV1LogConfigLevelEnum =
+  | "LOG_LEVEL_UNSPECIFIED"
+  | "ERROR"
+  | "INFO"
+  | "DEBUG";
+/** Log configuration for the connection. */
+export interface GoogleCloudConnectorsV1LogConfig {
+  /** Optional. Log configuration level. */
+  level?: GoogleCloudConnectorsV1LogConfigLevelEnum | undefined;
+  /** Optional. Enabled represents whether logging is enabled or not for a connection. */
+  enabled?: boolean | undefined;
+}
+export type GoogleCloudConnectorsV1AdminFiltersFilterTypeEnum =
+  | "FILTER_TYPE_UNSPECIFIED"
+  | "INCLUSION"
+  | "EXCLUSION";
+/** StringListValues is a message to store a list of string values. */
+export interface GoogleCloudConnectorsV1AdminFiltersStringListValues {
+  /** Required. The list of string values. */
+  listValues?: StringList | undefined;
+}
+/** * AdminFilters defines a set of filters that can be applied to a connection. These are currently used by Gemini Enterprise connections. */
+export interface GoogleCloudConnectorsV1AdminFilters {
+  /** Required. Type of the filter. */
+  filterType?: GoogleCloudConnectorsV1AdminFiltersFilterTypeEnum | undefined;
+  /** Optional. A single integer value. */
+  intValue?: string | undefined;
+  /** Optional. A single string value. */
+  stringValue?: string | undefined;
+  /** Required. Unique name for the filter, e.g., "SharePointSiteURL", "DocumentType", "ChatSpaceName". */
+  filterKey?: string | undefined;
+  /** Optional. List of string values. */
+  stringListValues?: GoogleCloudConnectorsV1AdminFiltersStringListValues | undefined;
+}
+export type GoogleCloudConnectorsV1AdminFiltersList = Array<GoogleCloudConnectorsV1AdminFilters>;
 export type GoogleCloudConnectorsV1AuthConfigAuthTypeEnum =
   | "AUTH_TYPE_UNSPECIFIED"
   | "USER_PASSWORD"
@@ -3534,34 +3530,33 @@ export type GoogleCloudConnectorsV1AuthConfigAuthTypeEnum =
   | "OAUTH2_AUTH_CODE_FLOW"
   | "GOOGLE_AUTHENTICATION"
   | "OAUTH2_AUTH_CODE_FLOW_GOOGLE_MANAGED";
-/** Parameters to support Ssh public key Authentication. */
-export interface GoogleCloudConnectorsV1AuthConfigSshPublicKey {
-  /** Optional. Format of SSH Client cert. */
-  certType?: string | undefined;
-  /** Optional. The user account used to authenticate. */
-  username?: string | undefined;
-  /** Optional. SSH Client Cert. It should contain both public and private key. */
-  sshClientCert?: GoogleCloudConnectorsV1Secret | undefined;
-  /** Optional. Password (passphrase) for ssh client certificate if it has one. */
-  sshClientCertPass?: GoogleCloudConnectorsV1Secret | undefined;
-}
-/** Parameters to support Oauth 2.0 Auth Code Grant Authentication using Google Provided OAuth Client. See https://tools.ietf.org/html/rfc6749#section-1.3.1 for more details. */
-export interface GoogleCloudConnectorsV1AuthConfigOauth2AuthCodeFlowGoogleManaged {
+/** Parameters to support Oauth 2.0 Auth Code Grant Authentication. See https://www.rfc-editor.org/rfc/rfc6749#section-1.3.1 for more details. */
+export interface GoogleCloudConnectorsV1AuthConfigOauth2AuthCodeFlow {
   /** Optional. Authorization code to be exchanged for access and refresh tokens. */
   authCode?: string | undefined;
-  /** Required. Scopes the connection will request when the user performs the auth code flow. */
-  scopes?: StringList | undefined;
+  /** Optional. Whether to enable PKCE when the user performs the auth code flow. */
+  enablePkce?: boolean | undefined;
+  /** Optional. Auth URL for Authorization Code Flow */
+  authUri?: string | undefined;
+  /** Optional. Client secret for user-provided OAuth app. */
+  clientSecret?: GoogleCloudConnectorsV1Secret | undefined;
+  /** Optional. PKCE verifier to be used during the auth code exchange. */
+  pkceVerifier?: string | undefined;
   /** Optional. Redirect URI to be provided during the auth code exchange. */
   redirectUri?: string | undefined;
+  /** Optional. Client ID for user-provided OAuth app. */
+  clientId?: string | undefined;
+  /** Optional. Scopes the connection will request when the user performs the auth code flow. */
+  scopes?: StringList | undefined;
 }
 /** JWT claims used for the jwt-bearer authorization grant. */
 export interface GoogleCloudConnectorsV1AuthConfigOauth2JwtBearerJwtClaims {
-  /** Optional. Value for the "aud" claim. */
-  audience?: string | undefined;
-  /** Optional. Value for the "iss" claim. */
-  issuer?: string | undefined;
   /** Optional. Value for the "sub" claim. */
   subject?: string | undefined;
+  /** Optional. Value for the "iss" claim. */
+  issuer?: string | undefined;
+  /** Optional. Value for the "aud" claim. */
+  audience?: string | undefined;
 }
 /** Parameters to support JSON Web Token (JWT) Profile for Oauth 2.0 Authorization Grant based authentication. See https://tools.ietf.org/html/rfc7523 for more details. */
 export interface GoogleCloudConnectorsV1AuthConfigOauth2JwtBearer {
@@ -3569,6 +3564,33 @@ export interface GoogleCloudConnectorsV1AuthConfigOauth2JwtBearer {
   clientKey?: GoogleCloudConnectorsV1Secret | undefined;
   /** Optional. JwtClaims providers fields to generate the token. */
   jwtClaims?: GoogleCloudConnectorsV1AuthConfigOauth2JwtBearerJwtClaims | undefined;
+}
+/** Parameters to support Ssh public key Authentication. */
+export interface GoogleCloudConnectorsV1AuthConfigSshPublicKey {
+  /** Optional. Password (passphrase) for ssh client certificate if it has one. */
+  sshClientCertPass?: GoogleCloudConnectorsV1Secret | undefined;
+  /** Optional. SSH Client Cert. It should contain both public and private key. */
+  sshClientCert?: GoogleCloudConnectorsV1Secret | undefined;
+  /** Optional. The user account used to authenticate. */
+  username?: string | undefined;
+  /** Optional. Format of SSH Client cert. */
+  certType?: string | undefined;
+}
+/** Parameters to support Username and Password Authentication. */
+export interface GoogleCloudConnectorsV1AuthConfigUserPassword {
+  /** Optional. Username. */
+  username?: string | undefined;
+  /** Optional. Secret version reference containing the password. */
+  password?: GoogleCloudConnectorsV1Secret | undefined;
+}
+/** Parameters to support Oauth 2.0 Auth Code Grant Authentication using Google Provided OAuth Client. See https://tools.ietf.org/html/rfc6749#section-1.3.1 for more details. */
+export interface GoogleCloudConnectorsV1AuthConfigOauth2AuthCodeFlowGoogleManaged {
+  /** Optional. Authorization code to be exchanged for access and refresh tokens. */
+  authCode?: string | undefined;
+  /** Optional. Redirect URI to be provided during the auth code exchange. */
+  redirectUri?: string | undefined;
+  /** Required. Scopes the connection will request when the user performs the auth code flow. */
+  scopes?: StringList | undefined;
 }
 /** Parameters to support Oauth 2.0 Client Credentials Grant Authentication. See https://tools.ietf.org/html/rfc6749#section-1.3.4 for more details. */
 export interface GoogleCloudConnectorsV1AuthConfigOauth2ClientCredentials {
@@ -3581,97 +3603,51 @@ export interface GoogleCloudConnectorsV1AuthConfigOauth2ClientCredentials {
 export interface GoogleCloudConnectorsV1AuthConfig {
   /** Optional. List containing additional auth configs. */
   additionalVariables?: GoogleCloudConnectorsV1ConfigVariableList | undefined;
-  /** Oauth2AuthCodeFlow. */
-  oauth2AuthCodeFlow?: GoogleCloudConnectorsV1AuthConfigOauth2AuthCodeFlow | undefined;
-  /** UserPassword. */
-  userPassword?: GoogleCloudConnectorsV1AuthConfigUserPassword | undefined;
-  /** Optional. Identifier key for auth config */
-  authKey?: string | Redacted.Redacted<string> | undefined;
   /** Optional. The type of authentication configured. */
   authType?: GoogleCloudConnectorsV1AuthConfigAuthTypeEnum | undefined;
+  /** Oauth2AuthCodeFlow. */
+  oauth2AuthCodeFlow?: GoogleCloudConnectorsV1AuthConfigOauth2AuthCodeFlow | undefined;
+  /** Oauth2JwtBearer. */
+  oauth2JwtBearer?: GoogleCloudConnectorsV1AuthConfigOauth2JwtBearer | undefined;
+  /** Optional. Identifier key for auth config */
+  authKey?: string | Redacted.Redacted<string> | undefined;
   /** SSH Public Key. */
   sshPublicKey?: GoogleCloudConnectorsV1AuthConfigSshPublicKey | undefined;
+  /** UserPassword. */
+  userPassword?: GoogleCloudConnectorsV1AuthConfigUserPassword | undefined;
   /** Oauth2AuthCodeFlowGoogleManaged. */
   oauth2AuthCodeFlowGoogleManaged?:
     | GoogleCloudConnectorsV1AuthConfigOauth2AuthCodeFlowGoogleManaged
     | undefined;
-  /** Oauth2JwtBearer. */
-  oauth2JwtBearer?: GoogleCloudConnectorsV1AuthConfigOauth2JwtBearer | undefined;
   /** Oauth2ClientCredentials. */
   oauth2ClientCredentials?: GoogleCloudConnectorsV1AuthConfigOauth2ClientCredentials | undefined;
 }
-export type GoogleCloudConnectorsV1ConnectorVersionInfraConfigTlsMigrationStateEnum =
-  | "TLS_MIGRATION_STATE_UNSPECIFIED"
-  | "TLS_MIGRATION_NOT_STARTED"
-  | "TLS_MIGRATION_COMPLETED";
-export type GoogleCloudConnectorsV1ConnectorVersionInfraConfigDeploymentModelMigrationStateEnum =
-  | "DEPLOYMENT_MODEL_MIGRATION_STATE_UNSPECIFIED"
-  | "IN_PROGRESS"
-  | "COMPLETED"
-  | "ROLLEDBACK"
-  | "ROLLBACK_IN_PROGRESS";
-/** Resource requests defined for connection pods of a given connector type. */
-export interface GoogleCloudConnectorsV1ResourceRequests {
-  /** Output only. Memory request. */
-  memory?: string | undefined;
-  /** Output only. CPU request. */
-  cpu?: string | undefined;
-}
-/** Autoscaling config for connector deployment system metrics. */
-export interface GoogleCloudConnectorsV1HPAConfig {
-  /** Output only. Percent Memory utilization where HPA triggers autoscaling. */
-  memoryUtilizationThreshold?: string | undefined;
-  /** Output only. Percent CPU utilization where HPA triggers autoscaling. */
-  cpuUtilizationThreshold?: string | undefined;
-}
-/** Resource limits defined for connection pods of a given connector type. */
-export interface GoogleCloudConnectorsV1ResourceLimits {
-  /** Output only. Memory limit. */
-  memory?: string | undefined;
-  /** Output only. CPU limit. */
-  cpu?: string | undefined;
-}
-export type GoogleCloudConnectorsV1ConnectorVersionInfraConfigDeploymentModelEnum =
-  | "DEPLOYMENT_MODEL_UNSPECIFIED"
-  | "GKE_MST"
-  | "CLOUD_RUN_MST";
-/** This configuration provides infra configs like rate limit threshold which need to be configurable for every connector version */
-export interface GoogleCloudConnectorsV1ConnectorVersionInfraConfig {
-  /** Output only. Max instance request concurrency. */
-  maxInstanceRequestConcurrency?: number | undefined;
-  /** Output only. Status of the TLS migration. */
-  tlsMigrationState?:
-    | GoogleCloudConnectorsV1ConnectorVersionInfraConfigTlsMigrationStateEnum
-    | undefined;
-  /** Output only. Status of the deployment model migration. */
-  deploymentModelMigrationState?:
-    | GoogleCloudConnectorsV1ConnectorVersionInfraConfigDeploymentModelMigrationStateEnum
-    | undefined;
-  /** Output only. Max QPS supported by the connector version before throttling of requests. */
-  ratelimitThreshold?: string | undefined;
-  /** Output only. System resource requests. */
-  resourceRequests?: GoogleCloudConnectorsV1ResourceRequests | undefined;
-  /** Output only. The name of shared connector deployment. */
-  sharedDeployment?: string | undefined;
-  /** Output only. HPA autoscaling config. */
-  hpaConfig?: GoogleCloudConnectorsV1HPAConfig | undefined;
-  /** Output only. System resource limits. */
-  resourceLimits?: GoogleCloudConnectorsV1ResourceLimits | undefined;
-  /** Output only. Max QPS supported for internal requests originating from Connd. */
-  internalclientRatelimitThreshold?: string | undefined;
-  /** Output only. The window used for ratelimiting runtime requests to connections. */
-  connectionRatelimitWindowSeconds?: string | undefined;
-  /** Output only. Indicates whether connector is deployed on GKE/CloudRun */
-  deploymentModel?:
-    | GoogleCloudConnectorsV1ConnectorVersionInfraConfigDeploymentModelEnum
-    | undefined;
-}
-/** Node configuration for the connection. */
-export interface GoogleCloudConnectorsV1NodeConfig {
-  /** Optional. Maximum number of nodes in the runtime nodes. */
-  maxNodeCount?: number | undefined;
-  /** Optional. Minimum number of nodes in the runtime nodes. */
-  minNodeCount?: number | undefined;
+export type GoogleCloudConnectorsV1SslConfigTypeEnum = "SSL_TYPE_UNSPECIFIED" | "TLS" | "MTLS";
+export type GoogleCloudConnectorsV1SslConfigServerCertTypeEnum = "CERT_TYPE_UNSPECIFIED" | "PEM";
+export type GoogleCloudConnectorsV1SslConfigClientCertTypeEnum = "CERT_TYPE_UNSPECIFIED" | "PEM";
+export type GoogleCloudConnectorsV1SslConfigTrustModelEnum = "PUBLIC" | "PRIVATE" | "INSECURE";
+/** SSL Configuration of a connection */
+export interface GoogleCloudConnectorsV1SslConfig {
+  /** Optional. Controls the ssl type for the given connector version. */
+  type?: GoogleCloudConnectorsV1SslConfigTypeEnum | undefined;
+  /** Optional. Bool for enabling SSL */
+  useSsl?: boolean | undefined;
+  /** Optional. Type of Server Cert (PEM/JKS/.. etc.) */
+  serverCertType?: GoogleCloudConnectorsV1SslConfigServerCertTypeEnum | undefined;
+  /** Optional. Private Server Certificate. Needs to be specified if trust model is `PRIVATE`. */
+  privateServerCertificate?: GoogleCloudConnectorsV1Secret | undefined;
+  /** Optional. Client Certificate */
+  clientCertificate?: GoogleCloudConnectorsV1Secret | undefined;
+  /** Optional. Type of Client Cert (PEM/JKS/.. etc.) */
+  clientCertType?: GoogleCloudConnectorsV1SslConfigClientCertTypeEnum | undefined;
+  /** Optional. Client Private Key */
+  clientPrivateKey?: GoogleCloudConnectorsV1Secret | undefined;
+  /** Optional. Secret containing the passphrase protecting the Client Private Key */
+  clientPrivateKeyPass?: GoogleCloudConnectorsV1Secret | undefined;
+  /** Optional. Additional SSL related field values */
+  additionalVariables?: GoogleCloudConnectorsV1ConfigVariableList | undefined;
+  /** Optional. Trust Model of the SSL connection */
+  trustModel?: GoogleCloudConnectorsV1SslConfigTrustModelEnum | undefined;
 }
 export type GoogleCloudConnectorsV1BillingConfigBillingCategoryEnum =
   | "BILLING_CATEGORY_UNSPECIFIED"
@@ -3682,6 +3658,28 @@ export interface GoogleCloudConnectorsV1BillingConfig {
   /** Output only. Billing category for the connector. */
   billingCategory?: GoogleCloudConnectorsV1BillingConfigBillingCategoryEnum | undefined;
 }
+export type GoogleCloudConnectorsV1ConnectionSubscriptionTypeEnum =
+  | "SUBSCRIPTION_TYPE_UNSPECIFIED"
+  | "PAY_G"
+  | "PAID";
+export interface GoogleCloudConnectorsV1Destination {
+  /** PSC service attachments. Format: projects/*\/regions/*\/serviceAttachments/* */
+  serviceAttachment?: string | undefined;
+  /** For publicly routable host. */
+  host?: string | undefined;
+  /** Optional. The port is the target port number that is accepted by the destination. */
+  port?: number | undefined;
+}
+export type GoogleCloudConnectorsV1DestinationList = Array<GoogleCloudConnectorsV1Destination>;
+/** Define the Connectors target endpoint. */
+export interface GoogleCloudConnectorsV1DestinationConfig {
+  /** Optional. The destinations for the key. */
+  destinations?: GoogleCloudConnectorsV1DestinationList | undefined;
+  /** Optional. The key is the destination identifier that is supported by the Connector. */
+  key?: string | undefined;
+}
+export type GoogleCloudConnectorsV1DestinationConfigList =
+  Array<GoogleCloudConnectorsV1DestinationConfig>;
 /** Data enrichment configuration. */
 export interface GoogleCloudConnectorsV1EnrichmentConfig {
   /** Optional. Append ACL to the event. */
@@ -3696,118 +3694,120 @@ export interface GoogleCloudConnectorsV1EventingConfigDeadLetterConfig {
 }
 /** Eventing Configuration of a connection next: 21 */
 export interface GoogleCloudConnectorsV1EventingConfig {
-  /** Optional. Enrichment Enabled. */
-  enrichmentEnabled?: boolean | undefined;
-  /** Optional. Private Connectivity Enabled. */
-  privateConnectivityEnabled?: boolean | undefined;
-  /** Optional. Registration endpoint for auto registration. */
-  registrationDestinationConfig?: GoogleCloudConnectorsV1DestinationConfig | undefined;
-  /** Optional. List of projects to be allowlisted for the service attachment created in the tenant project for eventing ingress. */
-  privateConnectivityAllowlistedProjects?: StringList | undefined;
-  /** Optional. Filter to be applied on the events to be received by the connection. */
-  globalEventFilter?: string | undefined;
-  /** Optional. Auth details for the webhook adapter. */
-  authConfig?: GoogleCloudConnectorsV1AuthConfig | undefined;
-  /** Optional. Data enrichment configuration. */
-  enrichmentConfig?: GoogleCloudConnectorsV1EnrichmentConfig | undefined;
-  /** Optional. Auth details for the event listener. */
-  listenerAuthConfig?: GoogleCloudConnectorsV1AuthConfig | undefined;
-  /** Optional. Additional eventing related field values */
-  additionalVariables?: GoogleCloudConnectorsV1ConfigVariableList | undefined;
-  /** Optional. Dead letter configuration for eventing of a connection. */
-  deadLetterConfig?: GoogleCloudConnectorsV1EventingConfigDeadLetterConfig | undefined;
-  /** Optional. Proxy for Eventing auto-registration. */
-  proxyDestinationConfig?: GoogleCloudConnectorsV1DestinationConfig | undefined;
-  /** Optional. Ssl config of a connection */
-  sslConfig?: GoogleCloudConnectorsV1SslConfig | undefined;
   /** Optional. List of allowed event types for the connection. */
   allowedEventTypes?: StringList | undefined;
+  /** Optional. Private Connectivity Enabled. */
+  privateConnectivityEnabled?: boolean | undefined;
+  /** Optional. Additional eventing related field values */
+  additionalVariables?: GoogleCloudConnectorsV1ConfigVariableList | undefined;
+  /** Optional. Auth details for the event listener. */
+  listenerAuthConfig?: GoogleCloudConnectorsV1AuthConfig | undefined;
+  /** Optional. Data enrichment configuration. */
+  enrichmentConfig?: GoogleCloudConnectorsV1EnrichmentConfig | undefined;
+  /** Optional. List of projects to be allowlisted for the service attachment created in the tenant project for eventing ingress. */
+  privateConnectivityAllowlistedProjects?: StringList | undefined;
+  /** Optional. Dead letter configuration for eventing of a connection. */
+  deadLetterConfig?: GoogleCloudConnectorsV1EventingConfigDeadLetterConfig | undefined;
+  /** Optional. Filter to be applied on the events to be received by the connection. */
+  globalEventFilter?: string | undefined;
+  /** Optional. Registration endpoint for auto registration. */
+  registrationDestinationConfig?: GoogleCloudConnectorsV1DestinationConfig | undefined;
+  /** Optional. Ssl config of a connection */
+  sslConfig?: GoogleCloudConnectorsV1SslConfig | undefined;
+  /** Optional. Proxy for Eventing auto-registration. */
+  proxyDestinationConfig?: GoogleCloudConnectorsV1DestinationConfig | undefined;
+  /** Optional. Enrichment Enabled. */
+  enrichmentEnabled?: boolean | undefined;
+  /** Optional. Auth details for the webhook adapter. */
+  authConfig?: GoogleCloudConnectorsV1AuthConfig | undefined;
   /** Output only. Ingress endpoint of the event listener. This is used only when private connectivity is enabled. */
   eventsListenerIngressEndpoint?: string | undefined;
 }
-/** Determines whether or no a connection is locked. If locked, a reason must be specified. */
-export interface GoogleCloudConnectorsV1LockConfig {
-  /** Optional. Describes why a connection is locked. */
-  reason?: string | undefined;
-  /** Optional. Indicates whether or not the connection is locked. */
-  locked?: boolean | undefined;
+/** * TrafficShapingConfig defines the configuration for shaping API traffic by specifying a quota limit and the duration over which this limit is enforced. This configuration helps to control and manage the rate at which API calls are made on the client side, preventing service overload on the backend. For example: - if the quota limit is 100 calls per 10 seconds, then the message would be: { quota_limit: 100 duration: { seconds: 10 } } - if the quota limit is 100 calls per 5 minutes, then the message would be: { quota_limit: 100 duration: { seconds: 300 } } - if the quota limit is 10000 calls per day, then the message would be: { quota_limit: 10000 duration: { seconds: 86400 } and so on. */
+export interface GoogleCloudConnectorsV1TrafficShapingConfig {
+  /** Required. Maximum number of api calls allowed. */
+  quotaLimit?: string | undefined;
+  /** Required. Specifies the duration over which the API call quota limits are calculated. This duration is used to define the time window for evaluating if the number of API calls made by a user is within the allowed quota limits. For example: - To define a quota sampled over 16 seconds, set `seconds` to 16 - To define a quota sampled over 5 minutes, set `seconds` to 300 (5 * 60) - To define a quota sampled over 1 day, set `seconds` to 86400 (24 * 60 * 60) and so on. It is important to note that this duration is not the time the quota is valid for, but rather the time window over which the quota is evaluated. For example, if the quota is 100 calls per 10 seconds, then this duration field would be set to 10 seconds. */
+  duration?: string | undefined;
 }
+export type GoogleCloudConnectorsV1TrafficShapingConfigList =
+  Array<GoogleCloudConnectorsV1TrafficShapingConfig>;
 /** Connection represents an instance of connector. */
 export interface GoogleCloudConnectorsV1Connection {
+  /** Output only. GCR location where the runtime image is stored. formatted like: gcr.io/{bucketName}/{imageName} */
+  imageLocation?: string | undefined;
+  /** Output only. Is trusted tester program enabled for the project. */
+  isTrustedTester?: boolean | undefined;
+  /** Output only. Current status of the connection. */
+  status?: GoogleCloudConnectorsV1ConnectionStatus | undefined;
+  /** Output only. Infra configs supported by Connector Version. */
+  connectorVersionInfraConfig?: GoogleCloudConnectorsV1ConnectorVersionInfraConfig | undefined;
+  /** Output only. The name of the Service Directory service with TLS. */
+  tlsServiceDirectory?: string | undefined;
+  /** Output only. Connection revision. This field is only updated when the connection is created or updated by User. */
+  connectionRevision?: string | undefined;
+  /** Output only. Updated time. */
+  updateTime?: string | undefined;
+  /** Output only. Eventing Runtime Data. */
+  eventingRuntimeData?: GoogleCloudConnectorsV1EventingRuntimeData | undefined;
+  /** Output only. The name of the Hostname of the Service Directory service with TLS. */
+  host?: string | undefined;
+  /** Optional. Resource labels to represent user-provided metadata. Refer to cloud documentation on labels for more details. https://cloud.google.com/compute/docs/labeling-resources */
+  labels?: StringMap | undefined;
+  /** Optional. Eventing enablement type. Will be nil if eventing is not enabled. */
+  eventingEnablementType?: GoogleCloudConnectorsV1ConnectionEventingEnablementTypeEnum | undefined;
+  /** Output only. Created time. */
+  createTime?: string | undefined;
+  /** Output only. The name of the Service Directory service name. Used for Private Harpoon to resolve the ILB address. e.g. "projects/cloud-connectors-e2e-testing/locations/us-central1/namespaces/istio-system/services/istio-ingressgateway-connectors" */
+  serviceDirectory?: string | undefined;
+  /** Optional. Configuration that indicates whether or not the Connection can be edited. */
+  lockConfig?: GoogleCloudConnectorsV1LockConfig | undefined;
   /** Output only. Flag to mark the version indicating the launch stage. */
   connectorVersionLaunchStage?:
     | GoogleCloudConnectorsV1ConnectionConnectorVersionLaunchStageEnum
     | undefined;
-  /** Optional. Configuration for configuring the connection with an external system. */
-  configVariables?: GoogleCloudConnectorsV1ConfigVariableList | undefined;
   /** Optional. Suspended indicates if a user has suspended a connection or not. */
   suspended?: boolean | undefined;
-  /** Optional. Admin filters for the connection. These are used by Gemini Enterprise. */
-  adminFilters?: GoogleCloudConnectorsV1AdminFiltersList | undefined;
-  /** Output only. The name of the Hostname of the Service Directory service with TLS. */
-  host?: string | undefined;
-  /** Output only. This subscription type enum states the subscription type of the project. */
-  subscriptionType?: GoogleCloudConnectorsV1ConnectionSubscriptionTypeEnum | undefined;
-  /** Output only. The name of the Service Directory service with TLS. */
-  tlsServiceDirectory?: string | undefined;
-  /** Optional. Eventing enablement type. Will be nil if eventing is not enabled. */
-  eventingEnablementType?: GoogleCloudConnectorsV1ConnectionEventingEnablementTypeEnum | undefined;
-  /** Optional. Log configuration for the connection. */
-  logConfig?: GoogleCloudConnectorsV1LogConfig | undefined;
-  /** Output only. Connection revision. This field is only updated when the connection is created or updated by User. */
-  connectionRevision?: string | undefined;
-  /** Output only. Eventing Runtime Data. */
-  eventingRuntimeData?: GoogleCloudConnectorsV1EventingRuntimeData | undefined;
-  /** Output only. Updated time. */
-  updateTime?: string | undefined;
-  /** Optional. Auth override enabled for the connection. If Auth Override is enabled, Connection allows the backend service auth to be overridden in the entities/actions API. */
-  authOverrideEnabled?: boolean | undefined;
-  /** Optional. Ssl config of a connection */
-  sslConfig?: GoogleCloudConnectorsV1SslConfig | undefined;
-  /** Output only. Current status of the connection. */
-  status?: GoogleCloudConnectorsV1ConnectionStatus | undefined;
-  /** Output only. Created time. */
-  createTime?: string | undefined;
-  /** Optional. Description of the resource. */
-  description?: string | undefined;
-  /** Output only. Is trusted tester program enabled for the project. */
-  isTrustedTester?: boolean | undefined;
-  /** Optional. Configuration of the Connector's destination. Only accepted for Connectors that accepts user defined destination(s). */
-  destinationConfigs?: GoogleCloudConnectorsV1DestinationConfigList | undefined;
-  /** Optional. Traffic shaping configuration for the connection. */
-  trafficShapingConfigs?: GoogleCloudConnectorsV1TrafficShapingConfigList | undefined;
-  /** Optional. Configuration for establishing the connection's authentication with an external system. */
-  authConfig?: GoogleCloudConnectorsV1AuthConfig | undefined;
-  /** Output only. Infra configs supported by Connector Version. */
-  connectorVersionInfraConfig?: GoogleCloudConnectorsV1ConnectorVersionInfraConfig | undefined;
-  /** Output only. The name of the Service Directory service name. Used for Private Harpoon to resolve the ILB address. e.g. "projects/cloud-connectors-e2e-testing/locations/us-central1/namespaces/istio-system/services/istio-ingressgateway-connectors" */
-  serviceDirectory?: string | undefined;
-  /** Required. Connector version on which the connection is created. The format is: projects/*\/locations/*\/providers/*\/connectors/*\/versions/* Only global location is supported for ConnectorVersion resource. */
-  connectorVersion?: string | undefined;
-  /** Optional. Fallback on admin credentials for the connection. If this both auth_override_enabled and fallback_on_admin_credentials are set to true, the connection will use the admin credentials if the dynamic auth header is not present during auth override. */
-  fallbackOnAdminCredentials?: boolean | undefined;
-  /** Identifier. Resource name of the Connection. Format: projects/{project}/locations/{location}/connections/{connection} */
-  name?: string | undefined;
-  /** Optional. Resource labels to represent user-provided metadata. Refer to cloud documentation on labels for more details. https://cloud.google.com/compute/docs/labeling-resources */
-  labels?: StringMap | undefined;
-  /** Optional. Async operations enabled for the connection. If Async Operations is enabled, Connection allows the customers to initiate async long running operations using the actions API. */
-  asyncOperationsEnabled?: boolean | undefined;
-  /** Output only. GCR location where the envoy image is stored. formatted like: gcr.io/{bucketName}/{imageName} */
-  envoyImageLocation?: string | undefined;
   /** Optional. Node configuration for the connection. */
   nodeConfig?: GoogleCloudConnectorsV1NodeConfig | undefined;
-  /** Output only. GCR location where the runtime image is stored. formatted like: gcr.io/{bucketName}/{imageName} */
-  imageLocation?: string | undefined;
-  /** Optional. Service account needed for runtime plane to access Google Cloud resources. */
-  serviceAccount?: string | undefined;
-  /** Output only. Billing config for the connection. */
-  billingConfig?: GoogleCloudConnectorsV1BillingConfig | undefined;
+  /** Optional. Log configuration for the connection. */
+  logConfig?: GoogleCloudConnectorsV1LogConfig | undefined;
+  /** Optional. Admin filters for the connection. These are used by Gemini Enterprise. */
+  adminFilters?: GoogleCloudConnectorsV1AdminFiltersList | undefined;
   /** Optional. Additional Oauth2.0 Auth config for EUA. If the connection is configured using non-OAuth authentication but OAuth needs to be used for EUA, this field can be populated with the OAuth config. This should be a OAuth2AuthCodeFlow Auth type only. */
   euaOauthAuthConfig?: GoogleCloudConnectorsV1AuthConfig | undefined;
+  /** Optional. Configuration for configuring the connection with an external system. */
+  configVariables?: GoogleCloudConnectorsV1ConfigVariableList | undefined;
+  /** Optional. Ssl config of a connection */
+  sslConfig?: GoogleCloudConnectorsV1SslConfig | undefined;
+  /** Optional. Description of the resource. */
+  description?: string | undefined;
+  /** Required. Connector version on which the connection is created. The format is: projects/*\/locations/*\/providers/*\/connectors/*\/versions/* Only global location is supported for ConnectorVersion resource. */
+  connectorVersion?: string | undefined;
+  /** Output only. Billing config for the connection. */
+  billingConfig?: GoogleCloudConnectorsV1BillingConfig | undefined;
+  /** Output only. This subscription type enum states the subscription type of the project. */
+  subscriptionType?: GoogleCloudConnectorsV1ConnectionSubscriptionTypeEnum | undefined;
+  /** Optional. Configuration of the Connector's destination. Only accepted for Connectors that accepts user defined destination(s). */
+  destinationConfigs?: GoogleCloudConnectorsV1DestinationConfigList | undefined;
+  /** Optional. Fallback on admin credentials for the connection. If this both auth_override_enabled and fallback_on_admin_credentials are set to true, the connection will use the admin credentials if the dynamic auth header is not present during auth override. */
+  fallbackOnAdminCredentials?: boolean | undefined;
   /** Optional. Eventing config of a connection */
   eventingConfig?: GoogleCloudConnectorsV1EventingConfig | undefined;
-  /** Optional. Configuration that indicates whether or not the Connection can be edited. */
-  lockConfig?: GoogleCloudConnectorsV1LockConfig | undefined;
+  /** Optional. Traffic shaping configuration for the connection. */
+  trafficShapingConfigs?: GoogleCloudConnectorsV1TrafficShapingConfigList | undefined;
+  /** Optional. Async operations enabled for the connection. If Async Operations is enabled, Connection allows the customers to initiate async long running operations using the actions API. */
+  asyncOperationsEnabled?: boolean | undefined;
+  /** Optional. Service account needed for runtime plane to access Google Cloud resources. */
+  serviceAccount?: string | undefined;
+  /** Optional. Configuration for establishing the connection's authentication with an external system. */
+  authConfig?: GoogleCloudConnectorsV1AuthConfig | undefined;
+  /** Optional. Auth override enabled for the connection. If Auth Override is enabled, Connection allows the backend service auth to be overridden in the entities/actions API. */
+  authOverrideEnabled?: boolean | undefined;
+  /** Output only. GCR location where the envoy image is stored. formatted like: gcr.io/{bucketName}/{imageName} */
+  envoyImageLocation?: string | undefined;
+  /** Identifier. Resource name of the Connection. Format: projects/{project}/locations/{location}/connections/{connection} */
+  name?: string | undefined;
 }
 export type GoogleCloudConnectorsV1ConnectionList = Array<GoogleCloudConnectorsV1Connection>;
 /** Response containing Connections listed by region. */
@@ -3818,23 +3818,23 @@ export interface GoogleCloudIntegrationsV1alphaListConnectionsResponse {
   connections?: GoogleCloudConnectorsV1ConnectionList | undefined;
 }
 export interface ListProjectsLocationsConnectionsRuntimeActionSchemasRequest {
-  /** Page size. */
-  pageSize?: number | undefined;
   /** Page token. */
   pageToken?: string | undefined;
-  /** Required. Parent resource of RuntimeActionSchema. Format: projects/{project}/locations/{location}/connections/{connection} */
-  parent: string;
   /** Filter. Only the action field with literal equality operator is supported. */
   filter?: string | undefined;
+  /** Required. Parent resource of RuntimeActionSchema. Format: projects/{project}/locations/{location}/connections/{connection} */
+  parent: string;
+  /** Page size. */
+  pageSize?: number | undefined;
 }
 /** Metadata of an action, including schemas for its inputs and outputs. */
 export interface GoogleCloudIntegrationsV1alphaRuntimeActionSchema {
-  /** Input parameter schema for the action. */
-  inputSchema?: string | undefined;
   /** Output parameter schema for the action. */
   outputSchema?: string | undefined;
   /** Name of the action. */
   action?: string | undefined;
+  /** Input parameter schema for the action. */
+  inputSchema?: string | undefined;
 }
 export type GoogleCloudIntegrationsV1alphaRuntimeActionSchemaList =
   Array<GoogleCloudIntegrationsV1alphaRuntimeActionSchema>;
@@ -3846,120 +3846,122 @@ export interface GoogleCloudIntegrationsV1alphaListRuntimeActionSchemasResponse 
   runtimeActionSchemas?: GoogleCloudIntegrationsV1alphaRuntimeActionSchemaList | undefined;
 }
 export interface ListProjectsLocationsConnectionsRuntimeEntitySchemasRequest {
-  /** Page token. */
-  pageToken?: string | undefined;
-  /** Page size. */
-  pageSize?: number | undefined;
   /** Filter. Only the entity field with literal equality operator is supported. */
   filter?: string | undefined;
+  /** Page token. */
+  pageToken?: string | undefined;
   /** Required. Parent resource of RuntimeEntitySchema. Format: projects/{project}/locations/{location}/connections/{connection} */
   parent: string;
+  /** Page size. */
+  pageSize?: number | undefined;
 }
 /** Metadata of an entity, including a schema for its properties. */
 export interface GoogleCloudIntegrationsV1alphaRuntimeEntitySchema {
+  /** List of fields in the entity. */
+  fieldSchema?: string | undefined;
   /** Name of the entity. */
   entity?: string | undefined;
   /** The above schema, but for an array of the associated entity. */
   arrayFieldSchema?: string | undefined;
-  /** List of fields in the entity. */
-  fieldSchema?: string | undefined;
 }
 export type GoogleCloudIntegrationsV1alphaRuntimeEntitySchemaList =
   Array<GoogleCloudIntegrationsV1alphaRuntimeEntitySchema>;
 /** Response for listing RuntimeEntitySchemas for a specific Connection. */
 export interface GoogleCloudIntegrationsV1alphaListRuntimeEntitySchemasResponse {
-  /** Next page token. */
-  nextPageToken?: string | undefined;
   /** Runtime entity schemas. */
   runtimeEntitySchemas?: GoogleCloudIntegrationsV1alphaRuntimeEntitySchemaList | undefined;
+  /** Next page token. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsIntegrationsRequest {
-  /** The results would be returned in order you specified here. Supported sort keys are: Descending sort order by "last_modified_time", "created_time", "snapshot_number". Ascending sort order by the integration name. */
-  orderBy?: string | undefined;
-  /** The page size for the resquest. */
-  pageSize?: number | undefined;
-  /** The page token for the resquest. */
-  pageToken?: string | undefined;
   /** Required. Project and location from which the integrations should be listed. Format: projects/{project} */
   parent: string;
   /** Filter on fields of IntegrationVersion. Fields can be compared with literal values by use of ":" (containment), "=" (equality), ">" (greater), "<" (less than), >=" (greater than or equal to), "<=" (less than or equal to), and "!=" (inequality) operators. Negation, conjunction, and disjunction are written using NOT, AND, and OR keywords. For example, organization_id=\"1\" AND state=ACTIVE AND description:"test". Filtering cannot be performed on repeated fields like `task_config`. */
   filter?: string | undefined;
+  /** The results would be returned in order you specified here. Supported sort keys are: Descending sort order by "last_modified_time", "created_time", "snapshot_number". Ascending sort order by the integration name. */
+  orderBy?: string | undefined;
+  /** The page token for the resquest. */
+  pageToken?: string | undefined;
+  /** The page size for the resquest. */
+  pageSize?: number | undefined;
 }
 /** The integration definition. */
 export interface GoogleCloudIntegrationsV1alphaIntegration {
-  /** Optional. */
-  description?: string | undefined;
-  /** Required. If any integration version is published. */
-  active?: boolean | undefined;
   /** Required. The resource name of the integration. */
   name?: string | undefined;
-  /** Output only. The creator's email address. Generated based on the End User Credentials/LOAS role of the user making the call. */
-  creatorEmail?: string | undefined;
   /** Required. The last modifier of this integration */
   lastModifierEmail?: string | undefined;
-  /** Output only. Auto-generated. */
-  updateTime?: string | undefined;
   /** Required. Output only. Auto-generated. */
   createTime?: string | undefined;
+  /** Required. If any integration version is published. */
+  active?: boolean | undefined;
+  /** Output only. The creator's email address. Generated based on the End User Credentials/LOAS role of the user making the call. */
+  creatorEmail?: string | undefined;
+  /** Optional. */
+  description?: string | undefined;
+  /** Output only. Auto-generated. */
+  updateTime?: string | undefined;
 }
 export type GoogleCloudIntegrationsV1alphaIntegrationList =
   Array<GoogleCloudIntegrationsV1alphaIntegration>;
 /** Response for ListIntegrations. */
 export interface GoogleCloudIntegrationsV1alphaListIntegrationsResponse {
-  /** The integrations which match the request. */
-  integrations?: GoogleCloudIntegrationsV1alphaIntegrationList | undefined;
   /** The next page token for the response. */
   nextPageToken?: string | undefined;
+  /** The integrations which match the request. */
+  integrations?: GoogleCloudIntegrationsV1alphaIntegrationList | undefined;
 }
 export interface ListProjectsLocationsIntegrationsExecutionsRequest {
+  /** Workflow name. */
+  "filterParams.workflowName"?: string | undefined;
+  /** Param type. */
+  "filterParams.parameterType"?: string | undefined;
+  /** Param value. DEPRECATED. Use parameter_pair_value instead. */
+  "filterParams.parameterValue"?: string | undefined;
+  /** Start timestamp. */
+  "filterParams.startTime"?: string | undefined;
+  /** Optional user-provided custom filter. */
+  "filterParams.customFilter"?: string | undefined;
+  /** Execution id. */
+  "filterParams.executionId"?: string | undefined;
+  /** Optional. If true, the service will use the most recent acl information to list event execution infos and renew the acl cache. Note that fetching the most recent acl is synchronous, so it will increase RPC call latency. */
+  refreshAcl?: boolean | undefined;
+  /** Optional. If true, the service will provide execution info with snapshot metadata only i.e. without event parameters. */
+  snapshotMetadataWithoutParams?: boolean | undefined;
+  /** Optional. Standard filter field, we support filtering on following fields: workflow_name: the name of the integration. CreateTimestamp: the execution created time. event_execution_state: the state of the executions. execution_id: the id of the execution. trigger_id: the id of the trigger. parameter_type: the type of the parameters involved in the execution. All fields support for EQUALS, in additional: CreateTimestamp support for LESS_THAN, GREATER_THAN ParameterType support for HAS For example: "parameter_type" HAS \"string\" Also supports operators like AND, OR, NOT For example, trigger_id=\"id1\" AND workflow_name=\"testWorkflow\" */
+  filter?: string | undefined;
   /** List of possible event statuses. */
   "filterParams.eventStatuses"?: StringList | undefined;
   /** Required. The parent resource name of the integration execution. */
   parent: string;
-  /** Start timestamp. */
-  "filterParams.startTime"?: string | undefined;
+  /** Optional. If true, the service will truncate the params to only keep the first 1000 characters of string params and empty the executions in order to make response smaller. Only works for UI and when the params fields are not filtered out. */
+  truncateParams?: boolean | undefined;
+  /** Optional. The token returned in the previous response. */
+  pageToken?: string | undefined;
   /** Param key in the key value pair filter. */
   "filterParams.parameterPairKey"?: string | undefined;
-  /** Execution id. */
-  "filterParams.executionId"?: string | undefined;
-  /** Optional. If true, the service will provide execution info with snapshot metadata only i.e. without event parameters. */
-  snapshotMetadataWithoutParams?: boolean | undefined;
-  /** Param value in the key value pair filter. */
-  "filterParams.parameterPairValue"?: string | undefined;
-  /** Optional. If true, the service will use the most recent acl information to list event execution infos and renew the acl cache. Note that fetching the most recent acl is synchronous, so it will increase RPC call latency. */
-  refreshAcl?: boolean | undefined;
   /** List of possible task statuses. */
   "filterParams.taskStatuses"?: StringList | undefined;
+  /** Param value in the key value pair filter. */
+  "filterParams.parameterPairValue"?: string | undefined;
+  /** Optional. View mask for the response data. If set, only the field specified will be returned as part of the result. If not set, all fields in Execution will be filled and returned. Supported fields: trigger_id execution_method create_time update_time execution_details execution_details.state execution_details.execution_snapshots execution_details.attempt_stats execution_details.event_execution_snapshots_size request_parameters cloud_logging_details snapshot_number replay_info */
+  readMask?: string | undefined;
+  /** Optional. The results would be returned in order you specified here. Currently supporting "create_time". */
+  orderBy?: string | undefined;
+  /** Param key. DEPRECATED. Use parameter_pair_key instead. */
+  "filterParams.parameterKey"?: string | undefined;
   /** Optional. The size of entries in the response. */
   pageSize?: number | undefined;
   /** End timestamp. */
   "filterParams.endTime"?: string | undefined;
-  /** Optional user-provided custom filter. */
-  "filterParams.customFilter"?: string | undefined;
-  /** Optional. View mask for the response data. If set, only the field specified will be returned as part of the result. If not set, all fields in Execution will be filled and returned. Supported fields: trigger_id execution_method create_time update_time execution_details execution_details.state execution_details.execution_snapshots execution_details.attempt_stats execution_details.event_execution_snapshots_size request_parameters cloud_logging_details snapshot_number replay_info */
-  readMask?: string | undefined;
-  /** Workflow name. */
-  "filterParams.workflowName"?: string | undefined;
-  /** Param key. DEPRECATED. Use parameter_pair_key instead. */
-  "filterParams.parameterKey"?: string | undefined;
-  /** Param value. DEPRECATED. Use parameter_pair_value instead. */
-  "filterParams.parameterValue"?: string | undefined;
-  /** Optional. The token returned in the previous response. */
-  pageToken?: string | undefined;
-  /** Param type. */
-  "filterParams.parameterType"?: string | undefined;
-  /** Optional. Standard filter field, we support filtering on following fields: workflow_name: the name of the integration. CreateTimestamp: the execution created time. event_execution_state: the state of the executions. execution_id: the id of the execution. trigger_id: the id of the trigger. parameter_type: the type of the parameters involved in the execution. All fields support for EQUALS, in additional: CreateTimestamp support for LESS_THAN, GREATER_THAN ParameterType support for HAS For example: "parameter_type" HAS \"string\" Also supports operators like AND, OR, NOT For example, trigger_id=\"id1\" AND workflow_name=\"testWorkflow\" */
-  filter?: string | undefined;
-  /** Optional. The results would be returned in order you specified here. Currently supporting "create_time". */
-  orderBy?: string | undefined;
-  /** Optional. If true, the service will truncate the params to only keep the first 1000 characters of string params and empty the executions in order to make response smaller. Only works for UI and when the params fields are not filtered out. */
-  truncateParams?: boolean | undefined;
 }
-export type EnterpriseCrmEventbusProtoErrorDetailSeverityEnum =
-  | "SEVERITY_UNSPECIFIED"
-  | "ERROR"
-  | "WARN"
-  | "INFO";
+/** Message that helps aggregate all sub-executions triggered by one execution and keeps track of child-parent relationships. */
+export interface EnterpriseCrmEventbusProtoExecutionTraceInfo {
+  /** Used to aggregate ExecutionTraceInfo. */
+  traceId?: string | undefined;
+  /** Parent event execution info id that triggers the current execution through SubWorkflowExecutorTask. */
+  parentEventExecutionInfoId?: string | undefined;
+}
 export type CrmlogErrorCodeCommonErrorCodeEnum =
   | "COMMON_ERROR_CODE_UNSPECIFIED"
   | "INVALID_CREDENTIALS"
@@ -4028,53 +4030,46 @@ export type CrmlogErrorCodeCommonErrorCodeEnum =
 export interface CrmlogErrorCode {
   commonErrorCode?: CrmlogErrorCodeCommonErrorCodeEnum | undefined;
 }
+export type EnterpriseCrmEventbusProtoErrorDetailSeverityEnum =
+  | "SEVERITY_UNSPECIFIED"
+  | "ERROR"
+  | "WARN"
+  | "INFO";
 /** An error, warning, or information message associated with a workflow. */
 export interface EnterpriseCrmEventbusProtoErrorDetail {
-  /** The task try-number, in which, the error occurred. If zero, the error happened at the event level. */
-  taskNumber?: number | undefined;
   /** The full text of the error message, including any parameters that were thrown along with the exception. */
   errorMessage?: string | undefined;
-  /** The severity of the error: ERROR|WARN|INFO. */
-  severity?: EnterpriseCrmEventbusProtoErrorDetailSeverityEnum | undefined;
+  /** The task try-number, in which, the error occurred. If zero, the error happened at the event level. */
+  taskNumber?: number | undefined;
   /** The associated error-code, which can be a common or internal code. */
   errorCode?: CrmlogErrorCode | undefined;
+  /** The severity of the error: ERROR|WARN|INFO. */
+  severity?: EnterpriseCrmEventbusProtoErrorDetailSeverityEnum | undefined;
 }
 export type EnterpriseCrmEventbusProtoErrorDetailList =
   Array<EnterpriseCrmEventbusProtoErrorDetail>;
-export type EnterpriseCrmFrontendsEventbusProtoEventExecutionInfoProductEnum =
-  | "UNSPECIFIED_PRODUCT"
-  | "IP"
-  | "APIGEE"
-  | "SECURITY";
-export type EnterpriseCrmFrontendsEventbusProtoEventExecutionInfoPostMethodEnum =
-  | "UNSPECIFIED"
-  | "POST"
-  | "POST_TO_QUEUE"
-  | "SCHEDULE"
-  | "POST_BY_EVENT_CONFIG_ID"
-  | "POST_WITH_EVENT_DETAILS";
 export interface EnterpriseCrmFrontendsEventbusProtoEventExecutionSnapshot {
+  /** The parameters in Event object that differs from last snapshot. */
+  diffParams?: EnterpriseCrmFrontendsEventbusProtoEventParameters | undefined;
+  /** The parameters in Event object. */
+  eventParams?: EnterpriseCrmFrontendsEventbusProtoEventParameters | undefined;
+  /** Points to the event execution info this snapshot belongs to. */
+  eventExecutionInfoId?: string | undefined;
+  /** Indicates when this snapshot is taken. */
+  snapshotTime?: string | undefined;
+  /** Indicates "right after which checkpoint task's execution" this snapshot is taken. */
+  checkpointTaskNumber?: string | undefined;
+  /** All of the task execution details at the given point of time. */
+  taskExecutionDetails?: EnterpriseCrmEventbusProtoTaskExecutionDetailsList | undefined;
+  /** The task name associated with this snapshot. Could be empty. */
+  taskName?: string | undefined;
   eventExecutionSnapshotMetadata?:
     | EnterpriseCrmEventbusProtoEventExecutionSnapshotEventExecutionSnapshotMetadata
     | undefined;
-  /** The task name associated with this snapshot. Could be empty. */
-  taskName?: string | undefined;
-  /** Indicates "right after which checkpoint task's execution" this snapshot is taken. */
-  checkpointTaskNumber?: string | undefined;
-  /** Points to the event execution info this snapshot belongs to. */
-  eventExecutionInfoId?: string | undefined;
-  /** The parameters in Event object. */
-  eventParams?: EnterpriseCrmFrontendsEventbusProtoEventParameters | undefined;
   /** Auto-generated. Used as primary key for EventExecutionSnapshots table. */
   eventExecutionSnapshotId?: string | undefined;
-  /** The parameters in Event object that differs from last snapshot. */
-  diffParams?: EnterpriseCrmFrontendsEventbusProtoEventParameters | undefined;
   /** All of the computed conditions that been calculated. */
   conditionResults?: EnterpriseCrmEventbusProtoConditionResultList | undefined;
-  /** Indicates when this snapshot is taken. */
-  snapshotTime?: string | undefined;
-  /** All of the task execution details at the given point of time. */
-  taskExecutionDetails?: EnterpriseCrmEventbusProtoTaskExecutionDetailsList | undefined;
 }
 export type EnterpriseCrmFrontendsEventbusProtoEventExecutionSnapshotList =
   Array<EnterpriseCrmFrontendsEventbusProtoEventExecutionSnapshot>;
@@ -4091,29 +4086,29 @@ export type EnterpriseCrmFrontendsEventbusProtoEventExecutionDetailsEventExecuti
 export interface EnterpriseCrmFrontendsEventbusProtoEventExecutionDetails {
   /** The log file path (aka. cns address) for this event. */
   logFilePath?: string | undefined;
-  /** Total size of all event_execution_snapshots for an execution */
-  eventExecutionSnapshotsSize?: string | undefined;
+  eventAttemptStats?:
+    | EnterpriseCrmEventbusProtoEventExecutionDetailsEventAttemptStatsList
+    | undefined;
+  /** Used internally and shouldn't be exposed to users. A counter for the cron job to record how many times this event is in in_process state but don't have a lock consecutively/ */
+  ryeLockUnheldCount?: number | undefined;
+  /** If the execution is manually canceled, this field will contain the reason for cancellation. */
+  cancelReason?: string | undefined;
   /** Next scheduled execution time in case the execution status was RETRY_ON_HOLD. */
   nextExecutionTime?: string | undefined;
   /** After snapshot migration, this field will no longer be populated, but old execution snapshots will still be accessible. */
   eventExecutionSnapshot?:
     | EnterpriseCrmFrontendsEventbusProtoEventExecutionSnapshotList
     | undefined;
-  /** The network address (aka. bns address) that indicates where the event executor is running. */
-  networkAddress?: string | undefined;
   /** Indicates the number of times the execution has restarted from the beginning. */
   eventRetriesFromBeginningCount?: number | undefined;
-  /** If the execution is manually canceled, this field will contain the reason for cancellation. */
-  cancelReason?: string | undefined;
+  /** Total size of all event_execution_snapshots for an execution */
+  eventExecutionSnapshotsSize?: string | undefined;
   /** The execution state of this event. */
   eventExecutionState?:
     | EnterpriseCrmFrontendsEventbusProtoEventExecutionDetailsEventExecutionStateEnum
     | undefined;
-  /** Used internally and shouldn't be exposed to users. A counter for the cron job to record how many times this event is in in_process state but don't have a lock consecutively/ */
-  ryeLockUnheldCount?: number | undefined;
-  eventAttemptStats?:
-    | EnterpriseCrmEventbusProtoEventExecutionDetailsEventAttemptStatsList
-    | undefined;
+  /** The network address (aka. bns address) that indicates where the event executor is running. */
+  networkAddress?: string | undefined;
 }
 export type EnterpriseCrmFrontendsEventbusProtoEventExecutionInfoReplayInfoReplayModeEnum =
   | "REPLAY_MODE_UNSPECIFIED"
@@ -4121,17 +4116,24 @@ export type EnterpriseCrmFrontendsEventbusProtoEventExecutionInfoReplayInfoRepla
   | "REPLAY_MODE_POINT_OF_FAILURE";
 /** Contains the details of the execution info: this includes the replay reason and replay tree connecting executions in a parent-child relationship */
 export interface EnterpriseCrmFrontendsEventbusProtoEventExecutionInfoReplayInfo {
-  /** If this execution is a replay of another execution, then this field contains the original execution id. */
-  originalExecutionInfoId?: string | undefined;
-  /** reason for replay */
-  replayReason?: string | undefined;
-  /** If this execution has been replayed, then this field contains the execution ids of the replayed executions. */
-  replayedExecutionInfoIds?: StringList | undefined;
   /** Replay mode for the execution */
   replayMode?:
     | EnterpriseCrmFrontendsEventbusProtoEventExecutionInfoReplayInfoReplayModeEnum
     | undefined;
+  /** If this execution has been replayed, then this field contains the execution ids of the replayed executions. */
+  replayedExecutionInfoIds?: StringList | undefined;
+  /** If this execution is a replay of another execution, then this field contains the original execution id. */
+  originalExecutionInfoId?: string | undefined;
+  /** reason for replay */
+  replayReason?: string | undefined;
 }
+export type EnterpriseCrmFrontendsEventbusProtoEventExecutionInfoPostMethodEnum =
+  | "UNSPECIFIED"
+  | "POST"
+  | "POST_TO_QUEUE"
+  | "SCHEDULE"
+  | "POST_BY_EVENT_CONFIG_ID"
+  | "POST_WITH_EVENT_DETAILS";
 export type EnterpriseCrmEventbusProtoCloudLoggingDetailsCloudLoggingSeverityEnum =
   | "CLOUD_LOGGING_SEVERITY_UNSPECIFIED"
   | "INFO"
@@ -4146,59 +4148,57 @@ export interface EnterpriseCrmEventbusProtoCloudLoggingDetails {
   /** Status of whether Cloud Logging is enabled or not for the integration version getting executed. */
   enableCloudLogging?: boolean | undefined;
 }
-/** Message that helps aggregate all sub-executions triggered by one execution and keeps track of child-parent relationships. */
-export interface EnterpriseCrmEventbusProtoExecutionTraceInfo {
-  /** Used to aggregate ExecutionTraceInfo. */
-  traceId?: string | undefined;
-  /** Parent event execution info id that triggers the current execution through SubWorkflowExecutorTask. */
-  parentEventExecutionInfoId?: string | undefined;
-}
+export type EnterpriseCrmFrontendsEventbusProtoEventExecutionInfoProductEnum =
+  | "UNSPECIFIED_PRODUCT"
+  | "IP"
+  | "APIGEE"
+  | "SECURITY";
 /** Contains all the execution details for a workflow instance. Next available id: 27 */
 export interface EnterpriseCrmFrontendsEventbusProtoEventExecutionInfo {
-  /** Tenant this event is created. Used to reschedule the event to correct tenant. */
-  tenant?: string | undefined;
-  /** Auto-generated. */
-  createTime?: string | undefined;
-  /** Event parameters come in as part of the request. */
-  requestParams?: EnterpriseCrmFrontendsEventbusProtoEventParameters | undefined;
-  /** Errors, warnings, and informationals associated with the workflow/task. The order in which the errors were added by the workflow/task is maintained. */
-  errors?: EnterpriseCrmEventbusProtoErrorDetailList | undefined;
-  /** Name of the workflow. */
-  workflowName?: string | undefined;
-  /** Which Google product the execution_info belongs to. If not set, the execution_info belongs to Integration Platform by default. */
-  product?: EnterpriseCrmFrontendsEventbusProtoEventExecutionInfoProductEnum | undefined;
-  /** Event parameters come out as part of the response. */
-  responseParams?: EnterpriseCrmFrontendsEventbusProtoEventParameters | undefined;
-  /** Auto-generated. */
-  lastModifiedTime?: string | undefined;
+  /** Workflow snapshot number. */
+  snapshotNumber?: string | undefined;
   /** Optional. This is used to de-dup incoming request. */
   requestId?: string | undefined;
-  /** The ways user posts this event. */
-  postMethod?: EnterpriseCrmFrontendsEventbusProtoEventExecutionInfoPostMethodEnum | undefined;
+  /** The event data user sends as request. */
+  clientId?: string | undefined;
+  /** Event parameters come in as part of the request. */
+  requestParams?: EnterpriseCrmFrontendsEventbusProtoEventParameters | undefined;
+  /** Execution trace info to aggregate parent-child executions. */
+  executionTraceInfo?: EnterpriseCrmEventbusProtoExecutionTraceInfo | undefined;
+  /** Errors, warnings, and informationals associated with the workflow/task. The order in which the errors were added by the workflow/task is maintained. */
+  errors?: EnterpriseCrmEventbusProtoErrorDetailList | undefined;
+  /** Required. Pointer to the workflow it is executing. */
+  workflowId?: string | undefined;
+  /** The trigger id of the workflow trigger config. If both trigger_id and client_id is present, the workflow is executed from the start tasks provided by the matching trigger config otherwise it is executed from the default start tasks. */
+  triggerId?: string | undefined;
   /** The execution info about this event. */
   eventExecutionDetails?: EnterpriseCrmFrontendsEventbusProtoEventExecutionDetails | undefined;
   /** Replay info for the execution */
   replayInfo?: EnterpriseCrmFrontendsEventbusProtoEventExecutionInfoReplayInfo | undefined;
-  /** Cloud Logging details for execution info */
-  cloudLoggingDetails?: EnterpriseCrmEventbusProtoCloudLoggingDetails | undefined;
-  /** Required. Pointer to the workflow it is executing. */
-  workflowId?: string | undefined;
-  /** Execution trace info to aggregate parent-child executions. */
-  executionTraceInfo?: EnterpriseCrmEventbusProtoExecutionTraceInfo | undefined;
-  /** The event data user sends as request. */
-  clientId?: string | undefined;
+  /** Event parameters come out as part of the response. */
+  responseParams?: EnterpriseCrmFrontendsEventbusProtoEventParameters | undefined;
+  /** The ways user posts this event. */
+  postMethod?: EnterpriseCrmFrontendsEventbusProtoEventExecutionInfoPostMethodEnum | undefined;
   /** Auto-generated primary key. */
   eventExecutionInfoId?: string | undefined;
-  /** Time interval in seconds to schedule retry of workflow in manifold when workflow is already running */
-  workflowRetryBackoffIntervalSeconds?: string | undefined;
-  /** Final error-code if event failed. */
-  errorCode?: CrmlogErrorCode | undefined;
   /** User-defined label that annotates the executed integration version. */
   integrationVersionUserLabel?: string | undefined;
-  /** Workflow snapshot number. */
-  snapshotNumber?: string | undefined;
-  /** The trigger id of the workflow trigger config. If both trigger_id and client_id is present, the workflow is executed from the start tasks provided by the matching trigger config otherwise it is executed from the default start tasks. */
-  triggerId?: string | undefined;
+  /** Auto-generated. */
+  createTime?: string | undefined;
+  /** Cloud Logging details for execution info */
+  cloudLoggingDetails?: EnterpriseCrmEventbusProtoCloudLoggingDetails | undefined;
+  /** Time interval in seconds to schedule retry of workflow in manifold when workflow is already running */
+  workflowRetryBackoffIntervalSeconds?: string | undefined;
+  /** Auto-generated. */
+  lastModifiedTime?: string | undefined;
+  /** Tenant this event is created. Used to reschedule the event to correct tenant. */
+  tenant?: string | undefined;
+  /** Which Google product the execution_info belongs to. If not set, the execution_info belongs to Integration Platform by default. */
+  product?: EnterpriseCrmFrontendsEventbusProtoEventExecutionInfoProductEnum | undefined;
+  /** Name of the workflow. */
+  workflowName?: string | undefined;
+  /** Final error-code if event failed. */
+  errorCode?: CrmlogErrorCode | undefined;
 }
 export type EnterpriseCrmFrontendsEventbusProtoEventExecutionInfoList =
   Array<EnterpriseCrmFrontendsEventbusProtoEventExecutionInfo>;
@@ -4206,34 +4206,52 @@ export type EnterpriseCrmFrontendsEventbusProtoEventExecutionInfoList =
 export interface GoogleCloudIntegrationsV1alphaListExecutionsResponse {
   /** The token used to retrieve the next page results. */
   nextPageToken?: string | undefined;
-  /** Required. The detailed information of requested executions. */
-  executionInfos?: EnterpriseCrmFrontendsEventbusProtoEventExecutionInfoList | undefined;
   /** The detailed information of requested executions */
   executions?: GoogleCloudIntegrationsV1alphaExecutionList | undefined;
+  /** Required. The detailed information of requested executions. */
+  executionInfos?: EnterpriseCrmFrontendsEventbusProtoEventExecutionInfoList | undefined;
 }
 export interface ListProjectsLocationsIntegrationsExecutionsSuspensionsRequest {
-  /** Maximum number of entries in the response. */
-  pageSize?: number | undefined;
-  /** Required. projects/{gcp_project_id}/locations/{location}/products/{product}/integrations/{integration_name}/executions/{execution_name} */
-  parent: string;
-  /** Field name to order by. */
-  orderBy?: string | undefined;
   /** Standard filter field. */
   filter?: string | undefined;
   /** Token to retrieve a specific page. */
   pageToken?: string | undefined;
+  /** Required. projects/{gcp_project_id}/locations/{location}/products/{product}/integrations/{integration_name}/executions/{execution_name} */
+  parent: string;
+  /** Field name to order by. */
+  orderBy?: string | undefined;
+  /** Maximum number of entries in the response. */
+  pageSize?: number | undefined;
 }
 export type GoogleCloudIntegrationsV1alphaSuspensionStateEnum =
   | "RESOLUTION_STATE_UNSPECIFIED"
   | "PENDING"
   | "REJECTED"
   | "LIFTED";
+/** Expiration configs for the approval request. */
+export interface GoogleCloudIntegrationsV1alphaSuspensionApprovalExpiration {
+  /** Whether the suspension will be REJECTED or LIFTED upon expiration. REJECTED is the default behavior. */
+  liftWhenExpired?: boolean | undefined;
+  /** Time after the previous suspension action reminder, if any, is sent using the selected notification option, for a suspension which is still PENDING_UNSPECIFIED. */
+  remindTime?: string | undefined;
+  /** Output only. Time after which the suspension expires, if no action taken. */
+  expireTime?: string | undefined;
+}
+/** Configurations for approving the Suspension. */
+export interface GoogleCloudIntegrationsV1alphaSuspensionApprovalConfig {
+  /** Email addresses to send approval request to. */
+  emailAddresses?: StringList | undefined;
+  /** Information to provide for recipients. */
+  customMessage?: string | undefined;
+  /** Indicates the next steps when no external actions happen on the suspension. */
+  expiration?: GoogleCloudIntegrationsV1alphaSuspensionApprovalExpiration | undefined;
+}
 /** Contains when and by whom the suspension was resolved. */
 export interface GoogleCloudIntegrationsV1alphaSuspensionAudit {
-  /** Time at which this suspension was resolved. */
-  resolveTime?: string | undefined;
   /** Email address of the person who resolved this suspension. */
   resolver?: string | undefined;
+  /** Time at which this suspension was resolved. */
+  resolveTime?: string | undefined;
 }
 export interface EnterpriseCrmEventbusProtoSuspensionAuthPermissionsGaiaIdentity {
   emailAddress?: string | undefined;
@@ -4249,16 +4267,6 @@ export interface EnterpriseCrmEventbusProtoSuspensionAuthPermissions {
 }
 export type EnterpriseCrmEventbusProtoSuspensionAuthPermissionsList =
   Array<EnterpriseCrmEventbusProtoSuspensionAuthPermissions>;
-export interface EnterpriseCrmEventbusProtoBuganizerNotification {
-  /** Whom to assign the new bug. Optional. */
-  assigneeEmailAddress?: string | undefined;
-  /** ID of the buganizer template to use. Optional. */
-  templateId?: string | undefined;
-  /** ID of the buganizer component within which to create a new issue. Required. */
-  componentId?: string | undefined;
-  /** Title of the issue to be created. Required. */
-  title?: string | undefined;
-}
 export type GoogleInternalCloudCrmEventbusV3PostToQueueWithTriggerIdRequestPriorityEnum =
   | "UNSPCIFIED"
   | "SHEDDABLE"
@@ -4267,35 +4275,35 @@ export type GoogleInternalCloudCrmEventbusV3PostToQueueWithTriggerIdRequestPrior
   | "CRITICAL_PLUS";
 /** LINT.IfChange Use this request to post all workflows associated with a given trigger id. Next available id: 14 */
 export interface GoogleInternalCloudCrmEventbusV3PostToQueueWithTriggerIdRequest {
+  /** This is a unique id provided by the method caller. If provided this will be used as the execution_id when a new execution info is created. This is a string representation of a UUID. Must have no more than 36 characters and contain only alphanumeric characters and hyphens. */
+  userGeneratedExecutionId?: string | undefined;
   /** Optional. Time in milliseconds since epoch when the given event would be scheduled. */
   scheduledTime?: string | undefined;
+  /** Optional. If the client id is provided, then the combination of trigger id and client id is matched across all the workflows. If the client id is not provided, then workflows with matching trigger id are executed for each client id in the {@link TriggerConfig}. For Api Trigger, the client id is required and will be validated against the allowed clients. */
+  clientId?: string | undefined;
+  /** Optional. Sets test mode in {@link enterprise/crm/eventbus/event_message.proto}. */
+  testMode?: boolean | undefined;
+  /** Optional. This is a field to see the quota retry count for integration execution */
+  quotaRetryCount?: number | undefined;
+  /** Optional. Pins the enqueue to this exact version. Requires client_id, and only an ACTIVE version is accepted: the drain re-resolves by trigger id, so nothing else could run. Unset by every caller today; draft support is b/570602030. See integrationplatform/api/executionsservice/README.md. */
+  workflowId?: string | undefined;
+  /** Passed in as parameters to each workflow execution. Optional. */
+  parameters?: EnterpriseCrmEventbusProtoEventParameters | undefined;
+  /** Optional. Flag to determine whether clients would suppress a warning when no ACTIVE workflows are not found. If this flag is set to be true, an error will not be thrown if the requested trigger_id or client_id is not found in any ACTIVE workflow. Otherwise, the error is always thrown. The flag is set to be false by default. */
+  ignoreErrorIfNoActiveWorkflow?: boolean | undefined;
+  /** Matched against all {@link TriggerConfig}s across all workflows. i.e. TriggerConfig.trigger_id.equals(trigger_id) Required. */
+  triggerId?: string | undefined;
   /** The request priority this request should be processed at. For internal users: */
   priority?:
     | GoogleInternalCloudCrmEventbusV3PostToQueueWithTriggerIdRequestPriorityEnum
     | (string & {})
     | undefined;
-  /** This field is only required when using Admin Access. The resource name of target, or the parent resource name. For example: "projects/*\/locations/*\/integrations/*" */
-  resourceName?: string | undefined;
-  /** Matched against all {@link TriggerConfig}s across all workflows. i.e. TriggerConfig.trigger_id.equals(trigger_id) Required. */
-  triggerId?: string | undefined;
-  /** Optional. If provided, the workflow_name is used to filter all the matched workflows having same trigger_id+client_id. A combination of trigger_id, client_id and workflow_name identifies a unique workflow. */
-  workflowName?: string | undefined;
-  /** Optional. Pins the enqueue to this exact version. Requires client_id, and only an ACTIVE version is accepted: the drain re-resolves by trigger id, so nothing else could run. Unset by every caller today; draft support is b/570602030. See integrationplatform/api/executionsservice/README.md. */
-  workflowId?: string | undefined;
-  /** Passed in as parameters to each workflow execution. Optional. */
-  parameters?: EnterpriseCrmEventbusProtoEventParameters | undefined;
-  /** Optional. This is a field to see the quota retry count for integration execution */
-  quotaRetryCount?: number | undefined;
-  /** Optional. If the client id is provided, then the combination of trigger id and client id is matched across all the workflows. If the client id is not provided, then workflows with matching trigger id are executed for each client id in the {@link TriggerConfig}. For Api Trigger, the client id is required and will be validated against the allowed clients. */
-  clientId?: string | undefined;
   /** Optional. This is used to de-dup incoming request: if the duplicate request was detected, the response from the previous execution is returned. Must have no more than 36 characters and contain only alphanumeric characters and hyphens. */
   requestId?: string | undefined;
-  /** Optional. Sets test mode in {@link enterprise/crm/eventbus/event_message.proto}. */
-  testMode?: boolean | undefined;
-  /** Optional. Flag to determine whether clients would suppress a warning when no ACTIVE workflows are not found. If this flag is set to be true, an error will not be thrown if the requested trigger_id or client_id is not found in any ACTIVE workflow. Otherwise, the error is always thrown. The flag is set to be false by default. */
-  ignoreErrorIfNoActiveWorkflow?: boolean | undefined;
-  /** This is a unique id provided by the method caller. If provided this will be used as the execution_id when a new execution info is created. This is a string representation of a UUID. Must have no more than 36 characters and contain only alphanumeric characters and hyphens. */
-  userGeneratedExecutionId?: string | undefined;
+  /** This field is only required when using Admin Access. The resource name of target, or the parent resource name. For example: "projects/*\/locations/*\/integrations/*" */
+  resourceName?: string | undefined;
+  /** Optional. If provided, the workflow_name is used to filter all the matched workflows having same trigger_id+client_id. A combination of trigger_id, client_id and workflow_name identifies a unique workflow. */
+  workflowName?: string | undefined;
 }
 export interface EnterpriseCrmEventbusProtoCustomSuspensionRequest {
   /** In the fired event, set the SuspensionInfo message as the value for this key. */
@@ -4305,25 +4313,35 @@ export interface EnterpriseCrmEventbusProtoCustomSuspensionRequest {
     | GoogleInternalCloudCrmEventbusV3PostToQueueWithTriggerIdRequest
     | undefined;
 }
+export interface EnterpriseCrmEventbusProtoBuganizerNotification {
+  /** ID of the buganizer template to use. Optional. */
+  templateId?: string | undefined;
+  /** Title of the issue to be created. Required. */
+  title?: string | undefined;
+  /** ID of the buganizer component within which to create a new issue. Required. */
+  componentId?: string | undefined;
+  /** Whom to assign the new bug. Optional. */
+  assigneeEmailAddress?: string | undefined;
+}
 export interface EnterpriseCrmEventbusProtoToken {
-  name?: string | undefined;
   value?: string | Redacted.Redacted<string> | undefined;
+  name?: string | undefined;
 }
 export type EnterpriseCrmEventbusProtoTokenList = Array<EnterpriseCrmEventbusProtoToken>;
 /** Email address along with optional name and tokens. These tokens will be substituted for the variables in the form of [{var_name}], where var_name could be any string of no more than 32 bytes. */
 export interface EnterpriseCrmEventbusProtoAddress {
+  name?: string | undefined;
   /** Required. */
   email?: string | undefined;
-  name?: string | undefined;
   tokens?: EnterpriseCrmEventbusProtoTokenList | undefined;
 }
 export interface EnterpriseCrmEventbusProtoNotification {
-  buganizerNotification?: EnterpriseCrmEventbusProtoBuganizerNotification | undefined;
   /** If the out-of-the-box email/pubsub notifications are not suitable and custom logic is required, fire a workflow containing all info needed to notify users to resume execution. */
   request?: EnterpriseCrmEventbusProtoCustomSuspensionRequest | undefined;
-  escalatorQueue?: string | undefined;
+  buganizerNotification?: EnterpriseCrmEventbusProtoBuganizerNotification | undefined;
   pubsubTopic?: string | undefined;
   emailAddress?: EnterpriseCrmEventbusProtoAddress | undefined;
+  escalatorQueue?: string | undefined;
 }
 export type EnterpriseCrmEventbusProtoNotificationList =
   Array<EnterpriseCrmEventbusProtoNotification>;
@@ -4338,52 +4356,34 @@ export interface EnterpriseCrmEventbusProtoSuspensionExpiration {
 export interface EnterpriseCrmEventbusProtoSuspensionConfig {
   /** Identities able to resolve this suspension. */
   whoMayResolve?: EnterpriseCrmEventbusProtoSuspensionAuthPermissionsList | undefined;
+  /** Optional information to provide recipients of the suspension in addition to the resolution URL, typically containing relevant parameter values from the originating workflow. */
+  customMessage?: string | undefined;
   notifications?: EnterpriseCrmEventbusProtoNotificationList | undefined;
   /** Indicates the next steps when no external actions happen on the suspension. */
   suspensionExpiration?: EnterpriseCrmEventbusProtoSuspensionExpiration | undefined;
-  /** Optional information to provide recipients of the suspension in addition to the resolution URL, typically containing relevant parameter values from the originating workflow. */
-  customMessage?: string | undefined;
-}
-/** Expiration configs for the approval request. */
-export interface GoogleCloudIntegrationsV1alphaSuspensionApprovalExpiration {
-  /** Whether the suspension will be REJECTED or LIFTED upon expiration. REJECTED is the default behavior. */
-  liftWhenExpired?: boolean | undefined;
-  /** Output only. Time after which the suspension expires, if no action taken. */
-  expireTime?: string | undefined;
-  /** Time after the previous suspension action reminder, if any, is sent using the selected notification option, for a suspension which is still PENDING_UNSPECIFIED. */
-  remindTime?: string | undefined;
-}
-/** Configurations for approving the Suspension. */
-export interface GoogleCloudIntegrationsV1alphaSuspensionApprovalConfig {
-  /** Information to provide for recipients. */
-  customMessage?: string | undefined;
-  /** Email addresses to send approval request to. */
-  emailAddresses?: StringList | undefined;
-  /** Indicates the next steps when no external actions happen on the suspension. */
-  expiration?: GoogleCloudIntegrationsV1alphaSuspensionApprovalExpiration | undefined;
 }
 /** A record representing a suspension. */
 export interface GoogleCloudIntegrationsV1alphaSuspension {
+  /** Required. Task id of the associated SuspensionTask. */
+  taskId?: string | undefined;
+  /** Required. State of this suspension, indicating what action a resolver has taken. */
+  state?: GoogleCloudIntegrationsV1alphaSuspensionStateEnum | (string & {}) | undefined;
+  /** Controls the notifications and approval permissions for this suspension. */
+  approvalConfig?: GoogleCloudIntegrationsV1alphaSuspensionApprovalConfig | undefined;
+  /** Output only. Auto-generated. */
+  lastModifyTime?: string | undefined;
+  /** Resource name for suspensions suspension/{suspension_id} */
+  name?: string | undefined;
+  /** Output only. Auto-generated. */
+  createTime?: string | undefined;
+  /** Metadata pertaining to the resolution of this suspension. */
+  audit?: GoogleCloudIntegrationsV1alphaSuspensionAudit | undefined;
   /** Required. The name of the originating integration. */
   integration?: string | undefined;
   /** Required. ID of the associated execution. */
   eventExecutionInfoId?: string | undefined;
-  /** Required. State of this suspension, indicating what action a resolver has taken. */
-  state?: GoogleCloudIntegrationsV1alphaSuspensionStateEnum | (string & {}) | undefined;
-  /** Metadata pertaining to the resolution of this suspension. */
-  audit?: GoogleCloudIntegrationsV1alphaSuspensionAudit | undefined;
   /** Controls the notifications and resolver permissions for this suspension. */
   suspensionConfig?: EnterpriseCrmEventbusProtoSuspensionConfig | undefined;
-  /** Output only. Auto-generated. */
-  lastModifyTime?: string | undefined;
-  /** Required. Task id of the associated SuspensionTask. */
-  taskId?: string | undefined;
-  /** Controls the notifications and approval permissions for this suspension. */
-  approvalConfig?: GoogleCloudIntegrationsV1alphaSuspensionApprovalConfig | undefined;
-  /** Output only. Auto-generated. */
-  createTime?: string | undefined;
-  /** Resource name for suspensions suspension/{suspension_id} */
-  name?: string | undefined;
 }
 export type GoogleCloudIntegrationsV1alphaSuspensionList =
   Array<GoogleCloudIntegrationsV1alphaSuspension>;
@@ -4395,68 +4395,68 @@ export interface GoogleCloudIntegrationsV1alphaListSuspensionsResponse {
   suspensions?: GoogleCloudIntegrationsV1alphaSuspensionList | undefined;
 }
 export interface ListProjectsLocationsIntegrationsVersionsRequest {
-  /** Required. The parent resource where this version will be created. Format: projects/{project}/locations/{location}/integrations/{integration} Specifically, when parent equals: 1. projects//locations//integrations/, Meaning: "List versions (with filter) for a particular integration". 2. projects//locations//integrations/- Meaning: "List versions (with filter) for a client within a particular region". */
-  parent: string;
   /** The maximum number of versions to return. The service may return fewer than this value. If unspecified, at most 50 versions will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
+  /** The field mask which specifies the particular data to be returned. */
+  fieldMask?: string | undefined;
+  /** Required. The parent resource where this version will be created. Format: projects/{project}/locations/{location}/integrations/{integration} Specifically, when parent equals: 1. projects//locations//integrations/, Meaning: "List versions (with filter) for a particular integration". 2. projects//locations//integrations/- Meaning: "List versions (with filter) for a client within a particular region". */
+  parent: string;
+  /** Filter on fields of IntegrationVersion. Fields can be compared with literal values by use of ":" (containment), "=" (equality), ">" (greater), "<" (less than), >=" (greater than or equal to), "<=" (less than or equal to), and "!=" (inequality) operators. Negation, conjunction, and disjunction are written using NOT, AND, and OR keywords. For example, organization_id=\"1\" AND state=ACTIVE AND description:"test". Filtering cannot be performed on repeated fields like `task_config`. */
+  filter?: string | undefined;
   /** The results would be returned in order you specified here. Currently supported sort keys are: Descending sort order for "last\_modified\_time", "created\_time", and "snapshot\_number". Ascending sort order for `name`. */
   orderBy?: string | undefined;
   /** A page token, received from a previous `ListIntegrationVersions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListIntegrationVersions` must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** The field mask which specifies the particular data to be returned. */
-  fieldMask?: string | undefined;
-  /** Filter on fields of IntegrationVersion. Fields can be compared with literal values by use of ":" (containment), "=" (equality), ">" (greater), "<" (less than), >=" (greater than or equal to), "<=" (less than or equal to), and "!=" (inequality) operators. Negation, conjunction, and disjunction are written using NOT, AND, and OR keywords. For example, organization_id=\"1\" AND state=ACTIVE AND description:"test". Filtering cannot be performed on repeated fields like `task_config`. */
-  filter?: string | undefined;
 }
 /** Response for ListIntegrationVersions. */
 export interface GoogleCloudIntegrationsV1alphaListIntegrationVersionsResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** Whether the user has no permission on the version or not. */
   noPermission?: boolean | undefined;
   /** The integrations which match the request. */
   integrationVersions?: GoogleCloudIntegrationsV1alphaIntegrationVersionList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsIntegrationsVersionsTestCasesRequest {
-  /** Optional. A page token, received from a previous `ListTestCases` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListTestCases` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Optional. Standard filter field. Filtering as supported in https://developers.google.com/authorized-buyers/apis/guides/list-filters. */
-  filter?: string | undefined;
-  /** Optional. The results would be returned in order specified here. Currently supported sort keys are: Descending sort order for "last_modified_time", "created_time". Ascending sort order for "name". */
-  orderBy?: string | undefined;
-  /** Required. The parent resource where this TestCase was created. */
-  parent: string;
   /** Optional. The maximum number of test cases to return. The service may return fewer than this value. If unspecified, at most 100 test cases will be returned. */
   pageSize?: number | undefined;
+  /** Required. The parent resource where this TestCase was created. */
+  parent: string;
+  /** Optional. The results would be returned in order specified here. Currently supported sort keys are: Descending sort order for "last_modified_time", "created_time". Ascending sort order for "name". */
+  orderBy?: string | undefined;
+  /** Optional. Standard filter field. Filtering as supported in https://developers.google.com/authorized-buyers/apis/guides/list-filters. */
+  filter?: string | undefined;
   /** Optional. The mask which specifies fields that need to be returned in the TestCases's response. */
   readMask?: string | undefined;
+  /** Optional. A page token, received from a previous `ListTestCases` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListTestCases` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type GoogleCloudIntegrationsV1alphaTestCaseList =
   Array<GoogleCloudIntegrationsV1alphaTestCase>;
 /** Response for ListTestCases */
 export interface GoogleCloudIntegrationsV1alphaListTestCasesResponse {
-  /** The test cases corresponding to the specified filter */
-  testCases?: GoogleCloudIntegrationsV1alphaTestCaseList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** The test cases corresponding to the specified filter */
+  testCases?: GoogleCloudIntegrationsV1alphaTestCaseList | undefined;
 }
 export interface ListProjectsLocationsProductsAuthConfigsRequest {
   /** The token returned in the previous response. */
   pageToken?: string | undefined;
-  /** Required. The client, which owns this collection of AuthConfigs. */
-  parent: string;
-  /** Filtering as supported in https://developers.google.com/authorized-buyers/apis/guides/list-filters. */
-  filter?: string | undefined;
-  /** The size of entries in the response. If unspecified, defaults to 100. */
-  pageSize?: number | undefined;
   /** The mask which specifies fields that need to be returned in the AuthConfig's response. */
   readMask?: string | undefined;
+  /** Required. The client, which owns this collection of AuthConfigs. */
+  parent: string;
+  /** The size of entries in the response. If unspecified, defaults to 100. */
+  pageSize?: number | undefined;
+  /** Filtering as supported in https://developers.google.com/authorized-buyers/apis/guides/list-filters. */
+  filter?: string | undefined;
 }
 export interface ListProjectsLocationsProductsCertificatesRequest {
-  /** Required. The client, which owns this collection of Certificates. */
-  parent: string;
   /** The mask which specifies fields that need to be returned in the Certificate's response. */
   readMask?: string | undefined;
+  /** Required. The client, which owns this collection of Certificates. */
+  parent: string;
   /** The token returned in the previous response. */
   pageToken?: string | undefined;
   /** The size of entries in the response. If unspecified, defaults to 100. */
@@ -4465,96 +4465,96 @@ export interface ListProjectsLocationsProductsCertificatesRequest {
   filter?: string | undefined;
 }
 export interface ListProjectsLocationsProductsIntegrationsRequest {
-  /** Required. Project and location from which the integrations should be listed. Format: projects/{project} */
-  parent: string;
   /** The results would be returned in order you specified here. Supported sort keys are: Descending sort order by "last_modified_time", "created_time", "snapshot_number". Ascending sort order by the integration name. */
   orderBy?: string | undefined;
-  /** The page size for the resquest. */
-  pageSize?: number | undefined;
-  /** Filter on fields of IntegrationVersion. Fields can be compared with literal values by use of ":" (containment), "=" (equality), ">" (greater), "<" (less than), >=" (greater than or equal to), "<=" (less than or equal to), and "!=" (inequality) operators. Negation, conjunction, and disjunction are written using NOT, AND, and OR keywords. For example, organization_id=\"1\" AND state=ACTIVE AND description:"test". Filtering cannot be performed on repeated fields like `task_config`. */
-  filter?: string | undefined;
   /** The page token for the resquest. */
   pageToken?: string | undefined;
+  /** The page size for the resquest. */
+  pageSize?: number | undefined;
+  /** Required. Project and location from which the integrations should be listed. Format: projects/{project} */
+  parent: string;
+  /** Filter on fields of IntegrationVersion. Fields can be compared with literal values by use of ":" (containment), "=" (equality), ">" (greater), "<" (less than), >=" (greater than or equal to), "<=" (less than or equal to), and "!=" (inequality) operators. Negation, conjunction, and disjunction are written using NOT, AND, and OR keywords. For example, organization_id=\"1\" AND state=ACTIVE AND description:"test". Filtering cannot be performed on repeated fields like `task_config`. */
+  filter?: string | undefined;
 }
 export interface ListProjectsLocationsProductsIntegrationsExecutionsRequest {
-  /** Optional. View mask for the response data. If set, only the field specified will be returned as part of the result. If not set, all fields in Execution will be filled and returned. Supported fields: trigger_id execution_method create_time update_time execution_details execution_details.state execution_details.execution_snapshots execution_details.attempt_stats execution_details.event_execution_snapshots_size request_parameters cloud_logging_details snapshot_number replay_info */
-  readMask?: string | undefined;
-  /** Execution id. */
-  "filterParams.executionId"?: string | undefined;
-  /** Optional. If true, the service will truncate the params to only keep the first 1000 characters of string params and empty the executions in order to make response smaller. Only works for UI and when the params fields are not filtered out. */
-  truncateParams?: boolean | undefined;
-  /** Param key in the key value pair filter. */
-  "filterParams.parameterPairKey"?: string | undefined;
-  /** Optional user-provided custom filter. */
-  "filterParams.customFilter"?: string | undefined;
-  /** End timestamp. */
-  "filterParams.endTime"?: string | undefined;
-  /** Optional. If true, the service will use the most recent acl information to list event execution infos and renew the acl cache. Note that fetching the most recent acl is synchronous, so it will increase RPC call latency. */
-  refreshAcl?: boolean | undefined;
-  /** Optional. The size of entries in the response. */
-  pageSize?: number | undefined;
-  /** Start timestamp. */
-  "filterParams.startTime"?: string | undefined;
-  /** Optional. If true, the service will provide execution info with snapshot metadata only i.e. without event parameters. */
-  snapshotMetadataWithoutParams?: boolean | undefined;
   /** Workflow name. */
   "filterParams.workflowName"?: string | undefined;
-  /** Param key. DEPRECATED. Use parameter_pair_key instead. */
-  "filterParams.parameterKey"?: string | undefined;
-  /** Param type. */
-  "filterParams.parameterType"?: string | undefined;
-  /** Required. The parent resource name of the integration execution. */
-  parent: string;
-  /** Optional. Standard filter field, we support filtering on following fields: workflow_name: the name of the integration. CreateTimestamp: the execution created time. event_execution_state: the state of the executions. execution_id: the id of the execution. trigger_id: the id of the trigger. parameter_type: the type of the parameters involved in the execution. All fields support for EQUALS, in additional: CreateTimestamp support for LESS_THAN, GREATER_THAN ParameterType support for HAS For example: "parameter_type" HAS \"string\" Also supports operators like AND, OR, NOT For example, trigger_id=\"id1\" AND workflow_name=\"testWorkflow\" */
-  filter?: string | undefined;
-  /** List of possible event statuses. */
-  "filterParams.eventStatuses"?: StringList | undefined;
-  /** Optional. The token returned in the previous response. */
-  pageToken?: string | undefined;
   /** Param value in the key value pair filter. */
   "filterParams.parameterPairValue"?: string | undefined;
+  /** Optional user-provided custom filter. */
+  "filterParams.customFilter"?: string | undefined;
+  /** Optional. The token returned in the previous response. */
+  pageToken?: string | undefined;
+  /** Start timestamp. */
+  "filterParams.startTime"?: string | undefined;
+  /** End timestamp. */
+  "filterParams.endTime"?: string | undefined;
   /** List of possible task statuses. */
   "filterParams.taskStatuses"?: StringList | undefined;
   /** Optional. The results would be returned in order you specified here. Currently supporting "create_time". */
   orderBy?: string | undefined;
+  /** Optional. If true, the service will truncate the params to only keep the first 1000 characters of string params and empty the executions in order to make response smaller. Only works for UI and when the params fields are not filtered out. */
+  truncateParams?: boolean | undefined;
+  /** Param key in the key value pair filter. */
+  "filterParams.parameterPairKey"?: string | undefined;
+  /** List of possible event statuses. */
+  "filterParams.eventStatuses"?: StringList | undefined;
+  /** Execution id. */
+  "filterParams.executionId"?: string | undefined;
   /** Param value. DEPRECATED. Use parameter_pair_value instead. */
   "filterParams.parameterValue"?: string | undefined;
+  /** Optional. View mask for the response data. If set, only the field specified will be returned as part of the result. If not set, all fields in Execution will be filled and returned. Supported fields: trigger_id execution_method create_time update_time execution_details execution_details.state execution_details.execution_snapshots execution_details.attempt_stats execution_details.event_execution_snapshots_size request_parameters cloud_logging_details snapshot_number replay_info */
+  readMask?: string | undefined;
+  /** Optional. Standard filter field, we support filtering on following fields: workflow_name: the name of the integration. CreateTimestamp: the execution created time. event_execution_state: the state of the executions. execution_id: the id of the execution. trigger_id: the id of the trigger. parameter_type: the type of the parameters involved in the execution. All fields support for EQUALS, in additional: CreateTimestamp support for LESS_THAN, GREATER_THAN ParameterType support for HAS For example: "parameter_type" HAS \"string\" Also supports operators like AND, OR, NOT For example, trigger_id=\"id1\" AND workflow_name=\"testWorkflow\" */
+  filter?: string | undefined;
+  /** Optional. If true, the service will provide execution info with snapshot metadata only i.e. without event parameters. */
+  snapshotMetadataWithoutParams?: boolean | undefined;
+  /** Optional. If true, the service will use the most recent acl information to list event execution infos and renew the acl cache. Note that fetching the most recent acl is synchronous, so it will increase RPC call latency. */
+  refreshAcl?: boolean | undefined;
+  /** Required. The parent resource name of the integration execution. */
+  parent: string;
+  /** Param key. DEPRECATED. Use parameter_pair_key instead. */
+  "filterParams.parameterKey"?: string | undefined;
+  /** Param type. */
+  "filterParams.parameterType"?: string | undefined;
+  /** Optional. The size of entries in the response. */
+  pageSize?: number | undefined;
 }
 export interface ListProjectsLocationsProductsIntegrationsExecutionsSuspensionsRequest {
+  /** Required. projects/{gcp_project_id}/locations/{location}/products/{product}/integrations/{integration_name}/executions/{execution_name} */
+  parent: string;
   /** Standard filter field. */
   filter?: string | undefined;
+  /** Field name to order by. */
+  orderBy?: string | undefined;
   /** Maximum number of entries in the response. */
   pageSize?: number | undefined;
   /** Token to retrieve a specific page. */
   pageToken?: string | undefined;
-  /** Field name to order by. */
-  orderBy?: string | undefined;
-  /** Required. projects/{gcp_project_id}/locations/{location}/products/{product}/integrations/{integration_name}/executions/{execution_name} */
-  parent: string;
 }
 export interface ListProjectsLocationsProductsIntegrationsVersionsRequest {
-  /** The field mask which specifies the particular data to be returned. */
-  fieldMask?: string | undefined;
-  /** Required. The parent resource where this version will be created. Format: projects/{project}/locations/{location}/integrations/{integration} Specifically, when parent equals: 1. projects//locations//integrations/, Meaning: "List versions (with filter) for a particular integration". 2. projects//locations//integrations/- Meaning: "List versions (with filter) for a client within a particular region". */
-  parent: string;
-  /** A page token, received from a previous `ListIntegrationVersions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListIntegrationVersions` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** The results would be returned in order you specified here. Currently supported sort keys are: Descending sort order for "last\_modified\_time", "created\_time", and "snapshot\_number". Ascending sort order for `name`. */
-  orderBy?: string | undefined;
-  /** The maximum number of versions to return. The service may return fewer than this value. If unspecified, at most 50 versions will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
   /** Filter on fields of IntegrationVersion. Fields can be compared with literal values by use of ":" (containment), "=" (equality), ">" (greater), "<" (less than), >=" (greater than or equal to), "<=" (less than or equal to), and "!=" (inequality) operators. Negation, conjunction, and disjunction are written using NOT, AND, and OR keywords. For example, organization_id=\"1\" AND state=ACTIVE AND description:"test". Filtering cannot be performed on repeated fields like `task_config`. */
   filter?: string | undefined;
+  /** Required. The parent resource where this version will be created. Format: projects/{project}/locations/{location}/integrations/{integration} Specifically, when parent equals: 1. projects//locations//integrations/, Meaning: "List versions (with filter) for a particular integration". 2. projects//locations//integrations/- Meaning: "List versions (with filter) for a client within a particular region". */
+  parent: string;
+  /** The maximum number of versions to return. The service may return fewer than this value. If unspecified, at most 50 versions will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
+  /** The field mask which specifies the particular data to be returned. */
+  fieldMask?: string | undefined;
+  /** The results would be returned in order you specified here. Currently supported sort keys are: Descending sort order for "last\_modified\_time", "created\_time", and "snapshot\_number". Ascending sort order for `name`. */
+  orderBy?: string | undefined;
+  /** A page token, received from a previous `ListIntegrationVersions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListIntegrationVersions` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsProductsSfdcInstancesRequest {
   /** The mask which specifies fields that need to be returned in the SfdcInstance's response. */
   readMask?: string | undefined;
-  /** The size of entries in the response. If unspecified, defaults to 100. */
-  pageSize?: number | undefined;
   /** Filtering as supported in https://developers.google.com/authorized-buyers/apis/guides/list-filters. */
   filter?: string | undefined;
   /** The token returned in the previous response. */
   pageToken?: string | undefined;
+  /** The size of entries in the response. If unspecified, defaults to 100. */
+  pageSize?: number | undefined;
   /** Required. The client, which owns this collection of SfdcInstances. */
   parent: string;
 }
@@ -4568,16 +4568,16 @@ export interface GoogleCloudIntegrationsV1alphaListSfdcInstancesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsProductsSfdcInstancesSfdcChannelsRequest {
+  /** Required. The client, which owns this collection of SfdcChannels. */
+  parent: string;
+  /** Filtering as supported in https://developers.google.com/authorized-buyers/apis/guides/list-filters. */
+  filter?: string | undefined;
   /** The mask which specifies fields that need to be returned in the SfdcChannel's response. */
   readMask?: string | undefined;
   /** The size of entries in the response. If unspecified, defaults to 100. */
   pageSize?: number | undefined;
-  /** Required. The client, which owns this collection of SfdcChannels. */
-  parent: string;
   /** The token returned in the previous response. */
   pageToken?: string | undefined;
-  /** Filtering as supported in https://developers.google.com/authorized-buyers/apis/guides/list-filters. */
-  filter?: string | undefined;
 }
 export type GoogleCloudIntegrationsV1alphaSfdcChannelList =
   Array<GoogleCloudIntegrationsV1alphaSfdcChannel>;
@@ -4589,42 +4589,42 @@ export interface GoogleCloudIntegrationsV1alphaListSfdcChannelsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsSfdcInstancesRequest {
-  /** Filtering as supported in https://developers.google.com/authorized-buyers/apis/guides/list-filters. */
-  filter?: string | undefined;
-  /** The token returned in the previous response. */
-  pageToken?: string | undefined;
   /** The mask which specifies fields that need to be returned in the SfdcInstance's response. */
   readMask?: string | undefined;
-  /** The size of entries in the response. If unspecified, defaults to 100. */
-  pageSize?: number | undefined;
   /** Required. The client, which owns this collection of SfdcInstances. */
   parent: string;
-}
-export interface ListProjectsLocationsSfdcInstancesSfdcChannelsRequest {
-  /** Required. The client, which owns this collection of SfdcChannels. */
-  parent: string;
-  /** The mask which specifies fields that need to be returned in the SfdcChannel's response. */
-  readMask?: string | undefined;
   /** The token returned in the previous response. */
   pageToken?: string | undefined;
+  /** Filtering as supported in https://developers.google.com/authorized-buyers/apis/guides/list-filters. */
+  filter?: string | undefined;
   /** The size of entries in the response. If unspecified, defaults to 100. */
   pageSize?: number | undefined;
+}
+export interface ListProjectsLocationsSfdcInstancesSfdcChannelsRequest {
+  /** The size of entries in the response. If unspecified, defaults to 100. */
+  pageSize?: number | undefined;
+  /** The token returned in the previous response. */
+  pageToken?: string | undefined;
+  /** The mask which specifies fields that need to be returned in the SfdcChannel's response. */
+  readMask?: string | undefined;
+  /** Required. The client, which owns this collection of SfdcChannels. */
+  parent: string;
   /** Filtering as supported in https://developers.google.com/authorized-buyers/apis/guides/list-filters. */
   filter?: string | undefined;
 }
 export interface ListProjectsLocationsTemplatesRequest {
+  /** Required. The client, which owns this collection of Templates. */
+  parent: string;
+  /** Optional. The results would be returned in the order you specified here. */
+  orderBy?: string | undefined;
   /** Optional. Standard filter field to filter templates. client_id filter won't be supported and will restrict to templates belonging to the current client only. Return all templates of the current client if the filter is empty. Also supports operators like AND, OR, NOT For example, "status=\"ACTIVE\" */
   filter?: string | undefined;
   /** Optional. The mask which specifies fields that need to be returned in the template's response. */
   readMask?: string | undefined;
-  /** Optional. The token returned in the previous response. */
-  pageToken?: string | undefined;
   /** Optional. The size of the response entries. If unspecified, defaults to 100. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
-  /** Optional. The results would be returned in the order you specified here. */
-  orderBy?: string | undefined;
-  /** Required. The client, which owns this collection of Templates. */
-  parent: string;
+  /** Optional. The token returned in the previous response. */
+  pageToken?: string | undefined;
 }
 export type GoogleCloudIntegrationsV1alphaTemplateList =
   Array<GoogleCloudIntegrationsV1alphaTemplate>;
@@ -4643,12 +4643,12 @@ export interface PatchProjectsLocationsAuthConfigsRequest extends Omit<
   name: string;
   /** 'passphrase' should be left unset if private key is not encrypted. Note that 'passphrase' is not the password for web server, but an extra layer of security to protected private key. */
   "clientCertificate.passphrase"?: string | Redacted.Redacted<string> | undefined;
-  /** The ssl certificate encoded in PEM format. This string must include the begin header and end footer lines. For example, -----BEGIN CERTIFICATE----- MIICTTCCAbagAwIBAgIJAPT0tSKNxan/MA0GCSqGSIb3DQEBCwUAMCoxFzAVBgNV BAoTDkdvb2dsZSBURVNUSU5HMQ8wDQYDVQQDEwZ0ZXN0Q0EwHhcNMTUwMTAxMDAw MDAwWhcNMjUwMTAxMDAwMDAwWjAuMRcwFQYDVQQKEw5Hb29nbGUgVEVTVElORzET MBEGA1UEAwwKam9lQGJhbmFuYTCBnzANBgkqhkiG9w0BAQEFAAOBjQAwgYkCgYEA vDYFgMgxi5W488d9J7UpCInl0NXmZQpJDEHE4hvkaRlH7pnC71H0DLt0/3zATRP1 JzY2+eqBmbGl4/sgZKYv8UrLnNyQNUTsNx1iZAfPUflf5FwgVsai8BM0pUciq1NB xD429VFcrGZNucvFLh72RuRFIKH8WUpiK/iZNFkWhZ0CAwEAAaN3MHUwDgYDVR0P AQH/BAQDAgWgMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAMBgNVHRMB Af8EAjAAMBkGA1UdDgQSBBCVgnFBCWgL/iwCqnGrhTPQMBsGA1UdIwQUMBKAEKey Um2o4k2WiEVA0ldQvNYwDQYJKoZIhvcNAQELBQADgYEAYK986R4E3L1v+Q6esBtW JrUwA9UmJRSQr0N5w3o9XzarU37/bkjOP0Fw0k/A6Vv1n3vlciYfBFaBIam1qRHr 5dMsYf4CZS6w50r7hyzqyrwDoyNxkLnd2PdcHT/sym1QmflsjEs7pejtnohO6N2H wQW6M0H7Zt8claGRla4fKkg= -----END CERTIFICATE----- */
-  "clientCertificate.sslCertificate"?: string | undefined;
   /** Field mask specifying the fields in the above AuthConfig that have been modified and need to be updated. */
   updateMask?: string | undefined;
   /** The ssl certificate encoded in PEM format. This string must include the begin header and end footer lines. For example, -----BEGIN CERTIFICATE----- MIICTTCCAbagAwIBAgIJAPT0tSKNxan/MA0GCSqGSIb3DQEBCwUAMCoxFzAVBgNV BAoTDkdvb2dsZSBURVNUSU5HMQ8wDQYDVQQDEwZ0ZXN0Q0EwHhcNMTUwMTAxMDAw MDAwWhcNMjUwMTAxMDAwMDAwWjAuMRcwFQYDVQQKEw5Hb29nbGUgVEVTVElORzET MBEGA1UEAwwKam9lQGJhbmFuYTCBnzANBgkqhkiG9w0BAQEFAAOBjQAwgYkCgYEA vDYFgMgxi5W488d9J7UpCInl0NXmZQpJDEHE4hvkaRlH7pnC71H0DLt0/3zATRP1 JzY2+eqBmbGl4/sgZKYv8UrLnNyQNUTsNx1iZAfPUflf5FwgVsai8BM0pUciq1NB xD429VFcrGZNucvFLh72RuRFIKH8WUpiK/iZNFkWhZ0CAwEAAaN3MHUwDgYDVR0P AQH/BAQDAgWgMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAMBgNVHRMB Af8EAjAAMBkGA1UdDgQSBBCVgnFBCWgL/iwCqnGrhTPQMBsGA1UdIwQUMBKAEKey Um2o4k2WiEVA0ldQvNYwDQYJKoZIhvcNAQELBQADgYEAYK986R4E3L1v+Q6esBtW JrUwA9UmJRSQr0N5w3o9XzarU37/bkjOP0Fw0k/A6Vv1n3vlciYfBFaBIam1qRHr 5dMsYf4CZS6w50r7hyzqyrwDoyNxkLnd2PdcHT/sym1QmflsjEs7pejtnohO6N2H wQW6M0H7Zt8claGRla4fKkg= -----END CERTIFICATE----- */
   "clientCertificate.encryptedPrivateKey"?: string | Redacted.Redacted<string> | undefined;
+  /** The ssl certificate encoded in PEM format. This string must include the begin header and end footer lines. For example, -----BEGIN CERTIFICATE----- MIICTTCCAbagAwIBAgIJAPT0tSKNxan/MA0GCSqGSIb3DQEBCwUAMCoxFzAVBgNV BAoTDkdvb2dsZSBURVNUSU5HMQ8wDQYDVQQDEwZ0ZXN0Q0EwHhcNMTUwMTAxMDAw MDAwWhcNMjUwMTAxMDAwMDAwWjAuMRcwFQYDVQQKEw5Hb29nbGUgVEVTVElORzET MBEGA1UEAwwKam9lQGJhbmFuYTCBnzANBgkqhkiG9w0BAQEFAAOBjQAwgYkCgYEA vDYFgMgxi5W488d9J7UpCInl0NXmZQpJDEHE4hvkaRlH7pnC71H0DLt0/3zATRP1 JzY2+eqBmbGl4/sgZKYv8UrLnNyQNUTsNx1iZAfPUflf5FwgVsai8BM0pUciq1NB xD429VFcrGZNucvFLh72RuRFIKH8WUpiK/iZNFkWhZ0CAwEAAaN3MHUwDgYDVR0P AQH/BAQDAgWgMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAMBgNVHRMB Af8EAjAAMBkGA1UdDgQSBBCVgnFBCWgL/iwCqnGrhTPQMBsGA1UdIwQUMBKAEKey Um2o4k2WiEVA0ldQvNYwDQYJKoZIhvcNAQELBQADgYEAYK986R4E3L1v+Q6esBtW JrUwA9UmJRSQr0N5w3o9XzarU37/bkjOP0Fw0k/A6Vv1n3vlciYfBFaBIam1qRHr 5dMsYf4CZS6w50r7hyzqyrwDoyNxkLnd2PdcHT/sym1QmflsjEs7pejtnohO6N2H wQW6M0H7Zt8claGRla4fKkg= -----END CERTIFICATE----- */
+  "clientCertificate.sslCertificate"?: string | undefined;
 }
 export interface PatchProjectsLocationsCertificatesRequest extends Omit<
   GoogleCloudIntegrationsV1alphaCertificate,
@@ -4682,33 +4682,33 @@ export interface PatchProjectsLocationsProductsAuthConfigsRequest extends Omit<
   "name"
 > {
   /** The ssl certificate encoded in PEM format. This string must include the begin header and end footer lines. For example, -----BEGIN CERTIFICATE----- MIICTTCCAbagAwIBAgIJAPT0tSKNxan/MA0GCSqGSIb3DQEBCwUAMCoxFzAVBgNV BAoTDkdvb2dsZSBURVNUSU5HMQ8wDQYDVQQDEwZ0ZXN0Q0EwHhcNMTUwMTAxMDAw MDAwWhcNMjUwMTAxMDAwMDAwWjAuMRcwFQYDVQQKEw5Hb29nbGUgVEVTVElORzET MBEGA1UEAwwKam9lQGJhbmFuYTCBnzANBgkqhkiG9w0BAQEFAAOBjQAwgYkCgYEA vDYFgMgxi5W488d9J7UpCInl0NXmZQpJDEHE4hvkaRlH7pnC71H0DLt0/3zATRP1 JzY2+eqBmbGl4/sgZKYv8UrLnNyQNUTsNx1iZAfPUflf5FwgVsai8BM0pUciq1NB xD429VFcrGZNucvFLh72RuRFIKH8WUpiK/iZNFkWhZ0CAwEAAaN3MHUwDgYDVR0P AQH/BAQDAgWgMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAMBgNVHRMB Af8EAjAAMBkGA1UdDgQSBBCVgnFBCWgL/iwCqnGrhTPQMBsGA1UdIwQUMBKAEKey Um2o4k2WiEVA0ldQvNYwDQYJKoZIhvcNAQELBQADgYEAYK986R4E3L1v+Q6esBtW JrUwA9UmJRSQr0N5w3o9XzarU37/bkjOP0Fw0k/A6Vv1n3vlciYfBFaBIam1qRHr 5dMsYf4CZS6w50r7hyzqyrwDoyNxkLnd2PdcHT/sym1QmflsjEs7pejtnohO6N2H wQW6M0H7Zt8claGRla4fKkg= -----END CERTIFICATE----- */
-  "clientCertificate.encryptedPrivateKey"?: string | Redacted.Redacted<string> | undefined;
-  /** The ssl certificate encoded in PEM format. This string must include the begin header and end footer lines. For example, -----BEGIN CERTIFICATE----- MIICTTCCAbagAwIBAgIJAPT0tSKNxan/MA0GCSqGSIb3DQEBCwUAMCoxFzAVBgNV BAoTDkdvb2dsZSBURVNUSU5HMQ8wDQYDVQQDEwZ0ZXN0Q0EwHhcNMTUwMTAxMDAw MDAwWhcNMjUwMTAxMDAwMDAwWjAuMRcwFQYDVQQKEw5Hb29nbGUgVEVTVElORzET MBEGA1UEAwwKam9lQGJhbmFuYTCBnzANBgkqhkiG9w0BAQEFAAOBjQAwgYkCgYEA vDYFgMgxi5W488d9J7UpCInl0NXmZQpJDEHE4hvkaRlH7pnC71H0DLt0/3zATRP1 JzY2+eqBmbGl4/sgZKYv8UrLnNyQNUTsNx1iZAfPUflf5FwgVsai8BM0pUciq1NB xD429VFcrGZNucvFLh72RuRFIKH8WUpiK/iZNFkWhZ0CAwEAAaN3MHUwDgYDVR0P AQH/BAQDAgWgMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAMBgNVHRMB Af8EAjAAMBkGA1UdDgQSBBCVgnFBCWgL/iwCqnGrhTPQMBsGA1UdIwQUMBKAEKey Um2o4k2WiEVA0ldQvNYwDQYJKoZIhvcNAQELBQADgYEAYK986R4E3L1v+Q6esBtW JrUwA9UmJRSQr0N5w3o9XzarU37/bkjOP0Fw0k/A6Vv1n3vlciYfBFaBIam1qRHr 5dMsYf4CZS6w50r7hyzqyrwDoyNxkLnd2PdcHT/sym1QmflsjEs7pejtnohO6N2H wQW6M0H7Zt8claGRla4fKkg= -----END CERTIFICATE----- */
   "clientCertificate.sslCertificate"?: string | undefined;
-  /** Resource name of the auth config. For more information, see Manage authentication profiles. projects/{project}/locations/{location}/authConfigs/{authConfig}. */
-  name: string;
-  /** 'passphrase' should be left unset if private key is not encrypted. Note that 'passphrase' is not the password for web server, but an extra layer of security to protected private key. */
-  "clientCertificate.passphrase"?: string | Redacted.Redacted<string> | undefined;
+  /** The ssl certificate encoded in PEM format. This string must include the begin header and end footer lines. For example, -----BEGIN CERTIFICATE----- MIICTTCCAbagAwIBAgIJAPT0tSKNxan/MA0GCSqGSIb3DQEBCwUAMCoxFzAVBgNV BAoTDkdvb2dsZSBURVNUSU5HMQ8wDQYDVQQDEwZ0ZXN0Q0EwHhcNMTUwMTAxMDAw MDAwWhcNMjUwMTAxMDAwMDAwWjAuMRcwFQYDVQQKEw5Hb29nbGUgVEVTVElORzET MBEGA1UEAwwKam9lQGJhbmFuYTCBnzANBgkqhkiG9w0BAQEFAAOBjQAwgYkCgYEA vDYFgMgxi5W488d9J7UpCInl0NXmZQpJDEHE4hvkaRlH7pnC71H0DLt0/3zATRP1 JzY2+eqBmbGl4/sgZKYv8UrLnNyQNUTsNx1iZAfPUflf5FwgVsai8BM0pUciq1NB xD429VFcrGZNucvFLh72RuRFIKH8WUpiK/iZNFkWhZ0CAwEAAaN3MHUwDgYDVR0P AQH/BAQDAgWgMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAMBgNVHRMB Af8EAjAAMBkGA1UdDgQSBBCVgnFBCWgL/iwCqnGrhTPQMBsGA1UdIwQUMBKAEKey Um2o4k2WiEVA0ldQvNYwDQYJKoZIhvcNAQELBQADgYEAYK986R4E3L1v+Q6esBtW JrUwA9UmJRSQr0N5w3o9XzarU37/bkjOP0Fw0k/A6Vv1n3vlciYfBFaBIam1qRHr 5dMsYf4CZS6w50r7hyzqyrwDoyNxkLnd2PdcHT/sym1QmflsjEs7pejtnohO6N2H wQW6M0H7Zt8claGRla4fKkg= -----END CERTIFICATE----- */
+  "clientCertificate.encryptedPrivateKey"?: string | Redacted.Redacted<string> | undefined;
   /** Field mask specifying the fields in the above AuthConfig that have been modified and need to be updated. */
   updateMask?: string | undefined;
+  /** 'passphrase' should be left unset if private key is not encrypted. Note that 'passphrase' is not the password for web server, but an extra layer of security to protected private key. */
+  "clientCertificate.passphrase"?: string | Redacted.Redacted<string> | undefined;
+  /** Resource name of the auth config. For more information, see Manage authentication profiles. projects/{project}/locations/{location}/authConfigs/{authConfig}. */
+  name: string;
 }
 export interface PatchProjectsLocationsProductsCertificatesRequest extends Omit<
   GoogleCloudIntegrationsV1alphaCertificate,
   "name"
 > {
-  /** Field mask specifying the fields in the above Certificate that have been modified and need to be updated. */
-  updateMask?: string | undefined;
   /** Output only. Auto generated primary key */
   name: string;
+  /** Field mask specifying the fields in the above Certificate that have been modified and need to be updated. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsProductsIntegrationsVersionsRequest extends Omit<
   GoogleCloudIntegrationsV1alphaIntegrationVersion,
   "name"
 > {
-  /** Output only. Auto-generated primary key. */
-  name: string;
   /** Field mask specifying the fields in the above integration that have been modified and need to be updated. */
   updateMask?: string | undefined;
+  /** Output only. Auto-generated primary key. */
+  name: string;
 }
 export interface PatchProjectsLocationsProductsSfdcInstancesRequest extends Omit<
   GoogleCloudIntegrationsV1alphaSfdcInstance,
@@ -4723,10 +4723,10 @@ export interface PatchProjectsLocationsProductsSfdcInstancesSfdcChannelsRequest 
   GoogleCloudIntegrationsV1alphaSfdcChannel,
   "name"
 > {
-  /** Field mask specifying the fields in the above SfdcChannel that have been modified and need to be updated. */
-  updateMask?: string | undefined;
   /** Resource name of the SFDC channel projects/{project}/locations/{location}/sfdcInstances/{sfdc_instance}/sfdcChannels/{sfdc_channel}. */
   name: string;
+  /** Field mask specifying the fields in the above SfdcChannel that have been modified and need to be updated. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsSfdcInstancesRequest extends Omit<
   GoogleCloudIntegrationsV1alphaSfdcInstance,
@@ -4750,10 +4750,10 @@ export interface PatchProjectsLocationsTemplatesRequest extends Omit<
   GoogleCloudIntegrationsV1alphaTemplate,
   "name"
 > {
-  /** Identifier. Resource name of the template. */
-  name: string;
   /** Required. Field mask specifying the fields in the above template that have been modified and must be updated. */
   updateMask?: string | undefined;
+  /** Identifier. Resource name of the template. */
+  name: string;
 }
 export type GoogleCloudIntegrationsV1alphaProvisionClientPostProcessorRequestWorkflowsItemEnum =
   | "SAMPLE_INTEGRATIONS_UNSPECIFIED"
@@ -4779,20 +4779,20 @@ export interface ProvisionClientPostProcessorProjectsLocationsClientsRequest ext
 export interface GoogleCloudIntegrationsV1alphaProvisionClientPostProcessorResponse {}
 /** Request for the Provision rpc */
 export interface GoogleCloudIntegrationsV1alphaProvisionClientRequest {
-  /** Optional. Indicates if the client should be allowed to make HTTP calls. */
-  enableHttpCall?: boolean | undefined;
-  /** Optional. Indicates if the client should be allowed to use managed AI features, i.e. using Cloud Companion APIs of the tenant project. This will allow the customers to use features like Troubleshooting, OpenAPI spec enrichment, etc. for free. */
-  enableManagedAiFeatures?: boolean | undefined;
   /** Optional. Indicates if skip CP provision or not */
   skipCpProvision?: boolean | undefined;
+  /** Optional. Deprecated. Indicates provision with GMEK or CMEK. This field is deprecated and the provision would always be GMEK if cloud_kms_config is not present in the request. */
+  provisionGmek?: boolean | undefined;
+  /** Optional. Indicates if the client should be allowed to use managed AI features, i.e. using Cloud Companion APIs of the tenant project. This will allow the customers to use features like Troubleshooting, OpenAPI spec enrichment, etc. for free. */
+  enableManagedAiFeatures?: boolean | undefined;
+  /** Optional. Indicates if sample workflow should be created along with provisioning */
+  createSampleWorkflows?: boolean | undefined;
   /** Optional. User input run-as service account, if empty, will bring up a new default service account */
   runAsServiceAccount?: string | undefined;
   /** Optional. OPTIONAL: Cloud KMS config for AuthModule to encrypt/decrypt credentials. */
   cloudKmsConfig?: GoogleCloudIntegrationsV1alphaCloudKmsConfig | undefined;
-  /** Optional. Indicates if sample workflow should be created along with provisioning */
-  createSampleWorkflows?: boolean | undefined;
-  /** Optional. Deprecated. Indicates provision with GMEK or CMEK. This field is deprecated and the provision would always be GMEK if cloud_kms_config is not present in the request. */
-  provisionGmek?: boolean | undefined;
+  /** Optional. Indicates if the client should be allowed to make HTTP calls. */
+  enableHttpCall?: boolean | undefined;
 }
 export interface ProvisionProjectsLocationsClientsRequest extends GoogleCloudIntegrationsV1alphaProvisionClientRequest {
   /** Required. Required: The ID of the GCP Project to be provisioned. */
@@ -4800,10 +4800,10 @@ export interface ProvisionProjectsLocationsClientsRequest extends GoogleCloudInt
 }
 /** Request for PublishIntegrationVersion. */
 export interface GoogleCloudIntegrationsV1alphaPublishIntegrationVersionRequest {
-  /** Optional. If set, validates the integration version's configuration and returns without publishing it. The version's state, edit lock, and active version do not change. */
-  validateOnly?: boolean | undefined;
   /** Optional. Config parameters used during integration execution. */
   configParameters?: DocumentMap | undefined;
+  /** Optional. If set, validates the integration version's configuration and returns without publishing it. The version's state, edit lock, and active version do not change. */
+  validateOnly?: boolean | undefined;
 }
 export interface PublishProjectsLocationsIntegrationsVersionsRequest extends GoogleCloudIntegrationsV1alphaPublishIntegrationVersionRequest {
   /** Required. The version to publish. Format: projects/{project}/locations/{location}/integrations/{integration}/versions/{version} */
@@ -4830,10 +4830,6 @@ export type GoogleCloudIntegrationsV1alphaReplayExecutionRequestReplayModeEnum =
   | "REPLAY_MODE_POINT_OF_FAILURE";
 /** Request for replaying an execution. */
 export interface GoogleCloudIntegrationsV1alphaReplayExecutionRequest {
-  /** Required. The user provided reason for replaying the execution. */
-  replayReason?: string | undefined;
-  /** Optional. The modified input parameters for replay. - Provide values for all the fields in the 'update_mask'. Any field not present in the 'update_mask' will be ignored and its value will be taken from the original execution. - If the 'update_mask' is not specified, all the parameters from original execution will be ignored and only the `modified_parameters` will be used. */
-  modifiedParameters?: GoogleCloudIntegrationsV1alphaValueTypeMap | undefined;
   /** Optional. The list of parameters to be updated. - If the `update_mask` is not specified, all the parameters from original execution will be ignored and only the `modified_parameters` will be used. - It is an error to include a parameter in `update_mask` but not in `modified_parameters`. - Updating nested fields in a JSON parameter is not supported, please provide the complete JSON in the `modified_parameters`. */
   updateMask?: string | undefined;
   /** Optional. The mode of the replay. */
@@ -4841,6 +4837,10 @@ export interface GoogleCloudIntegrationsV1alphaReplayExecutionRequest {
     | GoogleCloudIntegrationsV1alphaReplayExecutionRequestReplayModeEnum
     | (string & {})
     | undefined;
+  /** Optional. The modified input parameters for replay. - Provide values for all the fields in the 'update_mask'. Any field not present in the 'update_mask' will be ignored and its value will be taken from the original execution. - If the 'update_mask' is not specified, all the parameters from original execution will be ignored and only the `modified_parameters` will be used. */
+  modifiedParameters?: GoogleCloudIntegrationsV1alphaValueTypeMap | undefined;
+  /** Required. The user provided reason for replaying the execution. */
+  replayReason?: string | undefined;
 }
 export interface ReplayProjectsLocationsIntegrationsExecutionsRequest extends GoogleCloudIntegrationsV1alphaReplayExecutionRequest {
   /** Required. Next ID: 6 The execution resource name. Format: projects/{gcp_project_id}/locations/{location}/integrations/{integration}/executions/{execution_id} */
@@ -4872,20 +4872,20 @@ export interface ResolveProjectsLocationsProductsIntegrationsExecutionsSuspensio
 }
 /** The request for scheduling an integration. */
 export interface GoogleCloudIntegrationsV1alphaScheduleIntegrationsRequest {
-  /** The time that the integration should be executed. If the time is less or equal to the current time, the integration is executed immediately. */
-  scheduleTime?: string | undefined;
-  /** Parameters are a part of Event and can be used to communicate between different tasks that are part of the same integration execution. */
-  parameterEntries?: EnterpriseCrmFrontendsEventbusProtoParameterEntryList | undefined;
-  /** Optional. Input parameters used by integration execution. */
-  inputParameters?: GoogleCloudIntegrationsV1alphaValueTypeMap | undefined;
-  /** Required. Matched against all {@link TriggerConfig}s across all integrations. i.e. TriggerConfig.trigger_id.equals(trigger_id) */
-  triggerId?: string | undefined;
-  /** This is used to de-dup incoming request: if the duplicate request was detected, the response from the previous execution is returned. */
-  requestId?: string | undefined;
-  /** Passed in as parameters to each integration execution. */
-  parameters?: EnterpriseCrmEventbusProtoEventParameters | undefined;
   /** Optional. This is a unique id provided by the method caller. If provided this will be used as the execution_id when a new execution info is created. This is a string representation of a UUID. Must have no more than 36 characters and contain only alphanumeric characters and hyphens. */
   userGeneratedExecutionId?: string | undefined;
+  /** This is used to de-dup incoming request: if the duplicate request was detected, the response from the previous execution is returned. */
+  requestId?: string | undefined;
+  /** Required. Matched against all {@link TriggerConfig}s across all integrations. i.e. TriggerConfig.trigger_id.equals(trigger_id) */
+  triggerId?: string | undefined;
+  /** Passed in as parameters to each integration execution. */
+  parameters?: EnterpriseCrmEventbusProtoEventParameters | undefined;
+  /** The time that the integration should be executed. If the time is less or equal to the current time, the integration is executed immediately. */
+  scheduleTime?: string | undefined;
+  /** Optional. Input parameters used by integration execution. */
+  inputParameters?: GoogleCloudIntegrationsV1alphaValueTypeMap | undefined;
+  /** Parameters are a part of Event and can be used to communicate between different tasks that are part of the same integration execution. */
+  parameterEntries?: EnterpriseCrmFrontendsEventbusProtoParameterEntryList | undefined;
 }
 export interface ScheduleProjectsLocationsIntegrationsRequest extends GoogleCloudIntegrationsV1alphaScheduleIntegrationsRequest {
   /** The integration resource name. */
@@ -4901,18 +4901,18 @@ export interface ScheduleProjectsLocationsProductsIntegrationsRequest extends Go
   name: string;
 }
 export interface SearchProjectsLocationsIntegrationsRequest {
+  /** Required. Project and location from which the integrations should be listed. Format: projects/*\/locations/*\/resources/integrations */
+  parent: string;
+  /** Required. The user query */
+  query?: string | undefined;
   /** Optional. The pre-filter to be applied to the search. This should follow the expressions defined in https://cloud.google.com/generative-ai-app-builder/docs/filter-search-metadata. For example, "status:ANY("ACTIVE")" will return all the resources whose status contains the "ACTIVE". */
   filter?: string | undefined;
+  /** Optional. Whether to enable natural language query understanding. */
+  enableNaturalLanguageQueryUnderstanding?: boolean | undefined;
   /** Optional. A page token, received from a previous `SearchIntegrations` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `SearchIntegrations` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. The maximum number of results to return. The service may return fewer than this value. If unspecified, at most 10 results will be returned. The maximum value is 100; values above 100 will be coerced to 100. */
   pageSize?: number | undefined;
-  /** Optional. Whether to enable natural language query understanding. */
-  enableNaturalLanguageQueryUnderstanding?: boolean | undefined;
-  /** Required. The user query */
-  query?: string | undefined;
-  /** Required. Project and location from which the integrations should be listed. Format: projects/*\/locations/*\/resources/integrations */
-  parent: string;
 }
 export type GoogleCloudIntegrationsV1alphaSearchIntegrationsResponseIntegrationSearchResultStatusEnum =
   | "INTEGRATION_STATE_UNSPECIFIED"
@@ -4922,20 +4922,20 @@ export type GoogleCloudIntegrationsV1alphaSearchIntegrationsResponseIntegrationS
   | "SNAPSHOT";
 /** The integration search result with integration level information. */
 export interface GoogleCloudIntegrationsV1alphaSearchIntegrationsResponseIntegrationSearchResult {
-  /** The description of the integration version. */
-  description?: string | undefined;
   /** Output only. The create time of the integration version. */
   createTime?: string | undefined;
-  /** The integration id. */
-  id?: string | undefined;
-  /** The region of the integration version. */
-  region?: string | undefined;
+  /** The description of the integration version. */
+  description?: string | undefined;
   /** The integration document metadata. */
   name?: string | undefined;
   /** Output only. The status of the integration version. */
   status?:
     | GoogleCloudIntegrationsV1alphaSearchIntegrationsResponseIntegrationSearchResultStatusEnum
     | undefined;
+  /** The region of the integration version. */
+  region?: string | undefined;
+  /** The integration id. */
+  id?: string | undefined;
   /** The creator of the integration version. */
   creator?: string | undefined;
   /** The version of the integration version. */
@@ -4945,30 +4945,30 @@ export type GoogleCloudIntegrationsV1alphaSearchIntegrationsResponseIntegrationS
   Array<GoogleCloudIntegrationsV1alphaSearchIntegrationsResponseIntegrationSearchResult>;
 /** Response for SearchIntegrations. */
 export interface GoogleCloudIntegrationsV1alphaSearchIntegrationsResponse {
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
   /** The list of integrations that match the search criteria. */
   integrations?:
     | GoogleCloudIntegrationsV1alphaSearchIntegrationsResponseIntegrationSearchResultList
     | undefined;
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
 }
 export interface SearchProjectsLocationsTemplatesRequest {
   /** Optional. Standard filter field to filter templates. client_id filter won't be supported and will restrict to templates belonging to the current client only. Return all templates of the current client if the filter is empty. Also supports operators like AND, OR, NOT For example, "status=\"ACTIVE\" */
   filter?: string | undefined;
-  /** Optional. The token returned in the previous response. */
-  pageToken?: string | undefined;
-  /** Optional. The mask which specifies fields that need to be returned in the template's response. */
-  readMask?: string | undefined;
-  /** Optional. The size of the response entries. If unspecified, defaults to 100. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
-  /** Optional. The results would be returned in the order you specified here. */
-  orderBy?: string | undefined;
-  /** Optional. The search query that will be passed to Vertex search service. */
-  query?: string | undefined;
-  /** Optional. Whether to enable natural language query understanding. */
-  enableNaturalLanguageQueryUnderstanding?: boolean | undefined;
   /** Required. The client, which owns this collection of Templates. */
   parent: string;
+  /** Optional. The mask which specifies fields that need to be returned in the template's response. */
+  readMask?: string | undefined;
+  /** Optional. Whether to enable natural language query understanding. */
+  enableNaturalLanguageQueryUnderstanding?: boolean | undefined;
+  /** Optional. The results would be returned in the order you specified here. */
+  orderBy?: string | undefined;
+  /** Optional. The token returned in the previous response. */
+  pageToken?: string | undefined;
+  /** Optional. The search query that will be passed to Vertex search service. */
+  query?: string | undefined;
+  /** Optional. The size of the response entries. If unspecified, defaults to 100. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
 }
 /** Response for a request to search templates */
 export interface GoogleCloudIntegrationsV1alphaSearchTemplatesResponse {
@@ -5033,34 +5033,41 @@ export type GoogleCloudIntegrationsV1alphaTestIntegrationsRequestCredentialModeE
   | "CREDENTIAL_MODE_HARDENED";
 /** The request for testing an integration. */
 export interface GoogleCloudIntegrationsV1alphaTestIntegrationsRequest {
-  /** Required. This is used to identify the client on whose behalf the event will be executed. */
-  clientId?: string | undefined;
-  /** Required. integration config to execute the workflow */
-  integrationVersion?: GoogleCloudIntegrationsV1alphaIntegrationVersion | undefined;
-  /** Optional. Can be specified in the event request, otherwise false (default). If true, enables tasks with condition "test_mode = true". If false, disables tasks with condition "test_mode = true" if global test mode (set by platform) is also false {@link EventBusConfig}. */
-  testMode?: boolean | undefined;
+  /** Optional. Input parameters used during integration execution. */
+  inputParameters?: GoogleCloudIntegrationsV1alphaValueTypeMap | undefined;
   /** Optional. The credential flow to run the test under. Applies to synchronous tests only. When unset, the default depends on when the test runs: before the EUC hardening cutover it is `CREDENTIAL_MODE_CURRENT`; from the cutover on it is `CREDENTIAL_MODE_HARDENED`, whatever the integration's stored disposition. Where the hardened flow cannot be evaluated, an unset mode runs `CREDENTIAL_MODE_CURRENT` instead of failing. The response's `credential_mode` reports the mode that ran. */
   credentialMode?:
     | GoogleCloudIntegrationsV1alphaTestIntegrationsRequestCredentialModeEnum
     | (string & {})
     | undefined;
-  /** Optional. custom deadline of the rpc */
-  deadlineSecondsTime?: string | undefined;
-  /** Optional. Runs the test asynchronously, by enqueueing it through the real execution queue under `trigger_id` instead of running the task graph inline. Default `false`, which preserves the existing synchronous behavior. The enqueued request carries no caller identity, so it is drained under the integration's run-as service account, exactly as a real Cloud Scheduler, cron, Pub/Sub, Salesforce or connector fire would be. That is the only way to verify the credential path an asynchronous trigger actually takes; a synchronous test always carries the caller's own credential and so exercises the opposite branch. When `true`: * The version named by `integration_version.name` runs. A name ending in `/versions/{version}` runs that exact version, published or draft; a name without one runs the published (`ACTIVE`) version on the trigger. Either way the integration is resolved from storage, so `integration_version` must carry only `name`; supplying any other field is rejected, rather than silently running something other than what was passed. * A draft is validated before it is enqueued, including the check that the caller may act as the integration's run-as service account. Testing a draft therefore fails fast on a configuration a publish would reject. * The response carries `execution_id` only. `execution_failed`, `event_parameters`, `parameters` and `parameter_entries` describe a finished run and are left unset, because nothing has run yet. In particular, do not read `execution_failed` as a pass signal. * The run is real, with real side effects, quota and concurrency. No actual Pub/Sub push or Cloud Scheduler tick occurs; only the enqueue is simulated, which does not change the credential path. */
-  asyncExecution?: boolean | undefined;
-  /** Optional. Input parameters used during integration execution. */
-  inputParameters?: GoogleCloudIntegrationsV1alphaValueTypeMap | undefined;
-  /** Optional. Config parameters used during integration execution. */
-  configParameters?: DocumentMap | undefined;
+  /** Required. integration config to execute the workflow */
+  integrationVersion?: GoogleCloudIntegrationsV1alphaIntegrationVersion | undefined;
+  /** Optional. Can be specified in the event request, otherwise false (default). If true, enables tasks with condition "test_mode = true". If false, disables tasks with condition "test_mode = true" if global test mode (set by platform) is also false {@link EventBusConfig}. */
+  testMode?: boolean | undefined;
   /** Required. The trigger id of the integration trigger config. If both trigger_id and client_id is present, the integration is executed from the start tasks provided by the matching trigger config otherwise it is executed from the default start tasks. */
   triggerId?: string | undefined;
+  /** Required. This is used to identify the client on whose behalf the event will be executed. */
+  clientId?: string | undefined;
+  /** Optional. Runs the test asynchronously, by enqueueing it through the real execution queue under `trigger_id` instead of running the task graph inline. Default `false`, which preserves the existing synchronous behavior. The enqueued request carries no caller identity, so it is drained under the integration's run-as service account, exactly as a real Cloud Scheduler, cron, Pub/Sub, Salesforce or connector fire would be. That is the only way to verify the credential path an asynchronous trigger actually takes; a synchronous test always carries the caller's own credential and so exercises the opposite branch. When `true`: * The version named by `integration_version.name` runs. A name ending in `/versions/{version}` runs that exact version, published or draft; a name without one runs the published (`ACTIVE`) version on the trigger. Either way the integration is resolved from storage, so `integration_version` must carry only `name`; supplying any other field is rejected, rather than silently running something other than what was passed. * A draft is validated before it is enqueued, including the check that the caller may act as the integration's run-as service account. Testing a draft therefore fails fast on a configuration a publish would reject. * The response carries `execution_id` only. `execution_failed`, `event_parameters`, `parameters` and `parameter_entries` describe a finished run and are left unset, because nothing has run yet. In particular, do not read `execution_failed` as a pass signal. * The run is real, with real side effects, quota and concurrency. No actual Pub/Sub push or Cloud Scheduler tick occurs; only the enqueue is simulated, which does not change the credential path. */
+  asyncExecution?: boolean | undefined;
   /** Optional. Passed in as parameters to each integration execution. */
   parameters?: EnterpriseCrmFrontendsEventbusProtoEventParameters | undefined;
+  /** Optional. custom deadline of the rpc */
+  deadlineSecondsTime?: string | undefined;
+  /** Optional. Config parameters used during integration execution. */
+  configParameters?: DocumentMap | undefined;
 }
 export interface TestProjectsLocationsIntegrationsRequest extends GoogleCloudIntegrationsV1alphaTestIntegrationsRequest {
   /** Output only. Auto-generated primary key. */
   name: string;
 }
+export type GoogleCloudIntegrationsV1alphaTestIntegrationsResponseHardenedPathsItemEnum =
+  | "HARDENED_PATH_UNSPECIFIED"
+  | "SCRIPT_EVAL"
+  | "STUBBY_CALLER"
+  | "SUB_INTEGRATION";
+export type GoogleCloudIntegrationsV1alphaTestIntegrationsResponseHardenedPathsItemEnumList =
+  Array<GoogleCloudIntegrationsV1alphaTestIntegrationsResponseHardenedPathsItemEnum>;
 export type GoogleCloudIntegrationsV1alphaTestIntegrationsResponseEucHardeningDispositionEnum =
   | "EUC_HARDENING_DISPOSITION_UNSPECIFIED"
   | "LEGACY"
@@ -5069,36 +5076,29 @@ export type GoogleCloudIntegrationsV1alphaTestIntegrationsResponseCredentialMode
   | "CREDENTIAL_MODE_UNSPECIFIED"
   | "CREDENTIAL_MODE_CURRENT"
   | "CREDENTIAL_MODE_HARDENED";
-export type GoogleCloudIntegrationsV1alphaTestIntegrationsResponseHardenedPathsItemEnum =
-  | "HARDENED_PATH_UNSPECIFIED"
-  | "SCRIPT_EVAL"
-  | "STUBBY_CALLER"
-  | "SUB_INTEGRATION";
-export type GoogleCloudIntegrationsV1alphaTestIntegrationsResponseHardenedPathsItemEnumList =
-  Array<GoogleCloudIntegrationsV1alphaTestIntegrationsResponseHardenedPathsItemEnum>;
 /** The response for testing an integration. */
 export interface GoogleCloudIntegrationsV1alphaTestIntegrationsResponse {
-  /** Is true if any execution in the integration failed. False otherwise. */
-  executionFailed?: boolean | undefined;
-  /** Optional. Parameters are a part of Event and can be used to communicate between different tasks that are part of the same integration execution. */
-  parameters?: GoogleCloudIntegrationsV1alphaValueTypeMap | undefined;
-  /** The id of the execution corresponding to this run of integration. */
-  executionId?: string | undefined;
+  /** The credential paths the hardened flow covers for this test: each one that a task in the tested integration reaches and that the server running the test hardens, whatever the credential mode. A `CREDENTIAL_MODE_CURRENT` test of an integration not stored as hardened usually lists none, and a `CREDENTIAL_MODE_HARDENED` response with no paths means nothing in this integration was hardened. Empty where the hardened flow is switched off. Unset for asynchronous tests. Derived from the integration's task types before the run: it reports presence in the graph, not execution, so a task on a branch that did not run is still counted, as is a Call Integration task that runs as a configured service account. A sub-integration's own tasks are not included; each runs under its own stored disposition. Integration Connectors tasks and Cloud Scheduler triggers are never reported: the services they call do not yet accept the hardened credential. */
+  hardenedPaths?:
+    | GoogleCloudIntegrationsV1alphaTestIntegrationsResponseHardenedPathsItemEnumList
+    | undefined;
   /** Parameters are a part of Event and can be used to communicate between different tasks that are part of the same integration execution. */
   parameterEntries?: EnterpriseCrmFrontendsEventbusProtoParameterEntryList | undefined;
+  /** The id of the execution corresponding to this run of integration. */
+  executionId?: string | undefined;
+  /** Optional. Parameters are a part of Event and can be used to communicate between different tasks that are part of the same integration execution. */
+  parameters?: GoogleCloudIntegrationsV1alphaValueTypeMap | undefined;
+  /** Is true if any execution in the integration failed. False otherwise. */
+  executionFailed?: boolean | undefined;
   /** The EUC hardening disposition stored for the tested integration, read before the run. Unset for asynchronous tests. */
   eucHardeningDisposition?:
     | GoogleCloudIntegrationsV1alphaTestIntegrationsResponseEucHardeningDispositionEnum
     | undefined;
+  /** Details for the integration that were executed. */
+  eventParameters?: EnterpriseCrmFrontendsEventbusProtoEventParameters | undefined;
   /** The credential flow the test ran under. Unset for asynchronous tests. */
   credentialMode?:
     | GoogleCloudIntegrationsV1alphaTestIntegrationsResponseCredentialModeEnum
-    | undefined;
-  /** Details for the integration that were executed. */
-  eventParameters?: EnterpriseCrmFrontendsEventbusProtoEventParameters | undefined;
-  /** The credential paths the hardened flow covers for this test: each one that a task in the tested integration reaches and that the server running the test hardens, whatever the credential mode. A `CREDENTIAL_MODE_CURRENT` test of an integration not stored as hardened usually lists none, and a `CREDENTIAL_MODE_HARDENED` response with no paths means nothing in this integration was hardened. Empty where the hardened flow is switched off. Unset for asynchronous tests. Derived from the integration's task types before the run: it reports presence in the graph, not execution, so a task on a branch that did not run is still counted, as is a Call Integration task that runs as a configured service account. A sub-integration's own tasks are not included; each runs under its own stored disposition. Integration Connectors tasks and Cloud Scheduler triggers are never reported: the services they call do not yet accept the hardened credential. */
-  hardenedPaths?:
-    | GoogleCloudIntegrationsV1alphaTestIntegrationsResponseHardenedPathsItemEnumList
     | undefined;
 }
 export interface TestProjectsLocationsIntegrationsVersionsRequest extends GoogleCloudIntegrationsV1alphaTestIntegrationsRequest {
@@ -5201,13 +5201,13 @@ export type GoogleCloudIntegrationsV1alphaUploadTemplateRequestFileFormatEnum =
   | "WORKFLOW_TEXTPROTO";
 /** Request for UploadTemplate. */
 export interface GoogleCloudIntegrationsV1alphaUploadTemplateRequest {
-  /** Required. The textproto of the template. */
-  content?: string | undefined;
   /** Required. File format for upload request. */
   fileFormat?:
     | GoogleCloudIntegrationsV1alphaUploadTemplateRequestFileFormatEnum
     | (string & {})
     | undefined;
+  /** Required. The textproto of the template. */
+  content?: string | undefined;
 }
 export interface UploadProjectsLocationsTemplatesRequest extends GoogleCloudIntegrationsV1alphaUploadTemplateRequest {
   /** Required. The template to upload. Format: projects/{project}/locations/{location} */
@@ -5220,12 +5220,12 @@ export interface GoogleCloudIntegrationsV1alphaUploadTemplateResponse {
 }
 /** Request to Use template */
 export interface GoogleCloudIntegrationsV1alphaUseTemplateRequest {
+  /** Required. The region of the Integration to be created. */
+  integrationRegion?: string | undefined;
   /** Required. Integration details which would be created via templates. */
   integrationDetails?:
     | GoogleCloudIntegrationsV1alphaUseTemplateRequestIntegrationDetails
     | undefined;
-  /** Required. The region of the Integration to be created. */
-  integrationRegion?: string | undefined;
   /** Optional. Sub Integration which would be created via templates. */
   subIntegrations?:
     | GoogleCloudIntegrationsV1alphaUseTemplateRequestIntegrationDetailsMap
@@ -8515,11 +8515,11 @@ export const uploadProjectsLocationsTemplates: API.OperationMethod<
   UploadProjectsLocationsTemplatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<UploadProjectsLocationsTemplatesRequest>,
+  input: __S(1761, __c55, 1) as any as S.Schema<UploadProjectsLocationsTemplatesRequest>,
   output: __S(
-    1761,
+    1762,
     __c55,
-    1,
+    2,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaUploadTemplateResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -8579,8 +8579,8 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(4320, __c135, 0)),
           key: S.optional(S.String),
+          value: S.optional(__S(4320, __c135, 0)),
           masked: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaEventParameter" });
@@ -8595,125 +8595,125 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(32, __c1, 0));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          retryStrategy: S.optional(S.String),
-          maxRetries: S.optional(S.Number),
-          condition: S.optional(S.String),
-          intervalTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaFailurePolicy" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          condition: S.optional(S.String),
-          taskConfigId: S.optional(S.String),
-          displayName: S.optional(S.String),
-          taskId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaNextTask" });
-    case 3:
-      return S.Array(__S(98, __c3, 2));
-    case 4:
-      return S.Array(__S(97, __c3, 1));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          failurePolicies: S.optional(__S(100, __c3, 4)),
-          defaultFailurePolicy: S.optional(__S(97, __c3, 1)),
-        }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaConditionalFailurePolicies" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          x: S.optional(S.Number),
-          y: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaCoordinate" });
-    case 7:
       return S.suspend(() =>
         S.Struct({
           finalState: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaSuccessPolicy" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          parameters: S.optional(__S(96, __c3, 0)),
-          nextTasksExecutionPolicy: S.optional(S.String),
-          jsonValidationOption: S.optional(S.String),
-          description: S.optional(S.String),
-          taskExecutionStrategy: S.optional(S.String),
-          synchronousCallFailurePolicy: S.optional(__S(97, __c3, 1)),
-          errorCatcherId: S.optional(S.String),
-          nextTasks: S.optional(__S(99, __c3, 3)),
-          externalTaskType: S.optional(S.String),
-          taskTemplate: S.optional(S.String),
-          conditionalFailurePolicies: S.optional(__S(101, __c3, 5)),
-          taskId: S.optional(S.String),
-          task: S.optional(S.String),
-          position: S.optional(__S(102, __c3, 6)),
-          displayName: S.optional(S.String),
-          failurePolicy: S.optional(__S(97, __c3, 1)),
-          successPolicy: S.optional(__S(103, __c3, 7)),
-        }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaTaskConfig" });
-    case 9:
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoSuccessPolicy" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           absolute: S.optional(S.String),
           percentage: S.optional(S.Number),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoBaseAlertConfigThresholdValue" });
-    case 10:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          inputOutputType: S.optional(S.String),
-          dataType: S.optional(S.String),
-          producer: S.optional(S.String),
-          description: S.optional(S.String),
-          searchable: S.optional(S.Boolean),
-          masked: S.optional(S.Boolean),
-          jsonSchema: S.optional(S.String),
-          key: S.optional(S.String),
-          isTransient: S.optional(S.Boolean),
-          containsLargeData: S.optional(S.Boolean),
-          defaultValue: S.optional(__S(4320, __c135, 0)),
+          maxRetries: S.optional(S.Number),
+          condition: S.optional(S.String),
+          intervalTime: S.optional(S.String),
+          retryStrategy: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaIntegrationParameter" });
-    case 11:
-      return S.Array(__S(106, __c3, 10));
-    case 12:
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaFailurePolicy" });
+    case 3:
+      return S.Array(__S(98, __c3, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          failurePolicies: S.optional(__S(99, __c3, 3)),
+          defaultFailurePolicy: S.optional(__S(98, __c3, 2)),
+        }),
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaConditionalFailurePolicies" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          y: S.optional(S.Number),
+          x: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaCoordinate" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          taskConfigId: S.optional(S.String),
+          taskId: S.optional(S.String),
+          description: S.optional(S.String),
+          condition: S.optional(S.String),
+          displayName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaNextTask" });
+    case 7:
+      return S.Array(__S(102, __c3, 6));
+    case 8:
+      return S.Record(S.String, __S(32, __c1, 0));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          taskExecutionStrategy: S.optional(S.String),
+          conditionalFailurePolicies: S.optional(__S(100, __c3, 4)),
+          synchronousCallFailurePolicy: S.optional(__S(98, __c3, 2)),
+          errorCatcherId: S.optional(S.String),
+          jsonValidationOption: S.optional(S.String),
+          nextTasksExecutionPolicy: S.optional(S.String),
+          description: S.optional(S.String),
+          position: S.optional(__S(101, __c3, 5)),
+          displayName: S.optional(S.String),
+          task: S.optional(S.String),
+          successPolicy: S.optional(__S(96, __c3, 0)),
+          taskTemplate: S.optional(S.String),
+          externalTaskType: S.optional(S.String),
+          nextTasks: S.optional(__S(103, __c3, 7)),
+          taskId: S.optional(S.String),
+          failurePolicy: S.optional(__S(98, __c3, 2)),
+          parameters: S.optional(__S(104, __c3, 8)),
+        }),
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaTaskConfig" });
+    case 10:
       return S.suspend(() =>
         S.Struct({
           names: S.optional(__S(4256, __c133, 0)),
         }),
       ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoTriggerConfigVariables" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          displayName: S.optional(S.String),
+          description: S.optional(S.String),
+          containsLargeData: S.optional(S.Boolean),
+          key: S.optional(S.String),
+          inputOutputType: S.optional(S.String),
+          jsonSchema: S.optional(S.String),
+          producer: S.optional(S.String),
+          masked: S.optional(S.Boolean),
+          dataType: S.optional(S.String),
+          defaultValue: S.optional(__S(4320, __c135, 0)),
+          isTransient: S.optional(S.Boolean),
+          searchable: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaIntegrationParameter" });
+    case 12:
+      return S.Array(__S(107, __c3, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(S.String),
-          serviceAccountEmail: S.optional(S.String),
           errorMessage: S.optional(S.String),
           cronTab: S.optional(S.String),
+          location: S.optional(S.String),
+          serviceAccountEmail: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaCloudSchedulerConfig" });
     case 14:
       return S.suspend(() =>
         S.Struct({
           onlyFinalAttempt: S.optional(S.Boolean),
-          thresholdType: S.optional(S.String),
-          aggregationPeriod: S.optional(S.String),
           displayName: S.optional(S.String),
-          durationThreshold: S.optional(S.String),
-          disableAlert: S.optional(S.Boolean),
-          thresholdValue: S.optional(__S(105, __c3, 9)),
-          metricType: S.optional(S.String),
+          thresholdValue: S.optional(__S(97, __c3, 1)),
           alertThreshold: S.optional(S.Number),
+          disableAlert: S.optional(S.Boolean),
+          durationThreshold: S.optional(S.String),
+          metricType: S.optional(S.String),
+          aggregationPeriod: S.optional(S.String),
+          thresholdType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaIntegrationAlertConfig" });
     case 15:
@@ -8721,21 +8721,21 @@ function __c3(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          startTasks: S.optional(__S(99, __c3, 3)),
-          label: S.optional(S.String),
-          description: S.optional(S.String),
-          position: S.optional(__S(102, __c3, 6)),
-          cloudSchedulerConfig: S.optional(__S(109, __c3, 13)),
           triggerId: S.optional(S.String),
-          trigger: S.optional(S.String),
-          errorCatcherId: S.optional(S.String),
-          inputVariables: S.optional(__S(108, __c3, 12)),
-          triggerNumber: S.optional(S.String),
-          properties: S.optional(__S(64, __c2, 0)),
+          cloudSchedulerConfig: S.optional(__S(109, __c3, 13)),
+          position: S.optional(__S(101, __c3, 5)),
           triggerType: S.optional(S.String),
-          alertConfig: S.optional(__S(111, __c3, 15)),
+          label: S.optional(S.String),
+          triggerNumber: S.optional(S.String),
+          startTasks: S.optional(__S(103, __c3, 7)),
+          outputVariables: S.optional(__S(106, __c3, 10)),
+          description: S.optional(S.String),
+          inputVariables: S.optional(__S(106, __c3, 10)),
+          properties: S.optional(__S(64, __c2, 0)),
+          errorCatcherId: S.optional(S.String),
           nextTasksExecutionPolicy: S.optional(S.String),
-          outputVariables: S.optional(__S(108, __c3, 12)),
+          trigger: S.optional(S.String),
+          alertConfig: S.optional(__S(111, __c3, 15)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaTriggerConfig" });
   }
@@ -8749,19 +8749,19 @@ function __c4(j: number): any {
 function __c5(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(128, __c4, 0));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          protoValues: S.optional(__S(160, __c5, 0)),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoProtoParameterArray" });
+    case 2:
       return S.suspend(() =>
         S.Struct({
           objectValue: S.optional(S.String),
         }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoSerializedObjectParameter" });
-    case 1:
-      return S.Array(__S(128, __c4, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          protoValues: S.optional(__S(161, __c5, 1)),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoProtoParameterArray" });
+      ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoSerializedObjectParameter" });
   }
 }
 function __c6(j: number): any {
@@ -8769,27 +8769,27 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          booleanArray: S.optional(__S(4289, __c134, 1)),
-          intValue: S.optional(S.String),
-          intArray: S.optional(__S(4291, __c134, 3)),
-          serializedObjectValue: S.optional(__S(160, __c5, 0)),
-          doubleArray: S.optional(__S(4293, __c134, 5)),
-          protoArray: S.optional(__S(162, __c5, 2)),
           stringArray: S.optional(__S(4290, __c134, 2)),
           protoValue: S.optional(__S(128, __c4, 0)),
-          doubleValue: S.optional(S.Number),
-          stringValue: S.optional(S.String),
+          intArray: S.optional(__S(4291, __c134, 3)),
+          protoArray: S.optional(__S(161, __c5, 1)),
+          doubleArray: S.optional(__S(4289, __c134, 1)),
           jsonValue: S.optional(S.String),
+          booleanArray: S.optional(__S(4293, __c134, 5)),
+          stringValue: S.optional(S.String),
+          intValue: S.optional(S.String),
           booleanValue: S.optional(S.Boolean),
+          serializedObjectValue: S.optional(__S(162, __c5, 2)),
+          doubleValue: S.optional(S.Number),
         }),
       ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoParameterValueType" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.String),
-          value: S.optional(__S(192, __c6, 0)),
           dataType: S.optional(S.String),
           masked: S.optional(S.Boolean),
+          key: S.optional(S.String),
+          value: S.optional(__S(192, __c6, 0)),
         }),
       ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoParameterEntry" });
     case 2:
@@ -8811,25 +8811,25 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          protoValue: S.optional(__S(128, __c4, 0)),
-          booleanArray: S.optional(__S(4289, __c134, 1)),
-          doubleArray: S.optional(__S(4293, __c134, 5)),
-          booleanValue: S.optional(S.Boolean),
-          serializedObjectValue: S.optional(__S(160, __c5, 0)),
-          intValue: S.optional(S.String),
-          intArray: S.optional(__S(4291, __c134, 3)),
+          booleanArray: S.optional(__S(4293, __c134, 5)),
           stringValue: S.optional(S.String),
-          protoArray: S.optional(__S(162, __c5, 2)),
-          doubleValue: S.optional(S.Number),
+          serializedObjectValue: S.optional(__S(162, __c5, 2)),
+          intArray: S.optional(__S(4291, __c134, 3)),
           stringArray: S.optional(__S(4290, __c134, 2)),
+          doubleArray: S.optional(__S(4289, __c134, 1)),
+          doubleValue: S.optional(S.Number),
+          protoArray: S.optional(__S(161, __c5, 1)),
+          protoValue: S.optional(__S(128, __c4, 0)),
+          booleanValue: S.optional(S.Boolean),
+          intValue: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoParameterValueType" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.String),
-          value: S.optional(__S(256, __c8, 0)),
           masked: S.optional(S.Boolean),
+          value: S.optional(__S(256, __c8, 0)),
+          key: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoParameterEntry" });
     case 2:
@@ -8856,47 +8856,330 @@ function __c9(j: number): any {
 function __c10(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(104, __c3, 8));
+      return S.suspend(() =>
+        S.Struct({
+          x: S.optional(S.Number),
+          y: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoCoordinate" });
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          enumStrings: S.optional(__S(4256, __c133, 0)),
+          filterType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoBaseAlertConfigErrorEnumList" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          thresholdType: S.optional(S.String),
+          clientId: S.optional(S.String),
+          metricType: S.optional(S.String),
+          aggregationPeriod: S.optional(S.String),
+          errorEnumList: S.optional(__S(321, __c10, 1)),
+          alertDisabled: S.optional(S.Boolean),
+          numAggregationPeriods: S.optional(S.Number),
+          thresholdValue: S.optional(__S(97, __c3, 1)),
+          alertName: S.optional(S.String),
+          playbookUrl: S.optional(S.String),
+          durationThresholdMs: S.optional(S.String),
+          warningEnumList: S.optional(__S(321, __c10, 1)),
+          onlyFinalAttempt: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoTaskAlertConfig" });
+    case 3:
+      return S.Array(__S(322, __c10, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          parameters: S.optional(__S(224, __c7, 0)),
+          rollbackTaskImplementationClassName: S.optional(S.String),
+          taskNumbersToRollback: S.optional(__S(4256, __c133, 0)),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoRollbackStrategy" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          intervalInSeconds: S.optional(S.String),
+          maxNumRetries: S.optional(S.Number),
+          retryStrategy: S.optional(S.String),
+          retryCondition: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoFailurePolicy" });
+    case 6:
+      return S.Array(__S(325, __c10, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          defaultFailurePolicy: S.optional(__S(325, __c10, 5)),
+          failurePolicies: S.optional(__S(326, __c10, 6)),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoConditionalFailurePolicies" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          min: S.optional(S.String),
+          max: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoParamSpecEntryValidationRuleIntRange" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          min: S.optional(S.Number),
+          max: S.optional(S.Number),
+        }),
+      ).annotate({
+        identifier: "EnterpriseCrmEventbusProtoParamSpecEntryValidationRuleDoubleRange",
+      });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          exclusive: S.optional(S.Boolean),
+          regex: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "EnterpriseCrmEventbusProtoParamSpecEntryValidationRuleStringRegex",
+      });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          intRange: S.optional(__S(328, __c10, 8)),
+          doubleRange: S.optional(__S(329, __c10, 9)),
+          stringRegex: S.optional(__S(330, __c10, 10)),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoParamSpecEntryValidationRule" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          fullName: S.optional(S.String),
+          path: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoParamSpecEntryProtoDefinition" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          isHidden: S.optional(S.Boolean),
+          helpText: S.optional(S.String),
+          parameterNameOption: S.optional(S.String),
+          inputDisplayOption: S.optional(S.String),
+          hideDefaultValue: S.optional(S.Boolean),
+          label: S.optional(S.String),
+          uiPlaceholderText: S.optional(S.String),
+          descriptivePhrase: S.optional(S.String),
+          subSectionLabel: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoParamSpecEntryConfig" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          defaultValue: S.optional(__S(192, __c6, 0)),
+          validationRule: S.optional(__S(331, __c10, 11)),
+          required: S.optional(S.Boolean),
+          isDeprecated: S.optional(S.Boolean),
+          collectionElementClassName: S.optional(S.String),
+          protoDef: S.optional(__S(332, __c10, 12)),
+          jsonSchema: S.optional(S.String),
+          dataType: S.optional(S.String),
+          isOutput: S.optional(S.Boolean),
+          config: S.optional(__S(333, __c10, 13)),
+          className: S.optional(S.String),
+          key: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoParamSpecEntry" });
+    case 15:
+      return S.Array(__S(334, __c10, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          parameters: S.optional(__S(335, __c10, 15)),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoParamSpecsMessage" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          userEmail: S.optional(S.String),
+          googleGroupEmail: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoTaskMetadataAdmin" });
+    case 18:
+      return S.Array(__S(337, __c10, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          category: S.optional(S.String),
+          defaultSpec: S.optional(S.String),
+          externalCategorySequence: S.optional(S.Number),
+          externalDocLink: S.optional(S.String),
+          tags: S.optional(__S(4256, __c133, 0)),
+          externalCategory: S.optional(S.String),
+          activeTaskName: S.optional(S.String),
+          docMarkdown: S.optional(S.String),
+          admins: S.optional(__S(338, __c10, 18)),
+          iconLink: S.optional(S.String),
+          status: S.optional(S.String),
+          codeSearchLink: S.optional(S.String),
+          externalDocMarkdown: S.optional(S.String),
+          system: S.optional(S.String),
+          defaultJsonValidationOption: S.optional(S.String),
+          g3DocLink: S.optional(S.String),
+          externalDocHtml: S.optional(S.String),
+          descriptiveName: S.optional(S.String),
+          isDeprecated: S.optional(S.Boolean),
+          standaloneExternalDocHtml: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoTaskMetadata" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          moduleId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoTaskUiModuleConfig" });
+    case 21:
+      return S.Array(__S(340, __c10, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          taskUiModuleConfigs: S.optional(__S(341, __c10, 21)),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoTaskUiConfig" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          taskNumber: S.optional(S.String),
+          warningEnumString: S.optional(S.String),
+          retryAttempt: S.optional(S.String),
+          triggerId: S.optional(S.String),
+          workflowId: S.optional(S.String),
+          workflowName: S.optional(S.String),
+          errorEnumString: S.optional(S.String),
+          enumFilterType: S.optional(S.String),
+          taskName: S.optional(S.String),
+          clientId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusStatsDimensions" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          dimensions: S.optional(__S(343, __c10, 23)),
+          errorRate: S.optional(S.Number),
+          durationInSeconds: S.optional(S.Number),
+          warningRate: S.optional(S.Number),
+          qps: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusStats" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          taskType: S.optional(S.String),
+          disabledForVpcSc: S.optional(S.Boolean),
+          paramSpecs: S.optional(__S(336, __c10, 16)),
+          metadata: S.optional(__S(339, __c10, 19)),
+          uiConfig: S.optional(__S(342, __c10, 22)),
+          stats: S.optional(__S(344, __c10, 24)),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoTaskEntity" });
+    case 26:
       return S.suspend(() =>
         S.Struct({
           values: S.optional(__S(4256, __c133, 0)),
         }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoStringArray" });
-    case 2:
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoIntArray" });
+    case 27:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(4292, __c134, 4)),
+          values: S.optional(__S(4288, __c134, 0)),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoDoubleArray" });
-    case 3:
+    case 28:
       return S.suspend(() =>
         S.Struct({
-          doubleValue: S.optional(S.Number),
-          stringArray: S.optional(__S(321, __c10, 1)),
-          doubleArray: S.optional(__S(322, __c10, 2)),
+          intArray: S.optional(__S(346, __c10, 26)),
+          doubleArray: S.optional(__S(347, __c10, 27)),
           protoValue: S.optional(__S(128, __c4, 0)),
-          stringValue: S.optional(S.String),
-          booleanValue: S.optional(S.Boolean),
           intValue: S.optional(S.String),
-          intArray: S.optional(__S(321, __c10, 1)),
+          stringArray: S.optional(__S(346, __c10, 26)),
+          booleanValue: S.optional(S.Boolean),
+          stringValue: S.optional(S.String),
+          doubleValue: S.optional(S.Number),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoValueType" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.optional(__S(348, __c10, 28)),
+          eventPropertyKey: S.optional(S.String),
+          operator: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoCondition" });
+    case 30:
+      return S.Array(__S(349, __c10, 29));
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          conditions: S.optional(__S(350, __c10, 30)),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoCombinedCondition" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(351, __c10, 31));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          combinedConditions: S.optional(__S(352, __c11, 0)),
+          label: S.optional(S.String),
+          taskNumber: S.optional(S.String),
+          taskConfigId: S.optional(S.String),
+          condition: S.optional(S.String),
+          description: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoNextTask" });
+    case 2:
+      return S.Array(__S(353, __c11, 1));
+    case 3:
+      return S.Record(S.String, __S(193, __c6, 1));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(323, __c10, 3)),
-          key: S.optional(S.String),
+          createTime: S.optional(S.String),
+          incomingEdgeCount: S.optional(S.Number),
+          errorCatcherId: S.optional(S.String),
+          position: S.optional(__S(320, __c10, 0)),
+          description: S.optional(S.String),
+          successPolicy: S.optional(__S(96, __c3, 0)),
+          lastModifiedTime: S.optional(S.String),
+          taskSpec: S.optional(S.String),
+          jsonValidationOption: S.optional(S.String),
+          nextTasksExecutionPolicy: S.optional(S.String),
+          alertConfigs: S.optional(__S(323, __c10, 3)),
+          precondition: S.optional(S.String),
+          rollbackStrategy: S.optional(__S(324, __c10, 4)),
+          conditionalFailurePolicies: S.optional(__S(327, __c10, 7)),
+          taskExecutionStrategy: S.optional(S.String),
+          synchronousCallFailurePolicy: S.optional(__S(325, __c10, 5)),
+          disableStrictTypeValidation: S.optional(S.Boolean),
+          taskEntity: S.optional(__S(345, __c10, 25)),
+          taskName: S.optional(S.String),
+          failurePolicy: S.optional(__S(325, __c10, 5)),
+          taskNumber: S.optional(S.String),
+          creatorEmail: S.optional(S.String),
+          nextTasks: S.optional(__S(354, __c11, 2)),
+          externalTaskType: S.optional(S.String),
+          taskTemplateName: S.optional(S.String),
+          label: S.optional(S.String),
+          parameters: S.optional(__S(355, __c11, 3)),
+          preconditionLabel: S.optional(S.String),
+          taskType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoPropertyEntry" });
+      ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoTaskConfig" });
     case 5:
-      return S.Array(__S(324, __c10, 4));
+      return S.Array(__S(356, __c11, 4));
     case 6:
-      return S.suspend(() =>
-        S.Struct({
-          properties: S.optional(__S(325, __c10, 5)),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoEventBusProperties" });
+      return S.Array(__S(105, __c3, 9));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -8906,495 +9189,212 @@ function __c10(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
+          key: S.optional(S.String),
+          value: S.optional(__S(348, __c10, 28)),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoPropertyEntry" });
+    case 9:
+      return S.Array(__S(360, __c11, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          properties: S.optional(__S(361, __c11, 9)),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoEventBusProperties" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          nextTeardownTask: S.optional(__S(359, __c11, 7)),
           name: S.optional(S.String),
+          properties: S.optional(__S(362, __c11, 10)),
           teardownTaskImplementationClassName: S.optional(S.String),
-          creatorEmail: S.optional(S.String),
           parameters: S.optional(__S(259, __c8, 3)),
-          properties: S.optional(__S(326, __c10, 6)),
-          nextTeardownTask: S.optional(__S(327, __c10, 7)),
+          creatorEmail: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoTeardownTaskConfig" });
-    case 9:
-      return S.Array(__S(328, __c10, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          teardownTaskConfigs: S.optional(__S(329, __c10, 9)),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoTeardown" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          errorCatcherId: S.optional(S.String),
-          startErrorTasks: S.optional(__S(99, __c3, 3)),
-          errorCatcherNumber: S.optional(S.String),
-          description: S.optional(S.String),
-          label: S.optional(S.String),
-          position: S.optional(__S(102, __c3, 6)),
-        }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaErrorCatcherConfig" });
-    case 12:
-      return S.Array(__S(331, __c10, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          maxNumRetries: S.optional(S.Number),
-          intervalInSeconds: S.optional(S.String),
-          retryStrategy: S.optional(S.String),
-          retryCondition: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoFailurePolicy" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          userEmail: S.optional(S.String),
-          googleGroupEmail: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoTaskMetadataAdmin" });
-    case 15:
-      return S.Array(__S(334, __c10, 14));
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          isDeprecated: S.optional(S.Boolean),
-          tags: S.optional(__S(4256, __c133, 0)),
-          externalCategorySequence: S.optional(S.Number),
-          category: S.optional(S.String),
-          externalDocHtml: S.optional(S.String),
-          standaloneExternalDocHtml: S.optional(S.String),
-          defaultJsonValidationOption: S.optional(S.String),
-          status: S.optional(S.String),
-          g3DocLink: S.optional(S.String),
-          descriptiveName: S.optional(S.String),
-          externalDocMarkdown: S.optional(S.String),
-          externalCategory: S.optional(S.String),
-          codeSearchLink: S.optional(S.String),
-          system: S.optional(S.String),
-          iconLink: S.optional(S.String),
-          defaultSpec: S.optional(S.String),
-          name: S.optional(S.String),
-          admins: S.optional(__S(335, __c10, 15)),
-          description: S.optional(S.String),
-          externalDocLink: S.optional(S.String),
-          activeTaskName: S.optional(S.String),
-          docMarkdown: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoTaskMetadata" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          max: S.optional(S.String),
-          min: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoParamSpecEntryValidationRuleIntRange" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          max: S.optional(S.Number),
-          min: S.optional(S.Number),
-        }),
-      ).annotate({
-        identifier: "EnterpriseCrmEventbusProtoParamSpecEntryValidationRuleDoubleRange",
-      });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          regex: S.optional(S.String),
-          exclusive: S.optional(S.Boolean),
-        }),
-      ).annotate({
-        identifier: "EnterpriseCrmEventbusProtoParamSpecEntryValidationRuleStringRegex",
-      });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          intRange: S.optional(__S(337, __c10, 17)),
-          doubleRange: S.optional(__S(338, __c10, 18)),
-          stringRegex: S.optional(__S(339, __c10, 19)),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoParamSpecEntryValidationRule" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          path: S.optional(S.String),
-          fullName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoParamSpecEntryProtoDefinition" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          helpText: S.optional(S.String),
-          subSectionLabel: S.optional(S.String),
-          label: S.optional(S.String),
-          hideDefaultValue: S.optional(S.Boolean),
-          inputDisplayOption: S.optional(S.String),
-          uiPlaceholderText: S.optional(S.String),
-          isHidden: S.optional(S.Boolean),
-          descriptivePhrase: S.optional(S.String),
-          parameterNameOption: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoParamSpecEntryConfig" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          validationRule: S.optional(__S(340, __c10, 20)),
-          isDeprecated: S.optional(S.Boolean),
-          jsonSchema: S.optional(S.String),
-          dataType: S.optional(S.String),
-          protoDef: S.optional(__S(341, __c10, 21)),
-          required: S.optional(S.Boolean),
-          collectionElementClassName: S.optional(S.String),
-          isOutput: S.optional(S.Boolean),
-          defaultValue: S.optional(__S(192, __c6, 0)),
-          config: S.optional(__S(342, __c10, 22)),
-          className: S.optional(S.String),
-          key: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoParamSpecEntry" });
-    case 24:
-      return S.Array(__S(343, __c10, 23));
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          parameters: S.optional(__S(344, __c10, 24)),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoParamSpecsMessage" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          taskNumber: S.optional(S.String),
-          triggerId: S.optional(S.String),
-          errorEnumString: S.optional(S.String),
-          clientId: S.optional(S.String),
-          retryAttempt: S.optional(S.String),
-          enumFilterType: S.optional(S.String),
-          taskName: S.optional(S.String),
-          workflowId: S.optional(S.String),
-          workflowName: S.optional(S.String),
-          warningEnumString: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusStatsDimensions" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          dimensions: S.optional(__S(346, __c10, 26)),
-          warningRate: S.optional(S.Number),
-          qps: S.optional(S.Number),
-          errorRate: S.optional(S.Number),
-          durationInSeconds: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusStats" });
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          moduleId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoTaskUiModuleConfig" });
-    case 29:
-      return S.Array(__S(348, __c10, 28));
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          taskUiModuleConfigs: S.optional(__S(349, __c10, 29)),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoTaskUiConfig" });
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          disabledForVpcSc: S.optional(S.Boolean),
-          metadata: S.optional(__S(336, __c10, 16)),
-          taskType: S.optional(S.String),
-          paramSpecs: S.optional(__S(345, __c10, 25)),
-          stats: S.optional(__S(347, __c10, 27)),
-          uiConfig: S.optional(__S(350, __c10, 30)),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoTaskEntity" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(333, __c10, 13));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          defaultFailurePolicy: S.optional(__S(333, __c10, 13)),
-          failurePolicies: S.optional(__S(352, __c11, 0)),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoConditionalFailurePolicies" });
-    case 2:
-      return S.Record(S.String, __S(193, __c6, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          rollbackTaskImplementationClassName: S.optional(S.String),
-          parameters: S.optional(__S(224, __c7, 0)),
-          taskNumbersToRollback: S.optional(__S(4256, __c133, 0)),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoRollbackStrategy" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          filterType: S.optional(S.String),
-          enumStrings: S.optional(__S(4256, __c133, 0)),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoBaseAlertConfigErrorEnumList" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          thresholdValue: S.optional(__S(105, __c3, 9)),
-          alertDisabled: S.optional(S.Boolean),
-          aggregationPeriod: S.optional(S.String),
-          warningEnumList: S.optional(__S(356, __c11, 4)),
-          onlyFinalAttempt: S.optional(S.Boolean),
-          durationThresholdMs: S.optional(S.String),
-          alertName: S.optional(S.String),
-          metricType: S.optional(S.String),
-          thresholdType: S.optional(S.String),
-          errorEnumList: S.optional(__S(356, __c11, 4)),
-          numAggregationPeriods: S.optional(S.Number),
-          clientId: S.optional(S.String),
-          playbookUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoTaskAlertConfig" });
-    case 6:
-      return S.Array(__S(357, __c11, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          eventPropertyKey: S.optional(S.String),
-          value: S.optional(__S(323, __c10, 3)),
-          operator: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoCondition" });
-    case 8:
-      return S.Array(__S(359, __c11, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: S.optional(__S(360, __c11, 8)),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoCombinedCondition" });
-    case 10:
-      return S.Array(__S(361, __c11, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          combinedConditions: S.optional(__S(362, __c11, 10)),
-          condition: S.optional(S.String),
-          taskConfigId: S.optional(S.String),
-          taskNumber: S.optional(S.String),
-          label: S.optional(S.String),
-          description: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoNextTask" });
     case 12:
       return S.Array(__S(363, __c11, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          y: S.optional(S.Number),
-          x: S.optional(S.Number),
+          teardownTaskConfigs: S.optional(__S(364, __c11, 12)),
         }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoCoordinate" });
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoTeardown" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          creatorEmail: S.optional(S.String),
-          description: S.optional(S.String),
-          taskTemplateName: S.optional(S.String),
-          lastModifiedTime: S.optional(S.String),
-          failurePolicy: S.optional(__S(333, __c10, 13)),
-          successPolicy: S.optional(__S(103, __c3, 7)),
-          nextTasksExecutionPolicy: S.optional(S.String),
-          incomingEdgeCount: S.optional(S.Number),
-          label: S.optional(S.String),
-          taskSpec: S.optional(S.String),
-          taskEntity: S.optional(__S(351, __c10, 31)),
-          errorCatcherId: S.optional(S.String),
-          synchronousCallFailurePolicy: S.optional(__S(333, __c10, 13)),
-          precondition: S.optional(S.String),
-          taskExecutionStrategy: S.optional(S.String),
-          createTime: S.optional(S.String),
-          conditionalFailurePolicies: S.optional(__S(353, __c11, 1)),
-          disableStrictTypeValidation: S.optional(S.Boolean),
-          taskNumber: S.optional(S.String),
-          externalTaskType: S.optional(S.String),
-          taskType: S.optional(S.String),
-          parameters: S.optional(__S(354, __c11, 2)),
-          rollbackStrategy: S.optional(__S(355, __c11, 3)),
-          alertConfigs: S.optional(__S(358, __c11, 6)),
-          nextTasks: S.optional(__S(364, __c11, 12)),
-          preconditionLabel: S.optional(S.String),
-          taskName: S.optional(S.String),
-          position: S.optional(__S(365, __c11, 13)),
-          jsonValidationOption: S.optional(S.String),
+          location: S.optional(S.String),
+          cronTab: S.optional(S.String),
+          errorMessage: S.optional(S.String),
+          serviceAccountEmail: S.optional(S.String),
         }),
-      ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoTaskConfig" });
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoCloudSchedulerConfig" });
     case 15:
-      return S.Array(__S(366, __c11, 14));
+      return S.suspend(() =>
+        S.Struct({
+          condition: S.optional(S.String),
+          parameters: S.optional(__S(259, __c8, 3)),
+          triggerCriteriaTaskImplementationClassName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoTriggerCriteria" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          seedScope: S.optional(S.String),
-          logFieldName: S.optional(S.String),
-          seedPeriod: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoLogSettings" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          isSearchable: S.optional(S.Boolean),
-          masked: S.optional(S.Boolean),
-          defaultValue: S.optional(__S(323, __c10, 3)),
-          logSettings: S.optional(__S(368, __c11, 16)),
-          searchable: S.optional(S.String),
-          readOnly: S.optional(S.Boolean),
-          dataType: S.optional(S.String),
-          isRequired: S.optional(S.Boolean),
-          taskVisibility: S.optional(__S(4256, __c133, 0)),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoAttributes" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          elementType: S.optional(S.String),
-          elementIdentifier: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoNodeIdentifier" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          children: S.optional(S.suspend(() => __S(372, __c11, 20))),
-          isTransient: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          attributes: S.optional(__S(369, __c11, 17)),
-          jsonSchema: S.optional(S.String),
-          containsLargeData: S.optional(S.Boolean),
-          inOutType: S.optional(S.String),
-          required: S.optional(S.Boolean),
-          producedBy: S.optional(__S(370, __c11, 18)),
-          protoDefPath: S.optional(S.String),
-          key: S.optional(S.String),
-          defaultValue: S.optional(__S(192, __c6, 0)),
-          dataType: S.optional(S.String),
-          protoDefName: S.optional(S.String),
-          producer: S.optional(S.String),
-          description: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoWorkflowParameterEntry" });
-    case 20:
-      return S.Array(__S(371, __c11, 19));
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          parameters: S.optional(__S(372, __c11, 20)),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoWorkflowParameters" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          serviceAccountEmail: S.optional(S.String),
-          cronTab: S.optional(S.String),
-          location: S.optional(S.String),
-          errorMessage: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoCloudSchedulerConfig" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
+          warningEnumList: S.optional(__S(321, __c10, 1)),
+          thresholdValue: S.optional(__S(97, __c3, 1)),
+          playbookUrl: S.optional(S.String),
+          alertName: S.optional(S.String),
+          numAggregationPeriods: S.optional(S.Number),
+          clientId: S.optional(S.String),
           alertDisabled: S.optional(S.Boolean),
           metricType: S.optional(S.String),
           onlyFinalAttempt: S.optional(S.Boolean),
-          errorEnumList: S.optional(__S(356, __c11, 4)),
-          playbookUrl: S.optional(S.String),
           durationThresholdMs: S.optional(S.String),
-          numAggregationPeriods: S.optional(S.Number),
-          alertName: S.optional(S.String),
-          aggregationPeriod: S.optional(S.String),
-          warningEnumList: S.optional(__S(356, __c11, 4)),
-          thresholdValue: S.optional(__S(105, __c3, 9)),
-          clientId: S.optional(S.String),
+          errorEnumList: S.optional(__S(321, __c10, 1)),
           thresholdType: S.optional(S.String),
+          aggregationPeriod: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoWorkflowAlertConfig" });
+    case 17:
+      return S.Array(__S(368, __c11, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          triggerType: S.optional(S.String),
+          errorCatcherId: S.optional(S.String),
+          cloudSchedulerConfig: S.optional(__S(366, __c11, 14)),
+          inputVariables: S.optional(__S(106, __c3, 10)),
+          pauseWorkflowExecutions: S.optional(S.Boolean),
+          position: S.optional(__S(320, __c10, 0)),
+          triggerId: S.optional(S.String),
+          triggerName: S.optional(S.String),
+          label: S.optional(S.String),
+          description: S.optional(S.String),
+          outputVariables: S.optional(__S(106, __c3, 10)),
+          triggerCriteria: S.optional(__S(367, __c11, 15)),
+          alertConfig: S.optional(__S(369, __c11, 17)),
+          nextTasksExecutionPolicy: S.optional(S.String),
+          enabledClients: S.optional(__S(4256, __c133, 0)),
+          startTasks: S.optional(__S(354, __c11, 2)),
+          triggerNumber: S.optional(S.String),
+          properties: S.optional(__S(64, __c2, 0)),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoTriggerConfig" });
+    case 19:
+      return S.Array(__S(370, __c11, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          label: S.optional(S.String),
+          position: S.optional(__S(101, __c3, 5)),
+          errorCatcherId: S.optional(S.String),
+          errorCatcherNumber: S.optional(S.String),
+          startErrorTasks: S.optional(__S(103, __c3, 7)),
+        }),
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaErrorCatcherConfig" });
+    case 21:
+      return S.Array(__S(372, __c11, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          parameter: S.optional(__S(107, __c3, 11)),
+          value: S.optional(__S(4320, __c135, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaIntegrationConfigParameter" });
+    case 23:
+      return S.Array(__S(374, __c11, 22));
     case 24:
-      return S.Array(__S(375, __c11, 23));
+      return S.suspend(() =>
+        S.Struct({
+          elementIdentifier: S.optional(S.String),
+          elementType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoNodeIdentifier" });
     case 25:
       return S.suspend(() =>
         S.Struct({
-          triggerCriteriaTaskImplementationClassName: S.optional(S.String),
-          condition: S.optional(S.String),
-          parameters: S.optional(__S(259, __c8, 3)),
+          logFieldName: S.optional(S.String),
+          seedScope: S.optional(S.String),
+          seedPeriod: S.optional(S.String),
         }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoTriggerCriteria" });
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoLogSettings" });
     case 26:
       return S.suspend(() =>
         S.Struct({
-          pauseWorkflowExecutions: S.optional(S.Boolean),
-          triggerId: S.optional(S.String),
-          outputVariables: S.optional(__S(108, __c3, 12)),
-          description: S.optional(S.String),
-          position: S.optional(__S(365, __c11, 13)),
-          cloudSchedulerConfig: S.optional(__S(374, __c11, 22)),
-          properties: S.optional(__S(64, __c2, 0)),
-          triggerName: S.optional(S.String),
-          label: S.optional(S.String),
-          triggerNumber: S.optional(S.String),
-          alertConfig: S.optional(__S(376, __c11, 24)),
-          inputVariables: S.optional(__S(108, __c3, 12)),
-          triggerType: S.optional(S.String),
-          triggerCriteria: S.optional(__S(377, __c11, 25)),
-          errorCatcherId: S.optional(S.String),
-          startTasks: S.optional(__S(364, __c11, 12)),
-          nextTasksExecutionPolicy: S.optional(S.String),
-          enabledClients: S.optional(__S(4256, __c133, 0)),
+          isSearchable: S.optional(S.Boolean),
+          readOnly: S.optional(S.Boolean),
+          taskVisibility: S.optional(__S(4256, __c133, 0)),
+          defaultValue: S.optional(__S(348, __c10, 28)),
+          searchable: S.optional(S.String),
+          dataType: S.optional(S.String),
+          logSettings: S.optional(__S(377, __c11, 25)),
+          isRequired: S.optional(S.Boolean),
+          masked: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoTriggerConfig" });
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoAttributes" });
     case 27:
-      return S.Array(__S(378, __c11, 26));
+      return S.suspend(() =>
+        S.Struct({
+          isTransient: S.optional(S.Boolean),
+          protoDefPath: S.optional(S.String),
+          dataType: S.optional(S.String),
+          producedBy: S.optional(__S(376, __c11, 24)),
+          attributes: S.optional(__S(378, __c11, 26)),
+          defaultValue: S.optional(__S(192, __c6, 0)),
+          protoDefName: S.optional(S.String),
+          name: S.optional(S.String),
+          jsonSchema: S.optional(S.String),
+          children: S.optional(S.suspend(() => __S(380, __c11, 28))),
+          producer: S.optional(S.String),
+          inOutType: S.optional(S.String),
+          description: S.optional(S.String),
+          key: S.optional(S.String),
+          containsLargeData: S.optional(S.Boolean),
+          required: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoWorkflowParameterEntry" });
     case 28:
-      return S.Array(__S(112, __c3, 16));
+      return S.Array(__S(379, __c11, 27));
     case 29:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(4320, __c135, 0)),
-          parameter: S.optional(__S(106, __c3, 10)),
+          parameters: S.optional(__S(380, __c11, 28)),
         }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaIntegrationConfigParameter" });
+      ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoWorkflowParameters" });
     case 30:
-      return S.Array(__S(381, __c11, 29));
+      return S.Array(__S(112, __c3, 16));
     case 31:
       return S.suspend(() =>
         S.Struct({
-          cloudLoggingDetails: S.optional(__S(288, __c9, 0)),
-          databasePersistencePolicy: S.optional(S.String),
-          taskConfigs: S.optional(__S(320, __c10, 0)),
-          lockHolder: S.optional(S.String),
-          enableVariableMasking: S.optional(S.Boolean),
-          runAsServiceAccount: S.optional(S.String),
-          name: S.optional(S.String),
-          teardown: S.optional(__S(330, __c10, 10)),
-          errorCatcherConfigs: S.optional(__S(332, __c10, 12)),
-          state: S.optional(S.String),
-          eucHardeningDisposition: S.optional(S.String),
-          taskConfigsInternal: S.optional(__S(367, __c11, 15)),
-          userLabel: S.optional(S.String),
-          integrationParameters: S.optional(__S(107, __c3, 11)),
-          origin: S.optional(S.String),
-          lastModifierEmail: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          createdFromTemplate: S.optional(S.String),
-          integrationParametersInternal: S.optional(__S(373, __c11, 21)),
-          cloudKmsKey: S.optional(S.String),
-          parentTemplateId: S.optional(S.String),
-          triggerConfigsInternal: S.optional(__S(379, __c11, 27)),
           snapshotNumber: S.optional(S.String),
+          lockHolder: S.optional(S.String),
+          taskConfigsInternal: S.optional(__S(357, __c11, 5)),
+          name: S.optional(S.String),
+          runAsServiceAccount: S.optional(S.String),
           description: S.optional(S.String),
-          createTime: S.optional(S.String),
+          taskConfigs: S.optional(__S(358, __c11, 6)),
+          userLabel: S.optional(S.String),
+          cloudLoggingDetails: S.optional(__S(288, __c9, 0)),
           status: S.optional(S.String),
-          triggerConfigs: S.optional(__S(380, __c11, 28)),
-          integrationConfigParameters: S.optional(__S(382, __c11, 30)),
+          parentTemplateId: S.optional(S.String),
+          createdFromTemplate: S.optional(S.String),
+          eucHardeningDisposition: S.optional(S.String),
+          teardown: S.optional(__S(365, __c11, 13)),
+          triggerConfigsInternal: S.optional(__S(371, __c11, 19)),
+          integrationParameters: S.optional(__S(108, __c3, 12)),
+          errorCatcherConfigs: S.optional(__S(373, __c11, 21)),
+          lastModifierEmail: S.optional(S.String),
+          enableVariableMasking: S.optional(S.Boolean),
+          cloudKmsKey: S.optional(S.String),
+          integrationConfigParameters: S.optional(__S(375, __c11, 23)),
+          state: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          databasePersistencePolicy: S.optional(S.String),
+          integrationParametersInternal: S.optional(__S(381, __c11, 29)),
+          createTime: S.optional(S.String),
+          origin: S.optional(S.String),
+          triggerConfigs: S.optional(__S(382, __c11, 30)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaIntegrationVersion" });
   }
@@ -9406,8 +9406,8 @@ function __c12(j: number): any {
         S.Extend(
           __S(1984, __c62, 0),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -9466,8 +9466,8 @@ function __c15(j: number): any {
         S.Extend(
           __S(2149, __c67, 5),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9511,13 +9511,13 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          enableHttpCall: S.optional(S.Boolean),
-          enableManagedAiFeatures: S.optional(S.Boolean),
           skipCpProvision: S.optional(S.Boolean),
+          provisionGmek: S.optional(S.Boolean),
+          enableManagedAiFeatures: S.optional(S.Boolean),
+          createSampleWorkflows: S.optional(S.Boolean),
           runAsServiceAccount: S.optional(S.String),
           cloudKmsConfig: S.optional(__S(3392, __c106, 0)),
-          createSampleWorkflows: S.optional(S.Boolean),
-          provisionGmek: S.optional(S.Boolean),
+          enableHttpCall: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaProvisionClientRequest" });
     case 1:
@@ -9561,8 +9561,8 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          validateOnly: S.optional(S.Boolean),
           configParameters: S.optional(__S(128, __c4, 0)),
+          validateOnly: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaPublishIntegrationVersionRequest" });
   }
@@ -9616,10 +9616,10 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          replayReason: S.optional(S.String),
-          modifiedParameters: S.optional(__S(3104, __c97, 0)),
           updateMask: S.optional(S.String),
           replayMode: S.optional(S.String),
+          modifiedParameters: S.optional(__S(3104, __c97, 0)),
+          replayReason: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaReplayExecutionRequest" });
     case 1:
@@ -9672,10 +9672,10 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parameter: S.optional(__S(32, __c1, 0)),
           retryCount: S.optional(S.Number),
-          condition: S.optional(S.String),
           assertionStrategy: S.optional(S.String),
+          parameter: S.optional(__S(32, __c1, 0)),
+          condition: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaAssertion" });
   }
@@ -9697,11 +9697,11 @@ function __c25(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          assertions: S.optional(__S(800, __c25, 0)),
           taskNumber: S.optional(S.String),
+          assertions: S.optional(__S(800, __c25, 0)),
+          taskConfig: S.optional(__S(105, __c3, 9)),
           mockConfig: S.optional(__S(802, __c25, 2)),
           task: S.optional(S.String),
-          taskConfig: S.optional(__S(104, __c3, 8)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaTestTaskConfig" });
     case 4:
@@ -9709,19 +9709,19 @@ function __c25(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          testInputParameters: S.optional(__S(107, __c3, 11)),
-          createTime: S.optional(S.String),
+          displayName: S.optional(S.String),
           triggerId: S.optional(S.String),
           description: S.optional(S.String),
-          testTaskConfigs: S.optional(__S(804, __c25, 4)),
-          lastModifierEmail: S.optional(S.String),
-          lockHolderEmail: S.optional(S.String),
-          databasePersistencePolicy: S.optional(S.String),
-          name: S.optional(S.String),
-          creatorEmail: S.optional(S.String),
-          displayName: S.optional(S.String),
           updateTime: S.optional(S.String),
+          creatorEmail: S.optional(S.String),
+          testTaskConfigs: S.optional(__S(804, __c25, 4)),
+          databasePersistencePolicy: S.optional(S.String),
+          lastModifierEmail: S.optional(S.String),
+          name: S.optional(S.String),
           triggerConfig: S.optional(__S(112, __c3, 16)),
+          testInputParameters: S.optional(__S(108, __c3, 12)),
+          createTime: S.optional(S.String),
+          lockHolderEmail: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaTestCase" });
   }
@@ -9802,13 +9802,13 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          scheduleTime: S.optional(S.String),
-          parameterEntries: S.optional(__S(194, __c6, 2)),
-          inputParameters: S.optional(__S(3104, __c97, 0)),
-          triggerId: S.optional(S.String),
-          requestId: S.optional(S.String),
-          parameters: S.optional(__S(259, __c8, 3)),
           userGeneratedExecutionId: S.optional(S.String),
+          requestId: S.optional(S.String),
+          triggerId: S.optional(S.String),
+          parameters: S.optional(__S(259, __c8, 3)),
+          scheduleTime: S.optional(S.String),
+          inputParameters: S.optional(__S(3104, __c97, 0)),
+          parameterEntries: S.optional(__S(194, __c6, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaScheduleIntegrationsRequest" });
     case 1:
@@ -9843,12 +9843,12 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          parent: S.String.pipe(T.Label()),
+          query: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          enableNaturalLanguageQueryUnderstanding: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          enableNaturalLanguageQueryUnderstanding: S.optional(S.Boolean.pipe(T.Query())),
-          query: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9860,12 +9860,12 @@ function __c32(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
           createTime: S.optional(S.String),
-          id: S.optional(S.String),
-          region: S.optional(S.String),
+          description: S.optional(S.String),
           name: S.optional(S.String),
           status: S.optional(S.String),
+          region: S.optional(S.String),
+          id: S.optional(S.String),
           creator: S.optional(S.String),
           version: S.optional(S.String),
         }),
@@ -9878,8 +9878,8 @@ function __c32(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          integrations: S.optional(__S(1026, __c32, 2)),
           nextPageToken: S.optional(S.String),
+          integrations: S.optional(__S(1026, __c32, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaSearchIntegrationsResponse" });
   }
@@ -9890,13 +9890,13 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          readMask: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          query: S.optional(S.String.pipe(T.Query())),
-          enableNaturalLanguageQueryUnderstanding: S.optional(S.Boolean.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          readMask: S.optional(S.String.pipe(T.Query())),
+          enableNaturalLanguageQueryUnderstanding: S.optional(S.Boolean.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          query: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10018,8 +10018,8 @@ function __c39(j: number): any {
             "clientCertificate.passphrase": S.optional(
               S.String.pipe(T.Query(), T.SensitiveValue({})),
             ),
-            parent: S.String.pipe(T.Label()),
             "clientCertificate.sslCertificate": S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -10084,29 +10084,29 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          clientId: S.optional(S.String),
+          inputParameters: S.optional(__S(3104, __c97, 0)),
+          credentialMode: S.optional(S.String),
           integrationVersion: S.optional(__S(383, __c11, 31)),
           testMode: S.optional(S.Boolean),
-          credentialMode: S.optional(S.String),
-          deadlineSecondsTime: S.optional(S.String),
-          asyncExecution: S.optional(S.Boolean),
-          inputParameters: S.optional(__S(3104, __c97, 0)),
-          configParameters: S.optional(__S(128, __c4, 0)),
           triggerId: S.optional(S.String),
+          clientId: S.optional(S.String),
+          asyncExecution: S.optional(S.Boolean),
           parameters: S.optional(__S(224, __c7, 0)),
+          deadlineSecondsTime: S.optional(S.String),
+          configParameters: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaTestIntegrationsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          executionFailed: S.optional(S.Boolean),
-          parameters: S.optional(__S(3104, __c97, 0)),
-          executionId: S.optional(S.String),
-          parameterEntries: S.optional(__S(194, __c6, 2)),
-          eucHardeningDisposition: S.optional(S.String),
-          credentialMode: S.optional(S.String),
-          eventParameters: S.optional(__S(224, __c7, 0)),
           hardenedPaths: S.optional(__S(2112, __c66, 0)),
+          parameterEntries: S.optional(__S(194, __c6, 2)),
+          executionId: S.optional(S.String),
+          parameters: S.optional(__S(3104, __c97, 0)),
+          executionFailed: S.optional(S.Boolean),
+          eucHardeningDisposition: S.optional(S.String),
+          eventParameters: S.optional(__S(224, __c7, 0)),
+          credentialMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaTestIntegrationsResponse" });
   }
@@ -10324,8 +10324,15 @@ function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          fileFormat: S.optional(S.String),
+          content: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaUploadTemplateRequest" });
+    case 1:
+      return S.suspend(() =>
         S.Extend(
-          __S(1632, __c51, 0),
+          __S(1760, __c55, 0),
           S.Struct({
             parent: S.String.pipe(T.Label()),
           }),
@@ -10337,7 +10344,7 @@ function __c55(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UploadProjectsLocationsTemplatesRequest" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           template: S.optional(__S(2149, __c67, 5)),
@@ -10350,8 +10357,8 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          integrationDetails: S.optional(__S(4064, __c127, 0)),
           integrationRegion: S.optional(S.String),
+          integrationDetails: S.optional(__S(4064, __c127, 0)),
           subIntegrations: S.optional(__S(4065, __c127, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaUseTemplateRequest" });
@@ -10406,8 +10413,8 @@ function __c58(j: number): any {
           __S(383, __c11, 31),
           S.Struct({
             createSampleIntegrations: S.optional(S.Boolean.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             newIntegration: S.optional(S.Boolean.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -10443,15 +10450,15 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          description: S.optional(S.String),
-          displayName: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          authConfigId: S.optional(__S(4256, __c133, 0)),
-          sfdcOrgId: S.optional(S.String),
-          name: S.optional(S.String),
           serviceAuthority: S.optional(S.String),
           deleteTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          authConfigId: S.optional(__S(4256, __c133, 0)),
+          description: S.optional(S.String),
+          displayName: S.optional(S.String),
+          sfdcOrgId: S.optional(S.String),
+          name: S.optional(S.String),
+          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaSfdcInstance" });
   }
@@ -10481,14 +10488,14 @@ function __c62(j: number): any {
       return S.suspend(() =>
         S.Struct({
           displayName: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          description: S.optional(S.String),
-          deleteTime: S.optional(S.String),
-          createTime: S.optional(S.String),
           isActive: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          lastReplayId: S.optional(S.String),
           channelTopic: S.optional(S.String),
+          createTime: S.optional(S.String),
+          description: S.optional(S.String),
+          lastReplayId: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          deleteTime: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaSfdcChannel" });
   }
@@ -10570,15 +10577,15 @@ function __c67(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          subIntegrationVersionTemplates: S.optional(__S(2145, __c67, 1)),
           integrationVersionTemplate: S.optional(__S(2144, __c67, 0)),
+          subIntegrationVersionTemplates: S.optional(__S(2145, __c67, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaTemplateBundle" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
           name: S.optional(S.String),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaTemplateComponent" });
     case 4:
@@ -10586,22 +10593,22 @@ function __c67(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          visibility: S.optional(S.String),
-          usageCount: S.optional(S.String),
-          usageInfo: S.optional(S.String),
-          docLink: S.optional(S.String),
-          tags: S.optional(__S(4256, __c133, 0)),
-          author: S.optional(S.String),
-          categories: S.optional(__S(2112, __c66, 0)),
-          createTime: S.optional(S.String),
           description: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          sharedWith: S.optional(__S(4256, __c133, 0)),
-          templateBundle: S.optional(__S(2146, __c67, 2)),
-          components: S.optional(__S(2148, __c67, 4)),
-          lastUsedTime: S.optional(S.String),
           name: S.optional(S.String),
+          visibility: S.optional(S.String),
+          displayName: S.optional(S.String),
+          usageCount: S.optional(S.String),
+          categories: S.optional(__S(2112, __c66, 0)),
+          lastUsedTime: S.optional(S.String),
+          templateBundle: S.optional(__S(2146, __c67, 2)),
+          docLink: S.optional(S.String),
+          createTime: S.optional(S.String),
+          sharedWith: S.optional(__S(4256, __c133, 0)),
+          components: S.optional(__S(2148, __c67, 4)),
+          author: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          tags: S.optional(__S(4256, __c133, 0)),
+          usageInfo: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaTemplate" });
   }
@@ -10842,8 +10849,8 @@ function __c83(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           files: S.optional(__S(2112, __c66, 0).pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10855,9 +10862,9 @@ function __c83(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          integrationConfig: S.optional(__S(128, __c4, 0)),
           type: S.optional(S.String),
           integrationVersion: S.optional(__S(383, __c11, 31)),
-          integrationConfig: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaFile" });
     case 2:
@@ -10901,8 +10908,8 @@ function __c86(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           files: S.optional(__S(2112, __c66, 0).pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           fileFormat: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -10919,8 +10926,8 @@ function __c87(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          file: S.optional(S.String),
           content: S.optional(S.String),
+          file: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaSerializedFile" });
     case 1:
@@ -11006,8 +11013,8 @@ function __c91(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fileFormat: S.optional(S.String.pipe(T.Query())),
-          files: S.optional(__S(2112, __c66, 0).pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          files: S.optional(__S(2112, __c66, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -11023,8 +11030,8 @@ function __c92(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fileFormat: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          fileFormat: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -11104,24 +11111,24 @@ function __c96(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          doNotPropagateError: S.optional(S.Boolean),
-          executionId: S.optional(S.String),
           parameterEntries: S.optional(__S(194, __c6, 2)),
           triggerId: S.optional(S.String),
-          requestId: S.optional(S.String),
-          inputParameters: S.optional(__S(3104, __c97, 0)),
+          executionId: S.optional(S.String),
+          doNotPropagateError: S.optional(S.Boolean),
           parameters: S.optional(__S(224, __c7, 0)),
+          inputParameters: S.optional(__S(3104, __c97, 0)),
+          requestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaExecuteIntegrationsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          executionFailed: S.optional(S.Boolean),
           outputParameters: S.optional(__S(128, __c4, 0)),
-          executionId: S.optional(S.String),
-          eventParameters: S.optional(__S(224, __c7, 0)),
           parameterEntries: S.optional(__S(194, __c6, 2)),
           parameters: S.optional(__S(3104, __c97, 0)),
+          executionId: S.optional(S.String),
+          executionFailed: S.optional(S.Boolean),
+          eventParameters: S.optional(__S(224, __c7, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaExecuteIntegrationsResponse" });
   }
@@ -11163,10 +11170,10 @@ function __c99(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          taskNumber: S.optional(S.String),
-          failureMessage: S.optional(S.String),
-          assertion: S.optional(__S(768, __c24, 0)),
           taskName: S.optional(S.String),
+          taskNumber: S.optional(S.String),
+          assertion: S.optional(__S(768, __c24, 0)),
+          failureMessage: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaAssertionResult" });
     case 1:
@@ -11174,9 +11181,9 @@ function __c99(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          outputParameters: S.optional(__S(128, __c4, 0)),
-          testExecutionState: S.optional(S.String),
           executionId: S.optional(S.String),
+          testExecutionState: S.optional(S.String),
+          outputParameters: S.optional(__S(128, __c4, 0)),
           assertionResults: S.optional(__S(3169, __c99, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaExecuteTestCaseResponse" });
@@ -11233,8 +11240,8 @@ function __c102(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          triggerId: S.optional(__S(4256, __c133, 0)),
           integrationResource: S.optional(S.String),
+          triggerId: S.optional(__S(4256, __c133, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaApiTriggerResource" });
     case 1:
@@ -11242,8 +11249,8 @@ function __c102(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          apiTriggerResources: S.optional(__S(3265, __c102, 1)),
           fileFormat: S.optional(S.String),
+          apiTriggerResources: S.optional(__S(3265, __c102, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaGenerateOpenApiSpecRequest" });
     case 3:
@@ -11274,11 +11281,11 @@ function __c103(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.String.pipe(T.Query())),
-          state: S.optional(S.String.pipe(T.Query())),
-          product: S.optional(S.String.pipe(T.Query())),
-          gcpProjectId: S.optional(S.String.pipe(T.Query())),
           redirectUri: S.optional(S.String.pipe(T.Query())),
+          gcpProjectId: S.optional(S.String.pipe(T.Query())),
+          state: S.optional(S.String.pipe(T.Query())),
+          code: S.optional(S.String.pipe(T.Query())),
+          product: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -11300,8 +11307,8 @@ function __c104(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          customerConfig: S.optional(__S(3360, __c105, 0)),
           updateMask: S.optional(S.String),
+          customerConfig: S.optional(__S(3360, __c105, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaChangeCustomerConfigRequest" });
     case 1:
@@ -11333,11 +11340,11 @@ function __c105(j: number): any {
       return S.suspend(() =>
         S.Struct({
           runAsServiceAccount: S.optional(S.String),
-          enableHttpCall: S.optional(S.Boolean),
-          enableEucHardenedFlow: S.optional(S.Boolean),
-          enableManagedAiFeatures: S.optional(S.Boolean),
-          cloudKmsConfig: S.optional(__S(3392, __c106, 0)),
           enableVariableMasking: S.optional(S.Boolean),
+          enableEucHardenedFlow: S.optional(S.Boolean),
+          enableHttpCall: S.optional(S.Boolean),
+          cloudKmsConfig: S.optional(__S(3392, __c106, 0)),
+          enableManagedAiFeatures: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaCustomerConfig" });
   }
@@ -11347,11 +11354,11 @@ function __c106(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          keyVersion: S.optional(S.String),
-          key: S.optional(S.String),
           kmsRing: S.optional(S.String),
-          kmsProjectId: S.optional(S.String),
           kmsLocation: S.optional(S.String),
+          kmsProjectId: S.optional(S.String),
+          key: S.optional(S.String),
+          keyVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaCloudKmsConfig" });
   }
@@ -11403,22 +11410,22 @@ function __c108(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          enableVariableMasking: S.optional(S.Boolean),
-          enableInternalIp: S.optional(S.Boolean),
-          clientState: S.optional(S.String),
-          region: S.optional(S.String),
-          p4ServiceAccount: S.optional(S.String),
           billingType: S.optional(S.String),
-          cloudKmsConfig: S.optional(__S(3392, __c106, 0)),
-          runAsServiceAccount: S.optional(S.String),
+          region: S.optional(S.String),
           description: S.optional(S.String),
-          createTime: S.optional(S.String),
-          id: S.optional(S.String),
-          customerConfig: S.optional(__S(3360, __c105, 0)),
-          projectId: S.optional(S.String),
-          enableManagedAiFeatures: S.optional(S.Boolean),
-          enableHttpCall: S.optional(S.Boolean),
           isGmek: S.optional(S.Boolean),
+          clientState: S.optional(S.String),
+          p4ServiceAccount: S.optional(S.String),
+          customerConfig: S.optional(__S(3360, __c105, 0)),
+          enableManagedAiFeatures: S.optional(S.Boolean),
+          projectId: S.optional(S.String),
+          createTime: S.optional(S.String),
+          enableInternalIp: S.optional(S.Boolean),
+          runAsServiceAccount: S.optional(S.String),
+          cloudKmsConfig: S.optional(__S(3392, __c106, 0)),
+          enableHttpCall: S.optional(S.Boolean),
+          enableVariableMasking: S.optional(S.Boolean),
+          id: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaClientConfig" });
     case 2:
@@ -11505,169 +11512,171 @@ function __c113(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          endTime: S.optional(S.String),
-          startTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaAttemptStats" });
-    case 1:
-      return S.Array(__S(3616, __c113, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          taskExecutionState: S.optional(S.String),
-          taskAttemptStats: S.optional(__S(3617, __c113, 1)),
-          taskNumber: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaTaskExecutionDetails" });
-    case 3:
-      return S.Array(__S(3618, __c113, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          ancestorTaskNumbers: S.optional(__S(4256, __c133, 0)),
-          integrationName: S.optional(S.String),
-          taskLabel: S.optional(S.String),
-          executionAttempt: S.optional(S.Number),
-          taskAttempt: S.optional(S.Number),
-          taskNumber: S.optional(S.String),
-          task: S.optional(S.String),
-          ancestorIterationNumbers: S.optional(__S(4256, __c133, 0)),
-        }),
-      ).annotate({
-        identifier: "GoogleCloudIntegrationsV1alphaExecutionSnapshotExecutionSnapshotMetadata",
-      });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          params: S.optional(__S(3104, __c97, 0)),
-          checkpointTaskNumber: S.optional(S.String),
-          taskExecutionDetails: S.optional(__S(3619, __c113, 3)),
-          executionSnapshotMetadata: S.optional(__S(3620, __c113, 4)),
-        }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaExecutionSnapshot" });
-    case 6:
-      return S.Array(__S(3621, __c113, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          attemptStats: S.optional(__S(3617, __c113, 1)),
-          state: S.optional(S.String),
-          eventExecutionSnapshotsSize: S.optional(S.String),
-          executionSnapshots: S.optional(__S(3622, __c113, 6)),
-        }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaExecutionDetails" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
           currentTaskNumber: S.optional(S.String),
           result: S.optional(S.Boolean),
           nextTaskNumber: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoConditionResult" });
-    case 9:
-      return S.Array(__S(3624, __c113, 8));
-    case 10:
+    case 1:
+      return S.Array(__S(3616, __c113, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          startTime: S.optional(S.String),
-          endTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoTaskExecutionDetailsTaskAttemptStats" });
-    case 11:
-      return S.Array(__S(3626, __c113, 10));
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          taskExecutionState: S.optional(S.String),
-          skippedOnFailure: S.optional(S.Boolean),
-          taskAttemptStats: S.optional(__S(3627, __c113, 11)),
-          taskNumber: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoTaskExecutionDetails" });
-    case 13:
-      return S.Array(__S(3628, __c113, 12));
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          taskName: S.optional(S.String),
-          ancestorTaskNumbers: S.optional(__S(4256, __c133, 0)),
-          taskAttemptNum: S.optional(S.Number),
-          eventAttemptNum: S.optional(S.Number),
           taskLabel: S.optional(S.String),
-          integrationName: S.optional(S.String),
-          taskNumber: S.optional(S.String),
           ancestorIterationNumbers: S.optional(__S(4256, __c133, 0)),
+          taskName: S.optional(S.String),
+          taskNumber: S.optional(S.String),
+          taskAttemptNum: S.optional(S.Number),
+          ancestorTaskNumbers: S.optional(__S(4256, __c133, 0)),
+          eventAttemptNum: S.optional(S.Number),
+          integrationName: S.optional(S.String),
         }),
       ).annotate({
         identifier:
           "EnterpriseCrmEventbusProtoEventExecutionSnapshotEventExecutionSnapshotMetadata",
       });
-    case 15:
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          endTime: S.optional(S.String),
+          startTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoTaskExecutionDetailsTaskAttemptStats" });
+    case 4:
+      return S.Array(__S(3619, __c113, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          taskExecutionState: S.optional(S.String),
+          taskAttemptStats: S.optional(__S(3620, __c113, 4)),
+          taskNumber: S.optional(S.String),
+          skippedOnFailure: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoTaskExecutionDetails" });
+    case 6:
+      return S.Array(__S(3621, __c113, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           diffParams: S.optional(__S(259, __c8, 3)),
+          conditionResults: S.optional(__S(3617, __c113, 1)),
           clientId: S.optional(S.String),
-          snapshotTime: S.optional(S.String),
-          eventExecutionSnapshotId: S.optional(S.String),
-          workflowName: S.optional(S.String),
-          conditionResults: S.optional(__S(3625, __c113, 9)),
-          taskExecutionDetails: S.optional(__S(3629, __c113, 13)),
-          eventParams: S.optional(__S(259, __c8, 3)),
+          eventExecutionSnapshotMetadata: S.optional(__S(3618, __c113, 2)),
           taskName: S.optional(S.String),
+          snapshotTime: S.optional(S.String),
+          workflowName: S.optional(S.String),
           exceedMaxSize: S.optional(S.Boolean),
+          eventParams: S.optional(__S(259, __c8, 3)),
           checkpointTaskNumber: S.optional(S.String),
+          taskExecutionDetails: S.optional(__S(3622, __c113, 6)),
           eventExecutionInfoId: S.optional(S.String),
-          eventExecutionSnapshotMetadata: S.optional(__S(3630, __c113, 14)),
+          eventExecutionSnapshotId: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoEventExecutionSnapshot" });
+    case 8:
+      return S.Array(__S(3623, __c113, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          startTime: S.optional(S.String),
+          endTime: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "EnterpriseCrmEventbusProtoEventExecutionDetailsEventAttemptStats",
+      });
+    case 10:
+      return S.Array(__S(3625, __c113, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          nextExecutionTime: S.optional(S.String),
+          ryeLockUnheldCount: S.optional(S.Number),
+          cancelReason: S.optional(S.String),
+          eventExecutionSnapshot: S.optional(__S(3624, __c113, 8)),
+          eventAttemptStats: S.optional(__S(3626, __c113, 10)),
+          networkAddress: S.optional(S.String),
+          logFilePath: S.optional(S.String),
+          eventRetriesFromBeginningCount: S.optional(S.Number),
+          eventExecutionState: S.optional(S.String),
+          eventExecutionSnapshotsSize: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoEventExecutionDetails" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          integrationName: S.optional(S.String),
+          task: S.optional(S.String),
+          executionAttempt: S.optional(S.Number),
+          ancestorIterationNumbers: S.optional(__S(4256, __c133, 0)),
+          ancestorTaskNumbers: S.optional(__S(4256, __c133, 0)),
+          taskNumber: S.optional(S.String),
+          taskAttempt: S.optional(S.Number),
+          taskLabel: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "GoogleCloudIntegrationsV1alphaExecutionSnapshotExecutionSnapshotMetadata",
+      });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          taskExecutionState: S.optional(S.String),
+          taskNumber: S.optional(S.String),
+          taskAttemptStats: S.optional(__S(3626, __c113, 10)),
+        }),
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaTaskExecutionDetails" });
+    case 14:
+      return S.Array(__S(3629, __c113, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          checkpointTaskNumber: S.optional(S.String),
+          params: S.optional(__S(3104, __c97, 0)),
+          executionSnapshotMetadata: S.optional(__S(3628, __c113, 12)),
+          taskExecutionDetails: S.optional(__S(3630, __c113, 14)),
+        }),
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaExecutionSnapshot" });
     case 16:
       return S.Array(__S(3631, __c113, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
+          state: S.optional(S.String),
+          executionSnapshots: S.optional(__S(3632, __c113, 16)),
+          attemptStats: S.optional(__S(3626, __c113, 10)),
           eventExecutionSnapshotsSize: S.optional(S.String),
-          eventRetriesFromBeginningCount: S.optional(S.Number),
-          networkAddress: S.optional(S.String),
-          nextExecutionTime: S.optional(S.String),
-          eventExecutionSnapshot: S.optional(__S(3632, __c113, 16)),
-          eventExecutionState: S.optional(S.String),
-          eventAttemptStats: S.optional(__S(3627, __c113, 11)),
-          ryeLockUnheldCount: S.optional(S.Number),
-          cancelReason: S.optional(S.String),
-          logFilePath: S.optional(S.String),
         }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoEventExecutionDetails" });
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaExecutionDetails" });
     case 18:
       return S.Array(/*@__PURE__*/ S.suspend(() => __S(3636, __c113, 20)));
     case 19:
       return S.suspend(() =>
         S.Struct({
-          replayedExecutionInfoIds: S.optional(__S(4256, __c133, 0)),
           replayReason: S.optional(S.String),
-          originalExecutionInfoId: S.optional(S.String),
           replayMode: S.optional(S.String),
+          replayedExecutionInfoIds: S.optional(__S(4256, __c133, 0)),
+          originalExecutionInfoId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaExecutionReplayInfo" });
     case 20:
       return S.suspend(() =>
         S.Struct({
+          responseParameters: S.optional(__S(3104, __c97, 0)),
+          eventExecutionDetails: S.optional(__S(3627, __c113, 11)),
+          executionMethod: S.optional(S.String),
+          executionDetails: S.optional(__S(3633, __c113, 17)),
+          directSubExecutions: S.optional(__S(3634, __c113, 18)),
+          responseParams: S.optional(__S(194, __c6, 2)),
+          cloudKmsKey: S.optional(S.String),
+          createTime: S.optional(S.String),
+          requestParams: S.optional(__S(194, __c6, 2)),
+          updateTime: S.optional(S.String),
+          replayInfo: S.optional(__S(3635, __c113, 19)),
+          triggerId: S.optional(S.String),
           requestParameters: S.optional(__S(3104, __c97, 0)),
+          cloudLoggingDetails: S.optional(__S(288, __c9, 0)),
           name: S.optional(S.String),
           snapshotNumber: S.optional(S.String),
-          cloudLoggingDetails: S.optional(__S(288, __c9, 0)),
-          executionDetails: S.optional(__S(3623, __c113, 7)),
-          triggerId: S.optional(S.String),
-          createTime: S.optional(S.String),
-          eventExecutionDetails: S.optional(__S(3633, __c113, 17)),
-          requestParams: S.optional(__S(194, __c6, 2)),
-          cloudKmsKey: S.optional(S.String),
-          responseParams: S.optional(__S(194, __c6, 2)),
           integrationVersionState: S.optional(S.String),
-          directSubExecutions: S.optional(__S(3634, __c113, 18)),
-          updateTime: S.optional(S.String),
-          responseParameters: S.optional(__S(3104, __c97, 0)),
-          replayInfo: S.optional(__S(3635, __c113, 19)),
-          executionMethod: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaExecution" });
   }
@@ -11741,8 +11750,8 @@ function __c118(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          appsScriptProject: S.optional(S.String),
           authConfigId: S.optional(S.String),
+          appsScriptProject: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaCreateAppsScriptProjectRequest" });
     case 1:
@@ -11885,8 +11894,8 @@ function __c126(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          subIntegrations: S.optional(__S(4065, __c127, 1)),
           integration: S.optional(S.String),
+          subIntegrations: S.optional(__S(4065, __c127, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaImportTemplateRequest" });
     case 1:
@@ -11918,8 +11927,8 @@ function __c127(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          integrationDescription: S.optional(S.String),
           integration: S.optional(S.String),
+          integrationDescription: S.optional(S.String),
         }),
       ).annotate({
         identifier: "GoogleCloudIntegrationsV1alphaUseTemplateRequestIntegrationDetails",
@@ -12001,10 +12010,10 @@ function __c132(j: number): any {
               S.String.pipe(T.Query(), T.SensitiveValue({})),
             ),
             parent: S.String.pipe(T.Label()),
-            "clientCertificate.sslCertificate": S.optional(S.String.pipe(T.Query())),
             "clientCertificate.encryptedPrivateKey": S.optional(
               S.String.pipe(T.Query(), T.SensitiveValue({})),
             ),
+            "clientCertificate.sslCertificate": S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -12025,13 +12034,13 @@ function __c133(j: number): any {
 function __c134(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Boolean);
+      return S.Array(S.Number);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          booleanValues: S.optional(__S(4288, __c134, 0)),
+          doubleValues: S.optional(__S(4288, __c134, 0)),
         }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaBooleanParameterArray" });
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaDoubleParameterArray" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -12045,13 +12054,13 @@ function __c134(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaIntParameterArray" });
     case 4:
-      return S.Array(S.Number);
+      return S.Array(S.Boolean);
     case 5:
       return S.suspend(() =>
         S.Struct({
-          doubleValues: S.optional(__S(4292, __c134, 4)),
+          booleanValues: S.optional(__S(4292, __c134, 4)),
         }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaDoubleParameterArray" });
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaBooleanParameterArray" });
   }
 }
 function __c135(j: number): any {
@@ -12059,15 +12068,15 @@ function __c135(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          jsonValue: S.optional(S.String),
-          stringValue: S.optional(S.String),
-          booleanArray: S.optional(__S(4289, __c134, 1)),
+          doubleArray: S.optional(__S(4289, __c134, 1)),
           stringArray: S.optional(__S(4290, __c134, 2)),
-          doubleValue: S.optional(S.Number),
-          intValue: S.optional(S.String),
           intArray: S.optional(__S(4291, __c134, 3)),
-          doubleArray: S.optional(__S(4293, __c134, 5)),
           booleanValue: S.optional(S.Boolean),
+          stringValue: S.optional(S.String),
+          intValue: S.optional(S.String),
+          booleanArray: S.optional(__S(4293, __c134, 5)),
+          jsonValue: S.optional(S.String),
+          doubleValue: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaValueType" });
   }
@@ -12077,56 +12086,56 @@ function __c136(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          tokenExpireTime: S.optional(S.String),
           serviceAccountEmail: S.optional(S.String),
           audience: S.optional(S.String),
-          tokenExpireTime: S.optional(S.String),
-          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaOidcToken" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          accessToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          refreshTokenExpireTime: S.optional(S.String),
-          tokenType: S.optional(S.String),
-          accessTokenExpireTime: S.optional(S.String),
-          refreshToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaAccessToken" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           referenceKey: S.optional(S.String),
           literalValue: S.optional(__S(4320, __c135, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaParameterMapField" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(4354, __c136, 2)),
-          key: S.optional(__S(4354, __c136, 2)),
+          key: S.optional(__S(4353, __c136, 1)),
+          value: S.optional(__S(4353, __c136, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaParameterMapEntry" });
+    case 3:
+      return S.Array(__S(4354, __c136, 2));
     case 4:
-      return S.Array(__S(4355, __c136, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
-          entries: S.optional(__S(4356, __c136, 4)),
+          entries: S.optional(__S(4355, __c136, 3)),
           valueType: S.optional(S.String),
           keyType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaParameterMap" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          accessTokenExpireTime: S.optional(S.String),
+          tokenType: S.optional(S.String),
+          accessToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          refreshToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          refreshTokenExpireTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaAccessToken" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          accessToken: S.optional(__S(4353, __c136, 1)),
-          requestType: S.optional(S.String),
-          clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          scope: S.optional(S.String),
-          tokenEndpoint: S.optional(S.String),
+          tokenParams: S.optional(__S(4356, __c136, 4)),
           clientId: S.optional(S.String),
-          tokenParams: S.optional(__S(4357, __c136, 5)),
+          tokenEndpoint: S.optional(S.String),
+          requestType: S.optional(S.String),
+          scope: S.optional(S.String),
+          accessToken: S.optional(__S(4357, __c136, 5)),
+          clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaOAuth2ClientCredentials" });
     case 7:
@@ -12139,90 +12148,90 @@ function __c136(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
           token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaAuthToken" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          jwt: S.optional(S.String),
-          jwtHeader: S.optional(S.String),
-          jwtPayload: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaJwt" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          accessToken: S.optional(__S(4353, __c136, 1)),
-          scope: S.optional(S.String),
-          tokenParams: S.optional(__S(4357, __c136, 5)),
+          clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          accessToken: S.optional(__S(4357, __c136, 5)),
           tokenEndpoint: S.optional(S.String),
           requestType: S.optional(S.String),
+          scope: S.optional(S.String),
+          authCode: S.optional(S.String),
+          applyReauthPolicy: S.optional(S.Boolean),
+          tokenParams: S.optional(__S(4356, __c136, 4)),
+          authParams: S.optional(__S(4356, __c136, 4)),
           clientId: S.optional(S.String),
-          clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          username: S.optional(S.String),
+          authEndpoint: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaOAuth2ResourceOwnerCredentials" });
-    case 11:
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaOAuth2AuthorizationCode" });
+    case 10:
       return S.suspend(() =>
         S.Struct({
           scope: S.optional(S.String),
           serviceAccount: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaServiceAccountCredentials" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          jwtHeader: S.optional(S.String),
+          jwtPayload: S.optional(S.String),
+          jwt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaJwt" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          tokenParams: S.optional(__S(4357, __c136, 5)),
-          authParams: S.optional(__S(4357, __c136, 5)),
-          clientId: S.optional(S.String),
-          accessToken: S.optional(__S(4353, __c136, 1)),
-          authCode: S.optional(S.String),
-          clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          username: S.optional(S.String),
+          tokenParams: S.optional(__S(4356, __c136, 4)),
+          accessToken: S.optional(__S(4357, __c136, 5)),
           tokenEndpoint: S.optional(S.String),
-          authEndpoint: S.optional(S.String),
-          scope: S.optional(S.String),
-          applyReauthPolicy: S.optional(S.Boolean),
           requestType: S.optional(S.String),
+          scope: S.optional(S.String),
+          clientId: S.optional(S.String),
+          clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaOAuth2AuthorizationCode" });
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaOAuth2ResourceOwnerCredentials" });
     case 13:
       return S.suspend(() =>
         S.Struct({
+          credentialType: S.optional(S.String),
           oidcToken: S.optional(__S(4352, __c136, 0)),
           oauth2ClientCredentials: S.optional(__S(4358, __c136, 6)),
           usernameAndPassword: S.optional(__S(4359, __c136, 7)),
-          credentialType: S.optional(S.String),
           authToken: S.optional(__S(4360, __c136, 8)),
-          jwt: S.optional(__S(4361, __c136, 9)),
-          oauth2ResourceOwnerCredentials: S.optional(__S(4362, __c136, 10)),
-          serviceAccountCredentials: S.optional(__S(4363, __c136, 11)),
-          oauth2AuthorizationCode: S.optional(__S(4364, __c136, 12)),
+          oauth2AuthorizationCode: S.optional(__S(4361, __c136, 9)),
+          serviceAccountCredentials: S.optional(__S(4362, __c136, 10)),
+          jwt: S.optional(__S(4363, __c136, 11)),
+          oauth2ResourceOwnerCredentials: S.optional(__S(4364, __c136, 12)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaCredential" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
           reason: S.optional(S.String),
+          lastModifierEmail: S.optional(S.String),
           credentialType: S.optional(S.String),
-          createTime: S.optional(S.String),
-          visibility: S.optional(S.String),
-          validTime: S.optional(S.String),
-          state: S.optional(S.String),
           decryptedCredential: S.optional(__S(4365, __c136, 13)),
           expiryNotificationDuration: S.optional(__S(4256, __c133, 0)),
-          overrideValidTime: S.optional(S.String),
-          certificateId: S.optional(S.String),
-          lastModifierEmail: S.optional(S.String),
-          displayName: S.optional(S.String),
-          creatorEmail: S.optional(S.String),
           updateTime: S.optional(S.String),
+          createTime: S.optional(S.String),
+          overrideValidTime: S.optional(S.String),
           encryptedCredential: S.optional(S.String.pipe(T.SensitiveValue({}))),
           name: S.optional(S.String),
+          creatorEmail: S.optional(S.String),
+          validTime: S.optional(S.String),
+          displayName: S.optional(S.String),
+          description: S.optional(S.String),
+          state: S.optional(S.String),
+          visibility: S.optional(S.String),
+          certificateId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaAuthConfig" });
   }
@@ -12257,11 +12266,11 @@ function __c138(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          readMask: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          readMask: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12279,8 +12288,8 @@ function __c139(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          authConfigs: S.optional(__S(4448, __c139, 0)),
           nextPageToken: S.optional(S.String),
+          authConfigs: S.optional(__S(4448, __c139, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaListAuthConfigsResponse" });
   }
@@ -12290,11 +12299,11 @@ function __c140(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          readMask: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          readMask: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12312,8 +12321,8 @@ function __c141(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          certificates: S.optional(__S(4512, __c141, 0)),
           nextPageToken: S.optional(S.String),
+          certificates: S.optional(__S(4512, __c141, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaListCertificatesResponse" });
   }
@@ -12323,11 +12332,11 @@ function __c142(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12339,178 +12348,194 @@ function __c142(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          kmsKeyName: S.optional(S.String),
+          description: S.optional(S.String),
+          status: S.optional(S.String),
+          state: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudConnectorsV1ConnectionStatus" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          cpu: S.optional(S.String),
+          memory: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudConnectorsV1ResourceLimits" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          cpuUtilizationThreshold: S.optional(S.String),
+          memoryUtilizationThreshold: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudConnectorsV1HPAConfig" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          sharedDeployment: S.optional(S.String),
+          resourceLimits: S.optional(__S(4546, __c142, 2)),
+          tlsMigrationState: S.optional(S.String),
+          internalclientRatelimitThreshold: S.optional(S.String),
+          deploymentModelMigrationState: S.optional(S.String),
+          hpaConfig: S.optional(__S(4547, __c142, 3)),
+          deploymentModel: S.optional(S.String),
+          connectionRatelimitWindowSeconds: S.optional(S.String),
+          ratelimitThreshold: S.optional(S.String),
+          maxInstanceRequestConcurrency: S.optional(S.Number),
+          resourceRequests: S.optional(__S(4546, __c142, 2)),
+        }),
+      ).annotate({ identifier: "GoogleCloudConnectorsV1ConnectorVersionInfraConfig" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.optional(S.String),
+          description: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudConnectorsV1EventingStatus" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
           type: S.optional(S.String),
+          kmsKeyName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudConnectorsV1EncryptionKey" });
-    case 2:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           secretVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudConnectorsV1Secret" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          intValue: S.optional(S.String),
-          stringValue: S.optional(S.String),
-          key: S.optional(S.String),
-          encryptionKeyValue: S.optional(__S(4545, __c142, 1)),
-          boolValue: S.optional(S.Boolean),
-          secretValue: S.optional(__S(4546, __c142, 2)),
-        }),
-      ).annotate({ identifier: "GoogleCloudConnectorsV1ConfigVariable" });
-    case 4:
-      return S.Array(__S(4547, __c142, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          listValues: S.optional(__S(4256, __c133, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudConnectorsV1AdminFiltersStringListValues" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          filterKey: S.optional(S.String),
-          intValue: S.optional(S.String),
-          stringListValues: S.optional(__S(4549, __c142, 5)),
-          filterType: S.optional(S.String),
-          stringValue: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudConnectorsV1AdminFilters" });
-    case 7:
-      return S.Array(__S(4550, __c142, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          level: S.optional(S.String),
+          encryptionKeyValue: S.optional(__S(4550, __c142, 6)),
+          intValue: S.optional(S.String),
+          key: S.optional(S.String),
+          stringValue: S.optional(S.String),
+          secretValue: S.optional(__S(4551, __c142, 7)),
+          boolValue: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "GoogleCloudConnectorsV1LogConfig" });
+      ).annotate({ identifier: "GoogleCloudConnectorsV1ConfigVariable" });
     case 9:
+      return S.Array(__S(4552, __c142, 8));
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          id: S.optional(S.String),
-          eventTypes: S.optional(__S(4256, __c133, 0)),
           updateTime: S.optional(S.String),
+          eventTypes: S.optional(__S(4256, __c133, 0)),
+          id: S.optional(S.String),
           createTime: S.optional(S.String),
           nextRefreshTime: S.optional(S.String),
-          additionalVariables: S.optional(__S(4548, __c142, 4)),
+          name: S.optional(S.String),
+          additionalVariables: S.optional(__S(4553, __c142, 9)),
           eventSubscriptions: S.optional(__S(4256, __c133, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudConnectorsV1EventingRuntimeDataWebhookData" });
-    case 10:
-      return S.Array(__S(4553, __c142, 9));
     case 11:
-      return S.suspend(() =>
-        S.Struct({
-          webhookData: S.optional(__S(4554, __c142, 10)),
-        }),
-      ).annotate({ identifier: "GoogleCloudConnectorsV1EventingRuntimeDataWebhookSubscriptions" });
+      return S.Array(__S(4554, __c142, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          state: S.optional(S.String),
+          webhookData: S.optional(__S(4555, __c142, 11)),
         }),
-      ).annotate({ identifier: "GoogleCloudConnectorsV1EventingStatus" });
+      ).annotate({ identifier: "GoogleCloudConnectorsV1EventingRuntimeDataWebhookSubscriptions" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          webhookSubscriptions: S.optional(__S(4555, __c142, 11)),
-          webhookData: S.optional(__S(4553, __c142, 9)),
-          status: S.optional(__S(4556, __c142, 12)),
-          eventsListenerPscSa: S.optional(S.String),
           eventsListenerEndpoint: S.optional(S.String),
+          status: S.optional(__S(4549, __c142, 5)),
+          webhookData: S.optional(__S(4554, __c142, 10)),
+          webhookSubscriptions: S.optional(__S(4556, __c142, 12)),
+          eventsListenerPscSa: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudConnectorsV1EventingRuntimeData" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          serverCertType: S.optional(S.String),
-          clientPrivateKeyPass: S.optional(__S(4546, __c142, 2)),
-          type: S.optional(S.String),
-          additionalVariables: S.optional(__S(4548, __c142, 4)),
-          useSsl: S.optional(S.Boolean),
-          trustModel: S.optional(S.String),
-          clientPrivateKey: S.optional(__S(4546, __c142, 2)),
-          privateServerCertificate: S.optional(__S(4546, __c142, 2)),
-          clientCertType: S.optional(S.String),
-          clientCertificate: S.optional(__S(4546, __c142, 2)),
+          locked: S.optional(S.Boolean),
+          reason: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudConnectorsV1SslConfig" });
+      ).annotate({ identifier: "GoogleCloudConnectorsV1LockConfig" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          state: S.optional(S.String),
-          status: S.optional(S.String),
+          minNodeCount: S.optional(S.Number),
+          maxNodeCount: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "GoogleCloudConnectorsV1ConnectionStatus" });
+      ).annotate({ identifier: "GoogleCloudConnectorsV1NodeConfig" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          serviceAttachment: S.optional(S.String),
-          host: S.optional(S.String),
-          port: S.optional(S.Number),
+          level: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "GoogleCloudConnectorsV1Destination" });
+      ).annotate({ identifier: "GoogleCloudConnectorsV1LogConfig" });
     case 17:
-      return S.Array(__S(4560, __c142, 16));
+      return S.suspend(() =>
+        S.Struct({
+          listValues: S.optional(__S(4256, __c133, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudConnectorsV1AdminFiltersStringListValues" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.String),
-          destinations: S.optional(__S(4561, __c142, 17)),
+          filterType: S.optional(S.String),
+          intValue: S.optional(S.String),
+          stringValue: S.optional(S.String),
+          filterKey: S.optional(S.String),
+          stringListValues: S.optional(__S(4561, __c142, 17)),
         }),
-      ).annotate({ identifier: "GoogleCloudConnectorsV1DestinationConfig" });
+      ).annotate({ identifier: "GoogleCloudConnectorsV1AdminFilters" });
     case 19:
       return S.Array(__S(4562, __c142, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
-          duration: S.optional(S.String),
-          quotaLimit: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudConnectorsV1TrafficShapingConfig" });
-    case 21:
-      return S.Array(__S(4564, __c142, 20));
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          pkceVerifier: S.optional(S.String),
+          authCode: S.optional(S.String),
+          enablePkce: S.optional(S.Boolean),
           authUri: S.optional(S.String),
+          clientSecret: S.optional(__S(4551, __c142, 7)),
+          pkceVerifier: S.optional(S.String),
           redirectUri: S.optional(S.String),
           clientId: S.optional(S.String),
           scopes: S.optional(__S(4256, __c133, 0)),
-          enablePkce: S.optional(S.Boolean),
-          clientSecret: S.optional(__S(4546, __c142, 2)),
-          authCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudConnectorsV1AuthConfigOauth2AuthCodeFlow" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          subject: S.optional(S.String),
+          issuer: S.optional(S.String),
+          audience: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudConnectorsV1AuthConfigOauth2JwtBearerJwtClaims" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          clientKey: S.optional(__S(4551, __c142, 7)),
+          jwtClaims: S.optional(__S(4565, __c142, 21)),
+        }),
+      ).annotate({ identifier: "GoogleCloudConnectorsV1AuthConfigOauth2JwtBearer" });
     case 23:
       return S.suspend(() =>
         S.Struct({
-          password: S.optional(__S(4546, __c142, 2)),
+          sshClientCertPass: S.optional(__S(4551, __c142, 7)),
+          sshClientCert: S.optional(__S(4551, __c142, 7)),
           username: S.optional(S.String),
+          certType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudConnectorsV1AuthConfigUserPassword" });
+      ).annotate({ identifier: "GoogleCloudConnectorsV1AuthConfigSshPublicKey" });
     case 24:
       return S.suspend(() =>
         S.Struct({
-          certType: S.optional(S.String),
           username: S.optional(S.String),
-          sshClientCert: S.optional(__S(4546, __c142, 2)),
-          sshClientCertPass: S.optional(__S(4546, __c142, 2)),
+          password: S.optional(__S(4551, __c142, 7)),
         }),
-      ).annotate({ identifier: "GoogleCloudConnectorsV1AuthConfigSshPublicKey" });
+      ).annotate({ identifier: "GoogleCloudConnectorsV1AuthConfigUserPassword" });
     case 25:
       return S.suspend(() =>
         S.Struct({
           authCode: S.optional(S.String),
-          scopes: S.optional(__S(4256, __c133, 0)),
           redirectUri: S.optional(S.String),
+          scopes: S.optional(__S(4256, __c133, 0)),
         }),
       ).annotate({
         identifier: "GoogleCloudConnectorsV1AuthConfigOauth2AuthCodeFlowGoogleManaged",
@@ -12518,53 +12543,55 @@ function __c142(j: number): any {
     case 26:
       return S.suspend(() =>
         S.Struct({
-          audience: S.optional(S.String),
-          issuer: S.optional(S.String),
-          subject: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudConnectorsV1AuthConfigOauth2JwtBearerJwtClaims" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          clientKey: S.optional(__S(4546, __c142, 2)),
-          jwtClaims: S.optional(__S(4570, __c142, 26)),
-        }),
-      ).annotate({ identifier: "GoogleCloudConnectorsV1AuthConfigOauth2JwtBearer" });
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          clientSecret: S.optional(__S(4546, __c142, 2)),
+          clientSecret: S.optional(__S(4551, __c142, 7)),
           clientId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudConnectorsV1AuthConfigOauth2ClientCredentials" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          additionalVariables: S.optional(__S(4553, __c142, 9)),
+          authType: S.optional(S.String),
+          oauth2AuthCodeFlow: S.optional(__S(4564, __c142, 20)),
+          oauth2JwtBearer: S.optional(__S(4566, __c142, 22)),
+          authKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          sshPublicKey: S.optional(__S(4567, __c142, 23)),
+          userPassword: S.optional(__S(4568, __c142, 24)),
+          oauth2AuthCodeFlowGoogleManaged: S.optional(__S(4569, __c142, 25)),
+          oauth2ClientCredentials: S.optional(__S(4570, __c142, 26)),
+        }),
+      ).annotate({ identifier: "GoogleCloudConnectorsV1AuthConfig" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          useSsl: S.optional(S.Boolean),
+          serverCertType: S.optional(S.String),
+          privateServerCertificate: S.optional(__S(4551, __c142, 7)),
+          clientCertificate: S.optional(__S(4551, __c142, 7)),
+          clientCertType: S.optional(S.String),
+          clientPrivateKey: S.optional(__S(4551, __c142, 7)),
+          clientPrivateKeyPass: S.optional(__S(4551, __c142, 7)),
+          additionalVariables: S.optional(__S(4553, __c142, 9)),
+          trustModel: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudConnectorsV1SslConfig" });
     case 29:
       return S.suspend(() =>
         S.Struct({
-          additionalVariables: S.optional(__S(4548, __c142, 4)),
-          oauth2AuthCodeFlow: S.optional(__S(4566, __c142, 22)),
-          userPassword: S.optional(__S(4567, __c142, 23)),
-          authKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          authType: S.optional(S.String),
-          sshPublicKey: S.optional(__S(4568, __c142, 24)),
-          oauth2AuthCodeFlowGoogleManaged: S.optional(__S(4569, __c142, 25)),
-          oauth2JwtBearer: S.optional(__S(4571, __c142, 27)),
-          oauth2ClientCredentials: S.optional(__S(4572, __c142, 28)),
+          billingCategory: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudConnectorsV1AuthConfig" });
+      ).annotate({ identifier: "GoogleCloudConnectorsV1BillingConfig" });
     case 30:
       return S.suspend(() =>
         S.Struct({
-          memory: S.optional(S.String),
-          cpu: S.optional(S.String),
+          serviceAttachment: S.optional(S.String),
+          host: S.optional(S.String),
+          port: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "GoogleCloudConnectorsV1ResourceRequests" });
+      ).annotate({ identifier: "GoogleCloudConnectorsV1Destination" });
     case 31:
-      return S.suspend(() =>
-        S.Struct({
-          memoryUtilizationThreshold: S.optional(S.String),
-          cpuUtilizationThreshold: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudConnectorsV1HPAConfig" });
+      return S.Array(__S(4574, __c142, 30));
   }
 }
 function __c143(j: number): any {
@@ -12572,110 +12599,92 @@ function __c143(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          maxInstanceRequestConcurrency: S.optional(S.Number),
-          tlsMigrationState: S.optional(S.String),
-          deploymentModelMigrationState: S.optional(S.String),
-          ratelimitThreshold: S.optional(S.String),
-          resourceRequests: S.optional(__S(4574, __c142, 30)),
-          sharedDeployment: S.optional(S.String),
-          hpaConfig: S.optional(__S(4575, __c142, 31)),
-          resourceLimits: S.optional(__S(4574, __c142, 30)),
-          internalclientRatelimitThreshold: S.optional(S.String),
-          connectionRatelimitWindowSeconds: S.optional(S.String),
-          deploymentModel: S.optional(S.String),
+          destinations: S.optional(__S(4575, __c142, 31)),
+          key: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudConnectorsV1ConnectorVersionInfraConfig" });
+      ).annotate({ identifier: "GoogleCloudConnectorsV1DestinationConfig" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          maxNodeCount: S.optional(S.Number),
-          minNodeCount: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GoogleCloudConnectorsV1NodeConfig" });
+      return S.Array(__S(4576, __c143, 0));
     case 2:
-      return S.suspend(() =>
-        S.Struct({
-          billingCategory: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudConnectorsV1BillingConfig" });
-    case 3:
       return S.suspend(() =>
         S.Struct({
           appendAcl: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudConnectorsV1EnrichmentConfig" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           topic: S.optional(S.String),
           projectId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudConnectorsV1EventingConfigDeadLetterConfig" });
-    case 5:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          enrichmentEnabled: S.optional(S.Boolean),
-          privateConnectivityEnabled: S.optional(S.Boolean),
-          registrationDestinationConfig: S.optional(__S(4562, __c142, 18)),
-          privateConnectivityAllowlistedProjects: S.optional(__S(4256, __c133, 0)),
-          globalEventFilter: S.optional(S.String),
-          authConfig: S.optional(__S(4573, __c142, 29)),
-          enrichmentConfig: S.optional(__S(4579, __c143, 3)),
-          listenerAuthConfig: S.optional(__S(4573, __c142, 29)),
-          additionalVariables: S.optional(__S(4548, __c142, 4)),
-          deadLetterConfig: S.optional(__S(4580, __c143, 4)),
-          proxyDestinationConfig: S.optional(__S(4562, __c142, 18)),
-          sslConfig: S.optional(__S(4558, __c142, 14)),
           allowedEventTypes: S.optional(__S(4256, __c133, 0)),
+          privateConnectivityEnabled: S.optional(S.Boolean),
+          additionalVariables: S.optional(__S(4553, __c142, 9)),
+          listenerAuthConfig: S.optional(__S(4571, __c142, 27)),
+          enrichmentConfig: S.optional(__S(4578, __c143, 2)),
+          privateConnectivityAllowlistedProjects: S.optional(__S(4256, __c133, 0)),
+          deadLetterConfig: S.optional(__S(4579, __c143, 3)),
+          globalEventFilter: S.optional(S.String),
+          registrationDestinationConfig: S.optional(__S(4576, __c143, 0)),
+          sslConfig: S.optional(__S(4572, __c142, 28)),
+          proxyDestinationConfig: S.optional(__S(4576, __c143, 0)),
+          enrichmentEnabled: S.optional(S.Boolean),
+          authConfig: S.optional(__S(4571, __c142, 27)),
           eventsListenerIngressEndpoint: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudConnectorsV1EventingConfig" });
-    case 6:
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          reason: S.optional(S.String),
-          locked: S.optional(S.Boolean),
+          quotaLimit: S.optional(S.String),
+          duration: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudConnectorsV1LockConfig" });
+      ).annotate({ identifier: "GoogleCloudConnectorsV1TrafficShapingConfig" });
+    case 6:
+      return S.Array(__S(4581, __c143, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          connectorVersionLaunchStage: S.optional(S.String),
-          configVariables: S.optional(__S(4548, __c142, 4)),
-          suspended: S.optional(S.Boolean),
-          adminFilters: S.optional(__S(4551, __c142, 7)),
-          host: S.optional(S.String),
-          subscriptionType: S.optional(S.String),
-          tlsServiceDirectory: S.optional(S.String),
-          eventingEnablementType: S.optional(S.String),
-          logConfig: S.optional(__S(4552, __c142, 8)),
-          connectionRevision: S.optional(S.String),
-          eventingRuntimeData: S.optional(__S(4557, __c142, 13)),
-          updateTime: S.optional(S.String),
-          authOverrideEnabled: S.optional(S.Boolean),
-          sslConfig: S.optional(__S(4558, __c142, 14)),
-          status: S.optional(__S(4559, __c142, 15)),
-          createTime: S.optional(S.String),
-          description: S.optional(S.String),
-          isTrustedTester: S.optional(S.Boolean),
-          destinationConfigs: S.optional(__S(4563, __c142, 19)),
-          trafficShapingConfigs: S.optional(__S(4565, __c142, 21)),
-          authConfig: S.optional(__S(4573, __c142, 29)),
-          connectorVersionInfraConfig: S.optional(__S(4576, __c143, 0)),
-          serviceDirectory: S.optional(S.String),
-          connectorVersion: S.optional(S.String),
-          fallbackOnAdminCredentials: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          labels: S.optional(__S(64, __c2, 0)),
-          asyncOperationsEnabled: S.optional(S.Boolean),
-          envoyImageLocation: S.optional(S.String),
-          nodeConfig: S.optional(__S(4577, __c143, 1)),
           imageLocation: S.optional(S.String),
+          isTrustedTester: S.optional(S.Boolean),
+          status: S.optional(__S(4545, __c142, 1)),
+          connectorVersionInfraConfig: S.optional(__S(4548, __c142, 4)),
+          tlsServiceDirectory: S.optional(S.String),
+          connectionRevision: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          eventingRuntimeData: S.optional(__S(4557, __c142, 13)),
+          host: S.optional(S.String),
+          labels: S.optional(__S(64, __c2, 0)),
+          eventingEnablementType: S.optional(S.String),
+          createTime: S.optional(S.String),
+          serviceDirectory: S.optional(S.String),
+          lockConfig: S.optional(__S(4558, __c142, 14)),
+          connectorVersionLaunchStage: S.optional(S.String),
+          suspended: S.optional(S.Boolean),
+          nodeConfig: S.optional(__S(4559, __c142, 15)),
+          logConfig: S.optional(__S(4560, __c142, 16)),
+          adminFilters: S.optional(__S(4563, __c142, 19)),
+          euaOauthAuthConfig: S.optional(__S(4571, __c142, 27)),
+          configVariables: S.optional(__S(4553, __c142, 9)),
+          sslConfig: S.optional(__S(4572, __c142, 28)),
+          description: S.optional(S.String),
+          connectorVersion: S.optional(S.String),
+          billingConfig: S.optional(__S(4573, __c142, 29)),
+          subscriptionType: S.optional(S.String),
+          destinationConfigs: S.optional(__S(4577, __c143, 1)),
+          fallbackOnAdminCredentials: S.optional(S.Boolean),
+          eventingConfig: S.optional(__S(4580, __c143, 4)),
+          trafficShapingConfigs: S.optional(__S(4582, __c143, 6)),
+          asyncOperationsEnabled: S.optional(S.Boolean),
           serviceAccount: S.optional(S.String),
-          billingConfig: S.optional(__S(4578, __c143, 2)),
-          euaOauthAuthConfig: S.optional(__S(4573, __c142, 29)),
-          eventingConfig: S.optional(__S(4581, __c143, 5)),
-          lockConfig: S.optional(__S(4582, __c143, 6)),
+          authConfig: S.optional(__S(4571, __c142, 27)),
+          authOverrideEnabled: S.optional(S.Boolean),
+          envoyImageLocation: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudConnectorsV1Connection" });
     case 8:
@@ -12694,10 +12703,10 @@ function __c144(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12709,9 +12718,9 @@ function __c144(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          inputSchema: S.optional(S.String),
           outputSchema: S.optional(S.String),
           action: S.optional(S.String),
+          inputSchema: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaRuntimeActionSchema" });
     case 2:
@@ -12730,10 +12739,10 @@ function __c145(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12745,9 +12754,9 @@ function __c145(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          fieldSchema: S.optional(S.String),
           entity: S.optional(S.String),
           arrayFieldSchema: S.optional(S.String),
-          fieldSchema: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaRuntimeEntitySchema" });
     case 2:
@@ -12755,8 +12764,8 @@ function __c145(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           runtimeEntitySchemas: S.optional(__S(4642, __c145, 2)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaListRuntimeEntitySchemasResponse" });
   }
@@ -12766,11 +12775,11 @@ function __c146(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12786,13 +12795,13 @@ function __c147(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          active: S.optional(S.Boolean),
           name: S.optional(S.String),
-          creatorEmail: S.optional(S.String),
           lastModifierEmail: S.optional(S.String),
-          updateTime: S.optional(S.String),
           createTime: S.optional(S.String),
+          active: S.optional(S.Boolean),
+          creatorEmail: S.optional(S.String),
+          description: S.optional(S.String),
+          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaIntegration" });
     case 1:
@@ -12800,8 +12809,8 @@ function __c147(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          integrations: S.optional(__S(4705, __c147, 1)),
           nextPageToken: S.optional(S.String),
+          integrations: S.optional(__S(4705, __c147, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaListIntegrationsResponse" });
   }
@@ -12811,27 +12820,27 @@ function __c148(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          "filterParams.workflowName": S.optional(S.String.pipe(T.Query())),
+          "filterParams.parameterType": S.optional(S.String.pipe(T.Query())),
+          "filterParams.parameterValue": S.optional(S.String.pipe(T.Query())),
+          "filterParams.startTime": S.optional(S.String.pipe(T.Query())),
+          "filterParams.customFilter": S.optional(S.String.pipe(T.Query())),
+          "filterParams.executionId": S.optional(S.String.pipe(T.Query())),
+          refreshAcl: S.optional(S.Boolean.pipe(T.Query())),
+          snapshotMetadataWithoutParams: S.optional(S.Boolean.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           "filterParams.eventStatuses": S.optional(__S(4256, __c133, 0).pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          "filterParams.startTime": S.optional(S.String.pipe(T.Query())),
+          truncateParams: S.optional(S.Boolean.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           "filterParams.parameterPairKey": S.optional(S.String.pipe(T.Query())),
-          "filterParams.executionId": S.optional(S.String.pipe(T.Query())),
-          snapshotMetadataWithoutParams: S.optional(S.Boolean.pipe(T.Query())),
-          "filterParams.parameterPairValue": S.optional(S.String.pipe(T.Query())),
-          refreshAcl: S.optional(S.Boolean.pipe(T.Query())),
           "filterParams.taskStatuses": S.optional(__S(4256, __c133, 0).pipe(T.Query())),
+          "filterParams.parameterPairValue": S.optional(S.String.pipe(T.Query())),
+          readMask: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          "filterParams.parameterKey": S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           "filterParams.endTime": S.optional(S.String.pipe(T.Query())),
-          "filterParams.customFilter": S.optional(S.String.pipe(T.Query())),
-          readMask: S.optional(S.String.pipe(T.Query())),
-          "filterParams.workflowName": S.optional(S.String.pipe(T.Query())),
-          "filterParams.parameterKey": S.optional(S.String.pipe(T.Query())),
-          "filterParams.parameterValue": S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          "filterParams.parameterType": S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          truncateParams: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12847,93 +12856,93 @@ function __c149(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          commonErrorCode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CrmlogErrorCode" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          taskNumber: S.optional(S.Number),
-          errorMessage: S.optional(S.String),
-          severity: S.optional(S.String),
-          errorCode: S.optional(__S(4768, __c149, 0)),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoErrorDetail" });
-    case 2:
-      return S.Array(__S(4769, __c149, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          eventExecutionSnapshotMetadata: S.optional(__S(3630, __c113, 14)),
-          taskName: S.optional(S.String),
-          checkpointTaskNumber: S.optional(S.String),
-          eventExecutionInfoId: S.optional(S.String),
-          eventParams: S.optional(__S(224, __c7, 0)),
-          eventExecutionSnapshotId: S.optional(S.String),
-          diffParams: S.optional(__S(224, __c7, 0)),
-          conditionResults: S.optional(__S(3625, __c113, 9)),
-          snapshotTime: S.optional(S.String),
-          taskExecutionDetails: S.optional(__S(3629, __c113, 13)),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoEventExecutionSnapshot" });
-    case 4:
-      return S.Array(__S(4771, __c149, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          logFilePath: S.optional(S.String),
-          eventExecutionSnapshotsSize: S.optional(S.String),
-          nextExecutionTime: S.optional(S.String),
-          eventExecutionSnapshot: S.optional(__S(4772, __c149, 4)),
-          networkAddress: S.optional(S.String),
-          eventRetriesFromBeginningCount: S.optional(S.Number),
-          cancelReason: S.optional(S.String),
-          eventExecutionState: S.optional(S.String),
-          ryeLockUnheldCount: S.optional(S.Number),
-          eventAttemptStats: S.optional(__S(3627, __c113, 11)),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoEventExecutionDetails" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          originalExecutionInfoId: S.optional(S.String),
-          replayReason: S.optional(S.String),
-          replayedExecutionInfoIds: S.optional(__S(4256, __c133, 0)),
-          replayMode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoEventExecutionInfoReplayInfo" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
           traceId: S.optional(S.String),
           parentEventExecutionInfoId: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoExecutionTraceInfo" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          commonErrorCode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CrmlogErrorCode" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          errorMessage: S.optional(S.String),
+          taskNumber: S.optional(S.Number),
+          errorCode: S.optional(__S(4769, __c149, 1)),
+          severity: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoErrorDetail" });
+    case 3:
+      return S.Array(__S(4770, __c149, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          diffParams: S.optional(__S(224, __c7, 0)),
+          eventParams: S.optional(__S(224, __c7, 0)),
+          eventExecutionInfoId: S.optional(S.String),
+          snapshotTime: S.optional(S.String),
+          checkpointTaskNumber: S.optional(S.String),
+          taskExecutionDetails: S.optional(__S(3622, __c113, 6)),
+          taskName: S.optional(S.String),
+          eventExecutionSnapshotMetadata: S.optional(__S(3618, __c113, 2)),
+          eventExecutionSnapshotId: S.optional(S.String),
+          conditionResults: S.optional(__S(3617, __c113, 1)),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoEventExecutionSnapshot" });
+    case 5:
+      return S.Array(__S(4772, __c149, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          logFilePath: S.optional(S.String),
+          eventAttemptStats: S.optional(__S(3626, __c113, 10)),
+          ryeLockUnheldCount: S.optional(S.Number),
+          cancelReason: S.optional(S.String),
+          nextExecutionTime: S.optional(S.String),
+          eventExecutionSnapshot: S.optional(__S(4773, __c149, 5)),
+          eventRetriesFromBeginningCount: S.optional(S.Number),
+          eventExecutionSnapshotsSize: S.optional(S.String),
+          eventExecutionState: S.optional(S.String),
+          networkAddress: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoEventExecutionDetails" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          replayMode: S.optional(S.String),
+          replayedExecutionInfoIds: S.optional(__S(4256, __c133, 0)),
+          originalExecutionInfoId: S.optional(S.String),
+          replayReason: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoEventExecutionInfoReplayInfo" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          tenant: S.optional(S.String),
-          createTime: S.optional(S.String),
-          requestParams: S.optional(__S(224, __c7, 0)),
-          errors: S.optional(__S(4770, __c149, 2)),
-          workflowName: S.optional(S.String),
-          product: S.optional(S.String),
-          responseParams: S.optional(__S(224, __c7, 0)),
-          lastModifiedTime: S.optional(S.String),
-          requestId: S.optional(S.String),
-          postMethod: S.optional(S.String),
-          eventExecutionDetails: S.optional(__S(4773, __c149, 5)),
-          replayInfo: S.optional(__S(4774, __c149, 6)),
-          cloudLoggingDetails: S.optional(__S(288, __c9, 0)),
-          workflowId: S.optional(S.String),
-          executionTraceInfo: S.optional(__S(4775, __c149, 7)),
-          clientId: S.optional(S.String),
-          eventExecutionInfoId: S.optional(S.String),
-          workflowRetryBackoffIntervalSeconds: S.optional(S.String),
-          errorCode: S.optional(__S(4768, __c149, 0)),
-          integrationVersionUserLabel: S.optional(S.String),
           snapshotNumber: S.optional(S.String),
+          requestId: S.optional(S.String),
+          clientId: S.optional(S.String),
+          requestParams: S.optional(__S(224, __c7, 0)),
+          executionTraceInfo: S.optional(__S(4768, __c149, 0)),
+          errors: S.optional(__S(4771, __c149, 3)),
+          workflowId: S.optional(S.String),
           triggerId: S.optional(S.String),
+          eventExecutionDetails: S.optional(__S(4774, __c149, 6)),
+          replayInfo: S.optional(__S(4775, __c149, 7)),
+          responseParams: S.optional(__S(224, __c7, 0)),
+          postMethod: S.optional(S.String),
+          eventExecutionInfoId: S.optional(S.String),
+          integrationVersionUserLabel: S.optional(S.String),
+          createTime: S.optional(S.String),
+          cloudLoggingDetails: S.optional(__S(288, __c9, 0)),
+          workflowRetryBackoffIntervalSeconds: S.optional(S.String),
+          lastModifiedTime: S.optional(S.String),
+          tenant: S.optional(S.String),
+          product: S.optional(S.String),
+          workflowName: S.optional(S.String),
+          errorCode: S.optional(__S(4769, __c149, 1)),
         }),
       ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoEventExecutionInfo" });
     case 9:
@@ -12942,8 +12951,8 @@ function __c149(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          executionInfos: S.optional(__S(4777, __c149, 9)),
           executions: S.optional(__S(3634, __c113, 18)),
+          executionInfos: S.optional(__S(4777, __c149, 9)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaListExecutionsResponse" });
   }
@@ -12953,11 +12962,11 @@ function __c150(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12986,92 +12995,108 @@ function __c152(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resolveTime: S.optional(S.String),
+          liftWhenExpired: S.optional(S.Boolean),
+          remindTime: S.optional(S.String),
+          expireTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaSuspensionApprovalExpiration" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          emailAddresses: S.optional(__S(4256, __c133, 0)),
+          customMessage: S.optional(S.String),
+          expiration: S.optional(__S(4864, __c152, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaSuspensionApprovalConfig" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           resolver: S.optional(S.String),
+          resolveTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaSuspensionAudit" });
-    case 1:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           emailAddress: S.optional(S.String),
           gaiaId: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoSuspensionAuthPermissionsGaiaIdentity" });
-    case 2:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          gaiaIdentity: S.optional(__S(4865, __c152, 1)),
-          googleGroup: S.optional(__S(4865, __c152, 1)),
+          gaiaIdentity: S.optional(__S(4867, __c152, 3)),
+          googleGroup: S.optional(__S(4867, __c152, 3)),
           mdbGroup: S.optional(S.String),
           loasRole: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoSuspensionAuthPermissions" });
-    case 3:
-      return S.Array(__S(4866, __c152, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          assigneeEmailAddress: S.optional(S.String),
-          templateId: S.optional(S.String),
-          componentId: S.optional(S.String),
-          title: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoBuganizerNotification" });
     case 5:
-      return S.suspend(() =>
-        S.Struct({
-          scheduledTime: S.optional(S.String),
-          priority: S.optional(S.String),
-          resourceName: S.optional(S.String),
-          triggerId: S.optional(S.String),
-          workflowName: S.optional(S.String),
-          workflowId: S.optional(S.String),
-          parameters: S.optional(__S(259, __c8, 3)),
-          quotaRetryCount: S.optional(S.Number),
-          clientId: S.optional(S.String),
-          requestId: S.optional(S.String),
-          testMode: S.optional(S.Boolean),
-          ignoreErrorIfNoActiveWorkflow: S.optional(S.Boolean),
-          userGeneratedExecutionId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleInternalCloudCrmEventbusV3PostToQueueWithTriggerIdRequest" });
+      return S.Array(__S(4868, __c152, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          suspensionInfoEventParameterKey: S.optional(S.String),
-          postToQueueWithTriggerIdRequest: S.optional(__S(4869, __c152, 5)),
+          userGeneratedExecutionId: S.optional(S.String),
+          scheduledTime: S.optional(S.String),
+          clientId: S.optional(S.String),
+          testMode: S.optional(S.Boolean),
+          quotaRetryCount: S.optional(S.Number),
+          workflowId: S.optional(S.String),
+          parameters: S.optional(__S(259, __c8, 3)),
+          ignoreErrorIfNoActiveWorkflow: S.optional(S.Boolean),
+          triggerId: S.optional(S.String),
+          priority: S.optional(S.String),
+          requestId: S.optional(S.String),
+          resourceName: S.optional(S.String),
+          workflowName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoCustomSuspensionRequest" });
+      ).annotate({ identifier: "GoogleInternalCloudCrmEventbusV3PostToQueueWithTriggerIdRequest" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          value: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          suspensionInfoEventParameterKey: S.optional(S.String),
+          postToQueueWithTriggerIdRequest: S.optional(__S(4870, __c152, 6)),
         }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoToken" });
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoCustomSuspensionRequest" });
     case 8:
-      return S.Array(__S(4871, __c152, 7));
+      return S.suspend(() =>
+        S.Struct({
+          templateId: S.optional(S.String),
+          title: S.optional(S.String),
+          componentId: S.optional(S.String),
+          assigneeEmailAddress: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoBuganizerNotification" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          email: S.optional(S.String),
+          value: S.optional(S.String.pipe(T.SensitiveValue({}))),
           name: S.optional(S.String),
-          tokens: S.optional(__S(4872, __c152, 8)),
         }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoAddress" });
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoToken" });
     case 10:
+      return S.Array(__S(4873, __c152, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          buganizerNotification: S.optional(__S(4868, __c152, 4)),
-          request: S.optional(__S(4870, __c152, 6)),
-          escalatorQueue: S.optional(S.String),
+          name: S.optional(S.String),
+          email: S.optional(S.String),
+          tokens: S.optional(__S(4874, __c152, 10)),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoAddress" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          request: S.optional(__S(4871, __c152, 7)),
+          buganizerNotification: S.optional(__S(4872, __c152, 8)),
           pubsubTopic: S.optional(S.String),
-          emailAddress: S.optional(__S(4873, __c152, 9)),
+          emailAddress: S.optional(__S(4875, __c152, 11)),
+          escalatorQueue: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoNotification" });
-    case 11:
-      return S.Array(__S(4874, __c152, 10));
-    case 12:
+    case 13:
+      return S.Array(__S(4876, __c152, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
           liftWhenExpired: S.optional(S.Boolean),
@@ -13079,44 +13104,28 @@ function __c152(j: number): any {
           expireAfterMs: S.optional(S.Number),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoSuspensionExpiration" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          whoMayResolve: S.optional(__S(4867, __c152, 3)),
-          notifications: S.optional(__S(4875, __c152, 11)),
-          suspensionExpiration: S.optional(__S(4876, __c152, 12)),
-          customMessage: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoSuspensionConfig" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          liftWhenExpired: S.optional(S.Boolean),
-          expireTime: S.optional(S.String),
-          remindTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaSuspensionApprovalExpiration" });
     case 15:
       return S.suspend(() =>
         S.Struct({
+          whoMayResolve: S.optional(__S(4869, __c152, 5)),
           customMessage: S.optional(S.String),
-          emailAddresses: S.optional(__S(4256, __c133, 0)),
-          expiration: S.optional(__S(4878, __c152, 14)),
+          notifications: S.optional(__S(4877, __c152, 13)),
+          suspensionExpiration: S.optional(__S(4878, __c152, 14)),
         }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaSuspensionApprovalConfig" });
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoSuspensionConfig" });
     case 16:
       return S.suspend(() =>
         S.Struct({
+          taskId: S.optional(S.String),
+          state: S.optional(S.String),
+          approvalConfig: S.optional(__S(4865, __c152, 1)),
+          lastModifyTime: S.optional(S.String),
+          name: S.optional(S.String),
+          createTime: S.optional(S.String),
+          audit: S.optional(__S(4866, __c152, 2)),
           integration: S.optional(S.String),
           eventExecutionInfoId: S.optional(S.String),
-          state: S.optional(S.String),
-          audit: S.optional(__S(4864, __c152, 0)),
-          suspensionConfig: S.optional(__S(4877, __c152, 13)),
-          lastModifyTime: S.optional(S.String),
-          taskId: S.optional(S.String),
-          approvalConfig: S.optional(__S(4879, __c152, 15)),
-          createTime: S.optional(S.String),
-          name: S.optional(S.String),
+          suspensionConfig: S.optional(__S(4879, __c152, 15)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaSuspension" });
   }
@@ -13126,12 +13135,12 @@ function __c153(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          fieldMask: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          fieldMask: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13147,9 +13156,9 @@ function __c154(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           noPermission: S.optional(S.Boolean),
           integrationVersions: S.optional(__S(4096, __c128, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaListIntegrationVersionsResponse" });
   }
@@ -13178,23 +13187,23 @@ function __c156(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sslCertificate: S.optional(S.String),
           encryptedPrivateKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           passphrase: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          sslCertificate: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaClientCertificate" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          validStartTime: S.optional(S.String),
-          validEndTime: S.optional(S.String),
-          description: S.optional(S.String),
           certificateStatus: S.optional(S.String),
-          requestorId: S.optional(S.String),
+          description: S.optional(S.String),
+          displayName: S.optional(S.String),
           credentialId: S.optional(S.String),
+          validStartTime: S.optional(S.String),
           rawCertificate: S.optional(__S(4992, __c156, 0)),
+          validEndTime: S.optional(S.String),
           name: S.optional(S.String),
+          requestorId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaCertificate" });
   }
@@ -13204,12 +13213,12 @@ function __c157(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           readMask: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13223,8 +13232,8 @@ function __c157(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          testCases: S.optional(__S(5025, __c157, 1)),
           nextPageToken: S.optional(S.String),
+          testCases: S.optional(__S(5025, __c157, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaListTestCasesResponse" });
   }
@@ -13235,10 +13244,10 @@ function __c158(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           readMask: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13254,8 +13263,8 @@ function __c159(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           readMask: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -13274,11 +13283,11 @@ function __c160(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13294,27 +13303,27 @@ function __c161(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          readMask: S.optional(S.String.pipe(T.Query())),
-          "filterParams.executionId": S.optional(S.String.pipe(T.Query())),
-          truncateParams: S.optional(S.Boolean.pipe(T.Query())),
-          "filterParams.parameterPairKey": S.optional(S.String.pipe(T.Query())),
-          "filterParams.customFilter": S.optional(S.String.pipe(T.Query())),
-          "filterParams.endTime": S.optional(S.String.pipe(T.Query())),
-          refreshAcl: S.optional(S.Boolean.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          "filterParams.startTime": S.optional(S.String.pipe(T.Query())),
-          snapshotMetadataWithoutParams: S.optional(S.Boolean.pipe(T.Query())),
           "filterParams.workflowName": S.optional(S.String.pipe(T.Query())),
-          "filterParams.parameterKey": S.optional(S.String.pipe(T.Query())),
-          "filterParams.parameterType": S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
-          "filterParams.eventStatuses": S.optional(__S(4256, __c133, 0).pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           "filterParams.parameterPairValue": S.optional(S.String.pipe(T.Query())),
+          "filterParams.customFilter": S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          "filterParams.startTime": S.optional(S.String.pipe(T.Query())),
+          "filterParams.endTime": S.optional(S.String.pipe(T.Query())),
           "filterParams.taskStatuses": S.optional(__S(4256, __c133, 0).pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          truncateParams: S.optional(S.Boolean.pipe(T.Query())),
+          "filterParams.parameterPairKey": S.optional(S.String.pipe(T.Query())),
+          "filterParams.eventStatuses": S.optional(__S(4256, __c133, 0).pipe(T.Query())),
+          "filterParams.executionId": S.optional(S.String.pipe(T.Query())),
           "filterParams.parameterValue": S.optional(S.String.pipe(T.Query())),
+          readMask: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          snapshotMetadataWithoutParams: S.optional(S.Boolean.pipe(T.Query())),
+          refreshAcl: S.optional(S.Boolean.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          "filterParams.parameterKey": S.optional(S.String.pipe(T.Query())),
+          "filterParams.parameterType": S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13330,11 +13339,11 @@ function __c162(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13352,12 +13361,12 @@ function __c163(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fieldMask: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          fieldMask: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13374,9 +13383,9 @@ function __c164(j: number): any {
       return S.suspend(() =>
         S.Struct({
           readMask: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13406,11 +13415,11 @@ function __c166(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
           readMask: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13439,11 +13448,11 @@ function __c168(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           readMask: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13480,8 +13489,8 @@ function __c170(j: number): any {
         S.Struct({
           functionName: S.optional(S.String),
           functionRegion: S.optional(S.String),
-          gcfApiVersion: S.optional(S.String),
           projectId: S.optional(S.String),
+          gcfApiVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaCreateCloudFunctionRequest" });
     case 1:
@@ -13497,10 +13506,10 @@ function __c171(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          readMask: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          readMask: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -13517,12 +13526,12 @@ function __c172(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           readMask: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13557,11 +13566,11 @@ function __c174(j: number): any {
             "clientCertificate.passphrase": S.optional(
               S.String.pipe(T.Query(), T.SensitiveValue({})),
             ),
-            "clientCertificate.sslCertificate": S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             "clientCertificate.encryptedPrivateKey": S.optional(
               S.String.pipe(T.Query(), T.SensitiveValue({})),
             ),
+            "clientCertificate.sslCertificate": S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -13640,15 +13649,15 @@ function __c178(j: number): any {
         S.Extend(
           __S(4366, __c136, 14),
           S.Struct({
+            "clientCertificate.sslCertificate": S.optional(S.String.pipe(T.Query())),
             "clientCertificate.encryptedPrivateKey": S.optional(
               S.String.pipe(T.Query(), T.SensitiveValue({})),
             ),
-            "clientCertificate.sslCertificate": S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
             "clientCertificate.passphrase": S.optional(
               S.String.pipe(T.Query(), T.SensitiveValue({})),
             ),
-            updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -13667,8 +13676,8 @@ function __c179(j: number): any {
         S.Extend(
           __S(4993, __c156, 1),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -13687,8 +13696,8 @@ function __c180(j: number): any {
         S.Extend(
           __S(383, __c11, 31),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({

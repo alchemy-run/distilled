@@ -133,7 +133,7 @@ export class UnprocessableEntity
 export type TagObjectObjectsToTagList = Array<unknown>;
 export interface TagObject {
   description?: string | null | undefined;
-  name?: string | undefined;
+  name: string;
   /** Objects to tag */
   objects_to_tag?: TagObjectObjectsToTagList | undefined;
 }
@@ -2909,7 +2909,7 @@ export interface CreateSqllabPermalinkResponse {
 export type CreateTagRequestObjectsToTagList = Array<unknown>;
 export interface CreateTagRequest {
   description?: string | null | undefined;
-  name?: string | undefined;
+  name: string;
   /** Objects to tag */
   objects_to_tag?: CreateTagRequestObjectsToTagList | undefined;
 }
@@ -2917,7 +2917,7 @@ export interface CreateTagRequest {
 export type TagRestApiPostObjectsToTagList = Array<unknown>;
 export interface TagRestApiPost {
   description?: string | null | undefined;
-  name?: string | undefined;
+  name: string;
   /** Objects to tag */
   objects_to_tag?: TagRestApiPostObjectsToTagList | undefined;
 }
@@ -10277,7 +10277,7 @@ export type PutTagRequestObjectsToTagList = Array<unknown>;
 export interface PutTagRequest {
   pk: number;
   description?: string | null | undefined;
-  name?: string | undefined;
+  name: string;
   /** Objects to tag */
   objects_to_tag?: PutTagRequestObjectsToTagList | undefined;
 }
@@ -10285,7 +10285,7 @@ export interface PutTagRequest {
 export type TagRestApiPutObjectsToTagList = Array<unknown>;
 export interface TagRestApiPut {
   description?: string | null | undefined;
-  name?: string | undefined;
+  name: string;
   /** Objects to tag */
   objects_to_tag?: TagRestApiPutObjectsToTagList | undefined;
 }
@@ -16665,7 +16665,11 @@ export const listDatabaseOauth2Tokens: API.OperationMethod<
   span: "ListDatabaseOauth2Tokens",
 }));
 
-export type ListDatabaseSchemasError = BadRequest | NotFound | ApacheSupersetOpError;
+export type ListDatabaseSchemasError =
+  | BadRequest
+  | NotFound
+  | UnprocessableEntity
+  | ApacheSupersetOpError;
 /** Get all schemas from a database */
 export const listDatabaseSchemas: API.OperationMethod<
   ListDatabaseSchemasRequest,
@@ -16675,7 +16679,7 @@ export const listDatabaseSchemas: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4064, __c254, 0) as any as S.Schema<ListDatabaseSchemasRequest>,
   output: __S(3504, __c219, 0) as any as S.Schema<SchemasResponseSchema>,
-  errors: [BadRequest, NotFound],
+  errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
   retry: Retry.Retry,
@@ -26397,7 +26401,7 @@ function __c339(j: number): any {
         S.Struct({
           pk: S.Number.pipe(T.Label()),
           description: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.String),
+          name: S.String,
           objects_to_tag: S.optional(__S(6240, __c390, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v1/tag/{pk}", code: 200 })),
       ).annotate({ identifier: "PutTagRequest" });
@@ -27324,7 +27328,7 @@ function __c391(j: number): any {
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.String),
+          name: S.String,
           objects_to_tag: S.optional(__S(6240, __c390, 0)),
         }),
       ).annotate({ identifier: "TagObject" });
@@ -27385,7 +27389,7 @@ function __c396(j: number): any {
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.String),
+          name: S.String,
           objects_to_tag: S.optional(__S(6240, __c390, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/tag/", code: 200 })),
       ).annotate({ identifier: "CreateTagRequest" });

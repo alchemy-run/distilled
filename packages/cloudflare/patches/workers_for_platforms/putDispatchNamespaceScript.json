@@ -68,6 +68,15 @@
         },
         {
           "target": "com.cloudflare.workers_for_platforms#UnknownWorkerEntrypoint"
+        },
+        {
+          "target": "com.cloudflare.workers_for_platforms#DurableObjectNamespaceNameInUse"
+        },
+        {
+          "target": "com.cloudflare.workers_for_platforms#DurableObjectExportsOrphaned"
+        },
+        {
+          "target": "com.cloudflare.workers_for_platforms#DurableObjectRenamedToOccupied"
         }
       ]
     }

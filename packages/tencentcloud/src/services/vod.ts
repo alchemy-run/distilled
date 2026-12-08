@@ -7519,6 +7519,7 @@ export interface SearchMediaBySemanticsRequest {
   KnowledgeBaseId?: string | undefined;
   Limit?: number | undefined;
   Categories?: StringList | undefined;
+  ClassIds?: LongList | undefined;
   Tags?: StringList | undefined;
   Persons?: StringList | undefined;
   TaskTypes?: StringList | undefined;
@@ -19846,6 +19847,7 @@ function __c195(j: number): any {
           KnowledgeBaseId: S.optional(S.String),
           Limit: S.optional(S.Number),
           Categories: S.optional(__S(96, __c3, 0)),
+          ClassIds: S.optional(__S(7904, __c247, 0)),
           Tags: S.optional(__S(96, __c3, 0)),
           Persons: S.optional(__S(96, __c3, 0)),
           TaskTypes: S.optional(__S(96, __c3, 0)),

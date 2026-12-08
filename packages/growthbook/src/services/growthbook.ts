@@ -10081,11 +10081,11 @@ export interface PostgresConnection {
   database: string;
   user: string;
   password: string | Redacted.Redacted<string>;
-  defaultSchema?: string | undefined;
-  ssl?: boolean | undefined;
-  caCert?: string | undefined;
-  clientCert?: string | undefined;
-  clientKey?: string | undefined;
+  defaultSchema?: string | null | undefined;
+  ssl?: boolean | null | undefined;
+  caCert?: string | null | undefined;
+  clientCert?: string | null | undefined;
+  clientKey?: string | null | undefined;
 }
 export type RedshiftConnection = PostgresConnection;
 export type VerticaConnection = PostgresConnection;
@@ -10096,10 +10096,10 @@ export interface MysqlConnection {
   database: string;
   user: string;
   password: string | Redacted.Redacted<string>;
-  ssl?: boolean | undefined;
-  caCert?: string | undefined;
-  clientCert?: string | undefined;
-  clientKey?: string | undefined;
+  ssl?: boolean | null | undefined;
+  caCert?: string | null | undefined;
+  clientCert?: string | null | undefined;
+  clientKey?: string | null | undefined;
 }
 export interface MssqlConnectionOptions {
   encrypt?: boolean | undefined;
@@ -10112,103 +10112,102 @@ export interface MssqlConnection {
   database: string;
   user: string;
   password: string | Redacted.Redacted<string>;
-  defaultSchema?: string | undefined;
-  requestTimeout?: number | undefined;
-  options?: MssqlConnectionOptions | undefined;
+  defaultSchema?: string | null | undefined;
+  requestTimeout?: number | null | undefined;
+  options?: MssqlConnectionOptions | null | undefined;
 }
 export type SnowflakeConnectionAuthMethod = "password" | "key-pair" | "workload-identity";
 export type SnowflakeConnectionWorkloadIdentityProvider = "AWS" | "AZURE" | "GCP";
 export interface SnowflakeConnection {
   type: string;
   account: string;
-  accessUrl?: string | undefined;
+  accessUrl?: string | null | undefined;
   username: string;
   /** For `password` auth */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: string | Redacted.Redacted<string> | null | undefined;
   database: string;
   schema: string;
-  role?: string | undefined;
-  warehouse?: string | undefined;
-  authMethod?: SnowflakeConnectionAuthMethod | (string & {}) | undefined;
-  privateKey?: string | Redacted.Redacted<string> | undefined;
-  privateKeyPassword?: string | Redacted.Redacted<string> | undefined;
+  role?: string | null | undefined;
+  warehouse?: string | null | undefined;
+  authMethod?: SnowflakeConnectionAuthMethod | (string & {}) | null | undefined;
+  privateKey?: string | Redacted.Redacted<string> | null | undefined;
+  privateKeyPassword?: string | Redacted.Redacted<string> | null | undefined;
   workloadIdentityProvider?:
     | SnowflakeConnectionWorkloadIdentityProvider
     | (string & {})
+    | null
     | undefined;
 }
-/** `auto` uses the server's own credentials: self-hosted only */
 export type BigQueryConnectionAuthType = "auto" | "json";
 export interface BigQueryConnection {
   type: string;
   /** `auto` uses the server's own credentials: self-hosted only */
-  authType?: BigQueryConnectionAuthType | (string & {}) | undefined;
-  projectId?: string | undefined;
-  clientEmail?: string | undefined;
-  privateKey?: string | Redacted.Redacted<string> | undefined;
-  apiEndpoint?: string | undefined;
-  reservation?: string | undefined;
+  authType?: BigQueryConnectionAuthType | (string & {}) | null | undefined;
+  projectId?: string | null | undefined;
+  clientEmail?: string | null | undefined;
+  privateKey?: string | Redacted.Redacted<string> | null | undefined;
+  apiEndpoint?: string | null | undefined;
+  reservation?: string | null | undefined;
   defaultProject: string;
   defaultDataset: string;
 }
-/** `auto` uses the server's own credentials: self-hosted only */
 export type AthenaConnectionAuthType = "auto" | "accessKey" | "assumeRole";
 export interface AthenaConnection {
   type: string;
   /** `auto` uses the server's own credentials: self-hosted only */
-  authType?: AthenaConnectionAuthType | (string & {}) | undefined;
-  accessKeyId?: string | Redacted.Redacted<string> | undefined;
-  secretAccessKey?: string | Redacted.Redacted<string> | undefined;
-  assumeRoleARN?: string | undefined;
-  roleSessionName?: string | undefined;
-  durationSeconds?: number | undefined;
-  externalId?: string | undefined;
+  authType?: AthenaConnectionAuthType | (string & {}) | null | undefined;
+  accessKeyId?: string | Redacted.Redacted<string> | null | undefined;
+  secretAccessKey?: string | Redacted.Redacted<string> | null | undefined;
+  assumeRoleARN?: string | null | undefined;
+  roleSessionName?: string | null | undefined;
+  durationSeconds?: number | null | undefined;
+  externalId?: string | null | undefined;
   region: string;
-  database?: string | undefined;
+  database?: string | null | undefined;
   bucketUri: string;
-  workGroup?: string | undefined;
-  catalog?: string | undefined;
-  resultReuseMaxAgeInMinutes?: string | undefined;
+  workGroup?: string | null | undefined;
+  catalog?: string | null | undefined;
+  resultReuseMaxAgeInMinutes?: string | null | undefined;
 }
 export type PrestoConnectionEngine = "presto" | "trino";
 export type PrestoConnectionAuthType = "basicAuth" | "none" | "customAuth" | "kerberos";
 export interface PrestoConnection {
   type: string;
   engine: PrestoConnectionEngine | (string & {});
-  authType?: PrestoConnectionAuthType | (string & {}) | undefined;
+  authType?: PrestoConnectionAuthType | (string & {}) | null | undefined;
   host: string;
   port: number;
   /** Presto only */
-  user?: string | undefined;
+  user?: string | null | undefined;
   /** Trino only */
-  trinoUser?: string | undefined;
+  trinoUser?: string | null | undefined;
   /** For basicAuth */
-  username?: string | undefined;
+  username?: string | null | undefined;
   /** For basicAuth */
-  password?: string | Redacted.Redacted<string> | undefined;
-  customAuth?: string | undefined;
-  kerberosServicePrincipal?: string | undefined;
-  kerberosClientPrincipal?: string | undefined;
-  kerberosUser?: string | undefined;
-  source?: string | undefined;
+  password?: string | Redacted.Redacted<string> | null | undefined;
+  customAuth?: string | null | undefined;
+  kerberosServicePrincipal?: string | null | undefined;
+  kerberosClientPrincipal?: string | null | undefined;
+  kerberosUser?: string | null | undefined;
+  source?: string | null | undefined;
   catalog: string;
   schema: string;
-  requestTimeout?: number | undefined;
-  ssl?: boolean | undefined;
-  caCert?: string | undefined;
-  clientCert?: string | undefined;
-  clientKey?: string | undefined;
+  requestTimeout?: number | null | undefined;
+  ssl?: boolean | null | undefined;
+  caCert?: string | null | undefined;
+  clientCert?: string | null | undefined;
+  clientKey?: string | null | undefined;
 }
 export type DatabricksConnectionAuthType = "pat" | "oauth-m2m";
 export interface DatabricksConnection {
   type: string;
   authType: DatabricksConnectionAuthType | (string & {});
   /** For pat */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: string | Redacted.Redacted<string> | null | undefined;
   /** For oauth-m2m */
-  oauthClientId?: string | undefined;
+  oauthClientId?: string | null | undefined;
   /** For oauth-m2m */
-  oauthClientSecret?: string | Redacted.Redacted<string> | undefined;
+  oauthClientSecret?: string | Redacted.Redacted<string> | null | undefined;
   host: string;
   port: number;
   path: string;
@@ -10218,19 +10217,19 @@ export interface ClickHouseConnection {
   type: string;
   url: string;
   port: number;
-  username?: string | undefined;
+  username?: string | null | undefined;
   password: string | Redacted.Redacted<string>;
   database: string;
-  maxExecutionTime?: number | undefined;
-  ssl?: boolean | undefined;
-  caCert?: string | undefined;
-  clientCert?: string | undefined;
-  clientKey?: string | undefined;
-  caCertPath?: string | undefined;
-  clientCertPath?: string | undefined;
-  clientKeyPath?: string | undefined;
+  maxExecutionTime?: number | null | undefined;
+  ssl?: boolean | null | undefined;
+  caCert?: string | null | undefined;
+  clientCert?: string | null | undefined;
+  clientKey?: string | null | undefined;
+  caCertPath?: string | null | undefined;
+  clientCertPath?: string | null | undefined;
+  clientKeyPath?: string | null | undefined;
   /** The `*Path` fields read PEM files on the GrowthBook server: self-hosted with a single organization only */
-  clientCertChainPath?: string | undefined;
+  clientCertChainPath?: string | null | undefined;
 }
 export type MixpanelConnectionServer = "standard" | "eu";
 export interface MixpanelConnection {
@@ -10238,7 +10237,7 @@ export interface MixpanelConnection {
   username: string;
   secret: string | Redacted.Redacted<string>;
   projectId: string;
-  server?: MixpanelConnectionServer | (string & {}) | undefined;
+  server?: MixpanelConnectionServer | (string & {}) | null | undefined;
 }
 export interface AdobeExperiencePlatformQueryServiceConnection {
   type: string;
@@ -32651,6 +32650,21 @@ export interface UpdateDashboardDraftResponse {
   draft: DashboardDraft;
 }
 export type UpdateDataSourceRequestProjectIdsList = Array<string>;
+/** Same shape as on create; `type` must match. Optional fields left out keep their stored values and an empty secret keeps the stored one, while `null` removes an optional field. However a new host, port or account drops the stored secrets. Tested before it's saved. */
+export type UpdateDataSourceRequestConnection =
+  | PostgresConnection
+  | PostgresConnection
+  | PostgresConnection
+  | MysqlConnection
+  | MssqlConnection
+  | SnowflakeConnection
+  | BigQueryConnection
+  | AthenaConnection
+  | PrestoConnection
+  | DatabricksConnection
+  | ClickHouseConnection
+  | MixpanelConnection
+  | AdobeExperiencePlatformQueryServiceConnection;
 /** `eventForwarder` is only accepted unchanged */
 export type UpdateDataSourceRequestEventTracker =
   | "segment"
@@ -32758,6 +32772,8 @@ export interface UpdateDataSourceRequest {
   name?: string | undefined;
   description?: string | undefined;
   projectIds?: UpdateDataSourceRequestProjectIdsList | undefined;
+  /** Same shape as on create; `type` must match. Optional fields left out keep their stored values and an empty secret keeps the stored one, while `null` removes an optional field. However a new host, port or account drops the stored secrets. Tested before it's saved. */
+  connection?: UpdateDataSourceRequestConnection | undefined;
   /** `eventForwarder` is only accepted unchanged */
   eventTracker?: UpdateDataSourceRequestEventTracker | (string & {}) | undefined;
   /** Replaces the list. An entry matching an existing id keeps its description if left out; send `""` to clear it. */
@@ -43712,7 +43728,7 @@ export const updateDashboardDraft: API.OperationMethod<
 }));
 
 export type UpdateDataSourceError = GrowthBookOpError;
-/** Update a data source Fields left out keep their current values. To clear one, send an explicit empty value (`[]`, `""` or `false`). Connection settings are changed in the app. */
+/** Update a data source Fields left out keep their current values. To clear one, send an explicit empty value (`[]`, `""` or `false`). */
 export const updateDataSource: API.OperationMethod<
   UpdateDataSourceRequest,
   UpdateDataSourceResponse,
@@ -55853,6 +55869,7 @@ function __c516(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           projectIds: S.optional(__S(0, __c0, 0)),
+          connection: S.optional(S.Unknown),
           eventTracker: S.optional(S.String),
           identifierTypes: S.optional(__S(17665, __c552, 1)),
           assignmentQueries: S.optional(__S(17667, __c552, 3)),

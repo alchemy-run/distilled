@@ -33,6 +33,9 @@ await runOpenApiConvert({
     namespace: "com.hostinger.api",
     serviceName: "Hostinger",
     skipDeprecated: true,
+    // Queued operations (WordPress core update, maintenance mode) answer
+    // `202 Accepted` with a `job_id` body.
+    successStatuses: ["200", "201", "202", "204"],
     unstableOperation: (op) => op["x-scalar-stability"] === "experimental",
   },
 });
