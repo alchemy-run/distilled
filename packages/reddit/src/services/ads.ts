@@ -4,25 +4,25 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
-import { RedditAdsServiceErrors } from "../errors.ts";
-import { RedditAdsProtocol, type RedditAdsOpError, type RedditAdsOpContext } from "../protocol.ts";
+import { RedditServiceErrors } from "../errors.ts";
+import { RedditProtocol, type RedditOpError, type RedditOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { RedditAdsOpError, RedditAdsOpContext };
+export type { RedditOpError, RedditOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
-  system: "reddit-ads-api",
+  system: "reddit-api",
   responseHeaders: [
     { header: "x-request-id", name: "http.response.header.x-request-id", transform: "list" },
     { header: "request-id", name: "http.response.header.request-id", transform: "list" },
   ],
-  prefix: "RedditAds",
+  prefix: "Reddit",
   service: "RedditAds",
-  labels: "reddit_ads",
+  labels: "reddit",
   propagate: "w3c",
 } as const;
 
@@ -9804,275 +9804,271 @@ export interface ComponentsErrors403 {
 }
 export type ComponentsErrors404Error = ComponentsErrors403Error;
 export type ComponentsErrors404 = ComponentsErrors403;
-export type AudienceAndDeliveryEstimatesError =
-  | BadRequest
-  | Forbidden
-  | NotFound
-  | RedditAdsOpError;
+export type AudienceAndDeliveryEstimatesError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Estimate Audience and Delivery Estimate audience size and weekly delivery outcomes for the provided campaign and ad group configurations. Outcomes that don't apply with the selected objective and optimization goal are omitted. Target audience size estimates always use a fixed 30-day period, regardless of `start_time` and `end_time`. Delivery estimates cover a fixed 7-day period. For lifetime budgets, the ad group schedule determines the daily budget. The schedule also determines the seasonality adjustment. Learn about [audience estimates](https://business.reddithelp.com/s/article/Overview-Reddit-Ads-Audience-and-Targeting#audience-estimates). <h2>Rate Limit</h2> <div><a href="/ratelimits/Audience and Delivery Estimates">See the rate limits for <strong>Audience and Delivery Estimates</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-audience-delivery-estimates</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 10 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const audienceAndDeliveryEstimates: API.OperationMethod<
   AudienceAndDeliveryEstimatesRequest,
   AudienceAndDeliveryEstimatesResponse,
   AudienceAndDeliveryEstimatesError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1408, __c44, 0) as any as S.Schema<AudienceAndDeliveryEstimatesRequest>,
   output: __S(1412, __c44, 4) as any as S.Schema<AudienceAndDeliveryEstimatesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AudienceAndDeliveryEstimates",
 }));
 
-export type CampaignPlanningForecastError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type CampaignPlanningForecastError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Plan Forecasts Retrieve audience and delivery forecasts for a campaign plan configuration. Learn more about [planning campaigns](/docs/v3/guides/programs/forecasts/forecast-campaign-delivery).<h2>Rate Limit</h2> <div><a href="/ratelimits/Forecasting">See the rate limits for <strong>Forecasting</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-forecasting</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 30 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const campaignPlanningForecast: API.OperationMethod<
   CampaignPlanningForecastRequest,
   CampaignPlanningForecastResponse,
   CampaignPlanningForecastError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1955, __c61, 3) as any as S.Schema<CampaignPlanningForecastRequest>,
   output: __S(1963, __c61, 11) as any as S.Schema<CampaignPlanningForecastResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CampaignPlanningForecast",
 }));
 
-export type CreateAdError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type CreateAdError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Create Ad Create an ad. For a Reddit Max campaign, create a `DYNAMIC_CREATIVE_AD_TEMPLATE` ad as described in the [Max campaign setup guide](/docs/v3/guides/programs/campaign/max-campaign-setup). For catalog sales ads using `shopping_creative`, see `click_url` for how it is handled. <h2>Rate Limit</h2> <div><a href="/ratelimits/Campaign Management Write">See the rate limits for <strong>Campaign Management Write</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-campaign-management-write</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 200 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const createAd: API.OperationMethod<
   CreateAdRequest,
   CreateAdResponse,
   CreateAdError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2464, __c77, 0) as any as S.Schema<CreateAdRequest>,
   output: __S(2496, __c78, 0) as any as S.Schema<CreateAdResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateAd",
 }));
 
-export type CreateAdGroupError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type CreateAdGroupError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Create Ad Group Create an ad group. For an `AUTOMATED` Reddit Max ad group, follow the [Max campaign setup guide](/docs/v3/guides/programs/campaign/max-campaign-setup). > **Important:** Starting July 13th, 2026, `conversion_pixel_id` is required for all ad groups. Retrieve your Pixel with [`List Pixels by Ad Account`](https://ads-api.reddit.com/docs/v3/operations/List%20Pixels%20By%20Ad%20Account). ## Optimization goal options `optimization_goal` is required for [conversion](https://business.reddithelp.com/s/article/About-Reddit-Ads-conversion-tracking), [video views](https://business.reddithelp.com/s/article/video-goals), [catalog sales](https://business.reddithelp.com/s/article/catalogs), and [app install](https://business.reddithelp.com/s/article/app-install-ads) campaign objectives. <details class="sl-border sl-border-solid sl-border-canvas-200 sl-rounded-lg sl-p-4"> <summary>Conversion</summary> - `PAGE_VISIT` - `ADD_TO_CART` - `PURCHASE` - `LEAD` - `SIGN_UP` - `CLICKS` > **Note:** `CLICKS` is only available if neither Pixel nor CAPI has been set up. </details> <details class="sl-border sl-border-solid sl-border-canvas-200 sl-rounded-lg sl-p-4"> <summary>Video views</summary> > **Important:** Starting **March 31st, 2026**, `NULL` is no longer supported. Set to a valid video goal to prevent issues. Learn about [video goals](https://business.reddithelp.com/s/article/video-goals). - `VIDEO_VIEW_6S` - `VIDEO_VIEW_15S` > **Note:** `VIDEO_VIEW_15S` requires a `bid_type` of `CPV15`. </details> <details class="sl-border sl-border-solid sl-border-canvas-200 sl-rounded-lg sl-p-4"> <summary>Catalog sales</summary> - `PURCHASE` - `CLICKS` > **Note:** `CLICKS` is only available if neither Pixel nor CAPI has been set up. </details> <details class="sl-border sl-border-solid sl-border-canvas-200 sl-rounded-lg sl-p-4"><summary>App install</summary> > **Note:** Learn more about [app event goals](https://business.reddithelp.com/s/article/app-event-optimization). - `MOBILE_CONVERSION_INSTALL` - `MOBILE_CONVERSION_SIGN_UP` - `MOBILE_CONVERSION_ADD_PAYMENT_INFO` - `MOBILE_CONVERSION_ADD_TO_CART` - `MOBILE_CONVERSION_PURCHASE` - `MOBILE_CONVERSION_LEVEL_ACHIEVED` - `MOBILE_CONVERSION_START_TRIAL` - `MOBILE_CONVERSION_SUBSCRIBE` - `MOBILE_CONVERSION_FIRST_TIME_PURCHASE` </details> When `shopping_type` is `DYNAMIC`, see the `targeting` field description for which fields are applied. <h2>Rate Limit</h2> <div><a href="/ratelimits/Campaign Management Write">See the rate limits for <strong>Campaign Management Write</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-campaign-management-write</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 200 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const createAdGroup: API.OperationMethod<
   CreateAdGroupRequest,
   CreateAdGroupResponse,
   CreateAdGroupError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2944, __c92, 0) as any as S.Schema<CreateAdGroupRequest>,
   output: __S(2976, __c93, 0) as any as S.Schema<CreateAdGroupResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateAdGroup",
 }));
 
-export type CreateCampaignError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type CreateCampaignError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Create Campaign Create a campaign. To create an `AUTOMATED` Reddit Max campaign, follow the [Max campaign setup guide](/docs/v3/guides/programs/campaign/max-campaign-setup). > **Important:** Starting July 13th, 2026, `conversion_pixel_id` is required for all campaign budget optimization campaigns. Retrieve your Pixel with [`List Pixels by Ad Account`](https://ads-api.reddit.com/docs/v3/operations/List%20Pixels%20By%20Ad%20Account). <h2>Rate Limit</h2> <div><a href="/ratelimits/Campaign Management Write">See the rate limits for <strong>Campaign Management Write</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-campaign-management-write</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 200 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const createCampaign: API.OperationMethod<
   CreateCampaignRequest,
   CreateCampaignResponse,
   CreateCampaignError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3360, __c105, 0) as any as S.Schema<CreateCampaignRequest>,
   output: __S(3456, __c108, 0) as any as S.Schema<CreateCampaignResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateCampaign",
 }));
 
-export type CreateCatalogError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type CreateCatalogError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Create Product Catalog Create a new product catalog. Finish setup by [manually creating products](https://ads-api.reddit.com/docs/v3/operations/Batch%20Create%20Products) or [linking a product feed](https://ads-api.reddit.com/docs/v3/operations/Create%20Product%20Feed).<h2>Rate Limit</h2> <div><a href="/ratelimits/Product Catalog">See the rate limits for <strong>Product Catalog</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 300 seconds</li> <li>Quota: 7000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog-burst</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 3000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const createCatalog: API.OperationMethod<
   CreateCatalogRequest,
   CreateCatalogResponse,
   CreateCatalogError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3905, __c122, 1) as any as S.Schema<CreateCatalogRequest>,
   output: __S(3968, __c124, 0) as any as S.Schema<CreateCatalogResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateCatalog",
 }));
 
-export type CreateCreativeAssetUploadsError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type CreateCreativeAssetUploadsError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Create Creative Asset Uploads Start processing 1 or more creative assets for storage in the asset library. The response provides an upload ID for each accepted asset. Use [`List Creative Asset Uploads`](https://ads-api.reddit.com/docs/v3/api/list-creative-asset-uploads) to monitor multiple uploads, or [`Get Creative Asset Upload`](https://ads-api.reddit.com/docs/v3/api/get-creative-asset-upload) to monitor 1 upload and retrieve the completed asset. <h2>Rate Limit</h2> <div><a href="/ratelimits/Creative Management">See the rate limits for <strong>Creative Management</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-creative-management</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 200 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const createCreativeAssetUploads: API.OperationMethod<
   CreateCreativeAssetUploadsRequest,
   CreateCreativeAssetUploadsResponse,
   CreateCreativeAssetUploadsError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4321, __c135, 1) as any as S.Schema<CreateCreativeAssetUploadsRequest>,
   output: __S(4324, __c135, 4) as any as S.Schema<CreateCreativeAssetUploadsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateCreativeAssetUploads",
 }));
 
-export type CreateCustomAudienceError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type CreateCustomAudienceError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Create Custom Audience Create a custom audience. Learn more about [managing custom audiences](https://ads-api.reddit.com/docs/v3/manage-customer-lists).<h2>Rate Limit</h2> <div><a href="/ratelimits/Custom Audiences Ingestion">See the rate limits for <strong>Custom Audiences Ingestion</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-custom-audience-ingestion</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 900 seconds</li> <li>Quota: 3000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-custom-audience-ingestion-burst</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 500 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const createCustomAudience: API.OperationMethod<
   CreateCustomAudienceRequest,
   CreateCustomAudienceResponse,
   CreateCustomAudienceError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<CreateCustomAudienceRequest>,
   output: __S(65, __c2, 1) as any as S.Schema<CreateCustomAudienceResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateCustomAudience",
 }));
 
-export type CreateDataDeletionJobError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type CreateDataDeletionJobError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Create Data Deletion Job Create an asynchronous job to delete ads-related data for supported user identifiers. Prefer pre-hashed identifiers when supported. Learn more about [deleting user data ](/docs/v3/guides/programs/data-deletion/delete-user-data).<h2>Rate Limit</h2> <div><a href="/ratelimits/Ads Privacy">See the rate limits for <strong>Ads Privacy</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-privacy</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 60 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const createDataDeletionJob: API.OperationMethod<
   CreateDataDeletionJobRequest,
   CreateDataDeletionJobResponse,
   CreateDataDeletionJobError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<CreateDataDeletionJobRequest>,
   output: __S(353, __c11, 1) as any as S.Schema<CreateDataDeletionJobResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateDataDeletionJob",
 }));
 
-export type CreateGeneratedPostersJobError = BadRequest | Forbidden | RedditAdsOpError;
+export type CreateGeneratedPostersJobError = BadRequest | Forbidden | RedditOpError;
 /** Create Generated Posters Job Start an asynchronous poster generation job from an externally hosted video URL. Poll [`Get Generated Posters Job`](/docs/v3/api/get-generated-posters-job) for the status and results. > **Note:** Create is not idempotent--retries after ambiguous client timeouts may create additional jobs. <h2>Rate Limit</h2> <div><a href="/ratelimits/Poster Generation Create">See the rate limits for <strong>Poster Generation Create</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-poster-generation-create</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 10 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const createGeneratedPostersJob: API.OperationMethod<
   CreateGeneratedPostersJobRequest,
   CreateGeneratedPostersJobResponse,
   CreateGeneratedPostersJobError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(385, __c12, 1) as any as S.Schema<CreateGeneratedPostersJobRequest>,
   output: __S(387, __c12, 3) as any as S.Schema<CreateGeneratedPostersJobResponse>,
   errors: [BadRequest, Forbidden],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateGeneratedPostersJob",
 }));
 
-export type CreatePixelDataDeletionJobError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type CreatePixelDataDeletionJobError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Create Pixel Data Deletion Job Create an asynchronous data deletion job for a Pixel. Requires [business admin](https://business.reddithelp.com/s/article/Add-users-to-a-Reddit-Ads-account#business-role) access to the Pixel's owning business. Prefer pre-hashed identifiers when supported. Learn more about [deleting user data ](/docs/v3/guides/programs/data-deletion/delete-user-data).<h2>Rate Limit</h2> <div><a href="/ratelimits/Ads Privacy">See the rate limits for <strong>Ads Privacy</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-privacy</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 60 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const createPixelDataDeletionJob: API.OperationMethod<
   CreatePixelDataDeletionJobRequest,
   CreatePixelDataDeletionJobResponse,
   CreatePixelDataDeletionJobError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<CreatePixelDataDeletionJobRequest>,
   output: __S(353, __c11, 1) as any as S.Schema<CreatePixelDataDeletionJobResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreatePixelDataDeletionJob",
 }));
 
-export type CreateProductFeedError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type CreateProductFeedError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Create Product Feed Set up a new feed for a catalog. Each catalog can contain up to 2 feeds, but they must be of different types.<h2>Rate Limit</h2> <div><a href="/ratelimits/Product Catalog">See the rate limits for <strong>Product Catalog</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 300 seconds</li> <li>Quota: 7000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog-burst</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 3000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const createProductFeed: API.OperationMethod<
   CreateProductFeedRequest,
   CreateProductFeedResponse,
   CreateProductFeedError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<CreateProductFeedRequest>,
   output: __S(512, __c16, 0) as any as S.Schema<CreateProductFeedResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateProductFeed",
 }));
 
-export type CreateProductsError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type CreateProductsError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Batch Create Products Create multiple products in a catalog. View our [catalog requirements](https://business.reddithelp.com/s/article/catalog-requirements). > **Note:** If using a schedule feed, update your feed to ensure your catalog is up to date. <h2>Rate Limit</h2> <div><a href="/ratelimits/Product Catalog Batch">See the rate limits for <strong>Product Catalog Batch</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog-batch</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 150 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const createProducts: API.OperationMethod<
   CreateProductsRequest,
   CreateProductsResponse,
   CreateProductsError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(578, __c18, 2) as any as S.Schema<CreateProductsRequest>,
   output: __S(580, __c18, 4) as any as S.Schema<CreateProductsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateProducts",
 }));
 
-export type CreateProductSetError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type CreateProductSetError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Create Product Set Create a new product set in a catalog.<h2>Rate Limit</h2> <div><a href="/ratelimits/Product Catalog">See the rate limits for <strong>Product Catalog</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 300 seconds</li> <li>Quota: 7000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog-burst</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 3000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const createProductSet: API.OperationMethod<
   CreateProductSetRequest,
   CreateProductSetResponse,
   CreateProductSetError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(640, __c20, 0) as any as S.Schema<CreateProductSetRequest>,
   output: __S(704, __c22, 0) as any as S.Schema<CreateProductSetResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateProductSet",
 }));
 
-export type CreateSavedAudienceError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type CreateSavedAudienceError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Create Saved Audience Create a saved audience in an ad account.<h2>Rate Limit</h2> <div><a href="/ratelimits/Campaign Management Write">See the rate limits for <strong>Campaign Management Write</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-campaign-management-write</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 200 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const createSavedAudience: API.OperationMethod<
   CreateSavedAudienceRequest,
   CreateSavedAudienceResponse,
   CreateSavedAudienceError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(801, __c25, 1) as any as S.Schema<CreateSavedAudienceRequest>,
   output: __S(832, __c26, 0) as any as S.Schema<CreateSavedAudienceResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateSavedAudience",
@@ -10082,481 +10078,473 @@ export type CreateStructuredPostCreationJobError =
   | BadRequest
   | Forbidden
   | NotFound
-  | RedditAdsOpError;
+  | RedditOpError;
 /** Create Structured Post Creation Job Create a structured post creation job.<h2>Rate Limit</h2> <div><a href="/ratelimits/Creative Management">See the rate limits for <strong>Creative Management</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-creative-management</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 200 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const createStructuredPostCreationJob: API.OperationMethod<
   CreateStructuredPostCreationJobRequest,
   CreateStructuredPostCreationJobResponse,
   CreateStructuredPostCreationJobError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(897, __c28, 1) as any as S.Schema<CreateStructuredPostCreationJobRequest>,
   output: __S(899, __c28, 3) as any as S.Schema<CreateStructuredPostCreationJobResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateStructuredPostCreationJob",
 }));
 
-export type DeleteCatalogError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type DeleteCatalogError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Delete Product Catalog Delete a catalog. > **Important:** This action can't be undone. <h2>Rate Limit</h2> <div><a href="/ratelimits/Product Catalog">See the rate limits for <strong>Product Catalog</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 300 seconds</li> <li>Quota: 7000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog-burst</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 3000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const deleteCatalog: API.OperationMethod<
   DeleteCatalogRequest,
   DeleteCatalogResponse,
   DeleteCatalogError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(928, __c29, 0) as any as S.Schema<DeleteCatalogRequest>,
   output: __S(960, __c30, 0) as any as S.Schema<DeleteCatalogResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteCatalog",
 }));
 
-export type DeleteCreativeAssetError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type DeleteCreativeAssetError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Delete Creative Asset Delete a creative asset from the asset library.<h2>Rate Limit</h2> <div><a href="/ratelimits/Creative Management">See the rate limits for <strong>Creative Management</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-creative-management</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 200 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const deleteCreativeAsset: API.OperationMethod<
   DeleteCreativeAssetRequest,
   DeleteCreativeAssetResponse,
   DeleteCreativeAssetError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(992, __c31, 0) as any as S.Schema<DeleteCreativeAssetRequest>,
   output: __S(960, __c30, 0) as any as S.Schema<DeleteCreativeAssetResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteCreativeAsset",
 }));
 
-export type DeleteCustomAudienceError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type DeleteCustomAudienceError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Delete Custom Audience Delete a custom audience.<h2>Rate Limit</h2> <div><a href="/ratelimits/Custom Audiences Ingestion">See the rate limits for <strong>Custom Audiences Ingestion</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-custom-audience-ingestion</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 900 seconds</li> <li>Quota: 3000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-custom-audience-ingestion-burst</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 500 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const deleteCustomAudience: API.OperationMethod<
   DeleteCustomAudienceRequest,
   DeleteCustomAudienceResponse,
   DeleteCustomAudienceError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1024, __c32, 0) as any as S.Schema<DeleteCustomAudienceRequest>,
   output: __S(960, __c30, 0) as any as S.Schema<DeleteCustomAudienceResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteCustomAudience",
 }));
 
-export type DeleteProductFeedError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type DeleteProductFeedError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Delete Product Feed Delete a feed in a catalog. > **Important:** This action can't be undone. <h2>Rate Limit</h2> <div><a href="/ratelimits/Product Catalog">See the rate limits for <strong>Product Catalog</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 300 seconds</li> <li>Quota: 7000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog-burst</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 3000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const deleteProductFeed: API.OperationMethod<
   DeleteProductFeedRequest,
   DeleteProductFeedResponse,
   DeleteProductFeedError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1056, __c33, 0) as any as S.Schema<DeleteProductFeedRequest>,
   output: __S(960, __c30, 0) as any as S.Schema<DeleteProductFeedResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteProductFeed",
 }));
 
-export type DeleteProductsError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type DeleteProductsError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Batch Delete Products Delete multiple products in a catalog. > **Important:** This action can't be undone. > **Note:** If using a schedule feed, update your feed to ensure your catalog is up to date. <h2>Rate Limit</h2> <div><a href="/ratelimits/Product Catalog Batch">See the rate limits for <strong>Product Catalog Batch</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog-batch</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 150 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const deleteProducts: API.OperationMethod<
   DeleteProductsRequest,
   DeleteProductsResponse,
   DeleteProductsError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1088, __c34, 0) as any as S.Schema<DeleteProductsRequest>,
   output: __S(1090, __c34, 2) as any as S.Schema<DeleteProductsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteProducts",
 }));
 
-export type DeleteProductSetError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type DeleteProductSetError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Delete Product Set Delete your product set. > **Important:** This action can't be undone. <h2>Rate Limit</h2> <div><a href="/ratelimits/Product Catalog">See the rate limits for <strong>Product Catalog</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 300 seconds</li> <li>Quota: 7000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog-burst</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 3000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const deleteProductSet: API.OperationMethod<
   DeleteProductSetRequest,
   DeleteProductSetResponse,
   DeleteProductSetError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1120, __c35, 0) as any as S.Schema<DeleteProductSetRequest>,
   output: __S(960, __c30, 0) as any as S.Schema<DeleteProductSetResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteProductSet",
 }));
 
-export type GeolocationsValidationsError = BadRequest | Forbidden | RedditAdsOpError;
+export type GeolocationsValidationsError = BadRequest | Forbidden | RedditOpError;
 /** Do Geolocation Validations Verify whether certain geolocations are targetable. Invalid geolocations will return an error message.<h2>Rate Limit</h2> <div><a href="/ratelimits/Targeting Taxonomy">See the rate limits for <strong>Targeting Taxonomy</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-targeting-taxonomy</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 100 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const geolocationsValidations: API.OperationMethod<
   GeolocationsValidationsRequest,
   GeolocationsValidationsResponse,
   GeolocationsValidationsError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1152, __c36, 0) as any as S.Schema<GeolocationsValidationsRequest>,
   output: __S(1155, __c36, 3) as any as S.Schema<GeolocationsValidationsResponse>,
   errors: [BadRequest, Forbidden],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GeolocationsValidations",
 }));
 
-export type GetAdError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type GetAdError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Get Ad Retrieve an ad.<h2>Rate Limit</h2> <div><a href="/ratelimits/Campaign Management Read">See the rate limits for <strong>Campaign Management Read</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-campaign-management-read</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 400 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
-export const getAd: API.OperationMethod<
-  GetAdRequest,
-  GetAdResponse,
-  GetAdError,
-  RedditAdsOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<GetAdRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<GetAdResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetAd",
-}));
+export const getAd: API.OperationMethod<GetAdRequest, GetAdResponse, GetAdError, RedditOpContext> =
+  /*@__PURE__*/ API.make(() => ({
+    input: __S(1216, __c38, 0) as any as S.Schema<GetAdRequest>,
+    output: __S(2496, __c78, 0) as any as S.Schema<GetAdResponse>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RedditServiceErrors,
+    protocol: RedditProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetAd",
+  }));
 
-export type GetAdAccountError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type GetAdAccountError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Get Ad Account Retrieve ad account by ID.<h2>Rate Limit</h2> <div><a href="/ratelimits/Campaign Management Read">See the rate limits for <strong>Campaign Management Read</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-campaign-management-read</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 400 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const getAdAccount: API.OperationMethod<
   GetAdAccountRequest,
   GetAdAccountResponse,
   GetAdAccountError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1248, __c39, 0) as any as S.Schema<GetAdAccountRequest>,
   output: __S(1281, __c40, 1) as any as S.Schema<GetAdAccountResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAdAccount",
 }));
 
-export type GetAdAccountHistoryError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type GetAdAccountHistoryError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Get Ad Account History Retrieve the changelog for an ad account. > **Tip:** Send an empty JSON object (`{}`) to return all changes made to the ad account. <h2>Rate Limit</h2> <div><a href="/ratelimits/Business Manager">See the rate limits for <strong>Business Manager</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-business-manager</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 100 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const getAdAccountHistory: API.OperationMethod<
   GetAdAccountHistoryRequest,
   GetAdAccountHistoryResponse,
   GetAdAccountHistoryError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1319, __c41, 7) as any as S.Schema<GetAdAccountHistoryRequest>,
   output: __S(1324, __c41, 12) as any as S.Schema<GetAdAccountHistoryResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAdAccountHistory",
 }));
 
-export type GetAdGroupError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type GetAdGroupError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Get Ad Group Retrieve an ad group.<h2>Rate Limit</h2> <div><a href="/ratelimits/Campaign Management Read">See the rate limits for <strong>Campaign Management Read</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-campaign-management-read</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 400 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const getAdGroup: API.OperationMethod<
   GetAdGroupRequest,
   GetAdGroupResponse,
   GetAdGroupError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1376, __c43, 0) as any as S.Schema<GetAdGroupRequest>,
   output: __S(2976, __c93, 0) as any as S.Schema<GetAdGroupResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAdGroup",
 }));
 
-export type GetAppLastFiredAtError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type GetAppLastFiredAtError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Get App Last Fired At Retrieve the last time [App Install events](https://business.reddithelp.com/s/article/app-install-ads#supported-events) fired for a specific app ID.<h2>Rate Limit</h2> <div><a href="/ratelimits/Conversion Signals">See the rate limits for <strong>Conversion Signals</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-conversion-signals</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 30 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const getAppLastFiredAt: API.OperationMethod<
   GetAppLastFiredAtRequest,
   GetAppLastFiredAtResponse,
   GetAppLastFiredAtError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1440, __c45, 0) as any as S.Schema<GetAppLastFiredAtRequest>,
   output: __S(1442, __c45, 2) as any as S.Schema<GetAppLastFiredAtResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAppLastFiredAt",
 }));
 
-export type GetBusinessError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type GetBusinessError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Get Business Retrieve business by ID.<h2>Rate Limit</h2> <div><a href="/ratelimits/Business Manager">See the rate limits for <strong>Business Manager</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-business-manager</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 100 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const getBusiness: API.OperationMethod<
   GetBusinessRequest,
   GetBusinessResponse,
   GetBusinessError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1472, __c46, 0) as any as S.Schema<GetBusinessRequest>,
   output: __S(1473, __c46, 1) as any as S.Schema<GetBusinessResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetBusiness",
 }));
 
-export type GetCampaignError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type GetCampaignError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Get Campaign Retrieve a campaign.<h2>Rate Limit</h2> <div><a href="/ratelimits/Campaign Management Read">See the rate limits for <strong>Campaign Management Read</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-campaign-management-read</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 400 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const getCampaign: API.OperationMethod<
   GetCampaignRequest,
   GetCampaignResponse,
   GetCampaignError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1536, __c48, 0) as any as S.Schema<GetCampaignRequest>,
   output: __S(3456, __c108, 0) as any as S.Schema<GetCampaignResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetCampaign",
 }));
 
-export type GetCatalogError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type GetCatalogError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Get Product Catalog Retrieve a catalog.<h2>Rate Limit</h2> <div><a href="/ratelimits/Product Catalog">See the rate limits for <strong>Product Catalog</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 300 seconds</li> <li>Quota: 7000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog-burst</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 3000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const getCatalog: API.OperationMethod<
   GetCatalogRequest,
   GetCatalogResponse,
   GetCatalogError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1568, __c49, 0) as any as S.Schema<GetCatalogRequest>,
   output: __S(3968, __c124, 0) as any as S.Schema<GetCatalogResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetCatalog",
 }));
 
-export type GetCatalogImportReportError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type GetCatalogImportReportError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Get Catalog Import Report Retrieve metadata for a specific catalog import. Access the URL to download details on product processing statuses and issues.<h2>Rate Limit</h2> <div><a href="/ratelimits/Product Catalog">See the rate limits for <strong>Product Catalog</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 300 seconds</li> <li>Quota: 7000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog-burst</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 3000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const getCatalogImportReport: API.OperationMethod<
   GetCatalogImportReportRequest,
   GetCatalogImportReportResponse,
   GetCatalogImportReportError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1600, __c50, 0) as any as S.Schema<GetCatalogImportReportRequest>,
   output: __S(1602, __c50, 2) as any as S.Schema<GetCatalogImportReportResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetCatalogImportReport",
 }));
 
-export type GetChannelPlanningReachError = BadRequest | Forbidden | RedditAdsOpError;
+export type GetChannelPlanningReachError = BadRequest | Forbidden | RedditOpError;
 /** Get Channel Planning Reach Retrieve a 10-point reach curve at different impression levels based on targeting.<h2>Rate Limit</h2> <div><a href="/ratelimits/Forecasting">See the rate limits for <strong>Forecasting</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-forecasting</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 30 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const getChannelPlanningReach: API.OperationMethod<
   GetChannelPlanningReachRequest,
   GetChannelPlanningReachResponse,
   GetChannelPlanningReachError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1632, __c51, 0) as any as S.Schema<GetChannelPlanningReachRequest>,
   output: __S(1635, __c51, 3) as any as S.Schema<GetChannelPlanningReachResponse>,
   errors: [BadRequest, Forbidden],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetChannelPlanningReach",
 }));
 
-export type GetChildFundingInstrumentsError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type GetChildFundingInstrumentsError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Get Child Funding Instruments Retrieve funding instrument allocations.<h2>Rate Limit</h2> <div><a href="/ratelimits/Billing">See the rate limits for <strong>Billing</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-funding-instruments</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 30 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const getChildFundingInstruments: API.OperationMethod<
   GetChildFundingInstrumentsRequest,
   GetChildFundingInstrumentsResponse,
   GetChildFundingInstrumentsError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1696, __c53, 0) as any as S.Schema<GetChildFundingInstrumentsRequest>,
   output: __S(1730, __c54, 2) as any as S.Schema<GetChildFundingInstrumentsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetChildFundingInstruments",
 }));
 
-export type GetCreativeAssetError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type GetCreativeAssetError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Get Creative Asset Fetch metadata for your creative asset. Learn about the [asset library](https://business.reddithelp.com/s/article/asset-library). <h2>Rate Limit</h2> <div><a href="/ratelimits/Creative Management">See the rate limits for <strong>Creative Management</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-creative-management</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 200 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const getCreativeAsset: API.OperationMethod<
   GetCreativeAssetRequest,
   GetCreativeAssetResponse,
   GetCreativeAssetError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1760, __c55, 0) as any as S.Schema<GetCreativeAssetRequest>,
   output: __S(1792, __c56, 0) as any as S.Schema<GetCreativeAssetResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetCreativeAsset",
 }));
 
-export type GetCreativeAssetUploadError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type GetCreativeAssetUploadError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Get Creative Asset Upload Retrieve the processing status of 1 creative asset upload. The response includes the resulting asset after processing completes. Use [`List Creative Asset Uploads`](https://ads-api.reddit.com/docs/v3/api/list-creative-asset-uploads) to monitor multiple uploads. Returns `404 Not Found` when the upload ID is unavailable, deleted, or not pollable. <h2>Rate Limit</h2> <div><a href="/ratelimits/Creative Management">See the rate limits for <strong>Creative Management</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-creative-management</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 200 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const getCreativeAssetUpload: API.OperationMethod<
   GetCreativeAssetUploadRequest,
   GetCreativeAssetUploadResponse,
   GetCreativeAssetUploadError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1824, __c57, 0) as any as S.Schema<GetCreativeAssetUploadRequest>,
   output: __S(1825, __c57, 1) as any as S.Schema<GetCreativeAssetUploadResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetCreativeAssetUpload",
 }));
 
-export type GetCustomAudienceError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type GetCustomAudienceError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Get Custom Audience Retrieve a custom audience.<h2>Rate Limit</h2> <div><a href="/ratelimits/Targeting Taxonomy">See the rate limits for <strong>Targeting Taxonomy</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-targeting-taxonomy</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 100 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const getCustomAudience: API.OperationMethod<
   GetCustomAudienceRequest,
   GetCustomAudienceResponse,
   GetCustomAudienceError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1856, __c58, 0) as any as S.Schema<GetCustomAudienceRequest>,
   output: __S(1857, __c58, 1) as any as S.Schema<GetCustomAudienceResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetCustomAudience",
 }));
 
-export type GetDataDeletionJobStatusError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type GetDataDeletionJobStatusError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Get Data Deletion Job Status Retrieve the current status of a data deletion job. Deletions are processed daily, so poll once per day until the job reaches `COMPLETED` or `FAILED`. View the [polling guidance](/docs/v3/guides/programs/data-deletion/delete-user-data#best-practices).<h2>Rate Limit</h2> <div><a href="/ratelimits/Ads Privacy">See the rate limits for <strong>Ads Privacy</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-privacy</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 60 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const getDataDeletionJobStatus: API.OperationMethod<
   GetDataDeletionJobStatusRequest,
   GetDataDeletionJobStatusResponse,
   GetDataDeletionJobStatusError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2112, __c66, 0) as any as S.Schema<GetDataDeletionJobStatusRequest>,
   output: __S(353, __c11, 1) as any as S.Schema<GetDataDeletionJobStatusResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDataDeletionJobStatus",
 }));
 
-export type GetGeneratedPostersJobError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type GetGeneratedPostersJobError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Get Generated Posters Job Retrieve the status and results of a poster generation job made with [`Create Generated Posters Job`](/docs/v3/api/create-generated-posters-job). Poll while `status` is `PROCESSING`. Poster outputs are available when `status` is `SUCCESS`; failures are reported as `FAILED`. <h2>Rate Limit</h2> <div><a href="/ratelimits/Poster Generation Poll">See the rate limits for <strong>Poster Generation Poll</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-poster-generation-poll</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 120 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const getGeneratedPostersJob: API.OperationMethod<
   GetGeneratedPostersJobRequest,
   GetGeneratedPostersJobResponse,
   GetGeneratedPostersJobError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2144, __c67, 0) as any as S.Schema<GetGeneratedPostersJobRequest>,
   output: __S(2145, __c67, 1) as any as S.Schema<GetGeneratedPostersJobResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetGeneratedPostersJob",
 }));
 
-export type GetLastFiredAtError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type GetLastFiredAtError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Get Last Fired At Retrieve the last time a Pixel was fired for conversion events ([ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html)).<h2>Rate Limit</h2> <div><a href="/ratelimits/Conversion Signals">See the rate limits for <strong>Conversion Signals</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-conversion-signals</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 30 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const getLastFiredAt: API.OperationMethod<
   GetLastFiredAtRequest,
   GetLastFiredAtResponse,
   GetLastFiredAtError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2176, __c68, 0) as any as S.Schema<GetLastFiredAtRequest>,
   output: __S(2181, __c68, 5) as any as S.Schema<GetLastFiredAtResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetLastFiredAt",
 }));
 
-export type GetMeError = Forbidden | NotFound | RedditAdsOpError;
+export type GetMeError = Forbidden | NotFound | RedditOpError;
 /** Get Me Retrieve the authenticated actor.<h2>Rate Limit</h2> <div><a href="/ratelimits/Business Manager">See the rate limits for <strong>Business Manager</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-business-manager</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 100 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
-export const getMe: API.OperationMethod<
-  GetMeRequest,
-  GetMeResponse,
-  GetMeError,
-  RedditAdsOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<GetMeRequest>,
-  output: __S(2210, __c69, 2) as any as S.Schema<GetMeResponse>,
-  errors: [Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetMe",
-}));
+export const getMe: API.OperationMethod<GetMeRequest, GetMeResponse, GetMeError, RedditOpContext> =
+  /*@__PURE__*/ API.make(() => ({
+    input: __S(2208, __c69, 0) as any as S.Schema<GetMeRequest>,
+    output: __S(2210, __c69, 2) as any as S.Schema<GetMeResponse>,
+    errors: [Forbidden, NotFound],
+    serviceErrors: RedditServiceErrors,
+    protocol: RedditProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetMe",
+  }));
 
-export type GetPostCreativeAssetsError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type GetPostCreativeAssetsError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** List Post Creative Assets List creative assets associated with a post. Use the returned asset IDs for asset-level reporting. Results can include repeated asset relationships. <h2>Rate Limit</h2> <div><a href="/ratelimits/Creative Management">See the rate limits for <strong>Creative Management</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-creative-management</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 200 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const getPostCreativeAssets: API.OperationMethod<
   GetPostCreativeAssetsRequest,
   ComponentsSchemaListStructuredPostCreativeAssetsResponse,
   GetPostCreativeAssetsError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2242, __c70, 2) as any as S.Schema<GetPostCreativeAssetsRequest>,
   output: __S(
@@ -10565,844 +10553,836 @@ export const getPostCreativeAssets: API.OperationMethod<
     6,
   ) as any as S.Schema<ComponentsSchemaListStructuredPostCreativeAssetsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetPostCreativeAssets",
 }));
 
-export type GetProductFeedError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type GetProductFeedError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Get Product Feed Retrieve metadata for a specific feed.<h2>Rate Limit</h2> <div><a href="/ratelimits/Product Catalog">See the rate limits for <strong>Product Catalog</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 300 seconds</li> <li>Quota: 7000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog-burst</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 3000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const getProductFeed: API.OperationMethod<
   GetProductFeedRequest,
   GetProductFeedResponse,
   GetProductFeedError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2272, __c71, 0) as any as S.Schema<GetProductFeedRequest>,
   output: __S(512, __c16, 0) as any as S.Schema<GetProductFeedResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetProductFeed",
 }));
 
-export type GetProductSetError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type GetProductSetError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Get Product Set Retrieve metadata for a specific product set.<h2>Rate Limit</h2> <div><a href="/ratelimits/Product Catalog">See the rate limits for <strong>Product Catalog</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 300 seconds</li> <li>Quota: 7000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog-burst</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 3000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const getProductSet: API.OperationMethod<
   GetProductSetRequest,
   GetProductSetResponse,
   GetProductSetError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2304, __c72, 0) as any as S.Schema<GetProductSetRequest>,
   output: __S(704, __c22, 0) as any as S.Schema<GetProductSetResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetProductSet",
 }));
 
-export type GetProfileError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type GetProfileError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Get Profile Retrieve profile by ID.<h2>Rate Limit</h2> <div><a href="/ratelimits/Business Manager">See the rate limits for <strong>Business Manager</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-business-manager</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 100 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const getProfile: API.OperationMethod<
   GetProfileRequest,
   GetProfileResponse,
   GetProfileError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2336, __c73, 0) as any as S.Schema<GetProfileRequest>,
   output: __S(2337, __c73, 1) as any as S.Schema<GetProfileResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetProfile",
 }));
 
-export type GetReportError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type GetReportError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Get A Report Generate a metrics report for up to 3 `breakdowns` (4 with `country` and `region`) based on the `fields` you provide. Reports provide detailed insights and analytics on ad performance, audience engagement, and other relevant metrics. > **Note:** Top combinations aren't currently supported. View these metrics in the [Ads Manager](https://business.reddithelp.com/s/article/the-dashboard#view-audience-insights). ## Things to know - Metrics default to Coordinated Universal Time (UTC). Change time zone by setting `time_zone_id`. - Filters can be added to limit entity types or conversion data. Learn about [applying filters](https://ads-api.reddit.com/docs/v3/filter-reporting-metrics). - Some values are converted in your report. To return the value: > **Note:** The asterisk (`*`) represents any character(s). For example, `CONVERSION*TOTAL_VALUE` matches any metrics starting with `CONVERSION` and ending with `TOTAL_VALUE`. - **Divide by 100:** `CONVERSION*TOTAL_VALUE` - **Divide by 1 million:** `SPEND`, `CPC`, `CPV`, `ECPM`, `APP_INSTALL*ECPA`, `APP_INSTALL_SKAN*`, `APP_INSTALL*REVENUE`, and `CONVERSION*ECPA` - We recommend including the `ad_id` breakdown. Use joins in [Get Ad](https://ads-api.reddit.com/docs/v3/api/get-ad) to retrieve IDs. - Metrics may take up to 6 hours to stabilize. Conversion data received for the current hour is processed in the current hourly batch. Late-arriving conversion data for a prior hour or day is reflected during the daily refresh, so previously retrieved historical totals may change. - Delivery data goes back by 24 months. Reach and frequency data start June 2024. <h2>Rate Limit</h2> <div><a href="/ratelimits/Reporting">See the rate limits for <strong>Reporting</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-reporting</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 60 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const getReport: API.OperationMethod<
   GetReportRequest,
   GetReportResponse,
   GetReportError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2407, __c75, 7) as any as S.Schema<GetReportRequest>,
   output: __S(2418, __c75, 18) as any as S.Schema<GetReportResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetReport",
 }));
 
-export type GetSavedAudienceError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type GetSavedAudienceError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Get Saved Audience Retrieve a saved audience.<h2>Rate Limit</h2> <div><a href="/ratelimits/Campaign Management Read">See the rate limits for <strong>Campaign Management Read</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-campaign-management-read</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 400 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const getSavedAudience: API.OperationMethod<
   GetSavedAudienceRequest,
   GetSavedAudienceResponse,
   GetSavedAudienceError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2432, __c76, 0) as any as S.Schema<GetSavedAudienceRequest>,
   output: __S(832, __c26, 0) as any as S.Schema<GetSavedAudienceResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetSavedAudience",
 }));
 
-export type GetSkanAvailabilityError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type GetSkanAvailabilityError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Get SKAdNetwork Availability Retrieve the SKAdNetwork (SKAD) IDs availability quota for an app. Learn more about [SKAD IDs](https://business.reddithelp.com/s/article/skadnetwork). ## iOS App Install active limits * 10 campaigns per app ID (shared across all ad accounts) * 5 ad groups per campaign * 10 ads per ad group */
 export const getSkanAvailability: API.OperationMethod<
   GetSkanAvailabilityRequest,
   GetSkanAvailabilityResponse,
   GetSkanAvailabilityError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2528, __c79, 0) as any as S.Schema<GetSkanAvailabilityRequest>,
   output: __S(2531, __c79, 3) as any as S.Schema<GetSkanAvailabilityResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetSkanAvailability",
 }));
 
-export type GetStructuredPostError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type GetStructuredPostError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Get Structured Post Retrieve a structured post.<h2>Rate Limit</h2> <div><a href="/ratelimits/Creative Management">See the rate limits for <strong>Creative Management</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-creative-management</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 200 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const getStructuredPost: API.OperationMethod<
   GetStructuredPostRequest,
   GetStructuredPostResponse,
   GetStructuredPostError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2560, __c80, 0) as any as S.Schema<GetStructuredPostRequest>,
   output: __S(2592, __c81, 0) as any as S.Schema<GetStructuredPostResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetStructuredPost",
 }));
 
-export type GetStructuredPostCreationJobError =
-  | BadRequest
-  | Forbidden
-  | NotFound
-  | RedditAdsOpError;
+export type GetStructuredPostCreationJobError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Get Structured Post Creation Job Retrieve a structured post creation job.<h2>Rate Limit</h2> <div><a href="/ratelimits/Creative Management">See the rate limits for <strong>Creative Management</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-creative-management</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 200 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const getStructuredPostCreationJob: API.OperationMethod<
   GetStructuredPostCreationJobRequest,
   GetStructuredPostCreationJobResponse,
   GetStructuredPostCreationJobError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2656, __c83, 0) as any as S.Schema<GetStructuredPostCreationJobRequest>,
   output: __S(2658, __c83, 2) as any as S.Schema<GetStructuredPostCreationJobResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetStructuredPostCreationJob",
 }));
 
-export type GetThirdPartyTrackersError = Forbidden | NotFound | RedditAdsOpError;
+export type GetThirdPartyTrackersError = Forbidden | NotFound | RedditOpError;
 /** Get Third Party Trackers Retrieve domains recognized for click and impression tracking before creating or updating ads. > **Note:** A listed domain does not guarantee that every tracker URL using it is valid. <h2>Rate Limit</h2> <div><a href="/ratelimits/Campaign Management Read">See the rate limits for <strong>Campaign Management Read</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-campaign-management-read</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 400 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const getThirdPartyTrackers: API.OperationMethod<
   GetThirdPartyTrackersRequest,
   GetThirdPartyTrackersResponse,
   GetThirdPartyTrackersError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2688, __c84, 0) as any as S.Schema<GetThirdPartyTrackersRequest>,
   output: __S(2690, __c84, 2) as any as S.Schema<GetThirdPartyTrackersResponse>,
   errors: [Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetThirdPartyTrackers",
 }));
 
-export type KeywordSuggestionsError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type KeywordSuggestionsError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** List Keyword Suggestions Retrieve keyword suggestions seeded from a list of input terms. Each suggestion includes its monthly view count.<h2>Rate Limit</h2> <div><a href="/ratelimits/Keyword Suggestions">See the rate limits for <strong>Keyword Suggestions</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-keyword-suggestions</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 100 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const keywordSuggestions: API.OperationMethod<
   KeywordSuggestionsRequest,
   KeywordSuggestionsResponse,
   KeywordSuggestionsError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2721, __c85, 1) as any as S.Schema<KeywordSuggestionsRequest>,
   output: __S(2725, __c85, 5) as any as S.Schema<KeywordSuggestionsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "KeywordSuggestions",
 }));
 
-export type KeywordValidationsError = BadRequest | Forbidden | RedditAdsOpError;
+export type KeywordValidationsError = BadRequest | Forbidden | RedditOpError;
 /** Do Keyword Validations Validate whether certain [keywords are targetable](https://business.reddithelp.com/s/article/reddit-audiences#keyword-targeting).<h2>Rate Limit</h2> <div><a href="/ratelimits/Targeting Taxonomy">See the rate limits for <strong>Targeting Taxonomy</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-targeting-taxonomy</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 100 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const keywordValidations: API.OperationMethod<
   KeywordValidationsRequest,
   KeywordValidationsResponse,
   KeywordValidationsError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2753, __c86, 1) as any as S.Schema<KeywordValidationsRequest>,
   output: __S(2756, __c86, 4) as any as S.Schema<KeywordValidationsResponse>,
   errors: [BadRequest, Forbidden],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "KeywordValidations",
 }));
 
-export type ListAccountFundingInstrumentsError =
-  | BadRequest
-  | Forbidden
-  | NotFound
-  | RedditAdsOpError;
+export type ListAccountFundingInstrumentsError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** List Funding Instruments Retrieve funding instruments used by an ad account.<h2>Rate Limit</h2> <div><a href="/ratelimits/Billing">See the rate limits for <strong>Billing</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-funding-instruments</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 30 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const listAccountFundingInstruments: API.OperationMethod<
   ListAccountFundingInstrumentsRequest,
   ListAccountFundingInstrumentsResponse,
   ListAccountFundingInstrumentsError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2784, __c87, 0) as any as S.Schema<ListAccountFundingInstrumentsRequest>,
   output: __S(1730, __c54, 2) as any as S.Schema<ListAccountFundingInstrumentsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountFundingInstruments",
 }));
 
-export type ListAdAccountsInBusinessError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type ListAdAccountsInBusinessError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** List Ad Accounts By Business Retrieve the ad accounts in a business. > **Note:** Ad accounts [shared with the business](https://business.reddithelp.com/s/article/partner-sharing) won't be returned. <h2>Rate Limit</h2> <div><a href="/ratelimits/Campaign Management Read">See the rate limits for <strong>Campaign Management Read</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-campaign-management-read</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 400 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const listAdAccountsInBusiness: API.OperationMethod<
   ListAdAccountsInBusinessRequest,
   ListAdAccountsInBusinessResponse,
   ListAdAccountsInBusinessError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2816, __c88, 0) as any as S.Schema<ListAdAccountsInBusinessRequest>,
   output: __S(2850, __c89, 2) as any as S.Schema<ListAdAccountsInBusinessResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAdAccountsInBusiness",
 }));
 
-export type ListAppsByAdAccountError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type ListAppsByAdAccountError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** List Apps By Ad Account Retrieve mobile app identifiers previously used in [app install](https://business.reddithelp.com/s/article/app-install-ads) campaigns. Each returned item includes only the `id` field (App Store or Google Play identifier). ## Things to know - The set reflects apps already used in past campaign activity, not every app you may target in the future. - `page.token` and `page.size` are accepted for consistency with other list endpoints; pagination is not applied yet, so `pagination.next_url` and `pagination.previous_url` are always null. <h2>Rate Limit</h2> <div><a href="/ratelimits/Campaign Management Read">See the rate limits for <strong>Campaign Management Read</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-campaign-management-read</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 400 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const listAppsByAdAccount: API.OperationMethod<
   ListAppsByAdAccountRequest,
   ListAppsByAdAccountResponse,
   ListAppsByAdAccountError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2880, __c90, 0) as any as S.Schema<ListAppsByAdAccountRequest>,
   output: __S(2883, __c90, 3) as any as S.Schema<ListAppsByAdAccountResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAppsByAdAccount",
 }));
 
-export type ListCarriersError = BadRequest | RedditAdsOpError;
+export type ListCarriersError = BadRequest | RedditOpError;
 /** List Carriers Retrieve details on [targetable carriers](https://business.reddithelp.com/s/article/Overview-Reddit-Ads-Audience-and-Targeting#device-and-carrier).<h2>Rate Limit</h2> <div><a href="/ratelimits/Targeting Taxonomy">See the rate limits for <strong>Targeting Taxonomy</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-targeting-taxonomy</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 100 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const listCarriers: API.OperationMethod<
   ListCarriersRequest,
   ListCarriersResponse,
   ListCarriersError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2912, __c91, 0) as any as S.Schema<ListCarriersRequest>,
   output: __S(2915, __c91, 3) as any as S.Schema<ListCarriersResponse>,
   errors: [BadRequest],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCarriers",
 }));
 
-export type ListCatalogImportIssuesError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type ListCatalogImportIssuesError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** List Catalog Import Issues Retrieve a list of the catalog's import issues. See [troubleshooting](https://business.reddithelp.com/s/article/troubleshoot-catalogs) and [catalog requirements](https://business.reddithelp.com/s/article/catalog-requirements) for more details.<h2>Rate Limit</h2> <div><a href="/ratelimits/Product Catalog">See the rate limits for <strong>Product Catalog</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 300 seconds</li> <li>Quota: 7000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog-burst</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 3000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const listCatalogImportIssues: API.OperationMethod<
   ListCatalogImportIssuesRequest,
   ListCatalogImportIssuesResponse,
   ListCatalogImportIssuesError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3008, __c94, 0) as any as S.Schema<ListCatalogImportIssuesRequest>,
   output: __S(3011, __c94, 3) as any as S.Schema<ListCatalogImportIssuesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCatalogImportIssues",
 }));
 
-export type ListCatalogImportsError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type ListCatalogImportsError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** List Catalog Imports Retrieve all imports for a catalog.<h2>Rate Limit</h2> <div><a href="/ratelimits/Product Catalog">See the rate limits for <strong>Product Catalog</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 300 seconds</li> <li>Quota: 7000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog-burst</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 3000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const listCatalogImports: API.OperationMethod<
   ListCatalogImportsRequest,
   ListCatalogImportsResponse,
   ListCatalogImportsError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3040, __c95, 0) as any as S.Schema<ListCatalogImportsRequest>,
   output: __S(3044, __c95, 4) as any as S.Schema<ListCatalogImportsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCatalogImports",
 }));
 
-export type ListCatalogsError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type ListCatalogsError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** List Product Catalogs Retrieve details for all catalogs for your business.<h2>Rate Limit</h2> <div><a href="/ratelimits/Product Catalog">See the rate limits for <strong>Product Catalog</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 300 seconds</li> <li>Quota: 7000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog-burst</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 3000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const listCatalogs: API.OperationMethod<
   ListCatalogsRequest,
   ListCatalogsResponse,
   ListCatalogsError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3072, __c96, 0) as any as S.Schema<ListCatalogsRequest>,
   output: __S(3074, __c96, 2) as any as S.Schema<ListCatalogsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCatalogs",
 }));
 
-export type ListCommunitiesError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type ListCommunitiesError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** List Communities Retrieve details on [targetable communities](https://business.reddithelp.com/s/article/reddit-audiences#community-targeting).<h2>Rate Limit</h2> <div><a href="/ratelimits/Targeting Taxonomy">See the rate limits for <strong>Targeting Taxonomy</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-targeting-taxonomy</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 100 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const listCommunities: API.OperationMethod<
   ListCommunitiesRequest,
   ListCommunitiesResponse,
   ListCommunitiesError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3104, __c97, 0) as any as S.Schema<ListCommunitiesRequest>,
   output: __S(3138, __c98, 2) as any as S.Schema<ListCommunitiesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCommunities",
 }));
 
-export type ListCommunitiesSuggestionsError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type ListCommunitiesSuggestionsError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** List Communities Suggestions Retrieve suggested communities based on keywords and/or a website. */
 export const listCommunitiesSuggestions: API.OperationMethod<
   ListCommunitiesSuggestionsRequest,
   ListCommunitiesSuggestionsResponse,
   ListCommunitiesSuggestionsError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3168, __c99, 0) as any as S.Schema<ListCommunitiesSuggestionsRequest>,
   output: __S(3138, __c98, 2) as any as S.Schema<ListCommunitiesSuggestionsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCommunitiesSuggestions",
 }));
 
-export type ListCreativeAssetsError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type ListCreativeAssetsError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** List Creative Assets Retrieve all creative assets associated with your profile. Learn how to use the [asset library](https://business.reddithelp.com/s/article/asset-library). <h2>Rate Limit</h2> <div><a href="/ratelimits/Creative Management">See the rate limits for <strong>Creative Management</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-creative-management</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 200 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const listCreativeAssets: API.OperationMethod<
   ListCreativeAssetsRequest,
   ListCreativeAssetsResponse,
   ListCreativeAssetsError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3200, __c100, 0) as any as S.Schema<ListCreativeAssetsRequest>,
   output: __S(3203, __c100, 3) as any as S.Schema<ListCreativeAssetsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCreativeAssets",
 }));
 
-export type ListCreativeAssetUploadsError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type ListCreativeAssetUploadsError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** List Creative Asset Uploads Poll the processing status of one or more creative asset uploads. Nonexistent or deleted upload IDs are omitted from the response. <h2>Rate Limit</h2> <div><a href="/ratelimits/Creative Management">See the rate limits for <strong>Creative Management</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-creative-management</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 200 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const listCreativeAssetUploads: API.OperationMethod<
   ListCreativeAssetUploadsRequest,
   ListCreativeAssetUploadsResponse,
   ListCreativeAssetUploadsError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3232, __c101, 0) as any as S.Schema<ListCreativeAssetUploadsRequest>,
   output: __S(3234, __c101, 2) as any as S.Schema<ListCreativeAssetUploadsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCreativeAssetUploads",
 }));
 
-export type ListDevicesError = BadRequest | RedditAdsOpError;
+export type ListDevicesError = BadRequest | RedditOpError;
 /** List Devices Retrieve details on [targetable devices](https://business.reddithelp.com/s/article/Overview-Reddit-Ads-Audience-and-Targeting#device-and-carrier).<h2>Rate Limit</h2> <div><a href="/ratelimits/Targeting Taxonomy">See the rate limits for <strong>Targeting Taxonomy</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-targeting-taxonomy</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 100 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const listDevices: API.OperationMethod<
   ListDevicesRequest,
   ListDevicesResponse,
   ListDevicesError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3264, __c102, 0) as any as S.Schema<ListDevicesRequest>,
   output: __S(3267, __c102, 3) as any as S.Schema<ListDevicesResponse>,
   errors: [BadRequest],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDevices",
 }));
 
-export type ListGeolocationsError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type ListGeolocationsError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** List Geolocations Retrieve details on [targetable geolocations](https://business.reddithelp.com/s/article/demographics#location-targeting).<h2>Rate Limit</h2> <div><a href="/ratelimits/Targeting Taxonomy">See the rate limits for <strong>Targeting Taxonomy</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-targeting-taxonomy</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 100 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const listGeolocations: API.OperationMethod<
   ListGeolocationsRequest,
   ListGeolocationsResponse,
   ListGeolocationsError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3296, __c103, 0) as any as S.Schema<ListGeolocationsRequest>,
   output: __S(3298, __c103, 2) as any as S.Schema<ListGeolocationsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListGeolocations",
 }));
 
-export type ListIndustriesError = Forbidden | RedditAdsOpError;
+export type ListIndustriesError = Forbidden | RedditOpError;
 /** List Industries List supported industries.<h2>Rate Limit</h2> <div><a href="/ratelimits/Business Manager">See the rate limits for <strong>Business Manager</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-business-manager</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 100 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const listIndustries: API.OperationMethod<
   ListIndustriesRequest,
   ListIndustriesResponse,
   ListIndustriesError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3328, __c104, 0) as any as S.Schema<ListIndustriesRequest>,
   output: __S(3331, __c104, 3) as any as S.Schema<ListIndustriesResponse>,
   errors: [Forbidden],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListIndustries",
 }));
 
-export type ListInterestsError = Forbidden | NotFound | RedditAdsOpError;
+export type ListInterestsError = Forbidden | NotFound | RedditOpError;
 /** List Interests Retrieve details on [targetable interests](https://business.reddithelp.com/s/article/reddit-audiences#interest-targeting).<h2>Rate Limit</h2> <div><a href="/ratelimits/Targeting Taxonomy">See the rate limits for <strong>Targeting Taxonomy</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-targeting-taxonomy</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 100 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const listInterests: API.OperationMethod<
   ListInterestsRequest,
   ListInterestsResponse,
   ListInterestsError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3488, __c109, 0) as any as S.Schema<ListInterestsRequest>,
   output: __S(3491, __c109, 3) as any as S.Schema<ListInterestsResponse>,
   errors: [Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListInterests",
 }));
 
-export type ListMyBusinessesError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type ListMyBusinessesError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** List My Businesses Retrieve all businesses associated with the authenticated user. Apply filters to narrow results by the user's access.<h2>Rate Limit</h2> <div><a href="/ratelimits/Business Manager">See the rate limits for <strong>Business Manager</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-business-manager</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 100 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const listMyBusinesses: API.OperationMethod<
   ListMyBusinessesRequest,
   ListMyBusinessesResponse,
   ListMyBusinessesError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3520, __c110, 0) as any as S.Schema<ListMyBusinessesRequest>,
   output: __S(3522, __c110, 2) as any as S.Schema<ListMyBusinessesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListMyBusinesses",
 }));
 
-export type ListPixelsByAdAccountError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type ListPixelsByAdAccountError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** List Pixels By Ad Account Retrieve Pixels associated with an ad account. > **Important:** Starting July 13th, 2026, a Pixel is required for all ad groups and CBO campaigns. If no Pixels are currently associated with your ad account, set up your Pixel in the [Events Manager](https://ads.reddit.com/events-manager). <h2>Rate Limit</h2> <div><a href="/ratelimits/Conversion Signals">See the rate limits for <strong>Conversion Signals</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-conversion-signals</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 30 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const listPixelsByAdAccount: API.OperationMethod<
   ListPixelsByAdAccountRequest,
   ListPixelsByAdAccountResponse,
   ListPixelsByAdAccountError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3552, __c111, 0) as any as S.Schema<ListPixelsByAdAccountRequest>,
   output: __S(3588, __c112, 4) as any as S.Schema<ListPixelsByAdAccountResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPixelsByAdAccount",
 }));
 
-export type ListPixelsByBusinessError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type ListPixelsByBusinessError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** List Pixels By Business Retrieve Pixels associated with a business.<h2>Rate Limit</h2> <div><a href="/ratelimits/Conversion Signals">See the rate limits for <strong>Conversion Signals</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-conversion-signals</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 30 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const listPixelsByBusiness: API.OperationMethod<
   ListPixelsByBusinessRequest,
   ListPixelsByBusinessResponse,
   ListPixelsByBusinessError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3616, __c113, 0) as any as S.Schema<ListPixelsByBusinessRequest>,
   output: __S(3588, __c112, 4) as any as S.Schema<ListPixelsByBusinessResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPixelsByBusiness",
 }));
 
-export type ListProductFeedsError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type ListProductFeedsError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** List Product Feeds Retrieve metadata for all feeds in a catalog.<h2>Rate Limit</h2> <div><a href="/ratelimits/Product Catalog">See the rate limits for <strong>Product Catalog</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 300 seconds</li> <li>Quota: 7000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog-burst</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 3000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const listProductFeeds: API.OperationMethod<
   ListProductFeedsRequest,
   ListProductFeedsResponse,
   ListProductFeedsError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3648, __c114, 0) as any as S.Schema<ListProductFeedsRequest>,
   output: __S(3650, __c114, 2) as any as S.Schema<ListProductFeedsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProductFeeds",
 }));
 
-export type ListProductsByCatalogError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type ListProductsByCatalogError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** List Products In Product Catalog Retrieve all products in a catalog.<h2>Rate Limit</h2> <div><a href="/ratelimits/Product Catalog">See the rate limits for <strong>Product Catalog</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 300 seconds</li> <li>Quota: 7000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog-burst</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 3000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const listProductsByCatalog: API.OperationMethod<
   ListProductsByCatalogRequest,
   ListProductsByCatalogResponse,
   ListProductsByCatalogError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3680, __c115, 0) as any as S.Schema<ListProductsByCatalogRequest>,
   output: __S(3717, __c116, 5) as any as S.Schema<ListProductsByCatalogResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProductsByCatalog",
 }));
 
-export type ListProductsByProductSetError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type ListProductsByProductSetError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** List Products In Product Set Retrieve all products in a product set.<h2>Rate Limit</h2> <div><a href="/ratelimits/Product Catalog">See the rate limits for <strong>Product Catalog</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 300 seconds</li> <li>Quota: 7000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog-burst</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 3000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const listProductsByProductSet: API.OperationMethod<
   ListProductsByProductSetRequest,
   ListProductsByProductSetResponse,
   ListProductsByProductSetError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3744, __c117, 0) as any as S.Schema<ListProductsByProductSetRequest>,
   output: __S(3717, __c116, 5) as any as S.Schema<ListProductsByProductSetResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProductsByProductSet",
 }));
 
-export type ListProductSetsError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type ListProductSetsError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** List Product Sets Retrieve all product sets in a catalog.<h2>Rate Limit</h2> <div><a href="/ratelimits/Product Catalog">See the rate limits for <strong>Product Catalog</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 300 seconds</li> <li>Quota: 7000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog-burst</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 3000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const listProductSets: API.OperationMethod<
   ListProductSetsRequest,
   ListProductSetsResponse,
   ListProductSetsError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3776, __c118, 0) as any as S.Schema<ListProductSetsRequest>,
   output: __S(3778, __c118, 2) as any as S.Schema<ListProductSetsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProductSets",
 }));
 
-export type ListProfilesError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type ListProfilesError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** List Profiles By Business Retrieve profiles associated with a business.<h2>Rate Limit</h2> <div><a href="/ratelimits/Business Manager">See the rate limits for <strong>Business Manager</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-business-manager</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 100 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const listProfiles: API.OperationMethod<
   ListProfilesRequest,
   ListProfilesResponse,
   ListProfilesError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3808, __c119, 0) as any as S.Schema<ListProfilesRequest>,
   output: __S(3841, __c120, 1) as any as S.Schema<ListProfilesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProfiles",
 }));
 
-export type ListProfilesByAdAccountError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type ListProfilesByAdAccountError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** List Profiles By Ad Account Retrieve profiles associated with an ad account.<h2>Rate Limit</h2> <div><a href="/ratelimits/Business Manager">See the rate limits for <strong>Business Manager</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-business-manager</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 100 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const listProfilesByAdAccount: API.OperationMethod<
   ListProfilesByAdAccountRequest,
   ListProfilesByAdAccountResponse,
   ListProfilesByAdAccountError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3872, __c121, 0) as any as S.Schema<ListProfilesByAdAccountRequest>,
   output: __S(3841, __c120, 1) as any as S.Schema<ListProfilesByAdAccountResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProfilesByAdAccount",
 }));
 
-export type ListSavedAudiencesError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type ListSavedAudiencesError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** List Saved Audiences List saved audiences.<h2>Rate Limit</h2> <div><a href="/ratelimits/Campaign Management Read">See the rate limits for <strong>Campaign Management Read</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-campaign-management-read</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 400 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const listSavedAudiences: API.OperationMethod<
   ListSavedAudiencesRequest,
   ListSavedAudiencesResponse,
   ListSavedAudiencesError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4000, __c125, 0) as any as S.Schema<ListSavedAudiencesRequest>,
   output: __S(4002, __c125, 2) as any as S.Schema<ListSavedAudiencesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListSavedAudiences",
 }));
 
-export type ListStructuredPostsError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type ListStructuredPostsError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** List Structured Posts Retrieve structured posts by profile.<h2>Rate Limit</h2> <div><a href="/ratelimits/Creative Management">See the rate limits for <strong>Creative Management</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-creative-management</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 200 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const listStructuredPosts: API.OperationMethod<
   ListStructuredPostsRequest,
   ListStructuredPostsResponse,
   ListStructuredPostsError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4032, __c126, 0) as any as S.Schema<ListStructuredPostsRequest>,
   output: __S(4034, __c126, 2) as any as S.Schema<ListStructuredPostsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListStructuredPosts",
 }));
 
-export type ListTargetingLanguagesError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type ListTargetingLanguagesError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** List Languages Retrieve details on [targetable languages](https://business.reddithelp.com/s/article/demographics#language-targeting).<h2>Rate Limit</h2> <div><a href="/ratelimits/Targeting Taxonomy">See the rate limits for <strong>Targeting Taxonomy</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-targeting-taxonomy</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 100 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const listTargetingLanguages: API.OperationMethod<
   ListTargetingLanguagesRequest,
   ListTargetingLanguagesResponse,
   ListTargetingLanguagesError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4064, __c127, 0) as any as S.Schema<ListTargetingLanguagesRequest>,
   output: __S(4067, __c127, 3) as any as S.Schema<ListTargetingLanguagesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListTargetingLanguages",
 }));
 
-export type ListThirdPartyAudiencesError = BadRequest | RedditAdsOpError;
+export type ListThirdPartyAudiencesError = BadRequest | RedditOpError;
 /** List Third-Party Audiences Retrieve details on supported third-party audiences.<h2>Rate Limit</h2> <div><a href="/ratelimits/Targeting Taxonomy">See the rate limits for <strong>Targeting Taxonomy</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-targeting-taxonomy</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 100 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const listThirdPartyAudiences: API.OperationMethod<
   ListThirdPartyAudiencesRequest,
   ListThirdPartyAudiencesResponse,
   ListThirdPartyAudiencesError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4096, __c128, 0) as any as S.Schema<ListThirdPartyAudiencesRequest>,
   output: __S(4099, __c128, 3) as any as S.Schema<ListThirdPartyAudiencesResponse>,
   errors: [BadRequest],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListThirdPartyAudiences",
 }));
 
-export type ListTimeZonesError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type ListTimeZonesError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** List Time Zones List supported time zones.<h2>Rate Limit</h2> <div><a href="/ratelimits/Campaign Management Read">See the rate limits for <strong>Campaign Management Read</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-campaign-management-read</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 400 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const listTimeZones: API.OperationMethod<
   ListTimeZonesRequest,
   ListTimeZonesResponse,
   ListTimeZonesError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4128, __c129, 0) as any as S.Schema<ListTimeZonesRequest>,
   output: __S(4131, __c129, 3) as any as S.Schema<ListTimeZonesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListTimeZones",
 }));
 
-export type ListUserAdGroupsError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type ListUserAdGroupsError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** List Ad Groups Retrieve ad groups by ad account.<h2>Rate Limit</h2> <div><a href="/ratelimits/Campaign Management Read">See the rate limits for <strong>Campaign Management Read</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-campaign-management-read</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 400 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const listUserAdGroups: API.OperationMethod<
   ListUserAdGroupsRequest,
   ListUserAdGroupsResponse,
   ListUserAdGroupsError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4160, __c130, 0) as any as S.Schema<ListUserAdGroupsRequest>,
   output: __S(4162, __c130, 2) as any as S.Schema<ListUserAdGroupsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListUserAdGroups",
 }));
 
-export type ListUserAdsError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type ListUserAdsError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** List Ads Retrieve ads by ad account. Filters combine with logical AND across different query parameters. For multi-value filters, comma-separated values within the same query parameter use logical OR. For example, `?configured_status=ACTIVE,PAUSED&effective_status=PENDING_APPROVAL` returns ads whose configured status is `ACTIVE` or `PAUSED` and whose effective status is `PENDING_APPROVAL`. > **Tip:** Only 1 ad will appear for each Max campaign. Learn about [Max campaigns](https://business.reddithelp.com/s/article/max-campaigns). <h2>Rate Limit</h2> <div><a href="/ratelimits/Campaign Management Read">See the rate limits for <strong>Campaign Management Read</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-campaign-management-read</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 400 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const listUserAds: API.OperationMethod<
   ListUserAdsRequest,
   ListUserAdsResponse,
   ListUserAdsError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4192, __c131, 0) as any as S.Schema<ListUserAdsRequest>,
   output: __S(4194, __c131, 2) as any as S.Schema<ListUserAdsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListUserAds",
 }));
 
-export type ListUserCampaignsError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type ListUserCampaignsError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** List Campaigns Retrieve campaigns by ad account.<h2>Rate Limit</h2> <div><a href="/ratelimits/Campaign Management Read">See the rate limits for <strong>Campaign Management Read</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-campaign-management-read</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 400 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const listUserCampaigns: API.OperationMethod<
   ListUserCampaignsRequest,
   ListUserCampaignsResponse,
   ListUserCampaignsError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4224, __c132, 0) as any as S.Schema<ListUserCampaignsRequest>,
   output: __S(4226, __c132, 2) as any as S.Schema<ListUserCampaignsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListUserCampaigns",
 }));
 
-export type ListUserCustomAudiencesError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type ListUserCustomAudiencesError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** List User Custom Audiences Retrieve custom audiences associated with an ad account.<h2>Rate Limit</h2> <div><a href="/ratelimits/Targeting Taxonomy">See the rate limits for <strong>Targeting Taxonomy</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-targeting-taxonomy</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 100 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const listUserCustomAudiences: API.OperationMethod<
   ListUserCustomAudiencesRequest,
   ListUserCustomAudiencesResponse,
   ListUserCustomAudiencesError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4256, __c133, 0) as any as S.Schema<ListUserCustomAudiencesRequest>,
   output: __S(4258, __c133, 2) as any as S.Schema<ListUserCustomAudiencesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListUserCustomAudiences",
 }));
 
-export type PostConversionEventsError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type PostConversionEventsError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Post Conversion Events Post conversion events from a specific [action source](https://business.reddithelp.com/s/article/Conversions-API#measure-impact-across-channels). [Event deduplication](https://business.reddithelp.com/s/article/event-deduplication) applies only for events in the same channel. Learn more about [setting up CAPI events](https://ads-api.reddit.com/docs/v3/capi-direct-integration). > **Important:** The values for several fields--such as `tracking_type`--are different in CAPI v3. Learn how to [migrate from v2](https://ads-api.reddit.com/docs/v3/capi-migration). <h2>Rate Limit</h2> <div><a href="/ratelimits/CAPI">See the rate limits for <strong>CAPI</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-conversion-events-rps</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 1 second</li> <li>Quota: 1000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-conversion-events-eps</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 1 second</li> <li>Quota: 10000 events</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const postConversionEvents: API.OperationMethod<
   PostConversionEventsRequest,
   PostConversionEventsResponse,
   PostConversionEventsError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4298, __c134, 10) as any as S.Schema<PostConversionEventsRequest>,
   output: __S(4300, __c134, 12) as any as S.Schema<PostConversionEventsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PostConversionEvents",
 }));
 
-export type QueryAdAccountsError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type QueryAdAccountsError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Query Ad Accounts Find ad accounts in a business.<h2>Rate Limit</h2> <div><a href="/ratelimits/Business Manager">See the rate limits for <strong>Business Manager</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-business-manager</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 100 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const queryAdAccounts: API.OperationMethod<
   QueryAdAccountsRequest,
   QueryAdAccountsResponse,
   QueryAdAccountsError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4355, __c136, 3) as any as S.Schema<QueryAdAccountsRequest>,
   output: __S(2850, __c89, 2) as any as S.Schema<QueryAdAccountsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryAdAccounts",
@@ -11412,271 +11392,271 @@ export type QueryBusinessFundingInstrumentsError =
   | BadRequest
   | Forbidden
   | NotFound
-  | RedditAdsOpError;
+  | RedditOpError;
 /** Query Funding Instruments by Business Find funding instruments in a business.<h2>Rate Limit</h2> <div><a href="/ratelimits/Billing">See the rate limits for <strong>Billing</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-funding-instruments</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 30 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const queryBusinessFundingInstruments: API.OperationMethod<
   QueryBusinessFundingInstrumentsRequest,
   QueryBusinessFundingInstrumentsResponse,
   QueryBusinessFundingInstrumentsError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4385, __c137, 1) as any as S.Schema<QueryBusinessFundingInstrumentsRequest>,
   output: __S(1730, __c54, 2) as any as S.Schema<QueryBusinessFundingInstrumentsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryBusinessFundingInstruments",
 }));
 
-export type SearchCommunitiesError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type SearchCommunitiesError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Search Communities Find [targetable communities](https://business.reddithelp.com/s/article/reddit-audiences#community-targeting) based on their name or topic.<h2>Rate Limit</h2> <div><a href="/ratelimits/Targeting Taxonomy">See the rate limits for <strong>Targeting Taxonomy</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-targeting-taxonomy</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 100 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const searchCommunities: API.OperationMethod<
   SearchCommunitiesRequest,
   SearchCommunitiesResponse,
   SearchCommunitiesError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4416, __c138, 0) as any as S.Schema<SearchCommunitiesRequest>,
   output: __S(3138, __c98, 2) as any as S.Schema<SearchCommunitiesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchCommunities",
 }));
 
-export type SuggestBidError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type SuggestBidError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Generate Bid Suggestion Retrieve bid suggestions based on recent auction outcomes for a given set of targeting, budget, and bidding parameters. Use the suggested range to choose a competitive bid.<h2>Rate Limit</h2> <div><a href="/ratelimits/Forecasting">See the rate limits for <strong>Forecasting</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-forecasting</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 30 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const suggestBid: API.OperationMethod<
   SuggestBidRequest,
   SuggestBidResponse,
   SuggestBidError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4450, __c139, 2) as any as S.Schema<SuggestBidRequest>,
   output: __S(4452, __c139, 4) as any as S.Schema<SuggestBidResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SuggestBid",
 }));
 
-export type UpdateAdError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type UpdateAdError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Update Ad Update an ad. For catalog sales ads using `shopping_creative`, see `click_url` for how it is handled. <h2>Rate Limit</h2> <div><a href="/ratelimits/Campaign Management Write">See the rate limits for <strong>Campaign Management Write</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-campaign-management-write</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 200 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const updateAd: API.OperationMethod<
   UpdateAdRequest,
   UpdateAdResponse,
   UpdateAdError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4526, __c141, 14) as any as S.Schema<UpdateAdRequest>,
   output: __S(2496, __c78, 0) as any as S.Schema<UpdateAdResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateAd",
 }));
 
-export type UpdateAdAccountError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type UpdateAdAccountError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Update Ad Account Update an ad account.<h2>Rate Limit</h2> <div><a href="/ratelimits/Campaign Management Write">See the rate limits for <strong>Campaign Management Write</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-campaign-management-write</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 200 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const updateAdAccount: API.OperationMethod<
   UpdateAdAccountRequest,
   UpdateAdAccountResponse,
   UpdateAdAccountError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4545, __c142, 1) as any as S.Schema<UpdateAdAccountRequest>,
   output: __S(1281, __c40, 1) as any as S.Schema<UpdateAdAccountResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateAdAccount",
 }));
 
-export type UpdateAdGroupError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type UpdateAdGroupError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Update Ad Group Update an ad group. When `shopping_type` is `DYNAMIC`, see the `targeting` field description for which fields are applied. <h2>Rate Limit</h2> <div><a href="/ratelimits/Campaign Management Write">See the rate limits for <strong>Campaign Management Write</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-campaign-management-write</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 200 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const updateAdGroup: API.OperationMethod<
   UpdateAdGroupRequest,
   UpdateAdGroupResponse,
   UpdateAdGroupError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4577, __c143, 1) as any as S.Schema<UpdateAdGroupRequest>,
   output: __S(2976, __c93, 0) as any as S.Schema<UpdateAdGroupResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateAdGroup",
 }));
 
-export type UpdateBusinessError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type UpdateBusinessError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Update Business Update business by ID.<h2>Rate Limit</h2> <div><a href="/ratelimits/Business Manager">See the rate limits for <strong>Business Manager</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-business-manager</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 100 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const updateBusiness: API.OperationMethod<
   UpdateBusinessRequest,
   UpdateBusinessResponse,
   UpdateBusinessError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4609, __c144, 1) as any as S.Schema<UpdateBusinessRequest>,
   output: __S(4610, __c144, 2) as any as S.Schema<UpdateBusinessResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateBusiness",
 }));
 
-export type UpdateCampaignError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type UpdateCampaignError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Update Campaign Update a campaign.<h2>Rate Limit</h2> <div><a href="/ratelimits/Campaign Management Write">See the rate limits for <strong>Campaign Management Write</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-campaign-management-write</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 200 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const updateCampaign: API.OperationMethod<
   UpdateCampaignRequest,
   UpdateCampaignResponse,
   UpdateCampaignError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4641, __c145, 1) as any as S.Schema<UpdateCampaignRequest>,
   output: __S(3456, __c108, 0) as any as S.Schema<UpdateCampaignResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateCampaign",
 }));
 
-export type UpdateCatalogError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type UpdateCatalogError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Update Product Catalog Change a catalog's name or attached Pixel ID.<h2>Rate Limit</h2> <div><a href="/ratelimits/Product Catalog">See the rate limits for <strong>Product Catalog</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 300 seconds</li> <li>Quota: 7000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog-burst</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 3000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const updateCatalog: API.OperationMethod<
   UpdateCatalogRequest,
   UpdateCatalogResponse,
   UpdateCatalogError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4673, __c146, 1) as any as S.Schema<UpdateCatalogRequest>,
   output: __S(3968, __c124, 0) as any as S.Schema<UpdateCatalogResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateCatalog",
 }));
 
-export type UpdateCreativeAssetError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type UpdateCreativeAssetError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Update Creative Asset Update the creative asset's name in the asset library.<h2>Rate Limit</h2> <div><a href="/ratelimits/Creative Management">See the rate limits for <strong>Creative Management</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-creative-management</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 200 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const updateCreativeAsset: API.OperationMethod<
   UpdateCreativeAssetRequest,
   UpdateCreativeAssetResponse,
   UpdateCreativeAssetError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(97, __c3, 1) as any as S.Schema<UpdateCreativeAssetRequest>,
   output: __S(1792, __c56, 0) as any as S.Schema<UpdateCreativeAssetResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateCreativeAsset",
 }));
 
-export type UpdateCustomAudienceUsersError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type UpdateCustomAudienceUsersError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Update Custom Audience Users Update users in a custom audience. Limited to 2,500 `user_data` entries per request. Learn more about [managing custom audiences](https://ads-api.reddit.com/docs/v3/manage-customer-lists). <h2>Rate Limit</h2> <div><a href="/ratelimits/Custom Audiences Ingestion">See the rate limits for <strong>Custom Audiences Ingestion</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-custom-audience-ingestion</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 900 seconds</li> <li>Quota: 3000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-custom-audience-ingestion-burst</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 500 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const updateCustomAudienceUsers: API.OperationMethod<
   UpdateCustomAudienceUsersRequest,
   UpdateCustomAudienceUsersResponse,
   UpdateCustomAudienceUsersError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(130, __c4, 2) as any as S.Schema<UpdateCustomAudienceUsersRequest>,
   output: __S(960, __c30, 0) as any as S.Schema<UpdateCustomAudienceUsersResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateCustomAudienceUsers",
 }));
 
-export type UpdateProductFeedError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type UpdateProductFeedError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Update Product Feed Change a feed's metadata.<h2>Rate Limit</h2> <div><a href="/ratelimits/Product Catalog">See the rate limits for <strong>Product Catalog</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 300 seconds</li> <li>Quota: 7000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog-burst</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 3000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const updateProductFeed: API.OperationMethod<
   UpdateProductFeedRequest,
   UpdateProductFeedResponse,
   UpdateProductFeedError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<UpdateProductFeedRequest>,
   output: __S(512, __c16, 0) as any as S.Schema<UpdateProductFeedResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateProductFeed",
 }));
 
-export type UpdateProductSetError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type UpdateProductSetError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Update Product Set Change a specific product set's name and filters.<h2>Rate Limit</h2> <div><a href="/ratelimits/Product Catalog">See the rate limits for <strong>Product Catalog</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 300 seconds</li> <li>Quota: 7000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-product-catalog-burst</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 3000 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const updateProductSet: API.OperationMethod<
   UpdateProductSetRequest,
   UpdateProductSetResponse,
   UpdateProductSetError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<UpdateProductSetRequest>,
   output: __S(704, __c22, 0) as any as S.Schema<UpdateProductSetResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateProductSet",
 }));
 
-export type UpdateSavedAudienceError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type UpdateSavedAudienceError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Update Saved Audience Update a saved audience.<h2>Rate Limit</h2> <div><a href="/ratelimits/Campaign Management Write">See the rate limits for <strong>Campaign Management Write</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-campaign-management-write</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 200 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const updateSavedAudience: API.OperationMethod<
   UpdateSavedAudienceRequest,
   UpdateSavedAudienceResponse,
   UpdateSavedAudienceError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(225, __c7, 1) as any as S.Schema<UpdateSavedAudienceRequest>,
   output: __S(832, __c26, 0) as any as S.Schema<UpdateSavedAudienceResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateSavedAudience",
 }));
 
-export type UpdateStructuredPostError = BadRequest | Forbidden | NotFound | RedditAdsOpError;
+export type UpdateStructuredPostError = BadRequest | Forbidden | NotFound | RedditOpError;
 /** Update Structured Post Modify `allow_comments` on an existing structured post. [Create another structured post](https://ads-api.reddit.com/docs/v3/operations/Create%20Structured%20Post%20Creation%20Job) to change other parts of the ad, such as the headline or assets. <h2>Rate Limit</h2> <div><a href="/ratelimits/Creative Management">See the rate limits for <strong>Creative Management</strong></a></div><br> <details class="sl-panel sl-outline-none sl-w-full sl-rounded-lg sl-border"> <summary class="sl-panel__titlebar sl-flex sl-items-center sl-relative focus:sl-z-10 sl-text-base sl-leading-none sl-font-medium sl-pr-4 sl-pl-3 sl-border-input focus:sl-border-primary sl-cursor-pointer sl-select-none"> <div class="sl-flex sl-flex-1 sl-items-center sl-h-lg"> <div class="sl-flex sl-items-center sl-mr-1.5"> <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-fw fa-sm sl-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"> </path> </svg> </div> Policy Slug: <span class="sl-font-mono sl-font-medium sl-mx-0.5 sl-px-1 sl-py-0.5 sl-bg-code sl-text-on-code sl-rounded sl-border" style="font-size: 0.8125em;"> ads-creative-management</span> </div> </summary> <div class="sl-panel__content-wrapper sl-border-t" role="region"> <div class="sl-panel__content sl-p-4"> <div class="sl--m-2"> <div> <div class="sl-m-2 sl-p-2 sl-border"> <div class="sl-prose sl-markdown-viewer" style="font-size: 12px;"> <ul> <li>Window: 60 seconds</li> <li>Quota: 200 requests</li> </ul> </div> </div> </div> </div> </div> </div> </details><br> */
 export const updateStructuredPost: API.OperationMethod<
   UpdateStructuredPostRequest,
   UpdateStructuredPostResponse,
   UpdateStructuredPostError,
-  RedditAdsOpContext
+  RedditOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(257, __c8, 1) as any as S.Schema<UpdateStructuredPostRequest>,
   output: __S(2592, __c81, 0) as any as S.Schema<UpdateStructuredPostResponse>,
   errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: RedditAdsServiceErrors,
-  protocol: RedditAdsProtocol,
+  serviceErrors: RedditServiceErrors,
+  protocol: RedditProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateStructuredPost",

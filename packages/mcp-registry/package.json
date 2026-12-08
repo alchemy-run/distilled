@@ -1,11 +1,11 @@
 {
-  "name": "@distilled.cloud/reddit-ads",
+  "name": "@distilled.cloud/mcp-registry",
   "version": "1.0.0-rc.23",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/alchemy-run/distilled",
-    "directory": "packages/reddit-ads"
+    "directory": "packages/mcp-registry"
   },
   "files": [
     "lib",
@@ -39,6 +39,12 @@
       "worker": "./src/traits.ts",
       "default": "./lib/traits.js"
     },
+    "./Pagination": {
+      "types": "./lib/pagination.d.ts",
+      "bun": "./src/pagination.ts",
+      "worker": "./src/pagination.ts",
+      "default": "./lib/pagination.js"
+    },
     "./Protocol": {
       "types": "./lib/protocol.d.ts",
       "bun": "./src/protocol.ts",
@@ -64,8 +70,8 @@
     "convert": "node --conditions=bun scripts/convert.ts",
     "generate": "node --conditions=bun scripts/generate.ts",
     "typecheck": "tsrs -p tsconfig.json",
-    "specs:fetch": "git submodule update --force --init --depth=1 specs/spec-mirror-reddit-ads",
-    "specs:update": "git submodule update --remote --force --depth=1 specs/spec-mirror-reddit-ads"
+    "specs:fetch": "git submodule update --force --init --depth=1 specs/spec-mirror-mcp-registry",
+    "specs:update": "git submodule update --remote --force --depth=1 specs/spec-mirror-mcp-registry"
   },
   "dependencies": {
     "@distilled.cloud/core": "workspace:*"
@@ -78,7 +84,6 @@
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-12-05",
-    "specUpdatedAt": "2026-12-05"
+    "generatedAt": "2026-12-07"
   }
 }

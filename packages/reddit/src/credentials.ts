@@ -1,5 +1,5 @@
 /**
- * Reddit Ads credentials -- hand-written.
+ * Reddit credentials -- hand-written.
  *
  * The Reddit Ads API v3 requires an OAuth 2.0 bearer token on every call,
  * sent as `Authorization: Bearer <accessToken>`. Every path is relative to
@@ -37,7 +37,7 @@ export interface Config {
 /** What the service resolves: a {@link Config} that passed {@link check}. */
 export class Credentials
   extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Checked<Config>>>()(
-    "RedditAdsCredentials",
+    "RedditCredentials",
   ) {}
 
 /** An absolute http(s) URL with no credentials, query or fragment. */
@@ -70,9 +70,7 @@ export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigErro
     );
   }
   if (Redacted.value(config.accessToken).trim() === "") {
-    return Effect.fail(
-      new ConfigError({ message: "The Reddit Ads access token must not be empty" }),
-    );
+    return Effect.fail(new ConfigError({ message: "The Reddit access token must not be empty" }));
   }
   const userAgent = config.userAgent?.trim();
   return Effect.succeed({
@@ -104,15 +102,15 @@ export const fromAccessToken = (config: {
   );
 
 const envConfig = /*@__PURE__*/ EffectConfig.all({
-  accessToken: /*@__PURE__*/ EffectConfig.Redacted("REDDIT_ADS_ACCESS_TOKEN"),
-  userAgent: /*@__PURE__*/ EffectConfig.String("REDDIT_ADS_USER_AGENT").pipe(EffectConfig.option),
+  accessToken: /*@__PURE__*/ EffectConfig.Redacted("REDDIT_ACCESS_TOKEN"),
+  userAgent: /*@__PURE__*/ EffectConfig.String("REDDIT_USER_AGENT").pipe(EffectConfig.option),
   apiBaseUrl: /*@__PURE__*/ EffectConfig.String("REDDIT_ADS_API_BASE_URL").pipe(
     /*@__PURE__*/ EffectConfig.withDefault(DEFAULT_API_BASE_URL),
   ),
 });
 
 /**
- * Reads `REDDIT_ADS_ACCESS_TOKEN` (required), `REDDIT_ADS_USER_AGENT`
+ * Reads `REDDIT_ACCESS_TOKEN` (required), `REDDIT_USER_AGENT`
  * (optional), and `REDDIT_ADS_API_BASE_URL` (optional, default
  * {@link DEFAULT_API_BASE_URL}) through Effect `Config`.
  *
@@ -124,7 +122,7 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
     /*@__PURE__*/ Effect.mapError(
       (cause) =>
         new ConfigError({
-          message: `Reddit Ads credentials require REDDIT_ADS_ACCESS_TOKEN: ${cause.message}`,
+          message: `Reddit credentials require REDDIT_ACCESS_TOKEN: ${cause.message}`,
         }),
     ),
     /*@__PURE__*/ Effect.map(({ accessToken, userAgent, apiBaseUrl }): Config => {

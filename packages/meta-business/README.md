@@ -91,6 +91,35 @@ Page or system user access token with the permissions the call needs
 `MetaBusiness.fromAccessToken({ accessToken: Redacted.make(token), apiVersion })`
 builds the same layer from values.
 
+Facebook Login's code exchange, long-lived token exchange (`GET /oauth/access_token`)
+and token inspection (`GET /debug_token`) are generated operations:
+
+```ts
+// Exchange a Facebook Login authorization code for a short-lived user token.
+const shortLived = yield* MetaBusiness.getOauthAccessToken({
+  client_id: appId,
+  client_secret: Redacted.make(appSecret),
+  redirect_uri: "https://example.com/auth/callback",
+  code: Redacted.make(code),
+});
+
+// Exchange the short-lived user token for a 60-day token.
+const longLived = yield* MetaBusiness.getOauthAccessToken({
+  grant_type: "fb_exchange_token",
+  client_id: appId,
+  client_secret: Redacted.make(appSecret),
+  fb_exchange_token: shortLived.access_token!,
+});
+
+// Inspect a token using an app access token (`<app-id>|<app-secret>`).
+const info = yield* MetaBusiness.getDebugToken({
+  input_token: longLived.access_token!,
+  access_token: Redacted.make(`${appId}|${appSecret}`),
+});
+```
+
+`access_token` comes back `Redacted`.
+
 ## Instagram Login
 
 An Instagram User access token from Business Login for Instagram works only
