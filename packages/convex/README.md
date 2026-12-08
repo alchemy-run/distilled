@@ -86,8 +86,10 @@ bundled modules: this SDK does not bundle. The key travels in the body as
 deployment's URL. A deploy key needs the action `deployment:deploy`.
 
 ```ts
-import { Effect } from "effect";
+import { Effect, Layer } from "effect";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import type * as Redacted from "effect/Redacted";
+import * as Convex from "@distilled.cloud/convex";
 import * as Push from "@distilled.cloud/convex/unstable/functions";
 
 const push = (
@@ -106,6 +108,15 @@ const push = (
       dryRun: modules.dryRun ?? false,
     });
   });
+
+// No token: the key is in the body.
+const Live = Layer.mergeAll(
+  FetchHttpClient.layer,
+  Convex.fromDeployment({ url: "https://happy-otter-123.convex.cloud" }),
+);
+
+const run = (adminKey: Redacted.Redacted<string>, modules: Parameters<typeof push>[1]) =>
+  push(adminKey, modules).pipe(Effect.provide(Live), Effect.runPromise);
 ```
 
 Pass `started` and `started.schemaChange` on as they are: the deployment reads
