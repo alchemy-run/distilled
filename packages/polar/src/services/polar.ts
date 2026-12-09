@@ -7118,6 +7118,36 @@ export interface DisputeCustomer {
   first_user_event_at: string | null;
   avatar_url: string | null;
 }
+export type DisputeEvidenceField =
+  | "access_activity_log"
+  | "cancellation_policy"
+  | "cancellation_policy_disclosure"
+  | "cancellation_rebuttal"
+  | "customer_communication"
+  | "customer_email_address"
+  | "customer_name"
+  | "customer_purchase_ip"
+  | "duplicate_charge_documentation"
+  | "duplicate_charge_explanation"
+  | "product_description"
+  | "refund_policy"
+  | "refund_policy_disclosure"
+  | "refund_refusal_explanation"
+  | "uncategorized_file"
+  | "uncategorized_text";
+export type DisputeEvidenceKind = "text" | "file";
+export type DisputeEvidenceSource = "merchant" | "platform";
+/** A piece of evidence that supports countering a dispute. */
+export interface DisputeEvidenceRequirement {
+  /** The evidence the card network expects. */
+  field: DisputeEvidenceField;
+  /** Whether the evidence is text or an uploaded file. */
+  kind: DisputeEvidenceKind;
+  /** Who provides the evidence. `platform` evidence is filled in by Polar from the order. */
+  source: DisputeEvidenceSource;
+}
+/** The evidence to provide when countering the dispute, based on its `reason`. */
+export type DisputeEvidenceRequirementsList = Array<DisputeEvidenceRequirement>;
 /** Schema representing a dispute. A dispute is a challenge raised by a customer or their bank regarding a payment. */
 export interface Dispute {
   /** Creation timestamp of the object. */
@@ -7152,6 +7182,8 @@ export interface Dispute {
   customer: DisputeCustomer;
   /** The ID of the support case for this dispute, if one was opened. */
   case_id: string | null;
+  /** The evidence to provide when countering the dispute, based on its `reason`. */
+  evidence_requirements: DisputeEvidenceRequirementsList;
 }
 export interface DisputesGetRequest {
   /** The dispute ID. */
@@ -9052,10 +9084,7 @@ export type MetersCreateRequestMetadataMap = {
   [key: string]: MetersCreateRequestMetadataValue | undefined;
 };
 /** The aggregation to apply on the filtered events to calculate the meter. */
-export type MetersCreateRequestAggregation =
-  | CountAggregation
-  | PropertyAggregation
-  | UniqueAggregation;
+export type MetersCreateRequestAggregation = CountAggregation | PropertyAggregation;
 export interface MetersCreateRequest {
   /** An ID from your own system to reference this resource. It must be unique within the organization for this type of resource. It must start with a letter or digit and contain only letters, digits, `_`, `-`, `.` and `:`. */
   external_id?: string | undefined;
@@ -9774,10 +9803,7 @@ export type MetersUpdateRequestMetadataMap = {
   [key: string]: MetersUpdateRequestMetadataValue | undefined;
 };
 /** The aggregation to apply on the filtered events to calculate the meter. */
-export type MetersUpdateRequestAggregation =
-  | CountAggregation
-  | PropertyAggregation
-  | UniqueAggregation;
+export type MetersUpdateRequestAggregation = CountAggregation | PropertyAggregation;
 export interface MetersUpdateRequest {
   /** The meter ID. */
   id: string;
@@ -16485,7 +16511,7 @@ export const disputesAccept: API.OperationMethod<
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(136, __c17, 0) as any as S.Schema<DisputesAcceptRequest>,
-  output: __S(144, __c18, 0) as any as S.Schema<Dispute>,
+  output: __S(146, __c18, 2) as any as S.Schema<Dispute>,
   errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -16503,7 +16529,7 @@ export const disputesGet: API.OperationMethod<
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(152, __c19, 0) as any as S.Schema<DisputesGetRequest>,
-  output: __S(144, __c18, 0) as any as S.Schema<Dispute>,
+  output: __S(146, __c18, 2) as any as S.Schema<Dispute>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -18523,6 +18549,16 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          field: S.String,
+          kind: S.String,
+          source: S.String,
+        }),
+      ).annotate({ identifier: "DisputeEvidenceRequirement" });
+    case 1:
+      return S.Array(__S(144, __c18, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           created_at: S.String,
           modified_at: S.NullOr(S.String),
           id: S.String,
@@ -18539,6 +18575,7 @@ function __c18(j: number): any {
           payment_id: S.String,
           customer: __S(1400, __c175, 0),
           case_id: S.NullOr(S.String),
+          evidence_requirements: __S(145, __c18, 1),
         }),
       ).annotate({ identifier: "Dispute" });
   }
@@ -18567,7 +18604,7 @@ function __c20(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/disputes/", code: 200 })),
       ).annotate({ identifier: "DisputesListRequest" });
     case 1:
-      return S.Array(__S(144, __c18, 0));
+      return S.Array(__S(146, __c18, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({

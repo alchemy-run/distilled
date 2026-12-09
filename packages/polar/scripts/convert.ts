@@ -1,4 +1,5 @@
 #!/usr/bin/env -S node --conditions=bun
+import * as fs from "node:fs";
 /**
  * convert — turn the Polar OpenAPI spec into a Smithy 2.0 JSON model.
  *
@@ -12,13 +13,26 @@
  */
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
+import { API_VERSION } from "../src/protocol.ts";
+
+const specPath = "specs/spec-mirror-polar/specs/openapi.json";
+// Requests pin `Polar-Version: API_VERSION`; the generated shapes must be
+// that version's, or every response decodes against the wrong schema.
+const specVersion = JSON.parse(
+  fs.readFileSync(path.resolve(import.meta.dirname, "..", specPath), "utf8"),
+).info.version;
+if (specVersion !== API_VERSION) {
+  throw new Error(
+    `The spec is Polar API ${specVersion} but src/protocol.ts pins ${API_VERSION}; update API_VERSION.`,
+  );
+}
 
 await runOpenApiConvert({
   root: path.resolve(import.meta.dirname, ".."),
   specs: [
     {
       name: "polar",
-      specPath: "specs/spec-mirror-polar/specs/openapi.json",
+      specPath,
     },
   ],
   // OpenAPI-document patches (flat patches/*.patch.json). The smithy-model
