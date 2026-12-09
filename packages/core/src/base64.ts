@@ -2,8 +2,9 @@
  * Base64 for every SDK: bytes or text to base64 and back, in the standard
  * and the URL alphabet.
  *
- * On `btoa` / `atob`, which Node, Bun, workerd and browsers all have. A
- * bundle pays about 550 bytes for all four functions; Effect's own
+ * On `btoa` / `atob`, which Node, Bun, workerd and browsers all have, and
+ * on the engine's own `Uint8Array.prototype.toBase64` where there is one. A
+ * bundle pays about 600 bytes for all four functions; Effect's own
  * `effect/encoding/Base64` costs one 1.8 to 3.7 KB.
  *
  * Decoding never throws: text that is not base64 is `undefined`.
@@ -12,10 +13,15 @@
 /** Bytes, or the UTF-8 bytes of text, as base64. */
 export const toBase64 = (input: Uint8Array | string): string => {
   const bytes = typeof input === "string" ? new TextEncoder().encode(input) : input;
+  // The engine's own encoder, where it has one (Node 26 and Bun do, Node 24
+  // does not): on a large payload it is 10x or more faster than the loop below.
+  if (bytes.toBase64) return bytes.toBase64();
   let binary = "";
-  // In chunks: one `fromCharCode(...bytes)` overflows the stack on a large payload.
+  // In chunks: one call with every byte overflows the stack on a large
+  // payload. `apply`, not `fromCharCode(...chunk)`: spreading a typed array
+  // walks its iterator and is about 5x slower.
   for (let i = 0; i < bytes.length; i += 0x8000) {
-    binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000) as unknown as number[]);
   }
   return btoa(binary);
 };
