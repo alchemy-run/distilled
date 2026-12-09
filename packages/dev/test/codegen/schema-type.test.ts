@@ -488,4 +488,111 @@ describe("emitted schemas match emitted types", () => {
     expect(errors.some((e) => e.includes("// Thing: type -> schema"))).toBe(true);
     expect(errors.some((e) => e.includes("// Thing: schema -> type"))).toBe(true);
   });
+
+  test(
+    "generated error classes declare exact non-any member types under schema-lite",
+    {
+      timeout: 60_000,
+    },
+    () => {
+      const errorModel = {
+        smithy: "2.0",
+        shapes: {
+          [`${NS}#Example`]: {
+            type: "service",
+            version: "1",
+            operations: [{ target: `${NS}#GetThing` }],
+          },
+          [`${NS}#GetThing`]: {
+            type: "operation",
+            input: { target: "smithy.api#Unit" },
+            output: { target: `${NS}#Record` },
+            errors: [
+              { target: `${NS}#BadRequest` },
+              { target: `${NS}#TooManyRequests` },
+              { target: `${NS}#Conflict` },
+              { target: `${NS}#CustomError` },
+            ],
+            traits: {
+              "smithy.api#http": { method: "GET", uri: "/thing" },
+              "distilled.errors#bodies": [{ status: 409, target: `${NS}#ConflictBody` }],
+            },
+          },
+          [`${NS}#Record`]: {
+            type: "structure",
+            members: { value: member(str, required) },
+          },
+          [`${NS}#ConflictBody`]: {
+            type: "structure",
+            members: { reason: member(str, required) },
+          },
+          [`${NS}#Mode`]: enumOf(["ok"]),
+          [`${NS}#BadRequest`]: {
+            type: "structure",
+            members: {},
+            traits: { "smithy.api#error": "client", "smithy.api#httpError": 400 },
+          },
+          [`${NS}#TooManyRequests`]: {
+            type: "structure",
+            members: {},
+            traits: { "smithy.api#error": "client", "smithy.api#httpError": 429 },
+          },
+          [`${NS}#Conflict`]: {
+            type: "structure",
+            members: {},
+            traits: { "smithy.api#error": "client", "smithy.api#httpError": 409 },
+          },
+          [`${NS}#CustomError`]: {
+            type: "structure",
+            members: {
+              mode: member(`${NS}#Mode`),
+              "x.y": member(str),
+              constructor: member(str),
+            },
+            traits: { "smithy.api#error": "client", "smithy.api#httpError": 422 },
+          },
+        },
+      };
+      const { code } = generateService(errorModel, {
+        header: () =>
+          [
+            `import * as S from "@distilled.cloud/core/schema-lite";`,
+            `import * as C from "@distilled.cloud/core/category";`,
+            `import * as T from "@distilled.cloud/core/trait";`,
+            "",
+          ].join("\n"),
+        operation: () => "",
+        operationDecl: base.operationDecl,
+        errors: {
+          field: (name, target) =>
+            name === "mode"
+              ? `  mode: S.Literal("ok"),`
+              : `  ${JSON.stringify(name)}: ${target === "smithy.api#Integer" ? "S.Number" : "S.String"},`,
+        },
+      });
+      const checks = `
+import type * as Duration from "effect/Duration";
+import type { BadRequest, Conflict, ConflictBody, CustomError, TooManyRequests } from "./errors.ts";
+
+type IsAny<T> = 0 extends 1 & T ? true : false;
+type AssertFalse<T extends false> = T;
+type AssertExact<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;
+type AssertTrue<T extends true> = T;
+
+type _br_code_not_any = AssertFalse<IsAny<BadRequest["code"]>>;
+type _br_msg_not_any = AssertFalse<IsAny<BadRequest["message"]>>;
+type _br_body_not_any = AssertFalse<IsAny<BadRequest["body"]>>;
+type _br_headers_not_any = AssertFalse<IsAny<BadRequest["headers"]>>;
+type _br_code = AssertTrue<AssertExact<BadRequest["code"], number>>;
+type _br_msg = AssertTrue<AssertExact<BadRequest["message"], string>>;
+type _br_body = AssertTrue<AssertExact<BadRequest["body"], unknown>>;
+type _br_headers = AssertTrue<AssertExact<BadRequest["headers"], { readonly [key: string]: string } | undefined>>;
+type _tmr_retry = AssertTrue<AssertExact<TooManyRequests["retryAfter"], Duration.Duration | undefined>>;
+type _conflict_body = AssertTrue<AssertExact<Conflict["body"], ConflictBody | string | undefined>>;
+type _custom_mode = AssertTrue<AssertExact<CustomError["mode"], "ok">>;
+type _custom_dotted = AssertTrue<AssertExact<CustomError["x.y"], string>>;
+`;
+      expect(typecheck({ "errors.ts": code, "checks.ts": checks })).toEqual([]);
+    },
+  );
 });
