@@ -758,3 +758,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-mcp-registry.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/grafana-cloud/specs/spec-mirror-grafana-cloud"]
+	path = packages/grafana-cloud/specs/spec-mirror-grafana-cloud
+	url = https://github.com/distilled-mirror/spec-mirror-grafana-cloud.git
+	ignore = dirty
+	shallow = true
