@@ -553,6 +553,26 @@ export type ListSuppressionsResponse = ListSuppressionsResultList;
 export interface SendEmailSendingRequest {
   /** Identifier of the account. */
   accountId: string;
+  /** The sender: an email address, or `{ address, name }`. */
+  from: unknown;
+  /** The subject line. */
+  subject: string;
+  /** Recipients: an address, an `{ address, name }` object, or a list of either. Optional when `cc` or `bcc` is set. */
+  to?: unknown | undefined;
+  /** Carbon copy recipients, shaped like `to`. */
+  cc?: unknown | undefined;
+  /** Blind carbon copy recipients, shaped like `to`. */
+  bcc?: unknown | undefined;
+  /** A single reply-to address, or `{ address, name }`. */
+  replyTo?: unknown | undefined;
+  /** The plain-text body. Provide at least one of `text` or `html`. */
+  text?: string | undefined;
+  /** The HTML body. Provide at least one of `text` or `html`. */
+  html?: string | undefined;
+  /** Custom headers, as name/value pairs. */
+  headers?: unknown | undefined;
+  /** Files and inline images: `{ content (base64), disposition: "attachment" | "inline", filename, type, content_id? }`. */
+  attachments?: unknown | undefined;
 }
 export type SendResponseDeliveredList = Array<string>;
 export type SendResponsePermanentBouncesList = Array<string>;
@@ -1104,6 +1124,16 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          from: S.Unknown,
+          subject: S.String,
+          to: S.optional(S.Unknown),
+          cc: S.optional(S.Unknown),
+          bcc: S.optional(S.Unknown),
+          replyTo: S.optional(S.Unknown.pipe(T.Body("reply_to"))),
+          text: S.optional(S.String),
+          html: S.optional(S.String),
+          headers: S.optional(S.Unknown),
+          attachments: S.optional(S.Unknown),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/accounts/{account_id}/email/sending/send", code: 200 }),

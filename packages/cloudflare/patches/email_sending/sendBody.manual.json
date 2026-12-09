@@ -1,0 +1,107 @@
+{
+  "description": "The spec gives the structured send endpoint no request body, so the SDK sent `{}` and Cloudflare refused it (measured: 400 `email.sending.error.email.invalid`). Model the body from Cloudflare's API reference for POST /accounts/{account_id}/email/sending/send: required `from` and `subject`; `to`, `cc`, `bcc`, `reply_to`, `text`, `html`, `headers`, `attachments`. Address fields take a string or `{ address, name }`, so they are documents.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.email_sending#SendEmailSendingRequest/members/from",
+      "value": {
+        "target": "smithy.api#Document",
+        "traits": {
+          "smithy.api#required": {},
+          "smithy.api#documentation": "The sender: an email address, or `{ address, name }`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.email_sending#SendEmailSendingRequest/members/subject",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#required": {},
+          "smithy.api#documentation": "The subject line."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.email_sending#SendEmailSendingRequest/members/to",
+      "value": {
+        "target": "smithy.api#Document",
+        "traits": {
+          "smithy.api#documentation": "Recipients: an address, an `{ address, name }` object, or a list of either. Optional when `cc` or `bcc` is set."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.email_sending#SendEmailSendingRequest/members/cc",
+      "value": {
+        "target": "smithy.api#Document",
+        "traits": {
+          "smithy.api#documentation": "Carbon copy recipients, shaped like `to`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.email_sending#SendEmailSendingRequest/members/bcc",
+      "value": {
+        "target": "smithy.api#Document",
+        "traits": {
+          "smithy.api#documentation": "Blind carbon copy recipients, shaped like `to`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.email_sending#SendEmailSendingRequest/members/reply_to",
+      "value": {
+        "target": "smithy.api#Document",
+        "traits": {
+          "smithy.api#documentation": "A single reply-to address, or `{ address, name }`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.email_sending#SendEmailSendingRequest/members/text",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The plain-text body. Provide at least one of `text` or `html`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.email_sending#SendEmailSendingRequest/members/html",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The HTML body. Provide at least one of `text` or `html`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.email_sending#SendEmailSendingRequest/members/headers",
+      "value": {
+        "target": "smithy.api#Document",
+        "traits": {
+          "smithy.api#documentation": "Custom headers, as name/value pairs."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.email_sending#SendEmailSendingRequest/members/attachments",
+      "value": {
+        "target": "smithy.api#Document",
+        "traits": {
+          "smithy.api#documentation": "Files and inline images: `{ content (base64), disposition: \"attachment\" | \"inline\", filename, type, content_id? }`."
+        }
+      }
+    }
+  ]
+}
