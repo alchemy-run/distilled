@@ -105,7 +105,20 @@ export type CreateAutomationRequestTriggerEvent =
   | "dispute.created"
   | "resolution_center_case.created"
   | "resolution_center_case.decided"
-  | "course_lesson_interaction.completed";
+  | "course_lesson_interaction.completed"
+  | "events.created";
+export type CreateAutomationRequestTriggerFilterValueCase3Item = string | number | boolean;
+export type CreateAutomationRequestTriggerFilterValueCase3List =
+  Array<CreateAutomationRequestTriggerFilterValueCase3Item | null>;
+export type CreateAutomationRequestTriggerFilterValue =
+  | string
+  | number
+  | boolean
+  | CreateAutomationRequestTriggerFilterValueCase3List;
+/** Webhook body fields the triggering event must match to enroll its member. `null` for every event. Each key is a dotted path into the trigger event's webhook `data`, such as `product.id`, and takes a value or a list of values. An event must match one value of every path. For `events.created`, paths go into one entry of the webhook's `events`. */
+export type CreateAutomationRequestTriggerFilterMap = {
+  [key: string]: CreateAutomationRequestTriggerFilterValue | null | undefined;
+};
 export interface CreateAutomationRequest {
   /** Account ID, prefixed `biz_`. Required for user credentials; otherwise defaults to the credential's account. */
   account_id?: string | undefined;
@@ -113,6 +126,8 @@ export interface CreateAutomationRequest {
   name: string;
   /** The webhook event that enrolls the member it's about, such as `payment.succeeded`. `null` for an automation that only `POST /automations/{id}/trigger` enrolls into. Fixed once the automation has been published. */
   trigger_event?: CreateAutomationRequestTriggerEvent | (string & {}) | null | undefined;
+  /** Webhook body fields the triggering event must match to enroll its member. `null` for every event. Each key is a dotted path into the trigger event's webhook `data`, such as `product.id`, and takes a value or a list of values. An event must match one value of every path. For `events.created`, paths go into one entry of the webhook's `events`. */
+  trigger_filter?: CreateAutomationRequestTriggerFilterMap | null | undefined;
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
 }
@@ -142,7 +157,8 @@ export type AutomationTriggerEvent =
   | "dispute.created"
   | "resolution_center_case.created"
   | "resolution_center_case.decided"
-  | "course_lesson_interaction.completed";
+  | "course_lesson_interaction.completed"
+  | "events.created";
 export interface Automation {
   /** ID of the account the automation belongs to, prefixed `biz_`. */
   account_id: string;
@@ -173,6 +189,8 @@ export interface Automation {
   total_enrollments_count: number;
   /** The webhook event that enrolls the member it's about, such as `payment.succeeded`. `null` for an automation that only `POST /automations/{id}/trigger` enrolls into. Fixed once the automation has been published. */
   trigger_event: AutomationTriggerEvent | null;
+  /** Webhook body fields the triggering event must match to enroll its member. `null` for every event. */
+  trigger_filter: unknown | null;
   /** When the automation was last updated, as an ISO 8601 timestamp. */
   updated_at: string;
 }
@@ -199,7 +217,8 @@ export type ListAutomationsRequestTriggerEvent =
   | "dispute.created"
   | "resolution_center_case.created"
   | "resolution_center_case.decided"
-  | "course_lesson_interaction.completed";
+  | "course_lesson_interaction.completed"
+  | "events.created";
 export type ListAutomationsRequestOrder = "created_at";
 export type ListAutomationsRequestDirection = "asc" | "desc";
 export interface ListAutomationsRequest {
@@ -270,7 +289,20 @@ export type UpdateAutomationRequestTriggerEvent =
   | "dispute.created"
   | "resolution_center_case.created"
   | "resolution_center_case.decided"
-  | "course_lesson_interaction.completed";
+  | "course_lesson_interaction.completed"
+  | "events.created";
+export type UpdateAutomationRequestTriggerFilterValueCase3Item = string | number | boolean;
+export type UpdateAutomationRequestTriggerFilterValueCase3List =
+  Array<UpdateAutomationRequestTriggerFilterValueCase3Item | null>;
+export type UpdateAutomationRequestTriggerFilterValue =
+  | string
+  | number
+  | boolean
+  | UpdateAutomationRequestTriggerFilterValueCase3List;
+/** Webhook body fields the triggering event must match to enroll its member. `null` for every event. Each key is a dotted path into the trigger event's webhook `data`, such as `product.id`, and takes a value or a list of values. An event must match one value of every path. For `events.created`, paths go into one entry of the webhook's `events`. */
+export type UpdateAutomationRequestTriggerFilterMap = {
+  [key: string]: UpdateAutomationRequestTriggerFilterValue | null | undefined;
+};
 export interface UpdateAutomationRequest {
   /** Automation ID, prefixed `ato_`. */
   id: string;
@@ -282,6 +314,8 @@ export interface UpdateAutomationRequest {
   status?: UpdateAutomationRequestStatus | (string & {}) | undefined;
   /** The webhook event that enrolls the member it's about, such as `payment.succeeded`. `null` for an automation that only `POST /automations/{id}/trigger` enrolls into. Fixed once the automation has been published. */
   trigger_event?: UpdateAutomationRequestTriggerEvent | (string & {}) | null | undefined;
+  /** Webhook body fields the triggering event must match to enroll its member. `null` for every event. Each key is a dotted path into the trigger event's webhook `data`, such as `product.id`, and takes a value or a list of values. An event must match one value of every path. For `events.created`, paths go into one entry of the webhook's `events`. */
+  trigger_filter?: UpdateAutomationRequestTriggerFilterMap | null | undefined;
 }
 export interface V1ErrorResponseError {
   /** Machine-readable reason for this specific refusal, such as `bank_warning_not_acknowledged`. Only present when the error carries one. */
@@ -302,7 +336,7 @@ export const createAutomation: API.OperationMethod<
   CreateAutomationError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<CreateAutomationRequest>,
+  input: __S(9, __c2, 1) as any as S.Schema<CreateAutomationRequest>,
   output: __S(14, __c3, 2) as any as S.Schema<Automation>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
@@ -379,7 +413,7 @@ export const listAutomations: API.PaginatedOperationMethod<
 ) as any;
 
 export type PublishAutomationError = BadRequest | Forbidden | Conflict | WhopOpError;
-/** Publish Automation Publishes the draft version: new members start on it, and the automation becomes `active`. Members already in the automation move onto it. A member stays on the same step when it's still there. When the draft removed that step, the member moves to the step that now follows the nearest earlier step the draft kept. The draft is then copied into the next draft version, whose steps get new IDs and keep their `key`. Every draft step's `issues` must be empty. When the draft has no edits since the last publish, no new version is made. Publishing then only makes a `closed` or `stopped` automation `active` again. The account must have Economic Intelligence turned on. */
+/** Publish Automation Publishes the draft version: new members start on it, and the automation becomes `active`. Members already in the automation move onto it. A member stays on the same step when it's still there. When the draft removed that step, the member moves to the step that now follows the nearest earlier step the draft kept. The draft is then copied into the next draft version, whose steps get new IDs and keep their `key`. Every draft step's `issues` must be empty. When the draft has no edits since the last publish, no new version is made. Publishing then only makes a `closed` or `stopped` automation `active` again. Publishing requires Economic Intelligence unless this is the account's copy of a Whop default. */
 export const publishAutomation: API.OperationMethod<
   PublishAutomationRequest,
   Automation,
@@ -422,7 +456,7 @@ export const updateAutomation: API.OperationMethod<
   UpdateAutomationError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5, __c1, 1) as any as S.Schema<UpdateAutomationRequest>,
+  input: __S(6, __c1, 2) as any as S.Schema<UpdateAutomationRequest>,
   output: __S(14, __c3, 2) as any as S.Schema<Automation>,
   errors: [BadRequest, Forbidden],
   serviceErrors: WhopServiceErrors,
@@ -456,6 +490,8 @@ function __c1(j: number): any {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.String));
     case 1:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
@@ -463,6 +499,7 @@ function __c1(j: number): any {
           secrets: S.optional(__S(4, __c1, 0)),
           status: S.optional(S.String),
           trigger_event: S.optional(S.NullOr(S.String)),
+          trigger_filter: S.optional(S.NullOr(__S(5, __c1, 1))),
         }).pipe(T.Http({ method: "PATCH", uri: "/automations/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateAutomationRequest" });
   }
@@ -470,11 +507,14 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           account_id: S.optional(S.String),
           name: S.String,
           trigger_event: S.optional(S.NullOr(S.String)),
+          trigger_filter: S.optional(S.NullOr(__S(8, __c2, 0))),
           idempotency_key: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
@@ -511,6 +551,7 @@ function __c3(j: number): any {
           status: S.String,
           total_enrollments_count: S.Number,
           trigger_event: S.NullOr(S.String),
+          trigger_filter: S.NullOr(S.Unknown),
           updated_at: S.String,
         }),
       ).annotate({ identifier: "Automation" });

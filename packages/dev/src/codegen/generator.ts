@@ -47,8 +47,8 @@ import {
 } from "./operations.ts";
 import {
   assertPaginationFields,
-  CORE_STRATEGY_FIELDS,
   defaultStrategyFields,
+  strategyFields,
   type PaginationField,
   validatePaginated,
 } from "./pagination.ts";
@@ -262,6 +262,14 @@ export interface PaginationProfile {
   readonly requires?: (trait: PaginatedTrait) => readonly PaginationField[];
   /** Items path fallback when the trait omits `items`. */
   readonly itemsFallback: string;
+  /**
+   * Keep the items member as optional as the model has it. By default a
+   * paginated output's items member is required; an API that leaves it out
+   * of an empty page (X omits `data` when `meta.result_count` is 0) sets
+   * this, so an empty page decodes. Core's strategies read absent items as
+   * none.
+   */
+  readonly itemsMayBeAbsent?: boolean;
   /** Output names accepted even when not modeled (delivered by the protocol). */
   readonly syntheticOutputs?: readonly string[];
   /**
@@ -1055,7 +1063,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
           profile.requires?.(pg) ??
           (profile.strategy === undefined
             ? defaultStrategyFields(pg)
-            : CORE_STRATEGY_FIELDS[profile.strategy]);
+            : strategyFields(profile.strategy, pg));
         if (fields === undefined) {
           throw new Error(
             `pagination profile "${profileName}": ${strategy} is not a core strategy; ` +
@@ -1224,8 +1232,11 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         return;
       }
 
-      // Paginated outputs always deliver their items member — required.
-      const itemsRoot = paginatedItemsRoot.get(id);
+      // Paginated outputs deliver their items member — required, unless
+      // the profile says an empty page leaves it out.
+      const itemsRoot = outputProfile.get(id)?.itemsMayBeAbsent
+        ? undefined
+        : paginatedItemsRoot.get(id);
       const allInfos = memberInfos(d, id).map((info) =>
         info.tsName === itemsRoot ? { ...info, required: true } : info,
       );

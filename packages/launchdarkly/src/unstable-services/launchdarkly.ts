@@ -6550,7 +6550,7 @@ export type PostEnvironmentReleasePlanError =
   | NotFound
   | Conflict
   | LaunchDarklyOpError;
-/** Create a release plan Create a new release plan for the specified environment. */
+/** Create a release plan Create a new release plan for the specified environment. Returns `400` when the account is not entitled to the plan: the plan has more than one phase, and audience phases are not available for the account; the plan has more phases than the account's phase limit; or the plan has metrics or metric groups, and the account has reached its Release Guardian limit. */
 export const postEnvironmentReleasePlan: API.OperationMethod<
   PostEnvironmentReleasePlanRequest,
   EnvironmentReleasePlan,
@@ -6590,7 +6590,7 @@ export type PutDefaultEnvironmentReleasePlanError =
   | Forbidden
   | NotFound
   | LaunchDarklyOpError;
-/** Set the default release plan Set the plan with the given key as the environment's default, atomically replacing whatever was default before. Each plan whose default flag changes has its version incremented by 1. Idempotent: setting the current default again changes nothing. Rejects a key that is not an active plan in the environment, or a plan that has no randomization unit. */
+/** Set the default release plan Set the plan with the given key as the environment's default, atomically replacing whatever was default before. Each plan whose default flag changes has its version incremented by 1. Idempotent: setting the current default again changes nothing. Rejects a key that is not an active plan in the environment, or a plan that has no randomization unit. Also returns `400` when the account is not entitled to the plan, with the same rules as creating a release plan. Clearing the default always works. */
 export const putDefaultEnvironmentReleasePlan: API.OperationMethod<
   PutDefaultEnvironmentReleasePlanRequest,
   EnvironmentReleasePlan,
@@ -6613,7 +6613,7 @@ export type PutEnvironmentReleasePlanError =
   | NotFound
   | Conflict
   | LaunchDarklyOpError;
-/** Update a release plan Replace a release plan's configuration. This is a full replace, not a merge: the plan's phases, steps, clauses, and metrics become exactly what the request specifies, and anything omitted is removed. The plan's key and environment are immutable, and its version increments by 1 on every successful update. The request's version is an optional optimistic lock: when present it must match the plan's current version, and on mismatch the request is rejected with 409 and no changes are applied, meaning the plan was edited since it was read; get the plan again and retry with its current version. When omitted the update applies unconditionally to the plan currently holding the key. A release already started from the plan is not affected. */
+/** Update a release plan Replace a release plan's configuration. This is a full replace, not a merge: the plan's phases, steps, clauses, and metrics become exactly what the request specifies, and anything omitted is removed. The plan's key and environment are immutable, and its version increments by 1 on every successful update. The request's version is an optional optimistic lock: when present it must match the plan's current version, and on mismatch the request is rejected with 409 and no changes are applied, meaning the plan was edited since it was read; get the plan again and retry with its current version. When omitted the update applies unconditionally to the plan currently holding the key. A release already started from the plan is not affected. Returns `400` when the account is not entitled to the replacement configuration, with the same rules as creating a release plan. */
 export const putEnvironmentReleasePlan: API.OperationMethod<
   PutEnvironmentReleasePlanRequest,
   EnvironmentReleasePlan,

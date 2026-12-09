@@ -153,11 +153,27 @@ export interface CreateAimerceExternalAccount {
   /** The platform to create the external account on. */
   platform: CreateAimerceExternalAccountPlatform;
 }
+/** The platform to create the external account on. */
+export type CreateShopifyExternalAccountPlatform = "shopify";
+/** Connects the account's Shopify store with the client ID and secret of an app the merchant created for their own store, so Whop can read its Shopify Payments history. The app needs the `read_shopify_payments_accounts`, `read_shopify_payments_payouts` and `read_shopify_payments_disputes` scopes; `read_orders` is optional and lets Whop leave out disputes on test orders. Requires the `payout:account:update` scope instead of `social_account:create`. */
+export interface CreateShopifyExternalAccount {
+  /** The account ID, prefixed `biz_`. For an account-scoped API key, omit this field to use its account. */
+  account_id?: string | undefined;
+  /** The client ID of the merchant's Shopify app. */
+  client_id: string;
+  /** The client secret of the merchant's Shopify app. Whop checks it with Shopify before connecting and never returns it. Connecting again replaces the saved secret. */
+  client_secret: string | Redacted.Redacted<string>;
+  /** The platform to create the external account on. */
+  platform: CreateShopifyExternalAccountPlatform;
+  /** The store's URL, admin URL or myshopify.com handle. */
+  store_url: string;
+}
 export type CreateExternalAccountRequestBody =
   | CreateFacebookExternalAccount
   | CreateTiktokExternalAccount
   | CreateKlaviyoExternalAccount
-  | CreateAimerceExternalAccount;
+  | CreateAimerceExternalAccount
+  | CreateShopifyExternalAccount;
 export interface CreateExternalAccountRequest {
   body: CreateExternalAccountRequestBody;
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
@@ -177,7 +193,8 @@ export type ExternalAccountParentPlatform =
   | "klaviyo"
   | "quickbooks"
   | "aimerce"
-  | "stripe";
+  | "stripe"
+  | "shopify";
 export interface ExternalAccountParent {
   /** The platform-specific ID for the parent external account. */
   external_id: string | null;
@@ -206,7 +223,8 @@ export type ExternalAccountPlatform =
   | "klaviyo"
   | "quickbooks"
   | "aimerce"
-  | "stripe";
+  | "stripe"
+  | "shopify";
 export type ExternalAccountScopesList = Array<string>;
 export interface ExternalAccount {
   /** Connection health of the external account. `reconnect_required` means the platform refused Whop's access, and the owner must connect the account again. `active` means Whop has not seen a refusal. Whop checks only Stripe connections for a refusal. `null` when Whop holds no access for the account, for example a claimed profile. */
@@ -260,7 +278,8 @@ export type ListExternalAccountsRequestPlatform =
   | "klaviyo"
   | "quickbooks"
   | "aimerce"
-  | "stripe";
+  | "stripe"
+  | "shopify";
 export type ListExternalAccountsRequestTrustLevel =
   | "oauth"
   | "api_key"
@@ -279,7 +298,7 @@ export interface ListExternalAccountsRequest {
   account_id?: string | undefined;
   /** The User that the external accounts are connected to. Provide either this or account_id. */
   user_id?: string | undefined;
-  /** Only return external accounts for the platform that is specified. An `aimerce` account is returned only with this filter, which requires the `company:manage_checkout` scope instead of `social_account:read`. A `stripe` account is also returned only with this filter, which requires the `payout:account:update` scope. */
+  /** Only return external accounts for the platform that is specified. An `aimerce` account is returned only with this filter, which requires the `company:manage_checkout` scope instead of `social_account:read`. A `stripe` or `shopify` account is also returned only with this filter, which requires the `payout:account:update` scope. */
   platform?: ListExternalAccountsRequestPlatform | (string & {}) | undefined;
   /** Only return external accounts linked with this trust level, such as `oauth` for accounts connected through OAuth. */
   trust_level?: ListExternalAccountsRequestTrustLevel | (string & {}) | undefined;

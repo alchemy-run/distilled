@@ -452,7 +452,7 @@ export interface CustomEvidenceRequest {
   /** Whether this document contains sensitive data and needs more restrictive read access */
   isRestricted: boolean;
 }
-/** Framework codes this request addresses. An empty array if no framework codes are associated. */
+/** Framework codes this request addresses. Omit or pass an empty array if no framework codes are associated. */
 export type CreateInformationRequestRequestFrameworkCodesList = Array<string>;
 /** Control IDs to link directly to this request, beyond those automatically mapped from framework codes. Each must be the `id` of an existing control in the customer's organization (the identifier returned by the controls endpoints). Unknown IDs and controls without an active mapping to a framework in the audit are skipped. Omit or pass an empty array for no direct control links. */
 export type CreateInformationRequestRequestAdditionalControlIdsList = Array<string>;
@@ -466,8 +466,8 @@ export interface CreateInformationRequestRequest {
   requestType: InformationRequestType | (string & {});
   /** Detailed description explaining what evidence is needed. Helps the customer understand what to submit. Optional. */
   description?: string | null | undefined;
-  /** Framework codes this request addresses. An empty array if no framework codes are associated. */
-  frameworkCodes: CreateInformationRequestRequestFrameworkCodesList;
+  /** Framework codes this request addresses. Omit or pass an empty array if no framework codes are associated. */
+  frameworkCodes?: CreateInformationRequestRequestFrameworkCodesList | undefined;
   /** How frequently this request recurs. Null or omitted for one-time requests. */
   cadence?: InformationRequestCadence | (string & {}) | null | undefined;
   /** Deadline for fulfilling this request. Null or omitted if no deadline. Format: ISO 8601 UTC timestamp. */
@@ -3430,7 +3430,7 @@ function __c4(j: number): any {
           title: S.String,
           requestType: S.String,
           description: S.optional(S.NullOr(S.String)),
-          frameworkCodes: __S(1664, __c52, 0),
+          frameworkCodes: S.optional(__S(1664, __c52, 0)),
           cadence: S.optional(S.NullOr(S.String)),
           dueDate: S.optional(S.NullOr(S.String)),
           evidenceCaptureDate: S.optional(S.NullOr(S.String)),

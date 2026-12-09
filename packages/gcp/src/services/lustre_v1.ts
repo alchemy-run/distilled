@@ -89,41 +89,62 @@ export interface CancelProjectsLocationsOperationsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface GoogleProtobufEmpty {}
-export type DynamicTierOptionsModeEnum = "MODE_UNSPECIFIED" | "DISABLED" | "DEFAULT_CACHE";
-/** Dynamic tier options for a Managed Lustre instance. */
-export interface DynamicTierOptions {
-  /** Required. Immutable. The dynamic tier mode of the instance. */
-  mode?: DynamicTierOptionsModeEnum | (string & {}) | undefined;
+/** Represents a scheduled maintenance event. */
+export interface MaintenanceSchedule {
+  /** Output only. The scheduled end time for the maintenance. */
+  endTime?: string | undefined;
+  /** Output only. The scheduled start time for the maintenance. */
+  startTime?: string | undefined;
 }
 export type StringMap = { [key: string]: string | undefined };
-export type WeeklyMaintenanceWindowDayOfWeekEnum =
-  | "DAY_OF_WEEK_UNSPECIFIED"
-  | "MONDAY"
-  | "TUESDAY"
-  | "WEDNESDAY"
-  | "THURSDAY"
-  | "FRIDAY"
-  | "SATURDAY"
-  | "SUNDAY";
+export type InstanceStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "ACTIVE"
+  | "CREATING"
+  | "DELETING"
+  | "UPGRADING"
+  | "REPAIRING"
+  | "STOPPED"
+  | "UPDATING"
+  | "SUSPENDED";
+export type AccessRuleSquashModeEnum = "SQUASH_MODE_UNSPECIFIED" | "NO_SQUASH" | "ROOT_SQUASH";
+export type StringList = Array<string>;
+/** A single policy group with IP-based access rules for the Managed Lustre instance. */
+export interface AccessRule {
+  /** Required. Squash mode for the access rule. */
+  squashMode?: AccessRuleSquashModeEnum | (string & {}) | undefined;
+  /** Required. The IP address ranges to which to apply this access rule. Accepts non-overlapping CIDR ranges (e.g., `192.168.1.0/24`) and IP addresses (e.g., `192.168.1.0`). */
+  ipAddressRanges?: StringList | undefined;
+  /** Required. The name of the access rule policy group. Must be 16 characters or less and include only alphanumeric characters or underscores. */
+  name?: string | undefined;
+}
+export type AccessRuleList = Array<AccessRule>;
+export type AccessRulesOptionsDefaultSquashModeEnum =
+  | "SQUASH_MODE_UNSPECIFIED"
+  | "NO_SQUASH"
+  | "ROOT_SQUASH";
+/** IP-based access rules for the Managed Lustre instance. These options define the root user squash configuration. */
+export interface AccessRulesOptions {
+  /** Optional. The user squash UID for the default access rule. This user squash UID applies to all root users connecting from clients that are not matched by any of the access rules. If not set, the default is 0 (no UID squash). */
+  defaultSquashUid?: number | undefined;
+  /** Optional. The user squash GID for the default access rule. This user squash GID applies to all root users connecting from clients that are not matched by any of the access rules. If not set, the default is 0 (no GID squash). */
+  defaultSquashGid?: number | undefined;
+  /** Optional. The access rules for the instance. */
+  accessRules?: AccessRuleList | undefined;
+  /** Required. The squash mode for the default access rule. */
+  defaultSquashMode?: AccessRulesOptionsDefaultSquashModeEnum | (string & {}) | undefined;
+}
 /** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
 export interface TimeOfDay {
-  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
-  seconds?: number | undefined;
-  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
-  hours?: number | undefined;
   /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
   minutes?: number | undefined;
+  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
+  hours?: number | undefined;
+  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
+  seconds?: number | undefined;
   /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
   nanos?: number | undefined;
 }
-/** Weekly time window in which maintenance updates may occur. Duration of the window is currently fixed at 1 hour. Time zone is UTC. */
-export interface WeeklyMaintenanceWindow {
-  /** Required. Day of the week for the maintenance window. */
-  dayOfWeek?: WeeklyMaintenanceWindowDayOfWeekEnum | (string & {}) | undefined;
-  /** Required. Start time of the maintenance window in UTC time zone. */
-  startTime?: TimeOfDay | undefined;
-}
-export type WeeklyMaintenanceWindowList = Array<WeeklyMaintenanceWindow>;
 /** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
 export interface Lustre_Date {
   /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
@@ -135,157 +156,136 @@ export interface Lustre_Date {
 }
 /** Exclusion period when maintenance updates should not occur. An exclusion window can be in either of the following two formats: * Non-recurring : A full date, with non-zero year, month and day values. * Recurring : A month and day value, with a zero year. Time zone is UTC. */
 export interface MaintenanceExclusionWindow {
+  /** Required. Time in UTC when the exclusion window starts on `start_date` and ends on `end_date`. This can be: * Full time OR * All zeros for 00:00:00 UTC. */
+  time?: TimeOfDay | undefined;
   /** Required. End date of the exclusion period in UTC time zone. This date is inclusive. */
   endDate?: Lustre_Date | undefined;
   /** Required. Start date of the exclusion period in UTC time zone. This date is inclusive. */
   startDate?: Lustre_Date | undefined;
-  /** Required. Time in UTC when the exclusion window starts on `start_date` and ends on `end_date`. This can be: * Full time OR * All zeros for 00:00:00 UTC. */
-  time?: TimeOfDay | undefined;
 }
 export type MaintenanceExclusionWindowList = Array<MaintenanceExclusionWindow>;
+export type WeeklyMaintenanceWindowDayOfWeekEnum =
+  | "DAY_OF_WEEK_UNSPECIFIED"
+  | "MONDAY"
+  | "TUESDAY"
+  | "WEDNESDAY"
+  | "THURSDAY"
+  | "FRIDAY"
+  | "SATURDAY"
+  | "SUNDAY";
+/** Weekly time window in which maintenance updates may occur. Duration of the window is currently fixed at 1 hour. Time zone is UTC. */
+export interface WeeklyMaintenanceWindow {
+  /** Required. Start time of the maintenance window in UTC time zone. */
+  startTime?: TimeOfDay | undefined;
+  /** Required. Day of the week for the maintenance window. */
+  dayOfWeek?: WeeklyMaintenanceWindowDayOfWeekEnum | (string & {}) | undefined;
+}
+export type WeeklyMaintenanceWindowList = Array<WeeklyMaintenanceWindow>;
 /** Defines a maintenance policy for a resource. */
 export interface MaintenancePolicy {
-  /** Required. The weekly maintenance windows for the instance. Currently limited to 1 window. */
-  weeklyMaintenanceWindows?: WeeklyMaintenanceWindowList | undefined;
   /** Optional. The exclusion windows for the instance. Currently limited to 1 window. */
   maintenanceExclusionWindow?: MaintenanceExclusionWindowList | undefined;
+  /** Required. The weekly maintenance windows for the instance. Currently limited to 1 window. */
+  weeklyMaintenanceWindows?: WeeklyMaintenanceWindowList | undefined;
 }
-export type AccessRulesOptionsDefaultSquashModeEnum =
-  | "SQUASH_MODE_UNSPECIFIED"
-  | "NO_SQUASH"
-  | "ROOT_SQUASH";
-export type StringList = Array<string>;
-export type AccessRuleSquashModeEnum = "SQUASH_MODE_UNSPECIFIED" | "NO_SQUASH" | "ROOT_SQUASH";
-/** A single policy group with IP-based access rules for the Managed Lustre instance. */
-export interface AccessRule {
-  /** Required. The name of the access rule policy group. Must be 16 characters or less and include only alphanumeric characters or underscores. */
-  name?: string | undefined;
-  /** Required. The IP address ranges to which to apply this access rule. Accepts non-overlapping CIDR ranges (e.g., `192.168.1.0/24`) and IP addresses (e.g., `192.168.1.0`). */
-  ipAddressRanges?: StringList | undefined;
-  /** Required. Squash mode for the access rule. */
-  squashMode?: AccessRuleSquashModeEnum | (string & {}) | undefined;
+export type DynamicTierOptionsModeEnum = "MODE_UNSPECIFIED" | "DISABLED" | "DEFAULT_CACHE";
+/** Dynamic tier options for a Managed Lustre instance. */
+export interface DynamicTierOptions {
+  /** Required. Immutable. The dynamic tier mode of the instance. */
+  mode?: DynamicTierOptionsModeEnum | (string & {}) | undefined;
 }
-export type AccessRuleList = Array<AccessRule>;
-/** IP-based access rules for the Managed Lustre instance. These options define the root user squash configuration. */
-export interface AccessRulesOptions {
-  /** Optional. The user squash GID for the default access rule. This user squash GID applies to all root users connecting from clients that are not matched by any of the access rules. If not set, the default is 0 (no GID squash). */
-  defaultSquashGid?: number | undefined;
-  /** Required. The squash mode for the default access rule. */
-  defaultSquashMode?: AccessRulesOptionsDefaultSquashModeEnum | (string & {}) | undefined;
-  /** Optional. The access rules for the instance. */
-  accessRules?: AccessRuleList | undefined;
-  /** Optional. The user squash UID for the default access rule. This user squash UID applies to all root users connecting from clients that are not matched by any of the access rules. If not set, the default is 0 (no UID squash). */
-  defaultSquashUid?: number | undefined;
-}
-/** Represents a scheduled maintenance event. */
-export interface MaintenanceSchedule {
-  /** Output only. The scheduled end time for the maintenance. */
-  endTime?: string | undefined;
-  /** Output only. The scheduled start time for the maintenance. */
-  startTime?: string | undefined;
-}
-export type InstanceStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "ACTIVE"
-  | "CREATING"
-  | "DELETING"
-  | "UPGRADING"
-  | "REPAIRING"
-  | "STOPPED"
-  | "UPDATING"
-  | "SUSPENDED";
 /** A Managed Lustre instance. */
 export interface Instance {
-  /** Optional. Immutable. The Cloud KMS key name to use for data encryption. If not set, the instance will use Google-managed encryption keys. If set, the instance will use customer-managed encryption keys. The key must be in the same region as the instance. The key format is: projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{key} */
-  kmsKey?: string | undefined;
-  /** Optional. The throughput of the instance in MBps per TiB. Valid values are 0, 125, 250, 500, 1000. See [Performance tiers](https://docs.cloud.google.com/managed-lustre/docs/performance-tiers) for more information. If the instance is using the Dynamic tier, this field must not be set or must be set to zero. */
-  perUnitStorageThroughput?: string | undefined;
-  /** Optional. Immutable. Specifies whether the instance is on the Dynamic tier. See [Performance tiers](https://docs.cloud.google.com/managed-lustre/docs/performance-tiers) for more information. */
-  dynamicTierOptions?: DynamicTierOptions | undefined;
-  /** Output only. Timestamp when the instance was last updated. */
-  updateTime?: string | undefined;
-  /** Output only. Mount point of the instance in the format `IP_ADDRESS@tcp:/FILESYSTEM`. */
-  mountPoint?: string | undefined;
-  /** Optional. Labels as key value pairs. */
-  labels?: StringMap | undefined;
-  /** Output only. The version that this instance can be upgraded to. If this field is empty, the instance is already running the latest available release. */
-  availableVersion?: string | undefined;
-  /** Optional. The maintenance policy for the instance to determine when to allow or exclude the instance from maintenance updates. */
-  maintenancePolicy?: MaintenancePolicy | undefined;
-  /** Required. Immutable. The full name of the VPC network to which the instance is connected. Must be in the format `projects/{project_id}/global/networks/{network_name}`. */
-  network?: string | undefined;
-  /** Optional. A user-readable description of the instance. */
-  description?: string | undefined;
-  /** Identifier. The name of the instance. */
-  name?: string | undefined;
+  /** Output only. Date and time of upcoming maintenance for the instance, if a maintenance policy is set. */
+  upcomingMaintenanceSchedule?: MaintenanceSchedule | undefined;
+  /** Required. Immutable. The filesystem name for this instance. This name is used by client-side tools, including when mounting the instance. Must be eight characters or less and can only contain letters and numbers. */
+  filesystem?: string | undefined;
   /** Output only. Timestamp when the instance was created. */
   createTime?: string | undefined;
-  /** Optional. The target version for the instance. To trigger an upgrade, specify a version listed in `available_version`, or `latest` for the newest version. */
-  targetVersion?: string | undefined;
-  /** Required. The storage capacity of the instance in gibibytes (GiB). Allowed values depend on the `per_unit_storage_throughput`. See [Performance tiers](https://docs.cloud.google.com/managed-lustre/docs/performance-tiers) for specific minimums, maximums, and step sizes for each performance tier. */
-  capacityGib?: string | undefined;
   /** Output only. The software release version currently running on the instance. */
   effectiveVersion?: string | undefined;
   /** Output only. The reason why the instance is in a certain state (e.g. SUSPENDED). */
   stateReason?: string | undefined;
-  /** Optional. Deprecated: No longer required for GKE instance creation. Indicates whether you want to enable support for GKE clients. By default, GKE clients are not supported. */
-  gkeSupportEnabled?: boolean | undefined;
+  /** Required. The storage capacity of the instance in gibibytes (GiB). Allowed values depend on the `per_unit_storage_throughput`. See [Performance tiers](https://docs.cloud.google.com/managed-lustre/docs/performance-tiers) for specific minimums, maximums, and step sizes for each performance tier. */
+  capacityGib?: string | undefined;
+  /** Optional. Labels as key value pairs. */
+  labels?: StringMap | undefined;
+  /** Output only. The state of the instance. */
+  state?: InstanceStateEnum | (string & {}) | undefined;
+  /** Identifier. The name of the instance. */
+  name?: string | undefined;
   /** Output only. Unique ID of the resource. This is unrelated to the access rules which allow specifying the root squash uid. */
   uid?: string | undefined;
   /** Optional. The access rules options for the instance. */
   accessRulesOptions?: AccessRulesOptions | undefined;
-  /** Output only. Date and time of upcoming maintenance for the instance, if a maintenance policy is set. */
-  upcomingMaintenanceSchedule?: MaintenanceSchedule | undefined;
-  /** Output only. The state of the instance. */
-  state?: InstanceStateEnum | (string & {}) | undefined;
+  /** Optional. The maintenance policy for the instance to determine when to allow or exclude the instance from maintenance updates. */
+  maintenancePolicy?: MaintenancePolicy | undefined;
+  /** Output only. The version that this instance can be upgraded to. If this field is empty, the instance is already running the latest available release. */
+  availableVersion?: string | undefined;
+  /** Optional. The throughput of the instance in MBps per TiB. Valid values are 0, 125, 250, 500, 1000. See [Performance tiers](https://docs.cloud.google.com/managed-lustre/docs/performance-tiers) for more information. If the instance is using the Dynamic tier, this field must not be set or must be set to zero. */
+  perUnitStorageThroughput?: string | undefined;
+  /** Optional. Immutable. Specifies whether the instance is on the Dynamic tier. See [Performance tiers](https://docs.cloud.google.com/managed-lustre/docs/performance-tiers) for more information. */
+  dynamicTierOptions?: DynamicTierOptions | undefined;
+  /** Required. Immutable. The full name of the VPC network to which the instance is connected. Must be in the format `projects/{project_id}/global/networks/{network_name}`. */
+  network?: string | undefined;
   /** Optional. The placement policy name for the instance in the format of projects/{project}/locations/{location}/resourcePolicies/{resource_policy} */
   placementPolicy?: string | undefined;
-  /** Required. Immutable. The filesystem name for this instance. This name is used by client-side tools, including when mounting the instance. Must be eight characters or less and can only contain letters and numbers. */
-  filesystem?: string | undefined;
+  /** Optional. A user-readable description of the instance. */
+  description?: string | undefined;
+  /** Output only. Mount point of the instance in the format `IP_ADDRESS@tcp:/FILESYSTEM`. */
+  mountPoint?: string | undefined;
+  /** Optional. The target version for the instance. To trigger an upgrade, specify a version listed in `available_version`, or `latest` for the newest version. */
+  targetVersion?: string | undefined;
+  /** Optional. Deprecated: No longer required for GKE instance creation. Indicates whether you want to enable support for GKE clients. By default, GKE clients are not supported. */
+  gkeSupportEnabled?: boolean | undefined;
+  /** Output only. Timestamp when the instance was last updated. */
+  updateTime?: string | undefined;
+  /** Optional. Immutable. The Cloud KMS key name to use for data encryption. If not set, the instance will use Google-managed encryption keys. If set, the instance will use customer-managed encryption keys. The key must be in the same region as the instance. The key format is: projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{key} */
+  kmsKey?: string | undefined;
 }
 export interface CreateProjectsLocationsInstancesRequest extends Instance {
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
-  /** Required. The instance's project and location, in the format `projects/{project}/locations/{location}`. Locations map to Google Cloud zones; for example, `us-west1-b`. */
-  parent: string;
   /** Required. The name of the Managed Lustre instance. * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter. */
   instanceId?: string | undefined;
+  /** Required. The instance's project and location, in the format `projects/{project}/locations/{location}`. Locations map to Google Cloud zones; for example, `us-west1-b`. */
+  parent: string;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
 }
 export type DirectoryPolicyStateEnum = "STATE_UNSPECIFIED" | "CREATING" | "ACTIVE" | "DELETING";
 /** A directory policy for a Managed Lustre instance. */
 export interface DirectoryPolicy {
   /** Output only. The current state of the directory policy. */
   state?: DirectoryPolicyStateEnum | (string & {}) | undefined;
-  /** Output only. Unique ID of the resource. */
-  uid?: string | undefined;
   /** Required. Immutable. The lustre instance filesystem full path of the directory. It must start with a slash. e.g. /lustre/testFolder */
   directoryPath?: string | undefined;
   /** Output only. The lustre project ID assigned for the directory by the service. This read-only ID can be used to manage quotas. See more details in https://docs.cloud.google.com/managed-lustre/docs/file-system-quotas#set_quotas */
   lustreProjectId?: string | undefined;
+  /** Output only. Unique ID of the resource. */
+  uid?: string | undefined;
   /** Immutable. Identifier. The resource name of the directory policy. DirectoryPolicy names have the form `projects/{project}/locations/{location}/instances/{instance}/directoryPolicies/{id}`. {id} is user provided. */
   name?: string | undefined;
 }
@@ -295,12 +295,6 @@ export interface CreateProjectsLocationsInstancesDirectoryPoliciesRequest extend
   /** Required. The ID for the DirectoryPolicy to create. */
   directoryPolicyId?: string | undefined;
 }
-/** Specifies a Cloud Storage bucket and, optionally, a path inside the bucket. */
-export interface GcsPath {
-  /** Required. The URI to a Cloud Storage bucket, or a path within a bucket, using the format `gs:////`. If a path inside the bucket is specified, it must end with a forward slash (`/`). */
-  uri?: string | undefined;
-}
-export type MirrorDirectionEnum = "DIRECTION_UNSPECIFIED" | "FROM_CLOUD_STORAGE";
 export type MirrorStateEnum =
   | "STATE_UNSPECIFIED"
   | "CREATING"
@@ -308,6 +302,12 @@ export type MirrorStateEnum =
   | "DELETING"
   | "ACTIVE"
   | "SUSPENDED";
+export type MirrorDirectionEnum = "DIRECTION_UNSPECIFIED" | "FROM_CLOUD_STORAGE";
+/** Specifies a Cloud Storage bucket and, optionally, a path inside the bucket. */
+export interface GcsPath {
+  /** Required. The URI to a Cloud Storage bucket, or a path within a bucket, using the format `gs:////`. If a path inside the bucket is specified, it must end with a forward slash (`/`). */
+  uri?: string | undefined;
+}
 /** The root directory path to the Lustre file system. */
 export interface LustrePath {
   /** Optional. The root directory path to the Managed Lustre file system. Must start with `/`. Default is `/`. If you're importing data into Managed Lustre, any path other than the default must already exist on the file system. */
@@ -315,42 +315,42 @@ export interface LustrePath {
 }
 /** Represents a Cloud Storage mirror. */
 export interface Mirror {
-  /** Output only. [Output only] Create time stamp. */
-  createTime?: string | undefined;
-  /** Required. Immutable. The URI to a Cloud Storage bucket, or a path within a bucket, using the format `gs://{BUCKET_NAME}/{OPTIONAL_PATH}/`. If a path inside the bucket is specified, it must end with a forward slash (`/`). */
-  gcsPath?: GcsPath | undefined;
-  /** Required. Immutable. Represents the direction of the mirror. */
-  direction?: MirrorDirectionEnum | (string & {}) | undefined;
-  /** Optional. If `true`, files are not deleted from Managed Lustre when the source files are deleted from Cloud Storage. Default is `false`. */
-  deletedFilesRetained?: boolean | undefined;
-  /** Optional. Description of the mirror. */
-  description?: string | undefined;
-  /** Identifier. Name of the mirror. Format: `projects/{project}/locations/{location}/instances/{instance}/mirrors/{mirror}` */
-  name?: string | undefined;
-  /** Output only. [Output only] The current state of the mirror. */
-  state?: MirrorStateEnum | (string & {}) | undefined;
-  /** Output only. [Output only] Update time stamp. */
-  updateTime?: string | undefined;
-  /** Optional. Labels to apply to the mirror. */
-  labels?: StringMap | undefined;
-  /** Required. Immutable. The Managed Lustre directory to mirror to. Must be an absolute path starting with `/`, for example `/data` or `/data/subdir`. Defaults to the root directory, `/`. If the specified directory doesn't exist, it is created. */
-  lustrePath?: LustrePath | undefined;
   /** Output only. Unique ID of the resource. */
   uid?: string | undefined;
+  /** Optional. Description of the mirror. */
+  description?: string | undefined;
+  /** Output only. [Output only] Update time stamp. */
+  updateTime?: string | undefined;
+  /** Output only. [Output only] The current state of the mirror. */
+  state?: MirrorStateEnum | (string & {}) | undefined;
+  /** Required. Immutable. Represents the direction of the mirror. */
+  direction?: MirrorDirectionEnum | (string & {}) | undefined;
+  /** Required. Immutable. The URI to a Cloud Storage bucket, or a path within a bucket, using the format `gs://{BUCKET_NAME}/{OPTIONAL_PATH}/`. If a path inside the bucket is specified, it must end with a forward slash (`/`). */
+  gcsPath?: GcsPath | undefined;
+  /** Required. Immutable. The Managed Lustre directory to mirror to. Must be an absolute path starting with `/`, for example `/data` or `/data/subdir`. Defaults to the root directory, `/`. If the specified directory doesn't exist, it is created. */
+  lustrePath?: LustrePath | undefined;
+  /** Optional. If `true`, files are not deleted from Managed Lustre when the source files are deleted from Cloud Storage. Default is `false`. */
+  deletedFilesRetained?: boolean | undefined;
+  /** Identifier. Name of the mirror. Format: `projects/{project}/locations/{location}/instances/{instance}/mirrors/{mirror}` */
+  name?: string | undefined;
+  /** Output only. [Output only] Create time stamp. */
+  createTime?: string | undefined;
+  /** Optional. Labels to apply to the mirror. */
+  labels?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsInstancesMirrorsRequest extends Mirror {
-  /** Optional. The unique ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate mirrors for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate mirrors. The request ID must be a valid UUID version 4 with the exception that zero UUID is not supported (`00000000-0000-0000-0000-000000000000`). This request is only idempotent if a `request_id` is provided. */
-  requestId?: string | undefined;
   /** Required. The ID to use for the mirror. * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter. The ID cannot be changed after the mirror is created. */
   mirrorId?: string | undefined;
+  /** Optional. The unique ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate mirrors for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate mirrors. The request ID must be a valid UUID version 4 with the exception that zero UUID is not supported (`00000000-0000-0000-0000-000000000000`). This request is only idempotent if a `request_id` is provided. */
+  requestId?: string | undefined;
   /** Required. Parent instance resource where the mirror will be created, in the format: `projects/{project}/locations/{location}/instances/{instance}` */
   parent: string;
 }
 export interface DeleteProjectsLocationsInstancesRequest {
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Optional. If set to true, any sub-resources from this instance will also be deleted. Otherwise, the request will only work if the instance has no sub-resources. */
   force?: boolean | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Required. The resource name of the instance to delete, in the format `projects/{projectId}/locations/{location}/instances/{instanceId}`. */
   name: string;
 }
@@ -359,10 +359,10 @@ export interface DeleteProjectsLocationsInstancesDirectoryPoliciesRequest {
   name: string;
 }
 export interface DeleteProjectsLocationsInstancesMirrorsRequest {
-  /** Optional. The unique ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in the same delete request being executed for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. The request ID must be a valid UUID version 4 with the exception that zero UUID is not supported (`00000000-0000-0000-0000-000000000000`). This request is only idempotent if a `request_id` is provided. */
-  requestId?: string | undefined;
   /** Required. Name of the mirror to delete, in the format: `projects/{project}/locations/{location}/instances/{instance}/mirrors/{mirror}` */
   name: string;
+  /** Optional. The unique ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in the same delete request being executed for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. The request ID must be a valid UUID version 4 with the exception that zero UUID is not supported (`00000000-0000-0000-0000-000000000000`). This request is only idempotent if a `request_id` is provided. */
+  requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsOperationsRequest {
   /** The name of the operation resource to be deleted. */
@@ -372,23 +372,44 @@ export interface DeleteProjectsLocationsOperationsRequest {
 export interface ExportDataRequest {
   /** Optional. UUID to identify requests. */
   requestId?: string | undefined;
-  /** The root directory path to the Managed Lustre file system. Must start with `/`. Default is `/`. */
-  lustrePath?: LustrePath | undefined;
   /** The URI to a Cloud Storage bucket, or a path within a bucket, using the format `gs:////`. If a path inside the bucket is specified, it must end with a forward slash (`/`). */
   gcsPath?: GcsPath | undefined;
   /** Optional. User-specified service account used to perform the transfer. If unspecified, the Managed Lustre service agent is used. The caller must have the `iam.serviceAccounts.actAs` permission (`roles/iam.serviceAccountUser`) on the specified service account. When IAM-based access control (`iam_access_control_enabled`) is enabled on the instance, specifying a custom service account is mandatory. Use one of the following formats: * `{EMAIL_ADDRESS_OR_UNIQUE_ID}` * `projects/{PROJECT_ID}/serviceAccounts/{EMAIL_ADDRESS_OR_UNIQUE_ID}` * `projects/-/serviceAccounts/{EMAIL_ADDRESS_OR_UNIQUE_ID}` */
   serviceAccount?: string | undefined;
+  /** The root directory path to the Managed Lustre file system. Must start with `/`. Default is `/`. */
+  lustrePath?: LustrePath | undefined;
 }
 export interface ExportDataProjectsLocationsInstancesRequest extends ExportDataRequest {
   /** Required. The name of the Managed Lustre instance in the format `projects/{project}/locations/{location}/instances/{instance}`. */
   name: string;
 }
 export interface GetIamPolicyProjectsLocationsInstancesRequest {
-  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
-  resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
+  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
+  resource: string;
 }
+export type AuditLogConfigLogTypeEnum =
+  | "LOG_TYPE_UNSPECIFIED"
+  | "ADMIN_READ"
+  | "DATA_WRITE"
+  | "DATA_READ";
+/** Provides the configuration for logging a type of permissions. Example: { "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] } This enables 'DATA_READ' and 'DATA_WRITE' logging, while exempting jose@example.com from DATA_READ logging. */
+export interface AuditLogConfig {
+  /** Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members. */
+  exemptedMembers?: StringList | undefined;
+  /** The log type that this config enables. */
+  logType?: AuditLogConfigLogTypeEnum | (string & {}) | undefined;
+}
+export type AuditLogConfigList = Array<AuditLogConfig>;
+/** Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both `allServices` and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. Example Policy with multiple AuditConfigs: { "audit_configs": [ { "service": "allServices", "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" }, { "log_type": "ADMIN_READ" } ] }, { "service": "sampleservice.googleapis.com", "audit_log_configs": [ { "log_type": "DATA_READ" }, { "log_type": "DATA_WRITE", "exempted_members": [ "user:aliya@example.com" ] } ] } ] } For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts `jose@example.com` from DATA_READ logging, and `aliya@example.com` from DATA_WRITE logging. */
+export interface AuditConfig {
+  /** The configuration for logging of each type of permission. */
+  auditLogConfigs?: AuditLogConfigList | undefined;
+  /** Specifies a service that will be enabled for audit logging. For example, `storage.googleapis.com`, `cloudsql.googleapis.com`. `allServices` is a special value that covers all services. */
+  service?: string | undefined;
+}
+export type AuditConfigList = Array<AuditConfig>;
 /** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
 export interface Expr {
   /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
@@ -410,37 +431,16 @@ export interface Binding {
   role?: string | undefined;
 }
 export type BindingList = Array<Binding>;
-export type AuditLogConfigLogTypeEnum =
-  | "LOG_TYPE_UNSPECIFIED"
-  | "ADMIN_READ"
-  | "DATA_WRITE"
-  | "DATA_READ";
-/** Provides the configuration for logging a type of permissions. Example: { "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] } This enables 'DATA_READ' and 'DATA_WRITE' logging, while exempting jose@example.com from DATA_READ logging. */
-export interface AuditLogConfig {
-  /** Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members. */
-  exemptedMembers?: StringList | undefined;
-  /** The log type that this config enables. */
-  logType?: AuditLogConfigLogTypeEnum | (string & {}) | undefined;
-}
-export type AuditLogConfigList = Array<AuditLogConfig>;
-/** Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both `allServices` and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. Example Policy with multiple AuditConfigs: { "audit_configs": [ { "service": "allServices", "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" }, { "log_type": "ADMIN_READ" } ] }, { "service": "sampleservice.googleapis.com", "audit_log_configs": [ { "log_type": "DATA_READ" }, { "log_type": "DATA_WRITE", "exempted_members": [ "user:aliya@example.com" ] } ] } ] } For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts `jose@example.com` from DATA_READ logging, and `aliya@example.com` from DATA_WRITE logging. */
-export interface AuditConfig {
-  /** Specifies a service that will be enabled for audit logging. For example, `storage.googleapis.com`, `cloudsql.googleapis.com`. `allServices` is a special value that covers all services. */
-  service?: string | undefined;
-  /** The configuration for logging of each type of permission. */
-  auditLogConfigs?: AuditLogConfigList | undefined;
-}
-export type AuditConfigList = Array<AuditConfig>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface Policy {
-  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
-  bindings?: BindingList | undefined;
   /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   version?: number | undefined;
-  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
-  etag?: string | undefined;
   /** Specifies cloud audit logging configuration for this policy. */
   auditConfigs?: AuditConfigList | undefined;
+  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
+  etag?: string | undefined;
+  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
+  bindings?: BindingList | undefined;
 }
 export interface GetIamPolicyProjectsLocationsInstancesDirectoryPoliciesRequest {
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
@@ -454,16 +454,16 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
-  /** The canonical id for this location. For example: `"us-east1"`. */
-  locationId?: string | undefined;
   /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
+  /** The canonical id for this location. For example: `"us-east1"`. */
+  locationId?: string | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
 }
 export interface GetProjectsLocationsInstancesRequest {
   /** Required. The instance resource name, in the format `projects/{projectId}/locations/{location}/instances/{instanceId}`. */
@@ -483,88 +483,88 @@ export interface GetProjectsLocationsOperationsRequest {
 }
 /** Message for importing data to Lustre. */
 export interface ImportDataRequest {
-  /** Lustre path destination. */
-  lustrePath?: LustrePath | undefined;
   /** The Cloud Storage source bucket and, optionally, path inside the bucket. If a path inside the bucket is specified, it must end with a forward slash (`/`). */
   gcsPath?: GcsPath | undefined;
   /** Optional. User-specified service account used to perform the transfer. If unspecified, the default Managed Lustre service agent will be used. The caller must have the `iam.serviceAccounts.actAs` permission (`roles/iam.serviceAccountUser`) on the specified service account. When IAM-based access control (`iam_access_control_enabled`) is enabled on the instance, specifying a custom service account is mandatory. Use one of the following formats: * `{EMAIL_ADDRESS_OR_UNIQUE_ID}` * `projects/{PROJECT_ID}/serviceAccounts/{EMAIL_ADDRESS_OR_UNIQUE_ID}` * `projects/-/serviceAccounts/{EMAIL_ADDRESS_OR_UNIQUE_ID}` */
   serviceAccount?: string | undefined;
   /** Optional. UUID to identify requests. */
   requestId?: string | undefined;
+  /** Lustre path destination. */
+  lustrePath?: LustrePath | undefined;
 }
 export interface ImportDataProjectsLocationsInstancesRequest extends ImportDataRequest {
   /** Required. The name of the Managed Lustre instance in the format `projects/{project}/locations/{location}/instances/{instance}`. */
   name: string;
 }
 export interface ListProjectsLocationsRequest {
-  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
-  filter?: string | undefined;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
-  /** The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
+  /** The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
+  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
+  filter?: string | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** A list of locations that matches the specified filter in the request. */
-  locations?: LocationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** A list of locations that matches the specified filter in the request. */
+  locations?: LocationList | undefined;
 }
 export interface ListProjectsLocationsInstancesRequest {
-  /** Optional. Filtering results. */
-  filter?: string | undefined;
   /** Required. The project and location for which to retrieve a list of instances, in the format `projects/{projectId}/locations/{location}`. To retrieve instance information for all locations, use "-" as the value of `{location}`. */
   parent: string;
-  /** Optional. Desired order of results. */
-  orderBy?: string | undefined;
   /** Optional. Requested page size. Server might return fewer items than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Optional. Desired order of results. */
+  orderBy?: string | undefined;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
+  /** Optional. Filtering results. */
+  filter?: string | undefined;
 }
 export type InstanceList = Array<Instance>;
 /** Message for response to listing Instances */
 export interface ListInstancesResponse {
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
-  /** Response from ListInstances. */
-  instances?: InstanceList | undefined;
   /** Unordered list. Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** Response from ListInstances. */
+  instances?: InstanceList | undefined;
 }
 export interface ListProjectsLocationsInstancesDirectoryPoliciesRequest {
   /** Optional. Requested page size. Server might return fewer items than requested. If unspecified, the server will pick an appropriate default. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
-  /** Optional. A page token, received from a previous `ListDirectoryPolicies` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListDirectoryPolicies` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Required. The parent instance. It must be in the format of `projects/{project}/locations/{location}/instances/{instance}`. */
   parent: string;
+  /** Optional. A page token, received from a previous `ListDirectoryPolicies` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListDirectoryPolicies` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type DirectoryPolicyList = Array<DirectoryPolicy>;
 /** Response message for ListDirectoryPolicies. */
 export interface ListDirectoryPoliciesResponse {
-  /** The list of DirectoryPolicies. */
-  directoryPolicies?: DirectoryPolicyList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
+  /** The list of DirectoryPolicies. */
+  directoryPolicies?: DirectoryPolicyList | undefined;
 }
 export interface ListProjectsLocationsInstancesMirrorsRequest {
-  /** Optional. A page token, received from a previous `ListMirrors` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListMirrors` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. Desired order of results. */
   orderBy?: string | undefined;
-  /** Optional. Filtering results. */
-  filter?: string | undefined;
   /** Required. Parent instance resource where the mirrors will be listed, in the format: `projects/{project}/locations/{location}/instances/{instance}` */
   parent: string;
   /** Optional. Requested page size. The server might return fewer items than requested. If unspecified, the default page size is 10. The maximum value is 1000. */
   pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListMirrors` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListMirrors` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Optional. Filtering results. */
+  filter?: string | undefined;
 }
 export type MirrorList = Array<Mirror>;
 /** Response for ListMirrors. */
@@ -577,32 +577,32 @@ export interface ListMirrorsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** The standard list filter. */
+  filter?: string | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
-  /** The standard list filter. */
-  filter?: string | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
+  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
+  unreachable?: StringList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: OperationList | undefined;
-  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
-  unreachable?: StringList | undefined;
 }
 export interface PatchProjectsLocationsInstancesRequest extends Omit<Instance, "name"> {
-  /** Optional. Specifies the fields to be overwritten in the instance resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If no mask is provided then all fields present in the request are overwritten. */
-  updateMask?: string | undefined;
   /** Identifier. The name of the instance. */
   name: string;
+  /** Optional. Specifies the fields to be overwritten in the instance resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If no mask is provided then all fields present in the request are overwritten. */
+  updateMask?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
 }
@@ -628,10 +628,10 @@ export interface Reschedule {
 }
 /** Message for requesting to reschedule a maintenance event for a specific instance. */
 export interface RescheduleMaintenanceRequest {
-  /** Required. The desired reschedule settings. */
-  reschedule?: Reschedule | undefined;
   /** Optional. A unique identifier for this request. A random UUID is recommended. This request is only idempotent if a `request_id` is provided. */
   requestId?: string | undefined;
+  /** Required. The desired reschedule settings. */
+  reschedule?: Reschedule | undefined;
 }
 export interface RescheduleMaintenanceProjectsLocationsInstancesRequest extends RescheduleMaintenanceRequest {
   /** Required. Format: projects/{project}/locations/{location}/instances/{instance} */
@@ -1331,8 +1331,8 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -1365,9 +1365,9 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           requestId: S.optional(S.String),
-          lustrePath: S.optional(__S(609, __c38, 1)),
           gcsPath: S.optional(__S(608, __c38, 0)),
           serviceAccount: S.optional(S.String),
+          lustrePath: S.optional(__S(609, __c38, 1)),
         }),
       ).annotate({ identifier: "ExportDataRequest" });
     case 1:
@@ -1392,8 +1392,8 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
+          resource: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1409,47 +1409,47 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          exemptedMembers: S.optional(__S(480, __c30, 0)),
+          logType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AuditLogConfig" });
+    case 1:
+      return S.Array(__S(64, __c4, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          auditLogConfigs: S.optional(__S(65, __c4, 1)),
+          service: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AuditConfig" });
+    case 3:
+      return S.Array(__S(66, __c4, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           description: S.optional(S.String),
           expression: S.optional(S.String),
           title: S.optional(S.String),
           location: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          members: S.optional(__S(480, __c30, 0)),
-          condition: S.optional(__S(64, __c4, 0)),
-          role: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Binding" });
-    case 2:
-      return S.Array(__S(65, __c4, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          exemptedMembers: S.optional(__S(480, __c30, 0)),
-          logType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AuditLogConfig" });
-    case 4:
-      return S.Array(__S(67, __c4, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          service: S.optional(S.String),
-          auditLogConfigs: S.optional(__S(68, __c4, 4)),
+          members: S.optional(__S(480, __c30, 0)),
+          condition: S.optional(__S(68, __c4, 4)),
+          role: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AuditConfig" });
+      ).annotate({ identifier: "Binding" });
     case 6:
       return S.Array(__S(69, __c4, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          bindings: S.optional(__S(66, __c4, 2)),
           version: S.optional(S.Number),
+          auditConfigs: S.optional(__S(67, __c4, 3)),
           etag: S.optional(S.String),
-          auditConfigs: S.optional(__S(70, __c4, 6)),
+          bindings: S.optional(__S(70, __c4, 6)),
         }),
       ).annotate({ identifier: "Policy" });
   }
@@ -1488,11 +1488,11 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          labels: S.optional(__S(544, __c34, 0)),
-          locationId: S.optional(S.String),
           name: S.optional(S.String),
           metadata: S.optional(__S(512, __c32, 0)),
+          displayName: S.optional(S.String),
+          locationId: S.optional(S.String),
+          labels: S.optional(__S(544, __c34, 0)),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -1550,10 +1550,10 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lustrePath: S.optional(__S(609, __c38, 1)),
           gcsPath: S.optional(__S(608, __c38, 0)),
           serviceAccount: S.optional(S.String),
           requestId: S.optional(S.String),
+          lustrePath: S.optional(__S(609, __c38, 1)),
         }),
       ).annotate({ identifier: "ImportDataRequest" });
     case 1:
@@ -1578,11 +1578,11 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
           extraLocationTypes: S.optional(__S(480, __c30, 0).pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1596,8 +1596,8 @@ function __c13(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(209, __c13, 1)),
           nextPageToken: S.optional(S.String),
+          locations: S.optional(__S(209, __c13, 1)),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
@@ -1607,11 +1607,11 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1626,8 +1626,8 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          instances: S.optional(__S(225, __c14, 1)),
           unreachable: S.optional(__S(480, __c30, 0)),
+          instances: S.optional(__S(225, __c14, 1)),
         }),
       ).annotate({ identifier: "ListInstancesResponse" });
   }
@@ -1638,8 +1638,8 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1653,8 +1653,8 @@ function __c15(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          directoryPolicies: S.optional(__S(241, __c15, 1)),
           nextPageToken: S.optional(S.String),
+          directoryPolicies: S.optional(__S(241, __c15, 1)),
         }),
       ).annotate({ identifier: "ListDirectoryPoliciesResponse" });
   }
@@ -1664,11 +1664,11 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1694,11 +1694,11 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1712,9 +1712,9 @@ function __c17(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(480, __c30, 0)),
           nextPageToken: S.optional(S.String),
           operations: S.optional(__S(273, __c17, 1)),
-          unreachable: S.optional(__S(480, __c30, 0)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -1726,8 +1726,8 @@ function __c18(j: number): any {
         S.Extend(
           __S(508, __c31, 12),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -1765,8 +1765,8 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          reschedule: S.optional(__S(320, __c20, 0)),
           requestId: S.optional(S.String),
+          reschedule: S.optional(__S(320, __c20, 0)),
         }),
       ).annotate({ identifier: "RescheduleMaintenanceRequest" });
     case 2:
@@ -1914,9 +1914,9 @@ function __c29(j: number): any {
         S.Extend(
           __S(508, __c31, 12),
           S.Struct({
-            requestId: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             instanceId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1939,28 +1939,39 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          mode: S.optional(S.String),
+          endTime: S.optional(S.String),
+          startTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DynamicTierOptions" });
+      ).annotate({ identifier: "MaintenanceSchedule" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          seconds: S.optional(S.Number),
-          hours: S.optional(S.Number),
+          squashMode: S.optional(S.String),
+          ipAddressRanges: S.optional(__S(480, __c30, 0)),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AccessRule" });
+    case 2:
+      return S.Array(__S(497, __c31, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          defaultSquashUid: S.optional(S.Number),
+          defaultSquashGid: S.optional(S.Number),
+          accessRules: S.optional(__S(498, __c31, 2)),
+          defaultSquashMode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AccessRulesOptions" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           minutes: S.optional(S.Number),
+          hours: S.optional(S.Number),
+          seconds: S.optional(S.Number),
           nanos: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TimeOfDay" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          dayOfWeek: S.optional(S.String),
-          startTime: S.optional(__S(497, __c31, 1)),
-        }),
-      ).annotate({ identifier: "WeeklyMaintenanceWindow" });
-    case 3:
-      return S.Array(__S(498, __c31, 2));
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           year: S.optional(S.Number),
@@ -1968,75 +1979,64 @@ function __c31(j: number): any {
           month: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Lustre_Date" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          endDate: S.optional(__S(500, __c31, 4)),
-          startDate: S.optional(__S(500, __c31, 4)),
-          time: S.optional(__S(497, __c31, 1)),
+          time: S.optional(__S(500, __c31, 4)),
+          endDate: S.optional(__S(501, __c31, 5)),
+          startDate: S.optional(__S(501, __c31, 5)),
         }),
       ).annotate({ identifier: "MaintenanceExclusionWindow" });
-    case 6:
-      return S.Array(__S(501, __c31, 5));
     case 7:
-      return S.suspend(() =>
-        S.Struct({
-          weeklyMaintenanceWindows: S.optional(__S(499, __c31, 3)),
-          maintenanceExclusionWindow: S.optional(__S(502, __c31, 6)),
-        }),
-      ).annotate({ identifier: "MaintenancePolicy" });
+      return S.Array(__S(502, __c31, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          ipAddressRanges: S.optional(__S(480, __c30, 0)),
-          squashMode: S.optional(S.String),
+          startTime: S.optional(__S(500, __c31, 4)),
+          dayOfWeek: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AccessRule" });
+      ).annotate({ identifier: "WeeklyMaintenanceWindow" });
     case 9:
       return S.Array(__S(504, __c31, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          defaultSquashGid: S.optional(S.Number),
-          defaultSquashMode: S.optional(S.String),
-          accessRules: S.optional(__S(505, __c31, 9)),
-          defaultSquashUid: S.optional(S.Number),
+          maintenanceExclusionWindow: S.optional(__S(503, __c31, 7)),
+          weeklyMaintenanceWindows: S.optional(__S(505, __c31, 9)),
         }),
-      ).annotate({ identifier: "AccessRulesOptions" });
+      ).annotate({ identifier: "MaintenancePolicy" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          endTime: S.optional(S.String),
-          startTime: S.optional(S.String),
+          mode: S.optional(S.String),
         }),
-      ).annotate({ identifier: "MaintenanceSchedule" });
+      ).annotate({ identifier: "DynamicTierOptions" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          kmsKey: S.optional(S.String),
-          perUnitStorageThroughput: S.optional(S.String),
-          dynamicTierOptions: S.optional(__S(496, __c31, 0)),
-          updateTime: S.optional(S.String),
-          mountPoint: S.optional(S.String),
-          labels: S.optional(__S(544, __c34, 0)),
-          availableVersion: S.optional(S.String),
-          maintenancePolicy: S.optional(__S(503, __c31, 7)),
-          network: S.optional(S.String),
-          description: S.optional(S.String),
-          name: S.optional(S.String),
+          upcomingMaintenanceSchedule: S.optional(__S(496, __c31, 0)),
+          filesystem: S.optional(S.String),
           createTime: S.optional(S.String),
-          targetVersion: S.optional(S.String),
-          capacityGib: S.optional(S.String),
           effectiveVersion: S.optional(S.String),
           stateReason: S.optional(S.String),
-          gkeSupportEnabled: S.optional(S.Boolean),
-          uid: S.optional(S.String),
-          accessRulesOptions: S.optional(__S(506, __c31, 10)),
-          upcomingMaintenanceSchedule: S.optional(__S(507, __c31, 11)),
+          capacityGib: S.optional(S.String),
+          labels: S.optional(__S(544, __c34, 0)),
           state: S.optional(S.String),
+          name: S.optional(S.String),
+          uid: S.optional(S.String),
+          accessRulesOptions: S.optional(__S(499, __c31, 3)),
+          maintenancePolicy: S.optional(__S(506, __c31, 10)),
+          availableVersion: S.optional(S.String),
+          perUnitStorageThroughput: S.optional(S.String),
+          dynamicTierOptions: S.optional(__S(507, __c31, 11)),
+          network: S.optional(S.String),
           placementPolicy: S.optional(S.String),
-          filesystem: S.optional(S.String),
+          description: S.optional(S.String),
+          mountPoint: S.optional(S.String),
+          targetVersion: S.optional(S.String),
+          gkeSupportEnabled: S.optional(S.Boolean),
+          updateTime: S.optional(S.String),
+          kmsKey: S.optional(S.String),
         }),
       ).annotate({ identifier: "Instance" });
   }
@@ -2054,19 +2054,19 @@ function __c33(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.Number),
           details: S.optional(__S(528, __c33, 0)),
           message: S.optional(S.String),
+          code: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          done: S.optional(S.Boolean),
-          metadata: S.optional(__S(512, __c32, 0)),
-          error: S.optional(__S(529, __c33, 1)),
-          name: S.optional(S.String),
           response: S.optional(__S(512, __c32, 0)),
+          metadata: S.optional(__S(512, __c32, 0)),
+          done: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          error: S.optional(__S(529, __c33, 1)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -2103,9 +2103,9 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           state: S.optional(S.String),
-          uid: S.optional(S.String),
           directoryPath: S.optional(S.String),
           lustreProjectId: S.optional(S.String),
+          uid: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "DirectoryPolicy" });
@@ -2118,8 +2118,8 @@ function __c37(j: number): any {
         S.Extend(
           __S(624, __c39, 0),
           S.Struct({
-            requestId: S.optional(S.String.pipe(T.Query())),
             mirrorId: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2153,17 +2153,17 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          gcsPath: S.optional(__S(608, __c38, 0)),
-          direction: S.optional(S.String),
-          deletedFilesRetained: S.optional(S.Boolean),
-          description: S.optional(S.String),
-          name: S.optional(S.String),
-          state: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          labels: S.optional(__S(544, __c34, 0)),
-          lustrePath: S.optional(__S(609, __c38, 1)),
           uid: S.optional(S.String),
+          description: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          state: S.optional(S.String),
+          direction: S.optional(S.String),
+          gcsPath: S.optional(__S(608, __c38, 0)),
+          lustrePath: S.optional(__S(609, __c38, 1)),
+          deletedFilesRetained: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          createTime: S.optional(S.String),
+          labels: S.optional(__S(544, __c34, 0)),
         }),
       ).annotate({ identifier: "Mirror" });
   }
@@ -2173,8 +2173,8 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestId: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
+          requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

@@ -91,6 +91,13 @@
       "value": {
         "target": "com.amazonaws.rds#BranchSourceDataApiEnabled"
       }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.rds#DescribeBranches/errors/-",
+      "value": {
+        "target": "com.amazonaws.rds#InvalidBranchName"
+      }
     }
   ]
 }

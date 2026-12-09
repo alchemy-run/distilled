@@ -1679,6 +1679,33 @@ export interface GetMicrofrontendsInGroupResponseProjectsItemLinkCase7 {
   type: GetMicrofrontendsInGroupResponseProjectsItemLinkCase7Type;
   updatedAt?: number | undefined;
 }
+export type GetMicrofrontendsInGroupResponseProjectsItemLinkCase8DeployHooksItem =
+  GetMicrofrontendsInGroupResponseProjectsItemLinkCase0DeployHooksItem;
+export type GetMicrofrontendsInGroupResponseProjectsItemLinkCase8DeployHooksList =
+  Array<GetMicrofrontendsInGroupResponseProjectsItemLinkCase0DeployHooksItem>;
+export type GetMicrofrontendsInGroupResponseProjectsItemLinkCase8Type = "entire";
+export interface GetMicrofrontendsInGroupResponseProjectsItemLinkCase8 {
+  /** Entire processing-primary repository API base URL. */
+  apiBaseUrl?: string | undefined;
+  /** HTTPS clone URL for Build Container. */
+  cloneUrl?: string | undefined;
+  createdAt?: number | undefined;
+  deployHooks: GetMicrofrontendsInGroupResponseProjectsItemLinkCase8DeployHooksList;
+  /** Entire clone URL used by `git-remote-entire`. */
+  entireCloneUrl?: string | undefined;
+  gitCredentialId: string;
+  owner: string;
+  /** Entire project id that owns the installation. */
+  ownerId: string;
+  /** Entire web/repository path, e.g. `/et/acme/api`. */
+  path?: string | undefined;
+  productionBranch: string;
+  repo: string;
+  repoId: string;
+  sourceless?: boolean | undefined;
+  type: GetMicrofrontendsInGroupResponseProjectsItemLinkCase8Type;
+  updatedAt?: number | undefined;
+}
 export type GetMicrofrontendsInGroupResponseProjectsItemLink =
   | GetMicrofrontendsInGroupResponseProjectsItemLinkCase0
   | GetMicrofrontendsInGroupResponseProjectsItemLinkCase1
@@ -1687,7 +1714,8 @@ export type GetMicrofrontendsInGroupResponseProjectsItemLink =
   | GetMicrofrontendsInGroupResponseProjectsItemLinkCase4
   | GetMicrofrontendsInGroupResponseProjectsItemLinkCase5
   | GetMicrofrontendsInGroupResponseProjectsItemLinkCase6
-  | GetMicrofrontendsInGroupResponseProjectsItemLinkCase7;
+  | GetMicrofrontendsInGroupResponseProjectsItemLinkCase7
+  | GetMicrofrontendsInGroupResponseProjectsItemLinkCase8;
 /** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
 export type GetMicrofrontendsInGroupResponseProjectsItemMicrofrontendsCase0GroupIdsList =
   Array<string>;

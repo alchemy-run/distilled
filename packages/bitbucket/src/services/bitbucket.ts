@@ -3135,7 +3135,7 @@ export interface MergeQueue {
   uuid: string;
   /** The merge queue name. */
   name: string;
-  /** The configuration state returned by the merge queue service. Known values are `ACTIVE`, `PAUSED`, `DRAINING`, `SUSPENDED`, `INACTIVE`, and `UNKNOWN`. `ACTIVE` accepts entries; `PAUSED` accepts entries but pauses landing; `DRAINING` and `SUSPENDED` block entry; `INACTIVE` does not require queueing. Unknown values are returned unchanged and follow the existing queue behavior: only `DRAINING` and `SUSPENDED` block entry. */
+  /** The configuration state returned by the merge queue service. Known values are `ACTIVE`, `DRAINING`, `INACTIVE`, and `UNKNOWN`. `ACTIVE` accepts entries; `DRAINING` blocks entry; `INACTIVE` does not require queueing. Unknown values are returned unchanged. The merge endpoint only accepts new entries when the state is `ACTIVE`. */
   state: string;
   [key: string]: unknown;
 }
@@ -5289,7 +5289,7 @@ export interface GetMergeQueueResponse {
   uuid: string;
   /** The merge queue name. */
   name: string;
-  /** The configuration state returned by the merge queue service. Known values are `ACTIVE`, `PAUSED`, `DRAINING`, `SUSPENDED`, `INACTIVE`, and `UNKNOWN`. `ACTIVE` accepts entries; `PAUSED` accepts entries but pauses landing; `DRAINING` and `SUSPENDED` block entry; `INACTIVE` does not require queueing. Unknown values are returned unchanged and follow the existing queue behavior: only `DRAINING` and `SUSPENDED` block entry. */
+  /** The configuration state returned by the merge queue service. Known values are `ACTIVE`, `DRAINING`, `INACTIVE`, and `UNKNOWN`. `ACTIVE` accepts entries; `DRAINING` blocks entry; `INACTIVE` does not require queueing. Unknown values are returned unchanged. The merge endpoint only accepts new entries when the state is `ACTIVE`. */
   state: string;
 }
 export interface GetMergeQueuePullRequestRequest {
@@ -7907,7 +7907,7 @@ export interface CustomOnMergeCheck {
   [key: string]: unknown;
 }
 export type MergeQueueCheckType = "merge_queue_check";
-/** Whether the destination branch requires queueing and its merge queue accepts pull requests. Only `DRAINING` and `SUSPENDED` queues block entry; `INACTIVE` queues do not require queueing. Omitted when no queue is configured for the destination branch, or when no queue is required and the pull request is not already queued. A failed queue configuration read fails the whole request with `500`. */
+/** Whether the destination branch requires queueing and its merge queue accepts pull requests. `DRAINING` queues block entry; `INACTIVE` queues do not require queueing. Omitted when no queue is configured for the destination branch, or when no queue is required and the pull request is not already queued. A failed queue configuration read fails the whole request with `500`. */
 export interface MergeQueueCheck {
   type: MergeQueueCheckType;
   /** Whether this check passed. `UNKNOWN` means the check could not be evaluated; it does not establish that the pull request is mergeable. */

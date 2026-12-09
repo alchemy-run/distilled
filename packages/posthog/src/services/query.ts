@@ -2114,6 +2114,7 @@ export type AggregationAxisFormat =
   | "currency"
   | "short";
 export type AnnotationScope = "dashboard_item" | "dashboard" | "project" | "organization";
+export type AnnotationsStyle = "markers" | "lines" | "hover";
 export type Curve = "linear" | "smooth";
 export type SeriesColorMode = "palette" | "opacity";
 export interface ChartStyle {
@@ -2222,6 +2223,8 @@ export interface TrendsFilter {
   aggregationAxisPrefix?: string | null | undefined;
   /** Render only annotations with this scope. Unset renders every scope. */
   annotationsScope?: AnnotationScope | (string & {}) | null | undefined;
+  /** How annotations are drawn: badges on the x-axis only, badges with a dashed line through the plot, or a line only for the badge being hovered. */
+  annotationsStyle?: AnnotationsStyle | (string & {}) | null | undefined;
   breakdown_histogram_bin_count?: number | null | undefined;
   /** Chart rendering style overrides (line shape). */
   chartStyle?: ChartStyle | null | undefined;
@@ -6263,7 +6266,8 @@ export type MarketingAnalyticsRecommendationRule =
   | "keyword_gap"
   | "spend_without_conversions"
   | "striking_distance"
-  | "keyword_tracking";
+  | "keyword_tracking"
+  | "conversion_mismatch";
 export type MarketingAnalyticsRecommendationIdentitySourceType = "google_ads";
 export interface MarketingAnalyticsRecommendationIdentity {
   /** The Google Ads campaign id. Empty when the recommendation is not about one campaign. */
@@ -6379,6 +6383,8 @@ export interface MarketingAnalyticsRecommendationsQueryResponse {
 }
 export type MarketingAnalyticsRecommendationsSourceType = "GoogleAds" | "GoogleSearchConsole";
 export interface MarketingAnalyticsRecommendationsSource {
+  /** Google Ads ad group table, used to tell which ad groups are paused or removed. */
+  adGroupTable?: string | null | undefined;
   /** Google Ads ad table, used to read the ad copy and landing pages of each ad group. */
   adTable?: string | null | undefined;
   /** Google Ads daily campaign conversions split by conversion action. */
@@ -7500,6 +7506,7 @@ export type IntegrationKind =
   | "s3-compatible"
   | "snowflake"
   | "motherduck"
+  | "notion"
   | "youtube-analytics"
   | "twitter-ads";
 export interface ErrorTrackingExternalReferenceIntegration {
@@ -12743,7 +12750,8 @@ export type ExperimentExposureHealthFindingActionKind =
   | "edit_exposure_criteria"
   | "adjust_distribution"
   | "use_first_seen_variant"
-  | "move_start_date";
+  | "move_start_date"
+  | "show_setup_code";
 /** The actions that fix the problem, in order of preference. */
 export type ExperimentExposureHealthFindingActionsList = Array<
   ExperimentExposureHealthFindingActionKind | (string & {})

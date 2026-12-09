@@ -1598,6 +1598,7 @@ export type AggregationAxisFormat =
   | "currency"
   | "short";
 export type AnnotationScope = "dashboard_item" | "dashboard" | "project" | "organization";
+export type AnnotationsStyle = "markers" | "lines" | "hover";
 export type Curve = "linear" | "smooth";
 export type SeriesColorMode = "palette" | "opacity";
 export interface ChartStyle {
@@ -1706,6 +1707,8 @@ export interface TrendsFilter {
   aggregationAxisPrefix?: string | null | undefined;
   /** Render only annotations with this scope. Unset renders every scope. */
   annotationsScope?: AnnotationScope | (string & {}) | null | undefined;
+  /** How annotations are drawn: badges on the x-axis only, badges with a dashed line through the plot, or a line only for the badge being hovered. */
+  annotationsStyle?: AnnotationsStyle | (string & {}) | null | undefined;
   breakdown_histogram_bin_count?: number | null | undefined;
   /** Chart rendering style overrides (line shape). */
   chartStyle?: ChartStyle | null | undefined;
@@ -4176,6 +4179,7 @@ export type IntegrationKind =
   | "s3-compatible"
   | "snowflake"
   | "motherduck"
+  | "notion"
   | "youtube-analytics"
   | "twitter-ads";
 export interface ErrorTrackingExternalReferenceIntegration {
@@ -9633,6 +9637,8 @@ export interface AlertScheduleRestriction {
 }
 /** * `notify` - Notify * `suppress` - Suppress */
 export type AlertInvestigationInconclusiveActionEnum = "notify" | "suppress";
+/** When each infrastructure-as-code client last read or changed this alert, keyed by client name, such as `terraform`. A Terraform run reads every alert it manages, so a recent time means Terraform still manages the alert. Empty when no such client has read or changed it. A Terraform provider older than 1.1.6 also stamps an alert when a plan imports it, even if nobody applies that import. */
+export type AlertManagedViaMap = { [key: string]: string | undefined };
 export interface Alert {
   id?: string | undefined;
   created_by?: UserBasic | null | undefined;
@@ -9693,6 +9699,8 @@ export interface Alert {
   investigation_inconclusive_action?: AlertInvestigationInconclusiveActionEnum | undefined;
   /** How this row matched the `search` query parameter: `exact` (the term is a case-insensitive substring of a searched field) or `similar` (a fuzzy trigram match, returned only when no exact match exists). Null when the list is not filtered by `search`. */
   search_match_type?: SearchMatchTypeEnum | null | undefined;
+  /** When each infrastructure-as-code client last read or changed this alert, keyed by client name, such as `terraform`. A Terraform run reads every alert it manages, so a recent time means Terraform still manages the alert. Empty when no such client has read or changed it. A Terraform provider older than 1.1.6 also stamps an alert when a plan imports it, even if nobody applies that import. */
+  managed_via: AlertManagedViaMap;
 }
 export type ThresholdWithAlertAlertsList = Array<Alert>;
 export interface ThresholdWithAlert {
@@ -10797,6 +10805,7 @@ function __c5(j: number): any {
           investigation_gates_notifications: S.optional(S.Boolean),
           investigation_inconclusive_action: S.optional(S.String),
           search_match_type: S.optional(S.NullOr(S.String)),
+          managed_via: __S(896, __c28, 0),
         }),
       ).annotate({ identifier: "Alert" });
     case 12:

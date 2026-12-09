@@ -33,7 +33,7 @@ export interface AddBookmarkRequest {
   title: string;
   /** Link to bookmark. */
   link?: string | undefined;
-  /** Type of the bookmark i.e link. */
+  /** Type of the bookmark: `link`, or `local_folder` to create a folder. */
   type: string;
   /** Emoji tag to apply to the link. */
   emoji?: string | undefined;
@@ -41,7 +41,7 @@ export interface AddBookmarkRequest {
   entity_id?: string | undefined;
   /** The level that we are setting the file's permission to (read or write) */
   access_level?: AddBookmarkRequestAccessLevel | (string & {}) | undefined;
-  /** Id of this bookmark's parent */
+  /** ID of the folder to add this link to. Must be a `local_folder` bookmark. */
   parent_id?: string | undefined;
 }
 export interface AddBookmarkResponse {
@@ -69,6 +69,8 @@ export interface EditBookmarkResponse {
 export interface ListBookmarksRequest {
   /** Channel to list bookmarks in. Required for public channels. */
   channel_id?: string | undefined;
+  /** Set to `true` to include folders in the results. */
+  include_folders?: boolean | undefined;
 }
 export type ListBookmarksResponseBookmarksList = Array<unknown>;
 export interface ListBookmarksResponse {
@@ -89,7 +91,7 @@ export interface RemoveBookmarkResponse {
   ok: boolean;
 }
 export type AddBookmarkError = SlackOpError;
-/** Add bookmark to a channel. Required scopes -- bot: `bookmarks:write`; user: `bookmarks:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `access_denied` -- Actor lacks access to the requested resource. - `cannot_bookmark_from_external_org` -- File is an external file and cannot be bookmarked. - `cannot_bookmark_restricted_sharing_enabled` -- File has restricted sharing enabled and cannot be bookmarked. - `channel_not_found` -- Channel cannot be found. - `file_already_added` -- The file has already been added to the folder. - `file_not_found` -- File cannot be found. - `invalid_bookmark_type` -- Bookmark type is not valid. - `invalid_app_action_type` -- App action type is not valid. - `invalid_shortcut_type` -- Shortcut type is not valid. - `invalid_child_type` -- Child type is not valid. - `invalid_emoji` -- Invalid emoji, does not follow the pattern of a valid emoji name. - `invalid_entity_id` -- Invalid entity_id, file or message type bookmark should have original file or message ID. - `invalid_link` -- Invalid link, link should begin with either http:// or https://. - `invalid_parent_type` -- Parent type is not valid. - `parent_bookmark_disabled` -- Parent bookmark feature flag is off. - `parent_with_link` -- Parent bookmark should not have link. - `permission_denied` -- No permission to perform this operation. - `restricted_action` -- Members from an external organization cannot add workflow bookmarks to this channel. - `slack_connect_file_upload_sharing_blocked` -- Admin has disabled File uploads in all Slack Connect communications - `slack_connect_clip_sharing_blocked` -- Admin has disabled Clip sharing in Slack Connect channels - `slack_connect_blocked_file_type` -- Files with certain extensions are blocked from being uploaded in all Slack Connect communications - `too_many_bookmarks` -- Bookmark limit reached for channel. - `too_many_tabs` -- tab limit reached for channel. - `too_many_requests` -- Too many concurrent requests. Please retry. See https://docs.slack.dev/reference/methods/bookmarks.add */
+/** Add bookmark to a channel. Required scopes -- bot: `bookmarks:write`; user: `bookmarks:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `access_denied` -- Actor lacks access to the requested resource. - `cannot_bookmark_from_external_org` -- File is an external file and cannot be bookmarked. - `cannot_bookmark_restricted_sharing_enabled` -- File has restricted sharing enabled and cannot be bookmarked. - `channel_not_found` -- Channel cannot be found. - `file_already_added` -- The file has already been added to the folder. - `file_not_found` -- File cannot be found. - `invalid_bookmark_type` -- Bookmark type is not valid. - `invalid_app_action_type` -- App action type is not valid. - `invalid_shortcut_type` -- Shortcut type is not valid. - `invalid_child_type` -- Child type is not valid. - `invalid_emoji` -- Invalid emoji, does not follow the pattern of a valid emoji name. - `invalid_entity_id` -- Invalid entity_id, file or message type bookmark should have original file or message ID. - `invalid_link` -- Invalid link, link should begin with either http:// or https://. - `invalid_parent_type` -- Parent type is not valid. - `parent_bookmark_disabled` -- Parent bookmark feature flag is off. - `parent_with_link` -- Parent bookmark should not have link. - `permission_denied` -- No permission to perform this operation. - `restricted_action` -- Members from an external organization cannot add workflow bookmarks to this channel. - `slack_connect_file_upload_sharing_blocked` -- Admin has disabled File uploads in all Slack Connect communications - `slack_connect_clip_sharing_blocked` -- Admin has disabled Clip sharing in Slack Connect channels - `slack_connect_blocked_file_type` -- Files with certain extensions are blocked from being uploaded in all Slack Connect communications - `too_many_bookmarks` -- Bookmark limit reached for channel. - `too_many_tabs` -- The channel has reached its limit of 15 tabs. Each folder takes one tab. - `too_many_requests` -- Too many concurrent requests. Please retry. See https://docs.slack.dev/reference/methods/bookmarks.add */
 export const addBookmark: API.OperationMethod<
   AddBookmarkRequest,
   AddBookmarkResponse,
@@ -143,7 +145,7 @@ export const listBookmarks: API.OperationMethod<
 }));
 
 export type RemoveBookmarkError = SlackOpError;
-/** Remove bookmark from the channel. Required scopes -- bot: `bookmarks:write`; user: `bookmarks:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `access_denied` -- Actor lacks access to the requested resource. - `channel_not_found` -- Channel cannot be found. - `user_not_found` -- User cannot be found. - `invalid_bookmark_type` -- Bookmark type is not valid. - `not_found` -- Bookmark cannot be found. - `permission_denied` -- No permission to perform this operation. - `restricted_action` -- Members from an external organization cannot remove workflow bookmarks from this channel. See https://docs.slack.dev/reference/methods/bookmarks.remove */
+/** Remove bookmark from the channel. Required scopes -- bot: `bookmarks:write`; user: `bookmarks:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `access_denied` -- Actor lacks access to the requested resource. - `channel_not_found` -- Channel cannot be found. - `user_not_found` -- User cannot be found. - `invalid_bookmark_type` -- Bookmark type is not valid. - `not_found` -- Bookmark cannot be found. - `permission_denied` -- No permission to perform this operation. - `restricted_action` -- Members from an external organization cannot remove workflow bookmarks from this channel. - `folder_not_empty` -- The folder contains items other than links, so this token can't remove it. A Slack file permalink added as a `link` is stored as a file, so a folder can look empty in `bookmarks.list` and still return this error. See https://docs.slack.dev/reference/methods/bookmarks.remove */
 export const removeBookmark: API.OperationMethod<
   RemoveBookmarkRequest,
   RemoveBookmarkResponse,
@@ -209,6 +211,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           channel_id: S.optional(S.String),
+          include_folders: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/bookmarks.list", code: 200 })),
       ).annotate({ identifier: "ListBookmarksRequest" });
     case 1:

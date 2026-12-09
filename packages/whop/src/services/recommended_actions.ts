@@ -104,46 +104,84 @@ export interface RecommendedActionChangedResource {
   /** Type of the resource. New types can be added, so skip an entry whose `resource_type` you do not know. */
   resource_type: RecommendedActionChangedResourceResourceType;
 }
-export type RecommendedActionWebsiteChangePreviewChangedResourcesList =
+export type RecommendedActionWebsitePreviewChangedResourcesList =
   Array<RecommendedActionChangedResource>;
-export type RecommendedActionWebsiteChangePreviewPagePathsList = Array<string>;
-/** Always `website_change`. Running the action publishes the drafted build to every visitor. */
-export type RecommendedActionWebsiteChangePreviewType = "website_change";
-export interface RecommendedActionWebsiteChangePreview {
+export type RecommendedActionWebsitePreviewPagePathsList = Array<string>;
+export interface RecommendedActionWebsitePreview {
   /** App ID of the website, prefixed `app_`. */
   app_id: string;
   /** App build ID of the live build the draft was made from, prefixed `apbu_`. `null` when the website has no live build. */
   base_build_id: string | null;
-  changed_resources: RecommendedActionWebsiteChangePreviewChangedResourcesList;
+  changed_resources: RecommendedActionWebsitePreviewChangedResourcesList;
   /** App build ID of the drafted build, prefixed `apbu_`. */
   draft_build_id: string;
-  page_paths: RecommendedActionWebsiteChangePreviewPagePathsList;
-  /** Always `website_change`. Running the action publishes the drafted build to every visitor. */
-  type: RecommendedActionWebsiteChangePreviewType;
+  page_paths: RecommendedActionWebsitePreviewPagePathsList;
+  /** Percentage of visitors who see the drafted build during the test, such as `50`. `null` when running the action publishes the drafted build to every visitor. */
+  traffic_percent: number | null;
 }
-export type RecommendedActionWebsiteAbTestPreviewChangedResourcesList =
-  Array<RecommendedActionChangedResource>;
-export type RecommendedActionWebsiteAbTestPreviewPagePathsList = Array<string>;
-/** Always `website_ab_test`. Running the action tests the drafted build against the live build. */
-export type RecommendedActionWebsiteAbTestPreviewType = "website_ab_test";
-export interface RecommendedActionWebsiteAbTestPreview {
-  /** App ID of the website, prefixed `app_`. */
-  app_id: string;
-  /** App build ID of the live build the draft is tested against, prefixed `apbu_`. */
-  base_build_id: string;
-  changed_resources: RecommendedActionWebsiteAbTestPreviewChangedResourcesList;
-  /** App build ID of the drafted build, prefixed `apbu_`. */
-  draft_build_id: string;
-  page_paths: RecommendedActionWebsiteAbTestPreviewPagePathsList;
-  /** Percentage of visitors who see the drafted build during the test, such as `50`. */
-  traffic_percent: number;
-  /** Always `website_ab_test`. Running the action tests the drafted build against the live build. */
-  type: RecommendedActionWebsiteAbTestPreviewType;
+/** The corner style the seller chose. */
+export type CheckoutSessionBrandingBorderStyle = "rounded" | "pill" | "rectangular";
+/** The font the seller chose. */
+export type CheckoutSessionBrandingFontFamily = "system" | "roboto" | "open_sans";
+export interface CheckoutSessionBranding {
+  /** Page background, as a `#rrggbb` hex color. */
+  background_color: string | null;
+  /** `black` or `white`, whichever reads against the background. */
+  background_text_color: string | null;
+  /** The corner style the seller chose. */
+  border_style: CheckoutSessionBrandingBorderStyle | null;
+  /** Pay button fill, as a `#rrggbb` hex color. */
+  button_color: string | null;
+  /** The CSS `border-radius` for buttons at that border style. */
+  button_radius: string | null;
+  /** `black` or `white`, whichever reads against the button. */
+  button_text_color: string | null;
+  /** The CSS `border-radius` for containers at that border style. */
+  container_radius: string | null;
+  /** The font the seller chose. */
+  font_family: CheckoutSessionBrandingFontFamily | null;
+  /** The stylesheet to load for that font, or `null` for the system font. */
+  font_url: string | null;
+  /** The CSS `border-radius` for inputs at that border style. */
+  input_radius: string | null;
+  /** The CSS `font-family` value for that font, or `null` for the system font. */
+  resolved_font_family: string | null;
 }
-/** The website change a recommended action makes when it runs. `type` picks the shape. New types can be added, so skip a preview whose `type` you do not know. */
+export type CheckoutSessionPaymentMethodConfigurationDisabledList = Array<string>;
+export type CheckoutSessionPaymentMethodConfigurationEnabledList = Array<string>;
+export interface CheckoutSessionPaymentMethodConfiguration {
+  disabled: CheckoutSessionPaymentMethodConfigurationDisabledList;
+  enabled: CheckoutSessionPaymentMethodConfigurationEnabledList;
+  /** Whether Whop's default set is the starting point. When `false`, only `enabled` is offered. */
+  include_platform_defaults: boolean;
+}
+export interface RecommendedActionCheckoutPreviewSide {
+  /** The checkout's appearance, resolved plan first, then account. `null` when nobody set any. */
+  branding: CheckoutSessionBranding | null;
+  /** The configuration governing the checkout's payment methods, resolved plan first, then account. Apply it over the payment method types catalogue for the offerable set. `null` means platform defaults apply. */
+  payment_method_configuration: CheckoutSessionPaymentMethodConfiguration | null;
+}
+export interface RecommendedActionCheckoutChangePreview {
+  /** The checkout as it stands. */
+  control: RecommendedActionCheckoutPreviewSide;
+  /** Plan the two checkouts are previewed on, prefixed `plan_`. */
+  plan_id: string;
+  /** The checkout with the change. */
+  treatment: RecommendedActionCheckoutPreviewSide;
+}
+export interface RecommendedActionEmailPreview {
+  /** The email's HTML, as rendered for one of the account's members when the action was written. */
+  html: string;
+  /** The line an inbox shows after the subject. `null` when the email has none. */
+  preheader: string | null;
+  /** The email's subject line, as rendered for one of the account's members. */
+  subject: string;
+}
+/** The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A checkout change has `plan_id`. An email has `html`. New shapes can be added, so skip a preview you do not recognize. */
 export type RecommendedActionPreview =
-  | RecommendedActionWebsiteChangePreview
-  | RecommendedActionWebsiteAbTestPreview;
+  | RecommendedActionWebsitePreview
+  | RecommendedActionCheckoutChangePreview
+  | RecommendedActionEmailPreview;
 /** Where the action is. `preparing` while its work is built, and it cannot run yet. `ready` when it can run. `running` while its steps are sent. `executed` when every step succeeded. `failed` when the run ended before every step succeeded. `dismissed` when the owner chose not to run it. `superseded` when Whop retired it, such as for a newer action. */
 export type RecommendedActionStatus =
   | "preparing"
@@ -170,9 +208,11 @@ export type RecommendedActionTargetStatsList = Array<RecommendedActionStat>;
 export type RecommendedActionType =
   | "add_cancel_offer"
   | "create_message_automation"
+  | "create_email_automation"
   | "improve_landing_page"
   | "fix_broken_website"
-  | "clone_and_ab_test_site";
+  | "clone_and_ab_test_site"
+  | "optimize_checkout";
 /** Where the step is in the run. `pending` until the run sends it. `skipped` means an earlier step failed, so this step was not sent. */
 export type RecommendedActionWorkflowStepStatus =
   | "pending"
@@ -207,7 +247,7 @@ export interface RecommendedAction {
   experiment_id: string | null;
   /** Recommended action ID, prefixed `reca_`. */
   id: string;
-  /** The website change the action makes when it runs. `type` picks the shape. New types can be added, so skip a preview whose `type` you do not know. `null` while the action is `preparing`, or when the action does not change a website. */
+  /** The change the action makes when it runs, to show before running it. `type` picks the shape. New types can be added, so skip a preview whose `type` you do not know. `null` while the action is `preparing`, or when the action has nothing to show. */
   preview: RecommendedActionPreview | null;
   /** Why Whop recommends the action, written for the account owner. */
   reasoning: string;
@@ -235,6 +275,15 @@ export interface ExecuteRecommendedActionRequest {
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
 }
+export interface GenerateRecommendedActionsRequest {
+  /** The account to generate new actions for, prefixed `biz_`. */
+  account_id: string;
+  /** Why the account wants new actions, at most 500 characters. The new ones are generated considering it. */
+  prompt?: string | undefined;
+  /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
+  idempotency_key?: string | undefined;
+}
+export interface GenerateRecommendedActionsResponse {}
 export interface GetRecommendedActionRequest {
   /** Recommended action ID, prefixed `reca_`. */
   id: string;
@@ -361,6 +410,24 @@ export const executeRecommendedAction: API.OperationMethod<
   span: "ExecuteRecommendedAction",
 }));
 
+export type GenerateRecommendedActionsError = Forbidden | NotFound | Conflict | WhopOpError;
+/** Generate Recommended Actions Dismisses all of the account's ready actions and generates new ones considering the prompt. Refused while the account has no ready action. */
+export const generateRecommendedActions: API.OperationMethod<
+  GenerateRecommendedActionsRequest,
+  GenerateRecommendedActionsResponse,
+  GenerateRecommendedActionsError,
+  WhopOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c4, 0) as any as S.Schema<GenerateRecommendedActionsRequest>,
+  output: __S(33, __c4, 1) as any as S.Schema<GenerateRecommendedActionsResponse>,
+  errors: [Forbidden, NotFound, Conflict],
+  serviceErrors: WhopServiceErrors,
+  protocol: WhopProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GenerateRecommendedActions",
+}));
+
 export type GetRecommendedActionError = Forbidden | NotFound | WhopOpError;
 /** Retrieve Recommended Action Retrieves one recommended action. */
 export const getRecommendedAction: API.OperationMethod<
@@ -369,7 +436,7 @@ export const getRecommendedAction: API.OperationMethod<
   GetRecommendedActionError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetRecommendedActionRequest>,
+  input: __S(40, __c5, 0) as any as S.Schema<GetRecommendedActionRequest>,
   output: __S(21, __c2, 5) as any as S.Schema<RecommendedAction>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
@@ -389,8 +456,8 @@ export const listRecommendedActions: API.PaginatedOperationMethod<
   RecommendedAction
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(41, __c5, 1) as any as S.Schema<ListRecommendedActionsRequest>,
-    output: __S(44, __c5, 4) as any as S.Schema<ListRecommendedActionsResponse>,
+    input: __S(49, __c6, 1) as any as S.Schema<ListRecommendedActionsRequest>,
+    output: __S(52, __c6, 4) as any as S.Schema<ListRecommendedActionsResponse>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -422,7 +489,7 @@ export const updateRecommendedAction: API.OperationMethod<
   UpdateRecommendedActionError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(51, __c6, 3) as any as S.Schema<UpdateRecommendedActionRequest>,
+  input: __S(59, __c7, 3) as any as S.Schema<UpdateRecommendedActionRequest>,
   output: __S(21, __c2, 5) as any as S.Schema<RecommendedAction>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
@@ -536,12 +603,30 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          account_id: S.String,
+          prompt: S.optional(S.String),
+          idempotency_key: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(T.Http({ method: "POST", uri: "/recommended_actions/generate", code: 200 })),
+      ).annotate({ identifier: "GenerateRecommendedActionsRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "GenerateRecommendedActionsResponse",
+      });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/recommended_actions/{id}", code: 200 })),
       ).annotate({ identifier: "GetRecommendedActionRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -549,7 +634,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           account_id: S.optional(S.String.pipe(T.Query())),
-          statuses: S.optional(__S(40, __c5, 0).pipe(T.Query())),
+          statuses: S.optional(__S(48, __c6, 0).pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
           first: S.optional(S.Number.pipe(T.Query())),
@@ -572,13 +657,13 @@ function __c5(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(42, __c5, 2),
-          page_info: __S(43, __c5, 3),
+          data: __S(50, __c6, 2),
+          page_info: __S(51, __c6, 3),
         }),
       ).annotate({ identifier: "ListRecommendedActionsResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -591,18 +676,18 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "UpdateRecommendedActionRequestWorkflowStepsItem" });
     case 1:
-      return S.Array(__S(48, __c6, 0));
+      return S.Array(__S(56, __c7, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          steps: __S(49, __c6, 1),
+          steps: __S(57, __c7, 1),
         }),
       ).annotate({ identifier: "UpdateRecommendedActionRequestWorkflow" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          workflow: __S(50, __c6, 2),
+          workflow: __S(58, __c7, 2),
         }).pipe(T.Http({ method: "PATCH", uri: "/recommended_actions/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateRecommendedActionRequest" });
   }

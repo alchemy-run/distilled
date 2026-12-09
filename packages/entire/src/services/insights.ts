@@ -25,6 +25,105 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
+export type GetChangeTotalsRequestChangeList = Array<string>;
+export interface GetChangeTotalsRequest {
+  /** The project's ID (a ULID). */
+  project_id: string;
+  /** A Change as <repo_id>:<number>, the repo's public ID (repo_<ULID>, as trail-metrics' repo_id) and the positive Change number. Repeat for each Change; 1 to 20, no duplicates. */
+  change: GetChangeTotalsRequestChangeList;
+}
+export interface ChangeTotalsTokens {
+  /** Input tokens not served from cache. */
+  fresh_input: number;
+  /** Input served from the prompt cache. */
+  cache_read: number;
+  /** Tokens written to the 5-minute cache. */
+  cache_write_5m: number;
+  /** Tokens written to the 1-hour cache. */
+  cache_write_1h: number;
+  /** Output tokens. */
+  output: number;
+}
+export interface ChangeTotalsReview {
+  /** Sum of the four review token counters including cache reads. */
+  tokens: number;
+  /** Input tokens not served from cache. */
+  fresh_input: number;
+  /** Input served from the prompt cache. */
+  cache_read: number;
+  /** Tokens written to the prompt cache across all TTLs. */
+  cache_write: number;
+  /** Output tokens. */
+  output: number;
+}
+export type TokenCounts = ChangeTotalsTokens;
+export interface ModelUse {
+  agent: string;
+  model: string;
+  calls: number;
+  tokens: ChangeTotalsTokens;
+}
+/** Per agent and model, merged over the covered Changes with calls summed, ordered by agent then model. */
+export type ChangeTotalsModelsList = Array<ModelUse>;
+export interface ChangeTotalsSize {
+  /** Lines added over the covered Changes that have a size. */
+  additions: number;
+  /** Lines deleted over the covered Changes that have a size. */
+  deletions: number;
+  /** Covered Changes that have a size. */
+  sized_changes: number;
+  /** Covered Changes without a size. */
+  unsized_changes: number;
+}
+export type ChangeTotalTokens = ChangeTotalsTokens;
+export type ChangeTotalReview = ChangeTotalsReview;
+/** Absent when the trail has no size yet, or cannot be sized (no commit range, or EntireDB lacks one of its commits). On a provisional response it is an open trail's branch tip against its base branch, or a merged trail's head against its merge base, and may change until the trail is processed. */
+export interface ChangeSize {
+  /** Size class over additions plus deletions; one of S, M, L, XL today. */
+  bucket: string;
+  additions: number;
+  deletions: number;
+  files_changed: number;
+  /** True when the comparison was capped, so the counts are a lower bound. */
+  truncated: boolean;
+}
+/** The Change's computation caveats, as the notes of its single-Change metrics, plus one more when its runner_usage status there is partial. Absent when it has none, as for stored merged metrics. */
+export type ChangeTotalNotesList = Array<string>;
+export interface ChangeTotal {
+  repo_id: string;
+  number: number;
+  /** When false */
+  covered: boolean;
+  /** Why an uncovered Change has no totals; one of not_installed, unavailable today. New values may appear. */
+  reason?: string | undefined;
+  provisional?: boolean | undefined;
+  /** Agent sessions in the Change */
+  sessions?: number | undefined;
+  tokens?: ChangeTotalsTokens | undefined;
+  review?: ChangeTotalsReview | undefined;
+  size?: ChangeSize | undefined;
+  /** The Change's computation caveats, as the notes of its single-Change metrics, plus one more when its runner_usage status there is partial. Absent when it has none, as for stored merged metrics. */
+  notes?: ChangeTotalNotesList | undefined;
+}
+/** One entry per requested Change, in request order. */
+export type ChangeTotalsChangesList = Array<ChangeTotal>;
+/** Caveats on the totals; empty when there are none. One of them points to changes[].notes when any covered Change has notes. */
+export type ChangeTotalsNotesList = Array<string>;
+export interface ChangeTotals {
+  /** True when any covered Change is provisional. */
+  provisional: boolean;
+  /** Distinct sessions over the covered Changes */
+  sessions: number;
+  tokens: ChangeTotalsTokens;
+  review?: ChangeTotalsReview | undefined;
+  /** Per agent and model, merged over the covered Changes with calls summed, ordered by agent then model. */
+  models: ChangeTotalsModelsList;
+  size: ChangeTotalsSize;
+  /** One entry per requested Change, in request order. */
+  changes: ChangeTotalsChangesList;
+  /** Caveats on the totals; empty when there are none. One of them points to changes[].notes when any covered Change has notes. */
+  notes: ChangeTotalsNotesList;
+}
 export interface GetRepoStatusRequest {
   /** The project's ID (a ULID). The caller needs pull access to the repo in the path, and either view access to the project or list access to the repo with the repo installed in the project. */
   project_id: string;
@@ -56,40 +155,12 @@ export interface GetSingleTrailMetricsRequest {
   /** The positive trail number in this repo. */
   number: number;
 }
-/** Absent when the trail has no size yet, or cannot be sized (no commit range, or EntireDB lacks one of its commits). */
-export interface ChangeSize {
-  /** Size class over additions plus deletions; one of S, M, L, XL today. */
-  bucket: string;
-  additions: number;
-  deletions: number;
-  files_changed: number;
-  /** True when the comparison was capped, so the counts are a lower bound. */
-  truncated: boolean;
-}
-export interface TokenCounts {
-  /** Input tokens not served from cache. */
-  fresh_input: number;
-  /** Input served from the prompt cache. */
-  cache_read: number;
-  /** Tokens written to the 5-minute cache. */
-  cache_write_5m: number;
-  /** Tokens written to the 1-hour cache. */
-  cache_write_1h: number;
-  /** Output tokens. */
-  output: number;
-}
-export interface ModelUse {
-  agent: string;
-  model: string;
-  calls: number;
-  tokens: TokenCounts;
-}
 /** Per agent and model, ordered by agent then model. Empty when the trail has no agent work. */
 export type TrailMetricsModelsList = Array<ModelUse>;
 export interface PhaseUse {
   /** Raw phase name; new names may appear. */
   phase: string;
-  tokens: TokenCounts;
+  tokens: ChangeTotalsTokens;
 }
 /** Tokens per phase of the trail's agent work, by raw phase name, ordered by phase. Absent when a merged trail has no phase data; always present (possibly empty) for provisional (open or merged-not-yet-computed) Trails. Not split by model. */
 export type TrailMetricsPhasesList = Array<PhaseUse>;
@@ -102,10 +173,7 @@ export interface RunnerUsage {
   /** UTC RFC 3339 inclusive run creation eligibility bound, not a usage-as-of snapshot. Usage counters reflect when each page was fetched. */
   run_created_at_lte: string;
 }
-export interface TrailMetricsReview {
-  /** Token count summed over the counters named by the field that holds this object. */
-  tokens: number;
-}
+export type TrailMetricsReview = ChangeTotalsReview;
 /** Computation caveats for provisional (open or merged-not-yet-computed) Trail metrics, including malformed transcript lines skipped, counted once per session from its latest chosen checkpoint snapshot. Absent for stored merged metrics. */
 export type TrailMetricsNotesList = Array<string>;
 export interface TrailMetrics {
@@ -123,7 +191,7 @@ export interface TrailMetrics {
   /** Tokens per phase of the trail's agent work, by raw phase name, ordered by phase. Absent when a merged trail has no phase data; always present (possibly empty) for provisional (open or merged-not-yet-computed) Trails. Not split by model. */
   phases?: TrailMetricsPhasesList | undefined;
   runner_usage?: RunnerUsage | undefined;
-  review?: TrailMetricsReview | undefined;
+  review?: ChangeTotalsReview | undefined;
   /** Computation caveats for provisional (open or merged-not-yet-computed) Trail metrics, including malformed transcript lines skipped, counted once per session from its latest chosen checkpoint snapshot. Absent for stored merged metrics. */
   notes?: TrailMetricsNotesList | undefined;
 }
@@ -141,15 +209,18 @@ export interface GetTrailActivitySummaryRequest {
 }
 /** Totals by raw phase name, sorted by name; always an array, empty when no phase rows match. */
 export type TrailActivitySummaryPhasesList = Array<PhaseUse>;
-export type TrailActivitySummaryDevelopment = TrailMetricsReview;
-export type TrailActivitySummaryReview = TrailMetricsReview;
+export interface TrailActivitySummaryDevelopment {
+  /** Token count summed over the counters named by the field that holds this object. */
+  tokens: number;
+}
+export type TrailActivitySummaryReview = ChangeTotalsReview;
 export interface TrailActivitySummary {
   /** Distinct Trails with at least one phase row, not the number of phases or all merged Trails. */
   trails_with_phases: number;
   /** Totals by raw phase name, sorted by name; always an array, empty when no phase rows match. */
   phases: TrailActivitySummaryPhasesList;
-  development?: TrailMetricsReview | undefined;
-  review?: TrailMetricsReview | undefined;
+  development?: TrailActivitySummaryDevelopment | undefined;
+  review?: ChangeTotalsReview | undefined;
 }
 export interface GetTrailBreakdownRequest {
   /** The project's ID (a ULID). The caller needs pull access to the repo in the path, and either view access to the project or list access to the repo with the repo installed in the project. */
@@ -164,7 +235,7 @@ export type TrailBreakdownNotesList = Array<string>;
 export interface BreakdownModel {
   model: string;
   calls: number;
-  tokens: TokenCounts;
+  tokens: ChangeTotalsTokens;
 }
 /** The node's totals split by model, ordered by model. */
 export type BreakdownNodeModelsList = Array<BreakdownModel>;
@@ -181,7 +252,7 @@ export interface BreakdownNode {
   calls: number;
   first_call_at: string;
   last_call_at: string;
-  tokens: TokenCounts;
+  tokens: ChangeTotalsTokens;
   /** The node's totals split by model, ordered by model. */
   models: BreakdownNodeModelsList;
   /** Child nodes, each shaped like BreakdownNode; empty in v1. */
@@ -278,7 +349,7 @@ export interface GetTrailTurnsRequest {
 }
 /** Computation caveats, as the notes of the same Trail's metrics. */
 export type TrailTurnsNotesList = Array<string>;
-export type TurnTokens = TokenCounts;
+export type TurnTokens = ChangeTotalsTokens;
 export interface Turn {
   /** The agent's session ID; a Claude Code call replayed by resumed or forked sessions belongs to the lowest session ID. A subagent's call has subagent:<agent_id>, the subagent's own transcript. */
   session_id: string;
@@ -288,15 +359,15 @@ export interface Turn {
   call_id: string;
   agent: string;
   model: string;
-  tokens: TokenCounts;
+  tokens: ChangeTotalsTokens;
 }
 /** At most limit turns, highest tokens first, then by call time, session ID and call ID. Empty when no call has a share in the phase set. */
 export type TrailTurnsTurnsList = Array<Turn>;
-export type TurnTotalsTokens = TokenCounts;
+export type TurnTotalsTokens = ChangeTotalsTokens;
 export interface TurnTotals {
   /** Every turn with a share in the phase set */
   turns: number;
-  tokens: TokenCounts;
+  tokens: ChangeTotalsTokens;
 }
 export interface TrailTurns {
   repo_id: string;
@@ -310,6 +381,24 @@ export interface TrailTurns {
   turns: TrailTurnsTurnsList;
   totals: TurnTotals;
 }
+export type GetChangeTotalsError = EntireOpError;
+/** Token totals for a set of Changes across the repos of one project Sums the token use of the Changes the caller names with repeated change=<repo_id>:<number> parameters, 1 to 20, in any repos of the project. Agent Insights does not know which Changes belong together; the caller supplies the set. A Change is read as the single-Change metrics operation reads it: its stored metrics, or for an open or merged-not-yet-computed Change a provisional computation. tokens, models and review are plain sums of the covered Changes' own totals, so the parts add up to the whole. Only sessions are de-duplicated across Changes, by agent and session id: a session checkpointed in two repos is one session here. Its calls are still counted in each repo's Change, so tokens can over-count; whenever a session was removed as a duplicate, notes says so. Future work may change how such calls are attributed without changing this shape. A Change is covered when it has readable metrics. Otherwise it is listed with covered false and a reason: not_installed (no active installation of the project covers its repo) or unavailable (installed, but the Change is unknown, closed unmerged, not readable, or merged with no merged_at or record). Uncovered Changes add nothing to the totals. A failed Trail lookup is not unavailable: it fails the request with 503. changes lists every requested Change in request order. size sums additions and deletions over the covered Changes that have a size; unsized_changes counts the covered ones that do not. review is absent when no covered Change has review recorded. A covered Change carries its own notes, as its single-Change metrics do. When any covered Change has notes, the top-level notes say so once, after the shared-session note. The caller needs view access to the project and pull access to every repo named; one denied repo fails the whole request with 403. Methods other than GET and HEAD answer 405 method_not_allowed. A project_id that is not a ULID gets the same 403 as a project the caller cannot view. */
+export const getChangeTotals: API.OperationMethod<
+  GetChangeTotalsRequest,
+  ChangeTotals,
+  GetChangeTotalsError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<GetChangeTotalsRequest>,
+  output: __S(4, __c0, 4) as any as S.Schema<ChangeTotals>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetChangeTotals",
+}));
+
 export type GetRepoStatusError = EntireOpError;
 /** Processing status of one repo Whether an active Agent Insights installation of the project covers the repo, and how current its trail metrics are. For a caller with view access to the project and pull access to the repo, a repo no installation covers is a 200 with installed false and state not_installed, not a 404. A repo_id that is not repo_<ULID> gets 403. unprocessed_trails and failed_trails count only merged trails intake has already found; a trail merged since intake last read the repo is in neither. A project_id that is not a ULID gets the same 403 as a project the caller cannot view. Methods other than GET answer 405 method_not_allowed. Other parameters this document does not list are ignored. */
 export const getRepoStatus: API.OperationMethod<
@@ -318,8 +407,8 @@ export const getRepoStatus: API.OperationMethod<
   GetRepoStatusError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<GetRepoStatusRequest>,
-  output: __S(1, __c0, 1) as any as S.Schema<RepoStatus>,
+  input: __S(40, __c5, 0) as any as S.Schema<GetRepoStatusRequest>,
+  output: __S(41, __c5, 1) as any as S.Schema<RepoStatus>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -329,15 +418,15 @@ export const getRepoStatus: API.OperationMethod<
 }));
 
 export type GetSingleTrailMetricsError = EntireOpError;
-/** Metrics for one merged or open trail Returns one TrailMetrics object directly, not a page, using the same computed data as trail-metrics, including phase tokens when available. Only the path's project, repo and trail number are considered; query parameters are ignored; callers cannot supply a branch. Stored merged metrics return provisional false, unchanged. When no stored record exists, entire-api supplies the Trail state and branch. Open Trails return provisional true with merged_at null, computed from ingested checkpoints at one request-time UTC cutoff. Merged Trails not yet computed return provisional true with merged_at set to the Trail's merge time, computed at that merged_at cutoff, the same cutoff the stored metrics will use. Provisional Trails with no matching checkpoints return 200 with empty models and phases arrays. Provisional totals are not persisted and may change as work is ingested. Successful provisional responses always include review and runner_usage. Runner reads use the active core installation and authoritative repo/Trail ID, enumerate all review/monitor waves, and include reported usage in every status. Runs created at or before runner_usage.run_created_at_lte are eligible: request-start UTC for open Trails, merged_at for provisional merged Trails. This inclusive creation bound is NOT a frozen usage snapshot; counters are observed as pages are fetched and may increase during enumeration. Reads are limited to 100 pages, 10,000 raw run records (including duplicates) and 10 seconds, respecting client cancellation. Failed usage reads, malformed run identity/time, repeated pagination tokens and exceeded budgets answer sanitized 503 service_unavailable, never partial-success zero. Closed-unmerged, unknown or unreadable Trails (including upstream 403), and merged Trails with no merged_at, answer 404 insights/not-found. A transient Trail lookup failure or unconfigured lookup answers sanitized 503 service_unavailable, without upstream details. This is distinct from the 404 insights/plugin-not-installed for a repo with no active installation. A project_id that is not a ULID gets the same 403 as a project the caller cannot view. Methods other than GET answer 405 method_not_allowed. */
+/** Metrics for one merged or open trail Returns one TrailMetrics object directly, not a page, using the same computed data as trail-metrics, including phase tokens when available. Only the path's project, repo and trail number are considered; query parameters are ignored; callers cannot supply a branch. Stored merged metrics return provisional false, unchanged. When no stored record exists, entire-api supplies the Trail state and branch. Open Trails return provisional true with merged_at null, computed from ingested checkpoints at one request-time UTC cutoff. Merged Trails not yet computed return provisional true with merged_at set to the Trail's merge time, computed at that merged_at cutoff, the same cutoff the stored metrics will use. Provisional Trails with no matching checkpoints return 200 with empty models and phases arrays. Provisional totals are not persisted and may change as work is ingested. Provisional responses also carry size when it can be computed: for an open Trail, the tip of its branch against its base branch from their merge base, which changes as either branch moves; for a merged Trail, its merged head against its merge base. The exact size replaces it once the Trail is processed. size is absent when it cannot be computed (a branch or commit EntireDB lacks, no commit range, EntireDB unreachable, or too little request time left); that never fails the request. trail-metrics peer comparison uses only stored exact sizes. Successful provisional responses always include review and runner_usage. Runner reads use the active core installation and authoritative repo/Trail ID, enumerate all review/monitor waves, and include reported usage in every status. Runs created at or before runner_usage.run_created_at_lte are eligible: request-start UTC for open Trails, merged_at for provisional merged Trails. This inclusive creation bound is NOT a frozen usage snapshot; counters are observed as pages are fetched and may increase during enumeration. Reads are limited to 100 pages, 10,000 raw run records (including duplicates) and 10 seconds, respecting client cancellation. Failed usage reads, malformed run identity/time, repeated pagination tokens and exceeded budgets answer sanitized 503 service_unavailable, never partial-success zero. Closed-unmerged, unknown or unreadable Trails (including upstream 403), and merged Trails with no merged_at, answer 404 insights/not-found. A transient Trail lookup failure or unconfigured lookup answers sanitized 503 service_unavailable, without upstream details. This is distinct from the 404 insights/plugin-not-installed for a repo with no active installation. A project_id that is not a ULID gets the same 403 as a project the caller cannot view. Methods other than GET answer 405 method_not_allowed. */
 export const getSingleTrailMetrics: API.OperationMethod<
   GetSingleTrailMetricsRequest,
   TrailMetrics,
   GetSingleTrailMetricsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<GetSingleTrailMetricsRequest>,
-  output: __S(44, __c5, 4) as any as S.Schema<TrailMetrics>,
+  input: __S(48, __c6, 0) as any as S.Schema<GetSingleTrailMetricsRequest>,
+  output: __S(65, __c8, 1) as any as S.Schema<TrailMetrics>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -354,8 +443,8 @@ export const getTrailActivitySummary: API.OperationMethod<
   GetTrailActivitySummaryError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<GetTrailActivitySummaryRequest>,
-  output: __S(49, __c6, 1) as any as S.Schema<TrailActivitySummary>,
+  input: __S(72, __c9, 0) as any as S.Schema<GetTrailActivitySummaryRequest>,
+  output: __S(74, __c9, 2) as any as S.Schema<TrailActivitySummary>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -372,8 +461,8 @@ export const getTrailBreakdown: API.OperationMethod<
   GetTrailBreakdownError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<GetTrailBreakdownRequest>,
-  output: __S(62, __c7, 6) as any as S.Schema<TrailBreakdown>,
+  input: __S(80, __c10, 0) as any as S.Schema<GetTrailBreakdownRequest>,
+  output: __S(86, __c10, 6) as any as S.Schema<TrailBreakdown>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -392,8 +481,8 @@ export const getTrailMetrics: API.PaginatedOperationMethod<
   TrailMetrics
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(64, __c8, 0) as any as S.Schema<GetTrailMetricsRequest>,
-    output: __S(66, __c8, 2) as any as S.Schema<TrailMetricsPage>,
+    input: __S(88, __c11, 0) as any as S.Schema<GetTrailMetricsRequest>,
+    output: __S(90, __c11, 2) as any as S.Schema<TrailMetricsPage>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCellProtocol,
@@ -411,15 +500,15 @@ export const getTrailMetrics: API.PaginatedOperationMethod<
 ) as any;
 
 export type GetTrailStatsError = EntireOpError;
-/** Token use of a repo's merged trails of one size Peers are the repo's merged trails, each at its latest TCO version, with a current change size in the bucket, merged at or after since, minus trail. During a regeneration peers can mix TCO versions. A trail with no model rows is a peer with 0 tokens. without_cache_reads leaves out cache reads; cache writes stay in. Statistics are null, never omitted, when they cannot be computed. A parameter other than phase given twice, or a bracketed name, is invalid_request; other unlisted parameters are ignored. A project_id that is not a ULID gets the same 403 as a project the caller cannot view. Methods other than GET answer 405 method_not_allowed. */
+/** Token use of a repo's merged trails of one size Peers are the repo's merged trails, each at its latest TCO version, with a current change size in the bucket, merged at or after since, minus trail. During a regeneration peers can mix TCO versions. Tokens combine session models and hosted review usage; a trail with neither contributes 0 tokens. without_cache_reads leaves out cache reads from both sources; cache writes stay in. Statistics are null, never omitted, when they cannot be computed. A parameter other than phase given twice, or a bracketed name, is invalid_request; other unlisted parameters are ignored. A project_id that is not a ULID gets the same 403 as a project the caller cannot view. Methods other than GET answer 405 method_not_allowed. */
 export const getTrailStats: API.OperationMethod<
   GetTrailStatsRequest,
   TrailStats,
   GetTrailStatsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetTrailStatsRequest>,
-  output: __S(74, __c9, 2) as any as S.Schema<TrailStats>,
+  input: __S(96, __c12, 0) as any as S.Schema<GetTrailStatsRequest>,
+  output: __S(98, __c12, 2) as any as S.Schema<TrailStats>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -436,8 +525,8 @@ export const getTrailTurns: API.OperationMethod<
   GetTrailTurnsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetTrailTurnsRequest>,
-  output: __S(84, __c10, 4) as any as S.Schema<TrailTurns>,
+  input: __S(104, __c13, 0) as any as S.Schema<GetTrailTurnsRequest>,
+  output: __S(108, __c13, 4) as any as S.Schema<TrailTurns>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -448,6 +537,121 @@ export const getTrailTurns: API.OperationMethod<
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          change: __S(24, __c3, 0).pipe(T.Query()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/v1/insights/projects/{project_id}/change-totals",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetChangeTotalsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          additions: S.Number,
+          deletions: S.Number,
+          sized_changes: S.Number,
+          unsized_changes: S.Number,
+        }),
+      ).annotate({ identifier: "ChangeTotalsSize" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          repo_id: S.String,
+          number: S.Number,
+          covered: S.Boolean,
+          reason: S.optional(S.String),
+          provisional: S.optional(S.Boolean),
+          sessions: S.optional(S.Number),
+          tokens: S.optional(__S(8, __c1, 0)),
+          review: S.optional(__S(16, __c2, 0)),
+          size: S.optional(__S(34, __c4, 2)),
+          notes: S.optional(__S(24, __c3, 0)),
+        }),
+      ).annotate({ identifier: "ChangeTotal" });
+    case 3:
+      return S.Array(__S(2, __c0, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          provisional: S.Boolean,
+          sessions: S.Number,
+          tokens: __S(8, __c1, 0),
+          review: S.optional(__S(16, __c2, 0)),
+          models: __S(33, __c4, 1),
+          size: __S(1, __c0, 1),
+          changes: __S(3, __c0, 3),
+          notes: __S(24, __c3, 0),
+        }),
+      ).annotate({ identifier: "ChangeTotals" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fresh_input: S.Number,
+          cache_read: S.Number,
+          cache_write_5m: S.Number,
+          cache_write_1h: S.Number,
+          output: S.Number,
+        }),
+      ).annotate({ identifier: "ChangeTotalsTokens" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          tokens: S.Number,
+          fresh_input: S.Number,
+          cache_read: S.Number,
+          cache_write: S.Number,
+          output: S.Number,
+        }),
+      ).annotate({ identifier: "ChangeTotalsReview" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          agent: S.String,
+          model: S.String,
+          calls: S.Number,
+          tokens: __S(8, __c1, 0),
+        }),
+      ).annotate({ identifier: "ModelUse" });
+    case 1:
+      return S.Array(__S(32, __c4, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          bucket: S.String,
+          additions: S.Number,
+          deletions: S.Number,
+          files_changed: S.Number,
+          truncated: S.Boolean,
+        }),
+      ).annotate({ identifier: "ChangeSize" });
+  }
+}
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -477,7 +681,7 @@ function __c0(j: number): any {
       ).annotate({ identifier: "RepoStatus" });
   }
 }
-function __c1(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -495,94 +699,47 @@ function __c1(j: number): any {
       ).annotate({ identifier: "GetSingleTrailMetricsRequest" });
   }
 }
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fresh_input: S.Number,
-          cache_read: S.Number,
-          cache_write_5m: S.Number,
-          cache_write_1h: S.Number,
-          output: S.Number,
-        }),
-      ).annotate({ identifier: "TokenCounts" });
-  }
-}
-function __c3(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           phase: S.String,
-          tokens: __S(16, __c2, 0),
+          tokens: __S(8, __c1, 0),
         }),
       ).annotate({ identifier: "PhaseUse" });
     case 1:
-      return S.Array(__S(24, __c3, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          tokens: S.Number,
-        }),
-      ).annotate({ identifier: "TrailMetricsReview" });
+      return S.Array(__S(56, __c7, 0));
   }
 }
-function __c4(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          bucket: S.String,
-          additions: S.Number,
-          deletions: S.Number,
-          files_changed: S.Number,
-          truncated: S.Boolean,
-        }),
-      ).annotate({ identifier: "ChangeSize" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          agent: S.String,
-          model: S.String,
-          calls: S.Number,
-          tokens: __S(16, __c2, 0),
-        }),
-      ).annotate({ identifier: "ModelUse" });
-    case 2:
-      return S.Array(__S(41, __c5, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
           run_created_at_lte: S.String,
         }),
       ).annotate({ identifier: "RunnerUsage" });
-    case 4:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           repo_id: S.String,
           number: S.Number,
           merged_at: S.NullOr(S.String),
           provisional: S.Boolean,
-          size: S.optional(__S(40, __c5, 0)),
+          size: S.optional(__S(34, __c4, 2)),
           sessions: S.Number,
-          models: __S(42, __c5, 2),
-          phases: S.optional(__S(25, __c3, 1)),
-          runner_usage: S.optional(__S(43, __c5, 3)),
-          review: S.optional(__S(26, __c3, 2)),
-          notes: S.optional(__S(32, __c4, 0)),
+          models: __S(33, __c4, 1),
+          phases: S.optional(__S(57, __c7, 1)),
+          runner_usage: S.optional(__S(64, __c8, 0)),
+          review: S.optional(__S(16, __c2, 0)),
+          notes: S.optional(__S(24, __c3, 0)),
         }),
       ).annotate({ identifier: "TrailMetrics" });
   }
 }
-function __c6(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -603,15 +760,21 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          tokens: S.Number,
+        }),
+      ).annotate({ identifier: "TrailActivitySummaryDevelopment" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           trails_with_phases: S.Number,
-          phases: __S(25, __c3, 1),
-          development: S.optional(__S(26, __c3, 2)),
-          review: S.optional(__S(26, __c3, 2)),
+          phases: __S(57, __c7, 1),
+          development: S.optional(__S(73, __c9, 1)),
+          review: S.optional(__S(16, __c2, 0)),
         }),
       ).annotate({ identifier: "TrailActivitySummary" });
   }
 }
-function __c7(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -632,11 +795,11 @@ function __c7(j: number): any {
         S.Struct({
           model: S.String,
           calls: S.Number,
-          tokens: __S(16, __c2, 0),
+          tokens: __S(8, __c1, 0),
         }),
       ).annotate({ identifier: "BreakdownModel" });
     case 2:
-      return S.Array(__S(57, __c7, 1));
+      return S.Array(__S(81, __c10, 1));
     case 3:
       return S.Array(S.Unknown);
     case 4:
@@ -649,13 +812,13 @@ function __c7(j: number): any {
           calls: S.Number,
           first_call_at: S.String,
           last_call_at: S.String,
-          tokens: __S(16, __c2, 0),
-          models: __S(58, __c7, 2),
-          children: __S(59, __c7, 3),
+          tokens: __S(8, __c1, 0),
+          models: __S(82, __c10, 2),
+          children: __S(83, __c10, 3),
         }),
       ).annotate({ identifier: "BreakdownNode" });
     case 5:
-      return S.Array(__S(60, __c7, 4));
+      return S.Array(__S(84, __c10, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -663,13 +826,13 @@ function __c7(j: number): any {
           number: S.Number,
           provisional: S.Boolean,
           merged_at: S.NullOr(S.String),
-          notes: __S(32, __c4, 0),
-          nodes: __S(61, __c7, 5),
+          notes: __S(24, __c3, 0),
+          nodes: __S(85, __c10, 5),
         }),
       ).annotate({ identifier: "TrailBreakdown" });
   }
 }
-function __c8(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -692,17 +855,17 @@ function __c8(j: number): any {
         ),
       ).annotate({ identifier: "GetTrailMetricsRequest" });
     case 1:
-      return S.Array(__S(44, __c5, 4));
+      return S.Array(__S(65, __c8, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          trail_metrics: __S(65, __c8, 1),
+          trail_metrics: __S(89, __c11, 1),
           next_cursor: S.optional(S.String),
         }),
       ).annotate({ identifier: "TrailMetricsPage" });
   }
 }
-function __c9(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -712,7 +875,7 @@ function __c9(j: number): any {
           bucket: S.String.pipe(T.Query()),
           since: S.String.pipe(T.Query()),
           trail: S.optional(S.Number.pipe(T.Query())),
-          phase: S.optional(__S(32, __c4, 0).pipe(T.Query())),
+          phase: S.optional(__S(24, __c3, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -737,13 +900,13 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           trails: S.Number,
-          with_cache_reads: __S(73, __c9, 1),
-          without_cache_reads: __S(73, __c9, 1),
+          with_cache_reads: __S(97, __c12, 1),
+          without_cache_reads: __S(97, __c12, 1),
         }),
       ).annotate({ identifier: "TrailStats" });
   }
 }
-function __c10(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -769,16 +932,16 @@ function __c10(j: number): any {
           call_id: S.String,
           agent: S.String,
           model: S.String,
-          tokens: __S(16, __c2, 0),
+          tokens: __S(8, __c1, 0),
         }),
       ).annotate({ identifier: "Turn" });
     case 2:
-      return S.Array(__S(81, __c10, 1));
+      return S.Array(__S(105, __c13, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           turns: S.Number,
-          tokens: __S(16, __c2, 0),
+          tokens: __S(8, __c1, 0),
         }),
       ).annotate({ identifier: "TurnTotals" });
     case 4:
@@ -788,9 +951,9 @@ function __c10(j: number): any {
           number: S.Number,
           provisional: S.Boolean,
           merged_at: S.NullOr(S.String),
-          notes: __S(32, __c4, 0),
-          turns: __S(82, __c10, 2),
-          totals: __S(83, __c10, 3),
+          notes: __S(24, __c3, 0),
+          turns: __S(106, __c13, 2),
+          totals: __S(107, __c13, 3),
         }),
       ).annotate({ identifier: "TrailTurns" });
   }

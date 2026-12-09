@@ -128,18 +128,18 @@ export class TableNotReady
     ],
   ) {}
 
-/** Checks that all writes before the consistency token was generated in the same cluster are readable by Databoost. */
-export interface DataBoostReadLocalWrites {}
 /** Checks that all writes before the consistency token was generated are replicated in every cluster and readable. */
-export type StandardReadRemoteWrites = DataBoostReadLocalWrites;
+export interface StandardReadRemoteWrites {}
+/** Checks that all writes before the consistency token was generated in the same cluster are readable by Databoost. */
+export type DataBoostReadLocalWrites = StandardReadRemoteWrites;
 /** Request message for google.bigtable.admin.v2.BigtableTableAdmin.CheckConsistency */
 export interface CheckConsistencyRequest {
-  /** Checks that reads using an app profile with `DataBoostIsolationReadOnly` can see all writes committed before the token was created, but only if the read and write target the same cluster. */
-  dataBoostReadLocalWrites?: DataBoostReadLocalWrites | undefined;
   /** Required. The token created using GenerateConsistencyToken for the Table. */
   consistencyToken?: string | undefined;
   /** Checks that reads using an app profile with `StandardIsolation` can see all writes committed before the token was created, even if the read and write target different clusters. */
-  standardReadRemoteWrites?: DataBoostReadLocalWrites | undefined;
+  standardReadRemoteWrites?: StandardReadRemoteWrites | undefined;
+  /** Checks that reads using an app profile with `DataBoostIsolationReadOnly` can see all writes committed before the token was created, but only if the read and write target the same cluster. */
+  dataBoostReadLocalWrites?: StandardReadRemoteWrites | undefined;
 }
 export interface CheckConsistencyProjectsInstancesTablesRequest extends CheckConsistencyRequest {
   /** Required. The unique name of the Table for which to check replication consistency. Values are of the form `projects/{project}/instances/{instance}/tables/{table}`. */
@@ -152,12 +152,12 @@ export interface CheckConsistencyResponse {
 }
 /** The request for CopyBackup. */
 export interface CopyBackupRequest {
-  /** Required. The id of the new backup. The `backup_id` along with `parent` are combined as {parent}/backups/{backup_id} to create the full backup name, of the form: `projects/{project}/instances/{instance}/clusters/{cluster}/backups/{backup_id}`. This string must be between 1 and 50 characters in length and match the regex _a-zA-Z0-9*. */
-  backupId?: string | undefined;
   /** Required. Required. The expiration time of the copied backup with microsecond granularity that must be at least 6 hours and at most 30 days from the time the request is received. Once the `expire_time` has passed, Cloud Bigtable will delete the backup and free the resources used by the backup. */
   expireTime?: string | undefined;
   /** Required. The source backup to be copied from. The source backup needs to be in READY state for it to be copied. Copying a copied backup is not allowed. Once CopyBackup is in progress, the source backup cannot be deleted or cleaned up on expiration until CopyBackup is finished. Values are of the form: `projects//instances//clusters//backups/`. */
   sourceBackup?: string | undefined;
+  /** Required. The id of the new backup. The `backup_id` along with `parent` are combined as {parent}/backups/{backup_id} to create the full backup name, of the form: `projects/{project}/instances/{instance}/clusters/{cluster}/backups/{backup_id}`. This string must be between 1 and 50 characters in length and match the regex _a-zA-Z0-9*. */
+  backupId?: string | undefined;
 }
 export interface CopyProjectsInstancesClustersBackupsRequest extends CopyBackupRequest {
   /** Required. The name of the destination cluster that will contain the backup copy. The cluster must already exist. Values are of the form: `projects/{project}/instances/{instance}/clusters/{cluster}`. */
@@ -167,27 +167,65 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
 }
+export type InstanceTypeEnum = "TYPE_UNSPECIFIED" | "PRODUCTION" | "DEVELOPMENT";
+export type StringMap = { [key: string]: string | undefined };
+export type InstanceEditionEnum = "EDITION_UNSPECIFIED" | "ENTERPRISE" | "ENTERPRISE_PLUS";
+export type InstanceStateEnum = "STATE_NOT_KNOWN" | "READY" | "CREATING";
+/** A collection of Bigtable Tables and the resources that serve them. All tables in an instance are served from all Clusters in the instance. */
+export interface Instance {
+  /** The type of the instance. Defaults to `PRODUCTION`. */
+  type?: InstanceTypeEnum | (string & {}) | undefined;
+  /** Output only. The region where Knowledge Catalog data is synced to and stored, including user-created aspects. */
+  knowledgeCatalogRegion?: string | undefined;
+  /** Labels are a flexible and lightweight mechanism for organizing cloud resources into groups that reflect a customer's organizational needs and deployment strategies. They can be used to filter resources and aggregate metrics. * Label keys must be between 1 and 63 characters long and must conform to the regular expression: `\p{Ll}\p{Lo}{0,62}`. * Label values must be between 0 and 63 characters long and must conform to the regular expression: `[\p{Ll}\p{Lo}\p{N}_-]{0,63}`. * No more than 64 labels can be associated with a given resource. * Keys and values must both be under 128 bytes. Labels and Tags (below) are both used to bind metadata to resources, with different use-cases. See https://cloud.google.com/resource-manager/docs/tags/tags-overview for an in-depth overview on the difference between tags and labels. */
+  labels?: StringMap | undefined;
+  /** Required. The descriptive name for this instance as it appears in UIs. Can be changed at any time, but should be kept globally unique to avoid confusion. */
+  displayName?: string | undefined;
+  /** Optional. Input only. Immutable. Tag keys/values directly bound to this resource. For example: - "123/environment": "production", - "123/costCenter": "marketing" Tags and Labels (above) are both used to bind metadata to resources, with different use-cases. See https://cloud.google.com/resource-manager/docs/tags/tags-overview for an in-depth overview on the difference between tags and labels. */
+  tags?: StringMap | undefined;
+  /** Output only. Reserved for future use. */
+  satisfiesPzs?: boolean | undefined;
+  /** The unique name of the instance. Values are of the form `projects/{project}/instances/a-z+[a-z0-9]`. */
+  name?: string | undefined;
+  /** Output only. A commit timestamp representing when this Instance was created. For instances created before this field was added (August 2021), this value is `seconds: 0, nanos: 1`. */
+  createTime?: string | undefined;
+  /** Optional. The edition of the instance. See Edition for details. */
+  edition?: InstanceEditionEnum | (string & {}) | undefined;
+  /** Output only. The current state of the instance. */
+  state?: InstanceStateEnum | (string & {}) | undefined;
+  /** Output only. Reserved for future use. */
+  satisfiesPzi?: boolean | undefined;
+}
 export type ClusterStateEnum = "STATE_NOT_KNOWN" | "READY" | "CREATING" | "RESIZING" | "DISABLED";
+/** Cloud Key Management Service (Cloud KMS) settings for a CMEK-protected cluster. */
+export interface EncryptionConfig {
+  /** Describes the Cloud KMS encryption key that will be used to protect the destination Bigtable cluster. The requirements for this key are: 1) The Cloud Bigtable service account associated with the project that contains this cluster must be granted the `cloudkms.cryptoKeyEncrypterDecrypter` role on the CMEK key. 2) Only regional keys can be used and the region of the CMEK key must match the region of the cluster. Values are of the form `projects/{project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{key}` */
+  kmsKeyName?: string | undefined;
+}
+export type ClusterNodeScalingFactorEnum =
+  | "NODE_SCALING_FACTOR_UNSPECIFIED"
+  | "NODE_SCALING_FACTOR_1X"
+  | "NODE_SCALING_FACTOR_2X";
 /** Limits for the number of nodes a Cluster can autoscale up/down to. */
 export interface AutoscalingLimits {
   /** Required. Minimum number of nodes to scale down to. */
@@ -197,10 +235,10 @@ export interface AutoscalingLimits {
 }
 /** The Autoscaling targets for a Cluster. These determine the recommended nodes. */
 export interface AutoscalingTargets {
-  /** The cpu utilization that the Autoscaler should be trying to achieve. This number is on a scale from 0 (no utilization) to 100 (total utilization), and is limited between 10 and 80, otherwise it will return INVALID_ARGUMENT error. */
-  cpuUtilizationPercent?: number | undefined;
   /** The storage utilization that the Autoscaler should be trying to achieve. This number is limited between 2560 (2.5TiB) and 5120 (5TiB) for a SSD cluster and between 8192 (8TiB) and 16384 (16TiB) for an HDD cluster, otherwise it will return INVALID_ARGUMENT error. If this value is set to 0, it will be treated as if it were set to the default value: 2560 for SSD, 8192 for HDD. */
   storageUtilizationGibPerNode?: number | undefined;
+  /** The cpu utilization that the Autoscaler should be trying to achieve. This number is on a scale from 0 (no utilization) to 100 (total utilization), and is limited between 10 and 80, otherwise it will return INVALID_ARGUMENT error. */
+  cpuUtilizationPercent?: number | undefined;
 }
 /** Autoscaling config for a cluster. */
 export interface ClusterAutoscalingConfig {
@@ -214,115 +252,41 @@ export interface ClusterConfig {
   /** Autoscaling configuration for this cluster. */
   clusterAutoscalingConfig?: ClusterAutoscalingConfig | undefined;
 }
-export type ClusterNodeScalingFactorEnum =
-  | "NODE_SCALING_FACTOR_UNSPECIFIED"
-  | "NODE_SCALING_FACTOR_1X"
-  | "NODE_SCALING_FACTOR_2X";
 export type ClusterDefaultStorageTypeEnum = "STORAGE_TYPE_UNSPECIFIED" | "SSD" | "HDD";
-/** Cloud Key Management Service (Cloud KMS) settings for a CMEK-protected cluster. */
-export interface EncryptionConfig {
-  /** Describes the Cloud KMS encryption key that will be used to protect the destination Bigtable cluster. The requirements for this key are: 1) The Cloud Bigtable service account associated with the project that contains this cluster must be granted the `cloudkms.cryptoKeyEncrypterDecrypter` role on the CMEK key. 2) Only regional keys can be used and the region of the CMEK key must match the region of the cluster. Values are of the form `projects/{project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{key}` */
-  kmsKeyName?: string | undefined;
-}
 /** A resizable group of nodes in a particular cloud location, capable of serving all Tables in the parent Instance. */
 export interface Cluster {
-  /** Immutable. The location where this cluster's nodes and storage reside. For best performance, clients should be located as close as possible to this cluster. Currently only zones are supported, so values should be of the form `projects/{project}/locations/{zone}`. */
-  location?: string | undefined;
-  /** The number of nodes in the cluster. If no value is set, Cloud Bigtable automatically allocates nodes based on your data footprint and optimized for 50% storage utilization. */
-  serveNodes?: number | undefined;
-  /** The unique name of the cluster. Values are of the form `projects/{project}/instances/{instance}/clusters/a-z*`. */
-  name?: string | undefined;
   /** Output only. The current state of the cluster. */
   state?: ClusterStateEnum | (string & {}) | undefined;
-  /** Configuration for this cluster. */
-  clusterConfig?: ClusterConfig | undefined;
-  /** Immutable. The node scaling factor of this cluster. */
-  nodeScalingFactor?: ClusterNodeScalingFactorEnum | (string & {}) | undefined;
-  /** Immutable. The type of storage used by this cluster to serve its parent instance's tables, unless explicitly overridden. */
-  defaultStorageType?: ClusterDefaultStorageTypeEnum | (string & {}) | undefined;
+  /** Immutable. The location where this cluster's nodes and storage reside. For best performance, clients should be located as close as possible to this cluster. Currently only zones are supported, so values should be of the form `projects/{project}/locations/{zone}`. */
+  location?: string | undefined;
   /** Immutable. The encryption configuration for CMEK-protected clusters. */
   encryptionConfig?: EncryptionConfig | undefined;
+  /** Immutable. The node scaling factor of this cluster. */
+  nodeScalingFactor?: ClusterNodeScalingFactorEnum | (string & {}) | undefined;
+  /** Configuration for this cluster. */
+  clusterConfig?: ClusterConfig | undefined;
+  /** Immutable. The type of storage used by this cluster to serve its parent instance's tables, unless explicitly overridden. */
+  defaultStorageType?: ClusterDefaultStorageTypeEnum | (string & {}) | undefined;
+  /** The unique name of the cluster. Values are of the form `projects/{project}/instances/{instance}/clusters/a-z*`. */
+  name?: string | undefined;
+  /** The number of nodes in the cluster. If no value is set, Cloud Bigtable automatically allocates nodes based on your data footprint and optimized for 50% storage utilization. */
+  serveNodes?: number | undefined;
 }
 export type ClusterMap = { [key: string]: Cluster | undefined };
-export type InstanceEditionEnum = "EDITION_UNSPECIFIED" | "ENTERPRISE" | "ENTERPRISE_PLUS";
-export type StringMap = { [key: string]: string | undefined };
-export type InstanceTypeEnum = "TYPE_UNSPECIFIED" | "PRODUCTION" | "DEVELOPMENT";
-export type InstanceStateEnum = "STATE_NOT_KNOWN" | "READY" | "CREATING";
-/** A collection of Bigtable Tables and the resources that serve them. All tables in an instance are served from all Clusters in the instance. */
-export interface Instance {
-  /** Optional. The edition of the instance. See Edition for details. */
-  edition?: InstanceEditionEnum | (string & {}) | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzi?: boolean | undefined;
-  /** Output only. The region where Knowledge Catalog data is synced to and stored, including user-created aspects. */
-  knowledgeCatalogRegion?: string | undefined;
-  /** The unique name of the instance. Values are of the form `projects/{project}/instances/a-z+[a-z0-9]`. */
-  name?: string | undefined;
-  /** Labels are a flexible and lightweight mechanism for organizing cloud resources into groups that reflect a customer's organizational needs and deployment strategies. They can be used to filter resources and aggregate metrics. * Label keys must be between 1 and 63 characters long and must conform to the regular expression: `\p{Ll}\p{Lo}{0,62}`. * Label values must be between 0 and 63 characters long and must conform to the regular expression: `[\p{Ll}\p{Lo}\p{N}_-]{0,63}`. * No more than 64 labels can be associated with a given resource. * Keys and values must both be under 128 bytes. Labels and Tags (below) are both used to bind metadata to resources, with different use-cases. See https://cloud.google.com/resource-manager/docs/tags/tags-overview for an in-depth overview on the difference between tags and labels. */
-  labels?: StringMap | undefined;
-  /** The type of the instance. Defaults to `PRODUCTION`. */
-  type?: InstanceTypeEnum | (string & {}) | undefined;
-  /** Optional. Input only. Immutable. Tag keys/values directly bound to this resource. For example: - "123/environment": "production", - "123/costCenter": "marketing" Tags and Labels (above) are both used to bind metadata to resources, with different use-cases. See https://cloud.google.com/resource-manager/docs/tags/tags-overview for an in-depth overview on the difference between tags and labels. */
-  tags?: StringMap | undefined;
-  /** Output only. The current state of the instance. */
-  state?: InstanceStateEnum | (string & {}) | undefined;
-  /** Required. The descriptive name for this instance as it appears in UIs. Can be changed at any time, but should be kept globally unique to avoid confusion. */
-  displayName?: string | undefined;
-  /** Output only. A commit timestamp representing when this Instance was created. For instances created before this field was added (August 2021), this value is `seconds: 0, nanos: 1`. */
-  createTime?: string | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzs?: boolean | undefined;
-}
 /** Request message for BigtableInstanceAdmin.CreateInstance. */
 export interface CreateInstanceRequest {
   /** Required. The ID to be used when referring to the new instance within its project, e.g., just `myinstance` rather than `projects/myproject/instances/myinstance`. */
   instanceId?: string | undefined;
-  /** Required. The clusters to be created within the instance, mapped by desired cluster ID, e.g., just `mycluster` rather than `projects/myproject/instances/myinstance/clusters/mycluster`. Fields marked `OutputOnly` must be left blank. */
-  clusters?: ClusterMap | undefined;
   /** Required. The instance to create. Fields marked `OutputOnly` must be left blank. */
   instance?: Instance | undefined;
+  /** Required. The clusters to be created within the instance, mapped by desired cluster ID, e.g., just `mycluster` rather than `projects/myproject/instances/myinstance/clusters/mycluster`. Fields marked `OutputOnly` must be left blank. */
+  clusters?: ClusterMap | undefined;
   /** Required. The unique name of the project in which to create the new instance. Values are of the form `projects/{project}`. */
   parent?: string | undefined;
 }
 export interface CreateProjectsInstancesRequest extends Omit<CreateInstanceRequest, "parent"> {
   /** Required. The unique name of the project in which to create the new instance. Values are of the form `projects/{project}`. */
   parent: string;
-}
-/** If set, eligible single-row requests (currently limited to ReadRows) using this app profile will be routed to the memory layer. All eligible writes populate the memory layer. MemoryConfig can only be set if the AppProfile uses single cluster routing and the configured cluster has a memory layer enabled. */
-export type MemoryConfig = DataBoostReadLocalWrites;
-export type StandardIsolationPriorityEnum =
-  | "PRIORITY_UNSPECIFIED"
-  | "PRIORITY_LOW"
-  | "PRIORITY_MEDIUM"
-  | "PRIORITY_HIGH";
-/** Standard options for isolating this app profile's traffic from other use cases. */
-export interface StandardIsolation {
-  /** Optional. The memory config to use for requests sent using this app profile. */
-  memoryConfig?: DataBoostReadLocalWrites | undefined;
-  /** The priority of requests sent using this app profile. */
-  priority?: StandardIsolationPriorityEnum | (string & {}) | undefined;
-}
-/** Unconditionally routes all read/write requests to a specific cluster. This option preserves read-your-writes consistency but does not improve availability. */
-export interface SingleClusterRouting {
-  /** Whether or not `CheckAndMutateRow` and `ReadModifyWriteRow` requests are allowed by this app profile. It is unsafe to send these requests to the same table/row/column in multiple clusters. */
-  allowTransactionalWrites?: boolean | undefined;
-  /** The cluster to which read/write requests should be routed. */
-  clusterId?: string | undefined;
-}
-export type AppProfilePriorityEnum =
-  | "PRIORITY_UNSPECIFIED"
-  | "PRIORITY_LOW"
-  | "PRIORITY_MEDIUM"
-  | "PRIORITY_HIGH";
-/** If enabled, Bigtable will route the request based on the row key of the request, rather than randomly. Instead, each row key will be assigned to a cluster, and will stick to that cluster. If clusters are added or removed, then this may affect which row keys stick to which clusters. To avoid this, users can use a cluster group to specify which clusters are to be used. In this case, new clusters that are not a part of the cluster group will not be routed to, and routing will be unaffected by the new cluster. Moreover, clusters specified in the cluster group cannot be deleted unless removed from the cluster group. */
-export type RowAffinity = DataBoostReadLocalWrites;
-export type StringList = Array<string>;
-/** Read/write requests are routed to the nearest cluster in the instance, and will fail over to the nearest cluster that is available in the event of transient errors or delays. Clusters in a region are considered equidistant. Choosing this option sacrifices read-your-writes consistency to improve availability. */
-export interface MultiClusterRoutingUseAny {
-  /** Row affinity sticky routing based on the row key of the request. Requests that span multiple rows are routed non-deterministically. */
-  rowAffinity?: DataBoostReadLocalWrites | undefined;
-  /** The set of clusters to route to. The order is ignored; clusters will be tried in order of distance. If left empty, all clusters are eligible. */
-  clusterIds?: StringList | undefined;
 }
 export type DataBoostIsolationReadOnlyComputeBillingOwnerEnum =
   | "COMPUTE_BILLING_OWNER_UNSPECIFIED"
@@ -335,32 +299,68 @@ export interface DataBoostIsolationReadOnly {
     | (string & {})
     | undefined;
 }
+/** Unconditionally routes all read/write requests to a specific cluster. This option preserves read-your-writes consistency but does not improve availability. */
+export interface SingleClusterRouting {
+  /** The cluster to which read/write requests should be routed. */
+  clusterId?: string | undefined;
+  /** Whether or not `CheckAndMutateRow` and `ReadModifyWriteRow` requests are allowed by this app profile. It is unsafe to send these requests to the same table/row/column in multiple clusters. */
+  allowTransactionalWrites?: boolean | undefined;
+}
+/** If set, eligible single-row requests (currently limited to ReadRows) using this app profile will be routed to the memory layer. All eligible writes populate the memory layer. MemoryConfig can only be set if the AppProfile uses single cluster routing and the configured cluster has a memory layer enabled. */
+export type MemoryConfig = StandardReadRemoteWrites;
+export type StandardIsolationPriorityEnum =
+  | "PRIORITY_UNSPECIFIED"
+  | "PRIORITY_LOW"
+  | "PRIORITY_MEDIUM"
+  | "PRIORITY_HIGH";
+/** Standard options for isolating this app profile's traffic from other use cases. */
+export interface StandardIsolation {
+  /** Optional. The memory config to use for requests sent using this app profile. */
+  memoryConfig?: StandardReadRemoteWrites | undefined;
+  /** The priority of requests sent using this app profile. */
+  priority?: StandardIsolationPriorityEnum | (string & {}) | undefined;
+}
+/** If enabled, Bigtable will route the request based on the row key of the request, rather than randomly. Instead, each row key will be assigned to a cluster, and will stick to that cluster. If clusters are added or removed, then this may affect which row keys stick to which clusters. To avoid this, users can use a cluster group to specify which clusters are to be used. In this case, new clusters that are not a part of the cluster group will not be routed to, and routing will be unaffected by the new cluster. Moreover, clusters specified in the cluster group cannot be deleted unless removed from the cluster group. */
+export type RowAffinity = StandardReadRemoteWrites;
+export type StringList = Array<string>;
+/** Read/write requests are routed to the nearest cluster in the instance, and will fail over to the nearest cluster that is available in the event of transient errors or delays. Clusters in a region are considered equidistant. Choosing this option sacrifices read-your-writes consistency to improve availability. */
+export interface MultiClusterRoutingUseAny {
+  /** Row affinity sticky routing based on the row key of the request. Requests that span multiple rows are routed non-deterministically. */
+  rowAffinity?: StandardReadRemoteWrites | undefined;
+  /** The set of clusters to route to. The order is ignored; clusters will be tried in order of distance. If left empty, all clusters are eligible. */
+  clusterIds?: StringList | undefined;
+}
+export type AppProfilePriorityEnum =
+  | "PRIORITY_UNSPECIFIED"
+  | "PRIORITY_LOW"
+  | "PRIORITY_MEDIUM"
+  | "PRIORITY_HIGH";
 /** A configuration object describing how Cloud Bigtable should treat traffic from a particular end user application. */
 export interface AppProfile {
-  /** Long form description of the use case for this AppProfile. */
-  description?: string | undefined;
-  /** The standard options used for isolating this app profile's traffic from other use cases. */
-  standardIsolation?: StandardIsolation | undefined;
-  /** Use a single-cluster routing policy. */
-  singleClusterRouting?: SingleClusterRouting | undefined;
-  /** This field has been deprecated in favor of `standard_isolation.priority`. If you set this field, `standard_isolation.priority` will be set instead. The priority of requests sent using this app profile. */
-  priority?: AppProfilePriorityEnum | (string & {}) | undefined;
-  /** Strongly validated etag for optimistic concurrency control. Preserve the value returned from `GetAppProfile` when calling `UpdateAppProfile` to fail the request if there has been a modification in the meantime. The `update_mask` of the request need not include `etag` for this protection to apply. See [Wikipedia](https://en.wikipedia.org/wiki/HTTP_ETag) and [RFC 7232](https://tools.ietf.org/html/rfc7232#section-2.3) for more details. */
-  etag?: string | undefined;
-  /** Use a multi-cluster routing policy. */
-  multiClusterRoutingUseAny?: MultiClusterRoutingUseAny | undefined;
-  /** Specifies that this app profile is intended for read-only usage via the Data Boost feature. */
-  dataBoostIsolationReadOnly?: DataBoostIsolationReadOnly | undefined;
   /** The unique name of the app profile, up to 50 characters long. Values are of the form `projects/{project}/instances/{instance}/appProfiles/_a-zA-Z0-9*`. */
   name?: string | undefined;
+  /** Specifies that this app profile is intended for read-only usage via the Data Boost feature. */
+  dataBoostIsolationReadOnly?: DataBoostIsolationReadOnly | undefined;
+  /** Use a single-cluster routing policy. */
+  singleClusterRouting?: SingleClusterRouting | undefined;
+  /** Strongly validated etag for optimistic concurrency control. Preserve the value returned from `GetAppProfile` when calling `UpdateAppProfile` to fail the request if there has been a modification in the meantime. The `update_mask` of the request need not include `etag` for this protection to apply. See [Wikipedia](https://en.wikipedia.org/wiki/HTTP_ETag) and [RFC 7232](https://tools.ietf.org/html/rfc7232#section-2.3) for more details. */
+  etag?: string | undefined;
+  /** The standard options used for isolating this app profile's traffic from other use cases. */
+  standardIsolation?: StandardIsolation | undefined;
+  /** Use a multi-cluster routing policy. */
+  multiClusterRoutingUseAny?: MultiClusterRoutingUseAny | undefined;
+  /** This field has been deprecated in favor of `standard_isolation.priority`. If you set this field, `standard_isolation.priority` will be set instead. The priority of requests sent using this app profile. */
+  priority?: AppProfilePriorityEnum | (string & {}) | undefined;
+  /** Long form description of the use case for this AppProfile. */
+  description?: string | undefined;
 }
 export interface CreateProjectsInstancesAppProfilesRequest extends AppProfile {
+  /** If true, ignore safety checks when creating the app profile. */
+  ignoreWarnings?: boolean | undefined;
   /** Required. The ID to be used when referring to the new app profile within its instance, e.g., just `myprofile` rather than `projects/myproject/instances/myinstance/appProfiles/myprofile`. */
   appProfileId?: string | undefined;
   /** Required. The unique name of the instance in which to create the new app profile. Values are of the form `projects/{project}/instances/{instance}`. */
   parent: string;
-  /** If true, ignore safety checks when creating the app profile. */
-  ignoreWarnings?: boolean | undefined;
 }
 export interface CreateProjectsInstancesClustersRequest extends Cluster {
   /** Required. The ID to be used when referring to the new cluster within its instance, e.g., just `mycluster` rather than `projects/myproject/instances/myinstance/clusters/mycluster`. */
@@ -381,32 +381,32 @@ export interface EncryptionInfo {
   /** Output only. The type of encryption used to protect this resource. */
   encryptionType?: EncryptionInfoEncryptionTypeEnum | (string & {}) | undefined;
 }
-export type BackupBackupTypeEnum = "BACKUP_TYPE_UNSPECIFIED" | "STANDARD" | "HOT";
 export type BackupStateEnum = "STATE_UNSPECIFIED" | "CREATING" | "READY";
+export type BackupBackupTypeEnum = "BACKUP_TYPE_UNSPECIFIED" | "STANDARD" | "HOT";
 /** A backup of a Cloud Bigtable table. */
 export interface Backup {
   /** Output only. The encryption information for the backup. */
   encryptionInfo?: EncryptionInfo | undefined;
-  /** Required. Immutable. Name of the table from which this backup was created. This needs to be in the same instance as the backup. Values are of the form `projects/{project}/instances/{instance}/tables/{source_table}`. */
-  sourceTable?: string | undefined;
-  /** Indicates the backup type of the backup. */
-  backupType?: BackupBackupTypeEnum | (string & {}) | undefined;
-  /** Output only. `end_time` is the time that the backup was finished. The row data in the backup will be no newer than this timestamp. */
-  endTime?: string | undefined;
+  /** Output only. The current state of the backup. */
+  state?: BackupStateEnum | (string & {}) | undefined;
+  /** Output only. `start_time` is the time that the backup was started (i.e. approximately the time the CreateBackup request is received). The row data in this backup will be no older than this timestamp. */
+  startTime?: string | undefined;
+  /** Required. The expiration time of the backup. When creating a backup or updating its `expire_time`, the value must be greater than the backup creation time by: - At least 6 hours - At most 90 days Once the `expire_time` has passed, Cloud Bigtable will delete the backup. */
+  expireTime?: string | undefined;
+  /** Output only. Name of the backup from which this backup was copied. If a backup is not created by copying a backup, this field will be empty. Values are of the form: projects//instances//clusters//backups/ */
+  sourceBackup?: string | undefined;
   /** Output only. Size of the backup in bytes. */
   sizeBytes?: string | undefined;
   /** The time at which the hot backup will be converted to a standard backup. Once the `hot_to_standard_time` has passed, Cloud Bigtable will convert the hot backup to a standard backup. This value must be greater than the backup creation time by: - At least 24 hours This field only applies for hot backups. When creating or updating a standard backup, attempting to set this field will fail the request. */
   hotToStandardTime?: string | undefined;
+  /** Required. Immutable. Name of the table from which this backup was created. This needs to be in the same instance as the backup. Values are of the form `projects/{project}/instances/{instance}/tables/{source_table}`. */
+  sourceTable?: string | undefined;
+  /** Output only. `end_time` is the time that the backup was finished. The row data in the backup will be no newer than this timestamp. */
+  endTime?: string | undefined;
+  /** Indicates the backup type of the backup. */
+  backupType?: BackupBackupTypeEnum | (string & {}) | undefined;
   /** A globally unique identifier for the backup which cannot be changed. Values are of the form `projects/{project}/instances/{instance}/clusters/{cluster}/ backups/_a-zA-Z0-9*` The final segment of the name must be between 1 and 50 characters in length. The backup is stored in the cluster identified by the prefix of the backup name of the form `projects/{project}/instances/{instance}/clusters/{cluster}`. */
   name?: string | undefined;
-  /** Required. The expiration time of the backup. When creating a backup or updating its `expire_time`, the value must be greater than the backup creation time by: - At least 6 hours - At most 90 days Once the `expire_time` has passed, Cloud Bigtable will delete the backup. */
-  expireTime?: string | undefined;
-  /** Output only. `start_time` is the time that the backup was started (i.e. approximately the time the CreateBackup request is received). The row data in this backup will be no older than this timestamp. */
-  startTime?: string | undefined;
-  /** Output only. Name of the backup from which this backup was copied. If a backup is not created by copying a backup, this field will be empty. Values are of the form: projects//instances//clusters//backups/ */
-  sourceBackup?: string | undefined;
-  /** Output only. The current state of the backup. */
-  state?: BackupStateEnum | (string & {}) | undefined;
 }
 export interface CreateProjectsInstancesClustersBackupsRequest extends Backup {
   /** Required. This must be one of the clusters in the instance in which this table is located. The backup will be stored in this cluster. Values are of the form `projects/{project}/instances/{instance}/clusters/{cluster}`. */
@@ -416,14 +416,14 @@ export interface CreateProjectsInstancesClustersBackupsRequest extends Backup {
 }
 /** A SQL logical view object that can be referenced in SQL queries. */
 export interface LogicalView {
-  /** Optional. Set to true to make the LogicalView protected against deletion. */
-  deletionProtection?: boolean | undefined;
+  /** Required. The logical view's select query. */
+  query?: string | undefined;
   /** Optional. The etag for this logical view. This may be sent on update requests to ensure that the client has an up-to-date value before proceeding. The server returns an ABORTED error on a mismatched etag. */
   etag?: string | undefined;
   /** Identifier. The unique name of the logical view. Format: `projects/{project}/instances/{instance}/logicalViews/{logical_view}` */
   name?: string | undefined;
-  /** Required. The logical view's select query. */
-  query?: string | undefined;
+  /** Optional. Set to true to make the LogicalView protected against deletion. */
+  deletionProtection?: boolean | undefined;
 }
 export interface CreateProjectsInstancesLogicalViewsRequest extends LogicalView {
   /** Required. The ID to use for the logical view, which will become the final component of the logical view's resource name. */
@@ -448,98 +448,182 @@ export type GoogleBigtableAdminV2MaterializedViewClusterStateMap = {
 };
 /** A materialized view object that can be referenced in SQL queries. */
 export interface MaterializedView {
-  /** Optional. The etag for this materialized view. This may be sent on update requests to ensure that the client has an up-to-date value before proceeding. The server returns an ABORTED error on a mismatched etag. Views: `SCHEMA_VIEW`, `REPLICATION_VIEW`, `FULL`. */
-  etag?: string | undefined;
   /** Output only. Map from cluster ID to per-cluster materialized view state. If it could not be determined whether or not the materialized view has data in a particular cluster (for example, if its zone is unavailable), then there will be an entry for the cluster with `STATE_NOT_KNOWN` state. Views: `REPLICATION_VIEW`, `FULL`. */
   clusterStates?: GoogleBigtableAdminV2MaterializedViewClusterStateMap | undefined;
   /** Identifier. The unique name of the materialized view. Format: `projects/{project}/instances/{instance}/materializedViews/{materialized_view}` Views: `SCHEMA_VIEW`, `REPLICATION_VIEW`, `FULL`. */
   name?: string | undefined;
-  /** Set to true to make the MaterializedView protected against deletion. Views: `SCHEMA_VIEW`, `REPLICATION_VIEW`, `FULL`. */
-  deletionProtection?: boolean | undefined;
   /** Required. Immutable. The materialized view's select query. Views: `SCHEMA_VIEW`, `FULL`. */
   query?: string | undefined;
+  /** Set to true to make the MaterializedView protected against deletion. Views: `SCHEMA_VIEW`, `REPLICATION_VIEW`, `FULL`. */
+  deletionProtection?: boolean | undefined;
+  /** Optional. The etag for this materialized view. This may be sent on update requests to ensure that the client has an up-to-date value before proceeding. The server returns an ABORTED error on a mismatched etag. Views: `SCHEMA_VIEW`, `REPLICATION_VIEW`, `FULL`. */
+  etag?: string | undefined;
 }
 export interface CreateProjectsInstancesMaterializedViewsRequest extends MaterializedView {
+  /** Required. The ID to use for the materialized view, which will become the final component of the materialized view's resource name. */
+  materializedViewId?: string | undefined;
   /** Optional. If true, ignore optional safety checks when creating the materialized view. */
   ignoreWarnings?: boolean | undefined;
   /** Required. The parent instance where this materialized view will be created. Format: `projects/{project}/instances/{instance}`. */
   parent: string;
-  /** Required. The ID to use for the materialized view, which will become the final component of the materialized view's resource name. */
-  materializedViewId?: string | undefined;
 }
-/** An initial split point for a newly created table. */
-export interface Split {
-  /** Row key to use as an initial tablet boundary. */
-  key?: string | undefined;
-}
-export type SplitList = Array<Split>;
+export type TableGranularityEnum = "TIMESTAMP_GRANULARITY_UNSPECIFIED" | "MILLIS" | "MICROS";
 /** Defines an automated backup policy for a table */
 export interface AutomatedBackupPolicy {
   /** How frequently automated backups should occur. The only supported value at this time is 24 hours. An undefined frequency is treated as 24 hours. */
   frequency?: string | undefined;
-  /** Optional. A list of Cloud Bigtable zones where automated backups are allowed to be created. If empty, automated backups will be created in all zones of the instance. Locations are in the format `projects/{project}/locations/{zone}`. You can set this field only for tables in Enterprise Plus instances. */
-  locations?: StringList | undefined;
   /** Optional. If `true`, automated backups are explicitly disabled on this table. This allows users to opt out of default enablement. */
   disabled?: boolean | undefined;
-  /** Required. How long the automated backups should be retained. Values must be at least 3 days and at most 90 days. */
+  /** Optional. How long the automated backups should be retained. Values must be at least 3 days and at most 90 days. Required unless automated backups are disabled. */
   retentionPeriod?: string | undefined;
+  /** Optional. A list of Cloud Bigtable zones where automated backups are allowed to be created. If empty, automated backups will be created in all zones of the instance. Locations are in the format `projects/{project}/locations/{zone}`. You can set this field only for tables in Enterprise Plus instances. */
+  locations?: StringList | undefined;
   /** Optional. The amount of time that the automated backups remain hot. If specified, the backups created by this policy are `HOT` backups. If not specified, the backups are `STANDARD` backups. The value must be at least 24 hours and at most 10 days, and can't exceed the policy's `retention_period`. Only SSD instances support `HOT` automated backups. */
   keepHotDuration?: string | undefined;
 }
-export type GcRuleList = Array<GcRule>;
-/** A GcRule which deletes cells matching all of the given rules. */
-export interface Intersection {
-  /** Only delete cells which would be deleted by every element of `rules`. */
-  rules?: GcRuleList | undefined;
-}
-/** A GcRule which deletes cells matching any of the given rules. */
-export interface Union {
-  /** Delete cells which would be deleted by any element of `rules`. */
-  rules?: GcRuleList | undefined;
-}
-/** Rule for determining which cells to delete during garbage collection. */
-export interface GcRule {
-  /** Delete cells in a column older than the given age. Values must be at least one millisecond, and will be truncated to microsecond granularity. */
-  maxAge?: string | undefined;
-  /** Delete cells that would be deleted by every nested rule. */
-  intersection?: Intersection | undefined;
-  /** Delete all cells in a column except the most recent N. */
-  maxNumVersions?: number | undefined;
-  /** Delete cells that would be deleted by any nested rule. */
-  union?: Union | undefined;
-}
-/** Approximate statistics related to a single column family within a table. This information may change rapidly, interpreting these values at a point in time may already preset out-of-date information. Everything below is approximate, unless otherwise specified. */
-export interface ColumnFamilyStats {
-  /** Output only. The logical data bytes of the column family stored on SSD. */
-  logicalDataSsdBytes?: string | undefined;
-  /** How many column qualifiers are present in this column family, averaged over all rows in the table. e.g. For column family "family" in a table with 3 rows: * A row with cells in "family:col" and "other:col" (1 column in "family") * A row with cells in "family:col", "family:other_col", and "other:data" (2 columns in "family") * A row with cells in "other:col" (0 columns in "family", "family" not present) would report (1 + 2 + 0)/3 = 1.5 in this field. */
-  averageColumnsPerRow?: number | undefined;
-  /** Output only. The logical data bytes of the column family stored on HDD. */
-  logicalDataHddBytes?: string | undefined;
-  /** How much space the data in the column family occupies. This is roughly how many bytes would be needed to read the contents of the entire column family (e.g. by streaming all contents out). */
+/** Approximate statistics related to a table. These statistics are calculated infrequently, while simultaneously, data in the table can change rapidly. Thus the values reported here (e.g. row count) are very likely out-of date, even the instant they are received in this API. Thus, only treat these values as approximate. IMPORTANT: Everything below is approximate, unless otherwise specified. */
+export interface TableStats {
+  /** This is roughly how many bytes would be needed to read the entire table (e.g. by streaming all contents out). */
   logicalDataBytes?: string | undefined;
-  /** How many cells are present per column qualifier in this column family, averaged over all rows containing any column in the column family. e.g. For column family "family" in a table with 3 rows: * A row with 3 cells in "family:col" and 1 cell in "other:col" (3 cells / 1 column in "family") * A row with 1 cell in "family:col", 7 cells in "family:other_col", and 7 cells in "other:data" (8 cells / 2 columns in "family") * A row with 3 cells in "other:col" (0 columns in "family", "family" not present) would report (3 + 8 + 0)/(1 + 2 + 0) = 3.66 in this field. */
+  /** How many (column family, column qualifier) combinations are present per row in the table, averaged over all rows in the table. e.g. A table with 2 rows: * A row with cells in "family:col" and "other:col" (2 distinct columns) * A row with cells in "family:col", "family:other_col", and "other:data" (3 distinct columns) would report (2 + 3)/2 = 2.5 in this field. */
+  averageColumnsPerRow?: number | undefined;
+  /** How many rows are in the table. */
+  rowCount?: string | undefined;
+  /** How many cells are present per column (column family, column qualifier) combinations, averaged over all columns in all rows in the table. e.g. A table with 2 rows: * A row with 3 cells in "family:col" and 1 cell in "other:col" (4 cells / 2 columns) * A row with 1 cell in "family:col", 7 cells in "family:other_col", and 7 cells in "other:data" (15 cells / 3 columns) would report (4 + 15)/(2 + 3) = 3.8 in this field. */
   averageCellsPerColumn?: number | undefined;
+}
+/** Change stream configuration. */
+export interface ChangeStreamConfig {
+  /** How long the change stream should be retained. Change stream data older than the retention period will not be returned when reading the change stream from the table. Values must be at least 1 day and at most 7 days, and will be truncated to microsecond granularity. */
+  retentionPeriod?: string | undefined;
+}
+export type ClusterStateReplicationStateEnum =
+  | "STATE_NOT_KNOWN"
+  | "INITIALIZING"
+  | "PLANNED_MAINTENANCE"
+  | "UNPLANNED_MAINTENANCE"
+  | "READY"
+  | "READY_OPTIMIZING";
+export type EncryptionInfoList = Array<EncryptionInfo>;
+/** The state of a table's data in a particular cluster. */
+export interface ClusterState {
+  /** Output only. The state of replication for the table in this cluster. */
+  replicationState?: ClusterStateReplicationStateEnum | (string & {}) | undefined;
+  /** Output only. The encryption information for the table in this cluster. If the encryption key protecting this resource is customer managed, then its version can be rotated in Cloud Key Management Service (Cloud KMS). The primary version of the key and its status will be reflected here when changes propagate from Cloud KMS. */
+  encryptionInfo?: EncryptionInfoList | undefined;
+}
+export type ClusterStateMap = { [key: string]: ClusterState | undefined };
+/** Rule to specify what data is stored in a storage tier. */
+export interface TieredStorageRule {
+  /** Include cells older than the given age. For the infrequent access tier, this value must be at least 30 days. */
+  includeIfOlderThan?: string | undefined;
+}
+/** Config for tiered storage. A valid config must have a valid TieredStorageRule. Otherwise the whole TieredStorageConfig must be unset. By default all data is stored in the SSD tier (only SSD instances can configure tiered storage). */
+export interface TieredStorageConfig {
+  /** Rule to specify what data is stored in the infrequent access(IA) tier. The IA tier allows storing more data per node with reduced performance. */
+  infrequentAccess?: TieredStorageRule | undefined;
+}
+/** Fields are encoded independently, then escaped and delimited by appling the following rules in order: - While the last remaining field is `ASC` or `UNSPECIFIED`, and encodes to the empty string "", remove it. - In each remaining field, replace all null bytes `0x00` with the fixed byte pair `{0x00, 0xFF}`. - If any remaining field encodes to the empty string "", replace it with the fixed byte pair `{0x00, 0x00}`. - Append the fixed byte pair `{0x00, 0x01}` to each remaining field, except for the last remaining field if it is `ASC`. - Bitwise negate all `DESC` fields. - Concatenate the results, or emit the fixed byte pair `{0x00, 0x00}` if there are no remaining fields to concatenate. Examples: ``` - STRUCT() -> "\00\00" - STRUCT("") -> "\00\00" - STRUCT("", "") -> "\00\00" - STRUCT("", "B") -> "\00\00" + "\00\01" + "B" - STRUCT("A", "") -> "A" - STRUCT("", "B", "") -> "\00\00" + "\00\01" + "B" - STRUCT("A", "", "C") -> "A" + "\00\01" + "\00\00" + "\00\01" + "C" ``` Examples for struct with `DESC` fields: ``` - STRUCT("" DESC) -> "\xFF\xFF" + "\xFF\xFE" - STRUCT("" DESC, "") -> "\xFF\xFF" + "\xFF\xFE" - STRUCT("" DESC, "", "") -> "\xFF\xFF" + "\xFF\xFE" - STRUCT("" DESC, "A") -> "\xFF\xFF" + "\xFF\xFE" + "A" - STRUCT("A", "" DESC, "") -> "A" + "\00\01" + "\xFF\xFF" + "\xFF\xFE" - STRUCT("", "A" DESC) -> "\x00\x00" + "\x00\x01" + "\xBE" + "\xFF\xFE" ``` Since null bytes are always escaped, this encoding can cause size blowup for encodings like `Int64.BigEndianBytes` that are likely to produce many such bytes. Sorted mode: - Fields are encoded in sorted mode. - All values supported by the field encodings are allowed. - Fields with unset or `UNSPECIFIED` order are treated as `ASC`. - Element-wise order is preserved: `A < B` if `A[0] < B[0]`, or if `A[0] == B[0] && A[1] < B[1]`, etc. Strict prefixes sort first. Distinct mode: - Fields are encoded in distinct mode. - All values supported by the field encodings are allowed. */
+export type GoogleBigtableAdminV2TypeStructEncodingOrderedCodeBytes = StandardReadRemoteWrites;
+/** Fields are encoded independently and concatenated with a configurable `delimiter` in between. A struct with no fields defined is encoded as a single `delimiter`. Sorted mode: - Fields are encoded in sorted mode. - Encoded field values must not contain any bytes <= `delimiter[0]` - Element-wise order is preserved: `A < B` if `A[0] < B[0]`, or if `A[0] == B[0] && A[1] < B[1]`, etc. Strict prefixes sort first. - This encoding does not support `DESC` field ordering. Distinct mode: - Fields are encoded in distinct mode. - Encoded field values must not contain `delimiter[0]`. */
+export interface GoogleBigtableAdminV2TypeStructEncodingDelimitedBytes {
+  /** Byte sequence used to delimit concatenated fields. The delimiter must contain at least 1 character and at most 50 characters. */
+  delimiter?: string | undefined;
+}
+/** Uses the encoding of `fields[0].type` as-is. Only valid if `fields.size == 1`. This encoding does not support `DESC` field ordering. */
+export type GoogleBigtableAdminV2TypeStructEncodingSingleton = StandardReadRemoteWrites;
+/** Rules used to convert to or from lower level types. */
+export interface GoogleBigtableAdminV2TypeStructEncoding {
+  /** User `OrderedCodeBytes` encoding. */
+  orderedCodeBytes?: StandardReadRemoteWrites | undefined;
+  /** Use `DelimitedBytes` encoding. */
+  delimitedBytes?: GoogleBigtableAdminV2TypeStructEncodingDelimitedBytes | undefined;
+  /** Use `Singleton` encoding. */
+  singleton?: StandardReadRemoteWrites | undefined;
+}
+/** Date Values of type `Date` are stored in `Value.date_value`. */
+export type GoogleBigtableAdminV2TypeDate = StandardReadRemoteWrites;
+/** A mapping of keys to values of a given type. Values of type `Map` are stored in a `Value.array_value` where each entry is another `Value.array_value` with two elements (the key and the value, in that order). Normally encoded Map values won't have repeated keys, however, clients are expected to handle the case in which they do. If the same key appears multiple times, the _last_ value takes precedence. */
+export interface GoogleBigtableAdminV2TypeMap {
+  /** The type of a map key. Only `Bytes`, `String`, and `Int64` are allowed as key types. */
+  keyType?: Type | undefined;
+  /** The type of the values in a map. */
+  valueType?: Type | undefined;
+}
+/** Deprecated: prefer the equivalent `Utf8Bytes`. */
+export type GoogleBigtableAdminV2TypeStringEncodingUtf8Raw = StandardReadRemoteWrites;
+/** UTF-8 encoding. Sorted mode: - All values are supported. - Code point order is preserved. Distinct mode: all values are supported. Compatible with: - BigQuery `TEXT` encoding - HBase `Bytes.toBytes` - Java `String#getBytes(StandardCharsets.UTF_8)` */
+export interface GoogleBigtableAdminV2TypeStringEncodingUtf8Bytes {
+  /** Single-character escape sequence used to support NULL values. If set, allows NULL values to be encoded as the empty string "". The actual empty string, or any value where every character equals `null_escape_char`, has one more `null_escape_char` appended. If `null_escape_char` is set and does not equal the ASCII null character `0x00`, then the encoding will not support sorted mode. . */
+  nullEscapeChar?: string | undefined;
+}
+/** Rules used to convert to or from lower level types. */
+export interface GoogleBigtableAdminV2TypeStringEncoding {
+  /** Deprecated: if set, converts to an empty `utf8_bytes`. */
+  utf8Raw?: StandardReadRemoteWrites | undefined;
+  /** Use `Utf8Bytes` encoding. */
+  utf8Bytes?: GoogleBigtableAdminV2TypeStringEncodingUtf8Bytes | undefined;
+}
+/** String Values of type `String` are stored in `Value.string_value`. */
+export interface GoogleBigtableAdminV2TypeString {
+  /** The encoding to use when converting to or from lower level types. */
+  encoding?: GoogleBigtableAdminV2TypeStringEncoding | undefined;
 }
 /** A protobuf enum type. Values of type `Enum` are stored in `Value.int_value`. */
 export interface GoogleBigtableAdminV2TypeEnum {
-  /** The ID of the schema bundle that this enum is defined in. */
-  schemaBundleId?: string | undefined;
   /** The fully qualified name of the protobuf enum message, including package. In the format of "foo.bar.EnumMessage". */
   enumName?: string | undefined;
+  /** The ID of the schema bundle that this enum is defined in. */
+  schemaBundleId?: string | undefined;
 }
-/** Float32 Values of type `Float32` are stored in `Value.float_value`. */
-export type GoogleBigtableAdminV2TypeFloat32 = DataBoostReadLocalWrites;
-/** Encodes the value as a 4-byte big-endian two's complement value. Sorted mode: non-negative values are supported. Distinct mode: all values are supported. Compatible with: - BigQuery `BINARY` encoding - HBase `Bytes.toBytes` - Java `ByteBuffer.putInt()` with `ByteOrder.BIG_ENDIAN` */
-export type GoogleBigtableAdminV2TypeInt32EncodingBigEndianBytes = DataBoostReadLocalWrites;
+/** Computes an approximate unique count over the input values. When using raw data as input, be careful to use a consistent encoding. Otherwise the same value encoded differently could count more than once, or two distinct values could count as identical. Input: Any, or omit for Raw State: TBD Special state conversions: `Int64` (the unique count estimate) */
+export type GoogleBigtableAdminV2TypeAggregateHyperLogLogPlusPlusUniqueCount =
+  StandardReadRemoteWrites;
+/** Computes the sum of the input values. Allowed input: `Int64` State: same as input */
+export type GoogleBigtableAdminV2TypeAggregateSum = StandardReadRemoteWrites;
+/** Computes the max of the input values. Allowed input: `Int64` State: same as input */
+export type GoogleBigtableAdminV2TypeAggregateMax = StandardReadRemoteWrites;
+/** Computes the min of the input values. Allowed input: `Int64` State: same as input */
+export type GoogleBigtableAdminV2TypeAggregateMin = StandardReadRemoteWrites;
+/** A value that combines incremental updates into a summarized value. Data is never directly written or read using type `Aggregate`. Writes provide either the `input_type` or `state_type`, and reads always return the `state_type` . */
+export interface GoogleBigtableAdminV2TypeAggregate {
+  /** Output only. Type that holds the internal accumulator state for the `Aggregate`. This is a function of the `input_type` and `aggregator` chosen. */
+  stateType?: Type | undefined;
+  /** HyperLogLogPlusPlusUniqueCount aggregator. */
+  hllppUniqueCount?: StandardReadRemoteWrites | undefined;
+  /** Type of the inputs that are accumulated by this `Aggregate`. Use `AddInput` mutations to accumulate new inputs. */
+  inputType?: Type | undefined;
+  /** Sum aggregator. */
+  sum?: StandardReadRemoteWrites | undefined;
+  /** Max aggregator. */
+  max?: StandardReadRemoteWrites | undefined;
+  /** Min aggregator. */
+  min?: StandardReadRemoteWrites | undefined;
+}
+/** Float64 Values of type `Float64` are stored in `Value.float_value`. */
+export type GoogleBigtableAdminV2TypeFloat64 = StandardReadRemoteWrites;
+/** A protobuf message type. Values of type `Proto` are stored in `Value.bytes_value`. */
+export interface GoogleBigtableAdminV2TypeProto {
+  /** The fully qualified name of the protobuf message, including package. In the format of "foo.bar.Message". */
+  messageName?: string | undefined;
+  /** The ID of the schema bundle that this proto is defined in. */
+  schemaBundleId?: string | undefined;
+}
+/** An ordered list of elements of a given type. Values of type `Array` are stored in `Value.array_value`. */
+export interface GoogleBigtableAdminV2TypeArray {
+  /** The type of the elements in the array. This must not be `Array`. */
+  elementType?: Type | undefined;
+}
 /** Encodes the value in a variable length binary format of up to 5 bytes. Values that are closer to zero use fewer bytes. Sorted mode: all values are supported. Distinct mode: all values are supported. */
-export type GoogleBigtableAdminV2TypeInt32EncodingOrderedCodeBytes = DataBoostReadLocalWrites;
+export type GoogleBigtableAdminV2TypeInt32EncodingOrderedCodeBytes = StandardReadRemoteWrites;
+/** Encodes the value as a 4-byte big-endian two's complement value. Sorted mode: non-negative values are supported. Distinct mode: all values are supported. Compatible with: - BigQuery `BINARY` encoding - HBase `Bytes.toBytes` - Java `ByteBuffer.putInt()` with `ByteOrder.BIG_ENDIAN` */
+export type GoogleBigtableAdminV2TypeInt32EncodingBigEndianBytes = StandardReadRemoteWrites;
 /** Rules used to convert to or from lower level types. */
 export interface GoogleBigtableAdminV2TypeInt32Encoding {
-  /** Use `BigEndianBytes` encoding. */
-  bigEndianBytes?: DataBoostReadLocalWrites | undefined;
   /** Use `OrderedCodeBytes` encoding. */
-  orderedCodeBytes?: DataBoostReadLocalWrites | undefined;
+  orderedCodeBytes?: StandardReadRemoteWrites | undefined;
+  /** Use `BigEndianBytes` encoding. */
+  bigEndianBytes?: StandardReadRemoteWrites | undefined;
 }
 /** Int32 Values of type `Int32` are stored in `Value.int_value`. */
 export interface GoogleBigtableAdminV2TypeInt32 {
@@ -547,21 +631,14 @@ export interface GoogleBigtableAdminV2TypeInt32 {
   encoding?: GoogleBigtableAdminV2TypeInt32Encoding | undefined;
 }
 /** Defines rules used to convert to or from lower level types. */
-export type GoogleBigtableAdminV2TypeBoolEncoding = DataBoostReadLocalWrites;
+export type GoogleBigtableAdminV2TypeBoolEncoding = StandardReadRemoteWrites;
 /** bool Values of type `Bool` are stored in `Value.bool_value`. */
 export interface GoogleBigtableAdminV2TypeBool {
   /** Specifies the encoding to use when converting to or from lower level types. */
-  encoding?: DataBoostReadLocalWrites | undefined;
-}
-/** A geography type, representing a point or region on Earth. The value is stored in `Value.bytes_value` as Well-Known Binary (WKB) bytes. */
-export type GoogleBigtableAdminV2TypeGeography = DataBoostReadLocalWrites;
-/** An ordered list of elements of a given type. Values of type `Array` are stored in `Value.array_value`. */
-export interface GoogleBigtableAdminV2TypeArray {
-  /** The type of the elements in the array. This must not be `Array`. */
-  elementType?: Type | undefined;
+  encoding?: StandardReadRemoteWrites | undefined;
 }
 /** Encodes the value in a variable length binary format of up to 10 bytes. Values that are closer to zero use fewer bytes. Sorted mode: all values are supported. Distinct mode: all values are supported. */
-export type GoogleBigtableAdminV2TypeInt64EncodingOrderedCodeBytes = DataBoostReadLocalWrites;
+export type GoogleBigtableAdminV2TypeInt64EncodingOrderedCodeBytes = StandardReadRemoteWrites;
 /** Leaves the value as-is. Sorted mode: all values are supported. Distinct mode: all values are supported. */
 export interface GoogleBigtableAdminV2TypeBytesEncodingRaw {
   /** If set, allows NULL values to be encoded as the empty string "". The actual empty string, or any value which only contains the null byte `0x00`, has one more null byte appended. */
@@ -585,7 +662,7 @@ export interface GoogleBigtableAdminV2TypeInt64EncodingBigEndianBytes {
 /** Rules used to convert to or from lower level types. */
 export interface GoogleBigtableAdminV2TypeInt64Encoding {
   /** Use `OrderedCodeBytes` encoding. */
-  orderedCodeBytes?: DataBoostReadLocalWrites | undefined;
+  orderedCodeBytes?: StandardReadRemoteWrites | undefined;
   /** Use `BigEndianBytes` encoding. */
   bigEndianBytes?: GoogleBigtableAdminV2TypeInt64EncodingBigEndianBytes | undefined;
 }
@@ -599,72 +676,56 @@ export interface GoogleBigtableAdminV2TypeTimestamp {
   /** The encoding to use when converting to or from lower level types. */
   encoding?: GoogleBigtableAdminV2TypeTimestampEncoding | undefined;
 }
-/** A protobuf message type. Values of type `Proto` are stored in `Value.bytes_value`. */
-export interface GoogleBigtableAdminV2TypeProto {
-  /** The fully qualified name of the protobuf message, including package. In the format of "foo.bar.Message". */
-  messageName?: string | undefined;
-  /** The ID of the schema bundle that this proto is defined in. */
-  schemaBundleId?: string | undefined;
-}
-/** A mapping of keys to values of a given type. Values of type `Map` are stored in a `Value.array_value` where each entry is another `Value.array_value` with two elements (the key and the value, in that order). Normally encoded Map values won't have repeated keys, however, clients are expected to handle the case in which they do. If the same key appears multiple times, the _last_ value takes precedence. */
-export interface GoogleBigtableAdminV2TypeMap {
-  /** The type of the values in a map. */
-  valueType?: Type | undefined;
-  /** The type of a map key. Only `Bytes`, `String`, and `Int64` are allowed as key types. */
-  keyType?: Type | undefined;
-}
-/** Date Values of type `Date` are stored in `Value.date_value`. */
-export type GoogleBigtableAdminV2TypeDate = DataBoostReadLocalWrites;
-/** Deprecated: prefer the equivalent `Utf8Bytes`. */
-export type GoogleBigtableAdminV2TypeStringEncodingUtf8Raw = DataBoostReadLocalWrites;
-/** UTF-8 encoding. Sorted mode: - All values are supported. - Code point order is preserved. Distinct mode: all values are supported. Compatible with: - BigQuery `TEXT` encoding - HBase `Bytes.toBytes` - Java `String#getBytes(StandardCharsets.UTF_8)` */
-export interface GoogleBigtableAdminV2TypeStringEncodingUtf8Bytes {
-  /** Single-character escape sequence used to support NULL values. If set, allows NULL values to be encoded as the empty string "". The actual empty string, or any value where every character equals `null_escape_char`, has one more `null_escape_char` appended. If `null_escape_char` is set and does not equal the ASCII null character `0x00`, then the encoding will not support sorted mode. . */
-  nullEscapeChar?: string | undefined;
-}
-/** Rules used to convert to or from lower level types. */
-export interface GoogleBigtableAdminV2TypeStringEncoding {
-  /** Deprecated: if set, converts to an empty `utf8_bytes`. */
-  utf8Raw?: DataBoostReadLocalWrites | undefined;
-  /** Use `Utf8Bytes` encoding. */
-  utf8Bytes?: GoogleBigtableAdminV2TypeStringEncodingUtf8Bytes | undefined;
-}
-/** String Values of type `String` are stored in `Value.string_value`. */
-export interface GoogleBigtableAdminV2TypeString {
-  /** The encoding to use when converting to or from lower level types. */
-  encoding?: GoogleBigtableAdminV2TypeStringEncoding | undefined;
-}
+/** A geography type, representing a point or region on Earth. The value is stored in `Value.bytes_value` as Well-Known Binary (WKB) bytes. */
+export type GoogleBigtableAdminV2TypeGeography = StandardReadRemoteWrites;
+/** Float32 Values of type `Float32` are stored in `Value.float_value`. */
+export type GoogleBigtableAdminV2TypeFloat32 = StandardReadRemoteWrites;
 /** Int64 Values of type `Int64` are stored in `Value.int_value`. */
 export interface GoogleBigtableAdminV2TypeInt64 {
   /** The encoding to use when converting to or from lower level types. */
   encoding?: GoogleBigtableAdminV2TypeInt64Encoding | undefined;
 }
-/** Float64 Values of type `Float64` are stored in `Value.float_value`. */
-export type GoogleBigtableAdminV2TypeFloat64 = DataBoostReadLocalWrites;
-/** Uses the encoding of `fields[0].type` as-is. Only valid if `fields.size == 1`. This encoding does not support `DESC` field ordering. */
-export type GoogleBigtableAdminV2TypeStructEncodingSingleton = DataBoostReadLocalWrites;
-/** Fields are encoded independently and concatenated with a configurable `delimiter` in between. A struct with no fields defined is encoded as a single `delimiter`. Sorted mode: - Fields are encoded in sorted mode. - Encoded field values must not contain any bytes <= `delimiter[0]` - Element-wise order is preserved: `A < B` if `A[0] < B[0]`, or if `A[0] == B[0] && A[1] < B[1]`, etc. Strict prefixes sort first. - This encoding does not support `DESC` field ordering. Distinct mode: - Fields are encoded in distinct mode. - Encoded field values must not contain `delimiter[0]`. */
-export interface GoogleBigtableAdminV2TypeStructEncodingDelimitedBytes {
-  /** Byte sequence used to delimit concatenated fields. The delimiter must contain at least 1 character and at most 50 characters. */
-  delimiter?: string | undefined;
-}
-/** Fields are encoded independently, then escaped and delimited by appling the following rules in order: - While the last remaining field is `ASC` or `UNSPECIFIED`, and encodes to the empty string "", remove it. - In each remaining field, replace all null bytes `0x00` with the fixed byte pair `{0x00, 0xFF}`. - If any remaining field encodes to the empty string "", replace it with the fixed byte pair `{0x00, 0x00}`. - Append the fixed byte pair `{0x00, 0x01}` to each remaining field, except for the last remaining field if it is `ASC`. - Bitwise negate all `DESC` fields. - Concatenate the results, or emit the fixed byte pair `{0x00, 0x00}` if there are no remaining fields to concatenate. Examples: ``` - STRUCT() -> "\00\00" - STRUCT("") -> "\00\00" - STRUCT("", "") -> "\00\00" - STRUCT("", "B") -> "\00\00" + "\00\01" + "B" - STRUCT("A", "") -> "A" - STRUCT("", "B", "") -> "\00\00" + "\00\01" + "B" - STRUCT("A", "", "C") -> "A" + "\00\01" + "\00\00" + "\00\01" + "C" ``` Examples for struct with `DESC` fields: ``` - STRUCT("" DESC) -> "\xFF\xFF" + "\xFF\xFE" - STRUCT("" DESC, "") -> "\xFF\xFF" + "\xFF\xFE" - STRUCT("" DESC, "", "") -> "\xFF\xFF" + "\xFF\xFE" - STRUCT("" DESC, "A") -> "\xFF\xFF" + "\xFF\xFE" + "A" - STRUCT("A", "" DESC, "") -> "A" + "\00\01" + "\xFF\xFF" + "\xFF\xFE" - STRUCT("", "A" DESC) -> "\x00\x00" + "\x00\x01" + "\xBE" + "\xFF\xFE" ``` Since null bytes are always escaped, this encoding can cause size blowup for encodings like `Int64.BigEndianBytes` that are likely to produce many such bytes. Sorted mode: - Fields are encoded in sorted mode. - All values supported by the field encodings are allowed. - Fields with unset or `UNSPECIFIED` order are treated as `ASC`. - Element-wise order is preserved: `A < B` if `A[0] < B[0]`, or if `A[0] == B[0] && A[1] < B[1]`, etc. Strict prefixes sort first. Distinct mode: - Fields are encoded in distinct mode. - All values supported by the field encodings are allowed. */
-export type GoogleBigtableAdminV2TypeStructEncodingOrderedCodeBytes = DataBoostReadLocalWrites;
-/** Rules used to convert to or from lower level types. */
-export interface GoogleBigtableAdminV2TypeStructEncoding {
-  /** Use `Singleton` encoding. */
-  singleton?: DataBoostReadLocalWrites | undefined;
-  /** Use `DelimitedBytes` encoding. */
-  delimitedBytes?: GoogleBigtableAdminV2TypeStructEncodingDelimitedBytes | undefined;
-  /** User `OrderedCodeBytes` encoding. */
-  orderedCodeBytes?: DataBoostReadLocalWrites | undefined;
+/** `Type` represents the type of data that is written to, read from, or stored in Bigtable. It is heavily based on the GoogleSQL standard to help maintain familiarity and consistency across products and features. For compatibility with Bigtable's existing untyped APIs, each `Type` includes an `Encoding` which describes how to convert to or from the underlying data. Each encoding can operate in one of two modes: - Sorted: In this mode, Bigtable guarantees that `Encode(X) <= Encode(Y)` if and only if `X <= Y`. This is useful anywhere sort order is important, for example when encoding keys. - Distinct: In this mode, Bigtable guarantees that if `X != Y` then `Encode(X) != Encode(Y)`. However, the converse is not guaranteed. For example, both `{'foo': '1', 'bar': '2'}` and `{'bar': '2', 'foo': '1'}` are valid encodings of the same JSON value. The API clearly documents which mode is used wherever an encoding can be configured. Each encoding also documents which values are supported in which modes. For example, when encoding INT64 as a numeric STRING, negative numbers cannot be encoded in sorted mode. This is because `INT64(1) > INT64(-1)`, but `STRING("-00001") > STRING("00001")`. */
+export interface Type {
+  /** Date */
+  dateType?: StandardReadRemoteWrites | undefined;
+  /** Map */
+  mapType?: GoogleBigtableAdminV2TypeMap | undefined;
+  /** String */
+  stringType?: GoogleBigtableAdminV2TypeString | undefined;
+  /** Enum */
+  enumType?: GoogleBigtableAdminV2TypeEnum | undefined;
+  /** Aggregate */
+  aggregateType?: GoogleBigtableAdminV2TypeAggregate | undefined;
+  /** Float64 */
+  float64Type?: StandardReadRemoteWrites | undefined;
+  /** Proto */
+  protoType?: GoogleBigtableAdminV2TypeProto | undefined;
+  /** Array */
+  arrayType?: GoogleBigtableAdminV2TypeArray | undefined;
+  /** Int32 */
+  int32Type?: GoogleBigtableAdminV2TypeInt32 | undefined;
+  /** Bool */
+  boolType?: GoogleBigtableAdminV2TypeBool | undefined;
+  /** Timestamp */
+  timestampType?: GoogleBigtableAdminV2TypeTimestamp | undefined;
+  /** Geography */
+  geographyType?: StandardReadRemoteWrites | undefined;
+  /** Bytes */
+  bytesType?: GoogleBigtableAdminV2TypeBytes | undefined;
+  /** Float32 */
+  float32Type?: StandardReadRemoteWrites | undefined;
+  /** Int64 */
+  int64Type?: GoogleBigtableAdminV2TypeInt64 | undefined;
+  /** Struct */
+  structType?: GoogleBigtableAdminV2TypeStruct | undefined;
 }
 /** A struct field and its type. */
 export interface GoogleBigtableAdminV2TypeStructField {
-  /** The field name (optional). Fields without a `field_name` are considered anonymous and cannot be referenced by name. */
-  fieldName?: string | undefined;
   /** The type of values in this field. */
   type?: Type | undefined;
+  /** The field name (optional). Fields without a `field_name` are considered anonymous and cannot be referenced by name. */
+  fieldName?: string | undefined;
 }
 export type GoogleBigtableAdminV2TypeStructFieldList = Array<GoogleBigtableAdminV2TypeStructField>;
 /** A structured data value, consisting of fields which map to dynamically typed values. Values of type `Struct` are stored in `Value.array_value` where entries are in the same order and number as `field_types`. */
@@ -674,64 +735,40 @@ export interface GoogleBigtableAdminV2TypeStruct {
   /** The names and types of the fields in this struct. */
   fields?: GoogleBigtableAdminV2TypeStructFieldList | undefined;
 }
-/** Computes the max of the input values. Allowed input: `Int64` State: same as input */
-export type GoogleBigtableAdminV2TypeAggregateMax = DataBoostReadLocalWrites;
-/** Computes an approximate unique count over the input values. When using raw data as input, be careful to use a consistent encoding. Otherwise the same value encoded differently could count more than once, or two distinct values could count as identical. Input: Any, or omit for Raw State: TBD Special state conversions: `Int64` (the unique count estimate) */
-export type GoogleBigtableAdminV2TypeAggregateHyperLogLogPlusPlusUniqueCount =
-  DataBoostReadLocalWrites;
-/** Computes the sum of the input values. Allowed input: `Int64` State: same as input */
-export type GoogleBigtableAdminV2TypeAggregateSum = DataBoostReadLocalWrites;
-/** Computes the min of the input values. Allowed input: `Int64` State: same as input */
-export type GoogleBigtableAdminV2TypeAggregateMin = DataBoostReadLocalWrites;
-/** A value that combines incremental updates into a summarized value. Data is never directly written or read using type `Aggregate`. Writes provide either the `input_type` or `state_type`, and reads always return the `state_type` . */
-export interface GoogleBigtableAdminV2TypeAggregate {
-  /** Max aggregator. */
-  max?: DataBoostReadLocalWrites | undefined;
-  /** HyperLogLogPlusPlusUniqueCount aggregator. */
-  hllppUniqueCount?: DataBoostReadLocalWrites | undefined;
-  /** Type of the inputs that are accumulated by this `Aggregate`. Use `AddInput` mutations to accumulate new inputs. */
-  inputType?: Type | undefined;
-  /** Output only. Type that holds the internal accumulator state for the `Aggregate`. This is a function of the `input_type` and `aggregator` chosen. */
-  stateType?: Type | undefined;
-  /** Sum aggregator. */
-  sum?: DataBoostReadLocalWrites | undefined;
-  /** Min aggregator. */
-  min?: DataBoostReadLocalWrites | undefined;
+export type GcRuleList = Array<GcRule>;
+/** A GcRule which deletes cells matching all of the given rules. */
+export interface Intersection {
+  /** Only delete cells which would be deleted by every element of `rules`. */
+  rules?: GcRuleList | undefined;
 }
-/** `Type` represents the type of data that is written to, read from, or stored in Bigtable. It is heavily based on the GoogleSQL standard to help maintain familiarity and consistency across products and features. For compatibility with Bigtable's existing untyped APIs, each `Type` includes an `Encoding` which describes how to convert to or from the underlying data. Each encoding can operate in one of two modes: - Sorted: In this mode, Bigtable guarantees that `Encode(X) <= Encode(Y)` if and only if `X <= Y`. This is useful anywhere sort order is important, for example when encoding keys. - Distinct: In this mode, Bigtable guarantees that if `X != Y` then `Encode(X) != Encode(Y)`. However, the converse is not guaranteed. For example, both `{'foo': '1', 'bar': '2'}` and `{'bar': '2', 'foo': '1'}` are valid encodings of the same JSON value. The API clearly documents which mode is used wherever an encoding can be configured. Each encoding also documents which values are supported in which modes. For example, when encoding INT64 as a numeric STRING, negative numbers cannot be encoded in sorted mode. This is because `INT64(1) > INT64(-1)`, but `STRING("-00001") > STRING("00001")`. */
-export interface Type {
-  /** Enum */
-  enumType?: GoogleBigtableAdminV2TypeEnum | undefined;
-  /** Float32 */
-  float32Type?: DataBoostReadLocalWrites | undefined;
-  /** Int32 */
-  int32Type?: GoogleBigtableAdminV2TypeInt32 | undefined;
-  /** Bool */
-  boolType?: GoogleBigtableAdminV2TypeBool | undefined;
-  /** Geography */
-  geographyType?: DataBoostReadLocalWrites | undefined;
-  /** Array */
-  arrayType?: GoogleBigtableAdminV2TypeArray | undefined;
-  /** Timestamp */
-  timestampType?: GoogleBigtableAdminV2TypeTimestamp | undefined;
-  /** Proto */
-  protoType?: GoogleBigtableAdminV2TypeProto | undefined;
-  /** Map */
-  mapType?: GoogleBigtableAdminV2TypeMap | undefined;
-  /** Date */
-  dateType?: DataBoostReadLocalWrites | undefined;
-  /** String */
-  stringType?: GoogleBigtableAdminV2TypeString | undefined;
-  /** Int64 */
-  int64Type?: GoogleBigtableAdminV2TypeInt64 | undefined;
-  /** Float64 */
-  float64Type?: DataBoostReadLocalWrites | undefined;
-  /** Bytes */
-  bytesType?: GoogleBigtableAdminV2TypeBytes | undefined;
-  /** Struct */
-  structType?: GoogleBigtableAdminV2TypeStruct | undefined;
-  /** Aggregate */
-  aggregateType?: GoogleBigtableAdminV2TypeAggregate | undefined;
+/** A GcRule which deletes cells matching any of the given rules. */
+export interface Union {
+  /** Delete cells which would be deleted by any element of `rules`. */
+  rules?: GcRuleList | undefined;
+}
+/** Rule for determining which cells to delete during garbage collection. */
+export interface GcRule {
+  /** Delete cells that would be deleted by every nested rule. */
+  intersection?: Intersection | undefined;
+  /** Delete cells in a column older than the given age. Values must be at least one millisecond, and will be truncated to microsecond granularity. */
+  maxAge?: string | undefined;
+  /** Delete all cells in a column except the most recent N. */
+  maxNumVersions?: number | undefined;
+  /** Delete cells that would be deleted by any nested rule. */
+  union?: Union | undefined;
+}
+/** Approximate statistics related to a single column family within a table. This information may change rapidly, interpreting these values at a point in time may already preset out-of-date information. Everything below is approximate, unless otherwise specified. */
+export interface ColumnFamilyStats {
+  /** How many cells are present per column qualifier in this column family, averaged over all rows containing any column in the column family. e.g. For column family "family" in a table with 3 rows: * A row with 3 cells in "family:col" and 1 cell in "other:col" (3 cells / 1 column in "family") * A row with 1 cell in "family:col", 7 cells in "family:other_col", and 7 cells in "other:data" (8 cells / 2 columns in "family") * A row with 3 cells in "other:col" (0 columns in "family", "family" not present) would report (3 + 8 + 0)/(1 + 2 + 0) = 3.66 in this field. */
+  averageCellsPerColumn?: number | undefined;
+  /** Output only. The logical data bytes of the column family stored on SSD. */
+  logicalDataSsdBytes?: string | undefined;
+  /** How many column qualifiers are present in this column family, averaged over all rows in the table. e.g. For column family "family" in a table with 3 rows: * A row with cells in "family:col" and "other:col" (1 column in "family") * A row with cells in "family:col", "family:other_col", and "other:data" (2 columns in "family") * A row with cells in "other:col" (0 columns in "family", "family" not present) would report (1 + 2 + 0)/3 = 1.5 in this field. */
+  averageColumnsPerRow?: number | undefined;
+  /** How much space the data in the column family occupies. This is roughly how many bytes would be needed to read the contents of the entire column family (e.g. by streaming all contents out). */
+  logicalDataBytes?: string | undefined;
+  /** Output only. The logical data bytes of the column family stored on HDD. */
+  logicalDataHddBytes?: string | undefined;
 }
 /** A set of columns within a table which share a common configuration. */
 export interface ColumnFamily {
@@ -743,105 +780,68 @@ export interface ColumnFamily {
   valueType?: Type | undefined;
 }
 export type ColumnFamilyMap = { [key: string]: ColumnFamily | undefined };
-/** Change stream configuration. */
-export interface ChangeStreamConfig {
-  /** How long the change stream should be retained. Change stream data older than the retention period will not be returned when reading the change stream from the table. Values must be at least 1 day and at most 7 days, and will be truncated to microsecond granularity. */
-  retentionPeriod?: string | undefined;
-}
-export type TableGranularityEnum = "TIMESTAMP_GRANULARITY_UNSPECIFIED" | "MILLIS" | "MICROS";
-/** Rule to specify what data is stored in a storage tier. */
-export interface TieredStorageRule {
-  /** Include cells older than the given age. For the infrequent access tier, this value must be at least 30 days. */
-  includeIfOlderThan?: string | undefined;
-}
-/** Config for tiered storage. A valid config must have a valid TieredStorageRule. Otherwise the whole TieredStorageConfig must be unset. By default all data is stored in the SSD tier (only SSD instances can configure tiered storage). */
-export interface TieredStorageConfig {
-  /** Rule to specify what data is stored in the infrequent access(IA) tier. The IA tier allows storing more data per node with reduced performance. */
-  infrequentAccess?: TieredStorageRule | undefined;
-}
+export type RestoreInfoSourceTypeEnum = "RESTORE_SOURCE_TYPE_UNSPECIFIED" | "BACKUP";
 /** Information about a backup. */
 export interface BackupInfo {
-  /** Output only. Name of the table the backup was created from. */
-  sourceTable?: string | undefined;
   /** Output only. Name of the backup. */
   backup?: string | undefined;
-  /** Output only. The time that the backup was started. Row data in the backup will be no older than this timestamp. */
-  startTime?: string | undefined;
   /** Output only. This time that the backup was finished. Row data in the backup will be no newer than this timestamp. */
   endTime?: string | undefined;
+  /** Output only. The time that the backup was started. Row data in the backup will be no older than this timestamp. */
+  startTime?: string | undefined;
+  /** Output only. Name of the table the backup was created from. */
+  sourceTable?: string | undefined;
   /** Output only. Name of the backup from which this backup was copied. If a backup is not created by copying a backup, this field will be empty. Values are of the form: projects//instances//clusters//backups/ */
   sourceBackup?: string | undefined;
 }
-export type RestoreInfoSourceTypeEnum = "RESTORE_SOURCE_TYPE_UNSPECIFIED" | "BACKUP";
 /** Information about a table restore. */
 export interface RestoreInfo {
-  /** Information about the backup used to restore the table. The backup may no longer exist. */
-  backupInfo?: BackupInfo | undefined;
   /** The type of the restore source. */
   sourceType?: RestoreInfoSourceTypeEnum | (string & {}) | undefined;
-}
-export type ClusterStateReplicationStateEnum =
-  | "STATE_NOT_KNOWN"
-  | "INITIALIZING"
-  | "PLANNED_MAINTENANCE"
-  | "UNPLANNED_MAINTENANCE"
-  | "READY"
-  | "READY_OPTIMIZING";
-export type EncryptionInfoList = Array<EncryptionInfo>;
-/** The state of a table's data in a particular cluster. */
-export interface ClusterState {
-  /** Output only. The state of replication for the table in this cluster. */
-  replicationState?: ClusterStateReplicationStateEnum | (string & {}) | undefined;
-  /** Output only. The encryption information for the table in this cluster. If the encryption key protecting this resource is customer managed, then its version can be rotated in Cloud Key Management Service (Cloud KMS). The primary version of the key and its status will be reflected here when changes propagate from Cloud KMS. */
-  encryptionInfo?: EncryptionInfoList | undefined;
-}
-export type ClusterStateMap = { [key: string]: ClusterState | undefined };
-/** Approximate statistics related to a table. These statistics are calculated infrequently, while simultaneously, data in the table can change rapidly. Thus the values reported here (e.g. row count) are very likely out-of date, even the instant they are received in this API. Thus, only treat these values as approximate. IMPORTANT: Everything below is approximate, unless otherwise specified. */
-export interface TableStats {
-  /** This is roughly how many bytes would be needed to read the entire table (e.g. by streaming all contents out). */
-  logicalDataBytes?: string | undefined;
-  /** How many rows are in the table. */
-  rowCount?: string | undefined;
-  /** How many cells are present per column (column family, column qualifier) combinations, averaged over all columns in all rows in the table. e.g. A table with 2 rows: * A row with 3 cells in "family:col" and 1 cell in "other:col" (4 cells / 2 columns) * A row with 1 cell in "family:col", 7 cells in "family:other_col", and 7 cells in "other:data" (15 cells / 3 columns) would report (4 + 15)/(2 + 3) = 3.8 in this field. */
-  averageCellsPerColumn?: number | undefined;
-  /** How many (column family, column qualifier) combinations are present per row in the table, averaged over all rows in the table. e.g. A table with 2 rows: * A row with cells in "family:col" and "other:col" (2 distinct columns) * A row with cells in "family:col", "family:other_col", and "other:data" (3 distinct columns) would report (2 + 3)/2 = 2.5 in this field. */
-  averageColumnsPerRow?: number | undefined;
+  /** Information about the backup used to restore the table. The backup may no longer exist. */
+  backupInfo?: BackupInfo | undefined;
 }
 /** A collection of user data indexed by row, column, and timestamp. Each table is served using the resources of its parent cluster. */
 export interface Table {
-  /** If specified, automated backups are enabled for this table. Otherwise, automated backups are disabled. */
-  automatedBackupPolicy?: AutomatedBackupPolicy | undefined;
-  /** The column families configured for this table, mapped by column family ID. Views: `SCHEMA_VIEW`, `STATS_VIEW`, `FULL` */
-  columnFamilies?: ColumnFamilyMap | undefined;
-  /** If specified, enable the change stream on this table. Otherwise, the change stream is disabled and the change stream is not retained. */
-  changeStreamConfig?: ChangeStreamConfig | undefined;
-  /** Immutable. The granularity at which timestamps are stored in this table. Timestamps not matching the granularity will be rejected. If unspecified at creation time, the value will be set to `MILLIS`. Views: `SCHEMA_VIEW`, `FULL`. */
-  granularity?: TableGranularityEnum | (string & {}) | undefined;
   /** Set to true to make the table protected against data loss. i.e. deleting the following resources through Admin APIs are prohibited: * The table. * The column families in the table. * The instance containing the table. Note one can still delete the data stored in the table through Data APIs. */
   deletionProtection?: boolean | undefined;
-  /** Rules to specify what data is stored in each storage tier. Different tiers store data differently, providing different trade-offs between cost and performance. Different parts of a table can be stored separately on different tiers. If a config is specified, tiered storage is enabled for this table. Otherwise, tiered storage is disabled. Only SSD instances can configure tiered storage. */
-  tieredStorageConfig?: TieredStorageConfig | undefined;
-  /** Output only. If this table was restored from another data source (e.g. a backup), this field will be populated with information about the restore. */
-  restoreInfo?: RestoreInfo | undefined;
-  /** Output only. Map from cluster ID to per-cluster table state. If it could not be determined whether or not the table has data in a particular cluster (for example, if its zone is unavailable), then there will be an entry for the cluster with UNKNOWN `replication_status`. Views: `REPLICATION_VIEW`, `ENCRYPTION_VIEW`, `FULL` */
-  clusterStates?: ClusterStateMap | undefined;
-  /** The unique name of the table. Values are of the form `projects/{project}/instances/{instance}/tables/_a-zA-Z0-9*`. Views: `NAME_ONLY`, `SCHEMA_VIEW`, `REPLICATION_VIEW`, `STATS_VIEW`, `FULL` */
-  name?: string | undefined;
+  /** Immutable. The granularity at which timestamps are stored in this table. Timestamps not matching the granularity will be rejected. If unspecified at creation time, the value will be set to `MILLIS`. Views: `SCHEMA_VIEW`, `FULL`. */
+  granularity?: TableGranularityEnum | (string & {}) | undefined;
+  /** If specified, automated backups are enabled for this table. Otherwise, automated backups are disabled. */
+  automatedBackupPolicy?: AutomatedBackupPolicy | undefined;
   /** Output only. Only available with STATS_VIEW, this includes summary statistics about the entire table contents. For statistics about a specific column family, see ColumnFamilyStats in the mapped ColumnFamily collection above. */
   stats?: TableStats | undefined;
-  /** The row key schema for this table. The schema is used to decode the raw row key bytes into a structured format. The order of field declarations in this schema is important, as it reflects how the raw row key bytes are structured. Currently, this only affects how the key is read via a GoogleSQL query from the ExecuteQuery API. For a SQL query, the _key column is still read as raw bytes. But queries can reference the key fields by name, which will be decoded from _key using provided type and encoding. Queries that reference key fields will fail if they encounter an invalid row key. For example, if _key = "some_id#2024-04-30#\x00\x13\x00\xf3" with the following schema: { fields { field_name: "id" type { string { encoding: utf8_bytes {} } } } fields { field_name: "date" type { string { encoding: utf8_bytes {} } } } fields { field_name: "product_code" type { int64 { encoding: big_endian_bytes {} } } } encoding { delimited_bytes { delimiter: "#" } } } The decoded key parts would be: id = "some_id", date = "2024-04-30", product_code = 1245427 The query "SELECT _key, product_code FROM table" will return two columns: /------------------------------------------------------\ | _key | product_code | | --------------------------------------|--------------| | "some_id#2024-04-30#\x00\x13\x00\xf3" | 1245427 | \------------------------------------------------------/ The schema has the following invariants: (1) The decoded field values are order-preserved. For read, the field values will be decoded in sorted mode from the raw bytes. (2) Every field in the schema must specify a non-empty name. (3) Every field must specify a type with an associated encoding. The type is limited to scalar types only: Array, Map, Aggregate, and Struct are not allowed. (4) The field names must not collide with existing column family names and reserved keywords "_key" and "_timestamp". The following update operations are allowed for row_key_schema: - Update from an empty schema to a new schema. - Remove the existing schema. This operation requires setting the `ignore_warnings` flag to `true`, since it might be a backward incompatible change. Without the flag, the update request will fail with an INVALID_ARGUMENT error. Any other row key schema update operation (e.g. update existing schema columns names or types) is currently unsupported. */
-  rowKeySchema?: GoogleBigtableAdminV2TypeStruct | undefined;
+  /** If specified, enable the change stream on this table. Otherwise, the change stream is disabled and the change stream is not retained. */
+  changeStreamConfig?: ChangeStreamConfig | undefined;
   /** Output only. The effective automated backup policy applied to the table. This represents the policy actually in effect, which may be a system-default policy if the user has not explicitly configured one. Views: `SCHEMA_VIEW`, `FULL`. */
   effectiveAutomatedBackupPolicy?: AutomatedBackupPolicy | undefined;
+  /** Output only. Map from cluster ID to per-cluster table state. If it could not be determined whether or not the table has data in a particular cluster (for example, if its zone is unavailable), then there will be an entry for the cluster with UNKNOWN `replication_status`. Views: `REPLICATION_VIEW`, `ENCRYPTION_VIEW`, `FULL` */
+  clusterStates?: ClusterStateMap | undefined;
+  /** Rules to specify what data is stored in each storage tier. Different tiers store data differently, providing different trade-offs between cost and performance. Different parts of a table can be stored separately on different tiers. If a config is specified, tiered storage is enabled for this table. Otherwise, tiered storage is disabled. Only SSD instances can configure tiered storage. */
+  tieredStorageConfig?: TieredStorageConfig | undefined;
+  /** The row key schema for this table. The schema is used to decode the raw row key bytes into a structured format. The order of field declarations in this schema is important, as it reflects how the raw row key bytes are structured. Currently, this only affects how the key is read via a GoogleSQL query from the ExecuteQuery API. For a SQL query, the _key column is still read as raw bytes. But queries can reference the key fields by name, which will be decoded from _key using provided type and encoding. Queries that reference key fields will fail if they encounter an invalid row key. For example, if _key = "some_id#2024-04-30#\x00\x13\x00\xf3" with the following schema: { fields { field_name: "id" type { string { encoding: utf8_bytes {} } } } fields { field_name: "date" type { string { encoding: utf8_bytes {} } } } fields { field_name: "product_code" type { int64 { encoding: big_endian_bytes {} } } } encoding { delimited_bytes { delimiter: "#" } } } The decoded key parts would be: id = "some_id", date = "2024-04-30", product_code = 1245427 The query "SELECT _key, product_code FROM table" will return two columns: /------------------------------------------------------\ | _key | product_code | | --------------------------------------|--------------| | "some_id#2024-04-30#\x00\x13\x00\xf3" | 1245427 | \------------------------------------------------------/ The schema has the following invariants: (1) The decoded field values are order-preserved. For read, the field values will be decoded in sorted mode from the raw bytes. (2) Every field in the schema must specify a non-empty name. (3) Every field must specify a type with an associated encoding. The type is limited to scalar types only: Array, Map, Aggregate, and Struct are not allowed. (4) The field names must not collide with existing column family names and reserved keywords "_key" and "_timestamp". The following update operations are allowed for row_key_schema: - Update from an empty schema to a new schema. - Remove the existing schema. This operation requires setting the `ignore_warnings` flag to `true`, since it might be a backward incompatible change. Without the flag, the update request will fail with an INVALID_ARGUMENT error. Any other row key schema update operation (e.g. update existing schema columns names or types) is currently unsupported. */
+  rowKeySchema?: GoogleBigtableAdminV2TypeStruct | undefined;
+  /** The column families configured for this table, mapped by column family ID. Views: `SCHEMA_VIEW`, `STATS_VIEW`, `FULL` */
+  columnFamilies?: ColumnFamilyMap | undefined;
+  /** Output only. If this table was restored from another data source (e.g. a backup), this field will be populated with information about the restore. */
+  restoreInfo?: RestoreInfo | undefined;
+  /** The unique name of the table. Values are of the form `projects/{project}/instances/{instance}/tables/_a-zA-Z0-9*`. Views: `NAME_ONLY`, `SCHEMA_VIEW`, `REPLICATION_VIEW`, `STATS_VIEW`, `FULL` */
+  name?: string | undefined;
 }
+/** An initial split point for a newly created table. */
+export interface Split {
+  /** Row key to use as an initial tablet boundary. */
+  key?: string | undefined;
+}
+export type SplitList = Array<Split>;
 /** Request message for google.bigtable.admin.v2.BigtableTableAdmin.CreateTable */
 export interface CreateTableRequest {
-  /** The optional list of row keys that will be used to initially split the table into several tablets (tablets are similar to HBase regions). Given two split keys, `s1` and `s2`, three tablets will be created, spanning the key ranges: `[, s1), [s1, s2), [s2, )`. Example: * Row keys := `["a", "apple", "custom", "customer_1", "customer_2",` `"other", "zz"]` * initial_split_keys := `["apple", "customer_1", "customer_2", "other"]` * Key assignment: - Tablet 1 `[, apple) => {"a"}.` - Tablet 2 `[apple, customer_1) => {"apple", "custom"}.` - Tablet 3 `[customer_1, customer_2) => {"customer_1"}.` - Tablet 4 `[customer_2, other) => {"customer_2"}.` - Tablet 5 `[other, ) => {"other", "zz"}.` */
-  initialSplits?: SplitList | undefined;
-  /** Required. The Table to create. */
-  table?: Table | undefined;
   /** Required. The name by which the new table should be referred to within the parent instance, e.g., `foobar` rather than `{parent}/tables/foobar`. Maximum 50 characters. */
   tableId?: string | undefined;
+  /** Required. The Table to create. */
+  table?: Table | undefined;
+  /** The optional list of row keys that will be used to initially split the table into several tablets (tablets are similar to HBase regions). Given two split keys, `s1` and `s2`, three tablets will be created, spanning the key ranges: `[, s1), [s1, s2), [s2, )`. Example: * Row keys := `["a", "apple", "custom", "customer_1", "customer_2",` `"other", "zz"]` * initial_split_keys := `["apple", "customer_1", "customer_2", "other"]` * Key assignment: - Tablet 1 `[, apple) => {"a"}.` - Tablet 2 `[apple, customer_1) => {"apple", "custom"}.` - Tablet 3 `[customer_1, customer_2) => {"customer_1"}.` - Tablet 4 `[customer_2, other) => {"customer_2"}.` - Tablet 5 `[other, ) => {"other", "zz"}.` */
+  initialSplits?: SplitList | undefined;
 }
 export interface CreateProjectsInstancesTablesRequest extends CreateTableRequest {
   /** Required. The unique name of the instance in which to create the table. Values are of the form `projects/{project}/instances/{instance}`. */
@@ -866,41 +866,41 @@ export interface GoogleBigtableAdminV2AuthorizedViewSubsetView {
 }
 /** An Authorized View of a Cloud Bigtable Table. */
 export interface AuthorizedView {
-  /** The etag for this AuthorizedView. If this is provided on update, it must match the server's etag. The server returns ABORTED error on a mismatched etag. */
-  etag?: string | undefined;
-  /** An AuthorizedView permitting access to an explicit subset of a Table. */
-  subsetView?: GoogleBigtableAdminV2AuthorizedViewSubsetView | undefined;
   /** Identifier. The name of this AuthorizedView. Values are of the form `projects/{project}/instances/{instance}/tables/{table}/authorizedViews/{authorized_view}` */
   name?: string | undefined;
+  /** An AuthorizedView permitting access to an explicit subset of a Table. */
+  subsetView?: GoogleBigtableAdminV2AuthorizedViewSubsetView | undefined;
+  /** The etag for this AuthorizedView. If this is provided on update, it must match the server's etag. The server returns ABORTED error on a mismatched etag. */
+  etag?: string | undefined;
   /** Set to true to make the AuthorizedView protected against deletion. The parent Table and containing Instance cannot be deleted if an AuthorizedView has this bit set. */
   deletionProtection?: boolean | undefined;
 }
 export interface CreateProjectsInstancesTablesAuthorizedViewsRequest extends AuthorizedView {
-  /** Required. The id of the AuthorizedView to create. This AuthorizedView must not already exist. The `authorized_view_id` appended to `parent` forms the full AuthorizedView name of the form `projects/{project}/instances/{instance}/tables/{table}/authorizedView/{authorized_view}`. */
-  authorizedViewId?: string | undefined;
   /** Required. This is the name of the table the AuthorizedView belongs to. Values are of the form `projects/{project}/instances/{instance}/tables/{table}`. */
   parent: string;
-}
-/** Represents a collection of protobuf schemas. */
-export interface ProtoSchema {
-  /** Required. Contains a protobuf-serialized [google.protobuf.FileDescriptorSet](https://github.com/protocolbuffers/protobuf/blob/main/src/google/protobuf/descriptor.proto), which could include multiple proto files. To generate it, [install](https://grpc.io/docs/protoc-installation/) and run `protoc` with `--include_imports` and `--descriptor_set_out`. For example, to generate for moon/shot/app.proto, run ``` $protoc --proto_path=/app_path --proto_path=/lib_path \ --include_imports \ --descriptor_set_out=descriptors.pb \ moon/shot/app.proto ``` For more details, see protobuffer [self description](https://developers.google.com/protocol-buffers/docs/techniques#self-description). */
-  protoDescriptors?: string | undefined;
+  /** Required. The id of the AuthorizedView to create. This AuthorizedView must not already exist. The `authorized_view_id` appended to `parent` forms the full AuthorizedView name of the form `projects/{project}/instances/{instance}/tables/{table}/authorizedView/{authorized_view}`. */
+  authorizedViewId?: string | undefined;
 }
 /** Represents a collection of Avro schemas. */
 export interface AvroSchema {
   /** Required. The Avro schemas in JSON format. Each element must be the content of a valid, self-contained Avro schema file (.avsc), as described in https://avro.apache.org/docs/1.8.1/spec.html. Use repeated elements to include multiple Avro schema files in a single bundle. */
   jsonSchemas?: StringList | undefined;
 }
+/** Represents a collection of protobuf schemas. */
+export interface ProtoSchema {
+  /** Required. Contains a protobuf-serialized [google.protobuf.FileDescriptorSet](https://github.com/protocolbuffers/protobuf/blob/main/src/google/protobuf/descriptor.proto), which could include multiple proto files. To generate it, [install](https://grpc.io/docs/protoc-installation/) and run `protoc` with `--include_imports` and `--descriptor_set_out`. For example, to generate for moon/shot/app.proto, run ``` $protoc --proto_path=/app_path --proto_path=/lib_path \ --include_imports \ --descriptor_set_out=descriptors.pb \ moon/shot/app.proto ``` For more details, see protobuffer [self description](https://developers.google.com/protocol-buffers/docs/techniques#self-description). */
+  protoDescriptors?: string | undefined;
+}
 /** A named collection of related schemas. */
 export interface SchemaBundle {
-  /** Optional. The etag for this schema bundle. This may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. The server returns an ABORTED error on a mismatched etag. */
-  etag?: string | undefined;
-  /** Schema for Protobufs. */
-  protoSchema?: ProtoSchema | undefined;
   /** Optional. Schema for Avros. */
   avroSchema?: AvroSchema | undefined;
   /** Identifier. The unique name identifying this schema bundle. Values are of the form `projects/{project}/instances/{instance}/tables/{table}/schemaBundles/{schema_bundle}` */
   name?: string | undefined;
+  /** Optional. The etag for this schema bundle. This may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. The server returns an ABORTED error on a mismatched etag. */
+  etag?: string | undefined;
+  /** Schema for Protobufs. */
+  protoSchema?: ProtoSchema | undefined;
 }
 export interface CreateProjectsInstancesTablesSchemaBundlesRequest extends SchemaBundle {
   /** Required. The unique ID to use for the schema bundle, which will become the final component of the schema bundle's resource name. */
@@ -945,16 +945,16 @@ export interface DeleteProjectsInstancesTablesRequest {
   name: string;
 }
 export interface DeleteProjectsInstancesTablesAuthorizedViewsRequest {
-  /** Optional. The current etag of the AuthorizedView. If an etag is provided and does not match the current etag of the AuthorizedView, deletion will be blocked and an ABORTED error will be returned. */
-  etag?: string | undefined;
   /** Required. The unique name of the AuthorizedView to be deleted. Values are of the form `projects/{project}/instances/{instance}/tables/{table}/authorizedViews/{authorized_view}`. */
   name: string;
+  /** Optional. The current etag of the AuthorizedView. If an etag is provided and does not match the current etag of the AuthorizedView, deletion will be blocked and an ABORTED error will be returned. */
+  etag?: string | undefined;
 }
 export interface DeleteProjectsInstancesTablesSchemaBundlesRequest {
-  /** Optional. The etag of the schema bundle. If this is provided, it must match the server's etag. The server returns an ABORTED error on a mismatched etag. */
-  etag?: string | undefined;
   /** Required. The unique name of the schema bundle to delete. Values are of the form `projects/{project}/instances/{instance}/tables/{table}/schemaBundles/{schema_bundle}` */
   name: string;
+  /** Optional. The etag of the schema bundle. If this is provided, it must match the server's etag. The server returns an ABORTED error on a mismatched etag. */
+  etag?: string | undefined;
 }
 /** Request message for google.bigtable.admin.v2.BigtableTableAdmin.DropRowRange */
 export interface DropRowRangeRequest {
@@ -968,12 +968,12 @@ export interface DropRowRangeProjectsInstancesTablesRequest extends DropRowRange
   name: string;
 }
 /** Request message for google.bigtable.admin.v2.BigtableTableAdmin.GenerateConsistencyToken */
-export type GenerateConsistencyTokenRequest = DataBoostReadLocalWrites;
+export type GenerateConsistencyTokenRequest = StandardReadRemoteWrites;
 export interface GenerateConsistencyTokenProjectsInstancesTablesRequest {
   /** Required. The unique name of the Table for which to create a consistency token. Values are of the form `projects/{project}/instances/{instance}/tables/{table}`. */
   name: string;
   /** Request body */
-  body?: DataBoostReadLocalWrites | undefined;
+  body?: StandardReadRemoteWrites | undefined;
 }
 /** Response message for google.bigtable.admin.v2.BigtableTableAdmin.GenerateConsistencyToken */
 export interface GenerateConsistencyTokenResponse {
@@ -994,6 +994,27 @@ export interface GetIamPolicyProjectsInstancesRequest extends GetIamPolicyReques
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
+/** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
+export interface Expr {
+  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
+  title?: string | undefined;
+  /** Textual representation of an expression in Common Expression Language syntax. */
+  expression?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
+  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
+  location?: string | undefined;
+}
+/** Associates `members`, or principals, with a `role`. */
+export interface Binding {
+  /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
+  members?: StringList | undefined;
+  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  condition?: Expr | undefined;
+  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
+  role?: string | undefined;
+}
+export type BindingList = Array<Binding>;
 export type AuditLogConfigLogTypeEnum =
   | "LOG_TYPE_UNSPECIFIED"
   | "ADMIN_READ"
@@ -1001,10 +1022,10 @@ export type AuditLogConfigLogTypeEnum =
   | "DATA_READ";
 /** Provides the configuration for logging a type of permissions. Example: { "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] } This enables 'DATA_READ' and 'DATA_WRITE' logging, while exempting jose@example.com from DATA_READ logging. */
 export interface AuditLogConfig {
-  /** The log type that this config enables. */
-  logType?: AuditLogConfigLogTypeEnum | (string & {}) | undefined;
   /** Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members. */
   exemptedMembers?: StringList | undefined;
+  /** The log type that this config enables. */
+  logType?: AuditLogConfigLogTypeEnum | (string & {}) | undefined;
 }
 export type AuditLogConfigList = Array<AuditLogConfig>;
 /** Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both `allServices` and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. Example Policy with multiple AuditConfigs: { "audit_configs": [ { "service": "allServices", "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" }, { "log_type": "ADMIN_READ" } ] }, { "service": "sampleservice.googleapis.com", "audit_log_configs": [ { "log_type": "DATA_READ" }, { "log_type": "DATA_WRITE", "exempted_members": [ "user:aliya@example.com" ] } ] } ] } For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts `jose@example.com` from DATA_READ logging, and `aliya@example.com` from DATA_WRITE logging. */
@@ -1015,37 +1036,16 @@ export interface AuditConfig {
   service?: string | undefined;
 }
 export type AuditConfigList = Array<AuditConfig>;
-/** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
-export interface Expr {
-  /** Textual representation of an expression in Common Expression Language syntax. */
-  expression?: string | undefined;
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
-  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
-  location?: string | undefined;
-  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
-  title?: string | undefined;
-}
-/** Associates `members`, or principals, with a `role`. */
-export interface Binding {
-  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  condition?: Expr | undefined;
-  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
-  role?: string | undefined;
-  /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
-  members?: StringList | undefined;
-}
-export type BindingList = Array<Binding>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface Policy {
-  /** Specifies cloud audit logging configuration for this policy. */
-  auditConfigs?: AuditConfigList | undefined;
-  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  version?: number | undefined;
-  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
-  etag?: string | undefined;
   /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
   bindings?: BindingList | undefined;
+  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
+  etag?: string | undefined;
+  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  version?: number | undefined;
+  /** Specifies cloud audit logging configuration for this policy. */
+  auditConfigs?: AuditConfigList | undefined;
 }
 export interface GetIamPolicyProjectsInstancesClustersBackupsRequest extends GetIamPolicyRequest {
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
@@ -1076,10 +1076,7 @@ export interface GetMemoryLayerProjectsInstancesClustersRequest {
   name: string;
 }
 /** Configuration of a memory layer. */
-export interface GoogleBigtableAdminV2MemoryLayerMemoryConfig {
-  /** Output only. Reporting the current size of the memory layer in GiB. */
-  storageSizeGib?: number | undefined;
-}
+export type GoogleBigtableAdminV2MemoryLayerMemoryConfig = StandardReadRemoteWrites;
 export type MemoryLayerStateEnum =
   | "STATE_NOT_KNOWN"
   | "READY"
@@ -1088,10 +1085,10 @@ export type MemoryLayerStateEnum =
   | "DISABLED";
 /** The memory layer of a cluster. A memory layer serves reads from memory without hitting the backing persistent data store. */
 export interface MemoryLayer {
-  /** The configuration of this memory layer. Set an empty `memory_config` to enable the memory layer. Unset this to disable the memory layer. */
-  memoryConfig?: GoogleBigtableAdminV2MemoryLayerMemoryConfig | undefined;
   /** Optional. The etag for this memory layer. This may be sent on update requests to ensure that the client has an up-to-date value before proceeding. The server returns an ABORTED error on a mismatched etag. */
   etag?: string | undefined;
+  /** The configuration of this memory layer. Set an empty `memory_config` to enable the memory layer. Unset this to disable the memory layer. */
+  memoryConfig?: StandardReadRemoteWrites | undefined;
   /** Identifier. Name of the memory layer. This is always: "projects/{project}/instances/{instance}/clusters/{cluster}/memoryLayer". */
   name?: string | undefined;
   /** Output only. The current state of the memory layer. */
@@ -1162,16 +1159,16 @@ export interface GetProjectsInstancesTablesSchemaBundlesRequest {
   name: string;
 }
 export interface ListOperationsProjectsOperationsRequest {
-  /** The standard list filter. */
-  filter?: string | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
+  /** The standard list filter. */
+  filter?: string | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
@@ -1192,81 +1189,83 @@ export interface ListProjectsInstancesRequest {
 export type InstanceList = Array<Instance>;
 /** Response message for BigtableInstanceAdmin.ListInstances. */
 export interface ListInstancesResponse {
-  /** DEPRECATED: This field is unused and ignored. */
-  nextPageToken?: string | undefined;
   /** The list of requested instances. */
   instances?: InstanceList | undefined;
   /** Locations from which Instance information could not be retrieved, due to an outage or some other transient condition. Instances whose Clusters are all in one of the failed locations may be missing from `instances`, and Instances with at least one Cluster in a failed location may only have partial information returned. Values are of the form `projects//locations/` */
   failedLocations?: StringList | undefined;
+  /** DEPRECATED: This field is unused and ignored. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsInstancesAppProfilesRequest {
+  /** The value of `next_page_token` returned by a previous call. */
+  pageToken?: string | undefined;
   /** Required. The unique name of the instance for which a list of app profiles is requested. Values are of the form `projects/{project}/instances/{instance}`. Use `{instance} = '-'` to list AppProfiles for all Instances in a project, e.g., `projects/myproject/instances/-`. */
   parent: string;
   /** Maximum number of results per page. A page_size of zero lets the server choose the number of items to return. A page_size which is strictly positive will return at most that many items. A negative page_size will cause an error. Following the first request, subsequent paginated calls are not required to pass a page_size. If a page_size is set in subsequent calls, it must match the page_size given in the first request. */
   pageSize?: number | undefined;
-  /** The value of `next_page_token` returned by a previous call. */
-  pageToken?: string | undefined;
 }
 export type AppProfileList = Array<AppProfile>;
 /** Response message for BigtableInstanceAdmin.ListAppProfiles. */
 export interface ListAppProfilesResponse {
-  /** Locations from which AppProfile information could not be retrieved, due to an outage or some other transient condition. AppProfiles from these locations may be missing from `app_profiles`. Values are of the form `projects//locations/` */
-  failedLocations?: StringList | undefined;
-  /** Set if not all app profiles could be returned in a single response. Pass this value to `page_token` in another request to get the next page of results. */
-  nextPageToken?: string | undefined;
   /** The list of requested app profiles. */
   appProfiles?: AppProfileList | undefined;
+  /** Set if not all app profiles could be returned in a single response. Pass this value to `page_token` in another request to get the next page of results. */
+  nextPageToken?: string | undefined;
+  /** Locations from which AppProfile information could not be retrieved, due to an outage or some other transient condition. AppProfiles from these locations may be missing from `app_profiles`. Values are of the form `projects//locations/` */
+  failedLocations?: StringList | undefined;
 }
 export interface ListProjectsInstancesClustersRequest {
-  /** Required. The unique name of the instance for which a list of clusters is requested. Values are of the form `projects/{project}/instances/{instance}`. Use `{instance} = '-'` to list Clusters for all Instances in a project, e.g., `projects/myproject/instances/-`. */
-  parent: string;
   /** DEPRECATED: This field is unused and ignored. */
   pageToken?: string | undefined;
+  /** Required. The unique name of the instance for which a list of clusters is requested. Values are of the form `projects/{project}/instances/{instance}`. Use `{instance} = '-'` to list Clusters for all Instances in a project, e.g., `projects/myproject/instances/-`. */
+  parent: string;
 }
 export type ClusterList = Array<Cluster>;
 /** Response message for BigtableInstanceAdmin.ListClusters. */
 export interface ListClustersResponse {
-  /** Locations from which Cluster information could not be retrieved, due to an outage or some other transient condition. Clusters from these locations may be missing from `clusters`, or may only have partial information returned. Values are of the form `projects//locations/` */
-  failedLocations?: StringList | undefined;
   /** The list of requested clusters. */
   clusters?: ClusterList | undefined;
   /** DEPRECATED: This field is unused and ignored. */
   nextPageToken?: string | undefined;
+  /** Locations from which Cluster information could not be retrieved, due to an outage or some other transient condition. Clusters from these locations may be missing from `clusters`, or may only have partial information returned. Values are of the form `projects//locations/` */
+  failedLocations?: StringList | undefined;
 }
 export interface ListProjectsInstancesClustersBackupsRequest {
   /** A filter expression that filters backups listed in the response. The expression must specify the field name, a comparison operator, and the value that you want to use for filtering. The value must be a string, a number, or a boolean. The comparison operator must be <, >, <=, >=, !=, =, or :. Colon ':' represents a HAS operator which is roughly synonymous with equality. Filter rules are case insensitive. The fields eligible for filtering are: * `name` * `source_table` * `state` * `start_time` (and values are of the format YYYY-MM-DDTHH:MM:SSZ) * `end_time` (and values are of the format YYYY-MM-DDTHH:MM:SSZ) * `expire_time` (and values are of the format YYYY-MM-DDTHH:MM:SSZ) * `size_bytes` To filter on multiple expressions, provide each separate expression within parentheses. By default, each expression is an AND expression. However, you can include AND, OR, and NOT expressions explicitly. Some examples of using filters are: * `name:"exact"` --> The backup's name is the string "exact". * `name:howl` --> The backup's name contains the string "howl". * `source_table:prod` --> The source_table's name contains the string "prod". * `state:CREATING` --> The backup is pending creation. * `state:READY` --> The backup is fully created and ready for use. * `(name:howl) AND (start_time < \"2018-03-28T14:50:00Z\")` --> The backup name contains the string "howl" and start_time of the backup is before 2018-03-28T14:50:00Z. * `size_bytes > 10000000000` --> The backup's size is greater than 10GB */
   filter?: string | undefined;
-  /** An expression for specifying the sort order of the results of the request. The string value should specify one or more fields in Backup. The full syntax is described at https://aip.dev/132#ordering. Fields supported are: * name * source_table * expire_time * start_time * end_time * size_bytes * state For example, "start_time". The default sorting order is ascending. To specify descending order for the field, a suffix " desc" should be appended to the field name. For example, "start_time desc". Redundant space characters in the syntax are insigificant. If order_by is empty, results will be sorted by `start_time` in descending order starting from the most recently created backup. */
-  orderBy?: string | undefined;
   /** If non-empty, `page_token` should contain a next_page_token from a previous ListBackupsResponse to the same `parent` and with the same `filter`. */
   pageToken?: string | undefined;
-  /** Number of backups to be returned in the response. If 0 or less, defaults to the server's maximum allowed page size. */
-  pageSize?: number | undefined;
   /** Required. The cluster to list backups from. Values are of the form `projects/{project}/instances/{instance}/clusters/{cluster}`. Use `{cluster} = '-'` to list backups for all clusters in an instance, e.g., `projects/{project}/instances/{instance}/clusters/-`. */
   parent: string;
+  /** Number of backups to be returned in the response. If 0 or less, defaults to the server's maximum allowed page size. */
+  pageSize?: number | undefined;
+  /** An expression for specifying the sort order of the results of the request. The string value should specify one or more fields in Backup. The full syntax is described at https://aip.dev/132#ordering. Fields supported are: * name * source_table * expire_time * start_time * end_time * size_bytes * state For example, "start_time". The default sorting order is ascending. To specify descending order for the field, a suffix " desc" should be appended to the field name. For example, "start_time desc". Redundant space characters in the syntax are insigificant. If order_by is empty, results will be sorted by `start_time` in descending order starting from the most recently created backup. */
+  orderBy?: string | undefined;
 }
 export type BackupList = Array<Backup>;
 /** The response for ListBackups. */
 export interface ListBackupsResponse {
-  /** The list of matching backups. */
-  backups?: BackupList | undefined;
   /** `next_page_token` can be sent in a subsequent ListBackups call to fetch more of the matching backups. */
   nextPageToken?: string | undefined;
+  /** The list of matching backups. */
+  backups?: BackupList | undefined;
 }
 export interface ListProjectsInstancesClustersHotTabletsRequest {
-  /** Required. The cluster name to list hot tablets. Value is in the following form: `projects/{project}/instances/{instance}/clusters/{cluster}`. */
-  parent: string;
-  /** The end time to list hot tablets. */
-  endTime?: string | undefined;
   /** The start time to list hot tablets. The hot tablets in the response will have start times between the requested start time and end time. Start time defaults to Now if it is unset, and end time defaults to Now - 24 hours if it is unset. The start time should be less than the end time, and the maximum allowed time range between start time and end time is 48 hours. Start time and end time should have values between Now and Now - 14 days. */
   startTime?: string | undefined;
-  /** The value of `next_page_token` returned by a previous call. */
-  pageToken?: string | undefined;
   /** Maximum number of results per page. A page_size that is empty or zero lets the server choose the number of items to return. A page_size which is strictly positive will return at most that many items. A negative page_size will cause an error. Following the first request, subsequent paginated calls do not need a page_size field. If a page_size is set in subsequent calls, it must match the page_size given in the first request. */
   pageSize?: number | undefined;
+  /** Required. The cluster name to list hot tablets. Value is in the following form: `projects/{project}/instances/{instance}/clusters/{cluster}`. */
+  parent: string;
+  /** The value of `next_page_token` returned by a previous call. */
+  pageToken?: string | undefined;
+  /** The end time to list hot tablets. */
+  endTime?: string | undefined;
 }
 /** A tablet is a defined by a start and end key and is explained in https://cloud.google.com/bigtable/docs/overview#architecture and https://cloud.google.com/bigtable/docs/performance#optimization. A Hot tablet is a tablet that exhibits high average cpu usage during the time interval from start time to end time. */
 export interface HotTablet {
+  /** Tablet End Key (inclusive). */
+  endKey?: string | undefined;
   /** Tablet Start Key (inclusive). */
   startKey?: string | undefined;
   /** Output only. The average CPU usage spent by a node on this tablet over the start_time to end_time time range. The percentage is the amount of CPU used by the node to serve the tablet, from 0% (tablet was not interacted with) to 100% (the node spent all cycles serving the hot tablet). */
@@ -1275,12 +1274,10 @@ export interface HotTablet {
   name?: string | undefined;
   /** Name of the table that contains the tablet. Values are of the form `projects/{project}/instances/{instance}/tables/_a-zA-Z0-9*`. */
   tableName?: string | undefined;
-  /** Output only. The end time of the hot tablet. */
-  endTime?: string | undefined;
   /** Output only. The start time of the hot tablet. */
   startTime?: string | undefined;
-  /** Tablet End Key (inclusive). */
-  endKey?: string | undefined;
+  /** Output only. The end time of the hot tablet. */
+  endTime?: string | undefined;
 }
 export type HotTabletList = Array<HotTablet>;
 /** Response message for BigtableInstanceAdmin.ListHotTablets. */
@@ -1291,38 +1288,38 @@ export interface ListHotTabletsResponse {
   hotTablets?: HotTabletList | undefined;
 }
 export interface ListProjectsInstancesClustersMemoryLayersRequest {
-  /** Optional. A page token, received from a previous `ListMemoryLayers` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListMemoryLayers` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Optional. The maximum number of memory layers to return. The service may return fewer than this value. */
-  pageSize?: number | undefined;
   /** Required. The unique name of the cluster for which a list of memory layers is requested. Values are of the form `projects/{project}/instances/{instance}/clusters/{cluster}`. Use `{cluster} = '-'` to list MemoryLayers for all Clusters in an instance, e.g., `projects/myproject/instances/myinstance/clusters/-`. */
   parent: string;
+  /** Optional. The maximum number of memory layers to return. The service may return fewer than this value. */
+  pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListMemoryLayers` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListMemoryLayers` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type MemoryLayerList = Array<MemoryLayer>;
 /** Response message for BigtableInstanceAdmin.ListMemoryLayers. */
 export interface ListMemoryLayersResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** Locations from which MemoryLayer information could not be retrieved, due to an outage or some other transient condition. MemoryLayers from these locations may be missing from `memory_layers`, or may only have partial information returned. Values are of the form `projects//locations/` */
   failedLocations?: StringList | undefined;
   /** The list of requested memory layers. */
   memoryLayers?: MemoryLayerList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsInstancesLogicalViewsRequest {
-  /** Optional. A page token, received from a previous `ListLogicalViews` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListLogicalViews` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Optional. The maximum number of logical views to return. The service may return fewer than this value */
-  pageSize?: number | undefined;
   /** Required. The unique name of the instance for which the list of logical views is requested. Values are of the form `projects/{project}/instances/{instance}`. */
   parent: string;
+  /** Optional. The maximum number of logical views to return. The service may return fewer than this value */
+  pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListLogicalViews` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListLogicalViews` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type LogicalViewList = Array<LogicalView>;
 /** Response message for BigtableInstanceAdmin.ListLogicalViews. */
 export interface ListLogicalViewsResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The list of requested logical views. */
   logicalViews?: LogicalViewList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export type ListProjectsInstancesMaterializedViewsViewEnum =
   | "VIEW_UNSPECIFIED"
@@ -1332,12 +1329,12 @@ export type ListProjectsInstancesMaterializedViewsViewEnum =
 export interface ListProjectsInstancesMaterializedViewsRequest {
   /** Optional. The maximum number of materialized views to return. The service may return fewer than this value */
   pageSize?: number | undefined;
-  /** Required. The unique name of the instance for which the list of materialized views is requested. Values are of the form `projects/{project}/instances/{instance}`. */
-  parent: string;
   /** Optional. A page token, received from a previous `ListMaterializedViews` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListMaterializedViews` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. Describes which of the materialized view's fields should be populated in the response. For now, only the default value SCHEMA_VIEW is supported. */
   view?: ListProjectsInstancesMaterializedViewsViewEnum | (string & {}) | undefined;
+  /** Required. The unique name of the instance for which the list of materialized views is requested. Values are of the form `projects/{project}/instances/{instance}`. */
+  parent: string;
 }
 export type MaterializedViewList = Array<MaterializedView>;
 /** Response message for BigtableInstanceAdmin.ListMaterializedViews. */
@@ -1356,10 +1353,10 @@ export type ListProjectsInstancesTablesViewEnum =
   | "STATS_VIEW"
   | "FULL";
 export interface ListProjectsInstancesTablesRequest {
-  /** Maximum number of results per page. A page_size of zero lets the server choose the number of items to return. A page_size which is strictly positive will return at most that many items. A negative page_size will cause an error. Following the first request, subsequent paginated calls are not required to pass a page_size. If a page_size is set in subsequent calls, it must match the page_size given in the first request. */
-  pageSize?: number | undefined;
   /** Required. The unique name of the instance for which tables should be listed. Values are of the form `projects/{project}/instances/{instance}`. */
   parent: string;
+  /** Maximum number of results per page. A page_size of zero lets the server choose the number of items to return. A page_size which is strictly positive will return at most that many items. A negative page_size will cause an error. Following the first request, subsequent paginated calls are not required to pass a page_size. If a page_size is set in subsequent calls, it must match the page_size given in the first request. */
+  pageSize?: number | undefined;
   /** The value of `next_page_token` returned by a previous call. */
   pageToken?: string | undefined;
   /** The view to be applied to the returned tables' fields. Only NAME_ONLY view (default), REPLICATION_VIEW and ENCRYPTION_VIEW are supported. */
@@ -1381,20 +1378,20 @@ export type ListProjectsInstancesTablesAuthorizedViewsViewEnum =
 export interface ListProjectsInstancesTablesAuthorizedViewsRequest {
   /** Optional. Maximum number of results per page. A page_size of zero lets the server choose the number of items to return. A page_size which is strictly positive will return at most that many items. A negative page_size will cause an error. Following the first request, subsequent paginated calls are not required to pass a page_size. If a page_size is set in subsequent calls, it must match the page_size given in the first request. */
   pageSize?: number | undefined;
+  /** Required. The unique name of the table for which AuthorizedViews should be listed. Values are of the form `projects/{project}/instances/{instance}/tables/{table}`. */
+  parent: string;
   /** Optional. The value of `next_page_token` returned by a previous call. */
   pageToken?: string | undefined;
   /** Optional. The resource_view to be applied to the returned AuthorizedViews' fields. Default to NAME_ONLY. */
   view?: ListProjectsInstancesTablesAuthorizedViewsViewEnum | (string & {}) | undefined;
-  /** Required. The unique name of the table for which AuthorizedViews should be listed. Values are of the form `projects/{project}/instances/{instance}/tables/{table}`. */
-  parent: string;
 }
 export type AuthorizedViewList = Array<AuthorizedView>;
 /** Response message for google.bigtable.admin.v2.BigtableTableAdmin.ListAuthorizedViews */
 export interface ListAuthorizedViewsResponse {
-  /** Set if not all tables could be returned in a single response. Pass this value to `page_token` in another request to get the next page of results. */
-  nextPageToken?: string | undefined;
   /** The AuthorizedViews present in the requested table. */
   authorizedViews?: AuthorizedViewList | undefined;
+  /** Set if not all tables could be returned in a single response. Pass this value to `page_token` in another request to get the next page of results. */
+  nextPageToken?: string | undefined;
 }
 export type ListProjectsInstancesTablesSchemaBundlesViewEnum =
   | "SCHEMA_BUNDLE_VIEW_UNSPECIFIED"
@@ -1402,47 +1399,47 @@ export type ListProjectsInstancesTablesSchemaBundlesViewEnum =
   | "BASIC"
   | "FULL";
 export interface ListProjectsInstancesTablesSchemaBundlesRequest {
+  /** Required. The parent, which owns this collection of schema bundles. Values are of the form `projects/{project}/instances/{instance}/tables/{table}`. */
+  parent: string;
   /** A page token, received from a previous `ListSchemaBundles` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSchemaBundles` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. The resource_view to be applied to the returned SchemaBundles' fields. Defaults to NAME_ONLY. */
   view?: ListProjectsInstancesTablesSchemaBundlesViewEnum | (string & {}) | undefined;
   /** The maximum number of schema bundles to return. If the value is positive, the server may return at most this value. If unspecified, the server will return the maximum allowed page size. */
   pageSize?: number | undefined;
-  /** Required. The parent, which owns this collection of schema bundles. Values are of the form `projects/{project}/instances/{instance}/tables/{table}`. */
-  parent: string;
 }
 export type SchemaBundleList = Array<SchemaBundle>;
 /** The response for ListSchemaBundles. */
 export interface ListSchemaBundlesResponse {
-  /** The schema bundles from the specified table. */
-  schemaBundles?: SchemaBundleList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** The schema bundles from the specified table. */
+  schemaBundles?: SchemaBundleList | undefined;
 }
 export interface ListProjectsLocationsRequest {
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
-  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
+  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
+  /** Service-specific metadata. For example the available capacity at the given location. */
+  metadata?: DocumentMap | undefined;
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
+  /** The canonical id for this location. For example: `"us-east1"`. */
+  locationId?: string | undefined;
   /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
   /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
   labels?: StringMap | undefined;
-  /** The canonical id for this location. For example: `"us-east1"`. */
-  locationId?: string | undefined;
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
-  /** Service-specific metadata. For example the available capacity at the given location. */
-  metadata?: DocumentMap | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
@@ -1454,24 +1451,24 @@ export interface ListLocationsResponse {
 }
 /** A create, update, or delete of a particular column family. */
 export interface Modification {
+  /** The ID of the column family to be modified. */
+  id?: string | undefined;
   /** Drop (delete) the column family with the given ID, or fail if no such family exists. */
   drop?: boolean | undefined;
+  /** Update an existing column family to the specified schema, or fail if no column family exists with the given ID. */
+  update?: ColumnFamily | undefined;
   /** Optional. A mask specifying which fields (e.g. `gc_rule`) in the `update` mod should be updated, ignored for other modification types. If unset or empty, we treat it as updating `gc_rule` to be backward compatible. */
   updateMask?: string | undefined;
   /** Create a new column family with the specified schema, or fail if one already exists with the given ID. */
   create?: ColumnFamily | undefined;
-  /** The ID of the column family to be modified. */
-  id?: string | undefined;
-  /** Update an existing column family to the specified schema, or fail if no column family exists with the given ID. */
-  update?: ColumnFamily | undefined;
 }
 export type ModificationList = Array<Modification>;
 /** Request message for google.bigtable.admin.v2.BigtableTableAdmin.ModifyColumnFamilies */
 export interface ModifyColumnFamiliesRequest {
-  /** Required. Modifications to be atomically applied to the specified table's families. Entries are applied in order, meaning that earlier modifications can be masked by later ones (in the case of repeated updates to the same family, for example). */
-  modifications?: ModificationList | undefined;
   /** Optional. If true, ignore safety checks when modifying the column families. */
   ignoreWarnings?: boolean | undefined;
+  /** Required. Modifications to be atomically applied to the specified table's families. Entries are applied in order, meaning that earlier modifications can be masked by later ones (in the case of repeated updates to the same family, for example). */
+  modifications?: ModificationList | undefined;
 }
 export interface ModifyColumnFamiliesProjectsInstancesTablesRequest extends ModifyColumnFamiliesRequest {
   /** Required. The unique name of the table whose families should be modified. Values are of the form `projects/{project}/instances/{instance}/tables/{table}`. */
@@ -1493,18 +1490,18 @@ export interface PartialUpdateInstanceProjectsInstancesRequest extends Omit<Inst
   updateMask?: string | undefined;
 }
 export interface PatchProjectsInstancesAppProfilesRequest extends Omit<AppProfile, "name"> {
+  /** The unique name of the app profile, up to 50 characters long. Values are of the form `projects/{project}/instances/{instance}/appProfiles/_a-zA-Z0-9*`. */
+  name: string;
   /** Required. The subset of app profile fields which should be replaced. If unset, all fields will be replaced. */
   updateMask?: string | undefined;
   /** If true, ignore safety checks when updating the app profile. */
   ignoreWarnings?: boolean | undefined;
-  /** The unique name of the app profile, up to 50 characters long. Values are of the form `projects/{project}/instances/{instance}/appProfiles/_a-zA-Z0-9*`. */
-  name: string;
 }
 export interface PatchProjectsInstancesClustersBackupsRequest extends Omit<Backup, "name"> {
-  /** A globally unique identifier for the backup which cannot be changed. Values are of the form `projects/{project}/instances/{instance}/clusters/{cluster}/ backups/_a-zA-Z0-9*` The final segment of the name must be between 1 and 50 characters in length. The backup is stored in the cluster identified by the prefix of the backup name of the form `projects/{project}/instances/{instance}/clusters/{cluster}`. */
-  name: string;
   /** Required. A mask specifying which fields (e.g. `expire_time`) in the Backup resource should be updated. This mask is relative to the Backup resource, not to the request message. The field mask must always be specified; this prevents any future fields from being erased accidentally by clients that do not know about them. */
   updateMask?: string | undefined;
+  /** A globally unique identifier for the backup which cannot be changed. Values are of the form `projects/{project}/instances/{instance}/clusters/{cluster}/ backups/_a-zA-Z0-9*` The final segment of the name must be between 1 and 50 characters in length. The backup is stored in the cluster identified by the prefix of the backup name of the form `projects/{project}/instances/{instance}/clusters/{cluster}`. */
+  name: string;
 }
 export interface PatchProjectsInstancesLogicalViewsRequest extends Omit<LogicalView, "name"> {
   /** Identifier. The unique name of the logical view. Format: `projects/{project}/instances/{instance}/logicalViews/{logical_view}` */
@@ -1516,29 +1513,29 @@ export interface PatchProjectsInstancesMaterializedViewsRequest extends Omit<
   MaterializedView,
   "name"
 > {
-  /** Optional. The list of fields to update. */
-  updateMask?: string | undefined;
   /** Identifier. The unique name of the materialized view. Format: `projects/{project}/instances/{instance}/materializedViews/{materialized_view}` Views: `SCHEMA_VIEW`, `REPLICATION_VIEW`, `FULL`. */
   name: string;
+  /** Optional. The list of fields to update. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsInstancesTablesRequest extends Omit<Table, "name"> {
-  /** Required. The list of fields to update. A mask specifying which fields (e.g. `change_stream_config`) in the `table` field should be updated. This mask is relative to the `table` field, not to the request message. The wildcard (*) path is currently not supported. Currently UpdateTable is only supported for the following fields: * `change_stream_config` * `change_stream_config.retention_period` * `deletion_protection` * `automated_backup_policy` * `automated_backup_policy.retention_period` * `automated_backup_policy.frequency` * `automated_backup_policy.locations` * `row_key_schema` If `column_families` is set in `update_mask`, it will return an UNIMPLEMENTED error. */
-  updateMask?: string | undefined;
-  /** Optional. If true, ignore safety checks when updating the table. */
-  ignoreWarnings?: boolean | undefined;
   /** The unique name of the table. Values are of the form `projects/{project}/instances/{instance}/tables/_a-zA-Z0-9*`. Views: `NAME_ONLY`, `SCHEMA_VIEW`, `REPLICATION_VIEW`, `STATS_VIEW`, `FULL` */
   name: string;
+  /** Optional. If true, ignore the following safety checks when updating the table: * Clearing `row_key_schema` on the table, which might be a backward-incompatible change. Otherwise, clearing an existing `row_key_schema` fails with an `INVALID_ARGUMENT` error. * Enabling `tiered_storage_config` on an existing table, which can increase read latency if appropriate time range filters are missing. Otherwise, enabling tiered storage on an existing table fails with a `FAILED_PRECONDITION` error. */
+  ignoreWarnings?: boolean | undefined;
+  /** Required. The list of fields to update. A mask specifying which fields (e.g. `change_stream_config`) in the `table` field should be updated. This mask is relative to the `table` field, not to the request message. The wildcard (*) path is currently not supported. Currently UpdateTable is only supported for the following fields: * `change_stream_config` * `change_stream_config.retention_period` * `deletion_protection` * `automated_backup_policy` * `automated_backup_policy.retention_period` * `automated_backup_policy.frequency` * `automated_backup_policy.locations` * `row_key_schema` * `tiered_storage_config` * `tiered_storage_config.infrequent_access` * `tiered_storage_config.infrequent_access.include_if_older_than` If `column_families` is set in `update_mask`, it will return an UNIMPLEMENTED error. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsInstancesTablesAuthorizedViewsRequest extends Omit<
   AuthorizedView,
   "name"
 > {
+  /** Optional. If true, ignore the safety checks when updating the AuthorizedView. */
+  ignoreWarnings?: boolean | undefined;
   /** Identifier. The name of this AuthorizedView. Values are of the form `projects/{project}/instances/{instance}/tables/{table}/authorizedViews/{authorized_view}` */
   name: string;
   /** Optional. The list of fields to update. A mask specifying which fields in the AuthorizedView resource should be updated. This mask is relative to the AuthorizedView resource, not to the request message. A field will be overwritten if it is in the mask. If empty, all fields set in the request will be overwritten. A special value `*` means to overwrite all fields (including fields not set in the request). */
   updateMask?: string | undefined;
-  /** Optional. If true, ignore the safety checks when updating the AuthorizedView. */
-  ignoreWarnings?: boolean | undefined;
 }
 export interface PatchProjectsInstancesTablesSchemaBundlesRequest extends Omit<
   SchemaBundle,
@@ -1553,10 +1550,10 @@ export interface PatchProjectsInstancesTablesSchemaBundlesRequest extends Omit<
 }
 /** The request for RestoreTable. */
 export interface RestoreTableRequest {
-  /** Required. The id of the table to create and restore to. This table must not already exist. The `table_id` appended to `parent` forms the full table name of the form `projects//instances//tables/`. */
-  tableId?: string | undefined;
   /** Name of the backup from which to restore. Values are of the form `projects//instances//clusters//backups/`. */
   backup?: string | undefined;
+  /** Required. The id of the table to create and restore to. This table must not already exist. The `table_id` appended to `parent` forms the full table name of the form `projects//instances//tables/`. */
+  tableId?: string | undefined;
 }
 export interface RestoreProjectsInstancesTablesRequest extends RestoreTableRequest {
   /** Required. The name of the instance in which to create the restored table. Values are of the form `projects//instances/`. */
@@ -1636,21 +1633,21 @@ export interface TestIamPermissionsProjectsInstancesTablesSchemaBundlesRequest e
   resource: string;
 }
 /** Request message for google.bigtable.admin.v2.BigtableTableAdmin.UndeleteTable */
-export type UndeleteTableRequest = DataBoostReadLocalWrites;
+export type UndeleteTableRequest = StandardReadRemoteWrites;
 export interface UndeleteProjectsInstancesTablesRequest {
   /** Required. The unique name of the table to be restored. Values are of the form `projects/{project}/instances/{instance}/tables/{table}`. */
   name: string;
   /** Request body */
-  body?: DataBoostReadLocalWrites | undefined;
+  body?: StandardReadRemoteWrites | undefined;
 }
 export interface UpdateMemoryLayerProjectsInstancesClustersRequest extends Omit<
   MemoryLayer,
   "name"
 > {
-  /** Optional. The list of fields to update. */
-  updateMask?: string | undefined;
   /** Identifier. Name of the memory layer. This is always: "projects/{project}/instances/{instance}/clusters/{cluster}/memoryLayer". */
   name: string;
+  /** Optional. The list of fields to update. */
+  updateMask?: string | undefined;
 }
 export interface UpdateProjectsInstancesRequest extends Omit<Instance, "name"> {
   /** The unique name of the instance. Values are of the form `projects/{project}/instances/a-z+[a-z0-9]`. */
@@ -2164,7 +2161,7 @@ export type GenerateConsistencyTokenProjectsInstancesTablesError =
   | BadRequest
   | Conflict
   | GcpOpError;
-/** Generates a consistency token for a Table, which can be used in CheckConsistency to check whether mutations to the table that finished before this call started have been replicated. The tokens will be available for 90 days. */
+/** Generates a consistency token for a Table, which can be used in CheckConsistency to check whether mutations to the table that finished before this call started have been replicated. The tokens will be available for 30 days. */
 export const generateConsistencyTokenProjectsInstancesTables: API.OperationMethod<
   GenerateConsistencyTokenProjectsInstancesTablesRequest,
   GenerateConsistencyTokenResponse,
@@ -2380,7 +2377,7 @@ export const getMemoryLayerProjectsInstancesClusters: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1216, __c38, 0) as any as S.Schema<GetMemoryLayerProjectsInstancesClustersRequest>,
-  output: __S(1249, __c39, 1) as any as S.Schema<MemoryLayer>,
+  output: __S(1248, __c39, 0) as any as S.Schema<MemoryLayer>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3577,9 +3574,9 @@ function __c0(j: number): any {
         S.Extend(
           __S(68, __c2, 4),
           S.Struct({
+            ignoreWarnings: S.optional(S.Boolean.pipe(T.Query())),
             appProfileId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
-            ignoreWarnings: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3602,41 +3599,41 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          computeBillingOwner: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DataBoostIsolationReadOnly" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          clusterId: S.optional(S.String),
+          allowTransactionalWrites: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "SingleClusterRouting" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           memoryConfig: S.optional(__S(2368, __c74, 0)),
           priority: S.optional(S.String),
         }),
       ).annotate({ identifier: "StandardIsolation" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          allowTransactionalWrites: S.optional(S.Boolean),
-          clusterId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SingleClusterRouting" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           rowAffinity: S.optional(__S(2368, __c74, 0)),
           clusterIds: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "MultiClusterRoutingUseAny" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          computeBillingOwner: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DataBoostIsolationReadOnly" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          standardIsolation: S.optional(__S(64, __c2, 0)),
-          singleClusterRouting: S.optional(__S(65, __c2, 1)),
-          priority: S.optional(S.String),
-          etag: S.optional(S.String),
-          multiClusterRoutingUseAny: S.optional(__S(66, __c2, 2)),
-          dataBoostIsolationReadOnly: S.optional(__S(67, __c2, 3)),
           name: S.optional(S.String),
+          dataBoostIsolationReadOnly: S.optional(__S(64, __c2, 0)),
+          singleClusterRouting: S.optional(__S(65, __c2, 1)),
+          etag: S.optional(S.String),
+          standardIsolation: S.optional(__S(66, __c2, 2)),
+          multiClusterRoutingUseAny: S.optional(__S(67, __c2, 3)),
+          priority: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "AppProfile" });
   }
@@ -3699,16 +3696,16 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           encryptionInfo: S.optional(__S(160, __c5, 0)),
-          sourceTable: S.optional(S.String),
-          backupType: S.optional(S.String),
-          endTime: S.optional(S.String),
+          state: S.optional(S.String),
+          startTime: S.optional(S.String),
+          expireTime: S.optional(S.String),
+          sourceBackup: S.optional(S.String),
           sizeBytes: S.optional(S.String),
           hotToStandardTime: S.optional(S.String),
+          sourceTable: S.optional(S.String),
+          endTime: S.optional(S.String),
+          backupType: S.optional(S.String),
           name: S.optional(S.String),
-          expireTime: S.optional(S.String),
-          startTime: S.optional(S.String),
-          sourceBackup: S.optional(S.String),
-          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "Backup" });
   }
@@ -3738,10 +3735,10 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          deletionProtection: S.optional(S.Boolean),
+          query: S.optional(S.String),
           etag: S.optional(S.String),
           name: S.optional(S.String),
-          query: S.optional(S.String),
+          deletionProtection: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "LogicalView" });
   }
@@ -3753,9 +3750,9 @@ function __c9(j: number): any {
         S.Extend(
           __S(322, __c10, 2),
           S.Struct({
+            materializedViewId: S.optional(S.String.pipe(T.Query())),
             ignoreWarnings: S.optional(S.Boolean.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
-            materializedViewId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3780,11 +3777,11 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
           clusterStates: S.optional(__S(321, __c10, 1)),
           name: S.optional(S.String),
-          deletionProtection: S.optional(S.Boolean),
           query: S.optional(S.String),
+          deletionProtection: S.optional(S.Boolean),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "MaterializedView" });
   }
@@ -3802,9 +3799,9 @@ function __c11(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          initialSplits: S.optional(__S(353, __c11, 1)),
-          table: S.optional(__S(425, __c13, 9)),
           tableId: S.optional(S.String),
+          table: S.optional(__S(425, __c13, 9)),
+          initialSplits: S.optional(__S(353, __c11, 1)),
         }),
       ).annotate({ identifier: "CreateTableRequest" });
     case 3:
@@ -3830,225 +3827,219 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           frequency: S.optional(S.String),
-          locations: S.optional(__S(32, __c1, 0)),
           disabled: S.optional(S.Boolean),
           retentionPeriod: S.optional(S.String),
+          locations: S.optional(__S(32, __c1, 0)),
           keepHotDuration: S.optional(S.String),
         }),
       ).annotate({ identifier: "AutomatedBackupPolicy" });
     case 1:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(387, __c12, 3)));
+      return S.suspend(() =>
+        S.Struct({
+          logicalDataBytes: S.optional(S.String),
+          averageColumnsPerRow: S.optional(S.Number),
+          rowCount: S.optional(S.String),
+          averageCellsPerColumn: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "TableStats" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          rules: S.optional(__S(385, __c12, 1)),
+          retentionPeriod: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Intersection" });
+      ).annotate({ identifier: "ChangeStreamConfig" });
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          maxAge: S.optional(S.String),
-          intersection: S.optional(__S(386, __c12, 2)),
-          maxNumVersions: S.optional(S.Number),
-          union: S.optional(__S(386, __c12, 2)),
-        }),
-      ).annotate({ identifier: "GcRule" });
+      return S.Array(__S(160, __c5, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          logicalDataSsdBytes: S.optional(S.String),
-          averageColumnsPerRow: S.optional(S.Number),
-          logicalDataHddBytes: S.optional(S.String),
-          logicalDataBytes: S.optional(S.String),
-          averageCellsPerColumn: S.optional(S.Number),
+          replicationState: S.optional(S.String),
+          encryptionInfo: S.optional(__S(387, __c12, 3)),
         }),
-      ).annotate({ identifier: "ColumnFamilyStats" });
+      ).annotate({ identifier: "ClusterState" });
     case 5:
-      return S.suspend(() =>
-        S.Struct({
-          schemaBundleId: S.optional(S.String),
-          enumName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleBigtableAdminV2TypeEnum" });
+      return S.Record(S.String, __S(388, __c12, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          bigEndianBytes: S.optional(__S(2368, __c74, 0)),
-          orderedCodeBytes: S.optional(__S(2368, __c74, 0)),
+          includeIfOlderThan: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleBigtableAdminV2TypeInt32Encoding" });
+      ).annotate({ identifier: "TieredStorageRule" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          encoding: S.optional(__S(390, __c12, 6)),
+          infrequentAccess: S.optional(__S(390, __c12, 6)),
         }),
-      ).annotate({ identifier: "GoogleBigtableAdminV2TypeInt32" });
+      ).annotate({ identifier: "TieredStorageConfig" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          encoding: S.optional(__S(2368, __c74, 0)),
+          delimiter: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleBigtableAdminV2TypeBool" });
+      ).annotate({ identifier: "GoogleBigtableAdminV2TypeStructEncodingDelimitedBytes" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          elementType: S.optional(S.suspend(() => __S(413, __c12, 29))),
+          orderedCodeBytes: S.optional(__S(2368, __c74, 0)),
+          delimitedBytes: S.optional(__S(392, __c12, 8)),
+          singleton: S.optional(__S(2368, __c74, 0)),
         }),
-      ).annotate({ identifier: "GoogleBigtableAdminV2TypeArray" });
+      ).annotate({ identifier: "GoogleBigtableAdminV2TypeStructEncoding" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          escapeNulls: S.optional(S.Boolean),
+          keyType: S.optional(S.suspend(() => __S(413, __c12, 29))),
+          valueType: S.optional(S.suspend(() => __S(413, __c12, 29))),
         }),
-      ).annotate({ identifier: "GoogleBigtableAdminV2TypeBytesEncodingRaw" });
+      ).annotate({ identifier: "GoogleBigtableAdminV2TypeMap" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          raw: S.optional(__S(394, __c12, 10)),
+          nullEscapeChar: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleBigtableAdminV2TypeBytesEncoding" });
+      ).annotate({ identifier: "GoogleBigtableAdminV2TypeStringEncodingUtf8Bytes" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          encoding: S.optional(__S(395, __c12, 11)),
+          utf8Raw: S.optional(__S(2368, __c74, 0)),
+          utf8Bytes: S.optional(__S(395, __c12, 11)),
         }),
-      ).annotate({ identifier: "GoogleBigtableAdminV2TypeBytes" });
+      ).annotate({ identifier: "GoogleBigtableAdminV2TypeStringEncoding" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          bytesType: S.optional(__S(396, __c12, 12)),
+          encoding: S.optional(__S(396, __c12, 12)),
         }),
-      ).annotate({ identifier: "GoogleBigtableAdminV2TypeInt64EncodingBigEndianBytes" });
+      ).annotate({ identifier: "GoogleBigtableAdminV2TypeString" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          orderedCodeBytes: S.optional(__S(2368, __c74, 0)),
-          bigEndianBytes: S.optional(__S(397, __c12, 13)),
+          enumName: S.optional(S.String),
+          schemaBundleId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleBigtableAdminV2TypeInt64Encoding" });
+      ).annotate({ identifier: "GoogleBigtableAdminV2TypeEnum" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          unixMicrosInt64: S.optional(__S(398, __c12, 14)),
+          stateType: S.optional(S.suspend(() => __S(413, __c12, 29))),
+          hllppUniqueCount: S.optional(__S(2368, __c74, 0)),
+          inputType: S.optional(S.suspend(() => __S(413, __c12, 29))),
+          sum: S.optional(__S(2368, __c74, 0)),
+          max: S.optional(__S(2368, __c74, 0)),
+          min: S.optional(__S(2368, __c74, 0)),
         }),
-      ).annotate({ identifier: "GoogleBigtableAdminV2TypeTimestampEncoding" });
+      ).annotate({ identifier: "GoogleBigtableAdminV2TypeAggregate" });
     case 16:
-      return S.suspend(() =>
-        S.Struct({
-          encoding: S.optional(__S(399, __c12, 15)),
-        }),
-      ).annotate({ identifier: "GoogleBigtableAdminV2TypeTimestamp" });
-    case 17:
       return S.suspend(() =>
         S.Struct({
           messageName: S.optional(S.String),
           schemaBundleId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleBigtableAdminV2TypeProto" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          elementType: S.optional(S.suspend(() => __S(413, __c12, 29))),
+        }),
+      ).annotate({ identifier: "GoogleBigtableAdminV2TypeArray" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          valueType: S.optional(S.suspend(() => __S(413, __c12, 29))),
-          keyType: S.optional(S.suspend(() => __S(413, __c12, 29))),
+          orderedCodeBytes: S.optional(__S(2368, __c74, 0)),
+          bigEndianBytes: S.optional(__S(2368, __c74, 0)),
         }),
-      ).annotate({ identifier: "GoogleBigtableAdminV2TypeMap" });
+      ).annotate({ identifier: "GoogleBigtableAdminV2TypeInt32Encoding" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          nullEscapeChar: S.optional(S.String),
+          encoding: S.optional(__S(402, __c12, 18)),
         }),
-      ).annotate({ identifier: "GoogleBigtableAdminV2TypeStringEncodingUtf8Bytes" });
+      ).annotate({ identifier: "GoogleBigtableAdminV2TypeInt32" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          utf8Raw: S.optional(__S(2368, __c74, 0)),
-          utf8Bytes: S.optional(__S(403, __c12, 19)),
+          encoding: S.optional(__S(2368, __c74, 0)),
         }),
-      ).annotate({ identifier: "GoogleBigtableAdminV2TypeStringEncoding" });
+      ).annotate({ identifier: "GoogleBigtableAdminV2TypeBool" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          encoding: S.optional(__S(404, __c12, 20)),
+          escapeNulls: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "GoogleBigtableAdminV2TypeString" });
+      ).annotate({ identifier: "GoogleBigtableAdminV2TypeBytesEncodingRaw" });
     case 22:
       return S.suspend(() =>
         S.Struct({
-          encoding: S.optional(__S(398, __c12, 14)),
+          raw: S.optional(__S(405, __c12, 21)),
         }),
-      ).annotate({ identifier: "GoogleBigtableAdminV2TypeInt64" });
+      ).annotate({ identifier: "GoogleBigtableAdminV2TypeBytesEncoding" });
     case 23:
       return S.suspend(() =>
         S.Struct({
-          delimiter: S.optional(S.String),
+          encoding: S.optional(__S(406, __c12, 22)),
         }),
-      ).annotate({ identifier: "GoogleBigtableAdminV2TypeStructEncodingDelimitedBytes" });
+      ).annotate({ identifier: "GoogleBigtableAdminV2TypeBytes" });
     case 24:
       return S.suspend(() =>
         S.Struct({
-          singleton: S.optional(__S(2368, __c74, 0)),
-          delimitedBytes: S.optional(__S(407, __c12, 23)),
-          orderedCodeBytes: S.optional(__S(2368, __c74, 0)),
+          bytesType: S.optional(__S(407, __c12, 23)),
         }),
-      ).annotate({ identifier: "GoogleBigtableAdminV2TypeStructEncoding" });
+      ).annotate({ identifier: "GoogleBigtableAdminV2TypeInt64EncodingBigEndianBytes" });
     case 25:
       return S.suspend(() =>
         S.Struct({
-          fieldName: S.optional(S.String),
-          type: S.optional(S.suspend(() => __S(413, __c12, 29))),
+          orderedCodeBytes: S.optional(__S(2368, __c74, 0)),
+          bigEndianBytes: S.optional(__S(408, __c12, 24)),
         }),
-      ).annotate({ identifier: "GoogleBigtableAdminV2TypeStructField" });
+      ).annotate({ identifier: "GoogleBigtableAdminV2TypeInt64Encoding" });
     case 26:
-      return S.Array(__S(409, __c12, 25));
+      return S.suspend(() =>
+        S.Struct({
+          unixMicrosInt64: S.optional(__S(409, __c12, 25)),
+        }),
+      ).annotate({ identifier: "GoogleBigtableAdminV2TypeTimestampEncoding" });
     case 27:
       return S.suspend(() =>
         S.Struct({
-          encoding: S.optional(__S(408, __c12, 24)),
-          fields: S.optional(__S(410, __c12, 26)),
+          encoding: S.optional(__S(410, __c12, 26)),
         }),
-      ).annotate({ identifier: "GoogleBigtableAdminV2TypeStruct" });
+      ).annotate({ identifier: "GoogleBigtableAdminV2TypeTimestamp" });
     case 28:
       return S.suspend(() =>
         S.Struct({
-          max: S.optional(__S(2368, __c74, 0)),
-          hllppUniqueCount: S.optional(__S(2368, __c74, 0)),
-          inputType: S.optional(S.suspend(() => __S(413, __c12, 29))),
-          stateType: S.optional(S.suspend(() => __S(413, __c12, 29))),
-          sum: S.optional(__S(2368, __c74, 0)),
-          min: S.optional(__S(2368, __c74, 0)),
+          encoding: S.optional(__S(409, __c12, 25)),
         }),
-      ).annotate({ identifier: "GoogleBigtableAdminV2TypeAggregate" });
+      ).annotate({ identifier: "GoogleBigtableAdminV2TypeInt64" });
     case 29:
       return S.suspend(() =>
         S.Struct({
-          enumType: S.optional(__S(389, __c12, 5)),
-          float32Type: S.optional(__S(2368, __c74, 0)),
-          int32Type: S.optional(__S(391, __c12, 7)),
-          boolType: S.optional(__S(392, __c12, 8)),
-          geographyType: S.optional(__S(2368, __c74, 0)),
-          arrayType: S.optional(__S(393, __c12, 9)),
-          timestampType: S.optional(__S(400, __c12, 16)),
-          protoType: S.optional(__S(401, __c12, 17)),
-          mapType: S.optional(__S(402, __c12, 18)),
           dateType: S.optional(__S(2368, __c74, 0)),
-          stringType: S.optional(__S(405, __c12, 21)),
-          int64Type: S.optional(__S(406, __c12, 22)),
+          mapType: S.optional(__S(394, __c12, 10)),
+          stringType: S.optional(__S(397, __c12, 13)),
+          enumType: S.optional(__S(398, __c12, 14)),
+          aggregateType: S.optional(__S(399, __c12, 15)),
           float64Type: S.optional(__S(2368, __c74, 0)),
-          bytesType: S.optional(__S(396, __c12, 12)),
-          structType: S.optional(__S(411, __c12, 27)),
-          aggregateType: S.optional(__S(412, __c12, 28)),
+          protoType: S.optional(__S(400, __c12, 16)),
+          arrayType: S.optional(__S(401, __c12, 17)),
+          int32Type: S.optional(__S(403, __c12, 19)),
+          boolType: S.optional(__S(404, __c12, 20)),
+          timestampType: S.optional(__S(411, __c12, 27)),
+          geographyType: S.optional(__S(2368, __c74, 0)),
+          bytesType: S.optional(__S(407, __c12, 23)),
+          float32Type: S.optional(__S(2368, __c74, 0)),
+          int64Type: S.optional(__S(412, __c12, 28)),
+          structType: S.optional(S.suspend(() => __S(416, __c13, 0))),
         }),
       ).annotate({ identifier: "Type" });
     case 30:
       return S.suspend(() =>
         S.Struct({
-          gcRule: S.optional(__S(387, __c12, 3)),
-          stats: S.optional(__S(388, __c12, 4)),
-          valueType: S.optional(__S(413, __c12, 29)),
+          type: S.optional(__S(413, __c12, 29)),
+          fieldName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ColumnFamily" });
+      ).annotate({ identifier: "GoogleBigtableAdminV2TypeStructField" });
     case 31:
-      return S.Record(S.String, __S(414, __c12, 30));
+      return S.Array(__S(414, __c12, 30));
   }
 }
 function __c13(j: number): any {
@@ -4056,73 +4047,79 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          retentionPeriod: S.optional(S.String),
+          encoding: S.optional(__S(393, __c12, 9)),
+          fields: S.optional(__S(415, __c12, 31)),
         }),
-      ).annotate({ identifier: "ChangeStreamConfig" });
+      ).annotate({ identifier: "GoogleBigtableAdminV2TypeStruct" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          includeIfOlderThan: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TieredStorageRule" });
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(419, __c13, 3)));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          infrequentAccess: S.optional(__S(417, __c13, 1)),
+          rules: S.optional(__S(417, __c13, 1)),
         }),
-      ).annotate({ identifier: "TieredStorageConfig" });
+      ).annotate({ identifier: "Intersection" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          sourceTable: S.optional(S.String),
-          backup: S.optional(S.String),
-          startTime: S.optional(S.String),
-          endTime: S.optional(S.String),
-          sourceBackup: S.optional(S.String),
+          intersection: S.optional(__S(418, __c13, 2)),
+          maxAge: S.optional(S.String),
+          maxNumVersions: S.optional(S.Number),
+          union: S.optional(__S(418, __c13, 2)),
         }),
-      ).annotate({ identifier: "BackupInfo" });
+      ).annotate({ identifier: "GcRule" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          backupInfo: S.optional(__S(419, __c13, 3)),
-          sourceType: S.optional(S.String),
+          averageCellsPerColumn: S.optional(S.Number),
+          logicalDataSsdBytes: S.optional(S.String),
+          averageColumnsPerRow: S.optional(S.Number),
+          logicalDataBytes: S.optional(S.String),
+          logicalDataHddBytes: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RestoreInfo" });
+      ).annotate({ identifier: "ColumnFamilyStats" });
     case 5:
-      return S.Array(__S(160, __c5, 0));
-    case 6:
       return S.suspend(() =>
         S.Struct({
-          replicationState: S.optional(S.String),
-          encryptionInfo: S.optional(__S(421, __c13, 5)),
+          gcRule: S.optional(__S(419, __c13, 3)),
+          stats: S.optional(__S(420, __c13, 4)),
+          valueType: S.optional(__S(413, __c12, 29)),
         }),
-      ).annotate({ identifier: "ClusterState" });
+      ).annotate({ identifier: "ColumnFamily" });
+    case 6:
+      return S.Record(S.String, __S(421, __c13, 5));
     case 7:
-      return S.Record(S.String, __S(422, __c13, 6));
+      return S.suspend(() =>
+        S.Struct({
+          backup: S.optional(S.String),
+          endTime: S.optional(S.String),
+          startTime: S.optional(S.String),
+          sourceTable: S.optional(S.String),
+          sourceBackup: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BackupInfo" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          logicalDataBytes: S.optional(S.String),
-          rowCount: S.optional(S.String),
-          averageCellsPerColumn: S.optional(S.Number),
-          averageColumnsPerRow: S.optional(S.Number),
+          sourceType: S.optional(S.String),
+          backupInfo: S.optional(__S(423, __c13, 7)),
         }),
-      ).annotate({ identifier: "TableStats" });
+      ).annotate({ identifier: "RestoreInfo" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          automatedBackupPolicy: S.optional(__S(384, __c12, 0)),
-          columnFamilies: S.optional(__S(415, __c12, 31)),
-          changeStreamConfig: S.optional(__S(416, __c13, 0)),
-          granularity: S.optional(S.String),
           deletionProtection: S.optional(S.Boolean),
-          tieredStorageConfig: S.optional(__S(418, __c13, 2)),
-          restoreInfo: S.optional(__S(420, __c13, 4)),
-          clusterStates: S.optional(__S(423, __c13, 7)),
-          name: S.optional(S.String),
-          stats: S.optional(__S(424, __c13, 8)),
-          rowKeySchema: S.optional(__S(411, __c12, 27)),
+          granularity: S.optional(S.String),
+          automatedBackupPolicy: S.optional(__S(384, __c12, 0)),
+          stats: S.optional(__S(385, __c12, 1)),
+          changeStreamConfig: S.optional(__S(386, __c12, 2)),
           effectiveAutomatedBackupPolicy: S.optional(__S(384, __c12, 0)),
+          clusterStates: S.optional(__S(389, __c12, 5)),
+          tieredStorageConfig: S.optional(__S(391, __c12, 7)),
+          rowKeySchema: S.optional(__S(416, __c13, 0)),
+          columnFamilies: S.optional(__S(422, __c13, 6)),
+          restoreInfo: S.optional(__S(424, __c13, 8)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Table" });
   }
@@ -4134,8 +4131,8 @@ function __c14(j: number): any {
         S.Extend(
           __S(483, __c15, 3),
           S.Struct({
-            authorizedViewId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            authorizedViewId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4168,9 +4165,9 @@ function __c15(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
-          subsetView: S.optional(__S(482, __c15, 2)),
           name: S.optional(S.String),
+          subsetView: S.optional(__S(482, __c15, 2)),
+          etag: S.optional(S.String),
           deletionProtection: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "AuthorizedView" });
@@ -4201,22 +4198,22 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          protoDescriptors: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ProtoSchema" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           jsonSchemas: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "AvroSchema" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          protoDescriptors: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ProtoSchema" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
-          protoSchema: S.optional(__S(544, __c17, 0)),
-          avroSchema: S.optional(__S(545, __c17, 1)),
+          avroSchema: S.optional(__S(544, __c17, 0)),
           name: S.optional(S.String),
+          etag: S.optional(S.String),
+          protoSchema: S.optional(__S(545, __c17, 1)),
         }),
       ).annotate({ identifier: "SchemaBundle" });
   }
@@ -4341,8 +4338,8 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          etag: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -4358,8 +4355,8 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          etag: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -4459,47 +4456,47 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          logType: S.optional(S.String),
-          exemptedMembers: S.optional(__S(32, __c1, 0)),
-        }),
-      ).annotate({ identifier: "AuditLogConfig" });
-    case 1:
-      return S.Array(__S(992, __c31, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          auditLogConfigs: S.optional(__S(993, __c31, 1)),
-          service: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AuditConfig" });
-    case 3:
-      return S.Array(__S(994, __c31, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
+          title: S.optional(S.String),
           expression: S.optional(S.String),
           description: S.optional(S.String),
           location: S.optional(S.String),
-          title: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          members: S.optional(__S(32, __c1, 0)),
+          condition: S.optional(__S(992, __c31, 0)),
+          role: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Binding" });
+    case 2:
+      return S.Array(__S(993, __c31, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          exemptedMembers: S.optional(__S(32, __c1, 0)),
+          logType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AuditLogConfig" });
+    case 4:
+      return S.Array(__S(995, __c31, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          condition: S.optional(__S(996, __c31, 4)),
-          role: S.optional(S.String),
-          members: S.optional(__S(32, __c1, 0)),
+          auditLogConfigs: S.optional(__S(996, __c31, 4)),
+          service: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Binding" });
+      ).annotate({ identifier: "AuditConfig" });
     case 6:
       return S.Array(__S(997, __c31, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          auditConfigs: S.optional(__S(995, __c31, 3)),
-          version: S.optional(S.Number),
+          bindings: S.optional(__S(994, __c31, 2)),
           etag: S.optional(S.String),
-          bindings: S.optional(__S(998, __c31, 6)),
+          version: S.optional(S.Number),
+          auditConfigs: S.optional(__S(998, __c31, 6)),
         }),
       ).annotate({ identifier: "Policy" });
   }
@@ -4639,14 +4636,8 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          storageSizeGib: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GoogleBigtableAdminV2MemoryLayerMemoryConfig" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          memoryConfig: S.optional(__S(1248, __c39, 0)),
           etag: S.optional(S.String),
+          memoryConfig: S.optional(__S(2368, __c74, 0)),
           name: S.optional(S.String),
           state: S.optional(S.String),
         }),
@@ -4821,11 +4812,11 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4866,9 +4857,9 @@ function __c51(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           instances: S.optional(__S(1633, __c51, 1)),
           failedLocations: S.optional(__S(32, __c1, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListInstancesResponse" });
   }
@@ -4878,9 +4869,9 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4894,9 +4885,9 @@ function __c52(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          failedLocations: S.optional(__S(32, __c1, 0)),
-          nextPageToken: S.optional(S.String),
           appProfiles: S.optional(__S(1665, __c52, 1)),
+          nextPageToken: S.optional(S.String),
+          failedLocations: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "ListAppProfilesResponse" });
   }
@@ -4906,8 +4897,8 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4921,9 +4912,9 @@ function __c53(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          failedLocations: S.optional(__S(32, __c1, 0)),
           clusters: S.optional(__S(1697, __c53, 1)),
           nextPageToken: S.optional(S.String),
+          failedLocations: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "ListClustersResponse" });
   }
@@ -4934,10 +4925,10 @@ function __c54(j: number): any {
       return S.suspend(() =>
         S.Struct({
           filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4951,8 +4942,8 @@ function __c54(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          backups: S.optional(__S(1729, __c54, 1)),
           nextPageToken: S.optional(S.String),
+          backups: S.optional(__S(1729, __c54, 1)),
         }),
       ).annotate({ identifier: "ListBackupsResponse" });
   }
@@ -4962,11 +4953,11 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          endTime: S.optional(S.String.pipe(T.Query())),
           startTime: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          endTime: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4978,13 +4969,13 @@ function __c55(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          endKey: S.optional(S.String),
           startKey: S.optional(S.String),
           nodeCpuUsagePercent: S.optional(S.Number),
           name: S.optional(S.String),
           tableName: S.optional(S.String),
-          endTime: S.optional(S.String),
           startTime: S.optional(S.String),
-          endKey: S.optional(S.String),
+          endTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "HotTablet" });
     case 2:
@@ -5003,9 +4994,9 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5015,13 +5006,13 @@ function __c56(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsInstancesClustersMemoryLayersRequest" });
     case 1:
-      return S.Array(__S(1249, __c39, 1));
+      return S.Array(__S(1248, __c39, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           failedLocations: S.optional(__S(32, __c1, 0)),
           memoryLayers: S.optional(__S(1793, __c56, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListMemoryLayersResponse" });
   }
@@ -5031,9 +5022,9 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5047,8 +5038,8 @@ function __c57(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           logicalViews: S.optional(__S(1825, __c57, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListLogicalViewsResponse" });
   }
@@ -5059,9 +5050,9 @@ function __c58(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5086,8 +5077,8 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -5115,9 +5106,9 @@ function __c60(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5131,8 +5122,8 @@ function __c60(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           authorizedViews: S.optional(__S(1921, __c60, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAuthorizedViewsResponse" });
   }
@@ -5142,10 +5133,10 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5159,8 +5150,8 @@ function __c61(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          schemaBundles: S.optional(__S(1953, __c61, 1)),
           nextPageToken: S.optional(S.String),
+          schemaBundles: S.optional(__S(1953, __c61, 1)),
         }),
       ).annotate({ identifier: "ListSchemaBundlesResponse" });
   }
@@ -5170,10 +5161,10 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          extraLocationTypes: S.optional(__S(32, __c1, 0).pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          extraLocationTypes: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5186,11 +5177,11 @@ function __c62(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          metadata: S.optional(__S(2816, __c88, 0)),
+          displayName: S.optional(S.String),
+          locationId: S.optional(S.String),
           name: S.optional(S.String),
           labels: S.optional(__S(3264, __c102, 0)),
-          locationId: S.optional(S.String),
-          displayName: S.optional(S.String),
-          metadata: S.optional(__S(2816, __c88, 0)),
         }),
       ).annotate({ identifier: "Location" });
     case 2:
@@ -5209,11 +5200,11 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          drop: S.optional(S.Boolean),
-          updateMask: S.optional(S.String),
-          create: S.optional(__S(414, __c12, 30)),
           id: S.optional(S.String),
-          update: S.optional(__S(414, __c12, 30)),
+          drop: S.optional(S.Boolean),
+          update: S.optional(__S(421, __c13, 5)),
+          updateMask: S.optional(S.String),
+          create: S.optional(__S(421, __c13, 5)),
         }),
       ).annotate({ identifier: "Modification" });
     case 1:
@@ -5221,8 +5212,8 @@ function __c63(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          modifications: S.optional(__S(2017, __c63, 1)),
           ignoreWarnings: S.optional(S.Boolean),
+          modifications: S.optional(__S(2017, __c63, 1)),
         }),
       ).annotate({ identifier: "ModifyColumnFamiliesRequest" });
     case 3:
@@ -5289,9 +5280,9 @@ function __c66(j: number): any {
         S.Extend(
           __S(68, __c2, 4),
           S.Struct({
+            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
             ignoreWarnings: S.optional(S.Boolean.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5310,8 +5301,8 @@ function __c67(j: number): any {
         S.Extend(
           __S(192, __c6, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5350,8 +5341,8 @@ function __c69(j: number): any {
         S.Extend(
           __S(322, __c10, 2),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -5370,9 +5361,9 @@ function __c70(j: number): any {
         S.Extend(
           __S(425, __c13, 9),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
-            ignoreWarnings: S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            ignoreWarnings: S.optional(S.Boolean.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -5391,9 +5382,9 @@ function __c71(j: number): any {
         S.Extend(
           __S(483, __c15, 3),
           S.Struct({
+            ignoreWarnings: S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
-            ignoreWarnings: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -5431,9 +5422,9 @@ function __c73(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dataBoostReadLocalWrites: S.optional(__S(2368, __c74, 0)),
           consistencyToken: S.optional(S.String),
           standardReadRemoteWrites: S.optional(__S(2368, __c74, 0)),
+          dataBoostReadLocalWrites: S.optional(__S(2368, __c74, 0)),
         }),
       ).annotate({ identifier: "CheckConsistencyRequest" });
     case 1:
@@ -5462,7 +5453,7 @@ function __c73(j: number): any {
 function __c74(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "DataBoostReadLocalWrites" });
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "StandardReadRemoteWrites" });
   }
 }
 function __c75(j: number): any {
@@ -5470,8 +5461,8 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          tableId: S.optional(S.String),
           backup: S.optional(S.String),
+          tableId: S.optional(S.String),
         }),
       ).annotate({ identifier: "RestoreTableRequest" });
     case 1:
@@ -5688,9 +5679,9 @@ function __c87(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          backupId: S.optional(S.String),
           expireTime: S.optional(S.String),
           sourceBackup: S.optional(S.String),
+          backupId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CopyBackupRequest" });
     case 1:
@@ -5723,9 +5714,9 @@ function __c89(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(__S(2848, __c89, 0)),
-          code: S.optional(S.Number),
           message: S.optional(S.String),
+          code: S.optional(S.Number),
+          details: S.optional(__S(2848, __c89, 0)),
         }),
       ).annotate({ identifier: "Status" });
   }
@@ -5736,9 +5727,9 @@ function __c90(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          metadata: S.optional(__S(2816, __c88, 0)),
-          done: S.optional(S.Boolean),
           response: S.optional(__S(2816, __c88, 0)),
+          done: S.optional(S.Boolean),
+          metadata: S.optional(__S(2816, __c88, 0)),
           error: S.optional(__S(2849, __c89, 1)),
         }),
       ).annotate({ identifier: "Operation" });
@@ -5861,10 +5852,10 @@ function __c97(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1249, __c39, 1),
+          __S(1248, __c39, 0),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -5922,8 +5913,8 @@ function __c100(j: number): any {
       return S.suspend(() =>
         S.Struct({
           instanceId: S.optional(S.String),
-          clusters: S.optional(__S(3200, __c100, 0)),
           instance: S.optional(__S(3296, __c103, 0)),
+          clusters: S.optional(__S(3200, __c100, 0)),
           parent: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateInstanceRequest" });
@@ -5949,47 +5940,47 @@ function __c101(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          kmsKeyName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EncryptionConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           minServeNodes: S.optional(S.Number),
           maxServeNodes: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AutoscalingLimits" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          cpuUtilizationPercent: S.optional(S.Number),
-          storageUtilizationGibPerNode: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "AutoscalingTargets" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          autoscalingLimits: S.optional(__S(3232, __c101, 0)),
-          autoscalingTargets: S.optional(__S(3233, __c101, 1)),
+          storageUtilizationGibPerNode: S.optional(S.Number),
+          cpuUtilizationPercent: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "ClusterAutoscalingConfig" });
+      ).annotate({ identifier: "AutoscalingTargets" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          clusterAutoscalingConfig: S.optional(__S(3234, __c101, 2)),
+          autoscalingLimits: S.optional(__S(3233, __c101, 1)),
+          autoscalingTargets: S.optional(__S(3234, __c101, 2)),
         }),
-      ).annotate({ identifier: "ClusterConfig" });
+      ).annotate({ identifier: "ClusterAutoscalingConfig" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          kmsKeyName: S.optional(S.String),
+          clusterAutoscalingConfig: S.optional(__S(3235, __c101, 3)),
         }),
-      ).annotate({ identifier: "EncryptionConfig" });
+      ).annotate({ identifier: "ClusterConfig" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(S.String),
-          serveNodes: S.optional(S.Number),
-          name: S.optional(S.String),
           state: S.optional(S.String),
-          clusterConfig: S.optional(__S(3235, __c101, 3)),
+          location: S.optional(S.String),
+          encryptionConfig: S.optional(__S(3232, __c101, 0)),
           nodeScalingFactor: S.optional(S.String),
+          clusterConfig: S.optional(__S(3236, __c101, 4)),
           defaultStorageType: S.optional(S.String),
-          encryptionConfig: S.optional(__S(3236, __c101, 4)),
+          name: S.optional(S.String),
+          serveNodes: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Cluster" });
   }
@@ -6005,17 +5996,17 @@ function __c103(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          edition: S.optional(S.String),
-          satisfiesPzi: S.optional(S.Boolean),
-          knowledgeCatalogRegion: S.optional(S.String),
-          name: S.optional(S.String),
-          labels: S.optional(__S(3264, __c102, 0)),
           type: S.optional(S.String),
-          tags: S.optional(__S(3264, __c102, 0)),
-          state: S.optional(S.String),
+          knowledgeCatalogRegion: S.optional(S.String),
+          labels: S.optional(__S(3264, __c102, 0)),
           displayName: S.optional(S.String),
-          createTime: S.optional(S.String),
+          tags: S.optional(__S(3264, __c102, 0)),
           satisfiesPzs: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          createTime: S.optional(S.String),
+          edition: S.optional(S.String),
+          state: S.optional(S.String),
+          satisfiesPzi: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Instance" });
   }

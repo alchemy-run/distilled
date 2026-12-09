@@ -31,14 +31,18 @@ export class BadRequest
       code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+        /*@__PURE__*/ S.Union([
+          /*@__PURE__*/ S.suspend(() => __S(8, __c1, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
+          S.String,
+        ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
   )
 {
-  declare readonly body?: TicketError | string;
+  declare readonly body?: TicketExternalReferenceError | TicketError | string;
 }
 
 export class Conflict
@@ -63,14 +67,18 @@ export class Forbidden
       code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+        /*@__PURE__*/ S.Union([
+          /*@__PURE__*/ S.suspend(() => __S(8, __c1, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
+          S.String,
+        ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
   )
 {
-  declare readonly body?: TicketError | string;
+  declare readonly body?: TicketExternalReferenceError | TicketError | string;
 }
 
 export class NotFound
@@ -79,14 +87,18 @@ export class NotFound
       code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+        /*@__PURE__*/ S.Union([
+          /*@__PURE__*/ S.suspend(() => __S(8, __c1, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
+          S.String,
+        ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
   )
 {
-  declare readonly body?: TicketError | string;
+  declare readonly body?: TicketExternalReferenceError | TicketError | string;
 }
 
 export interface ConversationsMacrosDestroyRequest {
@@ -163,6 +175,53 @@ export interface ConversationsTicketsDestroyRequest {
   id: string;
 }
 export interface ConversationsTicketsDestroyResponse {}
+export interface ConversationsTicketsExternalIssueSearchRetrieveRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** ID of the integration to search. */
+  integration_id: number;
+  /** GitHub only, and required there: the repository name to search, without the owner. */
+  repository?: string | undefined;
+  /** Text or issue identifier to search for. */
+  search?: string | undefined;
+}
+export interface ExternalIssueIdentifiers {
+  /** GitHub only: the repository name, without the owner. */
+  repository?: string | undefined;
+  /** GitHub only: the issue number. */
+  number?: number | undefined;
+  /** GitLab only: the issue's number in the project (iid). */
+  issue_id?: number | undefined;
+  /** Linear only: the issue identifier, such as 'ENG-42'. */
+  id?: string | undefined;
+  /** Jira only: the issue key, such as 'PROJ-7'. */
+  key?: string | undefined;
+}
+export interface ExternalIssueSearchResult {
+  /** The issue's identifier in the tracker. */
+  id: string;
+  /** The issue title. */
+  title: string;
+  /** Link to the issue in the tracker. */
+  url: string;
+  /** Pass this as existing_issue to link the issue. */
+  external_context: ExternalIssueIdentifiers;
+}
+/** Matching issues, best match first. */
+export type ExternalIssueSearchResponseResultsList = Array<ExternalIssueSearchResult>;
+export interface ExternalIssueSearchResponse {
+  /** Matching issues, best match first. */
+  results: ExternalIssueSearchResponseResultsList;
+}
+export interface ConversationsTicketsExternalReferencesDestroyRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** The ticket's UUID or its numeric ticket number. */
+  id: string;
+  /** The UUID of the linked issue, as returned by the list of linked issues. */
+  reference_id: string;
+}
+export interface ConversationsTicketsExternalReferencesDestroyResponse {}
 export interface ConversationsTicketsNotesDestroyRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -346,6 +405,50 @@ export interface CreateConversationsTicketsComposeRequest {
   rich_content?: unknown | undefined;
   /** Tags to apply to the new ticket, e.g. to mark its source. Each is normalized (lowercased, trimmed). Up to 100. */
   tags?: CreateConversationsTicketsComposeRequestTagsList | undefined;
+}
+export interface ExternalIssueCreateConfig {
+  /** Title (Jira: summary) of the new issue. */
+  title: string;
+  /** GitHub and GitLab: the issue body in markdown. A link back to the ticket is added to it. */
+  body?: string | undefined;
+  /** Linear and Jira: the issue description. Jira gets a link back to the ticket in it; Linear gets the link as an attachment. */
+  description?: string | undefined;
+  /** GitHub only: the repository name to create the issue in, without the owner. */
+  repository?: string | undefined;
+  /** Linear only: the ID of the Linear team. */
+  team_id?: string | undefined;
+  /** Jira only: the key of the Jira project. */
+  project_key?: string | undefined;
+}
+export interface CreateConversationsTicketsExternalReferenceRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** The ticket's UUID or its numeric ticket number. */
+  id: string;
+  /** ID of the project's GitHub, GitLab, Linear or Jira integration to use. */
+  integration_id: number;
+  /** Create a new issue with these fields. Send either new_issue or existing_issue, not both. */
+  new_issue?: ExternalIssueCreateConfig | undefined;
+  /** Link an issue that already exists, identified by these fields. Send either new_issue or existing_issue, not both. */
+  existing_issue?: ExternalIssueIdentifiers | undefined;
+  /** With existing_issue: the issue title to show on the ticket. */
+  title?: string | undefined;
+}
+/** * `github` - GitHub * `gitlab` - GitLab * `linear` - Linear * `jira` - Jira */
+export type TicketExternalReferenceProviderEnum = "github" | "gitlab" | "linear" | "jira";
+export interface TicketExternalReference {
+  /** UUID of the link between the ticket and the issue. */
+  id: string;
+  /** The tracker the issue is in. * `github` - GitHub * `gitlab` - GitLab * `linear` - Linear * `jira` - Jira */
+  provider: TicketExternalReferenceProviderEnum;
+  /** The issue's identifier in the tracker, such as 'repo#123', 'ENG-42' or 'PROJ-7'. */
+  external_id: string;
+  /** Link to the issue in the tracker. */
+  url: string;
+  /** The issue title when it was linked. Can be empty. */
+  title: string;
+  /** When the issue was linked to the ticket. */
+  created_at: string;
 }
 export interface CreateConversationsTicketsNoteRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -562,6 +665,8 @@ export interface TicketAssignment {
   user?: TicketAssignmentUserMap | null | undefined;
   role?: TicketAssignmentRoleMap | null | undefined;
 }
+export type LastMessageFromEnum = "customer" | "teammate" | "ai" | "workflow";
+export type AiHandoffReasonEnum = "reply_ready" | "question_ready" | "needs_answer";
 /** Context captured with the ticket. Values are strings, numbers or booleans. Keys are whatever the widget sent, commonly current_url, replay_url, browser, os and sdk_version. */
 export interface TicketSessionContext {
   /** Page the reporter was on. */
@@ -607,6 +712,14 @@ export interface Ticket {
   message_count?: number | undefined;
   last_message_at?: string | null | undefined;
   last_message_text?: string | null | undefined;
+  /** Who wrote the latest customer-visible message: customer, teammate, ai, or workflow. Private notes are skipped. Null when the ticket has no public messages. */
+  last_message_from: LastMessageFromEnum | null;
+  /** User ID of the teammate who wrote the latest customer-visible message. Null otherwise. */
+  last_message_author_id: number | null;
+  /** What the finished AI run asks of a teammate: reply_ready (a drafted reply to review and send), question_ready (a drafted clarifying question), or needs_answer (the AI could not draft a reply). Null when the AI has not finished, or when its reply went to the customer. */
+  ai_handoff_reason: AiHandoffReasonEnum | null;
+  /** First characters of the latest private AI note on the ticket. Only set on list requests that pass `ai_handoff`. Null otherwise. */
+  ai_note_preview: string | null;
   unread_team_count?: number | undefined;
   unread_customer_count?: number | undefined;
   session_id?: string | null | undefined;
@@ -637,6 +750,39 @@ export interface Ticket {
   tags?: TicketTagsList | undefined;
   /** The effective access level the user has for this object */
   user_access_level?: string | null | undefined;
+}
+export type GetConversationsTicketsAiHandoffCountRequestChannelSource =
+  | "email"
+  | "github"
+  | "slack"
+  | "teams"
+  | "widget";
+export interface GetConversationsTicketsAiHandoffCountRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** Filter by assignee. Accepts a single value or a comma-separated list (matches any, max 100 entries). Each entry is `unassigned` (no assignee), `me` (the requesting user), `user:<user_id>`, or `role:<role_uuid>`, e.g. `assignee=unassigned,user:123`. */
+  assignee?: string | undefined;
+  /** Filter by the channel the ticket originated from. */
+  channel_source?:
+    | GetConversationsTicketsAiHandoffCountRequestChannelSource
+    | (string & {})
+    | undefined;
+  /** Filter by priority. Accepts a single value or a comma-separated list (e.g. `medium,high`). Valid values: `low`, `medium`, `high`, `critical`. */
+  priority?: string | undefined;
+  /** Free-text search. A numeric value (optionally prefixed with `#`) matches a ticket number exactly; otherwise matches against the customer's name or email, the email subject, or message content (case-insensitive, partial match). */
+  search?: string | undefined;
+}
+export interface TicketAiHandoffCountsResponse {
+  /** Tickets the AI agent has handed to a teammate and that nobody has replied to since. */
+  total: number;
+  /** Handoffs with a drafted reply to review and send. */
+  reply_ready: number;
+  /** Handoffs with a drafted clarifying question to review and send. */
+  question_ready: number;
+  /** Handoffs where the AI agent could not draft a reply. */
+  needs_answer: number;
+  /** New or open tickets the AI agent is still working on. */
+  in_progress: number;
 }
 export interface GetConversationsTicketsMessagesFullEmailRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -712,6 +858,8 @@ export type ListConversationsTicketsRequestSla = "at-risk" | "breached" | "on-tr
 export interface ListConversationsTicketsRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
+  /** Return only tickets the AI agent has handed to a teammate: the AI run is finished, the ticket is new or open, and no teammate has replied publicly since the run. Accepts a single reason or a comma-separated list. Valid values: `reply_ready`, `question_ready`, `needs_answer`. */
+  ai_handoff?: string | undefined;
   /** Filter by AI triage outcome. Accepts a single value or a comma-separated list. Valid values: `persisted`, `suggested`, `escalated_with_findings`, `escalated_with_best`, `escalated_no_reply`, `skipped_unactionable`, `skipped_team_replied`, `skipped_channel_excluded`, `blocked_unsafe`, `blocked_unsafe_reply`, `clarified`, `suggested_clarification`, `in_progress`. */
   ai_triage_result?: string | undefined;
   /** Filter by assignee. Accepts a single value or a comma-separated list (matches any, max 100 entries). Each entry is `unassigned` (no assignee), `me` (the requesting user), `user:<user_id>`, or `role:<role_uuid>`, e.g. `assignee=unassigned,user:123`. */
@@ -760,6 +908,16 @@ export interface PaginatedTicketList {
   previous?: string | null | undefined;
   results?: PaginatedTicketListResultsList | undefined;
 }
+export interface ListConversationsTicketsExternalReferencesRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** The ticket's UUID or its numeric ticket number. */
+  id: string;
+}
+export type ListConversationsTicketsExternalReferencesResponseBodyList =
+  Array<TicketExternalReference>;
+export type ListConversationsTicketsExternalReferencesResponse =
+  ListConversationsTicketsExternalReferencesResponseBodyList;
 export interface ListConversationsTicketsMessagesRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -923,6 +1081,10 @@ export interface UpdateConversationsViewsPartialRequest {
   /** Whether the current user has favorited this view. Favorited views sort to the top of the list. Favorites are personal to each user. */
   is_favorited?: boolean | undefined;
 }
+export interface TicketExternalReferenceError {
+  /** Why the request failed. */
+  detail: string;
+}
 export interface TicketError {
   /** Human-readable error message. */
   detail: string;
@@ -936,8 +1098,8 @@ export const conversationsMacrosDestroy: API.OperationMethod<
   ConversationsMacrosDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<ConversationsMacrosDestroyRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<ConversationsMacrosDestroyResponse>,
+  input: __S(328, __c41, 0) as any as S.Schema<ConversationsMacrosDestroyRequest>,
+  output: __S(336, __c42, 0) as any as S.Schema<ConversationsMacrosDestroyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -954,8 +1116,8 @@ export const conversationsTicketsBulkUpdateStatusCreate: API.OperationMethod<
   ConversationsTicketsBulkUpdateStatusCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<ConversationsTicketsBulkUpdateStatusCreateRequest>,
-  output: __S(297, __c37, 1) as any as S.Schema<BulkUpdateStatusResponse>,
+  input: __S(360, __c45, 0) as any as S.Schema<ConversationsTicketsBulkUpdateStatusCreateRequest>,
+  output: __S(361, __c45, 1) as any as S.Schema<BulkUpdateStatusResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -976,8 +1138,8 @@ export const conversationsTicketsBulkUpdateTagsCreate: API.OperationMethod<
   ConversationsTicketsBulkUpdateTagsCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<ConversationsTicketsBulkUpdateTagsCreateRequest>,
-  output: __S(317, __c39, 5) as any as S.Schema<BulkUpdateTagsUUIDResponse>,
+  input: __S(376, __c47, 0) as any as S.Schema<ConversationsTicketsBulkUpdateTagsCreateRequest>,
+  output: __S(381, __c47, 5) as any as S.Schema<BulkUpdateTagsUUIDResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -994,14 +1156,65 @@ export const conversationsTicketsDestroy: API.OperationMethod<
   ConversationsTicketsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<ConversationsTicketsDestroyRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<ConversationsTicketsDestroyResponse>,
+  input: __S(384, __c48, 0) as any as S.Schema<ConversationsTicketsDestroyRequest>,
+  output: __S(336, __c42, 0) as any as S.Schema<ConversationsTicketsDestroyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ConversationsTicketsDestroy",
+}));
+
+export type ConversationsTicketsExternalIssueSearchRetrieveError =
+  | BadRequest
+  | Forbidden
+  | PosthogOpError;
+/** Search a GitHub, GitLab, Linear or Jira integration for issues to link to a ticket. */
+export const conversationsTicketsExternalIssueSearchRetrieve: API.OperationMethod<
+  ConversationsTicketsExternalIssueSearchRetrieveRequest,
+  ExternalIssueSearchResponse,
+  ConversationsTicketsExternalIssueSearchRetrieveError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    392,
+    __c49,
+    0,
+  ) as any as S.Schema<ConversationsTicketsExternalIssueSearchRetrieveRequest>,
+  output: __S(395, __c49, 3) as any as S.Schema<ExternalIssueSearchResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ConversationsTicketsExternalIssueSearchRetrieve",
+}));
+
+export type ConversationsTicketsExternalReferencesDestroyError = NotFound | PosthogOpError;
+/** Unlink an issue from the ticket. The issue in the tracker is not changed. */
+export const conversationsTicketsExternalReferencesDestroy: API.OperationMethod<
+  ConversationsTicketsExternalReferencesDestroyRequest,
+  ConversationsTicketsExternalReferencesDestroyResponse,
+  ConversationsTicketsExternalReferencesDestroyError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    408,
+    __c51,
+    0,
+  ) as any as S.Schema<ConversationsTicketsExternalReferencesDestroyRequest>,
+  output: __S(
+    336,
+    __c42,
+    0,
+  ) as any as S.Schema<ConversationsTicketsExternalReferencesDestroyResponse>,
+  errors: [NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ConversationsTicketsExternalReferencesDestroy",
 }));
 
 export type ConversationsTicketsNotesDestroyError =
@@ -1016,8 +1229,8 @@ export const conversationsTicketsNotesDestroy: API.OperationMethod<
   ConversationsTicketsNotesDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(328, __c41, 0) as any as S.Schema<ConversationsTicketsNotesDestroyRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<ConversationsTicketsNotesDestroyResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<ConversationsTicketsNotesDestroyRequest>,
+  output: __S(336, __c42, 0) as any as S.Schema<ConversationsTicketsNotesDestroyResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1034,8 +1247,8 @@ export const conversationsTicketsSendTestCreate: API.OperationMethod<
   ConversationsTicketsSendTestCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c42, 0) as any as S.Schema<ConversationsTicketsSendTestCreateRequest>,
-  output: __S(344, __c43, 0) as any as S.Schema<ComposeTicketResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<ConversationsTicketsSendTestCreateRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<ComposeTicketResponse>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1051,8 +1264,8 @@ export const conversationsViewsDestroy: API.OperationMethod<
   ConversationsViewsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<ConversationsViewsDestroyRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<ConversationsViewsDestroyResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<ConversationsViewsDestroyRequest>,
+  output: __S(336, __c42, 0) as any as S.Schema<ConversationsViewsDestroyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1068,8 +1281,8 @@ export const createConversationsMacros: API.OperationMethod<
   CreateConversationsMacrosError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<CreateConversationsMacrosRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<TicketMacro>,
+  input: __S(48, __c6, 0) as any as S.Schema<CreateConversationsMacrosRequest>,
+  output: __S(72, __c9, 0) as any as S.Schema<TicketMacro>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1085,8 +1298,8 @@ export const createConversationsMacrosUsed: API.OperationMethod<
   CreateConversationsMacrosUsedError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<CreateConversationsMacrosUsedRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<TicketMacro>,
+  input: __S(80, __c10, 0) as any as S.Schema<CreateConversationsMacrosUsedRequest>,
+  output: __S(72, __c9, 0) as any as S.Schema<TicketMacro>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1103,8 +1316,8 @@ export const createConversationsTicketsAiFeedback: API.OperationMethod<
   CreateConversationsTicketsAiFeedbackError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<CreateConversationsTicketsAiFeedbackRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<CreateConversationsTicketsAiFeedbackResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<CreateConversationsTicketsAiFeedbackRequest>,
+  output: __S(336, __c42, 0) as any as S.Schema<CreateConversationsTicketsAiFeedbackResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1121,8 +1334,8 @@ export const createConversationsTicketsAiHumanOutcome: API.OperationMethod<
   CreateConversationsTicketsAiHumanOutcomeError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<CreateConversationsTicketsAiHumanOutcomeRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<CreateConversationsTicketsAiHumanOutcomeResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<CreateConversationsTicketsAiHumanOutcomeRequest>,
+  output: __S(336, __c42, 0) as any as S.Schema<CreateConversationsTicketsAiHumanOutcomeResponse>,
   errors: [Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1139,8 +1352,8 @@ export const createConversationsTicketsAiRerun: API.OperationMethod<
   CreateConversationsTicketsAiRerunError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<CreateConversationsTicketsAiRerunRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<CreateConversationsTicketsAiRerunResponse>,
+  input: __S(112, __c14, 0) as any as S.Schema<CreateConversationsTicketsAiRerunRequest>,
+  output: __S(336, __c42, 0) as any as S.Schema<CreateConversationsTicketsAiRerunResponse>,
   errors: [BadRequest, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1157,8 +1370,8 @@ export const createConversationsTicketsAttachment: API.OperationMethod<
   CreateConversationsTicketsAttachmentError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<CreateConversationsTicketsAttachmentRequest>,
-  output: __S(89, __c11, 1) as any as S.Schema<TicketAttachment>,
+  input: __S(120, __c15, 0) as any as S.Schema<CreateConversationsTicketsAttachmentRequest>,
+  output: __S(121, __c15, 1) as any as S.Schema<TicketAttachment>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1175,14 +1388,35 @@ export const createConversationsTicketsCompose: API.OperationMethod<
   CreateConversationsTicketsComposeError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<CreateConversationsTicketsComposeRequest>,
-  output: __S(344, __c43, 0) as any as S.Schema<ComposeTicketResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<CreateConversationsTicketsComposeRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<ComposeTicketResponse>,
   errors: [BadRequest, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateConversationsTicketsCompose",
+}));
+
+export type CreateConversationsTicketsExternalReferenceError =
+  | BadRequest
+  | Forbidden
+  | PosthogOpError;
+/** Create a new issue in a tracker and link it to the ticket, or link an issue that already exists. A new issue gets a link back to the ticket. Customer messages are not copied into the issue. */
+export const createConversationsTicketsExternalReference: API.OperationMethod<
+  CreateConversationsTicketsExternalReferenceRequest,
+  TicketExternalReference,
+  CreateConversationsTicketsExternalReferenceError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(137, __c17, 1) as any as S.Schema<CreateConversationsTicketsExternalReferenceRequest>,
+  output: __S(144, __c18, 0) as any as S.Schema<TicketExternalReference>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateConversationsTicketsExternalReference",
 }));
 
 export type CreateConversationsTicketsNoteError = BadRequest | Conflict | PosthogOpError;
@@ -1193,8 +1427,8 @@ export const createConversationsTicketsNote: API.OperationMethod<
   CreateConversationsTicketsNoteError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<CreateConversationsTicketsNoteRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<TicketMessage>,
+  input: __S(152, __c19, 0) as any as S.Schema<CreateConversationsTicketsNoteRequest>,
+  output: __S(160, __c20, 0) as any as S.Schema<TicketMessage>,
   errors: [BadRequest, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1216,8 +1450,8 @@ export const createConversationsTicketsReply: API.OperationMethod<
   CreateConversationsTicketsReplyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<CreateConversationsTicketsReplyRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<TicketMessage>,
+  input: __S(168, __c21, 0) as any as S.Schema<CreateConversationsTicketsReplyRequest>,
+  output: __S(160, __c20, 0) as any as S.Schema<TicketMessage>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1233,8 +1467,8 @@ export const createConversationsView: API.OperationMethod<
   CreateConversationsViewError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<CreateConversationsViewRequest>,
-  output: __S(139, __c17, 3) as any as S.Schema<TicketView>,
+  input: __S(176, __c22, 0) as any as S.Schema<CreateConversationsViewRequest>,
+  output: __S(187, __c23, 3) as any as S.Schema<TicketView>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1251,8 +1485,8 @@ export const getConversationsAiReplyPlaybook: API.OperationMethod<
   GetConversationsAiReplyPlaybookError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<GetConversationsAiReplyPlaybookRequest>,
-  output: __S(145, __c18, 1) as any as S.Schema<AIReplyPlaybook>,
+  input: __S(192, __c24, 0) as any as S.Schema<GetConversationsAiReplyPlaybookRequest>,
+  output: __S(193, __c24, 1) as any as S.Schema<AIReplyPlaybook>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1268,8 +1502,8 @@ export const getConversationsMacros: API.OperationMethod<
   GetConversationsMacrosError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<GetConversationsMacrosRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<TicketMacro>,
+  input: __S(200, __c25, 0) as any as S.Schema<GetConversationsMacrosRequest>,
+  output: __S(72, __c9, 0) as any as S.Schema<TicketMacro>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1286,14 +1520,32 @@ export const getConversationsTicket: API.OperationMethod<
   GetConversationsTicketError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<GetConversationsTicketRequest>,
-  output: __S(173, __c21, 5) as any as S.Schema<Ticket>,
+  input: __S(208, __c26, 0) as any as S.Schema<GetConversationsTicketRequest>,
+  output: __S(221, __c27, 5) as any as S.Schema<Ticket>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetConversationsTicket",
+}));
+
+export type GetConversationsTicketsAiHandoffCountError = PosthogOpError;
+/** Count AI handoffs Count the tickets the AI agent has handed to a teammate, by what each one needs. Counts only tickets the caller can see. The filter params narrow every count, so the counts match a list request that passes the same params. Returns zeros when support is turned off. */
+export const getConversationsTicketsAiHandoffCount: API.OperationMethod<
+  GetConversationsTicketsAiHandoffCountRequest,
+  TicketAiHandoffCountsResponse,
+  GetConversationsTicketsAiHandoffCountError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(224, __c28, 0) as any as S.Schema<GetConversationsTicketsAiHandoffCountRequest>,
+  output: __S(225, __c28, 1) as any as S.Schema<TicketAiHandoffCountsResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetConversationsTicketsAiHandoffCount",
 }));
 
 export type GetConversationsTicketsMessagesFullEmailError = NotFound | PosthogOpError;
@@ -1304,8 +1556,8 @@ export const getConversationsTicketsMessagesFullEmail: API.OperationMethod<
   GetConversationsTicketsMessagesFullEmailError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<GetConversationsTicketsMessagesFullEmailRequest>,
-  output: __S(177, __c22, 1) as any as S.Schema<TicketFullEmail>,
+  input: __S(232, __c29, 0) as any as S.Schema<GetConversationsTicketsMessagesFullEmailRequest>,
+  output: __S(233, __c29, 1) as any as S.Schema<TicketFullEmail>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1321,8 +1573,8 @@ export const getConversationsView: API.OperationMethod<
   GetConversationsViewError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<GetConversationsViewRequest>,
-  output: __S(139, __c17, 3) as any as S.Schema<TicketView>,
+  input: __S(240, __c30, 0) as any as S.Schema<GetConversationsViewRequest>,
+  output: __S(187, __c23, 3) as any as S.Schema<TicketView>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1339,10 +1591,10 @@ export const listConversationsAiContextAccountProperties: API.OperationMethod<
   ListConversationsAiContextAccountPropertiesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<ListConversationsAiContextAccountPropertiesRequest>,
+  input: __S(248, __c31, 0) as any as S.Schema<ListConversationsAiContextAccountPropertiesRequest>,
   output: __S(
-    195,
-    __c24,
+    251,
+    __c31,
     3,
   ) as any as S.Schema<ListConversationsAiContextAccountPropertiesResponse>,
   errors: [],
@@ -1360,8 +1612,8 @@ export const listConversationsMacros: API.OperationMethod<
   ListConversationsMacrosError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<ListConversationsMacrosRequest>,
-  output: __S(202, __c25, 2) as any as S.Schema<PaginatedTicketMacroList>,
+  input: __S(256, __c32, 0) as any as S.Schema<ListConversationsMacrosRequest>,
+  output: __S(258, __c32, 2) as any as S.Schema<PaginatedTicketMacroList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1378,14 +1630,32 @@ export const listConversationsTickets: API.OperationMethod<
   ListConversationsTicketsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<ListConversationsTicketsRequest>,
-  output: __S(210, __c26, 2) as any as S.Schema<PaginatedTicketList>,
+  input: __S(264, __c33, 0) as any as S.Schema<ListConversationsTicketsRequest>,
+  output: __S(266, __c33, 2) as any as S.Schema<PaginatedTicketList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListConversationsTickets",
+}));
+
+export type ListConversationsTicketsExternalReferencesError = PosthogOpError;
+/** List the GitHub, GitLab, Linear and Jira issues linked to a ticket, oldest first. */
+export const listConversationsTicketsExternalReferences: API.OperationMethod<
+  ListConversationsTicketsExternalReferencesRequest,
+  ListConversationsTicketsExternalReferencesResponse,
+  ListConversationsTicketsExternalReferencesError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(272, __c34, 0) as any as S.Schema<ListConversationsTicketsExternalReferencesRequest>,
+  output: __S(274, __c34, 2) as any as S.Schema<ListConversationsTicketsExternalReferencesResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListConversationsTicketsExternalReferences",
 }));
 
 export type ListConversationsTicketsMessagesError = PosthogOpError;
@@ -1396,8 +1666,8 @@ export const listConversationsTicketsMessages: API.OperationMethod<
   ListConversationsTicketsMessagesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<ListConversationsTicketsMessagesRequest>,
-  output: __S(218, __c27, 2) as any as S.Schema<PaginatedTicketMessageList>,
+  input: __S(280, __c35, 0) as any as S.Schema<ListConversationsTicketsMessagesRequest>,
+  output: __S(282, __c35, 2) as any as S.Schema<PaginatedTicketMessageList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1414,8 +1684,8 @@ export const listConversationsTicketsTags: API.OperationMethod<
   ListConversationsTicketsTagsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<ListConversationsTicketsTagsRequest>,
-  output: __S(227, __c28, 3) as any as S.Schema<PaginatedTicketTagList>,
+  input: __S(288, __c36, 0) as any as S.Schema<ListConversationsTicketsTagsRequest>,
+  output: __S(291, __c36, 3) as any as S.Schema<PaginatedTicketTagList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1431,8 +1701,8 @@ export const listConversationsViews: API.OperationMethod<
   ListConversationsViewsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<ListConversationsViewsRequest>,
-  output: __S(234, __c29, 2) as any as S.Schema<PaginatedTicketViewList>,
+  input: __S(296, __c37, 0) as any as S.Schema<ListConversationsViewsRequest>,
+  output: __S(298, __c37, 2) as any as S.Schema<PaginatedTicketViewList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1448,8 +1718,8 @@ export const updateConversationsMacrosPartial: API.OperationMethod<
   UpdateConversationsMacrosPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<UpdateConversationsMacrosPartialRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<TicketMacro>,
+  input: __S(304, __c38, 0) as any as S.Schema<UpdateConversationsMacrosPartialRequest>,
+  output: __S(72, __c9, 0) as any as S.Schema<TicketMacro>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1466,8 +1736,8 @@ export const updateConversationsTicket: API.OperationMethod<
   UpdateConversationsTicketError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<UpdateConversationsTicketRequest>,
-  output: __S(173, __c21, 5) as any as S.Schema<Ticket>,
+  input: __S(312, __c39, 0) as any as S.Schema<UpdateConversationsTicketRequest>,
+  output: __S(221, __c27, 5) as any as S.Schema<Ticket>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1488,8 +1758,8 @@ export const updateConversationsTicketsNotesPartial: API.OperationMethod<
   UpdateConversationsTicketsNotesPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<UpdateConversationsTicketsNotesPartialRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<TicketMessage>,
+  input: __S(320, __c40, 0) as any as S.Schema<UpdateConversationsTicketsNotesPartialRequest>,
+  output: __S(160, __c20, 0) as any as S.Schema<TicketMessage>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1503,14 +1773,15 @@ export type UpdateConversationsTicketsPartialError =
   | Forbidden
   | NotFound
   | PosthogOpError;
+/** Mixed into TicketViewSet, so every action checks access to the ticket the same way. */
 export const updateConversationsTicketsPartial: API.OperationMethod<
   UpdateConversationsTicketsPartialRequest,
   Ticket,
   UpdateConversationsTicketsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<UpdateConversationsTicketsPartialRequest>,
-  output: __S(173, __c21, 5) as any as S.Schema<Ticket>,
+  input: __S(344, __c43, 0) as any as S.Schema<UpdateConversationsTicketsPartialRequest>,
+  output: __S(221, __c27, 5) as any as S.Schema<Ticket>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1526,8 +1797,8 @@ export const updateConversationsViewsPartial: API.OperationMethod<
   UpdateConversationsViewsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<UpdateConversationsViewsPartialRequest>,
-  output: __S(139, __c17, 3) as any as S.Schema<TicketView>,
+  input: __S(352, __c44, 0) as any as S.Schema<UpdateConversationsViewsPartialRequest>,
+  output: __S(187, __c23, 3) as any as S.Schema<TicketView>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1553,6 +1824,62 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          detail: S.String,
+        }),
+      ).annotate({ identifier: "TicketExternalReferenceError" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          message_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/api/projects/{project_id}/conversations/tickets/{id}/notes/{message_id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ConversationsTicketsNotesDestroyRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          message: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/conversations/tickets/send_test/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ConversationsTicketsSendTestCreateRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          ticket_number: S.Number,
+        }),
+      ).annotate({ identifier: "ComposeTicketResponse" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           project_id: S.String.pipe(T.Label()),
           short_id: S.String.pipe(T.Label()),
         }).pipe(
@@ -1565,7 +1892,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "ConversationsViewsDestroyRequest" });
   }
 }
-function __c2(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1585,13 +1912,13 @@ function __c2(j: number): any {
       ).annotate({ identifier: "CreateConversationsMacrosRequest" });
   }
 }
-function __c3(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c4(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1604,13 +1931,13 @@ function __c4(j: number): any {
           last_name: S.optional(S.String),
           email: S.optional(S.String),
           is_email_verified: S.optional(S.NullOr(S.Boolean)),
-          hedgehog_config: S.optional(S.NullOr(__S(24, __c3, 0))),
+          hedgehog_config: S.optional(S.NullOr(__S(56, __c7, 0))),
           role_at_organization: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "UserBasic" });
   }
 }
-function __c5(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1624,12 +1951,12 @@ function __c5(j: number): any {
           last_used_at: S.NullOr(S.String),
           created_at: S.String,
           updated_at: S.NullOr(S.String),
-          created_by: S.NullOr(__S(32, __c4, 0)),
+          created_by: S.NullOr(__S(64, __c8, 0)),
         }),
       ).annotate({ identifier: "TicketMacro" });
   }
 }
-function __c6(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1646,7 +1973,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "CreateConversationsMacrosUsedRequest" });
   }
 }
-function __c7(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1656,7 +1983,7 @@ function __c7(j: number): any {
           message_id: S.String,
           rating: S.String,
           feedback_text: S.optional(S.String),
-          reasons: S.optional(__S(64, __c8, 0)),
+          reasons: S.optional(__S(96, __c12, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1667,13 +1994,13 @@ function __c7(j: number): any {
       ).annotate({ identifier: "CreateConversationsTicketsAiFeedbackRequest" });
   }
 }
-function __c8(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c9(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1692,7 +2019,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "CreateConversationsTicketsAiHumanOutcomeRequest" });
   }
 }
-function __c10(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1709,7 +2036,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "CreateConversationsTicketsAiRerunRequest" });
   }
 }
-function __c11(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1737,7 +2064,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "TicketAttachment" });
   }
 }
-function __c12(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1749,7 +2076,7 @@ function __c12(j: number): any {
           email_config_id: S.optional(S.NullOr(S.String)),
           message: S.String,
           rich_content: S.optional(S.Unknown),
-          tags: S.optional(__S(304, __c38, 0)),
+          tags: S.optional(__S(368, __c46, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1760,7 +2087,54 @@ function __c12(j: number): any {
       ).annotate({ identifier: "CreateConversationsTicketsComposeRequest" });
   }
 }
-function __c13(j: number): any {
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          title: S.String,
+          body: S.optional(S.String),
+          description: S.optional(S.String),
+          repository: S.optional(S.String),
+          team_id: S.optional(S.String),
+          project_key: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ExternalIssueCreateConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          integration_id: S.Number,
+          new_issue: S.optional(__S(136, __c17, 0)),
+          existing_issue: S.optional(__S(400, __c50, 0)),
+          title: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/conversations/tickets/{id}/external_references/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateConversationsTicketsExternalReferenceRequest" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          provider: S.String,
+          external_id: S.String,
+          url: S.String,
+          title: S.String,
+          created_at: S.String,
+        }),
+      ).annotate({ identifier: "TicketExternalReference" });
+  }
+}
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1779,7 +2153,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "CreateConversationsTicketsNoteRequest" });
   }
 }
-function __c14(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1799,7 +2173,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "TicketMessage" });
   }
 }
-function __c15(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1819,14 +2193,14 @@ function __c15(j: number): any {
       ).annotate({ identifier: "CreateConversationsTicketsReplyRequest" });
   }
 }
-function __c16(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          filters: S.optional(__S(138, __c17, 2)),
+          filters: S.optional(__S(186, __c23, 2)),
           is_favorited: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -1838,7 +2212,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "CreateConversationsViewRequest" });
   }
 }
-function __c17(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -1852,18 +2226,18 @@ function __c17(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(__S(64, __c8, 0)),
-          priority: S.optional(__S(64, __c8, 0)),
+          status: S.optional(__S(96, __c12, 0)),
+          priority: S.optional(__S(96, __c12, 0)),
           channel: S.optional(S.String),
           sla: S.optional(S.String),
-          aiTriageResult: S.optional(__S(64, __c8, 0)),
-          assignee: S.optional(__S(136, __c17, 0)),
-          tags: S.optional(__S(304, __c38, 0)),
+          aiTriageResult: S.optional(__S(96, __c12, 0)),
+          assignee: S.optional(__S(184, __c23, 0)),
+          tags: S.optional(__S(368, __c46, 0)),
           tagsMatch: S.optional(S.String),
-          tagsExclude: S.optional(__S(304, __c38, 0)),
+          tagsExclude: S.optional(__S(368, __c46, 0)),
           dateFrom: S.optional(S.NullOr(S.String)),
           dateTo: S.optional(S.NullOr(S.String)),
-          sorting: S.optional(S.NullOr(__S(137, __c17, 1))),
+          sorting: S.optional(S.NullOr(__S(185, __c23, 1))),
           search: S.optional(S.String),
         }),
       ).annotate({ identifier: "TicketViewFilters" });
@@ -1873,15 +2247,15 @@ function __c17(j: number): any {
           id: S.optional(S.String),
           short_id: S.optional(S.String),
           name: S.optional(S.String),
-          filters: S.optional(__S(138, __c17, 2)),
+          filters: S.optional(__S(186, __c23, 2)),
           created_at: S.optional(S.String),
-          created_by: S.optional(S.NullOr(__S(32, __c4, 0))),
+          created_by: S.optional(S.NullOr(__S(64, __c8, 0))),
           is_favorited: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "TicketView" });
   }
 }
-function __c18(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1909,7 +2283,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "AIReplyPlaybook" });
   }
 }
-function __c19(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1926,7 +2300,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GetConversationsMacrosRequest" });
   }
 }
-function __c20(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1943,7 +2317,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "GetConversationsTicketRequest" });
   }
 }
-function __c21(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
@@ -1952,8 +2326,8 @@ function __c21(j: number): any {
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
           type: S.optional(S.String),
-          user: S.optional(S.NullOr(__S(168, __c21, 0))),
-          role: S.optional(S.NullOr(__S(168, __c21, 0))),
+          user: S.optional(S.NullOr(__S(216, __c27, 0))),
+          role: S.optional(S.NullOr(__S(216, __c27, 0))),
         }),
       ).annotate({ identifier: "TicketAssignment" });
     case 2:
@@ -1971,8 +2345,8 @@ function __c21(j: number): any {
         S.Struct({
           id: S.optional(S.String),
           name: S.optional(S.String),
-          distinct_ids: S.optional(__S(304, __c38, 0)),
-          properties: S.optional(__S(24, __c3, 0)),
+          distinct_ids: S.optional(__S(368, __c46, 0)),
+          properties: S.optional(__S(56, __c7, 0)),
           created_at: S.optional(S.String),
           is_identified: S.optional(S.Boolean),
         }),
@@ -1989,7 +2363,7 @@ function __c21(j: number): any {
           distinct_id: S.optional(S.String),
           status: S.optional(S.String),
           priority: S.optional(S.NullOr(S.Unknown)),
-          assignee: S.optional(__S(169, __c21, 1)),
+          assignee: S.optional(__S(217, __c27, 1)),
           anonymous_traits: S.optional(S.Unknown),
           identity_verified: S.optional(S.NullOr(S.Boolean)),
           ai_resolved: S.optional(S.Boolean),
@@ -2000,10 +2374,14 @@ function __c21(j: number): any {
           message_count: S.optional(S.Number),
           last_message_at: S.optional(S.NullOr(S.String)),
           last_message_text: S.optional(S.NullOr(S.String)),
+          last_message_from: S.NullOr(S.String),
+          last_message_author_id: S.NullOr(S.Number),
+          ai_handoff_reason: S.NullOr(S.String),
+          ai_note_preview: S.NullOr(S.String),
           unread_team_count: S.optional(S.Number),
           unread_customer_count: S.optional(S.Number),
           session_id: S.optional(S.NullOr(S.String)),
-          session_context: S.optional(__S(170, __c21, 2)),
+          session_context: S.optional(__S(218, __c27, 2)),
           sla_due_at: S.optional(S.NullOr(S.String)),
           snoozed_until: S.optional(S.NullOr(S.String)),
           slack_channel_id: S.optional(S.NullOr(S.String)),
@@ -2020,14 +2398,44 @@ function __c21(j: number): any {
           pylon_issue_id: S.NullOr(S.String),
           organization_id: S.optional(S.NullOr(S.String)),
           organization_id_source: S.optional(S.NullOr(S.String)),
-          person: S.optional(S.NullOr(__S(171, __c21, 3))),
-          tags: S.optional(__S(172, __c21, 4)),
+          person: S.optional(S.NullOr(__S(219, __c27, 3))),
+          tags: S.optional(__S(220, __c27, 4)),
           user_access_level: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "Ticket" });
   }
 }
-function __c22(j: number): any {
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          assignee: S.optional(S.String.pipe(T.Query())),
+          channel_source: S.optional(S.String.pipe(T.Query())),
+          priority: S.optional(S.String.pipe(T.Query())),
+          search: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/conversations/tickets/ai_handoff_counts/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetConversationsTicketsAiHandoffCountRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          total: S.Number,
+          reply_ready: S.Number,
+          question_ready: S.Number,
+          needs_answer: S.Number,
+          in_progress: S.Number,
+        }),
+      ).annotate({ identifier: "TicketAiHandoffCountsResponse" });
+  }
+}
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2051,7 +2459,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "TicketFullEmail" });
   }
 }
-function __c23(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2068,7 +2476,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "GetConversationsViewRequest" });
   }
 }
-function __c24(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2090,14 +2498,14 @@ function __c24(j: number): any {
         }),
       ).annotate({ identifier: "AIContextAccountProperty" });
     case 2:
-      return S.Array(__S(193, __c24, 1));
+      return S.Array(__S(249, __c31, 1));
     case 3:
-      return S.suspend(() => __S(194, __c24, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(250, __c31, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListConversationsAiContextAccountPropertiesResponse",
       });
   }
 }
-function __c25(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2114,24 +2522,25 @@ function __c25(j: number): any {
         ),
       ).annotate({ identifier: "ListConversationsMacrosRequest" });
     case 1:
-      return S.Array(__S(40, __c5, 0));
+      return S.Array(__S(72, __c9, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(201, __c25, 1),
+          results: __S(257, __c32, 1),
         }),
       ).annotate({ identifier: "PaginatedTicketMacroList" });
   }
 }
-function __c26(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          ai_handoff: S.optional(S.String.pipe(T.Query())),
           ai_triage_result: S.optional(S.String.pipe(T.Query())),
           assignee: S.optional(S.String.pipe(T.Query())),
           channel_detail: S.optional(S.String.pipe(T.Query())),
@@ -2161,19 +2570,42 @@ function __c26(j: number): any {
         ),
       ).annotate({ identifier: "ListConversationsTicketsRequest" });
     case 1:
-      return S.Array(__S(173, __c21, 5));
+      return S.Array(__S(221, __c27, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(209, __c26, 1)),
+          results: S.optional(__S(265, __c33, 1)),
         }),
       ).annotate({ identifier: "PaginatedTicketList" });
   }
 }
-function __c27(j: number): any {
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/conversations/tickets/{id}/external_references/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListConversationsTicketsExternalReferencesRequest" });
+    case 1:
+      return S.Array(__S(144, __c18, 0));
+    case 2:
+      return S.suspend(() => __S(273, __c34, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListConversationsTicketsExternalReferencesResponse",
+      });
+  }
+}
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2191,19 +2623,19 @@ function __c27(j: number): any {
         ),
       ).annotate({ identifier: "ListConversationsTicketsMessagesRequest" });
     case 1:
-      return S.Array(__S(112, __c14, 0));
+      return S.Array(__S(160, __c20, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(217, __c27, 1),
+          results: __S(281, __c35, 1),
         }),
       ).annotate({ identifier: "PaginatedTicketMessageList" });
   }
 }
-function __c28(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2227,19 +2659,19 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "TicketTag" });
     case 2:
-      return S.Array(__S(225, __c28, 1));
+      return S.Array(__S(289, __c36, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(226, __c28, 2),
+          results: __S(290, __c36, 2),
         }),
       ).annotate({ identifier: "PaginatedTicketTagList" });
   }
 }
-function __c29(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2256,19 +2688,19 @@ function __c29(j: number): any {
         ),
       ).annotate({ identifier: "ListConversationsViewsRequest" });
     case 1:
-      return S.Array(__S(139, __c17, 3));
+      return S.Array(__S(187, __c23, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(233, __c29, 1)),
+          results: S.optional(__S(297, __c37, 1)),
         }),
       ).annotate({ identifier: "PaginatedTicketViewList" });
   }
 }
-function __c30(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2289,7 +2721,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "UpdateConversationsMacrosPartialRequest" });
   }
 }
-function __c31(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2304,7 +2736,7 @@ function __c31(j: number): any {
           escalation_reason: S.optional(S.NullOr(S.String)),
           sla_due_at: S.optional(S.NullOr(S.String)),
           snoozed_until: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(304, __c38, 0)),
+          tags: S.optional(__S(368, __c46, 0)),
           tags_mode: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -2316,7 +2748,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "UpdateConversationsTicketRequest" });
   }
 }
-function __c32(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2336,54 +2768,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "UpdateConversationsTicketsNotesPartialRequest" });
   }
 }
-function __c33(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          status: S.optional(S.String),
-          priority: S.optional(S.NullOr(S.Unknown)),
-          assignee: S.optional(S.NullOr(S.Unknown)),
-          anonymous_traits: S.optional(S.Unknown),
-          ai_resolved: S.optional(S.Boolean),
-          escalation_reason: S.optional(S.NullOr(S.String)),
-          sla_due_at: S.optional(S.NullOr(S.String)),
-          snoozed_until: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(304, __c38, 0)),
-          tags_mode: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/api/projects/{project_id}/conversations/tickets/{id}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateConversationsTicketsPartialRequest" });
-  }
-}
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          short_id: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          filters: S.optional(__S(138, __c17, 2)),
-          is_favorited: S.optional(S.Boolean),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/api/projects/{project_id}/conversations/views/{short_id}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateConversationsViewsPartialRequest" });
-  }
-}
-function __c35(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2400,7 +2785,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "ConversationsMacrosDestroyRequest" });
   }
 }
-function __c36(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -2408,13 +2793,60 @@ function __c36(j: number): any {
       });
   }
 }
-function __c37(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          ids: __S(304, __c38, 0),
+          id: S.String.pipe(T.Label()),
+          status: S.optional(S.String),
+          priority: S.optional(S.NullOr(S.Unknown)),
+          assignee: S.optional(S.NullOr(S.Unknown)),
+          anonymous_traits: S.optional(S.Unknown),
+          ai_resolved: S.optional(S.Boolean),
+          escalation_reason: S.optional(S.NullOr(S.String)),
+          sla_due_at: S.optional(S.NullOr(S.String)),
+          snoozed_until: S.optional(S.NullOr(S.String)),
+          tags: S.optional(__S(368, __c46, 0)),
+          tags_mode: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/api/projects/{project_id}/conversations/tickets/{id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateConversationsTicketsPartialRequest" });
+  }
+}
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          short_id: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          filters: S.optional(__S(186, __c23, 2)),
+          is_favorited: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/api/projects/{project_id}/conversations/views/{short_id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateConversationsViewsPartialRequest" });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          ids: __S(368, __c46, 0),
           status: S.String,
         }).pipe(
           T.Http({
@@ -2428,26 +2860,26 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           updated: S.Number,
-          ids: __S(304, __c38, 0),
+          ids: __S(368, __c46, 0),
         }),
       ).annotate({ identifier: "BulkUpdateStatusResponse" });
   }
 }
-function __c38(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c39(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          ids: __S(304, __c38, 0),
+          ids: __S(368, __c46, 0),
           action: S.String,
-          tags: __S(304, __c38, 0),
+          tags: __S(368, __c46, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2460,11 +2892,11 @@ function __c39(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          tags: __S(304, __c38, 0),
+          tags: __S(368, __c46, 0),
         }),
       ).annotate({ identifier: "BulkUpdateTagsUUIDItem" });
     case 2:
-      return S.Array(__S(313, __c39, 1));
+      return S.Array(__S(377, __c47, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2473,17 +2905,17 @@ function __c39(j: number): any {
         }),
       ).annotate({ identifier: "BulkUpdateTagsUUIDError" });
     case 4:
-      return S.Array(__S(315, __c39, 3));
+      return S.Array(__S(379, __c47, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          updated: __S(314, __c39, 2),
-          skipped: __S(316, __c39, 4),
+          updated: __S(378, __c47, 2),
+          skipped: __S(380, __c47, 4),
         }),
       ).annotate({ identifier: "BulkUpdateTagsUUIDResponse" });
   }
 }
-function __c40(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2500,50 +2932,72 @@ function __c40(j: number): any {
       ).annotate({ identifier: "ConversationsTicketsDestroyRequest" });
   }
 }
-function __c41(j: number): any {
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          integration_id: S.Number.pipe(T.Query()),
+          repository: S.optional(S.String.pipe(T.Query())),
+          search: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/conversations/tickets/external_issue_search/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ConversationsTicketsExternalIssueSearchRetrieveRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          title: S.String,
+          url: S.String,
+          external_context: __S(400, __c50, 0),
+        }),
+      ).annotate({ identifier: "ExternalIssueSearchResult" });
+    case 2:
+      return S.Array(__S(393, __c49, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          results: __S(394, __c49, 2),
+        }),
+      ).annotate({ identifier: "ExternalIssueSearchResponse" });
+  }
+}
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          repository: S.optional(S.String),
+          number: S.optional(S.Number),
+          issue_id: S.optional(S.Number),
+          id: S.optional(S.String),
+          key: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ExternalIssueIdentifiers" });
+  }
+}
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          message_id: S.String.pipe(T.Label()),
+          reference_id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
-            uri: "/api/projects/{project_id}/conversations/tickets/{id}/notes/{message_id}/",
+            uri: "/api/projects/{project_id}/conversations/tickets/{id}/external_references/{reference_id}/",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "ConversationsTicketsNotesDestroyRequest" });
-  }
-}
-function __c42(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          message: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/conversations/tickets/send_test/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ConversationsTicketsSendTestCreateRequest" });
-  }
-}
-function __c43(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          ticket_number: S.Number,
-        }),
-      ).annotate({ identifier: "ComposeTicketResponse" });
+      ).annotate({ identifier: "ConversationsTicketsExternalReferencesDestroyRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

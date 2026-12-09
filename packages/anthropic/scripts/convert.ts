@@ -51,6 +51,13 @@ const HTTP_METHODS = ["get", "post", "put", "patch", "delete"] as const;
 const BETA_LITERAL = "beta=true";
 
 /**
+ * The query literal of a route that Amazon Bedrock serves (Managed Agents on
+ * Bedrock, signed with AWS credentials). This SDK calls api.anthropic.com
+ * with an API key, so these routes are left out.
+ */
+const BEDROCK_LITERAL = "beta=true&bedrock=true";
+
+/**
  * Irregular operation names, keyed by `METHOD route` (a beta twin shares its
  * generally available route, so one entry names both).
  */
@@ -128,6 +135,7 @@ const buckets = new Map<string, Record<string, Record<string, unknown>>>();
 const betaOnly = new Map<string, boolean>();
 for (const [pathKey, pathItem] of Object.entries<Record<string, unknown>>(fullSpec.paths)) {
   const [route, literal] = pathKey.split("?") as [string, string | undefined];
+  if (literal === BEDROCK_LITERAL) continue;
   if (literal !== undefined && literal !== BETA_LITERAL) {
     throw new Error(`${pathKey}: unknown query literal \`${literal}\` in a path key`);
   }

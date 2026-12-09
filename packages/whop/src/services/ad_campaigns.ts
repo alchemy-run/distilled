@@ -92,12 +92,54 @@ export interface StorefrontAccount {
   /** Account display name. */
   title: string;
 }
+/** The kind of certified business. */
+export type AdsCertificationBusinessType =
+  | "online_pharmacy"
+  | "pharmaceutical_manufacturer"
+  | "telehealth_provider";
+/** The certification, such as `prescription_drug_ads` for a LegitScript certification. */
+export type AdsCertificationCertificationType = "prescription_drug_ads";
+export type AdsCertificationCountriesList = Array<string>;
+export interface AdsCertification {
+  /** The business name on the certification. */
+  business_name: string | null;
+  /** The kind of certified business. */
+  business_type: AdsCertificationBusinessType | null;
+  /** The certification, such as `prescription_drug_ads` for a LegitScript certification. */
+  certification_type: AdsCertificationCertificationType;
+  countries: AdsCertificationCountriesList;
+  /** The LegitScript-certified website. Every ad on the account links to this domain. */
+  url: string | null;
+}
+export type AdCampaignAccountAdsCertificationsList = Array<AdsCertification>;
 /** Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`). */
 export type AdCampaignBudgetOptimization = "ad_campaign" | "ad_group";
 /** Whether `budget_amount` is spent per day (`daily`) or over the campaign's full run (`lifetime`). */
 export type AdCampaignBudgetType = "daily" | "lifetime";
 /** The type of campaign. It can't change after the campaign is created. */
 export type AdCampaignCampaignType = "standard" | "search" | "physical";
+export interface AdGroupDeliveryWindow {
+  /** When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight. Later than `start`. A window past midnight is split across two days. */
+  end: string;
+  /** When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`. */
+  start: string;
+}
+export type AdGroupDeliveryScheduleFridayList = Array<AdGroupDeliveryWindow>;
+export type AdGroupDeliveryScheduleMondayList = Array<AdGroupDeliveryWindow>;
+export type AdGroupDeliveryScheduleSaturdayList = Array<AdGroupDeliveryWindow>;
+export type AdGroupDeliveryScheduleSundayList = Array<AdGroupDeliveryWindow>;
+export type AdGroupDeliveryScheduleThursdayList = Array<AdGroupDeliveryWindow>;
+export type AdGroupDeliveryScheduleTuesdayList = Array<AdGroupDeliveryWindow>;
+export type AdGroupDeliveryScheduleWednesdayList = Array<AdGroupDeliveryWindow>;
+export interface AdGroupDeliverySchedule {
+  friday?: AdGroupDeliveryScheduleFridayList | undefined;
+  monday?: AdGroupDeliveryScheduleMondayList | undefined;
+  saturday?: AdGroupDeliveryScheduleSaturdayList | undefined;
+  sunday?: AdGroupDeliveryScheduleSundayList | undefined;
+  thursday?: AdGroupDeliveryScheduleThursdayList | undefined;
+  tuesday?: AdGroupDeliveryScheduleTuesdayList | undefined;
+  wednesday?: AdGroupDeliveryScheduleWednesdayList | undefined;
+}
 /** Whether the campaign's ads are delivering right now, and if not, why. Content review is in_review; a campaign waiting to start is processing. Account billing failures set payment_failed without changing the configured status. Successful payment retry clears that block and recalculates delivery. When several states apply at once, the highest-precedence one is returned. */
 export type AdCampaignDeliveryStatus =
   | "payment_failed"
@@ -111,6 +153,7 @@ export type AdCampaignDeliveryStatus =
   | "issues"
   | "scheduled"
   | "completed"
+  | "off_schedule"
   | "active";
 /** The kind of issue: information about delivery, a warning, or an error requiring attention. */
 export type AdPlatformIssueCategory = "information" | "warning" | "error";
@@ -164,6 +207,7 @@ export type AdCampaignStatus =
 export interface AdCampaign {
   /** The business running this campaign, with the name and logo its ads show. */
   account: StorefrontAccount | null;
+  account_ads_certifications: AdCampaignAccountAdsCertificationsList;
   /** USD value attributed to add-to-cart events. Sums the value sent with each event, normalized to USD; events without a value contribute 0. */
   added_to_cart_value: number;
   /** Whop pixel-attributed add-to-cart events, last-click. */
@@ -224,6 +268,8 @@ export interface AdCampaign {
   custom_event_counts: unknown;
   /** Conversion value attributed to each custom event, keyed by event name like custom_event_counts. Sums the value passed to whop.track, normalized to USD; events fired without a value contribute 0. */
   custom_event_values: unknown;
+  /** Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Whop turns the campaign off outside these hours and on again inside them. Days it doesn't run are omitted. `null` when it runs at every hour. */
+  delivery_schedule: AdGroupDeliverySchedule | null;
   /** Whether the campaign's ads are delivering right now, and if not, why. Content review is in_review; a campaign waiting to start is processing. Account billing failures set payment_failed without changing the configured status. Successful payment retry clears that block and recalculates delivery. When several states apply at once, the highest-precedence one is returned. */
   delivery_status: AdCampaignDeliveryStatus;
   /** The cost per result, in USD, the advertiser wants this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when no target is set. */
@@ -243,6 +289,8 @@ export interface AdCampaign {
   leads: number;
   /** Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform. */
   link_clicks: number;
+  /** When the campaign next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule` and Whop pauses the campaign. `null` when it has no schedule. */
+  next_schedule_change_at: string | null;
   /** The goal the campaign optimizes toward. `awareness` optimizes for impressions. `engagement` appears only on campaigns created before it was retired. */
   objective: AdCampaignObjective | null;
   /** USD value of pixel-attributed purchases. */
@@ -299,6 +347,62 @@ export type CreateAdCampaignRequestBudgetOptimization = "ad_campaign" | "ad_grou
 export type CreateAdCampaignRequestBudgetType = "daily" | "lifetime";
 /** The type of campaign. Defaults to `standard`. It can't change after the campaign is created. */
 export type CreateAdCampaignRequestCampaignType = "standard" | "search" | "physical";
+export interface CreateAdCampaignRequestDeliveryScheduleFridayItem {
+  /** When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight. Later than `start`. */
+  end: string;
+  /** When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`. */
+  start: string;
+}
+/** Windows the campaign runs in on Friday. */
+export type CreateAdCampaignRequestDeliveryScheduleFridayList =
+  Array<CreateAdCampaignRequestDeliveryScheduleFridayItem>;
+export type CreateAdCampaignRequestDeliveryScheduleMondayItem =
+  CreateAdCampaignRequestDeliveryScheduleFridayItem;
+/** Windows the campaign runs in on Monday. */
+export type CreateAdCampaignRequestDeliveryScheduleMondayList =
+  Array<CreateAdCampaignRequestDeliveryScheduleFridayItem>;
+export type CreateAdCampaignRequestDeliveryScheduleSaturdayItem =
+  CreateAdCampaignRequestDeliveryScheduleFridayItem;
+/** Windows the campaign runs in on Saturday. */
+export type CreateAdCampaignRequestDeliveryScheduleSaturdayList =
+  Array<CreateAdCampaignRequestDeliveryScheduleFridayItem>;
+export type CreateAdCampaignRequestDeliveryScheduleSundayItem =
+  CreateAdCampaignRequestDeliveryScheduleFridayItem;
+/** Windows the campaign runs in on Sunday. */
+export type CreateAdCampaignRequestDeliveryScheduleSundayList =
+  Array<CreateAdCampaignRequestDeliveryScheduleFridayItem>;
+export type CreateAdCampaignRequestDeliveryScheduleThursdayItem =
+  CreateAdCampaignRequestDeliveryScheduleFridayItem;
+/** Windows the campaign runs in on Thursday. */
+export type CreateAdCampaignRequestDeliveryScheduleThursdayList =
+  Array<CreateAdCampaignRequestDeliveryScheduleFridayItem>;
+export type CreateAdCampaignRequestDeliveryScheduleTuesdayItem =
+  CreateAdCampaignRequestDeliveryScheduleFridayItem;
+/** Windows the campaign runs in on Tuesday. */
+export type CreateAdCampaignRequestDeliveryScheduleTuesdayList =
+  Array<CreateAdCampaignRequestDeliveryScheduleFridayItem>;
+export type CreateAdCampaignRequestDeliveryScheduleWednesdayItem =
+  CreateAdCampaignRequestDeliveryScheduleFridayItem;
+/** Windows the campaign runs in on Wednesday. */
+export type CreateAdCampaignRequestDeliveryScheduleWednesdayList =
+  Array<CreateAdCampaignRequestDeliveryScheduleFridayItem>;
+/** Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves. */
+export interface CreateAdCampaignRequestDeliverySchedule {
+  /** Windows the campaign runs in on Friday. */
+  friday?: CreateAdCampaignRequestDeliveryScheduleFridayList | undefined;
+  /** Windows the campaign runs in on Monday. */
+  monday?: CreateAdCampaignRequestDeliveryScheduleMondayList | undefined;
+  /** Windows the campaign runs in on Saturday. */
+  saturday?: CreateAdCampaignRequestDeliveryScheduleSaturdayList | undefined;
+  /** Windows the campaign runs in on Sunday. */
+  sunday?: CreateAdCampaignRequestDeliveryScheduleSundayList | undefined;
+  /** Windows the campaign runs in on Thursday. */
+  thursday?: CreateAdCampaignRequestDeliveryScheduleThursdayList | undefined;
+  /** Windows the campaign runs in on Tuesday. */
+  tuesday?: CreateAdCampaignRequestDeliveryScheduleTuesdayList | undefined;
+  /** Windows the campaign runs in on Wednesday. */
+  wednesday?: CreateAdCampaignRequestDeliveryScheduleWednesdayList | undefined;
+}
 /** The goal the campaign optimizes toward. */
 export type CreateAdCampaignRequestObjective = "awareness" | "traffic" | "leads" | "sales";
 export type CreateAdCampaignRequestSpecialAdCategoriesItem =
@@ -323,6 +427,8 @@ export interface CreateAdCampaignRequest {
   budget_type?: CreateAdCampaignRequestBudgetType | (string & {}) | undefined;
   /** The type of campaign. Defaults to `standard`. It can't change after the campaign is created. */
   campaign_type?: CreateAdCampaignRequestCampaignType | (string & {}) | undefined;
+  /** Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves. */
+  delivery_schedule?: CreateAdCampaignRequestDeliverySchedule | null | undefined;
   /** The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. Omit or send `null` for no target. */
   desired_cost_per_result?: number | null | undefined;
   /** When the campaign stops delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget. */
@@ -456,6 +562,58 @@ export type UpdateAdCampaignRequestBudgetOptimization = "ad_campaign" | "ad_grou
 export type UpdateAdCampaignRequestBudgetType = "daily" | "lifetime";
 /** Accepted only when it matches the campaign's current type, so a read can be sent back unchanged. The type is fixed at creation. */
 export type UpdateAdCampaignRequestCampaignType = "standard" | "search" | "physical";
+export type UpdateAdCampaignRequestDeliveryScheduleFridayItem =
+  CreateAdCampaignRequestDeliveryScheduleFridayItem;
+/** Windows the campaign runs in on Friday. */
+export type UpdateAdCampaignRequestDeliveryScheduleFridayList =
+  Array<CreateAdCampaignRequestDeliveryScheduleFridayItem>;
+export type UpdateAdCampaignRequestDeliveryScheduleMondayItem =
+  CreateAdCampaignRequestDeliveryScheduleFridayItem;
+/** Windows the campaign runs in on Monday. */
+export type UpdateAdCampaignRequestDeliveryScheduleMondayList =
+  Array<CreateAdCampaignRequestDeliveryScheduleFridayItem>;
+export type UpdateAdCampaignRequestDeliveryScheduleSaturdayItem =
+  CreateAdCampaignRequestDeliveryScheduleFridayItem;
+/** Windows the campaign runs in on Saturday. */
+export type UpdateAdCampaignRequestDeliveryScheduleSaturdayList =
+  Array<CreateAdCampaignRequestDeliveryScheduleFridayItem>;
+export type UpdateAdCampaignRequestDeliveryScheduleSundayItem =
+  CreateAdCampaignRequestDeliveryScheduleFridayItem;
+/** Windows the campaign runs in on Sunday. */
+export type UpdateAdCampaignRequestDeliveryScheduleSundayList =
+  Array<CreateAdCampaignRequestDeliveryScheduleFridayItem>;
+export type UpdateAdCampaignRequestDeliveryScheduleThursdayItem =
+  CreateAdCampaignRequestDeliveryScheduleFridayItem;
+/** Windows the campaign runs in on Thursday. */
+export type UpdateAdCampaignRequestDeliveryScheduleThursdayList =
+  Array<CreateAdCampaignRequestDeliveryScheduleFridayItem>;
+export type UpdateAdCampaignRequestDeliveryScheduleTuesdayItem =
+  CreateAdCampaignRequestDeliveryScheduleFridayItem;
+/** Windows the campaign runs in on Tuesday. */
+export type UpdateAdCampaignRequestDeliveryScheduleTuesdayList =
+  Array<CreateAdCampaignRequestDeliveryScheduleFridayItem>;
+export type UpdateAdCampaignRequestDeliveryScheduleWednesdayItem =
+  CreateAdCampaignRequestDeliveryScheduleFridayItem;
+/** Windows the campaign runs in on Wednesday. */
+export type UpdateAdCampaignRequestDeliveryScheduleWednesdayList =
+  Array<CreateAdCampaignRequestDeliveryScheduleFridayItem>;
+/** Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves. */
+export interface UpdateAdCampaignRequestDeliverySchedule {
+  /** Windows the campaign runs in on Friday. */
+  friday?: UpdateAdCampaignRequestDeliveryScheduleFridayList | undefined;
+  /** Windows the campaign runs in on Monday. */
+  monday?: UpdateAdCampaignRequestDeliveryScheduleMondayList | undefined;
+  /** Windows the campaign runs in on Saturday. */
+  saturday?: UpdateAdCampaignRequestDeliveryScheduleSaturdayList | undefined;
+  /** Windows the campaign runs in on Sunday. */
+  sunday?: UpdateAdCampaignRequestDeliveryScheduleSundayList | undefined;
+  /** Windows the campaign runs in on Thursday. */
+  thursday?: UpdateAdCampaignRequestDeliveryScheduleThursdayList | undefined;
+  /** Windows the campaign runs in on Tuesday. */
+  tuesday?: UpdateAdCampaignRequestDeliveryScheduleTuesdayList | undefined;
+  /** Windows the campaign runs in on Wednesday. */
+  wednesday?: UpdateAdCampaignRequestDeliveryScheduleWednesdayList | undefined;
+}
 export type UpdateAdCampaignRequestSpecialAdCategoriesItem =
   | "housing"
   | "employment"
@@ -480,6 +638,8 @@ export interface UpdateAdCampaignRequest {
   budget_type?: UpdateAdCampaignRequestBudgetType | (string & {}) | undefined;
   /** Accepted only when it matches the campaign's current type, so a read can be sent back unchanged. The type is fixed at creation. */
   campaign_type?: UpdateAdCampaignRequestCampaignType | (string & {}) | undefined;
+  /** Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves. */
+  delivery_schedule?: UpdateAdCampaignRequestDeliverySchedule | null | undefined;
   /** The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` clears it. */
   desired_cost_per_result?: number | null | undefined;
   /** When the campaign stops delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget. */
@@ -505,15 +665,15 @@ export interface V1ErrorResponse {
   error: V1ErrorResponseError;
 }
 export type ClaimAdCampaignError = Conflict | WhopOpError;
-/** Claim an Ad Campaign Attributes the whole campaign and its daily budget to the calling user as its runner. One runner holds a campaign at a time. Takes the runner's Whop session, or a user API key with `ad_campaign:update`. The caller also needs active advertiser-supplier program access. Everyone else gets a 404. Returns 403 until the caller has verified their identity and added a phone number and a social account. Returns 409 when another user holds the campaign. Changes nothing when the caller already holds it. Returns 429 when the caller already claimed the campaign in the last hour: a runner can claim each campaign once an hour. */
+/** Claim an Ad Campaign Attributes the whole campaign and its daily budget to the calling user as its runner. One runner holds a campaign at a time. Takes the runner's Whop session, or a user API key with `ad_campaign:update`. The caller also needs active access to the open advertising supply protocol. Everyone else gets a 404. Returns 403 until the caller has verified their identity and added a phone number and a social account. Returns 409 when another user holds the campaign. Changes nothing when the caller already holds it. Returns 429 when the caller already claimed the campaign in the last hour: a runner can claim each campaign once an hour. */
 export const claimAdCampaign: API.OperationMethod<
   ClaimAdCampaignRequest,
   AdCampaign,
   ClaimAdCampaignError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<ClaimAdCampaignRequest>,
-  output: __S(36, __c4, 4) as any as S.Schema<AdCampaign>,
+  input: __S(48, __c3, 0) as any as S.Schema<ClaimAdCampaignRequest>,
+  output: __S(74, __c4, 10) as any as S.Schema<AdCampaign>,
   errors: [Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -530,8 +690,8 @@ export const createAdCampaign: API.OperationMethod<
   CreateAdCampaignError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<CreateAdCampaignRequest>,
-  output: __S(36, __c4, 4) as any as S.Schema<AdCampaign>,
+  input: __S(80, __c5, 0) as any as S.Schema<CreateAdCampaignRequest>,
+  output: __S(74, __c4, 10) as any as S.Schema<AdCampaign>,
   errors: [BadRequest, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -548,8 +708,8 @@ export const deleteAdCampaign: API.OperationMethod<
   DeleteAdCampaignError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<DeleteAdCampaignRequest>,
-  output: __S(49, __c6, 1) as any as S.Schema<DeleteAdCampaignResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<DeleteAdCampaignRequest>,
+  output: __S(97, __c6, 1) as any as S.Schema<DeleteAdCampaignResponse>,
   errors: [NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -566,8 +726,8 @@ export const duplicateAdCampaign: API.OperationMethod<
   DuplicateAdCampaignError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<DuplicateAdCampaignRequest>,
-  output: __S(57, __c7, 1) as any as S.Schema<DuplicateAdCampaignResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<DuplicateAdCampaignRequest>,
+  output: __S(113, __c7, 1) as any as S.Schema<DuplicateAdCampaignResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -584,8 +744,8 @@ export const getAdCampaign: API.OperationMethod<
   GetAdCampaignError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetAdCampaignRequest>,
-  output: __S(36, __c4, 4) as any as S.Schema<AdCampaign>,
+  input: __S(144, __c9, 0) as any as S.Schema<GetAdCampaignRequest>,
+  output: __S(74, __c4, 10) as any as S.Schema<AdCampaign>,
   errors: [NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -604,8 +764,8 @@ export const listAdCampaigns: API.PaginatedOperationMethod<
   AdCampaign
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(80, __c10, 0) as any as S.Schema<ListAdCampaignsRequest>,
-    output: __S(82, __c10, 2) as any as S.Schema<ListAdCampaignsResponse>,
+    input: __S(160, __c10, 0) as any as S.Schema<ListAdCampaignsRequest>,
+    output: __S(162, __c10, 2) as any as S.Schema<ListAdCampaignsResponse>,
     errors: [BadRequest],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -632,8 +792,8 @@ export const pauseAdCampaign: API.OperationMethod<
   PauseAdCampaignError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<PauseAdCampaignRequest>,
-  output: __S(36, __c4, 4) as any as S.Schema<AdCampaign>,
+  input: __S(176, __c11, 0) as any as S.Schema<PauseAdCampaignRequest>,
+  output: __S(74, __c4, 10) as any as S.Schema<AdCampaign>,
   errors: [Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -643,15 +803,15 @@ export const pauseAdCampaign: API.OperationMethod<
 }));
 
 export type UnpauseAdCampaignError = Conflict | WhopOpError;
-/** Unpause an Ad Campaign Resumes a paused ad campaign. Requires an ads payment method on the account. */
+/** Unpause an Ad Campaign Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account. A new account that pays by card can get a temporary hold of up to one day of budget when it resumes. A declined hold refuses the request. */
 export const unpauseAdCampaign: API.OperationMethod<
   UnpauseAdCampaignRequest,
   AdCampaign,
   UnpauseAdCampaignError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<UnpauseAdCampaignRequest>,
-  output: __S(36, __c4, 4) as any as S.Schema<AdCampaign>,
+  input: __S(16, __c1, 0) as any as S.Schema<UnpauseAdCampaignRequest>,
+  output: __S(74, __c4, 10) as any as S.Schema<AdCampaign>,
   errors: [Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -668,8 +828,8 @@ export const updateAdCampaign: API.OperationMethod<
   UpdateAdCampaignError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<UpdateAdCampaignRequest>,
-  output: __S(36, __c4, 4) as any as S.Schema<AdCampaign>,
+  input: __S(32, __c2, 0) as any as S.Schema<UpdateAdCampaignRequest>,
+  output: __S(74, __c4, 10) as any as S.Schema<AdCampaign>,
   errors: [],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -721,9 +881,10 @@ function __c2(j: number): any {
           budget_optimization: S.optional(S.String),
           budget_type: S.optional(S.String),
           campaign_type: S.optional(S.String),
+          delivery_schedule: S.optional(S.NullOr(__S(70, __c4, 6))),
           desired_cost_per_result: S.optional(S.NullOr(S.Number)),
           ends_at: S.optional(S.String),
-          special_ad_categories: S.optional(__S(35, __c4, 3)),
+          special_ad_categories: S.optional(__S(73, __c4, 9)),
           starts_at: S.optional(S.String),
           status: S.optional(S.String),
           title: S.optional(S.String),
@@ -757,6 +918,41 @@ function __c4(j: number): any {
         }),
       ).annotate({ identifier: "StorefrontAccount" });
     case 1:
+      return S.Array(S.String);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          business_name: S.NullOr(S.String),
+          business_type: S.NullOr(S.String),
+          certification_type: S.String,
+          countries: __S(65, __c4, 1),
+          url: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "AdsCertification" });
+    case 3:
+      return S.Array(__S(66, __c4, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          end: S.String,
+          start: S.String,
+        }),
+      ).annotate({ identifier: "AdGroupDeliveryWindow" });
+    case 5:
+      return S.Array(__S(68, __c4, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          friday: S.optional(__S(69, __c4, 5)),
+          monday: S.optional(__S(69, __c4, 5)),
+          saturday: S.optional(__S(69, __c4, 5)),
+          sunday: S.optional(__S(69, __c4, 5)),
+          thursday: S.optional(__S(69, __c4, 5)),
+          tuesday: S.optional(__S(69, __c4, 5)),
+          wednesday: S.optional(__S(69, __c4, 5)),
+        }),
+      ).annotate({ identifier: "AdGroupDeliverySchedule" });
+    case 7:
       return S.suspend(() =>
         S.Struct({
           category: S.String,
@@ -767,14 +963,15 @@ function __c4(j: number): any {
           title: S.String,
         }),
       ).annotate({ identifier: "AdPlatformIssue" });
-    case 2:
-      return S.Array(__S(33, __c4, 1));
-    case 3:
+    case 8:
+      return S.Array(__S(71, __c4, 7));
+    case 9:
       return S.Array(S.String);
-    case 4:
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          account: S.NullOr(__S(32, __c4, 0)),
+          account: S.NullOr(__S(64, __c4, 0)),
+          account_ads_certifications: __S(67, __c4, 3),
           added_to_cart_value: S.Number,
           added_to_carts: S.Number,
           budget_amount: S.NullOr(S.Number),
@@ -805,16 +1002,18 @@ function __c4(j: number): any {
           custom_conversions: S.Number,
           custom_event_counts: S.Unknown,
           custom_event_values: S.Unknown,
+          delivery_schedule: S.NullOr(__S(70, __c4, 6)),
           delivery_status: S.String,
           desired_cost_per_result: S.optional(S.NullOr(S.Number)),
           ends_at: S.NullOr(S.String),
           frequency: S.NullOr(S.Number),
           id: S.String,
           impressions: S.Number,
-          issues: __S(34, __c4, 2),
+          issues: __S(72, __c4, 8),
           lead_value: S.Number,
           leads: S.Number,
           link_clicks: S.Number,
+          next_schedule_change_at: S.NullOr(S.String),
           objective: S.NullOr(S.String),
           purchase_value: S.Number,
           purchases: S.Number,
@@ -825,7 +1024,7 @@ function __c4(j: number): any {
           return_on_ad_spend: S.Number,
           schedule_value: S.Number,
           schedules: S.Number,
-          special_ad_categories: __S(35, __c4, 3),
+          special_ad_categories: __S(73, __c4, 9),
           spend: S.Number,
           spend_currency: S.NullOr(S.String),
           starts_at: S.NullOr(S.String),
@@ -855,10 +1054,11 @@ function __c5(j: number): any {
           budget_optimization: S.optional(S.String),
           budget_type: S.optional(S.String),
           campaign_type: S.optional(S.String),
+          delivery_schedule: S.optional(S.NullOr(__S(70, __c4, 6))),
           desired_cost_per_result: S.optional(S.NullOr(S.Number)),
           ends_at: S.optional(S.String),
           objective: S.String,
-          special_ad_categories: S.optional(__S(35, __c4, 3)),
+          special_ad_categories: S.optional(__S(73, __c4, 9)),
           starts_at: S.optional(S.String),
           title: S.String,
           idempotency_key: S.optional(
@@ -900,7 +1100,7 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(64, __c8, 0),
+          data: __S(128, __c8, 0),
         }),
       ).annotate({ identifier: "DuplicateAdCampaignResponse" });
   }
@@ -908,7 +1108,7 @@ function __c7(j: number): any {
 function __c8(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(36, __c4, 4));
+      return S.Array(__S(74, __c4, 10));
   }
 }
 function __c9(j: number): any {
@@ -960,8 +1160,8 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(64, __c8, 0),
-          page_info: __S(81, __c10, 1),
+          data: __S(128, __c8, 0),
+          page_info: __S(161, __c10, 1),
         }),
       ).annotate({ identifier: "ListAdCampaignsResponse" });
   }

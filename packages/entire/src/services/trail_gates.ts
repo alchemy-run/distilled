@@ -77,10 +77,15 @@ export interface GetChangeGateSettingsRequest {
   /** Repo id: placement ULID or public repo_<group ULID> */
   repo_id: string;
 }
+/** Whether Changes can merge by themselves once their blocking gates pass: disabled (never), opt_in (Changes start with auto-merge off), opt_out (Changes a person creates start with it on). */
+export type GateSettingsResponseAutoMergePolicy = "disabled" | "opt_in" | "opt_out";
 export interface GateSettingsResponse {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
-  autoMergePolicy: string;
+  /** Whether auto-merge can be used in this repository: it is rolled out here and the repository is native. Clients show the auto-merge setting only when this is true. */
+  autoMergeAvailable: boolean;
+  /** Whether Changes can merge by themselves once their blocking gates pass: disabled (never), opt_in (Changes start with auto-merge off), opt_out (Changes a person creates start with it on). */
+  autoMergePolicy: GateSettingsResponseAutoMergePolicy;
   bypassPolicy: string;
   /** Whether merging a native Trail deletes its working branch by default. Applies to native (entiredb-hosted) Trails only: GitHub-backed Trails merge through GitHub, whose own auto-delete setting applies. */
   deleteBranchOnMerge: boolean;
@@ -193,7 +198,8 @@ export interface GateDefinitionOutputBody {
 export interface UpdateChangeGateSettingsRequest {
   /** Repo id: placement ULID or public repo_<group ULID> */
   repo_id: string;
-  autoMergePolicy?: string | undefined;
+  /** disabled, opt_in or opt_out; null means disabled. opt_in and opt_out are refused with 422 auto_merge_not_available unless autoMergeAvailable is true. Setting disabled switches auto-merge off on every Change of the repository. */
+  autoMergePolicy?: string | null | undefined;
   bypassPolicy?: string | undefined;
   /** Applies to native (entiredb-hosted) Trails only: GitHub-backed Trails merge through GitHub, whose own auto-delete setting applies. */
   deleteBranchOnMerge?: boolean | undefined;
@@ -478,6 +484,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          autoMergeAvailable: S.Boolean,
           autoMergePolicy: S.String,
           bypassPolicy: S.String,
           deleteBranchOnMerge: S.Boolean,
@@ -630,7 +637,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           repo_id: S.String.pipe(T.Label()),
-          autoMergePolicy: S.optional(S.String),
+          autoMergePolicy: S.optional(S.NullOr(S.String)),
           bypassPolicy: S.optional(S.String),
           deleteBranchOnMerge: S.optional(S.Boolean),
           forgeCheckRunEnabled: S.optional(S.Boolean),

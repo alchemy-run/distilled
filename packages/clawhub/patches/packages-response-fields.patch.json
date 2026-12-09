@@ -1,0 +1,243 @@
+{
+  "description": "Add undocumented wire fields observed live on 2026-12-04 across package and plugin endpoints under ResponseValidation.strict: PackageListResponse (`totalCount`), PackageCatalogItem (`categories`, `topics`, `icon`, `ownerImage`, `ownerOfficial`, `stats`, `featuredAt`), PackageResponsePackage (`_id`, `categories`, `topics`, `icon`, `latestReleaseId`, `scanStatus`, `templateInventory`), PackageVerification (`sourcePath`, `trustedOpenClawPlugin`), PackageVersionResponseVersion (`icon`, `pluginManifestSummary`, `aigAnalysis`, `skillSpectorAnalysis`, `endorAnalysis`, `templateInventory`), PackageSecurityResponse (`verdict`), and PackageSecurityResponseRelease (`endorAnalysis`).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#PackageListResponse/members/totalCount",
+      "value": {
+        "target": "smithy.api#Double",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#PackageStringList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#TemplateInventoryItem",
+      "value": {
+        "type": "structure",
+        "members": {
+          "kind": { "target": "smithy.api#String" },
+          "ref": { "target": "smithy.api#String" },
+          "source": { "target": "smithy.api#String" },
+          "version": {
+            "target": "smithy.api#String",
+            "traits": { "com.distilled.openapi#nullable": {} }
+          }
+        },
+        "traits": {
+          "com.distilled.openapi#additionalProperties": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#TemplateInventoryList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "ai.clawhub.api#TemplateInventoryItem"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#PackageCatalogItem/members/categories",
+      "value": {
+        "target": "ai.clawhub.api#PackageStringList",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#PackageCatalogItem/members/topics",
+      "value": {
+        "target": "ai.clawhub.api#PackageStringList",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#PackageCatalogItem/members/icon",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#PackageCatalogItem/members/ownerImage",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#PackageCatalogItem/members/ownerOfficial",
+      "value": {
+        "target": "smithy.api#Boolean",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#PackageCatalogItem/members/stats",
+      "value": {
+        "target": "ai.clawhub.api#PackageStats",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#PackageCatalogItem/members/featuredAt",
+      "value": {
+        "target": "smithy.api#Double",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#PackageResponsePackage/members/_id",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#PackageResponsePackage/members/categories",
+      "value": {
+        "target": "ai.clawhub.api#PackageStringList",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#PackageResponsePackage/members/topics",
+      "value": {
+        "target": "ai.clawhub.api#PackageStringList",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#PackageResponsePackage/members/icon",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#PackageResponsePackage/members/latestReleaseId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#PackageResponsePackage/members/scanStatus",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#PackageResponsePackage/members/templateInventory",
+      "value": {
+        "target": "ai.clawhub.api#TemplateInventoryList",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#PackageVerification/members/sourcePath",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#PackageVerification/members/trustedOpenClawPlugin",
+      "value": {
+        "target": "smithy.api#Boolean",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#PackageVersionResponseVersion/members/icon",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#PackageVersionResponseVersion/members/pluginManifestSummary",
+      "value": {
+        "target": "smithy.api#Document",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#PackageVersionResponseVersion/members/aigAnalysis",
+      "value": {
+        "target": "smithy.api#Document",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#PackageVersionResponseVersion/members/skillSpectorAnalysis",
+      "value": {
+        "target": "smithy.api#Document",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#PackageVersionResponseVersion/members/endorAnalysis",
+      "value": {
+        "target": "smithy.api#Document",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#PackageVersionResponseVersion/members/templateInventory",
+      "value": {
+        "target": "ai.clawhub.api#TemplateInventoryList",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#PackageSecurityResponse/members/verdict",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#PackageSecurityResponseRelease/members/endorAnalysis",
+      "value": {
+        "target": "smithy.api#Document",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    }
+  ]
+}

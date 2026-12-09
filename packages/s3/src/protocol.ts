@@ -436,9 +436,12 @@ const toHttpRequest = (
   // value -- except for services that reject it and require the real
   // payload hash (they reconstruct the canonical request from the body):
   // Glacier, SageMaker Runtime, AppConfig, API Gateway Management,
-  // Bedrock Runtime, IoT Data Plane, IoT Wireless, and Lambda.
+  // Bedrock Runtime, Bedrock AgentCore (InvokeAgentRuntime answers
+  // "The request signature we calculated does not match"), IoT Data Plane,
+  // IoT Wireless, and Lambda.
   const hasStreamingInput =
     resolvedRequest.hasStreamingInput === true &&
+    serviceSdkId !== "Bedrock AgentCore" &&
     serviceSdkId !== "Glacier" &&
     serviceSdkId !== "SageMaker Runtime" &&
     serviceSdkId !== "AppConfig" &&

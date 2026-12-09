@@ -205,7 +205,13 @@ export interface RefundTotals {
   resolution: CurrencyCents;
 }
 export type RefundStatus = "Pending" | "Invoiced" | "Settled" | "Failed";
-export type ReimbursementStatus = "Pending" | "Complete" | "Failure" | "Returned";
+export type ReimbursementStatus =
+  | "Pending"
+  | "Complete"
+  | "Failure"
+  | "Rejected"
+  | "Returned"
+  | "RolledBack";
 export type RefundSource = "Credits" | "Usdc" | "Settlement" | "None";
 export type RefundMethod =
   | "Card"
@@ -641,6 +647,7 @@ export type WebhookEventType =
   | "PIX Expiration"
   | "Payment Authorized"
   | "Payment Expiration"
+  | "Payment Reversed"
   | "Settled"
   | "Wire Initiated"
   | "USDC Payment Received"
@@ -726,6 +733,7 @@ export type PaymentProcessor =
   | "mock"
   | "shift4"
   | "greenlight"
+  | "netevia"
   | "nmi_direct"
   | "mvb"
   | "fifththird"
@@ -764,6 +772,7 @@ export interface GreenlightMerchantArgs {
   securityKey: string;
   mid: string;
 }
+export type NeteviaMerchantArgs = GreenlightMerchantArgs;
 export interface NuveiV1MerchantArgs {
   merchantId: string;
   merchantSiteId: string;
@@ -1202,6 +1211,7 @@ export interface CardSettings {
   threeDsChallengePreference: ThreeDsChallengePreference;
   enforce3DSWhenProtectionExempt: boolean;
   greenlightMerchantArgs?: GreenlightMerchantArgs | undefined;
+  neteviaMerchantArgs?: GreenlightMerchantArgs | undefined;
   nuveiV1MerchantArgs?: NuveiV1MerchantArgs | undefined;
   crbMerchantArgs?: CrbMerchantSettings | undefined;
   highnoteMerchantArgs?: HighnoteMerchantSettings | undefined;
@@ -1325,7 +1335,7 @@ export interface TierSettings {
   enabled: boolean;
 }
 /** Crypto pay-in providers, ordered by the merchant in edit settings (mirrors `CryptoPayoutProvider`). The first provider in the ordered list that supports a chosen chain/token services the payment. */
-export type CryptoPayinProvider = "glide" | "relay" | "flashnet";
+export type CryptoPayinProvider = "glide" | "relay" | "flashnet" | "solana_direct";
 export type CryptoPayInSettingsCryptoPayinProvidersList = Array<CryptoPayinProvider>;
 export interface CryptoPayInSettings {
   stables: TierSettings;
@@ -1344,6 +1354,7 @@ export interface CryptoPayInSettings {
   fixedFee?: Cents | undefined;
   enableStableDepositAddresses?: boolean | undefined;
   inlineCheckout?: boolean | undefined;
+  directSolanaUsdcEnabled?: boolean | undefined;
   /** Cap on the number of simultaneously-active customer pay-in passive deposit addresses for this merchant. Undefined = no cap. Paused addresses don't count against the cap. */
   maxActivePassiveAddresses?: number | undefined;
 }
@@ -1611,10 +1622,12 @@ export interface VerisoulSettings {
   enabled: boolean;
   riskThresholds: VerisoulRiskThresholds;
 }
-/** Per-merchant chargeback-fight enrollment. This is the only per-merchant dimension of the `shouldFight` flag: when `enabled` is false (or the settings are absent) `shouldFight` is always false for that merchant. The actual match rules (processor + protection decision) live in the global {@link ChargebackFightRuleset }, configured by ops on the Chargeback Ops page. */
-export interface ChargebackFightSettings {
-  /** Master enrollment switch. When false, shouldFight is always false. */
+export interface ChargebackFightVendorSettings {
   enabled: boolean;
+}
+export interface ChargebackFightSettings {
+  enabled: boolean;
+  justt?: ChargebackFightVendorSettings | undefined;
 }
 /** Card BINs declined at checkout before orchestration. Each entry is a 6-8 digit prefix or an inclusive equal-length range (`411100-411199`); see `BlockedBins`. */
 export type IMerchantStringBlockConfigBlockedBinsList = Array<string>;
@@ -2054,6 +2067,19 @@ export interface MpcMigrationTransfer {
   reason?: string | undefined;
 }
 export type MpcMigrationTransfersList = Array<MpcMigrationTransfer>;
+export type EditorType = "Coinflow" | "Merchant" | "System" | "Isv";
+export interface MerchantEditor {
+  editor: string;
+  editorType: EditorType;
+  /** `merchantId` of the ISV whose credentials made the change, for an ISV write or an embed session. May be a grandparent of the merchant changed. */
+  parentMerchantId?: string | undefined;
+  /** `publicUuid` of the API key the change was made with. */
+  apiKeyId?: string | undefined;
+  /** A Coinflow admin acting through merchant impersonation. */
+  impersonated?: boolean | undefined;
+  ipAddress: string;
+  userAgent?: string | undefined;
+}
 export interface MpcMigration {
   status: MpcMigrationStatus;
   priorAddress: string;
@@ -2063,6 +2089,9 @@ export interface MpcMigration {
   transfers?: MpcMigrationTransfersList | undefined;
   completedAt?: string | undefined;
   reason?: string | undefined;
+  /** Email of the dashboard user given signer access to the new Turnkey wallet */
+  grantAccessTo?: string | undefined;
+  startedBy?: MerchantEditor | undefined;
 }
 export interface MerchantBankSettlementOptions {
   token: string | Redacted.Redacted<string>;
@@ -2142,6 +2171,8 @@ export interface IMerchantStringRiskControls {
 export interface MerchantSsoSettings {
   requireSso: boolean;
 }
+/** IPs/CIDRs allowed to use merchant dashboard sessions. Empty or unset means no restriction. */
+export type IMerchantStringDashboardAllowedIpsList = Array<string>;
 /** The zones a merchant can save as their statement timezone. */
 export type StatementTimezone =
   | "UTC"
@@ -2276,6 +2307,8 @@ export interface IMerchantString {
   firstPartyPayoutOverrides?: IMerchantStringFirstPartyPayoutOverrides | undefined;
   maxTransactionAmount?: Cents | undefined;
   minTransactionAmount?: Cents | undefined;
+  /** Sandbox-only per-purchase cap; when unset, the SandboxPurchaseLimitCents platform config applies. */
+  sandboxPurchaseLimit?: Cents | null | undefined;
   refundBalanceLimit: Cents;
   parent?: string | undefined;
   /** Set on a parent: lets its submerchants' customers inherit each other's fraud-control overrides. */
@@ -2331,6 +2364,8 @@ export interface IMerchantString {
   riskControls?: IMerchantStringRiskControls | undefined;
   acceptedToS?: boolean | undefined;
   ssoSettings?: MerchantSsoSettings | undefined;
+  /** IPs/CIDRs allowed to use merchant dashboard sessions. Empty or unset means no restriction. */
+  dashboardAllowedIps?: IMerchantStringDashboardAllowedIpsList | undefined;
   chargebackFeeCents?: number | undefined;
   /** Opt in to daily statements. Beta-gated per merchant rather than fleet-wide: `wallet_movements` sorts on `tokenAccount` and partitions by month, so a daily query prunes to the same partition a monthly one does and costs about the same -- fleet-wide daily is ~30x today's warehouse load until a per-day rollup exists. */
   dailyStatementsEnabled?: boolean | undefined;
@@ -2355,7 +2390,6 @@ export type ICustomerStringMerchant = string | IMerchantString;
 export type FailedAttemptSetting = "Standard" | "Exempt";
 export type CustomerVerificationSetting = "Enforced" | "Exempt";
 export type OverrideMethodCustomerOverride = "customer_override";
-export type EditorType = "Coinflow" | "Merchant" | "System" | "Isv";
 export interface CustomerOverrideAuditLog {
   reason: OverrideMethodCustomerOverride;
   editor?: string | undefined;
@@ -3321,7 +3355,7 @@ export interface IPayPalPaymentInfo {
   decidedByInternalModels?: boolean | undefined;
   /** True when the payment was charged against a vaulted PayPal account. */
   vaulted?: boolean | undefined;
-  /** FraudNet client metadata ID collected on the checkout page and sent to PayPal as the PayPal-Client-Metadata-Id header on the vaulted order. */
+  /** FraudNet client metadata ID from the checkout page, sent to PayPal as the PayPal-Client-Metadata-Id header on Create Order, Authorize and Capture. */
   clientMetadataId?: string | undefined;
 }
 export type VenmoPaymentStatus =
@@ -3360,7 +3394,7 @@ export interface IVenmoPaymentInfo {
   authCode?: string | undefined;
   /** True when the payment was charged against a vaulted Venmo account. */
   vaulted?: boolean | undefined;
-  /** FraudNet client metadata ID collected on the checkout page and sent to PayPal as the PayPal-Client-Metadata-Id header on the vaulted order. */
+  /** FraudNet client metadata ID from the checkout page, sent to PayPal as the PayPal-Client-Metadata-Id header on Create Order, Authorize and Capture. */
   clientMetadataId?: string | undefined;
   sandboxSimulations?: IPayPalPaymentInfoSandboxSimulations | undefined;
 }
@@ -3415,6 +3449,12 @@ export type CryptoPaymentStatus =
   | "EXPIRED"
   | "REFUNDED";
 export interface IPaymentStringCryptoInfo {
+  /** Last block height at which `blockhash` can still land. */
+  lastValidBlockHeight?: number | undefined;
+  /** Blockhash a built-but-unsubmitted transaction was pinned to. */
+  blockhash?: string | undefined;
+  /** The merchant wallet a non-custodial transfer paid straight into. */
+  destinationWallet?: string | undefined;
   /** Lightning flexible-amount payment: checkout omitted a subtotal, so a zero-amount invoice was issued and `totals` start at 0. The settlement webhook backfills the real amount (from `amountOutUsd`) and fees. */
   flexibleAmount?: boolean | undefined;
   tier?: CryptoTiers | undefined;
@@ -3611,7 +3651,18 @@ export interface CustomerUsdcTransferDataV2 {
   signature: string;
 }
 export type KytAlertStatus = "open" | "blocked";
+export interface PaymentRefundFailureString {
+  refundId: string;
+  reason: string;
+  failedAt: string;
+}
+/** Refunds whose amount was rolled back off this payment. */
+export type IPaymentStringRefundInfoFailuresList = Array<PaymentRefundFailureString>;
 export interface IPaymentStringRefundInfo {
+  /** Refunds whose amount was rolled back off this payment. */
+  failures?: IPaymentStringRefundInfoFailuresList | undefined;
+  /** The rail status before the first refund, restored once rolled-back refunds take the refunded amount back to zero. Absent when refundInfo predates it, which leaves those payments out of rollback. */
+  statusBeforeRefunds?: string | undefined;
   count: number;
   refundedAt: string;
   amount: CurrencyCents;
@@ -3629,10 +3680,10 @@ export interface EntityTag {
   coinflowEntity: CoinflowEntity;
 }
 export type CustomerRiskActionSource = "rule" | "manual";
-export type IPaymentSightlineBlockRuleIdsList = Array<string>;
-export interface IPaymentSightlineBlock {
+export type IPaymentVisionBlockRuleIdsList = Array<string>;
+export interface IPaymentVisionBlock {
   source: CustomerRiskActionSource;
-  ruleIds: IPaymentSightlineBlockRuleIdsList;
+  ruleIds: IPaymentVisionBlockRuleIdsList;
 }
 export interface IPaymentStringVendorTransferExternalItems {
   signature?: string | undefined;
@@ -3703,7 +3754,7 @@ export interface IPaymentString {
   /** Browser-captured geolocation at the time of the request, when the caller supplied one. Stored independently of payment method so the merchant dashboard can render a map for any purchase type. `resolved*` fields are populated when the GEOLOCATION enforcement step happened to reverse- geocode the coordinates -- they're a free piggyback on the lock cache, not a guarantee. */
   userLocation?: IPaymentStringUserLocation | undefined;
   entityTag?: EntityTag | undefined;
-  sightlineBlock?: IPaymentSightlineBlock | undefined;
+  visionBlock?: IPaymentVisionBlock | undefined;
   vendorTransfer?: IPaymentStringVendorTransfer | undefined;
   feesInvoicedPeriod?: string | undefined;
   /** Set at settlement when the payment carries FeePayerMode.Invoice fees (totals.invoiced*Fees): the Accruing invoice the fees were attached to. Mirrors the refund/chargeback invoicing pattern -- presence of invoiceId marks the fees as billed. */
@@ -3713,18 +3764,6 @@ export interface IPaymentString {
 }
 export type IRefundPayment = string | IPaymentString;
 export type RefundReason = "userCancellation" | "failedFulfillment" | "buyerFraud" | "other";
-export interface MerchantEditor {
-  editor: string;
-  editorType: EditorType;
-  /** `merchantId` of the ISV whose credentials made the change, for an ISV write or an embed session. May be a grandparent of the merchant changed. */
-  parentMerchantId?: string | undefined;
-  /** `publicUuid` of the API key the change was made with. */
-  apiKeyId?: string | undefined;
-  /** A Coinflow admin acting through merchant impersonation. */
-  impersonated?: boolean | undefined;
-  ipAddress: string;
-  userAgent?: string | undefined;
-}
 export type RefundDenominationType = "usd" | "token";
 export interface CryptoRefundInfo {
   refundTransactionHash?: string | undefined;
@@ -3736,6 +3775,19 @@ export interface CryptoRefundInfo {
   denominationType: RefundDenominationType;
 }
 export type WalletDebitStatus = "pending" | "success" | "failed";
+/** Why a reimbursement attempt failed; picks the retry schedule. */
+export type RefundFailureCode =
+  | "Transient"
+  | "InsufficientFunds"
+  | "NotYetSettled"
+  | "ProviderDeclined"
+  | "InvalidDestination"
+  | "Unknown";
+export interface RefundRetry {
+  attempt: number;
+  total: number;
+  nextRetryAt: string;
+}
 export interface IRefund {
   _id: string;
   totals: RefundTotals;
@@ -3762,6 +3814,10 @@ export interface IRefund {
   walletDebitTxHash?: string | undefined;
   returnSignature?: string | undefined;
   movementSeq?: number | undefined;
+  idempotencyVersion?: number | undefined;
+  ambiguousAttempt?: boolean | undefined;
+  failureCode?: RefundFailureCode | undefined;
+  retry?: RefundRetry | undefined;
 }
 export type GetRefundsViaPaymentIdResponseBodyList = Array<IRefund>;
 export type GetRefundsViaPaymentIdResponse = GetRefundsViaPaymentIdResponseBodyList;
@@ -3882,6 +3938,8 @@ export type IMerchantMongooseTypesObjectIdPersonaKycTemplateOverridesList =
   Array<PersonaKycTemplateOverride>;
 export type IMerchantMongooseTypesObjectIdCheckbookSettings = IMerchantStringCheckbookSettings;
 export type IMerchantMongooseTypesObjectIdRiskControls = IMerchantStringRiskControls;
+/** IPs/CIDRs allowed to use merchant dashboard sessions. Empty or unset means no restriction. */
+export type IMerchantMongooseTypesObjectIdDashboardAllowedIpsList = Array<string>;
 export type IMerchantMongooseTypesObjectIdChargebackEmailsList = Array<string>;
 export type IMerchantMongooseTypesObjectIdFraudEmailsList = Array<string>;
 export type IMerchantMongooseTypesObjectIdProcessing = IMerchantStringProcessing;
@@ -3980,6 +4038,8 @@ export interface IMerchantMongooseTypesObjectId {
   firstPartyPayoutOverrides?: IMerchantMongooseTypesObjectIdFirstPartyPayoutOverrides | undefined;
   maxTransactionAmount?: Cents | undefined;
   minTransactionAmount?: Cents | undefined;
+  /** Sandbox-only per-purchase cap; when unset, the SandboxPurchaseLimitCents platform config applies. */
+  sandboxPurchaseLimit?: Cents | null | undefined;
   refundBalanceLimit: Cents;
   parent?: string | undefined;
   /** Set on a parent: lets its submerchants' customers inherit each other's fraud-control overrides. */
@@ -4037,6 +4097,8 @@ export interface IMerchantMongooseTypesObjectId {
   riskControls?: IMerchantStringRiskControls | undefined;
   acceptedToS?: boolean | undefined;
   ssoSettings?: MerchantSsoSettings | undefined;
+  /** IPs/CIDRs allowed to use merchant dashboard sessions. Empty or unset means no restriction. */
+  dashboardAllowedIps?: IMerchantMongooseTypesObjectIdDashboardAllowedIpsList | undefined;
   chargebackFeeCents?: number | undefined;
   /** Opt in to daily statements. Beta-gated per merchant rather than fleet-wide: `wallet_movements` sorts on `tokenAccount` and partitions by month, so a daily query prunes to the same partition a monthly one does and costs about the same -- fleet-wide daily is ~30x today's warehouse load until a per-day rollup exists. */
   dailyStatementsEnabled?: boolean | undefined;
@@ -4189,7 +4251,18 @@ export interface ISubscriptionMongooseTypesObjectId {
 }
 export type IPaymentMongooseTypesObjectIdSubscription = string | ISubscriptionMongooseTypesObjectId;
 export type IPaymentMongooseTypesObjectIdDestination = string | MultipleDestination;
-export type IPaymentMongooseTypesObjectIdRefundInfo = IPaymentStringRefundInfo;
+export type PaymentRefundFailureMongooseTypesObjectId = PaymentRefundFailureString;
+/** Refunds whose amount was rolled back off this payment. */
+export type IPaymentMongooseTypesObjectIdRefundInfoFailuresList = Array<PaymentRefundFailureString>;
+export interface IPaymentMongooseTypesObjectIdRefundInfo {
+  /** Refunds whose amount was rolled back off this payment. */
+  failures?: IPaymentMongooseTypesObjectIdRefundInfoFailuresList | undefined;
+  /** The rail status before the first refund, restored once rolled-back refunds take the refunded amount back to zero. Absent when refundInfo predates it, which leaves those payments out of rollback. */
+  statusBeforeRefunds?: string | undefined;
+  count: number;
+  refundedAt: string;
+  amount: CurrencyCents;
+}
 /** Browser-captured geolocation at the time of the request, when the caller supplied one. Stored independently of payment method so the merchant dashboard can render a map for any purchase type. `resolved*` fields are populated when the GEOLOCATION enforcement step happened to reverse- geocode the coordinates -- they're a free piggyback on the lock cache, not a guarantee. */
 export type IPaymentMongooseTypesObjectIdUserLocation = IPaymentStringUserLocation;
 export type IPaymentMongooseTypesObjectIdVendorTransferExternalItems =
@@ -4254,12 +4327,12 @@ export interface IPaymentMongooseTypesObjectId {
   fundsReturnedAt?: string | undefined;
   /** Set by the capture write, which only matches while this is absent */
   capturedAt?: string | undefined;
-  refundInfo?: IPaymentStringRefundInfo | undefined;
+  refundInfo?: IPaymentMongooseTypesObjectIdRefundInfo | undefined;
   movementSeq?: number | undefined;
   /** Browser-captured geolocation at the time of the request, when the caller supplied one. Stored independently of payment method so the merchant dashboard can render a map for any purchase type. `resolved*` fields are populated when the GEOLOCATION enforcement step happened to reverse- geocode the coordinates -- they're a free piggyback on the lock cache, not a guarantee. */
   userLocation?: IPaymentStringUserLocation | undefined;
   entityTag?: EntityTag | undefined;
-  sightlineBlock?: IPaymentSightlineBlock | undefined;
+  visionBlock?: IPaymentVisionBlock | undefined;
   vendorTransfer?: IPaymentMongooseTypesObjectIdVendorTransfer | undefined;
   feesInvoicedPeriod?: string | undefined;
   invoiceId?: string | undefined;
@@ -4276,6 +4349,10 @@ export type RefundsPaymentPaymentIdGetResponsesContentApplicationJsonSchemaCusto
   | string
   | ICustomerMongooseTypesObjectId;
 export interface RefundGetRefundViaPaymentIdResponse200 {
+  retry?: RefundRetry | undefined;
+  failureCode?: RefundFailureCode | undefined;
+  ambiguousAttempt?: boolean | undefined;
+  idempotencyVersion?: number | undefined;
   movementSeq?: number | undefined;
   returnSignature?: string | undefined;
   walletDebitTxHash?: string | undefined;
@@ -4480,6 +4557,10 @@ function __c2(j: number): any {
           walletDebitTxHash: S.optional(S.String),
           returnSignature: S.optional(S.String),
           movementSeq: S.optional(S.Number),
+          idempotencyVersion: S.optional(S.Number),
+          ambiguousAttempt: S.optional(S.Boolean),
+          failureCode: S.optional(S.String),
+          retry: S.optional(__S(14, __c3, 2)),
         }),
       ).annotate({ identifier: "IRefund" });
     case 2:
@@ -4516,6 +4597,14 @@ function __c3(j: number): any {
           denominationType: S.String,
         }),
       ).annotate({ identifier: "CryptoRefundInfo" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          attempt: S.Number,
+          total: S.Number,
+          nextRetryAt: S.String,
+        }),
+      ).annotate({ identifier: "RefundRetry" });
   }
 }
 function __c4(j: number): any {
@@ -4529,6 +4618,10 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          retry: S.optional(__S(14, __c3, 2)),
+          failureCode: S.optional(S.String),
+          ambiguousAttempt: S.optional(S.Boolean),
+          idempotencyVersion: S.optional(S.Number),
           movementSeq: S.optional(S.Number),
           returnSignature: S.optional(S.String),
           walletDebitTxHash: S.optional(S.String),

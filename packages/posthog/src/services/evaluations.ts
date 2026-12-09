@@ -805,13 +805,16 @@ export interface GetEvaluationsBackfillRequest {
   /** A UUID string identifying this evaluation backfill. */
   id: string;
 }
+export type GetEvaluationsOverviewRequestAttention = "any" | "errored" | "silent" | "worse";
 export type GetEvaluationsOverviewRequestEvaluationIdsList = Array<string>;
 export interface GetEvaluationsOverviewRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
-  /** Start of the period: a date for the whole day in the project's timezone, or an ISO 8601 datetime. Defaults to 13 days before `date_to`. */
+  /** Only the evaluations that need attention: any for at least one reason, or errored, silent (no results in the period) or worse (results got worse than the previous period). The totals cover only those evaluations, and the attention counts still cover the whole scope. * `any` - Any * `errored` - Errored * `silent` - Silent * `worse` - Worse */
+  attention?: GetEvaluationsOverviewRequestAttention | (string & {}) | undefined;
+  /** Start of the period: a date for the whole day in the project's timezone, an ISO 8601 datetime, or a relative date such as `-7d` or `mStart` for the whole day it falls on. Without `date_to`, `-24h` is the exact 24 hours up to the current minute and `-7d` the 7 whole days up to and including today. `all` is refused as too long. Defaults to 13 days before `date_to`. */
   date_from?: string | undefined;
-  /** End of the period: a date includes that whole day, a datetime is an exclusive instant. Defaults to today. */
+  /** End of the period: a date or a relative date includes that whole day, a datetime is an exclusive instant. Defaults to today. */
   date_to?: string | undefined;
   /** Only these evaluations. Defaults to every evaluation the user can see. */
   evaluation_ids?: GetEvaluationsOverviewRequestEvaluationIdsList | undefined;
@@ -929,7 +932,10 @@ export interface EvaluationResult {
   bucketStatus: EvaluationResultBucketStatusList;
   /** Key of the category a categorical evaluation's trend follows. */
   trackedCategory: string | null;
+  /** Position in the default urgency order: errored, then worse by how much worse, then silent, then running evaluations by graded volume, then disabled ones and ones without results. 0 is the most urgent. */
+  urgencyRank: number;
 }
+/** The evaluations in the scope, only those that match the attention filter when one is set. */
 export type EvaluationsOverviewEvaluationsList = Array<EvaluationResult>;
 /** The same figure for both periods, over only the evaluations with results in both. */
 export interface PeriodComparison {
@@ -964,6 +970,14 @@ export interface PassRateOverview {
   /** Median pass rate in each period, over evaluations with results in both. Null when none has. */
   medianComparison: PeriodComparison | null;
 }
+/** How many evaluations in the scope need attention, before the attention filter applies. */
+export interface AttentionCounts {
+  /** Evaluations with at least one attention reason. */
+  needsAttention: number;
+  errored: number;
+  silent: number;
+  worse: number;
+}
 export interface EvaluationsOverview {
   /** Start of the period, in the project's timezone. */
   start: string;
@@ -976,38 +990,48 @@ export interface EvaluationsOverview {
   interval: EvaluationsOverviewIntervalEnum;
   /** Start of each bucket, in the project's timezone. Every series is aligned with it. The first bucket can start before `start`. */
   buckets: EvaluationsOverviewBucketsList;
+  /** The evaluations in the scope, only those that match the attention filter when one is set. */
   evaluations: EvaluationsOverviewEvaluationsList;
-  /** Totals over every evaluation's results in the period, paused ones included. */
+  /** Totals over the listed evaluations' results in the period, paused ones included. */
   totals: OverviewTotals;
   passRateOverview: PassRateOverview;
+  attentionCounts: AttentionCounts;
 }
-export type GetEvaluationsRunRequestOutcome = "passed" | "failed";
+export type GetEvaluationsRunRequestOutcome = "passed" | "failed" | "not_applicable";
 export interface GetEvaluationsRunRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   /** A UUID string identifying this evaluation. */
   id: string;
-  /** Start of the period: a date for the whole day in the project's timezone, or an ISO 8601 datetime. Defaults to 13 days before `date_to`. */
+  /** Start of the period: a date for the whole day in the project's timezone, an ISO 8601 datetime, or a relative date such as `-7d` or `mStart` for the whole day it falls on. Without `date_to`, `-24h` is the exact 24 hours up to the current minute and `-7d` the 7 whole days up to and including today. `all` is refused as too long. Defaults to 13 days before `date_to`. */
   date_from?: string | undefined;
-  /** End of the period: a date includes that whole day, a datetime is an exclusive instant. Defaults to today. */
+  /** End of the period: a date or a relative date includes that whole day, a datetime is an exclusive instant. Defaults to today. */
   date_to?: string | undefined;
   /** How many runs to return, newest first. */
   limit?: number | undefined;
-  /** Only runs with this outcome under the evaluation's passing rule. Without it, every graded run, including scored, categorized and sentiment runs. An evaluation without a passing rule rejects this filter with a 400. * `passed` - Passed * `failed` - Failed */
+  /** Only runs with this outcome. passed and failed follow the evaluation's passing rule, and an evaluation without one rejects them with a 400. not_applicable is the runs the evaluator found do not apply, for any evaluation. Without it, every graded run, including scored, categorized and sentiment runs, and no not applicable runs. * `passed` - Passed * `failed` - Failed * `not_applicable` - Not applicable */
   outcome?: GetEvaluationsRunRequestOutcome | (string & {}) | undefined;
   /** Skip the result cached for the last five minutes and compute it again. */
   refresh?: boolean | undefined;
 }
-export type EvaluationRunOutcome = "passed" | "failed";
+export type EvaluationRunOutcome = "passed" | "failed" | "not_applicable";
+/** The category keys a categorical run chose. Empty for other runs. */
+export type EvaluationRunCategoriesList = Array<string>;
 export interface EvaluationRun {
   timestamp: string;
-  /** Null when the evaluation has no passing rule, or the run was not graded by it. */
+  /** not_applicable when the evaluator found the run does not apply. Null when the evaluation has no passing rule, or the run was not graded by it. */
   outcome: EvaluationRunOutcome | null;
   /** The evaluator's reasoning, cut to about 1,000 characters. */
   reasoning: string | null;
   /** The generation the run graded. Null for trace and session runs. */
   targetEventId: string | null;
   traceId: string | null;
+  /** The score a numeric run gave. Null for other runs. */
+  score: number | null;
+  /** The category keys a categorical run chose. Empty for other runs. */
+  categories: EvaluationRunCategoriesList;
+  /** The label a sentiment run gave. Null for other runs. */
+  sentiment: string | null;
 }
 /** Newest first. */
 export type EvaluationRunsResultsList = Array<EvaluationRun>;
@@ -1020,9 +1044,9 @@ export interface GetEvaluationsScoreDistributionRequest {
   project_id: string;
   /** A UUID string identifying this evaluation. */
   id: string;
-  /** Start of the period: a date for the whole day in the project's timezone, or an ISO 8601 datetime. Defaults to 13 days before `date_to`. */
+  /** Start of the period: a date for the whole day in the project's timezone, an ISO 8601 datetime, or a relative date such as `-7d` or `mStart` for the whole day it falls on. Without `date_to`, `-24h` is the exact 24 hours up to the current minute and `-7d` the 7 whole days up to and including today. `all` is refused as too long. Defaults to 13 days before `date_to`. */
   date_from?: string | undefined;
-  /** End of the period: a date includes that whole day, a datetime is an exclusive instant. Defaults to today. */
+  /** End of the period: a date or a relative date includes that whole day, a datetime is an exclusive instant. Defaults to today. */
   date_to?: string | undefined;
   /** Skip the result cached for the last five minutes and compute it again. */
   refresh?: boolean | undefined;
@@ -1550,7 +1574,7 @@ export const getEvaluationsOverview: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c8, 0) as any as S.Schema<GetEvaluationsOverviewRequest>,
-  output: __S(141, __c8, 13) as any as S.Schema<EvaluationsOverview>,
+  output: __S(142, __c8, 14) as any as S.Schema<EvaluationsOverview>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1560,7 +1584,7 @@ export const getEvaluationsOverview: API.OperationMethod<
 }));
 
 export type GetEvaluationsRunError = BadRequest | PosthogOpError;
-/** One evaluation's latest graded runs in a period, newest first, optionally only the passed or failed ones. */
+/** One evaluation's latest runs in a period, newest first, optionally only the passed, failed or N/A ones. */
 export const getEvaluationsRun: API.OperationMethod<
   GetEvaluationsRunRequest,
   EvaluationRuns,
@@ -1856,6 +1880,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          attention: S.optional(S.String.pipe(T.Query())),
           date_from: S.optional(S.String.pipe(T.Query())),
           date_to: S.optional(S.String.pipe(T.Query())),
           evaluation_ids: S.optional(__S(368, __c23, 0).pipe(T.Query())),
@@ -1910,6 +1935,7 @@ function __c8(j: number): any {
           attentionReasons: __S(144, __c9, 0),
           bucketStatus: __S(144, __c9, 0),
           trackedCategory: S.NullOr(S.String),
+          urgencyRank: S.Number,
         }),
       ).annotate({ identifier: "EvaluationResult" });
     case 6:
@@ -1959,6 +1985,15 @@ function __c8(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
+          needsAttention: S.Number,
+          errored: S.Number,
+          silent: S.Number,
+          worse: S.Number,
+        }),
+      ).annotate({ identifier: "AttentionCounts" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
           start: S.String,
           end: S.String,
           previousStart: S.String,
@@ -1968,6 +2003,7 @@ function __c8(j: number): any {
           evaluations: __S(134, __c8, 6),
           totals: __S(137, __c8, 9),
           passRateOverview: __S(140, __c8, 12),
+          attentionCounts: __S(141, __c8, 13),
         }),
       ).annotate({ identifier: "EvaluationsOverview" });
   }
@@ -2006,6 +2042,9 @@ function __c10(j: number): any {
           reasoning: S.NullOr(S.String),
           targetEventId: S.NullOr(S.String),
           traceId: S.NullOr(S.String),
+          score: S.NullOr(S.Number),
+          categories: __S(368, __c23, 0),
+          sentiment: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "EvaluationRun" });
     case 2:

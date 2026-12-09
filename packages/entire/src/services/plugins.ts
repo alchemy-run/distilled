@@ -26,6 +26,59 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
+/** The permissions validate returned, as the user was shown them, as resource:access. A list that no longer matches answers 409. Omitted accepts them as they stand */
+export type ConnectPluginTemplateRequestAcceptedPermissionsList = Array<string>;
+/** Public repository ids (repo_<ULID>) when repository_selection is selected */
+export type ConnectPluginTemplateRequestRepositoryIdsList = Array<string>;
+/** All repositories in the project, or only repository_ids */
+export type ConnectPluginTemplateRequestRepositorySelection = "all" | "selected";
+export interface ConnectPluginTemplateRequest {
+  /** The template's slug */
+  template: string;
+  /** The permissions validate returned, as the user was shown them, as resource:access. A list that no longer matches answers 409. Omitted accepts them as they stand */
+  accepted_permissions?: ConnectPluginTemplateRequestAcceptedPermissionsList | undefined;
+  /** The connect token the consent page showed */
+  connect_token: string | Redacted.Redacted<string>;
+  /** Entire project that owns the instance and installs it */
+  project_id: string;
+  /** Public repository ids (repo_<ULID>) when repository_selection is selected */
+  repository_ids?: ConnectPluginTemplateRequestRepositoryIdsList | undefined;
+  /** All repositories in the project, or only repository_ids */
+  repository_selection: ConnectPluginTemplateRequestRepositorySelection | (string & {});
+}
+/** Opaque output from the selected static plugin profile */
+export type ConnectPluginTemplateOutputBodyProfileMap = { [key: string]: unknown | undefined };
+export type PluginProjectForge = "entire" | "github";
+export interface PluginProject {
+  forge: PluginProjectForge;
+  id: string;
+  name: string;
+  [key: string]: unknown;
+}
+export interface ConnectPluginTemplateOutputBody {
+  /** A URL to the JSON Schema for this object. */
+  _schema?: string | undefined;
+  /** Provider account for this installation (ins-<ulid>) */
+  account: string;
+  /** Installation id (ins_<ULID>) the plugin stores */
+  installation_id: string;
+  /** Web app page where the customer manages a project installation */
+  manage_url?: string | undefined;
+  /** The project's owning org, when it has one */
+  org_id?: string | undefined;
+  /** The instance's id (plugin_<ULID>) */
+  plugin_id: string;
+  /** The instance's slug */
+  plugin_slug: string;
+  /** Opaque output from the selected static plugin profile */
+  profile: ConnectPluginTemplateOutputBodyProfileMap;
+  project?: PluginProject | undefined;
+  /** Entire project the installation belongs to */
+  project_id?: string | undefined;
+  /** all or selected */
+  repository_selection?: string | undefined;
+  [key: string]: unknown;
+}
 /** The plugin's permissions as the user was shown them, as resource:access. A list that no longer matches the plugin answers 409. Omitted accepts the plugin's permissions as they stand */
 export type CreatePluginInstallationRequestAcceptedPermissionsList = Array<string>;
 /** Public repository ids (repo_<ULID>) when repository_selection is selected */
@@ -55,13 +108,6 @@ export interface CreatePluginInstallationRequest {
 }
 /** Opaque output from the selected static plugin profile */
 export type PluginInstallationProfileMap = { [key: string]: unknown | undefined };
-export type PluginProjectForge = "entire" | "github";
-export interface PluginProject {
-  forge: PluginProjectForge;
-  id: string;
-  name: string;
-  [key: string]: unknown;
-}
 export interface PluginInstallation {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
@@ -109,7 +155,7 @@ export type CreatePluginRegistrationRequestOauthRedirectUrisList = Array<string>
 export type CreatePluginRegistrationRequestPermissionsList = Array<string>;
 /** Exact redirect_uri values an install may return its receipt to. */
 export type CreatePluginRegistrationRequestPostInstallUrlsList = Array<string>;
-/** PEM-encoded Ed25519 public keys that sign the plugin's tokens. */
+/** PEM-encoded public keys that sign the plugin's tokens. Ed25519 keys sign EdDSA. RSA keys of 3072 to 8192 bits, exponent 65537, sign RS256, RS384, RS512, PS256, PS384 or PS512. ML-DSA-87 keys sign ML-DSA-87. */
 export type CreatePluginRegistrationRequestPublicKeysList = Array<string>;
 export interface CreatePluginRegistrationRequest {
   description?: string | undefined;
@@ -136,7 +182,7 @@ export interface CreatePluginRegistrationRequest {
   permissions: CreatePluginRegistrationRequestPermissionsList;
   /** Exact redirect_uri values an install may return its receipt to. */
   post_install_urls?: CreatePluginRegistrationRequestPostInstallUrlsList | undefined;
-  /** PEM-encoded Ed25519 public keys that sign the plugin's tokens. */
+  /** PEM-encoded public keys that sign the plugin's tokens. Ed25519 keys sign EdDSA. RSA keys of 3072 to 8192 bits, exponent 65537, sign RS256, RS384, RS512, PS256, PS384 or PS512. ML-DSA-87 keys sign ML-DSA-87. */
   public_keys?: CreatePluginRegistrationRequestPublicKeysList | undefined;
   /** aud claim of core's install receipts: urn:entire:plugin:<slug>, or an older plugin's own value. Omit to keep, or set the standard. */
   receipt_audience?: string | undefined;
@@ -157,68 +203,8 @@ export type PluginRegistrationOauthRedirectUrisList = Array<string>;
 export type PluginRegistrationPermissionsList = Array<string>;
 /** Exact redirect_uri values an install may return its receipt to. */
 export type PluginRegistrationPostInstallUrlsList = Array<string>;
-/** PEM-encoded Ed25519 public keys that sign the plugin's tokens. */
+/** PEM-encoded public keys that sign the plugin's tokens. Ed25519 keys sign EdDSA. RSA keys of 3072 to 8192 bits, exponent 65537, sign RS256, RS384, RS512, PS256, PS384 or PS512. ML-DSA-87 keys sign ML-DSA-87. */
 export type PluginRegistrationPublicKeysList = Array<string>;
-export interface PluginRegistration {
-  /** A URL to the JSON Schema for this object. */
-  _schema?: string | undefined;
-  description?: string | undefined;
-  /** Event groups the webhook receives. Omit on create for installation events only. A replace that omits it keeps them. */
-  event_groups?: PluginRegistrationEventGroupsList | undefined;
-  /** plugin_ followed by a ULID. */
-  id: string;
-  /** HTTPS URL that Install in Entire's catalog opens, so the plugin starts the install. May be a deep link. Empty installs directly. */
-  install_url?: string | undefined;
-  /** Projects that can install the plugin. */
-  installable_by: PluginRegistrationInstallableBy;
-  /** iss claim of the plugin's tokens: urn:entire:plugin:<slug>, or an older plugin's own value. Omit to keep, or set the standard. */
-  issuer?: string | undefined;
-  /** HTTPS URL serving the keys that sign the plugin's tokens. Core fetches a new value before saving it. */
-  jwks_url?: string | undefined;
-  /** Platform-managed catalog level. Requires installable_by any unless unlisted. */
-  listing: PluginRegistrationListing;
-  /** Logo for dark backgrounds, as logo_url. A replace that omits it keeps the stored one. Empty shows logo_url on dark. */
-  logo_dark_url?: string | undefined;
-  /** HTTPS URL, or a path on the web app's origin. */
-  logo_url: string;
-  name: string;
-  /** Exact redirect_uri values of the plugin's user OAuth flow. Empty means the plugin is not an OAuth client. */
-  oauth_redirect_uris?: PluginRegistrationOauthRedirectUrisList | undefined;
-  /** Project that publishes the plugin. */
-  owner_project_id: string;
-  /** Accesses a project installation's token carries, such as contents:read. */
-  permissions: PluginRegistrationPermissionsList;
-  /** Exact redirect_uri values an install may return its receipt to. */
-  post_install_urls?: PluginRegistrationPostInstallUrlsList | undefined;
-  /** PEM-encoded Ed25519 public keys that sign the plugin's tokens. */
-  public_keys?: PluginRegistrationPublicKeysList | undefined;
-  /** aud claim of core's install receipts: urn:entire:plugin:<slug>, or an older plugin's own value. Omit to keep, or set the standard. */
-  receipt_audience?: string | undefined;
-  /** Repositories one installation may create in a rolling 24 hours. 0 uses the default of 100. */
-  repo_create_daily_limit?: number | undefined;
-  /** Permanent URL name. The plugin's tokens and webhook deliveries carry it, so a replace must repeat it. */
-  slug: string;
-  /** HTTPS URL receiving the plugin's event deliveries. Empty delivers nothing. */
-  webhook_url?: string | undefined;
-}
-export interface DeletePluginInstallationRequest {
-  /** Plugin installation profile */
-  plugin: string;
-  /** Plugin installation id */
-  id: string;
-}
-export interface DeletePluginInstallationResponse {}
-export interface DeletePluginRegistrationRequest {
-  /** plugin_ followed by a ULID. */
-  plugin_id: string;
-}
-export interface DeletePluginRegistrationResponse {}
-export interface GetPluginRequest {
-  /** Plugin slug */
-  plugin: string;
-  /** Project the plugin is read for. Needs manage permission on the project. A plugin that only its owner project can install is not found for another project */
-  project_id?: string | undefined;
-}
 export type PluginInstallLevelsItem = "project";
 /** Where the plugin installs */
 export type PluginInstallLevelsList = Array<PluginInstallLevelsItem>;
@@ -264,7 +250,75 @@ export interface Plugin {
   publisher_project?: PluginProject | undefined;
   /** Plugin slug, the {plugin} in plugin paths */
   slug: string;
+  /** The template the plugin was connected from, in its partial form. Absent for any other plugin, after the template's delete, and in a partial plugin */
+  template?: Plugin | undefined;
   [key: string]: unknown;
+}
+export interface PluginRegistration {
+  /** A URL to the JSON Schema for this object. */
+  _schema?: string | undefined;
+  description?: string | undefined;
+  /** Event groups the webhook receives. Omit on create for installation events only. A replace that omits it keeps them. */
+  event_groups?: PluginRegistrationEventGroupsList | undefined;
+  /** plugin_ followed by a ULID. */
+  id: string;
+  /** HTTPS URL that Install in Entire's catalog opens, so the plugin starts the install. May be a deep link. Empty installs directly. */
+  install_url?: string | undefined;
+  /** Projects that can install the plugin. */
+  installable_by: PluginRegistrationInstallableBy;
+  /** iss claim of the plugin's tokens: urn:entire:plugin:<slug>, or an older plugin's own value. Omit to keep, or set the standard. */
+  issuer?: string | undefined;
+  /** HTTPS URL serving the keys that sign the plugin's tokens. Core fetches a new value before saving it. */
+  jwks_url?: string | undefined;
+  /** Platform-managed catalog level. Requires installable_by any unless unlisted. */
+  listing: PluginRegistrationListing;
+  /** Logo for dark backgrounds, as logo_url. A replace that omits it keeps the stored one. Empty shows logo_url on dark. */
+  logo_dark_url?: string | undefined;
+  /** HTTPS URL, or a path on the web app's origin. */
+  logo_url: string;
+  name: string;
+  /** Exact redirect_uri values of the plugin's user OAuth flow. Empty means the plugin is not an OAuth client. */
+  oauth_redirect_uris?: PluginRegistrationOauthRedirectUrisList | undefined;
+  /** Project that publishes the plugin. */
+  owner_project_id: string;
+  /** Accesses a project installation's token carries, such as contents:read. */
+  permissions: PluginRegistrationPermissionsList;
+  /** Exact redirect_uri values an install may return its receipt to. */
+  post_install_urls?: PluginRegistrationPostInstallUrlsList | undefined;
+  /** PEM-encoded public keys that sign the plugin's tokens. Ed25519 keys sign EdDSA. RSA keys of 3072 to 8192 bits, exponent 65537, sign RS256, RS384, RS512, PS256, PS384 or PS512. ML-DSA-87 keys sign ML-DSA-87. */
+  public_keys?: PluginRegistrationPublicKeysList | undefined;
+  /** aud claim of core's install receipts: urn:entire:plugin:<slug>, or an older plugin's own value. Omit to keep, or set the standard. */
+  receipt_audience?: string | undefined;
+  /** Repositories one installation may create in a rolling 24 hours. 0 uses the default of 100. */
+  repo_create_daily_limit?: number | undefined;
+  /** Permanent URL name. The plugin's tokens and webhook deliveries carry it, so a replace must repeat it. */
+  slug: string;
+  /** The template, in its partial form. Absent for any other plugin and after the template's delete. */
+  template?: Plugin | undefined;
+  /** The template the plugin was connected from, as plugin_ followed by a ULID. Absent for any other plugin. */
+  template_id?: string | undefined;
+  /** Makes the plugin a template that self-hosted servers connect from. Nobody installs a template. A replace that omits it keeps the stored value. */
+  templateable?: boolean | undefined;
+  /** HTTPS URL receiving the plugin's event deliveries. Empty delivers nothing. */
+  webhook_url?: string | undefined;
+}
+export interface DeletePluginInstallationRequest {
+  /** Plugin installation profile */
+  plugin: string;
+  /** Plugin installation id */
+  id: string;
+}
+export interface DeletePluginInstallationResponse {}
+export interface DeletePluginRegistrationRequest {
+  /** plugin_ followed by a ULID. */
+  plugin_id: string;
+}
+export interface DeletePluginRegistrationResponse {}
+export interface GetPluginRequest {
+  /** Plugin slug */
+  plugin: string;
+  /** Project the plugin is read for. Needs manage permission on the project. A plugin that only its owner project can install is not found for another project */
+  project_id?: string | undefined;
 }
 export interface GetPluginInstallationRequest {
   /** Plugin installation profile */
@@ -402,13 +456,27 @@ export interface ListPluginInstallationRepositoriesRequest {
   plugin: string;
   /** Installation id */
   id: string;
+  /** next_cursor of the previous page */
+  cursor?: string | undefined;
+  /** Page size, 1 to 100. The default is 30. */
+  per_page?: string | undefined;
+  /** Literal case-insensitive substring match on the full name (owner/repo). */
+  q?: string | undefined;
 }
 export interface PluginRepoPlacement {
+  /** Origin of this copy's API. Absent when the server cannot derive it. */
   api_base_url?: string | undefined;
+  /** HTTPS clone URL of this copy. Absent when the server cannot build it. */
+  clone_url?: string | undefined;
+  /** entire:// clone URL of this copy. Absent when the server cannot build it. */
+  entire_clone_url?: string | undefined;
+  /** The region's cell id. */
   region: string;
+  /** processing_primary or mirror. Tolerate roles you do not know. */
   role: string;
   [key: string]: unknown;
 }
+/** The regions holding a copy, the processing_primary first. Git reads work against any placement. Writes go to the processing_primary. */
 export type PluginRepositoryPlacementsList = Array<PluginRepoPlacement>;
 export interface PluginRepository {
   clone_url: string;
@@ -416,6 +484,7 @@ export interface PluginRepository {
   full_name: string;
   id: string;
   path: string;
+  /** The regions holding a copy, the processing_primary first. Git reads work against any placement. Writes go to the processing_primary. */
   placements: PluginRepositoryPlacementsList;
   [key: string]: unknown;
 }
@@ -423,8 +492,8 @@ export type PluginRepositoriesOutputBodyRepositoriesList = Array<PluginRepositor
 export interface PluginRepositoriesOutputBody {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
-  /** Always null: the list is one page. */
-  next_cursor: unknown;
+  /** A cursor string, or null on the last page. Tolerate this field being omitted on the last page. */
+  next_cursor?: unknown | undefined;
   repositories: PluginRepositoriesOutputBodyRepositoriesList;
   [key: string]: unknown;
 }
@@ -560,6 +629,8 @@ export interface ListPluginUserInstallationRepositoriesRequest {
   cursor?: string | undefined;
   /** Page size, 1 to 100. The default is 30. */
   per_page?: string | undefined;
+  /** Literal case-insensitive substring match on the full name (owner/repo). */
+  q?: string | undefined;
 }
 export interface PluginUserInstallation {
   created_at: string;
@@ -613,7 +684,7 @@ export type ReplacePluginRegistrationRequestOauthRedirectUrisList = Array<string
 export type ReplacePluginRegistrationRequestPermissionsList = Array<string>;
 /** Exact redirect_uri values an install may return its receipt to. */
 export type ReplacePluginRegistrationRequestPostInstallUrlsList = Array<string>;
-/** PEM-encoded Ed25519 public keys that sign the plugin's tokens. */
+/** PEM-encoded public keys that sign the plugin's tokens. Ed25519 keys sign EdDSA. RSA keys of 3072 to 8192 bits, exponent 65537, sign RS256, RS384, RS512, PS256, PS384 or PS512. ML-DSA-87 keys sign ML-DSA-87. */
 export type ReplacePluginRegistrationRequestPublicKeysList = Array<string>;
 export interface ReplacePluginRegistrationRequest {
   /** plugin_ followed by a ULID. */
@@ -642,7 +713,7 @@ export interface ReplacePluginRegistrationRequest {
   permissions: ReplacePluginRegistrationRequestPermissionsList;
   /** Exact redirect_uri values an install may return its receipt to. */
   post_install_urls?: ReplacePluginRegistrationRequestPostInstallUrlsList | undefined;
-  /** PEM-encoded Ed25519 public keys that sign the plugin's tokens. */
+  /** PEM-encoded public keys that sign the plugin's tokens. Ed25519 keys sign EdDSA. RSA keys of 3072 to 8192 bits, exponent 65537, sign RS256, RS384, RS512, PS256, PS384 or PS512. ML-DSA-87 keys sign ML-DSA-87. */
   public_keys?: ReplacePluginRegistrationRequestPublicKeysList | undefined;
   /** aud claim of core's install receipts: urn:entire:plugin:<slug>, or an older plugin's own value. Omit to keep, or set the standard. */
   receipt_audience?: string | undefined;
@@ -771,6 +842,48 @@ export interface ValidatePluginInstallRedirectOutputBody {
   cancel_url: string;
   [key: string]: unknown;
 }
+export interface ValidatePluginTemplateConnectRequest {
+  /** The template's slug */
+  template: string;
+  /** The connect token: a JWT that the server signed with its new key */
+  connect_token: string | Redacted.Redacted<string>;
+}
+/** The permissions the consent grants: the template's. Send them back as accepted_permissions */
+export type ValidatePluginTemplateConnectOutputBodyPermissionsList = Array<PluginPermission>;
+export interface ValidatePluginTemplateConnectOutputBody {
+  /** A URL to the JSON Schema for this object. */
+  _schema?: string | undefined;
+  /** The server's root URL, with any path prefix */
+  base_url: string;
+  /** Where a declined consent goes. Absent when the server gets its receipt by paste */
+  cancel_url?: string | undefined;
+  /** The default name of the instance */
+  name: string;
+  /** The permissions the consent grants: the template's. Send them back as accepted_permissions */
+  permissions: ValidatePluginTemplateConnectOutputBodyPermissionsList;
+  template: Plugin;
+  /** Whether Entire delivers events to the server */
+  webhooks: boolean;
+  [key: string]: unknown;
+}
+export type ConnectPluginTemplateError = EntireOpError;
+/** Connect a self-hosted server from a template Requires project#manage on project_id. A mirrored project may own an instance. Creates an instance plugin that the project owns, from the template and the connect token, and installs it in the project. The profile output carries the install receipt, and redirect_to when the server registers a post-install URL. Every connect creates a new instance: a key connects once. A key that any plugin holds answers 409 with key_in_use; the server starts again with a new key. A failed install leaves the key free to retry, unless the installation was written: then the answer is 503, and the server starts again with a new key. A core outside the project's jurisdiction answers 421 with the project's home core; retry there. */
+export const connectPluginTemplate: API.OperationMethod<
+  ConnectPluginTemplateRequest,
+  ConnectPluginTemplateOutputBody,
+  ConnectPluginTemplateError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<ConnectPluginTemplateRequest>,
+  output: __S(1, __c0, 1) as any as S.Schema<ConnectPluginTemplateOutputBody>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCoreProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ConnectPluginTemplate",
+}));
+
 export type CreatePluginInstallationError = EntireOpError;
 /** Install a plugin on a project, or refresh an installation's profile output Requires project#manage with project_id. Without installation_id, creates a project installation (201). A project holds one installation of each plugin: a second create answers 409, and the error whose location is installation_id carries the existing installation's id. Update that installation with updatePluginInstallation. With an installation_id the project owns, refreshes the selected static profile output (200). A core outside the project's jurisdiction answers 421 with the project's home core; retry there. */
 export const createPluginInstallation: API.OperationMethod<
@@ -779,8 +892,8 @@ export const createPluginInstallation: API.OperationMethod<
   CreatePluginInstallationError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CreatePluginInstallationRequest>,
-  output: __S(1, __c0, 1) as any as S.Schema<PluginInstallation>,
+  input: __S(32, __c4, 0) as any as S.Schema<CreatePluginInstallationRequest>,
+  output: __S(33, __c4, 1) as any as S.Schema<PluginInstallation>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -797,8 +910,8 @@ export const createPluginInstallationAccessToken: API.OperationMethod<
   CreatePluginInstallationAccessTokenError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<CreatePluginInstallationAccessTokenRequest>,
-  output: __S(34, __c4, 2) as any as S.Schema<PluginAccessTokenOutputBody>,
+  input: __S(136, __c17, 0) as any as S.Schema<CreatePluginInstallationAccessTokenRequest>,
+  output: __S(138, __c17, 2) as any as S.Schema<PluginAccessTokenOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -815,8 +928,8 @@ export const createPluginRegistration: API.OperationMethod<
   CreatePluginRegistrationError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<CreatePluginRegistrationRequest>,
-  output: __S(144, __c18, 0) as any as S.Schema<PluginRegistration>,
+  input: __S(192, __c24, 0) as any as S.Schema<CreatePluginRegistrationRequest>,
+  output: __S(208, __c26, 0) as any as S.Schema<PluginRegistration>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -833,8 +946,8 @@ export const deletePluginInstallation: API.OperationMethod<
   DeletePluginInstallationError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<DeletePluginInstallationRequest>,
-  output: __S(184, __c23, 0) as any as S.Schema<DeletePluginInstallationResponse>,
+  input: __S(216, __c27, 0) as any as S.Schema<DeletePluginInstallationRequest>,
+  output: __S(224, __c28, 0) as any as S.Schema<DeletePluginInstallationResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -844,15 +957,15 @@ export const deletePluginInstallation: API.OperationMethod<
 }));
 
 export type DeletePluginRegistrationError = EntireOpError;
-/** Delete a plugin Requires project#manage on the plugin's owner project. Any other caller gets 404. Refused with plugin_listed while the plugin is listed. The plugin is gone from every read, install and token mint at once, and core deletes its uploaded logo. Core then uninstalls each installation, as its project's manager would, and then removes the plugin. */
+/** Delete a plugin Requires project#manage on the plugin's owner project. A GitHub namespace admin of a mirrored owner project also manages the plugins it owns. Any other caller gets 404. Refused with plugin_listed while the plugin is listed. The plugin is gone from every read, install and token mint at once, and core deletes its uploaded logo. Core then uninstalls each installation, as its project's manager would, and then removes the plugin. */
 export const deletePluginRegistration: API.OperationMethod<
   DeletePluginRegistrationRequest,
   DeletePluginRegistrationResponse,
   DeletePluginRegistrationError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<DeletePluginRegistrationRequest>,
-  output: __S(184, __c23, 0) as any as S.Schema<DeletePluginRegistrationResponse>,
+  input: __S(232, __c29, 0) as any as S.Schema<DeletePluginRegistrationRequest>,
+  output: __S(224, __c28, 0) as any as S.Schema<DeletePluginRegistrationResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -869,8 +982,8 @@ export const getPlugin: API.OperationMethod<
   GetPluginError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<GetPluginRequest>,
-  output: __S(211, __c26, 3) as any as S.Schema<Plugin>,
+  input: __S(240, __c30, 0) as any as S.Schema<GetPluginRequest>,
+  output: __S(203, __c25, 3) as any as S.Schema<Plugin>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -887,8 +1000,8 @@ export const getPluginInstallation: API.OperationMethod<
   GetPluginInstallationError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<GetPluginInstallationRequest>,
-  output: __S(219, __c27, 3) as any as S.Schema<GetPluginInstallationOutputBody>,
+  input: __S(248, __c31, 0) as any as S.Schema<GetPluginInstallationRequest>,
+  output: __S(251, __c31, 3) as any as S.Schema<GetPluginInstallationOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -898,15 +1011,15 @@ export const getPluginInstallation: API.OperationMethod<
 }));
 
 export type GetPluginRegistrationError = EntireOpError;
-/** Get a plugin with every setting Requires project#manage on the plugin's owner project. Any other caller gets 404. */
+/** Get a plugin with every setting Requires project#manage on the plugin's owner project. A GitHub namespace admin of a mirrored owner project also manages the plugins it owns. Any other caller gets 404. */
 export const getPluginRegistration: API.OperationMethod<
   GetPluginRegistrationRequest,
   PluginRegistration,
   GetPluginRegistrationError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<GetPluginRegistrationRequest>,
-  output: __S(144, __c18, 0) as any as S.Schema<PluginRegistration>,
+  input: __S(256, __c32, 0) as any as S.Schema<GetPluginRegistrationRequest>,
+  output: __S(208, __c26, 0) as any as S.Schema<PluginRegistration>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -923,8 +1036,8 @@ export const getProjectPluginInstallation: API.OperationMethod<
   GetProjectPluginInstallationError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<GetProjectPluginInstallationRequest>,
-  output: __S(233, __c29, 1) as any as S.Schema<GetProjectPluginInstallationOutputBody>,
+  input: __S(264, __c33, 0) as any as S.Schema<GetProjectPluginInstallationRequest>,
+  output: __S(265, __c33, 1) as any as S.Schema<GetProjectPluginInstallationOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -943,8 +1056,8 @@ export const listManagedPluginInstallations: API.PaginatedOperationMethod<
   ProjectPluginInstallation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(240, __c30, 0) as any as S.Schema<ListManagedPluginInstallationsRequest>,
-    output: __S(250, __c31, 2) as any as S.Schema<ListManagedPluginInstallationsOutputBody>,
+    input: __S(40, __c5, 0) as any as S.Schema<ListManagedPluginInstallationsRequest>,
+    output: __S(50, __c6, 2) as any as S.Schema<ListManagedPluginInstallationsOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -962,22 +1075,32 @@ export const listManagedPluginInstallations: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListPluginInstallationRepositoriesError = EntireOpError;
-/** List the repositories a plugin installation covers **Accepted credentials:** Plugin JWT, Plugin installation token. Called by the plugin with a JWT it signed for the installation, or with a token this core issued to the installation's automation. */
-export const listPluginInstallationRepositories: API.OperationMethod<
+/** List the repositories a plugin installation covers **Accepted credentials:** Plugin JWT, Plugin installation token. Called by the plugin with a JWT it signed for the installation, or with a token this core issued to the installation's automation. A page can be shorter than per_page while next_cursor continues the walk. A token scoped to one repository lists only that repository, on one page. */
+export const listPluginInstallationRepositories: API.PaginatedOperationMethod<
   ListPluginInstallationRepositoriesRequest,
   PluginRepositoriesOutputBody,
   ListPluginInstallationRepositoriesError,
-  EntireOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<ListPluginInstallationRepositoriesRequest>,
-  output: __S(45, __c5, 5) as any as S.Schema<PluginRepositoriesOutputBody>,
-  errors: [],
-  serviceErrors: EntireServiceErrors,
-  protocol: EntireCoreProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListPluginInstallationRepositories",
-}));
+  EntireOpContext,
+  PluginRepository
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(56, __c7, 0) as any as S.Schema<ListPluginInstallationRepositoriesRequest>,
+    output: __S(61, __c7, 5) as any as S.Schema<PluginRepositoriesOutputBody>,
+    errors: [],
+    serviceErrors: EntireServiceErrors,
+    protocol: EntireCoreProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListPluginInstallationRepositories",
+    pagination: {
+      inputToken: "cursor",
+      outputToken: "next_cursor",
+      items: "repositories",
+      pageSize: "per_page",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
 export type ListPluginInstallationsError = EntireOpError;
 /** List the plugin's installations **Accepted credentials:** Plugin JWT. Called by the plugin with a JWT it signed. Lists the plugin's installations in every project and lifecycle state. The JWT's installation_id, if any, does not narrow the list. */
@@ -989,8 +1112,8 @@ export const listPluginInstallations: API.PaginatedOperationMethod<
   PluginInstallationSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(48, __c6, 0) as any as S.Schema<ListPluginInstallationsRequest>,
-    output: __S(51, __c6, 3) as any as S.Schema<PluginInstallationsOutputBody>,
+    input: __S(64, __c8, 0) as any as S.Schema<ListPluginInstallationsRequest>,
+    output: __S(67, __c8, 3) as any as S.Schema<PluginInstallationsOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -1015,8 +1138,8 @@ export const listPluginPermissions: API.OperationMethod<
   ListPluginPermissionsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<ListPluginPermissionsRequest>,
-  output: __S(63, __c7, 7) as any as S.Schema<ListPluginPermissionsOutputBody>,
+  input: __S(72, __c9, 0) as any as S.Schema<ListPluginPermissionsRequest>,
+  output: __S(79, __c9, 7) as any as S.Schema<ListPluginPermissionsOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1026,7 +1149,7 @@ export const listPluginPermissions: API.OperationMethod<
 }));
 
 export type ListPluginRegistrationsError = EntireOpError;
-/** List the plugins the caller's projects own, with every setting With project_id, requires project#manage on it. Without one, lists the plugins of every project where the caller holds project#manage. Plugins are ordered by name, ignoring case, then slug. */
+/** List the plugins the caller's projects own, with every setting With project_id, requires project#manage on it. A GitHub namespace admin of a mirrored project also sees its plugins. Without one, lists the plugins of every project where the caller holds project#manage. Plugins are ordered by name, ignoring case, then slug. */
 export const listPluginRegistrations: API.PaginatedOperationMethod<
   ListPluginRegistrationsRequest,
   ListPluginRegistrationsOutputBody,
@@ -1035,8 +1158,8 @@ export const listPluginRegistrations: API.PaginatedOperationMethod<
   PluginRegistration
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(64, __c8, 0) as any as S.Schema<ListPluginRegistrationsRequest>,
-    output: __S(66, __c8, 2) as any as S.Schema<ListPluginRegistrationsOutputBody>,
+    input: __S(80, __c10, 0) as any as S.Schema<ListPluginRegistrationsRequest>,
+    output: __S(82, __c10, 2) as any as S.Schema<ListPluginRegistrationsOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -1063,8 +1186,8 @@ export const listPlugins: API.PaginatedOperationMethod<
   Plugin
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(72, __c9, 0) as any as S.Schema<ListPluginsRequest>,
-    output: __S(74, __c9, 2) as any as S.Schema<ListPluginsOutputBody>,
+    input: __S(88, __c11, 0) as any as S.Schema<ListPluginsRequest>,
+    output: __S(90, __c11, 2) as any as S.Schema<ListPluginsOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -1082,7 +1205,7 @@ export const listPlugins: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListPluginUserInstallationRepositoriesError = EntireOpError;
-/** List an installation's repositories the user can pull **Accepted credentials:** Plugin OAuth user token. Called by the plugin with a user's plugin access token. A page can be short or empty while next_cursor continues the walk. */
+/** List an installation's repositories the user can pull **Accepted credentials:** Plugin OAuth user token. Called by the plugin with a user's plugin access token. */
 export const listPluginUserInstallationRepositories: API.PaginatedOperationMethod<
   ListPluginUserInstallationRepositoriesRequest,
   PluginUserInstallationsOutputBody,
@@ -1091,8 +1214,8 @@ export const listPluginUserInstallationRepositories: API.PaginatedOperationMetho
   PluginUserInstallation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(80, __c10, 0) as any as S.Schema<ListPluginUserInstallationRepositoriesRequest>,
-    output: __S(90, __c11, 2) as any as S.Schema<PluginUserInstallationsOutputBody>,
+    input: __S(96, __c12, 0) as any as S.Schema<ListPluginUserInstallationRepositoriesRequest>,
+    output: __S(106, __c13, 2) as any as S.Schema<PluginUserInstallationsOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -1110,7 +1233,7 @@ export const listPluginUserInstallationRepositories: API.PaginatedOperationMetho
 ) as any;
 
 export type ListPluginUserInstallationsError = EntireOpError;
-/** List the plugin's installations the user can read **Accepted credentials:** Plugin OAuth user token. Called by the plugin with a user's plugin access token. Lists active project installations in projects the user can read. */
+/** List the plugin's installations in the user's projects **Accepted credentials:** Plugin OAuth user token. Called by the plugin with a user's plugin access token. Lists active project installations in projects the user belongs to. A project role, membership of the owning organization, or forge-synced membership counts. */
 export const listPluginUserInstallations: API.PaginatedOperationMethod<
   ListPluginUserInstallationsRequest,
   PluginUserInstallationsOutputBody,
@@ -1119,8 +1242,8 @@ export const listPluginUserInstallations: API.PaginatedOperationMethod<
   PluginUserInstallation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(96, __c12, 0) as any as S.Schema<ListPluginUserInstallationsRequest>,
-    output: __S(90, __c11, 2) as any as S.Schema<PluginUserInstallationsOutputBody>,
+    input: __S(112, __c14, 0) as any as S.Schema<ListPluginUserInstallationsRequest>,
+    output: __S(106, __c13, 2) as any as S.Schema<PluginUserInstallationsOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -1147,8 +1270,8 @@ export const listProjectPluginInstallations: API.PaginatedOperationMethod<
   ProjectPluginInstallation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(104, __c13, 0) as any as S.Schema<ListProjectPluginInstallationsRequest>,
-    output: __S(250, __c31, 2) as any as S.Schema<ListProjectPluginInstallationsOutputBody>,
+    input: __S(120, __c15, 0) as any as S.Schema<ListProjectPluginInstallationsRequest>,
+    output: __S(50, __c6, 2) as any as S.Schema<ListProjectPluginInstallationsOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -1166,15 +1289,15 @@ export const listProjectPluginInstallations: API.PaginatedOperationMethod<
 ) as any;
 
 export type ReplacePluginRegistrationError = EntireOpError;
-/** Replace a plugin's settings Requires project#manage on the plugin's owner project. Any other caller gets 404. Full replace of the owner settings. The slug and owner_project_id cannot change. Entire sets the listing level and repo_create_daily_limit; the plugin's owner reads them. Core fetches a changed jwks_url once before saving it. event_groups names groups from GET /api/v1/plugin-permissions, and the permissions must admit each one. A create that omits it receives installation events only. A replace that omits it keeps the stored groups the new permissions admit. An empty list receives installation events only, which every plugin receives. A save can keep a deprecated group that the plugin holds, but no save can add one. A group can gain event types, so a webhook answers 2xx to a type it does not handle. logo_url and a non-empty logo_dark_url must name an image the caller uploaded with an entire.com session to PUT /api/v1/plugin-images on the web app origin; a replace may also keep the plugin's current logo. A save that sets a new upload publishes it, and a replace deletes each uploaded logo it no longer names. An expired upload is refused with logo_upload_expired. */
+/** Replace a plugin's settings Requires project#manage on the plugin's owner project. A GitHub namespace admin of a mirrored owner project also manages the plugins it owns. Any other caller gets 404. Full replace of the owner settings. The slug and owner_project_id cannot change. Entire sets the listing level and repo_create_daily_limit; the plugin's owner reads them. Core fetches a changed jwks_url once before saving it. event_groups names groups from GET /api/v1/plugin-permissions, and the permissions must admit each one. A create that omits it receives installation events only. A replace that omits it keeps the stored groups the new permissions admit. An empty list receives installation events only, which every plugin receives. A save can keep a deprecated group that the plugin holds, but no save can add one. A group can gain event types, so a webhook answers 2xx to a type it does not handle. logo_url and a non-empty logo_dark_url must name an image the caller uploaded with an entire.com session to PUT /api/v1/plugin-images on the web app origin; a replace may also keep the plugin's current logo. A save that sets a new upload publishes it, and a replace deletes each uploaded logo it no longer names. An expired upload is refused with logo_upload_expired. */
 export const replacePluginRegistration: API.OperationMethod<
   ReplacePluginRegistrationRequest,
   PluginRegistration,
   ReplacePluginRegistrationError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<ReplacePluginRegistrationRequest>,
-  output: __S(144, __c18, 0) as any as S.Schema<PluginRegistration>,
+  input: __S(128, __c16, 0) as any as S.Schema<ReplacePluginRegistrationRequest>,
+  output: __S(208, __c26, 0) as any as S.Schema<PluginRegistration>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1191,8 +1314,8 @@ export const resumePluginInstallation: API.OperationMethod<
   ResumePluginInstallationError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<ResumePluginInstallationRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<PluginInstallationView>,
+  input: __S(144, __c18, 0) as any as S.Schema<ResumePluginInstallationRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<PluginInstallationView>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1209,8 +1332,8 @@ export const suspendPluginInstallation: API.OperationMethod<
   SuspendPluginInstallationError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<SuspendPluginInstallationRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<PluginInstallationView>,
+  input: __S(160, __c20, 0) as any as S.Schema<SuspendPluginInstallationRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<PluginInstallationView>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1227,8 +1350,8 @@ export const updatePluginInstallation: API.OperationMethod<
   UpdatePluginInstallationError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<UpdatePluginInstallationRequest>,
-  output: __S(161, __c20, 1) as any as S.Schema<UpdatePluginInstallationOutputBody>,
+  input: __S(168, __c21, 0) as any as S.Schema<UpdatePluginInstallationRequest>,
+  output: __S(169, __c21, 1) as any as S.Schema<UpdatePluginInstallationOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1245,8 +1368,8 @@ export const validatePluginInstallRedirect: API.OperationMethod<
   ValidatePluginInstallRedirectError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<ValidatePluginInstallRedirectRequest>,
-  output: __S(169, __c21, 1) as any as S.Schema<ValidatePluginInstallRedirectOutputBody>,
+  input: __S(176, __c22, 0) as any as S.Schema<ValidatePluginInstallRedirectRequest>,
+  output: __S(177, __c22, 1) as any as S.Schema<ValidatePluginInstallRedirectOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1255,18 +1378,103 @@ export const validatePluginInstallRedirect: API.OperationMethod<
   span: "ValidatePluginInstallRedirect",
 }));
 
+export type ValidatePluginTemplateConnectError = EntireOpError;
+/** Check a connect token before its consent page Verifies the token's signature with the key in its jwk header, and previews the instance it asks for. cancel_url is absent when the server gets its receipt by paste: a plain-HTTP server on a host that is not loopback. Answers 404 for a plugin that is not a template, and 409 with key_in_use for a key that any plugin holds. The connect route checks the token again. */
+export const validatePluginTemplateConnect: API.OperationMethod<
+  ValidatePluginTemplateConnectRequest,
+  ValidatePluginTemplateConnectOutputBody,
+  ValidatePluginTemplateConnectError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(184, __c23, 0) as any as S.Schema<ValidatePluginTemplateConnectRequest>,
+  output: __S(185, __c23, 1) as any as S.Schema<ValidatePluginTemplateConnectOutputBody>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCoreProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ValidatePluginTemplateConnect",
+}));
+
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          template: S.String.pipe(T.Label()),
+          accepted_permissions: S.optional(__S(24, __c3, 0)),
+          connect_token: S.String.pipe(T.SensitiveValue({})),
+          project_id: S.String,
+          repository_ids: S.optional(__S(24, __c3, 0)),
+          repository_selection: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/v1/plugin-templates/{template}/instances",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ConnectPluginTemplateRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+            account: S.String,
+            installation_id: S.String,
+            manage_url: S.optional(S.String),
+            org_id: S.optional(S.String),
+            plugin_id: S.String,
+            plugin_slug: S.String,
+            profile: __S(8, __c1, 0),
+            project: S.optional(__S(16, __c2, 0)),
+            project_id: S.optional(S.String),
+            repository_selection: S.optional(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ConnectPluginTemplateOutputBody" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            forge: S.String,
+            id: S.String,
+            name: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "PluginProject" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           plugin: S.String.pipe(T.Label()),
-          accepted_permissions: S.optional(__S(8, __c1, 0)),
+          accepted_permissions: S.optional(__S(24, __c3, 0)),
           installation_id: S.optional(S.String),
           project_id: S.optional(S.String),
           redirect_uri: S.optional(S.String),
-          repository_ids: S.optional(__S(8, __c1, 0)),
+          repository_ids: S.optional(__S(24, __c3, 0)),
           repository_selection: S.optional(S.String),
           state: S.optional(S.String),
         }).pipe(
@@ -1282,8 +1490,8 @@ function __c0(j: number): any {
             installation_id: S.String,
             manage_url: S.optional(S.String),
             org_id: S.optional(S.String),
-            profile: __S(16, __c2, 0),
-            project: S.optional(__S(24, __c3, 0)),
+            profile: __S(8, __c1, 0),
+            project: S.optional(__S(16, __c2, 0)),
             project_id: S.optional(S.String),
             repository_selection: S.optional(S.String),
           }),
@@ -1292,73 +1500,69 @@ function __c0(j: number): any {
       ).annotate({ identifier: "PluginInstallation" });
   }
 }
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.Unknown);
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            forge: S.String,
-            id: S.String,
-            name: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "PluginProject" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          plugin: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          body: S.String.pipe(T.HttpBody()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/v1/plugins/{plugin}/installations/{id}/access-tokens",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreatePluginInstallationAccessTokenRequest" });
-    case 1:
-      return S.Record(S.String, S.String);
-    case 2:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            expires_at: S.String,
-            permissions: __S(33, __c4, 1),
-            token: S.String.pipe(T.SensitiveValue({})),
-            username: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "PluginAccessTokenOutputBody" });
-  }
-}
 function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          lifecycle_state: S.optional(S.String.pipe(T.Query())),
+          plugin: S.optional(S.String.pipe(T.Query())),
+          q: S.optional(S.String.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/api/v1/plugin-installations", code: 200 })),
+      ).annotate({ identifier: "ListManagedPluginInstallationsRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            account: S.String,
+            created_at: S.String,
+            installation_id: S.String,
+            lifecycle_state: S.String,
+            manage_url: S.optional(S.String),
+            org_id: S.optional(S.String),
+            pending_permissions: S.optional(__S(24, __c3, 0)),
+            permissions: S.optional(__S(24, __c3, 0)),
+            plugin: __S(203, __c25, 3),
+            project: S.optional(__S(16, __c2, 0)),
+            project_id: S.optional(S.String),
+            repository_selection: S.optional(S.String),
+            suspended_at: S.optional(S.String),
+            suspended_by: S.optional(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ProjectPluginInstallation" });
+    case 1:
+      return S.Array(__S(48, __c6, 0));
+    case 2:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+            items: __S(49, __c6, 1),
+            next_cursor: S.optional(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ListManagedPluginInstallationsOutputBody" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           plugin: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          per_page: S.optional(S.String.pipe(T.Query())),
+          q: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1372,6 +1576,8 @@ function __c5(j: number): any {
         S.StructWithRest(
           S.Struct({
             api_base_url: S.optional(S.String),
+            clone_url: S.optional(S.String),
+            entire_clone_url: S.optional(S.String),
             region: S.String,
             role: S.String,
           }),
@@ -1379,7 +1585,7 @@ function __c5(j: number): any {
         ),
       ).annotate({ identifier: "PluginRepoPlacement" });
     case 2:
-      return S.Array(__S(41, __c5, 1));
+      return S.Array(__S(57, __c7, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
@@ -1389,27 +1595,27 @@ function __c5(j: number): any {
             full_name: S.String,
             id: S.String,
             path: S.String,
-            placements: __S(42, __c5, 2),
+            placements: __S(58, __c7, 2),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "PluginRepository" });
     case 4:
-      return S.Array(__S(43, __c5, 3));
+      return S.Array(__S(59, __c7, 3));
     case 5:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            next_cursor: S.Unknown,
-            repositories: __S(44, __c5, 4),
+            next_cursor: S.optional(S.Unknown),
+            repositories: __S(60, __c7, 4),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "PluginRepositoriesOutputBody" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1433,13 +1639,13 @@ function __c6(j: number): any {
         ),
       ).annotate({ identifier: "PluginInstallationSummary" });
     case 2:
-      return S.Array(__S(49, __c6, 1));
+      return S.Array(__S(65, __c8, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            installations: __S(50, __c6, 2),
+            installations: __S(66, __c8, 2),
             next_cursor: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -1447,7 +1653,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "PluginInstallationsOutputBody" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1460,13 +1666,13 @@ function __c7(j: number): any {
             deprecated: S.Boolean,
             description: S.String,
             name: S.String,
-            permissions: __S(8, __c1, 0),
+            permissions: __S(24, __c3, 0),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "PluginEventGroup" });
     case 2:
-      return S.Array(__S(57, __c7, 1));
+      return S.Array(__S(73, __c9, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
@@ -1479,12 +1685,12 @@ function __c7(j: number): any {
         ),
       ).annotate({ identifier: "PluginPermissionAccess" });
     case 4:
-      return S.Array(__S(59, __c7, 3));
+      return S.Array(__S(75, __c9, 3));
     case 5:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            accesses: __S(60, __c7, 4),
+            accesses: __S(76, __c9, 4),
             description: S.String,
             name: S.String,
             resource: S.String,
@@ -1494,21 +1700,21 @@ function __c7(j: number): any {
         ),
       ).annotate({ identifier: "PluginPermissionResource" });
     case 6:
-      return S.Array(__S(61, __c7, 5));
+      return S.Array(__S(77, __c9, 5));
     case 7:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            event_groups: __S(58, __c7, 2),
-            resources: __S(62, __c7, 6),
+            event_groups: __S(74, __c9, 2),
+            resources: __S(78, __c9, 6),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ListPluginPermissionsOutputBody" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1520,21 +1726,21 @@ function __c8(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/plugin-registrations", code: 200 })),
       ).annotate({ identifier: "ListPluginRegistrationsRequest" });
     case 1:
-      return S.Array(__S(144, __c18, 0));
+      return S.Array(__S(208, __c26, 0));
     case 2:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
             next_cursor: S.optional(S.String),
-            plugins: __S(65, __c8, 1),
+            plugins: __S(81, __c10, 1),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ListPluginRegistrationsOutputBody" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1547,21 +1753,21 @@ function __c9(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/plugins", code: 200 })),
       ).annotate({ identifier: "ListPluginsRequest" });
     case 1:
-      return S.Array(__S(211, __c26, 3));
+      return S.Array(__S(203, __c25, 3));
     case 2:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
             next_cursor: S.optional(S.String),
-            plugins: __S(73, __c9, 1),
+            plugins: __S(89, __c11, 1),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ListPluginsOutputBody" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1570,6 +1776,7 @@ function __c10(j: number): any {
           id: S.String.pipe(T.Label()),
           cursor: S.optional(S.String.pipe(T.Query())),
           per_page: S.optional(S.String.pipe(T.Query())),
+          q: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1580,7 +1787,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "ListPluginUserInstallationRepositoriesRequest" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1596,13 +1803,13 @@ function __c11(j: number): any {
         ),
       ).annotate({ identifier: "PluginUserInstallation" });
     case 1:
-      return S.Array(__S(88, __c11, 0));
+      return S.Array(__S(104, __c13, 0));
     case 2:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            installations: __S(89, __c11, 1),
+            installations: __S(105, __c13, 1),
             next_cursor: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -1610,7 +1817,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "PluginUserInstallationsOutputBody" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1624,7 +1831,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "ListPluginUserInstallationsRequest" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1642,14 +1849,14 @@ function __c13(j: number): any {
       ).annotate({ identifier: "ListProjectPluginInstallationsRequest" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           plugin_id: S.String.pipe(T.Label()),
           description: S.optional(S.String),
-          event_groups: S.optional(__S(8, __c1, 0)),
+          event_groups: S.optional(__S(24, __c3, 0)),
           install_url: S.optional(S.String),
           installable_by: S.String,
           issuer: S.optional(S.String),
@@ -1657,11 +1864,11 @@ function __c14(j: number): any {
           logo_dark_url: S.optional(S.String),
           logo_url: S.String,
           name: S.String,
-          oauth_redirect_uris: S.optional(__S(8, __c1, 0)),
+          oauth_redirect_uris: S.optional(__S(24, __c3, 0)),
           owner_project_id: S.String,
-          permissions: __S(8, __c1, 0),
-          post_install_urls: S.optional(__S(8, __c1, 0)),
-          public_keys: S.optional(__S(8, __c1, 0)),
+          permissions: __S(24, __c3, 0),
+          post_install_urls: S.optional(__S(24, __c3, 0)),
+          public_keys: S.optional(__S(24, __c3, 0)),
           receipt_audience: S.optional(S.String),
           slug: S.String,
           webhook_url: S.optional(S.String),
@@ -1671,7 +1878,40 @@ function __c14(j: number): any {
       ).annotate({ identifier: "ReplacePluginRegistrationRequest" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          plugin: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          body: S.String.pipe(T.HttpBody()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/v1/plugins/{plugin}/installations/{id}/access-tokens",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreatePluginInstallationAccessTokenRequest" });
+    case 1:
+      return S.Record(S.String, S.String);
+    case 2:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+            expires_at: S.String,
+            permissions: __S(137, __c17, 1),
+            token: S.String.pipe(T.SensitiveValue({})),
+            username: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "PluginAccessTokenOutputBody" });
+  }
+}
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1688,7 +1928,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "ResumePluginInstallationRequest" });
   }
 }
-function __c16(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1701,9 +1941,9 @@ function __c16(j: number): any {
             lifecycle_state: S.String,
             manage_url: S.optional(S.String),
             org_id: S.optional(S.String),
-            pending_permissions: S.optional(__S(8, __c1, 0)),
-            permissions: S.optional(__S(8, __c1, 0)),
-            project: S.optional(__S(24, __c3, 0)),
+            pending_permissions: S.optional(__S(24, __c3, 0)),
+            permissions: S.optional(__S(24, __c3, 0)),
+            project: S.optional(__S(16, __c2, 0)),
             project_id: S.optional(S.String),
             repository_selection: S.optional(S.String),
             suspended_at: S.optional(S.String),
@@ -1714,63 +1954,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "PluginInstallationView" });
   }
 }
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          event_groups: S.optional(__S(8, __c1, 0)),
-          install_url: S.optional(S.String),
-          installable_by: S.String,
-          issuer: S.optional(S.String),
-          jwks_url: S.optional(S.String),
-          logo_dark_url: S.optional(S.String),
-          logo_url: S.String,
-          name: S.String,
-          oauth_redirect_uris: S.optional(__S(8, __c1, 0)),
-          owner_project_id: S.String,
-          permissions: __S(8, __c1, 0),
-          post_install_urls: S.optional(__S(8, __c1, 0)),
-          public_keys: S.optional(__S(8, __c1, 0)),
-          receipt_audience: S.optional(S.String),
-          slug: S.String,
-          webhook_url: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/api/v1/plugin-registrations", code: 200 })),
-      ).annotate({ identifier: "CreatePluginRegistrationRequest" });
-  }
-}
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          description: S.optional(S.String),
-          event_groups: S.optional(__S(8, __c1, 0)),
-          id: S.String,
-          install_url: S.optional(S.String),
-          installable_by: S.String,
-          issuer: S.optional(S.String),
-          jwks_url: S.optional(S.String),
-          listing: S.String,
-          logo_dark_url: S.optional(S.String),
-          logo_url: S.String,
-          name: S.String,
-          oauth_redirect_uris: S.optional(__S(8, __c1, 0)),
-          owner_project_id: S.String,
-          permissions: __S(8, __c1, 0),
-          post_install_urls: S.optional(__S(8, __c1, 0)),
-          public_keys: S.optional(__S(8, __c1, 0)),
-          receipt_audience: S.optional(S.String),
-          repo_create_daily_limit: S.optional(S.Number),
-          slug: S.String,
-          webhook_url: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PluginRegistration" });
-  }
-}
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1787,16 +1971,16 @@ function __c19(j: number): any {
       ).annotate({ identifier: "SuspendPluginInstallationRequest" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           plugin: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          accepted_permissions: S.optional(__S(8, __c1, 0)),
+          accepted_permissions: S.optional(__S(24, __c3, 0)),
           redirect_uri: S.optional(S.String),
-          repository_ids: S.optional(__S(8, __c1, 0)),
+          repository_ids: S.optional(__S(24, __c3, 0)),
           repository_selection: S.optional(S.String),
           state: S.optional(S.String),
         }).pipe(
@@ -1818,10 +2002,10 @@ function __c20(j: number): any {
             lifecycle_state: S.String,
             manage_url: S.optional(S.String),
             org_id: S.optional(S.String),
-            pending_permissions: S.optional(__S(8, __c1, 0)),
-            permissions: S.optional(__S(8, __c1, 0)),
-            profile: __S(16, __c2, 0),
-            project: S.optional(__S(24, __c3, 0)),
+            pending_permissions: S.optional(__S(24, __c3, 0)),
+            permissions: S.optional(__S(24, __c3, 0)),
+            profile: __S(8, __c1, 0),
+            project: S.optional(__S(16, __c2, 0)),
             project_id: S.optional(S.String),
             repository_selection: S.optional(S.String),
             suspended_at: S.optional(S.String),
@@ -1832,7 +2016,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "UpdatePluginInstallationOutputBody" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1856,7 +2040,140 @@ function __c21(j: number): any {
       ).annotate({ identifier: "ValidatePluginInstallRedirectOutputBody" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          template: S.String.pipe(T.Label()),
+          connect_token: S.String.pipe(T.SensitiveValue({})),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/v1/plugin-templates/{template}/connect/validate",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ValidatePluginTemplateConnectRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+            base_url: S.String,
+            cancel_url: S.optional(S.String),
+            name: S.String,
+            permissions: __S(202, __c25, 2),
+            template: __S(203, __c25, 3),
+            webhooks: S.Boolean,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ValidatePluginTemplateConnectOutputBody" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          event_groups: S.optional(__S(24, __c3, 0)),
+          install_url: S.optional(S.String),
+          installable_by: S.String,
+          issuer: S.optional(S.String),
+          jwks_url: S.optional(S.String),
+          logo_dark_url: S.optional(S.String),
+          logo_url: S.String,
+          name: S.String,
+          oauth_redirect_uris: S.optional(__S(24, __c3, 0)),
+          owner_project_id: S.String,
+          permissions: __S(24, __c3, 0),
+          post_install_urls: S.optional(__S(24, __c3, 0)),
+          public_keys: S.optional(__S(24, __c3, 0)),
+          receipt_audience: S.optional(S.String),
+          slug: S.String,
+          webhook_url: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/api/v1/plugin-registrations", code: 200 })),
+      ).annotate({ identifier: "CreatePluginRegistrationRequest" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            access: S.String,
+            description: S.String,
+            resource: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "PluginPermission" });
+    case 2:
+      return S.Array(__S(201, __c25, 1));
+    case 3:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+            description: S.optional(S.String),
+            id: S.String,
+            install_levels: __S(200, __c25, 0),
+            install_url: S.optional(S.String),
+            installable_project_id: S.optional(S.String),
+            listing: S.String,
+            logo_dark_url: S.optional(S.String),
+            logo_url: S.String,
+            name: S.String,
+            partial: S.optional(S.Boolean),
+            permissions: __S(202, __c25, 2),
+            publisher_project: S.optional(__S(16, __c2, 0)),
+            slug: S.String,
+            template: S.optional(__S(203, __c25, 3)),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "Plugin" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          description: S.optional(S.String),
+          event_groups: S.optional(__S(24, __c3, 0)),
+          id: S.String,
+          install_url: S.optional(S.String),
+          installable_by: S.String,
+          issuer: S.optional(S.String),
+          jwks_url: S.optional(S.String),
+          listing: S.String,
+          logo_dark_url: S.optional(S.String),
+          logo_url: S.String,
+          name: S.String,
+          oauth_redirect_uris: S.optional(__S(24, __c3, 0)),
+          owner_project_id: S.String,
+          permissions: __S(24, __c3, 0),
+          post_install_urls: S.optional(__S(24, __c3, 0)),
+          public_keys: S.optional(__S(24, __c3, 0)),
+          receipt_audience: S.optional(S.String),
+          repo_create_daily_limit: S.optional(S.Number),
+          slug: S.String,
+          template: S.optional(__S(203, __c25, 3)),
+          template_id: S.optional(S.String),
+          templateable: S.optional(S.Boolean),
+          webhook_url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PluginRegistration" });
+  }
+}
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1873,7 +2190,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "DeletePluginInstallationRequest" });
   }
 }
-function __c23(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -1881,7 +2198,7 @@ function __c23(j: number): any {
       });
   }
 }
-function __c24(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1893,7 +2210,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "DeletePluginRegistrationRequest" });
   }
 }
-function __c25(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1904,48 +2221,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GetPluginRequest" });
   }
 }
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-    case 1:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            access: S.String,
-            description: S.String,
-            resource: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "PluginPermission" });
-    case 2:
-      return S.Array(__S(209, __c26, 1));
-    case 3:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            description: S.optional(S.String),
-            id: S.String,
-            install_levels: __S(208, __c26, 0),
-            install_url: S.optional(S.String),
-            installable_project_id: S.optional(S.String),
-            listing: S.String,
-            logo_dark_url: S.optional(S.String),
-            logo_url: S.String,
-            name: S.String,
-            partial: S.optional(S.Boolean),
-            permissions: __S(210, __c26, 2),
-            publisher_project: S.optional(__S(24, __c3, 0)),
-            slug: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "Plugin" });
-  }
-}
-function __c27(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1969,7 +2245,7 @@ function __c27(j: number): any {
         ),
       ).annotate({ identifier: "PluginInstallationRepository" });
     case 2:
-      return S.Array(__S(217, __c27, 1));
+      return S.Array(__S(249, __c31, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
@@ -1983,12 +2259,12 @@ function __c27(j: number): any {
             manage_url: S.optional(S.String),
             next_cursor: S.optional(S.String),
             org_id: S.optional(S.String),
-            pending_permissions: S.optional(__S(8, __c1, 0)),
-            permissions: S.optional(__S(8, __c1, 0)),
+            pending_permissions: S.optional(__S(24, __c3, 0)),
+            permissions: S.optional(__S(24, __c3, 0)),
             plugin_id: S.String,
-            project: S.optional(__S(24, __c3, 0)),
+            project: S.optional(__S(16, __c2, 0)),
             project_id: S.optional(S.String),
-            repositories: __S(218, __c27, 2),
+            repositories: __S(250, __c31, 2),
             repository_selection: S.optional(S.String),
             revision: S.Number,
             suspended_at: S.optional(S.String),
@@ -1999,7 +2275,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "GetPluginInstallationOutputBody" });
   }
 }
-function __c28(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2011,7 +2287,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetPluginRegistrationRequest" });
   }
 }
-function __c29(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2036,59 +2312,6 @@ function __c29(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "GetProjectPluginInstallationOutputBody" });
-  }
-}
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          lifecycle_state: S.optional(S.String.pipe(T.Query())),
-          plugin: S.optional(S.String.pipe(T.Query())),
-          q: S.optional(S.String.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          per_page: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/api/v1/plugin-installations", code: 200 })),
-      ).annotate({ identifier: "ListManagedPluginInstallationsRequest" });
-  }
-}
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            account: S.String,
-            created_at: S.String,
-            installation_id: S.String,
-            lifecycle_state: S.String,
-            manage_url: S.optional(S.String),
-            org_id: S.optional(S.String),
-            pending_permissions: S.optional(__S(8, __c1, 0)),
-            permissions: S.optional(__S(8, __c1, 0)),
-            plugin: __S(211, __c26, 3),
-            project: S.optional(__S(24, __c3, 0)),
-            project_id: S.optional(S.String),
-            repository_selection: S.optional(S.String),
-            suspended_at: S.optional(S.String),
-            suspended_by: S.optional(S.String),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "ProjectPluginInstallation" });
-    case 1:
-      return S.Array(__S(248, __c31, 0));
-    case 2:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            items: __S(249, __c31, 1),
-            next_cursor: S.optional(S.String),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "ListManagedPluginInstallationsOutputBody" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

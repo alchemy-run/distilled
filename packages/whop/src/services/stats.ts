@@ -73,6 +73,251 @@ export class NotFound
   declare readonly body?: V1ErrorResponse | string;
 }
 
+export type BuildCohortsRequestMode = "global" | "owner" | "partners" | "platforms" | "public";
+export type BuildCohortsRequestInterval = "day" | "week" | "month";
+export interface BuildCohortsRequest {
+  /** Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`. | Metric | Description | | --- | --- | | `ad_spend_usd` | Ad spend in US dollars, as each business is charged it. With mode=global, across Whop. | | `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. | | `gross_profit_usd` | Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. | | `income_usd` | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. | | `member_count` | Number of members of the account, without drafted members. By `metadata_key`, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by `metadata_key`, the number of those newest members that have at least one of the keys. | | `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. | */
+  metrics: string;
+  /** Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named. */
+  mode?: BuildCohortsRequestMode | (string & {}) | undefined;
+  /** Account to read, prefixed `biz_`. Defaults to the account of your credential. */
+  account_id?: string | undefined;
+  /** User to read, prefixed `user_`, for a metric that measures a user. Use it in place of `account_id`. */
+  user_id?: string | undefined;
+  /** Period to read, up to now. Use a number of days such as `30d`, or `mtd`, `qtd` or `ytd`. Defaults to `30d`. */
+  period?: string | undefined;
+  /** Start of the period, as an ISO 8601 date or timestamp. Use it with `to` in place of `period`. */
+  from?: string | undefined;
+  /** End of the period, as an ISO 8601 date or timestamp. The period stops before this time. */
+  to?: string | undefined;
+  /** Event that puts an owner in a cohort, such as `first_network_volume_usd`. Each metric must have the anchor in `cohort_anchors`. */
+  anchor: string;
+  /** Length of each cohort and of each age. Each metric must have the interval for the anchor. */
+  interval: BuildCohortsRequestInterval | (string & {});
+  /** Comma-separated ages to return, 1 to 120 whole numbers that increase, such as `0,1,2,3,6`. Defaults to every age the cohorts have reached. */
+  ages?: string | undefined;
+}
+export interface StatsCohortsCohortsItemPointsItem {
+  /** Whole intervals since the start of the cohort. */
+  age: number;
+  /** Whether the age has ended. The value of an age that has not ended can still grow. */
+  complete: boolean;
+  /** Start of the age, as an ISO 8601 timestamp in UTC. */
+  from: string;
+  /** End of the age, as an ISO 8601 timestamp in UTC. */
+  to: string;
+  [key: string]: unknown;
+}
+/** One point for each age that the cohort has reached, by column key. A metric with no rows for the cohort is `null`. In a cohort it has rows for, an age with no rows is `0`. */
+export type StatsCohortsCohortsItemPointsList = Array<StatsCohortsCohortsItemPointsItem>;
+export interface StatsCohortsCohortsItem {
+  /** UTC date that the cohort starts, as `YYYY-MM-DD`. */
+  cohort: string;
+  /** One point for each age that the cohort has reached, by column key. A metric with no rows for the cohort is `null`. In a cohort it has rows for, an age with no rows is `0`. */
+  points: StatsCohortsCohortsItemPointsList;
+}
+/** One entry for each cohort that has data, oldest first. */
+export type StatsCohortsCohortsList = Array<StatsCohortsCohortsItem>;
+/** Report metrics only. How the metric became one value over each period. `null` when the metric has one value for the full period. */
+export type StatsColumnAggregation = "sum" | "average" | "last";
+/** `property` when the column is what the row is. `metric` when it is a value measured over the row. */
+export type StatsColumnType = "property" | "metric";
+/** Metrics only. A `currency` value is a Money object. Other values are numbers. */
+export type StatsColumnUnit = "count" | "currency" | "percent";
+export interface StatsColumn {
+  /** Report metrics only. How the metric became one value over each period. `null` when the metric has one value for the full period. */
+  aggregation?: StatsColumnAggregation | null | undefined;
+  /** Key of the column, as rows carry it. */
+  key: string;
+  /** `property` when the column is what the row is. `metric` when it is a value measured over the row. */
+  type: StatsColumnType;
+  /** Metrics only. A `currency` value is a Money object. Other values are numbers. */
+  unit?: StatsColumnUnit | undefined;
+}
+/** Each requested metric, in the order of `metrics`. */
+export type StatsCohortsColumnsList = Array<StatsColumn>;
+export interface StatsCohorts {
+  /** Event that puts an owner in a cohort. */
+  anchor: string;
+  /** One entry for each cohort that has data, oldest first. */
+  cohorts: StatsCohortsCohortsList;
+  /** Each requested metric, in the order of `metrics`. */
+  columns: StatsCohortsColumnsList;
+  /** When the data was read, as an ISO 8601 timestamp. */
+  data_as_of: string;
+  /** Length of each cohort and of each age. */
+  interval: string;
+}
+export interface BuildCohortsResponse {
+  data: StatsCohorts;
+}
+export type BuildReportRequestMode = "global" | "owner" | "partners" | "platforms" | "public";
+export type BuildReportRequestCompareTo = "previous_period" | "previous_year";
+export type BuildReportRequestAggregation = "sum" | "average" | "last";
+export type BuildReportRequestDirection = "desc" | "asc";
+export interface BuildReportRequest {
+  /** Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`. | Metric | Description | | --- | --- | | `ad_spend_usd` | Ad spend in US dollars, as each business is charged it. With mode=global, across Whop. | | `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. | | `gross_profit_usd` | Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. | | `income_usd` | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. | | `member_count` | Number of members of the account, without drafted members. By `metadata_key`, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by `metadata_key`, the number of those newest members that have at least one of the keys. | | `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. | */
+  metrics: string;
+  /** Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named. */
+  mode?: BuildReportRequestMode | (string & {}) | undefined;
+  /** Account to read, prefixed `biz_`. Defaults to the account of your credential. */
+  account_id?: string | undefined;
+  /** Comma-separated accounts to read together, 1 to 50, each prefixed `biz_`. Use it in place of `account_id`. */
+  account_ids?: string | undefined;
+  /** User to read, prefixed `user_`, for a metric that measures a user. Use it in place of `account_id`. */
+  user_id?: string | undefined;
+  /** Period to read, up to now. Use a number of days such as `30d`, or `mtd`, `qtd` or `ytd`. Defaults to `30d`. */
+  period?: string | undefined;
+  /** Start of the period, as an ISO 8601 date or timestamp. Use it with `to` in place of `period`. */
+  from?: string | undefined;
+  /** End of the period, as an ISO 8601 date or timestamp. The period stops before this time. */
+  to?: string | undefined;
+  /** Adds a second period. `previous_period` is the period of the same length before. `previous_year` is the same period one year before. */
+  compare_to?: BuildReportRequestCompareTo | (string & {}) | undefined;
+  /** Property that splits the answer into one row for each value, such as `source`. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values. | Property | Description | | --- | --- | | `account_country` | Country of the account. | | `business_type` | Business type of the account, such as `education`. | | `category` | Category of the ledger line, such as `application_fee`. | | `customer_country` | Country of the customer who paid. | | `daily_budget_band` | Band of the daily budget of the ad campaign that spent, in US dollars, such as `100_250` or `no_daily_budget`. | | `industry_type` | Industry type of the account. Each industry type is in one business type. | | `member` | Member of the team of a partner organization, prefixed `mber_`. | | `metadata_key` | Key in the metadata of the records that a metric counts, such as members. | | `product_category` | Category of the product that was sold. | | `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. | */
+  breakdown_by?: string | undefined;
+  /** Trailing span that each value includes, such as `30d`. Each metric must have the window. */
+  window?: string | undefined;
+  /** How each metric becomes one value over the period. Defaults to the first aggregation of each metric. */
+  aggregation?: BuildReportRequestAggregation | (string & {}) | undefined;
+  /** Interval that `aggregation=average` divides by, such as `day`. Required with `average`. Not used with other aggregations. */
+  interval?: string | undefined;
+  /** Metric that ranks the rows, by its value in the first period. Defaults to the first metric. */
+  order?: string | undefined;
+  /** Direction of the ranking. Defaults to `desc`. */
+  direction?: BuildReportRequestDirection | (string & {}) | undefined;
+  /** Number of results to return from the start of the range. */
+  first?: number | undefined;
+  /** Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page. */
+  after?: string | undefined;
+}
+/** The breakdown first, then each requested metric, in row order. */
+export type StatsReportColumnsList = Array<StatsColumn>;
+/** The period that answered, with the bounds of its data. */
+export interface StatsPeriod {
+  /** Start of the period, as an ISO 8601 timestamp. `null` for `all_time`. */
+  from: string | null;
+  /** The `period` you passed, or `previous_period` or `previous_year` for the comparison. `null` with `from` and `to`. */
+  key: string | null;
+  /** IANA time zone of the bounds of the period. */
+  time_zone: string;
+  /** End of the period, as an ISO 8601 timestamp. */
+  to: string;
+}
+export interface StatsPropertyValue {
+  /** Value of the property, such as `payments` for `source`. */
+  id: string;
+  /** Name of the value. */
+  name: string | null;
+}
+export interface Money {
+  /** The amount in major units, as an exact decimal string. For example, `"10.00"` is ten dollars. It is a string so that no float rounds it in transit. */
+  amount: string;
+  /** Three-letter ISO 4217 currency code, lowercase. */
+  currency: string;
+  /** How many decimal places the amount carries. This is the precision the charge itself runs at. */
+  decimals: number;
+  /** How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this. */
+  display_decimals: number;
+}
+/** One column of a stats row. A property is an object with its `id` and `name`. A `currency` metric is a Money object. Other metrics are numbers. `null` when a metric has no value for the row. */
+export type StatsReportValue = StatsPropertyValue | Money | number;
+export type StatsReportPeriodsItemRowsItemMap = {
+  [key: string]: StatsReportValue | null | undefined;
+};
+/** The page of rows, by column key. A metric with no value for the row is `null`. */
+export type StatsReportPeriodsItemRowsList = Array<StatsReportPeriodsItemRowsItemMap>;
+export interface StatsReportPeriodsItem {
+  period: StatsPeriod;
+  /** The page of rows, by column key. A metric with no value for the row is `null`. */
+  rows: StatsReportPeriodsItemRowsList;
+}
+/** The period you asked for, then the period it is compared with. Rows have the same order in each period. */
+export type StatsReportPeriodsList = Array<StatsReportPeriodsItem>;
+export interface StatsReport {
+  /** Property that each row is a value of, or `null` for one row for each period. */
+  breakdown_by: string | null;
+  /** The breakdown first, then each requested metric, in row order. */
+  columns: StatsReportColumnsList;
+  /** When the data was read, as an ISO 8601 timestamp. */
+  data_as_of: string;
+  /** The period you asked for, then the period it is compared with. Rows have the same order in each period. */
+  periods: StatsReportPeriodsList;
+}
+export interface StatsPageInfo {
+  /** Pass as `after` for the next page. */
+  end_cursor: string | null;
+  /** Whether more rows follow this page. */
+  has_next_page: boolean;
+  /** Whether rows precede this page. */
+  has_previous_page: boolean;
+  /** The cursor of the first row on this page. */
+  start_cursor: string | null;
+}
+export interface BuildReportResponse {
+  data: StatsReport;
+  page_info: StatsPageInfo;
+}
+export type BuildTimeSeriesRequestMode = "global" | "owner" | "partners" | "platforms" | "public";
+export type BuildTimeSeriesRequestCompareTo = "previous_period" | "previous_year";
+export type BuildTimeSeriesRequestInterval = "hour" | "day" | "week" | "month" | "year";
+export interface BuildTimeSeriesRequest {
+  /** Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`. | Metric | Description | | --- | --- | | `ad_spend_usd` | Ad spend in US dollars, as each business is charged it. With mode=global, across Whop. | | `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. | | `gross_profit_usd` | Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. | | `income_usd` | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. | | `member_count` | Number of members of the account, without drafted members. By `metadata_key`, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by `metadata_key`, the number of those newest members that have at least one of the keys. | | `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. | */
+  metrics: string;
+  /** Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named. */
+  mode?: BuildTimeSeriesRequestMode | (string & {}) | undefined;
+  /** Account to read, prefixed `biz_`. Defaults to the account of your credential. */
+  account_id?: string | undefined;
+  /** Comma-separated accounts to read together, 1 to 50, each prefixed `biz_`. Use it in place of `account_id`. */
+  account_ids?: string | undefined;
+  /** User to read, prefixed `user_`, for a metric that measures a user. Use it in place of `account_id`. */
+  user_id?: string | undefined;
+  /** Period to read, up to now. Use a number of days such as `30d`, or `mtd`, `qtd` or `ytd`. Defaults to `30d`. */
+  period?: string | undefined;
+  /** Start of the period, as an ISO 8601 date or timestamp. Use it with `to` in place of `period`. */
+  from?: string | undefined;
+  /** End of the period, as an ISO 8601 date or timestamp. The period stops before this time. */
+  to?: string | undefined;
+  /** Adds a second period. `previous_period` is the period of the same length before. `previous_year` is the same period one year before. */
+  compare_to?: BuildTimeSeriesRequestCompareTo | (string & {}) | undefined;
+  /** Property that splits the answer into one row for each value, such as `source`. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values. | Property | Description | | --- | --- | | `account_country` | Country of the account. | | `business_type` | Business type of the account, such as `education`. | | `category` | Category of the ledger line, such as `application_fee`. | | `customer_country` | Country of the customer who paid. | | `daily_budget_band` | Band of the daily budget of the ad campaign that spent, in US dollars, such as `100_250` or `no_daily_budget`. | | `industry_type` | Industry type of the account. Each industry type is in one business type. | | `member` | Member of the team of a partner organization, prefixed `mber_`. | | `metadata_key` | Key in the metadata of the records that a metric counts, such as members. | | `product_category` | Category of the product that was sold. | | `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. | */
+  breakdown_by?: string | undefined;
+  /** Trailing span that each value includes, such as `30d`. Each metric must have the window. */
+  window?: string | undefined;
+  /** Length of each row of the series. Each metric must have the interval. */
+  interval: BuildTimeSeriesRequestInterval | (string & {});
+}
+/** The breakdown first, then each requested metric, in row order. */
+export type StatsTimeSeriesColumnsList = Array<StatsColumn>;
+export interface StatsTimeSeriesPeriodsItemRowsItem {
+  /** Start of the interval, as an ISO 8601 timestamp in UTC. */
+  interval_start: string;
+  [key: string]: unknown;
+}
+/** One row for each interval and value of the property. A metric with no value for the row is `null`. */
+export type StatsTimeSeriesPeriodsItemRowsList = Array<StatsTimeSeriesPeriodsItemRowsItem>;
+export interface StatsTimeSeriesPeriodsItem {
+  period: StatsPeriod;
+  /** One row for each interval and value of the property. A metric with no value for the row is `null`. */
+  rows: StatsTimeSeriesPeriodsItemRowsList;
+}
+/** The period you asked for, then the period it is compared with. Rows have the same order in each period. */
+export type StatsTimeSeriesPeriodsList = Array<StatsTimeSeriesPeriodsItem>;
+export interface StatsTimeSeries {
+  /** Property that splits each interval, or `null`. */
+  breakdown_by: string | null;
+  /** The breakdown first, then each requested metric, in row order. */
+  columns: StatsTimeSeriesColumnsList;
+  /** When the data was read, as an ISO 8601 timestamp. */
+  data_as_of: string;
+  /** Length of each row of the series. */
+  interval: string;
+  /** The period you asked for, then the period it is compared with. Rows have the same order in each period. */
+  periods: StatsTimeSeriesPeriodsList;
+}
+export interface BuildTimeSeriesResponse {
+  data: StatsTimeSeries;
+}
 export type GetMetricTimeSeriesRequestInterval =
   | "minute"
   | "five_minutes"
@@ -146,7 +391,7 @@ export type GetMetricTimeSeriesRequestMode =
 export type GetMetricTimeSeriesRequestAccountIdsList = Array<string>;
 export type GetMetricTimeSeriesRequestRunnerIdsList = Array<string>;
 export interface GetMetricTimeSeriesRequest {
-  /** The metric to retrieve, for example net_revenue. Use GET /stats/time_series to see every metric key. The metric sets the unit and the properties you can filter or break down by. */
+  /** The metric to retrieve, for example `net_revenue`. The Stats overview lists every metric key. The metric sets the unit and the properties you can filter or break down by. */
   metric: string;
   /** Account this query concerns, prefixed `biz_`, or `platform` for all of Whop. */
   account_id?: string | undefined;
@@ -298,6 +543,14 @@ export interface GetMetricTimeSeriesRequest {
   team_lead_id?: string | undefined;
   /** On partner_reps, all counts the period's roster, earning counts those who earned in the period, and not_earning counts the roster minus them. On the other partner metrics, earning keeps the figures of the people partner_reps counts as earning over the whole range and not_earning keeps the figures of everyone else; those need referring_account_id or a global query. Defaults to all. Available on metrics that list activity. */
   activity?: GetMetricTimeSeriesRequestActivity | (string & {}) | undefined;
+  /** User ID of one partner, prefixed `user_`. The metric keeps only the figures credited to that partner. On payout metrics, it also keeps the payouts of deals they were added to. Use it with `referring_account_id` on metrics that list both. Available on metrics that list `earning_partner_id`. */
+  earning_partner_id?: string | undefined;
+  /** Start of a range for the first paid sale of a referred business, as an ISO 8601 timestamp, for example `2026-01-01T00:00:00Z`. The metric keeps only the figures of referred businesses whose first paid sale is after this time. A paid sale counts only when its amount is above zero. Available on metrics that list `first_sale_after`. */
+  first_sale_after?: string | undefined;
+  /** End of a range for the first paid sale of a referred business, as an ISO 8601 timestamp, for example `2026-02-01T00:00:00Z`. The metric keeps only the figures of referred businesses whose first paid sale is before this time. Available on metrics that list `first_sale_before`. */
+  first_sale_before?: string | undefined;
+  /** Comma-separated list of income sources to keep, for example `sales,ad_spend`. The metric counts only payouts from the listed sources. Available on metrics that list `income_source`. */
+  income_source?: string | undefined;
   /** With a single breakdown_by, keep this many groups with the highest whole-range values. Every other group folds into one entry named other. A rate or an average ranks its groups by the deals it divides by. The other entry is measured from the underlying rows, so a distinct count or a rate stays exact rather than being added up from groups. */
   breakdown_limit?: number | undefined;
   /** Whose figures the metric reads, one of the modes the metric lists. `global` reads all of Whop and takes no account_id. `public` reads the figures of Whop that are shown in public, and takes no account_id. Without it, the metric reads the account or user named. */
@@ -427,16 +680,6 @@ export interface GetPartnerRevenueLinesReportRequest {
 }
 /** The breakdown first, then each requested column, in row order. */
 export type GetPartnerRevenueLinesReportResponseDataColumnsList = Array<unknown>;
-export interface Money {
-  /** The amount in major units, as an exact decimal string. For example, `"10.00"` is ten dollars. It is a string so that no float rounds it in transit. */
-  amount: string;
-  /** Three-letter ISO 4217 currency code, lowercase. */
-  currency: string;
-  /** How many decimal places the amount carries. This is the precision the charge itself runs at. */
-  decimals: number;
-  /** How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this. */
-  display_decimals: number;
-}
 export interface GetPartnerRevenueLinesReportResponseDataReportsItemRowsItemIncomeSource {
   /** The income source that pays commission on this line. `null` when no source pays on it. */
   id: string;
@@ -487,19 +730,10 @@ export interface GetPartnerRevenueLinesReportResponseData {
   /** One entry per requested window, in request order. Rows line up by index across entries. */
   reports: GetPartnerRevenueLinesReportResponseDataReportsList;
 }
-export interface GetPartnerRevenueLinesReportResponsePageInfo {
-  /** Pass as `after` for the next page. */
-  end_cursor: string | null;
-  /** Whether more rows follow this page. */
-  has_next_page: boolean;
-  /** Whether rows precede this page. */
-  has_previous_page: boolean;
-  /** The cursor of the first row on this page. */
-  start_cursor: string | null;
-}
+export type GetPartnerRevenueLinesReportResponsePageInfo = StatsPageInfo;
 export interface GetPartnerRevenueLinesReportResponse {
   data: GetPartnerRevenueLinesReportResponseData;
-  page_info: GetPartnerRevenueLinesReportResponsePageInfo;
+  page_info: StatsPageInfo;
 }
 export type GetPlatformTrendsReportRequestBreakdownBy =
   | "business_type"
@@ -763,115 +997,113 @@ export interface GetPlatformTrendsReportResponseData {
   /** One entry per requested window, in request order. Rows line up by index across entries. */
   reports: GetPlatformTrendsReportResponseDataReportsList;
 }
-export type GetPlatformTrendsReportResponsePageInfo = GetPartnerRevenueLinesReportResponsePageInfo;
+export type GetPlatformTrendsReportResponsePageInfo = StatsPageInfo;
 export interface GetPlatformTrendsReportResponse {
   data: GetPlatformTrendsReportResponseData;
-  page_info: GetPartnerRevenueLinesReportResponsePageInfo;
+  page_info: StatsPageInfo;
 }
-export interface ListReportsRequest {}
-/** The values `breakdown_by` accepts. */
-export type ListReportsResponseDataItemBreakdownsList = Array<string>;
-/** Metrics only. How to combine the metric across rows. `none` cannot be rebuilt from rows. */
-export type ListReportsResponseDataItemColumnsItemAggregate = "sum" | "average" | "none";
-/** Properties only. The breakdowns this property can ride along with. */
-export type ListReportsResponseDataItemColumnsItemAvailableOnList = Array<string>;
-/** Metrics only. The breakdowns the metric supports, or `null` for every one. */
-export type ListReportsResponseDataItemColumnsItemBreakdownsList = Array<string>;
-/** Properties only. `fixed` breakdowns list every value, zero-filled. `open` ones list values with activity. */
-export type ListReportsResponseDataItemColumnsItemSet = "fixed" | "open";
-/** Whether the column is an attribute of the row or a number measured over it. */
-export type ListReportsResponseDataItemColumnsItemType = "property" | "metric";
-/** Metrics only. `money` is a Money object, `rate` a decimal fraction, the rest numbers. */
-export type ListReportsResponseDataItemColumnsItemUnit =
-  | "money"
-  | "count"
-  | "rate"
-  | "months"
-  | "years";
-/** Metrics only. The window tokens the metric supports, or `null` for every one. */
-export type ListReportsResponseDataItemColumnsItemWindowsList = Array<string>;
-export interface ListReportsResponseDataItemColumnsItem {
-  /** Metrics only. How to combine the metric across rows. `none` cannot be rebuilt from rows. */
-  aggregate?: ListReportsResponseDataItemColumnsItemAggregate | undefined;
-  /** Properties only. The breakdowns this property can ride along with. */
-  available_on?: ListReportsResponseDataItemColumnsItemAvailableOnList | undefined;
-  /** Metrics only. The breakdowns the metric supports, or `null` for every one. */
-  breakdowns?: ListReportsResponseDataItemColumnsItemBreakdownsList | null | undefined;
-  /** Metrics only. Whether the metric is returned when `columns` is omitted. */
-  default?: boolean | undefined;
-  /** The column's key, as `columns` accepts it and as rows carry it. */
+export interface ListMetricsRequest {}
+export type ListMetricsResponseDataItemAggregationsItem = "sum" | "average" | "last";
+/** Aggregations of the metric over a period. The first is the default. Empty when the metric has one value for the full period. */
+export type ListMetricsResponseDataItemAggregationsList =
+  Array<ListMetricsResponseDataItemAggregationsItem>;
+/** Values of `interval` that the cohorts take. */
+export type ListMetricsResponseDataItemCohortAnchorsItemIntervalsList = Array<string>;
+/** Value of `mode` that the cohorts take. */
+export type ListMetricsResponseDataItemCohortAnchorsItemMode =
+  | "global"
+  | "owner"
+  | "partners"
+  | "platforms"
+  | "public";
+export interface ListMetricsResponseDataItemCohortAnchorsItem {
+  /** Value of `anchor`: the event that puts an owner in a cohort. */
+  anchor: string;
+  /** Values of `interval` that the cohorts take. */
+  intervals: ListMetricsResponseDataItemCohortAnchorsItemIntervalsList;
+  /** Value of `mode` that the cohorts take. */
+  mode: ListMetricsResponseDataItemCohortAnchorsItemMode;
+}
+/** Cohorts that `GET /stats/cohorts` builds from the metric. Empty when it builds none. */
+export type ListMetricsResponseDataItemCohortAnchorsList =
+  Array<ListMetricsResponseDataItemCohortAnchorsItem>;
+/** Values of `window` that the metric takes. Empty when it takes none. */
+export type ListMetricsResponseDataItemCumulativeWindowsList = Array<string>;
+/** Intervals of a time series of the metric. Empty when the metric has no time series. */
+export type ListMetricsResponseDataItemIntervalsList = Array<string>;
+/** Value of `mode`. */
+export type ListMetricsResponseDataItemModeParamsItemMode =
+  | "global"
+  | "owner"
+  | "partners"
+  | "platforms"
+  | "public";
+export type ListMetricsResponseDataItemModeParamsItemParamsItem =
+  | "account_id"
+  | "account_ids"
+  | "user_id";
+/** Params that name the account or user whose figures a read in the mode covers. Empty when the mode takes no account. Pass one of them, unless the credential acts for one account. `account_ids` takes 1 to 50 accounts. */
+export type ListMetricsResponseDataItemModeParamsItemParamsList =
+  Array<ListMetricsResponseDataItemModeParamsItemParamsItem>;
+export interface ListMetricsResponseDataItemModeParamsItem {
+  /** Value of `mode`. */
+  mode: ListMetricsResponseDataItemModeParamsItemMode;
+  /** Params that name the account or user whose figures a read in the mode covers. Empty when the mode takes no account. Pass one of them, unless the credential acts for one account. `account_ids` takes 1 to 50 accounts. */
+  params: ListMetricsResponseDataItemModeParamsItemParamsList;
+}
+/** Params that each value of `mode` takes to name whose figures a read covers. */
+export type ListMetricsResponseDataItemModeParamsList =
+  Array<ListMetricsResponseDataItemModeParamsItem>;
+/** Values of `mode` that the metric takes. */
+export type ListMetricsResponseDataItemModesList = Array<string>;
+/** Values of `mode` in which `breakdown_by` takes the property. The property breaks the metric down only in these modes. Empty when the metric cannot be broken down. */
+export type ListMetricsResponseDataItemPropertiesItemBreakdownModesList = Array<string>;
+/** Values of `mode` in which the property filters the metric. A read in another mode that filters by it returns a 400 error. */
+export type ListMetricsResponseDataItemPropertiesItemModesList = Array<string>;
+export interface ListMetricsResponseDataItemPropertiesItem {
+  /** Values of `mode` in which `breakdown_by` takes the property. The property breaks the metric down only in these modes. Empty when the metric cannot be broken down. */
+  breakdown_modes: ListMetricsResponseDataItemPropertiesItemBreakdownModesList;
+  /** What the property is. */
+  description: string | null;
+  /** Key of the property. Pass it as `breakdown_by`, or as a filter with a comma-separated list of values. */
   key: string;
-  /** The column's display name. */
-  name: string;
-  /** Properties only. `fixed` breakdowns list every value, zero-filled. `open` ones list values with activity. */
-  set?: ListReportsResponseDataItemColumnsItemSet | undefined;
-  /** Whether the column is an attribute of the row or a number measured over it. */
-  type: ListReportsResponseDataItemColumnsItemType;
-  /** Metrics only. `money` is a Money object, `rate` a decimal fraction, the rest numbers. */
-  unit?: ListReportsResponseDataItemColumnsItemUnit | undefined;
-  /** Metrics only. For `average` metrics, the column to weight by. */
-  weight?: string | null | undefined;
-  /** Metrics only. The window tokens the metric supports, or `null` for every one. */
-  windows?: ListReportsResponseDataItemColumnsItemWindowsList | null | undefined;
+  /** Values of `mode` in which the property filters the metric. A read in another mode that filters by it returns a 400 error. */
+  modes: ListMetricsResponseDataItemPropertiesItemModesList;
 }
-/** Every property and metric the report can return. */
-export type ListReportsResponseDataItemColumnsList = Array<ListReportsResponseDataItemColumnsItem>;
-/** `range` reports measure activity in a period. `as_of` reports measure state at a moment. */
-export type ListReportsResponseDataItemWindowKind = "range" | "as_of";
-export interface ListReportsResponseDataItem {
-  /** The values `breakdown_by` accepts. */
-  breakdowns: ListReportsResponseDataItemBreakdownsList;
-  /** Every property and metric the report can return. */
-  columns: ListReportsResponseDataItemColumnsList;
-  /** What the report measures. */
-  description: string;
-  /** The report's key, which is also the last segment of its path. */
+/** Properties that filter the metric or break it down. A filter by one property with a breakdown by another can return a 400 error. */
+export type ListMetricsResponseDataItemPropertiesList =
+  Array<ListMetricsResponseDataItemPropertiesItem>;
+/** Unit of the values of the metric. */
+export type ListMetricsResponseDataItemUnit = "count" | "currency" | "percent";
+export interface ListMetricsResponseDataItem {
+  /** Aggregations of the metric over a period. The first is the default. Empty when the metric has one value for the full period. */
+  aggregations: ListMetricsResponseDataItemAggregationsList;
+  /** Cohorts that `GET /stats/cohorts` builds from the metric. Empty when it builds none. */
+  cohort_anchors: ListMetricsResponseDataItemCohortAnchorsList;
+  /** Values of `window` that the metric takes. Empty when it takes none. */
+  cumulative_windows: ListMetricsResponseDataItemCumulativeWindowsList;
+  /** What the metric measures. */
+  description: string | null;
+  /** Intervals of a time series of the metric. Empty when the metric has no time series. */
+  intervals: ListMetricsResponseDataItemIntervalsList;
+  /** Whether a time series or report of the metric can get live updates. A read that also names a metric that is not live gets no live updates. With `breakdown_by` or the `average` aggregation, a live update reads the values again after a change. */
+  is_live: boolean;
+  /** Key of the metric. Pass it in `metrics`. */
   key: string;
-  /** The path that retrieves the report. */
-  path: string;
-  /** The timestamp a range window filters on, such as `paid_at`. */
-  window_field: string | null;
-  /** `range` reports measure activity in a period. `as_of` reports measure state at a moment. */
-  window_kind: ListReportsResponseDataItemWindowKind;
+  /** Params that each value of `mode` takes to name whose figures a read covers. */
+  mode_params: ListMetricsResponseDataItemModeParamsList;
+  /** Values of `mode` that the metric takes. */
+  modes: ListMetricsResponseDataItemModesList;
+  /** Properties that filter the metric or break it down. A filter by one property with a breakdown by another can return a 400 error. */
+  properties: ListMetricsResponseDataItemPropertiesList;
+  /** Unit of the values of the metric. */
+  unit: ListMetricsResponseDataItemUnit;
 }
-export type ListReportsResponseDataList = Array<ListReportsResponseDataItem>;
-export interface ListReportsResponse {
-  data: ListReportsResponseDataList;
-}
-export interface ListTimeSeriesMetricsRequest {}
-/** Supported breakdown_by values when they differ from the filter properties. */
-export type ListTimeSeriesMetricsResponseDataItemBreakdownsList = Array<string>;
-/** The values of the mode parameter that the metric takes. owner reads the account or user named. global reads all of Whop. */
-export type ListTimeSeriesMetricsResponseDataItemModesList = Array<string>;
-/** The properties you can use with this metric -- pass one as a filter (property=value) to narrow the series, or as breakdown_by=property to split it. */
-export type ListTimeSeriesMetricsResponseDataItemPropertiesList = Array<string>;
-/** How to read the metric's values: count is an integer, currency is a decimal amount, and percent is a number where 1.6 means 1.6%. */
-export type ListTimeSeriesMetricsResponseDataItemUnit = "count" | "currency" | "percent";
-/** Snapshot metrics only: the trailing windows you can pass as snapshot_window, for example 30d. Absent on live metrics, which use from/to instead. */
-export type ListTimeSeriesMetricsResponseDataItemWindowsList = Array<string>;
-export interface ListTimeSeriesMetricsResponseDataItem {
-  /** Supported breakdown_by values when they differ from the filter properties. */
-  breakdowns?: ListTimeSeriesMetricsResponseDataItemBreakdownsList | undefined;
-  /** A short description of what the metric measures. */
-  description: string;
-  /** The metric's key. Pass it to GET /stats/time_series/{metric} to query its values. */
-  key: string;
-  /** The values of the mode parameter that the metric takes. owner reads the account or user named. global reads all of Whop. */
-  modes?: ListTimeSeriesMetricsResponseDataItemModesList | undefined;
-  /** Human-readable display name for the metric. */
-  name: string;
-  /** The properties you can use with this metric -- pass one as a filter (property=value) to narrow the series, or as breakdown_by=property to split it. */
-  properties: ListTimeSeriesMetricsResponseDataItemPropertiesList;
-  /** How to read the metric's values: count is an integer, currency is a decimal amount, and percent is a number where 1.6 means 1.6%. */
-  unit: ListTimeSeriesMetricsResponseDataItemUnit;
-  /** Snapshot metrics only: the trailing windows you can pass as snapshot_window, for example 30d. Absent on live metrics, which use from/to instead. */
-  windows?: ListTimeSeriesMetricsResponseDataItemWindowsList | undefined;
-}
-/** The available metrics. */
-export type ListTimeSeriesMetricsResponseDataList = Array<ListTimeSeriesMetricsResponseDataItem>;
-export interface ListTimeSeriesMetricsResponse {
-  /** The available metrics. */
-  data: ListTimeSeriesMetricsResponseDataList;
+/** The metrics, sorted by key. */
+export type ListMetricsResponseDataList = Array<ListMetricsResponseDataItem>;
+export interface ListMetricsResponse {
+  /** The metrics, sorted by key. */
+  data: ListMetricsResponseDataList;
 }
 export interface V1ErrorResponseError {
   /** Machine-readable reason for this specific refusal, such as `bank_warning_not_acknowledged`. Only present when the error carries one. */
@@ -884,6 +1116,60 @@ export interface V1ErrorResponseError {
 export interface V1ErrorResponse {
   error: V1ErrorResponseError;
 }
+export type BuildCohortsError = BadRequest | Forbidden | WhopOpError;
+/** Build Cohorts Builds cohorts of the metrics you name. A cohort is the owners whose anchor falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List the anchors and intervals of each metric with `GET /stats`. */
+export const buildCohorts: API.OperationMethod<
+  BuildCohortsRequest,
+  BuildCohortsResponse,
+  BuildCohortsError,
+  WhopOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(16, __c1, 0) as any as S.Schema<BuildCohortsRequest>,
+  output: __S(22, __c1, 6) as any as S.Schema<BuildCohortsResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: WhopServiceErrors,
+  protocol: WhopProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BuildCohorts",
+}));
+
+export type BuildReportError = BadRequest | Forbidden | WhopOpError;
+/** Build Report Builds a report of the metrics you name, with one value for each metric over the period. With `breakdown_by`, each period has one row for each value of the property, ranked by `order`. To get a value for each interval, use `GET /stats/time_series`. */
+export const buildReport: API.OperationMethod<
+  BuildReportRequest,
+  BuildReportResponse,
+  BuildReportError,
+  WhopOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(48, __c3, 0) as any as S.Schema<BuildReportRequest>,
+  output: __S(54, __c3, 6) as any as S.Schema<BuildReportResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: WhopServiceErrors,
+  protocol: WhopProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BuildReport",
+}));
+
+export type BuildTimeSeriesError = BadRequest | Forbidden | WhopOpError;
+/** Build Time Series Builds a time series of the metrics you name. Each period has one row for each interval. With `breakdown_by`, each period has one row for each interval and value of the property. To get one value for each metric over the period, use `GET /stats/reports`. */
+export const buildTimeSeries: API.OperationMethod<
+  BuildTimeSeriesRequest,
+  BuildTimeSeriesResponse,
+  BuildTimeSeriesError,
+  WhopOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(96, __c6, 0) as any as S.Schema<BuildTimeSeriesRequest>,
+  output: __S(102, __c6, 6) as any as S.Schema<BuildTimeSeriesResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: WhopServiceErrors,
+  protocol: WhopProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BuildTimeSeries",
+}));
+
 export type GetMetricTimeSeriesError = BadRequest | Forbidden | NotFound | WhopOpError;
 /** Retrieve Metric Time Series Retrieves a metric as a series of points over a time range for an account or user. For an aggregate that is not bucketed over time, use a report from `GET /stats/reports`. The `market_prices` metric and `mode=public` reads are public and require no authentication. Each metric takes its own scope: most need `stats:read`, the earnings, markup revenue and `platform_markup_amount` metrics need `company:balance:read`, `markup_earning_estimate` needs `company:update_child_fees`, `ad_delivery`, `ad_campaign_score`, `people` and `events` also accept `ad_campaign:read`, and `cashback` and `cashback_qualified_spend` also accept `payout:account:read`. */
 export const getMetricTimeSeries: API.OperationMethod<
@@ -892,8 +1178,8 @@ export const getMetricTimeSeries: API.OperationMethod<
   GetMetricTimeSeriesError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18, __c1, 2) as any as S.Schema<GetMetricTimeSeriesRequest>,
-  output: __S(30, __c1, 14) as any as S.Schema<GetMetricTimeSeriesResponse>,
+  input: __S(114, __c7, 2) as any as S.Schema<GetMetricTimeSeriesRequest>,
+  output: __S(126, __c7, 14) as any as S.Schema<GetMetricTimeSeriesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -910,8 +1196,8 @@ export const getPartnerRevenueLinesReport: API.OperationMethod<
   GetPartnerRevenueLinesReportError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<GetPartnerRevenueLinesReportRequest>,
-  output: __S(55, __c3, 7) as any as S.Schema<GetPartnerRevenueLinesReportResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<GetPartnerRevenueLinesReportRequest>,
+  output: __S(151, __c9, 7) as any as S.Schema<GetPartnerRevenueLinesReportResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -928,8 +1214,8 @@ export const getPlatformTrendsReport: API.OperationMethod<
   GetPlatformTrendsReportError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<GetPlatformTrendsReportRequest>,
-  output: __S(89, __c5, 9) as any as S.Schema<GetPlatformTrendsReportResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<GetPlatformTrendsReportRequest>,
+  output: __S(185, __c11, 9) as any as S.Schema<GetPlatformTrendsReportResponse>,
   errors: [BadRequest],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -938,40 +1224,22 @@ export const getPlatformTrendsReport: API.OperationMethod<
   span: "GetPlatformTrendsReport",
 }));
 
-export type ListReportsError = WhopOpError;
-/** List Reports Lists every report: the aggregates that are not bucketed over time, with the breakdowns and columns each one accepts. Use it to discover what a report can return before you retrieve it. For a bucketed series, use `GET /stats/time_series`. */
-export const listReports: API.OperationMethod<
-  ListReportsRequest,
-  ListReportsResponse,
-  ListReportsError,
+export type ListMetricsError = WhopOpError;
+/** List Metrics Lists the metrics that `GET /stats/time_series`, `GET /stats/reports` and `GET /stats/cohorts` read, with the unit, intervals, aggregations, properties, modes and cohort anchors of each. */
+export const listMetrics: API.OperationMethod<
+  ListMetricsRequest,
+  ListMetricsResponse,
+  ListMetricsError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<ListReportsRequest>,
-  output: __S(101, __c6, 5) as any as S.Schema<ListReportsResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<ListMetricsRequest>,
+  output: __S(202, __c12, 10) as any as S.Schema<ListMetricsResponse>,
   errors: [],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "ListReports",
-}));
-
-export type ListTimeSeriesMetricsError = WhopOpError;
-/** List Time Series Metrics Lists the metrics you can chart over time, with the unit each reports and the properties you can filter or break it down by. Aggregates that are not bucketed over time are reports, listed at `GET /stats/reports`. */
-export const listTimeSeriesMetrics: API.OperationMethod<
-  ListTimeSeriesMetricsRequest,
-  ListTimeSeriesMetricsResponse,
-  ListTimeSeriesMetricsError,
-  WhopOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<ListTimeSeriesMetricsRequest>,
-  output: __S(115, __c7, 3) as any as S.Schema<ListTimeSeriesMetricsResponse>,
-  errors: [],
-  serviceErrors: WhopServiceErrors,
-  protocol: WhopProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListTimeSeriesMetrics",
+  span: "ListMetrics",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -998,6 +1266,217 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          metrics: S.String.pipe(T.Query()),
+          mode: S.optional(S.String.pipe(T.Query())),
+          account_id: S.optional(S.String.pipe(T.Query())),
+          user_id: S.optional(S.String.pipe(T.Query())),
+          period: S.optional(S.String.pipe(T.Query())),
+          from: S.optional(S.String.pipe(T.Query())),
+          to: S.optional(S.String.pipe(T.Query())),
+          anchor: S.String.pipe(T.Query()),
+          interval: S.String.pipe(T.Query()),
+          ages: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/stats/cohorts", code: 200 })),
+      ).annotate({ identifier: "BuildCohortsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            age: S.Number,
+            complete: S.Boolean,
+            from: S.String,
+            to: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "StatsCohortsCohortsItemPointsItem" });
+    case 2:
+      return S.Array(__S(17, __c1, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          cohort: S.String,
+          points: __S(18, __c1, 2),
+        }),
+      ).annotate({ identifier: "StatsCohortsCohortsItem" });
+    case 4:
+      return S.Array(__S(19, __c1, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          anchor: S.String,
+          cohorts: __S(20, __c1, 4),
+          columns: __S(33, __c2, 1),
+          data_as_of: S.String,
+          interval: S.String,
+        }),
+      ).annotate({ identifier: "StatsCohorts" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(21, __c1, 5),
+        }),
+      ).annotate({ identifier: "BuildCohortsResponse" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          aggregation: S.optional(S.NullOr(S.String)),
+          key: S.String,
+          type: S.String,
+          unit: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "StatsColumn" });
+    case 1:
+      return S.Array(__S(32, __c2, 0));
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          metrics: S.String.pipe(T.Query()),
+          mode: S.optional(S.String.pipe(T.Query())),
+          account_id: S.optional(S.String.pipe(T.Query())),
+          account_ids: S.optional(S.String.pipe(T.Query())),
+          user_id: S.optional(S.String.pipe(T.Query())),
+          period: S.optional(S.String.pipe(T.Query())),
+          from: S.optional(S.String.pipe(T.Query())),
+          to: S.optional(S.String.pipe(T.Query())),
+          compare_to: S.optional(S.String.pipe(T.Query())),
+          breakdown_by: S.optional(S.String.pipe(T.Query())),
+          window: S.optional(S.String.pipe(T.Query())),
+          aggregation: S.optional(S.String.pipe(T.Query())),
+          interval: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+          first: S.optional(S.Number.pipe(T.Query())),
+          after: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/stats/reports", code: 200 })),
+      ).annotate({ identifier: "BuildReportRequest" });
+    case 1:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
+    case 2:
+      return S.Array(__S(49, __c3, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          period: __S(64, __c4, 0),
+          rows: __S(50, __c3, 2),
+        }),
+      ).annotate({ identifier: "StatsReportPeriodsItem" });
+    case 4:
+      return S.Array(__S(51, __c3, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          breakdown_by: S.NullOr(S.String),
+          columns: __S(33, __c2, 1),
+          data_as_of: S.String,
+          periods: __S(52, __c3, 4),
+        }),
+      ).annotate({ identifier: "StatsReport" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(53, __c3, 5),
+          page_info: __S(80, __c5, 0),
+        }),
+      ).annotate({ identifier: "BuildReportResponse" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.NullOr(S.String),
+          key: S.NullOr(S.String),
+          time_zone: S.String,
+          to: S.String,
+        }),
+      ).annotate({ identifier: "StatsPeriod" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          end_cursor: S.NullOr(S.String),
+          has_next_page: S.Boolean,
+          has_previous_page: S.Boolean,
+          start_cursor: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "StatsPageInfo" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          metrics: S.String.pipe(T.Query()),
+          mode: S.optional(S.String.pipe(T.Query())),
+          account_id: S.optional(S.String.pipe(T.Query())),
+          account_ids: S.optional(S.String.pipe(T.Query())),
+          user_id: S.optional(S.String.pipe(T.Query())),
+          period: S.optional(S.String.pipe(T.Query())),
+          from: S.optional(S.String.pipe(T.Query())),
+          to: S.optional(S.String.pipe(T.Query())),
+          compare_to: S.optional(S.String.pipe(T.Query())),
+          breakdown_by: S.optional(S.String.pipe(T.Query())),
+          window: S.optional(S.String.pipe(T.Query())),
+          interval: S.String.pipe(T.Query()),
+        }).pipe(T.Http({ method: "GET", uri: "/stats/time_series", code: 200 })),
+      ).annotate({ identifier: "BuildTimeSeriesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            interval_start: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "StatsTimeSeriesPeriodsItemRowsItem" });
+    case 2:
+      return S.Array(__S(97, __c6, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          period: __S(64, __c4, 0),
+          rows: __S(98, __c6, 2),
+        }),
+      ).annotate({ identifier: "StatsTimeSeriesPeriodsItem" });
+    case 4:
+      return S.Array(__S(99, __c6, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          breakdown_by: S.NullOr(S.String),
+          columns: __S(33, __c2, 1),
+          data_as_of: S.String,
+          interval: S.String,
+          periods: __S(100, __c6, 4),
+        }),
+      ).annotate({ identifier: "StatsTimeSeries" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(101, __c6, 5),
+        }),
+      ).annotate({ identifier: "BuildTimeSeriesResponse" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           app_build_id: S.optional(S.String),
           app_id: S.optional(S.String),
           browser: S.optional(S.String),
@@ -1020,16 +1499,16 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          _1: __S(16, __c1, 0).pipe(T.Body("1")),
-          _2: __S(16, __c1, 0).pipe(T.Body("2")),
-          _3: S.optional(__S(16, __c1, 0).pipe(T.Body("3"))),
-          _4: S.optional(__S(16, __c1, 0).pipe(T.Body("4"))),
-          _5: S.optional(__S(16, __c1, 0).pipe(T.Body("5"))),
-          _6: S.optional(__S(16, __c1, 0).pipe(T.Body("6"))),
-          _7: S.optional(__S(16, __c1, 0).pipe(T.Body("7"))),
-          _8: S.optional(__S(16, __c1, 0).pipe(T.Body("8"))),
-          _9: S.optional(__S(16, __c1, 0).pipe(T.Body("9"))),
-          _10: S.optional(__S(16, __c1, 0).pipe(T.Body("10"))),
+          _1: __S(112, __c7, 0).pipe(T.Body("1")),
+          _2: __S(112, __c7, 0).pipe(T.Body("2")),
+          _3: S.optional(__S(112, __c7, 0).pipe(T.Body("3"))),
+          _4: S.optional(__S(112, __c7, 0).pipe(T.Body("4"))),
+          _5: S.optional(__S(112, __c7, 0).pipe(T.Body("5"))),
+          _6: S.optional(__S(112, __c7, 0).pipe(T.Body("6"))),
+          _7: S.optional(__S(112, __c7, 0).pipe(T.Body("7"))),
+          _8: S.optional(__S(112, __c7, 0).pipe(T.Body("8"))),
+          _9: S.optional(__S(112, __c7, 0).pipe(T.Body("9"))),
+          _10: S.optional(__S(112, __c7, 0).pipe(T.Body("10"))),
         }),
       ).annotate({ identifier: "GetMetricTimeSeriesRequestSteps" });
     case 2:
@@ -1065,9 +1544,9 @@ function __c1(j: number): any {
           access_level: S.optional(S.String.pipe(T.Query())),
           most_recent_action: S.optional(S.String.pipe(T.Query())),
           referred_user_id: S.optional(S.String.pipe(T.Query())),
-          ad_campaign_ids: S.optional(__S(32, __c2, 0).pipe(T.Query())),
-          ad_group_ids: S.optional(__S(32, __c2, 0).pipe(T.Query())),
-          ad_ids: S.optional(__S(32, __c2, 0).pipe(T.Query())),
+          ad_campaign_ids: S.optional(__S(128, __c8, 0).pipe(T.Query())),
+          ad_group_ids: S.optional(__S(128, __c8, 0).pipe(T.Query())),
+          ad_ids: S.optional(__S(128, __c8, 0).pipe(T.Query())),
           snapshot_window: S.optional(S.String.pipe(T.Query())),
           event: S.optional(S.String.pipe(T.Query())),
           business_type: S.optional(S.String.pipe(T.Query())),
@@ -1078,7 +1557,7 @@ function __c1(j: number): any {
           webhook_id: S.optional(S.String.pipe(T.Query())),
           conversion_window: S.optional(S.String.pipe(T.Query())),
           mature_only: S.optional(S.Boolean.pipe(T.Query())),
-          steps: S.optional(__S(17, __c1, 1).pipe(T.Query())),
+          steps: S.optional(__S(113, __c7, 1).pipe(T.Query())),
           compare_to: S.optional(S.String.pipe(T.Query())),
           confidence_level: S.optional(S.Number.pipe(T.Query())),
           contactable: S.optional(S.Boolean.pipe(T.Query())),
@@ -1111,10 +1590,14 @@ function __c1(j: number): any {
           referring_account_id: S.optional(S.String.pipe(T.Query())),
           team_lead_id: S.optional(S.String.pipe(T.Query())),
           activity: S.optional(S.String.pipe(T.Query())),
+          earning_partner_id: S.optional(S.String.pipe(T.Query())),
+          first_sale_after: S.optional(S.String.pipe(T.Query())),
+          first_sale_before: S.optional(S.String.pipe(T.Query())),
+          income_source: S.optional(S.String.pipe(T.Query())),
           breakdown_limit: S.optional(S.Number.pipe(T.Query())),
           mode: S.optional(S.String.pipe(T.Query())),
-          account_ids: S.optional(__S(32, __c2, 0).pipe(T.Query())),
-          runner_ids: S.optional(__S(32, __c2, 0).pipe(T.Query())),
+          account_ids: S.optional(__S(128, __c8, 0).pipe(T.Query())),
+          runner_ids: S.optional(__S(128, __c8, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/stats/time_series/{metric}", code: 200 })),
       ).annotate({ identifier: "GetMetricTimeSeriesRequest" });
     case 3:
@@ -1126,29 +1609,29 @@ function __c1(j: number): any {
         }),
       ).annotate({ identifier: "FunnelStepResult" });
     case 4:
-      return S.Array(__S(19, __c1, 3));
+      return S.Array(__S(115, __c7, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           label: S.optional(S.String),
           name: S.String,
-          steps: S.optional(__S(20, __c1, 4)),
+          steps: S.optional(__S(116, __c7, 4)),
           value: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "GetMetricTimeSeriesResponseDataPointsItemBreakdownItem" });
     case 6:
-      return S.Array(__S(21, __c1, 5));
+      return S.Array(__S(117, __c7, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          breakdown: S.optional(__S(22, __c1, 6)),
-          steps: S.optional(__S(20, __c1, 4)),
+          breakdown: S.optional(__S(118, __c7, 6)),
+          steps: S.optional(__S(116, __c7, 4)),
           timestamp: S.Number,
           value: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "GetMetricTimeSeriesResponseDataPointsItem" });
     case 8:
-      return S.Array(__S(23, __c1, 7));
+      return S.Array(__S(119, __c7, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -1160,7 +1643,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           baseline: S.String,
-          difference_confidence_interval: S.NullOr(__S(25, __c1, 9)),
+          difference_confidence_interval: S.NullOr(__S(121, __c7, 9)),
           difference_percentage_points: S.Number,
           relative_lift_percent: S.NullOr(S.Number),
         }),
@@ -1168,40 +1651,40 @@ function __c1(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          comparison: S.optional(S.NullOr(__S(26, __c1, 10))),
-          confidence_interval: S.optional(S.NullOr(__S(25, __c1, 9))),
+          comparison: S.optional(S.NullOr(__S(122, __c7, 10))),
+          confidence_interval: S.optional(S.NullOr(__S(121, __c7, 9))),
           name: S.String,
-          steps: S.optional(__S(20, __c1, 4)),
+          steps: S.optional(__S(116, __c7, 4)),
           value: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "GetMetricTimeSeriesResponseDataTotalsItem" });
     case 12:
-      return S.Array(__S(27, __c1, 11));
+      return S.Array(__S(123, __c7, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
           complete: S.optional(S.NullOr(S.Boolean)),
           currency: S.optional(S.NullOr(S.String)),
           data_as_of: S.optional(S.NullOr(S.String)),
-          points: __S(24, __c1, 8),
-          totals: S.optional(S.NullOr(__S(28, __c1, 12))),
+          points: __S(120, __c7, 8),
+          totals: S.optional(S.NullOr(__S(124, __c7, 12))),
         }),
       ).annotate({ identifier: "GetMetricTimeSeriesResponseData" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          data: __S(29, __c1, 13),
+          data: __S(125, __c7, 13),
         }),
       ).annotate({ identifier: "GetMetricTimeSeriesResponse" });
   }
 }
-function __c2(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c3(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1226,43 +1709,43 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          commission: S.optional(S.NullOr(__S(64, __c4, 0))),
-          income_source: S.optional(S.NullOr(__S(65, __c4, 1))),
+          commission: S.optional(S.NullOr(__S(160, __c10, 0))),
+          income_source: S.optional(S.NullOr(__S(161, __c10, 1))),
           paid: S.optional(S.NullOr(S.Number)),
-          revenue_line: S.optional(S.NullOr(__S(65, __c4, 1))),
+          revenue_line: S.optional(S.NullOr(__S(161, __c10, 1))),
         }),
       ).annotate({ identifier: "GetPartnerRevenueLinesReportResponseDataReportsItemRowsItem" });
     case 3:
-      return S.Array(__S(50, __c3, 2));
+      return S.Array(__S(146, __c9, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          rows: __S(51, __c3, 3),
+          rows: __S(147, __c9, 3),
           window: S.Unknown,
         }),
       ).annotate({ identifier: "GetPartnerRevenueLinesReportResponseDataReportsItem" });
     case 5:
-      return S.Array(__S(52, __c3, 4));
+      return S.Array(__S(148, __c9, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           breakdown_by: S.NullOr(S.String),
-          columns: __S(49, __c3, 1),
+          columns: __S(145, __c9, 1),
           data_as_of: S.String,
           report: S.String,
-          reports: __S(53, __c3, 5),
+          reports: __S(149, __c9, 5),
         }),
       ).annotate({ identifier: "GetPartnerRevenueLinesReportResponseData" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          data: __S(54, __c3, 6),
-          page_info: __S(66, __c4, 2),
+          data: __S(150, __c9, 6),
+          page_info: __S(80, __c5, 0),
         }),
       ).annotate({ identifier: "GetPartnerRevenueLinesReportResponse" });
   }
 }
-function __c4(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1282,18 +1765,9 @@ function __c4(j: number): any {
       ).annotate({
         identifier: "GetPartnerRevenueLinesReportResponseDataReportsItemRowsItemIncomeSource",
       });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          end_cursor: S.NullOr(S.String),
-          has_next_page: S.Boolean,
-          has_previous_page: S.Boolean,
-          start_cursor: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "GetPartnerRevenueLinesReportResponsePageInfo" });
   }
 }
-function __c5(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1328,48 +1802,48 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "GetPlatformTrendsReportResponseDataColumnsItem" });
     case 2:
-      return S.Array(__S(81, __c5, 1));
+      return S.Array(__S(177, __c11, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          account_country: S.optional(S.NullOr(__S(65, __c4, 1))),
-          aov: S.optional(S.NullOr(__S(64, __c4, 0))),
+          account_country: S.optional(S.NullOr(__S(161, __c10, 1))),
+          aov: S.optional(S.NullOr(__S(160, __c10, 0))),
           avg_business_age: S.optional(S.NullOr(S.Number)),
           avg_customer_age: S.optional(S.NullOr(S.Number)),
           avg_owner_age: S.optional(S.NullOr(S.Number)),
-          business_age_band: S.optional(S.NullOr(__S(65, __c4, 1))),
-          business_type: S.optional(S.NullOr(__S(65, __c4, 1))),
+          business_age_band: S.optional(S.NullOr(__S(161, __c10, 1))),
+          business_type: S.optional(S.NullOr(__S(161, __c10, 1))),
           businesses: S.optional(S.NullOr(S.Number)),
           checkout_conversion: S.optional(S.NullOr(S.Number)),
           checkouts: S.optional(S.NullOr(S.Number)),
           completed_checkouts: S.optional(S.NullOr(S.Number)),
-          customer_age_band: S.optional(S.NullOr(__S(65, __c4, 1))),
-          customer_country: S.optional(S.NullOr(__S(65, __c4, 1))),
+          customer_age_band: S.optional(S.NullOr(__S(161, __c10, 1))),
+          customer_country: S.optional(S.NullOr(__S(161, __c10, 1))),
           customers: S.optional(S.NullOr(S.Number)),
-          gross_revenue: S.optional(S.NullOr(__S(64, __c4, 0))),
-          industry_type: S.optional(S.NullOr(__S(65, __c4, 1))),
-          industry_type_group: S.optional(S.NullOr(__S(65, __c4, 1))),
-          median_gross_revenue: S.optional(S.NullOr(__S(64, __c4, 0))),
+          gross_revenue: S.optional(S.NullOr(__S(160, __c10, 0))),
+          industry_type: S.optional(S.NullOr(__S(161, __c10, 1))),
+          industry_type_group: S.optional(S.NullOr(__S(161, __c10, 1))),
+          median_gross_revenue: S.optional(S.NullOr(__S(160, __c10, 0))),
           new_businesses: S.optional(S.NullOr(S.Number)),
           new_customers: S.optional(S.NullOr(S.Number)),
-          order_value_band: S.optional(S.NullOr(__S(65, __c4, 1))),
-          owner_age_band: S.optional(S.NullOr(__S(65, __c4, 1))),
-          p10_gross_revenue: S.optional(S.NullOr(__S(64, __c4, 0))),
-          p25_gross_revenue: S.optional(S.NullOr(__S(64, __c4, 0))),
-          p75_gross_revenue: S.optional(S.NullOr(__S(64, __c4, 0))),
-          p90_gross_revenue: S.optional(S.NullOr(__S(64, __c4, 0))),
+          order_value_band: S.optional(S.NullOr(__S(161, __c10, 1))),
+          owner_age_band: S.optional(S.NullOr(__S(161, __c10, 1))),
+          p10_gross_revenue: S.optional(S.NullOr(__S(160, __c10, 0))),
+          p25_gross_revenue: S.optional(S.NullOr(__S(160, __c10, 0))),
+          p75_gross_revenue: S.optional(S.NullOr(__S(160, __c10, 0))),
+          p90_gross_revenue: S.optional(S.NullOr(__S(160, __c10, 0))),
           payment_started: S.optional(S.NullOr(S.Number)),
           payments: S.optional(S.NullOr(S.Number)),
-          payments_per_customer_band: S.optional(S.NullOr(__S(65, __c4, 1))),
-          product_category: S.optional(S.NullOr(__S(65, __c4, 1))),
+          payments_per_customer_band: S.optional(S.NullOr(__S(161, __c10, 1))),
+          product_category: S.optional(S.NullOr(__S(161, __c10, 1))),
           products: S.optional(S.NullOr(S.Number)),
-          products_per_business_band: S.optional(S.NullOr(__S(65, __c4, 1))),
+          products_per_business_band: S.optional(S.NullOr(__S(161, __c10, 1))),
           repeat_rate: S.optional(S.NullOr(S.Number)),
           whop_index: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "GetPlatformTrendsReportResponseDataReportsItemRowsItem" });
     case 4:
-      return S.Array(__S(83, __c5, 3));
+      return S.Array(__S(179, __c11, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -1384,104 +1858,93 @@ function __c5(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          rows: __S(84, __c5, 4),
-          window: __S(85, __c5, 5),
+          rows: __S(180, __c11, 4),
+          window: __S(181, __c11, 5),
         }),
       ).annotate({ identifier: "GetPlatformTrendsReportResponseDataReportsItem" });
     case 7:
-      return S.Array(__S(86, __c5, 6));
+      return S.Array(__S(182, __c11, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           breakdown_by: S.NullOr(S.String),
-          columns: __S(82, __c5, 2),
+          columns: __S(178, __c11, 2),
           data_as_of: S.String,
           report: S.String,
-          reports: __S(87, __c5, 7),
+          reports: __S(183, __c11, 7),
         }),
       ).annotate({ identifier: "GetPlatformTrendsReportResponseData" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          data: __S(88, __c5, 8),
-          page_info: __S(66, __c4, 2),
+          data: __S(184, __c11, 8),
+          page_info: __S(80, __c5, 0),
         }),
       ).annotate({ identifier: "GetPlatformTrendsReportResponse" });
   }
 }
-function __c6(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/stats/reports", code: 200 })),
-      ).annotate({ identifier: "ListReportsRequest" });
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/stats", code: 200 })),
+      ).annotate({ identifier: "ListMetricsRequest" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          aggregate: S.optional(S.String),
-          available_on: S.optional(__S(32, __c2, 0)),
-          breakdowns: S.optional(S.NullOr(__S(32, __c2, 0))),
-          default: S.optional(S.Boolean),
-          key: S.String,
-          name: S.String,
-          set: S.optional(S.String),
-          type: S.String,
-          unit: S.optional(S.String),
-          weight: S.optional(S.NullOr(S.String)),
-          windows: S.optional(S.NullOr(__S(32, __c2, 0))),
-        }),
-      ).annotate({ identifier: "ListReportsResponseDataItemColumnsItem" });
+      return S.Array(S.String);
     case 2:
-      return S.Array(__S(97, __c6, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          breakdowns: __S(32, __c2, 0),
-          columns: __S(98, __c6, 2),
-          description: S.String,
-          key: S.String,
-          path: S.String,
-          window_field: S.NullOr(S.String),
-          window_kind: S.String,
+          anchor: S.String,
+          intervals: __S(128, __c8, 0),
+          mode: S.String,
         }),
-      ).annotate({ identifier: "ListReportsResponseDataItem" });
+      ).annotate({ identifier: "ListMetricsResponseDataItemCohortAnchorsItem" });
+    case 3:
+      return S.Array(__S(194, __c12, 2));
     case 4:
-      return S.Array(__S(99, __c6, 3));
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.String,
+          params: __S(193, __c12, 1),
+        }),
+      ).annotate({ identifier: "ListMetricsResponseDataItemModeParamsItem" });
     case 5:
+      return S.Array(__S(196, __c12, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          data: __S(100, __c6, 4),
-        }),
-      ).annotate({ identifier: "ListReportsResponse" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/stats/time_series", code: 200 })),
-      ).annotate({ identifier: "ListTimeSeriesMetricsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          breakdowns: S.optional(__S(32, __c2, 0)),
-          description: S.String,
+          breakdown_modes: __S(128, __c8, 0),
+          description: S.NullOr(S.String),
           key: S.String,
-          modes: S.optional(__S(32, __c2, 0)),
-          name: S.String,
-          properties: __S(32, __c2, 0),
-          unit: S.String,
-          windows: S.optional(__S(32, __c2, 0)),
+          modes: __S(128, __c8, 0),
         }),
-      ).annotate({ identifier: "ListTimeSeriesMetricsResponseDataItem" });
-    case 2:
-      return S.Array(__S(113, __c7, 1));
-    case 3:
+      ).annotate({ identifier: "ListMetricsResponseDataItemPropertiesItem" });
+    case 7:
+      return S.Array(__S(198, __c12, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          data: __S(114, __c7, 2),
+          aggregations: __S(193, __c12, 1),
+          cohort_anchors: __S(195, __c12, 3),
+          cumulative_windows: __S(128, __c8, 0),
+          description: S.NullOr(S.String),
+          intervals: __S(128, __c8, 0),
+          is_live: S.Boolean,
+          key: S.String,
+          mode_params: __S(197, __c12, 5),
+          modes: __S(128, __c8, 0),
+          properties: __S(199, __c12, 7),
+          unit: S.String,
         }),
-      ).annotate({ identifier: "ListTimeSeriesMetricsResponse" });
+      ).annotate({ identifier: "ListMetricsResponseDataItem" });
+    case 9:
+      return S.Array(__S(200, __c12, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(201, __c12, 9),
+        }),
+      ).annotate({ identifier: "ListMetricsResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

@@ -120,6 +120,29 @@ export interface ListProjectsRequest {}
 export type ListProjectsResponse = unknown;
 export interface ListProjectsForPermissionsRequest {}
 export type ListProjectsForPermissionsResponse = unknown;
+export type ReassignProjectRequestProjectIdsList = Array<string>;
+export type ReassignProjectRequestEnvironmentIdsList = Array<string>;
+export type ReassignProjectRequestServicesItemType =
+  | "application"
+  | "postgres"
+  | "mysql"
+  | "mariadb"
+  | "mongo"
+  | "redis"
+  | "compose"
+  | "libsql";
+export interface ReassignProjectRequestServicesItem {
+  id: string;
+  type: ReassignProjectRequestServicesItemType | (string & {});
+}
+export type ReassignProjectRequestServicesList = Array<ReassignProjectRequestServicesItem>;
+export interface ReassignProjectRequest {
+  userId: string;
+  projectIds: ReassignProjectRequestProjectIdsList;
+  environmentIds: ReassignProjectRequestEnvironmentIdsList;
+  services: ReassignProjectRequestServicesList;
+}
+export type ReassignProjectResponse = unknown;
 export interface SaveProjectOnboardingStepRequest {
   step: string;
 }
@@ -184,8 +207,8 @@ export const completeProjectOnboarding: API.OperationMethod<
   CompleteProjectOnboardingError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<CompleteProjectOnboardingRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<CompleteProjectOnboardingResponse>,
+  input: __S(28, __c7, 0) as any as S.Schema<CompleteProjectOnboardingRequest>,
+  output: __S(32, __c8, 0) as any as S.Schema<CompleteProjectOnboardingResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -201,8 +224,8 @@ export const createProject: API.OperationMethod<
   CreateProjectError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<CreateProjectRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<CreateProjectResponse>,
+  input: __S(36, __c9, 0) as any as S.Schema<CreateProjectRequest>,
+  output: __S(32, __c8, 0) as any as S.Schema<CreateProjectResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -218,8 +241,8 @@ export const deleteProject: API.OperationMethod<
   DeleteProjectError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<DeleteProjectRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<DeleteProjectResponse>,
+  input: __S(40, __c10, 0) as any as S.Schema<DeleteProjectRequest>,
+  output: __S(32, __c8, 0) as any as S.Schema<DeleteProjectResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -235,8 +258,8 @@ export const duplicateProject: API.OperationMethod<
   DuplicateProjectError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(42, __c10, 2) as any as S.Schema<DuplicateProjectRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<DuplicateProjectResponse>,
+  input: __S(44, __c11, 0) as any as S.Schema<DuplicateProjectRequest>,
+  output: __S(32, __c8, 0) as any as S.Schema<DuplicateProjectResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -252,8 +275,8 @@ export const getProject: API.OperationMethod<
   GetProjectError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<GetProjectRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<GetProjectResponse>,
+  input: __S(52, __c13, 0) as any as S.Schema<GetProjectRequest>,
+  output: __S(32, __c8, 0) as any as S.Schema<GetProjectResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -269,8 +292,8 @@ export const getProjectHomeStats: API.OperationMethod<
   GetProjectHomeStatsError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<GetProjectHomeStatsRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<GetProjectHomeStatsResponse>,
+  input: __S(56, __c14, 0) as any as S.Schema<GetProjectHomeStatsRequest>,
+  output: __S(32, __c8, 0) as any as S.Schema<GetProjectHomeStatsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -286,8 +309,8 @@ export const getProjectOnboardingStatus: API.OperationMethod<
   GetProjectOnboardingStatusError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<GetProjectOnboardingStatusRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<GetProjectOnboardingStatusResponse>,
+  input: __S(60, __c15, 0) as any as S.Schema<GetProjectOnboardingStatusRequest>,
+  output: __S(32, __c8, 0) as any as S.Schema<GetProjectOnboardingStatusResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -304,7 +327,7 @@ export const listProjects: API.OperationMethod<
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4, __c1, 0) as any as S.Schema<ListProjectsRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<ListProjectsResponse>,
+  output: __S(32, __c8, 0) as any as S.Schema<ListProjectsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -321,13 +344,30 @@ export const listProjectsForPermissions: API.OperationMethod<
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c2, 0) as any as S.Schema<ListProjectsForPermissionsRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<ListProjectsForPermissionsResponse>,
+  output: __S(32, __c8, 0) as any as S.Schema<ListProjectsForPermissionsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsForPermissions",
+}));
+
+export type ReassignProjectError = BadRequest | Forbidden | DokployOpError;
+export const reassignProject: API.OperationMethod<
+  ReassignProjectRequest,
+  ReassignProjectResponse,
+  ReassignProjectError,
+  DokployOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(13, __c3, 1) as any as S.Schema<ReassignProjectRequest>,
+  output: __S(32, __c8, 0) as any as S.Schema<ReassignProjectResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
+  protocol: DokployProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ReassignProject",
 }));
 
 export type SaveProjectOnboardingStepError = BadRequest | Forbidden | DokployOpError;
@@ -337,8 +377,8 @@ export const saveProjectOnboardingStep: API.OperationMethod<
   SaveProjectOnboardingStepError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<SaveProjectOnboardingStepRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<SaveProjectOnboardingStepResponse>,
+  input: __S(16, __c4, 0) as any as S.Schema<SaveProjectOnboardingStepRequest>,
+  output: __S(32, __c8, 0) as any as S.Schema<SaveProjectOnboardingStepResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -354,8 +394,8 @@ export const searchProject: API.OperationMethod<
   SearchProjectError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<SearchProjectRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<SearchProjectResponse>,
+  input: __S(20, __c5, 0) as any as S.Schema<SearchProjectRequest>,
+  output: __S(32, __c8, 0) as any as S.Schema<SearchProjectResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -371,8 +411,8 @@ export const updateProject: API.OperationMethod<
   UpdateProjectError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<UpdateProjectRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<UpdateProjectResponse>,
+  input: __S(24, __c6, 0) as any as S.Schema<UpdateProjectRequest>,
+  output: __S(32, __c8, 0) as any as S.Schema<UpdateProjectResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -421,6 +461,21 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          userId: S.String,
+          projectIds: __S(12, __c3, 0),
+          environmentIds: __S(12, __c3, 0),
+          services: __S(49, __c12, 1),
+        }).pipe(T.Http({ method: "POST", uri: "/project.reassign", code: 200 })),
+      ).annotate({ identifier: "ReassignProjectRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           step: S.String,
@@ -428,7 +483,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "SaveProjectOnboardingStepRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -442,7 +497,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "SearchProjectRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -455,7 +510,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "UpdateProjectRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -465,7 +520,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "CompleteProjectOnboardingRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -473,7 +528,7 @@ function __c7(j: number): any {
       });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -485,7 +540,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "CreateProjectRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -495,7 +550,22 @@ function __c9(j: number): any {
       ).annotate({ identifier: "DeleteProjectRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sourceEnvironmentId: S.String,
+          name: S.String,
+          description: S.optional(S.String),
+          includeServices: S.optional(S.Boolean),
+          selectedServices: S.optional(__S(49, __c12, 1)),
+          duplicateInSameProject: S.optional(S.Boolean),
+        }).pipe(T.Http({ method: "POST", uri: "/project.duplicate", code: 200 })),
+      ).annotate({ identifier: "DuplicateProjectRequest" });
+  }
+}
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -505,21 +575,10 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "DuplicateProjectRequestSelectedServicesItem" });
     case 1:
-      return S.Array(__S(40, __c10, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          sourceEnvironmentId: S.String,
-          name: S.String,
-          description: S.optional(S.String),
-          includeServices: S.optional(S.Boolean),
-          selectedServices: S.optional(__S(41, __c10, 1)),
-          duplicateInSameProject: S.optional(S.Boolean),
-        }).pipe(T.Http({ method: "POST", uri: "/project.duplicate", code: 200 })),
-      ).annotate({ identifier: "DuplicateProjectRequest" });
+      return S.Array(__S(48, __c12, 0));
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -529,7 +588,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetProjectRequest" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -537,7 +596,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetProjectHomeStatsRequest" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

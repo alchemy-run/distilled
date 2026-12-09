@@ -86,7 +86,13 @@ export interface ActivateExperimentRequest {
 }
 /** Randomization unit -- `user` buckets each user independently, `account` buckets whole accounts (every user of an account gets the same arm). `null` for feature flags. */
 export type ExperimentBucketBy = "user" | "account" | "anonymous";
-export type ExperimentResourceReferenceObject = "app" | "app_build" | "product" | "plan";
+export type ExperimentResourceReferenceObject =
+  | "app"
+  | "app_build"
+  | "product"
+  | "plan"
+  | "account"
+  | "checkout_configuration";
 export interface ExperimentResourceReference {
   /** Referenced resource tag, belonging to the experiment owner. */
   id: string;
@@ -119,6 +125,47 @@ export interface ExperimentStat {
 }
 /** The measures the experiment sets out to move, as the stats API reads them. `null` when there are none. */
 export type ExperimentTargetStatsList = Array<ExperimentStat>;
+/** Comparison to apply. `any` and `none` test whether the subject's value is in `value`. `eq` and `neq` test equality. `gt`, `gte`, `lt` and `lte` compare numbers, or `major.minor.patch` versions on `property` conditions. A condition never matches a subject that has no value for it. */
+export type ExperimentTargetingRulesItemConditionsItemOperator =
+  | "any"
+  | "none"
+  | "eq"
+  | "neq"
+  | "gt"
+  | "gte"
+  | "lt"
+  | "lte";
+/** What the condition matches. `user_id` matches the subject's user ID. `account_id` matches the subject's account ID, prefixed `biz_`. `property` matches the subject property that `field` names. `flag` matches whether the boolean flag that `field` names is on for the subject. When that flag is not active, the experiment is off for every subject. */
+export type ExperimentTargetingRulesItemConditionsItemType =
+  | "user_id"
+  | "account_id"
+  | "property"
+  | "flag";
+export interface ExperimentTargetingRulesItemConditionsItem {
+  /** Property name or flag key. Set when `type` is `property` or `flag`. */
+  field?: string | null | undefined;
+  /** Comparison to apply. `any` and `none` test whether the subject's value is in `value`. `eq` and `neq` test equality. `gt`, `gte`, `lt` and `lte` compare numbers, or `major.minor.patch` versions on `property` conditions. A condition never matches a subject that has no value for it. */
+  operator: ExperimentTargetingRulesItemConditionsItemOperator;
+  /** What the condition matches. `user_id` matches the subject's user ID. `account_id` matches the subject's account ID, prefixed `biz_`. `property` matches the subject property that `field` names. `flag` matches whether the boolean flag that `field` names is on for the subject. When that flag is not active, the experiment is off for every subject. */
+  type: ExperimentTargetingRulesItemConditionsItemType;
+  /** Value to match. An array for `any` and `none`, a single value for the other operators. */
+  value: unknown;
+}
+/** Conditions of the rule. The rule matches a subject only when all of its conditions match. */
+export type ExperimentTargetingRulesItemConditionsList =
+  Array<ExperimentTargetingRulesItemConditionsItem>;
+/** What the rule does to the subjects it matches. `include` lets them in. `exclude` keeps them out, even when an `include` rule matches them. Absent means `include`. */
+export type ExperimentTargetingRulesItemType = "include" | "exclude";
+export interface ExperimentTargetingRulesItem {
+  /** Conditions of the rule. The rule matches a subject only when all of its conditions match. */
+  conditions: ExperimentTargetingRulesItemConditionsList;
+  /** Percentage of matching subjects that this rule lets in, from 0 to 100. Absent when the rule lets in every matching subject. Raising it keeps every subject that the rule already lets in. */
+  pass_percentage?: number | undefined;
+  /** What the rule does to the subjects it matches. `include` lets them in. `exclude` keeps them out, even when an `include` rule matches them. Absent means `include`. */
+  type?: ExperimentTargetingRulesItemType | undefined;
+}
+/** Rules that decide which subjects qualify for the experiment. A subject that matches an `exclude` rule never qualifies. When there are `include` rules, a subject must match one of them and fall within its `pass_percentage`. Empty means every subject qualifies. */
+export type ExperimentTargetingRulesList = Array<ExperimentTargetingRulesItem>;
 export type ExperimentVariantsItemRangesItemList = Array<number>;
 /** Granted bucket ranges (1% units, end-exclusive) recording this arm's allocation history. Server-managed; ranges are only ever appended, which is what keeps assignments permanent. */
 export type ExperimentVariantsItemRangesList = Array<ExperimentVariantsItemRangesItemList>;
@@ -173,6 +220,8 @@ export interface Experiment {
   status: ExperimentStatus;
   /** The measures the experiment sets out to move, as the stats API reads them. `null` when there are none. */
   target_stats?: ExperimentTargetStatsList | null | undefined;
+  /** Rules that decide which subjects qualify for the experiment. A subject that matches an `exclude` rule never qualifies. When there are `include` rules, a subject must match one of them and fall within its `pass_percentage`. Empty means every subject qualifies. */
+  targeting_rules: ExperimentTargetingRulesList;
   updated_at: string | null;
   /** Treatment arms. Users outside every arm's allocation form the implicit `control` group. Weights only ever grow and arms are never removed, so a user moves from control into a treatment at most once. */
   variants: ExperimentVariantsList;
@@ -190,6 +239,48 @@ export type CreateExperimentRequestKind = "experiment" | "beforeafter";
 export type CreateExperimentRequestMetadataMap = { [key: string]: string | undefined };
 /** The measures the experiment sets out to move, as the stats API reads them. Only an account's experiment takes them. */
 export type CreateExperimentRequestTargetStatsList = Array<ExperimentStat>;
+/** Comparison to apply. `any` and `none` test whether the subject's value is in `value`. `eq` and `neq` test equality. `gt`, `gte`, `lt` and `lte` compare numbers, or `major.minor.patch` versions on `property` conditions. A condition never matches a subject that has no value for it. */
+export type CreateExperimentRequestTargetingRulesItemConditionsItemOperator =
+  | "any"
+  | "none"
+  | "eq"
+  | "neq"
+  | "gt"
+  | "gte"
+  | "lt"
+  | "lte";
+/** What the condition matches. `user_id` matches the subject's user ID. `account_id` matches the subject's account ID, prefixed `biz_`. `property` matches the subject property that `field` names. `flag` matches whether the boolean flag that `field` names is on for the subject. Use `eq` with `true` or `false` for a `flag` condition. When that flag is not active, the experiment is off for every subject. */
+export type CreateExperimentRequestTargetingRulesItemConditionsItemType =
+  | "user_id"
+  | "account_id"
+  | "property"
+  | "flag";
+export interface CreateExperimentRequestTargetingRulesItemConditionsItem {
+  /** Property name or flag key. Required when `type` is `property` or `flag`. */
+  field?: string | null | undefined;
+  /** Comparison to apply. `any` and `none` test whether the subject's value is in `value`. `eq` and `neq` test equality. `gt`, `gte`, `lt` and `lte` compare numbers, or `major.minor.patch` versions on `property` conditions. A condition never matches a subject that has no value for it. */
+  operator: CreateExperimentRequestTargetingRulesItemConditionsItemOperator | (string & {});
+  /** What the condition matches. `user_id` matches the subject's user ID. `account_id` matches the subject's account ID, prefixed `biz_`. `property` matches the subject property that `field` names. `flag` matches whether the boolean flag that `field` names is on for the subject. Use `eq` with `true` or `false` for a `flag` condition. When that flag is not active, the experiment is off for every subject. */
+  type: CreateExperimentRequestTargetingRulesItemConditionsItemType | (string & {});
+  /** Value to match. Pass an array of at most 10,000 values for `any` and `none`. Pass a single value for the other operators. */
+  value: unknown;
+}
+/** Conditions of the rule. Must not be empty. The rule matches a subject only when all of its conditions match. */
+export type CreateExperimentRequestTargetingRulesItemConditionsList =
+  Array<CreateExperimentRequestTargetingRulesItemConditionsItem>;
+/** What the rule does to the subjects it matches. `include` lets them in. `exclude` keeps them out, even when an `include` rule matches them. Defaults to `include`. */
+export type CreateExperimentRequestTargetingRulesItemType = "include" | "exclude";
+export interface CreateExperimentRequestTargetingRulesItem {
+  /** Conditions of the rule. Must not be empty. The rule matches a subject only when all of its conditions match. */
+  conditions: CreateExperimentRequestTargetingRulesItemConditionsList;
+  /** Percentage of matching subjects that this rule lets in, from 0 to 100. Omit it to let in every matching subject. Only `include` rules accept it. Raising it keeps every subject that the rule already lets in. */
+  pass_percentage?: number | undefined;
+  /** What the rule does to the subjects it matches. `include` lets them in. `exclude` keeps them out, even when an `include` rule matches them. Defaults to `include`. */
+  type?: CreateExperimentRequestTargetingRulesItemType | (string & {}) | undefined;
+}
+/** Rules that decide which subjects qualify for the experiment. A subject that matches an `exclude` rule never qualifies. When there are `include` rules, a subject must match one of them and fall within its `pass_percentage`. Empty means every subject qualifies. Must be empty for a `beforeafter` experiment. */
+export type CreateExperimentRequestTargetingRulesList =
+  Array<CreateExperimentRequestTargetingRulesItem>;
 export interface CreateExperimentRequestVariantsItem {
   /** Treatment identifier. `control` is reserved for the implicit remainder. */
   name: string;
@@ -221,6 +312,8 @@ export interface CreateExperimentRequest {
   related_resource?: ExperimentResourceReference | null | undefined;
   /** The measures the experiment sets out to move, as the stats API reads them. Only an account's experiment takes them. */
   target_stats?: CreateExperimentRequestTargetStatsList | undefined;
+  /** Rules that decide which subjects qualify for the experiment. A subject that matches an `exclude` rule never qualifies. When there are `include` rules, a subject must match one of them and fall within its `pass_percentage`. Empty means every subject qualifies. Must be empty for a `beforeafter` experiment. */
+  targeting_rules?: CreateExperimentRequestTargetingRulesList | undefined;
   /** Treatment arms to create. Users outside every arm form the implicit `control` group. Required unless `feature_flag_only` is `true`. */
   variants?: CreateExperimentRequestVariantsList | undefined;
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
@@ -379,7 +472,7 @@ export interface ListExperimentsRequest {
   last?: number | undefined;
   /** Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page. */
   before?: string | undefined;
-  /** The field to sort experiments by. `lift` puts the experiment whose primary measure moved the most first. With `account_id=global` it is the only order allowed. */
+  /** The field to sort experiments by. `lift` puts the experiment whose primary measure moved the most first. With `account_id=global` only `lift` and `created_at` are allowed. */
   order?: ListExperimentsRequestOrder | (string & {}) | undefined;
   /** Sort direction. */
   direction?: ListExperimentsRequestDirection | (string & {}) | undefined;
@@ -406,6 +499,48 @@ export interface PauseExperimentRequest {
 export type UpdateExperimentRequestControl = ExperimentControl;
 /** How the experiment is decided. `autopilot` ends it as soon as a result is outside the margin of error, shipping the arm that won or keeping control if it lost. If its window passes with no clear result, `autopilot` keeps control. `require_approval` leaves every arm serving for the owner to end. Send `null` to leave it to the owner. Not accepted on feature flags. Omit to leave unchanged. */
 export type UpdateExperimentRequestDecisionMode = "autopilot" | "require_approval";
+/** Comparison to apply. `any` and `none` test whether the subject's value is in `value`. `eq` and `neq` test equality. `gt`, `gte`, `lt` and `lte` compare numbers, or `major.minor.patch` versions on `property` conditions. A condition never matches a subject that has no value for it. */
+export type UpdateExperimentRequestTargetingRulesItemConditionsItemOperator =
+  | "any"
+  | "none"
+  | "eq"
+  | "neq"
+  | "gt"
+  | "gte"
+  | "lt"
+  | "lte";
+/** What the condition matches. `user_id` matches the subject's user ID. `account_id` matches the subject's account ID, prefixed `biz_`. `property` matches the subject property that `field` names. `flag` matches whether the boolean flag that `field` names is on for the subject. Use `eq` with `true` or `false` for a `flag` condition. When that flag is not active, the experiment is off for every subject. */
+export type UpdateExperimentRequestTargetingRulesItemConditionsItemType =
+  | "user_id"
+  | "account_id"
+  | "property"
+  | "flag";
+export interface UpdateExperimentRequestTargetingRulesItemConditionsItem {
+  /** Property name or flag key. Required when `type` is `property` or `flag`. */
+  field?: string | null | undefined;
+  /** Comparison to apply. `any` and `none` test whether the subject's value is in `value`. `eq` and `neq` test equality. `gt`, `gte`, `lt` and `lte` compare numbers, or `major.minor.patch` versions on `property` conditions. A condition never matches a subject that has no value for it. */
+  operator: UpdateExperimentRequestTargetingRulesItemConditionsItemOperator | (string & {});
+  /** What the condition matches. `user_id` matches the subject's user ID. `account_id` matches the subject's account ID, prefixed `biz_`. `property` matches the subject property that `field` names. `flag` matches whether the boolean flag that `field` names is on for the subject. Use `eq` with `true` or `false` for a `flag` condition. When that flag is not active, the experiment is off for every subject. */
+  type: UpdateExperimentRequestTargetingRulesItemConditionsItemType | (string & {});
+  /** Value to match. Pass an array of at most 10,000 values for `any` and `none`. Pass a single value for the other operators. */
+  value: unknown;
+}
+/** Conditions of the rule. Must not be empty. The rule matches a subject only when all of its conditions match. */
+export type UpdateExperimentRequestTargetingRulesItemConditionsList =
+  Array<UpdateExperimentRequestTargetingRulesItemConditionsItem>;
+/** What the rule does to the subjects it matches. `include` lets them in. `exclude` keeps them out, even when an `include` rule matches them. Defaults to `include`. */
+export type UpdateExperimentRequestTargetingRulesItemType = "include" | "exclude";
+export interface UpdateExperimentRequestTargetingRulesItem {
+  /** Conditions of the rule. Must not be empty. The rule matches a subject only when all of its conditions match. */
+  conditions: UpdateExperimentRequestTargetingRulesItemConditionsList;
+  /** Percentage of matching subjects that this rule lets in, from 0 to 100. Omit it to let in every matching subject. Only `include` rules accept it. Raising it keeps every subject that the rule already lets in. */
+  pass_percentage?: number | undefined;
+  /** What the rule does to the subjects it matches. `include` lets them in. `exclude` keeps them out, even when an `include` rule matches them. Defaults to `include`. */
+  type?: UpdateExperimentRequestTargetingRulesItemType | (string & {}) | undefined;
+}
+/** Rules that decide which subjects qualify for the experiment. A subject that matches an `exclude` rule never qualifies. When there are `include` rules, a subject must match one of them and fall within its `pass_percentage`. Empty means every subject qualifies. Must be empty for a `beforeafter` experiment. */
+export type UpdateExperimentRequestTargetingRulesList =
+  Array<UpdateExperimentRequestTargetingRulesItem>;
 export interface UpdateExperimentRequestVariantsItem {
   /** Treatment name. Pass every existing treatment (weights equal or higher); append new names to add arms. `control` is reserved. */
   name: string;
@@ -427,6 +562,8 @@ export interface UpdateExperimentRequest {
   hypothesis?: string | null | undefined;
   /** Resource owned by the account that this experiment is bound to, such as an app or product. `null` when unbound. Fixed once the experiment first activates. */
   related_resource?: ExperimentResourceReference | null | undefined;
+  /** Rules that decide which subjects qualify for the experiment. A subject that matches an `exclude` rule never qualifies. When there are `include` rules, a subject must match one of them and fall within its `pass_percentage`. Empty means every subject qualifies. Must be empty for a `beforeafter` experiment. */
+  targeting_rules?: UpdateExperimentRequestTargetingRulesList | undefined;
   /** Grow treatment allocation. Pass every existing treatment with an equal-or-higher weight; append new names to add arms. Weights never decrease and arms are never removed. Omit to leave unchanged. */
   variants?: UpdateExperimentRequestVariantsList | undefined;
 }
@@ -449,8 +586,8 @@ export const activateExperiment: API.OperationMethod<
   ActivateExperimentError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<ActivateExperimentRequest>,
-  output: __S(54, __c6, 6) as any as S.Schema<Experiment>,
+  input: __S(48, __c3, 0) as any as S.Schema<ActivateExperimentRequest>,
+  output: __S(106, __c6, 10) as any as S.Schema<Experiment>,
   errors: [BadRequest, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -467,8 +604,8 @@ export const createExperiment: API.OperationMethod<
   CreateExperimentError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(58, __c7, 2) as any as S.Schema<CreateExperimentRequest>,
-  output: __S(54, __c6, 6) as any as S.Schema<Experiment>,
+  input: __S(114, __c7, 2) as any as S.Schema<CreateExperimentRequest>,
+  output: __S(106, __c6, 10) as any as S.Schema<Experiment>,
   errors: [Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -485,8 +622,8 @@ export const endExperiment: API.OperationMethod<
   EndExperimentError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<EndExperimentRequest>,
-  output: __S(54, __c6, 6) as any as S.Schema<Experiment>,
+  input: __S(128, __c8, 0) as any as S.Schema<EndExperimentRequest>,
+  output: __S(106, __c6, 10) as any as S.Schema<Experiment>,
   errors: [BadRequest, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -503,8 +640,8 @@ export const evaluateExperimentExposures: API.OperationMethod<
   EvaluateExperimentExposuresError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(73, __c9, 1) as any as S.Schema<EvaluateExperimentExposuresRequest>,
-  output: __S(74, __c9, 2) as any as S.Schema<EvaluateExperimentExposuresResponse>,
+  input: __S(145, __c9, 1) as any as S.Schema<EvaluateExperimentExposuresRequest>,
+  output: __S(146, __c9, 2) as any as S.Schema<EvaluateExperimentExposuresResponse>,
   errors: [],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -521,8 +658,8 @@ export const getExperiment: API.OperationMethod<
   GetExperimentError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetExperimentRequest>,
-  output: __S(54, __c6, 6) as any as S.Schema<Experiment>,
+  input: __S(160, __c10, 0) as any as S.Schema<GetExperimentRequest>,
+  output: __S(106, __c6, 10) as any as S.Schema<Experiment>,
   errors: [NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -539,8 +676,8 @@ export const getExperimentResults: API.OperationMethod<
   GetExperimentResultsError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<GetExperimentResultsRequest>,
-  output: __S(92, __c11, 4) as any as S.Schema<GetExperimentResultsResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<GetExperimentResultsRequest>,
+  output: __S(180, __c11, 4) as any as S.Schema<GetExperimentResultsResponse>,
   errors: [NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -559,8 +696,8 @@ export const listExperiments: API.PaginatedOperationMethod<
   Experiment
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(96, __c12, 0) as any as S.Schema<ListExperimentsRequest>,
-    output: __S(99, __c12, 3) as any as S.Schema<ListExperimentsResponse>,
+    input: __S(192, __c12, 0) as any as S.Schema<ListExperimentsRequest>,
+    output: __S(195, __c12, 3) as any as S.Schema<ListExperimentsResponse>,
     errors: [BadRequest],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -587,8 +724,8 @@ export const pauseExperiment: API.OperationMethod<
   PauseExperimentError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<PauseExperimentRequest>,
-  output: __S(54, __c6, 6) as any as S.Schema<Experiment>,
+  input: __S(16, __c1, 0) as any as S.Schema<PauseExperimentRequest>,
+  output: __S(106, __c6, 10) as any as S.Schema<Experiment>,
   errors: [Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -605,8 +742,8 @@ export const updateExperiment: API.OperationMethod<
   UpdateExperimentError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18, __c2, 2) as any as S.Schema<UpdateExperimentRequest>,
-  output: __S(54, __c6, 6) as any as S.Schema<Experiment>,
+  input: __S(34, __c2, 2) as any as S.Schema<UpdateExperimentRequest>,
+  output: __S(106, __c6, 10) as any as S.Schema<Experiment>,
   errors: [NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -654,22 +791,23 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          related_resource: S.optional(S.NullOr(__S(32, __c4, 0))),
+          related_resource: S.optional(S.NullOr(__S(64, __c4, 0))),
           weight: S.optional(S.Number),
         }),
       ).annotate({ identifier: "UpdateExperimentRequestVariantsItem" });
     case 1:
-      return S.Array(__S(16, __c2, 0));
+      return S.Array(__S(32, __c2, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           account_id: S.optional(S.String.pipe(T.Query())),
-          control: S.optional(__S(48, __c6, 0)),
+          control: S.optional(__S(96, __c6, 0)),
           decision_mode: S.optional(S.NullOr(S.String)),
           hypothesis: S.optional(S.NullOr(S.String)),
-          related_resource: S.optional(S.NullOr(__S(32, __c4, 0))),
-          variants: S.optional(__S(17, __c2, 1)),
+          related_resource: S.optional(S.NullOr(__S(64, __c4, 0))),
+          targeting_rules: S.optional(__S(102, __c6, 6)),
+          variants: S.optional(__S(33, __c2, 1)),
         }).pipe(T.Http({ method: "PATCH", uri: "/experiments/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateExperimentRequest" });
   }
@@ -713,7 +851,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          related_resource: S.optional(S.NullOr(__S(32, __c4, 0))),
+          related_resource: S.optional(S.NullOr(__S(64, __c4, 0))),
         }),
       ).annotate({ identifier: "ExperimentControl" });
     case 1:
@@ -722,32 +860,53 @@ function __c6(j: number): any {
           direction: S.String,
           estimate: S.NullOr(S.Number),
           metric: S.String,
-          params: __S(40, __c5, 0),
+          params: __S(80, __c5, 0),
         }),
       ).annotate({ identifier: "ExperimentStat" });
     case 2:
-      return S.Array(__S(49, __c6, 1));
+      return S.Array(__S(97, __c6, 1));
     case 3:
-      return S.Array(__S(41, __c5, 1));
+      return S.suspend(() =>
+        S.Struct({
+          field: S.optional(S.NullOr(S.String)),
+          operator: S.String,
+          type: S.String,
+          value: S.Unknown,
+        }),
+      ).annotate({ identifier: "ExperimentTargetingRulesItemConditionsItem" });
     case 4:
+      return S.Array(__S(99, __c6, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          conditions: __S(100, __c6, 4),
+          pass_percentage: S.optional(S.Number),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ExperimentTargetingRulesItem" });
+    case 6:
+      return S.Array(__S(101, __c6, 5));
+    case 7:
+      return S.Array(__S(81, __c5, 1));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          ranges: S.optional(__S(51, __c6, 3)),
-          related_resource: S.optional(S.NullOr(__S(32, __c4, 0))),
+          ranges: S.optional(__S(103, __c6, 7)),
+          related_resource: S.optional(S.NullOr(__S(64, __c4, 0))),
           weight: S.Number,
         }),
       ).annotate({ identifier: "ExperimentVariantsItem" });
-    case 5:
-      return S.Array(__S(52, __c6, 4));
-    case 6:
+    case 9:
+      return S.Array(__S(104, __c6, 8));
+    case 10:
       return S.suspend(() =>
         S.Struct({
           account_id: S.String,
           assignment_seed: S.String,
           bucket_by: S.optional(S.NullOr(S.String)),
           configuration_revision: S.Number,
-          control: __S(48, __c6, 0),
+          control: __S(96, __c6, 0),
           created_at: S.optional(S.NullOr(S.String)),
           created_by: S.optional(S.NullOr(S.String)),
           decision_mode: S.optional(S.NullOr(S.String)),
@@ -757,14 +916,15 @@ function __c6(j: number): any {
           hypothesis: S.optional(S.NullOr(S.String)),
           id: S.String,
           kind: S.optional(S.String),
-          metadata: S.optional(__S(40, __c5, 0)),
+          metadata: S.optional(__S(80, __c5, 0)),
           name: S.String,
-          related_resource: S.NullOr(__S(32, __c4, 0)),
+          related_resource: S.NullOr(__S(64, __c4, 0)),
           started_at: S.optional(S.NullOr(S.String)),
           status: S.String,
-          target_stats: S.optional(S.NullOr(__S(50, __c6, 2))),
+          target_stats: S.optional(S.NullOr(__S(98, __c6, 2))),
+          targeting_rules: __S(102, __c6, 6),
           updated_at: S.NullOr(S.String),
-          variants: __S(53, __c6, 5),
+          variants: __S(105, __c6, 9),
           winning_arm: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "Experiment" });
@@ -776,27 +936,28 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          related_resource: S.optional(S.NullOr(__S(32, __c4, 0))),
+          related_resource: S.optional(S.NullOr(__S(64, __c4, 0))),
           weight: S.Number,
         }),
       ).annotate({ identifier: "CreateExperimentRequestVariantsItem" });
     case 1:
-      return S.Array(__S(56, __c7, 0));
+      return S.Array(__S(112, __c7, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           account_id: S.String,
           bucket_by: S.optional(S.String),
-          control: S.optional(__S(48, __c6, 0)),
+          control: S.optional(__S(96, __c6, 0)),
           decision_mode: S.optional(S.NullOr(S.String)),
           flag_key: S.String,
           hypothesis: S.optional(S.NullOr(S.String)),
           kind: S.optional(S.String),
-          metadata: S.optional(__S(40, __c5, 0)),
+          metadata: S.optional(__S(80, __c5, 0)),
           name: S.optional(S.String),
-          related_resource: S.optional(S.NullOr(__S(32, __c4, 0))),
-          target_stats: S.optional(__S(50, __c6, 2)),
-          variants: S.optional(__S(57, __c7, 1)),
+          related_resource: S.optional(S.NullOr(__S(64, __c4, 0))),
+          target_stats: S.optional(__S(98, __c6, 2)),
+          targeting_rules: S.optional(__S(102, __c6, 6)),
+          variants: S.optional(__S(113, __c7, 1)),
           idempotency_key: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
@@ -833,8 +994,8 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          subject: S.optional(__S(72, __c9, 0).pipe(T.Query())),
-          related_resource: S.optional(__S(32, __c4, 0).pipe(T.Query())),
+          subject: S.optional(__S(144, __c9, 0).pipe(T.Query())),
+          related_resource: S.optional(__S(64, __c4, 0).pipe(T.Query())),
           flag_key: S.optional(S.String.pipe(T.Query())),
           account_id: S.optional(S.String.pipe(T.Query())),
           properties: S.optional(S.String.pipe(T.Query())),
@@ -872,11 +1033,11 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          confidence_interval: S.NullOr(__S(41, __c5, 1)),
-          lift_confidence_interval: S.optional(S.NullOr(__S(41, __c5, 1))),
+          confidence_interval: S.NullOr(__S(81, __c5, 1)),
+          lift_confidence_interval: S.optional(S.NullOr(__S(81, __c5, 1))),
           lift_percentage: S.optional(S.NullOr(S.Number)),
           lift_unit: S.optional(S.NullOr(S.Number)),
-          params: S.optional(S.NullOr(__S(40, __c5, 0))),
+          params: S.optional(S.NullOr(__S(80, __c5, 0))),
           sample_size: S.optional(S.NullOr(S.Number)),
           statistically_significant: S.optional(S.NullOr(S.Boolean)),
           value: S.NullOr(S.Number),
@@ -886,18 +1047,18 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            control: __S(89, __c11, 1),
+            control: __S(177, __c11, 1),
             direction: S.optional(S.String),
             estimate: S.optional(S.NullOr(S.Number)),
             metric: S.String,
-            params: __S(40, __c5, 0),
+            params: __S(80, __c5, 0),
             unit: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ExperimentReading" });
     case 3:
-      return S.Array(__S(90, __c11, 2));
+      return S.Array(__S(178, __c11, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -908,7 +1069,7 @@ function __c11(j: number): any {
           name: S.String,
           primary_stat: S.optional(S.NullOr(S.String)),
           started_at: S.optional(S.NullOr(S.String)),
-          stats: S.optional(S.NullOr(__S(91, __c11, 3))),
+          stats: S.optional(S.NullOr(__S(179, __c11, 3))),
           status: S.String,
           to: S.optional(S.NullOr(S.String)),
         }),
@@ -921,7 +1082,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           account_id: S.optional(S.String.pipe(T.Query())),
-          related_resource: S.optional(__S(32, __c4, 0).pipe(T.Query())),
+          related_resource: S.optional(__S(64, __c4, 0).pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
           first: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -932,7 +1093,7 @@ function __c12(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/experiments", code: 200 })),
       ).annotate({ identifier: "ListExperimentsRequest" });
     case 1:
-      return S.Array(__S(54, __c6, 6));
+      return S.Array(__S(106, __c6, 10));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -945,8 +1106,8 @@ function __c12(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(97, __c12, 1),
-          page_info: __S(98, __c12, 2),
+          data: __S(193, __c12, 1),
+          page_info: __S(194, __c12, 2),
         }),
       ).annotate({ identifier: "ListExperimentsResponse" });
   }

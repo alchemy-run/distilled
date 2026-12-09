@@ -1712,6 +1712,10 @@ export interface UsersIntegrationsGithubStartCreateRequest {
   team_id?: number | null | undefined;
   /** Optional client hint (e.g. posthog_code) for return routing after OAuth. */
   connect_from?: string | undefined;
+  /** Sign in with GitHub and link the installations the account can already access, instead of opening GitHub's install page. That page never returns to PostHog for an account that already has the App installed. When the account can access no installation, the flow continues to the install page. */
+  discover?: boolean | undefined;
+  /** Relative path on this site to return to after linking. Only used with `discover`. */
+  next?: string | undefined;
 }
 export interface UserGitHubLinkStartResponse {
   /** URL to open in the browser to install or authorize the GitHub App for this user. */
@@ -2513,7 +2517,7 @@ export const usersIntegrationsGithubReposRefreshCreate: API.OperationMethod<
 }));
 
 export type UsersIntegrationsGithubStartCreateError = PosthogOpError;
-/** Start GitHub personal integration linking Start GitHub linking: either full App install or OAuth-only (user-to-server). ``**_kwargs`` absorbs ``parent_lookup_uuid`` from the nested ``/api/users/{uuid}/integrations/`` router (same pattern as ``local_evaluation`` under projects). Usually returns ``install_url`` pointing at ``/installations/new`` so the user can pick any GitHub org (new or already connected). GitHub's install page handles both cases: orgs where the app is installed show "Configure" (no admin needed), orgs where it isn't show "Install" (needs admin). **OAuth fast path:** when the current project already has a team-level GitHub installation, and the user has no ``UserIntegration`` for that installation yet, we skip the org picker and redirect straight to ``/login/oauth/authorize`` so the user only authorizes themselves. ``connect_from`` is preserved for first-party clients so they return to the originating client immediately. In both cases the response key is ``install_url`` for compatibility with callers. */
+/** Start GitHub personal integration linking Start GitHub linking: either full App install or OAuth-only (user-to-server). ``**_kwargs`` absorbs ``parent_lookup_uuid`` from the nested ``/api/users/{uuid}/integrations/`` router (same pattern as ``local_evaluation`` under projects). Usually returns ``install_url`` pointing at ``/installations/new`` so the user can pick any GitHub org (new or already connected). GitHub's install page handles both cases: orgs where the app is installed show "Configure" (no admin needed), orgs where it isn't show "Install" (needs admin). **OAuth fast path:** when the current project already has a team-level GitHub installation, and the user has no ``UserIntegration`` for that installation yet, we skip the org picker and redirect straight to ``/login/oauth/authorize`` so the user only authorizes themselves. ``connect_from`` is preserved for first-party clients so they return to the originating client immediately. **Discover:** with ``discover``, skip the install page. The user signs in with GitHub, PostHog links every installation that account can access, and the browser returns to ``next``. In every case the response key is ``install_url`` for compatibility with callers. */
 export const usersIntegrationsGithubStartCreate: API.OperationMethod<
   UsersIntegrationsGithubStartCreateRequest,
   UserGitHubLinkStartResponse,
@@ -3428,6 +3432,8 @@ function __c33(j: number): any {
           uuid: S.String.pipe(T.Label()),
           team_id: S.optional(S.NullOr(S.Number)),
           connect_from: S.optional(S.String),
+          discover: S.optional(S.Boolean),
+          next: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "POST",

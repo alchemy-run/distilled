@@ -24,6 +24,8 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
+/** The branch's recent first-parent commits, newest first. When set, only suites at these commits decide the verdict, and the newest listed commit with a finished result wins. */
+export type GetBranchChecksRequestCommitsList = Array<string>;
 export interface GetBranchChecksRequest {
   /** Repository ULID */
   id: string;
@@ -31,6 +33,8 @@ export interface GetBranchChecksRequest {
   repo_group_id?: string | undefined;
   /** Branch name, or a refs/heads/... ref */
   branch?: string | undefined;
+  /** The branch's recent first-parent commits, newest first. When set, only suites at these commits decide the verdict, and the newest listed commit with a finished result wins. */
+  commits?: GetBranchChecksRequestCommitsList | undefined;
 }
 export interface BranchCheckView {
   /** The build's number within its pipeline */
@@ -150,7 +154,7 @@ export interface ChecksSnapshot {
   [key: string]: unknown;
 }
 export type GetBranchChecksError = EntireOpError;
-/** Newest finished CI build per required check on a branch Every check the branch requires, with the newest build on the branch at any commit that ran to an answer (passed, failed, or blocked at a block step, which reads as success; canceled, skipped and not_run builds are passed over), normalized to GitHub check-run semantics. Takes the caller's own account access token, authorized against repo#pull or repo#manage_ci, or a repo-bound ops token. */
+/** Newest finished CI build per required check on a branch Every check the branch requires, with the newest build on the branch at any commit that ran to an answer (passed, failed, or blocked at a block step, which reads as success; canceled, skipped and not_run builds are passed over), normalized to GitHub check-run semantics. Takes the caller's own account access token, authorized against repo#pull or repo#manage_ci. */
 export const getBranchChecks: API.OperationMethod<
   GetBranchChecksRequest,
   BranchChecksSnapshot,
@@ -168,15 +172,15 @@ export const getBranchChecks: API.OperationMethod<
 }));
 
 export type GetChecksError = EntireOpError;
-/** Normalized CI checks for a commit on a branch Every check the branch requires, with the newest attempt at the commit, normalized to GitHub check-run semantics. Takes the caller's own account access token, authorized against repo#pull or repo#manage_ci, or a repo-bound ops token. */
+/** Normalized CI checks for a commit on a branch Every check the branch requires, with the newest attempt at the commit, normalized to GitHub check-run semantics. Takes the caller's own account access token, authorized against repo#pull or repo#manage_ci. */
 export const getChecks: API.OperationMethod<
   GetChecksRequest,
   ChecksSnapshot,
   GetChecksError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<GetChecksRequest>,
-  output: __S(15, __c1, 7) as any as S.Schema<ChecksSnapshot>,
+  input: __S(16, __c2, 0) as any as S.Schema<GetChecksRequest>,
+  output: __S(22, __c2, 6) as any as S.Schema<ChecksSnapshot>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -194,6 +198,7 @@ function __c0(j: number): any {
           id: S.String.pipe(T.Label()),
           repo_group_id: S.optional(S.String.pipe(T.Query())),
           branch: S.optional(S.String.pipe(T.Query())),
+          commits: S.optional(__S(8, __c1, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/ci/repos/{id}/branch-checks", code: 200 })),
       ).annotate({ identifier: "GetBranchChecksRequest" });
     case 1:
@@ -232,6 +237,12 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
@@ -257,7 +268,7 @@ function __c1(j: number): any {
         ),
       ).annotate({ identifier: "JobView" });
     case 2:
-      return S.Array(__S(9, __c1, 1));
+      return S.Array(__S(17, __c2, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
@@ -266,7 +277,7 @@ function __c1(j: number): any {
             details_url: S.NullOr(S.String),
             display_name: S.optional(S.String),
             finished_at: S.optional(S.String),
-            jobs: S.optional(S.NullOr(__S(10, __c1, 2))),
+            jobs: S.optional(S.NullOr(__S(18, __c2, 2))),
             name: S.String,
             provider: S.optional(S.String),
             provider_account: S.optional(S.String),
@@ -279,22 +290,20 @@ function __c1(j: number): any {
         ),
       ).annotate({ identifier: "CheckView" });
     case 4:
-      return S.Array(__S(11, __c1, 3));
+      return S.Array(__S(19, __c2, 3));
     case 5:
-      return S.Array(S.String);
-    case 6:
       return S.Record(S.String, S.String);
-    case 7:
+    case 6:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
             branch: S.String,
-            checks: S.NullOr(__S(12, __c1, 4)),
+            checks: S.NullOr(__S(20, __c2, 4)),
             commit: S.String,
             configured: S.Boolean,
-            plugins: S.NullOr(__S(13, __c1, 5)),
-            plugins_connected_since: S.optional(__S(14, __c1, 6)),
+            plugins: S.NullOr(__S(8, __c1, 0)),
+            plugins_connected_since: S.optional(__S(21, __c2, 5)),
             repo_group_id: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],

@@ -634,7 +634,7 @@ export interface FeatureFlagTestEvaluationResponse {
   result: unknown;
   /** The reason for the evaluation result */
   reason: string;
-  /** Human-readable explanation of the evaluation result. Set when the reason code is coarse, for example a non-match decided by a behavioral or realtime cohort whose membership is not fully evaluated here, which can disagree with the cohort's member list. */
+  /** Human-readable explanation of the evaluation result. Set when the reason code is coarse, for example a non-match decided by a behavioral or real-time cohort whose membership is not fully evaluated here, which can disagree with the cohort's member list. */
   reason_description?: string | null | undefined;
   /** The index of the condition that matched, if applicable. For a flag with config version 2, the zero-based index of the rule in `filters.rules` that decided the result, or null when no rule decided it. */
   condition_index: number | null;
@@ -927,7 +927,7 @@ export interface CohortHistoryBuild {
   /** When this build last made progress. Null while it is still queued. */
   updated_at: string | null;
 }
-/** * `history_over_limit` - History over limit * `too_large_to_build` - Too large to build * `unsupported_criteria` - Unsupported criteria * `action_criteria` - Action criteria * `includes_non_realtime_cohort` - Includes a cohort that is not realtime * `members_over_limit` - Members over limit * `test_account_filter` - Test account filter * `unsupported_time_range` - Unsupported time range */
+/** * `history_over_limit` - History over limit * `too_large_to_build` - Too large to build * `unsupported_criteria` - Unsupported criteria * `action_criteria` - Action criteria * `includes_non_realtime_cohort` - Includes a cohort that is not realtime * `members_over_limit` - Members over limit * `test_account_filter` - Test account filter * `unsupported_time_range` - Unsupported time range * `negated_criteria` - Negated criteria */
 export type CohortRealtimeUnavailableReasonEnum =
   | "history_over_limit"
   | "too_large_to_build"
@@ -936,17 +936,18 @@ export type CohortRealtimeUnavailableReasonEnum =
   | "includes_non_realtime_cohort"
   | "members_over_limit"
   | "test_account_filter"
-  | "unsupported_time_range";
+  | "unsupported_time_range"
+  | "negated_criteria";
 export interface CohortRealtimeReadiness {
-  /** Whether feature flags can target this cohort now. `ready`: they can, and they see membership changes within about a minute. `building` / `rebuilding`: PostHog is preparing the cohort from past events, and flags cannot target it yet. `needs_attention`: the cohort qualifies but nothing is preparing it. `off`: the cohort qualifies and realtime is off for it, so feature flags cannot target it until it is turned on. When `reason` is set, it can't be turned on, and `reason` says why. `daily`: the cohort can't be realtime, so its membership only comes from the once-a-day calculation. See `reason`. `person_properties`: it matches on person properties, which flags read directly, so they can always target it. `static`: it is a fixed list of people. * `static` - Static * `person_properties` - Person properties * `daily` - Daily * `off` - Off * `building` - Building * `rebuilding` - Rebuilding * `ready` - Ready * `needs_attention` - Needs attention */
+  /** Whether feature flags can target this cohort now. `ready`: they can, and they see membership changes within about a minute. `building` / `rebuilding`: PostHog is preparing the cohort from past events, and flags cannot target it yet. `needs_attention`: the cohort qualifies but nothing is preparing it. `off`: the cohort qualifies and real-time is off for it, so feature flags cannot target it until it is turned on. When `reason` is set, it can't be turned on, and `reason` says why. `daily`: the cohort can't be real-time, so its membership only comes from the once-a-day calculation. See `reason`. `person_properties`: it matches on person properties, which flags read directly, so they can always target it. `static`: it is a fixed list of people. * `static` - Static * `person_properties` - Person properties * `daily` - Daily * `off` - Off * `building` - Building * `rebuilding` - Rebuilding * `ready` - Ready * `needs_attention` - Needs attention */
   state: CohortRealtimeStateEnum;
   /** When the cohort became targetable by feature flags. Null unless the state is `ready`. */
   ready_at: string | null;
   /** The build preparing the cohort. Null unless the state is `building` or `rebuilding`. */
   build: CohortHistoryBuild | null;
-  /** Why feature flags can't target the cohort. On a `daily` cohort, the first of these that keeps it off realtime: `unsupported_criteria`, one of its criteria can't be matched in realtime, such as a sequence of events or a lifecycle criterion. `action_criteria`, one of its criteria matches on an action. `includes_non_realtime_cohort`, it includes a cohort that was not realtime when it was last saved. `history_over_limit`, its criteria look back further than realtime cohorts can. `members_over_limit`, it matches more people than a realtime cohort can hold. `test_account_filter`, it filters out internal and test users. On an `off` cohort, the first of these that keeps it from being turned on: `unsupported_time_range`, one of its event criteria uses a time range realtime cohorts don't support. `history_over_limit`, its criteria look back further than the project's plan allows. On a `needs_attention` cohort, why nothing can prepare it: `too_large_to_build`, the events in its criteria happen too often for PostHog to prepare it automatically. `unsupported_time_range`, one of its event criteria uses a time range realtime cohorts don't support, so PostHog can't prepare it. Null in every other case, including a `daily` cohort whose stored criteria don't show why. * `history_over_limit` - History over limit * `too_large_to_build` - Too large to build * `unsupported_criteria` - Unsupported criteria * `action_criteria` - Action criteria * `includes_non_realtime_cohort` - Includes a cohort that is not realtime * `members_over_limit` - Members over limit * `test_account_filter` - Test account filter * `unsupported_time_range` - Unsupported time range */
+  /** Why feature flags can't target the cohort. On a `daily` cohort, the first of these that keeps it off real-time: `unsupported_criteria`, one of its criteria can't be matched in real time, such as a sequence of events or a lifecycle criterion. `action_criteria`, one of its criteria matches on an action. `includes_non_realtime_cohort`, it includes a cohort that was not real-time when it was last saved. `history_over_limit`, its criteria look back further than real-time cohorts can. `members_over_limit`, it matches more people than a real-time cohort can hold. `test_account_filter`, it filters out internal and test users. On an `off` cohort, the first of these that keeps it from being turned on: `unsupported_time_range`, one of its event criteria uses a time range real-time cohorts don't support. `negated_criteria`, some people match it only through negated criteria, such as did not complete an event. `history_over_limit`, its criteria look back further than the project's plan allows. On a `needs_attention` cohort, why nothing can prepare it: `too_large_to_build`, the events in its criteria happen too often for PostHog to prepare it automatically. `unsupported_time_range`, one of its event criteria uses a time range real-time cohorts don't support, so PostHog can't prepare it. `negated_criteria`, some people match it only through negated criteria, so PostHog can't prepare it. Null in every other case, including a `daily` cohort whose stored criteria don't show why. * `history_over_limit` - History over limit * `too_large_to_build` - Too large to build * `unsupported_criteria` - Unsupported criteria * `action_criteria` - Action criteria * `includes_non_realtime_cohort` - Includes a cohort that is not realtime * `members_over_limit` - Members over limit * `test_account_filter` - Test account filter * `unsupported_time_range` - Unsupported time range * `negated_criteria` - Negated criteria */
   reason: CohortRealtimeUnavailableReasonEnum | null;
-  /** The most days realtime cohort criteria can look back on the project's plan. Null unless the reason is `history_over_limit`. */
+  /** The most days real-time cohort criteria can look back on the project's plan. Null unless the reason is `history_over_limit`. */
   history_limit_days: number | null;
 }
 export type CohortOutputExperimentSetList = Array<number>;
@@ -978,9 +979,9 @@ export interface CohortOutput {
   cohort_type?: CohortOutputCohortType | null | undefined;
   /** Flags describing which kinds of conditions the cohort's filters contain. Null when the cohort has no filters to classify. */
   condition_type: CohortConditionTypeFlags | null;
-  /** Whether feature flags can target this cohort, and the progress of the build that gets it there. Null outside the realtime cohort flag targeting rollout, on projects the realtime pipeline does not cover, and for cohorts that match on neither events nor person properties, which nothing in the flag API decides on. */
+  /** Whether feature flags can target this cohort, and the progress of the build that gets it there. Null outside the real-time cohort flag targeting rollout, on projects the realtime pipeline does not cover, and for cohorts that match on neither events nor person properties, which nothing in the flag API decides on. */
   realtime: CohortRealtimeReadiness | null;
-  /** Whether realtime is on for this cohort, so PostHog keeps its membership current for feature flags and workflows. Send true when you create a cohort to turn realtime on for it. It stays false when the project has no realtime cohorts or the cohort's criteria can't be realtime. For an existing cohort, use the `realtime` endpoint to turn it on or off. */
+  /** Whether real-time is on for this cohort, so PostHog keeps its membership current for feature flags and workflows. Send true when you create a cohort to turn real-time on for it. It stays false when the project has no real-time cohorts or the cohort's criteria can't be real-time. For an existing cohort, use the `realtime` endpoint to turn it on or off. */
   realtime_enabled?: boolean | undefined;
   experiment_set: CohortOutputExperimentSetList;
   /** How this row matched the `search` query parameter: `exact` (the term is a case-insensitive substring of a searched field) or `similar` (a fuzzy trigram match, returned only when no exact match exists). Null when the list is not filtered by `search`. */
@@ -1345,7 +1346,7 @@ export type UpdateFeatureFlagRequestTagsList = Array<unknown>;
 export type UpdateFeatureFlagRequestEvaluationContextsList = Array<unknown>;
 export type UpdateFeatureFlagRequestAnalyticsDashboardsList = Array<number>;
 /** * `feature_flags` - feature_flags * `experiments` - experiments * `surveys` - surveys * `early_access_features` - early_access_features * `web_experiments` - web_experiments * `product_tours` - product_tours */
-export type FeatureFlagCreationContextEnum =
+export type CreationContextEnum =
   | "feature_flags"
   | "experiments"
   | "surveys"
@@ -1376,7 +1377,7 @@ export interface UpdateFeatureFlagRequest {
   analytics_dashboards?: UpdateFeatureFlagRequestAnalyticsDashboardsList | undefined;
   has_enriched_analytics?: boolean | null | undefined;
   /** Indicates the origin product of the feature flag. Choices: 'feature_flags', 'experiments', 'surveys', 'early_access_features', 'web_experiments', 'product_tours'. * `feature_flags` - feature_flags * `experiments` - experiments * `surveys` - surveys * `early_access_features` - early_access_features * `web_experiments` - web_experiments * `product_tours` - product_tours */
-  creation_context?: FeatureFlagCreationContextEnum | (string & {}) | undefined;
+  creation_context?: CreationContextEnum | (string & {}) | undefined;
   is_remote_configuration?: boolean | null | undefined;
   has_encrypted_payloads?: boolean | null | undefined;
   /** Specifies where this feature flag should be evaluated * `server` - Server * `client` - Client * `all` - All */

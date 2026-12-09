@@ -410,8 +410,16 @@ export interface ActionsRuleRestrictActionEvents {
   type: ActionsRuleRestrictActionEventsType;
   parameters?: ActionsRuleRestrictActionEventsParameters | undefined;
 }
+export type ActionsRuleRequireLockfileType = "require_lockfile";
+/** Require workflows to use a lockfile. */
+export interface ActionsRuleRequireLockfile {
+  type: ActionsRuleRequireLockfileType;
+}
 /** An actions rule. */
-export type ActionsRule = ActionsRuleRestrictActionsActors | ActionsRuleRestrictActionEvents;
+export type ActionsRule =
+  | ActionsRuleRestrictActionsActors
+  | ActionsRuleRestrictActionEvents
+  | ActionsRuleRequireLockfile;
 /** An array of rules within the policy. */
 export type CreateOrgActionsPolicyRequestRulesList = Array<ActionsRule>;
 export interface CreateOrgActionsPolicyRequest {

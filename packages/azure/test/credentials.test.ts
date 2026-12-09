@@ -18,6 +18,7 @@ import {
   ARM_SCOPE,
   armScopeFor,
   Credentials,
+  fromClientAssertion,
   fromClientSecret,
   fromEnv,
   fromManagedIdentity,
@@ -473,6 +474,61 @@ describe("fromManagedIdentity", () => {
     const error = await runFlip(ListResourceGroups(input), fromManagedIdentity(), layer);
     expect(error._tag).toBe("ConfigError");
     expect(calls.every((c) => c.url.host === "169.254.169.254")).toBe(true);
+  });
+});
+
+describe("fromClientAssertion", () => {
+  const assertionRoute = (call: Captured): Reply => {
+    const params = new URLSearchParams(call.body);
+    return {
+      status: 200,
+      json: { expires_in: 3599, access_token: `fed:${params.get("scope")}` },
+    };
+  };
+
+  test("exchanges a fresh assertion for each scope", async () => {
+    const { calls, layer } = fakeHttp(assertionRoute);
+    let minted = 0;
+    const assertion = Effect.sync(() => Redacted.make(`google-${++minted}.jwt`));
+    const result = await run(
+      Effect.gen(function* () {
+        const c = yield* config;
+        const arm = yield* c.token(ARM_SCOPE);
+        const vault = yield* c.token("https://vault.azure.net/.default");
+        return { arm, vault, again: yield* c.token(ARM_SCOPE) };
+      }),
+      fromClientAssertion({ tenantId: "tenant-1", clientId: "fed-client", assertion }),
+      layer,
+    );
+    expect(Redacted.value(result.arm)).toBe(`fed:${ARM_SCOPE}`);
+    expect(Redacted.value(result.vault)).toBe("fed:https://vault.azure.net/.default");
+    // The cached ARM token is reused; each new scope runs the assertion again.
+    expect(Redacted.value(result.again)).toBe(`fed:${ARM_SCOPE}`);
+    expect(calls).toHaveLength(2);
+    expect(Object.fromEntries(new URLSearchParams(calls[1]!.body))).toEqual({
+      grant_type: "client_credentials",
+      client_id: "fed-client",
+      client_assertion_type: "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+      client_assertion: "google-2.jwt",
+      scope: "https://vault.azure.net/.default",
+    });
+    expect(calls[0]!.url.toString()).toBe(LOGIN);
+  });
+
+  test("a failing assertion fails the request with TokenRequestFailed", async () => {
+    const { calls, layer } = fakeHttp(assertionRoute);
+    const error = await runFlip(
+      armToken,
+      fromClientAssertion({
+        tenantId: "tenant-1",
+        clientId: "fed-client",
+        assertion: Effect.fail({ message: "metadata server unreachable" }),
+      }),
+      layer,
+    );
+    expect(error).toMatchObject({ _tag: "TokenRequestFailed" });
+    expect((error as { message: string }).message).toContain("metadata server unreachable");
+    expect(calls).toHaveLength(0);
   });
 });
 

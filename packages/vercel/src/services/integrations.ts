@@ -1748,6 +1748,7 @@ export interface CreateIntegrationStoreDirectResponseStoreProductGuidesItem {
 }
 export type CreateIntegrationStoreDirectResponseStoreProductGuidesList =
   Array<CreateIntegrationStoreDirectResponseStoreProductGuidesItem>;
+export type CreateIntegrationStoreDirectResponseStoreProductAliasesList = Array<string>;
 export type CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesCredentialTypesCreateItemItem =
   | "oidc"
   | "static";
@@ -1774,6 +1775,7 @@ export interface CreateIntegrationStoreDirectResponseStoreProductIntegrationCapa
   mcp?: boolean | undefined;
   mcpConfiguration?: boolean | undefined;
   mcpReadonly?: boolean | undefined;
+  multipleConnectedAccounts?: boolean | undefined;
   nativeImportResource?: boolean | undefined;
   provisioning?: boolean | undefined;
   requiresBrowserInstall?: boolean | undefined;
@@ -1848,6 +1850,7 @@ export interface CreateIntegrationStoreDirectResponseStoreProduct {
   tags?: CreateIntegrationStoreDirectResponseStoreProductTagsList | undefined;
   repl?: CreateIntegrationStoreDirectResponseStoreProductRepl | undefined;
   guides?: CreateIntegrationStoreDirectResponseStoreProductGuidesList | undefined;
+  aliases?: CreateIntegrationStoreDirectResponseStoreProductAliasesList | undefined;
   integration: CreateIntegrationStoreDirectResponseStoreProductIntegration;
   integrationConfigurationId: string;
   logDrainStatus?: CreateIntegrationStoreDirectResponseStoreProductLogDrainStatus | undefined;
@@ -3811,7 +3814,8 @@ export type SearchRepoRequestProvider =
   | "github-custom-host"
   | "gitlab"
   | "bitbucket"
-  | "cursor-origin";
+  | "cursor-origin"
+  | "entire";
 export interface SearchRepoRequest {
   query?: string | undefined;
   namespaceId?: SearchRepoRequestNamespaceId | undefined;
@@ -3860,57 +3864,97 @@ export interface SearchRepoResponseBodyCase2 {
   gitAccount: SearchRepoResponseBodyCase2GitAccount;
   repos: SearchRepoResponseBodyCase2ReposList;
 }
-export type SearchRepoResponseBodyCase3GitAccountNamespaceId = string | number;
-export type SearchRepoResponseBodyCase3GitAccountProvider =
-  | "bitbucket"
-  | "cursor-origin"
-  | "github"
-  | "github-custom-host"
-  | "github-limited"
-  | "gitlab"
-  | "vercel";
-export interface SearchRepoResponseBodyCase3GitAccount {
-  namespaceId: SearchRepoResponseBodyCase3GitAccountNamespaceId | null;
-  provider: SearchRepoResponseBodyCase3GitAccountProvider;
+export type SearchRepoResponseBodyCase3ErrorCode =
+  | "installation_not_found"
+  | "installation_selection_required";
+export interface SearchRepoResponseBodyCase3Error {
+  code: SearchRepoResponseBodyCase3ErrorCode;
+  message: string;
 }
-export type SearchRepoResponseBodyCase3ReposItemId = string | number;
-export type SearchRepoResponseBodyCase3ReposItemOwnerId = string | number;
-export interface SearchRepoResponseBodyCase3ReposItemOwner {
-  id: SearchRepoResponseBodyCase3ReposItemOwnerId;
-  name: string;
+export interface SearchRepoResponseBodyCase3 {
+  error: SearchRepoResponseBodyCase3Error;
 }
-export type SearchRepoResponseBodyCase3ReposItemOwnerType = "team" | "user";
-export type SearchRepoResponseBodyCase3ReposItemProvider =
-  | "bitbucket"
-  | "cursor-origin"
-  | "github"
-  | "github-custom-host"
-  | "github-limited"
-  | "gitlab"
-  | "vercel";
-export interface SearchRepoResponseBodyCase3ReposItem {
+export type SearchRepoResponseBodyCase4GitAccountProvider = "entire";
+export interface SearchRepoResponseBodyCase4GitAccount {
+  namespaceId: string | null;
+  provider: SearchRepoResponseBodyCase4GitAccountProvider;
+}
+export type SearchRepoResponseBodyCase4ReposItemOwner = SearchRepoResponseBodyCase2ReposItemOwner;
+export type SearchRepoResponseBodyCase4ReposItemOwnerType = "team" | "user";
+export type SearchRepoResponseBodyCase4ReposItemProvider = "entire";
+export interface SearchRepoResponseBodyCase4ReposItem {
   defaultBranch: string;
-  id: SearchRepoResponseBodyCase3ReposItemId;
+  id: string;
   name: string;
   namespace: string;
-  owner: SearchRepoResponseBodyCase3ReposItemOwner;
-  ownerType: SearchRepoResponseBodyCase3ReposItemOwnerType;
+  owner: SearchRepoResponseBodyCase2ReposItemOwner;
+  ownerType: SearchRepoResponseBodyCase4ReposItemOwnerType;
   private: boolean;
-  provider: SearchRepoResponseBodyCase3ReposItemProvider;
+  provider: SearchRepoResponseBodyCase4ReposItemProvider;
   slug: string;
   updatedAt: number;
   url: string;
 }
-export type SearchRepoResponseBodyCase3ReposList = Array<SearchRepoResponseBodyCase3ReposItem>;
-export interface SearchRepoResponseBodyCase3 {
-  gitAccount: SearchRepoResponseBodyCase3GitAccount;
-  repos: SearchRepoResponseBodyCase3ReposList;
+export type SearchRepoResponseBodyCase4ReposList = Array<SearchRepoResponseBodyCase4ReposItem>;
+export interface SearchRepoResponseBodyCase4 {
+  gitAccount: SearchRepoResponseBodyCase4GitAccount;
+  repos: SearchRepoResponseBodyCase4ReposList;
+}
+export type SearchRepoResponseBodyCase5GitAccountNamespaceId = string | number;
+export type SearchRepoResponseBodyCase5GitAccountProvider =
+  | "bitbucket"
+  | "cursor-origin"
+  | "entire"
+  | "github"
+  | "github-custom-host"
+  | "github-limited"
+  | "gitlab"
+  | "vercel";
+export interface SearchRepoResponseBodyCase5GitAccount {
+  namespaceId: SearchRepoResponseBodyCase5GitAccountNamespaceId | null;
+  provider: SearchRepoResponseBodyCase5GitAccountProvider;
+}
+export type SearchRepoResponseBodyCase5ReposItemId = string | number;
+export type SearchRepoResponseBodyCase5ReposItemOwnerId = string | number;
+export interface SearchRepoResponseBodyCase5ReposItemOwner {
+  id: SearchRepoResponseBodyCase5ReposItemOwnerId;
+  name: string;
+}
+export type SearchRepoResponseBodyCase5ReposItemOwnerType = "team" | "user";
+export type SearchRepoResponseBodyCase5ReposItemProvider =
+  | "bitbucket"
+  | "cursor-origin"
+  | "entire"
+  | "github"
+  | "github-custom-host"
+  | "github-limited"
+  | "gitlab"
+  | "vercel";
+export interface SearchRepoResponseBodyCase5ReposItem {
+  defaultBranch: string;
+  id: SearchRepoResponseBodyCase5ReposItemId;
+  name: string;
+  namespace: string;
+  owner: SearchRepoResponseBodyCase5ReposItemOwner;
+  ownerType: SearchRepoResponseBodyCase5ReposItemOwnerType;
+  private: boolean;
+  provider: SearchRepoResponseBodyCase5ReposItemProvider;
+  slug: string;
+  updatedAt: number;
+  url: string;
+}
+export type SearchRepoResponseBodyCase5ReposList = Array<SearchRepoResponseBodyCase5ReposItem>;
+export interface SearchRepoResponseBodyCase5 {
+  gitAccount: SearchRepoResponseBodyCase5GitAccount;
+  repos: SearchRepoResponseBodyCase5ReposList;
 }
 export type SearchRepoResponseBody =
   | unknown
   | SearchRepoResponseBodyCase1
   | SearchRepoResponseBodyCase2
-  | SearchRepoResponseBodyCase3;
+  | SearchRepoResponseBodyCase3
+  | SearchRepoResponseBodyCase4
+  | SearchRepoResponseBodyCase5;
 export type SearchRepoResponse = SearchRepoResponseBody;
 export type ConnectIntegrationResourceToProjectError =
   | BadRequest
@@ -4562,6 +4606,7 @@ function __c7(j: number): any {
           mcp: S.optional(S.Boolean),
           mcpConfiguration: S.optional(S.Boolean),
           mcpReadonly: S.optional(S.Boolean),
+          multipleConnectedAccounts: S.optional(S.Boolean),
           nativeImportResource: S.optional(S.Boolean),
           provisioning: S.optional(S.Boolean),
           requiresBrowserInstall: S.optional(S.Boolean),
@@ -4606,6 +4651,7 @@ function __c7(j: number): any {
           tags: S.optional(__S(227, __c7, 3)),
           repl: S.optional(__S(289, __c9, 1)),
           guides: S.optional(__S(250, __c7, 26)),
+          aliases: S.optional(__S(288, __c9, 0)),
           integration: __S(252, __c7, 28),
           integrationConfigurationId: S.String,
           logDrainStatus: S.optional(S.String),

@@ -228,14 +228,29 @@ export interface MeDeletion {
   [key: string]: unknown;
 }
 export interface MeIdentityHandle {
+  /** The email domain of a WorkOS handle. Clients pass it as login_hint to start SSO sign-in. Absent for other providers. */
+  domain?: string | undefined;
   /** The provider's publicly-visible profile email (from the provider at login; may be empty). NOT the account's contact email. */
   email?: string | undefined;
   handle: string;
+  /** True for a GitHub handle whose authorization has expired. The client should offer to authorize GitHub again. Absent otherwise. */
+  needs_relink?: boolean | undefined;
   provider: string;
   providerUserId: string;
+  /** False for a linked handle, which never signs in to the account. Clients that predate this field treat a handle as signing in. */
+  signs_in: boolean;
   [key: string]: unknown;
 }
 export type MeGlobalHandlesList = Array<MeIdentityHandle>;
+/** The providers the account may link a handle of now. Absent when none. */
+export type MeGlobalLinkableProvidersList = Array<string>;
+export interface MeManagingOrg {
+  /** The ID of the organization. */
+  id: string;
+  /** The name of the organization. */
+  name: string;
+  [key: string]: unknown;
+}
 export interface MeGlobal {
   accountId: string;
   avatarUrl?: string | undefined;
@@ -246,7 +261,11 @@ export interface MeGlobal {
   handle?: string | undefined;
   handles: MeGlobalHandlesList;
   homeJurisdiction?: string | undefined;
-  /** True when the organization's identity provider manages the account: a WorkOS handle is its only handle. DELETE /me refuses such an account. */
+  /** The providers the account may link a handle of now. Absent when none. */
+  linkable_providers?: MeGlobalLinkableProvidersList | undefined;
+  /** The organization that manages the account. Absent when the account has no recorded managing organization. */
+  managing_org?: MeManagingOrg | undefined;
+  /** True when the organization's identity provider manages the account: a WorkOS handle is the only handle that signs in. A linked handle does not change it. DELETE /me refuses such an account. */
   sso_managed: boolean;
   /** The account's Entire username. Empty until claimed. */
   username?: string | undefined;
@@ -348,6 +367,7 @@ export interface MeInvitation {
   /** The owning organization, when the scope has one. */
   orgId?: string | undefined;
   orgName?: string | undefined;
+  reference?: InvitationReference | undefined;
   role: MeInvitationRole;
   scope: MeInvitationScope;
   /** Org, project, or repository ID. */
@@ -488,7 +508,7 @@ export const acceptMeInvitation: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<AcceptMeInvitationRequest>,
-  output: __S(3, __c0, 3) as any as S.Schema<AcceptMeInvitationResponse>,
+  output: __S(2, __c0, 2) as any as S.Schema<AcceptMeInvitationResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -505,8 +525,8 @@ export const cancelDeletion: API.OperationMethod<
   CancelDeletionError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<CancelDeletionRequest>,
-  output: __S(32, __c2, 0) as any as S.Schema<CancelDeletionResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<CancelDeletionRequest>,
+  output: __S(48, __c3, 0) as any as S.Schema<CancelDeletionResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -542,7 +562,7 @@ export const declineMeInvitation: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(208, __c13, 0) as any as S.Schema<DeclineMeInvitationRequest>,
-  output: __S(32, __c2, 0) as any as S.Schema<DeclineMeInvitationResponse>,
+  output: __S(48, __c3, 0) as any as S.Schema<DeclineMeInvitationResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -560,7 +580,7 @@ export const deleteMe: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c14, 0) as any as S.Schema<DeleteMeRequest>,
-  output: __S(32, __c2, 0) as any as S.Schema<DeleteMeResponse>,
+  output: __S(48, __c3, 0) as any as S.Schema<DeleteMeResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -578,7 +598,7 @@ export const detachMyHandle: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(240, __c15, 0) as any as S.Schema<DetachMyHandleRequest>,
-  output: __S(32, __c2, 0) as any as S.Schema<DetachMyHandleResponse>,
+  output: __S(48, __c3, 0) as any as S.Schema<DetachMyHandleResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -614,7 +634,7 @@ export const getAccountProfile: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(272, __c17, 0) as any as S.Schema<GetAccountProfileRequest>,
-  output: __S(275, __c17, 3) as any as S.Schema<AccountProfile>,
+  output: __S(274, __c17, 2) as any as S.Schema<AccountProfile>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -631,8 +651,8 @@ export const getDeletionPreview: API.OperationMethod<
   GetDeletionPreviewError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<GetDeletionPreviewRequest>,
-  output: __S(315, __c19, 11) as any as S.Schema<GetDeletionPreviewOutputBody>,
+  input: __S(320, __c20, 0) as any as S.Schema<GetDeletionPreviewRequest>,
+  output: __S(331, __c20, 11) as any as S.Schema<GetDeletionPreviewOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -649,8 +669,8 @@ export const getMe: API.OperationMethod<
   GetMeError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<GetMeRequest>,
-  output: __S(329, __c20, 9) as any as S.Schema<GetMeOutputBody>,
+  input: __S(336, __c21, 0) as any as S.Schema<GetMeRequest>,
+  output: __S(345, __c21, 9) as any as S.Schema<GetMeOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -667,8 +687,8 @@ export const getOnboardingStatus: API.OperationMethod<
   GetOnboardingStatusError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<GetOnboardingStatusRequest>,
-  output: __S(49, __c3, 1) as any as S.Schema<GetOnboardingStatusOutputBody>,
+  input: __S(64, __c4, 0) as any as S.Schema<GetOnboardingStatusRequest>,
+  output: __S(65, __c4, 1) as any as S.Schema<GetOnboardingStatusOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -687,8 +707,8 @@ export const listAuditEvents: API.PaginatedOperationMethod<
   AuditEvent
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(64, __c4, 0) as any as S.Schema<ListAuditEventsRequest>,
-    output: __S(68, __c4, 4) as any as S.Schema<ListAuditEventsOutputBody>,
+    input: __S(80, __c5, 0) as any as S.Schema<ListAuditEventsRequest>,
+    output: __S(84, __c5, 4) as any as S.Schema<ListAuditEventsOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -713,8 +733,8 @@ export const listMeInvitations: API.OperationMethod<
   ListMeInvitationsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<ListMeInvitationsRequest>,
-  output: __S(84, __c5, 4) as any as S.Schema<ListMeInvitationsOutputBody>,
+  input: __S(96, __c6, 0) as any as S.Schema<ListMeInvitationsRequest>,
+  output: __S(100, __c6, 4) as any as S.Schema<ListMeInvitationsOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -733,8 +753,8 @@ export const listMyPluginAuthorizations: API.PaginatedOperationMethod<
   PluginAuthorization
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(96, __c6, 0) as any as S.Schema<ListMyPluginAuthorizationsRequest>,
-    output: __S(99, __c6, 3) as any as S.Schema<ListMyPluginAuthorizationsOutputBody>,
+    input: __S(112, __c7, 0) as any as S.Schema<ListMyPluginAuthorizationsRequest>,
+    output: __S(115, __c7, 3) as any as S.Schema<ListMyPluginAuthorizationsOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -806,7 +826,7 @@ export const revokeMyPluginAuthorization: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c10, 0) as any as S.Schema<RevokeMyPluginAuthorizationRequest>,
-  output: __S(32, __c2, 0) as any as S.Schema<RevokeMyPluginAuthorizationResponse>,
+  output: __S(48, __c3, 0) as any as S.Schema<RevokeMyPluginAuthorizationResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -863,24 +883,13 @@ function __c0(j: number): any {
       ).annotate({ identifier: "Membership" });
     case 2:
       return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            host: S.String,
-            project: S.String,
-            repo: S.optional(S.String),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "InvitationReference" });
-    case 3:
-      return S.suspend(() =>
         S.Struct({
           membership: S.optional(__S(1, __c0, 1)),
           orgId: S.String,
           orgName: S.String,
           projectId: S.optional(S.String),
           projectName: S.optional(S.String),
-          reference: S.optional(__S(2, __c0, 2)),
+          reference: S.optional(__S(16, __c1, 0)),
           repoId: S.optional(S.String),
           repoName: S.optional(S.String),
           role: S.String,
@@ -893,17 +902,32 @@ function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "POST", uri: "/api/v1/me/cancel-deletion", code: 200 })),
-      ).annotate({ identifier: "CancelDeletionRequest" });
+        S.StructWithRest(
+          S.Struct({
+            host: S.String,
+            project: S.String,
+            repo: S.optional(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "InvitationReference" });
   }
 }
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "CancelDeletionResponse" });
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "POST", uri: "/api/v1/me/cancel-deletion", code: 200 })),
+      ).annotate({ identifier: "CancelDeletionRequest" });
   }
 }
 function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "CancelDeletionResponse" });
+  }
+}
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -922,7 +946,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "GetOnboardingStatusOutputBody" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -941,20 +965,20 @@ function __c4(j: number): any {
             eventType: S.String,
             id: S.String,
             ipAddress: S.optional(S.String),
-            metadata: S.optional(__S(65, __c4, 1)),
+            metadata: S.optional(__S(81, __c5, 1)),
             occurredAt: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "AuditEvent" });
     case 3:
-      return S.Array(__S(66, __c4, 2));
+      return S.Array(__S(82, __c5, 2));
     case 4:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            events: __S(67, __c4, 3),
+            events: __S(83, __c5, 3),
             nextPageToken: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -962,7 +986,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "ListAuditEventsOutputBody" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -988,9 +1012,10 @@ function __c5(j: number): any {
             expiresAt: S.String,
             id: S.String,
             invitedBy: S.String,
-            invitedByIdentity: S.optional(__S(81, __c5, 1)),
+            invitedByIdentity: S.optional(__S(97, __c6, 1)),
             orgId: S.optional(S.String),
             orgName: S.optional(S.String),
+            reference: S.optional(__S(16, __c1, 0)),
             role: S.String,
             scope: S.String,
             scopeId: S.String,
@@ -1000,20 +1025,20 @@ function __c5(j: number): any {
         ),
       ).annotate({ identifier: "MeInvitation" });
     case 3:
-      return S.Array(__S(82, __c5, 2));
+      return S.Array(__S(98, __c6, 2));
     case 4:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            invitations: __S(83, __c5, 3),
+            invitations: __S(99, __c6, 3),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ListMeInvitationsOutputBody" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1026,7 +1051,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            account_permissions: __S(112, __c7, 0),
+            account_permissions: __S(352, __c22, 0),
             created_at: S.String,
             logo_dark_url: S.optional(S.String),
             logo_url: S.optional(S.String),
@@ -1038,24 +1063,18 @@ function __c6(j: number): any {
         ),
       ).annotate({ identifier: "PluginAuthorization" });
     case 2:
-      return S.Array(__S(97, __c6, 1));
+      return S.Array(__S(113, __c7, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            authorizations: __S(98, __c6, 2),
+            authorizations: __S(114, __c7, 2),
             next_cursor: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ListMyPluginAuthorizationsOutputBody" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
   }
 }
 function __c8(j: number): any {
@@ -1095,7 +1114,7 @@ function __c8(j: number): any {
             issuer: S.String,
             label: S.optional(S.String),
             name: S.optional(S.String),
-            require_one_of: S.optional(__S(112, __c7, 0)),
+            require_one_of: S.optional(__S(352, __c22, 0)),
             self_serve: S.optional(S.Boolean),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -1268,18 +1287,8 @@ function __c17(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/accounts/{accountId}", code: 200 })),
       ).annotate({ identifier: "GetAccountProfileRequest" });
     case 1:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            id: S.String,
-            name: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "AccountProfileOrganization" });
+      return S.Array(__S(304, __c19, 0));
     case 2:
-      return S.Array(__S(273, __c17, 1));
-    case 3:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -1288,7 +1297,7 @@ function __c17(j: number): any {
             avatarUrl: S.optional(S.String),
             displayName: S.optional(S.String),
             handles: __S(289, __c18, 1),
-            organizations: __S(274, __c17, 2),
+            organizations: __S(273, __c17, 1),
             username: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -1317,6 +1326,20 @@ function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            id: S.String,
+            name: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "AccountProfileOrganization" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/api/v1/me/deletion-preview", code: 200 })),
       ).annotate({ identifier: "GetDeletionPreviewRequest" });
     case 1:
@@ -1333,7 +1356,7 @@ function __c19(j: number): any {
         ),
       ).annotate({ identifier: "DeletionBlocker" });
     case 2:
-      return S.Array(__S(305, __c19, 1));
+      return S.Array(__S(321, __c20, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
@@ -1346,13 +1369,13 @@ function __c19(j: number): any {
         ),
       ).annotate({ identifier: "DeletionRepo" });
     case 4:
-      return S.Array(__S(307, __c19, 3));
+      return S.Array(__S(323, __c20, 3));
     case 5:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             profileDataNote: S.String,
-            repos: __S(308, __c19, 4),
+            repos: __S(324, __c20, 4),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -1371,7 +1394,7 @@ function __c19(j: number): any {
         ),
       ).annotate({ identifier: "DeletionGrant" });
     case 7:
-      return S.Array(__S(310, __c19, 6));
+      return S.Array(__S(326, __c20, 6));
     case 8:
       return S.suspend(() =>
         S.StructWithRest(
@@ -1383,13 +1406,13 @@ function __c19(j: number): any {
         ),
       ).annotate({ identifier: "DeletionMembership" });
     case 9:
-      return S.Array(__S(312, __c19, 8));
+      return S.Array(__S(328, __c20, 8));
     case 10:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            grants: __S(311, __c19, 7),
-            memberships: __S(313, __c19, 9),
+            grants: __S(327, __c20, 7),
+            memberships: __S(329, __c20, 9),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -1400,16 +1423,16 @@ function __c19(j: number): any {
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
             blocked: S.Boolean,
-            blockers: __S(306, __c19, 2),
-            willDelete: __S(309, __c19, 5),
-            willUnlink: __S(314, __c19, 10),
+            blockers: __S(322, __c20, 2),
+            willDelete: __S(325, __c20, 5),
+            willUnlink: __S(330, __c20, 10),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "GetDeletionPreviewOutputBody" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1439,16 +1462,19 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
+            domain: S.optional(S.String),
             email: S.optional(S.String),
             handle: S.String,
+            needs_relink: S.optional(S.Boolean),
             provider: S.String,
             providerUserId: S.String,
+            signs_in: S.Boolean,
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "MeIdentityHandle" });
     case 4:
-      return S.Array(__S(323, __c20, 3));
+      return S.Array(__S(339, __c21, 3));
     case 5:
       return S.suspend(() =>
         S.StructWithRest(
@@ -1458,8 +1484,10 @@ function __c20(j: number): any {
             createdAt: S.String,
             displayName: S.optional(S.String),
             handle: S.optional(S.String),
-            handles: __S(324, __c20, 4),
+            handles: __S(340, __c21, 4),
             homeJurisdiction: S.optional(S.String),
+            linkable_providers: S.optional(__S(352, __c22, 0)),
+            managing_org: S.optional(__S(304, __c19, 0)),
             sso_managed: S.Boolean,
             username: S.optional(S.String),
           }),
@@ -1477,7 +1505,7 @@ function __c20(j: number): any {
             displayName: S.optional(S.String),
             email: S.optional(S.String),
             location: S.optional(S.String),
-            providerEmails: S.optional(__S(326, __c20, 6)),
+            providerEmails: S.optional(__S(342, __c21, 6)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -1499,17 +1527,23 @@ function __c20(j: number): any {
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            auth: __S(321, __c20, 1),
-            deletion: S.optional(__S(322, __c20, 2)),
-            global: __S(325, __c20, 5),
+            auth: __S(337, __c21, 1),
+            deletion: S.optional(__S(338, __c21, 2)),
+            global: __S(341, __c21, 5),
             jurisdiction: S.optional(S.String),
             mode: S.optional(S.String),
-            regional: S.optional(__S(327, __c20, 7)),
-            regionalUnavailable: S.optional(__S(328, __c20, 8)),
+            regional: S.optional(__S(343, __c21, 7)),
+            regionalUnavailable: S.optional(__S(344, __c21, 8)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "GetMeOutputBody" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

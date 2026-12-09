@@ -1199,6 +1199,61 @@ export interface GetBranchRequest {
   id: string;
   name: string;
 }
+export interface GetCheckpointDiffRequest {
+  /** Disk ID (format `dsk-{16 hex chars}`) */
+  id: string;
+  /** The earlier checkpoint's name. */
+  from: string;
+  /** The later checkpoint's name. */
+  to: string;
+  /** The branch both checkpoints are on. Omit for the disk's root. */
+  branch?: string | undefined;
+  /** The `next` of the page before. */
+  continuation_token?: string | undefined;
+  /** The most entries to return in a page, up to 1000. */
+  max_keys?: number | undefined;
+}
+/** `copied` is a rename whose old path another file now holds. */
+export type CheckpointDiffEntryChange = "added" | "removed" | "modified" | "renamed" | "copied";
+/** `other` is a special file, such as a socket or device. A path whose kind changed is a removal and an addition. */
+export type CheckpointDiffEntryKind = "file" | "directory" | "symlink" | "other";
+/** One side of a change. `old` is at the `from` checkpoint, at the entry's `from` if set and else at `path`. `new` is at the `to` checkpoint, at `path`. `replaced` is what a rename or copy replaced at `path`, at the `from` checkpoint. */
+export interface CheckpointDiffSide {
+  /** Permission bits, as `st_mode & 0o7777`. */
+  mode: number;
+  /** In bytes. */
+  size: number;
+  /** A symlink's target. */
+  target?: string | undefined;
+}
+export type CheckpointDiffEntryChangedItem = "metadata" | "data" | "xattrs";
+/** What may differ between `old` and `new`. Without `data`, the bytes differ only if the sizes do, as after a truncate. Absent when empty, as for added and removed paths. */
+export type CheckpointDiffEntryChangedList = Array<CheckpointDiffEntryChangedItem>;
+export interface CheckpointDiffEntry {
+  /** `copied` is a rename whose old path another file now holds. */
+  change: CheckpointDiffEntryChange;
+  /** `other` is a special file, such as a socket or device. A path whose kind changed is a removal and an addition. */
+  kind: CheckpointDiffEntryKind;
+  /** Where a rename or copy came from. */
+  from?: string | undefined;
+  /** The path at `to`; for a removal, at `from`. Bytes of a name that aren't valid UTF-8 are replaced with U+FFFD. */
+  path: string;
+  old?: CheckpointDiffSide | undefined;
+  new?: CheckpointDiffSide | undefined;
+  replaced?: CheckpointDiffSide | undefined;
+  /** What may differ between `old` and `new`. Without `data`, the bytes differ only if the sizes do, as after a truncate. Absent when empty, as for added and removed paths. */
+  changed?: CheckpointDiffEntryChangedList | undefined;
+}
+export type CheckpointDiffPageEntriesList = Array<CheckpointDiffEntry>;
+export interface CheckpointDiffPage {
+  entries: CheckpointDiffPageEntriesList;
+  /** Pass as `continuation-token` for the next page. Absent on the last. */
+  next?: string | undefined;
+}
+export interface ApiResponseCheckpointDiff {
+  success: boolean;
+  data: CheckpointDiffPage;
+}
 export interface GetDiskRequest {
   /** Disk ID (format `dsk-{16 hex chars}`) */
   id: string;
@@ -2115,6 +2170,24 @@ export const getBranch: API.OperationMethod<
   span: "GetBranch",
 }));
 
+export type GetCheckpointDiffError = BadRequest | NotFound | ArchilOpError;
+/** Diff two checkpoints Lists the paths that changed between two checkpoints of a disk, one entry per path. Both checkpoints must be on the same branch: pass `branch` to diff a branch's checkpoints, or omit it for the disk's root. Each entry says how a path changed and gives its mode and size at each checkpoint. An added path has only `new`, and a removed path only `old`. Directories, symlinks, and special files are listed as well as regular files. A renamed directory is one entry, plus one for each path under it. Entries don't hold file contents. To read a file as it was at a checkpoint, call `GetObject` on the [S3 API](/protocols/s3-api#reading-from-a-checkpoint) with `versionId` set to the checkpoint's name, in the bucket `{disk}.{branch}` for a branch. The S3 API accepts the same API key as a bearer token. The diff comes in pages, in no path order. Pass `next` back as `continuation-token` until a page has no `next`. A page can hold fewer than `max-keys` entries, even none, and still not be the last. Past `max-keys`, a page holds only more paths of the inode at its end, such as a file's other hard links. If a checkpoint's writes are still being flushed to storage, the request fails with `503` and code `checkpoint_not_flushed`. Retry until it succeeds. */
+export const getCheckpointDiff: API.OperationMethod<
+  GetCheckpointDiffRequest,
+  ApiResponseCheckpointDiff,
+  GetCheckpointDiffError,
+  ArchilOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(640, __c40, 0) as any as S.Schema<GetCheckpointDiffRequest>,
+  output: __S(646, __c40, 6) as any as S.Schema<ApiResponseCheckpointDiff>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: ArchilServiceErrors,
+  protocol: ArchilProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetCheckpointDiff",
+}));
+
 export type GetDiskError = BadRequest | NotFound | ArchilOpError;
 /** Get disk details Returns detailed information about a specific disk. */
 export const getDisk: API.OperationMethod<
@@ -2123,8 +2196,8 @@ export const getDisk: API.OperationMethod<
   GetDiskError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<GetDiskRequest>,
-  output: __S(641, __c40, 1) as any as S.Schema<ApiResponseDisk>,
+  input: __S(656, __c41, 0) as any as S.Schema<GetDiskRequest>,
+  output: __S(657, __c41, 1) as any as S.Schema<ApiResponseDisk>,
   errors: [BadRequest, NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2141,7 +2214,7 @@ export const getImage: API.OperationMethod<
   GetImageError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<GetImageRequest>,
+  input: __S(688, __c43, 0) as any as S.Schema<GetImageRequest>,
   output: __S(161, __c10, 1) as any as S.Schema<ApiResponseImage>,
   errors: [NotFound, NotEnabled],
   serviceErrors: ArchilServiceErrors,
@@ -2159,7 +2232,7 @@ export const getSandbox: API.OperationMethod<
   GetSandboxError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<GetSandboxRequest>,
+  input: __S(704, __c44, 0) as any as S.Schema<GetSandboxRequest>,
   output: __S(272, __c17, 0) as any as S.Schema<ApiResponseSandbox>,
   errors: [NotFound],
   serviceErrors: ArchilServiceErrors,
@@ -2177,8 +2250,8 @@ export const getSandboxMount: API.OperationMethod<
   GetSandboxMountError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<GetSandboxMountRequest>,
-  output: __S(721, __c45, 1) as any as S.Schema<ApiResponseSandboxMount>,
+  input: __S(720, __c45, 0) as any as S.Schema<GetSandboxMountRequest>,
+  output: __S(737, __c46, 1) as any as S.Schema<ApiResponseSandboxMount>,
   errors: [NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2195,8 +2268,8 @@ export const getSandboxNetwork: API.OperationMethod<
   GetSandboxNetworkError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<GetSandboxNetworkRequest>,
-  output: __S(752, __c47, 0) as any as S.Schema<ApiResponseSandboxNetwork>,
+  input: __S(752, __c47, 0) as any as S.Schema<GetSandboxNetworkRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<ApiResponseSandboxNetwork>,
   errors: [NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2213,8 +2286,8 @@ export const getSandboxPortToken: API.OperationMethod<
   GetSandboxPortTokenError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<GetSandboxPortTokenRequest>,
-  output: __S(769, __c48, 1) as any as S.Schema<ApiResponseSandboxPortToken>,
+  input: __S(784, __c49, 0) as any as S.Schema<GetSandboxPortTokenRequest>,
+  output: __S(785, __c49, 1) as any as S.Schema<ApiResponseSandboxPortToken>,
   errors: [NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2231,8 +2304,8 @@ export const getSandboxUsage: API.OperationMethod<
   GetSandboxUsageError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<GetSandboxUsageRequest>,
-  output: __S(803, __c50, 3) as any as S.Schema<ApiResponseSandboxUsage>,
+  input: __S(816, __c51, 0) as any as S.Schema<GetSandboxUsageRequest>,
+  output: __S(819, __c51, 3) as any as S.Schema<ApiResponseSandboxUsage>,
   errors: [NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2249,8 +2322,8 @@ export const grepDisk: API.OperationMethod<
   GrepDiskError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<GrepDiskRequest>,
-  output: __S(824, __c51, 8) as any as S.Schema<ApiResponseGrepDisk>,
+  input: __S(832, __c52, 0) as any as S.Schema<GrepDiskRequest>,
+  output: __S(840, __c52, 8) as any as S.Schema<ApiResponseGrepDisk>,
   errors: [BadRequest, NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2267,8 +2340,8 @@ export const listApiTokens: API.OperationMethod<
   ListApiTokensError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<ListApiTokensRequest>,
-  output: __S(836, __c52, 4) as any as S.Schema<ApiResponseTokenList>,
+  input: __S(848, __c53, 0) as any as S.Schema<ListApiTokensRequest>,
+  output: __S(852, __c53, 4) as any as S.Schema<ApiResponseTokenList>,
   errors: [],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2285,8 +2358,8 @@ export const listBranches: API.OperationMethod<
   ListBranchesError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<ListBranchesRequest>,
-  output: __S(850, __c53, 2) as any as S.Schema<BranchListApiResponse>,
+  input: __S(864, __c54, 0) as any as S.Schema<ListBranchesRequest>,
+  output: __S(866, __c54, 2) as any as S.Schema<BranchListApiResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2303,8 +2376,8 @@ export const listDelegations: API.OperationMethod<
   ListDelegationsError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<ListDelegationsRequest>,
-  output: __S(868, __c54, 4) as any as S.Schema<ApiResponseDelegations>,
+  input: __S(880, __c55, 0) as any as S.Schema<ListDelegationsRequest>,
+  output: __S(884, __c55, 4) as any as S.Schema<ApiResponseDelegations>,
   errors: [NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2321,8 +2394,8 @@ export const listDisks: API.OperationMethod<
   ListDisksError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<ListDisksRequest>,
-  output: __S(882, __c55, 2) as any as S.Schema<ApiResponseDiskList>,
+  input: __S(896, __c56, 0) as any as S.Schema<ListDisksRequest>,
+  output: __S(898, __c56, 2) as any as S.Schema<ApiResponseDiskList>,
   errors: [],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2339,8 +2412,8 @@ export const listSandboxes: API.OperationMethod<
   ListSandboxesError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<ListSandboxesRequest>,
-  output: __S(899, __c56, 3) as any as S.Schema<ApiResponseSandboxList>,
+  input: __S(912, __c57, 0) as any as S.Schema<ListSandboxesRequest>,
+  output: __S(915, __c57, 3) as any as S.Schema<ApiResponseSandboxList>,
   errors: [BadRequest],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2357,8 +2430,8 @@ export const listSandboxPorts: API.OperationMethod<
   ListSandboxPortsError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<ListSandboxPortsRequest>,
-  output: __S(914, __c57, 2) as any as S.Schema<ApiResponseSandboxPortList>,
+  input: __S(928, __c58, 0) as any as S.Schema<ListSandboxPortsRequest>,
+  output: __S(930, __c58, 2) as any as S.Schema<ApiResponseSandboxPortList>,
   errors: [NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2375,8 +2448,8 @@ export const listSandboxPortTokens: API.OperationMethod<
   ListSandboxPortTokensError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<ListSandboxPortTokensRequest>,
-  output: __S(931, __c58, 3) as any as S.Schema<ApiResponseSandboxPortTokenList>,
+  input: __S(944, __c59, 0) as any as S.Schema<ListSandboxPortTokensRequest>,
+  output: __S(947, __c59, 3) as any as S.Schema<ApiResponseSandboxPortTokenList>,
   errors: [BadRequest, NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2393,7 +2466,7 @@ export const pauseSandbox: API.OperationMethod<
   PauseSandboxError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<PauseSandboxRequest>,
+  input: __S(960, __c60, 0) as any as S.Schema<PauseSandboxRequest>,
   output: __S(272, __c17, 0) as any as S.Schema<ApiResponseSandbox>,
   errors: [BadRequest, NotFound, SandboxNotReady],
   serviceErrors: ArchilServiceErrors,
@@ -2411,8 +2484,8 @@ export const prefetchDisk: API.OperationMethod<
   PrefetchDiskError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(962, __c60, 2) as any as S.Schema<PrefetchDiskRequest>,
-  output: __S(966, __c60, 6) as any as S.Schema<ApiResponsePrefetch>,
+  input: __S(978, __c61, 2) as any as S.Schema<PrefetchDiskRequest>,
+  output: __S(982, __c61, 6) as any as S.Schema<ApiResponsePrefetch>,
   errors: [BadRequest, NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2429,7 +2502,7 @@ export const removeDiskUser: API.OperationMethod<
   RemoveDiskUserError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<RemoveDiskUserRequest>,
+  input: __S(992, __c62, 0) as any as S.Schema<RemoveDiskUserRequest>,
   output: __S(433, __c27, 1) as any as S.Schema<ApiResponseMessage>,
   errors: [BadRequest, NotFound],
   serviceErrors: ArchilServiceErrors,
@@ -2447,7 +2520,7 @@ export const resumeSandbox: API.OperationMethod<
   ResumeSandboxError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Schema<ResumeSandboxRequest>,
+  input: __S(1008, __c63, 0) as any as S.Schema<ResumeSandboxRequest>,
   output: __S(272, __c17, 0) as any as S.Schema<ApiResponseSandbox>,
   errors: [BadRequest, NotFound, SandboxStartConflict],
   serviceErrors: ArchilServiceErrors,
@@ -2465,7 +2538,7 @@ export const revokeDelegation: API.OperationMethod<
   RevokeDelegationError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<RevokeDelegationRequest>,
+  input: __S(1024, __c64, 0) as any as S.Schema<RevokeDelegationRequest>,
   output: __S(433, __c27, 1) as any as S.Schema<ApiResponseMessage>,
   errors: [BadRequest, NotFound],
   serviceErrors: ArchilServiceErrors,
@@ -2483,7 +2556,7 @@ export const setAllowedIps: API.OperationMethod<
   SetAllowedIpsError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<SetAllowedIpsRequest>,
+  input: __S(1040, __c65, 0) as any as S.Schema<SetAllowedIpsRequest>,
   output: __S(545, __c34, 1) as any as S.Schema<ApiResponseAllowedIps>,
   errors: [BadRequest, NotFound],
   serviceErrors: ArchilServiceErrors,
@@ -2501,8 +2574,8 @@ export const setSandboxMount: API.OperationMethod<
   SetSandboxMountError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<SetSandboxMountRequest>,
-  output: __S(721, __c45, 1) as any as S.Schema<ApiResponseSandboxMount>,
+  input: __S(1056, __c66, 0) as any as S.Schema<SetSandboxMountRequest>,
+  output: __S(737, __c46, 1) as any as S.Schema<ApiResponseSandboxMount>,
   errors: [BadRequest, NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2519,7 +2592,7 @@ export const setSandboxTimeout: API.OperationMethod<
   SetSandboxTimeoutError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c66, 0) as any as S.Schema<SetSandboxTimeoutRequest>,
+  input: __S(1072, __c67, 0) as any as S.Schema<SetSandboxTimeoutRequest>,
   output: __S(272, __c17, 0) as any as S.Schema<ApiResponseSandbox>,
   errors: [BadRequest, NotFound],
   serviceErrors: ArchilServiceErrors,
@@ -2545,7 +2618,7 @@ export const startSandbox: API.OperationMethod<
   StartSandboxError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c67, 0) as any as S.Schema<StartSandboxRequest>,
+  input: __S(1088, __c68, 0) as any as S.Schema<StartSandboxRequest>,
   output: __S(272, __c17, 0) as any as S.Schema<ApiResponseSandbox>,
   errors: [
     BadRequest,
@@ -2571,7 +2644,7 @@ export const stopSandbox: API.OperationMethod<
   StopSandboxError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c68, 0) as any as S.Schema<StopSandboxRequest>,
+  input: __S(1104, __c69, 0) as any as S.Schema<StopSandboxRequest>,
   output: __S(272, __c17, 0) as any as S.Schema<ApiResponseSandbox>,
   errors: [BadRequest, NotFound, SandboxStopConflict],
   serviceErrors: ArchilServiceErrors,
@@ -2589,8 +2662,8 @@ export const updateSandboxNetwork: API.OperationMethod<
   UpdateSandboxNetworkError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1104, __c69, 0) as any as S.Schema<UpdateSandboxNetworkRequest>,
-  output: __S(752, __c47, 0) as any as S.Schema<ApiResponseSandboxNetwork>,
+  input: __S(1120, __c70, 0) as any as S.Schema<UpdateSandboxNetworkRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<ApiResponseSandboxNetwork>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -3452,18 +3525,74 @@ function __c40(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          from: S.String.pipe(T.Label()),
+          to: S.String.pipe(T.Label()),
+          branch: S.optional(S.String.pipe(T.Query())),
+          continuation_token: S.optional(S.String.pipe(T.Query("continuation-token"))),
+          max_keys: S.optional(S.Number.pipe(T.Query("max-keys"))),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/api/disks/{id}/checkpoints/{from}/diff/{to}", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetCheckpointDiffRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.Number,
+          size: S.Number,
+          target: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CheckpointDiffSide" });
+    case 2:
+      return S.Array(S.String);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          change: S.String,
+          kind: S.String,
+          from: S.optional(S.String),
+          path: S.String,
+          old: S.optional(__S(641, __c40, 1)),
+          new: S.optional(__S(641, __c40, 1)),
+          replaced: S.optional(__S(641, __c40, 1)),
+          changed: S.optional(__S(642, __c40, 2)),
+        }),
+      ).annotate({ identifier: "CheckpointDiffEntry" });
+    case 4:
+      return S.Array(__S(643, __c40, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          entries: __S(644, __c40, 4),
+          next: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CheckpointDiffPage" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          success: S.Boolean,
+          data: __S(645, __c40, 5),
+        }),
+      ).annotate({ identifier: "ApiResponseCheckpointDiff" });
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/api/disks/{id}", code: 200 })),
       ).annotate({ identifier: "GetDiskRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(662, __c41, 6),
+          data: __S(678, __c42, 6),
         }),
       ).annotate({ identifier: "ApiResponseDisk" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3482,14 +3611,14 @@ function __c41(j: number): any {
           path: S.optional(S.String),
           name: S.optional(S.String),
           accessMode: S.optional(S.String),
-          config: S.optional(__S(656, __c41, 0)),
+          config: S.optional(__S(672, __c42, 0)),
           connectionStatus: S.optional(S.String),
           authError: S.optional(S.String),
           authorizationType: S.optional(S.String),
         }),
       ).annotate({ identifier: "MountResponse" });
     case 2:
-      return S.Array(__S(657, __c41, 1));
+      return S.Array(__S(673, __c42, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -3507,7 +3636,7 @@ function __c41(j: number): any {
         }),
       ).annotate({ identifier: "ConnectedClient" });
     case 5:
-      return S.Array(__S(660, __c41, 4));
+      return S.Array(__S(676, __c42, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -3522,9 +3651,9 @@ function __c41(j: number): any {
           lastAccessed: S.optional(S.String),
           dataSize: S.optional(S.Number),
           monthlyUsage: S.optional(S.String),
-          mounts: S.optional(__S(658, __c41, 2)),
-          metrics: S.optional(__S(659, __c41, 3)),
-          connectedClients: S.optional(__S(661, __c41, 5)),
+          mounts: S.optional(__S(674, __c42, 2)),
+          metrics: S.optional(__S(675, __c42, 3)),
+          connectedClients: S.optional(__S(677, __c42, 5)),
           authorizedUsers: S.optional(__S(128, __c8, 0)),
           activeDataBytes: S.optional(S.Number),
           totalDataBytes: S.optional(S.Number),
@@ -3532,7 +3661,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "DiskResponse" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3542,7 +3671,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "GetImageRequest" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3552,7 +3681,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "GetSandboxRequest" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3562,7 +3691,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "GetSandboxMountRequest" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3574,12 +3703,12 @@ function __c45(j: number): any {
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(720, __c45, 0),
+          data: __S(736, __c46, 0),
         }),
       ).annotate({ identifier: "ApiResponseSandboxMount" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3589,7 +3718,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "GetSandboxNetworkRequest" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3600,7 +3729,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "ApiResponseSandboxNetwork" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3615,12 +3744,12 @@ function __c48(j: number): any {
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(784, __c49, 0),
+          data: __S(800, __c50, 0),
         }),
       ).annotate({ identifier: "ApiResponseSandboxPortToken" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3633,7 +3762,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "SandboxPortToken" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3655,7 +3784,7 @@ function __c50(j: number): any {
           as_of: S.String,
           vcpu_hours: S.Number,
           memory_gib_hours: S.Number,
-          rates: __S(801, __c50, 1),
+          rates: __S(817, __c51, 1),
           cost: S.Number,
         }),
       ).annotate({ identifier: "SandboxUsage" });
@@ -3663,12 +3792,12 @@ function __c50(j: number): any {
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(802, __c50, 2),
+          data: __S(818, __c51, 2),
         }),
       ).annotate({ identifier: "ApiResponseSandboxUsage" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3699,7 +3828,7 @@ function __c51(j: number): any {
         }),
       ).annotate({ identifier: "GrepMatch" });
     case 2:
-      return S.Array(__S(817, __c51, 1));
+      return S.Array(__S(833, __c52, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -3709,21 +3838,21 @@ function __c51(j: number): any {
         }),
       ).annotate({ identifier: "GrepGroupLine" });
     case 4:
-      return S.Array(__S(819, __c51, 3));
+      return S.Array(__S(835, __c52, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           file: S.String,
-          lines: __S(820, __c51, 4),
+          lines: __S(836, __c52, 4),
         }),
       ).annotate({ identifier: "GrepGroup" });
     case 6:
-      return S.Array(__S(821, __c51, 5));
+      return S.Array(__S(837, __c52, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          matches: __S(818, __c51, 2),
-          groups: S.optional(__S(822, __c51, 6)),
+          matches: __S(834, __c52, 2),
+          groups: S.optional(__S(838, __c52, 6)),
           stoppedReason: S.String,
           filesScanned: S.Number,
           containersDispatched: S.Number,
@@ -3737,12 +3866,12 @@ function __c51(j: number): any {
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(823, __c51, 7),
+          data: __S(839, __c52, 7),
         }),
       ).annotate({ identifier: "ApiResponseGrepDisk" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3763,23 +3892,23 @@ function __c52(j: number): any {
         }),
       ).annotate({ identifier: "ApiTokenResponse" });
     case 2:
-      return S.Array(__S(833, __c52, 1));
+      return S.Array(__S(849, __c53, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          tokens: S.optional(__S(834, __c52, 2)),
+          tokens: S.optional(__S(850, __c53, 2)),
         }),
       ).annotate({ identifier: "ApiResponseTokenListData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(835, __c52, 3),
+          data: __S(851, __c53, 3),
         }),
       ).annotate({ identifier: "ApiResponseTokenList" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3793,12 +3922,12 @@ function __c53(j: number): any {
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(849, __c53, 1),
+          data: __S(865, __c54, 1),
         }),
       ).annotate({ identifier: "BranchListApiResponse" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3817,23 +3946,23 @@ function __c54(j: number): any {
         }),
       ).annotate({ identifier: "DelegationEntry" });
     case 2:
-      return S.Array(__S(865, __c54, 1));
+      return S.Array(__S(881, __c55, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          delegations: __S(866, __c54, 2),
+          delegations: __S(882, __c55, 2),
         }),
       ).annotate({ identifier: "ApiResponseDelegationsData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(867, __c54, 3),
+          data: __S(883, __c55, 3),
         }),
       ).annotate({ identifier: "ApiResponseDelegations" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3844,18 +3973,18 @@ function __c55(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/disks", code: 200 })),
       ).annotate({ identifier: "ListDisksRequest" });
     case 1:
-      return S.Array(__S(662, __c41, 6));
+      return S.Array(__S(678, __c42, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(881, __c55, 1),
+          data: __S(897, __c56, 1),
           nextCursor: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApiResponseDiskList" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3868,19 +3997,19 @@ function __c56(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sandboxes: S.optional(__S(897, __c56, 1)),
+          sandboxes: S.optional(__S(913, __c57, 1)),
         }),
       ).annotate({ identifier: "ApiResponseSandboxListData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(898, __c56, 2),
+          data: __S(914, __c57, 2),
         }),
       ).annotate({ identifier: "ApiResponseSandboxList" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3898,12 +4027,12 @@ function __c57(j: number): any {
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(913, __c57, 1),
+          data: __S(929, __c58, 1),
         }),
       ).annotate({ identifier: "ApiResponseSandboxPortList" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3914,24 +4043,24 @@ function __c58(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/sandboxes/{sid}/port-tokens", code: 200 })),
       ).annotate({ identifier: "ListSandboxPortTokensRequest" });
     case 1:
-      return S.Array(__S(784, __c49, 0));
+      return S.Array(__S(800, __c50, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          tokens: __S(929, __c58, 1),
+          tokens: __S(945, __c59, 1),
         }),
       ).annotate({ identifier: "SandboxPortTokenList" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(930, __c58, 2),
+          data: __S(946, __c59, 2),
           nextCursor: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApiResponseSandboxPortTokenList" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3941,7 +4070,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "PauseSandboxRequest" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3952,12 +4081,12 @@ function __c60(j: number): any {
         }),
       ).annotate({ identifier: "PrefetchRange" });
     case 1:
-      return S.Array(__S(960, __c60, 0));
+      return S.Array(__S(976, __c61, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          ranges: __S(961, __c60, 1),
+          ranges: __S(977, __c61, 1),
         }).pipe(T.Http({ method: "POST", uri: "/api/disks/{id}/prefetch", code: 200 })),
       ).annotate({ identifier: "PrefetchDiskRequest" });
     case 3:
@@ -3970,23 +4099,23 @@ function __c60(j: number): any {
         }),
       ).annotate({ identifier: "PrefetchRangeResult" });
     case 4:
-      return S.Array(__S(963, __c60, 3));
+      return S.Array(__S(979, __c61, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          results: __S(964, __c60, 4),
+          results: __S(980, __c61, 4),
         }),
       ).annotate({ identifier: "ApiResponsePrefetchData" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(965, __c60, 5),
+          data: __S(981, __c61, 5),
         }),
       ).annotate({ identifier: "ApiResponsePrefetch" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3999,7 +4128,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "RemoveDiskUserRequest" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4010,7 +4139,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "ResumeSandboxRequest" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4022,7 +4151,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "RevokeDelegationRequest" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4033,7 +4162,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "SetAllowedIpsRequest" });
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4044,7 +4173,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "SetSandboxMountRequest" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4056,7 +4185,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "SetSandboxTimeoutRequest" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4068,7 +4197,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "StartSandboxRequest" });
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4078,7 +4207,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "StopSandboxRequest" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

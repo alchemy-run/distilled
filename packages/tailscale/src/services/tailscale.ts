@@ -1100,6 +1100,8 @@ export type VIPServiceInfoPortsList = Array<string>;
 export type VIPServiceInfoTagsList = Array<string>;
 /** An information summary for a Service. Each Service has a unique name within the tailnet, one IPv4 and one IPv6 address, optional comment, list of ports, and optional tags. */
 export interface VIPServiceInfo {
+  /** A stable identifier for the Service, assigned by the system. It is unique within the tailnet and, unlike the name, does not change when the Service is renamed. */
+  id?: string | undefined;
   /** The unique name of the Service. */
   name?: string | undefined;
   /** An optional human-readable label for the Service, shown in the Tailscale admin console and to clients with access to the Service. Must be 64 characters or fewer. */
@@ -4954,6 +4956,7 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.String),
           name: S.optional(S.String),
           displayName: S.optional(S.String),
           addrs: S.optional(__S(80, __c10, 0)),

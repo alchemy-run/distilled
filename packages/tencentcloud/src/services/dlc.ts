@@ -255,87 +255,6 @@ export interface AlterDMSTableRequest {
 export interface AlterDMSTableResponse {
   RequestId?: string | undefined;
 }
-export interface SmartPolicyBaseInfo {
-  Uin: string;
-  PolicyType?: string | undefined;
-  Catalog?: string | undefined;
-  Database?: string | undefined;
-  Table?: string | undefined;
-  AppId?: string | undefined;
-}
-export interface FavorInfo {
-  Priority?: number | undefined;
-  Catalog?: string | undefined;
-  DataBase?: string | undefined;
-  Table?: string | undefined;
-}
-export type FavorInfoList = Array<FavorInfo>;
-export interface ResourceConf {
-  Parallelism?: number | undefined;
-}
-export interface ResourceInfo {
-  AttributionType?: string | undefined;
-  ResourceType?: string | undefined;
-  Name?: string | undefined;
-  Instance?: string | undefined;
-  Favor?: FavorInfoList | null | undefined;
-  Status?: number | undefined;
-  ResourceGroupName?: string | undefined;
-  ResourceConf?: ResourceConf | undefined;
-}
-export type ResourceInfoList = Array<ResourceInfo>;
-export interface SortOrder {
-  Column?: string | undefined;
-  SortDirection?: string | undefined;
-  NullOrder?: string | undefined;
-}
-export type SortOrderList = Array<SortOrder>;
-export interface WrittenAdvancePolicy {
-  CompactEnable?: string | undefined;
-  DeleteEnable?: string | undefined;
-  MinInputFiles?: number | undefined;
-  TargetFileSizeBytes?: number | undefined;
-  RetainLast?: number | undefined;
-  BeforeDays?: number | undefined;
-  ExpiredSnapshotsIntervalMin?: number | undefined;
-  RemoveOrphanIntervalMin?: number | undefined;
-  CowCompactEnable?: string | undefined;
-  CompactStrategy?: string | undefined;
-  SortOrders?: SortOrderList | null | undefined;
-}
-export interface SmartOptimizerWrittenPolicy {
-  WrittenEnable?: string | undefined;
-  AdvancePolicy?: WrittenAdvancePolicy | null | undefined;
-}
-export interface SmartOptimizerLifecyclePolicy {
-  LifecycleEnable?: string | undefined;
-  Expiration?: number | undefined;
-  ExpiredField?: string | undefined;
-  ExpiredFieldFormat?: string | undefined;
-}
-export interface SmartOptimizerIndexPolicy {
-  IndexEnable?: string | undefined;
-}
-export interface SmartOptimizerChangeTablePolicy {
-  DataRetentionTime?: number | undefined;
-}
-export interface TableExpirationPolicy {
-  Enabled: boolean;
-  Expiration: number;
-}
-export interface SmartOptimizerPolicy {
-  Inherit?: string | undefined;
-  Resources?: ResourceInfoList | null | undefined;
-  Written?: SmartOptimizerWrittenPolicy | null | undefined;
-  Lifecycle?: SmartOptimizerLifecyclePolicy | null | undefined;
-  Index?: SmartOptimizerIndexPolicy | null | undefined;
-  ChangeTable?: SmartOptimizerChangeTablePolicy | null | undefined;
-  TableExpiration?: TableExpirationPolicy | undefined;
-}
-export interface SmartPolicy {
-  BaseInfo?: SmartPolicyBaseInfo | null | undefined;
-  Policy?: SmartOptimizerPolicy | null | undefined;
-}
 export interface TableBaseInfo {
   DatabaseName: string;
   TableName: string;
@@ -345,7 +264,6 @@ export interface TableBaseInfo {
   TableFormat?: string | undefined;
   UserAlias?: string | undefined;
   UserSubUin?: string | undefined;
-  SmartPolicy?: SmartPolicy | null | undefined;
   PrimaryKeys?: StringList | null | undefined;
 }
 export interface AlterTableCommentRequest {
@@ -1481,6 +1399,8 @@ export interface CreateJobRequest {
   MinorType?: string | undefined;
   FlowId?: string | undefined;
   ExecutionId?: string | undefined;
+  JobSource?: string | undefined;
+  SourceExtra?: string | undefined;
   RunMode?: string | undefined;
   WarehouseId?: string | undefined;
   RuntimeCode?: string | undefined;
@@ -1513,6 +1433,8 @@ export interface CreateJobDefinitionRequest {
   EnvVars?: KVPairList | undefined;
   RunMode?: string | undefined;
   WarehouseId?: string | undefined;
+  JobSource?: string | undefined;
+  SourceExtra?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1522,6 +1444,8 @@ export interface CreateJobDefinitionResponse {
 }
 export interface CreateJobFromDefinitionRequest {
   JobDefinitionId: string;
+  JobSource?: string | undefined;
+  SourceExtra?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1683,6 +1607,87 @@ export interface MetaDatabaseInfo {
 export interface DataGovernPolicy {
   RuleType?: string | undefined;
   GovernEngine?: string | undefined;
+}
+export interface SmartPolicyBaseInfo {
+  Uin: string;
+  PolicyType?: string | undefined;
+  Catalog?: string | undefined;
+  Database?: string | undefined;
+  Table?: string | undefined;
+  AppId?: string | undefined;
+}
+export interface FavorInfo {
+  Priority?: number | undefined;
+  Catalog?: string | undefined;
+  DataBase?: string | undefined;
+  Table?: string | undefined;
+}
+export type FavorInfoList = Array<FavorInfo>;
+export interface ResourceConf {
+  Parallelism?: number | undefined;
+}
+export interface ResourceInfo {
+  AttributionType?: string | undefined;
+  ResourceType?: string | undefined;
+  Name?: string | undefined;
+  Instance?: string | undefined;
+  Favor?: FavorInfoList | null | undefined;
+  Status?: number | undefined;
+  ResourceGroupName?: string | undefined;
+  ResourceConf?: ResourceConf | undefined;
+}
+export type ResourceInfoList = Array<ResourceInfo>;
+export interface SortOrder {
+  Column?: string | undefined;
+  SortDirection?: string | undefined;
+  NullOrder?: string | undefined;
+}
+export type SortOrderList = Array<SortOrder>;
+export interface WrittenAdvancePolicy {
+  CompactEnable?: string | undefined;
+  DeleteEnable?: string | undefined;
+  MinInputFiles?: number | undefined;
+  TargetFileSizeBytes?: number | undefined;
+  RetainLast?: number | undefined;
+  BeforeDays?: number | undefined;
+  ExpiredSnapshotsIntervalMin?: number | undefined;
+  RemoveOrphanIntervalMin?: number | undefined;
+  CowCompactEnable?: string | undefined;
+  CompactStrategy?: string | undefined;
+  SortOrders?: SortOrderList | null | undefined;
+}
+export interface SmartOptimizerWrittenPolicy {
+  WrittenEnable?: string | undefined;
+  AdvancePolicy?: WrittenAdvancePolicy | null | undefined;
+}
+export interface SmartOptimizerLifecyclePolicy {
+  LifecycleEnable?: string | undefined;
+  Expiration?: number | undefined;
+  ExpiredField?: string | undefined;
+  ExpiredFieldFormat?: string | undefined;
+}
+export interface SmartOptimizerIndexPolicy {
+  IndexEnable?: string | undefined;
+}
+export interface SmartOptimizerChangeTablePolicy {
+  DataRetentionTime?: number | undefined;
+}
+export interface TableExpirationPolicy {
+  Enabled: boolean;
+  Expiration: number;
+}
+export interface SmartOptimizerPolicy {
+  Inherit?: string | undefined;
+  Resources?: ResourceInfoList | null | undefined;
+  Written?: SmartOptimizerWrittenPolicy | null | undefined;
+  Lifecycle?: SmartOptimizerLifecyclePolicy | null | undefined;
+  Index?: SmartOptimizerIndexPolicy | null | undefined;
+  ChangeTable?: SmartOptimizerChangeTablePolicy | null | undefined;
+  TableExpiration?: TableExpirationPolicy | undefined;
+}
+export interface SmartPolicy {
+  BaseInfo?: SmartPolicyBaseInfo | null | undefined;
+  Policy?: SmartOptimizerPolicy | null | undefined;
 }
 export interface CreateMetaDatabaseRequest {
   DatasourceConnectionName?: string | undefined;
@@ -1902,6 +1907,8 @@ export interface CreatePartitionQueueRequest {
   QueueName?: string | undefined;
   Alias?: string | undefined;
   Description?: string | undefined;
+  HybridElasticEnabled?: boolean | undefined;
+  MaxElasticCu?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -3747,6 +3754,7 @@ export interface DescribeForbiddenTableProRequest {
   region?: string | undefined;
 }
 export interface DescribeForbiddenTableProResponse {
+  ForbiddenTableProperties?: StringList | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeJobDefinitionDetailRequest {
@@ -4469,6 +4477,8 @@ export interface QueueInfo {
   Description?: string | null | undefined;
   IsDefault?: number | undefined;
   QueueType?: number | undefined;
+  HybridElasticStatus?: string | undefined;
+  MaxElasticCu?: number | null | undefined;
 }
 export type QueueInfoList = Array<QueueInfo>;
 export interface DescribePartitionQueuesResponse {
@@ -4498,6 +4508,7 @@ export interface PartitionInfo {
   CreateTime?: string | null | undefined;
   UpdateTime?: string | null | undefined;
   ExpireTime?: string | null | undefined;
+  IsolatedTime?: string | null | undefined;
   ResourcePoolKind?: string | null | undefined;
   ExternalClusterId?: string | null | undefined;
   Tags?: CloudTagList | null | undefined;
@@ -7774,6 +7785,8 @@ export interface ModifyJobDefinitionRequest {
   EnvVars?: KVPairList | undefined;
   RunMode?: string | undefined;
   WarehouseId?: string | undefined;
+  JobSource?: string | undefined;
+  SourceExtra?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -7841,6 +7854,8 @@ export interface ModifyPartitionQueueRequest {
   Description?: string | undefined;
   ResourceUsages?: ResourceUsageList | undefined;
   QueueType?: number | undefined;
+  MaxElasticCu?: number | undefined;
+  HybridElasticEnabled?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -9495,7 +9510,7 @@ export const alterDMSTable: API.OperationMethod<
   AlterDMSTableError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13696, __c428, 0) as any as S.Schema<AlterDMSTableRequest>,
+  input: __S(13728, __c429, 0) as any as S.Schema<AlterDMSTableRequest>,
   output: __S(4576, __c143, 0) as any as S.Schema<AlterDMSTableResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9512,7 +9527,7 @@ export const alterTableComment: API.OperationMethod<
   AlterTableCommentError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14272, __c446, 0) as any as S.Schema<AlterTableCommentRequest>,
+  input: __S(14304, __c447, 0) as any as S.Schema<AlterTableCommentRequest>,
   output: __S(4576, __c143, 0) as any as S.Schema<AlterTableCommentResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -10312,7 +10327,7 @@ export const createMetaDatabase: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13249, __c414, 1) as any as S.Schema<CreateMetaDatabaseRequest>,
-  output: __S(13312, __c416, 0) as any as S.Schema<CreateMetaDatabaseResponse>,
+  output: __S(13344, __c417, 0) as any as S.Schema<CreateMetaDatabaseResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10328,8 +10343,8 @@ export const createMlflowServer: API.OperationMethod<
   CreateMlflowServerError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13345, __c417, 1) as any as S.Schema<CreateMlflowServerRequest>,
-  output: __S(13408, __c419, 0) as any as S.Schema<CreateMlflowServerResponse>,
+  input: __S(13377, __c418, 1) as any as S.Schema<CreateMlflowServerRequest>,
+  output: __S(13440, __c420, 0) as any as S.Schema<CreateMlflowServerResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10345,8 +10360,8 @@ export const createModelVersion: API.OperationMethod<
   CreateModelVersionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13440, __c420, 0) as any as S.Schema<CreateModelVersionRequest>,
-  output: __S(13442, __c420, 2) as any as S.Schema<CreateModelVersionResponse>,
+  input: __S(13472, __c421, 0) as any as S.Schema<CreateModelVersionRequest>,
+  output: __S(13474, __c421, 2) as any as S.Schema<CreateModelVersionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10362,8 +10377,8 @@ export const createNotebookSession: API.OperationMethod<
   CreateNotebookSessionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13504, __c422, 0) as any as S.Schema<CreateNotebookSessionRequest>,
-  output: __S(13505, __c422, 1) as any as S.Schema<CreateNotebookSessionResponse>,
+  input: __S(13536, __c423, 0) as any as S.Schema<CreateNotebookSessionRequest>,
+  output: __S(13537, __c423, 1) as any as S.Schema<CreateNotebookSessionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10379,8 +10394,8 @@ export const createNotebookSessionStatement: API.OperationMethod<
   CreateNotebookSessionStatementError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13536, __c423, 0) as any as S.Schema<CreateNotebookSessionStatementRequest>,
-  output: __S(13568, __c424, 0) as any as S.Schema<CreateNotebookSessionStatementResponse>,
+  input: __S(13568, __c424, 0) as any as S.Schema<CreateNotebookSessionStatementRequest>,
+  output: __S(13600, __c425, 0) as any as S.Schema<CreateNotebookSessionStatementResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10397,13 +10412,13 @@ export const createNotebookSessionStatementSupportBatchSQL: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    13632,
-    __c426,
+    13664,
+    __c427,
     0,
   ) as any as S.Schema<CreateNotebookSessionStatementSupportBatchSQLRequest>,
   output: __S(
-    13633,
-    __c426,
+    13665,
+    __c427,
     1,
   ) as any as S.Schema<CreateNotebookSessionStatementSupportBatchSQLResponse>,
   errors: [],
@@ -10421,8 +10436,8 @@ export const createPartition: API.OperationMethod<
   CreatePartitionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13728, __c429, 0) as any as S.Schema<CreatePartitionRequest>,
-  output: __S(13729, __c429, 1) as any as S.Schema<CreatePartitionResponse>,
+  input: __S(13760, __c430, 0) as any as S.Schema<CreatePartitionRequest>,
+  output: __S(13761, __c430, 1) as any as S.Schema<CreatePartitionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10438,8 +10453,8 @@ export const createPartitionQueue: API.OperationMethod<
   CreatePartitionQueueError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13760, __c430, 0) as any as S.Schema<CreatePartitionQueueRequest>,
-  output: __S(13761, __c430, 1) as any as S.Schema<CreatePartitionQueueResponse>,
+  input: __S(13792, __c431, 0) as any as S.Schema<CreatePartitionQueueRequest>,
+  output: __S(13793, __c431, 1) as any as S.Schema<CreatePartitionQueueResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10455,8 +10470,8 @@ export const createRayCluster: API.OperationMethod<
   CreateRayClusterError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13824, __c432, 0) as any as S.Schema<CreateRayClusterRequest>,
-  output: __S(13856, __c433, 0) as any as S.Schema<CreateRayClusterResponse>,
+  input: __S(13856, __c433, 0) as any as S.Schema<CreateRayClusterRequest>,
+  output: __S(13888, __c434, 0) as any as S.Schema<CreateRayClusterResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10472,8 +10487,8 @@ export const createResourceConfig: API.OperationMethod<
   CreateResourceConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13888, __c434, 0) as any as S.Schema<CreateResourceConfigRequest>,
-  output: __S(13952, __c436, 0) as any as S.Schema<CreateResourceConfigResponse>,
+  input: __S(13920, __c435, 0) as any as S.Schema<CreateResourceConfigRequest>,
+  output: __S(13984, __c437, 0) as any as S.Schema<CreateResourceConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10489,8 +10504,8 @@ export const createResultDownload: API.OperationMethod<
   CreateResultDownloadError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13984, __c437, 0) as any as S.Schema<CreateResultDownloadRequest>,
-  output: __S(13985, __c437, 1) as any as S.Schema<CreateResultDownloadResponse>,
+  input: __S(14016, __c438, 0) as any as S.Schema<CreateResultDownloadRequest>,
+  output: __S(14017, __c438, 1) as any as S.Schema<CreateResultDownloadResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10506,7 +10521,7 @@ export const createScript: API.OperationMethod<
   CreateScriptError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14016, __c438, 0) as any as S.Schema<CreateScriptRequest>,
+  input: __S(14048, __c439, 0) as any as S.Schema<CreateScriptRequest>,
   output: __S(4576, __c143, 0) as any as S.Schema<CreateScriptResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -10523,8 +10538,8 @@ export const createSparkApp: API.OperationMethod<
   CreateSparkAppError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14048, __c439, 0) as any as S.Schema<CreateSparkAppRequest>,
-  output: __S(14080, __c440, 0) as any as S.Schema<CreateSparkAppResponse>,
+  input: __S(14080, __c440, 0) as any as S.Schema<CreateSparkAppRequest>,
+  output: __S(14112, __c441, 0) as any as S.Schema<CreateSparkAppResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10540,8 +10555,8 @@ export const createSparkAppForTDLC: API.OperationMethod<
   CreateSparkAppForTDLCError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14144, __c442, 0) as any as S.Schema<CreateSparkAppForTDLCRequest>,
-  output: __S(14080, __c440, 0) as any as S.Schema<CreateSparkAppForTDLCResponse>,
+  input: __S(14176, __c443, 0) as any as S.Schema<CreateSparkAppForTDLCRequest>,
+  output: __S(14112, __c441, 0) as any as S.Schema<CreateSparkAppForTDLCResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10557,8 +10572,8 @@ export const createSparkAppTask: API.OperationMethod<
   CreateSparkAppTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14176, __c443, 0) as any as S.Schema<CreateSparkAppTaskRequest>,
-  output: __S(14208, __c444, 0) as any as S.Schema<CreateSparkAppTaskResponse>,
+  input: __S(14208, __c444, 0) as any as S.Schema<CreateSparkAppTaskRequest>,
+  output: __S(14240, __c445, 0) as any as S.Schema<CreateSparkAppTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10574,8 +10589,8 @@ export const createSparkSessionBatchSQL: API.OperationMethod<
   CreateSparkSessionBatchSQLError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14240, __c445, 0) as any as S.Schema<CreateSparkSessionBatchSQLRequest>,
-  output: __S(14243, __c445, 3) as any as S.Schema<CreateSparkSessionBatchSQLResponse>,
+  input: __S(14272, __c446, 0) as any as S.Schema<CreateSparkSessionBatchSQLRequest>,
+  output: __S(14275, __c446, 3) as any as S.Schema<CreateSparkSessionBatchSQLResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10592,7 +10607,7 @@ export const createSparkSubmitTask: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14368, __c449, 0) as any as S.Schema<CreateSparkSubmitTaskRequest>,
-  output: __S(14208, __c444, 0) as any as S.Schema<CreateSparkSubmitTaskResponse>,
+  output: __S(14240, __c445, 0) as any as S.Schema<CreateSparkSubmitTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10677,7 +10692,7 @@ export const createTasks: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14624, __c457, 0) as any as S.Schema<CreateTasksRequest>,
-  output: __S(13312, __c416, 0) as any as S.Schema<CreateTasksResponse>,
+  output: __S(13344, __c417, 0) as any as S.Schema<CreateTasksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10694,7 +10709,7 @@ export const createTasksInOrder: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14688, __c459, 0) as any as S.Schema<CreateTasksInOrderRequest>,
-  output: __S(13312, __c416, 0) as any as S.Schema<CreateTasksInOrderResponse>,
+  output: __S(13344, __c417, 0) as any as S.Schema<CreateTasksInOrderResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10983,7 +10998,7 @@ export const deleteMetaDatabase: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(15424, __c482, 0) as any as S.Schema<DeleteMetaDatabaseRequest>,
-  output: __S(13312, __c416, 0) as any as S.Schema<DeleteMetaDatabaseResponse>,
+  output: __S(13344, __c417, 0) as any as S.Schema<DeleteMetaDatabaseResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -11901,7 +11916,7 @@ export const describeForbiddenTablePro: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2432, __c76, 0) as any as S.Schema<DescribeForbiddenTableProRequest>,
-  output: __S(4576, __c143, 0) as any as S.Schema<DescribeForbiddenTableProResponse>,
+  output: __S(2433, __c76, 1) as any as S.Schema<DescribeForbiddenTableProResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -12139,7 +12154,7 @@ export const describeMlflowServer: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2976, __c93, 0) as any as S.Schema<DescribeMlflowServerRequest>,
-  output: __S(13408, __c419, 0) as any as S.Schema<DescribeMlflowServerResponse>,
+  output: __S(13440, __c420, 0) as any as S.Schema<DescribeMlflowServerResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -12309,7 +12324,7 @@ export const describeNotebookSessionStatement: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3392, __c106, 0) as any as S.Schema<DescribeNotebookSessionStatementRequest>,
-  output: __S(13568, __c424, 0) as any as S.Schema<DescribeNotebookSessionStatementResponse>,
+  output: __S(13600, __c425, 0) as any as S.Schema<DescribeNotebookSessionStatementResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -13936,7 +13951,7 @@ export const getResourceConfig: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7616, __c238, 0) as any as S.Schema<GetResourceConfigRequest>,
-  output: __S(13952, __c436, 0) as any as S.Schema<GetResourceConfigResponse>,
+  output: __S(13984, __c437, 0) as any as S.Schema<GetResourceConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -15211,7 +15226,7 @@ export const startMlflowServer: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10688, __c334, 0) as any as S.Schema<StartMlflowServerRequest>,
-  output: __S(13408, __c419, 0) as any as S.Schema<StartMlflowServerResponse>,
+  output: __S(13440, __c420, 0) as any as S.Schema<StartMlflowServerResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -15695,7 +15710,7 @@ export const updateRayCluster: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(11776, __c368, 0) as any as S.Schema<UpdateRayClusterRequest>,
-  output: __S(13856, __c433, 0) as any as S.Schema<UpdateRayClusterResponse>,
+  output: __S(13888, __c434, 0) as any as S.Schema<UpdateRayClusterResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -18093,6 +18108,13 @@ function __c76(j: number): any {
           T.Action({ service: "dlc", version: "2021-01-25", action: "DescribeForbiddenTablePro" }),
         ),
       ).annotate({ identifier: "DescribeForbiddenTableProRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ForbiddenTableProperties: S.optional(__S(128, __c4, 0)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeForbiddenTableProResponse" });
   }
 }
 function __c77(j: number): any {
@@ -19054,7 +19076,7 @@ function __c107(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          NotebookSessionStatements: S.optional(__S(13665, __c427, 1)),
+          NotebookSessionStatements: S.optional(__S(13697, __c428, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeNotebookSessionStatementsResponse" });
@@ -19299,11 +19321,13 @@ function __c113(j: number): any {
           Id: S.optional(S.Number),
           QueueName: S.optional(S.String),
           Alias: S.optional(S.String),
-          ResourceUsage: S.optional(S.NullOr(__S(13793, __c431, 1))),
+          ResourceUsage: S.optional(S.NullOr(__S(13825, __c432, 1))),
           ResourceQuotas: S.optional(S.NullOr(__S(3618, __c113, 2))),
           Description: S.optional(S.NullOr(S.String)),
           IsDefault: S.optional(S.Number),
           QueueType: S.optional(S.Number),
+          HybridElasticStatus: S.optional(S.String),
+          MaxElasticCu: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "QueueInfo" });
     case 4:
@@ -19346,6 +19370,7 @@ function __c114(j: number): any {
           CreateTime: S.optional(S.NullOr(S.String)),
           UpdateTime: S.optional(S.NullOr(S.String)),
           ExpireTime: S.optional(S.NullOr(S.String)),
+          IsolatedTime: S.optional(S.NullOr(S.String)),
           ResourcePoolKind: S.optional(S.NullOr(S.String)),
           ExternalClusterId: S.optional(S.NullOr(S.String)),
           Tags: S.optional(S.NullOr(__S(3555, __c111, 3))),
@@ -19380,8 +19405,8 @@ function __c115(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Head: S.optional(__S(13922, __c435, 2)),
-          Worker: S.optional(__S(13924, __c435, 4)),
+          Head: S.optional(__S(13954, __c436, 2)),
+          Worker: S.optional(__S(13956, __c436, 4)),
         }),
       ).annotate({ identifier: "PostTrainingResources" });
     case 2:
@@ -19751,7 +19776,7 @@ function __c126(j: number): any {
           IsInherit: S.optional(S.NullOr(S.Number)),
           IsSessionStarted: S.optional(S.NullOr(S.Boolean)),
           EngineTypeDetail: S.optional(S.NullOr(S.String)),
-          DependencyPackages: S.optional(__S(14113, __c441, 1)),
+          DependencyPackages: S.optional(__S(14145, __c442, 1)),
           RunAsIdentity: S.optional(S.String),
         }),
       ).annotate({ identifier: "SparkJobInfo" });
@@ -22576,14 +22601,14 @@ function __c222(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          SmartPolicy: __S(14319, __c447, 15),
+          SmartPolicy: __S(13327, __c416, 15),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "dlc", version: "2021-01-25", action: "GetOptimizerPolicy" })),
       ).annotate({ identifier: "GetOptimizerPolicyRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          SmartOptimizerPolicy: S.optional(__S(14318, __c447, 14)),
+          SmartOptimizerPolicy: S.optional(__S(13326, __c416, 14)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetOptimizerPolicyResponse" });
@@ -24087,7 +24112,7 @@ function __c273(j: number): any {
         }).pipe(T.Action({ service: "dlc", version: "2021-01-25", action: "ListMlflowServers" })),
       ).annotate({ identifier: "ListMlflowServersRequest" });
     case 1:
-      return S.Array(__S(13376, __c418, 0));
+      return S.Array(__S(13408, __c419, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -24166,7 +24191,7 @@ function __c276(j: number): any {
           Description: S.optional(S.NullOr(S.String)),
           CreateTime: S.optional(S.NullOr(S.Number)),
           UpdateTime: S.optional(S.NullOr(S.Number)),
-          LinkedServices: S.optional(S.NullOr(__S(13473, __c421, 1))),
+          LinkedServices: S.optional(S.NullOr(__S(13505, __c422, 1))),
           UseCustomStorage: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ModelVersionInfo" });
@@ -24298,8 +24323,8 @@ function __c281(j: number): any {
           Name: S.optional(S.String),
           Description: S.optional(S.String),
           Type: S.optional(S.String),
-          Head: S.optional(__S(13922, __c435, 2)),
-          Worker: S.optional(__S(13924, __c435, 4)),
+          Head: S.optional(__S(13954, __c436, 2)),
+          Worker: S.optional(__S(13956, __c436, 4)),
           AppId: S.optional(S.Number),
           Uin: S.optional(S.String),
           SubAccountUin: S.optional(S.String),
@@ -24696,6 +24721,8 @@ function __c298(j: number): any {
           EnvVars: S.optional(__S(192, __c6, 0)),
           RunMode: S.optional(S.String),
           WarehouseId: S.optional(S.String),
+          JobSource: S.optional(S.String),
+          SourceExtra: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "dlc", version: "2021-01-25", action: "ModifyJobDefinition" })),
       ).annotate({ identifier: "ModifyJobDefinitionRequest" });
@@ -24778,8 +24805,10 @@ function __c301(j: number): any {
           QueueName: S.optional(S.String),
           Alias: S.optional(S.String),
           Description: S.optional(S.String),
-          ResourceUsages: S.optional(__S(13793, __c431, 1)),
+          ResourceUsages: S.optional(__S(13825, __c432, 1)),
           QueueType: S.optional(S.Number),
+          MaxElasticCu: S.optional(S.Number),
+          HybridElasticEnabled: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "dlc", version: "2021-01-25", action: "ModifyPartitionQueue" }),
@@ -24822,7 +24851,7 @@ function __c302(j: number): any {
           SessionId: S.optional(S.String),
           IsInherit: S.optional(S.Number),
           IsSessionStarted: S.optional(S.Boolean),
-          DependencyPackages: S.optional(__S(14113, __c441, 1)),
+          DependencyPackages: S.optional(__S(14145, __c442, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "dlc", version: "2021-01-25", action: "ModifySparkApp" })),
       ).annotate({ identifier: "ModifySparkAppRequest" });
@@ -24880,7 +24909,7 @@ function __c304(j: number): any {
           SessionId: S.optional(S.String),
           IsInherit: S.optional(S.Number),
           IsSessionStarted: S.optional(S.Boolean),
-          DependencyPackages: S.optional(__S(14113, __c441, 1)),
+          DependencyPackages: S.optional(__S(14145, __c442, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "dlc", version: "2021-01-25", action: "ModifySparkAppForTDLC" }),
@@ -25526,7 +25555,7 @@ function __c330(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          SmartPolicy: __S(14319, __c447, 15),
+          SmartPolicy: __S(13327, __c416, 15),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "dlc", version: "2021-01-25", action: "SetOptimizerPolicy" })),
       ).annotate({ identifier: "SetOptimizerPolicyRequest" });
@@ -26683,8 +26712,8 @@ function __c371(j: number): any {
           Id: S.String,
           Name: S.optional(S.String),
           Description: S.optional(S.String),
-          Head: S.optional(__S(13922, __c435, 2)),
-          Worker: S.optional(__S(13924, __c435, 4)),
+          Head: S.optional(__S(13954, __c436, 2)),
+          Worker: S.optional(__S(13956, __c436, 4)),
           Type: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -26697,8 +26726,8 @@ function __c371(j: number): any {
           Id: S.optional(S.String),
           Name: S.optional(S.String),
           Description: S.optional(S.String),
-          Head: S.optional(__S(13922, __c435, 2)),
-          Worker: S.optional(__S(13924, __c435, 4)),
+          Head: S.optional(__S(13954, __c436, 2)),
+          Worker: S.optional(__S(13956, __c436, 4)),
           CreateTime: S.optional(S.Number),
           UpdateTime: S.optional(S.Number),
           Type: S.optional(S.String),
@@ -27485,6 +27514,8 @@ function __c404(j: number): any {
           MinorType: S.optional(S.String),
           FlowId: S.optional(S.String),
           ExecutionId: S.optional(S.String),
+          JobSource: S.optional(S.String),
+          SourceExtra: S.optional(S.String),
           RunMode: S.optional(S.String),
           WarehouseId: S.optional(S.String),
           RuntimeCode: S.optional(S.String),
@@ -27545,6 +27576,8 @@ function __c407(j: number): any {
           EnvVars: S.optional(__S(192, __c6, 0)),
           RunMode: S.optional(S.String),
           WarehouseId: S.optional(S.String),
+          JobSource: S.optional(S.String),
+          SourceExtra: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "dlc", version: "2021-01-25", action: "CreateJobDefinition" })),
       ).annotate({ identifier: "CreateJobDefinitionRequest" });
@@ -27563,6 +27596,8 @@ function __c408(j: number): any {
       return S.suspend(() =>
         S.Struct({
           JobDefinitionId: S.String,
+          JobSource: S.optional(S.String),
+          SourceExtra: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "dlc", version: "2021-01-25", action: "CreateJobFromDefinition" }),
@@ -27769,7 +27804,7 @@ function __c414(j: number): any {
           DatasourceConnectionName: S.optional(S.String),
           MetaDatabaseInfo: S.optional(__S(13248, __c414, 0)),
           GovernPolicy: S.optional(__S(13280, __c415, 0)),
-          SmartPolicy: S.optional(__S(14319, __c447, 15)),
+          SmartPolicy: S.optional(__S(13327, __c416, 15)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "dlc", version: "2021-01-25", action: "CreateMetaDatabase" })),
       ).annotate({ identifier: "CreateMetaDatabaseRequest" });
@@ -27791,6 +27826,133 @@ function __c416(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          Uin: S.String,
+          PolicyType: S.optional(S.String),
+          Catalog: S.optional(S.String),
+          Database: S.optional(S.String),
+          Table: S.optional(S.String),
+          AppId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SmartPolicyBaseInfo" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Priority: S.optional(S.Number),
+          Catalog: S.optional(S.String),
+          DataBase: S.optional(S.String),
+          Table: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FavorInfo" });
+    case 2:
+      return S.Array(__S(13313, __c416, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Parallelism: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ResourceConf" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          AttributionType: S.optional(S.String),
+          ResourceType: S.optional(S.String),
+          Name: S.optional(S.String),
+          Instance: S.optional(S.String),
+          Favor: S.optional(S.NullOr(__S(13314, __c416, 2))),
+          Status: S.optional(S.Number),
+          ResourceGroupName: S.optional(S.String),
+          ResourceConf: S.optional(__S(13315, __c416, 3)),
+        }),
+      ).annotate({ identifier: "ResourceInfo" });
+    case 5:
+      return S.Array(__S(13316, __c416, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          Column: S.optional(S.String),
+          SortDirection: S.optional(S.String),
+          NullOrder: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SortOrder" });
+    case 7:
+      return S.Array(__S(13318, __c416, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          CompactEnable: S.optional(S.String),
+          DeleteEnable: S.optional(S.String),
+          MinInputFiles: S.optional(S.Number),
+          TargetFileSizeBytes: S.optional(S.Number),
+          RetainLast: S.optional(S.Number),
+          BeforeDays: S.optional(S.Number),
+          ExpiredSnapshotsIntervalMin: S.optional(S.Number),
+          RemoveOrphanIntervalMin: S.optional(S.Number),
+          CowCompactEnable: S.optional(S.String),
+          CompactStrategy: S.optional(S.String),
+          SortOrders: S.optional(S.NullOr(__S(13319, __c416, 7))),
+        }),
+      ).annotate({ identifier: "WrittenAdvancePolicy" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          WrittenEnable: S.optional(S.String),
+          AdvancePolicy: S.optional(S.NullOr(__S(13320, __c416, 8))),
+        }),
+      ).annotate({ identifier: "SmartOptimizerWrittenPolicy" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          LifecycleEnable: S.optional(S.String),
+          Expiration: S.optional(S.Number),
+          ExpiredField: S.optional(S.String),
+          ExpiredFieldFormat: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SmartOptimizerLifecyclePolicy" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          IndexEnable: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SmartOptimizerIndexPolicy" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          DataRetentionTime: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "SmartOptimizerChangeTablePolicy" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          Enabled: S.Boolean,
+          Expiration: S.Number,
+        }),
+      ).annotate({ identifier: "TableExpirationPolicy" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          Inherit: S.optional(S.String),
+          Resources: S.optional(S.NullOr(__S(13317, __c416, 5))),
+          Written: S.optional(S.NullOr(__S(13321, __c416, 9))),
+          Lifecycle: S.optional(S.NullOr(__S(13322, __c416, 10))),
+          Index: S.optional(S.NullOr(__S(13323, __c416, 11))),
+          ChangeTable: S.optional(S.NullOr(__S(13324, __c416, 12))),
+          TableExpiration: S.optional(__S(13325, __c416, 13)),
+        }),
+      ).annotate({ identifier: "SmartOptimizerPolicy" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          BaseInfo: S.optional(S.NullOr(__S(13312, __c416, 0))),
+          Policy: S.optional(S.NullOr(__S(13326, __c416, 14))),
+        }),
+      ).annotate({ identifier: "SmartPolicy" });
+  }
+}
+function __c417(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           BatchId: S.optional(S.String),
           TaskIdSet: S.optional(__S(128, __c4, 0)),
           RequestId: S.optional(S.String),
@@ -27798,7 +27960,7 @@ function __c416(j: number): any {
       ).annotate({ identifier: "CreateMetaDatabaseResponse" });
   }
 }
-function __c417(j: number): any {
+function __c418(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27818,7 +27980,7 @@ function __c417(j: number): any {
           Image: S.optional(S.String),
           StorageConfig: S.optional(S.String),
           StorageMode: S.optional(S.String),
-          ResourceConfig: S.optional(__S(13344, __c417, 0)),
+          ResourceConfig: S.optional(__S(13376, __c418, 0)),
           ServerArgs: S.optional(S.String),
           Tags: S.optional(__S(5089, __c159, 1)),
           Description: S.optional(S.String),
@@ -27827,7 +27989,7 @@ function __c417(j: number): any {
       ).annotate({ identifier: "CreateMlflowServerRequest" });
   }
 }
-function __c418(j: number): any {
+function __c419(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27863,18 +28025,18 @@ function __c418(j: number): any {
       ).annotate({ identifier: "MlFlowServerInfo" });
   }
 }
-function __c419(j: number): any {
+function __c420(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          MlFlowServer: S.optional(__S(13376, __c418, 0)),
+          MlFlowServer: S.optional(__S(13408, __c419, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateMlflowServerResponse" });
   }
 }
-function __c420(j: number): any {
+function __c421(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27914,19 +28076,19 @@ function __c420(j: number): any {
           Description: S.optional(S.NullOr(S.String)),
           CreateTime: S.optional(S.NullOr(S.Number)),
           UpdateTime: S.optional(S.NullOr(S.Number)),
-          LinkedServices: S.optional(S.NullOr(__S(13473, __c421, 1))),
+          LinkedServices: S.optional(S.NullOr(__S(13505, __c422, 1))),
           Version: S.optional(S.String),
           UseCustomStorage: S.optional(S.Boolean),
           RegisterMeta: S.optional(__S(12769, __c399, 1)),
           VersionUid: S.optional(S.String),
-          LoraMeta: S.optional(__S(13441, __c420, 1)),
+          LoraMeta: S.optional(__S(13473, __c421, 1)),
           PoolImportStatus: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateModelVersionResponse" });
   }
 }
-function __c421(j: number): any {
+function __c422(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27936,10 +28098,10 @@ function __c421(j: number): any {
         }),
       ).annotate({ identifier: "LinkedServiceInfo" });
     case 1:
-      return S.Array(__S(13472, __c421, 0));
+      return S.Array(__S(13504, __c422, 0));
   }
 }
-function __c422(j: number): any {
+function __c423(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27976,7 +28138,7 @@ function __c422(j: number): any {
       ).annotate({ identifier: "CreateNotebookSessionResponse" });
   }
 }
-function __c423(j: number): any {
+function __c424(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27995,18 +28157,18 @@ function __c423(j: number): any {
       ).annotate({ identifier: "CreateNotebookSessionStatementRequest" });
   }
 }
-function __c424(j: number): any {
+function __c425(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          NotebookSessionStatement: S.optional(__S(13601, __c425, 1)),
+          NotebookSessionStatement: S.optional(__S(13633, __c426, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateNotebookSessionStatementResponse" });
   }
 }
-function __c425(j: number): any {
+function __c426(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28028,7 +28190,7 @@ function __c425(j: number): any {
           Progress: S.optional(S.Number),
           StatementId: S.optional(S.String),
           State: S.optional(S.String),
-          OutPut: S.optional(S.NullOr(__S(13600, __c425, 0))),
+          OutPut: S.optional(S.NullOr(__S(13632, __c426, 0))),
           BatchId: S.optional(S.String),
           Code: S.optional(S.String),
           TaskId: S.optional(S.String),
@@ -28036,7 +28198,7 @@ function __c425(j: number): any {
       ).annotate({ identifier: "NotebookSessionStatementInfo" });
   }
 }
-function __c426(j: number): any {
+function __c427(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28057,20 +28219,20 @@ function __c426(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          NotebookSessionStatementBatches: S.optional(__S(13665, __c427, 1)),
+          NotebookSessionStatementBatches: S.optional(__S(13697, __c428, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateNotebookSessionStatementSupportBatchSQLResponse" });
   }
 }
-function __c427(j: number): any {
+function __c428(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(13601, __c425, 1));
+      return S.Array(__S(13633, __c426, 1));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          NotebookSessionStatementBatch: S.optional(S.NullOr(__S(13664, __c427, 0))),
+          NotebookSessionStatementBatch: S.optional(S.NullOr(__S(13696, __c428, 0))),
           IsAvailable: S.optional(S.Boolean),
           SessionId: S.optional(S.String),
           BatchId: S.optional(S.NullOr(S.String)),
@@ -28078,7 +28240,7 @@ function __c427(j: number): any {
       ).annotate({ identifier: "NotebookSessionStatementBatchInformation" });
   }
 }
-function __c428(j: number): any {
+function __c429(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28107,7 +28269,7 @@ function __c428(j: number): any {
       ).annotate({ identifier: "AlterDMSTableRequest" });
   }
 }
-function __c429(j: number): any {
+function __c430(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28134,17 +28296,19 @@ function __c429(j: number): any {
       ).annotate({ identifier: "CreatePartitionResponse" });
   }
 }
-function __c430(j: number): any {
+function __c431(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           PartitionCode: S.String,
-          ResourceUsages: __S(13793, __c431, 1),
+          ResourceUsages: __S(13825, __c432, 1),
           QueueType: S.Number,
           QueueName: S.optional(S.String),
           Alias: S.optional(S.String),
           Description: S.optional(S.String),
+          HybridElasticEnabled: S.optional(S.Boolean),
+          MaxElasticCu: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "dlc", version: "2021-01-25", action: "CreatePartitionQueue" }),
@@ -28161,7 +28325,7 @@ function __c430(j: number): any {
       ).annotate({ identifier: "CreatePartitionQueueResponse" });
   }
 }
-function __c431(j: number): any {
+function __c432(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28172,10 +28336,10 @@ function __c431(j: number): any {
         }),
       ).annotate({ identifier: "ResourceUsage" });
     case 1:
-      return S.Array(__S(13792, __c431, 0));
+      return S.Array(__S(13824, __c432, 0));
   }
 }
-function __c432(j: number): any {
+function __c433(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28200,7 +28364,7 @@ function __c432(j: number): any {
       ).annotate({ identifier: "CreateRayClusterRequest" });
   }
 }
-function __c433(j: number): any {
+function __c434(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28234,15 +28398,15 @@ function __c433(j: number): any {
       ).annotate({ identifier: "CreateRayClusterResponse" });
   }
 }
-function __c434(j: number): any {
+function __c435(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Name: S.String,
           Description: S.optional(S.String),
-          Head: S.optional(__S(13922, __c435, 2)),
-          Worker: S.optional(__S(13924, __c435, 4)),
+          Head: S.optional(__S(13954, __c436, 2)),
+          Worker: S.optional(__S(13956, __c436, 4)),
           Type: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -28251,7 +28415,7 @@ function __c434(j: number): any {
       ).annotate({ identifier: "CreateResourceConfigRequest" });
   }
 }
-function __c435(j: number): any {
+function __c436(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28261,7 +28425,7 @@ function __c435(j: number): any {
         }),
       ).annotate({ identifier: "Env" });
     case 1:
-      return S.Array(__S(13920, __c435, 0));
+      return S.Array(__S(13952, __c436, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -28270,9 +28434,9 @@ function __c435(j: number): any {
           PodMem: S.optional(S.Number),
           GpuType: S.optional(S.String),
           GpuNum: S.optional(S.Number),
-          Envs: S.optional(__S(13921, __c435, 1)),
-          Labels: S.optional(__S(13921, __c435, 1)),
-          ResourcesLabels: S.optional(__S(13921, __c435, 1)),
+          Envs: S.optional(__S(13953, __c436, 1)),
+          Labels: S.optional(__S(13953, __c436, 1)),
+          ResourcesLabels: S.optional(__S(13953, __c436, 1)),
           PodNum: S.optional(S.Number),
           HighAvailability: S.optional(S.Boolean),
           ResourceType: S.optional(S.String),
@@ -28289,9 +28453,9 @@ function __c435(j: number): any {
           PodMem: S.optional(S.Number),
           GpuType: S.optional(S.String),
           GpuNum: S.optional(S.Number),
-          Envs: S.optional(__S(13921, __c435, 1)),
-          Labels: S.optional(__S(13921, __c435, 1)),
-          ResourcesLabels: S.optional(__S(13921, __c435, 1)),
+          Envs: S.optional(__S(13953, __c436, 1)),
+          Labels: S.optional(__S(13953, __c436, 1)),
+          ResourcesLabels: S.optional(__S(13953, __c436, 1)),
           MinPodNum: S.optional(S.Number),
           MaxPodNum: S.optional(S.Number),
           EnableAutoScaling: S.optional(S.Boolean),
@@ -28302,10 +28466,10 @@ function __c435(j: number): any {
         }),
       ).annotate({ identifier: "WorkerSpecDTO" });
     case 4:
-      return S.Array(__S(13923, __c435, 3));
+      return S.Array(__S(13955, __c436, 3));
   }
 }
-function __c436(j: number): any {
+function __c437(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28314,8 +28478,8 @@ function __c436(j: number): any {
           Name: S.optional(S.String),
           Description: S.optional(S.String),
           Type: S.optional(S.String),
-          Head: S.optional(__S(13922, __c435, 2)),
-          Worker: S.optional(__S(13924, __c435, 4)),
+          Head: S.optional(__S(13954, __c436, 2)),
+          Worker: S.optional(__S(13956, __c436, 4)),
           CreateTime: S.optional(S.Number),
           UpdateTime: S.optional(S.Number),
           AppId: S.optional(S.Number),
@@ -28326,7 +28490,7 @@ function __c436(j: number): any {
       ).annotate({ identifier: "CreateResourceConfigResponse" });
   }
 }
-function __c437(j: number): any {
+function __c438(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28348,7 +28512,7 @@ function __c437(j: number): any {
       ).annotate({ identifier: "CreateResultDownloadResponse" });
   }
 }
-function __c438(j: number): any {
+function __c439(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28362,7 +28526,7 @@ function __c438(j: number): any {
       ).annotate({ identifier: "CreateScriptRequest" });
   }
 }
-function __c439(j: number): any {
+function __c440(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28396,13 +28560,13 @@ function __c439(j: number): any {
           SessionId: S.optional(S.String),
           IsInherit: S.optional(S.Number),
           IsSessionStarted: S.optional(S.Boolean),
-          DependencyPackages: S.optional(__S(14113, __c441, 1)),
+          DependencyPackages: S.optional(__S(14145, __c442, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "dlc", version: "2021-01-25", action: "CreateSparkApp" })),
       ).annotate({ identifier: "CreateSparkAppRequest" });
   }
 }
-function __c440(j: number): any {
+function __c441(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28413,7 +28577,7 @@ function __c440(j: number): any {
       ).annotate({ identifier: "CreateSparkAppResponse" });
   }
 }
-function __c441(j: number): any {
+function __c442(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28429,10 +28593,10 @@ function __c441(j: number): any {
         }),
       ).annotate({ identifier: "DependencyPackage" });
     case 1:
-      return S.Array(__S(14112, __c441, 0));
+      return S.Array(__S(14144, __c442, 0));
   }
 }
-function __c442(j: number): any {
+function __c443(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28466,7 +28630,7 @@ function __c442(j: number): any {
           SessionId: S.optional(S.String),
           IsInherit: S.optional(S.Number),
           IsSessionStarted: S.optional(S.Boolean),
-          DependencyPackages: S.optional(__S(14113, __c441, 1)),
+          DependencyPackages: S.optional(__S(14145, __c442, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "dlc", version: "2021-01-25", action: "CreateSparkAppForTDLC" }),
@@ -28474,7 +28638,7 @@ function __c442(j: number): any {
       ).annotate({ identifier: "CreateSparkAppForTDLCRequest" });
   }
 }
-function __c443(j: number): any {
+function __c444(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28487,7 +28651,7 @@ function __c443(j: number): any {
       ).annotate({ identifier: "CreateSparkAppTaskRequest" });
   }
 }
-function __c444(j: number): any {
+function __c445(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28499,7 +28663,7 @@ function __c444(j: number): any {
       ).annotate({ identifier: "CreateSparkAppTaskResponse" });
   }
 }
-function __c445(j: number): any {
+function __c446(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28530,18 +28694,18 @@ function __c445(j: number): any {
         }),
       ).annotate({ identifier: "StatementInformation" });
     case 2:
-      return S.Array(__S(14241, __c445, 1));
+      return S.Array(__S(14273, __c446, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           BatchId: S.optional(S.String),
-          Statements: S.optional(S.NullOr(__S(14242, __c445, 2))),
+          Statements: S.optional(S.NullOr(__S(14274, __c446, 2))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateSparkSessionBatchSQLResponse" });
   }
 }
-function __c446(j: number): any {
+function __c447(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28550,133 +28714,6 @@ function __c446(j: number): any {
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "dlc", version: "2021-01-25", action: "AlterTableComment" })),
       ).annotate({ identifier: "AlterTableCommentRequest" });
-  }
-}
-function __c447(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Uin: S.String,
-          PolicyType: S.optional(S.String),
-          Catalog: S.optional(S.String),
-          Database: S.optional(S.String),
-          Table: S.optional(S.String),
-          AppId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SmartPolicyBaseInfo" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Priority: S.optional(S.Number),
-          Catalog: S.optional(S.String),
-          DataBase: S.optional(S.String),
-          Table: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FavorInfo" });
-    case 2:
-      return S.Array(__S(14305, __c447, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          Parallelism: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ResourceConf" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          AttributionType: S.optional(S.String),
-          ResourceType: S.optional(S.String),
-          Name: S.optional(S.String),
-          Instance: S.optional(S.String),
-          Favor: S.optional(S.NullOr(__S(14306, __c447, 2))),
-          Status: S.optional(S.Number),
-          ResourceGroupName: S.optional(S.String),
-          ResourceConf: S.optional(__S(14307, __c447, 3)),
-        }),
-      ).annotate({ identifier: "ResourceInfo" });
-    case 5:
-      return S.Array(__S(14308, __c447, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          Column: S.optional(S.String),
-          SortDirection: S.optional(S.String),
-          NullOrder: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SortOrder" });
-    case 7:
-      return S.Array(__S(14310, __c447, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          CompactEnable: S.optional(S.String),
-          DeleteEnable: S.optional(S.String),
-          MinInputFiles: S.optional(S.Number),
-          TargetFileSizeBytes: S.optional(S.Number),
-          RetainLast: S.optional(S.Number),
-          BeforeDays: S.optional(S.Number),
-          ExpiredSnapshotsIntervalMin: S.optional(S.Number),
-          RemoveOrphanIntervalMin: S.optional(S.Number),
-          CowCompactEnable: S.optional(S.String),
-          CompactStrategy: S.optional(S.String),
-          SortOrders: S.optional(S.NullOr(__S(14311, __c447, 7))),
-        }),
-      ).annotate({ identifier: "WrittenAdvancePolicy" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          WrittenEnable: S.optional(S.String),
-          AdvancePolicy: S.optional(S.NullOr(__S(14312, __c447, 8))),
-        }),
-      ).annotate({ identifier: "SmartOptimizerWrittenPolicy" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          LifecycleEnable: S.optional(S.String),
-          Expiration: S.optional(S.Number),
-          ExpiredField: S.optional(S.String),
-          ExpiredFieldFormat: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SmartOptimizerLifecyclePolicy" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          IndexEnable: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SmartOptimizerIndexPolicy" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          DataRetentionTime: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "SmartOptimizerChangeTablePolicy" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          Enabled: S.Boolean,
-          Expiration: S.Number,
-        }),
-      ).annotate({ identifier: "TableExpirationPolicy" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          Inherit: S.optional(S.String),
-          Resources: S.optional(S.NullOr(__S(14309, __c447, 5))),
-          Written: S.optional(S.NullOr(__S(14313, __c447, 9))),
-          Lifecycle: S.optional(S.NullOr(__S(14314, __c447, 10))),
-          Index: S.optional(S.NullOr(__S(14315, __c447, 11))),
-          ChangeTable: S.optional(S.NullOr(__S(14316, __c447, 12))),
-          TableExpiration: S.optional(__S(14317, __c447, 13)),
-        }),
-      ).annotate({ identifier: "SmartOptimizerPolicy" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          BaseInfo: S.optional(S.NullOr(__S(14304, __c447, 0))),
-          Policy: S.optional(S.NullOr(__S(14318, __c447, 14))),
-        }),
-      ).annotate({ identifier: "SmartPolicy" });
   }
 }
 function __c448(j: number): any {
@@ -28692,7 +28729,6 @@ function __c448(j: number): any {
           TableFormat: S.optional(S.String),
           UserAlias: S.optional(S.String),
           UserSubUin: S.optional(S.String),
-          SmartPolicy: S.optional(S.NullOr(__S(14319, __c447, 15))),
           PrimaryKeys: S.optional(S.NullOr(__S(128, __c4, 0))),
         }),
       ).annotate({ identifier: "TableBaseInfo" });

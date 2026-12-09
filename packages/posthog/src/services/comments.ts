@@ -142,6 +142,13 @@ export interface CommentSlackThread {
   /** User who mirrored the discussion. Null if since deleted. */
   created_by: UserBasic | null;
 }
+export interface CommentsUnlinkSlackThreadCreateRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** A UUID string identifying this comment. */
+  id: string;
+}
+export interface CommentsUnlinkSlackThreadCreateResponse {}
 export type CreateCommentRequestMentionsList = Array<number>;
 export interface CreateCommentRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -166,6 +173,10 @@ export interface CommentSlackThreadRef {
   channel_name: string;
   /** Deep link that opens the mirrored Slack thread. */
   url: string;
+  /** Whether the requesting user can unlink this thread: it was linked from an existing Slack thread, and they linked it or are an organization admin. */
+  can_unlink: boolean;
+  /** When an existing Slack thread was linked to this discussion. Null when the discussion was sent to Slack from PostHog. The root comment's created_at is the Slack thread's start, not this. */
+  linked_at: string | null;
 }
 export interface CommentOutput {
   id?: string | undefined;
@@ -194,6 +205,18 @@ export interface CreateCommentsCompleteRequest {
   project_id: string;
   /** A UUID string identifying this comment. */
   id: string;
+}
+export interface CreateCommentsLinkSlackThreadRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** Resource type the discussion is attached to (e.g. Ticket). */
+  scope: string;
+  /** ID of the resource the discussion is attached to. */
+  item_id: string;
+  /** ID of the Slack integration (kind='slack') whose bot reads and replies in the thread. */
+  integration_id: number;
+  /** Slack message link (Copy link in Slack) to the thread's first message or any reply in it. The bot must be a member of the channel. */
+  url: string;
 }
 export interface CreateCommentsReopenRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -302,8 +325,8 @@ export const commentsDestroy: API.OperationMethod<
   CommentsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<CommentsDestroyRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<CommentsDestroyResponse>,
+  input: __S(32, __c8, 0) as any as S.Schema<CommentsDestroyRequest>,
+  output: __S(36, __c9, 0) as any as S.Schema<CommentsDestroyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -320,14 +343,32 @@ export const commentsSendToSlackCreate: API.OperationMethod<
   CommentsSendToSlackCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<CommentsSendToSlackCreateRequest>,
-  output: __S(33, __c8, 1) as any as S.Schema<CommentSlackThread>,
+  input: __S(40, __c10, 0) as any as S.Schema<CommentsSendToSlackCreateRequest>,
+  output: __S(41, __c10, 1) as any as S.Schema<CommentSlackThread>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CommentsSendToSlackCreate",
+}));
+
+export type CommentsUnlinkSlackThreadCreateError = PosthogOpError;
+/** Undo link_slack_thread on a discussion's opening comment: stop syncing the Slack thread and remove the discussion it created, opening comment and replies. The thread stays in Slack and can be linked again. 400 for a discussion that wasn't linked from an existing thread. 403 for anyone but the person who linked it or an organization admin. 404 when the feature is not enabled for the team. */
+export const commentsUnlinkSlackThreadCreate: API.OperationMethod<
+  CommentsUnlinkSlackThreadCreateRequest,
+  CommentsUnlinkSlackThreadCreateResponse,
+  CommentsUnlinkSlackThreadCreateError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(48, __c12, 0) as any as S.Schema<CommentsUnlinkSlackThreadCreateRequest>,
+  output: __S(36, __c9, 0) as any as S.Schema<CommentsUnlinkSlackThreadCreateResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CommentsUnlinkSlackThreadCreate",
 }));
 
 export type CreateCommentError = BadRequest | Forbidden | NotFound | Conflict | PosthogOpError;
@@ -338,8 +379,8 @@ export const createComment: API.OperationMethod<
   CreateCommentError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<CreateCommentRequest>,
-  output: __S(49, __c12, 1) as any as S.Schema<CommentOutput>,
+  input: __S(52, __c13, 0) as any as S.Schema<CreateCommentRequest>,
+  output: __S(61, __c15, 1) as any as S.Schema<CommentOutput>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -356,14 +397,32 @@ export const createCommentsComplete: API.OperationMethod<
   CreateCommentsCompleteError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<CreateCommentsCompleteRequest>,
-  output: __S(49, __c12, 1) as any as S.Schema<CommentOutput>,
+  input: __S(64, __c16, 0) as any as S.Schema<CreateCommentsCompleteRequest>,
+  output: __S(61, __c15, 1) as any as S.Schema<CommentOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateCommentsComplete",
+}));
+
+export type CreateCommentsLinkSlackThreadError = PosthogOpError;
+/** Start a discussion from a Slack thread that already exists. The thread's first message becomes the discussion's opening comment, and its replies are imported shortly after. From then on, replies on either side sync across, as for a discussion sent with send_to_slack. A Slack thread can back only one discussion, so linking a thread that already syncs is a 400. 404 when the feature is not enabled for the team. */
+export const createCommentsLinkSlackThread: API.OperationMethod<
+  CreateCommentsLinkSlackThreadRequest,
+  CommentOutput,
+  CreateCommentsLinkSlackThreadError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(68, __c17, 0) as any as S.Schema<CreateCommentsLinkSlackThreadRequest>,
+  output: __S(61, __c15, 1) as any as S.Schema<CommentOutput>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateCommentsLinkSlackThread",
 }));
 
 export type CreateCommentsReopenError = PosthogOpError;
@@ -374,8 +433,8 @@ export const createCommentsReopen: API.OperationMethod<
   CreateCommentsReopenError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<CreateCommentsReopenRequest>,
-  output: __S(49, __c12, 1) as any as S.Schema<CommentOutput>,
+  input: __S(4, __c1, 0) as any as S.Schema<CreateCommentsReopenRequest>,
+  output: __S(61, __c15, 1) as any as S.Schema<CommentOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -391,8 +450,8 @@ export const getComment: API.OperationMethod<
   GetCommentError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<GetCommentRequest>,
-  output: __S(49, __c12, 1) as any as S.Schema<CommentOutput>,
+  input: __S(8, __c2, 0) as any as S.Schema<GetCommentRequest>,
+  output: __S(61, __c15, 1) as any as S.Schema<CommentOutput>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -408,8 +467,8 @@ export const getCommentsCount: API.OperationMethod<
   GetCommentsCountError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<GetCommentsCountRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<GetCommentsCountResponse>,
+  input: __S(12, __c3, 0) as any as S.Schema<GetCommentsCountRequest>,
+  output: __S(36, __c9, 0) as any as S.Schema<GetCommentsCountResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -425,8 +484,8 @@ export const getCommentsThread: API.OperationMethod<
   GetCommentsThreadError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<GetCommentsThreadRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<GetCommentsThreadResponse>,
+  input: __S(16, __c4, 0) as any as S.Schema<GetCommentsThreadRequest>,
+  output: __S(36, __c9, 0) as any as S.Schema<GetCommentsThreadResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -442,8 +501,8 @@ export const listComments: API.OperationMethod<
   ListCommentsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<ListCommentsRequest>,
-  output: __S(14, __c3, 2) as any as S.Schema<PaginatedCommentListOutput>,
+  input: __S(20, __c5, 0) as any as S.Schema<ListCommentsRequest>,
+  output: __S(22, __c5, 2) as any as S.Schema<PaginatedCommentListOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -459,8 +518,8 @@ export const updateComment: API.OperationMethod<
   UpdateCommentError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<UpdateCommentRequest>,
-  output: __S(49, __c12, 1) as any as S.Schema<CommentOutput>,
+  input: __S(24, __c6, 0) as any as S.Schema<UpdateCommentRequest>,
+  output: __S(61, __c15, 1) as any as S.Schema<CommentOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -476,8 +535,8 @@ export const updateCommentsPartial: API.OperationMethod<
   UpdateCommentsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<UpdateCommentsPartialRequest>,
-  output: __S(49, __c12, 1) as any as S.Schema<CommentOutput>,
+  input: __S(28, __c7, 0) as any as S.Schema<UpdateCommentsPartialRequest>,
+  output: __S(61, __c15, 1) as any as S.Schema<CommentOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -504,13 +563,43 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/comments/{id}/reopen/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateCommentsReopenRequest" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/api/projects/{project_id}/comments/{id}/", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetCommentRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/projects/{project_id}/comments/count/", code: 200 }),
         ),
       ).annotate({ identifier: "GetCommentsCountRequest" });
   }
 }
-function __c2(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -527,7 +616,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "GetCommentsThreadRequest" });
   }
 }
-function __c3(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -545,19 +634,19 @@ function __c3(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/projects/{project_id}/comments/", code: 200 })),
       ).annotate({ identifier: "ListCommentsRequest" });
     case 1:
-      return S.Array(__S(49, __c12, 1));
+      return S.Array(__S(61, __c15, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(13, __c3, 1)),
+          results: S.optional(__S(21, __c5, 1)),
         }),
       ).annotate({ identifier: "PaginatedCommentListOutput" });
   }
 }
-function __c4(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -567,7 +656,7 @@ function __c4(j: number): any {
           scope: S.optional(S.String),
           item_context: S.optional(S.Unknown),
           deleted: S.optional(S.NullOr(S.Boolean)),
-          mentions: S.optional(__S(44, __c11, 0)),
+          mentions: S.optional(__S(56, __c14, 0)),
           slug: S.optional(S.String),
           is_task: S.optional(S.Boolean),
           content: S.optional(S.NullOr(S.String)),
@@ -580,7 +669,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "UpdateCommentRequest" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -590,7 +679,7 @@ function __c5(j: number): any {
           scope: S.optional(S.String),
           item_context: S.optional(S.Unknown),
           deleted: S.optional(S.NullOr(S.Boolean)),
-          mentions: S.optional(__S(44, __c11, 0)),
+          mentions: S.optional(__S(56, __c14, 0)),
           slug: S.optional(S.String),
           is_task: S.optional(S.Boolean),
           content: S.optional(S.NullOr(S.String)),
@@ -603,7 +692,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "UpdateCommentsPartialRequest" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -616,13 +705,13 @@ function __c6(j: number): any {
       ).annotate({ identifier: "CommentsDestroyRequest" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "CommentsDestroyResponse" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -652,12 +741,12 @@ function __c8(j: number): any {
           slack_thread_ts: S.String,
           slack_team_id: S.NullOr(S.String),
           created_at: S.String,
-          created_by: S.NullOr(__S(37, __c9, 1)),
+          created_by: S.NullOr(__S(45, __c11, 1)),
         }),
       ).annotate({ identifier: "CommentSlackThread" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -672,13 +761,30 @@ function __c9(j: number): any {
           last_name: S.optional(S.String),
           email: S.optional(S.String),
           is_email_verified: S.optional(S.NullOr(S.Boolean)),
-          hedgehog_config: S.optional(S.NullOr(__S(36, __c9, 0))),
+          hedgehog_config: S.optional(S.NullOr(__S(44, __c11, 0))),
           role_at_organization: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "UserBasic" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/comments/{id}/unlink_slack_thread/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CommentsUnlinkSlackThreadCreateRequest" });
+  }
+}
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -687,7 +793,7 @@ function __c10(j: number): any {
           scope: S.optional(S.String),
           item_context: S.optional(S.Unknown),
           deleted: S.optional(S.NullOr(S.Boolean)),
-          mentions: S.optional(__S(44, __c11, 0)),
+          mentions: S.optional(__S(56, __c14, 0)),
           slug: S.optional(S.String),
           is_task: S.optional(S.Boolean),
           content: S.optional(S.NullOr(S.String)),
@@ -698,13 +804,13 @@ function __c10(j: number): any {
       ).annotate({ identifier: "CreateCommentRequest" });
   }
 }
-function __c11(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c12(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -712,19 +818,21 @@ function __c12(j: number): any {
           channel_id: S.String,
           channel_name: S.String,
           url: S.String,
+          can_unlink: S.Boolean,
+          linked_at: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "CommentSlackThreadRef" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          created_by: S.optional(S.NullOr(__S(37, __c9, 1))),
+          created_by: S.optional(S.NullOr(__S(45, __c11, 1))),
           scope: S.optional(S.String),
           item_context: S.optional(S.Unknown),
           deleted: S.optional(S.NullOr(S.Boolean)),
           is_task: S.optional(S.Boolean),
-          completed_by: S.optional(S.NullOr(__S(37, __c9, 1))),
-          slack_thread: S.optional(S.NullOr(__S(48, __c12, 0))),
+          completed_by: S.optional(S.NullOr(__S(45, __c11, 1))),
+          slack_thread: S.optional(S.NullOr(__S(60, __c15, 0))),
           content: S.optional(S.NullOr(S.String)),
           rich_content: S.optional(S.Unknown),
           version: S.optional(S.Number),
@@ -736,7 +844,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "CommentOutput" });
   }
 }
-function __c13(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -753,34 +861,24 @@ function __c13(j: number): any {
       ).annotate({ identifier: "CreateCommentsCompleteRequest" });
   }
 }
-function __c14(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
+          scope: S.String,
+          item_id: S.String,
+          integration_id: S.Number,
+          url: S.String,
         }).pipe(
           T.Http({
             method: "POST",
-            uri: "/api/projects/{project_id}/comments/{id}/reopen/",
+            uri: "/api/projects/{project_id}/comments/link_slack_thread/",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "CreateCommentsReopenRequest" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/api/projects/{project_id}/comments/{id}/", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetCommentRequest" });
+      ).annotate({ identifier: "CreateCommentsLinkSlackThreadRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

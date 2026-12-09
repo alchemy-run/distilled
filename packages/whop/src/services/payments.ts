@@ -91,15 +91,11 @@ export class NotFound
   declare readonly body?: V1ErrorResponse | string;
 }
 
-/** Keys and values added to the payment's `metadata` once it is captured, such as the file of the buyer's signature. Only for an in-person payment created with `capture: false`. */
-export type CapturePaymentRequestMetadataMap = { [key: string]: string | undefined };
-export interface CapturePaymentRequest {
+export interface AttachBuyerPaymentRequest {
   /** The unique identifier of the payment. */
   id: string;
-  /** The amount to capture, in the payment's currency. It must equal the payment's `total`, and defaults to it. The total moves away from the authorized amount only when a `card_present` payment's line items change after the card was authorized. */
-  amount?: number | null | undefined;
-  /** Keys and values added to the payment's `metadata` once it is captured, such as the file of the buyer's signature. Only for an in-person payment created with `capture: false`. */
-  metadata?: CapturePaymentRequestMetadataMap | null | undefined;
+  /** The buyer's email address, as the buyer gave it at the point of sale. */
+  email?: string | undefined;
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
 }
@@ -376,7 +372,7 @@ export interface PaymentNextActionAwaitConfirmation {
   type: PaymentNextActionAwaitConfirmationType;
 }
 export interface PaymentNextActionCollectCardPresentData {
-  /** The client secret the reader collects and confirms this payment with. Treat it as a secret. */
+  /** The client secret the reader collects and confirms this payment with. Treat it as a secret, and treat the value as opaque. */
   client_secret: string | Redacted.Redacted<string>;
 }
 /** Always `collect_card_present`: the buyer taps on the seller's reader. Pass `data.client_secret` to the reader to collect the payment. Then read `status` until it changes. */
@@ -427,6 +423,18 @@ export interface PaymentStatus {
   return_url: string | null;
   /** How far the payment has got. `requires_confirmation` -- nothing attempted yet, or the last attempt failed and can be retried. `requires_action` -- the buyer has a step outstanding; see `next_action`. `requires_capture` -- the card authorization is holding funds and must be captured. `confirming` -- the buyer has done their part and the processor is deciding. `processing` -- with `processing_details`, the money is moving; without them, the charge is still being decided and the status should be read again. `succeeded` -- collected. `canceled` -- voided or written off. */
   status: PaymentStatusStatus;
+}
+/** Keys and values added to the payment's `metadata` once it is captured, such as the file of the buyer's signature. Only for an in-person payment created with `capture: false`. */
+export type CapturePaymentRequestMetadataMap = { [key: string]: string | undefined };
+export interface CapturePaymentRequest {
+  /** The unique identifier of the payment. */
+  id: string;
+  /** The amount to capture, in the payment's currency. It must equal the payment's `total`, and defaults to it. The total moves away from the authorized amount only when a `card_present` payment's line items change after the card was authorized. */
+  amount?: number | null | undefined;
+  /** Keys and values added to the payment's `metadata` once it is captured, such as the file of the buyer's signature. Only for an in-person payment created with `capture: false`. */
+  metadata?: CapturePaymentRequestMetadataMap | null | undefined;
+  /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
+  idempotency_key?: string | undefined;
 }
 /** Billing model for the variant. */
 export type CreateDirectPaymentRequestVariantBillingType = "renewal" | "one_time";
@@ -907,7 +915,7 @@ export interface CreateDirectPaymentRequest {
   plan?: CreateDirectPaymentRequestPlan | undefined;
   /** Deprecated: send `variant_id`. Accepted only from callers pinned to an API version before 2026-10-27-2. */
   plan_id?: string | undefined;
-  /** A payment quote from `POST /payment_quotes`, prefixed `pq_`. The payment charges exactly the quote: its purchase (its variants and quantities, or the `variant` it priced), which this body may then omit, its promo code, and its tax, the quote's `tax_amount` rather than a figure calculated now. Omit it, or send null, to have tax calculated when the payment is charged. The quote must belong to `account_id`. A purchase field you omit or send as null takes the quote's value; the buyer's email, the addresses and the payment method are this request's own, never the quote's. Whatever you do send must describe the quoted purchase: the same variants, quantities and promo code. A quote that priced `variant` takes only the same `variant` you sent to `POST /payment_quotes` (or omit the purchase to take the quoted one), never `variant_id` or `line_items`, and a quote that priced variants by id never takes `variant`. Unless the quote located no buyer (`located_by` is null), the address the payment carries (its shipping address, else its billing address) must put the buyer where the quote priced tax, by country, state and postal code; otherwise the payment is refused with 400 before the payment method is used. A quote located by IP address or by the country the buyer chose (`located_by` is `ip_address` or `presentment_country`) is a preview and cannot be paid. A quote is consumed by one payment: a declined payment keeps it and can be retried; a new payment needs a new quote. A quote cannot be charged by a processor that doesn't take quotes, such as a seller's own connected PayPal account; such a payment is refused before the payment method is used. A quote priced in a `presentment_currency` is charged in that currency at the quote's `exchange_rate`. A payment refused over its quote carries an error `code`. `quote_expired`: the quote has expired; quote again. `quote_tax_unavailable`: the quote could not price tax; quote again, or omit `quote_id`. `quote_preview_only`: the quote was located by IP address or by the country the buyer chose; quote again with the buyer's address. `quote_in_use` (409): another payment holds the quote. `quote_mismatch`: the purchase or the buyer's address is not the one quoted. `quote_rate_expired`: the exchange rate the quote was priced at has moved too far to charge; quote again. `payment_method_currency_unsupported`: the payment method cannot pay in the quote's currency; use another method, or quote again in another currency. `quote_processor_unsupported`: the payment would be processed by a processor that doesn't take quotes, such as a seller's own connected PayPal account; use another method, or omit `quote_id` to have tax calculated when the payment is charged. */
+  /** A payment quote from `POST /payment_quotes`, prefixed `pq_`. The payment charges exactly the quote: its purchase (its variants and quantities, or the `variant` it priced), which this body may then omit, its promo code, and its tax, the quote's `tax_amount` rather than a figure calculated now. Omit it, or send null, to have tax calculated when the payment is charged. The quote must belong to `account_id`. A purchase field you omit or send as null takes the quote's value; the buyer's email, the addresses and the payment method are this request's own, never the quote's. Whatever you do send must describe the quoted purchase: the same variants, quantities and promo code. A quote that priced `variant` takes only the same `variant` you sent to `POST /payment_quotes` (or omit the purchase to take the quoted one), never `variant_id` or `line_items`, and a quote that priced variants by id never takes `variant`. Unless the quote located no buyer (`located_by` is null), the address the payment carries (its shipping address, else its billing address) must put the buyer where the quote priced tax, by country, state and postal code; otherwise the payment is refused with 400 before the payment method is used. A quote located by IP address or by the country the buyer chose (`located_by` is `ip_address` or `presentment_country`) is a preview and cannot be paid. A `card_present` payment takes only a quote priced with a `card_present` `payment_method`, and its `discount` and `line_items[].discount` must be the ones the quote priced. Any other payment refuses such a quote. A quote is consumed by one payment: a declined payment keeps it and can be retried; a new payment needs a new quote. A quote cannot be charged by a processor that doesn't take quotes, such as a seller's own connected PayPal account; such a payment is refused before the payment method is used. A quote priced in a `presentment_currency` is charged in that currency at the quote's `exchange_rate`. A payment refused over its quote carries an error `code`. `quote_expired`: the quote has expired; quote again. `quote_tax_unavailable`: the quote could not price tax; quote again, or omit `quote_id`. `quote_preview_only`: the quote was located by IP address or by the country the buyer chose; quote again with the buyer's address. `quote_in_use` (409): another payment holds the quote. `quote_mismatch`: the purchase or the buyer's address is not the one quoted. `quote_rate_expired`: the exchange rate the quote was priced at has moved too far to charge; quote again. `payment_method_currency_unsupported`: the payment method cannot pay in the quote's currency; use another method, or quote again in another currency. `quote_processor_unsupported`: the payment would be processed by a processor that doesn't take quotes, such as a seller's own connected PayPal account; use another method, or omit `quote_id` to have tax calculated when the payment is charged. */
   quote_id?: string | null | undefined;
   /** Where the buyer continues after completing an off-site step such as 3D Secure. An absolute https URL without credentials, at most 2,048 characters. */
   return_url?: string | null | undefined;
@@ -945,7 +953,8 @@ export type BillingReasons =
   | "subscription_update"
   | "one_time"
   | "manual"
-  | "subscription";
+  | "subscription"
+  | "add_on";
 /** The checkout experience that produced this payment, such as `embedded_checkout` for a checkout on the account's own website or `off_session` for a subscription renewal. Null when the checkout was not recorded. */
 export type PaymentCheckoutSurface =
   | "hosted_checkout"
@@ -1185,6 +1194,8 @@ export interface PaymentInstrumentCard {
   exp_year: number | null;
   /** The issuer identification number, also called the BIN: the card's leading six or eight digits, which identify the issuing bank. Null when the processor did not report it. */
   issuer_identification_number: string | null;
+  /** The country of the bank that issued the card, as an ISO 3166-1 alpha-2 code, such as `US`. Null for Apple Pay and Google Pay, for a removed payment method, and when the issuing country is not known. */
+  issuing_country: string | null;
   /** The card's last four digits, when captured. */
   last4: string | null;
   /** The network transaction id this account uses for the card. It's this account's own id, from its first customer-present charge or verification on the card, when Whop has one. Otherwise it's an earlier network transaction id for this card, which can come from another account's transaction or be one brought with the card. Cite it as the prior transaction on a later merchant-initiated charge of this card at this account. Null until there is one. A webhook sent as a payment is first recorded can carry `null`, so retrieve the payment to read it. */
@@ -1227,7 +1238,7 @@ export interface PaymentMethodIcons {
   square: PaymentMethodIconVariants;
 }
 export interface PaymentInstrument {
-  /** Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, expiry, and network transaction id. */
+  /** Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, issuing country, expiry, and network transaction id. */
   card: PaymentInstrumentCard | null;
   /** Crypto payments only: the on-chain transaction that the buyer sent. List responses and objects that embed a payment set only `transaction_hash`. */
   crypto: PaymentInstrumentCrypto | null;
@@ -1494,7 +1505,7 @@ export interface Payment {
   auto_refunded: boolean;
   /** The billing address the buyer entered, or null. */
   billing_address: PaymentAddress | null;
-  /** Why the charge was created: a first purchase, a renewal, a one-time payment, or a manual charge. */
+  /** Why the charge was created: a first purchase, a renewal, a one-time payment, or a manual charge. `add_on` is a one-time charge that added items to an existing membership. */
   billing_reason: BillingReasons | null;
   /** When the hold on this authorized card payment expires if it is not captured first, as an ISO 8601 timestamp. Null when the payment was not created for later capture. */
   capture_expires_at: string | null;
@@ -1926,6 +1937,8 @@ export interface CreatePaymentRequest {
   variant_id?: string | undefined;
   /** The code an affiliate link carries, which is the affiliate's username. The affiliate is credited for this payment as on a checkout session. A code naming no one eligible to earn on the product is ignored, and the payment goes ahead. A promo code with its own affiliate takes precedence. No affiliate is credited on a variant without a product or on a purchase of several variants. At most 255 characters. Not supported with a `card_present` `payment_method`. */
   affiliate_code?: string | null | undefined;
+  /** Lets you charge a free plan to a member who already owns it. Free plans allow one membership per user per product by default. Applies only to REST charges of `member_id` and `payment_method_id`. Defaults to false. */
+  allow_multiple_free_memberships?: boolean | null | undefined;
   /** Adds the account's card surcharge, set in `card_surcharge` on the account's preferences, when the card is a credit card. Send it only after you have shown the buyer the surcharge. Whop calculates the amount. You cannot send an amount. With a `confirmation_token`, the surcharge is a line of its own, calculated on the purchase after discounts and before tax. With a `card_present` `payment_method`, the surcharge is added after the reader reads the card, with `POST /payments/{id}/apply_surcharge`. A debit or prepaid card, or an account that cannot surcharge, pays no surcharge. The payment still goes ahead. Only for a one-time purchase, and not with `quote_id`. Defaults to false. */
   apply_surcharge?: boolean | null | undefined;
   /** Minutes after authorization at which Whop captures the hold automatically unless it has been voided. Requires `capture: false`. Between 5 and 5760 (4 days), or 5 and 1440 (1 day) for `card_present`. */
@@ -1946,6 +1959,8 @@ export interface CreatePaymentRequest {
   line_items?: CreatePaymentRequestLineItemsList | undefined;
   /** The member to charge, prefixed `mber_`. Required with `payment_method_id` unless `confirmation_token` is provided. With a `paypal` `payment_method` it names the buyer instead of `email`, and must belong to a user; omit both to take the buyer from the PayPal account that approves. */
   member_id?: string | null | undefined;
+  /** The order to add this payment to as a one-time add-on, prefixed `mem_`. Only with `member_id` and `payment_method_id`. The membership must belong to the member and be `active`, `trialing` or `completed`. A membership that renews, expires or has no items is not supported yet. Every variant must be one-time, in stock, not free, without `expiration_days`, and priced in the membership's currency. The membership's first paid payment must be less than 24 hours old. Once the payment is paid, each item becomes a line on the membership. An item whose variant the membership already has adds to that line's quantity. The membership's status, renewal dates and payment method do not change. When `shipping_address` is left out, the payment ships to the address of the membership's last paid payment. Cannot be combined with `promo_code`, `promo_code_id`, `affiliate_code` or `quote_id`. */
+  membership_id?: string | null | undefined;
   /** Custom metadata to attach to the payment. */
   metadata?: CreatePaymentRequestMetadataMap | null | undefined;
   /** Whether the buyer is absent from your checkout and can't authenticate. Pass true when you charge the card without the buyer, such as a renewal on your own schedule. Pass false when the buyer is present, such as a one-click upsell right after checkout: the charge is processed as a customer-initiated card-on-file payment, and if the issuer asks the buyer to authenticate, the payment's status is `requires_action` with a `next_action` to send them to, after which they return to `return_url`. From API version 2026-10-07-1 it defaults to false when `return_url` is provided and to true otherwise; before that version it defaults to true. A saved Apple Pay, Google Pay or PayPal payment method is always charged with `off_session` true. Ignored unless `member_id` and `payment_method_id` are provided. */
@@ -1954,7 +1969,7 @@ export interface CreatePaymentRequest {
   payment_method?: CreatePaymentRequestPaymentMethod | null | undefined;
   /** The stored payment method to charge, prefixed `payt_`. It must belong to the member. Required unless `confirmation_token` is provided. With a card saved from a tap, Whop treats an inline `variant` as the sale's tip. It files the tip as a one-time Tip under a hidden Tip product, from the variant's `currency` and `initial_price` alone. Charging it needs only `payment:charge`. */
   payment_method_id?: string | null | undefined;
-  /** A payment quote from `POST /payment_quotes`, prefixed `pq_`. The payment charges exactly the quote: its purchase (its variants and quantities, or the `variant` it priced), which this body may then omit, its promo code, and its tax, the quote's `tax_amount` rather than a figure calculated now. Omit it, or send null, to have tax calculated when the payment is charged. The quote must belong to `account_id`. A purchase field you omit or send as null takes the quote's value; the buyer's email, the addresses and the payment method are this request's own, never the quote's. Whatever you do send must describe the quoted purchase: the same variants, quantities and promo code. A quote that priced `variant` takes only the same `variant` you sent to `POST /payment_quotes` (or omit the purchase to take the quoted one), never `variant_id` or `line_items`, and a quote that priced variants by id never takes `variant`. Unless the quote located no buyer (`located_by` is null), the address the payment carries (its shipping address, else its billing address) must put the buyer where the quote priced tax, by country, state and postal code; otherwise the payment is refused with 400 before the payment method is used. A quote located by IP address or by the country the buyer chose (`located_by` is `ip_address` or `presentment_country`) is a preview and cannot be paid. A quote is consumed by one payment: a declined payment keeps it and can be retried; a new payment needs a new quote. A quote cannot be charged by a processor that doesn't take quotes, such as a seller's own connected PayPal account; such a payment is refused before the payment method is used. A quote priced in a `presentment_currency` is charged in that currency at the quote's `exchange_rate`. A payment refused over its quote carries an error `code`. `quote_expired`: the quote has expired; quote again. `quote_tax_unavailable`: the quote could not price tax; quote again, or omit `quote_id`. `quote_preview_only`: the quote was located by IP address or by the country the buyer chose; quote again with the buyer's address. `quote_in_use` (409): another payment holds the quote. `quote_mismatch`: the purchase or the buyer's address is not the one quoted. `quote_rate_expired`: the exchange rate the quote was priced at has moved too far to charge; quote again. `payment_method_currency_unsupported`: the payment method cannot pay in the quote's currency; use another method, or quote again in another currency. `quote_processor_unsupported`: the payment would be processed by a processor that doesn't take quotes, such as a seller's own connected PayPal account; use another method, or omit `quote_id` to have tax calculated when the payment is charged. */
+  /** A payment quote from `POST /payment_quotes`, prefixed `pq_`. The payment charges exactly the quote: its purchase (its variants and quantities, or the `variant` it priced), which this body may then omit, its promo code, and its tax, the quote's `tax_amount` rather than a figure calculated now. Omit it, or send null, to have tax calculated when the payment is charged. The quote must belong to `account_id`. A purchase field you omit or send as null takes the quote's value; the buyer's email, the addresses and the payment method are this request's own, never the quote's. Whatever you do send must describe the quoted purchase: the same variants, quantities and promo code. A quote that priced `variant` takes only the same `variant` you sent to `POST /payment_quotes` (or omit the purchase to take the quoted one), never `variant_id` or `line_items`, and a quote that priced variants by id never takes `variant`. Unless the quote located no buyer (`located_by` is null), the address the payment carries (its shipping address, else its billing address) must put the buyer where the quote priced tax, by country, state and postal code; otherwise the payment is refused with 400 before the payment method is used. A quote located by IP address or by the country the buyer chose (`located_by` is `ip_address` or `presentment_country`) is a preview and cannot be paid. A `card_present` payment takes only a quote priced with a `card_present` `payment_method`, and its `discount` and `line_items[].discount` must be the ones the quote priced. Any other payment refuses such a quote. A quote is consumed by one payment: a declined payment keeps it and can be retried; a new payment needs a new quote. A quote cannot be charged by a processor that doesn't take quotes, such as a seller's own connected PayPal account; such a payment is refused before the payment method is used. A quote priced in a `presentment_currency` is charged in that currency at the quote's `exchange_rate`. A payment refused over its quote carries an error `code`. `quote_expired`: the quote has expired; quote again. `quote_tax_unavailable`: the quote could not price tax; quote again, or omit `quote_id`. `quote_preview_only`: the quote was located by IP address or by the country the buyer chose; quote again with the buyer's address. `quote_in_use` (409): another payment holds the quote. `quote_mismatch`: the purchase or the buyer's address is not the one quoted. `quote_rate_expired`: the exchange rate the quote was priced at has moved too far to charge; quote again. `payment_method_currency_unsupported`: the payment method cannot pay in the quote's currency; use another method, or quote again in another currency. `quote_processor_unsupported`: the payment would be processed by a processor that doesn't take quotes, such as a seller's own connected PayPal account; use another method, or omit `quote_id` to have tax calculated when the payment is charged. */
   quote_id?: string | null | undefined;
   /** Where the buyer continues after completing an off-site step such as 3D Secure. An absolute https URL without credentials, at most 2,048 characters. Required when a saved payment method is charged with `off_session` false; otherwise ignored unless `confirmation_token` or a `paypal` `payment_method` is provided. */
   return_url?: string | null | undefined;
@@ -2102,7 +2117,8 @@ export type GetPaymentSummaryRequestBillingReasonsItem =
   | "subscription_update"
   | "one_time"
   | "manual"
-  | "subscription";
+  | "subscription"
+  | "add_on";
 export type GetPaymentSummaryRequestBillingReasonsList = Array<
   GetPaymentSummaryRequestBillingReasonsItem | (string & {})
 >;
@@ -2454,6 +2470,7 @@ export type PaymentFeeOrigin =
   | "revshare_percentage_fee"
   | "application_fee"
   | "high_risk_merchant_fee"
+  | "dispute_insurance_fee"
   | "economic_intelligence_percentage_fee"
   | "payment_return_fee";
 /** The family the fee belongs to: `whop_fee`, `processing_fee`, `affiliate_program_fee`, or `other_fee`. */
@@ -2513,7 +2530,8 @@ export type ListPaymentsRequestBillingReason =
   | "subscription_update"
   | "one_time"
   | "manual"
-  | "subscription";
+  | "subscription"
+  | "add_on";
 export type ListPaymentsRequestStatusesItem =
   | "open"
   | "authorized"
@@ -2563,7 +2581,8 @@ export type ListPaymentsRequestBillingReasonsItem =
   | "subscription_update"
   | "one_time"
   | "manual"
-  | "subscription";
+  | "subscription"
+  | "add_on";
 export type ListPaymentsRequestBillingReasonsList = Array<
   ListPaymentsRequestBillingReasonsItem | (string & {})
 >;
@@ -2949,6 +2968,24 @@ export interface V1ErrorResponseError {
 export interface V1ErrorResponse {
   error: V1ErrorResponseError;
 }
+export type AttachBuyerPaymentError = BadRequest | NotFound | Conflict | WhopOpError;
+/** Attach a buyer to an in-person payment Attaches the buyer's email address to an in-person payment after the card was tapped. When the payment is `paid`, Whop sends its order confirmation email to the buyer. When the email belongs to a Whop account, the payment and any membership move to that account. Otherwise the anonymous in-person customer takes the email, and a membership sends its `membership.activated` webhook again. The request is refused for a payment taken online, and for a payment that the buyer's card already linked to their Whop account. A retry with the same `Idempotency-Key` returns the first response. A retry with a new key sends the email again. */
+export const attachBuyerPayment: API.OperationMethod<
+  AttachBuyerPaymentRequest,
+  PaymentStatus,
+  AttachBuyerPaymentError,
+  WhopOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(416, __c13, 0) as any as S.Schema<AttachBuyerPaymentRequest>,
+  output: __S(451, __c14, 3) as any as S.Schema<PaymentStatus>,
+  errors: [BadRequest, NotFound, Conflict],
+  serviceErrors: WhopServiceErrors,
+  protocol: WhopProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "AttachBuyerPayment",
+}));
+
 export type CapturePaymentError = Forbidden | NotFound | Conflict | WhopOpError;
 /** Capture payment Captures a card payment created with `capture: false` for its `total`. The payment must still be in `requires_capture` before `capture_expires_at`. An in-person payment's total can move away from its authorized amount when its line items change after the card was authorized. Above it, Whop captures the difference where the payment processor allows it for the merchant's category. Otherwise Whop raises the authorization first, and the card can decline that. Capturing more or less than the authorized amount is off by default. Contact Whop support to turn it on for your account. Multiple captures are not supported. */
 export const capturePayment: API.OperationMethod<
@@ -2957,8 +2994,8 @@ export const capturePayment: API.OperationMethod<
   CapturePaymentError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<CapturePaymentRequest>,
-  output: __S(419, __c13, 3) as any as S.Schema<PaymentStatus>,
+  input: __S(480, __c15, 0) as any as S.Schema<CapturePaymentRequest>,
+  output: __S(451, __c14, 3) as any as S.Schema<PaymentStatus>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -2975,8 +3012,8 @@ export const createDirectPayment: API.OperationMethod<
   CreateDirectPaymentError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(488, __c15, 8) as any as S.Schema<CreateDirectPaymentRequest>,
-  output: __S(562, __c17, 18) as any as S.Schema<Payment>,
+  input: __S(552, __c17, 8) as any as S.Schema<CreateDirectPaymentRequest>,
+  output: __S(658, __c20, 18) as any as S.Schema<Payment>,
   errors: [Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -2993,8 +3030,8 @@ export const createPayment: API.OperationMethod<
   CreatePaymentError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(611, __c19, 3) as any as S.Schema<CreatePaymentRequest>,
-  output: __S(562, __c17, 18) as any as S.Schema<Payment>,
+  input: __S(675, __c21, 3) as any as S.Schema<CreatePaymentRequest>,
+  output: __S(658, __c20, 18) as any as S.Schema<Payment>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -3011,8 +3048,8 @@ export const generatePaymentPdf: API.OperationMethod<
   GeneratePaymentPdfError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<GeneratePaymentPdfRequest>,
-  output: __S(673, __c21, 1) as any as S.Schema<PaymentPdf>,
+  input: __S(736, __c23, 0) as any as S.Schema<GeneratePaymentPdfRequest>,
+  output: __S(737, __c23, 1) as any as S.Schema<PaymentPdf>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -3029,8 +3066,8 @@ export const getPayment: API.OperationMethod<
   GetPaymentError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<GetPaymentRequest>,
-  output: __S(562, __c17, 18) as any as S.Schema<Payment>,
+  input: __S(768, __c24, 0) as any as S.Schema<GetPaymentRequest>,
+  output: __S(658, __c20, 18) as any as S.Schema<Payment>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -3047,8 +3084,8 @@ export const getPaymentLevelsRebate: API.OperationMethod<
   GetPaymentLevelsRebateError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<GetPaymentLevelsRebateRequest>,
-  output: __S(738, __c23, 2) as any as S.Schema<PaymentLevelsRebate>,
+  input: __S(32, __c1, 0) as any as S.Schema<GetPaymentLevelsRebateRequest>,
+  output: __S(34, __c1, 2) as any as S.Schema<PaymentLevelsRebate>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -3065,8 +3102,8 @@ export const getPaymentSummary: API.OperationMethod<
   GetPaymentSummaryError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c1, 0) as any as S.Schema<GetPaymentSummaryRequest>,
-  output: __S(36, __c1, 4) as any as S.Schema<GetPaymentSummaryResponse>,
+  input: __S(64, __c2, 0) as any as S.Schema<GetPaymentSummaryRequest>,
+  output: __S(68, __c2, 4) as any as S.Schema<GetPaymentSummaryResponse>,
   errors: [],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -3083,8 +3120,8 @@ export const getStatusPayment: API.OperationMethod<
   GetStatusPaymentError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c3, 0) as any as S.Schema<GetStatusPaymentRequest>,
-  output: __S(419, __c13, 3) as any as S.Schema<PaymentStatus>,
+  input: __S(128, __c4, 0) as any as S.Schema<GetStatusPaymentRequest>,
+  output: __S(451, __c14, 3) as any as S.Schema<PaymentStatus>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -3101,8 +3138,8 @@ export const listPaymentFees: API.OperationMethod<
   ListPaymentFeesError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<ListPaymentFeesRequest>,
-  output: __S(132, __c4, 4) as any as S.Schema<ListPaymentFeesResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<ListPaymentFeesRequest>,
+  output: __S(164, __c5, 4) as any as S.Schema<ListPaymentFeesResponse>,
   errors: [NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -3121,8 +3158,8 @@ export const listPayments: API.PaginatedOperationMethod<
   Payment
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(160, __c5, 0) as any as S.Schema<ListPaymentsRequest>,
-    output: __S(163, __c5, 3) as any as S.Schema<ListPaymentsResponse>,
+    input: __S(192, __c6, 0) as any as S.Schema<ListPaymentsRequest>,
+    output: __S(195, __c6, 3) as any as S.Schema<ListPaymentsResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -3149,8 +3186,8 @@ export const refundPayment: API.OperationMethod<
   RefundPaymentError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<RefundPaymentRequest>,
-  output: __S(562, __c17, 18) as any as S.Schema<Payment>,
+  input: __S(224, __c7, 0) as any as S.Schema<RefundPaymentRequest>,
+  output: __S(658, __c20, 18) as any as S.Schema<Payment>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -3167,8 +3204,8 @@ export const resumePayment: API.OperationMethod<
   ResumePaymentError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<ResumePaymentRequest>,
-  output: __S(419, __c13, 3) as any as S.Schema<PaymentStatus>,
+  input: __S(256, __c8, 0) as any as S.Schema<ResumePaymentRequest>,
+  output: __S(451, __c14, 3) as any as S.Schema<PaymentStatus>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -3185,8 +3222,8 @@ export const retryPayment: API.OperationMethod<
   RetryPaymentError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<RetryPaymentRequest>,
-  output: __S(562, __c17, 18) as any as S.Schema<Payment>,
+  input: __S(288, __c9, 0) as any as S.Schema<RetryPaymentRequest>,
+  output: __S(658, __c20, 18) as any as S.Schema<Payment>,
   errors: [NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -3203,8 +3240,8 @@ export const updatePayment: API.OperationMethod<
   UpdatePaymentError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<UpdatePaymentRequest>,
-  output: __S(562, __c17, 18) as any as S.Schema<Payment>,
+  input: __S(320, __c10, 0) as any as S.Schema<UpdatePaymentRequest>,
+  output: __S(658, __c20, 18) as any as S.Schema<Payment>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -3221,8 +3258,8 @@ export const updateReturnUrlPayment: API.OperationMethod<
   UpdateReturnUrlPaymentError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<UpdateReturnUrlPaymentRequest>,
-  output: __S(419, __c13, 3) as any as S.Schema<PaymentStatus>,
+  input: __S(352, __c11, 0) as any as S.Schema<UpdateReturnUrlPaymentRequest>,
+  output: __S(451, __c14, 3) as any as S.Schema<PaymentStatus>,
   errors: [BadRequest],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -3239,8 +3276,8 @@ export const voidPayment: API.OperationMethod<
   VoidPaymentError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<VoidPaymentRequest>,
-  output: __S(562, __c17, 18) as any as S.Schema<Payment>,
+  input: __S(384, __c12, 0) as any as S.Schema<VoidPaymentRequest>,
+  output: __S(658, __c20, 18) as any as S.Schema<Payment>,
   errors: [NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -3273,18 +3310,55 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          groups: S.optional(__S(64, __c2, 0).pipe(T.Query())),
+          payment_id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/payments/{payment_id}/levels_rebate", code: 200 })),
+      ).annotate({ identifier: "GetPaymentLevelsRebateRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          amount: __S(608, __c19, 0),
+          covered_share: S.Number,
+          effective_rate_percentage: S.NullOr(S.Number),
+          level: S.Number,
+          processing_rate_percentage: S.NullOr(S.Number),
+          region: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "PaymentLevelsRebateEstimate" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          amount: S.NullOr(__S(608, __c19, 0)),
+          covered_share: S.NullOr(S.Number),
+          effective_rate_percentage: S.NullOr(S.Number),
+          estimate: S.NullOr(__S(33, __c1, 1)),
+          ineligible_reason: S.NullOr(S.String),
+          level: S.NullOr(S.Number),
+          month_started_at: S.NullOr(S.String),
+          payment_id: S.String,
+          processing_rate_percentage: S.NullOr(S.Number),
+          region: S.NullOr(S.String),
+          status: S.String,
+        }),
+      ).annotate({ identifier: "PaymentLevelsRebate" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          groups: S.optional(__S(96, __c3, 0).pipe(T.Query())),
           account_id: S.optional(S.String.pipe(T.Query())),
-          statuses: S.optional(__S(64, __c2, 0).pipe(T.Query())),
-          substatuses: S.optional(__S(64, __c2, 0).pipe(T.Query())),
-          billing_reasons: S.optional(__S(64, __c2, 0).pipe(T.Query())),
-          currencies: S.optional(__S(65, __c2, 1).pipe(T.Query())),
+          statuses: S.optional(__S(96, __c3, 0).pipe(T.Query())),
+          substatuses: S.optional(__S(96, __c3, 0).pipe(T.Query())),
+          billing_reasons: S.optional(__S(96, __c3, 0).pipe(T.Query())),
+          currencies: S.optional(__S(97, __c3, 1).pipe(T.Query())),
           min_amount: S.optional(S.Number.pipe(T.Query())),
           max_amount: S.optional(S.Number.pipe(T.Query())),
-          variant_ids: S.optional(__S(65, __c2, 1).pipe(T.Query())),
-          product_ids: S.optional(__S(65, __c2, 1).pipe(T.Query())),
-          payment_methods: S.optional(__S(64, __c2, 0).pipe(T.Query())),
-          tracking_states: S.optional(__S(64, __c2, 0).pipe(T.Query())),
+          variant_ids: S.optional(__S(97, __c3, 1).pipe(T.Query())),
+          product_ids: S.optional(__S(97, __c3, 1).pipe(T.Query())),
+          payment_methods: S.optional(__S(96, __c3, 0).pipe(T.Query())),
+          tracking_states: S.optional(__S(96, __c3, 0).pipe(T.Query())),
           created_after: S.optional(S.String.pipe(T.Query())),
           created_before: S.optional(S.String.pipe(T.Query())),
           refunded_after: S.optional(S.String.pipe(T.Query())),
@@ -3335,20 +3409,20 @@ function __c1(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          currency: S.optional(__S(33, __c1, 1)),
-          substatus: S.optional(__S(34, __c1, 2)),
+          currency: S.optional(__S(65, __c2, 1)),
+          substatus: S.optional(__S(66, __c2, 2)),
         }),
       ).annotate({ identifier: "GetPaymentSummaryResponseGroups" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          groups: __S(35, __c1, 3),
+          groups: __S(67, __c2, 3),
           total: S.Number,
         }),
       ).annotate({ identifier: "GetPaymentSummaryResponse" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -3356,7 +3430,7 @@ function __c2(j: number): any {
       return S.Array(S.String);
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3367,7 +3441,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "GetStatusPaymentRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3378,17 +3452,17 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          amount: __S(576, __c18, 0),
+          amount: __S(608, __c19, 0),
           collected_at: S.NullOr(S.String),
           description: S.NullOr(S.String),
           label: S.String,
           origin: S.String,
-          settlement_amount: __S(576, __c18, 0),
+          settlement_amount: __S(608, __c19, 0),
           type: S.String,
         }),
       ).annotate({ identifier: "PaymentFee" });
     case 2:
-      return S.Array(__S(129, __c4, 1));
+      return S.Array(__S(161, __c5, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -3401,13 +3475,13 @@ function __c4(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(130, __c4, 2),
-          page_info: __S(131, __c4, 3),
+          data: __S(162, __c5, 2),
+          page_info: __S(163, __c5, 3),
         }),
       ).annotate({ identifier: "ListPaymentFeesResponse" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3427,16 +3501,16 @@ function __c5(j: number): any {
           variant_id: S.optional(S.String.pipe(T.Query())),
           created_before: S.optional(S.String.pipe(T.Query())),
           created_after: S.optional(S.String.pipe(T.Query())),
-          statuses: S.optional(__S(64, __c2, 0).pipe(T.Query())),
-          substatuses: S.optional(__S(64, __c2, 0).pipe(T.Query())),
-          billing_reasons: S.optional(__S(64, __c2, 0).pipe(T.Query())),
-          currencies: S.optional(__S(65, __c2, 1).pipe(T.Query())),
+          statuses: S.optional(__S(96, __c3, 0).pipe(T.Query())),
+          substatuses: S.optional(__S(96, __c3, 0).pipe(T.Query())),
+          billing_reasons: S.optional(__S(96, __c3, 0).pipe(T.Query())),
+          currencies: S.optional(__S(97, __c3, 1).pipe(T.Query())),
           min_amount: S.optional(S.Number.pipe(T.Query())),
           max_amount: S.optional(S.Number.pipe(T.Query())),
-          variant_ids: S.optional(__S(65, __c2, 1).pipe(T.Query())),
-          product_ids: S.optional(__S(65, __c2, 1).pipe(T.Query())),
-          payment_methods: S.optional(__S(64, __c2, 0).pipe(T.Query())),
-          tracking_states: S.optional(__S(64, __c2, 0).pipe(T.Query())),
+          variant_ids: S.optional(__S(97, __c3, 1).pipe(T.Query())),
+          product_ids: S.optional(__S(97, __c3, 1).pipe(T.Query())),
+          payment_methods: S.optional(__S(96, __c3, 0).pipe(T.Query())),
+          tracking_states: S.optional(__S(96, __c3, 0).pipe(T.Query())),
           refunded_after: S.optional(S.String.pipe(T.Query())),
           refunded_before: S.optional(S.String.pipe(T.Query())),
           dispute_alerted_after: S.optional(S.String.pipe(T.Query())),
@@ -3453,7 +3527,7 @@ function __c5(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/payments", code: 200 })),
       ).annotate({ identifier: "ListPaymentsRequest" });
     case 1:
-      return S.Array(__S(562, __c17, 18));
+      return S.Array(__S(658, __c20, 18));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3468,20 +3542,20 @@ function __c5(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(161, __c5, 1),
-          page_info: __S(162, __c5, 2),
+          data: __S(193, __c6, 1),
+          page_info: __S(194, __c6, 2),
         }),
       ).annotate({ identifier: "ListPaymentsResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           destination_wallet: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(448, __c14, 0))),
+          metadata: S.optional(S.NullOr(__S(512, __c16, 0))),
           partial_amount: S.optional(S.NullOr(S.Number)),
           idempotency_key: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
@@ -3490,7 +3564,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "RefundPaymentRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3505,7 +3579,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "ResumePaymentRequest" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3518,20 +3592,20 @@ function __c8(j: number): any {
       ).annotate({ identifier: "RetryPaymentRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          line_items: S.optional(__S(641, __c20, 1)),
+          line_items: S.optional(__S(705, __c22, 1)),
           return_url: S.optional(S.String),
-          shipping_address: S.optional(S.NullOr(__S(640, __c20, 0))),
+          shipping_address: S.optional(S.NullOr(__S(704, __c22, 0))),
         }).pipe(T.Http({ method: "PATCH", uri: "/payments/{id}", code: 200 })),
       ).annotate({ identifier: "UpdatePaymentRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3543,7 +3617,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "UpdateReturnUrlPaymentRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3556,22 +3630,21 @@ function __c11(j: number): any {
       ).annotate({ identifier: "VoidPaymentRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          amount: S.optional(S.NullOr(S.Number)),
-          metadata: S.optional(S.NullOr(__S(448, __c14, 0))),
+          email: S.optional(S.String),
           idempotency_key: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
-        }).pipe(T.Http({ method: "POST", uri: "/payments/{id}/capture", code: 200 })),
-      ).annotate({ identifier: "CapturePaymentRequest" });
+        }).pipe(T.Http({ method: "POST", uri: "/payments/{id}/attach_buyer", code: 200 })),
+      ).annotate({ identifier: "AttachBuyerPaymentRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3597,27 +3670,42 @@ function __c13(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          account: S.NullOr(__S(416, __c13, 0)),
+          account: S.NullOr(__S(448, __c14, 0)),
           auto_capture_at: S.NullOr(S.String),
           capture_expires_at: S.NullOr(S.String),
           id: S.String,
-          last_payment_error: S.NullOr(__S(417, __c13, 1)),
+          last_payment_error: S.NullOr(__S(449, __c14, 1)),
           next_action: S.NullOr(S.Unknown),
           object: S.String,
-          processing_details: S.NullOr(__S(418, __c13, 2)),
+          processing_details: S.NullOr(__S(450, __c14, 2)),
           return_url: S.NullOr(S.String),
           status: S.String,
         }),
       ).annotate({ identifier: "PaymentStatus" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          amount: S.optional(S.NullOr(S.Number)),
+          metadata: S.optional(S.NullOr(__S(512, __c16, 0))),
+          idempotency_key: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(T.Http({ method: "POST", uri: "/payments/{id}/capture", code: 200 })),
+      ).annotate({ identifier: "CapturePaymentRequest" });
+  }
+}
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3633,7 +3721,7 @@ function __c15(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          address: __S(480, __c15, 0),
+          address: __S(544, __c17, 0),
           email: S.String,
           name: S.String,
           phone: S.optional(S.NullOr(S.String)),
@@ -3647,7 +3735,7 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "CreateDirectPaymentRequestLineItemsItem" });
     case 3:
-      return S.Array(__S(482, __c15, 2));
+      return S.Array(__S(546, __c17, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -3660,14 +3748,14 @@ function __c15(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          details: __S(484, __c15, 4),
+          details: __S(548, __c17, 4),
           network_transaction_id: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CreateDirectPaymentRequestPaymentMethodCard" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          card: S.optional(__S(485, __c15, 5)),
+          card: S.optional(__S(549, __c17, 5)),
           type: S.String,
         }),
       ).annotate({ identifier: "CreateDirectPaymentRequestPaymentMethod" });
@@ -3685,7 +3773,7 @@ function __c15(j: number): any {
           internal_notes: S.optional(S.NullOr(S.String)),
           override_tax_type: S.optional(S.NullOr(S.String)),
           plan_type: S.optional(S.NullOr(S.String)),
-          product: S.optional(S.NullOr(__S(512, __c16, 0))),
+          product: S.optional(S.NullOr(__S(576, __c18, 0))),
           product_id: S.optional(S.NullOr(S.String)),
           redirect_url: S.optional(S.NullOr(S.String)),
           renewal_price: S.optional(S.NullOr(S.Number)),
@@ -3701,18 +3789,18 @@ function __c15(j: number): any {
           account_id: S.String,
           promo_code: S.optional(S.NullOr(S.String)),
           promo_code_id: S.optional(S.NullOr(S.String)),
-          variant: S.optional(__S(513, __c16, 1)),
+          variant: S.optional(__S(577, __c18, 1)),
           variant_id: S.optional(S.String),
           affiliate_code: S.optional(S.NullOr(S.String)),
           auto_capture_after_minutes: S.optional(S.NullOr(S.Number)),
-          billing_details: __S(481, __c15, 1),
+          billing_details: __S(545, __c17, 1),
           capture: S.optional(S.NullOr(S.Boolean)),
-          line_items: S.optional(__S(483, __c15, 3)),
+          line_items: S.optional(__S(547, __c17, 3)),
           member_id: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(448, __c14, 0))),
+          metadata: S.optional(S.NullOr(__S(512, __c16, 0))),
           off_session: S.optional(S.NullOr(S.Boolean)),
-          payment_method: __S(486, __c15, 6),
-          plan: S.optional(__S(487, __c15, 7)),
+          payment_method: __S(550, __c17, 6),
+          plan: S.optional(__S(551, __c17, 7)),
           plan_id: S.optional(S.String),
           quote_id: S.optional(S.NullOr(S.String)),
           return_url: S.optional(S.NullOr(S.String)),
@@ -3725,7 +3813,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "CreateDirectPaymentRequest" });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3758,7 +3846,7 @@ function __c16(j: number): any {
           initial_price: S.optional(S.NullOr(S.Number)),
           internal_notes: S.optional(S.NullOr(S.String)),
           override_tax_type: S.optional(S.NullOr(S.String)),
-          product: S.optional(S.NullOr(__S(512, __c16, 0))),
+          product: S.optional(S.NullOr(__S(576, __c18, 0))),
           product_id: S.optional(S.NullOr(S.String)),
           redirect_url: S.optional(S.NullOr(S.String)),
           renewal_price: S.optional(S.NullOr(S.Number)),
@@ -3770,7 +3858,20 @@ function __c16(j: number): any {
       ).annotate({ identifier: "CreateDirectPaymentRequestVariant" });
   }
 }
-function __c17(j: number): any {
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          amount: S.String,
+          currency: S.String,
+          decimals: S.Number,
+          display_decimals: S.Number,
+        }),
+      ).annotate({ identifier: "Money" });
+  }
+}
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3787,31 +3888,31 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          amount: __S(576, __c18, 0),
+          amount: __S(608, __c19, 0),
           percentage: S.NullOr(S.Number),
           release_at: S.NullOr(S.String),
           type: S.String,
         }),
       ).annotate({ identifier: "PaymentHold" });
     case 2:
-      return S.Array(__S(545, __c17, 1));
+      return S.Array(__S(641, __c20, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          discount_amount: S.NullOr(__S(576, __c18, 0)),
+          discount_amount: S.NullOr(__S(608, __c19, 0)),
           id: S.NullOr(S.String),
           label: S.NullOr(S.String),
           product_id: S.NullOr(S.String),
           product_title: S.NullOr(S.String),
           quantity: S.Number,
           sku: S.NullOr(S.String),
-          subtotal: S.NullOr(__S(576, __c18, 0)),
+          subtotal: S.NullOr(__S(608, __c19, 0)),
           variant_id: S.NullOr(S.String),
           variant_title: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ReceiptLineItem" });
     case 4:
-      return S.Array(__S(547, __c17, 3));
+      return S.Array(__S(643, __c20, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -3819,6 +3920,7 @@ function __c17(j: number): any {
           exp_month: S.NullOr(S.Number),
           exp_year: S.NullOr(S.Number),
           issuer_identification_number: S.NullOr(S.String),
+          issuing_country: S.NullOr(S.String),
           last4: S.NullOr(S.String),
           network_transaction_id: S.NullOr(S.String),
         }),
@@ -3846,24 +3948,24 @@ function __c17(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          dark: __S(551, __c17, 7),
-          light: __S(551, __c17, 7),
+          dark: __S(647, __c20, 7),
+          light: __S(647, __c20, 7),
         }),
       ).annotate({ identifier: "PaymentMethodIconVariants" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          card: __S(552, __c17, 8),
-          square: __S(552, __c17, 8),
+          card: __S(648, __c20, 8),
+          square: __S(648, __c20, 8),
         }),
       ).annotate({ identifier: "PaymentMethodIcons" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          card: S.NullOr(__S(549, __c17, 5)),
-          crypto: S.NullOr(__S(550, __c17, 6)),
+          card: S.NullOr(__S(645, __c20, 5)),
+          crypto: S.NullOr(__S(646, __c20, 6)),
           display_name: S.String,
-          icons: __S(553, __c17, 9),
+          icons: __S(649, __c20, 9),
           installment_count: S.NullOr(S.Number),
           payment_method_type: S.String,
         }),
@@ -3877,7 +3979,7 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "PaymentRuleMatch" });
     case 12:
-      return S.Array(__S(555, __c17, 11));
+      return S.Array(__S(651, __c20, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
@@ -3885,7 +3987,7 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "UserBadge" });
     case 14:
-      return S.Array(__S(557, __c17, 13));
+      return S.Array(__S(653, __c20, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
@@ -3895,10 +3997,10 @@ function __c17(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          badges: __S(558, __c17, 14),
+          badges: __S(654, __c20, 14),
           id: S.String,
           name: S.NullOr(S.String),
-          profile_picture: __S(559, __c17, 15),
+          profile_picture: __S(655, __c20, 15),
           username: S.String,
         }),
       ).annotate({ identifier: "UserSummary" });
@@ -3917,11 +4019,11 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           account_id: S.NullOr(S.String),
-          amount_after_fees: S.NullOr(__S(576, __c18, 0)),
-          amount_charged: __S(576, __c18, 0),
+          amount_after_fees: S.NullOr(__S(608, __c19, 0)),
+          amount_charged: __S(608, __c19, 0),
           auto_capture_at: S.NullOr(S.String),
           auto_refunded: S.Boolean,
-          billing_address: S.NullOr(__S(544, __c17, 0)),
+          billing_address: S.NullOr(__S(640, __c20, 0)),
           billing_reason: S.NullOr(S.String),
           capture_expires_at: S.NullOr(S.String),
           checkout_configuration_id: S.NullOr(S.String),
@@ -3937,13 +4039,13 @@ function __c17(j: number): any {
           dispute_created_at: S.NullOr(S.String),
           failure_message: S.NullOr(S.String),
           financing_installments_count: S.NullOr(S.Number),
-          financing_max_qualified_amount: S.NullOr(__S(576, __c18, 0)),
-          holds: __S(546, __c17, 2),
+          financing_max_qualified_amount: S.NullOr(__S(608, __c19, 0)),
+          holds: __S(642, __c20, 2),
           id: S.String,
           insured: S.NullOr(S.Boolean),
           ip_address: S.NullOr(S.String),
           last_payment_attempt_at: S.NullOr(S.String),
-          line_items: __S(548, __c17, 4),
+          line_items: __S(644, __c20, 4),
           member_id: S.NullOr(S.String),
           membership_id: S.NullOr(S.String),
           metadata: S.NullOr(S.Unknown),
@@ -3951,20 +4053,20 @@ function __c17(j: number): any {
           needs_tracking: S.NullOr(S.Boolean),
           next_payment_attempt_at: S.NullOr(S.String),
           paid_at: S.NullOr(S.String),
-          payment_instrument: S.NullOr(__S(554, __c17, 10)),
+          payment_instrument: S.NullOr(__S(650, __c20, 10)),
           payment_method_id: S.NullOr(S.String),
           payment_method_type: S.NullOr(S.String),
-          payment_rule_matches: __S(556, __c17, 12),
+          payment_rule_matches: __S(652, __c20, 12),
           payments_failed: S.Number,
-          presentment_refunded_amount: S.NullOr(__S(576, __c18, 0)),
-          presentment_tax_amount: S.NullOr(__S(576, __c18, 0)),
-          presentment_total: S.NullOr(__S(576, __c18, 0)),
+          presentment_refunded_amount: S.NullOr(__S(608, __c19, 0)),
+          presentment_tax_amount: S.NullOr(__S(608, __c19, 0)),
+          presentment_total: S.NullOr(__S(608, __c19, 0)),
           product_id: S.NullOr(S.String),
           promo_code_id: S.NullOr(S.String),
           quote_id: S.NullOr(S.String),
           recovery_url: S.NullOr(S.String),
           refundable: S.Boolean,
-          refunded_amount: S.NullOr(__S(576, __c18, 0)),
+          refunded_amount: S.NullOr(__S(608, __c19, 0)),
           refunded_at: S.NullOr(S.String),
           resolution_center_ineligible_reason: S.NullOr(S.String),
           response_due_at: S.NullOr(S.String),
@@ -3973,43 +4075,30 @@ function __c17(j: number): any {
           risk_signals: S.NullOr(S.Unknown),
           settlement_time_at: S.NullOr(S.String),
           shipment_id: S.NullOr(S.String),
-          shipping_address: S.NullOr(__S(544, __c17, 0)),
+          shipping_address: S.NullOr(__S(640, __c20, 0)),
           statement_descriptor: S.NullOr(S.String),
           status: S.String,
           substatus: S.String,
-          subtotal: S.NullOr(__S(576, __c18, 0)),
-          surcharge: S.NullOr(__S(576, __c18, 0)),
-          tax_amount: S.NullOr(__S(576, __c18, 0)),
+          subtotal: S.NullOr(__S(608, __c19, 0)),
+          surcharge: S.NullOr(__S(608, __c19, 0)),
+          tax_amount: S.NullOr(__S(608, __c19, 0)),
           tax_behavior: S.NullOr(S.String),
-          tax_refunded_amount: __S(576, __c18, 0),
+          tax_refunded_amount: __S(608, __c19, 0),
           three_ds_verified: S.Boolean,
-          total: S.NullOr(__S(576, __c18, 0)),
+          total: S.NullOr(__S(608, __c19, 0)),
           updated_at: S.String,
-          usd_total: S.NullOr(__S(576, __c18, 0)),
-          user: S.NullOr(__S(560, __c17, 16)),
+          usd_total: S.NullOr(__S(608, __c19, 0)),
+          user: S.NullOr(__S(656, __c20, 16)),
           user_agent: S.NullOr(S.String),
           variant_id: S.NullOr(S.String),
-          verification_checks: S.NullOr(__S(561, __c17, 17)),
+          verification_checks: S.NullOr(__S(657, __c20, 17)),
           voidable: S.Boolean,
           wuid: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "Payment" });
   }
 }
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          amount: S.String,
-          currency: S.String,
-          decimals: S.Number,
-          display_decimals: S.Number,
-        }),
-      ).annotate({ identifier: "Money" });
-  }
-}
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4027,8 +4116,8 @@ function __c19(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          card_present: S.optional(__S(608, __c19, 0)),
-          paypal: S.optional(__S(609, __c19, 1)),
+          card_present: S.optional(__S(672, __c21, 0)),
+          paypal: S.optional(__S(673, __c21, 1)),
           type: S.String,
         }),
       ).annotate({ identifier: "CreatePaymentRequestPaymentMethod" });
@@ -4038,27 +4127,29 @@ function __c19(j: number): any {
           account_id: S.String,
           promo_code: S.optional(S.NullOr(S.String)),
           promo_code_id: S.optional(S.NullOr(S.String)),
-          variant: S.optional(__S(513, __c16, 1)),
+          variant: S.optional(__S(577, __c18, 1)),
           variant_id: S.optional(S.String),
           affiliate_code: S.optional(S.NullOr(S.String)),
+          allow_multiple_free_memberships: S.optional(S.NullOr(S.Boolean)),
           apply_surcharge: S.optional(S.NullOr(S.Boolean)),
           auto_capture_after_minutes: S.optional(S.NullOr(S.Number)),
-          billing_address: S.optional(S.NullOr(__S(640, __c20, 0))),
+          billing_address: S.optional(S.NullOr(__S(704, __c22, 0))),
           capture: S.optional(S.NullOr(S.Boolean)),
           confirmation_token: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           discount: S.optional(S.NullOr(S.Unknown)),
           email: S.optional(S.NullOr(S.String)),
           ip_address: S.optional(S.NullOr(S.String)),
-          line_items: S.optional(__S(641, __c20, 1)),
+          line_items: S.optional(__S(705, __c22, 1)),
           member_id: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(448, __c14, 0))),
+          membership_id: S.optional(S.NullOr(S.String)),
+          metadata: S.optional(S.NullOr(__S(512, __c16, 0))),
           off_session: S.optional(S.NullOr(S.Boolean)),
-          payment_method: S.optional(S.NullOr(__S(610, __c19, 2))),
+          payment_method: S.optional(S.NullOr(__S(674, __c21, 2))),
           payment_method_id: S.optional(S.NullOr(S.String)),
           quote_id: S.optional(S.NullOr(S.String)),
           return_url: S.optional(S.NullOr(S.String)),
           setup_future_usage: S.optional(S.NullOr(S.String)),
-          shipping_address: S.optional(S.NullOr(__S(640, __c20, 0))),
+          shipping_address: S.optional(S.NullOr(__S(704, __c22, 0))),
           statement_descriptor: S.optional(S.NullOr(S.String)),
           idempotency_key: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
@@ -4067,7 +4158,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "CreatePaymentRequest" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4085,7 +4176,7 @@ function __c20(j: number): any {
       return S.Array(S.Unknown);
   }
 }
-function __c21(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4105,7 +4196,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "PaymentPdf" });
   }
 }
-function __c22(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4113,43 +4204,6 @@ function __c22(j: number): any {
           id: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/payments/{id}", code: 200 })),
       ).annotate({ identifier: "GetPaymentRequest" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          payment_id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/payments/{payment_id}/levels_rebate", code: 200 })),
-      ).annotate({ identifier: "GetPaymentLevelsRebateRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          amount: __S(576, __c18, 0),
-          covered_share: S.Number,
-          effective_rate_percentage: S.NullOr(S.Number),
-          level: S.Number,
-          processing_rate_percentage: S.NullOr(S.Number),
-          region: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "PaymentLevelsRebateEstimate" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          amount: S.NullOr(__S(576, __c18, 0)),
-          covered_share: S.NullOr(S.Number),
-          effective_rate_percentage: S.NullOr(S.Number),
-          estimate: S.NullOr(__S(737, __c23, 1)),
-          ineligible_reason: S.NullOr(S.String),
-          level: S.NullOr(S.Number),
-          month_started_at: S.NullOr(S.String),
-          payment_id: S.String,
-          processing_rate_percentage: S.NullOr(S.Number),
-          region: S.NullOr(S.String),
-          status: S.String,
-        }),
-      ).annotate({ identifier: "PaymentLevelsRebate" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

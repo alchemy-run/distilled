@@ -1759,6 +1759,33 @@ export interface CreateProjectResponseLinkCase7 {
   type: CreateProjectResponseLinkCase7Type;
   updatedAt?: number | undefined;
 }
+export type CreateProjectResponseLinkCase8DeployHooksItem =
+  CreateProjectResponseLinkCase0DeployHooksItem;
+export type CreateProjectResponseLinkCase8DeployHooksList =
+  Array<CreateProjectResponseLinkCase0DeployHooksItem>;
+export type CreateProjectResponseLinkCase8Type = "entire";
+export interface CreateProjectResponseLinkCase8 {
+  /** Entire processing-primary repository API base URL. */
+  apiBaseUrl?: string | undefined;
+  /** HTTPS clone URL for Build Container. */
+  cloneUrl?: string | undefined;
+  createdAt?: number | undefined;
+  deployHooks: CreateProjectResponseLinkCase8DeployHooksList;
+  /** Entire clone URL used by `git-remote-entire`. */
+  entireCloneUrl?: string | undefined;
+  gitCredentialId: string;
+  owner: string;
+  /** Entire project id that owns the installation. */
+  ownerId: string;
+  /** Entire web/repository path, e.g. `/et/acme/api`. */
+  path?: string | undefined;
+  productionBranch: string;
+  repo: string;
+  repoId: string;
+  sourceless?: boolean | undefined;
+  type: CreateProjectResponseLinkCase8Type;
+  updatedAt?: number | undefined;
+}
 export type CreateProjectResponseLink =
   | CreateProjectResponseLinkCase0
   | CreateProjectResponseLinkCase1
@@ -1767,7 +1794,8 @@ export type CreateProjectResponseLink =
   | CreateProjectResponseLinkCase4
   | CreateProjectResponseLinkCase5
   | CreateProjectResponseLinkCase6
-  | CreateProjectResponseLinkCase7;
+  | CreateProjectResponseLinkCase7
+  | CreateProjectResponseLinkCase8;
 /** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
 export type CreateProjectResponseMicrofrontendsCase0GroupIdsList = Array<string>;
 export interface CreateProjectResponseMicrofrontendsCase0 {
@@ -5746,6 +5774,33 @@ export interface DeleteProjectAvatarResponseLinkCase7 {
   type: DeleteProjectAvatarResponseLinkCase7Type;
   updatedAt?: number | undefined;
 }
+export type DeleteProjectAvatarResponseLinkCase8DeployHooksItem =
+  CreateProjectResponseLinkCase0DeployHooksItem;
+export type DeleteProjectAvatarResponseLinkCase8DeployHooksList =
+  Array<CreateProjectResponseLinkCase0DeployHooksItem>;
+export type DeleteProjectAvatarResponseLinkCase8Type = "entire";
+export interface DeleteProjectAvatarResponseLinkCase8 {
+  /** Entire processing-primary repository API base URL. */
+  apiBaseUrl?: string | undefined;
+  /** HTTPS clone URL for Build Container. */
+  cloneUrl?: string | undefined;
+  createdAt?: number | undefined;
+  deployHooks: DeleteProjectAvatarResponseLinkCase8DeployHooksList;
+  /** Entire clone URL used by `git-remote-entire`. */
+  entireCloneUrl?: string | undefined;
+  gitCredentialId: string;
+  owner: string;
+  /** Entire project id that owns the installation. */
+  ownerId: string;
+  /** Entire web/repository path, e.g. `/et/acme/api`. */
+  path?: string | undefined;
+  productionBranch: string;
+  repo: string;
+  repoId: string;
+  sourceless?: boolean | undefined;
+  type: DeleteProjectAvatarResponseLinkCase8Type;
+  updatedAt?: number | undefined;
+}
 export type DeleteProjectAvatarResponseLink =
   | DeleteProjectAvatarResponseLinkCase0
   | DeleteProjectAvatarResponseLinkCase1
@@ -5754,7 +5809,8 @@ export type DeleteProjectAvatarResponseLink =
   | DeleteProjectAvatarResponseLinkCase4
   | DeleteProjectAvatarResponseLinkCase5
   | DeleteProjectAvatarResponseLinkCase6
-  | DeleteProjectAvatarResponseLinkCase7;
+  | DeleteProjectAvatarResponseLinkCase7
+  | DeleteProjectAvatarResponseLinkCase8;
 /** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
 export type DeleteProjectAvatarResponseMicrofrontendsCase0GroupIdsList = Array<string>;
 export interface DeleteProjectAvatarResponseMicrofrontendsCase0 {
@@ -10086,6 +10142,33 @@ export interface GetProjectResponseLinkCase7 {
   type: GetProjectResponseLinkCase7Type;
   updatedAt?: number | undefined;
 }
+export type GetProjectResponseLinkCase8DeployHooksItem =
+  CreateProjectResponseLinkCase0DeployHooksItem;
+export type GetProjectResponseLinkCase8DeployHooksList =
+  Array<CreateProjectResponseLinkCase0DeployHooksItem>;
+export type GetProjectResponseLinkCase8Type = "entire";
+export interface GetProjectResponseLinkCase8 {
+  /** Entire processing-primary repository API base URL. */
+  apiBaseUrl?: string | undefined;
+  /** HTTPS clone URL for Build Container. */
+  cloneUrl?: string | undefined;
+  createdAt?: number | undefined;
+  deployHooks: GetProjectResponseLinkCase8DeployHooksList;
+  /** Entire clone URL used by `git-remote-entire`. */
+  entireCloneUrl?: string | undefined;
+  gitCredentialId: string;
+  owner: string;
+  /** Entire project id that owns the installation. */
+  ownerId: string;
+  /** Entire web/repository path, e.g. `/et/acme/api`. */
+  path?: string | undefined;
+  productionBranch: string;
+  repo: string;
+  repoId: string;
+  sourceless?: boolean | undefined;
+  type: GetProjectResponseLinkCase8Type;
+  updatedAt?: number | undefined;
+}
 export type GetProjectResponseLink =
   | GetProjectResponseLinkCase0
   | GetProjectResponseLinkCase1
@@ -10094,7 +10177,8 @@ export type GetProjectResponseLink =
   | GetProjectResponseLinkCase4
   | GetProjectResponseLinkCase5
   | GetProjectResponseLinkCase6
-  | GetProjectResponseLinkCase7;
+  | GetProjectResponseLinkCase7
+  | GetProjectResponseLinkCase8;
 /** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
 export type GetProjectResponseMicrofrontendsCase0GroupIdsList = Array<string>;
 export interface GetProjectResponseMicrofrontendsCase0 {
@@ -13834,6 +13918,33 @@ export interface GetProjectsResponseBodyCase0ItemLinkCase7 {
   type: GetProjectsResponseBodyCase0ItemLinkCase7Type;
   updatedAt?: number | undefined;
 }
+export type GetProjectsResponseBodyCase0ItemLinkCase8DeployHooksItem =
+  CreateProjectResponseLinkCase0DeployHooksItem;
+export type GetProjectsResponseBodyCase0ItemLinkCase8DeployHooksList =
+  Array<CreateProjectResponseLinkCase0DeployHooksItem>;
+export type GetProjectsResponseBodyCase0ItemLinkCase8Type = "entire";
+export interface GetProjectsResponseBodyCase0ItemLinkCase8 {
+  /** Entire processing-primary repository API base URL. */
+  apiBaseUrl?: string | undefined;
+  /** HTTPS clone URL for Build Container. */
+  cloneUrl?: string | undefined;
+  createdAt?: number | undefined;
+  deployHooks: GetProjectsResponseBodyCase0ItemLinkCase8DeployHooksList;
+  /** Entire clone URL used by `git-remote-entire`. */
+  entireCloneUrl?: string | undefined;
+  gitCredentialId: string;
+  owner: string;
+  /** Entire project id that owns the installation. */
+  ownerId: string;
+  /** Entire web/repository path, e.g. `/et/acme/api`. */
+  path?: string | undefined;
+  productionBranch: string;
+  repo: string;
+  repoId: string;
+  sourceless?: boolean | undefined;
+  type: GetProjectsResponseBodyCase0ItemLinkCase8Type;
+  updatedAt?: number | undefined;
+}
 export type GetProjectsResponseBodyCase0ItemLink =
   | GetProjectsResponseBodyCase0ItemLinkCase0
   | GetProjectsResponseBodyCase0ItemLinkCase1
@@ -13842,7 +13953,8 @@ export type GetProjectsResponseBodyCase0ItemLink =
   | GetProjectsResponseBodyCase0ItemLinkCase4
   | GetProjectsResponseBodyCase0ItemLinkCase5
   | GetProjectsResponseBodyCase0ItemLinkCase6
-  | GetProjectsResponseBodyCase0ItemLinkCase7;
+  | GetProjectsResponseBodyCase0ItemLinkCase7
+  | GetProjectsResponseBodyCase0ItemLinkCase8;
 export type GetProjectsResponseBodyCase0ItemNodeVersion =
   | "10.x"
   | "12.x"
@@ -15553,6 +15665,33 @@ export interface GetProjectsResponseBodyCase1ProjectsItemLinkCase7 {
   type: GetProjectsResponseBodyCase1ProjectsItemLinkCase7Type;
   updatedAt?: number | undefined;
 }
+export type GetProjectsResponseBodyCase1ProjectsItemLinkCase8DeployHooksItem =
+  CreateProjectResponseLinkCase0DeployHooksItem;
+export type GetProjectsResponseBodyCase1ProjectsItemLinkCase8DeployHooksList =
+  Array<CreateProjectResponseLinkCase0DeployHooksItem>;
+export type GetProjectsResponseBodyCase1ProjectsItemLinkCase8Type = "entire";
+export interface GetProjectsResponseBodyCase1ProjectsItemLinkCase8 {
+  /** Entire processing-primary repository API base URL. */
+  apiBaseUrl?: string | undefined;
+  /** HTTPS clone URL for Build Container. */
+  cloneUrl?: string | undefined;
+  createdAt?: number | undefined;
+  deployHooks: GetProjectsResponseBodyCase1ProjectsItemLinkCase8DeployHooksList;
+  /** Entire clone URL used by `git-remote-entire`. */
+  entireCloneUrl?: string | undefined;
+  gitCredentialId: string;
+  owner: string;
+  /** Entire project id that owns the installation. */
+  ownerId: string;
+  /** Entire web/repository path, e.g. `/et/acme/api`. */
+  path?: string | undefined;
+  productionBranch: string;
+  repo: string;
+  repoId: string;
+  sourceless?: boolean | undefined;
+  type: GetProjectsResponseBodyCase1ProjectsItemLinkCase8Type;
+  updatedAt?: number | undefined;
+}
 export type GetProjectsResponseBodyCase1ProjectsItemLink =
   | GetProjectsResponseBodyCase1ProjectsItemLinkCase0
   | GetProjectsResponseBodyCase1ProjectsItemLinkCase1
@@ -15561,7 +15700,8 @@ export type GetProjectsResponseBodyCase1ProjectsItemLink =
   | GetProjectsResponseBodyCase1ProjectsItemLinkCase4
   | GetProjectsResponseBodyCase1ProjectsItemLinkCase5
   | GetProjectsResponseBodyCase1ProjectsItemLinkCase6
-  | GetProjectsResponseBodyCase1ProjectsItemLinkCase7;
+  | GetProjectsResponseBodyCase1ProjectsItemLinkCase7
+  | GetProjectsResponseBodyCase1ProjectsItemLinkCase8;
 export type GetProjectsResponseBodyCase1ProjectsItemNodeVersion =
   | "10.x"
   | "12.x"
@@ -17769,6 +17909,33 @@ export interface GetProjectsResponseBodyCase2ProjectsItemLinkCase7 {
   type: GetProjectsResponseBodyCase2ProjectsItemLinkCase7Type;
   updatedAt?: number | undefined;
 }
+export type GetProjectsResponseBodyCase2ProjectsItemLinkCase8DeployHooksItem =
+  CreateProjectResponseLinkCase0DeployHooksItem;
+export type GetProjectsResponseBodyCase2ProjectsItemLinkCase8DeployHooksList =
+  Array<CreateProjectResponseLinkCase0DeployHooksItem>;
+export type GetProjectsResponseBodyCase2ProjectsItemLinkCase8Type = "entire";
+export interface GetProjectsResponseBodyCase2ProjectsItemLinkCase8 {
+  /** Entire processing-primary repository API base URL. */
+  apiBaseUrl?: string | undefined;
+  /** HTTPS clone URL for Build Container. */
+  cloneUrl?: string | undefined;
+  createdAt?: number | undefined;
+  deployHooks: GetProjectsResponseBodyCase2ProjectsItemLinkCase8DeployHooksList;
+  /** Entire clone URL used by `git-remote-entire`. */
+  entireCloneUrl?: string | undefined;
+  gitCredentialId: string;
+  owner: string;
+  /** Entire project id that owns the installation. */
+  ownerId: string;
+  /** Entire web/repository path, e.g. `/et/acme/api`. */
+  path?: string | undefined;
+  productionBranch: string;
+  repo: string;
+  repoId: string;
+  sourceless?: boolean | undefined;
+  type: GetProjectsResponseBodyCase2ProjectsItemLinkCase8Type;
+  updatedAt?: number | undefined;
+}
 export type GetProjectsResponseBodyCase2ProjectsItemLink =
   | GetProjectsResponseBodyCase2ProjectsItemLinkCase0
   | GetProjectsResponseBodyCase2ProjectsItemLinkCase1
@@ -17777,7 +17944,8 @@ export type GetProjectsResponseBodyCase2ProjectsItemLink =
   | GetProjectsResponseBodyCase2ProjectsItemLinkCase4
   | GetProjectsResponseBodyCase2ProjectsItemLinkCase5
   | GetProjectsResponseBodyCase2ProjectsItemLinkCase6
-  | GetProjectsResponseBodyCase2ProjectsItemLinkCase7;
+  | GetProjectsResponseBodyCase2ProjectsItemLinkCase7
+  | GetProjectsResponseBodyCase2ProjectsItemLinkCase8;
 /** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
 export type GetProjectsResponseBodyCase2ProjectsItemMicrofrontendsCase0GroupIdsList = Array<string>;
 export interface GetProjectsResponseBodyCase2ProjectsItemMicrofrontendsCase0 {
@@ -22642,6 +22810,33 @@ export interface UpdateMicrofrontendsResponseLinkCase7 {
   type: UpdateMicrofrontendsResponseLinkCase7Type;
   updatedAt?: number | undefined;
 }
+export type UpdateMicrofrontendsResponseLinkCase8DeployHooksItem =
+  CreateProjectResponseLinkCase0DeployHooksItem;
+export type UpdateMicrofrontendsResponseLinkCase8DeployHooksList =
+  Array<CreateProjectResponseLinkCase0DeployHooksItem>;
+export type UpdateMicrofrontendsResponseLinkCase8Type = "entire";
+export interface UpdateMicrofrontendsResponseLinkCase8 {
+  /** Entire processing-primary repository API base URL. */
+  apiBaseUrl?: string | undefined;
+  /** HTTPS clone URL for Build Container. */
+  cloneUrl?: string | undefined;
+  createdAt?: number | undefined;
+  deployHooks: UpdateMicrofrontendsResponseLinkCase8DeployHooksList;
+  /** Entire clone URL used by `git-remote-entire`. */
+  entireCloneUrl?: string | undefined;
+  gitCredentialId: string;
+  owner: string;
+  /** Entire project id that owns the installation. */
+  ownerId: string;
+  /** Entire web/repository path, e.g. `/et/acme/api`. */
+  path?: string | undefined;
+  productionBranch: string;
+  repo: string;
+  repoId: string;
+  sourceless?: boolean | undefined;
+  type: UpdateMicrofrontendsResponseLinkCase8Type;
+  updatedAt?: number | undefined;
+}
 export type UpdateMicrofrontendsResponseLink =
   | UpdateMicrofrontendsResponseLinkCase0
   | UpdateMicrofrontendsResponseLinkCase1
@@ -22650,7 +22845,8 @@ export type UpdateMicrofrontendsResponseLink =
   | UpdateMicrofrontendsResponseLinkCase4
   | UpdateMicrofrontendsResponseLinkCase5
   | UpdateMicrofrontendsResponseLinkCase6
-  | UpdateMicrofrontendsResponseLinkCase7;
+  | UpdateMicrofrontendsResponseLinkCase7
+  | UpdateMicrofrontendsResponseLinkCase8;
 /** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
 export type UpdateMicrofrontendsResponseMicrofrontendsCase0GroupIdsList = Array<string>;
 export interface UpdateMicrofrontendsResponseMicrofrontendsCase0 {
@@ -25662,6 +25858,7 @@ export interface UpdateProjectRequest {
   teamId?: string | undefined;
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
+  /** Specifies if Vercel adds System Environment Variables to builds and deployments of the project. A new project starts with `true`. */
   autoExposeSystemEnvs?: boolean | undefined;
   autoAssignCustomDomains?: boolean | undefined;
   autoAssignCustomDomainsUpdatedBy?: string | undefined;
@@ -26880,6 +27077,33 @@ export interface UpdateProjectResponseLinkCase7 {
   type: UpdateProjectResponseLinkCase7Type;
   updatedAt?: number | undefined;
 }
+export type UpdateProjectResponseLinkCase8DeployHooksItem =
+  CreateProjectResponseLinkCase0DeployHooksItem;
+export type UpdateProjectResponseLinkCase8DeployHooksList =
+  Array<CreateProjectResponseLinkCase0DeployHooksItem>;
+export type UpdateProjectResponseLinkCase8Type = "entire";
+export interface UpdateProjectResponseLinkCase8 {
+  /** Entire processing-primary repository API base URL. */
+  apiBaseUrl?: string | undefined;
+  /** HTTPS clone URL for Build Container. */
+  cloneUrl?: string | undefined;
+  createdAt?: number | undefined;
+  deployHooks: UpdateProjectResponseLinkCase8DeployHooksList;
+  /** Entire clone URL used by `git-remote-entire`. */
+  entireCloneUrl?: string | undefined;
+  gitCredentialId: string;
+  owner: string;
+  /** Entire project id that owns the installation. */
+  ownerId: string;
+  /** Entire web/repository path, e.g. `/et/acme/api`. */
+  path?: string | undefined;
+  productionBranch: string;
+  repo: string;
+  repoId: string;
+  sourceless?: boolean | undefined;
+  type: UpdateProjectResponseLinkCase8Type;
+  updatedAt?: number | undefined;
+}
 export type UpdateProjectResponseLink =
   | UpdateProjectResponseLinkCase0
   | UpdateProjectResponseLinkCase1
@@ -26888,7 +27112,8 @@ export type UpdateProjectResponseLink =
   | UpdateProjectResponseLinkCase4
   | UpdateProjectResponseLinkCase5
   | UpdateProjectResponseLinkCase6
-  | UpdateProjectResponseLinkCase7;
+  | UpdateProjectResponseLinkCase7
+  | UpdateProjectResponseLinkCase8;
 /** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
 export type UpdateProjectResponseMicrofrontendsCase0GroupIdsList = Array<string>;
 export interface UpdateProjectResponseMicrofrontendsCase0 {
@@ -30512,6 +30737,33 @@ export interface UploadProjectAvatarResponseLinkCase7 {
   type: UploadProjectAvatarResponseLinkCase7Type;
   updatedAt?: number | undefined;
 }
+export type UploadProjectAvatarResponseLinkCase8DeployHooksItem =
+  CreateProjectResponseLinkCase0DeployHooksItem;
+export type UploadProjectAvatarResponseLinkCase8DeployHooksList =
+  Array<CreateProjectResponseLinkCase0DeployHooksItem>;
+export type UploadProjectAvatarResponseLinkCase8Type = "entire";
+export interface UploadProjectAvatarResponseLinkCase8 {
+  /** Entire processing-primary repository API base URL. */
+  apiBaseUrl?: string | undefined;
+  /** HTTPS clone URL for Build Container. */
+  cloneUrl?: string | undefined;
+  createdAt?: number | undefined;
+  deployHooks: UploadProjectAvatarResponseLinkCase8DeployHooksList;
+  /** Entire clone URL used by `git-remote-entire`. */
+  entireCloneUrl?: string | undefined;
+  gitCredentialId: string;
+  owner: string;
+  /** Entire project id that owns the installation. */
+  ownerId: string;
+  /** Entire web/repository path, e.g. `/et/acme/api`. */
+  path?: string | undefined;
+  productionBranch: string;
+  repo: string;
+  repoId: string;
+  sourceless?: boolean | undefined;
+  type: UploadProjectAvatarResponseLinkCase8Type;
+  updatedAt?: number | undefined;
+}
 export type UploadProjectAvatarResponseLink =
   | UploadProjectAvatarResponseLinkCase0
   | UploadProjectAvatarResponseLinkCase1
@@ -30520,7 +30772,8 @@ export type UploadProjectAvatarResponseLink =
   | UploadProjectAvatarResponseLinkCase4
   | UploadProjectAvatarResponseLinkCase5
   | UploadProjectAvatarResponseLinkCase6
-  | UploadProjectAvatarResponseLinkCase7;
+  | UploadProjectAvatarResponseLinkCase7
+  | UploadProjectAvatarResponseLinkCase8;
 /** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
 export type UploadProjectAvatarResponseMicrofrontendsCase0GroupIdsList = Array<string>;
 export interface UploadProjectAvatarResponseMicrofrontendsCase0 {
@@ -33026,7 +33279,7 @@ export type AddProjectDomainError =
   | NotFound
   | Conflict
   | VercelOpError;
-/** Add a domain to a project Add a domain to the project by passing its domain name and by specifying the project by either passing the project `id` or `name` in the URL. If the domain is not yet verified to be used on this project, the request will return `verified = false`, and the domain will need to be verified according to the `verification` challenge via `POST /projects/:idOrName/domains/:domain/verify`. If the domain already exists on the project, the request will fail with a `400` status code. */
+/** Add a domain to a project Add a domain to the project by passing its domain name and by specifying the project by either passing the project `id` or `name` in the URL. If the domain is not yet verified to be used on this project, the request will return `verified = false`, and the domain will need to be verified according to the `verification` challenge via `POST /projects/:idOrName/domains/:domain/verify`. If the domain already exists on the project, the request will fail with a `409` status code. */
 export const addProjectDomain: API.OperationMethod<
   AddProjectDomainRequest,
   AddProjectDomainResponse,
@@ -33179,7 +33432,7 @@ export const deleteProject: API.OperationMethod<
 }));
 
 export type DeleteProjectAvatarError = BadRequest | Forbidden | NotFound | VercelOpError;
-/** Delete a project avatar Remove the avatar of the project identified by `idOrName`. Deletes the chosen avatar field so the next production deploy can run auto-detection again. Does not delete the stored image. */
+/** Delete a project avatar Remove the avatar of the project identified by `idOrName`. By default, removes both light and dark variants. An explicit colorScheme removes only that variant. The next production deploy can run auto-detection again. Does not delete the stored image. */
 export const deleteProjectAvatar: API.OperationMethod<
   DeleteProjectAvatarRequest,
   DeleteProjectAvatarResponse,
@@ -33636,7 +33889,7 @@ export const updateProjectsByProjectIdRollbackByDeploymentIdUpdateDescription: A
 }));
 
 export type UploadProjectAvatarError = BadRequest | Forbidden | NotFound | VercelOpError;
-/** Upload a project avatar Upload an image as the avatar of the project identified by `idOrName`. The request body is the raw bytes of a JPG, PNG, or SVG image; the `Content-Type` header must declare which. SVG payloads are sanitized and optimized server-side before storage. The final SHA-1 of the stored bytes becomes the project's `avatar` value. The actual upload pipeline (validation, sanitization, S3 write, conditional `updateProject`, and event emission) lives in the shared `@api/project-avatar-upload` helper so it can be reused by background workers. */
+/** Upload a project avatar Upload an image as the avatar of the project identified by `idOrName`. The request body is the raw bytes of a JPG, PNG, or SVG image; the `Content-Type` header must declare which. SVG payloads are sanitized and optimized server-side before storage. The final SHA-1 of the stored bytes becomes the project's `avatar` value. By default, also clears `avatarDarkMode` so the uploaded image is used in both themes until a later deployment detects a dark icon. An explicit colorScheme updates only that variant. The actual upload pipeline (validation, sanitization, S3 write, conditional `updateProject`, and event emission) lives in the shared `@api/project-avatar-upload` helper so it can be reused by background workers. */
 export const uploadProjectAvatar: API.OperationMethod<
   UploadProjectAvatarRequest,
   UploadProjectAvatarResponse,

@@ -91,7 +91,7 @@ export class UnprocessableEntity
 }
 
 /** The AI agent that handles an AI chat. */
-export type AiChatAgentIdentifiers = "general" | "support";
+export type AiChatAgentIdentifiers = "general" | "support" | "automation_editor" | "customer_agent";
 /** Input for an attachment */
 export interface CreateAiChatRequestMessageAttachmentsItem {
   /** The ID of an existing file object. */

@@ -454,6 +454,8 @@ export type ApikeyRequestRequestScopesItem =
   | "account";
 /** Optional permissions for the new key; `read` is always included. Shown to the account holder on the approval page, and the key gets exactly these. Leave out for a full-access key. Ask for the least you need, e.g. ["dns"] for a DNS updater. The account holder may grant less than you ask for (never more), so check `/ping` (`scopes`) once you have the key. Sandbox keys (`sandbox: true`) get exactly the scopes asked for, echoed in the response as `scopes`, so you can test a restricted key before asking for a real one. */
 export type ApikeyRequestRequestScopesList = Array<ApikeyRequestRequestScopesItem | (string & {})>;
+/** Optional domains to limit the new key to, the same restriction as a key's domain list on the website. The key can only read or change these domains and gets `DOMAIN_NOT_ALLOWED` for any other; `/domain/listAll` lists only these. Leave out for a key that can use every domain. Shown to the account holder on the approval page, who can drop any of them (never add) and is refused domains that are not in their account; if you leave it out they can still choose to limit the key to domains they pick. So check `domains` on `/apikey/retrieve` or `/ping` once you have the key. A comma or space separated string is also accepted. Domains in the account still need API access turned on (individually or with Opt In All Domains); the approval page offers to turn it on for the domains being granted. */
+export type ApikeyRequestRequestDomainsList = Array<string>;
 export interface ApikeyRequestRequest {
   /** Human-readable name for the application/integration requesting access. Optional but strongly recommended: it is shown to the account holder on the approval screen so they know what they're granting access to. If omitted, the approval page shows "No application name was provided." */
   name?: string | undefined;
@@ -467,9 +469,13 @@ export interface ApikeyRequestRequest {
   returnUrl?: string | undefined;
   /** Optional permissions for the new key; `read` is always included. Shown to the account holder on the approval page, and the key gets exactly these. Leave out for a full-access key. Ask for the least you need, e.g. ["dns"] for a DNS updater. The account holder may grant less than you ask for (never more), so check `/ping` (`scopes`) once you have the key. Sandbox keys (`sandbox: true`) get exactly the scopes asked for, echoed in the response as `scopes`, so you can test a restricted key before asking for a real one. */
   scopes?: ApikeyRequestRequestScopesList | undefined;
+  /** Optional domains to limit the new key to, the same restriction as a key's domain list on the website. The key can only read or change these domains and gets `DOMAIN_NOT_ALLOWED` for any other; `/domain/listAll` lists only these. Leave out for a key that can use every domain. Shown to the account holder on the approval page, who can drop any of them (never add) and is refused domains that are not in their account; if you leave it out they can still choose to limit the key to domains they pick. So check `domains` on `/apikey/retrieve` or `/ping` once you have the key. A comma or space separated string is also accepted. Domains in the account still need API access turned on (individually or with Opt In All Domains); the approval page offers to turn it on for the domains being granted. */
+  domains?: ApikeyRequestRequestDomainsList | undefined;
 }
 /** Which delivery flow this request uses. 'pkce' when a codeChallenge was supplied (the secret is returned once via /apikey/retrieve to the verifier holder); 'legacy' otherwise (the secret is shown only in the browser). */
 export type ApikeyRequestResponseDeliveryMode = "legacy" | "pkce";
+/** The domains the request asks the key to be limited to, or ["all"] for every domain. The account holder may narrow this at approval. */
+export type ApikeyRequestResponseDomainsList = Array<string>;
 export interface ApikeyRequestResponse {
   status?: string | undefined;
   /** Token used to poll `/apikey/retrieve` to check approval status. */
@@ -482,6 +488,8 @@ export interface ApikeyRequestResponse {
   deliveryMode?: ApikeyRequestResponseDeliveryMode | undefined;
   /** Human-readable instructions */
   message?: string | undefined;
+  /** The domains the request asks the key to be limited to, or ["all"] for every domain. The account holder may narrow this at approval. */
+  domains?: ApikeyRequestResponseDomainsList | undefined;
 }
 export interface ApikeyRevokeShareRequest {
   id: number;
@@ -2098,6 +2106,10 @@ export interface GetApikeyRequest {
   codeVerifier?: string | undefined;
 }
 export type GetApikeyResponseStatus = "SUCCESS" | "PENDING" | "ERROR";
+/** Once approved: the permissions the key was actually given, or ["full"]. May be narrower than requested. */
+export type GetApikeyResponseScopesList = Array<string>;
+/** Once approved: the domains the key was actually limited to, or ["all"]. May be narrower than requested, or set when none was requested. */
+export type GetApikeyResponseDomainsList = Array<string>;
 export interface GetApikeyResponse {
   status?: GetApikeyResponseStatus | undefined;
   /** The approved public API key. Present only when status is SUCCESS. */
@@ -2107,6 +2119,10 @@ export interface GetApikeyResponse {
   message?: string | undefined;
   /** Machine-readable error code. Present when status is ERROR. */
   code?: string | undefined;
+  /** Once approved: the permissions the key was actually given, or ["full"]. May be narrower than requested. */
+  scopes?: GetApikeyResponseScopesList | undefined;
+  /** Once approved: the domains the key was actually limited to, or ["all"]. May be narrower than requested, or set when none was requested. */
+  domains?: GetApikeyResponseDomainsList | undefined;
 }
 export interface GetApikeyShareRequest {}
 export type GetApikeyShareResponseSharesItemStatus =
@@ -3844,6 +3860,8 @@ export type MockEndpointResponse = unknown;
 export interface PingRequest {}
 /** The key's permission scopes, or ["full"] for full access. Present when valid credentials were supplied */
 export type PingResponseScopesList = Array<string>;
+/** The domains the key may use, or ["all"]. Present when valid credentials were supplied */
+export type PingResponseDomainsList = Array<string>;
 export interface PingResponse {
   status: string;
   /** The caller's public IP address */
@@ -3856,6 +3874,8 @@ export interface PingResponse {
   account?: string | undefined;
   /** The key's permission scopes, or ["full"] for full access. Present when valid credentials were supplied */
   scopes?: PingResponseScopesList | undefined;
+  /** The domains the key may use, or ["all"]. Present when valid credentials were supplied */
+  domains?: PingResponseDomainsList | undefined;
 }
 export interface PostIpRequest {}
 export interface PreviewCloudflareRequest {
@@ -4563,8 +4583,8 @@ export const accountVerifyEmailConfirm: API.OperationMethod<
   AccountVerifyEmailConfirmError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c156, 0) as any as S.Schema<AccountVerifyEmailConfirmRequest>,
-  output: __S(2497, __c156, 1) as any as S.Schema<AccountVerifyEmailConfirmResponse>,
+  input: __S(2480, __c155, 0) as any as S.Schema<AccountVerifyEmailConfirmRequest>,
+  output: __S(2481, __c155, 1) as any as S.Schema<AccountVerifyEmailConfirmResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -4581,8 +4601,8 @@ export const accountVerifyEmailSend: API.OperationMethod<
   AccountVerifyEmailSendError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2800, __c175, 0) as any as S.Schema<AccountVerifyEmailSendRequest>,
-  output: __S(2801, __c175, 1) as any as S.Schema<AccountVerifyEmailSendResponse>,
+  input: __S(2784, __c174, 0) as any as S.Schema<AccountVerifyEmailSendRequest>,
+  output: __S(2785, __c174, 1) as any as S.Schema<AccountVerifyEmailSendResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -4599,8 +4619,8 @@ export const accountVerifyPhoneConfirm: API.OperationMethod<
   AccountVerifyPhoneConfirmError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3024, __c189, 0) as any as S.Schema<AccountVerifyPhoneConfirmRequest>,
-  output: __S(3025, __c189, 1) as any as S.Schema<AccountVerifyPhoneConfirmResponse>,
+  input: __S(3008, __c188, 0) as any as S.Schema<AccountVerifyPhoneConfirmRequest>,
+  output: __S(3009, __c188, 1) as any as S.Schema<AccountVerifyPhoneConfirmResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -4617,8 +4637,8 @@ export const accountVerifyPhoneSend: API.OperationMethod<
   AccountVerifyPhoneSendError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3248, __c203, 0) as any as S.Schema<AccountVerifyPhoneSendRequest>,
-  output: __S(3249, __c203, 1) as any as S.Schema<AccountVerifyPhoneSendResponse>,
+  input: __S(3232, __c202, 0) as any as S.Schema<AccountVerifyPhoneSendRequest>,
+  output: __S(3233, __c202, 1) as any as S.Schema<AccountVerifyPhoneSendResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -4635,8 +4655,8 @@ export const ansAdvance: API.OperationMethod<
   AnsAdvanceError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c216, 0) as any as S.Schema<AnsAdvanceRequest>,
-  output: __S(3457, __c216, 1) as any as S.Schema<AnsAdvanceResponse>,
+  input: __S(3440, __c215, 0) as any as S.Schema<AnsAdvanceRequest>,
+  output: __S(3441, __c215, 1) as any as S.Schema<AnsAdvanceResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -4653,8 +4673,8 @@ export const ansCertificates: API.OperationMethod<
   AnsCertificatesError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c232, 0) as any as S.Schema<AnsCertificatesRequest>,
-  output: __S(3715, __c232, 3) as any as S.Schema<AnsCertificatesResponse>,
+  input: __S(3696, __c231, 0) as any as S.Schema<AnsCertificatesRequest>,
+  output: __S(3699, __c231, 3) as any as S.Schema<AnsCertificatesResponse>,
   errors: [NotFound],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -4707,8 +4727,8 @@ export const ansListAll: API.OperationMethod<
   AnsListAllError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<AnsListAllRequest>,
-  output: __S(529, __c33, 1) as any as S.Schema<AnsListResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<AnsListAllRequest>,
+  output: __S(513, __c32, 1) as any as S.Schema<AnsListResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -4725,8 +4745,8 @@ export const ansListAllGet: API.OperationMethod<
   AnsListAllGetError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<AnsListAllGetRequest>,
-  output: __S(529, __c33, 1) as any as S.Schema<AnsListResponse>,
+  input: __S(736, __c46, 0) as any as S.Schema<AnsListAllGetRequest>,
+  output: __S(513, __c32, 1) as any as S.Schema<AnsListResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -4743,8 +4763,8 @@ export const ansRotateIdentity: API.OperationMethod<
   AnsRotateIdentityError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<AnsRotateIdentityRequest>,
-  output: __S(947, __c59, 3) as any as S.Schema<AnsRotateIdentityResponse>,
+  input: __S(928, __c58, 0) as any as S.Schema<AnsRotateIdentityRequest>,
+  output: __S(931, __c58, 3) as any as S.Schema<AnsRotateIdentityResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -4761,8 +4781,8 @@ export const ansVerifyArtifact: API.OperationMethod<
   AnsVerifyArtifactError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c70, 0) as any as S.Schema<AnsVerifyArtifactRequest>,
-  output: __S(1121, __c70, 1) as any as S.Schema<AnsVerifyArtifactResponse>,
+  input: __S(1104, __c69, 0) as any as S.Schema<AnsVerifyArtifactRequest>,
+  output: __S(1105, __c69, 1) as any as S.Schema<AnsVerifyArtifactResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -4779,8 +4799,8 @@ export const ansVerifyHost: API.OperationMethod<
   AnsVerifyHostError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c84, 0) as any as S.Schema<AnsVerifyHostRequest>,
-  output: __S(1349, __c84, 5) as any as S.Schema<AnsVerifyHostResponse>,
+  input: __S(1328, __c83, 0) as any as S.Schema<AnsVerifyHostRequest>,
+  output: __S(1333, __c83, 5) as any as S.Schema<AnsVerifyHostResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -4797,8 +4817,8 @@ export const ansVerifyManifest: API.OperationMethod<
   AnsVerifyManifestError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1552, __c97, 0) as any as S.Schema<AnsVerifyManifestRequest>,
-  output: __S(1559, __c97, 7) as any as S.Schema<AnsVerifyManifestResponse>,
+  input: __S(1536, __c96, 0) as any as S.Schema<AnsVerifyManifestRequest>,
+  output: __S(1543, __c96, 7) as any as S.Schema<AnsVerifyManifestResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -4815,8 +4835,8 @@ export const apikeyRequest: API.OperationMethod<
   ApikeyRequestError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1745, __c109, 1) as any as S.Schema<ApikeyRequestRequest>,
-  output: __S(1746, __c109, 2) as any as S.Schema<ApikeyRequestResponse>,
+  input: __S(1729, __c108, 1) as any as S.Schema<ApikeyRequestRequest>,
+  output: __S(1730, __c108, 2) as any as S.Schema<ApikeyRequestResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -4833,8 +4853,8 @@ export const apikeyRevokeShare: API.OperationMethod<
   ApikeyRevokeShareError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c120, 0) as any as S.Schema<ApikeyRevokeShareRequest>,
-  output: __S(1921, __c120, 1) as any as S.Schema<ApikeyRevokeShareResponse>,
+  input: __S(1904, __c119, 0) as any as S.Schema<ApikeyRevokeShareRequest>,
+  output: __S(1905, __c119, 1) as any as S.Schema<ApikeyRevokeShareResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -4851,8 +4871,8 @@ export const apikeyShares: API.OperationMethod<
   ApikeySharesError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2096, __c131, 0) as any as S.Schema<ApikeySharesRequest>,
-  output: __S(2114, __c132, 2) as any as S.Schema<ApikeySharesResponse>,
+  input: __S(2080, __c130, 0) as any as S.Schema<ApikeySharesRequest>,
+  output: __S(2098, __c131, 2) as any as S.Schema<ApikeySharesResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -4869,8 +4889,8 @@ export const bulkDomainCheckDomain: API.OperationMethod<
   BulkDomainCheckDomainError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2128, __c133, 0) as any as S.Schema<BulkDomainCheckDomainRequest>,
-  output: __S(2129, __c133, 1) as any as S.Schema<BulkDomainCheckDomainResponse>,
+  input: __S(2112, __c132, 0) as any as S.Schema<BulkDomainCheckDomainRequest>,
+  output: __S(2113, __c132, 1) as any as S.Schema<BulkDomainCheckDomainResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -4887,8 +4907,8 @@ export const checkAns: API.OperationMethod<
   CheckAnsError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c136, 0) as any as S.Schema<CheckAnsRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<AnsCheckResponse>,
+  input: __S(2160, __c135, 0) as any as S.Schema<CheckAnsRequest>,
+  output: __S(2176, __c136, 0) as any as S.Schema<AnsCheckResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -4905,8 +4925,8 @@ export const claimApikey: API.OperationMethod<
   ClaimApikeyError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c138, 0) as any as S.Schema<ClaimApikeyRequest>,
-  output: __S(2209, __c138, 1) as any as S.Schema<ClaimApikeyResponse>,
+  input: __S(2192, __c137, 0) as any as S.Schema<ClaimApikeyRequest>,
+  output: __S(2193, __c137, 1) as any as S.Schema<ClaimApikeyResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -4923,8 +4943,8 @@ export const closeoutBuy: API.OperationMethod<
   CloseoutBuyError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2224, __c139, 0) as any as S.Schema<CloseoutBuyRequest>,
-  output: __S(2225, __c139, 1) as any as S.Schema<CloseoutBuyResponse>,
+  input: __S(2208, __c138, 0) as any as S.Schema<CloseoutBuyRequest>,
+  output: __S(2209, __c138, 1) as any as S.Schema<CloseoutBuyResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -4941,8 +4961,8 @@ export const cloudflareCreateRecord: API.OperationMethod<
   CloudflareCreateRecordError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c140, 0) as any as S.Schema<CloudflareCreateRecordRequest>,
-  output: __S(2256, __c141, 0) as any as S.Schema<CloudflareCreateRecordResponse>,
+  input: __S(2224, __c139, 0) as any as S.Schema<CloudflareCreateRecordRequest>,
+  output: __S(2240, __c140, 0) as any as S.Schema<CloudflareCreateRecordResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -4959,8 +4979,8 @@ export const cloudflareDeleteRecord: API.OperationMethod<
   CloudflareDeleteRecordError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c142, 0) as any as S.Schema<CloudflareDeleteRecordRequest>,
-  output: __S(2256, __c141, 0) as any as S.Schema<CloudflareDeleteRecordResponse>,
+  input: __S(2256, __c141, 0) as any as S.Schema<CloudflareDeleteRecordRequest>,
+  output: __S(2240, __c140, 0) as any as S.Schema<CloudflareDeleteRecordResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -4977,8 +4997,8 @@ export const cloudflareEditRecord: API.OperationMethod<
   CloudflareEditRecordError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2288, __c143, 0) as any as S.Schema<CloudflareEditRecordRequest>,
-  output: __S(2256, __c141, 0) as any as S.Schema<CloudflareEditRecordResponse>,
+  input: __S(2272, __c142, 0) as any as S.Schema<CloudflareEditRecordRequest>,
+  output: __S(2240, __c140, 0) as any as S.Schema<CloudflareEditRecordResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -4995,8 +5015,8 @@ export const cloudflareGetConnection: API.OperationMethod<
   CloudflareGetConnectionError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c144, 0) as any as S.Schema<CloudflareGetConnectionRequest>,
-  output: __S(2256, __c141, 0) as any as S.Schema<CloudflareGetConnectionResponse>,
+  input: __S(2288, __c143, 0) as any as S.Schema<CloudflareGetConnectionRequest>,
+  output: __S(2240, __c140, 0) as any as S.Schema<CloudflareGetConnectionResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5013,8 +5033,8 @@ export const cloudflareGetQueue: API.OperationMethod<
   CloudflareGetQueueError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2320, __c145, 0) as any as S.Schema<CloudflareGetQueueRequest>,
-  output: __S(2256, __c141, 0) as any as S.Schema<CloudflareGetQueueResponse>,
+  input: __S(2304, __c144, 0) as any as S.Schema<CloudflareGetQueueRequest>,
+  output: __S(2240, __c140, 0) as any as S.Schema<CloudflareGetQueueResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5031,8 +5051,8 @@ export const cloudflareGetRecords: API.OperationMethod<
   CloudflareGetRecordsError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c146, 0) as any as S.Schema<CloudflareGetRecordsRequest>,
-  output: __S(2256, __c141, 0) as any as S.Schema<CloudflareGetRecordsResponse>,
+  input: __S(2320, __c145, 0) as any as S.Schema<CloudflareGetRecordsRequest>,
+  output: __S(2240, __c140, 0) as any as S.Schema<CloudflareGetRecordsResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5049,8 +5069,8 @@ export const cloudflareGetZone: API.OperationMethod<
   CloudflareGetZoneError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2352, __c147, 0) as any as S.Schema<CloudflareGetZoneRequest>,
-  output: __S(2256, __c141, 0) as any as S.Schema<CloudflareGetZoneResponse>,
+  input: __S(2336, __c146, 0) as any as S.Schema<CloudflareGetZoneRequest>,
+  output: __S(2240, __c140, 0) as any as S.Schema<CloudflareGetZoneResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5067,8 +5087,8 @@ export const cloudflareGetZoneSettings: API.OperationMethod<
   CloudflareGetZoneSettingsError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c148, 0) as any as S.Schema<CloudflareGetZoneSettingsRequest>,
-  output: __S(2256, __c141, 0) as any as S.Schema<CloudflareGetZoneSettingsResponse>,
+  input: __S(2352, __c147, 0) as any as S.Schema<CloudflareGetZoneSettingsRequest>,
+  output: __S(2240, __c140, 0) as any as S.Schema<CloudflareGetZoneSettingsResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5085,8 +5105,8 @@ export const cloudflareInventory: API.OperationMethod<
   CloudflareInventoryError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2384, __c149, 0) as any as S.Schema<CloudflareInventoryRequest>,
-  output: __S(2256, __c141, 0) as any as S.Schema<CloudflareInventoryResponse>,
+  input: __S(2368, __c148, 0) as any as S.Schema<CloudflareInventoryRequest>,
+  output: __S(2240, __c140, 0) as any as S.Schema<CloudflareInventoryResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5103,8 +5123,8 @@ export const cloudflareRollback: API.OperationMethod<
   CloudflareRollbackError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c150, 0) as any as S.Schema<CloudflareRollbackRequest>,
-  output: __S(2256, __c141, 0) as any as S.Schema<CloudflareRollbackResponse>,
+  input: __S(2384, __c149, 0) as any as S.Schema<CloudflareRollbackRequest>,
+  output: __S(2240, __c140, 0) as any as S.Schema<CloudflareRollbackResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5121,8 +5141,8 @@ export const cloudflareSetProxy: API.OperationMethod<
   CloudflareSetProxyError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2416, __c151, 0) as any as S.Schema<CloudflareSetProxyRequest>,
-  output: __S(2256, __c141, 0) as any as S.Schema<CloudflareSetProxyResponse>,
+  input: __S(2400, __c150, 0) as any as S.Schema<CloudflareSetProxyRequest>,
+  output: __S(2240, __c140, 0) as any as S.Schema<CloudflareSetProxyResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5139,8 +5159,8 @@ export const cloudflareSetZoneSettings: API.OperationMethod<
   CloudflareSetZoneSettingsError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c152, 0) as any as S.Schema<CloudflareSetZoneSettingsRequest>,
-  output: __S(2256, __c141, 0) as any as S.Schema<CloudflareSetZoneSettingsResponse>,
+  input: __S(2416, __c151, 0) as any as S.Schema<CloudflareSetZoneSettingsRequest>,
+  output: __S(2240, __c140, 0) as any as S.Schema<CloudflareSetZoneSettingsResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5157,8 +5177,8 @@ export const connectCloudflare: API.OperationMethod<
   ConnectCloudflareError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2448, __c153, 0) as any as S.Schema<ConnectCloudflareRequest>,
-  output: __S(2256, __c141, 0) as any as S.Schema<ConnectCloudflareResponse>,
+  input: __S(2432, __c152, 0) as any as S.Schema<ConnectCloudflareRequest>,
+  output: __S(2240, __c140, 0) as any as S.Schema<ConnectCloudflareResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5175,8 +5195,8 @@ export const createAccountInvite: API.OperationMethod<
   CreateAccountInviteError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c154, 0) as any as S.Schema<CreateAccountInviteRequest>,
-  output: __S(2465, __c154, 1) as any as S.Schema<CreateAccountInviteResponse>,
+  input: __S(2448, __c153, 0) as any as S.Schema<CreateAccountInviteRequest>,
+  output: __S(2449, __c153, 1) as any as S.Schema<CreateAccountInviteResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5193,8 +5213,8 @@ export const createDns: API.OperationMethod<
   CreateDnsError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2480, __c155, 0) as any as S.Schema<CreateDnsRequest>,
-  output: __S(2481, __c155, 1) as any as S.Schema<CreateDnsResponse>,
+  input: __S(2464, __c154, 0) as any as S.Schema<CreateDnsRequest>,
+  output: __S(2465, __c154, 1) as any as S.Schema<CreateDnsResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5211,8 +5231,8 @@ export const createDomain: API.OperationMethod<
   CreateDomainError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2512, __c157, 0) as any as S.Schema<CreateDomainRequest>,
-  output: __S(2513, __c157, 1) as any as S.Schema<CreateDomainResponse2>,
+  input: __S(2496, __c156, 0) as any as S.Schema<CreateDomainRequest>,
+  output: __S(2497, __c156, 1) as any as S.Schema<CreateDomainResponse2>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5229,8 +5249,8 @@ export const createHosting: API.OperationMethod<
   CreateHostingError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c158, 0) as any as S.Schema<CreateHostingRequest>,
-  output: __S(2530, __c158, 2) as any as S.Schema<CreateHostingResponse>,
+  input: __S(2512, __c157, 0) as any as S.Schema<CreateHostingRequest>,
+  output: __S(2514, __c157, 2) as any as S.Schema<CreateHostingResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5247,8 +5267,8 @@ export const createLinkInBio: API.OperationMethod<
   CreateLinkInBioError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c160, 0) as any as S.Schema<CreateLinkInBioRequest>,
-  output: __S(2592, __c162, 0) as any as S.Schema<LinkInBioResponse>,
+  input: __S(2544, __c159, 0) as any as S.Schema<CreateLinkInBioRequest>,
+  output: __S(2576, __c161, 0) as any as S.Schema<LinkInBioResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5265,8 +5285,8 @@ export const createWebhook: API.OperationMethod<
   CreateWebhookError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2608, __c163, 0) as any as S.Schema<CreateWebhookRequest>,
-  output: __S(2640, __c165, 0) as any as S.Schema<WebhookEndpointResponse>,
+  input: __S(2592, __c162, 0) as any as S.Schema<CreateWebhookRequest>,
+  output: __S(2624, __c164, 0) as any as S.Schema<WebhookEndpointResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5283,8 +5303,8 @@ export const deleteDns: API.OperationMethod<
   DeleteDnsError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c166, 0) as any as S.Schema<DeleteDnsRequest>,
-  output: __S(2672, __c167, 0) as any as S.Schema<BasicResponse>,
+  input: __S(2640, __c165, 0) as any as S.Schema<DeleteDnsRequest>,
+  output: __S(2656, __c166, 0) as any as S.Schema<BasicResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5301,8 +5321,8 @@ export const deleteHosting: API.OperationMethod<
   DeleteHostingError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c168, 0) as any as S.Schema<DeleteHostingRequest>,
-  output: __S(2672, __c167, 0) as any as S.Schema<BasicResponse>,
+  input: __S(2672, __c167, 0) as any as S.Schema<DeleteHostingRequest>,
+  output: __S(2656, __c166, 0) as any as S.Schema<BasicResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5319,8 +5339,8 @@ export const deleteWebhook: API.OperationMethod<
   DeleteWebhookError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2704, __c169, 0) as any as S.Schema<DeleteWebhookRequest>,
-  output: __S(2720, __c170, 0) as any as S.Schema<DeleteWebhookResponse>,
+  input: __S(2688, __c168, 0) as any as S.Schema<DeleteWebhookRequest>,
+  output: __S(2704, __c169, 0) as any as S.Schema<DeleteWebhookResponse>,
   errors: [NotFound],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5337,8 +5357,8 @@ export const deployHosting: API.OperationMethod<
   DeployHostingError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2738, __c171, 2) as any as S.Schema<DeployHostingRequest>,
-  output: __S(2739, __c171, 3) as any as S.Schema<DeployHostingResponse>,
+  input: __S(2722, __c170, 2) as any as S.Schema<DeployHostingRequest>,
+  output: __S(2723, __c170, 3) as any as S.Schema<DeployHostingResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5355,8 +5375,8 @@ export const disconnectCloudflare: API.OperationMethod<
   DisconnectCloudflareError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2768, __c173, 0) as any as S.Schema<DisconnectCloudflareRequest>,
-  output: __S(2256, __c141, 0) as any as S.Schema<DisconnectCloudflareResponse>,
+  input: __S(2752, __c172, 0) as any as S.Schema<DisconnectCloudflareRequest>,
+  output: __S(2240, __c140, 0) as any as S.Schema<DisconnectCloudflareResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5373,8 +5393,8 @@ export const dnsCreateDnssecRecord: API.OperationMethod<
   DnsCreateDnssecRecordError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c174, 0) as any as S.Schema<DnsCreateDnssecRecordRequest>,
-  output: __S(2672, __c167, 0) as any as S.Schema<DnsCreateDnssecRecordResponse>,
+  input: __S(2768, __c173, 0) as any as S.Schema<DnsCreateDnssecRecordRequest>,
+  output: __S(2656, __c166, 0) as any as S.Schema<DnsCreateDnssecRecordResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5391,8 +5411,8 @@ export const dnsDeleteByNameType: API.OperationMethod<
   DnsDeleteByNameTypeError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c176, 0) as any as S.Schema<DnsDeleteByNameTypeRequest>,
-  output: __S(2672, __c167, 0) as any as S.Schema<BasicResponse>,
+  input: __S(2800, __c175, 0) as any as S.Schema<DnsDeleteByNameTypeRequest>,
+  output: __S(2656, __c166, 0) as any as S.Schema<BasicResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5409,8 +5429,8 @@ export const dnsDeleteDnssecRecord: API.OperationMethod<
   DnsDeleteDnssecRecordError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2832, __c177, 0) as any as S.Schema<DnsDeleteDnssecRecordRequest>,
-  output: __S(2672, __c167, 0) as any as S.Schema<BasicResponse>,
+  input: __S(2816, __c176, 0) as any as S.Schema<DnsDeleteDnssecRecordRequest>,
+  output: __S(2656, __c166, 0) as any as S.Schema<BasicResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5427,8 +5447,8 @@ export const dnsDiff: API.OperationMethod<
   DnsDiffError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c178, 0) as any as S.Schema<DnsDiffRequest>,
-  output: __S(2850, __c178, 2) as any as S.Schema<DnsDiffResponse>,
+  input: __S(2832, __c177, 0) as any as S.Schema<DnsDiffRequest>,
+  output: __S(2834, __c177, 2) as any as S.Schema<DnsDiffResponse>,
   errors: [NotFound],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5445,8 +5465,8 @@ export const dnsEditByNameType: API.OperationMethod<
   DnsEditByNameTypeError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c180, 0) as any as S.Schema<DnsEditByNameTypeRequest>,
-  output: __S(2672, __c167, 0) as any as S.Schema<BasicResponse>,
+  input: __S(2864, __c179, 0) as any as S.Schema<DnsEditByNameTypeRequest>,
+  output: __S(2656, __c166, 0) as any as S.Schema<BasicResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5463,8 +5483,8 @@ export const dnsGetDnssecRecords: API.OperationMethod<
   DnsGetDnssecRecordsError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2896, __c181, 0) as any as S.Schema<DnsGetDnssecRecordsRequest>,
-  output: __S(2914, __c182, 2) as any as S.Schema<DnsGetDnssecRecordsResponse>,
+  input: __S(2880, __c180, 0) as any as S.Schema<DnsGetDnssecRecordsRequest>,
+  output: __S(2898, __c181, 2) as any as S.Schema<DnsGetDnssecRecordsResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5481,8 +5501,8 @@ export const dnsHistory: API.OperationMethod<
   DnsHistoryError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2928, __c183, 0) as any as S.Schema<DnsHistoryRequest>,
-  output: __S(2931, __c183, 3) as any as S.Schema<DnsHistoryResponse>,
+  input: __S(2912, __c182, 0) as any as S.Schema<DnsHistoryRequest>,
+  output: __S(2915, __c182, 3) as any as S.Schema<DnsHistoryResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5499,8 +5519,8 @@ export const dnsPreflight: API.OperationMethod<
   DnsPreflightError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c184, 0) as any as S.Schema<DnsPreflightRequest>,
-  output: __S(2947, __c184, 3) as any as S.Schema<DnsPreflightResponse>,
+  input: __S(2928, __c183, 0) as any as S.Schema<DnsPreflightRequest>,
+  output: __S(2931, __c183, 3) as any as S.Schema<DnsPreflightResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5517,8 +5537,8 @@ export const dnsRetrieveById: API.OperationMethod<
   DnsRetrieveByIdError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2960, __c185, 0) as any as S.Schema<DnsRetrieveByIdRequest>,
-  output: __S(2978, __c186, 2) as any as S.Schema<DnsRecordsResponse>,
+  input: __S(2944, __c184, 0) as any as S.Schema<DnsRetrieveByIdRequest>,
+  output: __S(2962, __c185, 2) as any as S.Schema<DnsRecordsResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5535,8 +5555,8 @@ export const dnsRetrieveByNameType: API.OperationMethod<
   DnsRetrieveByNameTypeError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2992, __c187, 0) as any as S.Schema<DnsRetrieveByNameTypeRequest>,
-  output: __S(2978, __c186, 2) as any as S.Schema<DnsRecordsResponse>,
+  input: __S(2976, __c186, 0) as any as S.Schema<DnsRetrieveByNameTypeRequest>,
+  output: __S(2962, __c185, 2) as any as S.Schema<DnsRecordsResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5553,8 +5573,8 @@ export const dnsScan: API.OperationMethod<
   DnsScanError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c188, 0) as any as S.Schema<DnsScanRequest>,
-  output: __S(3009, __c188, 1) as any as S.Schema<DnsScanResponse>,
+  input: __S(2992, __c187, 0) as any as S.Schema<DnsScanRequest>,
+  output: __S(2993, __c187, 1) as any as S.Schema<DnsScanResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5571,8 +5591,8 @@ export const domainAddUrlForward: API.OperationMethod<
   DomainAddUrlForwardError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c190, 0) as any as S.Schema<DomainAddUrlForwardRequest>,
-  output: __S(2672, __c167, 0) as any as S.Schema<BasicResponse>,
+  input: __S(3024, __c189, 0) as any as S.Schema<DomainAddUrlForwardRequest>,
+  output: __S(2656, __c166, 0) as any as S.Schema<BasicResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5589,8 +5609,8 @@ export const domainCancelTransfer: API.OperationMethod<
   DomainCancelTransferError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3056, __c191, 0) as any as S.Schema<DomainCancelTransferRequest>,
-  output: __S(3057, __c191, 1) as any as S.Schema<DomainCancelTransferResponse>,
+  input: __S(3040, __c190, 0) as any as S.Schema<DomainCancelTransferRequest>,
+  output: __S(3041, __c190, 1) as any as S.Schema<DomainCancelTransferResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5607,8 +5627,8 @@ export const domainCheckDomain: API.OperationMethod<
   DomainCheckDomainError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3073, __c192, 1) as any as S.Schema<DomainCheckDomainRequest>,
-  output: __S(3079, __c192, 7) as any as S.Schema<CheckDomainResponse>,
+  input: __S(3057, __c191, 1) as any as S.Schema<DomainCheckDomainRequest>,
+  output: __S(3063, __c191, 7) as any as S.Schema<CheckDomainResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5625,8 +5645,8 @@ export const domainCreateGlue: API.OperationMethod<
   DomainCreateGlueError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3088, __c193, 0) as any as S.Schema<DomainCreateGlueRequest>,
-  output: __S(2672, __c167, 0) as any as S.Schema<BasicResponse>,
+  input: __S(3072, __c192, 0) as any as S.Schema<DomainCreateGlueRequest>,
+  output: __S(2656, __c166, 0) as any as S.Schema<BasicResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5643,8 +5663,8 @@ export const domainDeleteGlue: API.OperationMethod<
   DomainDeleteGlueError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c194, 0) as any as S.Schema<DomainDeleteGlueRequest>,
-  output: __S(2672, __c167, 0) as any as S.Schema<BasicResponse>,
+  input: __S(3088, __c193, 0) as any as S.Schema<DomainDeleteGlueRequest>,
+  output: __S(2656, __c166, 0) as any as S.Schema<BasicResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5661,8 +5681,8 @@ export const domainDeleteUrlForward: API.OperationMethod<
   DomainDeleteUrlForwardError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3120, __c195, 0) as any as S.Schema<DomainDeleteUrlForwardRequest>,
-  output: __S(2672, __c167, 0) as any as S.Schema<BasicResponse>,
+  input: __S(3104, __c194, 0) as any as S.Schema<DomainDeleteUrlForwardRequest>,
+  output: __S(2656, __c166, 0) as any as S.Schema<BasicResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5679,8 +5699,8 @@ export const domainGetContacts: API.OperationMethod<
   DomainGetContactsError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c196, 0) as any as S.Schema<DomainGetContactsRequest>,
-  output: __S(3137, __c196, 1) as any as S.Schema<DomainGetContactsResponse>,
+  input: __S(3120, __c195, 0) as any as S.Schema<DomainGetContactsRequest>,
+  output: __S(3121, __c195, 1) as any as S.Schema<DomainGetContactsResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5697,8 +5717,8 @@ export const domainGetGlue: API.OperationMethod<
   DomainGetGlueError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c198, 0) as any as S.Schema<DomainGetGlueRequest>,
-  output: __S(3171, __c198, 3) as any as S.Schema<DomainGetGlueResponse>,
+  input: __S(3152, __c197, 0) as any as S.Schema<DomainGetGlueRequest>,
+  output: __S(3155, __c197, 3) as any as S.Schema<DomainGetGlueResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5715,8 +5735,8 @@ export const domainGetNs: API.OperationMethod<
   DomainGetNsError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c200, 0) as any as S.Schema<DomainGetNsRequest>,
-  output: __S(3216, __c201, 0) as any as S.Schema<DomainGetNsResponse>,
+  input: __S(3184, __c199, 0) as any as S.Schema<DomainGetNsRequest>,
+  output: __S(3200, __c200, 0) as any as S.Schema<DomainGetNsResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5733,8 +5753,8 @@ export const domainGetRegistrationRequirements: API.OperationMethod<
   DomainGetRegistrationRequirementsError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c202, 0) as any as S.Schema<DomainGetRegistrationRequirementsRequest>,
-  output: __S(3233, __c202, 1) as any as S.Schema<DomainGetRegistrationRequirementsResponse>,
+  input: __S(3216, __c201, 0) as any as S.Schema<DomainGetRegistrationRequirementsRequest>,
+  output: __S(3217, __c201, 1) as any as S.Schema<DomainGetRegistrationRequirementsResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5751,8 +5771,8 @@ export const domainGetTransferSetup: API.OperationMethod<
   DomainGetTransferSetupError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c204, 0) as any as S.Schema<DomainGetTransferSetupRequest>,
-  output: __S(3265, __c204, 1) as any as S.Schema<DomainGetTransferSetupResponse>,
+  input: __S(3248, __c203, 0) as any as S.Schema<DomainGetTransferSetupRequest>,
+  output: __S(3249, __c203, 1) as any as S.Schema<DomainGetTransferSetupResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5769,8 +5789,8 @@ export const domainGetUrlForwarding: API.OperationMethod<
   DomainGetUrlForwardingError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3280, __c205, 0) as any as S.Schema<DomainGetUrlForwardingRequest>,
-  output: __S(3298, __c206, 2) as any as S.Schema<GetUrlForwardingResponse>,
+  input: __S(3264, __c204, 0) as any as S.Schema<DomainGetUrlForwardingRequest>,
+  output: __S(3282, __c205, 2) as any as S.Schema<GetUrlForwardingResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5787,7 +5807,7 @@ export const domainStartTransfer: API.OperationMethod<
   DomainStartTransferError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3312, __c207, 0) as any as S.Schema<DomainStartTransferRequest>,
+  input: __S(3296, __c206, 0) as any as S.Schema<DomainStartTransferRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<DomainStartTransferResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
@@ -5805,8 +5825,8 @@ export const domainUpdateAutoRenew: API.OperationMethod<
   DomainUpdateAutoRenewError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c208, 0) as any as S.Schema<DomainUpdateAutoRenewRequest>,
-  output: __S(3330, __c208, 2) as any as S.Schema<DomainUpdateAutoRenewResponse>,
+  input: __S(3312, __c207, 0) as any as S.Schema<DomainUpdateAutoRenewRequest>,
+  output: __S(3314, __c207, 2) as any as S.Schema<DomainUpdateAutoRenewResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5823,8 +5843,8 @@ export const domainUpdateContacts: API.OperationMethod<
   DomainUpdateContactsError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3344, __c209, 0) as any as S.Schema<DomainUpdateContactsRequest>,
-  output: __S(3345, __c209, 1) as any as S.Schema<DomainUpdateContactsResponse>,
+  input: __S(3328, __c208, 0) as any as S.Schema<DomainUpdateContactsRequest>,
+  output: __S(3329, __c208, 1) as any as S.Schema<DomainUpdateContactsResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5841,8 +5861,8 @@ export const domainUpdateGlue: API.OperationMethod<
   DomainUpdateGlueError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c210, 0) as any as S.Schema<DomainUpdateGlueRequest>,
-  output: __S(2672, __c167, 0) as any as S.Schema<BasicResponse>,
+  input: __S(3344, __c209, 0) as any as S.Schema<DomainUpdateGlueRequest>,
+  output: __S(2656, __c166, 0) as any as S.Schema<BasicResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5859,8 +5879,8 @@ export const domainUpdateNs: API.OperationMethod<
   DomainUpdateNsError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3376, __c211, 0) as any as S.Schema<DomainUpdateNsRequest>,
-  output: __S(2672, __c167, 0) as any as S.Schema<BasicResponse>,
+  input: __S(3360, __c210, 0) as any as S.Schema<DomainUpdateNsRequest>,
+  output: __S(2656, __c166, 0) as any as S.Schema<BasicResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5877,8 +5897,8 @@ export const domainUpdateTransferAuthCode: API.OperationMethod<
   DomainUpdateTransferAuthCodeError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c212, 0) as any as S.Schema<DomainUpdateTransferAuthCodeRequest>,
-  output: __S(3393, __c212, 1) as any as S.Schema<DomainUpdateTransferAuthCodeResponse>,
+  input: __S(3376, __c211, 0) as any as S.Schema<DomainUpdateTransferAuthCodeRequest>,
+  output: __S(3377, __c211, 1) as any as S.Schema<DomainUpdateTransferAuthCodeResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5895,8 +5915,8 @@ export const editDns: API.OperationMethod<
   EditDnsError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3408, __c213, 0) as any as S.Schema<EditDnsRequest>,
-  output: __S(2672, __c167, 0) as any as S.Schema<BasicResponse>,
+  input: __S(3392, __c212, 0) as any as S.Schema<EditDnsRequest>,
+  output: __S(2656, __c166, 0) as any as S.Schema<BasicResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5913,8 +5933,8 @@ export const emailAddForward: API.OperationMethod<
   EmailAddForwardError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c214, 0) as any as S.Schema<EmailAddForwardRequest>,
-  output: __S(3428, __c214, 4) as any as S.Schema<EmailAddForwardResponse>,
+  input: __S(3408, __c213, 0) as any as S.Schema<EmailAddForwardRequest>,
+  output: __S(3412, __c213, 4) as any as S.Schema<EmailAddForwardResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5931,8 +5951,8 @@ export const emailCreateMailbox: API.OperationMethod<
   EmailCreateMailboxError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c218, 0) as any as S.Schema<EmailCreateMailboxRequest>,
-  output: __S(3520, __c220, 0) as any as S.Schema<EmailCreateMailboxResponse>,
+  input: __S(3472, __c217, 0) as any as S.Schema<EmailCreateMailboxRequest>,
+  output: __S(3504, __c219, 0) as any as S.Schema<EmailCreateMailboxResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5949,8 +5969,8 @@ export const emailDeleteForward: API.OperationMethod<
   EmailDeleteForwardError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3536, __c221, 0) as any as S.Schema<EmailDeleteForwardRequest>,
-  output: __S(3537, __c221, 1) as any as S.Schema<EmailDeleteForwardResponse>,
+  input: __S(3520, __c220, 0) as any as S.Schema<EmailDeleteForwardRequest>,
+  output: __S(3521, __c220, 1) as any as S.Schema<EmailDeleteForwardResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5967,8 +5987,8 @@ export const emailGetForwards: API.OperationMethod<
   EmailGetForwardsError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c222, 0) as any as S.Schema<EmailGetForwardsRequest>,
-  output: __S(3570, __c223, 2) as any as S.Schema<EmailGetForwardsResponse>,
+  input: __S(3536, __c221, 0) as any as S.Schema<EmailGetForwardsRequest>,
+  output: __S(3554, __c222, 2) as any as S.Schema<EmailGetForwardsResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -5985,8 +6005,8 @@ export const emailGetMailboxes: API.OperationMethod<
   EmailGetMailboxesError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c224, 0) as any as S.Schema<EmailGetMailboxesRequest>,
-  output: __S(3601, __c225, 1) as any as S.Schema<EmailGetMailboxesResponse>,
+  input: __S(3568, __c223, 0) as any as S.Schema<EmailGetMailboxesRequest>,
+  output: __S(3585, __c224, 1) as any as S.Schema<EmailGetMailboxesResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6003,8 +6023,8 @@ export const emailRenewMailbox: API.OperationMethod<
   EmailRenewMailboxError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c226, 0) as any as S.Schema<EmailRenewMailboxRequest>,
-  output: __S(3617, __c226, 1) as any as S.Schema<EmailRenewMailboxResponse>,
+  input: __S(3600, __c225, 0) as any as S.Schema<EmailRenewMailboxRequest>,
+  output: __S(3601, __c225, 1) as any as S.Schema<EmailRenewMailboxResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6021,8 +6041,8 @@ export const emailSetPassword: API.OperationMethod<
   EmailSetPasswordError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3632, __c227, 0) as any as S.Schema<EmailSetPasswordRequest>,
-  output: __S(2672, __c167, 0) as any as S.Schema<BasicResponse>,
+  input: __S(3616, __c226, 0) as any as S.Schema<EmailSetPasswordRequest>,
+  output: __S(2656, __c166, 0) as any as S.Schema<BasicResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6039,8 +6059,8 @@ export const emailSetupMailbox: API.OperationMethod<
   EmailSetupMailboxError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c228, 0) as any as S.Schema<EmailSetupMailboxRequest>,
-  output: __S(3520, __c220, 0) as any as S.Schema<EmailSetupMailboxResponse>,
+  input: __S(3632, __c227, 0) as any as S.Schema<EmailSetupMailboxRequest>,
+  output: __S(3504, __c219, 0) as any as S.Schema<EmailSetupMailboxResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6057,8 +6077,8 @@ export const getAccountInviteStatus: API.OperationMethod<
   GetAccountInviteStatusError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3664, __c229, 0) as any as S.Schema<GetAccountInviteStatusRequest>,
-  output: __S(3665, __c229, 1) as any as S.Schema<GetAccountInviteStatusResponse>,
+  input: __S(3648, __c228, 0) as any as S.Schema<GetAccountInviteStatusRequest>,
+  output: __S(3649, __c228, 1) as any as S.Schema<GetAccountInviteStatusResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6075,7 +6095,7 @@ export const getAns: API.OperationMethod<
   GetAnsError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c230, 0) as any as S.Schema<GetAnsRequest>,
+  input: __S(3664, __c229, 0) as any as S.Schema<GetAnsRequest>,
   output: __S(256, __c16, 0) as any as S.Schema<AnsGetResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
@@ -6093,8 +6113,8 @@ export const getAnsCheck: API.OperationMethod<
   GetAnsCheckError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3696, __c231, 0) as any as S.Schema<GetAnsCheckRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<AnsCheckResponse>,
+  input: __S(3680, __c230, 0) as any as S.Schema<GetAnsCheckRequest>,
+  output: __S(2176, __c136, 0) as any as S.Schema<AnsCheckResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6111,8 +6131,8 @@ export const getApikey: API.OperationMethod<
   GetApikeyError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3728, __c233, 0) as any as S.Schema<GetApikeyRequest>,
-  output: __S(3729, __c233, 1) as any as S.Schema<GetApikeyResponse>,
+  input: __S(3712, __c232, 0) as any as S.Schema<GetApikeyRequest>,
+  output: __S(3713, __c232, 1) as any as S.Schema<GetApikeyResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6129,8 +6149,8 @@ export const getApikeyShare: API.OperationMethod<
   GetApikeyShareError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c234, 0) as any as S.Schema<GetApikeyShareRequest>,
-  output: __S(2114, __c132, 2) as any as S.Schema<GetApikeyShareResponse>,
+  input: __S(3728, __c233, 0) as any as S.Schema<GetApikeyShareRequest>,
+  output: __S(2098, __c131, 2) as any as S.Schema<GetApikeyShareResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6147,8 +6167,8 @@ export const getApiSettings: API.OperationMethod<
   GetApiSettingsError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3760, __c235, 0) as any as S.Schema<GetApiSettingsRequest>,
-  output: __S(3764, __c235, 4) as any as S.Schema<ApiSettingsResponse>,
+  input: __S(3744, __c234, 0) as any as S.Schema<GetApiSettingsRequest>,
+  output: __S(3748, __c234, 4) as any as S.Schema<ApiSettingsResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6165,8 +6185,8 @@ export const getAutoTopup: API.OperationMethod<
   GetAutoTopupError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c236, 0) as any as S.Schema<GetAutoTopupRequest>,
-  output: __S(3794, __c237, 2) as any as S.Schema<AutoTopupResponse>,
+  input: __S(3760, __c235, 0) as any as S.Schema<GetAutoTopupRequest>,
+  output: __S(3778, __c236, 2) as any as S.Schema<AutoTopupResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6183,8 +6203,8 @@ export const getBalance: API.OperationMethod<
   GetBalanceError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c238, 0) as any as S.Schema<GetBalanceRequest>,
-  output: __S(3809, __c238, 1) as any as S.Schema<BalanceResponse>,
+  input: __S(3792, __c237, 0) as any as S.Schema<GetBalanceRequest>,
+  output: __S(3793, __c237, 1) as any as S.Schema<BalanceResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6201,8 +6221,8 @@ export const getCloseout: API.OperationMethod<
   GetCloseoutError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3824, __c239, 0) as any as S.Schema<GetCloseoutRequest>,
-  output: __S(3825, __c239, 1) as any as S.Schema<GetCloseoutResponse>,
+  input: __S(3808, __c238, 0) as any as S.Schema<GetCloseoutRequest>,
+  output: __S(3809, __c238, 1) as any as S.Schema<GetCloseoutResponse>,
   errors: [NotFound],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6219,8 +6239,8 @@ export const getCloudflare: API.OperationMethod<
   GetCloudflareError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3856, __c241, 0) as any as S.Schema<GetCloudflareRequest>,
-  output: __S(2256, __c141, 0) as any as S.Schema<GetCloudflareResponse>,
+  input: __S(3840, __c240, 0) as any as S.Schema<GetCloudflareRequest>,
+  output: __S(2240, __c140, 0) as any as S.Schema<GetCloudflareResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6237,8 +6257,8 @@ export const getDns: API.OperationMethod<
   GetDnsError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c242, 0) as any as S.Schema<GetDnsRequest>,
-  output: __S(2978, __c186, 2) as any as S.Schema<DnsRecordsResponse>,
+  input: __S(3856, __c241, 0) as any as S.Schema<GetDnsRequest>,
+  output: __S(2962, __c185, 2) as any as S.Schema<DnsRecordsResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6255,8 +6275,8 @@ export const getDnsRecordById: API.OperationMethod<
   GetDnsRecordByIdError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3888, __c243, 0) as any as S.Schema<GetDnsRecordByIdRequest>,
-  output: __S(2978, __c186, 2) as any as S.Schema<DnsRecordsResponse>,
+  input: __S(3872, __c242, 0) as any as S.Schema<GetDnsRecordByIdRequest>,
+  output: __S(2962, __c185, 2) as any as S.Schema<DnsRecordsResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6273,8 +6293,8 @@ export const getDnsRecords: API.OperationMethod<
   GetDnsRecordsError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c244, 0) as any as S.Schema<GetDnsRecordsRequest>,
-  output: __S(2978, __c186, 2) as any as S.Schema<DnsRecordsResponse>,
+  input: __S(3888, __c243, 0) as any as S.Schema<GetDnsRecordsRequest>,
+  output: __S(2962, __c185, 2) as any as S.Schema<DnsRecordsResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6292,7 +6312,7 @@ export const getDnsRecordsByNameType: API.OperationMethod<
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<GetDnsRecordsByNameTypeRequest>,
-  output: __S(2978, __c186, 2) as any as S.Schema<DnsRecordsResponse>,
+  output: __S(2962, __c185, 2) as any as S.Schema<DnsRecordsResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6310,7 +6330,7 @@ export const getDnssecRecords: API.OperationMethod<
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c4, 0) as any as S.Schema<GetDnssecRecordsRequest>,
-  output: __S(2914, __c182, 2) as any as S.Schema<GetDnssecRecordsResponse>,
+  output: __S(2898, __c181, 2) as any as S.Schema<GetDnssecRecordsResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6364,7 +6384,7 @@ export const getDomainNs: API.OperationMethod<
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(112, __c7, 0) as any as S.Schema<GetDomainNsRequest>,
-  output: __S(3216, __c201, 0) as any as S.Schema<GetDomainNsResponse>,
+  output: __S(3200, __c200, 0) as any as S.Schema<GetDomainNsResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6400,7 +6420,7 @@ export const getDomainUrlForwarding: API.OperationMethod<
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c10, 0) as any as S.Schema<GetDomainUrlForwardingRequest>,
-  output: __S(3298, __c206, 2) as any as S.Schema<GetUrlForwardingResponse>,
+  output: __S(3282, __c205, 2) as any as S.Schema<GetUrlForwardingResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6418,7 +6438,7 @@ export const getEmailForwards: API.OperationMethod<
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(176, __c11, 0) as any as S.Schema<GetEmailForwardsRequest>,
-  output: __S(3570, __c223, 2) as any as S.Schema<GetEmailForwardsResponse>,
+  output: __S(3554, __c222, 2) as any as S.Schema<GetEmailForwardsResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6436,7 +6456,7 @@ export const getEmailMailboxes: API.OperationMethod<
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c12, 0) as any as S.Schema<GetEmailMailboxesRequest>,
-  output: __S(3601, __c225, 1) as any as S.Schema<GetEmailMailboxesResponse>,
+  output: __S(3585, __c224, 1) as any as S.Schema<GetEmailMailboxesResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6540,7 +6560,7 @@ export const getLinkInBio: API.OperationMethod<
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(368, __c23, 0) as any as S.Schema<GetLinkInBioRequest>,
-  output: __S(2592, __c162, 0) as any as S.Schema<LinkInBioResponse>,
+  output: __S(2576, __c161, 0) as any as S.Schema<LinkInBioResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6558,7 +6578,7 @@ export const getPing: API.OperationMethod<
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c24, 0) as any as S.Schema<GetPingRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<GetPingResponse>,
+  output: __S(385, __c24, 1) as any as S.Schema<GetPingResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6575,8 +6595,8 @@ export const getPricing: API.OperationMethod<
   GetPricingError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<GetPricingRequest>,
-  output: __S(436, __c27, 4) as any as S.Schema<GetPricingResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<GetPricingRequest>,
+  output: __S(420, __c26, 4) as any as S.Schema<GetPricingResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6593,8 +6613,8 @@ export const getPricingGet: API.OperationMethod<
   GetPricingGetError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<GetPricingGetRequest>,
-  output: __S(436, __c27, 4) as any as S.Schema<GetPricingGetResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<GetPricingGetRequest>,
+  output: __S(420, __c26, 4) as any as S.Schema<GetPricingGetResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6611,8 +6631,8 @@ export const getSsl: API.OperationMethod<
   GetSslError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<GetSslRequest>,
-  output: __S(480, __c30, 0) as any as S.Schema<GetSslResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<GetSslRequest>,
+  output: __S(464, __c29, 0) as any as S.Schema<GetSslResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6629,8 +6649,8 @@ export const getSslRetrieve: API.OperationMethod<
   GetSslRetrieveError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<GetSslRetrieveRequest>,
-  output: __S(480, __c30, 0) as any as S.Schema<GetSslRetrieveResponse>,
+  input: __S(480, __c30, 0) as any as S.Schema<GetSslRetrieveRequest>,
+  output: __S(464, __c29, 0) as any as S.Schema<GetSslRetrieveResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6647,8 +6667,8 @@ export const getTransferGet: API.OperationMethod<
   GetTransferGetError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<GetTransferGetRequest>,
-  output: __S(545, __c34, 1) as any as S.Schema<GetTransferResponse>,
+  input: __S(528, __c33, 0) as any as S.Schema<GetTransferGetRequest>,
+  output: __S(529, __c33, 1) as any as S.Schema<GetTransferResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6665,8 +6685,8 @@ export const getWebhook: API.OperationMethod<
   GetWebhookError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<GetWebhookRequest>,
-  output: __S(2640, __c165, 0) as any as S.Schema<WebhookEndpointResponse>,
+  input: __S(560, __c35, 0) as any as S.Schema<GetWebhookRequest>,
+  output: __S(2624, __c164, 0) as any as S.Schema<WebhookEndpointResponse>,
   errors: [NotFound],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6683,7 +6703,7 @@ export const hostingBackups: API.OperationMethod<
   HostingBackupsError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<HostingBackupsRequest>,
+  input: __S(576, __c36, 0) as any as S.Schema<HostingBackupsRequest>,
   output: __S(290, __c18, 2) as any as S.Schema<HostingBackupsResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
@@ -6701,7 +6721,7 @@ export const hostingCreateBackup: API.OperationMethod<
   HostingCreateBackupError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<HostingCreateBackupRequest>,
+  input: __S(592, __c37, 0) as any as S.Schema<HostingCreateBackupRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<HostingCreateBackupResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
@@ -6719,8 +6739,8 @@ export const hostingCreateStaging: API.OperationMethod<
   HostingCreateStagingError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<HostingCreateStagingRequest>,
-  output: __S(625, __c39, 1) as any as S.Schema<HostingCreateStagingResponse>,
+  input: __S(608, __c38, 0) as any as S.Schema<HostingCreateStagingRequest>,
+  output: __S(609, __c38, 1) as any as S.Schema<HostingCreateStagingResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6737,8 +6757,8 @@ export const hostingCreateWpCredentials: API.OperationMethod<
   HostingCreateWpCredentialsError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<HostingCreateWpCredentialsRequest>,
-  output: __S(658, __c41, 2) as any as S.Schema<HostingCreateWpCredentialsResponse>,
+  input: __S(640, __c40, 0) as any as S.Schema<HostingCreateWpCredentialsRequest>,
+  output: __S(642, __c40, 2) as any as S.Schema<HostingCreateWpCredentialsResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6755,7 +6775,7 @@ export const hostingDeleteBackup: API.OperationMethod<
   HostingDeleteBackupError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<HostingDeleteBackupRequest>,
+  input: __S(656, __c41, 0) as any as S.Schema<HostingDeleteBackupRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<HostingDeleteBackupResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
@@ -6773,8 +6793,8 @@ export const hostingDeleteFile: API.OperationMethod<
   HostingDeleteFileError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<HostingDeleteFileRequest>,
-  output: __S(689, __c43, 1) as any as S.Schema<HostingDeleteFileResponse>,
+  input: __S(672, __c42, 0) as any as S.Schema<HostingDeleteFileRequest>,
+  output: __S(673, __c42, 1) as any as S.Schema<HostingDeleteFileResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6791,8 +6811,8 @@ export const hostingDeleteStaging: API.OperationMethod<
   HostingDeleteStagingError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<HostingDeleteStagingRequest>,
-  output: __S(721, __c45, 1) as any as S.Schema<HostingDeleteStagingResponse>,
+  input: __S(688, __c43, 0) as any as S.Schema<HostingDeleteStagingRequest>,
+  output: __S(705, __c44, 1) as any as S.Schema<HostingDeleteStagingResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6809,8 +6829,8 @@ export const hostingDeleteWpCredentials: API.OperationMethod<
   HostingDeleteWpCredentialsError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<HostingDeleteWpCredentialsRequest>,
-  output: __S(737, __c46, 1) as any as S.Schema<HostingDeleteWpCredentialsResponse>,
+  input: __S(720, __c45, 0) as any as S.Schema<HostingDeleteWpCredentialsRequest>,
+  output: __S(721, __c45, 1) as any as S.Schema<HostingDeleteWpCredentialsResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6827,8 +6847,8 @@ export const hostingFiles: API.OperationMethod<
   HostingFilesError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<HostingFilesRequest>,
-  output: __S(769, __c48, 1) as any as S.Schema<HostingFilesResponse>,
+  input: __S(752, __c47, 0) as any as S.Schema<HostingFilesRequest>,
+  output: __S(753, __c47, 1) as any as S.Schema<HostingFilesResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6845,8 +6865,8 @@ export const hostingGetFile: API.OperationMethod<
   HostingGetFileError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<HostingGetFileRequest>,
-  output: __S(787, __c49, 3) as any as S.Schema<HostingGetFileResponse>,
+  input: __S(768, __c48, 0) as any as S.Schema<HostingGetFileRequest>,
+  output: __S(771, __c48, 3) as any as S.Schema<HostingGetFileResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6863,8 +6883,8 @@ export const hostingGetStaging: API.OperationMethod<
   HostingGetStagingError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<HostingGetStagingRequest>,
-  output: __S(816, __c51, 0) as any as S.Schema<HostingGetStagingResponse>,
+  input: __S(784, __c49, 0) as any as S.Schema<HostingGetStagingRequest>,
+  output: __S(800, __c50, 0) as any as S.Schema<HostingGetStagingResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6881,8 +6901,8 @@ export const hostingGetStagingGet: API.OperationMethod<
   HostingGetStagingGetError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<HostingGetStagingGetRequest>,
-  output: __S(816, __c51, 0) as any as S.Schema<HostingGetStagingGetResponse>,
+  input: __S(816, __c51, 0) as any as S.Schema<HostingGetStagingGetRequest>,
+  output: __S(800, __c50, 0) as any as S.Schema<HostingGetStagingGetResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6899,8 +6919,8 @@ export const hostingGetWpCredentials: API.OperationMethod<
   HostingGetWpCredentialsError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<HostingGetWpCredentialsRequest>,
-  output: __S(849, __c53, 1) as any as S.Schema<HostingGetWpCredentialsResponse>,
+  input: __S(832, __c52, 0) as any as S.Schema<HostingGetWpCredentialsRequest>,
+  output: __S(833, __c52, 1) as any as S.Schema<HostingGetWpCredentialsResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6917,8 +6937,8 @@ export const hostingMakeDir: API.OperationMethod<
   HostingMakeDirError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<HostingMakeDirRequest>,
-  output: __S(865, __c54, 1) as any as S.Schema<HostingMakeDirResponse>,
+  input: __S(848, __c53, 0) as any as S.Schema<HostingMakeDirRequest>,
+  output: __S(849, __c53, 1) as any as S.Schema<HostingMakeDirResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6935,8 +6955,8 @@ export const hostingManifest: API.OperationMethod<
   HostingManifestError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(882, __c55, 2) as any as S.Schema<HostingManifestRequest>,
-  output: __S(884, __c55, 4) as any as S.Schema<HostingManifestResponse>,
+  input: __S(866, __c54, 2) as any as S.Schema<HostingManifestRequest>,
+  output: __S(868, __c54, 4) as any as S.Schema<HostingManifestResponse>,
   errors: [BadRequest, Conflict],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6953,8 +6973,8 @@ export const hostingPlans: API.OperationMethod<
   HostingPlansError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<HostingPlansRequest>,
-  output: __S(899, __c56, 3) as any as S.Schema<HostingPlansResponse>,
+  input: __S(880, __c55, 0) as any as S.Schema<HostingPlansRequest>,
+  output: __S(883, __c55, 3) as any as S.Schema<HostingPlansResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6971,8 +6991,8 @@ export const hostingPublishManifest: API.OperationMethod<
   HostingPublishManifestError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(914, __c57, 2) as any as S.Schema<HostingPublishManifestRequest>,
-  output: __S(915, __c57, 3) as any as S.Schema<HostingPublishManifestResponse>,
+  input: __S(898, __c56, 2) as any as S.Schema<HostingPublishManifestRequest>,
+  output: __S(899, __c56, 3) as any as S.Schema<HostingPublishManifestResponse>,
   errors: [BadRequest, Conflict],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -6989,8 +7009,8 @@ export const hostingPublishStaging: API.OperationMethod<
   HostingPublishStagingError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<HostingPublishStagingRequest>,
-  output: __S(721, __c45, 1) as any as S.Schema<HostingPublishStagingResponse>,
+  input: __S(912, __c57, 0) as any as S.Schema<HostingPublishStagingRequest>,
+  output: __S(705, __c44, 1) as any as S.Schema<HostingPublishStagingResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7007,7 +7027,7 @@ export const hostingReissueSsl: API.OperationMethod<
   HostingReissueSslError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<HostingReissueSslRequest>,
+  input: __S(944, __c59, 0) as any as S.Schema<HostingReissueSslRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<HostingReissueSslResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
@@ -7025,8 +7045,8 @@ export const hostingResetStaging: API.OperationMethod<
   HostingResetStagingError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<HostingResetStagingRequest>,
-  output: __S(721, __c45, 1) as any as S.Schema<HostingResetStagingResponse>,
+  input: __S(960, __c60, 0) as any as S.Schema<HostingResetStagingRequest>,
+  output: __S(705, __c44, 1) as any as S.Schema<HostingResetStagingResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7043,8 +7063,8 @@ export const hostingRestoreBackup: API.OperationMethod<
   HostingRestoreBackupError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Schema<HostingRestoreBackupRequest>,
-  output: __S(994, __c62, 2) as any as S.Schema<HostingRestoreBackupResponse>,
+  input: __S(976, __c61, 0) as any as S.Schema<HostingRestoreBackupRequest>,
+  output: __S(978, __c61, 2) as any as S.Schema<HostingRestoreBackupResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7061,7 +7081,7 @@ export const hostingSetPhpVersion: API.OperationMethod<
   HostingSetPhpVersionError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<HostingSetPhpVersionRequest>,
+  input: __S(992, __c62, 0) as any as S.Schema<HostingSetPhpVersionRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<HostingSetPhpVersionResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
@@ -7079,7 +7099,7 @@ export const hostingSetSearchVisibility: API.OperationMethod<
   HostingSetSearchVisibilityError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<HostingSetSearchVisibilityRequest>,
+  input: __S(1008, __c63, 0) as any as S.Schema<HostingSetSearchVisibilityRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<HostingSetSearchVisibilityResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
@@ -7097,8 +7117,8 @@ export const hostingSetStagingEnvironment: API.OperationMethod<
   HostingSetStagingEnvironmentError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<HostingSetStagingEnvironmentRequest>,
-  output: __S(721, __c45, 1) as any as S.Schema<HostingSetStagingEnvironmentResponse>,
+  input: __S(1024, __c64, 0) as any as S.Schema<HostingSetStagingEnvironmentRequest>,
+  output: __S(705, __c44, 1) as any as S.Schema<HostingSetStagingEnvironmentResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7115,8 +7135,8 @@ export const hostingSetStagingGate: API.OperationMethod<
   HostingSetStagingGateError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c66, 0) as any as S.Schema<HostingSetStagingGateRequest>,
-  output: __S(1058, __c66, 2) as any as S.Schema<HostingSetStagingGateResponse>,
+  input: __S(1040, __c65, 0) as any as S.Schema<HostingSetStagingGateRequest>,
+  output: __S(1042, __c65, 2) as any as S.Schema<HostingSetStagingGateResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7133,8 +7153,8 @@ export const hostingSetStagingGuard: API.OperationMethod<
   HostingSetStagingGuardError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c67, 0) as any as S.Schema<HostingSetStagingGuardRequest>,
-  output: __S(721, __c45, 1) as any as S.Schema<HostingSetStagingGuardResponse>,
+  input: __S(1056, __c66, 0) as any as S.Schema<HostingSetStagingGuardRequest>,
+  output: __S(705, __c44, 1) as any as S.Schema<HostingSetStagingGuardResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7151,7 +7171,7 @@ export const hostingSetWordPressVersion: API.OperationMethod<
   HostingSetWordPressVersionError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c68, 0) as any as S.Schema<HostingSetWordPressVersionRequest>,
+  input: __S(1072, __c67, 0) as any as S.Schema<HostingSetWordPressVersionRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<HostingSetWordPressVersionResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
@@ -7169,8 +7189,8 @@ export const hostingUpdateAutoRenew: API.OperationMethod<
   HostingUpdateAutoRenewError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1104, __c69, 0) as any as S.Schema<HostingUpdateAutoRenewRequest>,
-  output: __S(1105, __c69, 1) as any as S.Schema<HostingUpdateAutoRenewResponse>,
+  input: __S(1088, __c68, 0) as any as S.Schema<HostingUpdateAutoRenewRequest>,
+  output: __S(1089, __c68, 1) as any as S.Schema<HostingUpdateAutoRenewResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7187,8 +7207,8 @@ export const hostingWpRequest: API.OperationMethod<
   HostingWpRequestError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c72, 0) as any as S.Schema<HostingWpRequestRequest>,
-  output: __S(1153, __c72, 1) as any as S.Schema<HostingWpRequestResponse>,
+  input: __S(1136, __c71, 0) as any as S.Schema<HostingWpRequestRequest>,
+  output: __S(1137, __c71, 1) as any as S.Schema<HostingWpRequestResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7205,8 +7225,8 @@ export const hostingWpUploadMedia: API.OperationMethod<
   HostingWpUploadMediaError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c73, 0) as any as S.Schema<HostingWpUploadMediaRequest>,
-  output: __S(1170, __c73, 2) as any as S.Schema<HostingWpUploadMediaResponse>,
+  input: __S(1152, __c72, 0) as any as S.Schema<HostingWpUploadMediaRequest>,
+  output: __S(1154, __c72, 2) as any as S.Schema<HostingWpUploadMediaResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7223,8 +7243,8 @@ export const importDns: API.OperationMethod<
   ImportDnsError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c74, 0) as any as S.Schema<ImportDnsRequest>,
-  output: __S(1185, __c74, 1) as any as S.Schema<ImportDnsResponse>,
+  input: __S(1168, __c73, 0) as any as S.Schema<ImportDnsRequest>,
+  output: __S(1169, __c73, 1) as any as S.Schema<ImportDnsResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7241,8 +7261,8 @@ export const linkInBioAddLink: API.OperationMethod<
   LinkInBioAddLinkError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1200, __c75, 0) as any as S.Schema<LinkInBioAddLinkRequest>,
-  output: __S(1217, __c76, 1) as any as S.Schema<LinkInBioLinkResponse>,
+  input: __S(1184, __c74, 0) as any as S.Schema<LinkInBioAddLinkRequest>,
+  output: __S(1201, __c75, 1) as any as S.Schema<LinkInBioLinkResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7259,8 +7279,8 @@ export const linkInBioDeleteLink: API.OperationMethod<
   LinkInBioDeleteLinkError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c77, 0) as any as S.Schema<LinkInBioDeleteLinkRequest>,
-  output: __S(2592, __c162, 0) as any as S.Schema<LinkInBioResponse>,
+  input: __S(1216, __c76, 0) as any as S.Schema<LinkInBioDeleteLinkRequest>,
+  output: __S(2576, __c161, 0) as any as S.Schema<LinkInBioResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7277,8 +7297,8 @@ export const linkInBioEditLink: API.OperationMethod<
   LinkInBioEditLinkError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c78, 0) as any as S.Schema<LinkInBioEditLinkRequest>,
-  output: __S(1217, __c76, 1) as any as S.Schema<LinkInBioLinkResponse>,
+  input: __S(1232, __c77, 0) as any as S.Schema<LinkInBioEditLinkRequest>,
+  output: __S(1201, __c75, 1) as any as S.Schema<LinkInBioLinkResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7295,8 +7315,8 @@ export const linkInBioGetPost: API.OperationMethod<
   LinkInBioGetPostError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c79, 0) as any as S.Schema<LinkInBioGetPostRequest>,
-  output: __S(2592, __c162, 0) as any as S.Schema<LinkInBioResponse>,
+  input: __S(1248, __c78, 0) as any as S.Schema<LinkInBioGetPostRequest>,
+  output: __S(2576, __c161, 0) as any as S.Schema<LinkInBioResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7313,8 +7333,8 @@ export const linkInBioReorderLinks: API.OperationMethod<
   LinkInBioReorderLinksError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c80, 0) as any as S.Schema<LinkInBioReorderLinksRequest>,
-  output: __S(2592, __c162, 0) as any as S.Schema<LinkInBioResponse>,
+  input: __S(1264, __c79, 0) as any as S.Schema<LinkInBioReorderLinksRequest>,
+  output: __S(2576, __c161, 0) as any as S.Schema<LinkInBioResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7331,8 +7351,8 @@ export const linkInBioUpdateAppearance: API.OperationMethod<
   LinkInBioUpdateAppearanceError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c82, 0) as any as S.Schema<LinkInBioUpdateAppearanceRequest>,
-  output: __S(2592, __c162, 0) as any as S.Schema<LinkInBioResponse>,
+  input: __S(1296, __c81, 0) as any as S.Schema<LinkInBioUpdateAppearanceRequest>,
+  output: __S(2576, __c161, 0) as any as S.Schema<LinkInBioResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7349,8 +7369,8 @@ export const linkInBioUpdateProfile: API.OperationMethod<
   LinkInBioUpdateProfileError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c83, 0) as any as S.Schema<LinkInBioUpdateProfileRequest>,
-  output: __S(2592, __c162, 0) as any as S.Schema<LinkInBioResponse>,
+  input: __S(1312, __c82, 0) as any as S.Schema<LinkInBioUpdateProfileRequest>,
+  output: __S(2576, __c161, 0) as any as S.Schema<LinkInBioResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7367,8 +7387,8 @@ export const linkInBioUpdateSettings: API.OperationMethod<
   LinkInBioUpdateSettingsError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1377, __c86, 1) as any as S.Schema<LinkInBioUpdateSettingsRequest>,
-  output: __S(2592, __c162, 0) as any as S.Schema<LinkInBioResponse>,
+  input: __S(1361, __c85, 1) as any as S.Schema<LinkInBioUpdateSettingsRequest>,
+  output: __S(2576, __c161, 0) as any as S.Schema<LinkInBioResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7385,8 +7405,8 @@ export const linkInBioUpdateSocials: API.OperationMethod<
   LinkInBioUpdateSocialsError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1393, __c87, 1) as any as S.Schema<LinkInBioUpdateSocialsRequest>,
-  output: __S(2592, __c162, 0) as any as S.Schema<LinkInBioResponse>,
+  input: __S(1377, __c86, 1) as any as S.Schema<LinkInBioUpdateSocialsRequest>,
+  output: __S(2576, __c161, 0) as any as S.Schema<LinkInBioResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7396,14 +7416,14 @@ export const linkInBioUpdateSocials: API.OperationMethod<
 }));
 
 export type ListDomainsError = BadRequest | PorkbunOpError;
-/** List all domains Retrieve domains in the authenticated account. Results are returned in chunks of up to 1000 domains. Use `start` to paginate. **Filtering:** all filter parameters are optional. Combine them freely. - `domain` -- exact match (returns 0 or 1) - `nameContains` -- substring search - `tlds` -- limit to these TLDs - `expiringWithinDays` -- only domains expiring within N days - `addedAfter` / `addedBefore` -- when the domain joined this account at Porkbun, by registration or transfer (`addedDate`). Use `addedAfter` to fetch only what's new since your last sync - `createdAfter` / `createdBefore` -- the registry creation date (`createDate`); a transferred-in domain keeps its original one - `expiresAfter` / `expiresBefore` -- an expiry window by date - `autoRenew` -- `yes` / `no` - `apiAccess` -- `yes` / `no` (filter to domains the API key can operate on) - `sortName` -- `domain` / `tld` / `create_date` / `added_date` / `expire_date` Dates are `YYYY-MM-DD` or `YYYY-MM-DD HH:MM:SS`, in UTC like every date in the response. `...After` includes the moment given; `...Before` excludes it. - `sortDirection` -- `asc` / `desc` Supports both GET (with header auth) and POST (with body or header auth). For multi-value `tlds` on GET, use bracket syntax: `?tlds[]=com&tlds[]=io`. */
+/** List all domains Retrieve domains in the authenticated account. Results are returned in chunks of up to 1000 domains. Use `start` to paginate. **Filtering:** all filter parameters are optional. Combine them freely. - `domain` -- exact match (returns 0 or 1) - `nameContains` -- substring search - `tlds` -- limit to these TLDs - `expiringWithinDays` -- only domains expiring within N days - `addedAfter` / `addedBefore` -- when the domain joined this account at Porkbun, by registration or transfer (`addedDate`). Use `addedAfter` to fetch only what's new since your last sync - `createdAfter` / `createdBefore` -- the registry creation date (`createDate`); a transferred-in domain keeps its original one - `expiresAfter` / `expiresBefore` -- an expiry window by date - `autoRenew` -- `yes` / `no` - `apiAccess` -- `yes` / `no` (filter to domains the API key can operate on) - `sortName` -- `domain` / `tld` / `create_date` / `added_date` / `expire_date` Dates are `YYYY-MM-DD` or `YYYY-MM-DD HH:MM:SS`, in UTC like every date in the response. `...After` includes the moment given; `...Before` excludes it. - `sortDirection` -- `asc` / `desc` Supports both GET (with header auth) and POST (with body or header auth). For multi-value `tlds` on GET, use bracket syntax: `?tlds[]=com&tlds[]=io`. **Domain-limited keys:** a key limited to certain domains lists only those (since v3.120). Before that it listed every domain in the account, even though every other endpoint refused the rest. */
 export const listDomains: API.OperationMethod<
   ListDomainsRequest,
   DomainListAllResponse,
   ListDomainsError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c88, 0) as any as S.Schema<ListDomainsRequest>,
+  input: __S(1392, __c87, 0) as any as S.Schema<ListDomainsRequest>,
   output: __S(148, __c9, 4) as any as S.Schema<DomainListAllResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
@@ -7421,8 +7441,8 @@ export const listInvoices: API.OperationMethod<
   ListInvoicesError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1424, __c89, 0) as any as S.Schema<ListInvoicesRequest>,
-  output: __S(1427, __c89, 3) as any as S.Schema<ListInvoicesResponse>,
+  input: __S(1408, __c88, 0) as any as S.Schema<ListInvoicesRequest>,
+  output: __S(1411, __c88, 3) as any as S.Schema<ListInvoicesResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7439,8 +7459,8 @@ export const listMarketplaceListings: API.OperationMethod<
   ListMarketplaceListingsError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c90, 0) as any as S.Schema<ListMarketplaceListingsRequest>,
-  output: __S(1458, __c91, 2) as any as S.Schema<ListMarketplaceListingsResponse>,
+  input: __S(1424, __c89, 0) as any as S.Schema<ListMarketplaceListingsRequest>,
+  output: __S(1442, __c90, 2) as any as S.Schema<ListMarketplaceListingsResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7457,8 +7477,8 @@ export const listMarketplaceListingsGet: API.OperationMethod<
   ListMarketplaceListingsGetError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c92, 0) as any as S.Schema<ListMarketplaceListingsGetRequest>,
-  output: __S(1458, __c91, 2) as any as S.Schema<ListMarketplaceListingsGetResponse>,
+  input: __S(1456, __c91, 0) as any as S.Schema<ListMarketplaceListingsGetRequest>,
+  output: __S(1442, __c90, 2) as any as S.Schema<ListMarketplaceListingsGetResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7475,8 +7495,8 @@ export const listTransfersGet: API.OperationMethod<
   ListTransfersGetError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1488, __c93, 0) as any as S.Schema<ListTransfersGetRequest>,
-  output: __S(1490, __c93, 2) as any as S.Schema<ListTransfersResponse>,
+  input: __S(1472, __c92, 0) as any as S.Schema<ListTransfersGetRequest>,
+  output: __S(1474, __c92, 2) as any as S.Schema<ListTransfersResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7493,8 +7513,8 @@ export const listWebhook: API.OperationMethod<
   ListWebhookError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c94, 0) as any as S.Schema<ListWebhookRequest>,
-  output: __S(1506, __c94, 2) as any as S.Schema<WebhookListResponse>,
+  input: __S(1488, __c93, 0) as any as S.Schema<ListWebhookRequest>,
+  output: __S(1490, __c93, 2) as any as S.Schema<WebhookListResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7511,8 +7531,8 @@ export const mockDirectory: API.OperationMethod<
   MockDirectoryError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1520, __c95, 0) as any as S.Schema<MockDirectoryRequest>,
-  output: __S(1523, __c95, 3) as any as S.Schema<MockDirectoryResponse>,
+  input: __S(1504, __c94, 0) as any as S.Schema<MockDirectoryRequest>,
+  output: __S(1507, __c94, 3) as any as S.Schema<MockDirectoryResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7529,8 +7549,8 @@ export const mockEndpoint: API.OperationMethod<
   MockEndpointError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c96, 0) as any as S.Schema<MockEndpointRequest>,
-  output: __S(2256, __c141, 0) as any as S.Schema<MockEndpointResponse>,
+  input: __S(1520, __c95, 0) as any as S.Schema<MockEndpointRequest>,
+  output: __S(2240, __c140, 0) as any as S.Schema<MockEndpointResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7543,8 +7563,8 @@ export type PingError = BadRequest | PorkbunOpError;
 /** Test credentials and get caller IP Returns the caller's public IP address. Optionally validates API credentials. - **No credentials supplied** -- returns IP only. - **Valid credentials supplied** -- returns IP with `credentialsValid: true`. - **Invalid credentials supplied** -- returns an error. Useful for agents and clients to verify their API key is working before making other calls. */
 export const ping: API.OperationMethod<PingRequest, PingResponse, PingError, PorkbunOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(1568, __c98, 0) as any as S.Schema<PingRequest>,
-    output: __S(400, __c25, 0) as any as S.Schema<PingResponse>,
+    input: __S(1552, __c97, 0) as any as S.Schema<PingRequest>,
+    output: __S(1553, __c97, 1) as any as S.Schema<PingResponse>,
     errors: [BadRequest],
     serviceErrors: PorkbunServiceErrors,
     protocol: PorkbunProtocol,
@@ -7557,7 +7577,7 @@ export type PostIpError = PorkbunOpError;
 /** Get caller IP address Returns the caller's public IP address. No credentials required. Use the `api-ipv4.porkbun.com` hostname if you need to force an IPv4 address. */
 export const postIp: API.OperationMethod<PostIpRequest, IpResponse, PostIpError, PorkbunOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(1584, __c99, 0) as any as S.Schema<PostIpRequest>,
+    input: __S(1568, __c98, 0) as any as S.Schema<PostIpRequest>,
     output: __S(352, __c22, 0) as any as S.Schema<IpResponse>,
     errors: [],
     serviceErrors: PorkbunServiceErrors,
@@ -7575,8 +7595,8 @@ export const previewCloudflare: API.OperationMethod<
   PreviewCloudflareError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c100, 0) as any as S.Schema<PreviewCloudflareRequest>,
-  output: __S(2256, __c141, 0) as any as S.Schema<PreviewCloudflareResponse>,
+  input: __S(1584, __c99, 0) as any as S.Schema<PreviewCloudflareRequest>,
+  output: __S(2240, __c140, 0) as any as S.Schema<PreviewCloudflareResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7593,8 +7613,8 @@ export const registerAns: API.OperationMethod<
   RegisterAnsError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1616, __c101, 0) as any as S.Schema<RegisterAnsRequest>,
-  output: __S(1617, __c101, 1) as any as S.Schema<AnsRegisterResponse>,
+  input: __S(1600, __c100, 0) as any as S.Schema<RegisterAnsRequest>,
+  output: __S(1601, __c100, 1) as any as S.Schema<AnsRegisterResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7611,8 +7631,8 @@ export const renewDomain: API.OperationMethod<
   RenewDomainError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c102, 0) as any as S.Schema<RenewDomainRequest>,
-  output: __S(1633, __c102, 1) as any as S.Schema<RenewDomainResponse2>,
+  input: __S(1616, __c101, 0) as any as S.Schema<RenewDomainRequest>,
+  output: __S(1617, __c101, 1) as any as S.Schema<RenewDomainResponse2>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7629,8 +7649,8 @@ export const resendWebhook: API.OperationMethod<
   ResendWebhookError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1648, __c103, 0) as any as S.Schema<ResendWebhookRequest>,
-  output: __S(1649, __c103, 1) as any as S.Schema<WebhookResendResponse>,
+  input: __S(1632, __c102, 0) as any as S.Schema<ResendWebhookRequest>,
+  output: __S(1633, __c102, 1) as any as S.Schema<WebhookResendResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7647,8 +7667,8 @@ export const resetSandbox: API.OperationMethod<
   ResetSandboxError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1680, __c105, 0) as any as S.Schema<ResetSandboxRequest>,
-  output: __S(1681, __c105, 1) as any as S.Schema<ResetSandboxResponse>,
+  input: __S(1664, __c104, 0) as any as S.Schema<ResetSandboxRequest>,
+  output: __S(1665, __c104, 1) as any as S.Schema<ResetSandboxResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7665,8 +7685,8 @@ export const restoreDns: API.OperationMethod<
   RestoreDnsError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c106, 0) as any as S.Schema<RestoreDnsRequest>,
-  output: __S(1699, __c106, 3) as any as S.Schema<DnsRestoreResponse>,
+  input: __S(1680, __c105, 0) as any as S.Schema<RestoreDnsRequest>,
+  output: __S(1683, __c105, 3) as any as S.Schema<DnsRestoreResponse>,
   errors: [NotFound],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7683,8 +7703,8 @@ export const retryCloudflare: API.OperationMethod<
   RetryCloudflareError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1712, __c107, 0) as any as S.Schema<RetryCloudflareRequest>,
-  output: __S(2256, __c141, 0) as any as S.Schema<RetryCloudflareResponse>,
+  input: __S(1696, __c106, 0) as any as S.Schema<RetryCloudflareRequest>,
+  output: __S(2240, __c140, 0) as any as S.Schema<RetryCloudflareResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7701,8 +7721,8 @@ export const revokeAns: API.OperationMethod<
   RevokeAnsError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c108, 0) as any as S.Schema<RevokeAnsRequest>,
-  output: __S(1729, __c108, 1) as any as S.Schema<AnsRevokeResponse>,
+  input: __S(1712, __c107, 0) as any as S.Schema<RevokeAnsRequest>,
+  output: __S(1713, __c107, 1) as any as S.Schema<AnsRevokeResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7719,8 +7739,8 @@ export const revokeApikey: API.OperationMethod<
   RevokeApikeyError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c110, 0) as any as S.Schema<RevokeApikeyRequest>,
-  output: __S(1762, __c110, 2) as any as S.Schema<RevokeApikeyResponse>,
+  input: __S(1744, __c109, 0) as any as S.Schema<RevokeApikeyRequest>,
+  output: __S(1746, __c109, 2) as any as S.Schema<RevokeApikeyResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7737,8 +7757,8 @@ export const sandboxTopup: API.OperationMethod<
   SandboxTopupError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1776, __c111, 0) as any as S.Schema<SandboxTopupRequest>,
-  output: __S(1777, __c111, 1) as any as S.Schema<SandboxTopupResponse>,
+  input: __S(1760, __c110, 0) as any as S.Schema<SandboxTopupRequest>,
+  output: __S(1761, __c110, 1) as any as S.Schema<SandboxTopupResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7755,8 +7775,8 @@ export const sandboxTriggerWebhook: API.OperationMethod<
   SandboxTriggerWebhookError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c112, 0) as any as S.Schema<SandboxTriggerWebhookRequest>,
-  output: __S(1793, __c112, 1) as any as S.Schema<SandboxTriggerWebhookResponse>,
+  input: __S(1776, __c111, 0) as any as S.Schema<SandboxTriggerWebhookRequest>,
+  output: __S(1777, __c111, 1) as any as S.Schema<SandboxTriggerWebhookResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7773,8 +7793,8 @@ export const searchAftermarket: API.OperationMethod<
   SearchAftermarketError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1808, __c113, 0) as any as S.Schema<SearchAftermarketRequest>,
-  output: __S(1811, __c113, 3) as any as S.Schema<SearchAftermarketResponse>,
+  input: __S(1792, __c112, 0) as any as S.Schema<SearchAftermarketRequest>,
+  output: __S(1795, __c112, 3) as any as S.Schema<SearchAftermarketResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7791,8 +7811,8 @@ export const searchAns: API.OperationMethod<
   SearchAnsError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c114, 0) as any as S.Schema<SearchAnsRequest>,
-  output: __S(1827, __c114, 3) as any as S.Schema<AnsSearchResponse>,
+  input: __S(1808, __c113, 0) as any as S.Schema<SearchAnsRequest>,
+  output: __S(1811, __c113, 3) as any as S.Schema<AnsSearchResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7809,8 +7829,8 @@ export const searchCloseout: API.OperationMethod<
   SearchCloseoutError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1840, __c115, 0) as any as S.Schema<SearchCloseoutRequest>,
-  output: __S(1842, __c115, 2) as any as S.Schema<SearchCloseoutResponse>,
+  input: __S(1824, __c114, 0) as any as S.Schema<SearchCloseoutRequest>,
+  output: __S(1826, __c114, 2) as any as S.Schema<SearchCloseoutResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7827,8 +7847,8 @@ export const setAutoTopup: API.OperationMethod<
   SetAutoTopupError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c116, 0) as any as S.Schema<SetAutoTopupRequest>,
-  output: __S(3794, __c237, 2) as any as S.Schema<AutoTopupResponse>,
+  input: __S(1840, __c115, 0) as any as S.Schema<SetAutoTopupRequest>,
+  output: __S(3778, __c236, 2) as any as S.Schema<AutoTopupResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7845,8 +7865,8 @@ export const shareApikey: API.OperationMethod<
   ShareApikeyError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1872, __c117, 0) as any as S.Schema<ShareApikeyRequest>,
-  output: __S(1873, __c117, 1) as any as S.Schema<ShareApikeyResponse>,
+  input: __S(1856, __c116, 0) as any as S.Schema<ShareApikeyRequest>,
+  output: __S(1857, __c116, 1) as any as S.Schema<ShareApikeyResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7863,8 +7883,8 @@ export const testWebhook: API.OperationMethod<
   TestWebhookError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c118, 0) as any as S.Schema<TestWebhookRequest>,
-  output: __S(1889, __c118, 1) as any as S.Schema<WebhookTestResponse>,
+  input: __S(1872, __c117, 0) as any as S.Schema<TestWebhookRequest>,
+  output: __S(1873, __c117, 1) as any as S.Schema<WebhookTestResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7881,8 +7901,8 @@ export const topupAccountCredit: API.OperationMethod<
   TopupAccountCreditError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1904, __c119, 0) as any as S.Schema<TopupAccountCreditRequest>,
-  output: __S(1908, __c119, 4) as any as S.Schema<TopupAccountCreditResponse>,
+  input: __S(1888, __c118, 0) as any as S.Schema<TopupAccountCreditRequest>,
+  output: __S(1892, __c118, 4) as any as S.Schema<TopupAccountCreditResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7899,8 +7919,8 @@ export const topupCrypto: API.OperationMethod<
   TopupCryptoError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1936, __c121, 0) as any as S.Schema<TopupCryptoRequest>,
-  output: __S(1937, __c121, 1) as any as S.Schema<TopupCryptoResponse>,
+  input: __S(1920, __c120, 0) as any as S.Schema<TopupCryptoRequest>,
+  output: __S(1921, __c120, 1) as any as S.Schema<TopupCryptoResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7917,8 +7937,8 @@ export const topupCryptoStatus: API.OperationMethod<
   TopupCryptoStatusError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c122, 0) as any as S.Schema<TopupCryptoStatusRequest>,
-  output: __S(1953, __c122, 1) as any as S.Schema<TopupCryptoStatusResponse>,
+  input: __S(1936, __c121, 0) as any as S.Schema<TopupCryptoStatusRequest>,
+  output: __S(1937, __c121, 1) as any as S.Schema<TopupCryptoStatusResponse>,
   errors: [NotFound],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7935,8 +7955,8 @@ export const topupMpp: API.OperationMethod<
   TopupMppError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1968, __c123, 0) as any as S.Schema<TopupMppRequest>,
-  output: __S(1969, __c123, 1) as any as S.Schema<TopupMppResponse>,
+  input: __S(1952, __c122, 0) as any as S.Schema<TopupMppRequest>,
+  output: __S(1953, __c122, 1) as any as S.Schema<TopupMppResponse>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7953,8 +7973,8 @@ export const transferDomain: API.OperationMethod<
   TransferDomainError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c124, 0) as any as S.Schema<TransferDomainRequest>,
-  output: __S(1985, __c124, 1) as any as S.Schema<TransferDomainResponse2>,
+  input: __S(1968, __c123, 0) as any as S.Schema<TransferDomainRequest>,
+  output: __S(1969, __c123, 1) as any as S.Schema<TransferDomainResponse2>,
   errors: [],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7971,8 +7991,8 @@ export const transferDomainPrepare: API.OperationMethod<
   TransferDomainPrepareError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2000, __c125, 0) as any as S.Schema<TransferDomainPrepareRequest>,
-  output: __S(2001, __c125, 1) as any as S.Schema<TransferDomainPrepareResponse>,
+  input: __S(1984, __c124, 0) as any as S.Schema<TransferDomainPrepareRequest>,
+  output: __S(1985, __c124, 1) as any as S.Schema<TransferDomainPrepareResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -7989,8 +8009,8 @@ export const updateWebhook: API.OperationMethod<
   UpdateWebhookError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c126, 0) as any as S.Schema<UpdateWebhookRequest>,
-  output: __S(2640, __c165, 0) as any as S.Schema<WebhookEndpointResponse>,
+  input: __S(2000, __c125, 0) as any as S.Schema<UpdateWebhookRequest>,
+  output: __S(2624, __c164, 0) as any as S.Schema<WebhookEndpointResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -8007,8 +8027,8 @@ export const webhookDeliveries: API.OperationMethod<
   WebhookDeliveriesError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2032, __c127, 0) as any as S.Schema<WebhookDeliveriesRequest>,
-  output: __S(2034, __c127, 2) as any as S.Schema<WebhookDeliveryListResponse>,
+  input: __S(2016, __c126, 0) as any as S.Schema<WebhookDeliveriesRequest>,
+  output: __S(2018, __c126, 2) as any as S.Schema<WebhookDeliveryListResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -8025,8 +8045,8 @@ export const webhookDelivery2: API.OperationMethod<
   WebhookDelivery2Error,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c128, 0) as any as S.Schema<WebhookDeliveryRequest>,
-  output: __S(2049, __c128, 1) as any as S.Schema<WebhookDeliveryResponse>,
+  input: __S(2032, __c127, 0) as any as S.Schema<WebhookDeliveryRequest>,
+  output: __S(2033, __c127, 1) as any as S.Schema<WebhookDeliveryResponse>,
   errors: [NotFound],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -8043,8 +8063,8 @@ export const webhookEventTypes: API.OperationMethod<
   WebhookEventTypesError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2064, __c129, 0) as any as S.Schema<WebhookEventTypesRequest>,
-  output: __S(2065, __c129, 1) as any as S.Schema<WebhookEventTypesResponse>,
+  input: __S(2048, __c128, 0) as any as S.Schema<WebhookEventTypesRequest>,
+  output: __S(2049, __c128, 1) as any as S.Schema<WebhookEventTypesResponse>,
   errors: [BadRequest],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -8061,8 +8081,8 @@ export const webhookRotateSecret: API.OperationMethod<
   WebhookRotateSecretError,
   PorkbunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c130, 0) as any as S.Schema<WebhookRotateSecretRequest>,
-  output: __S(2640, __c165, 0) as any as S.Schema<WebhookEndpointResponse>,
+  input: __S(2064, __c129, 0) as any as S.Schema<WebhookRotateSecretRequest>,
+  output: __S(2624, __c164, 0) as any as S.Schema<WebhookEndpointResponse>,
   errors: [NotFound],
   serviceErrors: PorkbunServiceErrors,
   protocol: PorkbunProtocol,
@@ -8195,7 +8215,7 @@ function __c6(j: number): any {
         S.Struct({
           status: S.optional(S.String),
           hosts: S.optional(__S(98, __c6, 2)),
-          glue: S.optional(__S(3185, __c199, 1)),
+          glue: S.optional(__S(3169, __c198, 1)),
         }),
       ).annotate({ identifier: "GetDomainGlueResponse" });
   }
@@ -8226,7 +8246,7 @@ function __c8(j: number): any {
           createdBefore: S.optional(S.String.pipe(T.Query())),
           expiresAfter: S.optional(S.String.pipe(T.Query())),
           expiresBefore: S.optional(S.String.pipe(T.Query())),
-          tlds: S.optional(__S(1136, __c71, 0).pipe(T.Query())),
+          tlds: S.optional(__S(1120, __c70, 0).pipe(T.Query())),
           autoRenew: S.optional(S.String.pipe(T.Query())),
           apiAccess: S.optional(S.String.pipe(T.Query())),
           sortName: S.optional(S.String.pipe(T.Query())),
@@ -8365,7 +8385,7 @@ function __c13(j: number): any {
         S.Struct({
           siteId: S.optional(S.NullOr(S.Number)),
           phpVersion: S.optional(S.NullOr(S.String)),
-          availablePhpVersions: S.optional(S.NullOr(__S(1136, __c71, 0))),
+          availablePhpVersions: S.optional(S.NullOr(__S(1120, __c70, 0))),
           wordPressVersion: S.optional(S.NullOr(S.String)),
           ssl: S.optional(S.NullOr(__S(209, __c13, 1))),
           storage: S.optional(S.NullOr(__S(210, __c13, 2))),
@@ -8514,7 +8534,7 @@ function __c19(j: number): any {
           status: S.optional(S.String),
           price_cents: S.optional(S.Number),
           discount_cents: S.optional(S.Number),
-          tags: S.optional(__S(1136, __c71, 0)),
+          tags: S.optional(__S(1120, __c70, 0)),
         }),
       ).annotate({ identifier: "GetInvoiceResponseInvoiceItemsItem" });
     case 3:
@@ -8526,7 +8546,7 @@ function __c19(j: number): any {
           date: S.optional(S.String),
           state: S.optional(S.String),
           billTo: S.optional(__S(305, __c19, 1)),
-          paymentMethods: S.optional(__S(1136, __c71, 0)),
+          paymentMethods: S.optional(__S(1120, __c70, 0)),
           items: S.optional(__S(307, __c19, 3)),
           gross_cents: S.optional(S.Number),
           refunded_cents: S.optional(S.Number),
@@ -8606,11 +8626,7 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/ping", code: 200 })),
       ).annotate({ identifier: "GetPingRequest" });
-  }
-}
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
@@ -8618,12 +8634,12 @@ function __c25(j: number): any {
           xForwardedFor: S.optional(S.String),
           credentialsValid: S.optional(S.Boolean),
           account: S.optional(S.String),
-          scopes: S.optional(__S(1136, __c71, 0)),
+          scopes: S.optional(__S(1120, __c70, 0)),
         }),
       ).annotate({ identifier: "GetPingResponse" });
   }
 }
-function __c26(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8634,7 +8650,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "GetPricingRequest" });
   }
 }
-function __c27(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8647,7 +8663,7 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "GetPricingResponsePricingValueCouponsValue" });
     case 1:
-      return S.Record(S.String, __S(432, __c27, 0));
+      return S.Record(S.String, __S(416, __c26, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -8655,22 +8671,22 @@ function __c27(j: number): any {
           renewal: S.optional(S.String),
           transfer: S.optional(S.String),
           specialType: S.optional(S.String),
-          coupons: S.optional(__S(433, __c27, 1)),
+          coupons: S.optional(__S(417, __c26, 1)),
         }),
       ).annotate({ identifier: "GetPricingResponsePricingValue" });
     case 3:
-      return S.Record(S.String, __S(434, __c27, 2));
+      return S.Record(S.String, __S(418, __c26, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          unsupported: S.optional(__S(1136, __c71, 0)),
-          pricing: S.optional(__S(435, __c27, 3)),
+          unsupported: S.optional(__S(1120, __c70, 0)),
+          pricing: S.optional(__S(419, __c26, 3)),
         }),
       ).annotate({ identifier: "GetPricingResponse" });
   }
 }
-function __c28(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8681,7 +8697,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetPricingGetRequest" });
   }
 }
-function __c29(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8691,7 +8707,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GetSslRequest" });
   }
 }
-function __c30(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8704,7 +8720,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "GetSslResponse" });
   }
 }
-function __c31(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8714,7 +8730,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "GetSslRetrieveRequest" });
   }
 }
-function __c32(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8722,7 +8738,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "AnsListAllRequest" });
   }
 }
-function __c33(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(240, __c15, 0));
@@ -8730,12 +8746,12 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          agents: S.optional(__S(528, __c33, 0)),
+          agents: S.optional(__S(512, __c32, 0)),
         }),
       ).annotate({ identifier: "AnsListResponse" });
   }
 }
-function __c34(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8747,12 +8763,12 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          transfer: S.optional(__S(560, __c35, 0)),
+          transfer: S.optional(__S(544, __c34, 0)),
         }),
       ).annotate({ identifier: "GetTransferResponse" });
   }
 }
-function __c35(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8766,7 +8782,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "GetTransferResponseTransfer" });
   }
 }
-function __c36(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8776,7 +8792,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "GetWebhookRequest" });
   }
 }
-function __c37(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8789,7 +8805,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "HostingBackupsRequest" });
   }
 }
-function __c38(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8800,7 +8816,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "HostingCreateBackupRequest" });
   }
 }
-function __c39(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8815,13 +8831,13 @@ function __c39(j: number): any {
         S.Struct({
           status: S.optional(S.String),
           domain: S.optional(S.String),
-          staging: S.optional(__S(644, __c40, 4)),
+          staging: S.optional(__S(628, __c39, 4)),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "HostingCreateStagingResponse" });
   }
 }
-function __c40(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8858,17 +8874,17 @@ function __c40(j: number): any {
           status: S.optional(S.String),
           operation: S.optional(S.NullOr(S.String)),
           operationState: S.optional(S.NullOr(S.String)),
-          builtFromBackup: S.optional(S.NullOr(__S(640, __c40, 0))),
-          passwordProtection: S.optional(__S(641, __c40, 1)),
-          outbound: S.optional(__S(642, __c40, 2)),
+          builtFromBackup: S.optional(S.NullOr(__S(624, __c39, 0))),
+          passwordProtection: S.optional(__S(625, __c39, 1)),
+          outbound: S.optional(__S(626, __c39, 2)),
           environment: S.optional(S.String),
-          ssl: S.optional(S.NullOr(__S(643, __c40, 3))),
+          ssl: S.optional(S.NullOr(__S(627, __c39, 3))),
           createdAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "WordPressStaging" });
   }
 }
-function __c41(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8897,13 +8913,13 @@ function __c41(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          credentials: S.optional(__S(657, __c41, 1)),
+          credentials: S.optional(__S(641, __c40, 1)),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "HostingCreateWpCredentialsResponse" });
   }
 }
-function __c42(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8915,7 +8931,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "HostingDeleteBackupRequest" });
   }
 }
-function __c43(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8934,7 +8950,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "HostingDeleteFileResponse" });
   }
 }
-function __c44(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8944,7 +8960,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "HostingDeleteStagingRequest" });
   }
 }
-function __c45(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8958,13 +8974,13 @@ function __c45(j: number): any {
         S.Struct({
           status: S.optional(S.String),
           domain: S.optional(S.String),
-          operation: S.optional(__S(720, __c45, 0)),
+          operation: S.optional(__S(704, __c44, 0)),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "HostingDeleteStagingResponse" });
   }
 }
-function __c46(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8988,7 +9004,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "HostingDeleteWpCredentialsResponse" });
   }
 }
-function __c47(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8996,7 +9012,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "AnsListAllGetRequest" });
   }
 }
-function __c48(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9009,19 +9025,19 @@ function __c48(j: number): any {
         S.Struct({
           status: S.optional(S.String),
           path: S.optional(S.String),
-          files: S.optional(__S(1136, __c71, 0)),
+          files: S.optional(__S(1120, __c70, 0)),
         }),
       ).annotate({ identifier: "HostingFilesResponse" });
   }
 }
-function __c49(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
           path: S.optional(S.String),
-          paths: S.optional(__S(1136, __c71, 0)),
+          paths: S.optional(__S(1120, __c70, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/hosting/getFile/{domain}", code: 200 })),
       ).annotate({ identifier: "HostingGetFileRequest" });
     case 1:
@@ -9035,17 +9051,17 @@ function __c49(j: number): any {
         }),
       ).annotate({ identifier: "HostingGetFileResponseFilesItem" });
     case 2:
-      return S.Array(__S(785, __c49, 1));
+      return S.Array(__S(769, __c48, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          files: S.optional(__S(786, __c49, 2)),
+          files: S.optional(__S(770, __c48, 2)),
         }),
       ).annotate({ identifier: "HostingGetFileResponse" });
   }
 }
-function __c50(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9055,19 +9071,19 @@ function __c50(j: number): any {
       ).annotate({ identifier: "HostingGetStagingRequest" });
   }
 }
-function __c51(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
           domain: S.optional(S.String),
-          staging: S.optional(__S(644, __c40, 4)),
+          staging: S.optional(__S(628, __c39, 4)),
         }),
       ).annotate({ identifier: "HostingGetStagingResponse" });
   }
 }
-function __c52(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9077,7 +9093,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "HostingGetStagingGetRequest" });
   }
 }
-function __c53(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9091,12 +9107,12 @@ function __c53(j: number): any {
         S.Struct({
           status: S.optional(S.String),
           wpUser: S.optional(S.String),
-          credentials: S.optional(__S(2144, __c134, 0)),
+          credentials: S.optional(__S(2128, __c133, 0)),
         }),
       ).annotate({ identifier: "HostingGetWpCredentialsResponse" });
   }
 }
-function __c54(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9114,7 +9130,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "HostingMakeDirResponse" });
   }
 }
-function __c55(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9132,15 +9148,15 @@ function __c55(j: number): any {
         }),
       ).annotate({ identifier: "HostingManifestRequestArtifactsItem" });
     case 1:
-      return S.Array(__S(880, __c55, 0));
+      return S.Array(__S(864, __c54, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
-          artifacts: __S(881, __c55, 1),
+          artifacts: __S(865, __c54, 1),
           entity: S.optional(S.Unknown),
           policy: S.optional(S.Unknown),
-          endpoints: S.optional(__S(2144, __c134, 0)),
+          endpoints: S.optional(__S(2128, __c133, 0)),
           notes: S.optional(S.String),
           markArtifacts: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/hosting/manifest/{domain}", code: 200 })),
@@ -9164,16 +9180,16 @@ function __c55(j: number): any {
           manifest: S.optional(S.Unknown),
           manifestPath: S.optional(S.String),
           signingInput: S.optional(S.String),
-          signWith: S.optional(__S(883, __c55, 3)),
+          signWith: S.optional(__S(867, __c54, 3)),
           howToSign: S.optional(S.String),
           note: S.optional(S.String),
-          markedArtifacts: S.optional(__S(1136, __c71, 0)),
-          unmarkedArtifacts: S.optional(__S(2753, __c172, 1)),
+          markedArtifacts: S.optional(__S(1120, __c70, 0)),
+          unmarkedArtifacts: S.optional(__S(2737, __c171, 1)),
         }),
       ).annotate({ identifier: "HostingManifestResponse" });
   }
 }
-function __c56(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9194,21 +9210,21 @@ function __c56(j: number): any {
           productName: S.optional(S.String),
           displayName: S.optional(S.String),
           bestFor: S.optional(S.String),
-          featuresText: S.optional(__S(1136, __c71, 0)),
+          featuresText: S.optional(__S(1120, __c70, 0)),
         }),
       ).annotate({ identifier: "HostingPlansResponsePlansItem" });
     case 2:
-      return S.Array(__S(897, __c56, 1));
+      return S.Array(__S(881, __c55, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          plans: S.optional(__S(898, __c56, 2)),
+          plans: S.optional(__S(882, __c55, 2)),
         }),
       ).annotate({ identifier: "HostingPlansResponse" });
   }
 }
-function __c57(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9220,18 +9236,18 @@ function __c57(j: number): any {
         }),
       ).annotate({ identifier: "HostingPublishManifestRequestArtifactsItem" });
     case 1:
-      return S.Array(__S(912, __c57, 0));
+      return S.Array(__S(896, __c56, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
           signature: S.String,
           manifestId: S.optional(S.String),
-          artifacts: S.optional(__S(913, __c57, 1)),
+          artifacts: S.optional(__S(897, __c56, 1)),
           dryRun: S.optional(S.Boolean),
           entity: S.optional(S.Unknown),
           policy: S.optional(S.Unknown),
-          endpoints: S.optional(__S(2144, __c134, 0)),
+          endpoints: S.optional(__S(2128, __c133, 0)),
           notes: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/hosting/publishManifest/{domain}", code: 200 })),
       ).annotate({ identifier: "HostingPublishManifestRequest" });
@@ -9243,14 +9259,14 @@ function __c57(j: number): any {
           ansName: S.optional(S.String),
           manifestUrl: S.optional(S.String),
           verifyUrl: S.optional(S.String),
-          collections: S.optional(__S(2144, __c134, 0)),
+          collections: S.optional(__S(2128, __c133, 0)),
           note: S.optional(S.String),
           manifestSha256: S.optional(S.String),
         }),
       ).annotate({ identifier: "HostingPublishManifestResponse" });
   }
 }
-function __c58(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9260,7 +9276,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "HostingPublishStagingRequest" });
   }
 }
-function __c59(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9279,7 +9295,7 @@ function __c59(j: number): any {
         }),
       ).annotate({ identifier: "AnsRotateIdentityResponseIdentityCertificatesItem" });
     case 2:
-      return S.Array(__S(945, __c59, 1));
+      return S.Array(__S(929, __c58, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -9287,13 +9303,13 @@ function __c59(j: number): any {
           agentId: S.optional(S.String),
           ansName: S.optional(S.String),
           csrStatus: S.optional(S.String),
-          identityCertificates: S.optional(__S(946, __c59, 2)),
+          identityCertificates: S.optional(__S(930, __c58, 2)),
           note: S.optional(S.String),
         }),
       ).annotate({ identifier: "AnsRotateIdentityResponse" });
   }
 }
-function __c60(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9303,7 +9319,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "HostingReissueSslRequest" });
   }
 }
-function __c61(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9315,7 +9331,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "HostingResetStagingRequest" });
   }
 }
-function __c62(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9340,13 +9356,13 @@ function __c62(j: number): any {
           status: S.optional(S.String),
           domain: S.optional(S.String),
           target: S.optional(S.String),
-          operation: S.optional(__S(993, __c62, 1)),
+          operation: S.optional(__S(977, __c61, 1)),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "HostingRestoreBackupResponse" });
   }
 }
-function __c63(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9357,7 +9373,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "HostingSetPhpVersionRequest" });
   }
 }
-function __c64(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9370,7 +9386,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "HostingSetSearchVisibilityRequest" });
   }
 }
-function __c65(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9383,7 +9399,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "HostingSetStagingEnvironmentRequest" });
   }
 }
-function __c66(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9405,13 +9421,13 @@ function __c66(j: number): any {
         S.Struct({
           status: S.optional(S.String),
           domain: S.optional(S.String),
-          passwordProtection: S.optional(__S(1057, __c66, 1)),
+          passwordProtection: S.optional(__S(1041, __c65, 1)),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "HostingSetStagingGateResponse" });
   }
 }
-function __c67(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9423,7 +9439,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "HostingSetStagingGuardRequest" });
   }
 }
-function __c68(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9436,7 +9452,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "HostingSetWordPressVersionRequest" });
   }
 }
-function __c69(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9454,13 +9470,13 @@ function __c69(j: number): any {
           autoRenew: S.optional(S.Boolean),
           isTrial: S.optional(S.Boolean),
           expireDate: S.optional(S.String),
-          cost: S.optional(__S(2544, __c159, 0)),
+          cost: S.optional(__S(2528, __c158, 0)),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "HostingUpdateAutoRenewResponse" });
   }
 }
-function __c70(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9486,7 +9502,7 @@ function __c70(j: number): any {
           pendingPublish: S.optional(S.Boolean),
           agent: S.optional(S.NullOr(S.Unknown)),
           manifest: S.optional(S.NullOr(S.Unknown)),
-          warnings: S.optional(__S(1136, __c71, 0)),
+          warnings: S.optional(__S(1120, __c70, 0)),
           checkedAt: S.optional(S.String),
           publicData: S.optional(S.Boolean),
           cached: S.optional(S.Boolean),
@@ -9494,13 +9510,13 @@ function __c70(j: number): any {
       ).annotate({ identifier: "AnsVerifyArtifactResponse" });
   }
 }
-function __c71(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c72(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9508,8 +9524,8 @@ function __c72(j: number): any {
           domain: S.String.pipe(T.Label()),
           method: S.optional(S.String),
           path: S.String,
-          query: S.optional(__S(2160, __c135, 0)),
-          body: S.optional(__S(2160, __c135, 0)),
+          query: S.optional(__S(2144, __c134, 0)),
+          body: S.optional(__S(2144, __c134, 0)),
           embed: S.optional(S.Boolean),
           asAdministrator: S.optional(S.Boolean),
           acknowledgeFullAccess: S.optional(S.Boolean),
@@ -9531,7 +9547,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "HostingWpRequestResponse" });
   }
 }
-function __c73(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9563,20 +9579,20 @@ function __c73(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          media: S.optional(__S(1169, __c73, 1)),
+          media: S.optional(__S(1153, __c72, 1)),
           actsAs: S.optional(S.String),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "HostingWpUploadMediaResponse" });
   }
 }
-function __c74(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
-          records: S.optional(__S(2865, __c179, 1)),
+          records: S.optional(__S(2849, __c178, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/dns/import/{domain}", code: 200 })),
       ).annotate({ identifier: "ImportDnsRequest" });
     case 1:
@@ -9587,13 +9603,13 @@ function __c74(j: number): any {
           created: S.optional(S.Number),
           skipped: S.optional(S.Number),
           failed: S.optional(S.Number),
-          failures: S.optional(__S(2144, __c134, 0)),
-          warnings: S.optional(__S(1136, __c71, 0)),
+          failures: S.optional(__S(2128, __c133, 0)),
+          warnings: S.optional(__S(1120, __c70, 0)),
         }),
       ).annotate({ identifier: "ImportDnsResponse" });
   }
 }
-function __c75(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9606,13 +9622,13 @@ function __c75(j: number): any {
           startDate: S.optional(S.NullOr(S.String)),
           endDate: S.optional(S.NullOr(S.String)),
           animation: S.optional(S.NullOr(S.String)),
-          protection: S.optional(S.NullOr(__S(1216, __c76, 0))),
+          protection: S.optional(S.NullOr(__S(1200, __c75, 0))),
           position: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/linkinbio/addLink/{domain}", code: 200 })),
       ).annotate({ identifier: "LinkInBioAddLinkRequest" });
   }
 }
-function __c76(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9626,13 +9642,13 @@ function __c76(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          link: S.optional(__S(2580, __c161, 4)),
-          linkInBio: S.optional(__S(2587, __c161, 11)),
+          link: S.optional(__S(2564, __c160, 4)),
+          linkInBio: S.optional(__S(2571, __c160, 11)),
         }),
       ).annotate({ identifier: "LinkInBioLinkResponse" });
   }
 }
-function __c77(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9643,7 +9659,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "LinkInBioDeleteLinkRequest" });
   }
 }
-function __c78(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9656,13 +9672,13 @@ function __c78(j: number): any {
           startDate: S.optional(S.NullOr(S.String)),
           endDate: S.optional(S.NullOr(S.String)),
           animation: S.optional(S.NullOr(S.String)),
-          protection: S.optional(S.NullOr(__S(1216, __c76, 0))),
+          protection: S.optional(S.NullOr(__S(1200, __c75, 0))),
           id: S.Number,
         }).pipe(T.Http({ method: "POST", uri: "/linkinbio/editLink/{domain}", code: 200 })),
       ).annotate({ identifier: "LinkInBioEditLinkRequest" });
   }
 }
-function __c79(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9672,24 +9688,24 @@ function __c79(j: number): any {
       ).annotate({ identifier: "LinkInBioGetPostRequest" });
   }
 }
-function __c80(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
-          ids: __S(1296, __c81, 0),
+          ids: __S(1280, __c80, 0),
         }).pipe(T.Http({ method: "POST", uri: "/linkinbio/reorderLinks/{domain}", code: 200 })),
       ).annotate({ identifier: "LinkInBioReorderLinksRequest" });
   }
 }
-function __c81(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c82(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9710,7 +9726,7 @@ function __c82(j: number): any {
       ).annotate({ identifier: "LinkInBioUpdateAppearanceRequest" });
   }
 }
-function __c83(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9723,7 +9739,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "LinkInBioUpdateProfileRequest" });
   }
 }
-function __c84(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9743,7 +9759,7 @@ function __c84(j: number): any {
         }),
       ).annotate({ identifier: "AnsVerifyHostResponseEndpointsItem" });
     case 2:
-      return S.Array(__S(1345, __c84, 1));
+      return S.Array(__S(1329, __c83, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -9753,24 +9769,24 @@ function __c84(j: number): any {
         }),
       ).annotate({ identifier: "AnsVerifyHostResponseIdentityCertsItem" });
     case 4:
-      return S.Array(__S(1347, __c84, 3));
+      return S.Array(__S(1331, __c83, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
           host: S.optional(S.String),
           verdict: S.optional(S.String),
-          proofs: S.optional(__S(1360, __c85, 0)),
-          log: S.optional(S.NullOr(__S(1361, __c85, 1))),
+          proofs: S.optional(__S(1344, __c84, 0)),
+          log: S.optional(S.NullOr(__S(1345, __c84, 1))),
           ansName: S.optional(S.NullOr(S.String)),
           agentId: S.optional(S.NullOr(S.String)),
           agentStatus: S.optional(S.NullOr(S.String)),
           agentUrl: S.optional(S.NullOr(S.String)),
-          endpoints: S.optional(__S(1346, __c84, 2)),
+          endpoints: S.optional(__S(1330, __c83, 2)),
           expiresAt: S.optional(S.NullOr(S.String)),
-          identityCerts: S.optional(__S(1348, __c84, 4)),
-          checks: S.optional(__S(1363, __c85, 3)),
-          warnings: S.optional(__S(1136, __c71, 0)),
+          identityCerts: S.optional(__S(1332, __c83, 4)),
+          checks: S.optional(__S(1347, __c84, 3)),
+          warnings: S.optional(__S(1120, __c70, 0)),
           checkedAt: S.optional(S.String),
           publicData: S.optional(S.Boolean),
           cached: S.optional(S.Boolean),
@@ -9778,7 +9794,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "AnsVerifyHostResponse" });
   }
 }
-function __c85(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9806,10 +9822,10 @@ function __c85(j: number): any {
         }),
       ).annotate({ identifier: "AnsVerifyHostResponseChecksItem" });
     case 3:
-      return S.Array(__S(1362, __c85, 2));
+      return S.Array(__S(1346, __c84, 2));
   }
 }
-function __c86(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
@@ -9818,12 +9834,12 @@ function __c86(j: number): any {
         S.Struct({
           domain: S.String.pipe(T.Label()),
           sensitiveContent: S.optional(S.NullOr(S.String)),
-          analytics: S.optional(__S(1376, __c86, 0)),
+          analytics: S.optional(__S(1360, __c85, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/linkinbio/updateSettings/{domain}", code: 200 })),
       ).annotate({ identifier: "LinkInBioUpdateSettingsRequest" });
   }
 }
-function __c87(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.String));
@@ -9832,12 +9848,12 @@ function __c87(j: number): any {
         S.Struct({
           domain: S.String.pipe(T.Label()),
           location: S.optional(S.String),
-          socials: S.optional(__S(1392, __c87, 0)),
+          socials: S.optional(__S(1376, __c86, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/linkinbio/updateSocials/{domain}", code: 200 })),
       ).annotate({ identifier: "LinkInBioUpdateSocialsRequest" });
   }
 }
-function __c88(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9853,7 +9869,7 @@ function __c88(j: number): any {
           createdBefore: S.optional(S.String),
           expiresAfter: S.optional(S.String),
           expiresBefore: S.optional(S.String),
-          tlds: S.optional(__S(1136, __c71, 0)),
+          tlds: S.optional(__S(1120, __c70, 0)),
           autoRenew: S.optional(S.String),
           apiAccess: S.optional(S.String),
           sortName: S.optional(S.String),
@@ -9862,7 +9878,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "ListDomainsRequest" });
   }
 }
-function __c89(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9881,26 +9897,26 @@ function __c89(j: number): any {
           total_cents: S.optional(S.Number),
           total: S.optional(S.String),
           itemCount: S.optional(S.Number),
-          domains: S.optional(__S(1136, __c71, 0)),
+          domains: S.optional(__S(1120, __c70, 0)),
           url: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ListInvoicesResponseInvoicesItem" });
     case 2:
-      return S.Array(__S(1425, __c89, 1));
+      return S.Array(__S(1409, __c88, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          invoices: S.optional(__S(1426, __c89, 2)),
+          invoices: S.optional(__S(1410, __c88, 2)),
           total: S.optional(S.Number),
           start: S.optional(S.Number),
           limit: S.optional(S.Number),
-          years: S.optional(__S(1296, __c81, 0)),
+          years: S.optional(__S(1280, __c80, 0)),
         }),
       ).annotate({ identifier: "ListInvoicesResponse" });
   }
 }
-function __c90(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9908,7 +9924,7 @@ function __c90(j: number): any {
           start: S.optional(S.Number),
           limit: S.optional(S.Number),
           query: S.optional(S.String),
-          tlds: S.optional(__S(1136, __c71, 0)),
+          tlds: S.optional(__S(1120, __c70, 0)),
           sldLengthMin: S.optional(S.Number),
           sldLengthMax: S.optional(S.Number),
           sortName: S.optional(S.String),
@@ -9917,7 +9933,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "ListMarketplaceListingsRequest" });
   }
 }
-function __c91(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9930,25 +9946,25 @@ function __c91(j: number): any {
         }),
       ).annotate({ identifier: "ListMarketplaceListingsResponseDomainsItem" });
     case 1:
-      return S.Array(__S(1456, __c91, 0));
+      return S.Array(__S(1440, __c90, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
           count: S.optional(S.Number),
           filtered: S.optional(S.Boolean),
-          domains: S.optional(__S(1457, __c91, 1)),
+          domains: S.optional(__S(1441, __c90, 1)),
         }),
       ).annotate({ identifier: "ListMarketplaceListingsResponse" });
   }
 }
-function __c92(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           query: S.optional(S.String.pipe(T.Query())),
-          tlds: S.optional(__S(1136, __c71, 0).pipe(T.Query())),
+          tlds: S.optional(__S(1120, __c70, 0).pipe(T.Query())),
           sldLengthMin: S.optional(S.Number.pipe(T.Query())),
           sldLengthMax: S.optional(S.Number.pipe(T.Query())),
           sortName: S.optional(S.String.pipe(T.Query())),
@@ -9959,41 +9975,41 @@ function __c92(j: number): any {
       ).annotate({ identifier: "ListMarketplaceListingsGetRequest" });
   }
 }
-function __c93(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/domain/listTransfers", code: 200 })),
       ).annotate({ identifier: "ListTransfersGetRequest" });
     case 1:
-      return S.Array(__S(560, __c35, 0));
+      return S.Array(__S(544, __c34, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          transfers: S.optional(__S(1489, __c93, 1)),
+          transfers: S.optional(__S(1473, __c92, 1)),
         }),
       ).annotate({ identifier: "ListTransfersResponse" });
   }
 }
-function __c94(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/webhook/list", code: 200 })),
       ).annotate({ identifier: "ListWebhookRequest" });
     case 1:
-      return S.Array(__S(2624, __c164, 0));
+      return S.Array(__S(2608, __c163, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          endpoints: S.optional(__S(1505, __c94, 1)),
+          endpoints: S.optional(__S(1489, __c93, 1)),
         }),
       ).annotate({ identifier: "WebhookListResponse" });
   }
 }
-function __c95(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10009,19 +10025,19 @@ function __c95(j: number): any {
         }),
       ).annotate({ identifier: "MockDirectoryResponseEndpointsItem" });
     case 2:
-      return S.Array(__S(1521, __c95, 1));
+      return S.Array(__S(1505, __c94, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
           mock: S.optional(S.Boolean),
           count: S.optional(S.Number),
-          endpoints: S.optional(__S(1522, __c95, 2)),
+          endpoints: S.optional(__S(1506, __c94, 2)),
         }),
       ).annotate({ identifier: "MockDirectoryResponse" });
   }
 }
-function __c96(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10032,7 +10048,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "MockEndpointRequest" });
   }
 }
-function __c97(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10067,7 +10083,7 @@ function __c97(j: number): any {
         }),
       ).annotate({ identifier: "AnsVerifyManifestResponseChecksItem" });
     case 4:
-      return S.Array(__S(1555, __c97, 3));
+      return S.Array(__S(1539, __c96, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -10080,7 +10096,7 @@ function __c97(j: number): any {
         }),
       ).annotate({ identifier: "AnsVerifyManifestResponseArtifactsItem" });
     case 6:
-      return S.Array(__S(1557, __c97, 5));
+      return S.Array(__S(1541, __c96, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -10092,14 +10108,14 @@ function __c97(j: number): any {
           artifactsOk: S.optional(S.NullOr(S.Boolean)),
           pendingPublish: S.optional(S.Boolean),
           superseded: S.optional(S.Boolean),
-          signedBy: S.optional(__S(1553, __c97, 1)),
-          agent: S.optional(__S(1554, __c97, 2)),
+          signedBy: S.optional(__S(1537, __c96, 1)),
+          agent: S.optional(__S(1538, __c96, 2)),
           agentLive: S.optional(S.NullOr(S.Boolean)),
           agentStatus: S.optional(S.NullOr(S.String)),
           agentVerdict: S.optional(S.NullOr(S.String)),
-          checks: S.optional(__S(1556, __c97, 4)),
-          artifacts: S.optional(__S(1558, __c97, 6)),
-          warnings: S.optional(__S(1136, __c71, 0)),
+          checks: S.optional(__S(1540, __c96, 4)),
+          artifacts: S.optional(__S(1542, __c96, 6)),
+          warnings: S.optional(__S(1120, __c70, 0)),
           checkedAt: S.optional(S.String),
           publicData: S.optional(S.Boolean),
           cached: S.optional(S.Boolean),
@@ -10107,15 +10123,27 @@ function __c97(j: number): any {
       ).annotate({ identifier: "AnsVerifyManifestResponse" });
   }
 }
-function __c98(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "POST", uri: "/ping", code: 200 })),
       ).annotate({ identifier: "PingRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.String,
+          yourIp: S.String,
+          xForwardedFor: S.optional(S.String),
+          credentialsValid: S.optional(S.Boolean),
+          account: S.optional(S.String),
+          scopes: S.optional(__S(1120, __c70, 0)),
+          domains: S.optional(__S(1120, __c70, 0)),
+        }),
+      ).annotate({ identifier: "PingResponse" });
   }
 }
-function __c99(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10123,7 +10151,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "PostIpRequest" });
   }
 }
-function __c100(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10133,7 +10161,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "PreviewCloudflareRequest" });
   }
 }
-function __c101(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10159,12 +10187,12 @@ function __c101(j: number): any {
           agentStatus: S.optional(S.String),
           agentId: S.optional(S.String),
           ansName: S.optional(S.String),
-          dnsResults: S.optional(__S(3473, __c217, 1)),
+          dnsResults: S.optional(__S(3457, __c216, 1)),
         }),
       ).annotate({ identifier: "AnsRegisterResponse" });
   }
 }
-function __c102(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10183,7 +10211,7 @@ function __c102(j: number): any {
       });
   }
 }
-function __c103(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10195,13 +10223,13 @@ function __c103(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          delivery: S.optional(__S(1664, __c104, 0)),
+          delivery: S.optional(__S(1648, __c103, 0)),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "WebhookResendResponse" });
   }
 }
-function __c104(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10223,7 +10251,7 @@ function __c104(j: number): any {
       ).annotate({ identifier: "WebhookDelivery" });
   }
 }
-function __c105(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10241,7 +10269,7 @@ function __c105(j: number): any {
       ).annotate({ identifier: "ResetSandboxResponse" });
   }
 }
-function __c106(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10261,23 +10289,23 @@ function __c106(j: number): any {
         }),
       ).annotate({ identifier: "DnsRestoreResponseFailedItem" });
     case 2:
-      return S.Array(__S(1697, __c106, 1));
+      return S.Array(__S(1681, __c105, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          warnings: S.optional(__S(1136, __c71, 0)),
+          warnings: S.optional(__S(1120, __c70, 0)),
           status: S.optional(S.String),
           domain: S.optional(S.String),
           restoredFrom: S.optional(S.Number),
           previousStateSavedAs: S.optional(S.NullOr(S.Number)),
           restored: S.optional(S.Number),
           removed: S.optional(S.Number),
-          failed: S.optional(__S(1698, __c106, 2)),
+          failed: S.optional(__S(1682, __c105, 2)),
         }),
       ).annotate({ identifier: "DnsRestoreResponse" });
   }
 }
-function __c107(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10287,7 +10315,7 @@ function __c107(j: number): any {
       ).annotate({ identifier: "RetryCloudflareRequest" });
   }
 }
-function __c108(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10304,13 +10332,13 @@ function __c108(j: number): any {
         S.Struct({
           status: S.optional(S.String),
           agentStatus: S.optional(S.String),
-          manualDnsCleanup: S.optional(__S(1136, __c71, 0)),
+          manualDnsCleanup: S.optional(__S(1120, __c70, 0)),
           alreadyRevoked: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "AnsRevokeResponse" });
   }
 }
-function __c109(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -10322,7 +10350,8 @@ function __c109(j: number): any {
           codeChallengeMethod: S.optional(S.String),
           sandbox: S.optional(S.Boolean),
           returnUrl: S.optional(S.String),
-          scopes: S.optional(__S(1744, __c109, 0)),
+          scopes: S.optional(__S(1728, __c108, 0)),
+          domains: S.optional(__S(1120, __c70, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/apikey/request", code: 200 })),
       ).annotate({ identifier: "ApikeyRequestRequest" });
     case 2:
@@ -10334,11 +10363,12 @@ function __c109(j: number): any {
           expiration: S.optional(S.String),
           deliveryMode: S.optional(S.String),
           message: S.optional(S.String),
+          domains: S.optional(__S(1120, __c70, 0)),
         }),
       ).annotate({ identifier: "ApikeyRequestResponse" });
   }
 }
-function __c110(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10358,13 +10388,13 @@ function __c110(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          revoked: S.optional(__S(1761, __c110, 1)),
+          revoked: S.optional(__S(1745, __c109, 1)),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "RevokeApikeyResponse" });
   }
 }
-function __c111(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10384,7 +10414,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "SandboxTopupResponse" });
   }
 }
-function __c112(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10406,7 +10436,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "SandboxTriggerWebhookResponse" });
   }
 }
-function __c113(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10434,30 +10464,30 @@ function __c113(j: number): any {
         }),
       ).annotate({ identifier: "AftermarketListing" });
     case 2:
-      return S.Array(__S(1809, __c113, 1));
+      return S.Array(__S(1793, __c112, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
           query: S.optional(S.String),
-          exactMatch: S.optional(S.NullOr(__S(1809, __c113, 1))),
-          listings: S.optional(__S(1810, __c113, 2)),
+          exactMatch: S.optional(S.NullOr(__S(1793, __c112, 1))),
+          listings: S.optional(__S(1794, __c112, 2)),
           count: S.optional(S.Number),
           total: S.optional(S.Number),
-          sourcesUnavailable: S.optional(__S(1136, __c71, 0)),
+          sourcesUnavailable: S.optional(__S(1120, __c70, 0)),
           note: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchAftermarketResponse" });
   }
 }
-function __c114(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           query: S.String,
-          tags: S.optional(__S(1136, __c71, 0)),
-          capabilities: S.optional(__S(1136, __c71, 0)),
+          tags: S.optional(__S(1120, __c70, 0)),
+          capabilities: S.optional(__S(1120, __c70, 0)),
           pageSize: S.optional(S.Number),
           pageToken: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/ans/search", code: 200 })),
@@ -10471,25 +10501,25 @@ function __c114(j: number): any {
           version: S.optional(S.String),
           type: S.optional(S.String),
           agentUrl: S.optional(S.String),
-          capabilities: S.optional(__S(2144, __c134, 0)),
-          tags: S.optional(__S(1136, __c71, 0)),
+          capabilities: S.optional(__S(2128, __c133, 0)),
+          tags: S.optional(__S(1120, __c70, 0)),
           updatedAt: S.optional(S.String),
           score: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AnsSearchResponseResultsItem" });
     case 2:
-      return S.Array(__S(1825, __c114, 1));
+      return S.Array(__S(1809, __c113, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          results: S.optional(__S(1826, __c114, 2)),
+          results: S.optional(__S(1810, __c113, 2)),
           pageToken: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AnsSearchResponse" });
   }
 }
-function __c115(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10508,7 +10538,7 @@ function __c115(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/closeout/search", code: 200 })),
       ).annotate({ identifier: "SearchCloseoutRequest" });
     case 1:
-      return S.Array(__S(3840, __c240, 0));
+      return S.Array(__S(3824, __c239, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -10517,12 +10547,12 @@ function __c115(j: number): any {
           totalAvailable: S.optional(S.Number),
           start: S.optional(S.Number),
           limit: S.optional(S.Number),
-          closeouts: S.optional(__S(1841, __c115, 1)),
+          closeouts: S.optional(__S(1825, __c114, 1)),
         }),
       ).annotate({ identifier: "SearchCloseoutResponse" });
   }
 }
-function __c116(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10535,7 +10565,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "SetAutoTopupRequest" });
   }
 }
-function __c117(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10562,7 +10592,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "ShareApikeyResponse" });
   }
 }
-function __c118(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10580,7 +10610,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "WebhookTestResponse" });
   }
 }
-function __c119(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10614,7 +10644,7 @@ function __c119(j: number): any {
         }),
       ).annotate({ identifier: "DeclinedCard" });
     case 3:
-      return S.Array(__S(1906, __c119, 2));
+      return S.Array(__S(1890, __c118, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -10629,14 +10659,14 @@ function __c119(j: number): any {
           chargesThisMonth: S.optional(S.Number),
           simulated: S.optional(S.Boolean),
           message: S.optional(S.String),
-          card: S.optional(__S(1905, __c119, 1)),
+          card: S.optional(__S(1889, __c118, 1)),
           usedBackup: S.optional(S.Boolean),
-          declinedFirst: S.optional(__S(1907, __c119, 3)),
+          declinedFirst: S.optional(__S(1891, __c118, 3)),
         }),
       ).annotate({ identifier: "TopupAccountCreditResponse" });
   }
 }
-function __c120(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10655,7 +10685,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "ApikeyRevokeShareResponse" });
   }
 }
-function __c121(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10682,7 +10712,7 @@ function __c121(j: number): any {
       ).annotate({ identifier: "TopupCryptoResponse" });
   }
 }
-function __c122(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10705,7 +10735,7 @@ function __c122(j: number): any {
       ).annotate({ identifier: "TopupCryptoStatusResponse" });
   }
 }
-function __c123(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10722,13 +10752,13 @@ function __c123(j: number): any {
           payUrl: S.optional(S.String),
           expiresAt: S.optional(S.String),
           protocol: S.optional(S.String),
-          methods: S.optional(__S(1136, __c71, 0)),
+          methods: S.optional(__S(1120, __c70, 0)),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "TopupMppResponse" });
   }
 }
-function __c124(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10749,7 +10779,7 @@ function __c124(j: number): any {
       });
   }
 }
-function __c125(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10765,25 +10795,25 @@ function __c125(j: number): any {
           zoneReady: S.optional(S.Boolean),
           recordCount: S.optional(S.Number),
           message: S.optional(S.String),
-          porkbunNameservers: S.optional(__S(1136, __c71, 0)),
+          porkbunNameservers: S.optional(__S(1120, __c70, 0)),
         }),
       ).annotate({ identifier: "TransferDomainPrepareResponse" });
   }
 }
-function __c126(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.Number,
           url: S.optional(S.String),
-          events: S.optional(__S(1136, __c71, 0)),
+          events: S.optional(__S(1120, __c70, 0)),
           status: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/webhook/update", code: 200 })),
       ).annotate({ identifier: "UpdateWebhookRequest" });
   }
 }
-function __c127(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10795,12 +10825,12 @@ function __c127(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/webhook/deliveries", code: 200 })),
       ).annotate({ identifier: "WebhookDeliveriesRequest" });
     case 1:
-      return S.Array(__S(1664, __c104, 0));
+      return S.Array(__S(1648, __c103, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          deliveries: S.optional(__S(2033, __c127, 1)),
+          deliveries: S.optional(__S(2017, __c126, 1)),
           total: S.optional(S.Number),
           start: S.optional(S.Number),
           limit: S.optional(S.Number),
@@ -10809,7 +10839,7 @@ function __c127(j: number): any {
       ).annotate({ identifier: "WebhookDeliveryListResponse" });
   }
 }
-function __c128(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10821,12 +10851,12 @@ function __c128(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          delivery: S.optional(__S(1664, __c104, 0)),
+          delivery: S.optional(__S(1648, __c103, 0)),
         }),
       ).annotate({ identifier: "WebhookDeliveryResponse" });
   }
 }
-function __c129(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10836,12 +10866,12 @@ function __c129(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          eventTypes: S.optional(__S(1136, __c71, 0)),
+          eventTypes: S.optional(__S(1120, __c70, 0)),
         }),
       ).annotate({ identifier: "WebhookEventTypesResponse" });
   }
 }
-function __c130(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10851,7 +10881,7 @@ function __c130(j: number): any {
       ).annotate({ identifier: "WebhookRotateSecretRequest" });
   }
 }
-function __c131(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10859,7 +10889,7 @@ function __c131(j: number): any {
       ).annotate({ identifier: "ApikeySharesRequest" });
   }
 }
-function __c132(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10883,22 +10913,22 @@ function __c132(j: number): any {
         }),
       ).annotate({ identifier: "ApikeySharesResponseSharesItem" });
     case 1:
-      return S.Array(__S(2112, __c132, 0));
+      return S.Array(__S(2096, __c131, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          shares: S.optional(__S(2113, __c132, 1)),
+          shares: S.optional(__S(2097, __c131, 1)),
         }),
       ).annotate({ identifier: "ApikeySharesResponse" });
   }
 }
-function __c133(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          domains: __S(1136, __c71, 0),
+          domains: __S(1120, __c70, 0),
         }).pipe(T.Http({ method: "POST", uri: "/domain/checkDomain", code: 200 })),
       ).annotate({ identifier: "BulkDomainCheckDomainRequest" });
     case 1:
@@ -10906,27 +10936,27 @@ function __c133(j: number): any {
         S.Struct({
           status: S.optional(S.String),
           checked: S.optional(S.Number),
-          domains: S.optional(__S(2160, __c135, 0)),
-          unresolved: S.optional(__S(1136, __c71, 0)),
-          invalid: S.optional(__S(2144, __c134, 0)),
+          domains: S.optional(__S(2144, __c134, 0)),
+          unresolved: S.optional(__S(1120, __c70, 0)),
+          invalid: S.optional(__S(2128, __c133, 0)),
           limits: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "BulkDomainCheckDomainResponse" });
   }
 }
-function __c134(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
   }
 }
-function __c135(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c136(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10936,23 +10966,23 @@ function __c136(j: number): any {
       ).annotate({ identifier: "CheckAnsRequest" });
   }
 }
-function __c137(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
           verdict: S.optional(S.String),
-          proofs: S.optional(__S(1360, __c85, 0)),
-          log: S.optional(S.NullOr(__S(1361, __c85, 1))),
-          checks: S.optional(__S(1363, __c85, 3)),
-          warnings: S.optional(__S(1136, __c71, 0)),
+          proofs: S.optional(__S(1344, __c84, 0)),
+          log: S.optional(S.NullOr(__S(1345, __c84, 1))),
+          checks: S.optional(__S(1347, __c84, 3)),
+          warnings: S.optional(__S(1120, __c70, 0)),
           dnssecOffer: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AnsCheckResponse" });
   }
 }
-function __c138(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10975,7 +11005,7 @@ function __c138(j: number): any {
       ).annotate({ identifier: "ClaimApikeyResponse" });
   }
 }
-function __c139(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11003,7 +11033,7 @@ function __c139(j: number): any {
       ).annotate({ identifier: "CloseoutBuyResponse" });
   }
 }
-function __c140(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11022,7 +11052,7 @@ function __c140(j: number): any {
       ).annotate({ identifier: "CloudflareCreateRecordRequest" });
   }
 }
-function __c141(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -11030,7 +11060,7 @@ function __c141(j: number): any {
       });
   }
 }
-function __c142(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11048,7 +11078,7 @@ function __c142(j: number): any {
       ).annotate({ identifier: "CloudflareDeleteRecordRequest" });
   }
 }
-function __c143(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11070,7 +11100,7 @@ function __c143(j: number): any {
       ).annotate({ identifier: "CloudflareEditRecordRequest" });
   }
 }
-function __c144(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11078,7 +11108,7 @@ function __c144(j: number): any {
       ).annotate({ identifier: "CloudflareGetConnectionRequest" });
   }
 }
-function __c145(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11086,7 +11116,7 @@ function __c145(j: number): any {
       ).annotate({ identifier: "CloudflareGetQueueRequest" });
   }
 }
-function __c146(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11096,7 +11126,7 @@ function __c146(j: number): any {
       ).annotate({ identifier: "CloudflareGetRecordsRequest" });
   }
 }
-function __c147(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11106,7 +11136,7 @@ function __c147(j: number): any {
       ).annotate({ identifier: "CloudflareGetZoneRequest" });
   }
 }
-function __c148(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11116,7 +11146,7 @@ function __c148(j: number): any {
       ).annotate({ identifier: "CloudflareGetZoneSettingsRequest" });
   }
 }
-function __c149(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11124,7 +11154,7 @@ function __c149(j: number): any {
       ).annotate({ identifier: "CloudflareInventoryRequest" });
   }
 }
-function __c150(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11134,20 +11164,20 @@ function __c150(j: number): any {
       ).annotate({ identifier: "CloudflareRollbackRequest" });
   }
 }
-function __c151(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
           enabled: S.Boolean,
-          records: S.optional(__S(1136, __c71, 0)),
+          records: S.optional(__S(1120, __c70, 0)),
           dryRun: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/cloudflare/setProxy/{domain}", code: 200 })),
       ).annotate({ identifier: "CloudflareSetProxyRequest" });
   }
 }
-function __c152(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11164,18 +11194,18 @@ function __c152(j: number): any {
       ).annotate({ identifier: "CloudflareSetZoneSettingsRequest" });
   }
 }
-function __c153(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          domains: __S(1136, __c71, 0),
+          domains: __S(1120, __c70, 0),
           dryRun: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/cloudflare/connect", code: 200 })),
       ).annotate({ identifier: "ConnectCloudflareRequest" });
   }
 }
-function __c154(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11195,7 +11225,7 @@ function __c154(j: number): any {
       ).annotate({ identifier: "CreateAccountInviteResponse" });
   }
 }
-function __c155(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11215,12 +11245,12 @@ function __c155(j: number): any {
         S.Struct({
           status: S.optional(S.String),
           id: S.optional(S.Number),
-          warnings: S.optional(__S(1136, __c71, 0)),
+          warnings: S.optional(__S(1120, __c70, 0)),
         }),
       ).annotate({ identifier: "CreateDnsResponse" });
   }
 }
-function __c156(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11240,7 +11270,7 @@ function __c156(j: number): any {
       ).annotate({ identifier: "AccountVerifyEmailConfirmResponse" });
   }
 }
-function __c157(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11262,7 +11292,7 @@ function __c157(j: number): any {
       });
   }
 }
-function __c158(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11297,15 +11327,15 @@ function __c158(j: number): any {
         S.Struct({
           status: S.optional(S.String),
           orderId: S.optional(S.Number),
-          hosting: S.optional(__S(2529, __c158, 1)),
+          hosting: S.optional(__S(2513, __c157, 1)),
           charged: S.optional(S.Number),
-          cost: S.optional(__S(2544, __c159, 0)),
+          cost: S.optional(__S(2528, __c158, 0)),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateHostingResponse" });
   }
 }
-function __c159(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11317,7 +11347,7 @@ function __c159(j: number): any {
       ).annotate({ identifier: "CreateHostingResponseCost" });
   }
 }
-function __c160(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11328,7 +11358,7 @@ function __c160(j: number): any {
       ).annotate({ identifier: "CreateLinkInBioRequest" });
   }
 }
-function __c161(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11380,12 +11410,12 @@ function __c161(j: number): any {
           startDate: S.optional(S.NullOr(S.String)),
           endDate: S.optional(S.NullOr(S.String)),
           animation: S.optional(S.NullOr(S.String)),
-          protection: S.optional(S.NullOr(__S(2579, __c161, 3))),
+          protection: S.optional(S.NullOr(__S(2563, __c160, 3))),
           imageUrl: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "LinkInBioLink" });
     case 5:
-      return S.Array(__S(2580, __c161, 4));
+      return S.Array(__S(2564, __c160, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -11437,8 +11467,8 @@ function __c161(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sensitiveContent: S.optional(S.NullOr(S.String)),
-          analytics: S.optional(__S(2584, __c161, 8)),
-          mailingList: S.optional(__S(2585, __c161, 9)),
+          analytics: S.optional(__S(2568, __c160, 8)),
+          mailingList: S.optional(__S(2569, __c160, 9)),
         }),
       ).annotate({ identifier: "LinkInBioSettings" });
     case 11:
@@ -11447,20 +11477,31 @@ function __c161(j: number): any {
           domain: S.optional(S.String),
           url: S.optional(S.String),
           delivery: S.optional(S.String),
-          plan: S.optional(__S(2576, __c161, 0)),
+          plan: S.optional(__S(2560, __c160, 0)),
           status: S.optional(S.String),
           isTrial: S.optional(S.Boolean),
           expireDate: S.optional(S.NullOr(S.String)),
-          features: S.optional(__S(2577, __c161, 1)),
+          features: S.optional(__S(2561, __c160, 1)),
           linkCount: S.optional(S.Number),
-          profile: S.optional(__S(2578, __c161, 2)),
-          links: S.optional(__S(2581, __c161, 5)),
-          socials: S.optional(__S(2582, __c161, 6)),
-          appearance: S.optional(__S(2583, __c161, 7)),
-          settings: S.optional(__S(2586, __c161, 10)),
+          profile: S.optional(__S(2562, __c160, 2)),
+          links: S.optional(__S(2565, __c160, 5)),
+          socials: S.optional(__S(2566, __c160, 6)),
+          appearance: S.optional(__S(2567, __c160, 7)),
+          settings: S.optional(__S(2570, __c160, 10)),
           editorUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "LinkInBio" });
+  }
+}
+function __c161(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.optional(S.String),
+          linkInBio: S.optional(__S(2571, __c160, 11)),
+        }),
+      ).annotate({ identifier: "LinkInBioResponse" });
   }
 }
 function __c162(j: number): any {
@@ -11468,10 +11509,10 @@ function __c162(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(S.String),
-          linkInBio: S.optional(__S(2587, __c161, 11)),
-        }),
-      ).annotate({ identifier: "LinkInBioResponse" });
+          url: S.String,
+          events: S.optional(__S(1120, __c70, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/webhook/create", code: 200 })),
+      ).annotate({ identifier: "CreateWebhookRequest" });
   }
 }
 function __c163(j: number): any {
@@ -11479,21 +11520,10 @@ function __c163(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          url: S.String,
-          events: S.optional(__S(1136, __c71, 0)),
-        }).pipe(T.Http({ method: "POST", uri: "/webhook/create", code: 200 })),
-      ).annotate({ identifier: "CreateWebhookRequest" });
-  }
-}
-function __c164(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           id: S.optional(S.Number),
           url: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          events: S.optional(__S(1136, __c71, 0)),
+          events: S.optional(__S(1120, __c70, 0)),
           status: S.optional(S.String),
           consecutiveFailures: S.optional(S.Number),
           lastSuccessDate: S.optional(S.NullOr(S.String)),
@@ -11504,18 +11534,18 @@ function __c164(j: number): any {
       ).annotate({ identifier: "WebhookEndpoint" });
   }
 }
-function __c165(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          endpoint: S.optional(__S(2624, __c164, 0)),
+          endpoint: S.optional(__S(2608, __c163, 0)),
         }),
       ).annotate({ identifier: "WebhookEndpointResponse" });
   }
 }
-function __c166(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11526,12 +11556,12 @@ function __c166(j: number): any {
       ).annotate({ identifier: "DeleteDnsRequest" });
   }
 }
-function __c167(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          warnings: S.optional(__S(1136, __c71, 0)),
+          warnings: S.optional(__S(1120, __c70, 0)),
           status: S.String,
           message: S.optional(S.String),
           code: S.optional(S.String),
@@ -11539,7 +11569,7 @@ function __c167(j: number): any {
       ).annotate({ identifier: "BasicResponse" });
   }
 }
-function __c168(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11549,7 +11579,7 @@ function __c168(j: number): any {
       ).annotate({ identifier: "DeleteHostingRequest" });
   }
 }
-function __c169(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11559,7 +11589,7 @@ function __c169(j: number): any {
       ).annotate({ identifier: "DeleteWebhookRequest" });
   }
 }
-function __c170(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11570,7 +11600,7 @@ function __c170(j: number): any {
       ).annotate({ identifier: "DeleteWebhookResponse" });
   }
 }
-function __c171(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11581,25 +11611,25 @@ function __c171(j: number): any {
         }),
       ).annotate({ identifier: "DeployHostingRequestFilesItem" });
     case 1:
-      return S.Array(__S(2736, __c171, 0));
+      return S.Array(__S(2720, __c170, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
-          files: __S(2737, __c171, 1),
+          files: __S(2721, __c170, 1),
         }).pipe(T.Http({ method: "POST", uri: "/hosting/deploy/{domain}", code: 200 })),
       ).annotate({ identifier: "DeployHostingRequest" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          deployed: S.optional(__S(1136, __c71, 0)),
-          skipped: S.optional(__S(2753, __c172, 1)),
+          deployed: S.optional(__S(1120, __c70, 0)),
+          skipped: S.optional(__S(2737, __c171, 1)),
         }),
       ).annotate({ identifier: "DeployHostingResponse" });
   }
 }
-function __c172(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11609,10 +11639,10 @@ function __c172(j: number): any {
         }),
       ).annotate({ identifier: "DeployHostingResponseSkippedItem" });
     case 1:
-      return S.Array(__S(2752, __c172, 0));
+      return S.Array(__S(2736, __c171, 0));
   }
 }
-function __c173(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11620,7 +11650,7 @@ function __c173(j: number): any {
       ).annotate({ identifier: "DisconnectCloudflareRequest" });
   }
 }
-function __c174(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11639,7 +11669,7 @@ function __c174(j: number): any {
       ).annotate({ identifier: "DnsCreateDnssecRecordRequest" });
   }
 }
-function __c175(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11661,7 +11691,7 @@ function __c175(j: number): any {
       ).annotate({ identifier: "AccountVerifyEmailSendResponse" });
   }
 }
-function __c176(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11679,7 +11709,7 @@ function __c176(j: number): any {
       ).annotate({ identifier: "DnsDeleteByNameTypeRequest" });
   }
 }
-function __c177(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11692,7 +11722,7 @@ function __c177(j: number): any {
       ).annotate({ identifier: "DnsDeleteDnssecRecordRequest" });
   }
 }
-function __c178(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11714,15 +11744,15 @@ function __c178(j: number): any {
         S.Struct({
           status: S.optional(S.String),
           domain: S.optional(S.String),
-          snapshot: S.optional(__S(2849, __c178, 1)),
-          missing: S.optional(__S(2865, __c179, 1)),
-          extra: S.optional(__S(2865, __c179, 1)),
+          snapshot: S.optional(__S(2833, __c177, 1)),
+          missing: S.optional(__S(2849, __c178, 1)),
+          extra: S.optional(__S(2849, __c178, 1)),
           inSync: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DnsDiffResponse" });
   }
 }
-function __c179(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11735,10 +11765,10 @@ function __c179(j: number): any {
         }),
       ).annotate({ identifier: "DnsHistoryRecord" });
     case 1:
-      return S.Array(__S(2864, __c179, 0));
+      return S.Array(__S(2848, __c178, 0));
   }
 }
-function __c180(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11760,7 +11790,7 @@ function __c180(j: number): any {
       ).annotate({ identifier: "DnsEditByNameTypeRequest" });
   }
 }
-function __c181(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11770,7 +11800,7 @@ function __c181(j: number): any {
       ).annotate({ identifier: "DnsGetDnssecRecordsRequest" });
   }
 }
-function __c182(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11783,17 +11813,17 @@ function __c182(j: number): any {
         }),
       ).annotate({ identifier: "DnsGetDnssecRecordsResponseRecordsValue" });
     case 1:
-      return S.Record(S.String, __S(2912, __c182, 0));
+      return S.Record(S.String, __S(2896, __c181, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          records: S.optional(__S(2913, __c182, 1)),
+          records: S.optional(__S(2897, __c181, 1)),
         }),
       ).annotate({ identifier: "DnsGetDnssecRecordsResponse" });
   }
 }
-function __c183(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11813,18 +11843,18 @@ function __c183(j: number): any {
         }),
       ).annotate({ identifier: "DnsHistoryResponseRestorePointsItem" });
     case 2:
-      return S.Array(__S(2929, __c183, 1));
+      return S.Array(__S(2913, __c182, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
           domain: S.optional(S.String),
-          restorePoints: S.optional(__S(2930, __c183, 2)),
+          restorePoints: S.optional(__S(2914, __c182, 2)),
         }),
       ).annotate({ identifier: "DnsHistoryResponse" });
   }
 }
-function __c184(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11845,7 +11875,7 @@ function __c184(j: number): any {
         }),
       ).annotate({ identifier: "DnsPreflightResponseChecksItem" });
     case 2:
-      return S.Array(__S(2945, __c184, 1));
+      return S.Array(__S(2929, __c183, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -11853,14 +11883,14 @@ function __c184(j: number): any {
           domain: S.optional(S.String),
           intent: S.optional(S.String),
           safe: S.optional(S.Boolean),
-          blockers: S.optional(__S(1136, __c71, 0)),
-          warnings: S.optional(__S(1136, __c71, 0)),
-          checks: S.optional(__S(2946, __c184, 2)),
+          blockers: S.optional(__S(1120, __c70, 0)),
+          warnings: S.optional(__S(1120, __c70, 0)),
+          checks: S.optional(__S(2930, __c183, 2)),
         }),
       ).annotate({ identifier: "DnsPreflightResponse" });
   }
 }
-function __c185(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11871,7 +11901,7 @@ function __c185(j: number): any {
       ).annotate({ identifier: "DnsRetrieveByIdRequest" });
   }
 }
-function __c186(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11886,18 +11916,18 @@ function __c186(j: number): any {
         }),
       ).annotate({ identifier: "DnsRecordsResponseRecordsItem" });
     case 1:
-      return S.Array(__S(2976, __c186, 0));
+      return S.Array(__S(2960, __c185, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
           cloudflare: S.optional(S.String),
-          records: __S(2977, __c186, 1),
+          records: __S(2961, __c185, 1),
         }),
       ).annotate({ identifier: "DnsRecordsResponse" });
   }
 }
-function __c187(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11915,7 +11945,7 @@ function __c187(j: number): any {
       ).annotate({ identifier: "DnsRetrieveByNameTypeRequest" });
   }
 }
-function __c188(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11929,12 +11959,12 @@ function __c188(j: number): any {
           status: S.optional(S.String),
           domain: S.optional(S.String),
           recordCount: S.optional(S.Number),
-          records: S.optional(__S(2865, __c179, 1)),
+          records: S.optional(__S(2849, __c178, 1)),
         }),
       ).annotate({ identifier: "DnsScanResponse" });
   }
 }
-function __c189(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11954,7 +11984,7 @@ function __c189(j: number): any {
       ).annotate({ identifier: "AccountVerifyPhoneConfirmResponse" });
   }
 }
-function __c190(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11970,7 +12000,7 @@ function __c190(j: number): any {
       ).annotate({ identifier: "DomainAddUrlForwardRequest" });
   }
 }
-function __c191(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11997,7 +12027,7 @@ function __c191(j: number): any {
       ).annotate({ identifier: "DomainCancelTransferResponse" });
   }
 }
-function __c192(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12022,7 +12052,7 @@ function __c192(j: number): any {
         }),
       ).annotate({ identifier: "CheckDomainResponseResponseIdnLanguagesItem" });
     case 3:
-      return S.Array(__S(3074, __c192, 2));
+      return S.Array(__S(3058, __c191, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -12034,8 +12064,8 @@ function __c192(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          renewal: S.optional(__S(3076, __c192, 4)),
-          transfer: S.optional(__S(3076, __c192, 4)),
+          renewal: S.optional(__S(3060, __c191, 4)),
+          transfer: S.optional(__S(3060, __c191, 4)),
         }),
       ).annotate({ identifier: "CheckDomainResponseResponseAdditional" });
     case 6:
@@ -12048,39 +12078,39 @@ function __c192(j: number): any {
           regularPrice: S.optional(S.String),
           premium: S.optional(S.String),
           minDuration: S.optional(S.Number),
-          idnLanguages: S.optional(__S(3075, __c192, 3)),
+          idnLanguages: S.optional(__S(3059, __c191, 3)),
           inYourAccount: S.optional(S.Boolean),
           aftermarketSearch: S.optional(S.String),
           note: S.optional(S.String),
-          additional: S.optional(__S(3077, __c192, 5)),
+          additional: S.optional(__S(3061, __c191, 5)),
         }),
       ).annotate({ identifier: "CheckDomainResponseResponse" });
     case 7:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
-          response: __S(3078, __c192, 6),
-          limits: S.optional(__S(3072, __c192, 0)),
+          response: __S(3062, __c191, 6),
+          limits: S.optional(__S(3056, __c191, 0)),
           ttlRemaining: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CheckDomainResponse" });
   }
 }
-function __c193(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
           subdomain: S.String.pipe(T.Label()),
-          ips: __S(1136, __c71, 0),
+          ips: __S(1120, __c70, 0),
         }).pipe(
           T.Http({ method: "POST", uri: "/domain/createGlue/{domain}/{subdomain}", code: 200 }),
         ),
       ).annotate({ identifier: "DomainCreateGlueRequest" });
   }
 }
-function __c194(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12093,7 +12123,7 @@ function __c194(j: number): any {
       ).annotate({ identifier: "DomainDeleteGlueRequest" });
   }
 }
-function __c195(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12106,7 +12136,7 @@ function __c195(j: number): any {
       ).annotate({ identifier: "DomainDeleteUrlForwardRequest" });
   }
 }
-function __c196(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12118,12 +12148,12 @@ function __c196(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          contacts: S.optional(__S(3153, __c197, 1)),
+          contacts: S.optional(__S(3137, __c196, 1)),
         }),
       ).annotate({ identifier: "DomainGetContactsResponse" });
   }
 }
-function __c197(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12147,15 +12177,15 @@ function __c197(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          registrant: S.optional(__S(3152, __c197, 0)),
-          admin: S.optional(__S(3152, __c197, 0)),
-          tech: S.optional(__S(3152, __c197, 0)),
-          billing: S.optional(__S(3152, __c197, 0)),
+          registrant: S.optional(__S(3136, __c196, 0)),
+          admin: S.optional(__S(3136, __c196, 0)),
+          tech: S.optional(__S(3136, __c196, 0)),
+          billing: S.optional(__S(3136, __c196, 0)),
         }),
       ).annotate({ identifier: "DomainGetContactsResponseContacts" });
   }
 }
-function __c198(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12166,32 +12196,32 @@ function __c198(j: number): any {
     case 1:
       return S.Array(S.Unknown);
     case 2:
-      return S.Array(__S(3169, __c198, 1));
+      return S.Array(__S(3153, __c197, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          hosts: S.optional(__S(3170, __c198, 2)),
-          glue: S.optional(__S(3185, __c199, 1)),
+          hosts: S.optional(__S(3154, __c197, 2)),
+          glue: S.optional(__S(3169, __c198, 1)),
         }),
       ).annotate({ identifier: "DomainGetGlueResponse" });
   }
 }
-function __c199(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           host: S.String,
-          v4: __S(1136, __c71, 0),
-          v6: __S(1136, __c71, 0),
+          v4: __S(1120, __c70, 0),
+          v6: __S(1120, __c70, 0),
         }),
       ).annotate({ identifier: "DomainGetGlueResponseGlueItem" });
     case 1:
-      return S.Array(__S(3184, __c199, 0));
+      return S.Array(__S(3168, __c198, 0));
   }
 }
-function __c200(j: number): any {
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12201,18 +12231,18 @@ function __c200(j: number): any {
       ).annotate({ identifier: "DomainGetNsRequest" });
   }
 }
-function __c201(j: number): any {
+function __c200(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          ns: S.optional(__S(1136, __c71, 0)),
+          ns: S.optional(__S(1120, __c70, 0)),
         }),
       ).annotate({ identifier: "DomainGetNsResponse" });
   }
 }
-function __c202(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12240,7 +12270,7 @@ function __c202(j: number): any {
       ).annotate({ identifier: "DomainGetRegistrationRequirementsResponse" });
   }
 }
-function __c203(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12265,7 +12295,7 @@ function __c203(j: number): any {
       ).annotate({ identifier: "AccountVerifyPhoneSendResponse" });
   }
 }
-function __c204(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12285,12 +12315,12 @@ function __c204(j: number): any {
           delegation: S.optional(S.Unknown),
           dnssec: S.optional(S.Number),
           nextStep: S.optional(S.Unknown),
-          porkbunNameservers: S.optional(__S(1136, __c71, 0)),
+          porkbunNameservers: S.optional(__S(1120, __c70, 0)),
         }),
       ).annotate({ identifier: "DomainGetTransferSetupResponse" });
   }
 }
-function __c205(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12300,7 +12330,7 @@ function __c205(j: number): any {
       ).annotate({ identifier: "DomainGetUrlForwardingRequest" });
   }
 }
-function __c206(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12315,17 +12345,17 @@ function __c206(j: number): any {
         }),
       ).annotate({ identifier: "GetUrlForwardingResponseForwardsItem" });
     case 1:
-      return S.Array(__S(3296, __c206, 0));
+      return S.Array(__S(3280, __c205, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
-          forwards: __S(3297, __c206, 1),
+          forwards: __S(3281, __c205, 1),
         }),
       ).annotate({ identifier: "GetUrlForwardingResponse" });
   }
 }
-function __c207(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12336,35 +12366,35 @@ function __c207(j: number): any {
       ).annotate({ identifier: "DomainStartTransferRequest" });
   }
 }
-function __c208(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
           status: S.String,
-          domains: S.optional(__S(1136, __c71, 0)),
+          domains: S.optional(__S(1120, __c70, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/domain/updateAutoRenew/{domain}", code: 200 })),
       ).annotate({ identifier: "DomainUpdateAutoRenewRequest" });
     case 1:
-      return S.Record(S.String, __S(2720, __c170, 0));
+      return S.Record(S.String, __S(2704, __c169, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          results: S.optional(__S(3329, __c208, 1)),
+          results: S.optional(__S(3313, __c207, 1)),
         }),
       ).annotate({ identifier: "DomainUpdateAutoRenewResponse" });
   }
 }
-function __c209(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
-          contacts: S.optional(__S(3153, __c197, 1)),
-          contact: S.optional(__S(3152, __c197, 0)),
+          contacts: S.optional(__S(3137, __c196, 1)),
+          contact: S.optional(__S(3136, __c196, 0)),
           dryRun: S.optional(S.Boolean),
           addressValidationChoice: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/domain/updateContacts/{domain}", code: 200 })),
@@ -12379,32 +12409,32 @@ function __c209(j: number): any {
       ).annotate({ identifier: "DomainUpdateContactsResponse" });
   }
 }
-function __c210(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
           subdomain: S.String.pipe(T.Label()),
-          ips: __S(1136, __c71, 0),
+          ips: __S(1120, __c70, 0),
         }).pipe(
           T.Http({ method: "POST", uri: "/domain/updateGlue/{domain}/{subdomain}", code: 200 }),
         ),
       ).annotate({ identifier: "DomainUpdateGlueRequest" });
   }
 }
-function __c211(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
-          ns: __S(1136, __c71, 0),
+          ns: __S(1120, __c70, 0),
         }).pipe(T.Http({ method: "POST", uri: "/domain/updateNs/{domain}", code: 200 })),
       ).annotate({ identifier: "DomainUpdateNsRequest" });
   }
 }
-function __c212(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12428,7 +12458,7 @@ function __c212(j: number): any {
       ).annotate({ identifier: "DomainUpdateTransferAuthCodeResponse" });
   }
 }
-function __c213(j: number): any {
+function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12445,7 +12475,7 @@ function __c213(j: number): any {
       ).annotate({ identifier: "EditDnsRequest" });
   }
 }
-function __c214(j: number): any {
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12466,11 +12496,11 @@ function __c214(j: number): any {
         }),
       ).annotate({ identifier: "EmailAddForwardResponseDnsChangesMxRecordsRemovedItem" });
     case 2:
-      return S.Array(__S(3425, __c214, 1));
+      return S.Array(__S(3409, __c213, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          mxRecordsRemoved: S.optional(__S(3426, __c214, 2)),
+          mxRecordsRemoved: S.optional(__S(3410, __c213, 2)),
           spf: S.optional(S.String),
           spfBefore: S.optional(S.String),
           spfAfter: S.optional(S.String),
@@ -12483,13 +12513,13 @@ function __c214(j: number): any {
           domain: S.optional(S.String),
           address: S.optional(S.String),
           forwardTo: S.optional(S.String),
-          dnsChanges: S.optional(__S(3427, __c214, 3)),
-          limits: S.optional(__S(3440, __c215, 0)),
+          dnsChanges: S.optional(__S(3411, __c213, 3)),
+          limits: S.optional(__S(3424, __c214, 0)),
         }),
       ).annotate({ identifier: "EmailAddForwardResponse" });
   }
 }
-function __c215(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12500,7 +12530,7 @@ function __c215(j: number): any {
       ).annotate({ identifier: "EmailAddForwardResponseLimits" });
   }
 }
-function __c216(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12514,12 +12544,12 @@ function __c216(j: number): any {
         S.Struct({
           status: S.optional(S.String),
           agentStatus: S.optional(S.String),
-          dnsResults: S.optional(__S(3473, __c217, 1)),
+          dnsResults: S.optional(__S(3457, __c216, 1)),
         }),
       ).annotate({ identifier: "AnsAdvanceResponse" });
   }
 }
-function __c217(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12532,10 +12562,10 @@ function __c217(j: number): any {
         }),
       ).annotate({ identifier: "AnsAdvanceResponseDnsResultsItem" });
     case 1:
-      return S.Array(__S(3472, __c217, 0));
+      return S.Array(__S(3456, __c216, 0));
   }
 }
-function __c218(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12554,7 +12584,7 @@ function __c218(j: number): any {
       ).annotate({ identifier: "EmailCreateMailboxRequest" });
   }
 }
-function __c219(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12571,14 +12601,14 @@ function __c219(j: number): any {
       ).annotate({ identifier: "EmailCreateMailboxResponseMailbox" });
   }
 }
-function __c220(j: number): any {
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
           domain: S.optional(S.String),
-          mailbox: S.optional(__S(3504, __c219, 0)),
+          mailbox: S.optional(__S(3488, __c218, 0)),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           passwordGenerated: S.optional(S.Boolean),
           dnsChanges: S.optional(S.Unknown),
@@ -12590,7 +12620,7 @@ function __c220(j: number): any {
       ).annotate({ identifier: "EmailCreateMailboxResponse" });
   }
 }
-function __c221(j: number): any {
+function __c220(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12611,7 +12641,7 @@ function __c221(j: number): any {
       ).annotate({ identifier: "EmailDeleteForwardResponse" });
   }
 }
-function __c222(j: number): any {
+function __c221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12621,7 +12651,7 @@ function __c222(j: number): any {
       ).annotate({ identifier: "EmailGetForwardsRequest" });
   }
 }
-function __c223(j: number): any {
+function __c222(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12632,20 +12662,20 @@ function __c223(j: number): any {
         }),
       ).annotate({ identifier: "EmailGetForwardsResponseForwardsItem" });
     case 1:
-      return S.Array(__S(3568, __c223, 0));
+      return S.Array(__S(3552, __c222, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
           domain: S.optional(S.String),
-          forwards: S.optional(__S(3569, __c223, 1)),
-          limits: S.optional(__S(3440, __c215, 0)),
+          forwards: S.optional(__S(3553, __c222, 1)),
+          limits: S.optional(__S(3424, __c214, 0)),
           dnsConfigured: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "EmailGetForwardsResponse" });
   }
 }
-function __c224(j: number): any {
+function __c223(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12655,22 +12685,22 @@ function __c224(j: number): any {
       ).annotate({ identifier: "EmailGetMailboxesRequest" });
   }
 }
-function __c225(j: number): any {
+function __c224(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(3504, __c219, 0));
+      return S.Array(__S(3488, __c218, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          mailboxes: S.optional(__S(3600, __c225, 0)),
-          price: S.optional(__S(2544, __c159, 0)),
+          mailboxes: S.optional(__S(3584, __c224, 0)),
+          price: S.optional(__S(2528, __c158, 0)),
           clientSettings: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "EmailGetMailboxesResponse" });
   }
 }
-function __c226(j: number): any {
+function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12698,7 +12728,7 @@ function __c226(j: number): any {
       ).annotate({ identifier: "EmailRenewMailboxResponse" });
   }
 }
-function __c227(j: number): any {
+function __c226(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12709,7 +12739,7 @@ function __c227(j: number): any {
       ).annotate({ identifier: "EmailSetPasswordRequest" });
   }
 }
-function __c228(j: number): any {
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12724,7 +12754,7 @@ function __c228(j: number): any {
       ).annotate({ identifier: "EmailSetupMailboxRequest" });
   }
 }
-function __c229(j: number): any {
+function __c228(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12742,7 +12772,7 @@ function __c229(j: number): any {
       ).annotate({ identifier: "GetAccountInviteStatusResponse" });
   }
 }
-function __c230(j: number): any {
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12752,7 +12782,7 @@ function __c230(j: number): any {
       ).annotate({ identifier: "GetAnsRequest" });
   }
 }
-function __c231(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12762,7 +12792,7 @@ function __c231(j: number): any {
       ).annotate({ identifier: "GetAnsCheckRequest" });
   }
 }
-function __c232(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12787,7 +12817,7 @@ function __c232(j: number): any {
         }),
       ).annotate({ identifier: "AnsCertificatesResponseIdentityCertificatesItem" });
     case 2:
-      return S.Array(__S(3713, __c232, 1));
+      return S.Array(__S(3697, __c231, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -12795,13 +12825,13 @@ function __c232(j: number): any {
           agentId: S.optional(S.String),
           ansName: S.optional(S.String),
           identityRootUrl: S.optional(S.String),
-          identityCertificates: S.optional(__S(3714, __c232, 2)),
+          identityCertificates: S.optional(__S(3698, __c231, 2)),
           note: S.optional(S.String),
         }),
       ).annotate({ identifier: "AnsCertificatesResponse" });
   }
 }
-function __c233(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12818,11 +12848,13 @@ function __c233(j: number): any {
           secretapikey: S.optional(S.String),
           message: S.optional(S.String),
           code: S.optional(S.String),
+          scopes: S.optional(__S(1120, __c70, 0)),
+          domains: S.optional(__S(1120, __c70, 0)),
         }),
       ).annotate({ identifier: "GetApikeyResponse" });
   }
 }
-function __c234(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12830,7 +12862,7 @@ function __c234(j: number): any {
       ).annotate({ identifier: "GetApikeyShareRequest" });
   }
 }
-function __c235(j: number): any {
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12867,15 +12899,15 @@ function __c235(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          settings: S.optional(__S(3761, __c235, 1)),
+          settings: S.optional(__S(3745, __c234, 1)),
           monthlySpend: S.optional(S.Number),
-          spendLimit: S.optional(__S(3762, __c235, 2)),
-          topupLimit: S.optional(__S(3763, __c235, 3)),
+          spendLimit: S.optional(__S(3746, __c234, 2)),
+          topupLimit: S.optional(__S(3747, __c234, 3)),
         }),
       ).annotate({ identifier: "ApiSettingsResponse" });
   }
 }
-function __c236(j: number): any {
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12883,7 +12915,7 @@ function __c236(j: number): any {
       ).annotate({ identifier: "GetAutoTopupRequest" });
   }
 }
-function __c237(j: number): any {
+function __c236(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12902,7 +12934,7 @@ function __c237(j: number): any {
         }),
       ).annotate({ identifier: "SavedCard" });
     case 1:
-      return S.Array(__S(3792, __c237, 0));
+      return S.Array(__S(3776, __c236, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -12913,18 +12945,18 @@ function __c237(j: number): any {
           effectiveAmount: S.optional(S.Number),
           defaultAmount: S.optional(S.Number),
           paymentMethodOnFile: S.optional(S.Boolean),
-          cards: S.optional(__S(3793, __c237, 1)),
+          cards: S.optional(__S(3777, __c236, 1)),
           balance: S.optional(S.Number),
           chargesToday: S.optional(S.Number),
           chargesThisMonth: S.optional(S.Number),
           maxChargesPerDay: S.optional(S.Number),
           maxChargesPerMonth: S.optional(S.Number),
-          warnings: S.optional(__S(1136, __c71, 0)),
+          warnings: S.optional(__S(1120, __c70, 0)),
         }),
       ).annotate({ identifier: "AutoTopupResponse" });
   }
 }
-function __c238(j: number): any {
+function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12940,7 +12972,7 @@ function __c238(j: number): any {
       ).annotate({ identifier: "BalanceResponse" });
   }
 }
-function __c239(j: number): any {
+function __c238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12953,12 +12985,12 @@ function __c239(j: number): any {
         S.Struct({
           status: S.optional(S.String),
           available: S.optional(S.Boolean),
-          closeout: S.optional(__S(3840, __c240, 0)),
+          closeout: S.optional(__S(3824, __c239, 0)),
         }),
       ).annotate({ identifier: "GetCloseoutResponse" });
   }
 }
-function __c240(j: number): any {
+function __c239(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12985,7 +13017,7 @@ function __c240(j: number): any {
       ).annotate({ identifier: "CloseoutItem" });
   }
 }
-function __c241(j: number): any {
+function __c240(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12995,7 +13027,7 @@ function __c241(j: number): any {
       ).annotate({ identifier: "GetCloudflareRequest" });
   }
 }
-function __c242(j: number): any {
+function __c241(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13005,7 +13037,7 @@ function __c242(j: number): any {
       ).annotate({ identifier: "GetDnsRequest" });
   }
 }
-function __c243(j: number): any {
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13016,7 +13048,7 @@ function __c243(j: number): any {
       ).annotate({ identifier: "GetDnsRecordByIdRequest" });
   }
 }
-function __c244(j: number): any {
+function __c243(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

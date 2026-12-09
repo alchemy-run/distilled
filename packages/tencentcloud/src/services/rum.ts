@@ -2478,6 +2478,7 @@ export interface DescribeTDEMBusinessSystemsRequest {
   Offset?: number | undefined;
   Limit?: number | undefined;
   DemoMode?: boolean | undefined;
+  Keyword?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2558,6 +2559,7 @@ export interface DialProbe {
   SkipReason?: string | null | undefined;
   Region?: string | undefined;
   Operator?: string | undefined;
+  Status?: string | undefined;
 }
 export type DialProbeList = Array<DialProbe>;
 export interface DescribeTDEMDialExecutionDetailResponse {
@@ -2576,6 +2578,7 @@ export interface DescribeTDEMDialExecutionDetailResponse {
   Region?: string | undefined;
   TargetIps?: StringList | undefined;
   Probes?: DialProbeList | undefined;
+  Os?: string | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeTDEMDialExecutionListRequest {
@@ -2621,6 +2624,7 @@ export interface DialExecution {
   AvgDuration?: number | undefined;
   HasMTR?: boolean | undefined;
   SessionId?: string | undefined;
+  Os?: string | undefined;
 }
 export type DialExecutionList = Array<DialExecution>;
 export interface DescribeTDEMDialExecutionListResponse {
@@ -3176,6 +3180,7 @@ export type MetricSummaryBatchItemList = Array<MetricSummaryBatchItem>;
 export interface DescribeTDEMMetricSummaryResponse {
   Metrics?: FloatNameValueList | null | undefined;
   Results?: MetricSummaryBatchItemList | null | undefined;
+  MaybeUncollected?: boolean | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeTDEMMetricTrendRequest {
@@ -3210,6 +3215,7 @@ export interface DescribeTDEMMetricTrendResponse {
   Granularity?: string | undefined;
   Series?: MetricTrendPointList | null | undefined;
   Results?: MetricTrendBatchItemList | null | undefined;
+  MaybeUncollected?: boolean | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeTDEMOverviewScoresRequest {
@@ -7434,6 +7440,7 @@ function __c22(j: number): any {
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           DemoMode: S.optional(S.Boolean),
+          Keyword: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -7556,6 +7563,7 @@ function __c24(j: number): any {
           SkipReason: S.optional(S.NullOr(S.String)),
           Region: S.optional(S.String),
           Operator: S.optional(S.String),
+          Status: S.optional(S.String),
         }),
       ).annotate({ identifier: "DialProbe" });
     case 2:
@@ -7578,6 +7586,7 @@ function __c24(j: number): any {
           Region: S.optional(S.String),
           TargetIps: S.optional(__S(1840, __c115, 0)),
           Probes: S.optional(__S(386, __c24, 2)),
+          Os: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTDEMDialExecutionDetailResponse" });
@@ -7642,6 +7651,7 @@ function __c25(j: number): any {
           AvgDuration: S.optional(S.Number),
           HasMTR: S.optional(S.Boolean),
           SessionId: S.optional(S.String),
+          Os: S.optional(S.String),
         }),
       ).annotate({ identifier: "DialExecution" });
     case 4:
@@ -8452,6 +8462,7 @@ function __c47(j: number): any {
         S.Struct({
           Metrics: S.optional(S.NullOr(__S(769, __c48, 1))),
           Results: S.optional(S.NullOr(__S(754, __c47, 2))),
+          MaybeUncollected: S.optional(S.Boolean),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTDEMMetricSummaryResponse" });
@@ -8518,6 +8529,7 @@ function __c49(j: number): any {
           Granularity: S.optional(S.String),
           Series: S.optional(S.NullOr(__S(786, __c49, 2))),
           Results: S.optional(S.NullOr(__S(788, __c49, 4))),
+          MaybeUncollected: S.optional(S.Boolean),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTDEMMetricTrendResponse" });

@@ -105,6 +105,19 @@ export type CreateProductRequestCustomCta =
   | "get_offer"
   | "apply_now"
   | "complete_order";
+/** Unit for length, width, and height. */
+export type CreateProductRequestDimensionsUnit = "mm" | "cm" | "m" | "in" | "ft";
+/** Dimensions of one item, excluding packaging. Replaces all dimensions. Send `null` to clear them. */
+export interface CreateProductRequestDimensions {
+  /** Item height in the specified unit. */
+  height: number;
+  /** Item length in the specified unit. */
+  length: number;
+  /** Unit for length, width, and height. */
+  unit: CreateProductRequestDimensionsUnit | (string & {});
+  /** Item width in the specified unit. */
+  width: number;
+}
 export interface CreateProductRequestGalleryImagesItem {
   /** The signed ID of a completed direct upload, as an alternative to id. */
   direct_upload_id?: string | undefined;
@@ -119,6 +132,15 @@ export type CreateProductRequestGlobalAffiliateStatus = "enabled" | "disabled";
 export type CreateProductRequestLabelsList = Array<string>;
 /** The enrollment status in the member affiliate program. */
 export type CreateProductRequestMemberAffiliateStatus = "enabled" | "disabled";
+/** Unit of weight. */
+export type CreateProductRequestWeightUnit = "g" | "kg" | "oz" | "lb";
+/** Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it. */
+export interface CreateProductRequestWeight {
+  /** Unit of weight. */
+  unit: CreateProductRequestWeightUnit | (string & {});
+  /** Weight in the specified unit, with up to six decimal places. */
+  value: number;
+}
 export interface CreateProductRequest {
   /** The unique identifier of the account to create this product for. */
   account_id?: string | undefined;
@@ -132,6 +154,8 @@ export interface CreateProductRequest {
   custom_statement_descriptor?: string | null | undefined;
   /** A written description displayed on the product page. Maximum 1,500 characters. */
   description?: string | null | undefined;
+  /** Dimensions of one item, excluding packaging. Replaces all dimensions. Send `null` to clear them. */
+  dimensions?: CreateProductRequestDimensions | null | undefined;
   /** Images or videos displayed in the product gallery, in display order. Replaces the existing gallery. Send an empty array to clear it; omit or pass null to leave it unchanged. A banner image does not populate the gallery. */
   gallery_images?: CreateProductRequestGalleryImagesList | null | undefined;
   /** The commission rate affiliates earn. */
@@ -154,12 +178,14 @@ export interface CreateProductRequest {
   redirect_purchase_url?: string | null | undefined;
   /** The URL slug for the product's public link. */
   route?: string | null | undefined;
-  /** Whether to send an automated welcome message via support chat when a user joins this product. Defaults to true. */
+  /** Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product. */
   send_welcome_message?: boolean | null | undefined;
   /** The display name of the product. Maximum 80 characters. */
   title: string;
   /** Whether the product is visible to customers. */
   visibility?: string | undefined;
+  /** Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it. */
+  weight?: CreateProductRequestWeight | null | undefined;
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
 }
@@ -213,6 +239,18 @@ export interface ProductPublicVariant {
   unlimited_stock: boolean;
   /** Where this variant can be seen. `visible` variants appear on the product page. */
   visibility: ProductPublicVariantVisibility;
+}
+/** Unit of length, width, and height. */
+export type ProductDimensionsUnit = "mm" | "cm" | "m" | "in" | "ft";
+export interface ProductDimensions {
+  /** Height in the specified unit. */
+  height: number;
+  /** Length in the specified unit. */
+  length: number;
+  /** Unit of length, width, and height. */
+  unit: ProductDimensionsUnit;
+  /** Width in the specified unit. */
+  width: number;
 }
 export interface AppIcon {
   /** Icon image URL. Always present -- the default app icon when none is uploaded. */
@@ -373,11 +411,21 @@ export interface VariantListItem {
   visibility: VariantListItemVisibility;
 }
 export type ProductVariantsList = Array<VariantListItem>;
+/** Unit of weight. */
+export type ProductWeightUnit = "g" | "kg" | "oz" | "lb";
+export interface ProductWeight {
+  /** Unit of weight. */
+  unit: ProductWeightUnit;
+  /** Weight in the specified unit. */
+  value: number;
+}
 export interface Product {
   /** Account that sells this product. */
   account: unknown | null;
   /** Average star rating across published reviews for this product, from `1.0` to `5.0`. Returns `0.0` when no published-review rating is available. */
   average_review_rating: number;
+  /** Whether checkout collects a shipping address, so the product ships physically. Fulfillment apps use it to skip digital items in mixed carts. */
+  collect_shipping_address: boolean;
   /** When the product was created, as an ISO 8601 timestamp. */
   created_at: string;
   /** Call-to-action button label shown on the product purchase page. */
@@ -390,6 +438,8 @@ export interface Product {
   default_variant: ProductPublicVariant | null;
   /** Written description displayed on the product page. `null` if none is set. */
   description: string | null;
+  /** Dimensions of one item, excluding packaging, in the supplied unit. `null` if no dimensions are set. */
+  dimensions: ProductDimensions | null;
   experiences: ProductExperiencesList;
   /** External identifier stored on the product for your own reference. */
   external_identifier: string | null;
@@ -434,6 +484,8 @@ export interface Product {
   verified: boolean;
   /** Whether the product is publicly visible, hidden, or archived. */
   visibility: string | null;
+  /** Weight of one item, excluding packaging, in the supplied unit. `null` if no weight is set. */
+  weight: ProductWeight | null;
 }
 export interface DeleteProductRequest {
   /** The unique identifier of the product. */
@@ -510,12 +562,16 @@ export interface ProductListItem {
   account: unknown | null;
   /** Average star rating across published reviews for this product, from `1.0` to `5.0`. Returns `0.0` when no published-review rating is available. */
   average_review_rating: number;
+  /** Whether checkout collects a shipping address, so the product ships physically. Fulfillment apps use it to skip digital items in mixed carts. */
+  collect_shipping_address: boolean;
   /** When the product was created, as an ISO 8601 timestamp. */
   created_at: string;
   /** Buyable variant to show and check out with. The configured default when that variant is buyable, otherwise the first buyable variant in product-page order. `null` when none is buyable. */
   default_variant: ProductPublicVariant | null;
   /** Written description displayed on the product page. `null` if none is set. */
   description: string | null;
+  /** Dimensions of one item, excluding packaging, in the supplied unit. `null` if no dimensions are set. */
+  dimensions: ProductDimensions | null;
   experiences: ProductListItemExperiencesList;
   /** External identifier stored on the product for your own reference. */
   external_identifier: string | null;
@@ -545,6 +601,8 @@ export interface ProductListItem {
   verified: boolean;
   /** Whether the product is publicly visible, hidden, or archived. */
   visibility: string | null;
+  /** Weight of one item, excluding packaging, in the supplied unit. `null` if no weight is set. */
+  weight: ProductWeight | null;
 }
 export type ListProductsResponseDataList = Array<ProductListItem>;
 export interface ListProductsResponsePageInfo {
@@ -580,11 +638,33 @@ export interface UpdateProductRequestBannerImage {
   /** The tag of an already-uploaded attachment. */
   id?: string | undefined;
 }
+/** Unit for length, width, and height. */
+export type UpdateProductRequestDimensionsUnit = "mm" | "cm" | "m" | "in" | "ft";
+/** Dimensions of one item, excluding packaging. Replaces all dimensions. Send `null` to clear them. */
+export interface UpdateProductRequestDimensions {
+  /** Item height in the specified unit. */
+  height: number;
+  /** Item length in the specified unit. */
+  length: number;
+  /** Unit for length, width, and height. */
+  unit: UpdateProductRequestDimensionsUnit | (string & {});
+  /** Item width in the specified unit. */
+  width: number;
+}
 export type UpdateProductRequestGalleryImagesItem = CreateProductRequestGalleryImagesItem;
 /** Images or videos displayed in the product gallery, in display order. Replaces the existing gallery. Send an empty array to clear it; omit or pass null to leave it unchanged. A banner image does not populate the gallery. */
 export type UpdateProductRequestGalleryImagesList = Array<CreateProductRequestGalleryImagesItem>;
 /** Labels used to group products into collections. Replaces the existing labels. Send an empty array to clear them. */
 export type UpdateProductRequestLabelsList = Array<string>;
+/** Unit of weight. */
+export type UpdateProductRequestWeightUnit = "g" | "kg" | "oz" | "lb";
+/** Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it. */
+export interface UpdateProductRequestWeight {
+  /** Unit of weight. */
+  unit: UpdateProductRequestWeightUnit | (string & {});
+  /** Weight in the specified unit, with up to six decimal places. */
+  value: number;
+}
 export interface UpdateProductRequest {
   /** The unique identifier of the product. */
   id: string;
@@ -592,6 +672,8 @@ export interface UpdateProductRequest {
   banner_image?: UpdateProductRequestBannerImage | null | undefined;
   /** A written description displayed on the product page. Maximum 1,500 characters. */
   description?: string | null | undefined;
+  /** Dimensions of one item, excluding packaging. Replaces all dimensions. Send `null` to clear them. */
+  dimensions?: UpdateProductRequestDimensions | null | undefined;
   /** Images or videos displayed in the product gallery, in display order. Replaces the existing gallery. Send an empty array to clear it; omit or pass null to leave it unchanged. A banner image does not populate the gallery. */
   gallery_images?: UpdateProductRequestGalleryImagesList | null | undefined;
   /** A short marketing headline for the product page. Maximum 80 characters. */
@@ -602,12 +684,14 @@ export interface UpdateProductRequest {
   metadata?: unknown | null | undefined;
   /** The unique identifier of the tax classification code. See the available [product categories](https://docs.numeral.com/essentials/product-categories). */
   product_tax_code_id?: string | null | undefined;
-  /** Whether to send an automated welcome message via support chat when a user joins this product. */
+  /** Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product. */
   send_welcome_message?: boolean | null | undefined;
   /** The display name of the product. Maximum 80 characters. */
   title?: string | undefined;
   /** Whether the product is visible to customers. */
   visibility?: string | undefined;
+  /** Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it. */
+  weight?: UpdateProductRequestWeight | null | undefined;
 }
 export interface V1ErrorResponseError {
   /** Machine-readable reason for this specific refusal, such as `bank_warning_not_acknowledged`. Only present when the error carries one. */
@@ -674,7 +758,7 @@ export const getProduct: API.OperationMethod<
   span: "GetProduct",
 }));
 
-export type ListProductsError = BadRequest | Forbidden | WhopOpError;
+export type ListProductsError = BadRequest | Forbidden | NotFound | WhopOpError;
 /** List Products Lists an account's products, or searches the public marketplace when you omit `account_id`. Without the `access_pass:basic:read` permission on the account, including when signed out, the list holds only the products its store page lists. */
 export const listProducts: API.PaginatedOperationMethod<
   ListProductsRequest,
@@ -686,7 +770,7 @@ export const listProducts: API.PaginatedOperationMethod<
   () => ({
     input: __S(129, __c8, 1) as any as S.Schema<ListProductsRequest>,
     output: __S(133, __c8, 5) as any as S.Schema<ListProductsResponse>,
-    errors: [BadRequest, Forbidden],
+    errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
     retry: Retry.Retry,
@@ -785,14 +869,16 @@ function __c1(j: number): any {
           id: S.String.pipe(T.Label()),
           banner_image: S.optional(S.NullOr(__S(48, __c3, 0))),
           description: S.optional(S.NullOr(S.String)),
+          dimensions: S.optional(S.NullOr(__S(64, __c4, 0))),
           gallery_images: S.optional(S.NullOr(__S(49, __c3, 1))),
           headline: S.optional(S.NullOr(S.String)),
-          labels: S.optional(S.NullOr(__S(64, __c4, 0))),
+          labels: S.optional(S.NullOr(__S(65, __c4, 1))),
           metadata: S.optional(S.NullOr(S.Unknown)),
           product_tax_code_id: S.optional(S.NullOr(S.String)),
           send_welcome_message: S.optional(S.NullOr(S.Boolean)),
           title: S.optional(S.String),
           visibility: S.optional(S.String),
+          weight: S.optional(S.NullOr(__S(66, __c4, 2))),
         }).pipe(T.Http({ method: "PATCH", uri: "/products/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateProductRequest" });
   }
@@ -808,11 +894,12 @@ function __c2(j: number): any {
           custom_cta_url: S.optional(S.NullOr(S.String)),
           custom_statement_descriptor: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
+          dimensions: S.optional(S.NullOr(__S(64, __c4, 0))),
           gallery_images: S.optional(S.NullOr(__S(49, __c3, 1))),
           global_affiliate_percentage: S.optional(S.NullOr(S.Number)),
           global_affiliate_status: S.optional(S.String),
           headline: S.optional(S.NullOr(S.String)),
-          labels: S.optional(S.NullOr(__S(64, __c4, 0))),
+          labels: S.optional(S.NullOr(__S(65, __c4, 1))),
           member_affiliate_percentage: S.optional(S.NullOr(S.Number)),
           member_affiliate_status: S.optional(S.String),
           metadata: S.optional(S.NullOr(S.Unknown)),
@@ -822,6 +909,7 @@ function __c2(j: number): any {
           send_welcome_message: S.optional(S.NullOr(S.Boolean)),
           title: S.String,
           visibility: S.optional(S.String),
+          weight: S.optional(S.NullOr(__S(66, __c4, 2))),
           idempotency_key: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
@@ -845,8 +933,24 @@ function __c3(j: number): any {
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          height: S.Number,
+          length: S.Number,
+          unit: S.String,
+          width: S.Number,
+        }),
+      ).annotate({ identifier: "CreateProductRequestDimensions" });
     case 1:
+      return S.Array(S.String);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          unit: S.String,
+          value: S.Number,
+        }),
+      ).annotate({ identifier: "CreateProductRequestWeight" });
+    case 3:
       return S.suspend(() =>
         S.Struct({
           amount: S.String,
@@ -855,47 +959,47 @@ function __c4(j: number): any {
           display_decimals: S.Number,
         }),
       ).annotate({ identifier: "Money" });
-    case 2:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           billing_period: S.NullOr(S.Number),
           billing_type: S.String,
           expiration_days: S.NullOr(S.Number),
           id: S.String,
-          initial_price: __S(65, __c4, 1),
-          renewal_price: __S(65, __c4, 1),
+          initial_price: __S(67, __c4, 3),
+          renewal_price: __S(67, __c4, 3),
           title: S.NullOr(S.String),
           trial_period_days: S.NullOr(S.Number),
           unlimited_stock: S.Boolean,
           visibility: S.String,
         }),
       ).annotate({ identifier: "ProductPublicVariant" });
-    case 3:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           url: S.String,
         }),
       ).annotate({ identifier: "AppIcon" });
-    case 4:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          icon: __S(67, __c4, 3),
+          icon: __S(69, __c4, 5),
           id: S.String,
           name: S.String,
         }),
       ).annotate({ identifier: "ProductExperienceApp" });
-    case 5:
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          app: __S(68, __c4, 4),
+          app: __S(70, __c4, 6),
           id: S.String,
           logo_url: S.NullOr(S.String),
           name: S.String,
         }),
       ).annotate({ identifier: "ProductExperience" });
-    case 6:
-      return S.Array(__S(69, __c4, 5));
-    case 7:
+    case 8:
+      return S.Array(__S(71, __c4, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           content_type: S.NullOr(S.String),
@@ -903,8 +1007,8 @@ function __c4(j: number): any {
           url: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ProductGalleryImage" });
-    case 8:
-      return S.Array(__S(71, __c4, 7));
+    case 10:
+      return S.Array(__S(73, __c4, 9));
   }
 }
 function __c5(j: number): any {
@@ -952,7 +1056,7 @@ function __c5(j: number): any {
           id: S.String,
           image: S.NullOr(S.Unknown),
           initial_price: S.Number,
-          initial_price_due: __S(65, __c4, 1),
+          initial_price_due: __S(67, __c4, 3),
           internal_notes: S.NullOr(S.String),
           invoice: S.NullOr(S.Unknown),
           member_count: S.NullOr(S.Number),
@@ -984,20 +1088,22 @@ function __c5(j: number): any {
         S.Struct({
           account: S.NullOr(S.Unknown),
           average_review_rating: S.Number,
+          collect_shipping_address: S.Boolean,
           created_at: S.String,
           custom_cta: S.NullOr(S.String),
           custom_cta_url: S.NullOr(S.String),
           custom_statement_descriptor: S.NullOr(S.String),
-          default_variant: S.NullOr(__S(66, __c4, 2)),
+          default_variant: S.NullOr(__S(68, __c4, 4)),
           description: S.NullOr(S.String),
-          experiences: __S(70, __c4, 6),
+          dimensions: S.NullOr(__S(64, __c4, 0)),
+          experiences: __S(72, __c4, 8),
           external_identifier: S.NullOr(S.String),
-          gallery_images: __S(72, __c4, 8),
+          gallery_images: __S(74, __c4, 10),
           global_affiliate_percentage: S.NullOr(S.Number),
           global_affiliate_status: S.NullOr(S.String),
           headline: S.NullOr(S.String),
           id: S.String,
-          labels: __S(64, __c4, 0),
+          labels: __S(65, __c4, 1),
           logo_url: S.NullOr(S.String),
           marketplace_status: S.String,
           member_affiliate_percentage: S.NullOr(S.Number),
@@ -1014,6 +1120,7 @@ function __c5(j: number): any {
           variants: S.NullOr(__S(85, __c5, 5)),
           verified: S.Boolean,
           visibility: S.NullOr(S.String),
+          weight: S.NullOr(__S(66, __c4, 2)),
         }),
       ).annotate({ identifier: "Product" });
   }
@@ -1058,9 +1165,9 @@ function __c8(j: number): any {
           billing_types: S.optional(__S(128, __c8, 0).pipe(T.Query())),
           price_minimum: S.optional(S.Number.pipe(T.Query())),
           price_maximum: S.optional(S.Number.pipe(T.Query())),
-          visibilities: S.optional(__S(64, __c4, 0).pipe(T.Query())),
-          access_pass_types: S.optional(__S(64, __c4, 0).pipe(T.Query())),
-          labels: S.optional(__S(64, __c4, 0).pipe(T.Query())),
+          visibilities: S.optional(__S(65, __c4, 1).pipe(T.Query())),
+          access_pass_types: S.optional(__S(65, __c4, 1).pipe(T.Query())),
+          labels: S.optional(__S(65, __c4, 1).pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
           first: S.optional(S.Number.pipe(T.Query())),
@@ -1077,15 +1184,17 @@ function __c8(j: number): any {
         S.Struct({
           account: S.NullOr(S.Unknown),
           average_review_rating: S.Number,
+          collect_shipping_address: S.Boolean,
           created_at: S.String,
-          default_variant: S.NullOr(__S(66, __c4, 2)),
+          default_variant: S.NullOr(__S(68, __c4, 4)),
           description: S.NullOr(S.String),
-          experiences: __S(70, __c4, 6),
+          dimensions: S.NullOr(__S(64, __c4, 0)),
+          experiences: __S(72, __c4, 8),
           external_identifier: S.NullOr(S.String),
-          gallery_images: __S(72, __c4, 8),
+          gallery_images: __S(74, __c4, 10),
           headline: S.NullOr(S.String),
           id: S.String,
-          labels: __S(64, __c4, 0),
+          labels: __S(65, __c4, 1),
           logo_url: S.NullOr(S.String),
           member_count: S.Number,
           metadata: S.NullOr(S.Unknown),
@@ -1096,6 +1205,7 @@ function __c8(j: number): any {
           variant_attributes: S.NullOr(S.Unknown),
           verified: S.Boolean,
           visibility: S.NullOr(S.String),
+          weight: S.NullOr(__S(66, __c4, 2)),
         }),
       ).annotate({ identifier: "ProductListItem" });
     case 3:

@@ -606,7 +606,7 @@ export interface BroadcastActionsResponseActionsItemCase0 {
   fake_bcc?: boolean | undefined;
   /** The address that the message is from, relevant if the action `type` is `email`. */
   from?: string | undefined;
-  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   from_id?: number | undefined;
   /** A JSON string containing header objects with `name` and `value`. Names and values must be strings, with no non-ASCII characters or spaces. You can't overwrite reserved headers. */
   headers?: string | undefined;
@@ -628,7 +628,7 @@ export interface BroadcastActionsResponseActionsItemCase0 {
   recipient?: string | undefined;
   /** The address that receives replies for the message, if applicable. */
   reply_to?: string | undefined;
-  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   reply_to_id?: number | null | undefined;
   /** Determines the sending behavior for the action. `automatic` sends the action automatically when triggered; `draft` queues drafts when the action is triggered; or `off` to disable the action. */
   sending_state?: BroadcastActionsResponseActionsItemCase0SendingState | undefined;
@@ -1809,7 +1809,7 @@ export interface CampaignMetricsResponse {
 export interface CancelBroadcastTriggerRequest {
   /** The ID of the broadcast you triggered. */
   broadcast_id: number;
-  /** The ID of the trigger you want to cancel. You get it back from the [trigger](/integrations/api/app/tag/send-messages/triggerBroadcast/) request that scheduled the send. */
+  /** The ID of the trigger you want to cancel. You get it back from the [trigger](/integrations/api/app/tag/send-messages/triggerbroadcast/) request that scheduled the send. */
   trigger_id: number;
 }
 export type CancelBroadcastTriggerResponseTriggerRateLimitPeriod = "minute" | "hour" | "day";
@@ -2074,11 +2074,11 @@ export interface CreateNewsletterRequestBodyCase0 {
   body_plain?: string | undefined;
   /** When `true`, Customer.io sends only one message per email address or phone number, even when several profiles share it. Supported on `email`, `twilio`, and `sms` one-time sends. If the send's address is an identifier in your workspace (email for `email` sends, phone number for `twilio` and `sms` sends), Customer.io returns a 422 when you set `deduped` to `true`, because no two profiles can share an identifier and there's nothing to dedupe. Leave it out to use the default for your workspace's identifier configuration. No endpoint changes this later, so set it here if you don't want the default. */
   deduped?: boolean | undefined;
-  /** A send window in seconds, or `0` for no expiry. Customer.io stops delivering the one-time send once the window closes, so a delayed message doesn't arrive when it's no longer useful. Set it here only alongside `send_now` or `scheduled_at`, because the window runs from the send. On a plain draft, set it on the [send](/integrations/api/app/tag/send-messages/sendNewsletter/) or [schedule](/integrations/api/app/tag/send-messages/scheduleNewsletter/) call instead. */
+  /** A send window in seconds, or `0` for no expiry. Customer.io stops delivering the one-time send once the window closes, so a delayed message doesn't arrive when it's no longer useful. Set it here only alongside `send_now` or `scheduled_at`, because the window runs from the send. On a plain draft, set it on the [send](/integrations/api/app/tag/send-messages/sendnewsletter/) or [schedule](/integrations/api/app/tag/send-messages/schedulenewsletter/) call instead. */
   expires_after?: number | undefined;
-  /** The address to send the email from, in the format `Name <email@domain.com>`. You can set `from` or `from_id`, but not both. Use one of the `address` values from [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/). */
+  /** The address to send the email from, in the format `Name <email@domain.com>`. You can set `from` or `from_id`, but not both. Use one of the `address` values from [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/). */
   from?: string | undefined;
-  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   from_id?: number | undefined;
   /** The ID of the [layout](/journeys/channels/email/layouts/3-layouts-and-customerio/) you want to use for the email. If you don't set one, the email uses your workspace's default layout. Find a layout's ID in its URL. */
   layout_id?: number | undefined;
@@ -2093,7 +2093,7 @@ export interface CreateNewsletterRequestBodyCase0 {
     | CreateNewsletterRequestBodyCase0RateLimitTimePeriod
     | (number & {})
     | undefined;
-  /** A URL pointing to a CSV of recipients, used instead of the `recipients` filter. Customer.io resolves the file in the background, so this request can't also send or schedule. Poll [Get a one-time send](/integrations/api/app/tag/newsletters/getNewsletters/) until `recipient_file_status` is `done`, then call [send](/integrations/api/app/tag/send-messages/sendNewsletter/) or [schedule](/integrations/api/app/tag/send-messages/scheduleNewsletter/). */
+  /** A URL pointing to a CSV of recipients, used instead of the `recipients` filter. Customer.io resolves the file in the background, so this request can't also send or schedule. Poll [Get a one-time send](/integrations/api/app/tag/newsletters/getnewsletters/) until `recipient_file_status` is `done`, then call [send](/integrations/api/app/tag/send-messages/sendnewsletter/) or [schedule](/integrations/api/app/tag/send-messages/schedulenewsletter/). */
   recipient_file_url?: string | undefined;
   /** Filter conditions that define the one-time send's recipients. In `recipients`, you can combine `segment` and `attribute` conditions with `and`, `or`, and `not` operators. This endpoint enforces a strict shape: * The outermost object must be a single `and` array. * Every operator or condition object takes exactly **one** key: `and`, `or`, `not`, `segment`, or `attribute`. An object with two keys--like `not` alongside `and`--is rejected with an "Invalid filter spec" error. * Segment conditions must be wrapped in an `or` array, even for a single segment--and `or` arrays can contain only segment conditions. * To exclude segments, `not` must contain an `or` of segment conditions and sit as its own item inside the `and` array. * Attribute conditions sit directly in the `and` array, unwrapped. To negate an attribute condition, set `inverse: true` on the attribute itself--`not` can't contain attribute conditions. The email example on this operation shows or-wrapped segments combined with a negated attribute; for the common "include segment A, exclude segment B" pattern, see the **include one segment, exclude another** request example. See [Format API-triggered broadcasts](/messaging/send/broadcasts/api-triggered-data-format/#overriding-recipients) for general operator behavior. */
   recipients?: CreateNewsletterRequestBodyCase0Recipients | undefined;
@@ -2158,7 +2158,7 @@ export interface CreateNewsletterRequestBodyCase1 {
   name: string;
   /** When `true`, Customer.io sends only one message per email address or phone number, even when several profiles share it. Supported on `email`, `twilio`, and `sms` one-time sends. If the send's address is an identifier in your workspace (email for `email` sends, phone number for `twilio` and `sms` sends), Customer.io returns a 422 when you set `deduped` to `true`, because no two profiles can share an identifier and there's nothing to dedupe. Leave it out to use the default for your workspace's identifier configuration. No endpoint changes this later, so set it here if you don't want the default. */
   deduped?: boolean | undefined;
-  /** A send window in seconds, or `0` for no expiry. Customer.io stops delivering the one-time send once the window closes, so a delayed message doesn't arrive when it's no longer useful. Set it here only alongside `send_now` or `scheduled_at`, because the window runs from the send. On a plain draft, set it on the [send](/integrations/api/app/tag/send-messages/sendNewsletter/) or [schedule](/integrations/api/app/tag/send-messages/scheduleNewsletter/) call instead. */
+  /** A send window in seconds, or `0` for no expiry. Customer.io stops delivering the one-time send once the window closes, so a delayed message doesn't arrive when it's no longer useful. Set it here only alongside `send_now` or `scheduled_at`, because the window runs from the send. On a plain draft, set it on the [send](/integrations/api/app/tag/send-messages/sendnewsletter/) or [schedule](/integrations/api/app/tag/send-messages/schedulenewsletter/) call instead. */
   expires_after?: number | undefined;
   /** Maximum number of messages per time period. **NOTE:** Though this states `email_rate`, you can use this for other message channels. Only fixed rate limits are supported, not [daily ramp limits](/messaging/send/broadcasts/one-time-sends/#daily-ramp). */
   rate_limit_email_rate?: number | undefined;
@@ -2169,7 +2169,7 @@ export interface CreateNewsletterRequestBodyCase1 {
     | CreateNewsletterRequestBodyCase1RateLimitTimePeriod
     | (number & {})
     | undefined;
-  /** A URL pointing to a CSV of recipients, used instead of the `recipients` filter. Customer.io resolves the file in the background, so this request can't also send or schedule. Poll [Get a one-time send](/integrations/api/app/tag/newsletters/getNewsletters/) until `recipient_file_status` is `done`, then call [send](/integrations/api/app/tag/send-messages/sendNewsletter/) or [schedule](/integrations/api/app/tag/send-messages/scheduleNewsletter/). */
+  /** A URL pointing to a CSV of recipients, used instead of the `recipients` filter. Customer.io resolves the file in the background, so this request can't also send or schedule. Poll [Get a one-time send](/integrations/api/app/tag/newsletters/getnewsletters/) until `recipient_file_status` is `done`, then call [send](/integrations/api/app/tag/send-messages/sendnewsletter/) or [schedule](/integrations/api/app/tag/send-messages/schedulenewsletter/). */
   recipient_file_url?: string | undefined;
   /** Filter conditions that define the one-time send's recipients. In `recipients`, you can combine `segment` and `attribute` conditions with `and`, `or`, and `not` operators. This endpoint enforces a strict shape: * The outermost object must be a single `and` array. * Every operator or condition object takes exactly **one** key: `and`, `or`, `not`, `segment`, or `attribute`. An object with two keys--like `not` alongside `and`--is rejected with an "Invalid filter spec" error. * Segment conditions must be wrapped in an `or` array, even for a single segment--and `or` arrays can contain only segment conditions. * To exclude segments, `not` must contain an `or` of segment conditions and sit as its own item inside the `and` array. * Attribute conditions sit directly in the `and` array, unwrapped. To negate an attribute condition, set `inverse: true` on the attribute itself--`not` can't contain attribute conditions. The email example on this operation shows or-wrapped segments combined with a negated attribute; for the common "include segment A, exclude segment B" pattern, see the **include one segment, exclude another** request example. See [Format API-triggered broadcasts](/messaging/send/broadcasts/api-triggered-data-format/#overriding-recipients) for general operator behavior. */
   recipients?: CreateNewsletterRequestBodyCase1Recipients | undefined;
@@ -2234,7 +2234,7 @@ export interface CreateNewsletterRequestBodyCase2 {
   body?: string | undefined;
   /** When `true`, Customer.io sends only one message per email address or phone number, even when several profiles share it. Supported on `email`, `twilio`, and `sms` one-time sends. If the send's address is an identifier in your workspace (email for `email` sends, phone number for `twilio` and `sms` sends), Customer.io returns a 422 when you set `deduped` to `true`, because no two profiles can share an identifier and there's nothing to dedupe. Leave it out to use the default for your workspace's identifier configuration. No endpoint changes this later, so set it here if you don't want the default. */
   deduped?: boolean | undefined;
-  /** A send window in seconds, or `0` for no expiry. Customer.io stops delivering the one-time send once the window closes, so a delayed message doesn't arrive when it's no longer useful. Set it here only alongside `send_now` or `scheduled_at`, because the window runs from the send. On a plain draft, set it on the [send](/integrations/api/app/tag/send-messages/sendNewsletter/) or [schedule](/integrations/api/app/tag/send-messages/scheduleNewsletter/) call instead. */
+  /** A send window in seconds, or `0` for no expiry. Customer.io stops delivering the one-time send once the window closes, so a delayed message doesn't arrive when it's no longer useful. Set it here only alongside `send_now` or `scheduled_at`, because the window runs from the send. On a plain draft, set it on the [send](/integrations/api/app/tag/send-messages/sendnewsletter/) or [schedule](/integrations/api/app/tag/send-messages/schedulenewsletter/) call instead. */
   expires_after?: number | undefined;
   /** Maximum number of messages per time period. **NOTE:** Though this states `email_rate`, you can use this for other message channels. Only fixed rate limits are supported, not [daily ramp limits](/messaging/send/broadcasts/one-time-sends/#daily-ramp). */
   rate_limit_email_rate?: number | undefined;
@@ -2245,7 +2245,7 @@ export interface CreateNewsletterRequestBodyCase2 {
     | CreateNewsletterRequestBodyCase2RateLimitTimePeriod
     | (number & {})
     | undefined;
-  /** A URL pointing to a CSV of recipients, used instead of the `recipients` filter. Customer.io resolves the file in the background, so this request can't also send or schedule. Poll [Get a one-time send](/integrations/api/app/tag/newsletters/getNewsletters/) until `recipient_file_status` is `done`, then call [send](/integrations/api/app/tag/send-messages/sendNewsletter/) or [schedule](/integrations/api/app/tag/send-messages/scheduleNewsletter/). */
+  /** A URL pointing to a CSV of recipients, used instead of the `recipients` filter. Customer.io resolves the file in the background, so this request can't also send or schedule. Poll [Get a one-time send](/integrations/api/app/tag/newsletters/getnewsletters/) until `recipient_file_status` is `done`, then call [send](/integrations/api/app/tag/send-messages/sendnewsletter/) or [schedule](/integrations/api/app/tag/send-messages/schedulenewsletter/). */
   recipient_file_url?: string | undefined;
   /** Filter conditions that define the one-time send's recipients. In `recipients`, you can combine `segment` and `attribute` conditions with `and`, `or`, and `not` operators. This endpoint enforces a strict shape: * The outermost object must be a single `and` array. * Every operator or condition object takes exactly **one** key: `and`, `or`, `not`, `segment`, or `attribute`. An object with two keys--like `not` alongside `and`--is rejected with an "Invalid filter spec" error. * Segment conditions must be wrapped in an `or` array, even for a single segment--and `or` arrays can contain only segment conditions. * To exclude segments, `not` must contain an `or` of segment conditions and sit as its own item inside the `and` array. * Attribute conditions sit directly in the `and` array, unwrapped. To negate an attribute condition, set `inverse: true` on the attribute itself--`not` can't contain attribute conditions. The email example on this operation shows or-wrapped segments combined with a negated attribute; for the common "include segment A, exclude segment B" pattern, see the **include one segment, exclude another** request example. See [Format API-triggered broadcasts](/messaging/send/broadcasts/api-triggered-data-format/#overriding-recipients) for general operator behavior. */
   recipients?: CreateNewsletterRequestBodyCase2Recipients | undefined;
@@ -2312,7 +2312,7 @@ export interface CreateNewsletterRequestBodyCase3 {
   name: string;
   /** When `true`, Customer.io sends only one message per email address or phone number, even when several profiles share it. Supported on `email`, `twilio`, and `sms` one-time sends. If the send's address is an identifier in your workspace (email for `email` sends, phone number for `twilio` and `sms` sends), Customer.io returns a 422 when you set `deduped` to `true`, because no two profiles can share an identifier and there's nothing to dedupe. Leave it out to use the default for your workspace's identifier configuration. No endpoint changes this later, so set it here if you don't want the default. */
   deduped?: boolean | undefined;
-  /** A send window in seconds, or `0` for no expiry. Customer.io stops delivering the one-time send once the window closes, so a delayed message doesn't arrive when it's no longer useful. Set it here only alongside `send_now` or `scheduled_at`, because the window runs from the send. On a plain draft, set it on the [send](/integrations/api/app/tag/send-messages/sendNewsletter/) or [schedule](/integrations/api/app/tag/send-messages/scheduleNewsletter/) call instead. */
+  /** A send window in seconds, or `0` for no expiry. Customer.io stops delivering the one-time send once the window closes, so a delayed message doesn't arrive when it's no longer useful. Set it here only alongside `send_now` or `scheduled_at`, because the window runs from the send. On a plain draft, set it on the [send](/integrations/api/app/tag/send-messages/sendnewsletter/) or [schedule](/integrations/api/app/tag/send-messages/schedulenewsletter/) call instead. */
   expires_after?: number | undefined;
   /** Maximum number of messages per time period. **NOTE:** Though this states `email_rate`, you can use this for other message channels. Only fixed rate limits are supported, not [daily ramp limits](/messaging/send/broadcasts/one-time-sends/#daily-ramp). */
   rate_limit_email_rate?: number | undefined;
@@ -2323,7 +2323,7 @@ export interface CreateNewsletterRequestBodyCase3 {
     | CreateNewsletterRequestBodyCase3RateLimitTimePeriod
     | (number & {})
     | undefined;
-  /** A URL pointing to a CSV of recipients, used instead of the `recipients` filter. Customer.io resolves the file in the background, so this request can't also send or schedule. Poll [Get a one-time send](/integrations/api/app/tag/newsletters/getNewsletters/) until `recipient_file_status` is `done`, then call [send](/integrations/api/app/tag/send-messages/sendNewsletter/) or [schedule](/integrations/api/app/tag/send-messages/scheduleNewsletter/). */
+  /** A URL pointing to a CSV of recipients, used instead of the `recipients` filter. Customer.io resolves the file in the background, so this request can't also send or schedule. Poll [Get a one-time send](/integrations/api/app/tag/newsletters/getnewsletters/) until `recipient_file_status` is `done`, then call [send](/integrations/api/app/tag/send-messages/sendnewsletter/) or [schedule](/integrations/api/app/tag/send-messages/schedulenewsletter/). */
   recipient_file_url?: string | undefined;
   /** Filter conditions that define the one-time send's recipients. In `recipients`, you can combine `segment` and `attribute` conditions with `and`, `or`, and `not` operators. This endpoint enforces a strict shape: * The outermost object must be a single `and` array. * Every operator or condition object takes exactly **one** key: `and`, `or`, `not`, `segment`, or `attribute`. An object with two keys--like `not` alongside `and`--is rejected with an "Invalid filter spec" error. * Segment conditions must be wrapped in an `or` array, even for a single segment--and `or` arrays can contain only segment conditions. * To exclude segments, `not` must contain an `or` of segment conditions and sit as its own item inside the `and` array. * Attribute conditions sit directly in the `and` array, unwrapped. To negate an attribute condition, set `inverse: true` on the attribute itself--`not` can't contain attribute conditions. The email example on this operation shows or-wrapped segments combined with a negated attribute; for the common "include segment A, exclude segment B" pattern, see the **include one segment, exclude another** request example. See [Format API-triggered broadcasts](/messaging/send/broadcasts/api-triggered-data-format/#overriding-recipients) for general operator behavior. */
   recipients?: CreateNewsletterRequestBodyCase3Recipients | undefined;
@@ -2392,7 +2392,7 @@ export interface CreateNewsletterRequestBodyCase4 {
   name: string;
   /** When `true`, Customer.io sends only one message per email address or phone number, even when several profiles share it. Supported on `email`, `twilio`, and `sms` one-time sends. If the send's address is an identifier in your workspace (email for `email` sends, phone number for `twilio` and `sms` sends), Customer.io returns a 422 when you set `deduped` to `true`, because no two profiles can share an identifier and there's nothing to dedupe. Leave it out to use the default for your workspace's identifier configuration. No endpoint changes this later, so set it here if you don't want the default. */
   deduped?: boolean | undefined;
-  /** A send window in seconds, or `0` for no expiry. Customer.io stops delivering the one-time send once the window closes, so a delayed message doesn't arrive when it's no longer useful. Set it here only alongside `send_now` or `scheduled_at`, because the window runs from the send. On a plain draft, set it on the [send](/integrations/api/app/tag/send-messages/sendNewsletter/) or [schedule](/integrations/api/app/tag/send-messages/scheduleNewsletter/) call instead. */
+  /** A send window in seconds, or `0` for no expiry. Customer.io stops delivering the one-time send once the window closes, so a delayed message doesn't arrive when it's no longer useful. Set it here only alongside `send_now` or `scheduled_at`, because the window runs from the send. On a plain draft, set it on the [send](/integrations/api/app/tag/send-messages/sendnewsletter/) or [schedule](/integrations/api/app/tag/send-messages/schedulenewsletter/) call instead. */
   expires_after?: number | undefined;
   /** Maximum number of messages per time period. **NOTE:** Though this states `email_rate`, you can use this for other message channels. Only fixed rate limits are supported, not [daily ramp limits](/messaging/send/broadcasts/one-time-sends/#daily-ramp). */
   rate_limit_email_rate?: number | undefined;
@@ -2403,7 +2403,7 @@ export interface CreateNewsletterRequestBodyCase4 {
     | CreateNewsletterRequestBodyCase4RateLimitTimePeriod
     | (number & {})
     | undefined;
-  /** A URL pointing to a CSV of recipients, used instead of the `recipients` filter. Customer.io resolves the file in the background, so this request can't also send or schedule. Poll [Get a one-time send](/integrations/api/app/tag/newsletters/getNewsletters/) until `recipient_file_status` is `done`, then call [send](/integrations/api/app/tag/send-messages/sendNewsletter/) or [schedule](/integrations/api/app/tag/send-messages/scheduleNewsletter/). */
+  /** A URL pointing to a CSV of recipients, used instead of the `recipients` filter. Customer.io resolves the file in the background, so this request can't also send or schedule. Poll [Get a one-time send](/integrations/api/app/tag/newsletters/getnewsletters/) until `recipient_file_status` is `done`, then call [send](/integrations/api/app/tag/send-messages/sendnewsletter/) or [schedule](/integrations/api/app/tag/send-messages/schedulenewsletter/). */
   recipient_file_url?: string | undefined;
   /** Filter conditions that define the one-time send's recipients. In `recipients`, you can combine `segment` and `attribute` conditions with `and`, `or`, and `not` operators. This endpoint enforces a strict shape: * The outermost object must be a single `and` array. * Every operator or condition object takes exactly **one** key: `and`, `or`, `not`, `segment`, or `attribute`. An object with two keys--like `not` alongside `and`--is rejected with an "Invalid filter spec" error. * Segment conditions must be wrapped in an `or` array, even for a single segment--and `or` arrays can contain only segment conditions. * To exclude segments, `not` must contain an `or` of segment conditions and sit as its own item inside the `and` array. * Attribute conditions sit directly in the `and` array, unwrapped. To negate an attribute condition, set `inverse: true` on the attribute itself--`not` can't contain attribute conditions. The email example on this operation shows or-wrapped segments combined with a negated attribute; for the common "include segment A, exclude segment B" pattern, see the **include one segment, exclude another** request example. See [Format API-triggered broadcasts](/messaging/send/broadcasts/api-triggered-data-format/#overriding-recipients) for general operator behavior. */
   recipients?: CreateNewsletterRequestBodyCase4Recipients | undefined;
@@ -2479,7 +2479,7 @@ export interface CreateNewsletterRequestBodyCase5 {
   url: string;
   /** When `true`, Customer.io sends only one message per email address or phone number, even when several profiles share it. Supported on `email`, `twilio`, and `sms` one-time sends. If the send's address is an identifier in your workspace (email for `email` sends, phone number for `twilio` and `sms` sends), Customer.io returns a 422 when you set `deduped` to `true`, because no two profiles can share an identifier and there's nothing to dedupe. Leave it out to use the default for your workspace's identifier configuration. No endpoint changes this later, so set it here if you don't want the default. */
   deduped?: boolean | undefined;
-  /** A send window in seconds, or `0` for no expiry. Customer.io stops delivering the one-time send once the window closes, so a delayed message doesn't arrive when it's no longer useful. Set it here only alongside `send_now` or `scheduled_at`, because the window runs from the send. On a plain draft, set it on the [send](/integrations/api/app/tag/send-messages/sendNewsletter/) or [schedule](/integrations/api/app/tag/send-messages/scheduleNewsletter/) call instead. */
+  /** A send window in seconds, or `0` for no expiry. Customer.io stops delivering the one-time send once the window closes, so a delayed message doesn't arrive when it's no longer useful. Set it here only alongside `send_now` or `scheduled_at`, because the window runs from the send. On a plain draft, set it on the [send](/integrations/api/app/tag/send-messages/sendnewsletter/) or [schedule](/integrations/api/app/tag/send-messages/schedulenewsletter/) call instead. */
   expires_after?: number | undefined;
   /** Maximum number of messages per time period. **NOTE:** Though this states `email_rate`, you can use this for other message channels. Only fixed rate limits are supported, not [daily ramp limits](/messaging/send/broadcasts/one-time-sends/#daily-ramp). */
   rate_limit_email_rate?: number | undefined;
@@ -2490,7 +2490,7 @@ export interface CreateNewsletterRequestBodyCase5 {
     | CreateNewsletterRequestBodyCase5RateLimitTimePeriod
     | (number & {})
     | undefined;
-  /** A URL pointing to a CSV of recipients, used instead of the `recipients` filter. Customer.io resolves the file in the background, so this request can't also send or schedule. Poll [Get a one-time send](/integrations/api/app/tag/newsletters/getNewsletters/) until `recipient_file_status` is `done`, then call [send](/integrations/api/app/tag/send-messages/sendNewsletter/) or [schedule](/integrations/api/app/tag/send-messages/scheduleNewsletter/). */
+  /** A URL pointing to a CSV of recipients, used instead of the `recipients` filter. Customer.io resolves the file in the background, so this request can't also send or schedule. Poll [Get a one-time send](/integrations/api/app/tag/newsletters/getnewsletters/) until `recipient_file_status` is `done`, then call [send](/integrations/api/app/tag/send-messages/sendnewsletter/) or [schedule](/integrations/api/app/tag/send-messages/schedulenewsletter/). */
   recipient_file_url?: string | undefined;
   /** Filter conditions that define the one-time send's recipients. In `recipients`, you can combine `segment` and `attribute` conditions with `and`, `or`, and `not` operators. This endpoint enforces a strict shape: * The outermost object must be a single `and` array. * Every operator or condition object takes exactly **one** key: `and`, `or`, `not`, `segment`, or `attribute`. An object with two keys--like `not` alongside `and`--is rejected with an "Invalid filter spec" error. * Segment conditions must be wrapped in an `or` array, even for a single segment--and `or` arrays can contain only segment conditions. * To exclude segments, `not` must contain an `or` of segment conditions and sit as its own item inside the `and` array. * Attribute conditions sit directly in the `and` array, unwrapped. To negate an attribute condition, set `inverse: true` on the attribute itself--`not` can't contain attribute conditions. The email example on this operation shows or-wrapped segments combined with a negated attribute; for the common "include segment A, exclude segment B" pattern, see the **include one segment, exclude another** request example. See [Format API-triggered broadcasts](/messaging/send/broadcasts/api-triggered-data-format/#overriding-recipients) for general operator behavior. */
   recipients?: CreateNewsletterRequestBodyCase5Recipients | undefined;
@@ -2555,7 +2555,7 @@ export interface CreateNewsletterRequestBodyCase6 {
   name: string;
   /** When `true`, Customer.io sends only one message per email address or phone number, even when several profiles share it. Supported on `email`, `twilio`, and `sms` one-time sends. If the send's address is an identifier in your workspace (email for `email` sends, phone number for `twilio` and `sms` sends), Customer.io returns a 422 when you set `deduped` to `true`, because no two profiles can share an identifier and there's nothing to dedupe. Leave it out to use the default for your workspace's identifier configuration. No endpoint changes this later, so set it here if you don't want the default. */
   deduped?: boolean | undefined;
-  /** A send window in seconds, or `0` for no expiry. Customer.io stops delivering the one-time send once the window closes, so a delayed message doesn't arrive when it's no longer useful. Set it here only alongside `send_now` or `scheduled_at`, because the window runs from the send. On a plain draft, set it on the [send](/integrations/api/app/tag/send-messages/sendNewsletter/) or [schedule](/integrations/api/app/tag/send-messages/scheduleNewsletter/) call instead. */
+  /** A send window in seconds, or `0` for no expiry. Customer.io stops delivering the one-time send once the window closes, so a delayed message doesn't arrive when it's no longer useful. Set it here only alongside `send_now` or `scheduled_at`, because the window runs from the send. On a plain draft, set it on the [send](/integrations/api/app/tag/send-messages/sendnewsletter/) or [schedule](/integrations/api/app/tag/send-messages/schedulenewsletter/) call instead. */
   expires_after?: number | undefined;
   /** Maximum number of messages per time period. **NOTE:** Though this states `email_rate`, you can use this for other message channels. Only fixed rate limits are supported, not [daily ramp limits](/messaging/send/broadcasts/one-time-sends/#daily-ramp). */
   rate_limit_email_rate?: number | undefined;
@@ -2566,7 +2566,7 @@ export interface CreateNewsletterRequestBodyCase6 {
     | CreateNewsletterRequestBodyCase6RateLimitTimePeriod
     | (number & {})
     | undefined;
-  /** A URL pointing to a CSV of recipients, used instead of the `recipients` filter. Customer.io resolves the file in the background, so this request can't also send or schedule. Poll [Get a one-time send](/integrations/api/app/tag/newsletters/getNewsletters/) until `recipient_file_status` is `done`, then call [send](/integrations/api/app/tag/send-messages/sendNewsletter/) or [schedule](/integrations/api/app/tag/send-messages/scheduleNewsletter/). */
+  /** A URL pointing to a CSV of recipients, used instead of the `recipients` filter. Customer.io resolves the file in the background, so this request can't also send or schedule. Poll [Get a one-time send](/integrations/api/app/tag/newsletters/getnewsletters/) until `recipient_file_status` is `done`, then call [send](/integrations/api/app/tag/send-messages/sendnewsletter/) or [schedule](/integrations/api/app/tag/send-messages/schedulenewsletter/). */
   recipient_file_url?: string | undefined;
   /** Filter conditions that define the one-time send's recipients. In `recipients`, you can combine `segment` and `attribute` conditions with `and`, `or`, and `not` operators. This endpoint enforces a strict shape: * The outermost object must be a single `and` array. * Every operator or condition object takes exactly **one** key: `and`, `or`, `not`, `segment`, or `attribute`. An object with two keys--like `not` alongside `and`--is rejected with an "Invalid filter spec" error. * Segment conditions must be wrapped in an `or` array, even for a single segment--and `or` arrays can contain only segment conditions. * To exclude segments, `not` must contain an `or` of segment conditions and sit as its own item inside the `and` array. * Attribute conditions sit directly in the `and` array, unwrapped. To negate an attribute condition, set `inverse: true` on the attribute itself--`not` can't contain attribute conditions. The email example on this operation shows or-wrapped segments combined with a negated attribute; for the common "include segment A, exclude segment B" pattern, see the **include one segment, exclude another** request example. See [Format API-triggered broadcasts](/messaging/send/broadcasts/api-triggered-data-format/#overriding-recipients) for general operator behavior. */
   recipients?: CreateNewsletterRequestBodyCase6Recipients | undefined;
@@ -2640,7 +2640,7 @@ export interface CreateNewsletterResponseNewsletter {
   recipient_file_status?: CreateNewsletterResponseNewsletterRecipientFileStatus | undefined;
   /** If the recipient conditions included segments, this returns a list of those segment ids. */
   recipient_segment_ids?: CreateNewsletterResponseNewsletterRecipientSegmentIdsList | undefined;
-  /** When the one-time send is scheduled to go out, or `null` if it has no active schedule. Always included. - A paused one-time send keeps its schedule, so this still has a value while `send_state` is `paused`. - After sending starts, this stores the next scheduled send if there is one, like the next timezone batch or the remainder of an A/B test. - When `tz_match_enabled` is `true`, the `scheduled_at` property is the time you asked for in the [schedule request](/integrations/api/app/tag/send-messages/scheduleNewsletter/) until sending starts. - If you send immediately instead of scheduling, there's a short delay before Customer.io starts sending. During that delay, `scheduled_at` isn't `null` and isn't a future time: it's the time you made the request, an earlier time, or `0`. - While Customer.io [holds the send](/messaging/send/broadcasts/one-time-sends/#queued-sends) until its segments finish building, this is the next time Customer.io checks the segments. */
+  /** When the one-time send is scheduled to go out, or `null` if it has no active schedule. Always included. - A paused one-time send keeps its schedule, so this still has a value while `send_state` is `paused`. - After sending starts, this stores the next scheduled send if there is one, like the next timezone batch or the remainder of an A/B test. - When `tz_match_enabled` is `true`, the `scheduled_at` property is the time you asked for in the [schedule request](/integrations/api/app/tag/send-messages/schedulenewsletter/) until sending starts. - If you send immediately instead of scheduling, there's a short delay before Customer.io starts sending. During that delay, `scheduled_at` isn't `null` and isn't a future time: it's the time you made the request, an earlier time, or `0`. - While Customer.io [holds the send](/messaging/send/broadcasts/one-time-sends/#queued-sends) until its segments finish building, this is the next time Customer.io checks the segments. */
   scheduled_at?: number | null | undefined;
   /** Where the one-time send is in its lifecycle. Always included. This matches the status shown in Customer.io, with one exception noted under `awaiting_winner`. - `drafted`: The one-time send isn't scheduled and hasn't been sent. - `scheduled`: A send time is set and sending hasn't started. A scheduled send that Customer.io is holding until its segments finish building also reports `scheduled`. - `sending`: Sending has started and is still in progress. More batches are due (timezone-match batches or the remainder of an A/B test), or messages are still being delivered. A send-now send that Customer.io is holding until its segments finish building also reports `sending`. - `sent`: The one-time send is no longer sending. This doesn't mean that every individual message has reached a final state. - `paused`: The one-time send is paused. - `stopped`: The one-time send was stopped. - `failed`: The one-time send failed. - `awaiting_winner`: An A/B test has started and is waiting for you to pick a winner before the rest of the audience gets it. Test messages might still be going out. Customer.io's UI stops showing "awaiting winner" 30 days after the first send, but the API keeps reporting `awaiting_winner` because you can still pick a winner. When more than one state applies, Customer.io reports the first match in this order: `stopped`, `failed`, `paused`, `awaiting_winner`, `sending`, `sent`, `scheduled`, `drafted`. */
   send_state?: CreateNewsletterResponseNewsletterSendState | undefined;
@@ -2774,7 +2774,7 @@ export interface CreateNewsletterLanguageVariantResponseNewsletter {
   recipient_segment_ids?:
     | CreateNewsletterLanguageVariantResponseNewsletterRecipientSegmentIdsList
     | undefined;
-  /** When the one-time send is scheduled to go out, or `null` if it has no active schedule. Always included. - A paused one-time send keeps its schedule, so this still has a value while `send_state` is `paused`. - After sending starts, this stores the next scheduled send if there is one, like the next timezone batch or the remainder of an A/B test. - When `tz_match_enabled` is `true`, the `scheduled_at` property is the time you asked for in the [schedule request](/integrations/api/app/tag/send-messages/scheduleNewsletter/) until sending starts. - If you send immediately instead of scheduling, there's a short delay before Customer.io starts sending. During that delay, `scheduled_at` isn't `null` and isn't a future time: it's the time you made the request, an earlier time, or `0`. - While Customer.io [holds the send](/messaging/send/broadcasts/one-time-sends/#queued-sends) until its segments finish building, this is the next time Customer.io checks the segments. */
+  /** When the one-time send is scheduled to go out, or `null` if it has no active schedule. Always included. - A paused one-time send keeps its schedule, so this still has a value while `send_state` is `paused`. - After sending starts, this stores the next scheduled send if there is one, like the next timezone batch or the remainder of an A/B test. - When `tz_match_enabled` is `true`, the `scheduled_at` property is the time you asked for in the [schedule request](/integrations/api/app/tag/send-messages/schedulenewsletter/) until sending starts. - If you send immediately instead of scheduling, there's a short delay before Customer.io starts sending. During that delay, `scheduled_at` isn't `null` and isn't a future time: it's the time you made the request, an earlier time, or `0`. - While Customer.io [holds the send](/messaging/send/broadcasts/one-time-sends/#queued-sends) until its segments finish building, this is the next time Customer.io checks the segments. */
   scheduled_at?: number | null | undefined;
   /** Where the one-time send is in its lifecycle. Always included. This matches the status shown in Customer.io, with one exception noted under `awaiting_winner`. - `drafted`: The one-time send isn't scheduled and hasn't been sent. - `scheduled`: A send time is set and sending hasn't started. A scheduled send that Customer.io is holding until its segments finish building also reports `scheduled`. - `sending`: Sending has started and is still in progress. More batches are due (timezone-match batches or the remainder of an A/B test), or messages are still being delivered. A send-now send that Customer.io is holding until its segments finish building also reports `sending`. - `sent`: The one-time send is no longer sending. This doesn't mean that every individual message has reached a final state. - `paused`: The one-time send is paused. - `stopped`: The one-time send was stopped. - `failed`: The one-time send failed. - `awaiting_winner`: An A/B test has started and is waiting for you to pick a winner before the rest of the audience gets it. Test messages might still be going out. Customer.io's UI stops showing "awaiting winner" 30 days after the first send, but the API keeps reporting `awaiting_winner` because you can still pick a winner. When more than one state applies, Customer.io reports the first match in this order: `stopped`, `failed`, `paused`, `awaiting_winner`, `sending`, `sent`, `scheduled`, `drafted`. */
   send_state?: CreateNewsletterLanguageVariantResponseNewsletterSendState | undefined;
@@ -2854,7 +2854,7 @@ export interface CreateNewsletterTestGroupResponseNewsletter {
   recipient_segment_ids?:
     | CreateNewsletterTestGroupResponseNewsletterRecipientSegmentIdsList
     | undefined;
-  /** When the one-time send is scheduled to go out, or `null` if it has no active schedule. Always included. - A paused one-time send keeps its schedule, so this still has a value while `send_state` is `paused`. - After sending starts, this stores the next scheduled send if there is one, like the next timezone batch or the remainder of an A/B test. - When `tz_match_enabled` is `true`, the `scheduled_at` property is the time you asked for in the [schedule request](/integrations/api/app/tag/send-messages/scheduleNewsletter/) until sending starts. - If you send immediately instead of scheduling, there's a short delay before Customer.io starts sending. During that delay, `scheduled_at` isn't `null` and isn't a future time: it's the time you made the request, an earlier time, or `0`. - While Customer.io [holds the send](/messaging/send/broadcasts/one-time-sends/#queued-sends) until its segments finish building, this is the next time Customer.io checks the segments. */
+  /** When the one-time send is scheduled to go out, or `null` if it has no active schedule. Always included. - A paused one-time send keeps its schedule, so this still has a value while `send_state` is `paused`. - After sending starts, this stores the next scheduled send if there is one, like the next timezone batch or the remainder of an A/B test. - When `tz_match_enabled` is `true`, the `scheduled_at` property is the time you asked for in the [schedule request](/integrations/api/app/tag/send-messages/schedulenewsletter/) until sending starts. - If you send immediately instead of scheduling, there's a short delay before Customer.io starts sending. During that delay, `scheduled_at` isn't `null` and isn't a future time: it's the time you made the request, an earlier time, or `0`. - While Customer.io [holds the send](/messaging/send/broadcasts/one-time-sends/#queued-sends) until its segments finish building, this is the next time Customer.io checks the segments. */
   scheduled_at?: number | null | undefined;
   /** Where the one-time send is in its lifecycle. Always included. This matches the status shown in Customer.io, with one exception noted under `awaiting_winner`. - `drafted`: The one-time send isn't scheduled and hasn't been sent. - `scheduled`: A send time is set and sending hasn't started. A scheduled send that Customer.io is holding until its segments finish building also reports `scheduled`. - `sending`: Sending has started and is still in progress. More batches are due (timezone-match batches or the remainder of an A/B test), or messages are still being delivered. A send-now send that Customer.io is holding until its segments finish building also reports `sending`. - `sent`: The one-time send is no longer sending. This doesn't mean that every individual message has reached a final state. - `paused`: The one-time send is paused. - `stopped`: The one-time send was stopped. - `failed`: The one-time send failed. - `awaiting_winner`: An A/B test has started and is waiting for you to pick a winner before the rest of the audience gets it. Test messages might still be going out. Customer.io's UI stops showing "awaiting winner" 30 days after the first send, but the API keeps reporting `awaiting_winner` because you can still pick a winner. When more than one state applies, Customer.io reports the first match in this order: `stopped`, `failed`, `paused`, `awaiting_winner`, `sending`, `sent`, `scheduled`, `drafted`. */
   send_state?: CreateNewsletterTestGroupResponseNewsletterSendState | undefined;
@@ -2960,7 +2960,7 @@ export interface CreateNewsletterTestLanguageVariantResponseNewsletter {
   recipient_segment_ids?:
     | CreateNewsletterTestLanguageVariantResponseNewsletterRecipientSegmentIdsList
     | undefined;
-  /** When the one-time send is scheduled to go out, or `null` if it has no active schedule. Always included. - A paused one-time send keeps its schedule, so this still has a value while `send_state` is `paused`. - After sending starts, this stores the next scheduled send if there is one, like the next timezone batch or the remainder of an A/B test. - When `tz_match_enabled` is `true`, the `scheduled_at` property is the time you asked for in the [schedule request](/integrations/api/app/tag/send-messages/scheduleNewsletter/) until sending starts. - If you send immediately instead of scheduling, there's a short delay before Customer.io starts sending. During that delay, `scheduled_at` isn't `null` and isn't a future time: it's the time you made the request, an earlier time, or `0`. - While Customer.io [holds the send](/messaging/send/broadcasts/one-time-sends/#queued-sends) until its segments finish building, this is the next time Customer.io checks the segments. */
+  /** When the one-time send is scheduled to go out, or `null` if it has no active schedule. Always included. - A paused one-time send keeps its schedule, so this still has a value while `send_state` is `paused`. - After sending starts, this stores the next scheduled send if there is one, like the next timezone batch or the remainder of an A/B test. - When `tz_match_enabled` is `true`, the `scheduled_at` property is the time you asked for in the [schedule request](/integrations/api/app/tag/send-messages/schedulenewsletter/) until sending starts. - If you send immediately instead of scheduling, there's a short delay before Customer.io starts sending. During that delay, `scheduled_at` isn't `null` and isn't a future time: it's the time you made the request, an earlier time, or `0`. - While Customer.io [holds the send](/messaging/send/broadcasts/one-time-sends/#queued-sends) until its segments finish building, this is the next time Customer.io checks the segments. */
   scheduled_at?: number | null | undefined;
   /** Where the one-time send is in its lifecycle. Always included. This matches the status shown in Customer.io, with one exception noted under `awaiting_winner`. - `drafted`: The one-time send isn't scheduled and hasn't been sent. - `scheduled`: A send time is set and sending hasn't started. A scheduled send that Customer.io is holding until its segments finish building also reports `scheduled`. - `sending`: Sending has started and is still in progress. More batches are due (timezone-match batches or the remainder of an A/B test), or messages are still being delivered. A send-now send that Customer.io is holding until its segments finish building also reports `sending`. - `sent`: The one-time send is no longer sending. This doesn't mean that every individual message has reached a final state. - `paused`: The one-time send is paused. - `stopped`: The one-time send was stopped. - `failed`: The one-time send failed. - `awaiting_winner`: An A/B test has started and is waiting for you to pick a winner before the rest of the audience gets it. Test messages might still be going out. Customer.io's UI stops showing "awaiting winner" 30 days after the first send, but the API keeps reporting `awaiting_winner` because you can still pick a winner. When more than one state applies, Customer.io reports the first match in this order: `stopped`, `failed`, `paused`, `awaiting_winner`, `sending`, `sent`, `scheduled`, `drafted`. */
   send_state?: CreateNewsletterTestLanguageVariantResponseNewsletterSendState | undefined;
@@ -3005,6 +3005,8 @@ export type CreateWebhookRequestEventsItem =
   | "customer_subscribed"
   | "customer_unsubscribed"
   | "customer_subscription_preferences_changed"
+  | "customer_email_tracking_consent_granted"
+  | "customer_email_tracking_consent_denied"
   | "email_drafted"
   | "email_attempted"
   | "email_sent"
@@ -3073,6 +3075,17 @@ export type CreateWebhookRequestEventsItem =
   | "sms_failed"
   | "sms_undeliverable"
   | "sms_replied"
+  | "line_drafted"
+  | "line_attempted"
+  | "line_sent"
+  | "line_delivered"
+  | "line_clicked"
+  | "line_converted"
+  | "line_bounced"
+  | "line_dropped"
+  | "line_failed"
+  | "line_undeliverable"
+  | "line_replied"
   | "whatsapp_drafted"
   | "whatsapp_attempted"
   | "whatsapp_sent"
@@ -3091,7 +3104,11 @@ export type CreateWebhookRequestEventsItem =
   | "webhook_clicked"
   | "webhook_converted"
   | "webhook_failed"
-  | "webhook_undeliverable";
+  | "webhook_undeliverable"
+  | "experiment_exposed"
+  | "experiment_holdout"
+  | "experiment_converted"
+  | "experiment_expired";
 /** Specifies the types of events you want to report to your webhook. See our [reporting webhooks reference](/integrations/api/webhooks/) for more information about event types and the information they return. */
 export type CreateWebhookRequestEventsList = Array<CreateWebhookRequestEventsItem | (string & {})>;
 export interface CreateWebhookRequest {
@@ -3105,13 +3122,15 @@ export interface CreateWebhookRequest {
   disabled?: boolean | undefined;
   /** Set to `false` to send unique open and click events to the webhook. Set to `true` to send all events. */
   full_resolution?: boolean | undefined;
-  /** Set to `true` to include message content in `sent` events and topic preferences in `cio_subscription_preferences_changed` events. This is the **Body content** option in the UI. */
+  /** Set to `true` to include message content in `sent` events, topic preferences in `cio_subscription_preferences_changed` events, and the new attribute value in `customer_email_tracking_consent_granted` and `customer_email_tracking_consent_denied` events. This is the **Body content** option in the UI. */
   with_content?: boolean | undefined;
 }
 export type CreateWebhookResponseEventsItem =
   | "customer_subscribed"
   | "customer_unsubscribed"
   | "customer_subscription_preferences_changed"
+  | "customer_email_tracking_consent_granted"
+  | "customer_email_tracking_consent_denied"
   | "email_drafted"
   | "email_attempted"
   | "email_sent"
@@ -3180,6 +3199,17 @@ export type CreateWebhookResponseEventsItem =
   | "sms_failed"
   | "sms_undeliverable"
   | "sms_replied"
+  | "line_drafted"
+  | "line_attempted"
+  | "line_sent"
+  | "line_delivered"
+  | "line_clicked"
+  | "line_converted"
+  | "line_bounced"
+  | "line_dropped"
+  | "line_failed"
+  | "line_undeliverable"
+  | "line_replied"
   | "whatsapp_drafted"
   | "whatsapp_attempted"
   | "whatsapp_sent"
@@ -3198,7 +3228,11 @@ export type CreateWebhookResponseEventsItem =
   | "webhook_clicked"
   | "webhook_converted"
   | "webhook_failed"
-  | "webhook_undeliverable";
+  | "webhook_undeliverable"
+  | "experiment_exposed"
+  | "experiment_holdout"
+  | "experiment_converted"
+  | "experiment_expired";
 /** Specifies the types of events you want to report to your webhook. See our [reporting webhooks reference](/integrations/api/webhooks/) for more information about event types and the information they return. */
 export type CreateWebhookResponseEventsList = Array<CreateWebhookResponseEventsItem>;
 /** The type of webhook--`webhook` for a standard reporting webhook or `js` for a JavaScript webhook. */
@@ -3218,7 +3252,7 @@ export interface CreateWebhookResponse {
   id?: number | undefined;
   /** The type of webhook--`webhook` for a standard reporting webhook or `js` for a JavaScript webhook. */
   type?: CreateWebhookResponseType | undefined;
-  /** Set to `true` to include message content in `sent` events and topic preferences in `cio_subscription_preferences_changed` events. This is the **Body content** option in the UI. */
+  /** Set to `true` to include message content in `sent` events, topic preferences in `cio_subscription_preferences_changed` events, and the new attribute value in `customer_email_tracking_consent_granted` and `customer_email_tracking_consent_denied` events. This is the **Body content** option in the UI. */
   with_content?: boolean | undefined;
 }
 export interface DeleteAssetRequest {
@@ -4712,7 +4746,7 @@ export interface GetBroadcastActionResponseActionCase0 {
   fake_bcc?: boolean | undefined;
   /** The address that the message is from, relevant if the action `type` is `email`. */
   from?: string | undefined;
-  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   from_id?: number | undefined;
   /** A JSON string containing header objects with `name` and `value`. Names and values must be strings, with no non-ASCII characters or spaces. You can't overwrite reserved headers. */
   headers?: string | undefined;
@@ -4734,7 +4768,7 @@ export interface GetBroadcastActionResponseActionCase0 {
   recipient?: string | undefined;
   /** The address that receives replies for the message, if applicable. */
   reply_to?: string | undefined;
-  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   reply_to_id?: number | null | undefined;
   /** Determines the sending behavior for the action. `automatic` sends the action automatically when triggered; `draft` queues drafts when the action is triggered; or `off` to disable the action. */
   sending_state?: GetBroadcastActionResponseActionCase0SendingState | undefined;
@@ -4910,7 +4944,7 @@ export interface GetBroadcastActionLanguageResponseActionCase0 {
   fake_bcc?: boolean | undefined;
   /** The address that the message is from, relevant if the action `type` is `email`. */
   from?: string | undefined;
-  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   from_id?: number | undefined;
   /** A JSON string containing header objects with `name` and `value`. Names and values must be strings, with no non-ASCII characters or spaces. You can't overwrite reserved headers. */
   headers?: string | undefined;
@@ -4932,7 +4966,7 @@ export interface GetBroadcastActionLanguageResponseActionCase0 {
   recipient?: string | undefined;
   /** The address that receives replies for the message, if applicable. */
   reply_to?: string | undefined;
-  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   reply_to_id?: number | null | undefined;
   /** Determines the sending behavior for the action. `automatic` sends the action automatically when triggered; `draft` queues drafts when the action is triggered; or `off` to disable the action. */
   sending_state?: GetBroadcastActionLanguageResponseActionCase0SendingState | undefined;
@@ -5114,7 +5148,7 @@ export interface GetCampaignActionResponseActionCase0 {
   fake_bcc?: boolean | undefined;
   /** The address that the message is from, relevant if the action `type` is `email`. */
   from?: string | undefined;
-  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   from_id?: number | undefined;
   /** A JSON string containing header objects with `name` and `value`. Names and values must be strings, with no non-ASCII characters or spaces. You can't overwrite reserved headers. */
   headers?: string | undefined;
@@ -5138,7 +5172,7 @@ export interface GetCampaignActionResponseActionCase0 {
   recipient?: string | undefined;
   /** The address that receives replies for the message, if applicable. */
   reply_to?: string | undefined;
-  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   reply_to_id?: number | null | undefined;
   /** Determines the sending behavior for the action. `automatic` sends the action automatically when triggered; `draft` queues drafts when the action is triggered; or `off` to disable the action. */
   sending_state?: GetCampaignActionResponseActionCase0SendingState | undefined;
@@ -5322,7 +5356,7 @@ export interface GetCampaignActionTranslationResponseActionCase0 {
   fake_bcc?: boolean | undefined;
   /** The address that the message is from, relevant if the action `type` is `email`. */
   from?: string | undefined;
-  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   from_id?: number | undefined;
   /** A JSON string containing header objects with `name` and `value`. Names and values must be strings, with no non-ASCII characters or spaces. You can't overwrite reserved headers. */
   headers?: string | undefined;
@@ -5346,7 +5380,7 @@ export interface GetCampaignActionTranslationResponseActionCase0 {
   recipient?: string | undefined;
   /** The address that receives replies for the message, if applicable. */
   reply_to?: string | undefined;
-  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   reply_to_id?: number | null | undefined;
   /** Determines the sending behavior for the action. `automatic` sends the action automatically when triggered; `draft` queues drafts when the action is triggered; or `off` to disable the action. */
   sending_state?: GetCampaignActionTranslationResponseActionCase0SendingState | undefined;
@@ -6367,15 +6401,15 @@ export interface GetImportResponseImport {
   description?: string | undefined;
   /** If your import fails, this helps you understand why. */
   error?: string | undefined;
-  /** URL to download errors for the import via [the *Download an export* endpoint](/integrations/api/app/tag/exports/downloadExport/). Only present when there are errors. */
+  /** URL to download errors for the import via [the *Download an export* endpoint](/integrations/api/app/tag/exports/downloadexport/). Only present when there are errors. */
   error_download_url?: string | undefined;
-  /** ID of the export containing errors for the import, which can retrieved via [the *Get an export* endpoint](/integrations/api/app/tag/exports/getExport/). Only present when there are errors. */
+  /** ID of the export containing errors for the import, which can retrieved via [the *Get an export* endpoint](/integrations/api/app/tag/exports/getexport/). Only present when there are errors. */
   error_export_id?: number | undefined;
   /** The ID of the geofence set that the import added geofences to. Only applies to geofence set imports. */
   geoset_id?: string | null | undefined;
   /** Whether the geofence set import merged the file into the set or replaced the set's geofences. Only applies to geofence set imports. */
   geoset_mode?: GetImportResponseImportGeosetMode | null | undefined;
-  /** This is the `import_id` you'll use if you want to [lookup your import operation](/integrations/api/app/tag/imports/getImport/). */
+  /** This is the `import_id` you'll use if you want to [lookup your import operation](/integrations/api/app/tag/imports/getimport/). */
   id?: string | undefined;
   /** The type of identifier you used to identify people in your CSV. Not applicable for object imports. */
   identifier?: GetImportResponseImportIdentifier | undefined;
@@ -6395,9 +6429,9 @@ export interface GetImportResponseImport {
   type?: GetImportResponseImportType | undefined;
   /** The date time when the referenced ID was last updated. */
   updated_at?: number | undefined;
-  /** URL to download warnings for the import via [the *Download an export* endpoint](/integrations/api/app/tag/exports/downloadExport/). Only present when there are warnings. */
+  /** URL to download warnings for the import via [the *Download an export* endpoint](/integrations/api/app/tag/exports/downloadexport/). Only present when there are warnings. */
   warning_download_url?: string | undefined;
-  /** ID of the export containing warnings for the import, which can retrieved via [the *Get an export* endpoint](/integrations/api/app/tag/exports/getExport/). Only present when there are warnings. */
+  /** ID of the export containing warnings for the import, which can retrieved via [the *Get an export* endpoint](/integrations/api/app/tag/exports/getexport/). Only present when there are warnings. */
   warning_export_id?: number | undefined;
 }
 export interface GetImportResponse {
@@ -6857,7 +6891,7 @@ export interface GetNewslettersResponseNewsletter {
   recipient_file_status?: GetNewslettersResponseNewsletterRecipientFileStatus | undefined;
   /** If the recipient conditions included segments, this returns a list of those segment ids. */
   recipient_segment_ids?: GetNewslettersResponseNewsletterRecipientSegmentIdsList | undefined;
-  /** When the one-time send is scheduled to go out, or `null` if it has no active schedule. Always included. - A paused one-time send keeps its schedule, so this still has a value while `send_state` is `paused`. - After sending starts, this stores the next scheduled send if there is one, like the next timezone batch or the remainder of an A/B test. - When `tz_match_enabled` is `true`, the `scheduled_at` property is the time you asked for in the [schedule request](/integrations/api/app/tag/send-messages/scheduleNewsletter/) until sending starts. - If you send immediately instead of scheduling, there's a short delay before Customer.io starts sending. During that delay, `scheduled_at` isn't `null` and isn't a future time: it's the time you made the request, an earlier time, or `0`. - While Customer.io [holds the send](/messaging/send/broadcasts/one-time-sends/#queued-sends) until its segments finish building, this is the next time Customer.io checks the segments. */
+  /** When the one-time send is scheduled to go out, or `null` if it has no active schedule. Always included. - A paused one-time send keeps its schedule, so this still has a value while `send_state` is `paused`. - After sending starts, this stores the next scheduled send if there is one, like the next timezone batch or the remainder of an A/B test. - When `tz_match_enabled` is `true`, the `scheduled_at` property is the time you asked for in the [schedule request](/integrations/api/app/tag/send-messages/schedulenewsletter/) until sending starts. - If you send immediately instead of scheduling, there's a short delay before Customer.io starts sending. During that delay, `scheduled_at` isn't `null` and isn't a future time: it's the time you made the request, an earlier time, or `0`. - While Customer.io [holds the send](/messaging/send/broadcasts/one-time-sends/#queued-sends) until its segments finish building, this is the next time Customer.io checks the segments. */
   scheduled_at?: number | null | undefined;
   /** Where the one-time send is in its lifecycle. Always included. This matches the status shown in Customer.io, with one exception noted under `awaiting_winner`. - `drafted`: The one-time send isn't scheduled and hasn't been sent. - `scheduled`: A send time is set and sending hasn't started. A scheduled send that Customer.io is holding until its segments finish building also reports `scheduled`. - `sending`: Sending has started and is still in progress. More batches are due (timezone-match batches or the remainder of an A/B test), or messages are still being delivered. A send-now send that Customer.io is holding until its segments finish building also reports `sending`. - `sent`: The one-time send is no longer sending. This doesn't mean that every individual message has reached a final state. - `paused`: The one-time send is paused. - `stopped`: The one-time send was stopped. - `failed`: The one-time send failed. - `awaiting_winner`: An A/B test has started and is waiting for you to pick a winner before the rest of the audience gets it. Test messages might still be going out. Customer.io's UI stops showing "awaiting winner" 30 days after the first send, but the API keeps reporting `awaiting_winner` because you can still pick a winner. When more than one state applies, Customer.io reports the first match in this order: `stopped`, `failed`, `paused`, `awaiting_winner`, `sending`, `sent`, `scheduled`, `drafted`. */
   send_state?: GetNewslettersResponseNewsletterSendState | undefined;
@@ -6907,7 +6941,7 @@ export interface GetNewsletterTestGroupsResponse {
 export interface GetNewsletterVariantRequest {
   /** The identifier of a one-time send. */
   newsletter_id: number;
-  /** The identifier of a message in a one-time send. If your one-time send has an A/B test group or includes multiple languages, each variant has its own `content_id`, separate from the `newsletter_id`. Use [List variants of a one-time send](/integrations/api/app/tag/newsletter-variants/listNewsletterVariants/) to find the `content_id` associated with the right variant. */
+  /** The identifier of a message in a one-time send. If your one-time send has an A/B test group or includes multiple languages, each variant has its own `content_id`, separate from the `newsletter_id`. Use [List variants of a one-time send](/integrations/api/app/tag/newsletter-variants/listnewslettervariants/) to find the `content_id` associated with the right variant. */
   content_id: number;
 }
 /** If CSS pre-processing is enabled, this key is populated with `premailer`. Note, Juice replaced Premailer as the pre-processor, but you will only see `premailer` as the value. */
@@ -6936,7 +6970,7 @@ export interface GetNewsletterVariantResponseContent {
   fake_bcc?: boolean | undefined;
   /** The address that the message is from, relevant if the action `type` is `email`. */
   from?: string | undefined;
-  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   from_id?: number | undefined;
   /** A JSON string containing header objects with `name` and `value`. Names and values must be strings, with no non-ASCII characters or spaces. You can't overwrite reserved headers. */
   headers?: string | undefined;
@@ -6960,7 +6994,7 @@ export interface GetNewsletterVariantResponseContent {
   recipient?: string | undefined;
   /** The address that receives replies for the message, if applicable. */
   reply_to?: string | undefined;
-  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   reply_to_id?: number | null | undefined;
   /** The subject line for an `email` action. */
   subject?: string | undefined;
@@ -7002,7 +7036,7 @@ export interface GetNewsletterVariantTranslationResponseContent {
   fake_bcc?: boolean | undefined;
   /** The address that the message is from, relevant if the action `type` is `email`. */
   from?: string | undefined;
-  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   from_id?: number | undefined;
   /** A JSON string containing header objects with `name` and `value`. Names and values must be strings, with no non-ASCII characters or spaces. You can't overwrite reserved headers. */
   headers?: string | undefined;
@@ -7026,7 +7060,7 @@ export interface GetNewsletterVariantTranslationResponseContent {
   recipient?: string | undefined;
   /** The address that receives replies for the message, if applicable. */
   reply_to?: string | undefined;
-  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   reply_to_id?: number | null | undefined;
   /** The subject line for an `email` action. */
   subject?: string | undefined;
@@ -7070,7 +7104,7 @@ export interface GetNewsletterVariantTranslationTestResponseContent {
   fake_bcc?: boolean | undefined;
   /** The address that the message is from, relevant if the action `type` is `email`. */
   from?: string | undefined;
-  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   from_id?: number | undefined;
   /** A JSON string containing header objects with `name` and `value`. Names and values must be strings, with no non-ASCII characters or spaces. You can't overwrite reserved headers. */
   headers?: string | undefined;
@@ -7094,7 +7128,7 @@ export interface GetNewsletterVariantTranslationTestResponseContent {
   recipient?: string | undefined;
   /** The address that receives replies for the message, if applicable. */
   reply_to?: string | undefined;
-  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   reply_to_id?: number | null | undefined;
   /** The subject line for an `email` action. */
   subject?: string | undefined;
@@ -9293,7 +9327,7 @@ export interface GetTransactionalTranslationByIdResponseContent {
   fake_bcc?: boolean | undefined;
   /** The address that the message is from, relevant if the action `type` is `email`. */
   from?: string | undefined;
-  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   from_id?: number | undefined;
   /** A JSON string containing header objects with `name` and `value`. Names and values must be strings, with no non-ASCII characters or spaces. You can't overwrite reserved headers. */
   headers?: string | undefined;
@@ -9313,7 +9347,7 @@ export interface GetTransactionalTranslationByIdResponseContent {
   recipient?: string | undefined;
   /** The address that receives replies for the message, if applicable. */
   reply_to?: string | undefined;
-  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   reply_to_id?: number | null | undefined;
   /** The subject line for an `email` action. */
   subject?: string | undefined;
@@ -9350,7 +9384,7 @@ export interface GetTransactionalVariantResponseContentItem {
   fake_bcc?: boolean | undefined;
   /** The address that the message is from, relevant if the action `type` is `email`. */
   from?: string | undefined;
-  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   from_id?: number | undefined;
   /** A JSON string containing header objects with `name` and `value`. Names and values must be strings, with no non-ASCII characters or spaces. You can't overwrite reserved headers. */
   headers?: string | undefined;
@@ -9370,7 +9404,7 @@ export interface GetTransactionalVariantResponseContentItem {
   recipient?: string | undefined;
   /** The address that receives replies for the message, if applicable. */
   reply_to?: string | undefined;
-  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   reply_to_id?: number | null | undefined;
   /** The subject line for an `email` action. */
   subject?: string | undefined;
@@ -9397,7 +9431,7 @@ export type GetVariantLinksRequestType =
 export interface GetVariantLinksRequest {
   /** The identifier of a one-time send. */
   newsletter_id: number;
-  /** The identifier of a message in a one-time send. If your one-time send has an A/B test group or includes multiple languages, each variant has its own `content_id`, separate from the `newsletter_id`. Use [List variants of a one-time send](/integrations/api/app/tag/newsletter-variants/listNewsletterVariants/) to find the `content_id` associated with the right variant. */
+  /** The identifier of a message in a one-time send. If your one-time send has an A/B test group or includes multiple languages, each variant has its own `content_id`, separate from the `newsletter_id`. Use [List variants of a one-time send](/integrations/api/app/tag/newsletter-variants/listnewslettervariants/) to find the `content_id` associated with the right variant. */
   content_id: number;
   /** The unit of time for your report. */
   period?: GetVariantLinksRequestPeriod | (string & {}) | undefined;
@@ -9447,7 +9481,7 @@ export type GetVariantMetricsRequestType =
 export interface GetVariantMetricsRequest {
   /** The identifier of a one-time send. */
   newsletter_id: number;
-  /** The identifier of a message in a one-time send. If your one-time send has an A/B test group or includes multiple languages, each variant has its own `content_id`, separate from the `newsletter_id`. Use [List variants of a one-time send](/integrations/api/app/tag/newsletter-variants/listNewsletterVariants/) to find the `content_id` associated with the right variant. */
+  /** The identifier of a message in a one-time send. If your one-time send has an A/B test group or includes multiple languages, each variant has its own `content_id`, separate from the `newsletter_id`. Use [List variants of a one-time send](/integrations/api/app/tag/newsletter-variants/listnewslettervariants/) to find the `content_id` associated with the right variant. */
   content_id: number;
   /** The unit of time for your report. */
   period?: GetVariantMetricsRequestPeriod | (string & {}) | undefined;
@@ -9593,6 +9627,8 @@ export type GetWebhookResponseEventsItem =
   | "customer_subscribed"
   | "customer_unsubscribed"
   | "customer_subscription_preferences_changed"
+  | "customer_email_tracking_consent_granted"
+  | "customer_email_tracking_consent_denied"
   | "email_drafted"
   | "email_attempted"
   | "email_sent"
@@ -9661,6 +9697,17 @@ export type GetWebhookResponseEventsItem =
   | "sms_failed"
   | "sms_undeliverable"
   | "sms_replied"
+  | "line_drafted"
+  | "line_attempted"
+  | "line_sent"
+  | "line_delivered"
+  | "line_clicked"
+  | "line_converted"
+  | "line_bounced"
+  | "line_dropped"
+  | "line_failed"
+  | "line_undeliverable"
+  | "line_replied"
   | "whatsapp_drafted"
   | "whatsapp_attempted"
   | "whatsapp_sent"
@@ -9679,7 +9726,11 @@ export type GetWebhookResponseEventsItem =
   | "webhook_clicked"
   | "webhook_converted"
   | "webhook_failed"
-  | "webhook_undeliverable";
+  | "webhook_undeliverable"
+  | "experiment_exposed"
+  | "experiment_holdout"
+  | "experiment_converted"
+  | "experiment_expired";
 /** Specifies the types of events you want to report to your webhook. See our [reporting webhooks reference](/integrations/api/webhooks/) for more information about event types and the information they return. */
 export type GetWebhookResponseEventsList = Array<GetWebhookResponseEventsItem>;
 /** The type of webhook--`webhook` for a standard reporting webhook or `js` for a JavaScript webhook. */
@@ -9699,7 +9750,7 @@ export interface GetWebhookResponse {
   id?: number | undefined;
   /** The type of webhook--`webhook` for a standard reporting webhook or `js` for a JavaScript webhook. */
   type?: GetWebhookResponseType | undefined;
-  /** Set to `true` to include message content in `sent` events and topic preferences in `cio_subscription_preferences_changed` events. This is the **Body content** option in the UI. */
+  /** Set to `true` to include message content in `sent` events, topic preferences in `cio_subscription_preferences_changed` events, and the new attribute value in `customer_email_tracking_consent_granted` and `customer_email_tracking_consent_denied` events. This is the **Body content** option in the UI. */
   with_content?: boolean | undefined;
 }
 export interface GetWorkspaceAuditLogRequest {
@@ -9837,7 +9888,7 @@ export type ImportRequestImportCase4GeosetMode = "merge" | "replace";
 export interface ImportRequestImportCase4 {
   /** The URL of the CSV, GeoJSON, or GeoJSONL file of geofences you want to import. Customer.io reads the file as GeoJSON when its name ends in `.geojson`, `.geojsonl`, or `.json`, or when its content starts with `{`, and as CSV otherwise. */
   data_file_url: string;
-  /** The ID of the geofence set you want to import geofences into. The set must already exist in your workspace. Customer.io doesn't check the set when it accepts your request, so a request with an ID that doesn't match a set still succeeds, and the import fails afterward with an error that the geoset doesn't exist. [Look up the import](/integrations/api/app/tag/imports/getImport/) to confirm that it succeeded. */
+  /** The ID of the geofence set you want to import geofences into. The set must already exist in your workspace. Customer.io doesn't check the set when it accepts your request, so a request with an ID that doesn't match a set still succeeds, and the import fails afterward with an error that the geoset doesn't exist. [Look up the import](/integrations/api/app/tag/imports/getimport/) to confirm that it succeeded. */
   geoset_id: string;
   /** A friendly name for your import. This helps you identify your import. */
   name: string;
@@ -9892,7 +9943,7 @@ export interface ImportResponseImport {
   geoset_id?: string | null | undefined;
   /** Whether the geofence set import merged the file into the set or replaced the set's geofences. Only applies to geofence set imports. */
   geoset_mode?: ImportResponseImportGeosetMode | null | undefined;
-  /** This is the `import_id` you'll use if you want to [lookup your import operation](/integrations/api/app/tag/imports/getImport/). */
+  /** This is the `import_id` you'll use if you want to [lookup your import operation](/integrations/api/app/tag/imports/getimport/). */
   id?: string | undefined;
   /** The type of identifier you used to identify people in your CSV. Not applicable for object imports. */
   identifier?: ImportResponseImportIdentifier | undefined;
@@ -10581,7 +10632,7 @@ export interface ListCampaignActionsResponseActionsItemCase0 {
   fake_bcc?: boolean | undefined;
   /** The address that the message is from, relevant if the action `type` is `email`. */
   from?: string | undefined;
-  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   from_id?: number | undefined;
   /** A JSON string containing header objects with `name` and `value`. Names and values must be strings, with no non-ASCII characters or spaces. You can't overwrite reserved headers. */
   headers?: string | undefined;
@@ -10605,7 +10656,7 @@ export interface ListCampaignActionsResponseActionsItemCase0 {
   recipient?: string | undefined;
   /** The address that receives replies for the message, if applicable. */
   reply_to?: string | undefined;
-  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   reply_to_id?: number | null | undefined;
   /** Determines the sending behavior for the action. `automatic` sends the action automatically when triggered; `draft` queues drafts when the action is triggered; or `off` to disable the action. */
   sending_state?: ListCampaignActionsResponseActionsItemCase0SendingState | undefined;
@@ -11346,7 +11397,7 @@ export interface ListNewslettersResponseNewslettersItem {
   recipient_file_status?: ListNewslettersResponseNewslettersItemRecipientFileStatus | undefined;
   /** If the recipient conditions included segments, this returns a list of those segment ids. */
   recipient_segment_ids?: ListNewslettersResponseNewslettersItemRecipientSegmentIdsList | undefined;
-  /** When the one-time send is scheduled to go out, or `null` if it has no active schedule. Always included. - A paused one-time send keeps its schedule, so this still has a value while `send_state` is `paused`. - After sending starts, this stores the next scheduled send if there is one, like the next timezone batch or the remainder of an A/B test. - When `tz_match_enabled` is `true`, the `scheduled_at` property is the time you asked for in the [schedule request](/integrations/api/app/tag/send-messages/scheduleNewsletter/) until sending starts. - If you send immediately instead of scheduling, there's a short delay before Customer.io starts sending. During that delay, `scheduled_at` isn't `null` and isn't a future time: it's the time you made the request, an earlier time, or `0`. - While Customer.io [holds the send](/messaging/send/broadcasts/one-time-sends/#queued-sends) until its segments finish building, this is the next time Customer.io checks the segments. */
+  /** When the one-time send is scheduled to go out, or `null` if it has no active schedule. Always included. - A paused one-time send keeps its schedule, so this still has a value while `send_state` is `paused`. - After sending starts, this stores the next scheduled send if there is one, like the next timezone batch or the remainder of an A/B test. - When `tz_match_enabled` is `true`, the `scheduled_at` property is the time you asked for in the [schedule request](/integrations/api/app/tag/send-messages/schedulenewsletter/) until sending starts. - If you send immediately instead of scheduling, there's a short delay before Customer.io starts sending. During that delay, `scheduled_at` isn't `null` and isn't a future time: it's the time you made the request, an earlier time, or `0`. - While Customer.io [holds the send](/messaging/send/broadcasts/one-time-sends/#queued-sends) until its segments finish building, this is the next time Customer.io checks the segments. */
   scheduled_at?: number | null | undefined;
   /** Where the one-time send is in its lifecycle. Always included. This matches the status shown in Customer.io, with one exception noted under `awaiting_winner`. - `drafted`: The one-time send isn't scheduled and hasn't been sent. - `scheduled`: A send time is set and sending hasn't started. A scheduled send that Customer.io is holding until its segments finish building also reports `scheduled`. - `sending`: Sending has started and is still in progress. More batches are due (timezone-match batches or the remainder of an A/B test), or messages are still being delivered. A send-now send that Customer.io is holding until its segments finish building also reports `sending`. - `sent`: The one-time send is no longer sending. This doesn't mean that every individual message has reached a final state. - `paused`: The one-time send is paused. - `stopped`: The one-time send was stopped. - `failed`: The one-time send failed. - `awaiting_winner`: An A/B test has started and is waiting for you to pick a winner before the rest of the audience gets it. Test messages might still be going out. Customer.io's UI stops showing "awaiting winner" 30 days after the first send, but the API keeps reporting `awaiting_winner` because you can still pick a winner. When more than one state applies, Customer.io reports the first match in this order: `stopped`, `failed`, `paused`, `awaiting_winner`, `sending`, `sent`, `scheduled`, `drafted`. */
   send_state?: ListNewslettersResponseNewslettersItemSendState | undefined;
@@ -11401,7 +11452,7 @@ export interface ListNewsletterVariantsResponseContentsItem {
   fake_bcc?: boolean | undefined;
   /** The address that the message is from, relevant if the action `type` is `email`. */
   from?: string | undefined;
-  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   from_id?: number | undefined;
   /** A JSON string containing header objects with `name` and `value`. Names and values must be strings, with no non-ASCII characters or spaces. You can't overwrite reserved headers. */
   headers?: string | undefined;
@@ -11425,7 +11476,7 @@ export interface ListNewsletterVariantsResponseContentsItem {
   recipient?: string | undefined;
   /** The address that receives replies for the message, if applicable. */
   reply_to?: string | undefined;
-  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   reply_to_id?: number | null | undefined;
   /** The subject line for an `email` action. */
   subject?: string | undefined;
@@ -11552,7 +11603,7 @@ export interface ListTransactionalVariantsResponseContentsItem {
   fake_bcc?: boolean | undefined;
   /** The address that the message is from, relevant if the action `type` is `email`. */
   from?: string | undefined;
-  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   from_id?: number | undefined;
   /** A JSON string containing header objects with `name` and `value`. Names and values must be strings, with no non-ASCII characters or spaces. You can't overwrite reserved headers. */
   headers?: string | undefined;
@@ -11572,7 +11623,7 @@ export interface ListTransactionalVariantsResponseContentsItem {
   recipient?: string | undefined;
   /** The address that receives replies for the message, if applicable. */
   reply_to?: string | undefined;
-  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   reply_to_id?: number | null | undefined;
   /** The subject line for an `email` action. */
   subject?: string | undefined;
@@ -11593,6 +11644,8 @@ export type ListWebhooksResponseReportingWebhooksItemEventsItem =
   | "customer_subscribed"
   | "customer_unsubscribed"
   | "customer_subscription_preferences_changed"
+  | "customer_email_tracking_consent_granted"
+  | "customer_email_tracking_consent_denied"
   | "email_drafted"
   | "email_attempted"
   | "email_sent"
@@ -11661,6 +11714,17 @@ export type ListWebhooksResponseReportingWebhooksItemEventsItem =
   | "sms_failed"
   | "sms_undeliverable"
   | "sms_replied"
+  | "line_drafted"
+  | "line_attempted"
+  | "line_sent"
+  | "line_delivered"
+  | "line_clicked"
+  | "line_converted"
+  | "line_bounced"
+  | "line_dropped"
+  | "line_failed"
+  | "line_undeliverable"
+  | "line_replied"
   | "whatsapp_drafted"
   | "whatsapp_attempted"
   | "whatsapp_sent"
@@ -11679,7 +11743,11 @@ export type ListWebhooksResponseReportingWebhooksItemEventsItem =
   | "webhook_clicked"
   | "webhook_converted"
   | "webhook_failed"
-  | "webhook_undeliverable";
+  | "webhook_undeliverable"
+  | "experiment_exposed"
+  | "experiment_holdout"
+  | "experiment_converted"
+  | "experiment_expired";
 /** Specifies the types of events you want to report to your webhook. See our [reporting webhooks reference](/integrations/api/webhooks/) for more information about event types and the information they return. */
 export type ListWebhooksResponseReportingWebhooksItemEventsList =
   Array<ListWebhooksResponseReportingWebhooksItemEventsItem>;
@@ -11700,7 +11768,7 @@ export interface ListWebhooksResponseReportingWebhooksItem {
   id?: number | undefined;
   /** The type of webhook--`webhook` for a standard reporting webhook or `js` for a JavaScript webhook. */
   type?: ListWebhooksResponseReportingWebhooksItemType | undefined;
-  /** Set to `true` to include message content in `sent` events and topic preferences in `cio_subscription_preferences_changed` events. This is the **Body content** option in the UI. */
+  /** Set to `true` to include message content in `sent` events, topic preferences in `cio_subscription_preferences_changed` events, and the new attribute value in `customer_email_tracking_consent_granted` and `customer_email_tracking_consent_denied` events. This is the **Body content** option in the UI. */
   with_content?: boolean | undefined;
 }
 export type ListWebhooksResponseReportingWebhooksList =
@@ -11940,7 +12008,7 @@ export interface ScheduleNewsletterResponseNewsletter {
   recipient_file_status?: ScheduleNewsletterResponseNewsletterRecipientFileStatus | undefined;
   /** If the recipient conditions included segments, this returns a list of those segment ids. */
   recipient_segment_ids?: ScheduleNewsletterResponseNewsletterRecipientSegmentIdsList | undefined;
-  /** When the one-time send is scheduled to go out, or `null` if it has no active schedule. Always included. - A paused one-time send keeps its schedule, so this still has a value while `send_state` is `paused`. - After sending starts, this stores the next scheduled send if there is one, like the next timezone batch or the remainder of an A/B test. - When `tz_match_enabled` is `true`, the `scheduled_at` property is the time you asked for in the [schedule request](/integrations/api/app/tag/send-messages/scheduleNewsletter/) until sending starts. - If you send immediately instead of scheduling, there's a short delay before Customer.io starts sending. During that delay, `scheduled_at` isn't `null` and isn't a future time: it's the time you made the request, an earlier time, or `0`. - While Customer.io [holds the send](/messaging/send/broadcasts/one-time-sends/#queued-sends) until its segments finish building, this is the next time Customer.io checks the segments. */
+  /** When the one-time send is scheduled to go out, or `null` if it has no active schedule. Always included. - A paused one-time send keeps its schedule, so this still has a value while `send_state` is `paused`. - After sending starts, this stores the next scheduled send if there is one, like the next timezone batch or the remainder of an A/B test. - When `tz_match_enabled` is `true`, the `scheduled_at` property is the time you asked for in the [schedule request](/integrations/api/app/tag/send-messages/schedulenewsletter/) until sending starts. - If you send immediately instead of scheduling, there's a short delay before Customer.io starts sending. During that delay, `scheduled_at` isn't `null` and isn't a future time: it's the time you made the request, an earlier time, or `0`. - While Customer.io [holds the send](/messaging/send/broadcasts/one-time-sends/#queued-sends) until its segments finish building, this is the next time Customer.io checks the segments. */
   scheduled_at?: number | null | undefined;
   /** Where the one-time send is in its lifecycle. Always included. This matches the status shown in Customer.io, with one exception noted under `awaiting_winner`. - `drafted`: The one-time send isn't scheduled and hasn't been sent. - `scheduled`: A send time is set and sending hasn't started. A scheduled send that Customer.io is holding until its segments finish building also reports `scheduled`. - `sending`: Sending has started and is still in progress. More batches are due (timezone-match batches or the remainder of an A/B test), or messages are still being delivered. A send-now send that Customer.io is holding until its segments finish building also reports `sending`. - `sent`: The one-time send is no longer sending. This doesn't mean that every individual message has reached a final state. - `paused`: The one-time send is paused. - `stopped`: The one-time send was stopped. - `failed`: The one-time send failed. - `awaiting_winner`: An A/B test has started and is waiting for you to pick a winner before the rest of the audience gets it. Test messages might still be going out. Customer.io's UI stops showing "awaiting winner" 30 days after the first send, but the API keeps reporting `awaiting_winner` because you can still pick a winner. When more than one state applies, Customer.io reports the first match in this order: `stopped`, `failed`, `paused`, `awaiting_winner`, `sending`, `sent`, `scheduled`, `drafted`. */
   send_state?: ScheduleNewsletterResponseNewsletterSendState | undefined;
@@ -12185,7 +12253,7 @@ export interface SendNewsletterResponseNewsletter {
   recipient_file_status?: SendNewsletterResponseNewsletterRecipientFileStatus | undefined;
   /** If the recipient conditions included segments, this returns a list of those segment ids. */
   recipient_segment_ids?: SendNewsletterResponseNewsletterRecipientSegmentIdsList | undefined;
-  /** When the one-time send is scheduled to go out, or `null` if it has no active schedule. Always included. - A paused one-time send keeps its schedule, so this still has a value while `send_state` is `paused`. - After sending starts, this stores the next scheduled send if there is one, like the next timezone batch or the remainder of an A/B test. - When `tz_match_enabled` is `true`, the `scheduled_at` property is the time you asked for in the [schedule request](/integrations/api/app/tag/send-messages/scheduleNewsletter/) until sending starts. - If you send immediately instead of scheduling, there's a short delay before Customer.io starts sending. During that delay, `scheduled_at` isn't `null` and isn't a future time: it's the time you made the request, an earlier time, or `0`. - While Customer.io [holds the send](/messaging/send/broadcasts/one-time-sends/#queued-sends) until its segments finish building, this is the next time Customer.io checks the segments. */
+  /** When the one-time send is scheduled to go out, or `null` if it has no active schedule. Always included. - A paused one-time send keeps its schedule, so this still has a value while `send_state` is `paused`. - After sending starts, this stores the next scheduled send if there is one, like the next timezone batch or the remainder of an A/B test. - When `tz_match_enabled` is `true`, the `scheduled_at` property is the time you asked for in the [schedule request](/integrations/api/app/tag/send-messages/schedulenewsletter/) until sending starts. - If you send immediately instead of scheduling, there's a short delay before Customer.io starts sending. During that delay, `scheduled_at` isn't `null` and isn't a future time: it's the time you made the request, an earlier time, or `0`. - While Customer.io [holds the send](/messaging/send/broadcasts/one-time-sends/#queued-sends) until its segments finish building, this is the next time Customer.io checks the segments. */
   scheduled_at?: number | null | undefined;
   /** Where the one-time send is in its lifecycle. Always included. This matches the status shown in Customer.io, with one exception noted under `awaiting_winner`. - `drafted`: The one-time send isn't scheduled and hasn't been sent. - `scheduled`: A send time is set and sending hasn't started. A scheduled send that Customer.io is holding until its segments finish building also reports `scheduled`. - `sending`: Sending has started and is still in progress. More batches are due (timezone-match batches or the remainder of an A/B test), or messages are still being delivered. A send-now send that Customer.io is holding until its segments finish building also reports `sending`. - `sent`: The one-time send is no longer sending. This doesn't mean that every individual message has reached a final state. - `paused`: The one-time send is paused. - `stopped`: The one-time send was stopped. - `failed`: The one-time send failed. - `awaiting_winner`: An A/B test has started and is waiting for you to pick a winner before the rest of the audience gets it. Test messages might still be going out. Customer.io's UI stops showing "awaiting winner" 30 days after the first send, but the API keeps reporting `awaiting_winner` because you can still pick a winner. When more than one state applies, Customer.io reports the first match in this order: `stopped`, `failed`, `paused`, `awaiting_winner`, `sending`, `sent`, `scheduled`, `drafted`. */
   send_state?: SendNewsletterResponseNewsletterSendState | undefined;
@@ -12525,7 +12593,7 @@ export interface SendPushRequestCustomPayload {
 }
 /** An object containing the key-value pairs referenced using liquid in your message. */
 export type SendPushRequestMessageDataMap = { [key: string]: unknown | undefined };
-/** The devices this send goes to, overriding the platform saved on the transactional message for this request only. `all` is iOS and Android, `web` is browsers only, and `all_and_web` is iOS, Android, and browsers. If you leave it out, the send uses the message's platform; with `auto_create`, a new message keeps the platform of its first request. Values other than `all` require web push keys for the workspace; without them, the request fails with `400`. We're retiring `web` and `all_and_web` for this endpoint. To send to browsers, use a web push message and [`POST /v1/send/web_push`](/integrations/api/app/tag/send-messages/sendWebPush/). **Sunsetting on December 31, 2026** */
+/** The devices this send goes to, overriding the platform saved on the transactional message for this request only. `all` is iOS and Android, `web` is browsers only, and `all_and_web` is iOS, Android, and browsers. If you leave it out, the send uses the message's platform; with `auto_create`, a new message keeps the platform of its first request. Values other than `all` require web push keys for the workspace; without them, the request fails with `400`. We're retiring `web` and `all_and_web` for this endpoint. To send to browsers, use a web push message and [`POST /v1/send/web_push`](/integrations/api/app/tag/send-messages/sendwebpush/). **Sunsetting on December 31, 2026** */
 export type SendPushRequestPlatform = "all" | "ios" | "android" | "web" | "all_and_web";
 /** **For iOS Only**: your notification can alert users with the device's default notification sound or play no sound at all. */
 export type SendPushRequestSound = "default" | "none";
@@ -12556,7 +12624,7 @@ export interface SendPushRequest {
   message?: string | undefined;
   /** An object containing the key-value pairs referenced using liquid in your message. */
   message_data?: SendPushRequestMessageDataMap | undefined;
-  /** The devices this send goes to, overriding the platform saved on the transactional message for this request only. `all` is iOS and Android, `web` is browsers only, and `all_and_web` is iOS, Android, and browsers. If you leave it out, the send uses the message's platform; with `auto_create`, a new message keeps the platform of its first request. Values other than `all` require web push keys for the workspace; without them, the request fails with `400`. We're retiring `web` and `all_and_web` for this endpoint. To send to browsers, use a web push message and [`POST /v1/send/web_push`](/integrations/api/app/tag/send-messages/sendWebPush/). **Sunsetting on December 31, 2026** */
+  /** The devices this send goes to, overriding the platform saved on the transactional message for this request only. `all` is iOS and Android, `web` is browsers only, and `all_and_web` is iOS, Android, and browsers. If you leave it out, the send uses the message's platform; with `auto_create`, a new message keeps the platform of its first request. Values other than `all` require web push keys for the workspace; without them, the request fails with `400`. We're retiring `web` and `all_and_web` for this endpoint. To send to browsers, use a web push message and [`POST /v1/send/web_push`](/integrations/api/app/tag/send-messages/sendwebpush/). **Sunsetting on December 31, 2026** */
   platform?: SendPushRequestPlatform | (string & {}) | undefined;
   /** If true, your transactional message is held as a draft in Customer.io and not sent directly to your audience. You must go to the Deliveries and Drafts page to send your message. */
   queue_draft?: boolean | undefined;
@@ -12848,7 +12916,7 @@ export interface SubmitCollectionWriteRequestBodyCase1 {
 export interface SubmitCollectionWriteRequestBodyCase2 {
   /** The file's path, relative to the source's `prefix`, like `daily/products.csv`. Use forward slashes. The path can't leave the prefix, so it can't contain `..` or `\`. Customer.io reads the file the same way it reads a file from a `url`. */
   path: string;
-  /** The `id` of the [collection source](/integrations/api/app/tag/collections/createCollectionSource/) that holds the file. */
+  /** The `id` of the [collection source](/integrations/api/app/tag/collections/createcollectionsource/) that holds the file. */
   source_id: string;
 }
 export type SubmitCollectionWriteRequestBody =
@@ -13144,17 +13212,11 @@ export interface TriggerBroadcastRequestBodyCase0RateLimit {
 export interface TriggerBroadcastRequestBodyCase0 {
   /** Contains information you want to use to populate your broadcast. The `data` object can be up to 50KB. If you need more personalization data, you can send it per person with `per_user_data` or `data_file_url`. */
   data?: TriggerBroadcastRequestBodyCase0DataMap | undefined;
-  /** an email address associated with more than one profile id is an error. */
-  email_add_duplicates?: boolean | undefined;
-  /** If false, a missing email causes the broadcast to error and fail. If true, the broadcast will skip over any people in your audience who don't have emails, and continue sending to the rest of your audience. */
-  email_ignore_missing?: boolean | undefined;
   /** Number of seconds after the send starts that the broadcast should stop sending. Omit or set to `0` if you don't want the broadcast to expire. A rate-limited send always expires: if you set `rate_limit` and omit this field or set it to `0`, we set it to 30 days. If the broadcast expires before it finishes sending, Customer.io discards the messages that haven't gone out yet instead of delivering them late. The window runs from `scheduled_at` when you schedule the send, and from the time we receive this request when you don't. */
   expires_after?: number | undefined;
-  /** If false, a missing customer ID causes the broadcast to error and fail. If true, the broadcast will skip over any people in your audience who don't have IDs, and continue sending to the rest of your audience. */
-  id_ignore_missing?: boolean | undefined;
   /** Lets people enter the broadcast at a fixed rate instead of all at the same time. For a broadcast with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run, and the trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. See [Limit the send rate](/messaging/send/broadcasts/api-triggered-broadcasts/#rate-limit). */
   rate_limit?: TriggerBroadcastRequestBodyCase0RateLimit | undefined;
-  /** Unix timestamp (in seconds) when the broadcast will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
+  /** Unix timestamp (in seconds) when the broadcast will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `phones`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
   scheduled_at?: number | undefined;
 }
 /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
@@ -15496,19 +15558,13 @@ export interface TriggerBroadcastRequestBodyCase1 {
   recipients: TriggerBroadcastRequestBodyCase1Recipients;
   /** Contains information you want to use to populate your broadcast. The `data` object can be up to 50KB. If you need more personalization data, you can send it per person with `per_user_data` or `data_file_url`. */
   data?: TriggerBroadcastRequestBodyCase1DataMap | undefined;
-  /** an email address associated with more than one profile id is an error. */
-  email_add_duplicates?: boolean | undefined;
-  /** If false, a missing email causes the broadcast to error and fail. If true, the broadcast will skip over any people in your audience who don't have emails, and continue sending to the rest of your audience. */
-  email_ignore_missing?: boolean | undefined;
   /** Number of seconds after the send starts that the broadcast should stop sending. Omit or set to `0` if you don't want the broadcast to expire. A rate-limited send always expires: if you set `rate_limit` and omit this field or set it to `0`, we set it to 30 days. If the broadcast expires before it finishes sending, Customer.io discards the messages that haven't gone out yet instead of delivering them late. The window runs from `scheduled_at` when you schedule the send, and from the time we receive this request when you don't. */
   expires_after?: number | undefined;
   /** Use `and`, `or`, and `not` to combine segment, attribute, and device attribute conditions. The top-level object accepts one property; nest groups for complex filters. */
   filter?: TriggerBroadcastRequestBodyCase1Filter | undefined;
-  /** If false, a missing customer ID causes the broadcast to error and fail. If true, the broadcast will skip over any people in your audience who don't have IDs, and continue sending to the rest of your audience. */
-  id_ignore_missing?: boolean | undefined;
   /** Lets people enter the broadcast at a fixed rate instead of all at the same time. For a broadcast with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run, and the trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. See [Limit the send rate](/messaging/send/broadcasts/api-triggered-broadcasts/#rate-limit). */
   rate_limit?: TriggerBroadcastRequestBodyCase1RateLimit | undefined;
-  /** Unix timestamp (in seconds) when the broadcast will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
+  /** Unix timestamp (in seconds) when the broadcast will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `phones`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
   scheduled_at?: number | undefined;
 }
 /** An array of email addresses you want to send the broadcast to. These addresses must already exist; your request cannot create a new person. You can list up to 10,000 emails in this field. To send to a larger audience, use `recipients` or `data_file_url`, which don't limit the size of your audience. */
@@ -16983,15 +17039,13 @@ export interface TriggerBroadcastRequestBodyCase2 {
   expires_after?: number | undefined;
   /** Use `and`, `or`, and `not` to combine segment, attribute, and device attribute conditions. The top-level object accepts one property; nest groups for complex filters. */
   filter?: TriggerBroadcastRequestBodyCase2Filter | undefined;
-  /** If false, a missing customer ID causes the broadcast to error and fail. If true, the broadcast will skip over any people in your audience who don't have IDs, and continue sending to the rest of your audience. */
-  id_ignore_missing?: boolean | undefined;
   /** Lets people enter the broadcast at a fixed rate instead of all at the same time. For a broadcast with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run, and the trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. See [Limit the send rate](/messaging/send/broadcasts/api-triggered-broadcasts/#rate-limit). */
   rate_limit?: TriggerBroadcastRequestBodyCase2RateLimit | undefined;
-  /** Unix timestamp (in seconds) when the broadcast will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
+  /** Unix timestamp (in seconds) when the broadcast will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `phones`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
   scheduled_at?: number | undefined;
 }
-/** An array of IDs you want to send a broadcast to. To send to a larger audience, define it with `recipients` or `data_file_url` instead. **NOTE**: If your workspace identifies people by `email`, don't use this option. Identify your audience by `emails` instead. */
-export type TriggerBroadcastRequestBodyCase3IdsList = Array<string>;
+/** An array of phone numbers you want to send the broadcast to. Customer.io matches each number to the `phone` attribute of a person in your workspace, even if `phone` isn't an identifier, and ignores spaces, dashes, and parentheses. Include the country code. Without one, Customer.io can read the number as another country's, so `4755550101` matches `+4755550101` instead of a US number. The message goes to the phone number on the matched person's profile, so we recommend that you store `phone` in E.164 format. To send to a larger audience, use `recipients` or `data_file_url`. */
+export type TriggerBroadcastRequestBodyCase3PhonesList = Array<string>;
 /** Contains information you want to use to populate your broadcast. The `data` object can be up to 50KB. If you need more personalization data, you can send it per person with `per_user_data` or `data_file_url`. */
 export type TriggerBroadcastRequestBodyCase3DataMap = { [key: string]: unknown | undefined };
 /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
@@ -18448,53 +18502,27 @@ export interface TriggerBroadcastRequestBodyCase3RateLimit {
   /** When `true`, we let people in at an even pace across the period, once a minute or less often. When `false`, we let the full `rate` in at the start of each period. */
   spread?: boolean | undefined;
 }
-/** An array of customer ids that you want to send the broadcast to. These IDs must already exist; your request cannot create a new person. */
+/** An array of phone numbers you want to send the broadcast to. These numbers must belong to people who already exist in your workspace; your request cannot create a new person. */
 export interface TriggerBroadcastRequestBodyCase3 {
-  /** An array of IDs you want to send a broadcast to. To send to a larger audience, define it with `recipients` or `data_file_url` instead. **NOTE**: If your workspace identifies people by `email`, don't use this option. Identify your audience by `emails` instead. */
-  ids: TriggerBroadcastRequestBodyCase3IdsList;
+  /** An array of phone numbers you want to send the broadcast to. Customer.io matches each number to the `phone` attribute of a person in your workspace, even if `phone` isn't an identifier, and ignores spaces, dashes, and parentheses. Include the country code. Without one, Customer.io can read the number as another country's, so `4755550101` matches `+4755550101` instead of a US number. The message goes to the phone number on the matched person's profile, so we recommend that you store `phone` in E.164 format. To send to a larger audience, use `recipients` or `data_file_url`. */
+  phones: TriggerBroadcastRequestBodyCase3PhonesList;
   /** Contains information you want to use to populate your broadcast. The `data` object can be up to 50KB. If you need more personalization data, you can send it per person with `per_user_data` or `data_file_url`. */
   data?: TriggerBroadcastRequestBodyCase3DataMap | undefined;
-  /** an email address associated with more than one profile id is an error. */
-  email_add_duplicates?: boolean | undefined;
-  /** If false, a missing email causes the broadcast to error and fail. If true, the broadcast will skip over any people in your audience who don't have emails, and continue sending to the rest of your audience. */
-  email_ignore_missing?: boolean | undefined;
   /** Number of seconds after the send starts that the broadcast should stop sending. Omit or set to `0` if you don't want the broadcast to expire. A rate-limited send always expires: if you set `rate_limit` and omit this field or set it to `0`, we set it to 30 days. If the broadcast expires before it finishes sending, Customer.io discards the messages that haven't gone out yet instead of delivering them late. The window runs from `scheduled_at` when you schedule the send, and from the time we receive this request when you don't. */
   expires_after?: number | undefined;
   /** Use `and`, `or`, and `not` to combine segment, attribute, and device attribute conditions. The top-level object accepts one property; nest groups for complex filters. */
   filter?: TriggerBroadcastRequestBodyCase3Filter | undefined;
-  /** If false, a missing customer ID causes the broadcast to error and fail. If true, the broadcast will skip over any people in your audience who don't have IDs, and continue sending to the rest of your audience. */
-  id_ignore_missing?: boolean | undefined;
+  /** If false, a phone number that belongs to more than one profile causes the trigger to fail. If true, the broadcast sends to every profile that holds the number, so the same phone number can receive the message more than once. This applies to `phones` and to the `phone` key in `per_user_data` and `data_file_url`. */
+  phone_add_duplicates?: boolean | undefined;
+  /** If false, a phone number that matches no profile causes the trigger to fail. If true, the broadcast skips those numbers and sends to the rest of your audience. This doesn't cover a number that belongs to more than one profile; use `phone_add_duplicates` for that. It applies to `phones` and to the `phone` key in `per_user_data` and `data_file_url`. */
+  phone_ignore_missing?: boolean | undefined;
   /** Lets people enter the broadcast at a fixed rate instead of all at the same time. For a broadcast with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run, and the trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. See [Limit the send rate](/messaging/send/broadcasts/api-triggered-broadcasts/#rate-limit). */
   rate_limit?: TriggerBroadcastRequestBodyCase3RateLimit | undefined;
-  /** Unix timestamp (in seconds) when the broadcast will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
+  /** Unix timestamp (in seconds) when the broadcast will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `phones`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
   scheduled_at?: number | undefined;
 }
-/** Merge data associated with the recipient. */
-export type TriggerBroadcastRequestBodyCase4PerUserDataItemCase0DataMap = {
-  [key: string]: unknown | undefined;
-};
-export interface TriggerBroadcastRequestBodyCase4PerUserDataItemCase0 {
-  /** The ID of the recipient. */
-  id: string;
-  /** Merge data associated with the recipient. */
-  data?: TriggerBroadcastRequestBodyCase4PerUserDataItemCase0DataMap | undefined;
-}
-/** Merge data associated with the recipient. */
-export type TriggerBroadcastRequestBodyCase4PerUserDataItemCase1DataMap = {
-  [key: string]: unknown | undefined;
-};
-export interface TriggerBroadcastRequestBodyCase4PerUserDataItemCase1 {
-  /** The email address of the recipient. This address must be unique in your workspace. If more than one person has the same `email` attribute, your request will produce an error. */
-  email: string;
-  /** Merge data associated with the recipient. */
-  data?: TriggerBroadcastRequestBodyCase4PerUserDataItemCase1DataMap | undefined;
-}
-export type TriggerBroadcastRequestBodyCase4PerUserDataItem =
-  | TriggerBroadcastRequestBodyCase4PerUserDataItemCase0
-  | TriggerBroadcastRequestBodyCase4PerUserDataItemCase1;
-/** The people you want to send a broadcast to, with custom data to personalize each message. Each person must already exist in your workspace--a broadcast trigger can't create people. Each entry can be up to 2MB. To personalize messages for a larger audience, use `data_file_url` instead. */
-export type TriggerBroadcastRequestBodyCase4PerUserDataList =
-  Array<TriggerBroadcastRequestBodyCase4PerUserDataItem>;
+/** An array of IDs you want to send a broadcast to. To send to a larger audience, define it with `recipients` or `data_file_url` instead. **NOTE**: If your workspace identifies people by `email`, don't use this option. Identify your audience by `emails` instead. */
+export type TriggerBroadcastRequestBodyCase4IdsList = Array<string>;
 /** Contains information you want to use to populate your broadcast. The `data` object can be up to 50KB. If you need more personalization data, you can send it per person with `per_user_data` or `data_file_url`. */
 export type TriggerBroadcastRequestBodyCase4DataMap = { [key: string]: unknown | undefined };
 /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
@@ -19951,16 +19979,12 @@ export interface TriggerBroadcastRequestBodyCase4RateLimit {
   /** When `true`, we let people in at an even pace across the period, once a minute or less often. When `false`, we let the full `rate` in at the start of each period. */
   spread?: boolean | undefined;
 }
-/** An array of JSON objects containing `id` or `email` keys and a `data` key. Each object represents a person you want to send the broadcast to and data you want to personalize their message with using liquid. */
+/** An array of customer ids that you want to send the broadcast to. These IDs must already exist; your request cannot create a new person. */
 export interface TriggerBroadcastRequestBodyCase4 {
-  /** The people you want to send a broadcast to, with custom data to personalize each message. Each person must already exist in your workspace--a broadcast trigger can't create people. Each entry can be up to 2MB. To personalize messages for a larger audience, use `data_file_url` instead. */
-  per_user_data: TriggerBroadcastRequestBodyCase4PerUserDataList;
+  /** An array of IDs you want to send a broadcast to. To send to a larger audience, define it with `recipients` or `data_file_url` instead. **NOTE**: If your workspace identifies people by `email`, don't use this option. Identify your audience by `emails` instead. */
+  ids: TriggerBroadcastRequestBodyCase4IdsList;
   /** Contains information you want to use to populate your broadcast. The `data` object can be up to 50KB. If you need more personalization data, you can send it per person with `per_user_data` or `data_file_url`. */
   data?: TriggerBroadcastRequestBodyCase4DataMap | undefined;
-  /** an email address associated with more than one profile id is an error. */
-  email_add_duplicates?: boolean | undefined;
-  /** If false, a missing email causes the broadcast to error and fail. If true, the broadcast will skip over any people in your audience who don't have emails, and continue sending to the rest of your audience. */
-  email_ignore_missing?: boolean | undefined;
   /** Number of seconds after the send starts that the broadcast should stop sending. Omit or set to `0` if you don't want the broadcast to expire. A rate-limited send always expires: if you set `rate_limit` and omit this field or set it to `0`, we set it to 30 days. If the broadcast expires before it finishes sending, Customer.io discards the messages that haven't gone out yet instead of delivering them late. The window runs from `scheduled_at` when you schedule the send, and from the time we receive this request when you don't. */
   expires_after?: number | undefined;
   /** Use `and`, `or`, and `not` to combine segment, attribute, and device attribute conditions. The top-level object accepts one property; nest groups for complex filters. */
@@ -19969,9 +19993,46 @@ export interface TriggerBroadcastRequestBodyCase4 {
   id_ignore_missing?: boolean | undefined;
   /** Lets people enter the broadcast at a fixed rate instead of all at the same time. For a broadcast with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run, and the trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. See [Limit the send rate](/messaging/send/broadcasts/api-triggered-broadcasts/#rate-limit). */
   rate_limit?: TriggerBroadcastRequestBodyCase4RateLimit | undefined;
-  /** Unix timestamp (in seconds) when the broadcast will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
+  /** Unix timestamp (in seconds) when the broadcast will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `phones`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
   scheduled_at?: number | undefined;
 }
+/** Merge data associated with the recipient. */
+export type TriggerBroadcastRequestBodyCase5PerUserDataItemCase0DataMap = {
+  [key: string]: unknown | undefined;
+};
+export interface TriggerBroadcastRequestBodyCase5PerUserDataItemCase0 {
+  /** The ID of the recipient. */
+  id: string;
+  /** Merge data associated with the recipient. */
+  data?: TriggerBroadcastRequestBodyCase5PerUserDataItemCase0DataMap | undefined;
+}
+/** Merge data associated with the recipient. */
+export type TriggerBroadcastRequestBodyCase5PerUserDataItemCase1DataMap = {
+  [key: string]: unknown | undefined;
+};
+export interface TriggerBroadcastRequestBodyCase5PerUserDataItemCase1 {
+  /** The email address of the recipient. This address must be unique in your workspace. If more than one person has the same `email` attribute, your request will produce an error. */
+  email: string;
+  /** Merge data associated with the recipient. */
+  data?: TriggerBroadcastRequestBodyCase5PerUserDataItemCase1DataMap | undefined;
+}
+/** Merge data associated with the recipient. */
+export type TriggerBroadcastRequestBodyCase5PerUserDataItemCase2DataMap = {
+  [key: string]: unknown | undefined;
+};
+export interface TriggerBroadcastRequestBodyCase5PerUserDataItemCase2 {
+  /** The phone number of the recipient, matched to the `phone` attribute of people in your workspace the same way as `phones`. Include the country code. If the object also has an `id` or `email`, Customer.io uses the `id` or `email` and ignores `phone`. */
+  phone: string;
+  /** Merge data associated with the recipient. */
+  data?: TriggerBroadcastRequestBodyCase5PerUserDataItemCase2DataMap | undefined;
+}
+export type TriggerBroadcastRequestBodyCase5PerUserDataItem =
+  | TriggerBroadcastRequestBodyCase5PerUserDataItemCase0
+  | TriggerBroadcastRequestBodyCase5PerUserDataItemCase1
+  | TriggerBroadcastRequestBodyCase5PerUserDataItemCase2;
+/** The people you want to send a broadcast to, with custom data to personalize each message. Each person must already exist in your workspace--a broadcast trigger can't create people. Each entry can be up to 2MB. To personalize messages for a larger audience, use `data_file_url` instead. */
+export type TriggerBroadcastRequestBodyCase5PerUserDataList =
+  Array<TriggerBroadcastRequestBodyCase5PerUserDataItem>;
 /** Contains information you want to use to populate your broadcast. The `data` object can be up to 50KB. If you need more personalization data, you can send it per person with `per_user_data` or `data_file_url`. */
 export type TriggerBroadcastRequestBodyCase5DataMap = { [key: string]: unknown | undefined };
 /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
@@ -21428,10 +21489,10 @@ export interface TriggerBroadcastRequestBodyCase5RateLimit {
   /** When `true`, we let people in at an even pace across the period, once a minute or less often. When `false`, we let the full `rate` in at the start of each period. */
   spread?: boolean | undefined;
 }
-/** The URL of a data file with one JSON object per line, using either `id` and `data` or `email` and `data`. The people you reference must already exist in your workspace. The file may be gzip-compressed to reduce transfer size (recommended for large files); if compressed, it must use gzip and the hosting server must return a `Content-Encoding` header set to `gzip` when the file is downloaded. */
+/** An array of JSON objects containing an `id`, `email`, or `phone` key and a `data` key. Each object represents a person you want to send the broadcast to and data you want to personalize their message with using liquid. */
 export interface TriggerBroadcastRequestBodyCase5 {
-  /** The URL of a JSON Lines file with one person per line, using `id` and `data` or `email` and `data`. The people you reference must already exist in your workspace. The file can be up to 10GB, and each line can be up to 2MB. The file may be gzip-compressed to reduce transfer size (recommended for large files); if compressed, it must use gzip and the hosting server must return a `Content-Encoding` header set to `gzip` when the file is downloaded. */
-  data_file_url: string;
+  /** The people you want to send a broadcast to, with custom data to personalize each message. Each person must already exist in your workspace--a broadcast trigger can't create people. Each entry can be up to 2MB. To personalize messages for a larger audience, use `data_file_url` instead. */
+  per_user_data: TriggerBroadcastRequestBodyCase5PerUserDataList;
   /** Contains information you want to use to populate your broadcast. The `data` object can be up to 50KB. If you need more personalization data, you can send it per person with `per_user_data` or `data_file_url`. */
   data?: TriggerBroadcastRequestBodyCase5DataMap | undefined;
   /** an email address associated with more than one profile id is an error. */
@@ -21444,9 +21505,1494 @@ export interface TriggerBroadcastRequestBodyCase5 {
   filter?: TriggerBroadcastRequestBodyCase5Filter | undefined;
   /** If false, a missing customer ID causes the broadcast to error and fail. If true, the broadcast will skip over any people in your audience who don't have IDs, and continue sending to the rest of your audience. */
   id_ignore_missing?: boolean | undefined;
+  /** If false, a phone number that belongs to more than one profile causes the trigger to fail. If true, the broadcast sends to every profile that holds the number, so the same phone number can receive the message more than once. This applies to `phones` and to the `phone` key in `per_user_data` and `data_file_url`. */
+  phone_add_duplicates?: boolean | undefined;
+  /** If false, a phone number that matches no profile causes the trigger to fail. If true, the broadcast skips those numbers and sends to the rest of your audience. This doesn't cover a number that belongs to more than one profile; use `phone_add_duplicates` for that. It applies to `phones` and to the `phone` key in `per_user_data` and `data_file_url`. */
+  phone_ignore_missing?: boolean | undefined;
   /** Lets people enter the broadcast at a fixed rate instead of all at the same time. For a broadcast with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run, and the trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. See [Limit the send rate](/messaging/send/broadcasts/api-triggered-broadcasts/#rate-limit). */
   rate_limit?: TriggerBroadcastRequestBodyCase5RateLimit | undefined;
-  /** Unix timestamp (in seconds) when the broadcast will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
+  /** Unix timestamp (in seconds) when the broadcast will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `phones`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
+  scheduled_at?: number | undefined;
+}
+/** Contains information you want to use to populate your broadcast. The `data` object can be up to 50KB. If you need more personalization data, you can send it per person with `per_user_data` or `data_file_url`. */
+export type TriggerBroadcastRequestBodyCase6DataMap = { [key: string]: unknown | undefined };
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemAttributeOperator = "eq" | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemAttribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator: TriggerBroadcastRequestBodyCase6FilterCase0AndItemAttributeOperator | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemDeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemDeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase0AndItemDeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndItemCase0Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndItemCase0 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndItemCase1AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndItemCase1Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndItemCase1AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndItemCase1 {
+  /** Filter your audience by attribute. */
+  attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndItemCase1Attribute
+    | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndItemCase2DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndItemCase2DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndItemCase2DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndItemCase2 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndItemCase2DeviceAttribute
+    | undefined;
+}
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndItem =
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndItemCase1
+  | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndItemCase2;
+/** Match *all* conditions to return results. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndItem>;
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0 {
+  /** Match *all* conditions to return results. */
+  and?: TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndList | undefined;
+}
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrItemCase0Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrItemCase0 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrItemCase1AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrItemCase1Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrItemCase1AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrItemCase1 {
+  /** Filter your audience by attribute. */
+  attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrItemCase1Attribute
+    | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrItemCase2DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrItemCase2DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrItemCase2DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrItemCase2 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrItemCase2DeviceAttribute
+    | undefined;
+}
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrItem =
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrItemCase1
+  | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrItemCase2;
+/** Match *any* condition to return results. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrItem>;
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1 {
+  /** Match *any* condition to return results. */
+  or?: TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrList | undefined;
+}
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase2Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase2 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase3AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase3Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase3AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase3 {
+  /** Filter your audience by attribute. */
+  attribute?: TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase3Attribute | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase4DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase4DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase4DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase4 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase4DeviceAttribute
+    | undefined;
+}
+/** Returns people who don't match the condition inside it. `not` takes a single object, not an array. That object can be one condition, or an `and` or `or` group when you want to exclude people who match a combination of conditions. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNot =
+  | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase3
+  | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase4;
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrItemCase0Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrItemCase0 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrItemCase1AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrItemCase1Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrItemCase1AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrItemCase1 {
+  /** Filter your audience by attribute. */
+  attribute?: TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrItemCase1Attribute | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrItemCase2DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrItemCase2DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrItemCase2DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrItemCase2 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrItemCase2DeviceAttribute
+    | undefined;
+}
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrItem =
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrItemCase1
+  | TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrItemCase2;
+/** Returns results matching *any* conditions. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrItem>;
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemSegment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItem {
+  /** Filter your audience by attribute. */
+  attribute?: TriggerBroadcastRequestBodyCase6FilterCase0AndItemAttribute | undefined;
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?: TriggerBroadcastRequestBodyCase6FilterCase0AndItemDeviceAttribute | undefined;
+  /** Returns people who don't match the condition inside it. `not` takes a single object, not an array. That object can be one condition, or an `and` or `or` group when you want to exclude people who match a combination of conditions. */
+  not?: TriggerBroadcastRequestBodyCase6FilterCase0AndItemNot | undefined;
+  /** Returns results matching *any* conditions. */
+  or?: TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrList | undefined;
+  /** Provide the `id` of a segment containing people you want to search for. */
+  segment?: ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment | undefined;
+}
+/** Returns results matching *all* conditions. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase0AndItem>;
+export interface TriggerBroadcastRequestBodyCase6FilterCase0 {
+  /** Returns results matching *all* conditions. */
+  and?: TriggerBroadcastRequestBodyCase6FilterCase0AndList | undefined;
+}
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndItemCase0Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndItemCase0 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndItemCase1AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndItemCase1Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndItemCase1AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndItemCase1 {
+  /** Filter your audience by attribute. */
+  attribute?: TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndItemCase1Attribute | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndItemCase2DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndItemCase2DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndItemCase2DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndItemCase2 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndItemCase2DeviceAttribute
+    | undefined;
+}
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndItem =
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndItemCase1
+  | TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndItemCase2;
+/** Returns results matching *all* conditions. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndItem>;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemAttributeOperator = "eq" | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemAttribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator: TriggerBroadcastRequestBodyCase6FilterCase1OrItemAttributeOperator | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemDeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemDeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase1OrItemDeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndItemCase0Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndItemCase0 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndItemCase1AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndItemCase1Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndItemCase1AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndItemCase1 {
+  /** Filter your audience by attribute. */
+  attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndItemCase1Attribute
+    | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndItemCase2DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndItemCase2DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndItemCase2DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndItemCase2 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndItemCase2DeviceAttribute
+    | undefined;
+}
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndItem =
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndItemCase1
+  | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndItemCase2;
+/** Match *all* conditions to return results. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndItem>;
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0 {
+  /** Match *all* conditions to return results. */
+  and?: TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndList | undefined;
+}
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrItemCase0Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrItemCase0 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrItemCase1AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrItemCase1Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrItemCase1AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrItemCase1 {
+  /** Filter your audience by attribute. */
+  attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrItemCase1Attribute
+    | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrItemCase2DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrItemCase2DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrItemCase2DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrItemCase2 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrItemCase2DeviceAttribute
+    | undefined;
+}
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrItem =
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrItemCase1
+  | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrItemCase2;
+/** Match *any* condition to return results. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrItem>;
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1 {
+  /** Match *any* condition to return results. */
+  or?: TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrList | undefined;
+}
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase2Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase2 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase3AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase3Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase3AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase3 {
+  /** Filter your audience by attribute. */
+  attribute?: TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase3Attribute | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase4DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase4DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase4DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase4 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase4DeviceAttribute
+    | undefined;
+}
+/** Returns people who don't match the condition inside it. `not` takes a single object, not an array. That object can be one condition, or an `and` or `or` group when you want to exclude people who match a combination of conditions. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNot =
+  | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase3
+  | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase4;
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemSegment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItem {
+  /** Returns results matching *all* conditions. */
+  and?: TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndList | undefined;
+  /** Filter your audience by attribute. */
+  attribute?: TriggerBroadcastRequestBodyCase6FilterCase1OrItemAttribute | undefined;
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?: TriggerBroadcastRequestBodyCase6FilterCase1OrItemDeviceAttribute | undefined;
+  /** Returns people who don't match the condition inside it. `not` takes a single object, not an array. That object can be one condition, or an `and` or `or` group when you want to exclude people who match a combination of conditions. */
+  not?: TriggerBroadcastRequestBodyCase6FilterCase1OrItemNot | undefined;
+  /** Provide the `id` of a segment containing people you want to search for. */
+  segment?: ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment | undefined;
+}
+/** Returns results matching *any* conditions. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase1OrItem>;
+export interface TriggerBroadcastRequestBodyCase6FilterCase1 {
+  /** Returns results matching *any* conditions. */
+  or?: TriggerBroadcastRequestBodyCase6FilterCase1OrList | undefined;
+}
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndItemCase0Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndItemCase0 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndItemCase1AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndItemCase1Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndItemCase1AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndItemCase1 {
+  /** Filter your audience by attribute. */
+  attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndItemCase1Attribute
+    | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndItemCase2DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndItemCase2DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndItemCase2DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndItemCase2 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndItemCase2DeviceAttribute
+    | undefined;
+}
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndItem =
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndItemCase1
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndItemCase2;
+/** Returns results matching *all* conditions. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndItem>;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAttribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemDeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemDeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemDeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndItemCase0Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndItemCase0 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndItemCase1AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndItemCase1Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndItemCase1AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndItemCase1 {
+  /** Filter your audience by attribute. */
+  attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndItemCase1Attribute
+    | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndItemCase2DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndItemCase2DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndItemCase2DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndItemCase2 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndItemCase2DeviceAttribute
+    | undefined;
+}
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndItem =
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndItemCase1
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndItemCase2;
+/** Match *all* conditions to return results. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndItem>;
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0 {
+  /** Match *all* conditions to return results. */
+  and?: TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndList | undefined;
+}
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrItemCase0Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrItemCase0 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrItemCase1AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrItemCase1Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrItemCase1AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrItemCase1 {
+  /** Filter your audience by attribute. */
+  attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrItemCase1Attribute
+    | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrItemCase2DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrItemCase2DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrItemCase2DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrItemCase2 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrItemCase2DeviceAttribute
+    | undefined;
+}
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrItem =
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrItemCase1
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrItemCase2;
+/** Match *any* condition to return results. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrItem>;
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1 {
+  /** Match *any* condition to return results. */
+  or?: TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrList | undefined;
+}
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase2Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase2 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase3AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase3Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase3AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase3 {
+  /** Filter your audience by attribute. */
+  attribute?: TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase3Attribute | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase4DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase4DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase4DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase4 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase4DeviceAttribute
+    | undefined;
+}
+/** Returns people who don't match the condition inside it. `not` takes a single object, not an array. That object can be one condition, or an `and` or `or` group when you want to exclude people who match a combination of conditions. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNot =
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase3
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase4;
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrItemCase0Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrItemCase0 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrItemCase1AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrItemCase1Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrItemCase1AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrItemCase1 {
+  /** Filter your audience by attribute. */
+  attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrItemCase1Attribute
+    | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrItemCase2DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrItemCase2DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrItemCase2DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrItemCase2 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrItemCase2DeviceAttribute
+    | undefined;
+}
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrItem =
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrItemCase1
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrItemCase2;
+/** Returns results matching *any* conditions. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrItem>;
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemSegment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter people with `and`, `or`, and `not` groups made from `segment`, `attribute`, and `device_attribute` conditions. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItem {
+  /** Returns results matching *all* conditions. */
+  and?: TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndList | undefined;
+  /** Filter your audience by attribute. */
+  attribute?: TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAttribute | undefined;
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemDeviceAttribute
+    | undefined;
+  /** Returns people who don't match the condition inside it. `not` takes a single object, not an array. That object can be one condition, or an `and` or `or` group when you want to exclude people who match a combination of conditions. */
+  not?: TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNot | undefined;
+  /** Returns results matching *any* conditions. */
+  or?: TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrList | undefined;
+  /** Provide the `id` of a segment containing people you want to search for. */
+  segment?: ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment | undefined;
+}
+/** Match *all* conditions to return results. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItem>;
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0 {
+  /** Match *all* conditions to return results. */
+  and?: TriggerBroadcastRequestBodyCase6FilterCase2Case0AndList | undefined;
+}
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndItemCase0Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndItemCase0 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndItemCase1AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndItemCase1Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndItemCase1AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndItemCase1 {
+  /** Filter your audience by attribute. */
+  attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndItemCase1Attribute
+    | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndItemCase2DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndItemCase2DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndItemCase2DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndItemCase2 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndItemCase2DeviceAttribute
+    | undefined;
+}
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndItem =
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndItemCase1
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndItemCase2;
+/** Returns results matching *all* conditions. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndItem>;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAttribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator: TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAttributeOperator | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemDeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemDeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemDeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndItemCase0Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndItemCase0 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndItemCase1AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndItemCase1Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndItemCase1AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndItemCase1 {
+  /** Filter your audience by attribute. */
+  attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndItemCase1Attribute
+    | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndItemCase2DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndItemCase2DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndItemCase2DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndItemCase2 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndItemCase2DeviceAttribute
+    | undefined;
+}
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndItem =
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndItemCase1
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndItemCase2;
+/** Match *all* conditions to return results. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndItem>;
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0 {
+  /** Match *all* conditions to return results. */
+  and?: TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndList | undefined;
+}
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrItemCase0Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrItemCase0 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrItemCase1AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrItemCase1Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrItemCase1AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrItemCase1 {
+  /** Filter your audience by attribute. */
+  attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrItemCase1Attribute
+    | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrItemCase2DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrItemCase2DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrItemCase2DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrItemCase2 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrItemCase2DeviceAttribute
+    | undefined;
+}
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrItem =
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrItemCase1
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrItemCase2;
+/** Match *any* condition to return results. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrItem>;
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1 {
+  /** Match *any* condition to return results. */
+  or?: TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrList | undefined;
+}
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase2Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase2 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase3AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase3Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase3AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase3 {
+  /** Filter your audience by attribute. */
+  attribute?: TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase3Attribute | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase4DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase4DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase4DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase4 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase4DeviceAttribute
+    | undefined;
+}
+/** Returns people who don't match the condition inside it. `not` takes a single object, not an array. That object can be one condition, or an `and` or `or` group when you want to exclude people who match a combination of conditions. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNot =
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase3
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase4;
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrItemCase0Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrItemCase0 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrItemCase1AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrItemCase1Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrItemCase1AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrItemCase1 {
+  /** Filter your audience by attribute. */
+  attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrItemCase1Attribute
+    | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrItemCase2DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrItemCase2DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrItemCase2DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrItemCase2 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrItemCase2DeviceAttribute
+    | undefined;
+}
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrItem =
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrItemCase1
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrItemCase2;
+/** Returns results matching *any* conditions. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrItem>;
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemSegment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter people with `and`, `or`, and `not` groups made from `segment`, `attribute`, and `device_attribute` conditions. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItem {
+  /** Returns results matching *all* conditions. */
+  and?: TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndList | undefined;
+  /** Filter your audience by attribute. */
+  attribute?: TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAttribute | undefined;
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemDeviceAttribute
+    | undefined;
+  /** Returns people who don't match the condition inside it. `not` takes a single object, not an array. That object can be one condition, or an `and` or `or` group when you want to exclude people who match a combination of conditions. */
+  not?: TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNot | undefined;
+  /** Returns results matching *any* conditions. */
+  or?: TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrList | undefined;
+  /** Provide the `id` of a segment containing people you want to search for. */
+  segment?: ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment | undefined;
+}
+/** Match *any* condition to return results. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItem>;
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1 {
+  /** Match *any* condition to return results. */
+  or?: TriggerBroadcastRequestBodyCase6FilterCase2Case1OrList | undefined;
+}
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case2Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case2 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case3AttributeOperator = "eq" | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case3Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator: TriggerBroadcastRequestBodyCase6FilterCase2Case3AttributeOperator | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case3 {
+  /** Filter your audience by attribute. */
+  attribute?: TriggerBroadcastRequestBodyCase6FilterCase2Case3Attribute | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case4DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case4DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator: TriggerBroadcastRequestBodyCase6FilterCase2Case4DeviceAttributeOperator | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case4 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?: TriggerBroadcastRequestBodyCase6FilterCase2Case4DeviceAttribute | undefined;
+}
+/** Returns people who don't match the condition inside it. `not` takes a single object, not an array. That object can be one condition, or an `and` or `or` group when you want to exclude people who match a combination of conditions. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2 =
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case0
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case1
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case3
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case4;
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase3Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase3 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase4AttributeOperator = "eq" | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase4Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator: TriggerBroadcastRequestBodyCase6FilterCase4AttributeOperator | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase4 {
+  /** Filter your audience by attribute. */
+  attribute?: TriggerBroadcastRequestBodyCase6FilterCase4Attribute | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase5DeviceAttributeOperator = "eq" | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase5DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator: TriggerBroadcastRequestBodyCase6FilterCase5DeviceAttributeOperator | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase5 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?: TriggerBroadcastRequestBodyCase6FilterCase5DeviceAttribute | undefined;
+}
+/** Use `and`, `or`, and `not` to combine segment, attribute, and device attribute conditions. The top-level object accepts one property; nest groups for complex filters. */
+export type TriggerBroadcastRequestBodyCase6Filter =
+  | TriggerBroadcastRequestBodyCase6FilterCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase1
+  | TriggerBroadcastRequestBodyCase6FilterCase2
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase4
+  | TriggerBroadcastRequestBodyCase6FilterCase5;
+/** The length of each period. */
+export type TriggerBroadcastRequestBodyCase6RateLimitPeriod = "minute" | "hour" | "day";
+/** Lets people enter the broadcast at a fixed rate instead of all at the same time. For a broadcast with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run, and the trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. See [Limit the send rate](/messaging/send/broadcasts/api-triggered-broadcasts/#rate-limit). */
+export interface TriggerBroadcastRequestBodyCase6RateLimit {
+  /** The length of each period. */
+  period: TriggerBroadcastRequestBodyCase6RateLimitPeriod | (string & {});
+  /** The maximum number of people that enter the broadcast in each `period`. */
+  rate: number;
+  /** When `true`, we let people in at an even pace across the period, once a minute or less often. When `false`, we let the full `rate` in at the start of each period. */
+  spread?: boolean | undefined;
+}
+/** The URL of a data file with one JSON object per line, using `id`, `email`, or `phone` to identify each person and `data` for their merge data. The people you reference must already exist in your workspace. The file may be gzip-compressed to reduce transfer size (recommended for large files); if compressed, it must use gzip and the hosting server must return a `Content-Encoding` header set to `gzip` when the file is downloaded. */
+export interface TriggerBroadcastRequestBodyCase6 {
+  /** The URL of a JSON Lines file with one JSON object per line and one person per object. Each object identifies the person with an `id`, `email`, or `phone` key and carries that person's merge data in a `data` key, as in `{"phone":"+12065550101","data":{"voucher_code":"FAST50"}}`. If an object has an `id` or `email` as well as a `phone`, Customer.io uses the `id` or `email` and ignores `phone`; an object with both an `id` and an `email` is an error, and Customer.io ignores any other keys. The people you reference must already exist in your workspace. The file can be up to 10GB, and each line can be up to 2MB. The file may be gzip-compressed to reduce transfer size (recommended for large files); if compressed, it must use gzip and the hosting server must return a `Content-Encoding` header set to `gzip` when the file is downloaded. */
+  data_file_url: string;
+  /** Contains information you want to use to populate your broadcast. The `data` object can be up to 50KB. If you need more personalization data, you can send it per person with `per_user_data` or `data_file_url`. */
+  data?: TriggerBroadcastRequestBodyCase6DataMap | undefined;
+  /** an email address associated with more than one profile id is an error. */
+  email_add_duplicates?: boolean | undefined;
+  /** If false, a missing email causes the broadcast to error and fail. If true, the broadcast will skip over any people in your audience who don't have emails, and continue sending to the rest of your audience. */
+  email_ignore_missing?: boolean | undefined;
+  /** Number of seconds after the send starts that the broadcast should stop sending. Omit or set to `0` if you don't want the broadcast to expire. A rate-limited send always expires: if you set `rate_limit` and omit this field or set it to `0`, we set it to 30 days. If the broadcast expires before it finishes sending, Customer.io discards the messages that haven't gone out yet instead of delivering them late. The window runs from `scheduled_at` when you schedule the send, and from the time we receive this request when you don't. */
+  expires_after?: number | undefined;
+  /** Use `and`, `or`, and `not` to combine segment, attribute, and device attribute conditions. The top-level object accepts one property; nest groups for complex filters. */
+  filter?: TriggerBroadcastRequestBodyCase6Filter | undefined;
+  /** If false, a missing customer ID causes the broadcast to error and fail. If true, the broadcast will skip over any people in your audience who don't have IDs, and continue sending to the rest of your audience. */
+  id_ignore_missing?: boolean | undefined;
+  /** If false, a phone number that belongs to more than one profile causes the trigger to fail. If true, the broadcast sends to every profile that holds the number, so the same phone number can receive the message more than once. This applies to `phones` and to the `phone` key in `per_user_data` and `data_file_url`. */
+  phone_add_duplicates?: boolean | undefined;
+  /** If false, a phone number that matches no profile causes the trigger to fail. If true, the broadcast skips those numbers and sends to the rest of your audience. This doesn't cover a number that belongs to more than one profile; use `phone_add_duplicates` for that. It applies to `phones` and to the `phone` key in `per_user_data` and `data_file_url`. */
+  phone_ignore_missing?: boolean | undefined;
+  /** Lets people enter the broadcast at a fixed rate instead of all at the same time. For a broadcast with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run, and the trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. See [Limit the send rate](/messaging/send/broadcasts/api-triggered-broadcasts/#rate-limit). */
+  rate_limit?: TriggerBroadcastRequestBodyCase6RateLimit | undefined;
+  /** Unix timestamp (in seconds) when the broadcast will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `phones`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
   scheduled_at?: number | undefined;
 }
 export type TriggerBroadcastRequestBody =
@@ -21455,14 +23001,15 @@ export type TriggerBroadcastRequestBody =
   | TriggerBroadcastRequestBodyCase2
   | TriggerBroadcastRequestBodyCase3
   | TriggerBroadcastRequestBodyCase4
-  | TriggerBroadcastRequestBodyCase5;
+  | TriggerBroadcastRequestBodyCase5
+  | TriggerBroadcastRequestBodyCase6;
 export interface TriggerBroadcastRequest {
   /** The ID of the broadcast that you want to trigger. */
   broadcast_id: number;
   body?: TriggerBroadcastRequestBody | undefined;
 }
 export interface TriggerBroadcastResponse {
-  /** The `trigger_id` for this operation. You can use this ID to get the status of your broadcast or [check for errors](/integrations/api/app/tag/broadcasts/broadcastErrors/). */
+  /** The `trigger_id` for this operation. You can use this ID to get the status of your broadcast or [check for errors](/integrations/api/app/tag/broadcasts/broadcasterrors/). */
   id?: number | undefined;
 }
 export interface UpdateAssetRequest {
@@ -21522,7 +23069,7 @@ export interface UpdateBroadcastActionRequestBodyCase0 {
   body_amp?: string | undefined;
   /** The identifier for a broadcast. */
   broadcast_id?: number | undefined;
-  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   from_id?: number | undefined;
   /** Headers you want to add or update. Names and values must be strings, with no non-ASCII characters or spaces. You can't overwrite reserved headers. */
   headers?: UpdateBroadcastActionRequestBodyCase0HeadersList | undefined;
@@ -21530,7 +23077,7 @@ export interface UpdateBroadcastActionRequestBodyCase0 {
   preheader_text?: string | undefined;
   /** The recipient address for an action. */
   recipient?: string | undefined;
-  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   reply_to_id?: number | null | undefined;
   /** Determines the sending behavior for the action. `automatic` sends the action automatically when triggered; `draft` queues drafts when the action is triggered; or `off` to disable the action. */
   sending_state?: UpdateBroadcastActionRequestBodyCase0SendingState | (string & {}) | undefined;
@@ -21639,7 +23186,7 @@ export interface UpdateBroadcastActionResponseActionCase0 {
   fake_bcc?: boolean | undefined;
   /** The address that the message is from, relevant if the action `type` is `email`. */
   from?: string | undefined;
-  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   from_id?: number | undefined;
   /** A JSON string containing header objects with `name` and `value`. Names and values must be strings, with no non-ASCII characters or spaces. You can't overwrite reserved headers. */
   headers?: string | undefined;
@@ -21661,7 +23208,7 @@ export interface UpdateBroadcastActionResponseActionCase0 {
   recipient?: string | undefined;
   /** The address that receives replies for the message, if applicable. */
   reply_to?: string | undefined;
-  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   reply_to_id?: number | null | undefined;
   /** Determines the sending behavior for the action. `automatic` sends the action automatically when triggered; `draft` queues drafts when the action is triggered; or `off` to disable the action. */
   sending_state?: UpdateBroadcastActionResponseActionCase0SendingState | undefined;
@@ -21811,7 +23358,7 @@ export interface UpdateBroadcastActionLanguageRequestBodyCase0 {
   body_amp?: string | undefined;
   /** The identifier for a broadcast. */
   broadcast_id?: number | undefined;
-  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   from_id?: number | undefined;
   /** Headers you want to add or update. Names and values must be strings, with no non-ASCII characters or spaces. You can't overwrite reserved headers. */
   headers?: UpdateBroadcastActionLanguageRequestBodyCase0HeadersList | undefined;
@@ -21819,7 +23366,7 @@ export interface UpdateBroadcastActionLanguageRequestBodyCase0 {
   preheader_text?: string | undefined;
   /** The recipient address for an action. */
   recipient?: string | undefined;
-  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   reply_to_id?: number | null | undefined;
   /** Determines the sending behavior for the action. `automatic` sends the action automatically when triggered; `draft` queues drafts when the action is triggered; or `off` to disable the action. */
   sending_state?:
@@ -21954,7 +23501,7 @@ export interface UpdateBroadcastActionLanguageResponseActionCase0 {
   fake_bcc?: boolean | undefined;
   /** The address that the message is from, relevant if the action `type` is `email`. */
   from?: string | undefined;
-  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   from_id?: number | undefined;
   /** A JSON string containing header objects with `name` and `value`. Names and values must be strings, with no non-ASCII characters or spaces. You can't overwrite reserved headers. */
   headers?: string | undefined;
@@ -21976,7 +23523,7 @@ export interface UpdateBroadcastActionLanguageResponseActionCase0 {
   recipient?: string | undefined;
   /** The address that receives replies for the message, if applicable. */
   reply_to?: string | undefined;
-  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   reply_to_id?: number | null | undefined;
   /** Determines the sending behavior for the action. `automatic` sends the action automatically when triggered; `draft` queues drafts when the action is triggered; or `off` to disable the action. */
   sending_state?: UpdateBroadcastActionLanguageResponseActionCase0SendingState | undefined;
@@ -22134,7 +23681,7 @@ export interface UpdateCampaignActionRequestBodyCase0 {
   broadcast_id?: number | undefined;
   /** The identifier for an automation. */
   campaign_id?: number | undefined;
-  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   from_id?: number | undefined;
   /** Headers you want to add or update. Names and values must be strings, with no non-ASCII characters or spaces. You can't overwrite reserved headers. */
   headers?: UpdateCampaignActionRequestBodyCase0HeadersList | undefined;
@@ -22142,7 +23689,7 @@ export interface UpdateCampaignActionRequestBodyCase0 {
   preheader_text?: string | undefined;
   /** The recipient address for an action. */
   recipient?: string | undefined;
-  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   reply_to_id?: number | null | undefined;
   /** Determines the sending behavior for the action. `automatic` sends the action automatically when triggered; `draft` queues drafts when the action is triggered; or `off` to disable the action. */
   sending_state?: UpdateCampaignActionRequestBodyCase0SendingState | (string & {}) | undefined;
@@ -22253,7 +23800,7 @@ export interface UpdateCampaignActionResponseActionCase0 {
   fake_bcc?: boolean | undefined;
   /** The address that the message is from, relevant if the action `type` is `email`. */
   from?: string | undefined;
-  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   from_id?: number | undefined;
   /** A JSON string containing header objects with `name` and `value`. Names and values must be strings, with no non-ASCII characters or spaces. You can't overwrite reserved headers. */
   headers?: string | undefined;
@@ -22277,7 +23824,7 @@ export interface UpdateCampaignActionResponseActionCase0 {
   recipient?: string | undefined;
   /** The address that receives replies for the message, if applicable. */
   reply_to?: string | undefined;
-  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   reply_to_id?: number | null | undefined;
   /** Determines the sending behavior for the action. `automatic` sends the action automatically when triggered; `draft` queues drafts when the action is triggered; or `off` to disable the action. */
   sending_state?: UpdateCampaignActionResponseActionCase0SendingState | undefined;
@@ -22435,7 +23982,7 @@ export interface UpdateCampaignActionTranslationRequestBodyCase0 {
   broadcast_id?: number | undefined;
   /** The identifier for an automation. */
   campaign_id?: number | undefined;
-  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   from_id?: number | undefined;
   /** Headers you want to add or update. Names and values must be strings, with no non-ASCII characters or spaces. You can't overwrite reserved headers. */
   headers?: UpdateCampaignActionTranslationRequestBodyCase0HeadersList | undefined;
@@ -22443,7 +23990,7 @@ export interface UpdateCampaignActionTranslationRequestBodyCase0 {
   preheader_text?: string | undefined;
   /** The recipient address for an action. */
   recipient?: string | undefined;
-  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   reply_to_id?: number | null | undefined;
   /** Determines the sending behavior for the action. `automatic` sends the action automatically when triggered; `draft` queues drafts when the action is triggered; or `off` to disable the action. */
   sending_state?:
@@ -22580,7 +24127,7 @@ export interface UpdateCampaignActionTranslationResponseActionCase0 {
   fake_bcc?: boolean | undefined;
   /** The address that the message is from, relevant if the action `type` is `email`. */
   from?: string | undefined;
-  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   from_id?: number | undefined;
   /** A JSON string containing header objects with `name` and `value`. Names and values must be strings, with no non-ASCII characters or spaces. You can't overwrite reserved headers. */
   headers?: string | undefined;
@@ -22604,7 +24151,7 @@ export interface UpdateCampaignActionTranslationResponseActionCase0 {
   recipient?: string | undefined;
   /** The address that receives replies for the message, if applicable. */
   reply_to?: string | undefined;
-  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   reply_to_id?: number | null | undefined;
   /** Determines the sending behavior for the action. `automatic` sends the action automatically when triggered; `draft` queues drafts when the action is triggered; or `off` to disable the action. */
   sending_state?: UpdateCampaignActionTranslationResponseActionCase0SendingState | undefined;
@@ -22908,13 +24455,13 @@ export interface UpdateNewsletterTestTranslationRequestBodyCase0 {
   body_amp?: string | undefined;
   /** By default, your workspace generates a plaintext version of your message body for each delivery. Use this key to override the default plain text body. */
   body_plain?: string | undefined;
-  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   from_id?: number | undefined;
   /** [Also known as "preview text"](/journeys/channels/email/headers/custom-preheader-text/), this is the small block of text shown in an email inbox next to or underneath the subject line. */
   preheader_text?: string | undefined;
   /** The recipient address for the one-time send. By default, it's `{{customer.email}}`. */
   recipient?: string | undefined;
-  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   reply_to_id?: number | null | undefined;
   /** The subject line for an `email` action. */
   subject?: string | undefined;
@@ -22952,9 +24499,9 @@ export interface UpdateNewsletterTestTranslationRequestBodyCase4 {
   /** Headers you want to add or update. Names and values must be strings, with no non-ASCII characters or spaces. You can't overwrite reserved headers. */
   headers?: UpdateNewsletterTestTranslationRequestBodyCase4HeadersList | undefined;
 }
-/** You can't update in-app message content through the API--you can only set it when you [create the message](/integrations/api/app/tag/newsletters/createNewsletter/). Use the message editor to update the content of your message. */
+/** You can't update in-app message content through the API--you can only set it when you [create the message](/integrations/api/app/tag/newsletters/createnewsletter/). Use the message editor to update the content of your message. */
 export interface UpdateNewsletterTestTranslationRequestBodyCase5 {}
-/** You can't update inbox message content through the API--you can only set it when you [create the message](/integrations/api/app/tag/newsletters/createNewsletter/). Use the message editor to update the content of your inbox message. */
+/** You can't update inbox message content through the API--you can only set it when you [create the message](/integrations/api/app/tag/newsletters/createnewsletter/). Use the message editor to update the content of your inbox message. */
 export type UpdateNewsletterTestTranslationRequestBodyCase6 =
   UpdateNewsletterTestTranslationRequestBodyCase5;
 export type UpdateNewsletterTestTranslationRequestBody =
@@ -23000,7 +24547,7 @@ export interface UpdateNewsletterTestTranslationResponseContent {
   fake_bcc?: boolean | undefined;
   /** The address that the message is from, relevant if the action `type` is `email`. */
   from?: string | undefined;
-  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   from_id?: number | undefined;
   /** A JSON string containing header objects with `name` and `value`. Names and values must be strings, with no non-ASCII characters or spaces. You can't overwrite reserved headers. */
   headers?: string | undefined;
@@ -23024,7 +24571,7 @@ export interface UpdateNewsletterTestTranslationResponseContent {
   recipient?: string | undefined;
   /** The address that receives replies for the message, if applicable. */
   reply_to?: string | undefined;
-  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   reply_to_id?: number | null | undefined;
   /** The subject line for an `email` action. */
   subject?: string | undefined;
@@ -23058,10 +24605,10 @@ export interface UpdateNewsletterVariantRequestBodyCase4 {
   /** Headers you want to add or update. Names and values must be strings, with no non-ASCII characters or spaces. You can't overwrite reserved headers. */
   headers?: UpdateNewsletterVariantRequestBodyCase4HeadersList | undefined;
 }
-/** You can't update in-app message content through the API--you can only set it when you [create the message](/integrations/api/app/tag/newsletters/createNewsletter/). Use the message editor to update the content of your message. */
+/** You can't update in-app message content through the API--you can only set it when you [create the message](/integrations/api/app/tag/newsletters/createnewsletter/). Use the message editor to update the content of your message. */
 export type UpdateNewsletterVariantRequestBodyCase5 =
   UpdateNewsletterTestTranslationRequestBodyCase5;
-/** You can't update inbox message content through the API--you can only set it when you [create the message](/integrations/api/app/tag/newsletters/createNewsletter/). Use the message editor to update the content of your inbox message. */
+/** You can't update inbox message content through the API--you can only set it when you [create the message](/integrations/api/app/tag/newsletters/createnewsletter/). Use the message editor to update the content of your inbox message. */
 export type UpdateNewsletterVariantRequestBodyCase6 =
   UpdateNewsletterTestTranslationRequestBodyCase5;
 export type UpdateNewsletterVariantRequestBody =
@@ -23075,7 +24622,7 @@ export type UpdateNewsletterVariantRequestBody =
 export interface UpdateNewsletterVariantRequest {
   /** The identifier of a one-time send. */
   newsletter_id: number;
-  /** The identifier of a message in a one-time send. If your one-time send has an A/B test group or includes multiple languages, each variant has its own `content_id`, separate from the `newsletter_id`. Use [List variants of a one-time send](/integrations/api/app/tag/newsletter-variants/listNewsletterVariants/) to find the `content_id` associated with the right variant. */
+  /** The identifier of a message in a one-time send. If your one-time send has an A/B test group or includes multiple languages, each variant has its own `content_id`, separate from the `newsletter_id`. Use [List variants of a one-time send](/integrations/api/app/tag/newsletter-variants/listnewslettervariants/) to find the `content_id` associated with the right variant. */
   content_id: number;
   body?: UpdateNewsletterVariantRequestBody | undefined;
 }
@@ -23105,7 +24652,7 @@ export interface UpdateNewsletterVariantResponseContent {
   fake_bcc?: boolean | undefined;
   /** The address that the message is from, relevant if the action `type` is `email`. */
   from?: string | undefined;
-  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   from_id?: number | undefined;
   /** A JSON string containing header objects with `name` and `value`. Names and values must be strings, with no non-ASCII characters or spaces. You can't overwrite reserved headers. */
   headers?: string | undefined;
@@ -23129,7 +24676,7 @@ export interface UpdateNewsletterVariantResponseContent {
   recipient?: string | undefined;
   /** The address that receives replies for the message, if applicable. */
   reply_to?: string | undefined;
-  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   reply_to_id?: number | null | undefined;
   /** The subject line for an `email` action. */
   subject?: string | undefined;
@@ -23163,10 +24710,10 @@ export interface UpdateNewsletterVariantTranslationRequestBodyCase4 {
   /** Headers you want to add or update. Names and values must be strings, with no non-ASCII characters or spaces. You can't overwrite reserved headers. */
   headers?: UpdateNewsletterVariantTranslationRequestBodyCase4HeadersList | undefined;
 }
-/** You can't update in-app message content through the API--you can only set it when you [create the message](/integrations/api/app/tag/newsletters/createNewsletter/). Use the message editor to update the content of your message. */
+/** You can't update in-app message content through the API--you can only set it when you [create the message](/integrations/api/app/tag/newsletters/createnewsletter/). Use the message editor to update the content of your message. */
 export type UpdateNewsletterVariantTranslationRequestBodyCase5 =
   UpdateNewsletterTestTranslationRequestBodyCase5;
-/** You can't update inbox message content through the API--you can only set it when you [create the message](/integrations/api/app/tag/newsletters/createNewsletter/). Use the message editor to update the content of your inbox message. */
+/** You can't update inbox message content through the API--you can only set it when you [create the message](/integrations/api/app/tag/newsletters/createnewsletter/). Use the message editor to update the content of your inbox message. */
 export type UpdateNewsletterVariantTranslationRequestBodyCase6 =
   UpdateNewsletterTestTranslationRequestBodyCase5;
 export type UpdateNewsletterVariantTranslationRequestBody =
@@ -23210,7 +24757,7 @@ export interface UpdateNewsletterVariantTranslationResponseContent {
   fake_bcc?: boolean | undefined;
   /** The address that the message is from, relevant if the action `type` is `email`. */
   from?: string | undefined;
-  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   from_id?: number | undefined;
   /** A JSON string containing header objects with `name` and `value`. Names and values must be strings, with no non-ASCII characters or spaces. You can't overwrite reserved headers. */
   headers?: string | undefined;
@@ -23234,7 +24781,7 @@ export interface UpdateNewsletterVariantTranslationResponseContent {
   recipient?: string | undefined;
   /** The address that receives replies for the message, if applicable. */
   reply_to?: string | undefined;
-  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   reply_to_id?: number | null | undefined;
   /** The subject line for an `email` action. */
   subject?: string | undefined;
@@ -23292,7 +24839,7 @@ export interface UpdateTransactionalRequest {
   body?: string | undefined;
   /** AMP-enabled content for your email. If a recipient's email client doesn't support AMP, they receive your `body` content instead. Make sure you're [set up to send AMP](/journeys/channels/email/layouts/amp-for-email/) first. */
   body_amp?: string | undefined;
-  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   from_id?: number | undefined;
   /** Headers you want to add or update. Names and values must be strings, with no non-ASCII characters or spaces. You can't overwrite reserved headers. */
   headers?: UpdateTransactionalRequestHeadersList | undefined;
@@ -23302,7 +24849,7 @@ export interface UpdateTransactionalRequest {
   preheader_text?: string | undefined;
   /** The recipient address for an action. */
   recipient?: string | undefined;
-  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   reply_to_id?: number | null | undefined;
   /** The subject line for an `email` action. */
   subject?: string | undefined;
@@ -23326,7 +24873,7 @@ export interface UpdateTransactionalResponseContentItem {
   fake_bcc?: boolean | undefined;
   /** The address that the message is from, relevant if the action `type` is `email`. */
   from?: string | undefined;
-  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   from_id?: number | undefined;
   /** A JSON string containing header objects with `name` and `value`. Names and values must be strings, with no non-ASCII characters or spaces. You can't overwrite reserved headers. */
   headers?: string | undefined;
@@ -23346,7 +24893,7 @@ export interface UpdateTransactionalResponseContentItem {
   recipient?: string | undefined;
   /** The address that receives replies for the message, if applicable. */
   reply_to?: string | undefined;
-  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   reply_to_id?: number | null | undefined;
   /** The subject line for an `email` action. */
   subject?: string | undefined;
@@ -23375,7 +24922,7 @@ export interface UpdateTransactionalVariantRequest {
   body?: string | undefined;
   /** AMP-enabled content for your email. If a recipient's email client doesn't support AMP, they receive your `body` content instead. Make sure you're [set up to send AMP](/journeys/channels/email/layouts/amp-for-email/) first. */
   body_amp?: string | undefined;
-  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   from_id?: number | undefined;
   /** Headers you want to add or update. Names and values must be strings, with no non-ASCII characters or spaces. You can't overwrite reserved headers. */
   headers?: UpdateTransactionalVariantRequestHeadersList | undefined;
@@ -23385,7 +24932,7 @@ export interface UpdateTransactionalVariantRequest {
   preheader_text?: string | undefined;
   /** The recipient address for an action. */
   recipient?: string | undefined;
-  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   reply_to_id?: number | null | undefined;
   /** The subject line for an `email` action. */
   subject?: string | undefined;
@@ -23409,7 +24956,7 @@ export interface UpdateTransactionalVariantResponseContentItem {
   fake_bcc?: boolean | undefined;
   /** The address that the message is from, relevant if the action `type` is `email`. */
   from?: string | undefined;
-  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier of the `from` address, commonly known as the "sender". Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   from_id?: number | undefined;
   /** A JSON string containing header objects with `name` and `value`. Names and values must be strings, with no non-ASCII characters or spaces. You can't overwrite reserved headers. */
   headers?: string | undefined;
@@ -23429,7 +24976,7 @@ export interface UpdateTransactionalVariantResponseContentItem {
   recipient?: string | undefined;
   /** The address that receives replies for the message, if applicable. */
   reply_to?: string | undefined;
-  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listSenders/) to find valid IDs. */
+  /** The identifier for the `reply_to` address, if applicable. Use [List sender identities](/integrations/api/app/tag/sender-identities/listsenders/) to find valid IDs. */
   reply_to_id?: number | null | undefined;
   /** The subject line for an `email` action. */
   subject?: string | undefined;
@@ -23449,6 +24996,8 @@ export type UpdateWebhookRequestEventsItem =
   | "customer_subscribed"
   | "customer_unsubscribed"
   | "customer_subscription_preferences_changed"
+  | "customer_email_tracking_consent_granted"
+  | "customer_email_tracking_consent_denied"
   | "email_drafted"
   | "email_attempted"
   | "email_sent"
@@ -23517,6 +25066,17 @@ export type UpdateWebhookRequestEventsItem =
   | "sms_failed"
   | "sms_undeliverable"
   | "sms_replied"
+  | "line_drafted"
+  | "line_attempted"
+  | "line_sent"
+  | "line_delivered"
+  | "line_clicked"
+  | "line_converted"
+  | "line_bounced"
+  | "line_dropped"
+  | "line_failed"
+  | "line_undeliverable"
+  | "line_replied"
   | "whatsapp_drafted"
   | "whatsapp_attempted"
   | "whatsapp_sent"
@@ -23535,7 +25095,11 @@ export type UpdateWebhookRequestEventsItem =
   | "webhook_clicked"
   | "webhook_converted"
   | "webhook_failed"
-  | "webhook_undeliverable";
+  | "webhook_undeliverable"
+  | "experiment_exposed"
+  | "experiment_holdout"
+  | "experiment_converted"
+  | "experiment_expired";
 /** Specifies the types of events you want to report to your webhook. See our [reporting webhooks reference](/integrations/api/webhooks/) for more information about event types and the information they return. */
 export type UpdateWebhookRequestEventsList = Array<UpdateWebhookRequestEventsItem | (string & {})>;
 export interface UpdateWebhookRequest {
@@ -23551,13 +25115,15 @@ export interface UpdateWebhookRequest {
   disabled?: boolean | undefined;
   /** Set to `false` to send unique open and click events to the webhook. Set to `true` to send all events. */
   full_resolution?: boolean | undefined;
-  /** Set to `true` to include message content in `sent` events and topic preferences in `cio_subscription_preferences_changed` events. This is the **Body content** option in the UI. */
+  /** Set to `true` to include message content in `sent` events, topic preferences in `cio_subscription_preferences_changed` events, and the new attribute value in `customer_email_tracking_consent_granted` and `customer_email_tracking_consent_denied` events. This is the **Body content** option in the UI. */
   with_content?: boolean | undefined;
 }
 export type UpdateWebhookResponseEventsItem =
   | "customer_subscribed"
   | "customer_unsubscribed"
   | "customer_subscription_preferences_changed"
+  | "customer_email_tracking_consent_granted"
+  | "customer_email_tracking_consent_denied"
   | "email_drafted"
   | "email_attempted"
   | "email_sent"
@@ -23626,6 +25192,17 @@ export type UpdateWebhookResponseEventsItem =
   | "sms_failed"
   | "sms_undeliverable"
   | "sms_replied"
+  | "line_drafted"
+  | "line_attempted"
+  | "line_sent"
+  | "line_delivered"
+  | "line_clicked"
+  | "line_converted"
+  | "line_bounced"
+  | "line_dropped"
+  | "line_failed"
+  | "line_undeliverable"
+  | "line_replied"
   | "whatsapp_drafted"
   | "whatsapp_attempted"
   | "whatsapp_sent"
@@ -23644,7 +25221,11 @@ export type UpdateWebhookResponseEventsItem =
   | "webhook_clicked"
   | "webhook_converted"
   | "webhook_failed"
-  | "webhook_undeliverable";
+  | "webhook_undeliverable"
+  | "experiment_exposed"
+  | "experiment_holdout"
+  | "experiment_converted"
+  | "experiment_expired";
 /** Specifies the types of events you want to report to your webhook. See our [reporting webhooks reference](/integrations/api/webhooks/) for more information about event types and the information they return. */
 export type UpdateWebhookResponseEventsList = Array<UpdateWebhookResponseEventsItem>;
 /** The type of webhook--`webhook` for a standard reporting webhook or `js` for a JavaScript webhook. */
@@ -23664,7 +25245,7 @@ export interface UpdateWebhookResponse {
   id?: number | undefined;
   /** The type of webhook--`webhook` for a standard reporting webhook or `js` for a JavaScript webhook. */
   type?: UpdateWebhookResponseType | undefined;
-  /** Set to `true` to include message content in `sent` events and topic preferences in `cio_subscription_preferences_changed` events. This is the **Body content** option in the UI. */
+  /** Set to `true` to include message content in `sent` events, topic preferences in `cio_subscription_preferences_changed` events, and the new attribute value in `customer_email_tracking_consent_granted` and `customer_email_tracking_consent_denied` events. This is the **Body content** option in the UI. */
   with_content?: boolean | undefined;
 }
 /** The request field that caused the error. Validation errors (`422`) include it. */
@@ -23935,7 +25516,7 @@ export const broadcastActionLinks: API.OperationMethod<
 }));
 
 export type BroadcastActionMetricsError = BadRequest | NotFound | CustomerioOpError;
-/** Get broadcast action metrics Returns a list of metrics for an individual action both in total and in `steps` (days, weeks, etc) over a period of time. Stepped `series` metrics return from oldest to newest (i.e. the 0-index for any result is the oldest step/period). You cannot request fewer than 2 steps of any period (2 hours, 2 days, 2 weeks, or 2 months). For instance, `?period=days&steps=1` means two days - the 48 hours before the API request was made. `?period=days&steps=0` returns the same as the maximum of the period - `?period=days&steps=45`. See the `steps` parameter below for the maximum count of each period. **Multi-language messages** If the action is a [multi-language](/messaging/channels/localization/getting-started/) message, you can retrieve metrics for a single language variant or all language variants. To retrieve metrics for a single language variant, pass the `id` of the action. To retrieve aggregate metrics and a breakdown for each language variant, pass the `multi_language_branch_action_id`, which is the same for each variant of a message. You can get both ids from the [List broadcast actions](/integrations/api/app/tag/broadcasts/broadcastActions/) endpoint. If you pass the `multi_language_branch_action_id`, then the `metric` object shows the *total* across every variant. The `language_variants` object shows a breakdown for each language variant. If you want to get the sum of all metrics across all of a broadcast's actions, you can use each action id of a multi-language message, like you would for other types of actions. */
+/** Get broadcast action metrics Returns a list of metrics for an individual action both in total and in `steps` (days, weeks, etc) over a period of time. Stepped `series` metrics return from oldest to newest (i.e. the 0-index for any result is the oldest step/period). You cannot request fewer than 2 steps of any period (2 hours, 2 days, 2 weeks, or 2 months). For instance, `?period=days&steps=1` means two days - the 48 hours before the API request was made. `?period=days&steps=0` returns the same as the maximum of the period - `?period=days&steps=45`. See the `steps` parameter below for the maximum count of each period. **Multi-language messages** If the action is a [multi-language](/messaging/channels/localization/getting-started/) message, you can retrieve metrics for a single language variant or all language variants. To retrieve metrics for a single language variant, pass the `id` of the action. To retrieve aggregate metrics and a breakdown for each language variant, pass the `multi_language_branch_action_id`, which is the same for each variant of a message. You can get both ids from the [List broadcast actions](/integrations/api/app/tag/broadcasts/broadcastactions/) endpoint. If you pass the `multi_language_branch_action_id`, then the `metric` object shows the *total* across every variant. The `language_variants` object shows a breakdown for each language variant. If you want to get the sum of all metrics across all of a broadcast's actions, you can use each action id of a multi-language message, like you would for other types of actions. */
 export const broadcastActionMetrics: API.OperationMethod<
   BroadcastActionMetricsRequest,
   BroadcastActionMetricsResponse,
@@ -23953,7 +25534,7 @@ export const broadcastActionMetrics: API.OperationMethod<
 }));
 
 export type BroadcastActionsError = BadRequest | NotFound | CustomerioOpError;
-/** List broadcast actions Returns the actions that occur as a part of a broadcast. If a message block contains multiple languages, this endpoint returns an object for each language variant. Each language variant includes the `multi_language_branch_action_id` property with the same value. Use this id to retrieve metrics for each language variant in a single request through [Get broadcast action metrics](/integrations/api/app/tag/broadcasts/broadcastActionMetrics/). */
+/** List broadcast actions Returns the actions that occur as a part of a broadcast. If a message block contains multiple languages, this endpoint returns an object for each language variant. Each language variant includes the `multi_language_branch_action_id` property with the same value. Use this id to retrieve metrics for each language variant in a single request through [Get broadcast action metrics](/integrations/api/app/tag/broadcasts/broadcastactionmetrics/). */
 export const broadcastActions: API.OperationMethod<
   BroadcastActionsRequest,
   BroadcastActionsResponse,
@@ -24043,7 +25624,7 @@ export const broadcastMetrics: API.OperationMethod<
 }));
 
 export type BroadcastStatusError = BadRequest | NotFound | CustomerioOpError;
-/** Get the status of a broadcast After triggering a broadcast you can retrieve the status of that broadcast using a GET of the `trigger_id`. You can retrieve the `trigger_id` from [Get broadcast triggers](/integrations/api/app/tag/broadcasts/listBroadcastTriggers/). */
+/** Get the status of a broadcast After triggering a broadcast you can retrieve the status of that broadcast using a GET of the `trigger_id`. You can retrieve the `trigger_id` from [Get broadcast triggers](/integrations/api/app/tag/broadcasts/listbroadcasttriggers/). */
 export const broadcastStatus: API.OperationMethod<
   BroadcastStatusRequest,
   BroadcastStatusResponse,
@@ -24079,7 +25660,7 @@ export const campaignActionLinks: API.OperationMethod<
 }));
 
 export type CampaignActionMetricsError = BadRequest | NotFound | CustomerioOpError;
-/** Get automation action metrics Returns metrics for an individual action, both in total and as a series of counts, oldest first--the 0-index of any result is the oldest point in the window. **We recommend version 2. Send `version=2`.** It accepts an explicit `start`, `end`, and `res`, reported in the `tz` you choose. Without it, the endpoint answers with version 1 behavior instead: a window built from `period` and `steps`, always in Eastern time. Version 1 can't return fewer than 2 steps of any period. `?period=days&steps=1` means two days--the 48 hours before the request--and `?period=days&steps=0` returns the maximum for the period, the same as `?period=days&steps=45`. **Multi-language messages** If the action is a [multi-language](/messaging/channels/localization/getting-started/) message, you can retrieve metrics for a single language variant or all language variants. To retrieve metrics for a single language variant, pass the `id` of the action. To retrieve aggregate metrics and a breakdown for each language variant, pass the `multi_language_branch_action_id`, which is the same for each variant of a message. You can get both ids from the [List automation actions](/integrations/api/app/tag/automations/listCampaignActions/) endpoint. If you pass the `multi_language_branch_action_id`, then the `metric` object shows the *total* across every variant. The `language_variants` object shows a breakdown for each language variant. If you want to get the sum of all metrics across all of an automation's actions, you can use each action id of a multi-language message, like you would for other types of actions. */
+/** Get automation action metrics Returns metrics for an individual action, both in total and as a series of counts, oldest first--the 0-index of any result is the oldest point in the window. **We recommend version 2. Send `version=2`.** It accepts an explicit `start`, `end`, and `res`, reported in the `tz` you choose. Without it, the endpoint answers with version 1 behavior instead: a window built from `period` and `steps`, always in Eastern time. Version 1 can't return fewer than 2 steps of any period. `?period=days&steps=1` means two days--the 48 hours before the request--and `?period=days&steps=0` returns the maximum for the period, the same as `?period=days&steps=45`. **Multi-language messages** If the action is a [multi-language](/messaging/channels/localization/getting-started/) message, you can retrieve metrics for a single language variant or all language variants. To retrieve metrics for a single language variant, pass the `id` of the action. To retrieve aggregate metrics and a breakdown for each language variant, pass the `multi_language_branch_action_id`, which is the same for each variant of a message. You can get both ids from the [List automation actions](/integrations/api/app/tag/automations/listcampaignactions/) endpoint. If you pass the `multi_language_branch_action_id`, then the `metric` object shows the *total* across every variant. The `language_variants` object shows a breakdown for each language variant. If you want to get the sum of all metrics across all of an automation's actions, you can use each action id of a multi-language message, like you would for other types of actions. */
 export const campaignActionMetrics: API.OperationMethod<
   CampaignActionMetricsRequest,
   CampaignActionMetricsResponse,
@@ -24151,7 +25732,7 @@ export const campaignMetrics: API.OperationMethod<
 }));
 
 export type CancelBroadcastTriggerError = BadRequest | NotFound | Conflict | CustomerioOpError;
-/** Cancel a scheduled broadcast Cancel a trigger you [scheduled](/integrations/api/app/tag/send-messages/triggerBroadcast/) with `scheduled_at`, before it fires. The request fails if the broadcast has started calculating its audience, is already sending, or has already sent. A trigger with a `rate_limit` is the exception: you can cancel it while it sends. Canceling stops more people from entering the broadcast, and people who already entered continue through your workflow. */
+/** Cancel a scheduled broadcast Cancel a trigger you [scheduled](/integrations/api/app/tag/send-messages/triggerbroadcast/) with `scheduled_at`, before it fires. The request fails if the broadcast has started calculating its audience, is already sending, or has already sent. A trigger with a `rate_limit` is the exception: you can cancel it while it sends. Canceling stops more people from entering the broadcast, and people who already entered continue through your workflow. */
 export const cancelBroadcastTrigger: API.OperationMethod<
   CancelBroadcastTriggerRequest,
   CancelBroadcastTriggerResponse,
@@ -24227,7 +25808,7 @@ export const createAssetFolder: API.OperationMethod<
 }));
 
 export type CreateCollectionSourceError = BadRequest | UnprocessableEntity | CustomerioOpError;
-/** Connect a collection source Connect a bucket in Amazon S3, Google Cloud Storage, or Azure Blob Storage so that you can load files from it into your collections. After you connect a source, send its `id` and a file `path` to [write to a collection](/integrations/api/app/tag/collections/submitCollectionWrite/), or [sync a collection](/integrations/api/app/tag/collections/putCollectionSync/) to load new or changed files from a folder on a schedule. Your credentials need permission to list and read the bucket: - **S3:** `s3:ListBucket` and `s3:GetObject`. - **Google Cloud Storage:** the Storage Object Viewer role. - **Azure:** a container SAS URL that grants read and list (`sp=rl`). Before Customer.io saves the source, it lists the bucket under your `prefix` and reads the first file it finds. If the bucket has no files under the prefix yet, Customer.io can only check that your credentials list the bucket. Customer.io encrypts your credentials and never returns them. */
+/** Connect a collection source Connect a bucket in Amazon S3, Google Cloud Storage, or Azure Blob Storage so that you can load files from it into your collections. After you connect a source, send its `id` and a file `path` to [write to a collection](/integrations/api/app/tag/collections/submitcollectionwrite/), or [sync a collection](/integrations/api/app/tag/collections/putcollectionsync/) to load new or changed files from a folder on a schedule. Your credentials need permission to list and read the bucket: - **S3:** `s3:ListBucket` and `s3:GetObject`. - **Google Cloud Storage:** the Storage Object Viewer role. - **Azure:** a container SAS URL that grants read and list (`sp=rl`). Before Customer.io saves the source, it lists the bucket under your `prefix` and reads the first file it finds. If the bucket has no files under the prefix yet, Customer.io can only check that your credentials list the bucket. Customer.io encrypts your credentials and never returns them. */
 export const createCollectionSource: API.OperationMethod<
   CreateCollectionSourceRequest,
   CreateCollectionSourceResponse,
@@ -24263,7 +25844,7 @@ export const createManSegment: API.OperationMethod<
 }));
 
 export type CreateNewsletterError = BadRequest | UnprocessableEntity | CustomerioOpError;
-/** Create and send a one-time send Create a one-time send (referred to as a "newsletter" in our APIs) and optionally schedule it or send it immediately. Set the audience with either `recipients` (a filter over segments and profile attributes) or `recipient_file_url` (a CSV of recipients). One of the two is required, and a request carrying both is rejected. To send it immediately, set `send_now` to `true`. To schedule for later, set `scheduled_at` to a Unix timestamp in the future. If you don't set either, it's created as a draft. If you set `send_now` or `scheduled_at` and a recipient segment is still building, Customer.io accepts the request and [holds the send](/messaging/send/broadcasts/one-time-sends/#queued-sends) until the segment finishes. The [send](/integrations/api/app/tag/send-messages/sendNewsletter/) and [schedule](/integrations/api/app/tag/send-messages/scheduleNewsletter/) endpoints describe what the one-time send reports while Customer.io holds it. A `recipient_file_url` audience resolves in the background, so you can't send or schedule in the same request. Poll [Get a one-time send](/integrations/api/app/tag/newsletters/getNewsletters/) until `recipient_file_status` is `done`, then call [send](/integrations/api/app/tag/send-messages/sendNewsletter/) or [schedule](/integrations/api/app/tag/send-messages/scheduleNewsletter/). There's no endpoint that updates a one-time send, so `name`, the audience, and `deduped` are fixed once you create it. To change them on a draft, delete it and create a new one. You can still edit content through the [variant endpoints](/integrations/api/app/tag/newsletter-variants/listNewsletterVariants/) until it sends. If you [enabled a subscription center](/journeys/channels/subscriptions/center/#enable-sub-center) in your workspace, `subscription_topic_id` is required. Use the [subscription center endpoint](/integrations/api/app/tag/subscription-center/getTopics/) to find IDs. Use standard HTML/CSS for the `body` of an email; this endpoint can't pull in global style variables or render our Design Studio's component syntax. You can create Design Studio emails through [other endpoints](/integrations/api/design-studio/). All requests must be less than 1 MB. */
+/** Create and send a one-time send Create a one-time send (referred to as a "newsletter" in our APIs) and optionally schedule it or send it immediately. Set the audience with either `recipients` (a filter over segments and profile attributes) or `recipient_file_url` (a CSV of recipients). One of the two is required, and a request carrying both is rejected. To send it immediately, set `send_now` to `true`. To schedule for later, set `scheduled_at` to a Unix timestamp in the future. If you don't set either, it's created as a draft. If you set `send_now` or `scheduled_at` and a recipient segment is still building, Customer.io accepts the request and [holds the send](/messaging/send/broadcasts/one-time-sends/#queued-sends) until the segment finishes. The [send](/integrations/api/app/tag/send-messages/sendnewsletter/) and [schedule](/integrations/api/app/tag/send-messages/schedulenewsletter/) endpoints describe what the one-time send reports while Customer.io holds it. A `recipient_file_url` audience resolves in the background, so you can't send or schedule in the same request. Poll [Get a one-time send](/integrations/api/app/tag/newsletters/getnewsletters/) until `recipient_file_status` is `done`, then call [send](/integrations/api/app/tag/send-messages/sendnewsletter/) or [schedule](/integrations/api/app/tag/send-messages/schedulenewsletter/). There's no endpoint that updates a one-time send, so `name`, the audience, and `deduped` are fixed once you create it. To change them on a draft, delete it and create a new one. You can still edit content through the [variant endpoints](/integrations/api/app/tag/newsletter-variants/listnewslettervariants/) until it sends. If you [enabled a subscription center](/journeys/channels/subscriptions/center/#enable-sub-center) in your workspace, `subscription_topic_id` is required. Use the [subscription center endpoint](/integrations/api/app/tag/subscription-center/gettopics/) to find IDs. Use standard HTML/CSS for the `body` of an email; this endpoint can't pull in global style variables or render our Design Studio's component syntax. You can create Design Studio emails through [other endpoints](/integrations/api/design-studio/). All requests must be less than 1 MB. */
 export const createNewsletter: API.OperationMethod<
   CreateNewsletterRequest,
   CreateNewsletterResponse,
@@ -24285,7 +25866,7 @@ export type CreateNewsletterLanguageVariantError =
   | NotFound
   | UnprocessableEntity
   | CustomerioOpError;
-/** Add a translation to a one-time send Add a language variant to a one-time send (referred to as a "newsletter" in our APIs). If you omit optional fields, the values from the default template are copied over untranslated. Make sure you translate all aspects of your default template. You can't add language variants to a one-time send that has already been sent. You can't manage emails created with the drag-and-drop editor or Design Studio via this endpoint--use [Create an email translation](/integrations/api/design-studio/tag/emails/createEmailTranslation/) for Design Studio emails. If it has A/B tests, use [Add a translation to a one-time send test group](/integrations/api/app/tag/newsletter-variants/createNewsletterTestLanguageVariant/) instead. */
+/** Add a translation to a one-time send Add a language variant to a one-time send (referred to as a "newsletter" in our APIs). If you omit optional fields, the values from the default template are copied over untranslated. Make sure you translate all aspects of your default template. You can't add language variants to a one-time send that has already been sent. You can't manage emails created with the drag-and-drop editor or Design Studio via this endpoint--use [Create an email translation](/integrations/api/design-studio/tag/emails/createemailtranslation/) for Design Studio emails. If it has A/B tests, use [Add a translation to a one-time send test group](/integrations/api/app/tag/newsletter-variants/createnewslettertestlanguagevariant/) instead. */
 export const createNewsletterLanguageVariant: API.OperationMethod<
   CreateNewsletterLanguageVariantRequest,
   CreateNewsletterLanguageVariantResponse,
@@ -24487,7 +26068,7 @@ export const deleteManSegment: API.OperationMethod<
 }));
 
 export type DeleteNewsletterLanguageVariantError = BadRequest | NotFound | CustomerioOpError;
-/** Delete a translation of a one-time send Delete a specific language variant of a one-time send (referred to as a "newsletter" in our APIs). You cannot delete the default language variant. If it has already been sent, you cannot delete language variants. If it includes A/B tests, use [Delete a translation in a one-time send test group](/integrations/api/app/tag/newsletter-variants/deleteNewsletterTestLanguageVariant/). */
+/** Delete a translation of a one-time send Delete a specific language variant of a one-time send (referred to as a "newsletter" in our APIs). You cannot delete the default language variant. If it has already been sent, you cannot delete language variants. If it includes A/B tests, use [Delete a translation in a one-time send test group](/integrations/api/app/tag/newsletter-variants/deletenewslettertestlanguagevariant/). */
 export const deleteNewsletterLanguageVariant: API.OperationMethod<
   DeleteNewsletterLanguageVariantRequest,
   DeleteNewsletterLanguageVariantResponse,
@@ -24523,7 +26104,7 @@ export const deleteNewsletters: API.OperationMethod<
 }));
 
 export type DeleteNewsletterTestLanguageVariantError = BadRequest | NotFound | CustomerioOpError;
-/** Delete a translation in a one-time send test group Delete a specific language variant of a one-time send (referred to as a "newsletter" in our APIs) in an A/B test group. You cannot delete the default language variant. If it has already been sent, you cannot delete language variants. You can retrieve a list of `test_group_ids` from [List A/B test groups in a one-time send](/integrations/api/app/tag/newsletter-variants/getNewsletterTestGroups/). */
+/** Delete a translation in a one-time send test group Delete a specific language variant of a one-time send (referred to as a "newsletter" in our APIs) in an A/B test group. You cannot delete the default language variant. If it has already been sent, you cannot delete language variants. You can retrieve a list of `test_group_ids` from [List A/B test groups in a one-time send](/integrations/api/app/tag/newsletter-variants/getnewslettertestgroups/). */
 export const deleteNewsletterTestLanguageVariant: API.OperationMethod<
   DeleteNewsletterTestLanguageVariantRequest,
   DeleteNewsletterTestLanguageVariantResponse,
@@ -25225,7 +26806,7 @@ export const getNewsletterVariant: API.OperationMethod<
 }));
 
 export type GetNewsletterVariantTranslationError = BadRequest | NotFound | CustomerioOpError;
-/** Get a one-time send translation Returns information about a specific language variant of a one-time send (referred to as a "newsletter" in our APIs). If it includes A/B tests, use [Get a translation in a one-time send test group](/integrations/api/app/tag/newsletter-variants/getNewsletterVariantTranslationTest/). */
+/** Get a one-time send translation Returns information about a specific language variant of a one-time send (referred to as a "newsletter" in our APIs). If it includes A/B tests, use [Get a translation in a one-time send test group](/integrations/api/app/tag/newsletter-variants/getnewslettervarianttranslationtest/). */
 export const getNewsletterVariantTranslation: API.OperationMethod<
   GetNewsletterVariantTranslationRequest,
   GetNewsletterVariantTranslationResponse,
@@ -25243,7 +26824,7 @@ export const getNewsletterVariantTranslation: API.OperationMethod<
 }));
 
 export type GetNewsletterVariantTranslationTestError = BadRequest | NotFound | CustomerioOpError;
-/** Get a translation in a one-time send test group Returns information about a specific language variant of a one-time send (referred to as a "newsletter" in our APIs) in an A/B test group. You can retrieve `test_group_ids` from [List a one-time send's A/B test groups](/integrations/api/app/tag/newsletter-variants/getNewsletterTestGroups/). */
+/** Get a translation in a one-time send test group Returns information about a specific language variant of a one-time send (referred to as a "newsletter" in our APIs) in an A/B test group. You can retrieve `test_group_ids` from [List a one-time send's A/B test groups](/integrations/api/app/tag/newsletter-variants/getnewslettertestgroups/). */
 export const getNewsletterVariantTranslationTest: API.OperationMethod<
   GetNewsletterVariantTranslationTestRequest,
   GetNewsletterVariantTranslationTestResponse,
@@ -25459,7 +27040,7 @@ export const getPersonMessages: API.OperationMethod<
 }));
 
 export type GetPersonOptoutsError = NotFound | CustomerioOpError;
-/** Lookup a customer's opt-outs Return a list of the senders and channels that a person has opted out of, across all channels. An entry's presence in the `optouts` array means the person is opted out of that sender/channel. Use the [`PUT /v1/customers/{customer_id}/optouts`](/integrations/api/app/tag/opt-outs/updatePersonOptouts/) endpoint to opt a person out of, or back in to, specific senders. */
+/** Lookup a customer's opt-outs Return a list of the senders and channels that a person has opted out of, across all channels. An entry's presence in the `optouts` array means the person is opted out of that sender/channel. Use the [`PUT /v1/customers/{customer_id}/optouts`](/integrations/api/app/tag/opt-outs/updatepersonoptouts/) endpoint to opt a person out of, or back in to, specific senders. */
 export const getPersonOptouts: API.OperationMethod<
   GetPersonOptoutsRequest,
   GetPersonOptoutsResponse,
@@ -25675,7 +27256,7 @@ export const getSuppression: API.OperationMethod<
 }));
 
 export type GetSuppressionByTypeError = CustomerioOpError;
-/** Get ESP-suppressed emails by type Find addresses that the email service provider (ESP) suppressed because of bounces or spam reports. You can get up to 1000 addresses per request. Use the `offset` parameter to get addresses beyond the first 1000. Only `bounces` and `spam_reports` return addresses. `suppressions` is `null` for `blocks`, `invalid_emails`, or when no addresses match. When `suppressions` is `null`, the response has no `category`. If you have multiple sending domains, we recommend querying for each domain separately, as an email address may be suppressed on multiple domains. **Note**: If you have a large number of suppressions, consider using the [Get ESP-suppressed emails by domain](/integrations/api/app/tag/esp-suppression/getDomainSuppressionsByType/) endpoint. It's more performant for large datasets. */
+/** Get ESP-suppressed emails by type Find addresses that the email service provider (ESP) suppressed because of bounces or spam reports. You can get up to 1000 addresses per request. Use the `offset` parameter to get addresses beyond the first 1000. Only `bounces` and `spam_reports` return addresses. `suppressions` is `null` for `blocks`, `invalid_emails`, or when no addresses match. When `suppressions` is `null`, the response has no `category`. If you have multiple sending domains, we recommend querying for each domain separately, as an email address may be suppressed on multiple domains. **Note**: If you have a large number of suppressions, consider using the [Get ESP-suppressed emails by domain](/integrations/api/app/tag/esp-suppression/getdomainsuppressionsbytype/) endpoint. It's more performant for large datasets. */
 export const getSuppressionByType: API.OperationMethod<
   GetSuppressionByTypeRequest,
   GetSuppressionByTypeResponse,
@@ -25729,7 +27310,7 @@ export const getTransactional: API.OperationMethod<
 }));
 
 export type GetTransactionalTranslationByIdError = BadRequest | NotFound | CustomerioOpError;
-/** Get a translation of a transactional by ID Returns an individual translation variant of a transactional message, including the message content. To look up a translation by its language instead of its id, see [Get a translation of a transactional message](/integrations/api/app/tag/transactional/getTransactionalVariant/). */
+/** Get a translation of a transactional by ID Returns an individual translation variant of a transactional message, including the message content. To look up a translation by its language instead of its id, see [Get a translation of a transactional message](/integrations/api/app/tag/transactional/gettransactionalvariant/). */
 export const getTransactionalTranslationById: API.OperationMethod<
   GetTransactionalTranslationByIdRequest,
   GetTransactionalTranslationByIdResponse,
@@ -25747,7 +27328,7 @@ export const getTransactionalTranslationById: API.OperationMethod<
 }));
 
 export type GetTransactionalVariantError = BadRequest | NotFound | CustomerioOpError;
-/** Get a translation of a transactional message Returns information about a translation of an individual transactional message, including the message content. To look up a translation by its id instead of its language, see [Get a translation of a transactional by ID](/integrations/api/app/tag/transactional/getTransactionalTranslationById/). */
+/** Get a translation of a transactional message Returns information about a translation of an individual transactional message, including the message content. To look up a translation by its id instead of its language, see [Get a translation of a transactional by ID](/integrations/api/app/tag/transactional/gettransactionaltranslationbyid/). */
 export const getTransactionalVariant: API.OperationMethod<
   GetTransactionalVariantRequest,
   GetTransactionalVariantResponse,
@@ -25837,7 +27418,7 @@ export const getWorkspaceAuditLog: API.OperationMethod<
 }));
 
 export type ImportError = CustomerioOpError;
-/** Import items in bulk This endpoint lets you upload a file containing people, events, objects, relationships, or geofences. It provides a handy way of adding and updating them in bulk. Uploading people, objects, or relationships is like performing an [`identify` call](/integrations/api/track/tag/track_v2/entity/) for each row in your CSV; uploading events is like performing a [`track` call](/integrations/api/track/tag/track-events/track/). Uploading geofences adds or updates them in a geofence set, the same way an import in the UI does. Geofence imports are available on Premium and Enterprise plans. You'll need to provide us the public URL of your file as a part of this operation. We recommend that you host your files from short-lived URLs. Ideally, your URLs will expire 2 hours after you initiate an import so that your customers' information doesn't remain publicly available after you've uploaded it to us. Check out the file requirements based on what you're importing: [people](/journeys/people/uploading-people/#csv-requirements), [events](/journeys/people/uploading-people/#event-csv-requirements), [objects or relationships](/journeys/objects-data/objects/import-objects/#csv-requirements), and [geofences](/messaging/people/location/import-geofences/). This endpoint performs some basic validation on the request and then queues the import for processing. The import happens in multiple stages after your request, and may even fail. You'll need to [lookup the status of the import](/integrations/api/app/tag/imports/getImport/) to check on its progress. Records in your file might result in errors or warnings during the import. We make the errors and warnings available in CSV files that you can download via our export endpoints. [Lookup your import](/integrations/api/app/tag/imports/getImport/) to get download URLs for error and warning reports. */
+/** Import items in bulk This endpoint lets you upload a file containing people, events, objects, relationships, or geofences. It provides a handy way of adding and updating them in bulk. Uploading people, objects, or relationships is like performing an [`identify` call](/integrations/api/track/tag/track_v2/entity/) for each row in your CSV; uploading events is like performing a [`track` call](/integrations/api/track/tag/track-events/track/). Uploading geofences adds or updates them in a geofence set, the same way an import in the UI does. Geofence imports are available on Premium and Enterprise plans. You'll need to provide us the public URL of your file as a part of this operation. We recommend that you host your files from short-lived URLs. Ideally, your URLs will expire 2 hours after you initiate an import so that your customers' information doesn't remain publicly available after you've uploaded it to us. Check out the file requirements based on what you're importing: [people](/journeys/people/uploading-people/#csv-requirements), [events](/journeys/people/uploading-people/#event-csv-requirements), [objects or relationships](/journeys/objects-data/objects/import-objects/#csv-requirements), and [geofences](/messaging/people/location/import-geofences/). This endpoint performs some basic validation on the request and then queues the import for processing. The import happens in multiple stages after your request, and may even fail. You'll need to [lookup the status of the import](/integrations/api/app/tag/imports/getimport/) to check on its progress. Records in your file might result in errors or warnings during the import. We make the errors and warnings available in CSV files that you can download via our export endpoints. [Lookup your import](/integrations/api/app/tag/imports/getimport/) to get download URLs for error and warning reports. */
 export const Import: API.OperationMethod<
   ImportRequest,
   ImportResponse,
@@ -25963,7 +27544,7 @@ export const listBroadcastTriggers: API.OperationMethod<
 }));
 
 export type ListCampaignActionsError = BadRequest | NotFound | CustomerioOpError;
-/** List automation actions Returns the operations in an automation workflow. Each object in the response represents an action or 'tile' in the automation builder. This endpoint returns up to 10 `actions` at a time. If there is another page of results, the response will include a `next` string. Pass this string as the `start` parameter to get the next page of results. You get the actions that have content, like messages, attribute updates, and events--not delays or flow control blocks like t/f branches. If a message block contains multiple languages, this endpoint returns an object for each language variant. Each language variant includes the `multi_language_branch_action_id` property with the same value. Use this id to retrieve metrics for each language variant in a single request through [Get automation action metrics](/integrations/api/app/tag/automations/campaignActionMetrics/). */
+/** List automation actions Returns the operations in an automation workflow. Each object in the response represents an action or 'tile' in the automation builder. This endpoint returns up to 10 `actions` at a time. If there is another page of results, the response will include a `next` string. Pass this string as the `start` parameter to get the next page of results. You get the actions that have content, like messages, attribute updates, and events--not delays or flow control blocks like t/f branches. If a message block contains multiple languages, this endpoint returns an object for each language variant. Each language variant includes the `multi_language_branch_action_id` property with the same value. Use this id to retrieve metrics for each language variant in a single request through [Get automation action metrics](/integrations/api/app/tag/automations/campaignactionmetrics/). */
 export const listCampaignActions: API.OperationMethod<
   ListCampaignActionsRequest,
   ListCampaignActionsResponse,
@@ -26233,7 +27814,7 @@ export const listWorkspaces: API.OperationMethod<
 }));
 
 export type PollCollectionSyncError = BadRequest | NotFound | CustomerioOpError;
-/** Check a sync's folder now Check the sync's folder for new or changed files now, instead of waiting for the next scheduled check. If a check is already running, Customer.io doesn't start another. Customer.io responds right away, before the check finishes. Use [look up a collection's sync](/integrations/api/app/tag/collections/getCollectionSync/) to see the result. */
+/** Check a sync's folder now Check the sync's folder for new or changed files now, instead of waiting for the next scheduled check. If a check is already running, Customer.io doesn't start another. Customer.io responds right away, before the check finishes. Use [look up a collection's sync](/integrations/api/app/tag/collections/getcollectionsync/) to see the result. */
 export const pollCollectionSync: API.OperationMethod<
   PollCollectionSyncRequest,
   PollCollectionSyncResponse,
@@ -26273,7 +27854,7 @@ export type PutCollectionSyncError =
   | NotFound
   | UnprocessableEntity
   | CustomerioOpError;
-/** Sync a collection from a source Watch a folder in one of your [collection sources](/integrations/api/app/tag/collections/createCollectionSource/), and have Customer.io load each new or changed file in the folder into the collection. Customer.io saves and deletes rows by key, the same way as a [write operation](/integrations/api/app/tag/collections/submitCollectionWrite/), so the collection needs a key field. A collection can have exactly one sync. Each time Customer.io checks the folder, it loads every file that it hasn't loaded yet, plus every file that you overwrote since Customer.io loaded it, in alphabetical order of their paths, up to 2,000 files at a time. You can write a new file for each export or overwrite the same file. If you write new files, start each name with the date and time (`2026-11-03T0600-products.csv`), so that Customer.io loads them in the order that you wrote them. If you delete a file that Customer.io loaded and put it back, Customer.io loads it again. The folder can hold up to 100,000 files; past that, the sync's `state` becomes `failed` until you move files out of the folder. Customer.io checks each file before it saves any of the file's rows. Customer.io loads the valid rows and records rejected rows, which you can look up with [list rejected sync rows](/integrations/api/app/tag/collections/getCollectionSyncRejects/). If two rows in a file have the same key, Customer.io loads the first one and rejects the second. If Customer.io can't load a whole file, like when the file is too large or isn't JSON or CSV, the sync's `state` becomes `failed`, and Customer.io tries that file again at each later check. To get the sync going again, overwrite the file with one that Customer.io can load, or delete the file. To change a sync, send it again. If you change only `poll_hours`, the sync keeps its place. If you change the source or the `prefix`, the sync starts over from the first file in the folder. */
+/** Sync a collection from a source Watch a folder in one of your [collection sources](/integrations/api/app/tag/collections/createcollectionsource/), and have Customer.io load each new or changed file in the folder into the collection. Customer.io saves and deletes rows by key, the same way as a [write operation](/integrations/api/app/tag/collections/submitcollectionwrite/), so the collection needs a key field. A collection can have exactly one sync. Each time Customer.io checks the folder, it loads every file that it hasn't loaded yet, plus every file that you overwrote since Customer.io loaded it, in alphabetical order of their paths, up to 2,000 files at a time. You can write a new file for each export or overwrite the same file. If you write new files, start each name with the date and time (`2026-11-03T0600-products.csv`), so that Customer.io loads them in the order that you wrote them. If you delete a file that Customer.io loaded and put it back, Customer.io loads it again. The folder can hold up to 100,000 files; past that, the sync's `state` becomes `failed` until you move files out of the folder. Customer.io checks each file before it saves any of the file's rows. Customer.io loads the valid rows and records rejected rows, which you can look up with [list rejected sync rows](/integrations/api/app/tag/collections/getcollectionsyncrejects/). If two rows in a file have the same key, Customer.io loads the first one and rejects the second. If Customer.io can't load a whole file, like when the file is too large or isn't JSON or CSV, the sync's `state` becomes `failed`, and Customer.io tries that file again at each later check. To get the sync going again, overwrite the file with one that Customer.io can load, or delete the file. To change a sync, send it again. If you change only `poll_hours`, the sync keeps its place. If you change the source or the `prefix`, the sync starts over from the first file in the folder. */
 export const putCollectionSync: API.OperationMethod<
   PutCollectionSyncRequest,
   PutCollectionSyncResponse,
@@ -26295,7 +27876,7 @@ export type ScheduleNewsletterError =
   | NotFound
   | UnprocessableEntity
   | CustomerioOpError;
-/** Schedule a one-time send Schedule a one-time send (referred to as a "newsletter" in our APIs) to send at a specific time. It must be in a draft state. If it has already been sent, you'll get a `400` error. If it's already scheduled, this endpoint updates the scheduled time. The response returns the one-time send, so you can read back the schedule you set: `send_state` and `scheduled_at` are always included, and `timezone` and `tz_match_enabled` are included when they apply. To retrieve the schedule parameters after scheduling with [Get a one-time send](/integrations/api/app/tag/newsletters/getNewsletters/). After you start a send with timezone-match, `scheduled_at` reports the next timezone batch or the remainder of an A/B test instead of the time you requested. If a recipient segment is still building at the scheduled time, Customer.io [holds the send](/messaging/send/broadcasts/one-time-sends/#queued-sends) until the segment finishes. While Customer.io holds it, `send_state` stays `scheduled` and `scheduled_at` is the next time Customer.io checks the segments. If the segments don't finish building within 6 hours, the one-time send returns to `drafted` without sending any messages. A schedule with `tz_match_enabled` set to `true` doesn't wait, so you can't make that request while a recipient segment is still building. The recipients are fixed when you create the one-time send. If you're not sure who will receive it, you can use the [List one-time sends](/integrations/api/app/tag/newsletters/listNewsletters/) endpoint to get a list of one-time sends and their recipients. */
+/** Schedule a one-time send Schedule a one-time send (referred to as a "newsletter" in our APIs) to send at a specific time. It must be in a draft state. If it has already been sent, you'll get a `400` error. If it's already scheduled, this endpoint updates the scheduled time. The response returns the one-time send, so you can read back the schedule you set: `send_state` and `scheduled_at` are always included, and `timezone` and `tz_match_enabled` are included when they apply. To retrieve the schedule parameters after scheduling with [Get a one-time send](/integrations/api/app/tag/newsletters/getnewsletters/). After you start a send with timezone-match, `scheduled_at` reports the next timezone batch or the remainder of an A/B test instead of the time you requested. If a recipient segment is still building at the scheduled time, Customer.io [holds the send](/messaging/send/broadcasts/one-time-sends/#queued-sends) until the segment finishes. While Customer.io holds it, `send_state` stays `scheduled` and `scheduled_at` is the next time Customer.io checks the segments. If the segments don't finish building within 6 hours, the one-time send returns to `drafted` without sending any messages. A schedule with `tz_match_enabled` set to `true` doesn't wait, so you can't make that request while a recipient segment is still building. The recipients are fixed when you create the one-time send. If you're not sure who will receive it, you can use the [List one-time sends](/integrations/api/app/tag/newsletters/listnewsletters/) endpoint to get a list of one-time sends and their recipients. */
 export const scheduleNewsletter: API.OperationMethod<
   ScheduleNewsletterRequest,
   ScheduleNewsletterResponse,
@@ -26367,7 +27948,7 @@ export const sendInboxMessage: API.OperationMethod<
 }));
 
 export type SendNewsletterError = BadRequest | NotFound | UnprocessableEntity | CustomerioOpError;
-/** Trigger a one-time send Trigger a one-time send (referred to as a "newsletter" in our APIs) immediately. It must be in a draft state. If it has already been sent, you'll get a `400` error. The recipients are fixed when you create the one-time send. If you're not sure who will receive it, you can use the [List one-time sends](/integrations/api/app/tag/newsletters/listNewsletters/) endpoint to get a list of one-time sends and their recipients. If the recipients include a segment that's still building, Customer.io accepts the request and [holds the send](/messaging/send/broadcasts/one-time-sends/#queued-sends) until the segment finishes. While Customer.io holds it, `send_state` is `sending` and `scheduled_at` is the next time Customer.io checks the segments. If the segments don't finish building within 6 hours, the one-time send fails without sending any messages. To reschedule a one-time send, use the [Schedule a one-time send](/integrations/api/app/tag/send-messages/scheduleNewsletter/) endpoint instead. */
+/** Trigger a one-time send Trigger a one-time send (referred to as a "newsletter" in our APIs) immediately. It must be in a draft state. If it has already been sent, you'll get a `400` error. The recipients are fixed when you create the one-time send. If you're not sure who will receive it, you can use the [List one-time sends](/integrations/api/app/tag/newsletters/listnewsletters/) endpoint to get a list of one-time sends and their recipients. If the recipients include a segment that's still building, Customer.io accepts the request and [holds the send](/messaging/send/broadcasts/one-time-sends/#queued-sends) until the segment finishes. While Customer.io holds it, `send_state` is `sending` and `scheduled_at` is the next time Customer.io checks the segments. If the segments don't finish building within 6 hours, the one-time send fails without sending any messages. To reschedule a one-time send, use the [Schedule a one-time send](/integrations/api/app/tag/send-messages/schedulenewsletter/) endpoint instead. */
 export const sendNewsletter: API.OperationMethod<
   SendNewsletterRequest,
   SendNewsletterResponse,
@@ -26385,7 +27966,7 @@ export const sendNewsletter: API.OperationMethod<
 }));
 
 export type SendPushError = BadRequest | Forbidden | CustomerioOpError;
-/** Send a transactional push Send a transactional push. You send a message using a `transactional_message_id` for a transactional push message template composed in the user interface. You can optionally override any of the template values at send time. The `transactional_message_id` can be either the numerical ID for the template or the *Trigger Name* that you assigned the template. You can find your `transactional_message_id` from the code sample in the **Overview** tab for your transactional message in the user interface, or you can look up a list of your transactional messages through the [App API](/integrations/api/app/tag/transactional/). A transactional push goes to the person's iOS and Android devices. While this endpoint supports `web` and `all_and_web` platforms, we're retiring that feature for this endpoint on December 31, 2026. To send to browsers, use a web push message and [send a transactional web push](/integrations/api/app/tag/send-messages/sendWebPush/). **Limits**: A request can be up to 500KB. */
+/** Send a transactional push Send a transactional push. You send a message using a `transactional_message_id` for a transactional push message template composed in the user interface. You can optionally override any of the template values at send time. The `transactional_message_id` can be either the numerical ID for the template or the *Trigger Name* that you assigned the template. You can find your `transactional_message_id` from the code sample in the **Overview** tab for your transactional message in the user interface, or you can look up a list of your transactional messages through the [App API](/integrations/api/app/tag/transactional/). A transactional push goes to the person's iOS and Android devices. While this endpoint supports `web` and `all_and_web` platforms, we're retiring that feature for this endpoint on December 31, 2026. To send to browsers, use a web push message and [send a transactional web push](/integrations/api/app/tag/send-messages/sendwebpush/). **Limits**: A request can be up to 500KB. */
 export const sendPush: API.OperationMethod<
   SendPushRequest,
   SendPushResponse,
@@ -26421,7 +28002,7 @@ export const sendSMS: API.OperationMethod<
 }));
 
 export type SendWebPushError = BadRequest | Forbidden | CustomerioOpError;
-/** Send a transactional web push Send a transactional web push notification to a person's browsers. You send a message using a `transactional_message_id` for a transactional web push message that you created in the user interface, or with `auto_create`, a trigger name for a message that Customer.io creates on the first request. You can override some of the message's content at send time. The `transactional_message_id` can be either the numerical ID for the message or the *Trigger Name* that you assigned it. [Learn more about transactional web push](/messaging/channels/web-push/transactional/). Until you [generate web push keys](/messaging/channels/web-push/set-up/#generate-keys) in *Workspace settings* > *Web push*, requests return `400` with `Web push is not set up for this workspace.` The message goes to the person's eligible browsers, and `to` chooses which of them receive it. If the message has a **Website**, only browsers that subscribed on that website are eligible. Browsers don't use the `platform`, `sound`, and `custom_payload` fields from the [transactional push request](/integrations/api/app/tag/send-messages/sendPush/), so this endpoint ignores them. When `auto_create` creates a new message, the message has no text of its own, so include `message` in every request until you add text to the message in Customer.io. A request for a message with saved text can leave out `message` to use that text. **Limits**: A request can be up to 500KB. */
+/** Send a transactional web push Send a transactional web push notification to a person's browsers. You send a message using a `transactional_message_id` for a transactional web push message that you created in the user interface, or with `auto_create`, a trigger name for a message that Customer.io creates on the first request. You can override some of the message's content at send time. The `transactional_message_id` can be either the numerical ID for the message or the *Trigger Name* that you assigned it. [Learn more about transactional web push](/messaging/channels/web-push/transactional/). Until you [generate web push keys](/messaging/channels/web-push/set-up/#generate-keys) in *Workspace settings* > *Web push*, requests return `400` with `Web push is not set up for this workspace.` The message goes to the person's eligible browsers, and `to` chooses which of them receive it. If the message has a **Website**, only browsers that subscribed on that website are eligible. Browsers don't use the `platform`, `sound`, and `custom_payload` fields from the [transactional push request](/integrations/api/app/tag/send-messages/sendpush/), so this endpoint ignores them. When `auto_create` creates a new message, the message has no text of its own, so include `message` in every request until you add text to the message in Customer.io. A request for a message with saved text can leave out `message` to use that text. **Limits**: A request can be up to 500KB. */
 export const sendWebPush: API.OperationMethod<
   SendWebPushRequest,
   SendWebPushResponse,
@@ -26439,7 +28020,7 @@ export const sendWebPush: API.OperationMethod<
 }));
 
 export type SendWhatsAppError = BadRequest | Forbidden | CustomerioOpError;
-/** Send a transactional WhatsApp message Send a transactional WhatsApp message. To use this endpoint, you must be integrated with [WhatsApp Business](/messaging/send/transactional/whatsapp/#before-you-begin), not Twilio. Then you need to [create the template in the UI and have it approved by WhatsApp/Meta](/messaging/design-studio/whatsapp-design-studio/) before sending it. To send a message, you need to provide a `transactional_message_id`. This is either the numerical ID of your transactional message template or the *Trigger Name* that you assigned the template. You can find your `transactional_message_id` from the code sample in the **Overview** tab for your transactional message in the user interface, or you can look up a list of your transactional messages through the [App API](/integrations/api/app/tag/transactional/listTransactional/). **Limits**: A request can be up to 500KB. */
+/** Send a transactional WhatsApp message Send a transactional WhatsApp message. To use this endpoint, you must be integrated with [WhatsApp Business](/messaging/send/transactional/whatsapp/#before-you-begin), not Twilio. Then you need to [create the template in the UI and have it approved by WhatsApp/Meta](/messaging/design-studio/whatsapp-design-studio/) before sending it. To send a message, you need to provide a `transactional_message_id`. This is either the numerical ID of your transactional message template or the *Trigger Name* that you assigned the template. You can find your `transactional_message_id` from the code sample in the **Overview** tab for your transactional message in the user interface, or you can look up a list of your transactional messages through the [App API](/integrations/api/app/tag/transactional/listtransactional/). **Limits**: A request can be up to 500KB. */
 export const sendWhatsApp: API.OperationMethod<
   SendWhatsAppRequest,
   SendWhatsAppResponse,
@@ -26475,7 +28056,7 @@ export const startLiveNotification: API.OperationMethod<
 }));
 
 export type SubmitCollectionWriteError = NotFound | UnprocessableEntity | CustomerioOpError;
-/** Write to a collection Add, update, or delete rows by key, without replacing the whole collection. The collection needs a [key field](/messaging/objects-data/collections/#key-fields), which you can set when you [update a collection](/integrations/api/app/tag/collections/updateCollection/). A row whose key already exists replaces the old row, and a row with a new key is added. To replace every row instead, use [update a collection](/integrations/api/app/tag/collections/updateCollection/). To delete rows, give the collection a `delete_field`, like `deleted`. A row that sets that field to `true` deletes the row with the same key. A row that doesn't set it to `true` is saved with the field as you sent it. One write request can save some rows and delete others. Send the rows in one of three ways: in the request as `data`, as a file at a `url`, or as a file in one of your [collection sources](/integrations/api/app/tag/collections/listCollectionSources/) with `source_id` and `path`. Customer.io reads a file when the write runs, so a file can hold far more rows than a request body can. Customer.io queues the write and responds right away with a write `id`, so large writes don't time out. Customer.io applies writes to a collection one at a time, in the order it receives them. Use [look up a collection write](/integrations/api/app/tag/collections/getCollectionWrite/) to check the result. Customer.io checks every row before it saves anything. If any row is invalid, Customer.io doesn't save any of them. Customer.io can handle a write of up to 500 rows all at once. If your request is larger, we apply writes 500 rows at a time. While a large write runs, a read can return some of its rows and not others. If a large write fails partway, the rows it saved stay in the collection, and you can safely send the same write again. */
+/** Write to a collection Add, update, or delete rows by key, without replacing the whole collection. The collection needs a [key field](/messaging/objects-data/collections/#key-fields), which you can set when you [update a collection](/integrations/api/app/tag/collections/updatecollection/). A row whose key already exists replaces the old row, and a row with a new key is added. To replace every row instead, use [update a collection](/integrations/api/app/tag/collections/updatecollection/). To delete rows, give the collection a `delete_field`, like `deleted`. A row that sets that field to `true` deletes the row with the same key. A row that doesn't set it to `true` is saved with the field as you sent it. One write request can save some rows and delete others. Send the rows in one of three ways: in the request as `data`, as a file at a `url`, or as a file in one of your [collection sources](/integrations/api/app/tag/collections/listcollectionsources/) with `source_id` and `path`. Customer.io reads a file when the write runs, so a file can hold far more rows than a request body can. Customer.io queues the write and responds right away with a write `id`, so large writes don't time out. Customer.io applies writes to a collection one at a time, in the order it receives them. Use [look up a collection write](/integrations/api/app/tag/collections/getcollectionwrite/) to check the result. Customer.io checks every row before it saves anything. If any row is invalid, Customer.io doesn't save any of them. Customer.io can handle a write of up to 500 rows all at once. If your request is larger, we apply writes 500 rows at a time. While a large write runs, a read can return some of its rows and not others. If a large write fails partway, the rows it saved stay in the collection, and you can safely send the same write again. */
 export const submitCollectionWrite: API.OperationMethod<
   SubmitCollectionWriteRequest,
   SubmitCollectionWriteResponse,
@@ -26547,7 +28128,7 @@ export const transactionalMetrics: API.OperationMethod<
 }));
 
 export type TriggerBroadcastError = NotFound | UnprocessableEntity | CustomerioOpError;
-/** Send an API-triggered broadcast Trigger a broadcast and optionally provide data to populate liquid placeholders in the message. To trigger one-time send broadcasts, use the [one-time send endpoint](/integrations/api/app/tag/send-messages/sendNewsletter/). Broadcasts are optimized to send messages to a large audience and not for one-to-one interactions. Use our [transactional API](/integrations/api/app/tag/send-messages/sendEmail/) or [event-triggered automations](/journeys/send/campaigns/triggers/#event-trigger) to respond to your audience on an individual, one-to-one basis. **Define your audience** **The shape of the request depends on how you define your audience**: default (the recipients set in the UI), custom conditions, a list of emails, a list of customer IDs, a map of users, or a data file. You can narrow any of these audiences, except the default audience, with the `filter` object. This is useful when a file or a list of people is broader than the audience you want for your broadcast. **You can only trigger broadcasts to send to people you've already added to your workspace.** A broadcast cannot add or identify new people. If you reference people who don't exist in your broadcast audience, the broadcast will fail by default. You can override this behavior by setting the `email_ignore_missing` and/or `id_ignore_missing` flags to `true`. The broadcast will skip over any people who don't exist in your workspace and send to the remaining recipients. You can reference properties in the `data` object in your broadcast using liquid--`{{trigger.<property_in_data_obj>}}`. **Send or schedule your broadcast** By default, we send your broadcast as soon as you trigger it. Set `scheduled_at` to send it at a future time instead. You can [cancel the trigger](/integrations/api/app/tag/send-messages/cancelBroadcastTrigger/) to stop a scheduled send before it starts sending. You can't change a trigger's `scheduled_at` value later; if you need to reschedule your broadcast, you must cancel the trigger and re-trigger the broadcast with the new timestamp. If your broadcast produces a `422` error, you can [get more information about the errors](/integrations/api/app/tag/broadcasts/broadcastErrors/) to see what went wrong. **Limits** You can send 1 trigger request every 10 seconds. The limit covers all the broadcasts in your workspace, so triggering two different broadcasts within 10 seconds also returns a `429`. If you need to trigger broadcasts more often, contact us to talk through your use case. A broadcast can send to everyone in its audience, with no limit on the number of people, when you use the broadcast's default audience, a `recipients` filter, or a `data_file_url` file. If you define recipients manually with `ids`, `emails`, or `per_user_data`, you can include up to 10,000 people in each request. Each trigger request can be up to 25MB. */
+/** Send an API-triggered broadcast Trigger a broadcast and optionally provide data to populate liquid placeholders in the message. To trigger one-time send broadcasts, use the [one-time send endpoint](/integrations/api/app/tag/send-messages/sendnewsletter/). Broadcasts are optimized to send messages to a large audience and not for one-to-one interactions. Use our [transactional API](/integrations/api/app/tag/send-messages/sendemail/) or [event-triggered automations](/journeys/send/campaigns/triggers/#event-trigger) to respond to your audience on an individual, one-to-one basis. **Define your audience** **The shape of the request depends on how you define your audience**: default (the recipients set in the UI), custom conditions, a list of emails, a list of customer IDs, a list of phone numbers, a map of users, or a data file. Use only one of `recipients`, `ids`, `emails`, `phones`, `per_user_data`, and `data_file_url` in a request. You can narrow any of these audiences, except the default audience, with the `filter` object. This is useful when a file or a list of people is broader than the audience you want for your broadcast. **You can only trigger broadcasts to send to people you've already added to your workspace.** A broadcast cannot add or identify new people. If you reference people who don't exist in your broadcast audience, the broadcast will fail by default. You can override this behavior by setting the `email_ignore_missing`, `id_ignore_missing`, and/or `phone_ignore_missing` flags to `true`. The broadcast will skip over any people who don't exist in your workspace and send to the remaining recipients. An email address or phone number that belongs to more than one profile also fails the trigger, unless you set `email_add_duplicates` or `phone_add_duplicates` to `true` to send to every profile that holds it. You can reference properties in the `data` object in your broadcast using liquid--`{{trigger.<property_in_data_obj>}}`. **Send or schedule your broadcast** By default, we send your broadcast as soon as you trigger it. Set `scheduled_at` to send it at a future time instead. You can [cancel the trigger](/integrations/api/app/tag/send-messages/cancelbroadcasttrigger/) to stop a scheduled send before it starts sending. You can't change a trigger's `scheduled_at` value later; if you need to reschedule your broadcast, you must cancel the trigger and re-trigger the broadcast with the new timestamp. If your broadcast produces a `422` error, you can [get more information about the errors](/integrations/api/app/tag/broadcasts/broadcasterrors/) to see what went wrong. **Limits** You can send 1 trigger request every 10 seconds. The limit covers all the broadcasts in your workspace, so triggering two different broadcasts within 10 seconds also returns a `429`. If you need to trigger broadcasts more often, contact us to talk through your use case. A broadcast can send to everyone in its audience, with no limit on the number of people, when you use the broadcast's default audience, a `recipients` filter, or a `data_file_url` file. If you define recipients manually with `ids`, `emails`, `phones`, or `per_user_data`, you can include up to 10,000 people in each request. Each trigger request can be up to 25MB. */
 export const triggerBroadcast: API.OperationMethod<
   TriggerBroadcastRequest,
   TriggerBroadcastResponse,
@@ -26624,7 +28205,7 @@ export type UpdateBroadcastActionError =
   | Conflict
   | UnprocessableEntity
   | CustomerioOpError;
-/** Update a broadcast action Update the contents of a broadcast action, including the body of messages or HTTP requests. **SMS and Design Studio**: The first time you update an SMS action's `body`, Customer.io copies the message into Design Studio as a new SMS, the same kind you'd create from the Design Studio dashboard, and [links](/integrations/api/design-studio/tag/sms-link-and-publish/linkSms/) the action to it. From then on, the action sends whatever the linked SMS contains, and you can also edit that SMS in Design Studio. When you update `body`, `recipient`, `from_id`, or `image_url`, Customer.io saves your changes to the linked SMS and publishes them to the action. Customer.io doesn't link a message that has translations or an action in a multi-language branch. You can't set `body` to an empty string, and you must send `image_url` together with `body`. If the linked SMS has edits in Design Studio that nobody has published, the request fails with a `409` until someone [publishes them](/integrations/api/design-studio/tag/sms-link-and-publish/publishSms/) or restores the last published version. **NOTE** Apart from SMS, you cannot manage content made with Design Studio with this endpoint. Use the [Design Studio APIs](/integrations/api/design-studio/) instead. */
+/** Update a broadcast action Update the contents of a broadcast action, including the body of messages or HTTP requests. **SMS and Design Studio**: The first time you update an SMS action's `body`, Customer.io copies the message into Design Studio as a new SMS, the same kind you'd create from the Design Studio dashboard, and [links](/integrations/api/design-studio/tag/sms-link-and-publish/linksms/) the action to it. From then on, the action sends whatever the linked SMS contains, and you can also edit that SMS in Design Studio. When you update `body`, `recipient`, `from_id`, or `image_url`, Customer.io saves your changes to the linked SMS and publishes them to the action. Customer.io doesn't link a message that has translations or an action in a multi-language branch. You can't set `body` to an empty string, and you must send `image_url` together with `body`. If the linked SMS has edits in Design Studio that nobody has published, the request fails with a `409` until someone [publishes them](/integrations/api/design-studio/tag/sms-link-and-publish/publishsms/) or restores the last published version. **NOTE** Apart from SMS, you cannot manage content made with Design Studio with this endpoint. Use the [Design Studio APIs](/integrations/api/design-studio/) instead. */
 export const updateBroadcastAction: API.OperationMethod<
   UpdateBroadcastActionRequest,
   UpdateBroadcastActionResponse,
@@ -26665,7 +28246,7 @@ export type UpdateCampaignActionError =
   | Conflict
   | UnprocessableEntity
   | CustomerioOpError;
-/** Update an automation action Update a *Send and receive data* action (webhook) or one of these message blocks: email, SMS, or WhatsApp. **SMS and Design Studio**: The first time you update an SMS action's `body`, Customer.io copies the message into Design Studio as a new SMS, the same kind you'd create from the Design Studio dashboard, and [links](/integrations/api/design-studio/tag/sms-link-and-publish/linkSms/) the action to it. From then on, the action sends whatever the linked SMS contains, and you can also edit that SMS in Design Studio. When you update `body`, `recipient`, `from_id`, or `image_url`, Customer.io saves your changes to the linked SMS and publishes them to the action. Customer.io doesn't link a message that has translations or an action in a multi-language branch. You can't set `body` to an empty string, and you must send `image_url` together with `body`. If the linked SMS has edits in Design Studio that nobody has published, the request fails with a `409` until someone [publishes them](/integrations/api/design-studio/tag/sms-link-and-publish/publishSms/) or restores the last published version. **NOTE: Apart from SMS, you can't manage messages made with Design Studio using this endpoint.** Use the [Design Studio APIs](/integrations/api/design-studio/) instead. */
+/** Update an automation action Update a *Send and receive data* action (webhook) or one of these message blocks: email, SMS, or WhatsApp. **SMS and Design Studio**: The first time you update an SMS action's `body`, Customer.io copies the message into Design Studio as a new SMS, the same kind you'd create from the Design Studio dashboard, and [links](/integrations/api/design-studio/tag/sms-link-and-publish/linksms/) the action to it. From then on, the action sends whatever the linked SMS contains, and you can also edit that SMS in Design Studio. When you update `body`, `recipient`, `from_id`, or `image_url`, Customer.io saves your changes to the linked SMS and publishes them to the action. Customer.io doesn't link a message that has translations or an action in a multi-language branch. You can't set `body` to an empty string, and you must send `image_url` together with `body`. If the linked SMS has edits in Design Studio that nobody has published, the request fails with a `409` until someone [publishes them](/integrations/api/design-studio/tag/sms-link-and-publish/publishsms/) or restores the last published version. **NOTE: Apart from SMS, you can't manage messages made with Design Studio using this endpoint.** Use the [Design Studio APIs](/integrations/api/design-studio/) instead. */
 export const updateCampaignAction: API.OperationMethod<
   UpdateCampaignActionRequest,
   UpdateCampaignActionResponse,
@@ -26701,7 +28282,7 @@ export const updateCampaignActionTranslation: API.OperationMethod<
 }));
 
 export type UpdateCollectionError = BadRequest | Conflict | UnprocessableEntity | CustomerioOpError;
-/** Update a collection Update the `name` or replace the contents of a collection. Updating the `data` or `url` for your collection fully replaces the contents of the collection. To set or change the collection's key field or delete field without replacing its rows, send `key_field` or `delete_field` without `data` or `url`. You can send both in one request. To remove either field, send an empty string. Changing either field can mean copying every row, so Customer.io queues the change as a write request and responds with a `202` and the write's `id`. Use [get a write's status](/integrations/api/app/tag/collections/getCollectionWrite/) to see when the change is done. If a row is missing a key or repeats another row's key, the write fails with the code `invalid-data`, and its `message` names the row. If you send a field that's already set, Customer.io doesn't queue anything and responds with a `200`. When you replace the rows of a large collection, Customer.io changes only the rows that differ, and saves them in batches. While the replacement operation runs, a read can return some new rows alongside old ones. If a large replacement stops partway and can't finish, the collection is left part old and part new. Until you replace the rows again, writes fail with the code `replace-unfinished`. **Note**: * If you reference your collection by name in active automation messages, changing the name of the collection will cause references to the previous name to return an empty data set. * A collection that you upload or send in an API request can be up to 10 MB. A collection that you load from files, with write requests or a sync, can be larger: each file can be up to 500 MB and 1,000,000 rows. Each top-level field in a row can hold up to 10,000 characters. The total size of all collections in your account can't exceed 5 GB. Customer.io rejects a request that would take your account over that limit. */
+/** Update a collection Update the `name` or replace the contents of a collection. Updating the `data` or `url` for your collection fully replaces the contents of the collection. To set or change the collection's key field or delete field without replacing its rows, send `key_field` or `delete_field` without `data` or `url`. You can send both in one request. To remove either field, send an empty string. Changing either field can mean copying every row, so Customer.io queues the change as a write request and responds with a `202` and the write's `id`. Use [get a write's status](/integrations/api/app/tag/collections/getcollectionwrite/) to see when the change is done. If a row is missing a key or repeats another row's key, the write fails with the code `invalid-data`, and its `message` names the row. If you send a field that's already set, Customer.io doesn't queue anything and responds with a `200`. When you replace the rows of a large collection, Customer.io changes only the rows that differ, and saves them in batches. While the replacement operation runs, a read can return some new rows alongside old ones. If a large replacement stops partway and can't finish, the collection is left part old and part new. Until you replace the rows again, writes fail with the code `replace-unfinished`. **Note**: * If you reference your collection by name in active automation messages, changing the name of the collection will cause references to the previous name to return an empty data set. * A collection that you upload or send in an API request can be up to 10 MB. A collection that you load from files, with write requests or a sync, can be larger: each file can be up to 500 MB and 1,000,000 rows. Each top-level field in a row can hold up to 10,000 characters. The total size of all collections in your account can't exceed 5 GB. Customer.io rejects a request that would take your account over that limit. */
 export const updateCollection: API.OperationMethod<
   UpdateCollectionRequest,
   UpdateCollectionResponse,
@@ -26719,7 +28300,7 @@ export const updateCollection: API.OperationMethod<
 }));
 
 export type UpdateCollectionContentsError = NotFound | CustomerioOpError;
-/** Update the contents of a collection Replace the contents of a collection (the `data` from when you created or updated a collection). Send the rows as a JSON array of objects, or as CSV with a `Content-Type` of `text/csv`. This request replaces the current contents of the collection entirely, and Customer.io responds once the change is done. If you don't want to update the contents directly--you want to change the `name` or data `url` for your collection, use the [update a collection](/integrations/api/app/tag/collections/updateCollection/) endpoint. **Note**: A collection that you upload or send in an API request can be up to 10 MB. A collection that you load from files, with write requests or a sync, can be larger: each file can be up to 500 MB and 1,000,000 rows. Each top-level field in a row can hold up to 10,000 characters. The total size of all collections in your account can't exceed 5 GB. Customer.io rejects a request that would take your account over that limit. */
+/** Update the contents of a collection Replace the contents of a collection (the `data` from when you created or updated a collection). Send the rows as a JSON array of objects, or as CSV with a `Content-Type` of `text/csv`. This request replaces the current contents of the collection entirely, and Customer.io responds once the change is done. If you don't want to update the contents directly--you want to change the `name` or data `url` for your collection, use the [update a collection](/integrations/api/app/tag/collections/updatecollection/) endpoint. **Note**: A collection that you upload or send in an API request can be up to 10 MB. A collection that you load from files, with write requests or a sync, can be larger: each file can be up to 500 MB and 1,000,000 rows. Each top-level field in a row can hold up to 10,000 characters. The total size of all collections in your account can't exceed 5 GB. Customer.io rejects a request that would take your account over that limit. */
 export const updateCollectionContents: API.OperationMethod<
   UpdateCollectionContentsRequest,
   UpdateCollectionContentsResponse,
@@ -26773,7 +28354,7 @@ export const updateLiveNotification: API.OperationMethod<
 }));
 
 export type UpdateNewsletterTestTranslationError = BadRequest | NotFound | CustomerioOpError;
-/** Update a translation in a one-time send test group Update the translation of a one-time send (referred to as a "newsletter" in our APIs) variant in an A/B test. You can retrieve a list of `test_group_ids` from [List a one-time send's A/B test groups](/integrations/api/app/tag/newsletter-variants/getNewsletterTestGroups/). **NOTE**: You cannot manage content made with Design Studio with this endpoint. Use the [Design Studio APIs](/integrations/api/design-studio/) instead. You also can't update in-app or inbox message content through the API--change it in the message editor. */
+/** Update a translation in a one-time send test group Update the translation of a one-time send (referred to as a "newsletter" in our APIs) variant in an A/B test. You can retrieve a list of `test_group_ids` from [List a one-time send's A/B test groups](/integrations/api/app/tag/newsletter-variants/getnewslettertestgroups/). **NOTE**: You cannot manage content made with Design Studio with this endpoint. Use the [Design Studio APIs](/integrations/api/design-studio/) instead. You also can't update in-app or inbox message content through the API--change it in the message editor. */
 export const updateNewsletterTestTranslation: API.OperationMethod<
   UpdateNewsletterTestTranslationRequest,
   UpdateNewsletterTestTranslationResponse,
@@ -26796,7 +28377,7 @@ export type UpdateNewsletterVariantError =
   | Conflict
   | UnprocessableEntity
   | CustomerioOpError;
-/** Update a one-time send variant Update the content of a one-time send (referred to as a "newsletter" in our APIs): the default message, a test variant in an A/B test group, or a translation. For an email, you can also update the envelope: from address, subject line, etc. **SMS and Design Studio**: The first time you update the `body` of an SMS, Customer.io copies the message into Design Studio as a new SMS, the same kind you'd create from the Design Studio dashboard, and [links](/integrations/api/design-studio/tag/sms-link-and-publish/linkSms/) your message to the new SMS. From then on, your message sends whatever the linked SMS contains, and you can also edit that SMS in Design Studio. When you update the message again with this endpoint, Customer.io saves your changes to the linked SMS and publishes them for you. Customer.io doesn't link a message that has translations. You can't set `body` to an empty string. If the linked SMS has edits in Design Studio that nobody has published, the request fails with a `409` until someone [publishes them](/integrations/api/design-studio/tag/sms-link-and-publish/publishSms/) or restores the last published version. **NOTE**: You cannot manage content made with the drag-and-drop editor via API, and you cannot use this endpoint to update Design Studio emails. You can, however, [manage Design Studio content with other endpoints](/integrations/api/design-studio/). You also can't update in-app or inbox message content through the API--use the message editor instead. */
+/** Update a one-time send variant Update the content of a one-time send (referred to as a "newsletter" in our APIs): the default message, a test variant in an A/B test group, or a translation. For an email, you can also update the envelope: from address, subject line, etc. **SMS and Design Studio**: The first time you update the `body` of an SMS, Customer.io copies the message into Design Studio as a new SMS, the same kind you'd create from the Design Studio dashboard, and [links](/integrations/api/design-studio/tag/sms-link-and-publish/linksms/) your message to the new SMS. From then on, your message sends whatever the linked SMS contains, and you can also edit that SMS in Design Studio. When you update the message again with this endpoint, Customer.io saves your changes to the linked SMS and publishes them for you. Customer.io doesn't link a message that has translations. You can't set `body` to an empty string. If the linked SMS has edits in Design Studio that nobody has published, the request fails with a `409` until someone [publishes them](/integrations/api/design-studio/tag/sms-link-and-publish/publishsms/) or restores the last published version. **NOTE**: You cannot manage content made with the drag-and-drop editor via API, and you cannot use this endpoint to update Design Studio emails. You can, however, [manage Design Studio content with other endpoints](/integrations/api/design-studio/). You also can't update in-app or inbox message content through the API--use the message editor instead. */
 export const updateNewsletterVariant: API.OperationMethod<
   UpdateNewsletterVariantRequest,
   UpdateNewsletterVariantResponse,
@@ -26814,7 +28395,7 @@ export const updateNewsletterVariant: API.OperationMethod<
 }));
 
 export type UpdateNewsletterVariantTranslationError = BadRequest | NotFound | CustomerioOpError;
-/** Update a translation of a one-time send Update the translation of a one-time send (referred to as a "newsletter" in our APIs) variant. If it includes A/B tests, use [Update a translation in a one-time send test group](/integrations/api/app/tag/newsletter-variants/updateNewsletterTestTranslation/). **NOTE**: You cannot manage content made with Design Studio with this endpoint. Use the [Design Studio APIs](/integrations/api/design-studio/) instead. You also can't update in-app or inbox message content through the API--change it in the message editor. */
+/** Update a translation of a one-time send Update the translation of a one-time send (referred to as a "newsletter" in our APIs) variant. If it includes A/B tests, use [Update a translation in a one-time send test group](/integrations/api/app/tag/newsletter-variants/updatenewslettertesttranslation/). **NOTE**: You cannot manage content made with Design Studio with this endpoint. Use the [Design Studio APIs](/integrations/api/design-studio/) instead. You also can't update in-app or inbox message content through the API--change it in the message editor. */
 export const updateNewsletterVariantTranslation: API.OperationMethod<
   UpdateNewsletterVariantTranslationRequest,
   UpdateNewsletterVariantTranslationResponse,
@@ -26873,7 +28454,7 @@ export type UpdateTransactionalError =
   | Conflict
   | UnprocessableEntity
   | CustomerioOpError;
-/** Update a transactional message Update the body of a transactional email. This fully overwrites your existing transactional message. We'll use your updated content for any future transactional requests (`/v1/send/email`), so make sure that you test your message before you update it. **SMS and Design Studio**: The first time you update the `body` of an SMS, Customer.io copies the message into Design Studio as a new SMS, the same kind you'd create from the Design Studio dashboard, and [links](/integrations/api/design-studio/tag/sms-link-and-publish/linkSms/) your message to the new SMS. From then on, your message sends whatever the linked SMS contains, and you can also edit that SMS in Design Studio. When you update the message again with this endpoint, Customer.io saves your changes to the linked SMS and publishes them for you. Customer.io doesn't link a message that has translations. You can't set `body` to an empty string. If the linked SMS has edits in Design Studio that nobody has published, the request fails with a `409` until someone [publishes them](/integrations/api/design-studio/tag/sms-link-and-publish/publishSms/) or restores the last published version. **NOTE**: Apart from SMS, you cannot manage content made with Design Studio with this endpoint. Use the [Design Studio APIs](/integrations/api/design-studio/) instead. */
+/** Update a transactional message Update the body of a transactional email. This fully overwrites your existing transactional message. We'll use your updated content for any future transactional requests (`/v1/send/email`), so make sure that you test your message before you update it. **SMS and Design Studio**: The first time you update the `body` of an SMS, Customer.io copies the message into Design Studio as a new SMS, the same kind you'd create from the Design Studio dashboard, and [links](/integrations/api/design-studio/tag/sms-link-and-publish/linksms/) your message to the new SMS. From then on, your message sends whatever the linked SMS contains, and you can also edit that SMS in Design Studio. When you update the message again with this endpoint, Customer.io saves your changes to the linked SMS and publishes them for you. Customer.io doesn't link a message that has translations. You can't set `body` to an empty string. If the linked SMS has edits in Design Studio that nobody has published, the request fails with a `409` until someone [publishes them](/integrations/api/design-studio/tag/sms-link-and-publish/publishsms/) or restores the last published version. **NOTE**: Apart from SMS, you cannot manage content made with Design Studio with this endpoint. Use the [Design Studio APIs](/integrations/api/design-studio/) instead. */
 export const updateTransactional: API.OperationMethod<
   UpdateTransactionalRequest,
   UpdateTransactionalResponse,

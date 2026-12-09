@@ -627,7 +627,7 @@ export interface ListHistoryRequest {
   accountId: string;
   /** Page number of paginated results. */
   page?: number | undefined;
-  /** Number of items per page. */
+  /** Number of items per page. Values above 50 are capped at 50. */
   perPage?: number | undefined;
   /** Filter billing history by status. */
   status?: string | undefined;
@@ -1357,6 +1357,139 @@ export interface UsagePaygoInfoResponse {
   /** List of subscriptions for the account. */
   subscriptions: UsagePaygoInfoResponseSubscriptionsList;
 }
+export type UsageQueryAccountUsageV2RequestFilterByBillableMetricIdsList = Array<string>;
+export type UsageQueryAccountUsageV2RequestFilterByProductFamilyIdsList = Array<string>;
+export type UsageQueryAccountUsageV2RequestFilterByTagsItemValuesList = Array<string>;
+export interface UsageQueryAccountUsageV2RequestFilterByTagsItem {
+  /** Case-sensitive resource-tag key. */
+  key: string;
+  /** Tag values to match. Values are combined with OR and must be unique. An empty string matches a key-only tag. */
+  values: UsageQueryAccountUsageV2RequestFilterByTagsItemValuesList;
+}
+export type UsageQueryAccountUsageV2RequestFilterByTagsList =
+  Array<UsageQueryAccountUsageV2RequestFilterByTagsItem>;
+export interface UsageQueryAccountUsageV2RequestFilterBy {
+  /** Restrict results to rows whose `x_BillableMetricId` matches one of these billable metric ids (e.g. `workers_standard_requests`). Values must be unique. Cost billed under an archived billable metric carries that metric's catalog public id as `x_BillableMetricId` and is never matched by this filter; omit the filter to include it. */
+  billableMetricIds?: UsageQueryAccountUsageV2RequestFilterByBillableMetricIdsList | undefined;
+  /** Restrict results to billable metrics belonging to these product families. Values must be unique UUIDs. */
+  productFamilyIds?: UsageQueryAccountUsageV2RequestFilterByProductFamilyIdsList | undefined;
+  /** Restrict results by resource tags. Filters for different keys are combined with AND, while values within one filter are combined with OR. Keys must be unique and are case-sensitive. */
+  tags?: UsageQueryAccountUsageV2RequestFilterByTagsList | undefined;
+}
+export type UsageQueryAccountUsageV2RequestGranularity = "DAILY" | "PERIOD";
+export type UsageQueryAccountUsageV2RequestGroupByItemType = "TAG" | "DIMENSION";
+export interface UsageQueryAccountUsageV2RequestGroupByItem {
+  /** Case-sensitive resource-tag key (for TAG) or dimension key (for DIMENSION), e.g. team, region, account_id or zone_id. */
+  key: string;
+  /** Group category. */
+  type: UsageQueryAccountUsageV2RequestGroupByItemType | (string & {});
+}
+export type UsageQueryAccountUsageV2RequestGroupByList =
+  Array<UsageQueryAccountUsageV2RequestGroupByItem>;
+export type UsageQueryAccountUsageV2RequestMetric = "usage" | "cost";
+export interface UsageQueryAccountUsageV2RequestTimePeriod {
+  /** Start of the range (ISO 8601). Required if `To` is set. */
+  from?: string | undefined;
+  /** End of the range (ISO 8601). Required if `From` is set. Must be after `From` and no more than 31 days after it. */
+  to?: string | undefined;
+}
+export interface UsageQueryAccountUsageV2Request {
+  /** Represents a Cloudflare resource identifier tag. */
+  accountId: string;
+  /** Usage filters. Filters of different kinds are combined with AND, so a record must match every filter present to be returned. */
+  filterBy?: UsageQueryAccountUsageV2RequestFilterBy | undefined;
+  /** Optional time bucket to sum records over. `DAILY` returns one record per day. `PERIOD` returns one record for the whole time period. When set with `Metric` `cost`, cost is summed across pricing tiers into one record per billable metric per bucket. When omitted, records are not summed: `usage` returns daily records and `cost` returns one record per rated breakdown. Available only on `POST` account usage. */
+  granularity?: UsageQueryAccountUsageV2RequestGranularity | (string & {}) | undefined;
+  /** Grouping definitions used to split result rows. At most two unique keys may be supplied. */
+  groupBy?: UsageQueryAccountUsageV2RequestGroupByList | undefined;
+  /** Type of cost/usage records to retrieve. `usage` returns unrated usage quantities. `cost` returns rated usage with cost and pricing fields; it is available only on `POST` account usage and only when the underlying usage data source is ClickHouse (other sources return an empty result set). Requests that combine `cost` with `GroupBy` or `FilterBy.Tags` return HTTP 400. Unrelated to `FilterBy.BillableMetricIds`. Defaults to `usage` when omitted. */
+  metric?: UsageQueryAccountUsageV2RequestMetric | (string & {}) | undefined;
+  /** Charge period to query, i.e. when consumption happened, not when it was billed. `From` is inclusive and `To` is exclusive. `From` and `To` must be supplied together; supplying one without the other is an error. When both are omitted the range defaults to the start of the current month through today. */
+  timePeriod?: UsageQueryAccountUsageV2RequestTimePeriod | undefined;
+}
+export type UsageQueryAccountUsageV2ResultItemChargeCategory = "Usage";
+export type UsageQueryAccountUsageV2ResultItemChargeFrequency = "Usage-Based";
+export type UsageQueryAccountUsageV2ResultItemChargeClass = "Correction";
+export type UsageQueryAccountUsageV2ResultItemTagsValue = string | boolean;
+export type UsageQueryAccountUsageV2ResultItemTagsMap = {
+  [key: string]: UsageQueryAccountUsageV2ResultItemTagsValue | undefined;
+};
+export interface UsageQueryAccountUsageV2ResultItem {
+  /** Highest-level classification of a charge based on the nature of how it gets billed. Currently only "Usage" is supported. */
+  chargeCategory: UsageQueryAccountUsageV2ResultItemChargeCategory;
+  /** Self-contained summary of the charge's purpose and price. */
+  chargeDescription: string;
+  /** Indicates how often a charge occurs. Currently only "Usage-Based" is supported. */
+  chargeFrequency: UsageQueryAccountUsageV2ResultItemChargeFrequency;
+  /** Exclusive end of the time interval during which the usage was consumed. */
+  chargePeriodEnd: string;
+  /** Inclusive start of the time interval during which the usage was consumed. */
+  chargePeriodStart: string;
+  /** Unit of measure for the consumed quantity (e.g., "GB", "Requests", "vCPU-Hours"). */
+  consumedUnit: string;
+  /** Name of the entity providing the underlying infrastructure or platform. */
+  hostProviderName: string;
+  /** Name of the entity responsible for invoicing for the services consumed. */
+  invoiceIssuerName: string;
+  /** Name of the entity that made the services available for purchase. */
+  serviceProviderName: string;
+  /** The unique identifier for the billable metric in the Cloudflare catalog. For cost billed under a since-archived billable metric this is the metric's catalog public id (a UUID) rather than its usage metric name, so it stays separate from the live metric that replaced it. Cloudflare extension; replaces FOCUS SkuId. */
+  xBillableMetricId: string;
+  /** A charge serving as the basis for invoicing, inclusive of all reduced rates and discounts while excluding the amortization of upfront charges (one-time or recurring). */
+  billedCost?: number | null | undefined;
+  /** Public identifier of the Cloudflare account (account tag). Omitted when account is not part of the requested grouping, and always omitted for usage measured at contract level, even when grouping by account: that usage is returned as its own record with no account. */
+  billingAccountId?: string | null | undefined;
+  /** Display name of the Cloudflare account. Omitted when account is not part of the requested grouping, and for usage measured at contract level. */
+  billingAccountName?: string | null | undefined;
+  /** Currency that a charge was billed in (ISO 4217). */
+  billingCurrency?: string | null | undefined;
+  /** Exclusive end of the billing cycle that contains this usage record. */
+  billingPeriodEnd?: string | null | undefined;
+  /** Inclusive start of the billing cycle that contains this usage record. */
+  billingPeriodStart?: string | null | undefined;
+  /** Indicates whether the row represents a correction to one or more charges invoiced in a previous billing period. */
+  chargeClass?: UsageQueryAccountUsageV2ResultItemChargeClass | null | undefined;
+  /** Measured usage amount within the charge period. Reflects raw metered consumption before pricing transformations. */
+  consumedQuantity?: number | null | undefined;
+  /** Cost calculated by multiplying ContractedUnitPrice and the corresponding PricingQuantity. */
+  contractedCost?: number | null | undefined;
+  /** The agreed-upon unit price for a single PricingUnit of the associated billable metric, inclusive of negotiated discounts, if present, while excluding any other discounts. */
+  contractedUnitPrice?: number | null | undefined;
+  /** The amortized cost of the charge after applying all reduced rates, discounts, and the applicable portion of relevant, prepaid purchases (one-time or recurring) that covered the charge. */
+  effectiveCost?: number | null | undefined;
+  /** Cost calculated by multiplying ListUnitPrice and the corresponding PricingQuantity. */
+  listCost?: number | null | undefined;
+  /** Suggested provider-published unit price for a single PricingUnit of the associated billable metric, exclusive of any discounts. */
+  listUnitPrice?: number | null | undefined;
+  /** Volume of a given service used or purchased, based on the PricingUnit. */
+  pricingQuantity?: number | null | undefined;
+  /** Provider-specified measurement unit for determining unit prices, indicating how the provider rates measured usage after applying pricing rules like block pricing. */
+  pricingUnit?: string | null | undefined;
+  /** Provider-assigned identifier for an isolated geographic area where a service is provided. */
+  regionId?: string | null | undefined;
+  /** Name of an isolated geographic area where a service is provided. */
+  regionName?: string | null | undefined;
+  /** Unique identifier assigned to a grouping of services. For Cloudflare, this is the subscription or contract ID. */
+  subAccountId?: string | null | undefined;
+  /** Name assigned to a grouping of services. For Cloudflare, this is the subscription or contract display name. */
+  subAccountName?: string | null | undefined;
+  /** Tag values for the requested `GroupBy` keys. Omitted when `GroupBy` is not provided. Missing keys are omitted, and key-only tags are returned as boolean `true`. All other tag values are strings. */
+  tags?: UsageQueryAccountUsageV2ResultItemTagsMap | null | undefined;
+  /** The display name of the billable metric. Cloudflare extension; replaces FOCUS SkuMeter. */
+  xBillableMetricName?: string | null | undefined;
+  /** The product category the charge belongs to (e.g., "Developer", "Cloudflare One"). Cloudflare extension; replaces FOCUS ServiceCategory. */
+  xProductCategoryName?: string | null | undefined;
+  /** The unique identifier for the product family in the Cloudflare catalog. Cloudflare extension; replaces FOCUS ServiceId. */
+  xProductFamilyId?: string | null | undefined;
+  /** The product family the charge belongs to (e.g., "R2", "Workers"). Cloudflare extension; replaces FOCUS ServiceName. */
+  xProductFamilyName?: string | null | undefined;
+  /** The identifier for the Cloudflare zone (zone tag). Omitted when zone is not part of the requested grouping, and always omitted for usage measured at contract level, even when grouping by zone. Cloudflare extension. */
+  xZoneId?: string | null | undefined;
+  /** The display name of the Cloudflare zone. Omitted when zone is not part of the requested grouping, and for usage measured at contract level. Cloudflare extension. */
+  xZoneName?: string | null | undefined;
+}
+export type UsageQueryAccountUsageV2ResultList = Array<UsageQueryAccountUsageV2ResultItem>;
+export type UsageQueryAccountUsageV2Response = UsageQueryAccountUsageV2ResultList;
 export type AddressValidationError = CloudflareOpError;
 /** Validates a billing address and returns validated address suggestions. Authentication is not enforced to support pre-signup address validation flows, so credentials are accepted but not required. */
 export const addressValidation: API.OperationMethod<
@@ -1383,8 +1516,8 @@ export const createProfile: API.OperationMethod<
   CreateProfileError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<CreateProfileRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<CreateProfileResponse>,
+  input: __S(16, __c1, 0) as any as S.Schema<CreateProfileRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<CreateProfileResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1401,8 +1534,8 @@ export const createProfilesPaymentMethod: API.OperationMethod<
   CreateProfilesPaymentMethodError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<CreateProfilesPaymentMethodRequest>,
-  output: __S(121, __c15, 1) as any as S.Schema<CreateProfilesPaymentMethodResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<CreateProfilesPaymentMethodRequest>,
+  output: __S(241, __c15, 1) as any as S.Schema<CreateProfilesPaymentMethodResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1419,8 +1552,8 @@ export const createSpendPolicy: API.OperationMethod<
   CreateSpendPolicyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<CreateSpendPolicyRequest>,
-  output: __S(192, __c24, 0) as any as S.Schema<CreateSpendPolicyResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<CreateSpendPolicyRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<CreateSpendPolicyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1437,8 +1570,8 @@ export const deleteProfile: API.OperationMethod<
   DeleteProfileError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<DeleteProfileRequest>,
-  output: __S(201, __c25, 1) as any as S.Schema<DeleteProfileResponse>,
+  input: __S(416, __c26, 0) as any as S.Schema<DeleteProfileRequest>,
+  output: __S(417, __c26, 1) as any as S.Schema<DeleteProfileResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1455,8 +1588,8 @@ export const deleteSpendPolicy: API.OperationMethod<
   DeleteSpendPolicyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<DeleteSpendPolicyRequest>,
-  output: __S(209, __c26, 1) as any as S.Schema<DeleteSpendPolicyResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<DeleteSpendPolicyRequest>,
+  output: __S(433, __c27, 1) as any as S.Schema<DeleteSpendPolicyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1473,8 +1606,8 @@ export const getBadDebt: API.OperationMethod<
   GetBadDebtError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<GetBadDebtRequest>,
-  output: __S(217, __c27, 1) as any as S.Schema<GetBadDebtResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<GetBadDebtRequest>,
+  output: __S(449, __c28, 1) as any as S.Schema<GetBadDebtResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1491,8 +1624,8 @@ export const getCredit: API.OperationMethod<
   GetCreditError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<GetCreditRequest>,
-  output: __S(233, __c29, 1) as any as S.Schema<GetCreditResponse>,
+  input: __S(480, __c30, 0) as any as S.Schema<GetCreditRequest>,
+  output: __S(481, __c30, 1) as any as S.Schema<GetCreditResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1509,8 +1642,8 @@ export const getProfile: API.OperationMethod<
   GetProfileError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<GetProfileRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<GetProfileResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<GetProfileRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<GetProfileResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1527,8 +1660,8 @@ export const getRatePlan: API.OperationMethod<
   GetRatePlanError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<GetRatePlanRequest>,
-  output: __S(251, __c31, 3) as any as S.Schema<GetRatePlanResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<GetRatePlanRequest>,
+  output: __S(515, __c32, 3) as any as S.Schema<GetRatePlanResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1545,8 +1678,8 @@ export const getSpendPolicy: API.OperationMethod<
   GetSpendPolicyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<GetSpendPolicyRequest>,
-  output: __S(192, __c24, 0) as any as S.Schema<GetSpendPolicyResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<GetSpendPolicyRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<GetSpendPolicyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1563,8 +1696,8 @@ export const getUnpaidInvoice: API.OperationMethod<
   GetUnpaidInvoiceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetUnpaidInvoiceRequest>,
-  output: __S(33, __c4, 1) as any as S.Schema<GetUnpaidInvoiceResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<GetUnpaidInvoiceRequest>,
+  output: __S(65, __c4, 1) as any as S.Schema<GetUnpaidInvoiceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1581,8 +1714,8 @@ export const getUsage: API.OperationMethod<
   GetUsageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<GetUsageRequest>,
-  output: __S(45, __c5, 5) as any as S.Schema<GetUsageResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<GetUsageRequest>,
+  output: __S(85, __c5, 5) as any as S.Schema<GetUsageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1599,8 +1732,8 @@ export const listHistory: API.OperationMethod<
   ListHistoryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<ListHistoryRequest>,
-  output: __S(49, __c6, 1) as any as S.Schema<ListHistoryResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<ListHistoryRequest>,
+  output: __S(97, __c6, 1) as any as S.Schema<ListHistoryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1617,8 +1750,8 @@ export const listSpendPolicies: API.OperationMethod<
   ListSpendPoliciesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<ListSpendPoliciesRequest>,
-  output: __S(58, __c7, 2) as any as S.Schema<ListSpendPoliciesResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<ListSpendPoliciesRequest>,
+  output: __S(114, __c7, 2) as any as S.Schema<ListSpendPoliciesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1635,8 +1768,8 @@ export const listSpendPoliciesActivity: API.OperationMethod<
   ListSpendPoliciesActivityError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<ListSpendPoliciesActivityRequest>,
-  output: __S(76, __c9, 4) as any as S.Schema<ListSpendPoliciesActivityResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<ListSpendPoliciesActivityRequest>,
+  output: __S(148, __c9, 4) as any as S.Schema<ListSpendPoliciesActivityResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1653,8 +1786,8 @@ export const listSpendPoliciesAudit: API.OperationMethod<
   ListSpendPoliciesAuditError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<ListSpendPoliciesAuditRequest>,
-  output: __S(83, __c10, 3) as any as S.Schema<ListSpendPoliciesAuditResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<ListSpendPoliciesAuditRequest>,
+  output: __S(163, __c10, 3) as any as S.Schema<ListSpendPoliciesAuditResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1671,8 +1804,8 @@ export const paygoUsage: API.OperationMethod<
   PaygoUsageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<PaygoUsageRequest>,
-  output: __S(98, __c12, 2) as any as S.Schema<PaygoUsageResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<PaygoUsageRequest>,
+  output: __S(194, __c12, 2) as any as S.Schema<PaygoUsageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1689,8 +1822,8 @@ export const profilesUpdateBillingEmail: API.OperationMethod<
   ProfilesUpdateBillingEmailError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<ProfilesUpdateBillingEmailRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<ProfilesUpdateBillingEmailResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<ProfilesUpdateBillingEmailRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<ProfilesUpdateBillingEmailResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1707,8 +1840,8 @@ export const updateProfile: API.OperationMethod<
   UpdateProfileError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<UpdateProfileRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<UpdateProfileResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<UpdateProfileRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<UpdateProfileResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1725,8 +1858,8 @@ export const updateSpendPolicy: API.OperationMethod<
   UpdateSpendPolicyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<UpdateSpendPolicyRequest>,
-  output: __S(192, __c24, 0) as any as S.Schema<UpdateSpendPolicyResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<UpdateSpendPolicyRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<UpdateSpendPolicyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1743,8 +1876,8 @@ export const usageGetAccountUsageInfoV1: API.OperationMethod<
   UsageGetAccountUsageInfoV1Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<UsageGetAccountUsageInfoV1Request>,
-  output: __S(146, __c18, 2) as any as S.Schema<UsageGetAccountUsageInfoV1Response>,
+  input: __S(272, __c17, 0) as any as S.Schema<UsageGetAccountUsageInfoV1Request>,
+  output: __S(290, __c18, 2) as any as S.Schema<UsageGetAccountUsageInfoV1Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1761,8 +1894,8 @@ export const usageGetAccountUsageV1: API.OperationMethod<
   UsageGetAccountUsageV1Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<UsageGetAccountUsageV1Request>,
-  output: __S(98, __c12, 2) as any as S.Schema<UsageGetAccountUsageV1Response>,
+  input: __S(304, __c19, 0) as any as S.Schema<UsageGetAccountUsageV1Request>,
+  output: __S(194, __c12, 2) as any as S.Schema<UsageGetAccountUsageV1Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1779,8 +1912,8 @@ export const usageGetAccountUsageV2: API.OperationMethod<
   UsageGetAccountUsageV2Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<UsageGetAccountUsageV2Request>,
-  output: __S(165, __c20, 5) as any as S.Schema<UsageGetAccountUsageV2Response>,
+  input: __S(320, __c20, 0) as any as S.Schema<UsageGetAccountUsageV2Request>,
+  output: __S(325, __c20, 5) as any as S.Schema<UsageGetAccountUsageV2Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1797,14 +1930,32 @@ export const usagePaygoInfo: API.OperationMethod<
   UsagePaygoInfoError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<UsagePaygoInfoRequest>,
-  output: __S(146, __c18, 2) as any as S.Schema<UsagePaygoInfoResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<UsagePaygoInfoRequest>,
+  output: __S(290, __c18, 2) as any as S.Schema<UsagePaygoInfoResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UsagePaygoInfo",
+}));
+
+export type UsageQueryAccountUsageV2Error = CloudflareOpError;
+/** Returns cost and usage data for a single Cloudflare account, aligned with the [FinOps FOCUS v1.3](https://focus.finops.org/focus-specification/v1-3/) Cost and Usage dataset specification. This is the filterable counterpart to `GET` on the same path. It is a read-only operation and requires only the `#billing:read` permission; `POST` is used so that filter criteria can be supplied in a request body rather than in the query string. Each record represents one billable metric for one account on one day. This includes all metered usage, including usage that falls within free-tier allowances and may result in zero cost. **Note:** Cost and pricing fields are populated only when `Metric` is `cost`; otherwise they are absent from responses. The request body is optional. When it is omitted, or when `TimePeriod` is omitted, the range defaults to the start of the current month through today. The maximum date range is 31 days. Filters of different kinds are combined with AND. Values within one tag filter are combined with OR. Filter values that do not match usage produce an empty result set. Results can be grouped by up to two groups, in any combination of dimension keys and resource-tag keys. Tag groups are returned in the `Tags` field. Usage without a requested tag remains in an untagged group, with that key omitted from `Tags`. Requests that use tag filtering or tag grouping return HTTP 400 when the underlying usage data source does not support tags. Requests that use dimension grouping return HTTP 400 when the underlying usage data source does not support dimensions. `Granularity` is optional. When it is omitted, the response is as described above. With `DAILY`, each record covers one day. With `PERIOD`, each record covers the whole time period: `ChargePeriodStart` is the first day of the period and `ChargePeriodEnd` is the day after its last day. For `usage`, `ConsumedQuantity` is the sum of the daily quantities in the bucket. When `Granularity` is set and `Metric` is `cost`, each record is one billable metric for one bucket. `PricingQuantity` and `BilledCost` are summed across pricing tiers, so unit prices and the list and contracted costs derived from them are absent. Only cost held in US dollars is summed, so a total can be lower than the sum of the `cost` records returned without `Granularity` for the same range when that range also holds cost in another credit type. Requests for `usage` that use `PERIOD` granularity return HTTP 400 when the underlying usage data source does not support it. */
+export const usageQueryAccountUsageV2: API.OperationMethod<
+  UsageQueryAccountUsageV2Request,
+  UsageQueryAccountUsageV2Response,
+  UsageQueryAccountUsageV2Error,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(359, __c22, 7) as any as S.Schema<UsageQueryAccountUsageV2Request>,
+  output: __S(364, __c22, 12) as any as S.Schema<UsageQueryAccountUsageV2Response>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UsageQueryAccountUsageV2",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -1969,7 +2120,7 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          invoices: S.optional(S.NullOr(__S(225, __c28, 1))),
+          invoices: S.optional(S.NullOr(__S(465, __c29, 1))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetUnpaidInvoiceResponse" });
   }
@@ -1989,7 +2140,7 @@ function __c5(j: number): any {
     case 1:
       return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
     case 2:
-      return S.Record(S.String, __S(41, __c5, 1));
+      return S.Record(S.String, __S(81, __c5, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2022,7 +2173,7 @@ function __c5(j: number): any {
           regionName: S.optional(S.NullOr(S.String).pipe(T.Body("RegionName"))),
           subAccountId: S.optional(S.NullOr(S.String).pipe(T.Body("SubAccountId"))),
           subAccountName: S.optional(S.NullOr(S.String).pipe(T.Body("SubAccountName"))),
-          tags: S.optional(S.NullOr(__S(42, __c5, 2)).pipe(T.Body("Tags"))),
+          tags: S.optional(S.NullOr(__S(82, __c5, 2)).pipe(T.Body("Tags"))),
           xBillableMetricName: S.optional(S.NullOr(S.String).pipe(T.Body("x_BillableMetricName"))),
           xProductCategoryName: S.optional(
             S.NullOr(S.String).pipe(T.Body("x_ProductCategoryName")),
@@ -2034,10 +2185,10 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "UsageGetResultItem" });
     case 4:
-      return S.Array(__S(43, __c5, 3));
+      return S.Array(__S(83, __c5, 3));
     case 5:
       return S.suspend(() =>
-        __S(44, __c5, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(84, __c5, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetUsageResponse" });
   }
 }
@@ -2056,7 +2207,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "ListHistoryRequest" });
     case 1:
       return S.suspend(() =>
-        __S(225, __c28, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(465, __c29, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListHistoryResponse" });
   }
 }
@@ -2077,10 +2228,10 @@ function __c7(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSpendPoliciesRequest" });
     case 1:
-      return S.Array(__S(64, __c8, 0));
+      return S.Array(__S(128, __c8, 0));
     case 2:
       return S.suspend(() =>
-        __S(57, __c7, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(113, __c7, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSpendPoliciesResponse" });
   }
 }
@@ -2098,7 +2249,7 @@ function __c8(j: number): any {
           productId: S.String.pipe(T.Body("product_id")),
           thresholdCents: S.Number.pipe(T.Body("threshold_cents")),
           version: S.Number,
-          currentState: S.optional(S.NullOr(__S(185, __c23, 1)).pipe(T.Body("current_state"))),
+          currentState: S.optional(S.NullOr(__S(385, __c24, 1)).pipe(T.Body("current_state"))),
         }),
       ).annotate({ identifier: "ListSpendPoliciesResultItem" });
   }
@@ -2125,8 +2276,8 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          after: S.optional(S.NullOr(__S(64, __c8, 0))),
-          before: S.optional(S.NullOr(__S(64, __c8, 0))),
+          after: S.optional(S.NullOr(__S(128, __c8, 0))),
+          before: S.optional(S.NullOr(__S(128, __c8, 0))),
         }),
       ).annotate({ identifier: "ListSpendPoliciesActivityResultItemDetails" });
     case 2:
@@ -2135,7 +2286,7 @@ function __c9(j: number): any {
           id: S.String,
           action: S.String,
           actor: S.String,
-          details: __S(73, __c9, 1),
+          details: __S(145, __c9, 1),
           occurredAt: S.String.pipe(T.Body("occurred_at")),
           policyId: S.String.pipe(T.Body("policy_id")),
           policyVersion: S.Number.pipe(T.Body("policy_version")),
@@ -2143,10 +2294,10 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "ListSpendPoliciesActivityResultItem" });
     case 3:
-      return S.Array(__S(74, __c9, 2));
+      return S.Array(__S(146, __c9, 2));
     case 4:
       return S.suspend(() =>
-        __S(75, __c9, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(147, __c9, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSpendPoliciesActivityResponse" });
   }
 }
@@ -2185,10 +2336,10 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "ListSpendPoliciesAuditResultItem" });
     case 2:
-      return S.Array(__S(81, __c10, 1));
+      return S.Array(__S(161, __c10, 1));
     case 3:
       return S.suspend(() =>
-        __S(82, __c10, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(162, __c10, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSpendPoliciesAuditResponse" });
   }
 }
@@ -2241,10 +2392,10 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "UsagePaygoResultItem" });
     case 1:
-      return S.Array(__S(96, __c12, 0));
+      return S.Array(__S(192, __c12, 0));
     case 2:
       return S.suspend(() =>
-        __S(97, __c12, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(193, __c12, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PaygoUsageResponse" });
   }
 }
@@ -2375,12 +2526,12 @@ function __c18(j: number): any {
         }),
       ).annotate({ identifier: "UsageGetAccountUsageInfoV1ResponseSubscriptionsItem" });
     case 1:
-      return S.Array(__S(144, __c18, 0));
+      return S.Array(__S(288, __c18, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           covered: S.Boolean,
-          subscriptions: __S(145, __c18, 1),
+          subscriptions: __S(289, __c18, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UsageGetAccountUsageInfoV1Response" });
   }
@@ -2414,7 +2565,7 @@ function __c20(j: number): any {
     case 1:
       return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
     case 2:
-      return S.Record(S.String, __S(161, __c20, 1));
+      return S.Record(S.String, __S(321, __c20, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2447,7 +2598,7 @@ function __c20(j: number): any {
           regionName: S.optional(S.NullOr(S.String).pipe(T.Body("RegionName"))),
           subAccountId: S.optional(S.NullOr(S.String).pipe(T.Body("SubAccountId"))),
           subAccountName: S.optional(S.NullOr(S.String).pipe(T.Body("SubAccountName"))),
-          tags: S.optional(S.NullOr(__S(162, __c20, 2)).pipe(T.Body("Tags"))),
+          tags: S.optional(S.NullOr(__S(322, __c20, 2)).pipe(T.Body("Tags"))),
           xBillableMetricName: S.optional(S.NullOr(S.String).pipe(T.Body("x_BillableMetricName"))),
           xProductCategoryName: S.optional(
             S.NullOr(S.String).pipe(T.Body("x_ProductCategoryName")),
@@ -2459,10 +2610,10 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "UsageGetAccountUsageV2ResultItem" });
     case 4:
-      return S.Array(__S(163, __c20, 3));
+      return S.Array(__S(323, __c20, 3));
     case 5:
       return S.suspend(() =>
-        __S(164, __c20, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(324, __c20, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UsageGetAccountUsageV2Response" });
   }
 }
@@ -2481,6 +2632,111 @@ function __c21(j: number): any {
   }
 }
 function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String.pipe(T.Body("Key")),
+          values: __S(352, __c22, 0).pipe(T.Body("Values")),
+        }),
+      ).annotate({ identifier: "UsageQueryAccountUsageV2RequestFilterByTagsItem" });
+    case 2:
+      return S.Array(__S(353, __c22, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          billableMetricIds: S.optional(__S(352, __c22, 0).pipe(T.Body("BillableMetricIds"))),
+          productFamilyIds: S.optional(__S(352, __c22, 0).pipe(T.Body("ProductFamilyIds"))),
+          tags: S.optional(__S(354, __c22, 2).pipe(T.Body("Tags"))),
+        }),
+      ).annotate({ identifier: "UsageQueryAccountUsageV2RequestFilterBy" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String.pipe(T.Body("Key")),
+          type: S.String.pipe(T.Body("Type")),
+        }),
+      ).annotate({ identifier: "UsageQueryAccountUsageV2RequestGroupByItem" });
+    case 5:
+      return S.Array(__S(356, __c22, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.optional(S.String.pipe(T.Body("From"))),
+          to: S.optional(S.String.pipe(T.Body("To"))),
+        }),
+      ).annotate({ identifier: "UsageQueryAccountUsageV2RequestTimePeriod" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          filterBy: S.optional(__S(355, __c22, 3).pipe(T.Body("FilterBy"))),
+          granularity: S.optional(S.String.pipe(T.Body("Granularity"))),
+          groupBy: S.optional(__S(357, __c22, 5).pipe(T.Body("GroupBy"))),
+          metric: S.optional(S.String.pipe(T.Body("Metric"))),
+          timePeriod: S.optional(__S(358, __c22, 6).pipe(T.Body("TimePeriod"))),
+        })
+          .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/billable/usage", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UsageQueryAccountUsageV2Request" });
+    case 8:
+      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
+    case 9:
+      return S.Record(S.String, __S(360, __c22, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          chargeCategory: S.String.pipe(T.Body("ChargeCategory")),
+          chargeDescription: S.String.pipe(T.Body("ChargeDescription")),
+          chargeFrequency: S.String.pipe(T.Body("ChargeFrequency")),
+          chargePeriodEnd: S.String.pipe(T.Body("ChargePeriodEnd")),
+          chargePeriodStart: S.String.pipe(T.Body("ChargePeriodStart")),
+          consumedUnit: S.String.pipe(T.Body("ConsumedUnit")),
+          hostProviderName: S.String.pipe(T.Body("HostProviderName")),
+          invoiceIssuerName: S.String.pipe(T.Body("InvoiceIssuerName")),
+          serviceProviderName: S.String.pipe(T.Body("ServiceProviderName")),
+          xBillableMetricId: S.String.pipe(T.Body("x_BillableMetricId")),
+          billedCost: S.optional(S.NullOr(S.Number).pipe(T.Body("BilledCost"))),
+          billingAccountId: S.optional(S.NullOr(S.String).pipe(T.Body("BillingAccountId"))),
+          billingAccountName: S.optional(S.NullOr(S.String).pipe(T.Body("BillingAccountName"))),
+          billingCurrency: S.optional(S.NullOr(S.String).pipe(T.Body("BillingCurrency"))),
+          billingPeriodEnd: S.optional(S.NullOr(S.String).pipe(T.Body("BillingPeriodEnd"))),
+          billingPeriodStart: S.optional(S.NullOr(S.String).pipe(T.Body("BillingPeriodStart"))),
+          chargeClass: S.optional(S.NullOr(S.String).pipe(T.Body("ChargeClass"))),
+          consumedQuantity: S.optional(S.NullOr(S.Number).pipe(T.Body("ConsumedQuantity"))),
+          contractedCost: S.optional(S.NullOr(S.Number).pipe(T.Body("ContractedCost"))),
+          contractedUnitPrice: S.optional(S.NullOr(S.Number).pipe(T.Body("ContractedUnitPrice"))),
+          effectiveCost: S.optional(S.NullOr(S.Number).pipe(T.Body("EffectiveCost"))),
+          listCost: S.optional(S.NullOr(S.Number).pipe(T.Body("ListCost"))),
+          listUnitPrice: S.optional(S.NullOr(S.Number).pipe(T.Body("ListUnitPrice"))),
+          pricingQuantity: S.optional(S.NullOr(S.Number).pipe(T.Body("PricingQuantity"))),
+          pricingUnit: S.optional(S.NullOr(S.String).pipe(T.Body("PricingUnit"))),
+          regionId: S.optional(S.NullOr(S.String).pipe(T.Body("RegionId"))),
+          regionName: S.optional(S.NullOr(S.String).pipe(T.Body("RegionName"))),
+          subAccountId: S.optional(S.NullOr(S.String).pipe(T.Body("SubAccountId"))),
+          subAccountName: S.optional(S.NullOr(S.String).pipe(T.Body("SubAccountName"))),
+          tags: S.optional(S.NullOr(__S(361, __c22, 9)).pipe(T.Body("Tags"))),
+          xBillableMetricName: S.optional(S.NullOr(S.String).pipe(T.Body("x_BillableMetricName"))),
+          xProductCategoryName: S.optional(
+            S.NullOr(S.String).pipe(T.Body("x_ProductCategoryName")),
+          ),
+          xProductFamilyId: S.optional(S.NullOr(S.String).pipe(T.Body("x_ProductFamilyId"))),
+          xProductFamilyName: S.optional(S.NullOr(S.String).pipe(T.Body("x_ProductFamilyName"))),
+          xZoneId: S.optional(S.NullOr(S.String).pipe(T.Body("x_ZoneId"))),
+          xZoneName: S.optional(S.NullOr(S.String).pipe(T.Body("x_ZoneName"))),
+        }),
+      ).annotate({ identifier: "UsageQueryAccountUsageV2ResultItem" });
+    case 11:
+      return S.Array(__S(362, __c22, 10));
+    case 12:
+      return S.suspend(() =>
+        __S(363, __c22, 11).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UsageQueryAccountUsageV2Response" });
+  }
+}
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2504,7 +2760,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "CreateSpendPolicyRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2522,14 +2778,14 @@ function __c23(j: number): any {
           balanceCents: S.Number.pipe(T.Body("balance_cents")),
           billingPeriodEnd: S.String.pipe(T.Body("billing_period_end")),
           billingPeriodStart: S.String.pipe(T.Body("billing_period_start")),
-          enforcement: __S(184, __c23, 0),
+          enforcement: __S(384, __c24, 0),
           evaluatedAt: S.String.pipe(T.Body("evaluated_at")),
           status: S.String,
         }),
       ).annotate({ identifier: "CreateSpendPolicyResponseCurrentState" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2543,12 +2799,12 @@ function __c24(j: number): any {
           productId: S.String.pipe(T.Body("product_id")),
           thresholdCents: S.Number.pipe(T.Body("threshold_cents")),
           version: S.Number,
-          currentState: S.optional(S.NullOr(__S(185, __c23, 1)).pipe(T.Body("current_state"))),
+          currentState: S.optional(S.NullOr(__S(385, __c24, 1)).pipe(T.Body("current_state"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSpendPolicyResponse" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2566,7 +2822,7 @@ function __c25(j: number): any {
       });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2592,7 +2848,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "DeleteSpendPolicyResponse" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2609,13 +2865,13 @@ function __c27(j: number): any {
         S.Struct({
           alreadyPaid: S.optional(S.NullOr(S.Number).pipe(T.Body("already_paid"))),
           badDebtStatus: S.optional(S.NullOr(S.String).pipe(T.Body("bad_debt_status"))),
-          invoices: S.optional(S.NullOr(__S(225, __c28, 1))),
+          invoices: S.optional(S.NullOr(__S(465, __c29, 1))),
           totalDebtAmount: S.optional(S.NullOr(S.Number).pipe(T.Body("total_debt_amount"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetBadDebtResponse" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2638,10 +2894,10 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "GetBadDebtResponseInvoicesItem" });
     case 1:
-      return S.Array(__S(224, __c28, 0));
+      return S.Array(__S(464, __c29, 0));
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2672,7 +2928,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GetCreditResponse" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2684,7 +2940,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "GetProfileRequest" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2697,12 +2953,12 @@ function __c31(j: number): any {
     case 1:
       return S.Record(S.String, S.Unknown);
     case 2:
-      return S.Array(__S(249, __c31, 1));
+      return S.Array(__S(513, __c32, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
-          components: S.optional(S.NullOr(__S(250, __c31, 2))),
+          components: S.optional(S.NullOr(__S(514, __c32, 2))),
           currency: S.optional(S.NullOr(S.String)),
           publicName: S.optional(S.NullOr(S.String).pipe(T.Body("public_name"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),

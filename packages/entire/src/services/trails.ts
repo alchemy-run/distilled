@@ -33,6 +33,8 @@ export interface ChangeRowsResolveRequest {
   /** Change numbers to resolve; numbers that do not exist in this repository are treated as unknown */
   numbers: ChangeRowsResolveRequestNumbersList | null;
 }
+/** The Trail's own status, not the Change's */
+export type TrailResolvedRowParentStatus = "open" | "closed";
 export interface TrailResolvedRowParent {
   /** Stored Trail body, cut to a fixed number of characters */
   body: string;
@@ -40,6 +42,8 @@ export interface TrailResolvedRowParent {
   id: string;
   /** Project-local Trail number, not the repository Change number */
   number: number;
+  /** The Trail's own status, not the Change's */
+  status: TrailResolvedRowParentStatus;
   title: string;
 }
 export interface TrailResolvedRow {
@@ -60,6 +64,8 @@ export type CreateChangeRequestStatus = "open" | "closed";
 export interface CreateChangeRequest {
   /** Repo id: placement ULID or public repo_<group ULID> */
   repo_id: string;
+  /** Whether the new Change merges by itself once its blocking gates pass. Omitted means the repository default: on in an opt_out repository when a person creates the Change, otherwise off. */
+  auto_merge?: boolean | undefined;
   base?: string | undefined;
   branch_action?: CreateChangeRequestBranchAction | (string & {}) | undefined;
   branch_name: string;
@@ -94,6 +100,7 @@ export interface ContributorIdentity {
   avatar_url: string | null;
   display_name: string | null;
   handles: ContributorIdentityHandlesList | null;
+  /** What sort of principal this is: account, forgeUser, gitAuthor, agent, automation, service_account, or unknown. Clients must tolerate values not listed here. */
   kind: string;
   /** The agent run that acted (GET .../runs/{id}). */
   run_id?: string | undefined;
@@ -103,6 +110,27 @@ export interface TrailAuthor {
   id: string;
   identity: ContributorIdentity;
   login: string | null;
+}
+export type TrailWriteJSONAutoMergeEnabledBy = TrailAuthor;
+/** requested when someone asked for it, repo_default when it came from the repository's opt_out policy. Null while off. */
+export type TrailWriteJSONAutoMergeSource = "requested" | "repo_default";
+export type TrailWriteJSONAutoMergeUnavailableReason =
+  | "not_rolled_out"
+  | "not_supported_for_github_repos"
+  | "policy_disabled"
+  | "gates_disabled"
+  | "no_blocking_gate"
+  | "not_open";
+export interface TrailWriteJSONAutoMerge {
+  /** Whether auto-merge can be switched on for this Change, apart from who asks. */
+  available: boolean;
+  /** Whether this Change merges by itself once its blocking gates pass. */
+  enabled: boolean;
+  enabled_at: string | null;
+  enabled_by: TrailAuthor;
+  /** requested when someone asked for it, repo_default when it came from the repository's opt_out policy. Null while off. */
+  source: TrailWriteJSONAutoMergeSource | null;
+  unavailable_reason: TrailWriteJSONAutoMergeUnavailableReason | null;
 }
 export interface TrailBodyDocumentJSON {
   content_json: unknown;
@@ -141,6 +169,7 @@ export interface TrailReviewer {
 export type TrailWriteJSONReviewersList = Array<TrailReviewer>;
 export interface TrailWriteJSON {
   author: TrailAuthor;
+  auto_merge: TrailWriteJSONAutoMerge;
   base: string;
   body_document: TrailBodyDocumentJSON;
   branch: string | null;
@@ -191,6 +220,8 @@ export interface CreateTrailBySlugRequest {
   owner: string;
   /** Repo name */
   repo: string;
+  /** Whether the new Change merges by itself once its blocking gates pass. Omitted means the repository default: on in an opt_out repository when a person creates the Change, otherwise off. */
+  auto_merge?: boolean | undefined;
   base?: string | undefined;
   branch_action?: CreateTrailBySlugRequestBranchAction | (string & {}) | undefined;
   branch_name: string;
@@ -230,6 +261,11 @@ export interface TrailActionAvailability {
   reason: string | null;
   state: TrailActionAvailabilityState;
 }
+export type TrailDetailResponseActionsSetAutoMergeState = "enabled" | "blocked" | "unavailable";
+export interface TrailDetailResponseActionsSetAutoMerge {
+  reason: string | null;
+  state: TrailDetailResponseActionsSetAutoMergeState;
+}
 export interface TrailDetailResponseActions {
   approve: TrailActionAvailability;
   create_ci_pr: TrailActionAvailability;
@@ -237,6 +273,7 @@ export interface TrailDetailResponseActions {
   merge: TrailActionAvailability;
   merge_with_bypass: TrailActionAvailability;
   restore_branch: TrailActionAvailability;
+  set_auto_merge: TrailDetailResponseActionsSetAutoMerge;
   update_branch: TrailActionAvailability;
 }
 export interface TrailAgentRefJSONPreset {
@@ -342,6 +379,27 @@ export interface TrailAgentJSON {
 }
 /** Saved agents with a run on this Change, apart from the repository runners' monitors: each one's latest run, its signal's readings and who it is. */
 export type TrailDetailResponseAgentsList = Array<TrailAgentJSON>;
+export type TrailDetailResponseAutoMergeEnabledBy = TrailAuthor;
+/** requested when someone asked for it, repo_default when it came from the repository's opt_out policy. Null while off. */
+export type TrailDetailResponseAutoMergeSource = "requested" | "repo_default";
+export type TrailDetailResponseAutoMergeUnavailableReason =
+  | "not_rolled_out"
+  | "not_supported_for_github_repos"
+  | "policy_disabled"
+  | "gates_disabled"
+  | "no_blocking_gate"
+  | "not_open";
+export interface TrailDetailResponseAutoMerge {
+  /** Whether auto-merge can be switched on for this Change, apart from who asks. */
+  available: boolean;
+  /** Whether this Change merges by itself once its blocking gates pass. */
+  enabled: boolean;
+  enabled_at: string | null;
+  enabled_by: TrailAuthor;
+  /** requested when someone asked for it, repo_default when it came from the repository's opt_out policy. Null while off. */
+  source: TrailDetailResponseAutoMergeSource | null;
+  unavailable_reason: TrailDetailResponseAutoMergeUnavailableReason | null;
+}
 /** Observed availability of the associated branch. Unknown is not a deletion; original_branch is a historical name, not proof of a live branch. */
 export type TrailDetailResponseBranchState = "present" | "deleted" | "unlinked" | "unknown";
 /** Current code evidence: present means commits ahead of base, none means a confirmed zero or an indexed base tip equal to the displayed head when comparison is unavailable, unknown means no usable evidence for a Change that tracks a branch. not_applicable means no live comparison exists (merged, closed or unlinked); terminal history uses frozen snapshot refs. */
@@ -394,6 +452,8 @@ export interface TrailDetailResponseDeployments {
 }
 /** Pending means linked PR metadata reports a terminal transition not yet applied to this Change, or the linked PR's head branch was deleted. Settled means no such observed transition, not a guarantee that all webhooks have arrived. */
 export type TrailDetailResponseLifecycleSync = "settled" | "pending";
+/** The repository's auto-merge policy: disabled, opt_in (Changes start with auto-merge off), or opt_out (Changes a person creates start with it on). */
+export type TrailMergeabilityResponseAutoMergePolicy = "disabled" | "opt_in" | "opt_out";
 /** available means a complete read, including an empty list; unavailable means missing or failed evidence; not_applicable means no applicable CI evidence. */
 export type TrailMergeabilityResponseChecksAvailability =
   | "available"
@@ -409,6 +469,8 @@ export interface CheckRunStep {
 export type TrailCheckRunJSONStepsList = Array<CheckRunStep>;
 export interface TrailCheckRunJSON {
   app_name: string | null;
+  /** True for a GitHub commit status rather than a check run. The checks gate counts one only when required_checks names it. */
+  commit_status?: boolean | undefined;
   completed_at: string | null;
   conclusion: string | null;
   details_url: string | null;
@@ -425,8 +487,12 @@ export interface TrailMergeabilityResponseChecks {
   availability: TrailMergeabilityResponseChecksAvailability;
   runs: TrailMergeabilityResponseChecksRunsList | null;
 }
-/** Provider conflict verdict for headSha; mergeable requires clean, independently of gates and CI evidence. The merge action is blocked only by conflicting: an unknown verdict leaves conflicts to the forge's merge. */
-export type TrailMergeabilityResponseConflictStatus = "clean" | "conflicting" | "unknown";
+/** Provider conflict verdict for headSha; mergeable requires clean, independently of gates and CI evidence. The merge action is blocked only by conflicting: an unknown or pending verdict leaves conflicts to the forge's merge. pending means the forge has not answered for headSha yet and is expected to soon: read again shortly. It turns into clean, conflicting or unknown. */
+export type TrailMergeabilityResponseConflictStatus =
+  | "clean"
+  | "conflicting"
+  | "unknown"
+  | "pending";
 export interface TrailMergeabilityResponseForgeMergeBlock {
   /** Open set: review_required means GitHub needs an approving review; changes_requested means a GitHub reviewer requested changes; checks_pending means a required check on headSha has not finished; blocked means GitHub reports the merge as blocked without naming a readable rule. Unknown future values must be tolerated. */
   reason: string;
@@ -478,12 +544,14 @@ export type TrailMergeabilityResponseGatesList = Array<GateResult>;
 export interface TrailMergeabilityResponse {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
+  /** The repository's auto-merge policy: disabled, opt_in (Changes start with auto-merge off), or opt_out (Changes a person creates start with it on). */
+  auto_merge_policy: TrailMergeabilityResponseAutoMergePolicy;
   behind_by: number;
   /** Effective bypass policy for this response. When readiness is unavailable, nobody is a fail-closed fallback, not the saved repository setting; merge actions remain unavailable. */
   bypass_policy: string;
   checks: TrailMergeabilityResponseChecks;
   comparison_status: string;
-  /** Provider conflict verdict for headSha; mergeable requires clean, independently of gates and CI evidence. The merge action is blocked only by conflicting: an unknown verdict leaves conflicts to the forge's merge. */
+  /** Provider conflict verdict for headSha; mergeable requires clean, independently of gates and CI evidence. The merge action is blocked only by conflicting: an unknown or pending verdict leaves conflicts to the forge's merge. pending means the forge has not answered for headSha yet and is expected to soon: read again shortly. It turns into clean, conflicting or unknown. */
   conflict_status: TrailMergeabilityResponseConflictStatus;
   /** Default for the merge request's deleteBranch option, i.e. the repository's delete-branch-on-merge setting; false means the setting is off. Null for a GitHub-backed repository, where entire-api never deletes the branch, and when readiness is unavailable. */
   delete_branch_on_merge: boolean | null;
@@ -566,6 +634,7 @@ export interface TrailDetailResponse {
   /** Saved agents with a run on this Change, apart from the repository runners' monitors: each one's latest run, its signal's readings and who it is. */
   agents: TrailDetailResponseAgentsList | null;
   author: TrailAuthor;
+  auto_merge: TrailDetailResponseAutoMerge;
   base: string;
   /** True when the base branch doesn't exist in the repository, so the Change can't be compared, gated or reviewed until someone pushes the base or changes the Change's base. False on a merged or closed Change. */
   base_missing: boolean;
@@ -635,6 +704,8 @@ export interface TrailStackResponse {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
   stack: TrailStackResponseStack;
+  /** True when the stack lookup failed, so a null stack does not mean the trail is in no stack. */
+  unavailable?: boolean | undefined;
 }
 export interface GetChangeStatsRequest {
   /** Repo id: placement ULID or public repo_<group ULID> */
@@ -751,6 +822,27 @@ export interface ListChangesRequest {
   /** Case-insensitive substring search over title, branch and original_branch. */
   q?: string | undefined;
 }
+export type TrailListItemAutoMergeEnabledBy = TrailAuthor;
+/** requested when someone asked for it, repo_default when it came from the repository's opt_out policy. Null while off. */
+export type TrailListItemAutoMergeSource = "requested" | "repo_default";
+export type TrailListItemAutoMergeUnavailableReason =
+  | "not_rolled_out"
+  | "not_supported_for_github_repos"
+  | "policy_disabled"
+  | "gates_disabled"
+  | "no_blocking_gate"
+  | "not_open";
+export interface TrailListItemAutoMerge {
+  /** Whether auto-merge can be switched on for this Change, apart from who asks. */
+  available: boolean;
+  /** Whether this Change merges by itself once its blocking gates pass. */
+  enabled: boolean;
+  enabled_at: string | null;
+  enabled_by: TrailAuthor;
+  /** requested when someone asked for it, repo_default when it came from the repository's opt_out policy. Null while off. */
+  source: TrailListItemAutoMergeSource | null;
+  unavailable_reason: TrailListItemAutoMergeUnavailableReason | null;
+}
 export type TrailListItemParentHost = "gh" | "et";
 export interface TrailListItemParent {
   host: TrailListItemParentHost;
@@ -772,6 +864,7 @@ export interface TrailListItemParent {
 export type TrailListItemReviewersList = Array<TrailReviewer>;
 export interface TrailListItem {
   author: TrailAuthor;
+  auto_merge: TrailListItemAutoMerge;
   base: string;
   branch: string | null;
   created_at: string;
@@ -877,6 +970,12 @@ export interface TrailRestoreBranchResponse {
   /** The commit the branch points at: the Trail's saved head */
   commit_sha: string;
 }
+export interface UpdateChangeRequestAutoMergeCase1 {
+  enabled: boolean;
+  [key: string]: unknown;
+}
+/** Switch auto-merge on or off. Send true or false, null for off, or the auto_merge object as a GET returns it: only enabled counts, the other fields are ignored, and an object without enabled is refused with 422. Switching on needs a person's own account, an open Change, and a repository where it is available; the caller becomes the account the merge is done for. Anyone with push permission can switch it off. */
+export type UpdateChangeRequestAutoMerge = boolean | UpdateChangeRequestAutoMergeCase1;
 export type UpdateChangeRequestStatus = "open" | "merged" | "closed";
 export interface UpdateChangeRequest {
   /** Repo id: placement ULID or public repo_<group ULID> */
@@ -885,6 +984,8 @@ export interface UpdateChangeRequest {
   number: string;
   /** Optimistic concurrency: a weak ETag (W/"<updatedAt>") from a prior read/write. If present, the request 412s when it no longer matches the trail's current ETag. Omit to apply unconditionally (backward-compatible default). */
   ifMatch?: string | undefined;
+  /** Switch auto-merge on or off. Send true or false, null for off, or the auto_merge object as a GET returns it: only enabled counts, the other fields are ignored, and an object without enabled is refused with 422. Switching on needs a person's own account, an open Change, and a repository where it is available; the caller becomes the account the merge is done for. Anyone with push permission can switch it off. */
+  auto_merge?: UpdateChangeRequestAutoMerge | null | undefined;
   base?: string | undefined;
   branch?: string | null | undefined;
   ready_for_review?: boolean | undefined;
@@ -913,6 +1014,9 @@ export interface TrailUpdateBranchResponse {
   /** Resulting Trail branch head SHA (also populated for fast-forward updates) */
   mergeCommitSha: string;
 }
+export type UpdateTrailBySlugRequestAutoMergeCase1 = UpdateChangeRequestAutoMergeCase1;
+/** Switch auto-merge on or off. Send true or false, null for off, or the auto_merge object as a GET returns it: only enabled counts, the other fields are ignored, and an object without enabled is refused with 422. Switching on needs a person's own account, an open Change, and a repository where it is available; the caller becomes the account the merge is done for. Anyone with push permission can switch it off. */
+export type UpdateTrailBySlugRequestAutoMerge = boolean | UpdateChangeRequestAutoMergeCase1;
 export type UpdateTrailBySlugRequestStatus = "open" | "merged" | "closed";
 export interface UpdateTrailBySlugRequest {
   host: string;
@@ -921,6 +1025,8 @@ export interface UpdateTrailBySlugRequest {
   number: string;
   /** Optimistic concurrency: a weak ETag (W/"<updatedAt>") from a prior read/write. If present, the request 412s when it no longer matches the trail's current ETag. Omit to apply unconditionally (backward-compatible default). */
   ifMatch?: string | undefined;
+  /** Switch auto-merge on or off. Send true or false, null for off, or the auto_merge object as a GET returns it: only enabled counts, the other fields are ignored, and an object without enabled is refused with 422. Switching on needs a person's own account, an open Change, and a repository where it is available; the caller becomes the account the merge is done for. Anyone with push permission can switch it off. */
+  auto_merge?: UpdateTrailBySlugRequestAutoMerge | null | undefined;
   base?: string | undefined;
   branch?: string | null | undefined;
   ready_for_review?: boolean | undefined;
@@ -1018,7 +1124,7 @@ export const createTrailCIPrBySlug: API.OperationMethod<
 }));
 
 export type DeleteChangeBranchError = EntireOpError;
-/** Delete a merged native Change's branch at its saved head Answers 204 once the branch is gone, including a branch that was already gone. Open and draft Trails based on the branch are first moved to the base the Trail was merged into, as the caller. A kept branch answers 409 with `code` set to why: moved, protected, default_branch, stacked (a Trail based on it could not be moved) or base; a branch name another Trail has taken answers 409 with `code` branch_claimed, and a merge still finishing 409 with merge_in_progress. A refusal answers 422 or 503 with `code` set to its reason. A branch state that could not be read, a move of a Trail based on it that failed, and any other storage failure carry `code` failed. */
+/** Delete a merged native Change's branch at its saved head Answers 204 once the branch is gone, including a branch that was already gone. Open and draft Trails based on the branch are first moved to the base the Trail was merged into, as the caller. A kept branch answers 409 with `code` set to why: branch_moved, branch_protected, default_branch, stacked (a Trail based on it could not be moved) or base; a branch name another Trail has taken answers 409 with `code` branch_claimed, and a merge still finishing 409 with merge_in_progress. A storage refusal or outage carries the same `code` as the other branch routes (unauthenticated, permission_denied, rate_limited, service_unavailable or provider_error). A branch state that could not be read and a move of a Trail based on it that failed carry `code` failed. */
 export const deleteChangeBranch: API.OperationMethod<
   DeleteChangeBranchRequest,
   DeleteChangeBranchResponse,
@@ -1218,7 +1324,7 @@ export const updateChange: API.OperationMethod<
 }));
 
 export type UpdateChangeBranchError = EntireOpError;
-/** Update a Change branch from its base Updates a Trail branch by merging its base branch into it. Native repositories need write access and an open Trail, and merge in repository storage with both tips fenced at their resolved SHAs. GitHub-backed repositories need only read access because the merge runs on GitHub as the caller; the new head arrives through the mirror sync. Content conflicts leave the branch unchanged and must be resolved manually. Failures carry a stable `code` and a sentence for people; a 4xx adds `detail` with the reason when there is one. 409: `branch_conflict` (resolve manually), `branch_moved` or `upstream_refused`. 422: `branch_not_found`, `merge_not_mergeable`, `invalid_request`, `no_linked_branch` or `trail_not_open`. 403: `merge_forbidden`. 401: `reconnect_required`, `credential_unavailable` or `unauthenticated`. 429: `rate_limited`, Entire limiting the caller; honour `Retry-After`. 503: `provider_rate_limited`, the code host limiting Entire (`Retry-After` is when its limit resets), `service_unavailable` (Entire's own services) or `repo_not_synced`. 502: `provider_error` or `comparison_unavailable`. */
+/** Update a Change branch from its base Updates a Trail branch by merging its base branch into it. Native repositories need write access and an open Trail, and merge in repository storage with both tips fenced at their resolved SHAs. GitHub-backed repositories need only read access because the merge runs on GitHub as the caller; the new head arrives through the mirror sync. Content conflicts leave the branch unchanged and must be resolved manually. Failures carry a stable `code` and a sentence for people; a 4xx adds `detail` with the reason when there is one. 409: `branch_conflict` (resolve manually), `branch_moved` or `upstream_refused`. 422: `branch_not_found`, `head_unresolved`, `merge_not_mergeable`, `invalid_request`, `no_linked_branch` or `trail_not_open`. 403: `merge_forbidden`. 401: `reconnect_required`, `credential_unavailable` or `unauthenticated`. 429: `rate_limited`, Entire limiting the caller; honour `Retry-After`. 503: `provider_rate_limited`, the code host limiting Entire (`Retry-After` is when its limit resets), `service_unavailable` (Entire's own services) or `repo_not_synced`. 502: `provider_error` or `comparison_unavailable`. */
 export const updateChangeBranch: API.OperationMethod<
   UpdateChangeBranchRequest,
   TrailUpdateBranchResponse,
@@ -1278,6 +1384,7 @@ function __c0(j: number): any {
           body_truncated: S.optional(S.Boolean),
           id: S.String,
           number: S.Number,
+          status: S.String,
           title: S.String,
         }),
       ).annotate({ identifier: "TrailResolvedRowParent" });
@@ -1307,6 +1414,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           repo_id: S.String.pipe(T.Label()),
+          auto_merge: S.optional(S.Boolean),
           base: S.optional(S.String),
           branch_action: S.optional(S.String),
           branch_name: S.String,
@@ -1323,6 +1431,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           author: __S(133, __c4, 5),
+          auto_merge: __S(134, __c4, 6),
           base: S.String,
           body_document: __S(96, __c3, 0),
           branch: S.NullOr(S.String),
@@ -1335,9 +1444,9 @@ function __c2(j: number): any {
           merged_base: S.optional(S.String),
           number: S.Number,
           original_branch: S.NullOr(S.String),
-          parent: S.optional(__S(134, __c4, 6)),
+          parent: S.optional(__S(135, __c4, 7)),
           ready_for_review: S.Boolean,
-          reviewers: S.NullOr(__S(136, __c4, 8)),
+          reviewers: S.NullOr(__S(137, __c4, 9)),
           status: S.String,
           title: S.String,
           updated_at: S.String,
@@ -1422,6 +1531,17 @@ function __c4(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
+          available: S.Boolean,
+          enabled: S.Boolean,
+          enabled_at: S.NullOr(S.String),
+          enabled_by: __S(133, __c4, 5),
+          source: S.NullOr(S.String),
+          unavailable_reason: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "TrailWriteJSONAutoMerge" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
           host: S.String,
           id: S.String,
           jurisdiction: S.String,
@@ -1433,7 +1553,7 @@ function __c4(j: number): any {
           url: S.optional(S.String),
         }),
       ).annotate({ identifier: "TrailWriteJSONParent" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           actor_account_id: S.optional(S.String),
@@ -1443,8 +1563,8 @@ function __c4(j: number): any {
           status: S.String,
         }),
       ).annotate({ identifier: "TrailReviewer" });
-    case 8:
-      return S.Array(__S(135, __c4, 7));
+    case 9:
+      return S.Array(__S(136, __c4, 8));
   }
 }
 function __c5(j: number): any {
@@ -1501,6 +1621,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           author: __S(133, __c4, 5),
+          auto_merge: __S(134, __c4, 6),
           base: S.String,
           branch: S.NullOr(S.String),
           created_at: S.String,
@@ -1511,9 +1632,9 @@ function __c7(j: number): any {
           merged_base: S.optional(S.String),
           number: S.Number,
           original_branch: S.NullOr(S.String),
-          parent: S.optional(__S(134, __c4, 6)),
+          parent: S.optional(__S(135, __c4, 7)),
           ready_for_review: S.Boolean,
-          reviewers: S.NullOr(__S(136, __c4, 8)),
+          reviewers: S.NullOr(__S(137, __c4, 9)),
           status: S.String,
           title: S.String,
           updated_at: S.String,
@@ -1593,6 +1714,7 @@ function __c10(j: number): any {
           repo_id: S.String.pipe(T.Label()),
           number: S.String.pipe(T.Label()),
           ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+          auto_merge: S.optional(S.NullOr(S.Unknown)),
           base: S.optional(S.String),
           branch: S.optional(S.NullOr(S.String)),
           ready_for_review: S.optional(S.Boolean),
@@ -1657,6 +1779,7 @@ function __c13(j: number): any {
           repo: S.String.pipe(T.Label()),
           number: S.String.pipe(T.Label()),
           ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+          auto_merge: S.optional(S.NullOr(S.Unknown)),
           base: S.optional(S.String),
           branch: S.optional(S.NullOr(S.String)),
           ready_for_review: S.optional(S.Boolean),
@@ -1708,6 +1831,7 @@ function __c16(j: number): any {
           host: S.String.pipe(T.Label()),
           owner: S.String.pipe(T.Label()),
           repo: S.String.pipe(T.Label()),
+          auto_merge: S.optional(S.Boolean),
           base: S.optional(S.String),
           branch_action: S.optional(S.String),
           branch_name: S.String,
@@ -1788,6 +1912,7 @@ function __c20(j: number): any {
           merge: __S(640, __c20, 0),
           merge_with_bypass: __S(640, __c20, 0),
           restore_branch: __S(640, __c20, 0),
+          set_auto_merge: __S(640, __c20, 0),
           update_branch: __S(640, __c20, 0),
         }),
       ).annotate({ identifier: "TrailDetailResponseActions" });
@@ -1939,6 +2064,7 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           app_name: S.NullOr(S.String),
+          commit_status: S.optional(S.Boolean),
           completed_at: S.NullOr(S.String),
           conclusion: S.NullOr(S.String),
           details_url: S.NullOr(S.String),
@@ -2007,6 +2133,7 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          auto_merge_policy: S.String,
           behind_by: S.Number,
           bypass_policy: S.String,
           checks: __S(661, __c20, 21),
@@ -2093,6 +2220,7 @@ function __c21(j: number): any {
           actions: __S(641, __c20, 1),
           agents: S.NullOr(__S(652, __c20, 12)),
           author: __S(133, __c4, 5),
+          auto_merge: __S(134, __c4, 6),
           base: S.String,
           base_missing: S.Boolean,
           base_sha: S.NullOr(S.String),
@@ -2116,9 +2244,9 @@ function __c21(j: number): any {
           monitors: S.NullOr(__S(672, __c21, 0)),
           number: S.Number,
           original_branch: S.NullOr(S.String),
-          parent: S.optional(__S(134, __c4, 6)),
+          parent: S.optional(__S(135, __c4, 7)),
           ready_for_review: S.Boolean,
-          reviewers: S.NullOr(__S(136, __c4, 8)),
+          reviewers: S.NullOr(__S(137, __c4, 9)),
           runners: S.NullOr(__S(674, __c21, 2)),
           status: S.String,
           title: S.String,
@@ -2175,6 +2303,7 @@ function __c23(j: number): any {
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
           stack: __S(739, __c23, 3),
+          unavailable: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "TrailStackResponse" });
   }

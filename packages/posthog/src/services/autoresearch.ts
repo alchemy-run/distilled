@@ -84,6 +84,14 @@ export type AutoresearchPipelineTargetDefinition =
 export type ResearchIntervalDaysEnum = 7 | 14 | 30 | 60 | 90;
 /** * `explore` - Explore * `maintain` - Maintain */
 export type TrainingPhaseEnum = "explore" | "maintain";
+/** * `search` - Search * `refresh` - Refresh * `waiting_for_outcomes` - Waiting for outcomes * `needs_attention` - Needs attention */
+export type AutoresearchPipelineResearchModeEnum =
+  | "search"
+  | "refresh"
+  | "waiting_for_outcomes"
+  | "needs_attention";
+/** * `backend` - Backend * `agent` - Agent * `person` - Person */
+export type AutoresearchPipelineResearchModeSourceEnum = "backend" | "agent" | "person";
 /** * `draft` - Draft * `bootstrapping` - Bootstrapping * `running` - Running * `converged` - Converged * `paused` - Paused * `archived` - Archived */
 export type AutoresearchPipelineStatusEnum =
   | "draft"
@@ -222,6 +230,14 @@ export interface AutoresearchPipeline {
   next_research_at: string | null;
   /** How many research runs in a row failed, when they push next_research_at back. From the second failed run, each failure doubles the gap to the next scheduled run, up to 28 days. A completed run ends the backoff. Null when the schedule is not backing off. */
   research_backoff_failed_runs: number | null;
+  /** What the next scheduled research run is. search: the agent's full search, on the explore and maintain schedule. refresh: a run that only refits the champion on fresh data, with 1 iteration, every research_interval_days. waiting_for_outcomes: no scheduled research until the champion has realized results. needs_attention: no scheduled research until a person looks. In every mode a live pipeline keeps scoring, and a champion that cannot score still gets a rescue run. * `search` - Search * `refresh` - Refresh * `waiting_for_outcomes` - Waiting for outcomes * `needs_attention` - Needs attention */
+  research_mode: AutoresearchPipelineResearchModeEnum;
+  /** Who set research_mode: agent (a training run's verdict, which the backend's evidence supported), backend (PostHog moved the pipeline back to search) or person. Null until the mode first changes. * `backend` - Backend * `agent` - Agent * `person` - Person */
+  research_mode_source: AutoresearchPipelineResearchModeSourceEnum | null;
+  /** Why research_mode was set: the agent's verdict reason, or the backend's reason for moving back to search. Null when a person set it, or before the mode first changed. */
+  research_mode_reason: string | null;
+  /** When research_mode last changed. Null before the mode first changed. */
+  research_mode_changed_at: string | null;
   /** Why the best model of the newest completed training run did not go live, for example a failed fit or a failed scorability check. Set only while the pipeline is bootstrapping with no champion. */
   not_promoted_reason: string | null;
   /** Target AUC threshold. Training stops early if this score is reached. */
@@ -346,12 +362,13 @@ export interface AutoresearchTrainingRunsStopCreateRequest {
 }
 /** * `pending` - Pending * `running` - Running * `completed` - Completed * `failed` - Failed */
 export type ZendeskImportJobStatusEnum = "pending" | "running" | "completed" | "failed";
-/** * `explore` - Explore * `scheduled` - Scheduled * `rescue` - Rescue * `manual` - Manual */
+/** * `explore` - Explore * `scheduled` - Scheduled * `rescue` - Rescue * `manual` - Manual * `refresh` - Refresh */
 export type AutoresearchTrainingRunKickoffReasonEnum =
   | "explore"
   | "scheduled"
   | "rescue"
-  | "manual";
+  | "manual"
+  | "refresh";
 /** One iteration referenced from a run summary's ladder or dead-ends list. */
 export interface TrainingRunSummaryLadderItem {
   /** Iteration index this entry refers to. */
@@ -456,7 +473,7 @@ export interface AutoresearchTrainingRun {
   task_url: string | null;
   /** Run status: pending, running, completed, or failed. * `pending` - Pending * `running` - Running * `completed` - Completed * `failed` - Failed */
   status: ZendeskImportJobStatusEnum;
-  /** Why the run started: explore (the first burst of daily runs), scheduled (the research interval), rescue (the champion cannot score) or manual (a person or an agent asked). Null for older runs. * `explore` - Explore * `scheduled` - Scheduled * `rescue` - Rescue * `manual` - Manual */
+  /** Why the run started: explore (the first burst of daily runs), scheduled (the research interval), refresh (the pipeline's research mode is refresh, so the run only refits the champion), rescue (the champion cannot score) or manual (a person or an agent asked). Null for older runs. * `explore` - Explore * `scheduled` - Scheduled * `rescue` - Rescue * `manual` - Manual * `refresh` - Refresh */
   kickoff_reason: AutoresearchTrainingRunKickoffReasonEnum | null;
   /** Runtime that drove the training agent, 'claude' or 'codex'. Null for older runs and runs with no task. */
   agent_runtime_adapter: string | null;
@@ -480,12 +497,14 @@ export interface AutoresearchTrainingRun {
   headline: string | null;
   /** Short plain-language next steps for people, at most 5. Null if not written. */
   next_steps: AutoresearchTrainingRunNextStepsList | null;
-  /** The training agent's advice on what the pipeline's research should do next: continue, refresh_only, wait_for_outcomes or needs_attention. Evidence only; it does not change the schedule. Null when the agent gave none. * `continue` - Continue * `refresh_only` - Refresh only * `wait_for_outcomes` - Wait for outcomes * `needs_attention` - Needs attention */
+  /** The training agent's advice on what the pipeline's research should do next: continue, refresh_only, wait_for_outcomes or needs_attention. Advice: completion applies it to the pipeline's research mode only when the backend's evidence supports it (see verdict_applied). Null when the agent gave none. * `continue` - Continue * `refresh_only` - Refresh only * `wait_for_outcomes` - Wait for outcomes * `needs_attention` - Needs attention */
   verdict: AutoresearchTrainingRunVerdictEnum | null;
   /** The agent's short reason for its verdict. Null when the agent gave none. */
   verdict_reason: string | null;
   /** Days until the next research run, as the agent suggested it. Advice only. Null when not given. */
   verdict_next_run_in_days: number | null;
+  /** Whether completion applied the verdict to the pipeline's research mode. False when the run was started by hand or by an external agent (advice only), when a person set the mode, or when the backend's evidence did not support the verdict. Null when the run has no verdict, or completed before verdicts were applied. */
+  verdict_applied: boolean | null;
   /** Facts the backend computed about the pipeline's research when this run completed. Null until the run completes, and for runs completed before the evidence existed or whose evidence could not be computed. */
   research_evidence: AutoresearchResearchEvidence | null;
   /** Per-iteration breakdown -- every recipe the agent tried this run, kept or discarded, with its model spec, holdout/train AUC, and one-line rationale. Ordered by iteration_number. */
@@ -654,6 +673,8 @@ export interface CreateAutoresearchRequest {
   agent_model?: string | null | undefined;
   /** Reasoning effort for the training agent, such as 'low', 'medium' or 'high'. It must be one the model supports, and without agent_model it is checked against the default model. Null or omitted uses the autoresearch default, medium. Higher effort costs more per training run. */
   agent_reasoning_effort?: string | null | undefined;
+  /** Update only. What the next scheduled research run is: 'search' (the agent's full search, which costs a full run of iterations_per_run), 'refresh' (only refit the current model on fresh data, 1 iteration per run) or 'needs_attention' (no scheduled research until a person changes it). 'waiting_for_outcomes' cannot be set by a person. A mode you set is never changed by the agent or by PostHog, except that 'search' hands the choice back to the agent's verdicts from the next run. * `search` - Search * `refresh` - Refresh * `waiting_for_outcomes` - Waiting for outcomes * `needs_attention` - Needs attention */
+  research_mode?: AutoresearchPipelineResearchModeEnum | (string & {}) | undefined;
   /** Target AUC threshold (0-1). Training stops early if reached. Default: 0.75. */
   success_auc?: number | null | undefined;
   /** Stop training if no improvement in this many consecutive iterations (at least 1). Default: 10. */
@@ -836,7 +857,7 @@ export interface CreateAutoresearchTrainingRunsCompleteRequest {
   next_steps?: CreateAutoresearchTrainingRunsCompleteRequestNextStepsList | null | undefined;
   /** Short id of the report notebook you built for this run. Stored in the run summary only if the notebook exists in this project; an unknown id is dropped and does not fail the completion. */
   report_notebook_short_id?: string | undefined;
-  /** Your advice on what this pipeline's research should do next: 'continue' (the search still finds gains or has more to try), 'refresh_only' (the search is finished; keep the model fresh with retrains), 'wait_for_outcomes' (nothing more can be learned until realized results arrive) or 'needs_attention' (the data or the definition has a problem that training cannot fix). The backend treats it as evidence and checks it against its own data. An unknown value is dropped and does not fail the completion. * `continue` - Continue * `refresh_only` - Refresh only * `wait_for_outcomes` - Wait for outcomes * `needs_attention` - Needs attention */
+  /** Your advice on what this pipeline's research should do next: 'continue' (the search still finds gains or has more to try), 'refresh_only' (the search is finished; keep the model fresh with retrains), 'wait_for_outcomes' (nothing more can be learned until realized results arrive) or 'needs_attention' (the data or the definition has a problem that training cannot fix). The backend checks it against its own data and sets the pipeline's research mode only when the data supports it, and never on a run started by hand or by an external agent. An unknown value is dropped and does not fail the completion. * `continue` - Continue * `refresh_only` - Refresh only * `wait_for_outcomes` - Wait for outcomes * `needs_attention` - Needs attention */
   verdict?: AutoresearchTrainingRunVerdictEnum | (string & {}) | null | undefined;
   /** One or two plain sentences on why you chose the verdict, at most 300 characters. Longer text is cut, not rejected. Ignored without a verdict. */
   verdict_reason?: string | null | undefined;
@@ -1031,8 +1052,8 @@ export interface GetAutoresearchLimitRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
 }
-/** * `project` - Project * `default` - Default * `code` - Code */
-export type LimitSourceEnum = "project" | "default" | "code";
+/** * `project` - Project * `default` - Default * `code` - Code * `project_setting` - Project Setting */
+export type LimitSourceEnum = "project" | "default" | "code" | "project_setting";
 export interface ProjectLimits {
   /** The project's daily limit of sandbox training runs, across all its pipelines. 0 means training is turned off. */
   max_training_runs_per_day: number;
@@ -1052,13 +1073,13 @@ export interface ProjectLimits {
   training_spend_usd: number;
   /** When training_spend_usd resets to 0: the start of the next UTC calendar month. */
   training_spend_resets_at: string;
-  /** Where max_training_runs_per_day comes from. project: an override for this project. default: the fleet-wide default. code: the built-in default, because no override is set or no override was readable. * `project` - Project * `default` - Default * `code` - Code */
+  /** Where max_training_runs_per_day comes from. project: an override for this project. default: the fleet-wide default. code: the built-in default, because no override is set or no override was readable. project_setting: the training spend cap this project chose, below the staff ceiling. * `project` - Project * `default` - Default * `code` - Code * `project_setting` - Project Setting */
   max_training_runs_per_day_source: LimitSourceEnum;
-  /** Where max_iterations_per_run comes from. project: an override for this project. default: the fleet-wide default. code: the built-in default, because no override is set or no override was readable. * `project` - Project * `default` - Default * `code` - Code */
+  /** Where max_iterations_per_run comes from. project: an override for this project. default: the fleet-wide default. code: the built-in default, because no override is set or no override was readable. project_setting: the training spend cap this project chose, below the staff ceiling. * `project` - Project * `default` - Default * `code` - Code * `project_setting` - Project Setting */
   max_iterations_per_run_source: LimitSourceEnum;
-  /** Where max_live_pipelines comes from. project: an override for this project. default: the fleet-wide default. code: the built-in default, because no override is set or no override was readable. * `project` - Project * `default` - Default * `code` - Code */
+  /** Where max_live_pipelines comes from. project: an override for this project. default: the fleet-wide default. code: the built-in default, because no override is set or no override was readable. project_setting: the training spend cap this project chose, below the staff ceiling. * `project` - Project * `default` - Default * `code` - Code * `project_setting` - Project Setting */
   max_live_pipelines_source: LimitSourceEnum;
-  /** Where max_training_spend_usd_per_month comes from. project: an override for this project. default: the fleet-wide default. code: the built-in default, because no override is set or no override was readable. * `project` - Project * `default` - Default * `code` - Code */
+  /** Where max_training_spend_usd_per_month comes from. project: an override for this project. default: the fleet-wide default. code: the built-in default, because no override is set or no override was readable. project_setting: the training spend cap this project chose, below the staff ceiling. * `project` - Project * `default` - Default * `code` - Code * `project_setting` - Project Setting */
   max_training_spend_usd_per_month_source: LimitSourceEnum;
 }
 export interface GetAutoresearchModelRequest {
@@ -1510,6 +1531,8 @@ export interface UpdateAutoresearchRequest {
   agent_model?: string | null | undefined;
   /** Reasoning effort for the training agent, such as 'low', 'medium' or 'high'. It must be one the model supports, and without agent_model it is checked against the default model. Null or omitted uses the autoresearch default, medium. Higher effort costs more per training run. */
   agent_reasoning_effort?: string | null | undefined;
+  /** Update only. What the next scheduled research run is: 'search' (the agent's full search, which costs a full run of iterations_per_run), 'refresh' (only refit the current model on fresh data, 1 iteration per run) or 'needs_attention' (no scheduled research until a person changes it). 'waiting_for_outcomes' cannot be set by a person. A mode you set is never changed by the agent or by PostHog, except that 'search' hands the choice back to the agent's verdicts from the next run. * `search` - Search * `refresh` - Refresh * `waiting_for_outcomes` - Waiting for outcomes * `needs_attention` - Needs attention */
+  research_mode?: AutoresearchPipelineResearchModeEnum | (string & {}) | undefined;
   /** Target AUC threshold (0-1). Training stops early if reached. Default: 0.75. */
   success_auc?: number | null | undefined;
   /** Stop training if no improvement in this many consecutive iterations (at least 1). Default: 10. */
@@ -1568,6 +1591,8 @@ export interface UpdateAutoresearchPartialRequest {
   agent_model?: string | null | undefined;
   /** Reasoning effort for the training agent, such as 'low', 'medium' or 'high'. It must be one the model supports, and without agent_model it is checked against the default model. Null or omitted uses the autoresearch default, medium. Higher effort costs more per training run. */
   agent_reasoning_effort?: string | null | undefined;
+  /** Update only. What the next scheduled research run is: 'search' (the agent's full search, which costs a full run of iterations_per_run), 'refresh' (only refit the current model on fresh data, 1 iteration per run) or 'needs_attention' (no scheduled research until a person changes it). 'waiting_for_outcomes' cannot be set by a person. A mode you set is never changed by the agent or by PostHog, except that 'search' hands the choice back to the agent's verdicts from the next run. * `search` - Search * `refresh` - Refresh * `waiting_for_outcomes` - Waiting for outcomes * `needs_attention` - Needs attention */
+  research_mode?: AutoresearchPipelineResearchModeEnum | (string & {}) | undefined;
   /** Target AUC threshold (0-1). Training stops early if reached. Default: 0.75. */
   success_auc?: number | null | undefined;
   /** Stop training if no improvement in this many consecutive iterations (at least 1). Default: 10. */
@@ -2393,6 +2418,7 @@ function __c4(j: number): any {
           research_interval_days: S.optional(S.NullOr(S.Number)),
           agent_model: S.optional(S.NullOr(S.String)),
           agent_reasoning_effort: S.optional(S.NullOr(S.String)),
+          research_mode: S.optional(S.String),
           success_auc: S.optional(S.NullOr(S.Number)),
           plateau_iterations: S.optional(S.Number),
           output_person_property: S.optional(S.String),
@@ -3112,6 +3138,10 @@ function __c29(j: number): any {
           training_phase: S.String,
           next_research_at: S.NullOr(S.String),
           research_backoff_failed_runs: S.NullOr(S.Number),
+          research_mode: S.String,
+          research_mode_source: S.NullOr(S.String),
+          research_mode_reason: S.NullOr(S.String),
+          research_mode_changed_at: S.NullOr(S.String),
           not_promoted_reason: S.NullOr(S.String),
           success_auc: S.optional(S.NullOr(S.Number)),
           plateau_iterations: S.optional(S.Number),
@@ -3447,6 +3477,7 @@ function __c40(j: number): any {
           research_interval_days: S.optional(S.NullOr(S.Number)),
           agent_model: S.optional(S.NullOr(S.String)),
           agent_reasoning_effort: S.optional(S.NullOr(S.String)),
+          research_mode: S.optional(S.String),
           success_auc: S.optional(S.NullOr(S.Number)),
           plateau_iterations: S.optional(S.Number),
           output_person_property: S.optional(S.String),
@@ -3501,6 +3532,7 @@ function __c42(j: number): any {
           research_interval_days: S.optional(S.NullOr(S.Number)),
           agent_model: S.optional(S.NullOr(S.String)),
           agent_reasoning_effort: S.optional(S.NullOr(S.String)),
+          research_mode: S.optional(S.String),
           success_auc: S.optional(S.NullOr(S.Number)),
           plateau_iterations: S.optional(S.Number),
           output_person_property: S.optional(S.String),
@@ -3730,6 +3762,7 @@ function __c51(j: number): any {
           verdict: S.NullOr(S.String),
           verdict_reason: S.NullOr(S.String),
           verdict_next_run_in_days: S.NullOr(S.Number),
+          verdict_applied: S.NullOr(S.Boolean),
           research_evidence: S.NullOr(__S(816, __c51, 0)),
           iterations: __S(818, __c51, 2),
           error: S.String,

@@ -640,6 +640,12 @@ export interface AccountRecommendedAction {
 }
 /** DEPRECATED: Use the `GET /economic_intelligence?account_id={account_id}` endpoint instead. */
 export type AccountRecommendedActionsList = Array<AccountRecommendedAction>;
+export interface TeamReports {
+  /** How many team members report directly, with no manager in between. */
+  direct_count: number;
+  /** How many team members report at every level, directly or through a manager in between. */
+  total_count: number;
+}
 /** What the holder must do; new values may be added, so handle unknown actions gracefully */
 export type AccountRequiredActionAction =
   | "deposit_funds"
@@ -1067,12 +1073,14 @@ export interface Account {
   created_at: string;
   /** Distinct customers with a paid receipt at the account in the last 30 days, refreshed every few hours. Computed only on `retrieve` for callers with `stats:read` on the account; `null` otherwise, and when the count is unavailable. */
   customers_l30d: number | null;
+  /** When the account was deleted, as an ISO 8601 timestamp. `null` when the account is not deleted. */
+  deleted_at: string | null;
   /** Account promotional description. */
   description: string | null;
-  /** How many team members report to the business directly, with no manager above them. Present on single-account reads. */
-  direct_reports_count?: number | undefined;
   /** Whether Whop assembles and files dispute evidence for this account. Enabling it opts the account into the success fee charged on disputes it wins. */
   dispute_fighter_enabled: boolean;
+  /** Share of the account's paid receipts that were disputed, as a percentage (`1.0` is 1%). Computed only on `list` for callers with `stats:read` on the account, and `null` otherwise. */
+  dispute_rate: number | null;
   /** Whether Economic Intelligence is on for the account. It turns off automatically when its committed period ends. While it is off, the account can't activate an experiment or run a recommendation. */
   economic_intelligence: boolean;
   /** Account owner email address. */
@@ -1129,6 +1137,8 @@ export interface Account {
   product_tax_code: unknown | null;
   /** DEPRECATED: Use the `GET /economic_intelligence?account_id={account_id}` endpoint instead. */
   recommended_actions: AccountRecommendedActionsList | null;
+  /** How many team members report to the business, directly and at every level. Present on single-account reads. */
+  reports?: TeamReports | undefined;
   /** Whether authorized users must enable two-factor authentication. */
   require_2fa: boolean;
   required_actions: AccountRequiredActionsList | null;
@@ -1791,6 +1801,43 @@ export interface GetAccountPreferencesResponseAdsAgreement {
   /** Where the account's ads services agreement stands. */
   status: GetAccountPreferencesResponseAdsAgreementStatus;
 }
+/** The kind of business on the latest application. `null` until the account applies. */
+export type GetAccountPreferencesResponseAdsCertificationsItemBusinessType =
+  | "online_pharmacy"
+  | "pharmaceutical_manufacturer"
+  | "telehealth_provider";
+/** The certification this entry describes. */
+export type GetAccountPreferencesResponseAdsCertificationsItemCertificationType =
+  "prescription_drug_ads";
+/** Countries the latest application covers, as ISO 3166-1 alpha-2 codes. */
+export type GetAccountPreferencesResponseAdsCertificationsItemCountriesList = Array<string>;
+/** `not_started` until the account applies, `pending_information` while an application waits for answers, and `approved` once every field is answered. `denied` appears only on applications Whop closed. */
+export type GetAccountPreferencesResponseAdsCertificationsItemStatus =
+  | "not_started"
+  | "pending_information"
+  | "approved"
+  | "denied";
+export interface GetAccountPreferencesResponseAdsCertificationsItem {
+  /** The business name on the latest application. */
+  business_name: string | null;
+  /** The kind of business on the latest application. `null` until the account applies. */
+  business_type: GetAccountPreferencesResponseAdsCertificationsItemBusinessType | null;
+  /** The certification this entry describes. */
+  certification_type: GetAccountPreferencesResponseAdsCertificationsItemCertificationType;
+  /** Countries the latest application covers, as ISO 3166-1 alpha-2 codes. */
+  countries: GetAccountPreferencesResponseAdsCertificationsItemCountriesList;
+  /** Why the latest application was denied. `null` unless `status` is `denied`. */
+  denial_reason: string | null;
+  /** The latest application's request ID, prefixed `inrq_`. `null` until the account applies. */
+  request_id: string | null;
+  /** `not_started` until the account applies, `pending_information` while an application waits for answers, and `approved` once every field is answered. `denied` appears only on applications Whop closed. */
+  status: GetAccountPreferencesResponseAdsCertificationsItemStatus;
+  /** The LegitScript-certified website on the latest application. While the certification is approved, every ad on the account must link to this domain. */
+  url: string | null;
+}
+/** The account's advertising certifications, one entry per certification type Whop offers. Start an application by setting a type's `status` to `pending_information` via `PATCH`, then answer the fields it requests via `GET`/`PATCH /verifications/{id}`. The application is approved when every field is answered. */
+export type GetAccountPreferencesResponseAdsCertificationsList =
+  Array<GetAccountPreferencesResponseAdsCertificationsItem>;
 /** The funding source kind: a Whop balance or a saved card. */
 export type GetAccountPreferencesResponseAdsPaymentMethodsBackupType = "platform_balance" | "card";
 export interface GetAccountPreferencesResponseAdsPaymentMethodsBackup {
@@ -1931,6 +1978,50 @@ export type GetAccountPreferencesResponseFeedbackOptionsList =
   Array<GetAccountPreferencesResponseFeedbackOptionsItem>;
 /** The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `account` means the account is the merchant of record. */
 export type GetAccountPreferencesResponseMerchantOfRecord = "whop" | "pending" | "account";
+/** Size of the printed logo. */
+export type PosReceiptLogoSize = "small" | "medium" | "large";
+/** Black and white conversion of the logo. `shaded` keeps gray tones as dots. `sharp` prints each pixel black or white. */
+export type PosReceiptLogoStyle = "shaded" | "sharp";
+export interface PosReceiptLogo {
+  /** File ID of the uploaded logo, prefixed `file_`. `null` when the receipt prints the account logo. */
+  file_id: string | null;
+  /** Link to download the uploaded logo. `null` when the receipt prints the account logo. */
+  file_url: string | null;
+  /** Size of the printed logo. */
+  size: PosReceiptLogoSize;
+  /** Black and white conversion of the logo. `shaded` keeps gray tones as dots. `sharp` prints each pixel black or white. */
+  style: PosReceiptLogoStyle;
+}
+/** Width of the receipt paper. `null` when each register uses the width of its own printer. */
+export type PosReceiptPreferencesPaperWidth = "mm58" | "mm80";
+/** Destination of the QR code. `reviews` and `website` open the account's store page. `instagram`, `tiktok` and `x` open the profile in `value`. `custom` opens the HTTPS link in `value`. */
+export type PosReceiptQrCodeType = "reviews" | "website" | "instagram" | "tiktok" | "x" | "custom";
+export interface PosReceiptQrCode {
+  /** Text printed under the QR code, up to 40 characters. An empty string prints a default label for the `type`. */
+  label: string;
+  /** Destination of the QR code. `reviews` and `website` open the account's store page. `instagram`, `tiktok` and `x` open the profile in `value`. `custom` opens the HTTPS link in `value`. */
+  type: PosReceiptQrCodeType;
+  /** Social handle or HTTPS link that the QR code opens, up to 200 characters. Empty for `reviews` and `website`. */
+  value: string;
+}
+export type PosReceiptPreferencesQrCodesList = Array<PosReceiptQrCode>;
+export interface PosReceiptPreferences {
+  /** Message printed at the bottom of the receipt, up to 300 characters. An empty string prints no message. */
+  footer_message: string;
+  /** Message printed under the business name, up to 120 characters. An empty string prints no message. */
+  header_message: string;
+  /** Logo printed at the top of the receipt. `null` when the receipt prints no logo. */
+  logo: PosReceiptLogo | null;
+  /** Width of the receipt paper. `null` when each register uses the width of its own printer. */
+  paper_width: PosReceiptPreferencesPaperWidth | null;
+  /** Whether each register prints a receipt when a sale completes. `false` by default. */
+  print_after_sales: boolean;
+  qr_codes: PosReceiptPreferencesQrCodesList;
+  /** Return policy printed at the bottom of the receipt, up to 500 characters. An empty string prints no policy. */
+  return_policy: string;
+  /** Whether the receipt prints the business address. `false` by default. */
+  show_address: boolean;
+}
 /** Lowercase ISO currency code every new sale settles into, regardless of the plan's currency or what the buyer paid in. Sales converted this way carry an additional 0.5% FX fee. `null` when the account settles each sale in its plan's currency. */
 export type GetAccountPreferencesResponsePreferredSettlementCurrency =
   | "usd"
@@ -1943,6 +2034,8 @@ export type GetAccountPreferencesResponseSubscriptionFailureBehavior = "cancel" 
 export interface GetAccountPreferencesResponse {
   /** The account's Whop Ads services and payment authorization agreement. While `pending_signature`, campaign launch is blocked; sign by answering `requested_information` via `PATCH /verifications/{id}`. */
   ads_agreement: GetAccountPreferencesResponseAdsAgreement;
+  /** The account's advertising certifications, one entry per certification type Whop offers. Start an application by setting a type's `status` to `pending_information` via `PATCH`, then answer the fields it requests via `GET`/`PATCH /verifications/{id}`. The application is approved when every field is answered. */
+  ads_certifications: GetAccountPreferencesResponseAdsCertificationsList;
   /** How the account pays for Whop Ads spend. `primary` is charged first; `backup` covers the charge when the primary fails. `null` until ads billing has been configured. */
   ads_payment_methods: GetAccountPreferencesResponseAdsPaymentMethods | null;
   /** Lowercase ISO currency code, such as `usd` or `eur`, used to display ad spend and stats. Defaults to `usd`. */
@@ -1963,10 +2056,16 @@ export interface GetAccountPreferencesResponse {
   cards_auto_top_up: boolean;
   /** Whether Whop Card notifications reach this account's team. `true` by default, including when the account has no cards balance. Set it to `false` to stop every card email and push notification for the account -- application status, verification and action-required alerts, card-ready alerts, declines, large charges, and cashback summaries. Cardholder onboarding invitations still send, because they carry the only link an invited cardholder can onboard with. Requesting a card is rejected while notifications are off, since the request reaches nobody. Cards on personal accounts are unaffected. */
   cards_notifications: boolean;
-  /** Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released when the subaccount's balance is back to zero. Refunds on its subaccounts may also take them negative by up to this account's available balance. Once it is on, only Whop can turn it off. `null` when the account has no subaccounts. */
+  /** Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released back to this account when the subaccount's balance is back to zero. A reserve still held 180 days later is paid to the subaccount and never comes back to this account. The 180 days start when the subaccount went negative or when this was turned on, whichever is later. Refunds on its subaccounts may also take them negative by up to this account's available balance. Once it is on, only Whop can turn it off. `null` when the account has no subaccounts. */
   covers_subaccount_negative_balances: boolean | null;
   /** The saved customer tracking settings for the hosted tracking page and Element, with defaults applied. `null` until set; tracking is off unless `enabled` is `true`. */
   customer_tracking: CustomerTrackingPreferences | null;
+  /** Whether Whop has locked `dispute_alert_auto_refund_threshold_usd`, so the account cannot change it. */
+  dispute_alert_auto_refund_locked: boolean;
+  /** The lowest `dispute_alert_auto_refund_threshold_usd` the account can set. It is higher for accounts under 60 days old. */
+  dispute_alert_auto_refund_minimum_usd: number;
+  /** Dispute alerts on payments up to this amount in USD are refunded automatically. Equals `dispute_alert_auto_refund_minimum_usd` until the account sets its own. */
+  dispute_alert_auto_refund_threshold_usd: number;
   /** Whether Whop assembles and files the evidence response when this account's payments are disputed. Off by default; enabling it also opts the account into the success fee charged only on disputes it wins. */
   dispute_fighter_enabled: boolean;
   /** Whether Economic Intelligence is on for the account. It turns off automatically at `economic_intelligence_ends_at`. */
@@ -1991,6 +2090,8 @@ export interface GetAccountPreferencesResponse {
   merchant_of_record: GetAccountPreferencesResponseMerchantOfRecord | null;
   /** Whether all active account payment rules apply to future off-session charges, including renewals. Off by default. Requires the payment:manage scope to change. */
   off_session_payment_rules: boolean;
+  /** The receipt that every register of the account's point of sale prints. Defaults apply to each field the account has not set. */
+  pos_receipt: PosReceiptPreferences;
   /** Lowercase ISO currency code every new sale settles into, regardless of the plan's currency or what the buyer paid in. Sales converted this way carry an additional 0.5% FX fee. `null` when the account settles each sale in its plan's currency. */
   preferred_settlement_currency: GetAccountPreferencesResponsePreferredSettlementCurrency | null;
   /** When `preferred_settlement_currency` may next be changed or turned off, as an ISO 8601 timestamp. It can change at most once a day. `null` when it may change now. */
@@ -2075,7 +2176,7 @@ export interface SuspensionAppealSubject {
   suspended_at: string | null;
   /** Why the account was suspended. `null` when the suspension has no current code. */
   suspension_code: SuspensionAppealSubjectSuspensionCode | null;
-  /** Where the account holder's sanctioned location is, as an ISO 3166-1 alpha-2 code. `UA` means one of the sanctioned regions of Ukraine, not the whole country. Null unless the code is `sanctions` and that location is sanctioned. */
+  /** Always `null`. Whop no longer shares the location behind a suspension. */
   suspension_country: string | null;
   /** Why the account was suspended, as one sentence written for the account holder in the request's locale. `null` when the account is not suspended. Also `null` for a personal account that has no current `suspension_code` but has a reason on file. */
   suspension_explanation: string | null;
@@ -2100,14 +2201,15 @@ export interface ListAccountReservesRequest {
   /** Account ID, prefixed `biz_`. */
   account_id: string;
 }
-/** Why this part of the balance is held. `regular` is the account's standing risk reserve. `bnpl` and `sequra` cover buy-now-pay-later settlement. `preshipment_hold` covers a physical order that has not shipped yet. `fraud_hold` is held while activity is reviewed. `subaccount_negative_balances` is held by a platform for the negative balances of its sub-accounts. */
+/** Why this part of the balance is held. `regular` is the account's standing risk reserve. `bnpl` and `sequra` cover buy-now-pay-later settlement. `preshipment_hold` covers a physical order that has not shipped yet. `fraud_hold` is held while activity is reviewed. `subaccount_negative_balances` covers a platform's negative sub-accounts. `platform_collateral` is security for a platform's sub-accounts. */
 export type AccountReserveTypeType =
   | "regular"
   | "bnpl"
   | "sequra"
   | "fraud_hold"
   | "preshipment_hold"
-  | "subaccount_negative_balances";
+  | "subaccount_negative_balances"
+  | "platform_collateral";
 export interface AccountReserveType {
   /** Amount held for this reason, in native units, as a decimal string. */
   amount: string;
@@ -2115,7 +2217,7 @@ export interface AccountReserveType {
   hold_period_days: number | null;
   /** Percentage of each incoming payment currently held for this reason, or `null` when the reason is not a percentage of anything. Money already held keeps the release date it was given, which `unlocks_by_date` reflects. */
   percentage: number | null;
-  /** Why this part of the balance is held. `regular` is the account's standing risk reserve. `bnpl` and `sequra` cover buy-now-pay-later settlement. `preshipment_hold` covers a physical order that has not shipped yet. `fraud_hold` is held while activity is reviewed. `subaccount_negative_balances` is held by a platform for the negative balances of its sub-accounts. */
+  /** Why this part of the balance is held. `regular` is the account's standing risk reserve. `bnpl` and `sequra` cover buy-now-pay-later settlement. `preshipment_hold` covers a physical order that has not shipped yet. `fraud_hold` is held while activity is reviewed. `subaccount_negative_balances` covers a platform's negative sub-accounts. `platform_collateral` is security for a platform's sub-accounts. */
   type: AccountReserveTypeType;
 }
 export type AccountReserveByTypeList = Array<AccountReserveType>;
@@ -2153,7 +2255,7 @@ export type ListAccountReservesResponseDataList = Array<AccountReserve>;
 export interface ListAccountReservesResponse {
   data: ListAccountReservesResponseDataList;
 }
-export type ListAccountsRequestOrder = "created_at" | "volume";
+export type ListAccountsRequestOrder = "created_at" | "volume" | "dispute_rate";
 export type ListAccountsRequestDirection = "asc" | "desc";
 export type ListAccountsRequestStatus = "active" | "suspended";
 export interface ListAccountsRequest {
@@ -2165,7 +2267,7 @@ export interface ListAccountsRequest {
   last?: number | undefined;
   /** Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page. */
   before?: string | undefined;
-  /** The field to sort accounts by. `volume` requires `stats:read` on the parent account. */
+  /** The field to sort accounts by. `volume` and `dispute_rate` require `stats:read` on the parent account, and `dispute_rate` requires `parent_account_id`. */
   order?: ListAccountsRequestOrder | (string & {}) | undefined;
   /** Sort direction. */
   direction?: ListAccountsRequestDirection | (string & {}) | undefined;
@@ -3531,6 +3633,16 @@ export interface UpdateAccountFeesRequest {
   /** The fields of a fee the caller may change. Only the keys sent are replaced. */
   transfers?: UpdateAccountFeesRequestTransfers | undefined;
 }
+/** Must be `pending_information`. */
+export type UpdateAccountPreferencesRequestAdsCertificationsValueStatus = "pending_information";
+export interface UpdateAccountPreferencesRequestAdsCertificationsValue {
+  /** Must be `pending_information`. */
+  status: UpdateAccountPreferencesRequestAdsCertificationsValueStatus | (string & {});
+}
+/** Opens an advertising certification application, keyed by certification type (`prescription_drug_ads`). Set the entry's `status` to `pending_information` to start, then answer the requested fields with `PATCH /verifications/{id}`. The application is approved when every field is answered. Only one application per type can be open at a time. Requires the `ad_campaign:create` scope on your API key. */
+export type UpdateAccountPreferencesRequestAdsCertificationsMap = {
+  [key: string]: UpdateAccountPreferencesRequestAdsCertificationsValue | undefined;
+};
 /** The funding source kind. */
 export type UpdateAccountPreferencesRequestAdsPaymentMethodsBackupType =
   | "platform_balance"
@@ -3653,6 +3765,63 @@ export type UpdateAccountPreferencesRequestFeedbackOptionsList =
   Array<UpdateAccountPreferencesRequestFeedbackOptionsItem>;
 /** Set it to `account` to make the account the merchant of record. Only some business categories can switch. A subaccount can also switch when Whop has approved its platform. Its business category must not be prohibited. The business must be verified. The switch cannot be undone. The response shows `pending` until approval. Checkout takes no payments until then. After the switch, the account accepts only card, Apple Pay, Google Pay and crypto payments. PayPal, buy now pay later and local payment methods stop. Requires the `payout:account:update` scope on your API key. */
 export type UpdateAccountPreferencesRequestMerchantOfRecord = "account";
+/** Size of the printed logo. */
+export type UpdateAccountPreferencesRequestPosReceiptLogoSize = "small" | "medium" | "large";
+/** Black and white conversion of the logo. */
+export type UpdateAccountPreferencesRequestPosReceiptLogoStyle = "shaded" | "sharp";
+/** Logo printed at the top of the receipt. Its fields merge with the saved logo. Pass `null` to print no logo. */
+export interface UpdateAccountPreferencesRequestPosReceiptLogo {
+  /** File ID of a PNG or JPEG of at most 5 MB, prefixed `file_`. Upload it with [Create File](/api-reference/files/create-file). Pass `null` to print the account logo. */
+  file_id?: string | null | undefined;
+  /** Size of the printed logo. */
+  size?: UpdateAccountPreferencesRequestPosReceiptLogoSize | (string & {}) | undefined;
+  /** Black and white conversion of the logo. */
+  style?: UpdateAccountPreferencesRequestPosReceiptLogoStyle | (string & {}) | undefined;
+}
+/** Width of the receipt paper. Pass `null` to use the width of each register's printer. */
+export type UpdateAccountPreferencesRequestPosReceiptPaperWidth = "mm58" | "mm80";
+/** Destination of the QR code. */
+export type UpdateAccountPreferencesRequestPosReceiptQrCodesItemType =
+  | "reviews"
+  | "website"
+  | "instagram"
+  | "tiktok"
+  | "x"
+  | "custom";
+export interface UpdateAccountPreferencesRequestPosReceiptQrCodesItem {
+  /** Text printed under the QR code. An empty string prints a default label for the `type`. */
+  label?: string | null | undefined;
+  /** Destination of the QR code. */
+  type: UpdateAccountPreferencesRequestPosReceiptQrCodesItemType | (string & {});
+  /** Social handle or HTTPS link that the QR code opens. */
+  value?: string | null | undefined;
+}
+/** QR codes printed at the bottom of the receipt, in order. The list is replaced as a whole. Pass `null` or an empty list to print no codes. */
+export type UpdateAccountPreferencesRequestPosReceiptQrCodesList =
+  Array<UpdateAccountPreferencesRequestPosReceiptQrCodesItem>;
+/** Receipt that every register of the account's point of sale prints. Requires the `company:manage_checkout` scope on your API key. */
+export interface UpdateAccountPreferencesRequestPosReceipt {
+  /** Message printed at the bottom of the receipt. Pass `null` or an empty string to print no message. */
+  footer_message?: string | null | undefined;
+  /** Message printed under the business name. Pass `null` or an empty string to print no message. */
+  header_message?: string | null | undefined;
+  /** Logo printed at the top of the receipt. Its fields merge with the saved logo. Pass `null` to print no logo. */
+  logo?: UpdateAccountPreferencesRequestPosReceiptLogo | null | undefined;
+  /** Width of the receipt paper. Pass `null` to use the width of each register's printer. */
+  paper_width?:
+    | UpdateAccountPreferencesRequestPosReceiptPaperWidth
+    | (string & {})
+    | null
+    | undefined;
+  /** Whether each register prints a receipt when a sale completes. */
+  print_after_sales?: boolean | undefined;
+  /** QR codes printed at the bottom of the receipt, in order. The list is replaced as a whole. Pass `null` or an empty list to print no codes. */
+  qr_codes?: UpdateAccountPreferencesRequestPosReceiptQrCodesList | null | undefined;
+  /** Return policy printed at the bottom of the receipt. Pass `null` or an empty string to print no policy. */
+  return_policy?: string | null | undefined;
+  /** Whether the receipt prints the business address. */
+  show_address?: boolean | undefined;
+}
 /** Settle every new sale into this currency, regardless of the plan's currency or what the buyer paid in; sales converted this way carry an additional 0.5% FX fee. Pass `null` to go back to settling each sale in its plan's currency. Changing it never converts money already in your balances, and it can change at most once a day (see `preferred_settlement_currency_changeable_at`). Requires the `payout:account:update` scope on your API key. */
 export type UpdateAccountPreferencesRequestPreferredSettlementCurrency =
   | "usd"
@@ -3665,6 +3834,8 @@ export type UpdateAccountPreferencesRequestSubscriptionFailureBehavior = "cancel
 export interface UpdateAccountPreferencesRequest {
   /** Account ID, prefixed `biz_`. */
   account_id: string;
+  /** Opens an advertising certification application, keyed by certification type (`prescription_drug_ads`). Set the entry's `status` to `pending_information` to start, then answer the requested fields with `PATCH /verifications/{id}`. The application is approved when every field is answered. Only one application per type can be open at a time. Requires the `ad_campaign:create` scope on your API key. */
+  ads_certifications?: UpdateAccountPreferencesRequestAdsCertificationsMap | undefined;
   /** How the account pays for Whop Ads spend. Requires `primary`; `backup` is optional and covers the charge when the primary fails. Requires the `ad_campaign:create` scope on your API key. Configuring a `card` requires a user token; account API keys can configure only `platform_balance` sources. */
   ads_payment_methods?: UpdateAccountPreferencesRequestAdsPaymentMethods | undefined;
   /** Lowercase ISO currency code, such as `usd` or `eur`, used to display ad spend and stats. Defaults to `usd`. Requires the `ad_campaign:create` scope on your API key. */
@@ -3687,7 +3858,7 @@ export interface UpdateAccountPreferencesRequest {
   cards_auto_top_up?: boolean | undefined;
   /** Whether Whop Card notifications reach this account's team. Set it to `false` to stop every card email and push notification for the account -- application status, verification and action-required alerts, card-ready alerts, declines, large charges, and cashback summaries. Cardholder onboarding invitations still send, because they carry the only link an invited cardholder can onboard with. Requesting a card is rejected while notifications are off, since the request reaches nobody. Cards on personal accounts are unaffected. Requires a cards balance on the account and the `payout:account:update` scope on your API key. */
   cards_notifications?: boolean | undefined;
-  /** Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released when the subaccount's balance is back to zero. Once it is on, only Whop can turn it off. Only accounts with subaccounts can set it. Requires the `payout:account:update` scope on your API key. */
+  /** Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released back to this account when the subaccount's balance is back to zero. A reserve still held 180 days later is paid to the subaccount and never comes back to this account. The 180 days start when the subaccount went negative or when this was turned on, whichever is later. Once it is on, only Whop can turn it off. Only accounts with subaccounts can set it. Requires the `payout:account:update` scope on your API key. */
   covers_subaccount_negative_balances?: boolean | undefined;
   /** Customer tracking settings for the hosted tracking page and Element, replaced as a whole: fields left out are reset to their defaults. Pass null to clear them, which turns tracking off. Requires the `company:manage_checkout` scope on your API key. */
   customer_tracking?: UpdateAccountPreferencesRequestCustomerTracking | null | undefined;
@@ -3708,6 +3879,8 @@ export interface UpdateAccountPreferencesRequest {
   merchant_of_record?: UpdateAccountPreferencesRequestMerchantOfRecord | (string & {}) | undefined;
   /** Whether this account's active payment rules apply to future off-session charges, including renewals. Off by default. Requires the payment:manage scope on your API key. */
   off_session_payment_rules?: boolean | undefined;
+  /** Receipt that every register of the account's point of sale prints. Requires the `company:manage_checkout` scope on your API key. */
+  pos_receipt?: UpdateAccountPreferencesRequestPosReceipt | undefined;
   /** Settle every new sale into this currency, regardless of the plan's currency or what the buyer paid in; sales converted this way carry an additional 0.5% FX fee. Pass `null` to go back to settling each sale in its plan's currency. Changing it never converts money already in your balances, and it can change at most once a day (see `preferred_settlement_currency_changeable_at`). Requires the `payout:account:update` scope on your API key. */
   preferred_settlement_currency?:
     | UpdateAccountPreferencesRequestPreferredSettlementCurrency
@@ -3744,6 +3917,43 @@ export interface UpdateAccountPreferencesResponseAdsAgreement {
   /** Where the account's ads services agreement stands. */
   status: UpdateAccountPreferencesResponseAdsAgreementStatus;
 }
+/** The kind of business on the latest application. `null` until the account applies. */
+export type UpdateAccountPreferencesResponseAdsCertificationsItemBusinessType =
+  | "online_pharmacy"
+  | "pharmaceutical_manufacturer"
+  | "telehealth_provider";
+/** The certification this entry describes. */
+export type UpdateAccountPreferencesResponseAdsCertificationsItemCertificationType =
+  "prescription_drug_ads";
+/** Countries the latest application covers, as ISO 3166-1 alpha-2 codes. */
+export type UpdateAccountPreferencesResponseAdsCertificationsItemCountriesList = Array<string>;
+/** `not_started` until the account applies, `pending_information` while an application waits for answers, and `approved` once every field is answered. `denied` appears only on applications Whop closed. */
+export type UpdateAccountPreferencesResponseAdsCertificationsItemStatus =
+  | "not_started"
+  | "pending_information"
+  | "approved"
+  | "denied";
+export interface UpdateAccountPreferencesResponseAdsCertificationsItem {
+  /** The business name on the latest application. */
+  business_name: string | null;
+  /** The kind of business on the latest application. `null` until the account applies. */
+  business_type: UpdateAccountPreferencesResponseAdsCertificationsItemBusinessType | null;
+  /** The certification this entry describes. */
+  certification_type: UpdateAccountPreferencesResponseAdsCertificationsItemCertificationType;
+  /** Countries the latest application covers, as ISO 3166-1 alpha-2 codes. */
+  countries: UpdateAccountPreferencesResponseAdsCertificationsItemCountriesList;
+  /** Why the latest application was denied. `null` unless `status` is `denied`. */
+  denial_reason: string | null;
+  /** The latest application's request ID, prefixed `inrq_`. `null` until the account applies. */
+  request_id: string | null;
+  /** `not_started` until the account applies, `pending_information` while an application waits for answers, and `approved` once every field is answered. `denied` appears only on applications Whop closed. */
+  status: UpdateAccountPreferencesResponseAdsCertificationsItemStatus;
+  /** The LegitScript-certified website on the latest application. While the certification is approved, every ad on the account must link to this domain. */
+  url: string | null;
+}
+/** The account's advertising certifications, one entry per certification type Whop offers. Start an application by setting a type's `status` to `pending_information` via `PATCH`, then answer the fields it requests via `GET`/`PATCH /verifications/{id}`. The application is approved when every field is answered. */
+export type UpdateAccountPreferencesResponseAdsCertificationsList =
+  Array<UpdateAccountPreferencesResponseAdsCertificationsItem>;
 /** The funding source kind: a Whop balance or a saved card. */
 export type UpdateAccountPreferencesResponseAdsPaymentMethodsBackupType =
   | "platform_balance"
@@ -3874,6 +4084,8 @@ export type UpdateAccountPreferencesResponseSubscriptionFailureBehavior = "cance
 export interface UpdateAccountPreferencesResponse {
   /** The account's Whop Ads services and payment authorization agreement. While `pending_signature`, campaign launch is blocked; sign by answering `requested_information` via `PATCH /verifications/{id}`. */
   ads_agreement: UpdateAccountPreferencesResponseAdsAgreement;
+  /** The account's advertising certifications, one entry per certification type Whop offers. Start an application by setting a type's `status` to `pending_information` via `PATCH`, then answer the fields it requests via `GET`/`PATCH /verifications/{id}`. The application is approved when every field is answered. */
+  ads_certifications: UpdateAccountPreferencesResponseAdsCertificationsList;
   /** How the account pays for Whop Ads spend. `primary` is charged first; `backup` covers the charge when the primary fails. `null` until ads billing has been configured. */
   ads_payment_methods: UpdateAccountPreferencesResponseAdsPaymentMethods | null;
   /** Lowercase ISO currency code, such as `usd` or `eur`, used to display ad spend and stats. Defaults to `usd`. */
@@ -3894,10 +4106,16 @@ export interface UpdateAccountPreferencesResponse {
   cards_auto_top_up: boolean;
   /** Whether Whop Card notifications reach this account's team. `true` by default, including when the account has no cards balance. Set it to `false` to stop every card email and push notification for the account -- application status, verification and action-required alerts, card-ready alerts, declines, large charges, and cashback summaries. Cardholder onboarding invitations still send, because they carry the only link an invited cardholder can onboard with. Requesting a card is rejected while notifications are off, since the request reaches nobody. Cards on personal accounts are unaffected. */
   cards_notifications: boolean;
-  /** Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released when the subaccount's balance is back to zero. Refunds on its subaccounts may also take them negative by up to this account's available balance. Once it is on, only Whop can turn it off. `null` when the account has no subaccounts. */
+  /** Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released back to this account when the subaccount's balance is back to zero. A reserve still held 180 days later is paid to the subaccount and never comes back to this account. The 180 days start when the subaccount went negative or when this was turned on, whichever is later. Refunds on its subaccounts may also take them negative by up to this account's available balance. Once it is on, only Whop can turn it off. `null` when the account has no subaccounts. */
   covers_subaccount_negative_balances: boolean | null;
   /** The saved customer tracking settings for the hosted tracking page and Element, with defaults applied. `null` until set; tracking is off unless `enabled` is `true`. */
   customer_tracking: CustomerTrackingPreferences | null;
+  /** Whether Whop has locked `dispute_alert_auto_refund_threshold_usd`, so the account cannot change it. */
+  dispute_alert_auto_refund_locked: boolean;
+  /** The lowest `dispute_alert_auto_refund_threshold_usd` the account can set. It is higher for accounts under 60 days old. */
+  dispute_alert_auto_refund_minimum_usd: number;
+  /** Dispute alerts on payments up to this amount in USD are refunded automatically. Equals `dispute_alert_auto_refund_minimum_usd` until the account sets its own. */
+  dispute_alert_auto_refund_threshold_usd: number;
   /** Whether Whop assembles and files the evidence response when this account's payments are disputed. Off by default; enabling it also opts the account into the success fee charged only on disputes it wins. */
   dispute_fighter_enabled: boolean;
   /** Whether Economic Intelligence is on for the account. It turns off automatically at `economic_intelligence_ends_at`. */
@@ -3922,6 +4140,8 @@ export interface UpdateAccountPreferencesResponse {
   merchant_of_record: UpdateAccountPreferencesResponseMerchantOfRecord | null;
   /** Whether all active account payment rules apply to future off-session charges, including renewals. Off by default. Requires the payment:manage scope to change. */
   off_session_payment_rules: boolean;
+  /** The receipt that every register of the account's point of sale prints. Defaults apply to each field the account has not set. */
+  pos_receipt: PosReceiptPreferences;
   /** Lowercase ISO currency code every new sale settles into, regardless of the plan's currency or what the buyer paid in. Sales converted this way carry an additional 0.5% FX fee. `null` when the account settles each sale in its plan's currency. */
   preferred_settlement_currency: UpdateAccountPreferencesResponsePreferredSettlementCurrency | null;
   /** When `preferred_settlement_currency` may next be changed or turned off, as an ISO 8601 timestamp. It can change at most once a day. `null` when it may change now. */
@@ -3957,7 +4177,7 @@ export const createAccount: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<CreateAccountRequest>,
-  output: __S(796, __c24, 28) as any as S.Schema<Account>,
+  output: __S(797, __c24, 29) as any as S.Schema<Account>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -4034,7 +4254,7 @@ export const getAccount: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(928, __c29, 0) as any as S.Schema<GetAccountRequest>,
-  output: __S(796, __c24, 28) as any as S.Schema<Account>,
+  output: __S(797, __c24, 29) as any as S.Schema<Account>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -4106,7 +4326,7 @@ export const getAccountPreferences: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<GetAccountPreferencesRequest>,
-  output: __S(171, __c5, 11) as any as S.Schema<GetAccountPreferencesResponse>,
+  output: __S(177, __c5, 17) as any as S.Schema<GetAccountPreferencesResponse>,
   errors: [NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -4124,7 +4344,7 @@ export const getRequestingAccount: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<GetRequestingAccountRequest>,
-  output: __S(796, __c24, 28) as any as S.Schema<Account>,
+  output: __S(797, __c24, 29) as any as S.Schema<Account>,
   errors: [Forbidden],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -4261,7 +4481,7 @@ export const suspendAccount: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<SuspendAccountRequest>,
-  output: __S(796, __c24, 28) as any as S.Schema<Account>,
+  output: __S(797, __c24, 29) as any as S.Schema<Account>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -4297,7 +4517,7 @@ export const updateAccount: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(488, __c15, 8) as any as S.Schema<UpdateAccountRequest>,
-  output: __S(796, __c24, 28) as any as S.Schema<Account>,
+  output: __S(797, __c24, 29) as any as S.Schema<Account>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -4324,17 +4544,22 @@ export const updateAccountFees: API.OperationMethod<
   span: "UpdateAccountFees",
 }));
 
-export type UpdateAccountPreferencesError = BadRequest | Forbidden | NotFound | WhopOpError;
-/** Update Account Preferences Updates the account's preferences. Keys left out keep their current values. In `affiliate_program` and `ads_triple_whale_integration`, only the fields you send change. `customer_tracking`, `card_surcharge` and `ads_payment_methods` replace their stored value as a whole. The required scope depends on which preferences you update. - `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`. - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `covers_subaccount_negative_balances`, `merchant_of_record`. - `payment:manage`: `off_session_payment_rules`. - `payment:dispute`: `dispute_fighter_enabled`. - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`. - `company:manage_checkout`: `feedback_options`, `customer_tracking`. - `affiliate:update`: `affiliate_program`. To update keys under more than one scope, the API key needs all of those scopes. */
+export type UpdateAccountPreferencesError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | WhopOpError;
+/** Update Account Preferences Updates the account's preferences. Keys left out keep their current values. In `affiliate_program` and `ads_triple_whale_integration`, only the fields you send change. `customer_tracking`, `card_surcharge` and `ads_payment_methods` replace their stored value as a whole. The required scope depends on which preferences you update. - `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`, `ads_certifications`. - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `covers_subaccount_negative_balances`, `merchant_of_record`. - `payment:manage`: `off_session_payment_rules`. - `payment:dispute`: `dispute_fighter_enabled`. - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`. - `company:manage_checkout`: `feedback_options`, `customer_tracking`, `pos_receipt`. - `affiliate:update`: `affiliate_program`. To update keys under more than one scope, the API key needs all of those scopes. */
 export const updateAccountPreferences: API.OperationMethod<
   UpdateAccountPreferencesRequest,
   UpdateAccountPreferencesResponse,
   UpdateAccountPreferencesError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(554, __c17, 10) as any as S.Schema<UpdateAccountPreferencesRequest>,
-  output: __S(171, __c5, 11) as any as S.Schema<UpdateAccountPreferencesResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
+  input: __S(560, __c17, 16) as any as S.Schema<UpdateAccountPreferencesRequest>,
+  output: __S(177, __c5, 17) as any as S.Schema<UpdateAccountPreferencesResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
   retry: Retry.Retry,
@@ -4553,6 +4778,21 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          business_name: S.NullOr(S.String),
+          business_type: S.NullOr(S.String),
+          certification_type: S.String,
+          countries: __S(640, __c20, 0),
+          denial_reason: S.NullOr(S.String),
+          request_id: S.NullOr(S.String),
+          status: S.String,
+          url: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "GetAccountPreferencesResponseAdsCertificationsItem" });
+    case 2:
+      return S.Array(__S(161, __c5, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           card_brand: S.optional(S.NullOr(S.String)),
           exp_month: S.optional(S.NullOr(S.Number)),
           exp_year: S.optional(S.NullOr(S.Number)),
@@ -4563,14 +4803,14 @@ function __c5(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "GetAccountPreferencesResponseAdsPaymentMethodsBackup" });
-    case 2:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          backup: S.NullOr(__S(161, __c5, 1)),
-          primary: S.NullOr(__S(161, __c5, 1)),
+          backup: S.NullOr(__S(163, __c5, 3)),
+          primary: S.NullOr(__S(163, __c5, 3)),
         }),
       ).annotate({ identifier: "GetAccountPreferencesResponseAdsPaymentMethods" });
-    case 3:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           masked_api_key: S.NullOr(S.String),
@@ -4578,7 +4818,7 @@ function __c5(j: number): any {
           status: S.String,
         }),
       ).annotate({ identifier: "GetAccountPreferencesResponseAdsTripleWhaleIntegration" });
-    case 4:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
@@ -4586,7 +4826,7 @@ function __c5(j: number): any {
           percentage: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "CardSurchargePreferences" });
-    case 5:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           accent_color: S.String,
@@ -4597,7 +4837,7 @@ function __c5(j: number): any {
           support_url: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "CustomerTrackingPreferences" });
-    case 6:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           auto_renew: S.Boolean,
@@ -4608,16 +4848,16 @@ function __c5(j: number): any {
           recommended: S.Boolean,
         }),
       ).annotate({ identifier: "GetAccountPreferencesResponseEconomicIntelligenceOffersItem" });
-    case 7:
-      return S.Array(__S(166, __c5, 6));
-    case 8:
+    case 9:
+      return S.Array(__S(168, __c5, 8));
+    case 10:
       return S.suspend(() =>
         S.Struct({
           ended_at: S.String,
           fee_percentage: S.Number,
         }),
       ).annotate({ identifier: "GetAccountPreferencesResponseEconomicIntelligencePreviousPeriod" });
-    case 9:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           category: S.String,
@@ -4625,36 +4865,73 @@ function __c5(j: number): any {
           label: S.String,
         }),
       ).annotate({ identifier: "GetAccountPreferencesResponseFeedbackOptionsItem" });
-    case 10:
-      return S.Array(__S(169, __c5, 9));
-    case 11:
+    case 12:
+      return S.Array(__S(171, __c5, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          file_id: S.NullOr(S.String),
+          file_url: S.NullOr(S.String),
+          size: S.String,
+          style: S.String,
+        }),
+      ).annotate({ identifier: "PosReceiptLogo" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          label: S.String,
+          type: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "PosReceiptQrCode" });
+    case 15:
+      return S.Array(__S(174, __c5, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          footer_message: S.String,
+          header_message: S.String,
+          logo: S.NullOr(__S(173, __c5, 13)),
+          paper_width: S.NullOr(S.String),
+          print_after_sales: S.Boolean,
+          qr_codes: __S(175, __c5, 15),
+          return_policy: S.String,
+          show_address: S.Boolean,
+        }),
+      ).annotate({ identifier: "PosReceiptPreferences" });
+    case 17:
       return S.suspend(() =>
         S.Struct({
           ads_agreement: __S(160, __c5, 0),
-          ads_payment_methods: S.NullOr(__S(162, __c5, 2)),
+          ads_certifications: __S(162, __c5, 2),
+          ads_payment_methods: S.NullOr(__S(164, __c5, 4)),
           ads_reporting_currency: S.String,
           ads_scheduling_timezone: S.String,
-          ads_triple_whale_integration: __S(163, __c5, 3),
+          ads_triple_whale_integration: __S(165, __c5, 5),
           affiliate_program: __S(994, __c31, 2),
           apple_iap_fee_payer: S.String,
           cancellation_emails: S.Boolean,
-          card_surcharge: __S(164, __c5, 4),
+          card_surcharge: __S(166, __c5, 6),
           cards_auto_top_up: S.Boolean,
           cards_notifications: S.Boolean,
           covers_subaccount_negative_balances: S.NullOr(S.Boolean),
-          customer_tracking: S.NullOr(__S(165, __c5, 5)),
+          customer_tracking: S.NullOr(__S(167, __c5, 7)),
+          dispute_alert_auto_refund_locked: S.Boolean,
+          dispute_alert_auto_refund_minimum_usd: S.Number,
+          dispute_alert_auto_refund_threshold_usd: S.Number,
           dispute_fighter_enabled: S.Boolean,
           economic_intelligence: S.Boolean,
           economic_intelligence_auto_renew: S.Boolean,
           economic_intelligence_ends_at: S.NullOr(S.String),
           economic_intelligence_fee_percentage: S.NullOr(S.Number),
           economic_intelligence_first_renewal_at: S.NullOr(S.String),
-          economic_intelligence_offers: __S(167, __c5, 7),
-          economic_intelligence_previous_period: S.NullOr(__S(168, __c5, 8)),
+          economic_intelligence_offers: __S(169, __c5, 9),
+          economic_intelligence_previous_period: S.NullOr(__S(170, __c5, 10)),
           failed_payment_emails: S.Boolean,
-          feedback_options: __S(170, __c5, 10),
+          feedback_options: __S(172, __c5, 12),
           merchant_of_record: S.NullOr(S.String),
           off_session_payment_rules: S.Boolean,
+          pos_receipt: __S(176, __c5, 16),
           preferred_settlement_currency: S.NullOr(S.String),
           preferred_settlement_currency_changeable_at: S.NullOr(S.String),
           renewal_reminder_emails: S.Boolean,
@@ -4809,7 +5086,7 @@ function __c9(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/accounts", code: 200 })),
       ).annotate({ identifier: "ListAccountsRequest" });
     case 1:
-      return S.Array(__S(796, __c24, 28));
+      return S.Array(__S(797, __c24, 29));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -5166,25 +5443,33 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          status: S.String,
+        }),
+      ).annotate({ identifier: "UpdateAccountPreferencesRequestAdsCertificationsValue" });
+    case 1:
+      return S.Record(S.String, __S(544, __c17, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           id: S.optional(S.String),
           type: S.String,
         }),
       ).annotate({ identifier: "UpdateAccountPreferencesRequestAdsPaymentMethodsBackup" });
-    case 1:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          backup: S.optional(__S(544, __c17, 0)),
-          primary: __S(544, __c17, 0),
+          backup: S.optional(__S(546, __c17, 2)),
+          primary: __S(546, __c17, 2),
         }),
       ).annotate({ identifier: "UpdateAccountPreferencesRequestAdsPaymentMethods" });
-    case 2:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           api_key: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           shop_domain: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateAccountPreferencesRequestAdsTripleWhaleIntegration" });
-    case 3:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           field_type: S.optional(S.String),
@@ -5196,25 +5481,25 @@ function __c17(j: number): any {
       ).annotate({
         identifier: "UpdateAccountPreferencesRequestAffiliateProgramApplicationQuestionsItem",
       });
-    case 4:
-      return S.Array(__S(547, __c17, 3));
-    case 5:
+    case 6:
+      return S.Array(__S(549, __c17, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          application_questions: S.optional(S.NullOr(__S(548, __c17, 4))),
+          application_questions: S.optional(S.NullOr(__S(550, __c17, 6))),
           application_required: S.optional(S.Boolean),
           featured_product_id: S.optional(S.NullOr(S.String)),
           instructions: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "UpdateAccountPreferencesRequestAffiliateProgram" });
-    case 6:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
           percentage: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "UpdateAccountPreferencesRequestCardSurcharge" });
-    case 7:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           accent_color: S.optional(S.NullOr(S.String)),
@@ -5225,7 +5510,7 @@ function __c17(j: number): any {
           support_url: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "UpdateAccountPreferencesRequestCustomerTracking" });
-    case 8:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           category: S.String,
@@ -5233,31 +5518,64 @@ function __c17(j: number): any {
           label: S.String,
         }),
       ).annotate({ identifier: "UpdateAccountPreferencesRequestFeedbackOptionsItem" });
-    case 9:
-      return S.Array(__S(552, __c17, 8));
-    case 10:
+    case 11:
+      return S.Array(__S(554, __c17, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          file_id: S.optional(S.NullOr(S.String)),
+          size: S.optional(S.String),
+          style: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UpdateAccountPreferencesRequestPosReceiptLogo" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          label: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          value: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "UpdateAccountPreferencesRequestPosReceiptQrCodesItem" });
+    case 14:
+      return S.Array(__S(557, __c17, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          footer_message: S.optional(S.NullOr(S.String)),
+          header_message: S.optional(S.NullOr(S.String)),
+          logo: S.optional(S.NullOr(__S(556, __c17, 12))),
+          paper_width: S.optional(S.NullOr(S.String)),
+          print_after_sales: S.optional(S.Boolean),
+          qr_codes: S.optional(S.NullOr(__S(558, __c17, 14))),
+          return_policy: S.optional(S.NullOr(S.String)),
+          show_address: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "UpdateAccountPreferencesRequestPosReceipt" });
+    case 16:
       return S.suspend(() =>
         S.Struct({
           account_id: S.String.pipe(T.Label()),
-          ads_payment_methods: S.optional(__S(545, __c17, 1)),
+          ads_certifications: S.optional(__S(545, __c17, 1)),
+          ads_payment_methods: S.optional(__S(547, __c17, 3)),
           ads_reporting_currency: S.optional(S.String),
           ads_scheduling_timezone: S.optional(S.String),
-          ads_triple_whale_integration: S.optional(__S(546, __c17, 2)),
-          affiliate_program: S.optional(__S(549, __c17, 5)),
+          ads_triple_whale_integration: S.optional(__S(548, __c17, 4)),
+          affiliate_program: S.optional(__S(551, __c17, 7)),
           apple_iap_fee_payer: S.optional(S.String),
           cancellation_emails: S.optional(S.Boolean),
-          card_surcharge: S.optional(__S(550, __c17, 6)),
+          card_surcharge: S.optional(__S(552, __c17, 8)),
           cards_auto_top_up: S.optional(S.Boolean),
           cards_notifications: S.optional(S.Boolean),
           covers_subaccount_negative_balances: S.optional(S.Boolean),
-          customer_tracking: S.optional(S.NullOr(__S(551, __c17, 7))),
+          customer_tracking: S.optional(S.NullOr(__S(553, __c17, 9))),
           dispute_fighter_enabled: S.optional(S.Boolean),
           economic_intelligence_auto_renew: S.optional(S.Boolean),
           economic_intelligence_duration_key: S.optional(S.String),
           failed_payment_emails: S.optional(S.Boolean),
-          feedback_options: S.optional(__S(553, __c17, 9)),
+          feedback_options: S.optional(__S(555, __c17, 11)),
           merchant_of_record: S.optional(S.String),
           off_session_payment_rules: S.optional(S.Boolean),
+          pos_receipt: S.optional(__S(559, __c17, 15)),
           preferred_settlement_currency: S.optional(S.NullOr(S.String)),
           renewal_reminder_emails: S.optional(S.Boolean),
           review_request_emails: S.optional(S.Boolean),
@@ -5640,6 +5958,13 @@ function __c24(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
+          direct_count: S.Number,
+          total_count: S.Number,
+        }),
+      ).annotate({ identifier: "TeamReports" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
           action: S.String,
           blocked_capabilities: __S(640, __c20, 0),
           cta: S.NullOr(S.String),
@@ -5650,9 +5975,9 @@ function __c24(j: number): any {
           title: S.String,
         }),
       ).annotate({ identifier: "AccountRequiredAction" });
-    case 6:
-      return S.Array(__S(773, __c24, 5));
     case 7:
+      return S.Array(__S(774, __c24, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -5663,9 +5988,9 @@ function __c24(j: number): any {
           status: S.String,
         }),
       ).annotate({ identifier: "AccountPartnerReward" });
-    case 8:
-      return S.Array(__S(775, __c24, 7));
     case 9:
+      return S.Array(__S(776, __c24, 8));
+    case 10:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -5674,9 +5999,9 @@ function __c24(j: number): any {
           website: S.String,
         }),
       ).annotate({ identifier: "AccountSocialLink" });
-    case 10:
-      return S.Array(__S(777, __c24, 9));
     case 11:
+      return S.Array(__S(778, __c24, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
           accent_color: S.NullOr(S.String),
@@ -5685,7 +6010,7 @@ function __c24(j: number): any {
           whop_affiliate_link: S.Boolean,
         }),
       ).annotate({ identifier: "AccountStorePageConfig" });
-    case 12:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -5693,9 +6018,9 @@ function __c24(j: number): any {
           tax_id_value: S.String,
         }),
       ).annotate({ identifier: "AccountTaxIdentifier" });
-    case 13:
-      return S.Array(__S(780, __c24, 12));
     case 14:
+      return S.Array(__S(781, __c24, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
           account_value: __S(704, __c22, 0),
@@ -5704,7 +6029,7 @@ function __c24(j: number): any {
           withdrawable: __S(704, __c22, 0),
         }),
       ).annotate({ identifier: "TradingMarginSummary" });
-    case 15:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           all_time: S.NullOr(__S(704, __c22, 0)),
@@ -5712,28 +6037,28 @@ function __c24(j: number): any {
           since_open: S.NullOr(__S(704, __c22, 0)),
         }),
       ).annotate({ identifier: "TradingCumulativeFunding" });
-    case 16:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           value: S.Number,
         }),
       ).annotate({ identifier: "TradingPositionLeverage" });
-    case 17:
+    case 18:
       return S.suspend(() =>
         S.Struct({
-          cumulative_funding: __S(783, __c24, 15),
-          leverage: __S(784, __c24, 16),
+          cumulative_funding: __S(784, __c24, 16),
+          leverage: __S(785, __c24, 17),
           liquidation_price: S.NullOr(__S(704, __c22, 0)),
           margin_used: __S(704, __c22, 0),
           return_on_equity: S.String,
         }),
       ).annotate({ identifier: "TradingHyperliquidPosition" });
-    case 18:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           entry_price: S.NullOr(__S(704, __c22, 0)),
-          hyperliquid: S.NullOr(__S(785, __c24, 17)),
+          hyperliquid: S.NullOr(__S(786, __c24, 18)),
           id: S.String,
           market: S.String,
           object: S.String,
@@ -5743,29 +6068,29 @@ function __c24(j: number): any {
           unrealized_pnl: __S(704, __c22, 0),
         }),
       ).annotate({ identifier: "TradingPosition" });
-    case 19:
-      return S.Array(__S(786, __c24, 18));
     case 20:
+      return S.Array(__S(787, __c24, 19));
+    case 21:
       return S.suspend(() =>
         S.Struct({
           channel: S.String,
           message: S.String,
         }),
       ).annotate({ identifier: "TradingWebsocketSubscription" });
-    case 21:
-      return S.Array(__S(788, __c24, 20));
     case 22:
+      return S.Array(__S(789, __c24, 21));
+    case 23:
       return S.suspend(() =>
         S.Struct({
           address: S.String,
           depositable: S.NullOr(S.String),
-          margin_summary: S.NullOr(__S(782, __c24, 14)),
-          positions: S.NullOr(__S(787, __c24, 19)),
-          websocket_subscriptions: __S(789, __c24, 21),
+          margin_summary: S.NullOr(__S(783, __c24, 15)),
+          positions: S.NullOr(__S(788, __c24, 20)),
+          websocket_subscriptions: __S(790, __c24, 22),
           websocket_url: S.String,
         }),
       ).annotate({ identifier: "TradingHyperliquidAccount" });
-    case 23:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           average_entry_price: S.NullOr(__S(704, __c22, 0)),
@@ -5776,27 +6101,27 @@ function __c24(j: number): any {
           unrealized_pnl_percentage: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "TradingSpotHolding" });
-    case 24:
-      return S.Array(__S(791, __c24, 23));
     case 25:
-      return S.suspend(() =>
-        S.Struct({
-          holdings: __S(792, __c24, 24),
-        }),
-      ).annotate({ identifier: "TradingSpotAccount" });
+      return S.Array(__S(792, __c24, 24));
     case 26:
       return S.suspend(() =>
         S.Struct({
+          holdings: __S(793, __c24, 25),
+        }),
+      ).annotate({ identifier: "TradingSpotAccount" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
           account_id: S.NullOr(S.String),
-          hyperliquid: S.NullOr(__S(790, __c24, 22)),
+          hyperliquid: S.NullOr(__S(791, __c24, 23)),
           id: S.String,
           object: S.String,
           provider: S.String,
-          spot: S.NullOr(__S(793, __c24, 25)),
+          spot: S.NullOr(__S(794, __c24, 26)),
           user_id: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "TradingAccount" });
-    case 27:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           address: S.String,
@@ -5804,7 +6129,7 @@ function __c24(j: number): any {
           network: S.String,
         }),
       ).annotate({ identifier: "AccountWallet" });
-    case 28:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           ads_spend_usd: S.NullOr(S.Number),
@@ -5822,9 +6147,10 @@ function __c24(j: number): any {
           country: S.NullOr(S.String),
           created_at: S.String,
           customers_l30d: S.NullOr(S.Number),
+          deleted_at: S.NullOr(S.String),
           description: S.NullOr(S.String),
-          direct_reports_count: S.optional(S.Number),
           dispute_fighter_enabled: S.Boolean,
+          dispute_rate: S.NullOr(S.Number),
           economic_intelligence: S.Boolean,
           email: S.NullOr(S.String),
           eula: S.NullOr(__S(743, __c23, 7)),
@@ -5854,24 +6180,25 @@ function __c24(j: number): any {
           privacy_policy: S.NullOr(__S(743, __c23, 7)),
           product_tax_code: S.NullOr(S.Unknown),
           recommended_actions: S.NullOr(__S(772, __c24, 4)),
+          reports: S.optional(__S(773, __c24, 5)),
           require_2fa: S.Boolean,
-          required_actions: S.NullOr(__S(774, __c24, 6)),
+          required_actions: S.NullOr(__S(775, __c24, 7)),
           return_policy: S.NullOr(__S(743, __c23, 7)),
-          rewards: S.optional(__S(776, __c24, 8)),
+          rewards: S.optional(__S(777, __c24, 9)),
           route: S.String,
           send_customer_emails: S.Boolean,
           shipping_policy: S.NullOr(__S(743, __c23, 7)),
           show_joined_whops: S.Boolean,
           show_reviews_dtc: S.Boolean,
           show_user_directory: S.Boolean,
-          social_links: __S(778, __c24, 10),
+          social_links: __S(779, __c24, 11),
           statement_descriptor: S.NullOr(S.String),
           status: S.NullOr(S.String),
           status_reason: S.NullOr(S.String),
-          store_page_config: __S(779, __c24, 11),
+          store_page_config: __S(780, __c24, 12),
           target_audience: S.NullOr(S.String),
           tax_collection_enabled_states: __S(640, __c20, 0),
-          tax_identifiers: __S(781, __c24, 13),
+          tax_identifiers: __S(782, __c24, 14),
           tax_remitted_by: S.NullOr(S.String),
           tax_type: S.NullOr(S.String),
           terms_of_service: S.NullOr(__S(743, __c23, 7)),
@@ -5879,12 +6206,12 @@ function __c24(j: number): any {
           title: S.String,
           total_earned_usd: S.NullOr(S.Number),
           total_usd: S.NullOr(S.String),
-          trading: S.NullOr(__S(794, __c24, 26)),
+          trading: S.NullOr(__S(795, __c24, 27)),
           use_logo_as_opengraph_image_fallback: S.Boolean,
           verification: S.Unknown,
           volume_l30d_usd: S.NullOr(S.Number),
           volume_usd: S.NullOr(S.Number),
-          wallet: S.NullOr(__S(795, __c24, 27)),
+          wallet: S.NullOr(__S(796, __c24, 28)),
           website: S.NullOr(S.String),
           whop_partner_enabled_at: S.optional(S.NullOr(S.String)),
         }),

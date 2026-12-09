@@ -316,6 +316,7 @@ export type LedgerActivityLineType =
   | "whop_processing_fee"
   | "economic_intelligence_percentage_fee"
   | "high_risk_merchant_fee"
+  | "dispute_insurance_fee"
   | "fraud_prevention_fee"
   | "buyer_fee"
   | "sales_tax_fee"
@@ -363,6 +364,10 @@ export type LedgerActivityLineType =
   | "capital_hold_release"
   | "capital_remittance"
   | "capital_remittance_reversal"
+  | "capital_funding"
+  | "capital_funding_reversal"
+  | "capital_loan_receivable"
+  | "capital_loan_receivable_reversal"
   | "treasury_payin"
   | "treasury_payin_receivable"
   | "onchain_deposit"
@@ -456,6 +461,8 @@ export type LedgerActivityLineType =
   | "levels_rebate"
   | "marketing_expense"
   | "platform_balance_transfer_outgoing"
+  | "subaccount_negative_balance_settlement_outgoing"
+  | "subaccount_negative_balance_settlement_incoming"
   | "platform_balance_transfer_incoming"
   | "internal_balance_transfer_outgoing"
   | "internal_balance_transfer_incoming"
@@ -887,7 +894,7 @@ export interface LedgerActivitySourcePayoutDestination {
   /** The security answer the merchant set when adding this payout method (for example an Interac e-Transfer), needed to claim the payout. null when the destination has no custom answer. Requires payout:destination:read. */
   security_answer?: string | null | undefined;
 }
-/** Source of this ledger activity. Platform markup fees use object platform_fee and the ledger activity ID. Treasury pay-ins use object `crypto_offramp` and an ID prefixed `cofr_`. With `include_resource=false`, a treasury pay-in's source and a deposit's `bank_deposit_id` can be null. */
+/** Source of this ledger activity. Platform markup fees use object `platform_fee` and the ledger activity ID. Treasury pay-ins use object `crypto_offramp` and an ID prefixed `cofr_`. With `include_resource=false`, a treasury pay-in's source and a deposit's `bank_deposit_id` can be null. */
 export interface LedgerActivitySource {
   /** ID of the account that runs the ad campaign (ad_campaign sources only). */
   account_id?: string | null | undefined;
@@ -966,7 +973,7 @@ export interface LedgerActivity {
   currency: LedgerActivityCurrency;
   /** Ledger activity ID. */
   id: string;
-  /** The ledger account (a ldgr_ identifier) this row belongs to. Present only when the response aggregates owned accounts (include_owned_accounts=true); omitted otherwise. Pair it with `account` to scope drawers and dashboard links to the owning business. */
+  /** The ledger account (a `ldgr_` identifier) this row belongs to. Present only when the response aggregates owned accounts (include_owned_accounts=true). Pair it with `account` to scope drawers and dashboard links to the owning business. */
   ledger_account_id?: string | null | undefined;
   /** The ledger line category this activity was posted under. */
   line_type: LedgerActivityLineType;
@@ -987,7 +994,7 @@ export interface LedgerActivity {
   product_name?: string | null | undefined;
   /** Resource associated with this ledger activity. */
   resource: LedgerActivityResource | null;
-  /** Source of this ledger activity. Platform markup fees use object platform_fee and the ledger activity ID. Treasury pay-ins use object `crypto_offramp` and an ID prefixed `cofr_`. With `include_resource=false`, a treasury pay-in's source and a deposit's `bank_deposit_id` can be null. */
+  /** Source of this ledger activity. Platform markup fees use object `platform_fee` and the ledger activity ID. Treasury pay-ins use object `crypto_offramp` and an ID prefixed `cofr_`. With `include_resource=false`, a treasury pay-in's source and a deposit's `bank_deposit_id` can be null. */
   source: LedgerActivitySource | null;
   /** Dollar value of this movement as a decimal string, signed like `amount`. Converted from the posted amount at the rate that was live when the line posted -- the same pricing the wallet balance chart and the financial reports use -- so a crypto row carries its dollar value too. `null` for a currency Whop holds no exchange rate for. */
   usd_amount: string | null;

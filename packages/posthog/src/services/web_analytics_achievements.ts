@@ -127,6 +127,8 @@ export interface RecordInteractionResponse {
 export interface WebAnalyticsAchievementsRecordVisitRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
+  /** Whether to refresh the user's achievement tracks after recording the visit. Defaults to true. */
+  recompute_achievements?: boolean | undefined;
 }
 export interface RecordVisitResponse {
   /** True once today's visit row exists for the user. */
@@ -223,7 +225,7 @@ export const webAnalyticsAchievementsRecordInteraction: API.OperationMethod<
 }));
 
 export type WebAnalyticsAchievementsRecordVisitError = PosthogOpError;
-/** Record a Web analytics visit Idempotently records that the requesting user opened Web analytics today (team-local date) and refreshes the user's per-user achievement tracks. Intended to be called once per session. */
+/** Record a Web analytics visit Idempotently records that the requesting user opened Web analytics today (team-local date) and, unless recompute_achievements is false, refreshes the user's per-user achievement tracks. Intended to be called once per session. */
 export const webAnalyticsAchievementsRecordVisit: API.OperationMethod<
   WebAnalyticsAchievementsRecordVisitRequest,
   RecordVisitResponse,
@@ -411,6 +413,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          recompute_achievements: S.optional(S.Boolean),
         }).pipe(
           T.Http({
             method: "POST",

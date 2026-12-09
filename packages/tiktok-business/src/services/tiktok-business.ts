@@ -639,6 +639,92 @@ export interface CreateBlockedwordTaskResponse {
   /** The log ID of a request, which uniquely identifies the request. */
   request_id?: string | null | undefined;
 }
+export interface CreateBusinessCommentRequest {
+  /** Application-specific unique identifier (`open_id`) for the TikTok Business Account. */
+  business_id: string;
+  /** Unique identifier for the owned TikTok video. */
+  video_id: string;
+  /** Comment text (up to 1,200 UTF-8 characters). Either `text` or `image_uri` must be specified. */
+  text?: string | undefined;
+  /** Image URI from `/business/comment/image/upload/`. Either `text` or `image_uri` must be specified. */
+  image_uri?: string | undefined;
+  /** Width of the comment image. Required when `image_uri` is specified. */
+  image_width?: number | undefined;
+  /** Height of the comment image. Required when `image_uri` is specified. */
+  image_height?: number | undefined;
+}
+export interface CreateBusinessCommentData {
+  /** Unique identifier for the newly created comment. */
+  comment_id?: string | undefined;
+  /** Unique identifier for the owned video the comment was created on. */
+  video_id?: string | undefined;
+  /** App- and account-scoped identifier for the user who created the comment (deprecated in favor of `unique_identifier`). */
+  user_id?: string | undefined;
+  /** Globally unique identifier assigned to the commenting user. */
+  unique_identifier?: string | undefined;
+  /** Unix epoch timestamp (as a string) when the comment was created. */
+  create_time?: string | undefined;
+  /** Text content of the created comment. */
+  text?: string | null | undefined;
+  /** Non-expiring URL to an image in the created comment. */
+  image_url?: string | null | undefined;
+}
+export interface CreateBusinessCommentResponse {
+  /** Response code (0 on success). */
+  code?: number | null | undefined;
+  /** Created comment details. */
+  data?: CreateBusinessCommentData | null | undefined;
+  /** Response message. */
+  message?: string | null | undefined;
+  /** Unique identifier for the API request. */
+  request_id?: string | null | undefined;
+}
+export interface CreateBusinessCommentReplyRequest {
+  /** Application-specific unique identifier (`open_id`) for the TikTok Business Account. */
+  business_id: string;
+  /** Unique identifier for the owned TikTok video. */
+  video_id: string;
+  /** Unique identifier for the comment to reply to. */
+  comment_id: string;
+  /** Reply text (up to 1,200 UTF-8 characters). Either `text` or `image_uri` must be specified. */
+  text?: string | undefined;
+  /** Publicly accessible verified HTTP(S) URL for a custom reply image. */
+  reply_image_url?: string | undefined;
+  /** Image URI from `/business/comment/image/upload/`. Either `text` or `image_uri` must be specified. */
+  image_uri?: string | undefined;
+  /** Width of the reply image. Required when `image_uri` is specified. */
+  image_width?: number | undefined;
+  /** Height of the reply image. Required when `image_uri` is specified. */
+  image_height?: number | undefined;
+}
+export interface CreateBusinessCommentReplyData {
+  /** Unique identifier for the newly created reply. */
+  comment_id?: string | undefined;
+  /** Unique identifier for the comment to which the reply was created. */
+  parent_comment_id?: string | undefined;
+  /** Unique identifier for the owned video the reply was created on. */
+  video_id?: string | undefined;
+  /** App- and account-scoped identifier for the user who created the reply (deprecated in favor of `unique_identifier`). */
+  user_id?: string | undefined;
+  /** Globally unique identifier assigned to the commenting user. */
+  unique_identifier?: string | undefined;
+  /** Unix epoch timestamp (as a string, UTC) when the reply was created. */
+  create_time?: string | undefined;
+  /** Comment reply text (returned when replying with text). */
+  text?: string | null | undefined;
+  /** Non-expiring URL to an image in the created reply. */
+  image_url?: string | null | undefined;
+}
+export interface CreateBusinessCommentReplyResponse {
+  /** Response code (0 on success). */
+  code?: number | null | undefined;
+  /** Created reply details. */
+  data?: CreateBusinessCommentReplyData | null | undefined;
+  /** Response message. */
+  message?: string | null | undefined;
+  /** Unique identifier for the API request. */
+  request_id?: string | null | undefined;
+}
 export interface CreateCampaignGmvMaxRequestCustomAnchorVideoListItemIdentityInfo {
   identity_authorized_bc_id?: string | undefined;
   identity_authorized_shop_id?: string | undefined;
@@ -1915,6 +2001,23 @@ export interface DeleteBlockedwordResponse {
   /** The log ID of a request, which uniquely identifies the request. */
   request_id?: string | null | undefined;
 }
+export interface DeleteBusinessCommentRequest {
+  /** Application-specific unique identifier (`open_id`) for the TikTok Business Account. */
+  business_id: string;
+  /** Unique identifier for the owned comment to delete. */
+  comment_id: string;
+}
+export interface BusinessCommentActionData {}
+export interface DeleteBusinessCommentResponse {
+  /** Response code (0 on success). */
+  code?: number | null | undefined;
+  /** Empty object (`{}`) on success. */
+  data?: BusinessCommentActionData | null | undefined;
+  /** Response message. */
+  message?: string | null | undefined;
+  /** Unique identifier for the API request. */
+  request_id?: string | null | undefined;
+}
 export interface DeleteCampaignGmvMaxSessionRequest {
   advertiser_id: string;
   session_id: string;
@@ -3187,6 +3290,27 @@ export interface GmvMaxCustomAnchorVideoListGetResponse {
   /** The log ID of a request, which uniquely identifies the request. */
   request_id?: string | null | undefined;
 }
+export type BusinessCommentHideAction = "HIDE" | "UNHIDE";
+export interface HideBusinessCommentRequest {
+  /** Application-specific unique identifier (`open_id`) for the TikTok Business Account. */
+  business_id: string;
+  /** Unique identifier for the owned TikTok video. */
+  video_id: string;
+  /** Unique identifier for the comment to hide or unhide. */
+  comment_id: string;
+  /** Operation to perform on the comment (`HIDE` or `UNHIDE`). */
+  action: BusinessCommentHideAction | (string & {});
+}
+export interface HideBusinessCommentResponse {
+  /** Response code (0 on success). */
+  code?: number | null | undefined;
+  /** Empty object (`{}`) on success. */
+  data?: BusinessCommentActionData | null | undefined;
+  /** Response message. */
+  message?: string | null | undefined;
+  /** Unique identifier for the API request. */
+  request_id?: string | null | undefined;
+}
 export type InviteBcMemberRequestAssetIdsList = Array<string>;
 export type InviteBcMemberRequestEmailsList = Array<string>;
 export type InviteBcMemberRequestExtUserRole = AssignBcMemberRequestUsersItemExtUserRole;
@@ -3207,6 +3331,25 @@ export interface InviteBcMemberResponse {
   /** Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097). */
   message?: string | null | undefined;
   /** The log ID of a request, which uniquely identifies the request. */
+  request_id?: string | null | undefined;
+}
+export type BusinessCommentLikeAction = "LIKE" | "UNLIKE";
+export interface LikeBusinessCommentRequest {
+  /** Application-specific unique identifier (`open_id`) for the TikTok Business Account. */
+  business_id: string;
+  /** Unique identifier for the comment to like or unlike. */
+  comment_id: string;
+  /** Operation to perform on the comment (`LIKE` or `UNLIKE`). */
+  action: BusinessCommentLikeAction | (string & {});
+}
+export interface LikeBusinessCommentResponse {
+  /** Response code (0 on success). */
+  code?: number | null | undefined;
+  /** Empty object (`{}`) on success. */
+  data?: BusinessCommentActionData | null | undefined;
+  /** Response message. */
+  message?: string | null | undefined;
+  /** Unique identifier for the API request. */
   request_id?: string | null | undefined;
 }
 export type ListAppRequestAppPlatformIdsList = Array<string>;
@@ -3259,6 +3402,150 @@ export interface ListBlockedwordResponse {
   /** Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097). */
   message?: string | null | undefined;
   /** The log ID of a request, which uniquely identifies the request. */
+  request_id?: string | null | undefined;
+}
+export type BusinessCommentStatus = "ALL" | "PUBLIC";
+export type BusinessCommentSortField = "likes" | "replies" | "create_time";
+export type BusinessCommentReplySortOrder = "asc" | "desc";
+export interface ListBusinessCommentRepliesRequest {
+  /** Application-specific unique identifier (`open_id`) for the TikTok Business Account. */
+  business_id: string;
+  /** Unique identifier for the owned TikTok video. */
+  video_id: string;
+  /** Unique identifier for the parent comment to list replies for. */
+  comment_id: string;
+  /** Visibility status filter (`PUBLIC` or `ALL`; default `ALL`). */
+  status?: BusinessCommentStatus | (string & {}) | undefined;
+  /** Field to sort replies by (`likes`, `replies`, or `create_time`). */
+  sort_field?: BusinessCommentSortField | (string & {}) | undefined;
+  /** Sort order (`asc` or `desc`). */
+  sort_order?: BusinessCommentReplySortOrder | (string & {}) | undefined;
+  /** Pagination cursor (default `0`). */
+  cursor?: number | undefined;
+  /** Maximum number of replies per page (0-30; default `20`). */
+  max_count?: number | undefined;
+}
+export type BusinessCommentReplyId = string | number;
+export interface BusinessCommentReply {
+  /** Unique identifier for the comment reply. */
+  comment_id?: BusinessCommentReplyId | undefined;
+  /** Unique identifier for the owned video the comment reply was created on. */
+  video_id?: BusinessCommentReplyId | undefined;
+  /** The ID of the parent comment to which the comment reply is directed. */
+  parent_comment_id?: string | undefined;
+  /** App- and account-scoped identifier for the user who made the comment reply (deprecated in favor of `unique_identifier`). */
+  user_id?: string | undefined;
+  /** Globally unique identifier assigned to the user who made the comment reply. */
+  unique_identifier?: string | undefined;
+  /** Unix epoch timestamp (as a string) when the comment reply was created. */
+  create_time?: string | undefined;
+  /** Text content of the comment reply. */
+  text?: string | null | undefined;
+  /** Visibility status of the comment reply (`HIDDEN` or `PUBLIC`). */
+  status?: string | undefined;
+  /** Whether the video owner has liked the comment reply. */
+  liked?: boolean | undefined;
+  /** Number of likes the comment reply has received. */
+  likes?: number | undefined;
+  /** Whether the video owner made the comment reply. */
+  owner?: boolean | undefined;
+  /** Username of the TikTok user who made the comment reply. */
+  username?: string | undefined;
+  /** Display name of the TikTok user who made the comment reply. */
+  display_name?: string | undefined;
+  /** Temporary profile image URL for the TikTok user who made the comment reply. */
+  profile_image?: string | undefined;
+  /** Non-expiring URL to an image attached to the comment reply. */
+  image_url?: string | null | undefined;
+}
+export type BusinessCommentReplyList = Array<BusinessCommentReply>;
+export interface BusinessComment {
+  /** Unique identifier for the comment or comment reply. */
+  comment_id?: string | undefined;
+  /** Unique identifier for the owned video that the comment or reply was created on. */
+  video_id?: string | undefined;
+  /** App- and account-scoped identifier for the user who made the comment (deprecated in favor of `unique_identifier`). */
+  user_id?: string | undefined;
+  /** Globally unique identifier assigned to the commenting user. */
+  unique_identifier?: string | undefined;
+  /** Unix epoch timestamp (as a string) when the comment or reply was created. */
+  create_time?: string | undefined;
+  /** Text content of the comment or reply. */
+  text?: string | null | undefined;
+  /** Number of likes the comment or reply has received. */
+  likes?: number | undefined;
+  /** Number of replies the comment has received. */
+  replies?: number | undefined;
+  /** Whether the video owner made the comment or reply. */
+  owner?: boolean | undefined;
+  /** Whether the video owner has liked the comment or reply. */
+  liked?: boolean | undefined;
+  /** Whether the video owner has pinned the comment or reply. */
+  pinned?: boolean | undefined;
+  /** Visibility status of the comment or reply (`HIDDEN` or `PUBLIC`). */
+  status?: string | undefined;
+  /** Username of the TikTok user who made the comment or reply. */
+  username?: string | undefined;
+  /** Display name of the TikTok user who made the comment or reply. */
+  display_name?: string | undefined;
+  /** Temporary profile image URL for the TikTok user who made the comment or reply. */
+  profile_image?: string | undefined;
+  /** Returned only for comment replies. The ID of the parent comment to which the reply is directed. */
+  parent_comment_id?: string | null | undefined;
+  /** Returned only for top-level comments when `include_replies` is `true` (up to 3 replies). */
+  reply_list?: BusinessCommentReplyList | null | undefined;
+  /** Non-expiring URL to an image attached to the comment or reply. */
+  image_url?: string | null | undefined;
+}
+export type BusinessCommentList = Array<BusinessComment>;
+export interface BusinessCommentListData {
+  /** Current page of comments or comment replies. */
+  comments?: BusinessCommentList | null | undefined;
+  /** Cursor for the next page of results. */
+  cursor?: number | undefined;
+  /** Whether an additional page of data is available. */
+  has_more?: boolean | undefined;
+}
+export interface ListBusinessCommentRepliesResponse {
+  /** Response code (0 on success). */
+  code?: number | null | undefined;
+  /** Returned reply page. */
+  data?: BusinessCommentListData | null | undefined;
+  /** Response message. */
+  message?: string | null | undefined;
+  /** Unique identifier for the API request. */
+  request_id?: string | null | undefined;
+}
+export type BusinessCommentIdList = Array<string>;
+export type BusinessCommentSortOrder = "asc" | "desc" | "smart";
+export interface ListBusinessCommentsRequest {
+  /** Application-specific unique identifier (`open_id`) for the TikTok Business Account. */
+  business_id: string;
+  /** Unique identifier for the owned TikTok video. */
+  video_id: string;
+  /** List of comment or reply IDs to filter by (max size: 30). */
+  comment_ids?: BusinessCommentIdList | undefined;
+  /** Whether to include up to 3 replies on each top-level comment (default `false`). */
+  include_replies?: boolean | undefined;
+  /** Visibility status filter (`PUBLIC` or `ALL`; default `ALL`). */
+  status?: BusinessCommentStatus | (string & {}) | undefined;
+  /** Field to sort comments by (`likes`, `replies`, or `create_time`). */
+  sort_field?: BusinessCommentSortField | (string & {}) | undefined;
+  /** Sort order (`asc`, `desc`, or `smart`; default `smart`). */
+  sort_order?: BusinessCommentSortOrder | (string & {}) | undefined;
+  /** Pagination cursor (default `0`). */
+  cursor?: number | undefined;
+  /** Maximum number of comments per page (1-30; default `20`). */
+  max_count?: number | undefined;
+}
+export interface ListBusinessCommentsResponse {
+  /** Response code (0 on success). */
+  code?: number | null | undefined;
+  /** Returned comment page. */
+  data?: BusinessCommentListData | null | undefined;
+  /** Response message. */
+  message?: string | null | undefined;
+  /** Unique identifier for the API request. */
   request_id?: string | null | undefined;
 }
 export interface ListCampaignGmvMaxSessionRequest {
@@ -5124,7 +5411,7 @@ export const advertiserInfo: API.OperationMethod<
   AdvertiserInfoError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c116, 0) as any as S.Schema<AdvertiserInfoRequest>,
+  input: __S(3744, __c117, 0) as any as S.Schema<AdvertiserInfoRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<AdvertiserInfoResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5142,7 +5429,7 @@ export const appInfo: API.OperationMethod<
   AppInfoError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c130, 0) as any as S.Schema<AppInfoRequest>,
+  input: __S(4416, __c138, 0) as any as S.Schema<AppInfoRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<AppInfoResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5160,7 +5447,7 @@ export const applyDmpCustomAudience: API.OperationMethod<
   ApplyDmpCustomAudienceError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4736, __c148, 0) as any as S.Schema<ApplyDmpCustomAudienceRequest>,
+  input: __S(4960, __c155, 0) as any as S.Schema<ApplyDmpCustomAudienceRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ApplyDmpCustomAudienceResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5178,7 +5465,7 @@ export const appOptimizationEvent: API.OperationMethod<
   AppOptimizationEventError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5184, __c162, 0) as any as S.Schema<AppOptimizationEventRequest>,
+  input: __S(5440, __c170, 0) as any as S.Schema<AppOptimizationEventRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<AppOptimizationEventResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5196,7 +5483,7 @@ export const appOptimizationEventRetargeting: API.OperationMethod<
   AppOptimizationEventRetargetingError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5600, __c175, 0) as any as S.Schema<AppOptimizationEventRetargetingRequest>,
+  input: __S(5856, __c183, 0) as any as S.Schema<AppOptimizationEventRetargetingRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<AppOptimizationEventRetargetingResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5214,7 +5501,7 @@ export const assignBcAsset: API.OperationMethod<
   AssignBcAssetError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5952, __c186, 0) as any as S.Schema<AssignBcAssetRequest>,
+  input: __S(6240, __c195, 0) as any as S.Schema<AssignBcAssetRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<AssignBcAssetResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5231,7 +5518,7 @@ export const assignBcMember: API.OperationMethod<
   AssignBcMemberError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6306, __c197, 2) as any as S.Schema<AssignBcMemberRequest>,
+  input: __S(6594, __c206, 2) as any as S.Schema<AssignBcMemberRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<AssignBcMemberResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5249,7 +5536,7 @@ export const audienceInsightOverlap: API.OperationMethod<
   AudienceInsightOverlapError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6752, __c211, 0) as any as S.Schema<AudienceInsightOverlapRequest>,
+  input: __S(7040, __c220, 0) as any as S.Schema<AudienceInsightOverlapRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<AudienceInsightOverlapResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5339,7 +5626,7 @@ export const catalogEventsourceBind: API.OperationMethod<
   CatalogEventsourceBindError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<CatalogEventsourceBindRequest>,
+  input: __S(1568, __c49, 0) as any as S.Schema<CatalogEventsourceBindRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CatalogEventsourceBindResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5357,7 +5644,7 @@ export const catalogEventsourceUnbind: API.OperationMethod<
   CatalogEventsourceUnbindError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<CatalogEventsourceUnbindRequest>,
+  input: __S(1920, __c60, 0) as any as S.Schema<CatalogEventsourceUnbindRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CatalogEventsourceUnbindResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5393,7 +5680,7 @@ export const catalogOverview: API.OperationMethod<
   CatalogOverviewError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<CatalogOverviewRequest>,
+  input: __S(2688, __c84, 0) as any as S.Schema<CatalogOverviewRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CatalogOverviewResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5411,7 +5698,7 @@ export const catalogProductFile: API.OperationMethod<
   CatalogProductFileError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<CatalogProductFileRequest>,
+  input: __S(3040, __c95, 0) as any as S.Schema<CatalogProductFileRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CatalogProductFileResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5429,7 +5716,7 @@ export const catalogProductLog: API.OperationMethod<
   CatalogProductLogError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c105, 0) as any as S.Schema<CatalogProductLogRequest>,
+  input: __S(3392, __c106, 0) as any as S.Schema<CatalogProductLogRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CatalogProductLogResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5446,7 +5733,7 @@ export const catalogVideoFile: API.OperationMethod<
   CatalogVideoFileError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<CatalogVideoFileRequest>,
+  input: __S(3776, __c118, 0) as any as S.Schema<CatalogVideoFileRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CatalogVideoFileResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5464,7 +5751,7 @@ export const checkBlockedword: API.OperationMethod<
   CheckBlockedwordError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<CheckBlockedwordRequest>,
+  input: __S(4096, __c128, 0) as any as S.Schema<CheckBlockedwordRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CheckBlockedwordResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5482,7 +5769,7 @@ export const checkBlockedwordTask: API.OperationMethod<
   CheckBlockedwordTaskError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<CheckBlockedwordTaskRequest>,
+  input: __S(4128, __c129, 0) as any as S.Schema<CheckBlockedwordTaskRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CheckBlockedwordTaskResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5500,7 +5787,7 @@ export const checkCommentTask: API.OperationMethod<
   CheckCommentTaskError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c122, 0) as any as S.Schema<CheckCommentTaskRequest>,
+  input: __S(4160, __c130, 0) as any as S.Schema<CheckCommentTaskRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CheckCommentTaskResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5518,7 +5805,7 @@ export const checkGmvMaxStoreShopAdUsage: API.OperationMethod<
   CheckGmvMaxStoreShopAdUsageError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<CheckGmvMaxStoreShopAdUsageRequest>,
+  input: __S(4192, __c131, 0) as any as S.Schema<CheckGmvMaxStoreShopAdUsageRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CheckGmvMaxStoreShopAdUsageResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5536,7 +5823,7 @@ export const checkTerm: API.OperationMethod<
   CheckTermError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c124, 0) as any as S.Schema<CheckTermRequest>,
+  input: __S(4224, __c132, 0) as any as S.Schema<CheckTermRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CheckTermResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5554,7 +5841,7 @@ export const commentReference: API.OperationMethod<
   CommentReferenceError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c125, 0) as any as S.Schema<CommentReferenceRequest>,
+  input: __S(4256, __c133, 0) as any as S.Schema<CommentReferenceRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CommentReferenceResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5572,7 +5859,7 @@ export const confirmTerm: API.OperationMethod<
   ConfirmTermError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4032, __c126, 0) as any as S.Schema<ConfirmTermRequest>,
+  input: __S(4288, __c134, 0) as any as S.Schema<ConfirmTermRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ConfirmTermResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5590,7 +5877,7 @@ export const createApp: API.OperationMethod<
   CreateAppError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c127, 0) as any as S.Schema<CreateAppRequest>,
+  input: __S(4320, __c135, 0) as any as S.Schema<CreateAppRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreateAppResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5607,7 +5894,7 @@ export const createBc: API.OperationMethod<
   CreateBcError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4129, __c129, 1) as any as S.Schema<CreateBcRequest>,
+  input: __S(4385, __c137, 1) as any as S.Schema<CreateBcRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreateBcResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5625,7 +5912,7 @@ export const createBcAssetGroup: API.OperationMethod<
   CreateBcAssetGroupError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4192, __c131, 0) as any as S.Schema<CreateBcAssetGroupRequest>,
+  input: __S(4448, __c139, 0) as any as S.Schema<CreateBcAssetGroupRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreateBcAssetGroupResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5643,7 +5930,7 @@ export const createBcBillingGroup: API.OperationMethod<
   CreateBcBillingGroupError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c134, 0) as any as S.Schema<CreateBcBillingGroupRequest>,
+  input: __S(4544, __c142, 0) as any as S.Schema<CreateBcBillingGroupRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreateBcBillingGroupResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5661,7 +5948,7 @@ export const createBlockedword: API.OperationMethod<
   CreateBlockedwordError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<CreateBlockedwordRequest>,
+  input: __S(4576, __c143, 0) as any as S.Schema<CreateBlockedwordRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreateBlockedwordResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5679,7 +5966,7 @@ export const createBlockedwordTask: API.OperationMethod<
   CreateBlockedwordTaskError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<CreateBlockedwordTaskRequest>,
+  input: __S(4608, __c144, 0) as any as S.Schema<CreateBlockedwordTaskRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreateBlockedwordTaskResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5687,6 +5974,42 @@ export const createBlockedwordTask: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateBlockedwordTask",
+}));
+
+export type CreateBusinessCommentError = TiktokBusinessOpError;
+/** Create a new top-level comment on an organic TikTok Business Account video. */
+export const createBusinessComment: API.OperationMethod<
+  CreateBusinessCommentRequest,
+  CreateBusinessCommentResponse,
+  CreateBusinessCommentError,
+  TiktokBusinessOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4640, __c145, 0) as any as S.Schema<CreateBusinessCommentRequest>,
+  output: __S(4642, __c145, 2) as any as S.Schema<CreateBusinessCommentResponse>,
+  errors: [],
+  serviceErrors: TiktokBusinessServiceErrors,
+  protocol: TiktokBusinessProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateBusinessComment",
+}));
+
+export type CreateBusinessCommentReplyError = TiktokBusinessOpError;
+/** Create a reply to an existing comment on an organic TikTok Business Account video. */
+export const createBusinessCommentReply: API.OperationMethod<
+  CreateBusinessCommentReplyRequest,
+  CreateBusinessCommentReplyResponse,
+  CreateBusinessCommentReplyError,
+  TiktokBusinessOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4672, __c146, 0) as any as S.Schema<CreateBusinessCommentReplyRequest>,
+  output: __S(4674, __c146, 2) as any as S.Schema<CreateBusinessCommentReplyResponse>,
+  errors: [],
+  serviceErrors: TiktokBusinessServiceErrors,
+  protocol: TiktokBusinessProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateBusinessCommentReply",
 }));
 
 export type CreateCampaignGmvMaxError = TiktokBusinessOpError;
@@ -5697,7 +6020,7 @@ export const createCampaignGmvMax: API.OperationMethod<
   CreateCampaignGmvMaxError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4387, __c137, 3) as any as S.Schema<CreateCampaignGmvMaxRequest>,
+  input: __S(4707, __c147, 3) as any as S.Schema<CreateCampaignGmvMaxRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreateCampaignGmvMaxResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5715,7 +6038,7 @@ export const createCampaignGmvMaxSession: API.OperationMethod<
   CreateCampaignGmvMaxSessionError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4515, __c141, 3) as any as S.Schema<CreateCampaignGmvMaxSessionRequest>,
+  input: __S(4835, __c151, 3) as any as S.Schema<CreateCampaignGmvMaxSessionRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreateCampaignGmvMaxSessionResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5733,7 +6056,7 @@ export const createCatalog: API.OperationMethod<
   CreateCatalogError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4545, __c142, 1) as any as S.Schema<CreateCatalogRequest>,
+  input: __S(4865, __c152, 1) as any as S.Schema<CreateCatalogRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreateCatalogResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5751,7 +6074,7 @@ export const createCatalogFeed: API.OperationMethod<
   CreateCatalogFeedError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4576, __c143, 0) as any as S.Schema<CreateCatalogFeedRequest>,
+  input: __S(4896, __c153, 0) as any as S.Schema<CreateCatalogFeedRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreateCatalogFeedResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5769,7 +6092,7 @@ export const createCommentTask: API.OperationMethod<
   CreateCommentTaskError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4640, __c145, 0) as any as S.Schema<CreateCommentTaskRequest>,
+  input: __S(4992, __c156, 0) as any as S.Schema<CreateCommentTaskRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreateCommentTaskResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5787,7 +6110,7 @@ export const createCreativePortfolio: API.OperationMethod<
   CreateCreativePortfolioError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4680, __c146, 8) as any as S.Schema<CreateCreativePortfolioRequest>,
+  input: __S(5032, __c157, 8) as any as S.Schema<CreateCreativePortfolioRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreateCreativePortfolioResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5804,7 +6127,7 @@ export const createCreativeShareableLink: API.OperationMethod<
   CreateCreativeShareableLinkError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4770, __c149, 2) as any as S.Schema<CreateCreativeShareableLinkRequest>,
+  input: __S(5090, __c159, 2) as any as S.Schema<CreateCreativeShareableLinkRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreateCreativeShareableLinkResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5822,7 +6145,7 @@ export const createDmpCustomAudience: API.OperationMethod<
   CreateDmpCustomAudienceError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4800, __c150, 0) as any as S.Schema<CreateDmpCustomAudienceRequest>,
+  input: __S(5120, __c160, 0) as any as S.Schema<CreateDmpCustomAudienceRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreateDmpCustomAudienceResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5840,7 +6163,7 @@ export const createDmpCustomAudienceLookalike: API.OperationMethod<
   CreateDmpCustomAudienceLookalikeError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4833, __c151, 1) as any as S.Schema<CreateDmpCustomAudienceLookalikeRequest>,
+  input: __S(5153, __c161, 1) as any as S.Schema<CreateDmpCustomAudienceLookalikeRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreateDmpCustomAudienceLookalikeResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5858,7 +6181,7 @@ export const createDmpCustomAudienceRule: API.OperationMethod<
   CreateDmpCustomAudienceRuleError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4873, __c152, 9) as any as S.Schema<CreateDmpCustomAudienceRuleRequest>,
+  input: __S(5193, __c162, 9) as any as S.Schema<CreateDmpCustomAudienceRuleRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreateDmpCustomAudienceRuleResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5876,7 +6199,7 @@ export const createDmpSavedAudience: API.OperationMethod<
   CreateDmpSavedAudienceError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4896, __c153, 0) as any as S.Schema<CreateDmpSavedAudienceRequest>,
+  input: __S(5216, __c163, 0) as any as S.Schema<CreateDmpSavedAudienceRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreateDmpSavedAudienceResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5894,7 +6217,7 @@ export const createGmvMaxExclusiveAuthorization: API.OperationMethod<
   CreateGmvMaxExclusiveAuthorizationError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4992, __c156, 0) as any as S.Schema<CreateGmvMaxExclusiveAuthorizationRequest>,
+  input: __S(5312, __c166, 0) as any as S.Schema<CreateGmvMaxExclusiveAuthorizationRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreateGmvMaxExclusiveAuthorizationResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5912,7 +6235,7 @@ export const createOffline: API.OperationMethod<
   CreateOfflineError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5024, __c157, 0) as any as S.Schema<CreateOfflineRequest>,
+  input: __S(5344, __c167, 0) as any as S.Schema<CreateOfflineRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreateOfflineResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5930,7 +6253,7 @@ export const createOptimizerRule: API.OperationMethod<
   CreateOptimizerRuleError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5058, __c158, 2) as any as S.Schema<CreateOptimizerRuleRequest>,
+  input: __S(5378, __c168, 2) as any as S.Schema<CreateOptimizerRuleRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreateOptimizerRuleResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5948,7 +6271,7 @@ export const createPixel: API.OperationMethod<
   CreatePixelError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5120, __c160, 0) as any as S.Schema<CreatePixelRequest>,
+  input: __S(5472, __c171, 0) as any as S.Schema<CreatePixelRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreatePixelResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5966,7 +6289,7 @@ export const createPixelEvent: API.OperationMethod<
   CreatePixelEventError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5156, __c161, 4) as any as S.Schema<CreatePixelEventRequest>,
+  input: __S(5508, __c172, 4) as any as S.Schema<CreatePixelEventRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreatePixelEventResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -5983,7 +6306,7 @@ export const createReportTask: API.OperationMethod<
   CreateReportTaskError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5218, __c163, 2) as any as S.Schema<CreateReportTaskRequest>,
+  input: __S(5538, __c173, 2) as any as S.Schema<CreateReportTaskRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreateReportTaskResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6001,7 +6324,7 @@ export const createSmartPlusAd: API.OperationMethod<
   CreateSmartPlusAdError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5252, __c164, 4) as any as S.Schema<CreateSmartPlusAdRequest>,
+  input: __S(5572, __c174, 4) as any as S.Schema<CreateSmartPlusAdRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreateSmartPlusAdResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6019,7 +6342,7 @@ export const createSmartPlusAdgroup: API.OperationMethod<
   CreateSmartPlusAdgroupError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5345, __c167, 1) as any as S.Schema<CreateSmartPlusAdgroupRequest>,
+  input: __S(5665, __c177, 1) as any as S.Schema<CreateSmartPlusAdgroupRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreateSmartPlusAdgroupResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6037,7 +6360,7 @@ export const createSmartPlusCampaign: API.OperationMethod<
   CreateSmartPlusCampaignError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5376, __c168, 0) as any as S.Schema<CreateSmartPlusCampaignRequest>,
+  input: __S(5696, __c178, 0) as any as S.Schema<CreateSmartPlusCampaignRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreateSmartPlusCampaignResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6055,7 +6378,7 @@ export const deleteBcAssetAdmin: API.OperationMethod<
   DeleteBcAssetAdminError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5408, __c169, 0) as any as S.Schema<DeleteBcAssetAdminRequest>,
+  input: __S(5728, __c179, 0) as any as S.Schema<DeleteBcAssetAdminRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteBcAssetAdminResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6073,7 +6396,7 @@ export const deleteBcAssetGroup: API.OperationMethod<
   DeleteBcAssetGroupError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5440, __c170, 0) as any as S.Schema<DeleteBcAssetGroupRequest>,
+  input: __S(5760, __c180, 0) as any as S.Schema<DeleteBcAssetGroupRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteBcAssetGroupResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6091,7 +6414,7 @@ export const deleteBcMember: API.OperationMethod<
   DeleteBcMemberError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5472, __c171, 0) as any as S.Schema<DeleteBcMemberRequest>,
+  input: __S(5792, __c181, 0) as any as S.Schema<DeleteBcMemberRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteBcMemberResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6109,7 +6432,7 @@ export const deleteBcPartner: API.OperationMethod<
   DeleteBcPartnerError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5504, __c172, 0) as any as S.Schema<DeleteBcPartnerRequest>,
+  input: __S(5824, __c182, 0) as any as S.Schema<DeleteBcPartnerRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteBcPartnerResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6127,7 +6450,7 @@ export const deleteBcPartnerAsset: API.OperationMethod<
   DeleteBcPartnerAssetError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5536, __c173, 0) as any as S.Schema<DeleteBcPartnerAssetRequest>,
+  input: __S(5888, __c184, 0) as any as S.Schema<DeleteBcPartnerAssetRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteBcPartnerAssetResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6145,7 +6468,7 @@ export const deleteBlockedword: API.OperationMethod<
   DeleteBlockedwordError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5568, __c174, 0) as any as S.Schema<DeleteBlockedwordRequest>,
+  input: __S(5920, __c185, 0) as any as S.Schema<DeleteBlockedwordRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteBlockedwordResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6153,6 +6476,24 @@ export const deleteBlockedword: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteBlockedword",
+}));
+
+export type DeleteBusinessCommentError = TiktokBusinessOpError;
+/** Delete an owned comment on an organic TikTok Business Account video. */
+export const deleteBusinessComment: API.OperationMethod<
+  DeleteBusinessCommentRequest,
+  DeleteBusinessCommentResponse,
+  DeleteBusinessCommentError,
+  TiktokBusinessOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5952, __c186, 0) as any as S.Schema<DeleteBusinessCommentRequest>,
+  output: __S(5985, __c187, 1) as any as S.Schema<DeleteBusinessCommentResponse>,
+  errors: [],
+  serviceErrors: TiktokBusinessServiceErrors,
+  protocol: TiktokBusinessProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteBusinessComment",
 }));
 
 export type DeleteCampaignGmvMaxSessionError = TiktokBusinessOpError;
@@ -6163,7 +6504,7 @@ export const deleteCampaignGmvMaxSession: API.OperationMethod<
   DeleteCampaignGmvMaxSessionError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5632, __c176, 0) as any as S.Schema<DeleteCampaignGmvMaxSessionRequest>,
+  input: __S(6016, __c188, 0) as any as S.Schema<DeleteCampaignGmvMaxSessionRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteCampaignGmvMaxSessionResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6181,7 +6522,7 @@ export const deleteCatalog: API.OperationMethod<
   DeleteCatalogError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5664, __c177, 0) as any as S.Schema<DeleteCatalogRequest>,
+  input: __S(6048, __c189, 0) as any as S.Schema<DeleteCatalogRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteCatalogResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6199,7 +6540,7 @@ export const deleteCatalogFeed: API.OperationMethod<
   DeleteCatalogFeedError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5696, __c178, 0) as any as S.Schema<DeleteCatalogFeedRequest>,
+  input: __S(6080, __c190, 0) as any as S.Schema<DeleteCatalogFeedRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteCatalogFeedResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6217,7 +6558,7 @@ export const deleteCatalogProduct: API.OperationMethod<
   DeleteCatalogProductError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5728, __c179, 0) as any as S.Schema<DeleteCatalogProductRequest>,
+  input: __S(6112, __c191, 0) as any as S.Schema<DeleteCatalogProductRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteCatalogProductResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6235,7 +6576,7 @@ export const deleteCatalogSet: API.OperationMethod<
   DeleteCatalogSetError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5760, __c180, 0) as any as S.Schema<DeleteCatalogSetRequest>,
+  input: __S(6144, __c192, 0) as any as S.Schema<DeleteCatalogSetRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteCatalogSetResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6253,7 +6594,7 @@ export const deleteCatalogVideo: API.OperationMethod<
   DeleteCatalogVideoError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5792, __c181, 0) as any as S.Schema<DeleteCatalogVideoRequest>,
+  input: __S(6176, __c193, 0) as any as S.Schema<DeleteCatalogVideoRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteCatalogVideoResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6271,7 +6612,7 @@ export const deleteComment: API.OperationMethod<
   DeleteCommentError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5824, __c182, 0) as any as S.Schema<DeleteCommentRequest>,
+  input: __S(6208, __c194, 0) as any as S.Schema<DeleteCommentRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteCommentResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6289,7 +6630,7 @@ export const deleteCreativeAsset: API.OperationMethod<
   DeleteCreativeAssetError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5856, __c183, 0) as any as S.Schema<DeleteCreativeAssetRequest>,
+  input: __S(6272, __c196, 0) as any as S.Schema<DeleteCreativeAssetRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteCreativeAssetResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6307,7 +6648,7 @@ export const deleteDmpCustomAudience: API.OperationMethod<
   DeleteDmpCustomAudienceError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5888, __c184, 0) as any as S.Schema<DeleteDmpCustomAudienceRequest>,
+  input: __S(6304, __c197, 0) as any as S.Schema<DeleteDmpCustomAudienceRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteDmpCustomAudienceResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6325,7 +6666,7 @@ export const deleteDmpSavedAudience: API.OperationMethod<
   DeleteDmpSavedAudienceError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5920, __c185, 0) as any as S.Schema<DeleteDmpSavedAudienceRequest>,
+  input: __S(6336, __c198, 0) as any as S.Schema<DeleteDmpSavedAudienceRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteDmpSavedAudienceResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6343,7 +6684,7 @@ export const deleteOffline: API.OperationMethod<
   DeleteOfflineError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5984, __c187, 0) as any as S.Schema<DeleteOfflineRequest>,
+  input: __S(6368, __c199, 0) as any as S.Schema<DeleteOfflineRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteOfflineResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6361,7 +6702,7 @@ export const deletePixelEvent: API.OperationMethod<
   DeletePixelEventError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6016, __c188, 0) as any as S.Schema<DeletePixelEventRequest>,
+  input: __S(6400, __c200, 0) as any as S.Schema<DeletePixelEventRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeletePixelEventResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6379,7 +6720,7 @@ export const deletePlayable: API.OperationMethod<
   DeletePlayableError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6048, __c189, 0) as any as S.Schema<DeletePlayableRequest>,
+  input: __S(6432, __c201, 0) as any as S.Schema<DeletePlayableRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeletePlayableResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6397,7 +6738,7 @@ export const discoveryDetail: API.OperationMethod<
   DiscoveryDetailError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6080, __c190, 0) as any as S.Schema<DiscoveryDetailRequest>,
+  input: __S(6464, __c202, 0) as any as S.Schema<DiscoveryDetailRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DiscoveryDetailResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6415,7 +6756,7 @@ export const dmpCustomAudienceApplyLog: API.OperationMethod<
   DmpCustomAudienceApplyLogError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6112, __c191, 0) as any as S.Schema<DmpCustomAudienceApplyLogRequest>,
+  input: __S(6496, __c203, 0) as any as S.Schema<DmpCustomAudienceApplyLogRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DmpCustomAudienceApplyLogResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6433,7 +6774,7 @@ export const dmpCustomAudienceShareLog: API.OperationMethod<
   DmpCustomAudienceShareLogError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6144, __c192, 0) as any as S.Schema<DmpCustomAudienceShareLogRequest>,
+  input: __S(6528, __c204, 0) as any as S.Schema<DmpCustomAudienceShareLogRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DmpCustomAudienceShareLogResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6451,7 +6792,7 @@ export const editCreativeImage: API.OperationMethod<
   EditCreativeImageError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6176, __c193, 0) as any as S.Schema<EditCreativeImageRequest>,
+  input: __S(6560, __c205, 0) as any as S.Schema<EditCreativeImageRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<EditCreativeImageResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6469,7 +6810,7 @@ export const generateCreativeSmartText: API.OperationMethod<
   GenerateCreativeSmartTextError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6208, __c194, 0) as any as S.Schema<GenerateCreativeSmartTextRequest>,
+  input: __S(6656, __c208, 0) as any as S.Schema<GenerateCreativeSmartTextRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GenerateCreativeSmartTextResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6487,7 +6828,7 @@ export const getBc: API.OperationMethod<
   GetBcError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6241, __c195, 1) as any as S.Schema<GetBcRequest>,
+  input: __S(6689, __c209, 1) as any as S.Schema<GetBcRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetBcResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6505,7 +6846,7 @@ export const getBcAccountTransaction: API.OperationMethod<
   GetBcAccountTransactionError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6273, __c196, 1) as any as S.Schema<GetBcAccountTransactionRequest>,
+  input: __S(6721, __c210, 1) as any as S.Schema<GetBcAccountTransactionRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetBcAccountTransactionResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6523,7 +6864,7 @@ export const getBcAsset: API.OperationMethod<
   GetBcAssetError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6369, __c199, 1) as any as S.Schema<GetBcAssetRequest>,
+  input: __S(6753, __c211, 1) as any as S.Schema<GetBcAssetRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetBcAssetResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6541,7 +6882,7 @@ export const getBcAssetAdmin: API.OperationMethod<
   GetBcAssetAdminError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6401, __c200, 1) as any as S.Schema<GetBcAssetAdminRequest>,
+  input: __S(6785, __c212, 1) as any as S.Schema<GetBcAssetAdminRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetBcAssetAdminResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6559,7 +6900,7 @@ export const getBcAssetGroup: API.OperationMethod<
   GetBcAssetGroupError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6432, __c201, 0) as any as S.Schema<GetBcAssetGroupRequest>,
+  input: __S(6816, __c213, 0) as any as S.Schema<GetBcAssetGroupRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetBcAssetGroupResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6577,7 +6918,7 @@ export const getBcAssetMember: API.OperationMethod<
   GetBcAssetMemberError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6496, __c203, 0) as any as S.Schema<GetBcAssetMemberRequest>,
+  input: __S(6880, __c215, 0) as any as S.Schema<GetBcAssetMemberRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetBcAssetMemberResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6595,7 +6936,7 @@ export const getBcAssetPartner: API.OperationMethod<
   GetBcAssetPartnerError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6560, __c205, 0) as any as S.Schema<GetBcAssetPartnerRequest>,
+  input: __S(6944, __c217, 0) as any as S.Schema<GetBcAssetPartnerRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetBcAssetPartnerResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6613,7 +6954,7 @@ export const getBcBalance: API.OperationMethod<
   GetBcBalanceError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6592, __c206, 0) as any as S.Schema<GetBcBalanceRequest>,
+  input: __S(6976, __c218, 0) as any as S.Schema<GetBcBalanceRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetBcBalanceResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6631,7 +6972,7 @@ export const getBcBillingGroup: API.OperationMethod<
   GetBcBillingGroupError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6625, __c207, 1) as any as S.Schema<GetBcBillingGroupRequest>,
+  input: __S(7009, __c219, 1) as any as S.Schema<GetBcBillingGroupRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetBcBillingGroupResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6649,7 +6990,7 @@ export const getBcInvoiceUnpaid: API.OperationMethod<
   GetBcInvoiceUnpaidError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6656, __c208, 0) as any as S.Schema<GetBcInvoiceUnpaidRequest>,
+  input: __S(7072, __c221, 0) as any as S.Schema<GetBcInvoiceUnpaidRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetBcInvoiceUnpaidResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6667,7 +7008,7 @@ export const getBcMember: API.OperationMethod<
   GetBcMemberError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6689, __c209, 1) as any as S.Schema<GetBcMemberRequest>,
+  input: __S(7105, __c222, 1) as any as S.Schema<GetBcMemberRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetBcMemberResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6685,7 +7026,7 @@ export const getBcPartner: API.OperationMethod<
   GetBcPartnerError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6721, __c210, 1) as any as S.Schema<GetBcPartnerRequest>,
+  input: __S(7137, __c223, 1) as any as S.Schema<GetBcPartnerRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetBcPartnerResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6703,7 +7044,7 @@ export const getBcPartnerAsset: API.OperationMethod<
   GetBcPartnerAssetError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6784, __c212, 0) as any as S.Schema<GetBcPartnerAssetRequest>,
+  input: __S(7168, __c224, 0) as any as S.Schema<GetBcPartnerAssetRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetBcPartnerAssetResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6721,7 +7062,7 @@ export const getBcPixelLink: API.OperationMethod<
   GetBcPixelLinkError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6816, __c213, 0) as any as S.Schema<GetBcPixelLinkRequest>,
+  input: __S(7200, __c225, 0) as any as S.Schema<GetBcPixelLinkRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetBcPixelLinkResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6739,7 +7080,7 @@ export const getBcTransaction: API.OperationMethod<
   GetBcTransactionError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6849, __c214, 1) as any as S.Schema<GetBcTransactionRequest>,
+  input: __S(7233, __c226, 1) as any as S.Schema<GetBcTransactionRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetBcTransactionResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6757,7 +7098,7 @@ export const getCampaignGmvMaxSession: API.OperationMethod<
   GetCampaignGmvMaxSessionError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6880, __c215, 0) as any as S.Schema<GetCampaignGmvMaxSessionRequest>,
+  input: __S(7264, __c227, 0) as any as S.Schema<GetCampaignGmvMaxSessionRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetCampaignGmvMaxSessionResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6775,7 +7116,7 @@ export const getCatalog: API.OperationMethod<
   GetCatalogError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6912, __c216, 0) as any as S.Schema<GetCatalogRequest>,
+  input: __S(7296, __c228, 0) as any as S.Schema<GetCatalogRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetCatalogResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6793,7 +7134,7 @@ export const getCatalogAvailableCountry: API.OperationMethod<
   GetCatalogAvailableCountryError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6944, __c217, 0) as any as S.Schema<GetCatalogAvailableCountryRequest>,
+  input: __S(7328, __c229, 0) as any as S.Schema<GetCatalogAvailableCountryRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetCatalogAvailableCountryResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6811,7 +7152,7 @@ export const getCatalogEventsourceBind: API.OperationMethod<
   GetCatalogEventsourceBindError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6976, __c218, 0) as any as S.Schema<GetCatalogEventsourceBindRequest>,
+  input: __S(7360, __c230, 0) as any as S.Schema<GetCatalogEventsourceBindRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetCatalogEventsourceBindResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6829,7 +7170,7 @@ export const getCatalogFeed: API.OperationMethod<
   GetCatalogFeedError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7008, __c219, 0) as any as S.Schema<GetCatalogFeedRequest>,
+  input: __S(160, __c5, 0) as any as S.Schema<GetCatalogFeedRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetCatalogFeedResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6847,7 +7188,7 @@ export const getCatalogLexicon: API.OperationMethod<
   GetCatalogLexiconError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7040, __c220, 0) as any as S.Schema<GetCatalogLexiconRequest>,
+  input: __S(192, __c6, 0) as any as S.Schema<GetCatalogLexiconRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetCatalogLexiconResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6865,7 +7206,7 @@ export const getCatalogLocationCurrency: API.OperationMethod<
   GetCatalogLocationCurrencyError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7072, __c221, 0) as any as S.Schema<GetCatalogLocationCurrencyRequest>,
+  input: __S(224, __c7, 0) as any as S.Schema<GetCatalogLocationCurrencyRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetCatalogLocationCurrencyResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6883,7 +7224,7 @@ export const getCatalogSet: API.OperationMethod<
   GetCatalogSetError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<GetCatalogSetRequest>,
+  input: __S(256, __c8, 0) as any as S.Schema<GetCatalogSetRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetCatalogSetResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6901,7 +7242,7 @@ export const getCatalogSetProduct: API.OperationMethod<
   GetCatalogSetProductError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<GetCatalogSetProductRequest>,
+  input: __S(288, __c9, 0) as any as S.Schema<GetCatalogSetProductRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetCatalogSetProductResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6918,7 +7259,7 @@ export const getCatalogVideo: API.OperationMethod<
   GetCatalogVideoError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<GetCatalogVideoRequest>,
+  input: __S(320, __c10, 0) as any as S.Schema<GetCatalogVideoRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetCatalogVideoResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6936,7 +7277,7 @@ export const getCreativePortfolio: API.OperationMethod<
   GetCreativePortfolioError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<GetCreativePortfolioRequest>,
+  input: __S(352, __c11, 0) as any as S.Schema<GetCreativePortfolioRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetCreativePortfolioResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6954,7 +7295,7 @@ export const getDmpCustomAudience: API.OperationMethod<
   GetDmpCustomAudienceError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<GetDmpCustomAudienceRequest>,
+  input: __S(384, __c12, 0) as any as S.Schema<GetDmpCustomAudienceRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetDmpCustomAudienceResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6972,7 +7313,7 @@ export const getGmvMaxExclusiveAuthorization: API.OperationMethod<
   GetGmvMaxExclusiveAuthorizationError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<GetGmvMaxExclusiveAuthorizationRequest>,
+  input: __S(416, __c13, 0) as any as S.Schema<GetGmvMaxExclusiveAuthorizationRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetGmvMaxExclusiveAuthorizationResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -6990,7 +7331,7 @@ export const getGmvMaxIdentity: API.OperationMethod<
   GetGmvMaxIdentityError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<GetGmvMaxIdentityRequest>,
+  input: __S(448, __c14, 0) as any as S.Schema<GetGmvMaxIdentityRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetGmvMaxIdentityResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7008,7 +7349,7 @@ export const getGmvMaxReport: API.OperationMethod<
   GetGmvMaxReportError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(386, __c12, 2) as any as S.Schema<GetGmvMaxReportRequest>,
+  input: __S(514, __c16, 2) as any as S.Schema<GetGmvMaxReportRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetGmvMaxReportResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7026,7 +7367,7 @@ export const getGmvMaxVideo: API.OperationMethod<
   GetGmvMaxVideoError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<GetGmvMaxVideoRequest>,
+  input: __S(544, __c17, 0) as any as S.Schema<GetGmvMaxVideoRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetGmvMaxVideoResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7044,7 +7385,7 @@ export const getOffline: API.OperationMethod<
   GetOfflineError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<GetOfflineRequest>,
+  input: __S(576, __c18, 0) as any as S.Schema<GetOfflineRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetOfflineResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7062,7 +7403,7 @@ export const getOptimizerRule: API.OperationMethod<
   GetOptimizerRuleError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<GetOptimizerRuleRequest>,
+  input: __S(608, __c19, 0) as any as S.Schema<GetOptimizerRuleRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetOptimizerRuleResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7080,7 +7421,7 @@ export const getOptimizerRuleResult: API.OperationMethod<
   GetOptimizerRuleResultError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(546, __c17, 2) as any as S.Schema<GetOptimizerRuleResultRequest>,
+  input: __S(642, __c20, 2) as any as S.Schema<GetOptimizerRuleResultRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetOptimizerRuleResultResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7098,7 +7439,7 @@ export const getPangleAudiencePackage: API.OperationMethod<
   GetPangleAudiencePackageError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<GetPangleAudiencePackageRequest>,
+  input: __S(672, __c21, 0) as any as S.Schema<GetPangleAudiencePackageRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetPangleAudiencePackageResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7116,7 +7457,7 @@ export const getPlayable: API.OperationMethod<
   GetPlayableError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<GetPlayableRequest>,
+  input: __S(704, __c22, 0) as any as S.Schema<GetPlayableRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetPlayableResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7134,7 +7475,7 @@ export const getReportIntegrated: API.OperationMethod<
   GetReportIntegratedError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(642, __c20, 2) as any as S.Schema<GetReportIntegratedRequest>,
+  input: __S(738, __c23, 2) as any as S.Schema<GetReportIntegratedRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetReportIntegratedResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7152,7 +7493,7 @@ export const getSmartPlusAd: API.OperationMethod<
   GetSmartPlusAdError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(673, __c21, 1) as any as S.Schema<GetSmartPlusAdRequest>,
+  input: __S(769, __c24, 1) as any as S.Schema<GetSmartPlusAdRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetSmartPlusAdResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7170,7 +7511,7 @@ export const getSmartPlusAdgroup: API.OperationMethod<
   GetSmartPlusAdgroupError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(705, __c22, 1) as any as S.Schema<GetSmartPlusAdgroupRequest>,
+  input: __S(801, __c25, 1) as any as S.Schema<GetSmartPlusAdgroupRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetSmartPlusAdgroupResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7188,7 +7529,7 @@ export const getSmartPlusCampaign: API.OperationMethod<
   GetSmartPlusCampaignError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(737, __c23, 1) as any as S.Schema<GetSmartPlusCampaignRequest>,
+  input: __S(865, __c27, 1) as any as S.Schema<GetSmartPlusCampaignRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetSmartPlusCampaignResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7206,7 +7547,7 @@ export const getTerm: API.OperationMethod<
   GetTermError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<GetTermRequest>,
+  input: __S(896, __c28, 0) as any as S.Schema<GetTermRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetTermResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7224,7 +7565,7 @@ export const getToolContextualTag: API.OperationMethod<
   GetToolContextualTagError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<GetToolContextualTagRequest>,
+  input: __S(928, __c29, 0) as any as S.Schema<GetToolContextualTagRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetToolContextualTagResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7242,7 +7583,7 @@ export const getToolHashtag: API.OperationMethod<
   GetToolHashtagError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<GetToolHashtagRequest>,
+  input: __S(960, __c30, 0) as any as S.Schema<GetToolHashtagRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetToolHashtagResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7260,7 +7601,7 @@ export const getToolInterestKeyword: API.OperationMethod<
   GetToolInterestKeywordError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(899, __c28, 3) as any as S.Schema<GetToolInterestKeywordRequest>,
+  input: __S(995, __c31, 3) as any as S.Schema<GetToolInterestKeywordRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetToolInterestKeywordResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7278,7 +7619,7 @@ export const gmvMaxBidRecommend: API.OperationMethod<
   GmvMaxBidRecommendError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<GmvMaxBidRecommendRequest>,
+  input: __S(1024, __c32, 0) as any as S.Schema<GmvMaxBidRecommendRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GmvMaxBidRecommendResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7296,7 +7637,7 @@ export const gmvMaxCustomAnchorVideoListGet: API.OperationMethod<
   GmvMaxCustomAnchorVideoListGetError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(962, __c30, 2) as any as S.Schema<GmvMaxCustomAnchorVideoListGetRequest>,
+  input: __S(1058, __c33, 2) as any as S.Schema<GmvMaxCustomAnchorVideoListGetRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GmvMaxCustomAnchorVideoListGetResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7304,6 +7645,24 @@ export const gmvMaxCustomAnchorVideoListGet: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GmvMaxCustomAnchorVideoListGet",
+}));
+
+export type HideBusinessCommentError = TiktokBusinessOpError;
+/** Hide or unhide an existing comment on an organic TikTok Business Account video. */
+export const hideBusinessComment: API.OperationMethod<
+  HideBusinessCommentRequest,
+  HideBusinessCommentResponse,
+  HideBusinessCommentError,
+  TiktokBusinessOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1088, __c34, 0) as any as S.Schema<HideBusinessCommentRequest>,
+  output: __S(5985, __c187, 1) as any as S.Schema<HideBusinessCommentResponse>,
+  errors: [],
+  serviceErrors: TiktokBusinessServiceErrors,
+  protocol: TiktokBusinessProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "HideBusinessComment",
 }));
 
 export type InviteBcMemberError = TiktokBusinessOpError;
@@ -7314,7 +7673,7 @@ export const inviteBcMember: API.OperationMethod<
   InviteBcMemberError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<InviteBcMemberRequest>,
+  input: __S(1120, __c35, 0) as any as S.Schema<InviteBcMemberRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<InviteBcMemberResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7322,6 +7681,24 @@ export const inviteBcMember: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "InviteBcMember",
+}));
+
+export type LikeBusinessCommentError = TiktokBusinessOpError;
+/** Like or unlike an existing comment on an organic TikTok Business Account video. */
+export const likeBusinessComment: API.OperationMethod<
+  LikeBusinessCommentRequest,
+  LikeBusinessCommentResponse,
+  LikeBusinessCommentError,
+  TiktokBusinessOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1152, __c36, 0) as any as S.Schema<LikeBusinessCommentRequest>,
+  output: __S(5985, __c187, 1) as any as S.Schema<LikeBusinessCommentResponse>,
+  errors: [],
+  serviceErrors: TiktokBusinessServiceErrors,
+  protocol: TiktokBusinessProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "LikeBusinessComment",
 }));
 
 export type ListAppError = TiktokBusinessOpError;
@@ -7332,7 +7709,7 @@ export const listApp: API.OperationMethod<
   ListAppError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<ListAppRequest>,
+  input: __S(1216, __c38, 0) as any as S.Schema<ListAppRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ListAppResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7350,7 +7727,7 @@ export const listBcAssetGroup: API.OperationMethod<
   ListBcAssetGroupError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<ListBcAssetGroupRequest>,
+  input: __S(1248, __c39, 0) as any as S.Schema<ListBcAssetGroupRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ListBcAssetGroupResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7368,7 +7745,7 @@ export const listBlockedword: API.OperationMethod<
   ListBlockedwordError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1089, __c34, 1) as any as S.Schema<ListBlockedwordRequest>,
+  input: __S(1281, __c40, 1) as any as S.Schema<ListBlockedwordRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ListBlockedwordResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7376,6 +7753,42 @@ export const listBlockedword: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBlockedword",
+}));
+
+export type ListBusinessCommentRepliesError = TiktokBusinessOpError;
+/** List all replies to a comment on an organic TikTok Business Account video. */
+export const listBusinessCommentReplies: API.OperationMethod<
+  ListBusinessCommentRepliesRequest,
+  ListBusinessCommentRepliesResponse,
+  ListBusinessCommentRepliesError,
+  TiktokBusinessOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1312, __c41, 0) as any as S.Schema<ListBusinessCommentRepliesRequest>,
+  output: __S(1349, __c42, 5) as any as S.Schema<ListBusinessCommentRepliesResponse>,
+  errors: [],
+  serviceErrors: TiktokBusinessServiceErrors,
+  protocol: TiktokBusinessProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListBusinessCommentReplies",
+}));
+
+export type ListBusinessCommentsError = TiktokBusinessOpError;
+/** List comments (both public and hidden) on an organic TikTok Business Account video. */
+export const listBusinessComments: API.OperationMethod<
+  ListBusinessCommentsRequest,
+  ListBusinessCommentsResponse,
+  ListBusinessCommentsError,
+  TiktokBusinessOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1376, __c43, 0) as any as S.Schema<ListBusinessCommentsRequest>,
+  output: __S(1349, __c42, 5) as any as S.Schema<ListBusinessCommentsResponse>,
+  errors: [],
+  serviceErrors: TiktokBusinessServiceErrors,
+  protocol: TiktokBusinessProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListBusinessComments",
 }));
 
 export type ListCampaignGmvMaxSessionError = TiktokBusinessOpError;
@@ -7386,7 +7799,7 @@ export const listCampaignGmvMaxSession: API.OperationMethod<
   ListCampaignGmvMaxSessionError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<ListCampaignGmvMaxSessionRequest>,
+  input: __S(1408, __c44, 0) as any as S.Schema<ListCampaignGmvMaxSessionRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ListCampaignGmvMaxSessionResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7404,7 +7817,7 @@ export const listComment: API.OperationMethod<
   ListCommentError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<ListCommentRequest>,
+  input: __S(1440, __c45, 0) as any as S.Schema<ListCommentRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ListCommentResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7422,7 +7835,7 @@ export const listCreativePortfolio: API.OperationMethod<
   ListCreativePortfolioError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1217, __c38, 1) as any as S.Schema<ListCreativePortfolioRequest>,
+  input: __S(1473, __c46, 1) as any as S.Schema<ListCreativePortfolioRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ListCreativePortfolioResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7440,7 +7853,7 @@ export const listDiscoveryTrending: API.OperationMethod<
   ListDiscoveryTrendingError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<ListDiscoveryTrendingRequest>,
+  input: __S(1504, __c47, 0) as any as S.Schema<ListDiscoveryTrendingRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ListDiscoveryTrendingResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7458,7 +7871,7 @@ export const listDmpCustomAudience: API.OperationMethod<
   ListDmpCustomAudienceError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<ListDmpCustomAudienceRequest>,
+  input: __S(1536, __c48, 0) as any as S.Schema<ListDmpCustomAudienceRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ListDmpCustomAudienceResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7476,7 +7889,7 @@ export const listDmpSavedAudience: API.OperationMethod<
   ListDmpSavedAudienceError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<ListDmpSavedAudienceRequest>,
+  input: __S(1600, __c50, 0) as any as S.Schema<ListDmpSavedAudienceRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ListDmpSavedAudienceResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7494,7 +7907,7 @@ export const listGmvMaxOccupiedCustomShopAds: API.OperationMethod<
   ListGmvMaxOccupiedCustomShopAdsError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<ListGmvMaxOccupiedCustomShopAdsRequest>,
+  input: __S(1632, __c51, 0) as any as S.Schema<ListGmvMaxOccupiedCustomShopAdsRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ListGmvMaxOccupiedCustomShopAdsResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7512,7 +7925,7 @@ export const listGmvMaxStore: API.OperationMethod<
   ListGmvMaxStoreError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<ListGmvMaxStoreRequest>,
+  input: __S(1664, __c52, 0) as any as S.Schema<ListGmvMaxStoreRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ListGmvMaxStoreResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7530,7 +7943,7 @@ export const listOptimizerRule: API.OperationMethod<
   ListOptimizerRuleError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<ListOptimizerRuleRequest>,
+  input: __S(1696, __c53, 0) as any as S.Schema<ListOptimizerRuleRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ListOptimizerRuleResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7548,7 +7961,7 @@ export const listOptimizerRuleResult: API.OperationMethod<
   ListOptimizerRuleResultError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<ListOptimizerRuleResultRequest>,
+  input: __S(1728, __c54, 0) as any as S.Schema<ListOptimizerRuleResultRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ListOptimizerRuleResultResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7566,7 +7979,7 @@ export const listPixel: API.OperationMethod<
   ListPixelError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1473, __c46, 1) as any as S.Schema<ListPixelRequest>,
+  input: __S(1761, __c55, 1) as any as S.Schema<ListPixelRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ListPixelResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7584,7 +7997,7 @@ export const listToolTargeting: API.OperationMethod<
   ListToolTargetingError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<ListToolTargetingRequest>,
+  input: __S(1792, __c56, 0) as any as S.Schema<ListToolTargetingRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ListToolTargetingResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7602,7 +8015,7 @@ export const optimizerRuleBatchBind: API.OperationMethod<
   OptimizerRuleBatchBindError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1570, __c49, 2) as any as S.Schema<OptimizerRuleBatchBindRequest>,
+  input: __S(1826, __c57, 2) as any as S.Schema<OptimizerRuleBatchBindRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<OptimizerRuleBatchBindResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7620,7 +8033,7 @@ export const pangleBlockListGet: API.OperationMethod<
   PangleBlockListGetError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<PangleBlockListGetRequest>,
+  input: __S(1856, __c58, 0) as any as S.Schema<PangleBlockListGetRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<PangleBlockListGetResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7638,7 +8051,7 @@ export const pangleBlockListUpdate: API.OperationMethod<
   PangleBlockListUpdateError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<PangleBlockListUpdateRequest>,
+  input: __S(1888, __c59, 0) as any as S.Schema<PangleBlockListUpdateRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<PangleBlockListUpdateResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7656,7 +8069,7 @@ export const pixelEventStats: API.OperationMethod<
   PixelEventStatsError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1665, __c52, 1) as any as S.Schema<PixelEventStatsRequest>,
+  input: __S(1953, __c61, 1) as any as S.Schema<PixelEventStatsRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<PixelEventStatsResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7674,7 +8087,7 @@ export const playableSave: API.OperationMethod<
   PlayableSaveError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<PlayableSaveRequest>,
+  input: __S(1984, __c62, 0) as any as S.Schema<PlayableSaveRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<PlayableSaveResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7692,7 +8105,7 @@ export const postComment: API.OperationMethod<
   PostCommentError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<PostCommentRequest>,
+  input: __S(2016, __c63, 0) as any as S.Schema<PostCommentRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<PostCommentResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7710,7 +8123,7 @@ export const reportTaskCheck: API.OperationMethod<
   ReportTaskCheckError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<ReportTaskCheckRequest>,
+  input: __S(2048, __c64, 0) as any as S.Schema<ReportTaskCheckRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ReportTaskCheckResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7728,7 +8141,7 @@ export const searchRegion: API.OperationMethod<
   SearchRegionError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<SearchRegionRequest>,
+  input: __S(2080, __c65, 0) as any as S.Schema<SearchRegionRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<SearchRegionResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7746,7 +8159,7 @@ export const searchToolTargeting: API.OperationMethod<
   SearchToolTargetingError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<SearchToolTargetingRequest>,
+  input: __S(2112, __c66, 0) as any as S.Schema<SearchToolTargetingRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<SearchToolTargetingResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7764,7 +8177,7 @@ export const shareCreativeAsset: API.OperationMethod<
   ShareCreativeAssetError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<ShareCreativeAssetRequest>,
+  input: __S(2144, __c67, 0) as any as S.Schema<ShareCreativeAssetRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ShareCreativeAssetResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7782,7 +8195,7 @@ export const shareDmpCustomAudience: API.OperationMethod<
   ShareDmpCustomAudienceError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1921, __c60, 1) as any as S.Schema<ShareDmpCustomAudienceRequest>,
+  input: __S(2177, __c68, 1) as any as S.Schema<ShareDmpCustomAudienceRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ShareDmpCustomAudienceResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7800,7 +8213,7 @@ export const smartPlusAdAppeal: API.OperationMethod<
   SmartPlusAdAppealError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<SmartPlusAdAppealRequest>,
+  input: __S(2208, __c69, 0) as any as S.Schema<SmartPlusAdAppealRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<SmartPlusAdAppealResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7818,7 +8231,7 @@ export const smartPlusAdReviewInfo: API.OperationMethod<
   SmartPlusAdReviewInfoError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<SmartPlusAdReviewInfoRequest>,
+  input: __S(2240, __c70, 0) as any as S.Schema<SmartPlusAdReviewInfoRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<SmartPlusAdReviewInfoResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7836,7 +8249,7 @@ export const smartPlusMaterialReportBreakdown: API.OperationMethod<
   SmartPlusMaterialReportBreakdownError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<SmartPlusMaterialReportBreakdownRequest>,
+  input: __S(2336, __c73, 0) as any as S.Schema<SmartPlusMaterialReportBreakdownRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<SmartPlusMaterialReportBreakdownResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7854,7 +8267,7 @@ export const smartPlusMaterialReportOverview: API.OperationMethod<
   SmartPlusMaterialReportOverviewError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<SmartPlusMaterialReportOverviewRequest>,
+  input: __S(2400, __c75, 0) as any as S.Schema<SmartPlusMaterialReportOverviewRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<SmartPlusMaterialReportOverviewResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7872,7 +8285,7 @@ export const smartPlusMaterialReviewInfo: API.OperationMethod<
   SmartPlusMaterialReviewInfoError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<SmartPlusMaterialReviewInfoRequest>,
+  input: __S(2432, __c76, 0) as any as S.Schema<SmartPlusMaterialReviewInfoRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<SmartPlusMaterialReviewInfoResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7890,7 +8303,7 @@ export const toolActionCategory: API.OperationMethod<
   ToolActionCategoryError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<ToolActionCategoryRequest>,
+  input: __S(2464, __c77, 0) as any as S.Schema<ToolActionCategoryRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ToolActionCategoryResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7908,7 +8321,7 @@ export const toolBidRecommend: API.OperationMethod<
   ToolBidRecommendError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<ToolBidRecommendRequest>,
+  input: __S(2496, __c78, 0) as any as S.Schema<ToolBidRecommendRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ToolBidRecommendResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7926,7 +8339,7 @@ export const toolBrandSafetyPartnerAuthorizeStatus: API.OperationMethod<
   ToolBrandSafetyPartnerAuthorizeStatusError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<ToolBrandSafetyPartnerAuthorizeStatusRequest>,
+  input: __S(2528, __c79, 0) as any as S.Schema<ToolBrandSafetyPartnerAuthorizeStatusRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ToolBrandSafetyPartnerAuthorizeStatusResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7944,7 +8357,7 @@ export const toolCarrier: API.OperationMethod<
   ToolCarrierError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<ToolCarrierRequest>,
+  input: __S(2560, __c80, 0) as any as S.Schema<ToolCarrierRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ToolCarrierResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7962,7 +8375,7 @@ export const toolContextualTagInfo: API.OperationMethod<
   ToolContextualTagInfoError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<ToolContextualTagInfoRequest>,
+  input: __S(2592, __c81, 0) as any as S.Schema<ToolContextualTagInfoRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ToolContextualTagInfoResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7980,7 +8393,7 @@ export const toolHashtagRecommend: API.OperationMethod<
   ToolHashtagRecommendError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<ToolHashtagRecommendRequest>,
+  input: __S(2624, __c82, 0) as any as S.Schema<ToolHashtagRecommendRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ToolHashtagRecommendResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -7998,7 +8411,7 @@ export const toolOpenUrl: API.OperationMethod<
   ToolOpenUrlError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<ToolOpenUrlRequest>,
+  input: __S(2656, __c83, 0) as any as S.Schema<ToolOpenUrlRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ToolOpenUrlResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8016,7 +8429,7 @@ export const toolOsVersion: API.OperationMethod<
   ToolOsVersionError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<ToolOsVersionRequest>,
+  input: __S(2720, __c85, 0) as any as S.Schema<ToolOsVersionRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ToolOsVersionResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8034,7 +8447,7 @@ export const toolPhoneRegionCode: API.OperationMethod<
   ToolPhoneRegionCodeError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<ToolPhoneRegionCodeRequest>,
+  input: __S(2752, __c86, 0) as any as S.Schema<ToolPhoneRegionCodeRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ToolPhoneRegionCodeResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8052,7 +8465,7 @@ export const toolTargetingInfo: API.OperationMethod<
   ToolTargetingInfoError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<ToolTargetingInfoRequest>,
+  input: __S(2784, __c87, 0) as any as S.Schema<ToolTargetingInfoRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ToolTargetingInfoResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8070,7 +8483,7 @@ export const toolTimezone: API.OperationMethod<
   ToolTimezoneError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<ToolTimezoneRequest>,
+  input: __S(2816, __c88, 0) as any as S.Schema<ToolTimezoneRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ToolTimezoneResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8088,7 +8501,7 @@ export const toolVboStatus: API.OperationMethod<
   ToolVboStatusError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c80, 0) as any as S.Schema<ToolVboStatusRequest>,
+  input: __S(2848, __c89, 0) as any as S.Schema<ToolVboStatusRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ToolVboStatusResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8106,7 +8519,7 @@ export const transferBc: API.OperationMethod<
   TransferBcError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<TransferBcRequest>,
+  input: __S(2880, __c90, 0) as any as S.Schema<TransferBcRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<TransferBcResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8124,7 +8537,7 @@ export const transferBcPixel: API.OperationMethod<
   TransferBcPixelError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c82, 0) as any as S.Schema<TransferBcPixelRequest>,
+  input: __S(2912, __c91, 0) as any as S.Schema<TransferBcPixelRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<TransferBcPixelResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8142,7 +8555,7 @@ export const unassignBcAsset: API.OperationMethod<
   UnassignBcAssetError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<UnassignBcAssetRequest>,
+  input: __S(2944, __c92, 0) as any as S.Schema<UnassignBcAssetRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UnassignBcAssetResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8160,7 +8573,7 @@ export const updateAdvertiser: API.OperationMethod<
   UpdateAdvertiserError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2723, __c85, 3) as any as S.Schema<UpdateAdvertiserRequest>,
+  input: __S(2979, __c93, 3) as any as S.Schema<UpdateAdvertiserRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UpdateAdvertiserResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8178,7 +8591,7 @@ export const updateApp: API.OperationMethod<
   UpdateAppError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<UpdateAppRequest>,
+  input: __S(3008, __c94, 0) as any as S.Schema<UpdateAppRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UpdateAppResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8196,7 +8609,7 @@ export const updateBcAssetGroup: API.OperationMethod<
   UpdateBcAssetGroupError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<UpdateBcAssetGroupRequest>,
+  input: __S(3072, __c96, 0) as any as S.Schema<UpdateBcAssetGroupRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UpdateBcAssetGroupResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8214,7 +8627,7 @@ export const updateBcBillingGroup: API.OperationMethod<
   UpdateBcBillingGroupError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<UpdateBcBillingGroupRequest>,
+  input: __S(3104, __c97, 0) as any as S.Schema<UpdateBcBillingGroupRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UpdateBcBillingGroupResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8232,7 +8645,7 @@ export const updateBcMember: API.OperationMethod<
   UpdateBcMemberError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<UpdateBcMemberRequest>,
+  input: __S(3136, __c98, 0) as any as S.Schema<UpdateBcMemberRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UpdateBcMemberResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8250,7 +8663,7 @@ export const updateBcPixelLink: API.OperationMethod<
   UpdateBcPixelLinkError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<UpdateBcPixelLinkRequest>,
+  input: __S(3168, __c99, 0) as any as S.Schema<UpdateBcPixelLinkRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UpdateBcPixelLinkResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8268,7 +8681,7 @@ export const updateBlockedword: API.OperationMethod<
   UpdateBlockedwordError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<UpdateBlockedwordRequest>,
+  input: __S(3200, __c100, 0) as any as S.Schema<UpdateBlockedwordRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UpdateBlockedwordResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8286,7 +8699,7 @@ export const updateCampaignGmvMax: API.OperationMethod<
   UpdateCampaignGmvMaxError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2947, __c92, 3) as any as S.Schema<UpdateCampaignGmvMaxRequest>,
+  input: __S(3235, __c101, 3) as any as S.Schema<UpdateCampaignGmvMaxRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UpdateCampaignGmvMaxResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8304,7 +8717,7 @@ export const updateCampaignGmvMaxSession: API.OperationMethod<
   UpdateCampaignGmvMaxSessionError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2977, __c93, 1) as any as S.Schema<UpdateCampaignGmvMaxSessionRequest>,
+  input: __S(3265, __c102, 1) as any as S.Schema<UpdateCampaignGmvMaxSessionRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UpdateCampaignGmvMaxSessionResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8322,7 +8735,7 @@ export const updateCatalog: API.OperationMethod<
   UpdateCatalogError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<UpdateCatalogRequest>,
+  input: __S(3296, __c103, 0) as any as S.Schema<UpdateCatalogRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UpdateCatalogResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8340,7 +8753,7 @@ export const updateCatalogFeed: API.OperationMethod<
   UpdateCatalogFeedError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<UpdateCatalogFeedRequest>,
+  input: __S(3328, __c104, 0) as any as S.Schema<UpdateCatalogFeedRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UpdateCatalogFeedResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8358,7 +8771,7 @@ export const updateCatalogSet: API.OperationMethod<
   UpdateCatalogSetError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3106, __c97, 2) as any as S.Schema<UpdateCatalogSetRequest>,
+  input: __S(3362, __c105, 2) as any as S.Schema<UpdateCatalogSetRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UpdateCatalogSetResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8376,7 +8789,7 @@ export const updateCommentStatus: API.OperationMethod<
   UpdateCommentStatusError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<UpdateCommentStatusRequest>,
+  input: __S(3424, __c107, 0) as any as S.Schema<UpdateCommentStatusRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UpdateCommentStatusResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8394,7 +8807,7 @@ export const updateDmpCustomAudience: API.OperationMethod<
   UpdateDmpCustomAudienceError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3169, __c99, 1) as any as S.Schema<UpdateDmpCustomAudienceRequest>,
+  input: __S(3457, __c108, 1) as any as S.Schema<UpdateDmpCustomAudienceRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UpdateDmpCustomAudienceResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8412,7 +8825,7 @@ export const updateDmpCustomAudienceLookalike: API.OperationMethod<
   UpdateDmpCustomAudienceLookalikeError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<UpdateDmpCustomAudienceLookalikeRequest>,
+  input: __S(3488, __c109, 0) as any as S.Schema<UpdateDmpCustomAudienceLookalikeRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UpdateDmpCustomAudienceLookalikeResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8430,7 +8843,7 @@ export const updateOffline: API.OperationMethod<
   UpdateOfflineError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c101, 0) as any as S.Schema<UpdateOfflineRequest>,
+  input: __S(3520, __c110, 0) as any as S.Schema<UpdateOfflineRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UpdateOfflineResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8448,7 +8861,7 @@ export const updateOptimizerRule: API.OperationMethod<
   UpdateOptimizerRuleError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3266, __c102, 2) as any as S.Schema<UpdateOptimizerRuleRequest>,
+  input: __S(3554, __c111, 2) as any as S.Schema<UpdateOptimizerRuleRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UpdateOptimizerRuleResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8466,7 +8879,7 @@ export const updatePixel: API.OperationMethod<
   UpdatePixelError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3297, __c103, 1) as any as S.Schema<UpdatePixelRequest>,
+  input: __S(3585, __c112, 1) as any as S.Schema<UpdatePixelRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UpdatePixelResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8484,7 +8897,7 @@ export const updatePixelEvent: API.OperationMethod<
   UpdatePixelEventError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c104, 0) as any as S.Schema<UpdatePixelEventRequest>,
+  input: __S(3616, __c113, 0) as any as S.Schema<UpdatePixelEventRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UpdatePixelEventResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8502,7 +8915,7 @@ export const updateSmartPlusAd: API.OperationMethod<
   UpdateSmartPlusAdError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3394, __c106, 2) as any as S.Schema<UpdateSmartPlusAdRequest>,
+  input: __S(3650, __c114, 2) as any as S.Schema<UpdateSmartPlusAdRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UpdateSmartPlusAdResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8520,7 +8933,7 @@ export const updateSmartPlusAdgroup: API.OperationMethod<
   UpdateSmartPlusAdgroupError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3425, __c107, 1) as any as S.Schema<UpdateSmartPlusAdgroupRequest>,
+  input: __S(3681, __c115, 1) as any as S.Schema<UpdateSmartPlusAdgroupRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UpdateSmartPlusAdgroupResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8538,7 +8951,7 @@ export const updateSmartPlusAdgroupStatus: API.OperationMethod<
   UpdateSmartPlusAdgroupStatusError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c108, 0) as any as S.Schema<UpdateSmartPlusAdgroupStatusRequest>,
+  input: __S(3712, __c116, 0) as any as S.Schema<UpdateSmartPlusAdgroupStatusRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UpdateSmartPlusAdgroupStatusResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8556,7 +8969,7 @@ export const updateSmartPlusAdMaterialStatus: API.OperationMethod<
   UpdateSmartPlusAdMaterialStatusError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<UpdateSmartPlusAdMaterialStatusRequest>,
+  input: __S(3808, __c119, 0) as any as S.Schema<UpdateSmartPlusAdMaterialStatusRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UpdateSmartPlusAdMaterialStatusResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8574,7 +8987,7 @@ export const updateSmartPlusAdStatus: API.OperationMethod<
   UpdateSmartPlusAdStatusError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<UpdateSmartPlusAdStatusRequest>,
+  input: __S(3840, __c120, 0) as any as S.Schema<UpdateSmartPlusAdStatusRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UpdateSmartPlusAdStatusResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8592,7 +9005,7 @@ export const updateSmartPlusCampaign: API.OperationMethod<
   UpdateSmartPlusCampaignError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<UpdateSmartPlusCampaignRequest>,
+  input: __S(3872, __c121, 0) as any as S.Schema<UpdateSmartPlusCampaignRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UpdateSmartPlusCampaignResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8610,7 +9023,7 @@ export const updateSmartPlusCampaignStatus: API.OperationMethod<
   UpdateSmartPlusCampaignStatusError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<UpdateSmartPlusCampaignStatusRequest>,
+  input: __S(3904, __c122, 0) as any as S.Schema<UpdateSmartPlusCampaignStatusRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UpdateSmartPlusCampaignStatusResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8627,7 +9040,7 @@ export const uploadBcImage: API.OperationMethod<
   UploadBcImageError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<UploadBcImageRequest>,
+  input: __S(3936, __c123, 0) as any as S.Schema<UploadBcImageRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UploadBcImageResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8645,7 +9058,7 @@ export const uploadDmpCustomAudienceFile: API.OperationMethod<
   UploadDmpCustomAudienceFileError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c114, 0) as any as S.Schema<UploadDmpCustomAudienceFileRequest>,
+  input: __S(3968, __c124, 0) as any as S.Schema<UploadDmpCustomAudienceFileRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UploadDmpCustomAudienceFileResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8663,7 +9076,7 @@ export const uploadPlayable: API.OperationMethod<
   UploadPlayableError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<UploadPlayableRequest>,
+  input: __S(4000, __c125, 0) as any as S.Schema<UploadPlayableRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UploadPlayableResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8681,7 +9094,7 @@ export const validatePlayable: API.OperationMethod<
   ValidatePlayableError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<ValidatePlayableRequest>,
+  input: __S(4032, __c126, 0) as any as S.Schema<ValidatePlayableRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ValidatePlayableResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8699,7 +9112,7 @@ export const validateToolUrl: API.OperationMethod<
   ValidateToolUrlError,
   TiktokBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<ValidateToolUrlRequest>,
+  input: __S(4064, __c127, 0) as any as S.Schema<ValidateToolUrlRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ValidateToolUrlResponse>,
   errors: [],
   serviceErrors: TiktokBusinessServiceErrors,
@@ -8772,6 +9185,39 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          bc_id: S.String.pipe(T.Query()),
+          catalog_id: S.String.pipe(T.Query()),
+          feed_id: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/catalog/feed/get/", code: 200 })),
+      ).annotate({ identifier: "GetCatalogFeedRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          catalog_id: S.String.pipe(T.Query()),
+          bc_id: S.String.pipe(T.Query()),
+        }).pipe(T.Http({ method: "GET", uri: "/catalog/lexicon/get/", code: 200 })),
+      ).annotate({ identifier: "GetCatalogLexiconRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({ method: "GET", uri: "/catalog/location_currency/get/", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetCatalogLocationCurrencyRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           catalog_id: S.String.pipe(T.Query()),
           bc_id: S.String.pipe(T.Query()),
           product_set_id: S.optional(S.String.pipe(T.Query())),
@@ -8780,7 +9226,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "GetCatalogSetRequest" });
   }
 }
-function __c6(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8794,7 +9240,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GetCatalogSetProductRequest" });
   }
 }
-function __c7(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8808,7 +9254,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetCatalogVideoRequest" });
   }
 }
-function __c8(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8819,7 +9265,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetCreativePortfolioRequest" });
   }
 }
-function __c9(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8831,7 +9277,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetDmpCustomAudienceRequest" });
   }
 }
-function __c10(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8843,7 +9289,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetGmvMaxExclusiveAuthorizationRequest" });
   }
 }
-function __c11(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8855,7 +9301,19 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetGmvMaxIdentityRequest" });
   }
 }
-function __c12(j: number): any {
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          advertiser_id: S.String,
+          custom_audience_id: S.String,
+          shared_advertiser_id: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/dmp/custom_audience/share/cancel/", code: 200 })),
+      ).annotate({ identifier: "CancelDmpCustomAudienceShareRequest" });
+  }
+}
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8894,17 +9352,17 @@ function __c12(j: number): any {
           enable_total_metrics: S.optional(S.Boolean.pipe(T.Query())),
           start_date: S.String.pipe(T.Query()),
           end_date: S.String.pipe(T.Query()),
-          filtering: S.optional(__S(384, __c12, 0).pipe(T.Query())),
+          filtering: S.optional(__S(512, __c16, 0).pipe(T.Query())),
           sort_field: S.optional(S.String.pipe(T.Query())),
           sort_type: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
-          context_info: S.optional(__S(385, __c12, 1).pipe(T.Query())),
+          context_info: S.optional(__S(513, __c16, 1).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/gmv_max/report/get/", code: 200 })),
       ).annotate({ identifier: "GetGmvMaxReportRequest" });
   }
 }
-function __c13(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8913,7 +9371,7 @@ function __c13(j: number): any {
           store_id: S.String.pipe(T.Query()),
           store_authorized_bc_id: S.String.pipe(T.Query()),
           spu_id_list: S.optional(__S(64, __c2, 0).pipe(T.Query())),
-          identity_list: S.optional(__S(4416, __c138, 0).pipe(T.Query())),
+          identity_list: S.optional(__S(4736, __c148, 0).pipe(T.Query())),
           need_auth_code_video: S.optional(S.Boolean.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
@@ -8925,7 +9383,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "GetGmvMaxVideoRequest" });
   }
 }
-function __c14(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8937,19 +9395,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetOfflineRequest" });
   }
 }
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          advertiser_id: S.String,
-          custom_audience_id: S.String,
-          shared_advertiser_id: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/dmp/custom_audience/share/cancel/", code: 200 })),
-      ).annotate({ identifier: "CancelDmpCustomAudienceShareRequest" });
-  }
-}
-function __c16(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8960,7 +9406,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "GetOptimizerRuleRequest" });
   }
 }
-function __c17(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8970,18 +9416,18 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "GetOptimizerRuleResultRequestResultDetailItem" });
     case 1:
-      return S.Array(__S(544, __c17, 0));
+      return S.Array(__S(640, __c20, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           advertiser_id: S.String.pipe(T.Query()),
-          result_detail: __S(545, __c17, 1).pipe(T.Query()),
+          result_detail: __S(641, __c20, 1).pipe(T.Query()),
           lang: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/optimizer/rule/result/get/", code: 200 })),
       ).annotate({ identifier: "GetOptimizerRuleResultRequest" });
   }
 }
-function __c18(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8991,7 +9437,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "GetPangleAudiencePackageRequest" });
   }
 }
-function __c19(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9008,7 +9454,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GetPlayableRequest" });
   }
 }
-function __c20(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9019,7 +9465,7 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "GetReportIntegratedRequestFilteringItem" });
     case 1:
-      return S.Array(__S(640, __c20, 0));
+      return S.Array(__S(736, __c23, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -9041,12 +9487,12 @@ function __c20(j: number): any {
           query_lifetime: S.optional(S.Boolean.pipe(T.Query())),
           order_field: S.optional(S.String.pipe(T.Query())),
           order_type: S.optional(S.String.pipe(T.Query())),
-          filtering: S.optional(__S(641, __c20, 1).pipe(T.Query())),
+          filtering: S.optional(__S(737, __c23, 1).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/report/integrated/get/", code: 200 })),
       ).annotate({ identifier: "GetReportIntegratedRequest" });
   }
 }
-function __c21(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9067,7 +9513,7 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           advertiser_id: S.String.pipe(T.Query()),
-          filtering: S.optional(__S(672, __c21, 0).pipe(T.Query())),
+          filtering: S.optional(__S(768, __c24, 0).pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query())),
@@ -9075,7 +9521,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetSmartPlusAdRequest" });
   }
 }
-function __c22(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9096,64 +9542,12 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           advertiser_id: S.String.pipe(T.Query()),
-          filtering: S.optional(__S(704, __c22, 0).pipe(T.Query())),
+          filtering: S.optional(__S(800, __c25, 0).pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/smart_plus/adgroup/get/", code: 200 })),
       ).annotate({ identifier: "GetSmartPlusAdgroupRequest" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          campaign_ids: S.optional(__S(64, __c2, 0)),
-          campaign_name: S.optional(S.String),
-          creation_filter_end_time: S.optional(S.String),
-          creation_filter_start_time: S.optional(S.String),
-          objective_type: S.optional(S.String),
-          primary_status: S.optional(S.String),
-          secondary_status: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetSmartPlusCampaignRequestFiltering" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          advertiser_id: S.String.pipe(T.Query()),
-          fields: S.optional(__S(64, __c2, 0).pipe(T.Query())),
-          filtering: S.optional(__S(736, __c23, 0).pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-          page_size: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/smart_plus/campaign/get/", code: 200 })),
-      ).annotate({ identifier: "GetSmartPlusCampaignRequest" });
-  }
-}
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          advertiser_id: S.String.pipe(T.Query()),
-          term_type: S.String.pipe(T.Query()),
-          lang: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/term/get/", code: 200 })),
-      ).annotate({ identifier: "GetTermRequest" });
-  }
-}
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          advertiser_id: S.String.pipe(T.Query()),
-          objective_type: S.String.pipe(T.Query()),
-          region_codes: S.optional(__S(64, __c2, 0).pipe(T.Query())),
-          brand_safety_type: S.optional(S.String.pipe(T.Query())),
-          rf_campaign_type: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/tool/contextual_tag/get/", code: 200 })),
-      ).annotate({ identifier: "GetToolContextualTagRequest" });
   }
 }
 function __c26(j: number): any {
@@ -9172,13 +9566,65 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          campaign_ids: S.optional(__S(64, __c2, 0)),
+          campaign_name: S.optional(S.String),
+          creation_filter_end_time: S.optional(S.String),
+          creation_filter_start_time: S.optional(S.String),
+          objective_type: S.optional(S.String),
+          primary_status: S.optional(S.String),
+          secondary_status: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetSmartPlusCampaignRequestFiltering" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          advertiser_id: S.String.pipe(T.Query()),
+          fields: S.optional(__S(64, __c2, 0).pipe(T.Query())),
+          filtering: S.optional(__S(864, __c27, 0).pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          page_size: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/smart_plus/campaign/get/", code: 200 })),
+      ).annotate({ identifier: "GetSmartPlusCampaignRequest" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          advertiser_id: S.String.pipe(T.Query()),
+          term_type: S.String.pipe(T.Query()),
+          lang: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/term/get/", code: 200 })),
+      ).annotate({ identifier: "GetTermRequest" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          advertiser_id: S.String.pipe(T.Query()),
+          objective_type: S.String.pipe(T.Query()),
+          region_codes: S.optional(__S(64, __c2, 0).pipe(T.Query())),
+          brand_safety_type: S.optional(S.String.pipe(T.Query())),
+          rf_campaign_type: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/tool/contextual_tag/get/", code: 200 })),
+      ).annotate({ identifier: "GetToolContextualTagRequest" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           advertiser_id: S.String.pipe(T.Query()),
           keyword_ids: __S(64, __c2, 0).pipe(T.Query()),
         }).pipe(T.Http({ method: "GET", uri: "/tool/hashtag/get/", code: 200 })),
       ).annotate({ identifier: "GetToolHashtagRequest" });
   }
 }
-function __c28(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9194,18 +9640,18 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "GetToolInterestKeywordRequestKeywordQueryItem" });
     case 2:
-      return S.Array(__S(897, __c28, 1));
+      return S.Array(__S(993, __c31, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           advertiser_id: S.String.pipe(T.Query()),
-          filtering: S.optional(__S(896, __c28, 0).pipe(T.Query())),
-          keyword_query: S.optional(__S(898, __c28, 2).pipe(T.Query())),
+          filtering: S.optional(__S(992, __c31, 0).pipe(T.Query())),
+          keyword_query: S.optional(__S(994, __c31, 2).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/tool/interest_keyword/get/", code: 200 })),
       ).annotate({ identifier: "GetToolInterestKeywordRequest" });
   }
 }
-function __c29(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9220,31 +9666,44 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GmvMaxBidRecommendRequest" });
   }
 }
-function __c30(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          identity_info: S.optional(__S(4448, __c139, 0)),
+          identity_info: S.optional(__S(4768, __c149, 0)),
           item_id: S.String,
           spu_id_list: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "GmvMaxCustomAnchorVideoListGetRequestCustomAnchorVideoListItem" });
     case 1:
-      return S.Array(__S(960, __c30, 0));
+      return S.Array(__S(1056, __c33, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           advertiser_id: S.Number.pipe(T.Query()),
           campaign_custom_anchor_video_id: S.Number.pipe(T.Query()),
-          custom_anchor_video_list: __S(961, __c30, 1).pipe(T.Query()),
+          custom_anchor_video_list: __S(1057, __c33, 1).pipe(T.Query()),
         }).pipe(
           T.Http({ method: "GET", uri: "/gmv_max/custom_anchor_video_list/get/", code: 200 }),
         ),
       ).annotate({ identifier: "GmvMaxCustomAnchorVideoListGetRequest" });
   }
 }
-function __c31(j: number): any {
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          business_id: S.String,
+          video_id: S.String,
+          comment_id: S.String,
+          action: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/business/comment/hide/", code: 200 })),
+      ).annotate({ identifier: "HideBusinessCommentRequest" });
+  }
+}
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9254,63 +9713,10 @@ function __c31(j: number): any {
           asset_type: S.optional(S.String),
           bc_id: S.String,
           emails: __S(64, __c2, 0),
-          ext_user_role: S.optional(__S(6336, __c198, 0)),
+          ext_user_role: S.optional(__S(6624, __c207, 0)),
           user_role: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/bc/member/invite/", code: 200 })),
       ).annotate({ identifier: "InviteBcMemberRequest" });
-  }
-}
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          advertiser_id: S.String.pipe(T.Query()),
-          app_platform_ids: S.optional(__S(64, __c2, 0).pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/app/list/", code: 200 })),
-      ).annotate({ identifier: "ListAppRequest" });
-  }
-}
-function __c33(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          bc_id: S.String.pipe(T.Query()),
-          filtering: S.optional(__S(6464, __c202, 0).pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-          page_size: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/bc/asset_group/list/", code: 200 })),
-      ).annotate({ identifier: "ListBcAssetGroupRequest" });
-  }
-}
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          page: S.optional(S.Number),
-          page_size: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ListBlockedwordRequestPageInfo" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          advertiser_id: S.String.pipe(T.Query()),
-          page_info: S.optional(__S(1088, __c34, 0).pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/blockedword/list/", code: 200 })),
-      ).annotate({ identifier: "ListBlockedwordRequest" });
-  }
-}
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          campaign_id: S.String.pipe(T.Query()),
-          advertiser_id: S.String.pipe(T.Query()),
-        }).pipe(T.Http({ method: "GET", uri: "/campaign/gmv_max/session/list/", code: 200 })),
-      ).annotate({ identifier: "ListCampaignGmvMaxSessionRequest" });
   }
 }
 function __c36(j: number): any {
@@ -9318,19 +9724,11 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          advertiser_id: S.String.pipe(T.Query()),
-          start_time: S.String.pipe(T.Query()),
-          end_time: S.String.pipe(T.Query()),
-          sort_field: S.optional(S.String.pipe(T.Query())),
-          sort_type: S.optional(S.String.pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-          page_size: S.optional(S.Number.pipe(T.Query())),
-          comment_type: S.optional(__S(64, __c2, 0).pipe(T.Query())),
-          comment_status: S.optional(__S(64, __c2, 0).pipe(T.Query())),
-          search_field: S.String.pipe(T.Query()),
-          search_value: S.String.pipe(T.Query()),
-        }).pipe(T.Http({ method: "GET", uri: "/comment/list/", code: 200 })),
-      ).annotate({ identifier: "ListCommentRequest" });
+          business_id: S.String,
+          comment_id: S.String,
+          action: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/business/comment/like/", code: 200 })),
+      ).annotate({ identifier: "LikeBusinessCommentRequest" });
   }
 }
 function __c37(j: number): any {
@@ -9350,6 +9748,182 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          advertiser_id: S.String.pipe(T.Query()),
+          app_platform_ids: S.optional(__S(64, __c2, 0).pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/app/list/", code: 200 })),
+      ).annotate({ identifier: "ListAppRequest" });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          bc_id: S.String.pipe(T.Query()),
+          filtering: S.optional(__S(6848, __c214, 0).pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          page_size: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/bc/asset_group/list/", code: 200 })),
+      ).annotate({ identifier: "ListBcAssetGroupRequest" });
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          page: S.optional(S.Number),
+          page_size: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ListBlockedwordRequestPageInfo" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          advertiser_id: S.String.pipe(T.Query()),
+          page_info: S.optional(__S(1280, __c40, 0).pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/blockedword/list/", code: 200 })),
+      ).annotate({ identifier: "ListBlockedwordRequest" });
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          business_id: S.String.pipe(T.Query()),
+          video_id: S.String.pipe(T.Query()),
+          comment_id: S.String.pipe(T.Query()),
+          status: S.optional(S.String.pipe(T.Query())),
+          sort_field: S.optional(S.String.pipe(T.Query())),
+          sort_order: S.optional(S.String.pipe(T.Query())),
+          cursor: S.optional(S.Number.pipe(T.Query())),
+          max_count: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/business/comment/reply/list/", code: 200 })),
+      ).annotate({ identifier: "ListBusinessCommentRepliesRequest" });
+  }
+}
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          comment_id: S.optional(S.Unknown),
+          video_id: S.optional(S.Unknown),
+          parent_comment_id: S.optional(S.String),
+          user_id: S.optional(S.String),
+          unique_identifier: S.optional(S.String),
+          create_time: S.optional(S.String),
+          text: S.optional(S.NullOr(S.String)),
+          status: S.optional(S.String),
+          liked: S.optional(S.Boolean),
+          likes: S.optional(S.Number),
+          owner: S.optional(S.Boolean),
+          username: S.optional(S.String),
+          display_name: S.optional(S.String),
+          profile_image: S.optional(S.String),
+          image_url: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BusinessCommentReply" });
+    case 1:
+      return S.Array(__S(1344, __c42, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          comment_id: S.optional(S.String),
+          video_id: S.optional(S.String),
+          user_id: S.optional(S.String),
+          unique_identifier: S.optional(S.String),
+          create_time: S.optional(S.String),
+          text: S.optional(S.NullOr(S.String)),
+          likes: S.optional(S.Number),
+          replies: S.optional(S.Number),
+          owner: S.optional(S.Boolean),
+          liked: S.optional(S.Boolean),
+          pinned: S.optional(S.Boolean),
+          status: S.optional(S.String),
+          username: S.optional(S.String),
+          display_name: S.optional(S.String),
+          profile_image: S.optional(S.String),
+          parent_comment_id: S.optional(S.NullOr(S.String)),
+          reply_list: S.optional(S.NullOr(__S(1345, __c42, 1))),
+          image_url: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BusinessComment" });
+    case 3:
+      return S.Array(__S(1346, __c42, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          comments: S.optional(S.NullOr(__S(1347, __c42, 3))),
+          cursor: S.optional(S.Number),
+          has_more: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "BusinessCommentListData" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.NullOr(S.Number)),
+          data: S.optional(S.NullOr(__S(1348, __c42, 4))),
+          message: S.optional(S.NullOr(S.String)),
+          request_id: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ListBusinessCommentRepliesResponse" });
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          business_id: S.String.pipe(T.Query()),
+          video_id: S.String.pipe(T.Query()),
+          comment_ids: S.optional(__S(64, __c2, 0).pipe(T.Query())),
+          include_replies: S.optional(S.Boolean.pipe(T.Query())),
+          status: S.optional(S.String.pipe(T.Query())),
+          sort_field: S.optional(S.String.pipe(T.Query())),
+          sort_order: S.optional(S.String.pipe(T.Query())),
+          cursor: S.optional(S.Number.pipe(T.Query())),
+          max_count: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/business/comment/list/", code: 200 })),
+      ).annotate({ identifier: "ListBusinessCommentsRequest" });
+  }
+}
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          campaign_id: S.String.pipe(T.Query()),
+          advertiser_id: S.String.pipe(T.Query()),
+        }).pipe(T.Http({ method: "GET", uri: "/campaign/gmv_max/session/list/", code: 200 })),
+      ).annotate({ identifier: "ListCampaignGmvMaxSessionRequest" });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          advertiser_id: S.String.pipe(T.Query()),
+          start_time: S.String.pipe(T.Query()),
+          end_time: S.String.pipe(T.Query()),
+          sort_field: S.optional(S.String.pipe(T.Query())),
+          sort_type: S.optional(S.String.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          page_size: S.optional(S.Number.pipe(T.Query())),
+          comment_type: S.optional(__S(64, __c2, 0).pipe(T.Query())),
+          comment_status: S.optional(__S(64, __c2, 0).pipe(T.Query())),
+          search_field: S.String.pipe(T.Query()),
+          search_value: S.String.pipe(T.Query()),
+        }).pipe(T.Http({ method: "GET", uri: "/comment/list/", code: 200 })),
+      ).annotate({ identifier: "ListCommentRequest" });
+  }
+}
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           creative_portfolio_ids: S.optional(__S(64, __c2, 0)),
           creative_portfolio_types: S.optional(__S(64, __c2, 0)),
         }),
@@ -9358,14 +9932,14 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           advertiser_id: S.String.pipe(T.Query()),
-          filtering: S.optional(__S(1216, __c38, 0).pipe(T.Query())),
+          filtering: S.optional(__S(1472, __c46, 0).pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/creative/portfolio/list/", code: 200 })),
       ).annotate({ identifier: "ListCreativePortfolioRequest" });
   }
 }
-function __c39(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9379,7 +9953,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "ListDiscoveryTrendingRequest" });
   }
 }
-function __c40(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9392,7 +9966,21 @@ function __c40(j: number): any {
       ).annotate({ identifier: "ListDmpCustomAudienceRequest" });
   }
 }
-function __c41(j: number): any {
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          advertiser_id: S.String,
+          app_id: S.optional(S.String),
+          bc_id: S.String,
+          catalog_id: S.String,
+          pixel_code: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/catalog/eventsource/bind/", code: 200 })),
+      ).annotate({ identifier: "CatalogEventsourceBindRequest" });
+  }
+}
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9405,7 +9993,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "ListDmpSavedAudienceRequest" });
   }
 }
-function __c42(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9420,7 +10008,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "ListGmvMaxOccupiedCustomShopAdsRequest" });
   }
 }
-function __c43(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9430,7 +10018,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "ListGmvMaxStoreRequest" });
   }
 }
-function __c44(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9444,7 +10032,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "ListOptimizerRuleRequest" });
   }
 }
-function __c45(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9458,7 +10046,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "ListOptimizerRuleResultRequest" });
   }
 }
-function __c46(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9474,14 +10062,14 @@ function __c46(j: number): any {
           code: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
           order_by: S.optional(S.String.pipe(T.Query())),
-          filtering: S.optional(__S(1472, __c46, 0).pipe(T.Query())),
+          filtering: S.optional(__S(1760, __c55, 0).pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/pixel/list/", code: 200 })),
       ).annotate({ identifier: "ListPixelRequest" });
   }
 }
-function __c47(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9493,21 +10081,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "ListToolTargetingRequest" });
   }
 }
-function __c48(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          advertiser_id: S.String,
-          app_id: S.optional(S.String),
-          bc_id: S.String,
-          catalog_id: S.String,
-          pixel_code: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/catalog/eventsource/bind/", code: 200 })),
-      ).annotate({ identifier: "CatalogEventsourceBindRequest" });
-  }
-}
-function __c49(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9519,18 +10093,18 @@ function __c49(j: number): any {
         }),
       ).annotate({ identifier: "OptimizerRuleBatchBindRequestBindInfoItem" });
     case 1:
-      return S.Array(__S(1568, __c49, 0));
+      return S.Array(__S(1824, __c57, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           advertiser_id: S.String,
-          bind_info: __S(1569, __c49, 1),
+          bind_info: __S(1825, __c57, 1),
           lang: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/optimizer/rule/batch_bind/", code: 200 })),
       ).annotate({ identifier: "OptimizerRuleBatchBindRequest" });
   }
 }
-function __c50(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9540,7 +10114,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "PangleBlockListGetRequest" });
   }
 }
-function __c51(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9553,7 +10127,21 @@ function __c51(j: number): any {
       ).annotate({ identifier: "PangleBlockListUpdateRequest" });
   }
 }
-function __c52(j: number): any {
+function __c60(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          advertiser_id: S.String,
+          app_id: S.optional(S.String),
+          bc_id: S.String,
+          catalog_id: S.String,
+          pixel_code: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/catalog/eventsource/unbind/", code: 200 })),
+      ).annotate({ identifier: "CatalogEventsourceUnbindRequest" });
+  }
+}
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9567,12 +10155,12 @@ function __c52(j: number): any {
         S.Struct({
           advertiser_id: S.String.pipe(T.Query()),
           pixel_ids: __S(64, __c2, 0).pipe(T.Query()),
-          date_range: __S(1664, __c52, 0).pipe(T.Query()),
+          date_range: __S(1952, __c61, 0).pipe(T.Query()),
         }).pipe(T.Http({ method: "GET", uri: "/pixel/event/stats/", code: 200 })),
       ).annotate({ identifier: "PixelEventStatsRequest" });
   }
 }
-function __c53(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9584,7 +10172,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "PlayableSaveRequest" });
   }
 }
-function __c54(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9601,7 +10189,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "PostCommentRequest" });
   }
 }
-function __c55(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9612,7 +10200,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "ReportTaskCheckRequest" });
   }
 }
-function __c56(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9623,7 +10211,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "SearchRegionRequest" });
   }
 }
-function __c57(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9643,7 +10231,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "SearchToolTargetingRequest" });
   }
 }
-function __c58(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9656,21 +10244,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "ShareCreativeAssetRequest" });
   }
 }
-function __c59(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          advertiser_id: S.String,
-          app_id: S.optional(S.String),
-          bc_id: S.String,
-          catalog_id: S.String,
-          pixel_code: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/catalog/eventsource/unbind/", code: 200 })),
-      ).annotate({ identifier: "CatalogEventsourceUnbindRequest" });
-  }
-}
-function __c60(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9686,14 +10260,14 @@ function __c60(j: number): any {
       return S.suspend(() =>
         S.Struct({
           advertiser_id: S.String,
-          context_info: S.optional(__S(1920, __c60, 0)),
+          context_info: S.optional(__S(2176, __c68, 0)),
           custom_audience_ids: __S(64, __c2, 0),
           shared_advertiser_ids: __S(64, __c2, 0),
         }).pipe(T.Http({ method: "POST", uri: "/dmp/custom_audience/share/", code: 200 })),
       ).annotate({ identifier: "ShareDmpCustomAudienceRequest" });
   }
 }
-function __c61(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9706,21 +10280,21 @@ function __c61(j: number): any {
       ).annotate({ identifier: "SmartPlusAdAppealRequest" });
   }
 }
-function __c62(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           advertiser_id: S.String.pipe(T.Query()),
           smart_plus_ad_ids: __S(64, __c2, 0).pipe(T.Query()),
-          extra_info_setting: S.optional(__S(2016, __c63, 0).pipe(T.Query())),
+          extra_info_setting: S.optional(__S(2272, __c71, 0).pipe(T.Query())),
           lang: S.optional(S.String.pipe(T.Query())),
-          context_info: S.optional(__S(2017, __c63, 1).pipe(T.Query())),
+          context_info: S.optional(__S(2273, __c71, 1).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/smart_plus/ad/review_info/", code: 200 })),
       ).annotate({ identifier: "SmartPlusAdReviewInfoRequest" });
   }
 }
-function __c63(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9744,127 +10318,6 @@ function __c63(j: number): any {
       ).annotate({ identifier: "SmartPlusAdReviewInfoRequestContextInfo" });
   }
 }
-function __c64(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          advertiser_id: S.String.pipe(T.Query()),
-          dimensions: __S(64, __c2, 0).pipe(T.Query()),
-          metrics: S.optional(__S(64, __c2, 0).pipe(T.Query())),
-          start_date: S.String.pipe(T.Query()),
-          end_date: S.String.pipe(T.Query()),
-          filtering: S.optional(__S(2080, __c65, 0).pipe(T.Query())),
-          sort_field: S.optional(S.String.pipe(T.Query())),
-          sort_type: S.optional(S.String.pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-          page_size: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/smart_plus/material_report/breakdown/", code: 200 }),
-        ),
-      ).annotate({ identifier: "SmartPlusMaterialReportBreakdownRequest" });
-  }
-}
-function __c65(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ad_text_entity_ids: S.optional(__S(64, __c2, 0)),
-          adgroup_ids: S.optional(__S(64, __c2, 0)),
-          call_to_action_entity_ids: S.optional(__S(64, __c2, 0)),
-          campaign_ids: S.optional(__S(64, __c2, 0)),
-          interactive_add_on_entity_ids: S.optional(__S(64, __c2, 0)),
-          main_material_ids: S.optional(__S(64, __c2, 0)),
-          main_material_types: S.optional(__S(64, __c2, 0)),
-          smart_plus_ad_ids: S.optional(__S(64, __c2, 0)),
-        }),
-      ).annotate({ identifier: "SmartPlusMaterialReportBreakdownRequestFiltering" });
-  }
-}
-function __c66(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          advertiser_id: S.String.pipe(T.Query()),
-          dimensions: __S(64, __c2, 0).pipe(T.Query()),
-          metrics: S.optional(__S(64, __c2, 0).pipe(T.Query())),
-          start_date: S.optional(S.String.pipe(T.Query())),
-          end_date: S.optional(S.String.pipe(T.Query())),
-          query_lifetime: S.optional(S.Boolean.pipe(T.Query())),
-          filtering: S.optional(__S(2080, __c65, 0).pipe(T.Query())),
-          sort_field: S.optional(S.String.pipe(T.Query())),
-          sort_type: S.optional(S.String.pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-          page_size: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/smart_plus/material_report/overview/", code: 200 })),
-      ).annotate({ identifier: "SmartPlusMaterialReportOverviewRequest" });
-  }
-}
-function __c67(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          advertiser_id: S.String.pipe(T.Query()),
-          ad_material_ids: __S(64, __c2, 0).pipe(T.Query()),
-          extra_info_setting: S.optional(__S(2016, __c63, 0).pipe(T.Query())),
-          lang: S.optional(S.String.pipe(T.Query())),
-          context_info: S.optional(__S(2017, __c63, 1).pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/smart_plus/material/review_info/", code: 200 })),
-      ).annotate({ identifier: "SmartPlusMaterialReviewInfoRequest" });
-  }
-}
-function __c68(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          advertiser_id: S.String.pipe(T.Query()),
-          special_industries: S.optional(__S(64, __c2, 0).pipe(T.Query())),
-          language: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/tool/action_category/", code: 200 })),
-      ).annotate({ identifier: "ToolActionCategoryRequest" });
-  }
-}
-function __c69(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          advertiser_id: S.String,
-          campaign_id: S.optional(S.String),
-          external_action: S.optional(S.String),
-          location_ids: __S(64, __c2, 0),
-          objective_type: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/tool/bid/recommend/", code: 200 })),
-      ).annotate({ identifier: "ToolBidRecommendRequest" });
-  }
-}
-function __c70(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          partner: S.String.pipe(T.Query()),
-          advertiser_id: S.String.pipe(T.Query()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/tool/brand_safety/partner/authorize/status/", code: 200 }),
-        ),
-      ).annotate({ identifier: "ToolBrandSafetyPartnerAuthorizeStatusRequest" });
-  }
-}
-function __c71(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          advertiser_id: S.String.pipe(T.Query()),
-        }).pipe(T.Http({ method: "GET", uri: "/tool/carrier/", code: 200 })),
-      ).annotate({ identifier: "ToolCarrierRequest" });
-  }
-}
 function __c72(j: number): any {
   switch (j) {
     case 0:
@@ -9884,12 +10337,133 @@ function __c73(j: number): any {
       return S.suspend(() =>
         S.Struct({
           advertiser_id: S.String.pipe(T.Query()),
+          dimensions: __S(64, __c2, 0).pipe(T.Query()),
+          metrics: S.optional(__S(64, __c2, 0).pipe(T.Query())),
+          start_date: S.String.pipe(T.Query()),
+          end_date: S.String.pipe(T.Query()),
+          filtering: S.optional(__S(2368, __c74, 0).pipe(T.Query())),
+          sort_field: S.optional(S.String.pipe(T.Query())),
+          sort_type: S.optional(S.String.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          page_size: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/smart_plus/material_report/breakdown/", code: 200 }),
+        ),
+      ).annotate({ identifier: "SmartPlusMaterialReportBreakdownRequest" });
+  }
+}
+function __c74(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ad_text_entity_ids: S.optional(__S(64, __c2, 0)),
+          adgroup_ids: S.optional(__S(64, __c2, 0)),
+          call_to_action_entity_ids: S.optional(__S(64, __c2, 0)),
+          campaign_ids: S.optional(__S(64, __c2, 0)),
+          interactive_add_on_entity_ids: S.optional(__S(64, __c2, 0)),
+          main_material_ids: S.optional(__S(64, __c2, 0)),
+          main_material_types: S.optional(__S(64, __c2, 0)),
+          smart_plus_ad_ids: S.optional(__S(64, __c2, 0)),
+        }),
+      ).annotate({ identifier: "SmartPlusMaterialReportBreakdownRequestFiltering" });
+  }
+}
+function __c75(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          advertiser_id: S.String.pipe(T.Query()),
+          dimensions: __S(64, __c2, 0).pipe(T.Query()),
+          metrics: S.optional(__S(64, __c2, 0).pipe(T.Query())),
+          start_date: S.optional(S.String.pipe(T.Query())),
+          end_date: S.optional(S.String.pipe(T.Query())),
+          query_lifetime: S.optional(S.Boolean.pipe(T.Query())),
+          filtering: S.optional(__S(2368, __c74, 0).pipe(T.Query())),
+          sort_field: S.optional(S.String.pipe(T.Query())),
+          sort_type: S.optional(S.String.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          page_size: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/smart_plus/material_report/overview/", code: 200 })),
+      ).annotate({ identifier: "SmartPlusMaterialReportOverviewRequest" });
+  }
+}
+function __c76(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          advertiser_id: S.String.pipe(T.Query()),
+          ad_material_ids: __S(64, __c2, 0).pipe(T.Query()),
+          extra_info_setting: S.optional(__S(2272, __c71, 0).pipe(T.Query())),
+          lang: S.optional(S.String.pipe(T.Query())),
+          context_info: S.optional(__S(2273, __c71, 1).pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/smart_plus/material/review_info/", code: 200 })),
+      ).annotate({ identifier: "SmartPlusMaterialReviewInfoRequest" });
+  }
+}
+function __c77(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          advertiser_id: S.String.pipe(T.Query()),
+          special_industries: S.optional(__S(64, __c2, 0).pipe(T.Query())),
+          language: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/tool/action_category/", code: 200 })),
+      ).annotate({ identifier: "ToolActionCategoryRequest" });
+  }
+}
+function __c78(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          advertiser_id: S.String,
+          campaign_id: S.optional(S.String),
+          external_action: S.optional(S.String),
+          location_ids: __S(64, __c2, 0),
+          objective_type: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/tool/bid/recommend/", code: 200 })),
+      ).annotate({ identifier: "ToolBidRecommendRequest" });
+  }
+}
+function __c79(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          partner: S.String.pipe(T.Query()),
+          advertiser_id: S.String.pipe(T.Query()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/tool/brand_safety/partner/authorize/status/", code: 200 }),
+        ),
+      ).annotate({ identifier: "ToolBrandSafetyPartnerAuthorizeStatusRequest" });
+  }
+}
+function __c80(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          advertiser_id: S.String.pipe(T.Query()),
+        }).pipe(T.Http({ method: "GET", uri: "/tool/carrier/", code: 200 })),
+      ).annotate({ identifier: "ToolCarrierRequest" });
+  }
+}
+function __c81(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          advertiser_id: S.String.pipe(T.Query()),
           contextual_tag_ids: __S(64, __c2, 0).pipe(T.Query()),
         }).pipe(T.Http({ method: "GET", uri: "/tool/contextual_tag/info/", code: 200 })),
       ).annotate({ identifier: "ToolContextualTagInfoRequest" });
   }
 }
-function __c74(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9901,7 +10475,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "ToolHashtagRecommendRequest" });
   }
 }
-function __c75(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9913,7 +10487,18 @@ function __c75(j: number): any {
       ).annotate({ identifier: "ToolOpenUrlRequest" });
   }
 }
-function __c76(j: number): any {
+function __c84(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          catalog_id: S.String.pipe(T.Query()),
+          bc_id: S.String.pipe(T.Query()),
+        }).pipe(T.Http({ method: "GET", uri: "/catalog/overview/", code: 200 })),
+      ).annotate({ identifier: "CatalogOverviewRequest" });
+  }
+}
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9924,7 +10509,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "ToolOsVersionRequest" });
   }
 }
-function __c77(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9934,7 +10519,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "ToolPhoneRegionCodeRequest" });
   }
 }
-function __c78(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9952,7 +10537,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "ToolTargetingInfoRequest" });
   }
 }
-function __c79(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9962,7 +10547,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "ToolTimezoneRequest" });
   }
 }
-function __c80(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9988,7 +10573,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "ToolVboStatusRequest" });
   }
 }
-function __c81(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10005,7 +10590,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "TransferBcRequest" });
   }
 }
-function __c82(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10016,18 +10601,7 @@ function __c82(j: number): any {
       ).annotate({ identifier: "TransferBcPixelRequest" });
   }
 }
-function __c83(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          catalog_id: S.String.pipe(T.Query()),
-          bc_id: S.String.pipe(T.Query()),
-        }).pipe(T.Http({ method: "GET", uri: "/catalog/overview/", code: 200 })),
-      ).annotate({ identifier: "CatalogOverviewRequest" });
-  }
-}
-function __c84(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10040,7 +10614,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "UnassignBcAssetRequest" });
   }
 }
-function __c85(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10051,14 +10625,14 @@ function __c85(j: number): any {
         }),
       ).annotate({ identifier: "UpdateAdvertiserRequestAdvertiserBudgetsItem" });
     case 1:
-      return S.Array(__S(2720, __c85, 0));
+      return S.Array(__S(2976, __c93, 0));
     case 2:
-      return S.Array(__S(4704, __c147, 0));
+      return S.Array(__S(5056, __c158, 0));
     case 3:
       return S.suspend(() =>
         S.Struct({
           address: S.optional(S.String),
-          advertiser_budgets: S.optional(__S(2721, __c85, 1)),
+          advertiser_budgets: S.optional(__S(2977, __c93, 1)),
           advertiser_id: S.optional(S.String),
           advertiser_name: S.optional(S.String),
           bc_id: S.optional(S.Number),
@@ -10072,13 +10646,13 @@ function __c85(j: number): any {
           license_no: S.optional(S.String),
           need_submit_certificate: S.optional(S.Boolean),
           promotion_link: S.optional(S.String),
-          qualification_images: S.optional(__S(2722, __c85, 2)),
-          tax_map: S.optional(__S(4224, __c132, 0)),
+          qualification_images: S.optional(__S(2978, __c93, 2)),
+          tax_map: S.optional(__S(4480, __c140, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/advertiser/update/", code: 200 })),
       ).annotate({ identifier: "UpdateAdvertiserRequest" });
   }
 }
-function __c86(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10089,12 +10663,26 @@ function __c86(j: number): any {
           enable_retargeting: S.optional(S.String),
           partner: S.optional(S.String),
           platform: S.optional(S.String),
-          tracking_url: S.optional(__S(4096, __c128, 0)),
+          tracking_url: S.optional(__S(4352, __c136, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/app/update/", code: 200 })),
       ).annotate({ identifier: "UpdateAppRequest" });
   }
 }
-function __c87(j: number): any {
+function __c95(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          bc_id: S.String,
+          catalog_id: S.String,
+          feed_id: S.optional(S.Number),
+          file_url: S.String,
+          update_mode: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/catalog/product/file/", code: 200 })),
+      ).annotate({ identifier: "CatalogProductFileRequest" });
+  }
+}
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10102,15 +10690,15 @@ function __c87(j: number): any {
           action: S.optional(S.String),
           asset_group_id: S.String,
           asset_group_name: S.optional(S.String),
-          assets: S.optional(__S(4257, __c133, 1)),
+          assets: S.optional(__S(4513, __c141, 1)),
           bc_id: S.String,
-          members: S.optional(__S(4259, __c133, 3)),
+          members: S.optional(__S(4515, __c141, 3)),
           update_entity: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/bc/asset_group/update/", code: 200 })),
       ).annotate({ identifier: "UpdateBcAssetGroupRequest" });
   }
 }
-function __c88(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10126,14 +10714,14 @@ function __c88(j: number): any {
       ).annotate({ identifier: "UpdateBcBillingGroupRequest" });
   }
 }
-function __c89(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           bc_id: S.String,
           child_bc_id: S.optional(S.String),
-          ext_user_role: S.optional(__S(6336, __c198, 0)),
+          ext_user_role: S.optional(__S(6624, __c207, 0)),
           user_id: S.String,
           user_name: S.optional(S.String),
           user_role: S.optional(S.String),
@@ -10141,7 +10729,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "UpdateBcMemberRequest" });
   }
 }
-function __c90(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10154,7 +10742,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "UpdateBcPixelLinkRequest" });
   }
 }
-function __c91(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10166,7 +10754,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "UpdateBlockedwordRequest" });
   }
 }
-function __c92(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10177,12 +10765,12 @@ function __c92(j: number): any {
         }),
       ).annotate({ identifier: "UpdateCampaignGmvMaxRequestPromotionDaysCustomScheduleListItem" });
     case 1:
-      return S.Array(__S(2944, __c92, 0));
+      return S.Array(__S(3232, __c101, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           auto_schedule_enabled: S.optional(S.Boolean),
-          custom_schedule_list: S.optional(__S(2945, __c92, 1)),
+          custom_schedule_list: S.optional(__S(3233, __c101, 1)),
           is_enabled: S.optional(S.Boolean),
           roas_bid_multiplier: S.optional(S.Number),
         }),
@@ -10196,10 +10784,10 @@ function __c92(j: number): any {
           budget: S.optional(S.Number),
           campaign_id: S.String,
           campaign_name: S.optional(S.String),
-          custom_anchor_video_list: S.optional(__S(4481, __c140, 1)),
+          custom_anchor_video_list: S.optional(__S(4801, __c150, 1)),
           item_group_ids: S.optional(__S(64, __c2, 0)),
-          item_list: S.optional(__S(4484, __c140, 4)),
-          promotion_days: S.optional(__S(2946, __c92, 2)),
+          item_list: S.optional(__S(4804, __c150, 4)),
+          promotion_days: S.optional(__S(3234, __c101, 2)),
           roas_bid: S.optional(S.Number),
           schedule_end_time: S.optional(S.String),
           schedule_type: S.optional(S.String),
@@ -10207,7 +10795,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "UpdateCampaignGmvMaxRequest" });
   }
 }
-function __c93(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10223,28 +10811,14 @@ function __c93(j: number): any {
         S.Struct({
           advertiser_id: S.String,
           campaign_id: S.String,
-          session: __S(2976, __c93, 0),
+          session: __S(3264, __c102, 0),
           session_id: S.String,
           store_id: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/campaign/gmv_max/session/update/", code: 200 })),
       ).annotate({ identifier: "UpdateCampaignGmvMaxSessionRequest" });
   }
 }
-function __c94(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          bc_id: S.String,
-          catalog_id: S.String,
-          feed_id: S.optional(S.Number),
-          file_url: S.String,
-          update_mode: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/catalog/product/file/", code: 200 })),
-      ).annotate({ identifier: "CatalogProductFileRequest" });
-  }
-}
-function __c95(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10256,7 +10830,7 @@ function __c95(j: number): any {
       ).annotate({ identifier: "UpdateCatalogRequest" });
   }
 }
-function __c96(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10265,21 +10839,21 @@ function __c96(j: number): any {
           catalog_id: S.String,
           feed_id: S.String,
           feed_name: S.String,
-          schedule_param: S.optional(__S(4609, __c144, 1)),
+          schedule_param: S.optional(__S(4929, __c154, 1)),
           update_mode: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/catalog/feed/update/", code: 200 })),
       ).annotate({ identifier: "UpdateCatalogFeedRequest" });
   }
 }
-function __c97(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          and: S.optional(__S(3104, __c97, 0)),
-          or: S.optional(__S(3104, __c97, 0)),
+          and: S.optional(__S(3360, __c105, 0)),
+          or: S.optional(__S(3360, __c105, 0)),
         }),
       ).annotate({ identifier: "UpdateCatalogSetRequestConditions" });
     case 2:
@@ -10287,137 +10861,14 @@ function __c97(j: number): any {
         S.Struct({
           bc_id: S.String,
           catalog_id: S.String,
-          conditions: S.optional(__S(3105, __c97, 1)),
+          conditions: S.optional(__S(3361, __c105, 1)),
           product_set_id: S.String,
           product_set_name: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/catalog/set/update/", code: 200 })),
       ).annotate({ identifier: "UpdateCatalogSetRequest" });
   }
 }
-function __c98(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ad_type: S.optional(S.String),
-          advertiser_id: S.String,
-          comment_ids: __S(64, __c2, 0),
-          operation: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/comment/status/update/", code: 200 })),
-      ).annotate({ identifier: "UpdateCommentStatusRequest" });
-  }
-}
-function __c99(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          core_user_id: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "UpdateDmpCustomAudienceRequestContextInfo" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.optional(S.String),
-          advertiser_id: S.String,
-          audience_enhancement: S.optional(S.Boolean),
-          audience_sub_type: S.optional(S.String),
-          context_info: S.optional(__S(3168, __c99, 0)),
-          custom_audience_id: S.String,
-          custom_audience_name: S.optional(S.String),
-          file_paths: S.optional(__S(64, __c2, 0)),
-        }).pipe(T.Http({ method: "POST", uri: "/dmp/custom_audience/update/", code: 200 })),
-      ).annotate({ identifier: "UpdateDmpCustomAudienceRequest" });
-  }
-}
-function __c100(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          advertiser_id: S.String,
-          custom_audience_ids: __S(64, __c2, 0),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/dmp/custom_audience/lookalike/update/", code: 200 }),
-        ),
-      ).annotate({ identifier: "UpdateDmpCustomAudienceLookalikeRequest" });
-  }
-}
-function __c101(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          advertiser_id: S.String,
-          auto_tracking: S.optional(S.Boolean),
-          event_set_id: S.String,
-          name: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/offline/update/", code: 200 })),
-      ).annotate({ identifier: "UpdateOfflineRequest" });
-  }
-}
-function __c102(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          actions: __S(5091, __c159, 3),
-          apply_objects: __S(5093, __c159, 5),
-          conditions: __S(5095, __c159, 7),
-          name: S.String,
-          notification: __S(5097, __c159, 9),
-          rule_exec_info: __S(5100, __c159, 12),
-          rule_id: S.String,
-          tzone: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdateOptimizerRuleRequestRulesItem" });
-    case 1:
-      return S.Array(__S(3264, __c102, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          advertiser_id: S.String,
-          lang: S.optional(S.String),
-          rules: __S(3265, __c102, 1),
-        }).pipe(T.Http({ method: "POST", uri: "/optimizer/rule/update/", code: 200 })),
-      ).annotate({ identifier: "UpdateOptimizerRuleRequest" });
-  }
-}
-function __c103(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          email: S.optional(S.Boolean),
-          phone_number: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "UpdatePixelRequestAdvancedMatchingFields" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          advanced_matching_fields: S.optional(__S(3296, __c103, 0)),
-          advertiser_id: S.String,
-          pixel_id: S.String,
-          pixel_name: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/pixel/update/", code: 200 })),
-      ).annotate({ identifier: "UpdatePixelRequest" });
-  }
-}
-function __c104(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          advertiser_id: S.String,
-          currency: S.optional(S.String),
-          currency_value: S.optional(S.String),
-          event_id: S.String,
-          event_name: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/pixel/event/update/", code: 200 })),
-      ).annotate({ identifier: "UpdatePixelEventRequest" });
-  }
-}
-function __c105(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10432,7 +10883,130 @@ function __c105(j: number): any {
       ).annotate({ identifier: "CatalogProductLogRequest" });
   }
 }
-function __c106(j: number): any {
+function __c107(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ad_type: S.optional(S.String),
+          advertiser_id: S.String,
+          comment_ids: __S(64, __c2, 0),
+          operation: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/comment/status/update/", code: 200 })),
+      ).annotate({ identifier: "UpdateCommentStatusRequest" });
+  }
+}
+function __c108(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          core_user_id: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "UpdateDmpCustomAudienceRequestContextInfo" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.String),
+          advertiser_id: S.String,
+          audience_enhancement: S.optional(S.Boolean),
+          audience_sub_type: S.optional(S.String),
+          context_info: S.optional(__S(3456, __c108, 0)),
+          custom_audience_id: S.String,
+          custom_audience_name: S.optional(S.String),
+          file_paths: S.optional(__S(64, __c2, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/dmp/custom_audience/update/", code: 200 })),
+      ).annotate({ identifier: "UpdateDmpCustomAudienceRequest" });
+  }
+}
+function __c109(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          advertiser_id: S.String,
+          custom_audience_ids: __S(64, __c2, 0),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/dmp/custom_audience/lookalike/update/", code: 200 }),
+        ),
+      ).annotate({ identifier: "UpdateDmpCustomAudienceLookalikeRequest" });
+  }
+}
+function __c110(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          advertiser_id: S.String,
+          auto_tracking: S.optional(S.Boolean),
+          event_set_id: S.String,
+          name: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/offline/update/", code: 200 })),
+      ).annotate({ identifier: "UpdateOfflineRequest" });
+  }
+}
+function __c111(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          actions: __S(5411, __c169, 3),
+          apply_objects: __S(5413, __c169, 5),
+          conditions: __S(5415, __c169, 7),
+          name: S.String,
+          notification: __S(5417, __c169, 9),
+          rule_exec_info: __S(5420, __c169, 12),
+          rule_id: S.String,
+          tzone: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UpdateOptimizerRuleRequestRulesItem" });
+    case 1:
+      return S.Array(__S(3552, __c111, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          advertiser_id: S.String,
+          lang: S.optional(S.String),
+          rules: __S(3553, __c111, 1),
+        }).pipe(T.Http({ method: "POST", uri: "/optimizer/rule/update/", code: 200 })),
+      ).annotate({ identifier: "UpdateOptimizerRuleRequest" });
+  }
+}
+function __c112(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          email: S.optional(S.Boolean),
+          phone_number: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "UpdatePixelRequestAdvancedMatchingFields" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          advanced_matching_fields: S.optional(__S(3584, __c112, 0)),
+          advertiser_id: S.String,
+          pixel_id: S.String,
+          pixel_name: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/pixel/update/", code: 200 })),
+      ).annotate({ identifier: "UpdatePixelRequest" });
+  }
+}
+function __c113(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          advertiser_id: S.String,
+          currency: S.optional(S.String),
+          currency_value: S.optional(S.String),
+          event_id: S.String,
+          event_name: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/pixel/event/update/", code: 200 })),
+      ).annotate({ identifier: "UpdatePixelEventRequest" });
+  }
+}
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10453,44 +11027,44 @@ function __c106(j: number): any {
           fallback_type: S.optional(S.String),
           identity_id: S.optional(S.String),
           identity_type: S.optional(S.String),
-          phone_info: S.optional(__S(5312, __c166, 0)),
+          phone_info: S.optional(__S(5632, __c176, 0)),
           product_ids: S.optional(__S(64, __c2, 0)),
           product_set_id: S.optional(S.String),
           product_specific_type: S.optional(S.String),
-          tracking_info: S.optional(__S(3392, __c106, 0)),
-          utm_params: S.optional(__S(5281, __c165, 1)),
+          tracking_info: S.optional(__S(3648, __c114, 0)),
+          utm_params: S.optional(__S(5601, __c175, 1)),
         }),
       ).annotate({ identifier: "UpdateSmartPlusAdRequestAdConfiguration" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          ad_configuration: S.optional(__S(3393, __c106, 1)),
+          ad_configuration: S.optional(__S(3649, __c114, 1)),
           ad_name: S.optional(S.String),
-          ad_text_list: S.optional(__S(5283, __c165, 3)),
+          ad_text_list: S.optional(__S(5603, __c175, 3)),
           advertiser_id: S.String,
-          call_to_action_list: S.optional(__S(5285, __c165, 5)),
-          creative_list: S.optional(__S(5292, __c165, 12)),
-          deeplink_list: S.optional(__S(5294, __c165, 14)),
-          interactive_add_on_list: S.optional(__S(5296, __c165, 16)),
-          landing_page_url_list: S.optional(__S(5298, __c165, 18)),
-          page_list: S.optional(__S(5300, __c165, 20)),
+          call_to_action_list: S.optional(__S(5605, __c175, 5)),
+          creative_list: S.optional(__S(5612, __c175, 12)),
+          deeplink_list: S.optional(__S(5614, __c175, 14)),
+          interactive_add_on_list: S.optional(__S(5616, __c175, 16)),
+          landing_page_url_list: S.optional(__S(5618, __c175, 18)),
+          page_list: S.optional(__S(5620, __c175, 20)),
           smart_plus_ad_id: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/smart_plus/ad/update/", code: 200 })),
       ).annotate({ identifier: "UpdateSmartPlusAdRequest" });
   }
 }
-function __c107(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          actions: S.optional(__S(4961, __c155, 1)),
+          actions: S.optional(__S(5281, __c165, 1)),
           age_groups: S.optional(__S(64, __c2, 0)),
           audience_ids: S.optional(__S(64, __c2, 0)),
           blocked_pangle_app_ids: S.optional(__S(64, __c2, 0)),
           carrier_ids: S.optional(__S(64, __c2, 0)),
           device_model_ids: S.optional(__S(64, __c2, 0)),
-          device_price_ranges: S.optional(__S(4928, __c154, 0)),
+          device_price_ranges: S.optional(__S(5248, __c164, 0)),
           excluded_audience_ids: S.optional(__S(64, __c2, 0)),
           excluded_pangle_audience_package_ids: S.optional(__S(64, __c2, 0)),
           gender: S.optional(S.String),
@@ -10534,12 +11108,12 @@ function __c107(j: number): any {
           share_disabled: S.optional(S.Boolean),
           suggestion_audience_enabled: S.optional(S.Boolean),
           targeting_optimization_mode: S.optional(S.String),
-          targeting_spec: S.optional(__S(3424, __c107, 0)),
+          targeting_spec: S.optional(__S(3680, __c115, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/smart_plus/adgroup/update/", code: 200 })),
       ).annotate({ identifier: "UpdateSmartPlusAdgroupRequest" });
   }
 }
-function __c108(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10551,7 +11125,31 @@ function __c108(j: number): any {
       ).annotate({ identifier: "UpdateSmartPlusAdgroupStatusRequest" });
   }
 }
-function __c109(j: number): any {
+function __c117(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          advertiser_ids: __S(64, __c2, 0).pipe(T.Query()),
+          fields: S.optional(__S(64, __c2, 0).pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/advertiser/info/", code: 200 })),
+      ).annotate({ identifier: "AdvertiserInfoRequest" });
+  }
+}
+function __c118(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          advertiser_ids: S.optional(__S(64, __c2, 0)),
+          bc_id: S.String,
+          catalog_id: S.String,
+          file_url: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/catalog/video/file/", code: 200 })),
+      ).annotate({ identifier: "CatalogVideoFileRequest" });
+  }
+}
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10566,7 +11164,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "UpdateSmartPlusAdMaterialStatusRequest" });
   }
 }
-function __c110(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10578,7 +11176,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "UpdateSmartPlusAdStatusRequest" });
   }
 }
-function __c111(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10592,7 +11190,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "UpdateSmartPlusCampaignRequest" });
   }
 }
-function __c112(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10605,7 +11203,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "UpdateSmartPlusCampaignStatusRequest" });
   }
 }
-function __c113(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10620,7 +11218,7 @@ function __c113(j: number): any {
       ).annotate({ identifier: "UploadBcImageRequest" });
   }
 }
-function __c114(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10641,7 +11239,7 @@ function __c114(j: number): any {
       ).annotate({ identifier: "UploadDmpCustomAudienceFileRequest" });
   }
 }
-function __c115(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10658,31 +11256,7 @@ function __c115(j: number): any {
       ).annotate({ identifier: "UploadPlayableRequest" });
   }
 }
-function __c116(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          advertiser_ids: __S(64, __c2, 0).pipe(T.Query()),
-          fields: S.optional(__S(64, __c2, 0).pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/advertiser/info/", code: 200 })),
-      ).annotate({ identifier: "AdvertiserInfoRequest" });
-  }
-}
-function __c117(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          advertiser_ids: S.optional(__S(64, __c2, 0)),
-          bc_id: S.String,
-          catalog_id: S.String,
-          file_url: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/catalog/video/file/", code: 200 })),
-      ).annotate({ identifier: "CatalogVideoFileRequest" });
-  }
-}
-function __c118(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10693,7 +11267,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "ValidatePlayableRequest" });
   }
 }
-function __c119(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10704,7 +11278,7 @@ function __c119(j: number): any {
       ).annotate({ identifier: "ValidateToolUrlRequest" });
   }
 }
-function __c120(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10715,7 +11289,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "CheckBlockedwordRequest" });
   }
 }
-function __c121(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10726,7 +11300,7 @@ function __c121(j: number): any {
       ).annotate({ identifier: "CheckBlockedwordTaskRequest" });
   }
 }
-function __c122(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10738,7 +11312,7 @@ function __c122(j: number): any {
       ).annotate({ identifier: "CheckCommentTaskRequest" });
   }
 }
-function __c123(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10749,7 +11323,7 @@ function __c123(j: number): any {
       ).annotate({ identifier: "CheckGmvMaxStoreShopAdUsageRequest" });
   }
 }
-function __c124(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10760,7 +11334,7 @@ function __c124(j: number): any {
       ).annotate({ identifier: "CheckTermRequest" });
   }
 }
-function __c125(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10776,7 +11350,7 @@ function __c125(j: number): any {
       ).annotate({ identifier: "CommentReferenceRequest" });
   }
 }
-function __c126(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10787,7 +11361,7 @@ function __c126(j: number): any {
       ).annotate({ identifier: "ConfirmTermRequest" });
   }
 }
-function __c127(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10796,12 +11370,12 @@ function __c127(j: number): any {
           download_url: S.String,
           enable_retargeting: S.optional(S.String),
           partner: S.optional(S.String),
-          tracking_url: S.optional(__S(4096, __c128, 0)),
+          tracking_url: S.optional(__S(4352, __c136, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/app/create/", code: 200 })),
       ).annotate({ identifier: "CreateAppRequest" });
   }
 }
-function __c128(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10814,7 +11388,7 @@ function __c128(j: number): any {
       ).annotate({ identifier: "CreateAppRequestTrackingUrl" });
   }
 }
-function __c129(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10831,7 +11405,7 @@ function __c129(j: number): any {
         S.Struct({
           bc_name: S.String,
           company_name: S.optional(S.String),
-          contact_info: S.optional(__S(4128, __c129, 0)),
+          contact_info: S.optional(__S(4384, __c137, 0)),
           currency: S.optional(S.String),
           plugin_partner: S.optional(S.String),
           registered_area: S.optional(S.String),
@@ -10841,7 +11415,7 @@ function __c129(j: number): any {
       ).annotate({ identifier: "CreateBcRequest" });
   }
 }
-function __c130(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10852,26 +11426,26 @@ function __c130(j: number): any {
       ).annotate({ identifier: "AppInfoRequest" });
   }
 }
-function __c131(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           asset_group_name: S.String,
-          assets: __S(4257, __c133, 1),
+          assets: __S(4513, __c141, 1),
           bc_id: S.String,
-          members: __S(4259, __c133, 3),
+          members: __S(4515, __c141, 3),
         }).pipe(T.Http({ method: "POST", uri: "/bc/asset_group/create/", code: 200 })),
       ).annotate({ identifier: "CreateBcAssetGroupRequest" });
   }
 }
-function __c132(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c133(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10881,19 +11455,19 @@ function __c133(j: number): any {
         }),
       ).annotate({ identifier: "CreateBcAssetGroupRequestAssetsItem" });
     case 1:
-      return S.Array(__S(4256, __c133, 0));
+      return S.Array(__S(4512, __c141, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          asset_roles: S.optional(__S(4224, __c132, 0)),
+          asset_roles: S.optional(__S(4480, __c140, 0)),
           member_id: S.String,
         }),
       ).annotate({ identifier: "CreateBcAssetGroupRequestMembersItem" });
     case 3:
-      return S.Array(__S(4258, __c133, 2));
+      return S.Array(__S(4514, __c141, 2));
   }
 }
-function __c134(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10908,7 +11482,7 @@ function __c134(j: number): any {
       ).annotate({ identifier: "CreateBcBillingGroupRequest" });
   }
 }
-function __c135(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10919,7 +11493,7 @@ function __c135(j: number): any {
       ).annotate({ identifier: "CreateBlockedwordRequest" });
   }
 }
-function __c136(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10931,7 +11505,82 @@ function __c136(j: number): any {
       ).annotate({ identifier: "CreateBlockedwordTaskRequest" });
   }
 }
-function __c137(j: number): any {
+function __c145(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          business_id: S.String,
+          video_id: S.String,
+          text: S.optional(S.String),
+          image_uri: S.optional(S.String),
+          image_width: S.optional(S.Number),
+          image_height: S.optional(S.Number),
+        }).pipe(T.Http({ method: "POST", uri: "/business/comment/create/", code: 200 })),
+      ).annotate({ identifier: "CreateBusinessCommentRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          comment_id: S.optional(S.String),
+          video_id: S.optional(S.String),
+          user_id: S.optional(S.String),
+          unique_identifier: S.optional(S.String),
+          create_time: S.optional(S.String),
+          text: S.optional(S.NullOr(S.String)),
+          image_url: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CreateBusinessCommentData" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.NullOr(S.Number)),
+          data: S.optional(S.NullOr(__S(4641, __c145, 1))),
+          message: S.optional(S.NullOr(S.String)),
+          request_id: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CreateBusinessCommentResponse" });
+  }
+}
+function __c146(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          business_id: S.String,
+          video_id: S.String,
+          comment_id: S.String,
+          text: S.optional(S.String),
+          reply_image_url: S.optional(S.String),
+          image_uri: S.optional(S.String),
+          image_width: S.optional(S.Number),
+          image_height: S.optional(S.Number),
+        }).pipe(T.Http({ method: "POST", uri: "/business/comment/reply/create/", code: 200 })),
+      ).annotate({ identifier: "CreateBusinessCommentReplyRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          comment_id: S.optional(S.String),
+          parent_comment_id: S.optional(S.String),
+          video_id: S.optional(S.String),
+          user_id: S.optional(S.String),
+          unique_identifier: S.optional(S.String),
+          create_time: S.optional(S.String),
+          text: S.optional(S.NullOr(S.String)),
+          image_url: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CreateBusinessCommentReplyData" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.NullOr(S.Number)),
+          data: S.optional(S.NullOr(__S(4673, __c146, 1))),
+          message: S.optional(S.NullOr(S.String)),
+          request_id: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CreateBusinessCommentReplyResponse" });
+  }
+}
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10942,12 +11591,12 @@ function __c137(j: number): any {
         }),
       ).annotate({ identifier: "CreateCampaignGmvMaxRequestPromotionDaysCustomScheduleListItem" });
     case 1:
-      return S.Array(__S(4384, __c137, 0));
+      return S.Array(__S(4704, __c147, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           auto_schedule_enabled: S.optional(S.Boolean),
-          custom_schedule_list: S.optional(__S(4385, __c137, 1)),
+          custom_schedule_list: S.optional(__S(4705, __c147, 1)),
           is_enabled: S.optional(S.Boolean),
           roas_bid_multiplier: S.optional(S.Number),
         }),
@@ -10960,15 +11609,15 @@ function __c137(j: number): any {
           auto_budget_enabled: S.optional(S.Boolean),
           budget: S.optional(S.Number),
           campaign_name: S.String,
-          custom_anchor_video_list: S.optional(__S(4481, __c140, 1)),
+          custom_anchor_video_list: S.optional(__S(4801, __c150, 1)),
           deep_bid_type: S.String,
-          identity_list: S.optional(__S(4416, __c138, 0)),
+          identity_list: S.optional(__S(4736, __c148, 0)),
           item_group_ids: S.optional(__S(64, __c2, 0)),
-          item_list: S.optional(__S(4484, __c140, 4)),
+          item_list: S.optional(__S(4804, __c150, 4)),
           optimization_goal: S.String,
           product_specific_type: S.optional(S.String),
           product_video_specific_type: S.optional(S.String),
-          promotion_days: S.optional(__S(4386, __c137, 2)),
+          promotion_days: S.optional(__S(4706, __c147, 2)),
           request_id: S.String,
           roas_bid: S.optional(S.Number),
           schedule_end_time: S.optional(S.String),
@@ -10981,13 +11630,13 @@ function __c137(j: number): any {
       ).annotate({ identifier: "CreateCampaignGmvMaxRequest" });
   }
 }
-function __c138(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(4448, __c139, 0));
+      return S.Array(__S(4768, __c149, 0));
   }
 }
-function __c139(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11003,18 +11652,18 @@ function __c139(j: number): any {
       });
   }
 }
-function __c140(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          identity_info: S.optional(__S(4448, __c139, 0)),
+          identity_info: S.optional(__S(4768, __c149, 0)),
           item_id: S.optional(S.String),
           spu_id_list: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "CreateCampaignGmvMaxRequestCustomAnchorVideoListItem" });
     case 1:
-      return S.Array(__S(4480, __c140, 0));
+      return S.Array(__S(4800, __c150, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -11024,17 +11673,17 @@ function __c140(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          identity_info: S.optional(__S(4448, __c139, 0)),
+          identity_info: S.optional(__S(4768, __c149, 0)),
           item_id: S.optional(S.String),
           spu_id_list: S.optional(__S(64, __c2, 0)),
-          video_info: S.optional(__S(4482, __c140, 2)),
+          video_info: S.optional(__S(4802, __c150, 2)),
         }),
       ).annotate({ identifier: "CreateCampaignGmvMaxRequestItemListItem" });
     case 4:
-      return S.Array(__S(4483, __c140, 3));
+      return S.Array(__S(4803, __c150, 3));
   }
 }
-function __c141(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11043,14 +11692,14 @@ function __c141(j: number): any {
         }),
       ).annotate({ identifier: "CreateCampaignGmvMaxSessionRequestSessionProductListItem" });
     case 1:
-      return S.Array(__S(4512, __c141, 0));
+      return S.Array(__S(4832, __c151, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           bid_type: S.optional(S.String),
           budget: S.Number,
           item_id: S.optional(S.String),
-          product_list: __S(4513, __c141, 1),
+          product_list: __S(4833, __c151, 1),
           schedule_end_time: S.optional(S.String),
           schedule_start_time: S.optional(S.String),
           schedule_type: S.optional(S.String),
@@ -11061,13 +11710,13 @@ function __c141(j: number): any {
         S.Struct({
           advertiser_id: S.String,
           campaign_id: S.String,
-          session: __S(4514, __c141, 2),
+          session: __S(4834, __c151, 2),
           store_id: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/campaign/gmv_max/session/create/", code: 200 })),
       ).annotate({ identifier: "CreateCampaignGmvMaxSessionRequest" });
   }
 }
-function __c142(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11082,7 +11731,7 @@ function __c142(j: number): any {
       return S.suspend(() =>
         S.Struct({
           bc_id: S.String,
-          catalog_conf: __S(4544, __c142, 0),
+          catalog_conf: __S(4864, __c152, 0),
           catalog_type: S.String,
           creative_asset_type: S.optional(S.String),
           name: S.String,
@@ -11090,7 +11739,7 @@ function __c142(j: number): any {
       ).annotate({ identifier: "CreateCatalogRequest" });
   }
 }
-function __c143(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11098,13 +11747,13 @@ function __c143(j: number): any {
           bc_id: S.String,
           catalog_id: S.String,
           feed_name: S.String,
-          schedule_param: S.optional(__S(4609, __c144, 1)),
+          schedule_param: S.optional(__S(4929, __c154, 1)),
           update_mode: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/catalog/feed/create/", code: 200 })),
       ).annotate({ identifier: "CreateCatalogFeedRequest" });
   }
 }
-function __c144(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11122,13 +11771,27 @@ function __c144(j: number): any {
           interval_count: S.optional(S.Number),
           interval_type: S.optional(S.String),
           minute: S.optional(S.Number),
-          source: S.optional(__S(4608, __c144, 0)),
+          source: S.optional(__S(4928, __c154, 0)),
           timezone: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateCatalogFeedRequestScheduleParam" });
   }
 }
-function __c145(j: number): any {
+function __c155(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          action_mode: S.String,
+          adgroup_ids: __S(64, __c2, 0),
+          advertiser_id: S.String,
+          custom_audience_id: S.String,
+          usage_mode: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/dmp/custom_audience/apply/", code: 200 })),
+      ).annotate({ identifier: "ApplyDmpCustomAudienceRequest" });
+  }
+}
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11148,7 +11811,7 @@ function __c145(j: number): any {
       ).annotate({ identifier: "CreateCommentTaskRequest" });
   }
 }
-function __c146(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11177,7 +11840,7 @@ function __c146(j: number): any {
         identifier: "CreateCreativePortfolioRequestPortfolioContentItemShowcaseProductsItem",
       });
     case 3:
-      return S.Array(__S(4674, __c146, 2));
+      return S.Array(__S(5026, __c157, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -11210,16 +11873,16 @@ function __c146(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ad_text: S.optional(S.String),
-          advanced_audio_info: S.optional(__S(4672, __c146, 0)),
-          advanced_gesture_icon: S.optional(__S(4704, __c147, 0)),
-          advanced_gesture_image: S.optional(__S(4704, __c147, 0)),
+          advanced_audio_info: S.optional(__S(5024, __c157, 0)),
+          advanced_gesture_icon: S.optional(__S(5056, __c158, 0)),
+          advanced_gesture_image: S.optional(__S(5056, __c158, 0)),
           advanced_interact_shape: S.optional(S.String),
           advanced_interact_type: S.optional(S.String),
           app_id: S.optional(S.String),
           asset_content: S.optional(S.String),
           asset_ids: S.optional(__S(64, __c2, 0)),
-          badge_image_info: S.optional(__S(4704, __c147, 0)),
-          badge_position: S.optional(__S(4673, __c146, 1)),
+          badge_image_info: S.optional(__S(5056, __c158, 0)),
+          badge_position: S.optional(__S(5025, __c157, 1)),
           badge_show_time: S.optional(S.Number),
           call_to_action: S.optional(S.String),
           call_to_action_text: S.optional(S.String),
@@ -11252,11 +11915,11 @@ function __c146(j: number): any {
           profile_image: S.optional(S.String),
           secondary_text: S.optional(S.String),
           selling_points: S.optional(__S(64, __c2, 0)),
-          showcase_products: S.optional(__S(4675, __c146, 3)),
+          showcase_products: S.optional(__S(5027, __c157, 3)),
           sku_ids: S.optional(__S(64, __c2, 0)),
-          slide_dimension: S.optional(__S(4676, __c146, 4)),
+          slide_dimension: S.optional(__S(5028, __c157, 4)),
           slide_length: S.optional(S.Number),
-          sticker_param: S.optional(__S(4677, __c146, 5)),
+          sticker_param: S.optional(__S(5029, __c157, 5)),
           store_authorized_bc_id: S.optional(S.String),
           store_id: S.optional(S.String),
           tags: S.optional(__S(64, __c2, 0)),
@@ -11265,18 +11928,18 @@ function __c146(j: number): any {
         }),
       ).annotate({ identifier: "CreateCreativePortfolioRequestPortfolioContentItem" });
     case 7:
-      return S.Array(__S(4678, __c146, 6));
+      return S.Array(__S(5030, __c157, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           advertiser_id: S.String,
           creative_portfolio_type: S.optional(S.String),
-          portfolio_content: __S(4679, __c146, 7),
+          portfolio_content: __S(5031, __c157, 7),
         }).pipe(T.Http({ method: "POST", uri: "/creative/portfolio/create/", code: 200 })),
       ).annotate({ identifier: "CreateCreativePortfolioRequest" });
   }
 }
-function __c147(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11288,21 +11951,7 @@ function __c147(j: number): any {
       });
   }
 }
-function __c148(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          action_mode: S.String,
-          adgroup_ids: __S(64, __c2, 0),
-          advertiser_id: S.String,
-          custom_audience_id: S.String,
-          usage_mode: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/dmp/custom_audience/apply/", code: 200 })),
-      ).annotate({ identifier: "ApplyDmpCustomAudienceRequest" });
-  }
-}
-function __c149(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11312,17 +11961,17 @@ function __c149(j: number): any {
         }),
       ).annotate({ identifier: "CreateCreativeShareableLinkRequestSharedAssetsItem" });
     case 1:
-      return S.Array(__S(4768, __c149, 0));
+      return S.Array(__S(5088, __c159, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          shared_assets: __S(4769, __c149, 1),
+          shared_assets: __S(5089, __c159, 1),
           sharer: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/creative/shareable_link/create/", code: 200 })),
       ).annotate({ identifier: "CreateCreativeShareableLinkRequest" });
   }
 }
-function __c150(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11338,7 +11987,7 @@ function __c150(j: number): any {
       ).annotate({ identifier: "CreateDmpCustomAudienceRequest" });
   }
 }
-function __c151(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11356,14 +12005,14 @@ function __c151(j: number): any {
         S.Struct({
           advertiser_id: S.String,
           custom_audience_name: S.String,
-          lookalike_spec: __S(4832, __c151, 0),
+          lookalike_spec: __S(5152, __c161, 0),
         }).pipe(
           T.Http({ method: "POST", uri: "/dmp/custom_audience/lookalike/create/", code: 200 }),
         ),
       ).annotate({ identifier: "CreateDmpCustomAudienceLookalikeRequest" });
   }
 }
-function __c152(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11377,13 +12026,13 @@ function __c152(j: number): any {
           "CreateDmpCustomAudienceRuleRequestRuleSpecExclusionRuleSetRulesItemFilterSetFiltersItemParameterFiltersItem",
       });
     case 1:
-      return S.Array(__S(4864, __c152, 0));
+      return S.Array(__S(5184, __c162, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           field: S.String,
           operator: S.String,
-          parameter_filters: S.optional(__S(4865, __c152, 1)),
+          parameter_filters: S.optional(__S(5185, __c162, 1)),
           value: S.String,
         }),
       ).annotate({
@@ -11391,11 +12040,11 @@ function __c152(j: number): any {
           "CreateDmpCustomAudienceRuleRequestRuleSpecExclusionRuleSetRulesItemFilterSetFiltersItem",
       });
     case 3:
-      return S.Array(__S(4866, __c152, 2));
+      return S.Array(__S(5186, __c162, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          filters: __S(4867, __c152, 3),
+          filters: __S(5187, __c162, 3),
           operator: S.String,
         }),
       ).annotate({
@@ -11405,26 +12054,26 @@ function __c152(j: number): any {
       return S.suspend(() =>
         S.Struct({
           event_source_ids: S.optional(__S(64, __c2, 0)),
-          filter_set: S.optional(__S(4868, __c152, 4)),
+          filter_set: S.optional(__S(5188, __c162, 4)),
           retention_days: S.Number,
         }),
       ).annotate({
         identifier: "CreateDmpCustomAudienceRuleRequestRuleSpecExclusionRuleSetRulesItem",
       });
     case 6:
-      return S.Array(__S(4869, __c152, 5));
+      return S.Array(__S(5189, __c162, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           operator: S.String,
-          rules: __S(4870, __c152, 6),
+          rules: __S(5190, __c162, 6),
         }),
       ).annotate({ identifier: "CreateDmpCustomAudienceRuleRequestRuleSpecExclusionRuleSet" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          exclusion_rule_set: S.optional(__S(4871, __c152, 7)),
-          inclusion_rule_set: __S(4871, __c152, 7),
+          exclusion_rule_set: S.optional(__S(5191, __c162, 7)),
+          inclusion_rule_set: __S(5191, __c162, 7),
         }),
       ).annotate({ identifier: "CreateDmpCustomAudienceRuleRequestRuleSpec" });
     case 9:
@@ -11440,23 +12089,23 @@ function __c152(j: number): any {
           identity_type: S.optional(S.String),
           is_auto_refresh: S.optional(S.Boolean),
           retention_in_days: S.optional(S.Number),
-          rule_spec: __S(4872, __c152, 8),
+          rule_spec: __S(5192, __c162, 8),
         }).pipe(T.Http({ method: "POST", uri: "/dmp/custom_audience/rule/create/", code: 200 })),
       ).annotate({ identifier: "CreateDmpCustomAudienceRuleRequest" });
   }
 }
-function __c153(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          actions: S.optional(__S(4961, __c155, 1)),
+          actions: S.optional(__S(5281, __c165, 1)),
           advertiser_id: S.String,
           age_groups: S.optional(__S(64, __c2, 0)),
           audience_ids: S.optional(__S(64, __c2, 0)),
           carrier_ids: S.optional(__S(64, __c2, 0)),
           device_model_ids: S.optional(__S(64, __c2, 0)),
-          device_price_ranges: S.optional(__S(4928, __c154, 0)),
+          device_price_ranges: S.optional(__S(5248, __c164, 0)),
           excluded_audience_ids: S.optional(__S(64, __c2, 0)),
           gender: S.optional(S.String),
           interest_category_ids: S.optional(__S(64, __c2, 0)),
@@ -11472,13 +12121,13 @@ function __c153(j: number): any {
       ).annotate({ identifier: "CreateDmpSavedAudienceRequest" });
   }
 }
-function __c154(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c155(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11490,10 +12139,10 @@ function __c155(j: number): any {
         }),
       ).annotate({ identifier: "CreateDmpSavedAudienceRequestActionsItem" });
     case 1:
-      return S.Array(__S(4960, __c155, 0));
+      return S.Array(__S(5280, __c165, 0));
   }
 }
-function __c156(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11507,7 +12156,7 @@ function __c156(j: number): any {
       ).annotate({ identifier: "CreateGmvMaxExclusiveAuthorizationRequest" });
   }
 }
-function __c157(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11520,33 +12169,33 @@ function __c157(j: number): any {
       ).annotate({ identifier: "CreateOfflineRequest" });
   }
 }
-function __c158(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          actions: __S(5091, __c159, 3),
-          apply_objects: __S(5093, __c159, 5),
-          conditions: __S(5095, __c159, 7),
+          actions: __S(5411, __c169, 3),
+          apply_objects: __S(5413, __c169, 5),
+          conditions: __S(5415, __c169, 7),
           name: S.String,
-          notification: __S(5097, __c159, 9),
-          rule_exec_info: __S(5100, __c159, 12),
+          notification: __S(5417, __c169, 9),
+          rule_exec_info: __S(5420, __c169, 12),
           tzone: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateOptimizerRuleRequestRulesItem" });
     case 1:
-      return S.Array(__S(5056, __c158, 0));
+      return S.Array(__S(5376, __c168, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           advertiser_id: S.String,
           lang: S.optional(S.String),
-          rules: __S(5057, __c158, 1),
+          rules: __S(5377, __c168, 1),
         }).pipe(T.Http({ method: "POST", uri: "/optimizer/rule/create/", code: 200 })),
       ).annotate({ identifier: "CreateOptimizerRuleRequest" });
   }
 }
-function __c159(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11569,14 +12218,14 @@ function __c159(j: number): any {
       return S.suspend(() =>
         S.Struct({
           action_type: S.optional(S.String),
-          frequency_info: S.optional(__S(5088, __c159, 0)),
+          frequency_info: S.optional(__S(5408, __c169, 0)),
           subject_type: S.String,
-          value: S.optional(__S(5089, __c159, 1)),
+          value: S.optional(__S(5409, __c169, 1)),
           value_type: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateOptimizerRuleRequestRulesItemActionsItem" });
     case 3:
-      return S.Array(__S(5090, __c159, 2));
+      return S.Array(__S(5410, __c169, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -11587,7 +12236,7 @@ function __c159(j: number): any {
         }),
       ).annotate({ identifier: "CreateOptimizerRuleRequestRulesItemApplyObjectsItem" });
     case 5:
-      return S.Array(__S(5092, __c159, 4));
+      return S.Array(__S(5412, __c169, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -11599,7 +12248,7 @@ function __c159(j: number): any {
         }),
       ).annotate({ identifier: "CreateOptimizerRuleRequestRulesItemConditionsItem" });
     case 7:
-      return S.Array(__S(5094, __c159, 6));
+      return S.Array(__S(5414, __c169, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -11612,7 +12261,7 @@ function __c159(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          email_setting: S.optional(__S(5096, __c159, 8)),
+          email_setting: S.optional(__S(5416, __c169, 8)),
           notification_type: S.String,
         }),
       ).annotate({ identifier: "CreateOptimizerRuleRequestRulesItemNotification" });
@@ -11621,76 +12270,25 @@ function __c159(j: number): any {
         S.Struct({
           date_type: S.String,
           end_time: S.String,
-          num: __S(4928, __c154, 0),
+          num: __S(5248, __c164, 0),
           start_time: S.String,
         }),
       ).annotate({
         identifier: "CreateOptimizerRuleRequestRulesItemRuleExecInfoTimePeriodInfoItem",
       });
     case 11:
-      return S.Array(__S(5098, __c159, 10));
+      return S.Array(__S(5418, __c169, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
           exec_time: S.optional(S.String),
           exec_time_type: S.String,
-          time_period_info: S.optional(__S(5099, __c159, 11)),
+          time_period_info: S.optional(__S(5419, __c169, 11)),
         }),
       ).annotate({ identifier: "CreateOptimizerRuleRequestRulesItemRuleExecInfo" });
   }
 }
-function __c160(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          advertiser_id: S.String,
-          partner_name: S.optional(S.String),
-          pixel_category: S.optional(S.String),
-          pixel_name: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/pixel/create/", code: 200 })),
-      ).annotate({ identifier: "CreatePixelRequest" });
-  }
-}
-function __c161(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          operator: S.String,
-          trigger: S.String,
-          value: S.String,
-          variable: S.String,
-        }),
-      ).annotate({ identifier: "CreatePixelEventRequestPixelEventsItemRulesItem" });
-    case 1:
-      return S.Array(__S(5152, __c161, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          currency: S.optional(S.String),
-          currency_value: S.optional(S.String),
-          event_code: S.optional(S.String),
-          event_id: S.optional(S.String),
-          event_name: S.optional(S.String),
-          event_type: S.optional(S.String),
-          rules: S.optional(__S(5153, __c161, 1)),
-          statistic_type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreatePixelEventRequestPixelEventsItem" });
-    case 3:
-      return S.Array(__S(5154, __c161, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          advertiser_id: S.String,
-          pixel_events: __S(5155, __c161, 3),
-          pixel_id: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/pixel/event/create/", code: 200 })),
-      ).annotate({ identifier: "CreatePixelEventRequest" });
-  }
-}
-function __c162(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11708,7 +12306,58 @@ function __c162(j: number): any {
       ).annotate({ identifier: "AppOptimizationEventRequest" });
   }
 }
-function __c163(j: number): any {
+function __c171(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          advertiser_id: S.String,
+          partner_name: S.optional(S.String),
+          pixel_category: S.optional(S.String),
+          pixel_name: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/pixel/create/", code: 200 })),
+      ).annotate({ identifier: "CreatePixelRequest" });
+  }
+}
+function __c172(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          operator: S.String,
+          trigger: S.String,
+          value: S.String,
+          variable: S.String,
+        }),
+      ).annotate({ identifier: "CreatePixelEventRequestPixelEventsItemRulesItem" });
+    case 1:
+      return S.Array(__S(5504, __c172, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          currency: S.optional(S.String),
+          currency_value: S.optional(S.String),
+          event_code: S.optional(S.String),
+          event_id: S.optional(S.String),
+          event_name: S.optional(S.String),
+          event_type: S.optional(S.String),
+          rules: S.optional(__S(5505, __c172, 1)),
+          statistic_type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreatePixelEventRequestPixelEventsItem" });
+    case 3:
+      return S.Array(__S(5506, __c172, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          advertiser_id: S.String,
+          pixel_events: __S(5507, __c172, 3),
+          pixel_id: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/pixel/event/create/", code: 200 })),
+      ).annotate({ identifier: "CreatePixelEventRequest" });
+  }
+}
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11719,7 +12368,7 @@ function __c163(j: number): any {
         }),
       ).annotate({ identifier: "CreateReportTaskRequestFilteringItem" });
     case 1:
-      return S.Array(__S(5216, __c163, 0));
+      return S.Array(__S(5536, __c173, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -11730,7 +12379,7 @@ function __c163(j: number): any {
           enable_report_title_translation: S.optional(S.Boolean),
           end_date: S.optional(S.String),
           file_name: S.optional(S.String),
-          filtering: S.optional(__S(5217, __c163, 1)),
+          filtering: S.optional(__S(5537, __c173, 1)),
           metrics: S.optional(__S(64, __c2, 0)),
           order_field: S.optional(S.String),
           order_type: S.optional(S.String),
@@ -11743,7 +12392,7 @@ function __c163(j: number): any {
       ).annotate({ identifier: "CreateReportTaskRequest" });
   }
 }
-function __c164(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11765,13 +12414,13 @@ function __c164(j: number): any {
           fallback_type: S.optional(S.String),
           identity_id: S.optional(S.String),
           identity_type: S.optional(S.String),
-          phone_info: S.optional(__S(5312, __c166, 0)),
+          phone_info: S.optional(__S(5632, __c176, 0)),
           product_display_field_list: S.optional(__S(64, __c2, 0)),
           product_ids: S.optional(__S(64, __c2, 0)),
           product_set_id: S.optional(S.String),
           product_specific_type: S.optional(S.String),
-          tracking_info: S.optional(__S(5248, __c164, 0)),
-          utm_params: S.optional(__S(5281, __c165, 1)),
+          tracking_info: S.optional(__S(5568, __c174, 0)),
+          utm_params: S.optional(__S(5601, __c175, 1)),
         }),
       ).annotate({ identifier: "CreateSmartPlusAdRequestAdConfiguration" });
     case 2:
@@ -11781,28 +12430,28 @@ function __c164(j: number): any {
         }),
       ).annotate({ identifier: "CreateSmartPlusAdRequestAutoMessageListItem" });
     case 3:
-      return S.Array(__S(5250, __c164, 2));
+      return S.Array(__S(5570, __c174, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          ad_configuration: S.optional(__S(5249, __c164, 1)),
+          ad_configuration: S.optional(__S(5569, __c174, 1)),
           ad_name: S.String,
-          ad_text_list: S.optional(__S(5283, __c165, 3)),
+          ad_text_list: S.optional(__S(5603, __c175, 3)),
           adgroup_id: S.String,
           advertiser_id: S.String,
-          auto_message_list: S.optional(__S(5251, __c164, 3)),
-          call_to_action_list: S.optional(__S(5285, __c165, 5)),
-          creative_list: S.optional(__S(5292, __c165, 12)),
-          deeplink_list: S.optional(__S(5294, __c165, 14)),
-          interactive_add_on_list: S.optional(__S(5296, __c165, 16)),
-          landing_page_url_list: S.optional(__S(5298, __c165, 18)),
+          auto_message_list: S.optional(__S(5571, __c174, 3)),
+          call_to_action_list: S.optional(__S(5605, __c175, 5)),
+          creative_list: S.optional(__S(5612, __c175, 12)),
+          deeplink_list: S.optional(__S(5614, __c175, 14)),
+          interactive_add_on_list: S.optional(__S(5616, __c175, 16)),
+          landing_page_url_list: S.optional(__S(5618, __c175, 18)),
           operation_status: S.optional(S.String),
-          page_list: S.optional(__S(5300, __c165, 20)),
+          page_list: S.optional(__S(5620, __c175, 20)),
         }).pipe(T.Http({ method: "POST", uri: "/smart_plus/ad/create/", code: 200 })),
       ).annotate({ identifier: "CreateSmartPlusAdRequest" });
   }
 }
-function __c165(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11812,7 +12461,7 @@ function __c165(j: number): any {
         }),
       ).annotate({ identifier: "CreateSmartPlusAdRequestAdConfigurationUtmParamsItem" });
     case 1:
-      return S.Array(__S(5280, __c165, 0));
+      return S.Array(__S(5600, __c175, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -11820,7 +12469,7 @@ function __c165(j: number): any {
         }),
       ).annotate({ identifier: "CreateSmartPlusAdRequestAdTextListItem" });
     case 3:
-      return S.Array(__S(5282, __c165, 2));
+      return S.Array(__S(5602, __c175, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -11828,7 +12477,7 @@ function __c165(j: number): any {
         }),
       ).annotate({ identifier: "CreateSmartPlusAdRequestCallToActionListItem" });
     case 5:
-      return S.Array(__S(5284, __c165, 4));
+      return S.Array(__S(5604, __c175, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -11838,7 +12487,7 @@ function __c165(j: number): any {
         identifier: "CreateSmartPlusAdRequestCreativeListItemCreativeInfoImageInfoItem",
       });
     case 7:
-      return S.Array(__S(5286, __c165, 6));
+      return S.Array(__S(5606, __c175, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -11860,20 +12509,20 @@ function __c165(j: number): any {
           identity_authorized_bc_id: S.optional(S.String),
           identity_id: S.optional(S.String),
           identity_type: S.optional(S.String),
-          image_info: S.optional(__S(5287, __c165, 7)),
-          music_info: S.optional(__S(5288, __c165, 8)),
+          image_info: S.optional(__S(5607, __c175, 7)),
+          music_info: S.optional(__S(5608, __c175, 8)),
           tiktok_item_id: S.optional(S.String),
-          video_info: S.optional(__S(5289, __c165, 9)),
+          video_info: S.optional(__S(5609, __c175, 9)),
         }),
       ).annotate({ identifier: "CreateSmartPlusAdRequestCreativeListItemCreativeInfo" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          creative_info: __S(5290, __c165, 10),
+          creative_info: __S(5610, __c175, 10),
         }),
       ).annotate({ identifier: "CreateSmartPlusAdRequestCreativeListItem" });
     case 12:
-      return S.Array(__S(5291, __c165, 11));
+      return S.Array(__S(5611, __c175, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
@@ -11882,7 +12531,7 @@ function __c165(j: number): any {
         }),
       ).annotate({ identifier: "CreateSmartPlusAdRequestDeeplinkListItem" });
     case 14:
-      return S.Array(__S(5293, __c165, 13));
+      return S.Array(__S(5613, __c175, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
@@ -11890,7 +12539,7 @@ function __c165(j: number): any {
         }),
       ).annotate({ identifier: "CreateSmartPlusAdRequestInteractiveAddOnListItem" });
     case 16:
-      return S.Array(__S(5295, __c165, 15));
+      return S.Array(__S(5615, __c175, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
@@ -11898,7 +12547,7 @@ function __c165(j: number): any {
         }),
       ).annotate({ identifier: "CreateSmartPlusAdRequestLandingPageUrlListItem" });
     case 18:
-      return S.Array(__S(5297, __c165, 17));
+      return S.Array(__S(5617, __c175, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
@@ -11906,10 +12555,10 @@ function __c165(j: number): any {
         }),
       ).annotate({ identifier: "CreateSmartPlusAdRequestPageListItem" });
     case 20:
-      return S.Array(__S(5299, __c165, 19));
+      return S.Array(__S(5619, __c175, 19));
   }
 }
-function __c166(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11921,19 +12570,19 @@ function __c166(j: number): any {
       ).annotate({ identifier: "CreateSmartPlusAdRequestAdConfigurationPhoneInfo" });
   }
 }
-function __c167(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          actions: S.optional(__S(4961, __c155, 1)),
+          actions: S.optional(__S(5281, __c165, 1)),
           age_groups: S.optional(__S(64, __c2, 0)),
           app_targeting_type: S.optional(S.String),
           audience_ids: S.optional(__S(64, __c2, 0)),
           blocked_pangle_app_ids: S.optional(__S(64, __c2, 0)),
           carrier_ids: S.optional(__S(64, __c2, 0)),
           device_model_ids: S.optional(__S(64, __c2, 0)),
-          device_price_ranges: S.optional(__S(4928, __c154, 0)),
+          device_price_ranges: S.optional(__S(5248, __c164, 0)),
           excluded_audience_ids: S.optional(__S(64, __c2, 0)),
           excluded_pangle_audience_package_ids: S.optional(__S(64, __c2, 0)),
           gender: S.optional(S.String),
@@ -11996,7 +12645,7 @@ function __c167(j: number): any {
           operation_status: S.optional(S.String),
           optimization_event: S.optional(S.String),
           optimization_goal: S.String,
-          phone_info: S.optional(__S(5312, __c166, 0)),
+          phone_info: S.optional(__S(5632, __c176, 0)),
           pixel_id: S.optional(S.String),
           placement_type: S.optional(S.String),
           placements: S.optional(__S(64, __c2, 0)),
@@ -12012,7 +12661,7 @@ function __c167(j: number): any {
           share_disabled: S.optional(S.Boolean),
           suggestion_audience_enabled: S.optional(S.Boolean),
           targeting_optimization_mode: S.optional(S.String),
-          targeting_spec: __S(5344, __c167, 0),
+          targeting_spec: __S(5664, __c177, 0),
           vbo_window: S.optional(S.String),
           video_download_disabled: S.optional(S.Boolean),
           view_attribution_window: S.optional(S.String),
@@ -12021,7 +12670,7 @@ function __c167(j: number): any {
       ).annotate({ identifier: "CreateSmartPlusAdgroupRequest" });
   }
 }
-function __c168(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12053,7 +12702,7 @@ function __c168(j: number): any {
       ).annotate({ identifier: "CreateSmartPlusCampaignRequest" });
   }
 }
-function __c169(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12066,7 +12715,7 @@ function __c169(j: number): any {
       ).annotate({ identifier: "DeleteBcAssetAdminRequest" });
   }
 }
-function __c170(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12077,7 +12726,7 @@ function __c170(j: number): any {
       ).annotate({ identifier: "DeleteBcAssetGroupRequest" });
   }
 }
-function __c171(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12090,7 +12739,7 @@ function __c171(j: number): any {
       ).annotate({ identifier: "DeleteBcMemberRequest" });
   }
 }
-function __c172(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12101,7 +12750,18 @@ function __c172(j: number): any {
       ).annotate({ identifier: "DeleteBcPartnerRequest" });
   }
 }
-function __c173(j: number): any {
+function __c183(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          app_id: S.String.pipe(T.Query()),
+          advertiser_id: S.String.pipe(T.Query()),
+        }).pipe(T.Http({ method: "GET", uri: "/app/optimization_event/retargeting/", code: 200 })),
+      ).annotate({ identifier: "AppOptimizationEventRetargetingRequest" });
+  }
+}
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12114,7 +12774,7 @@ function __c173(j: number): any {
       ).annotate({ identifier: "DeleteBcPartnerAssetRequest" });
   }
 }
-function __c174(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12125,18 +12785,33 @@ function __c174(j: number): any {
       ).annotate({ identifier: "DeleteBlockedwordRequest" });
   }
 }
-function __c175(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          app_id: S.String.pipe(T.Query()),
-          advertiser_id: S.String.pipe(T.Query()),
-        }).pipe(T.Http({ method: "GET", uri: "/app/optimization_event/retargeting/", code: 200 })),
-      ).annotate({ identifier: "AppOptimizationEventRetargetingRequest" });
+          business_id: S.String,
+          comment_id: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/business/comment/delete/", code: 200 })),
+      ).annotate({ identifier: "DeleteBusinessCommentRequest" });
   }
 }
-function __c176(j: number): any {
+function __c187(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "BusinessCommentActionData" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.NullOr(S.Number)),
+          data: S.optional(S.NullOr(__S(5984, __c187, 0))),
+          message: S.optional(S.NullOr(S.String)),
+          request_id: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "DeleteBusinessCommentResponse" });
+  }
+}
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12147,7 +12822,7 @@ function __c176(j: number): any {
       ).annotate({ identifier: "DeleteCampaignGmvMaxSessionRequest" });
   }
 }
-function __c177(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12158,7 +12833,7 @@ function __c177(j: number): any {
       ).annotate({ identifier: "DeleteCatalogRequest" });
   }
 }
-function __c178(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12170,7 +12845,7 @@ function __c178(j: number): any {
       ).annotate({ identifier: "DeleteCatalogFeedRequest" });
   }
 }
-function __c179(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12188,7 +12863,7 @@ function __c179(j: number): any {
       ).annotate({ identifier: "DeleteCatalogProductRequest" });
   }
 }
-function __c180(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12200,7 +12875,7 @@ function __c180(j: number): any {
       ).annotate({ identifier: "DeleteCatalogSetRequest" });
   }
 }
-function __c181(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12212,7 +12887,7 @@ function __c181(j: number): any {
       ).annotate({ identifier: "DeleteCatalogVideoRequest" });
   }
 }
-function __c182(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12227,41 +12902,7 @@ function __c182(j: number): any {
       ).annotate({ identifier: "DeleteCommentRequest" });
   }
 }
-function __c183(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          advertiser_id: S.String,
-          image_ids: S.optional(__S(64, __c2, 0)),
-          video_ids: S.optional(__S(64, __c2, 0)),
-        }).pipe(T.Http({ method: "POST", uri: "/creative/asset/delete/", code: 200 })),
-      ).annotate({ identifier: "DeleteCreativeAssetRequest" });
-  }
-}
-function __c184(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          advertiser_id: S.String,
-          custom_audience_ids: __S(64, __c2, 0),
-        }).pipe(T.Http({ method: "POST", uri: "/dmp/custom_audience/delete/", code: 200 })),
-      ).annotate({ identifier: "DeleteDmpCustomAudienceRequest" });
-  }
-}
-function __c185(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          advertiser_id: S.String,
-          saved_audience_ids: __S(64, __c2, 0),
-        }).pipe(T.Http({ method: "POST", uri: "/dmp/saved_audience/delete/", code: 200 })),
-      ).annotate({ identifier: "DeleteDmpSavedAudienceRequest" });
-  }
-}
-function __c186(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12279,7 +12920,41 @@ function __c186(j: number): any {
       ).annotate({ identifier: "AssignBcAssetRequest" });
   }
 }
-function __c187(j: number): any {
+function __c196(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          advertiser_id: S.String,
+          image_ids: S.optional(__S(64, __c2, 0)),
+          video_ids: S.optional(__S(64, __c2, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/creative/asset/delete/", code: 200 })),
+      ).annotate({ identifier: "DeleteCreativeAssetRequest" });
+  }
+}
+function __c197(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          advertiser_id: S.String,
+          custom_audience_ids: __S(64, __c2, 0),
+        }).pipe(T.Http({ method: "POST", uri: "/dmp/custom_audience/delete/", code: 200 })),
+      ).annotate({ identifier: "DeleteDmpCustomAudienceRequest" });
+  }
+}
+function __c198(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          advertiser_id: S.String,
+          saved_audience_ids: __S(64, __c2, 0),
+        }).pipe(T.Http({ method: "POST", uri: "/dmp/saved_audience/delete/", code: 200 })),
+      ).annotate({ identifier: "DeleteDmpSavedAudienceRequest" });
+  }
+}
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12290,7 +12965,7 @@ function __c187(j: number): any {
       ).annotate({ identifier: "DeleteOfflineRequest" });
   }
 }
-function __c188(j: number): any {
+function __c200(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12301,7 +12976,7 @@ function __c188(j: number): any {
       ).annotate({ identifier: "DeletePixelEventRequest" });
   }
 }
-function __c189(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12312,7 +12987,7 @@ function __c189(j: number): any {
       ).annotate({ identifier: "DeletePlayableRequest" });
   }
 }
-function __c190(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12326,7 +13001,7 @@ function __c190(j: number): any {
       ).annotate({ identifier: "DiscoveryDetailRequest" });
   }
 }
-function __c191(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12340,7 +13015,7 @@ function __c191(j: number): any {
       ).annotate({ identifier: "DmpCustomAudienceApplyLogRequest" });
   }
 }
-function __c192(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12351,7 +13026,7 @@ function __c192(j: number): any {
       ).annotate({ identifier: "DmpCustomAudienceShareLogRequest" });
   }
 }
-function __c193(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12366,7 +13041,40 @@ function __c193(j: number): any {
       ).annotate({ identifier: "EditCreativeImageRequest" });
   }
 }
-function __c194(j: number): any {
+function __c206(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ext_user_role: S.optional(__S(6624, __c207, 0)),
+          source_child_bc_id: S.String,
+          user_id: S.String,
+          user_role: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AssignBcMemberRequestUsersItem" });
+    case 1:
+      return S.Array(__S(6592, __c206, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          bc_id: S.String,
+          target_child_bc_id: S.String,
+          users: __S(6593, __c206, 1),
+        }).pipe(T.Http({ method: "POST", uri: "/bc/member/assign/", code: 200 })),
+      ).annotate({ identifier: "AssignBcMemberRequest" });
+  }
+}
+function __c207(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          finance_role: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AssignBcMemberRequestUsersItemExtUserRole" });
+  }
+}
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12382,7 +13090,7 @@ function __c194(j: number): any {
       ).annotate({ identifier: "GenerateCreativeSmartTextRequest" });
   }
 }
-function __c195(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12397,14 +13105,14 @@ function __c195(j: number): any {
         S.Struct({
           bc_id: S.optional(S.String.pipe(T.Query())),
           scene: S.optional(S.String.pipe(T.Query())),
-          filtering: S.optional(__S(6240, __c195, 0).pipe(T.Query())),
+          filtering: S.optional(__S(6688, __c209, 0).pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/bc/get/", code: 200 })),
       ).annotate({ identifier: "GetBcRequest" });
   }
 }
-function __c196(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12424,47 +13132,14 @@ function __c196(j: number): any {
           bc_id: S.optional(S.String.pipe(T.Query())),
           child_bc_id: S.optional(S.String.pipe(T.Query())),
           transaction_level: S.optional(S.String.pipe(T.Query())),
-          filtering: S.optional(__S(6272, __c196, 0).pipe(T.Query())),
+          filtering: S.optional(__S(6720, __c210, 0).pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/bc/account/transaction/get/", code: 200 })),
       ).annotate({ identifier: "GetBcAccountTransactionRequest" });
   }
 }
-function __c197(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ext_user_role: S.optional(__S(6336, __c198, 0)),
-          source_child_bc_id: S.String,
-          user_id: S.String,
-          user_role: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AssignBcMemberRequestUsersItem" });
-    case 1:
-      return S.Array(__S(6304, __c197, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          bc_id: S.String,
-          target_child_bc_id: S.String,
-          users: __S(6305, __c197, 1),
-        }).pipe(T.Http({ method: "POST", uri: "/bc/member/assign/", code: 200 })),
-      ).annotate({ identifier: "AssignBcMemberRequest" });
-  }
-}
-function __c198(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          finance_role: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AssignBcMemberRequestUsersItemExtUserRole" });
-  }
-}
-function __c199(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12480,14 +13155,14 @@ function __c199(j: number): any {
           bc_id: S.String.pipe(T.Query()),
           asset_type: S.String.pipe(T.Query()),
           child_bc_id: S.optional(S.String.pipe(T.Query())),
-          filtering: S.optional(__S(6368, __c199, 0).pipe(T.Query())),
+          filtering: S.optional(__S(6752, __c211, 0).pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/bc/asset/get/", code: 200 })),
       ).annotate({ identifier: "GetBcAssetRequest" });
   }
 }
-function __c200(j: number): any {
+function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12504,14 +13179,14 @@ function __c200(j: number): any {
           bc_id: S.String.pipe(T.Query()),
           child_bc_id: S.optional(S.String.pipe(T.Query())),
           asset_type: S.String.pipe(T.Query()),
-          filtering: S.optional(__S(6400, __c200, 0).pipe(T.Query())),
+          filtering: S.optional(__S(6784, __c212, 0).pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/bc/asset/admin/get/", code: 200 })),
       ).annotate({ identifier: "GetBcAssetAdminRequest" });
   }
 }
-function __c201(j: number): any {
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12519,14 +13194,14 @@ function __c201(j: number): any {
           bc_id: S.String.pipe(T.Query()),
           asset_group_id: S.String.pipe(T.Query()),
           query_entity: S.String.pipe(T.Query()),
-          filtering: S.optional(__S(6464, __c202, 0).pipe(T.Query())),
+          filtering: S.optional(__S(6848, __c214, 0).pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/bc/asset_group/get/", code: 200 })),
       ).annotate({ identifier: "GetBcAssetGroupRequest" });
   }
 }
-function __c202(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12536,7 +13211,7 @@ function __c202(j: number): any {
       ).annotate({ identifier: "GetBcAssetGroupRequestFiltering" });
   }
 }
-function __c203(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12544,14 +13219,14 @@ function __c203(j: number): any {
           bc_id: S.String.pipe(T.Query()),
           asset_type: S.String.pipe(T.Query()),
           asset_id: S.String.pipe(T.Query()),
-          filtering: S.optional(__S(6528, __c204, 0).pipe(T.Query())),
+          filtering: S.optional(__S(6912, __c216, 0).pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/bc/asset/member/get/", code: 200 })),
       ).annotate({ identifier: "GetBcAssetMemberRequest" });
   }
 }
-function __c204(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12561,7 +13236,7 @@ function __c204(j: number): any {
       ).annotate({ identifier: "GetBcAssetMemberRequestFiltering" });
   }
 }
-function __c205(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12569,14 +13244,14 @@ function __c205(j: number): any {
           bc_id: S.String.pipe(T.Query()),
           asset_type: S.String.pipe(T.Query()),
           asset_id: S.String.pipe(T.Query()),
-          filtering: S.optional(__S(6528, __c204, 0).pipe(T.Query())),
+          filtering: S.optional(__S(6912, __c216, 0).pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/bc/asset/partner/get/", code: 200 })),
       ).annotate({ identifier: "GetBcAssetPartnerRequest" });
   }
 }
-function __c206(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12587,7 +13262,7 @@ function __c206(j: number): any {
       ).annotate({ identifier: "GetBcBalanceRequest" });
   }
 }
-function __c207(j: number): any {
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12604,14 +13279,26 @@ function __c207(j: number): any {
       return S.suspend(() =>
         S.Struct({
           bc_id: S.String.pipe(T.Query()),
-          filtering: S.optional(__S(6624, __c207, 0).pipe(T.Query())),
+          filtering: S.optional(__S(7008, __c219, 0).pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/bc/billing_group/get/", code: 200 })),
       ).annotate({ identifier: "GetBcBillingGroupRequest" });
   }
 }
-function __c208(j: number): any {
+function __c220(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          advertiser_id: S.String.pipe(T.Query()),
+          benchmark_custom_audience_id: S.String.pipe(T.Query()),
+          comparison_custom_audience_ids: S.optional(__S(64, __c2, 0).pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/audience/insight/overlap/", code: 200 })),
+      ).annotate({ identifier: "AudienceInsightOverlapRequest" });
+  }
+}
+function __c221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12622,7 +13309,7 @@ function __c208(j: number): any {
       ).annotate({ identifier: "GetBcInvoiceUnpaidRequest" });
   }
 }
-function __c209(j: number): any {
+function __c222(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12637,14 +13324,14 @@ function __c209(j: number): any {
         S.Struct({
           bc_id: S.String.pipe(T.Query()),
           child_bc_id: S.optional(S.String.pipe(T.Query())),
-          filtering: S.optional(__S(6688, __c209, 0).pipe(T.Query())),
+          filtering: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/bc/member/get/", code: 200 })),
       ).annotate({ identifier: "GetBcMemberRequest" });
   }
 }
-function __c210(j: number): any {
+function __c223(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12658,24 +13345,12 @@ function __c210(j: number): any {
           bc_id: S.String.pipe(T.Query()),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
-          filtering: S.optional(__S(6720, __c210, 0).pipe(T.Query())),
+          filtering: S.optional(__S(7136, __c223, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/bc/partner/get/", code: 200 })),
       ).annotate({ identifier: "GetBcPartnerRequest" });
   }
 }
-function __c211(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          advertiser_id: S.String.pipe(T.Query()),
-          benchmark_custom_audience_id: S.String.pipe(T.Query()),
-          comparison_custom_audience_ids: S.optional(__S(64, __c2, 0).pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/audience/insight/overlap/", code: 200 })),
-      ).annotate({ identifier: "AudienceInsightOverlapRequest" });
-  }
-}
-function __c212(j: number): any {
+function __c224(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12684,14 +13359,14 @@ function __c212(j: number): any {
           partner_id: S.String.pipe(T.Query()),
           asset_type: S.String.pipe(T.Query()),
           share_type: S.String.pipe(T.Query()),
-          filtering: S.optional(__S(6528, __c204, 0).pipe(T.Query())),
+          filtering: S.optional(__S(6912, __c216, 0).pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/bc/partner/asset/get/", code: 200 })),
       ).annotate({ identifier: "GetBcPartnerAssetRequest" });
   }
 }
-function __c213(j: number): any {
+function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12704,7 +13379,7 @@ function __c213(j: number): any {
       ).annotate({ identifier: "GetBcPixelLinkRequest" });
   }
 }
-function __c214(j: number): any {
+function __c226(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12716,7 +13391,7 @@ function __c214(j: number): any {
       return S.suspend(() =>
         S.Struct({
           bc_id: S.String.pipe(T.Query()),
-          filtering: S.optional(__S(6848, __c214, 0).pipe(T.Query())),
+          filtering: S.optional(__S(7232, __c226, 0).pipe(T.Query())),
           start_date: S.optional(S.String.pipe(T.Query())),
           end_date: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
@@ -12725,7 +13400,7 @@ function __c214(j: number): any {
       ).annotate({ identifier: "GetBcTransactionRequest" });
   }
 }
-function __c215(j: number): any {
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12736,7 +13411,7 @@ function __c215(j: number): any {
       ).annotate({ identifier: "GetCampaignGmvMaxSessionRequest" });
   }
 }
-function __c216(j: number): any {
+function __c228(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12749,7 +13424,7 @@ function __c216(j: number): any {
       ).annotate({ identifier: "GetCatalogRequest" });
   }
 }
-function __c217(j: number): any {
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12759,7 +13434,7 @@ function __c217(j: number): any {
       ).annotate({ identifier: "GetCatalogAvailableCountryRequest" });
   }
 }
-function __c218(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12768,39 +13443,6 @@ function __c218(j: number): any {
           bc_id: S.String.pipe(T.Query()),
         }).pipe(T.Http({ method: "GET", uri: "/catalog/eventsource_bind/get/", code: 200 })),
       ).annotate({ identifier: "GetCatalogEventsourceBindRequest" });
-  }
-}
-function __c219(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          bc_id: S.String.pipe(T.Query()),
-          catalog_id: S.String.pipe(T.Query()),
-          feed_id: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/catalog/feed/get/", code: 200 })),
-      ).annotate({ identifier: "GetCatalogFeedRequest" });
-  }
-}
-function __c220(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          catalog_id: S.String.pipe(T.Query()),
-          bc_id: S.String.pipe(T.Query()),
-        }).pipe(T.Http({ method: "GET", uri: "/catalog/lexicon/get/", code: 200 })),
-      ).annotate({ identifier: "GetCatalogLexiconRequest" });
-  }
-}
-function __c221(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(
-          T.Http({ method: "GET", uri: "/catalog/location_currency/get/", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetCatalogLocationCurrencyRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

@@ -166,6 +166,45 @@ export class DurableObjectClassNotFound
     [{ code: 10061 }],
   ) {}
 
+export class DurableObjectExportsOrphaned
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<DurableObjectExportsOrphaned>()("DurableObjectExportsOrphaned", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ code: 100402, message: { includes: "orphaned_provisioned_namespace" } }],
+  ) {}
+
+export class DurableObjectNamespaceNameInUse
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<DurableObjectNamespaceNameInUse>()(
+      "DurableObjectNamespaceNameInUse",
+      {
+        code: S.Number,
+        message: S.String,
+        body: /*@__PURE__*/ S.optional(S.Unknown),
+        headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+      },
+    ),
+    [{ code: 10065 }],
+  ) {}
+
+export class DurableObjectRenamedToOccupied
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<DurableObjectRenamedToOccupied>()(
+      "DurableObjectRenamedToOccupied",
+      {
+        code: S.Number,
+        message: S.String,
+        body: /*@__PURE__*/ S.optional(S.Unknown),
+        headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+      },
+    ),
+    [{ code: 100402, message: { includes: "tombstone_renamed_to_occupied" } }],
+  ) {}
+
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<Forbidden>()("Forbidden", {
@@ -230,6 +269,17 @@ export class R2BucketNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10085 }],
+  ) {}
+
+export class SecretNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<SecretNotFound>()("SecretNotFound", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ code: 10056 }],
   ) {}
 
 export class SecretsStoreBindingNotFound
@@ -1496,7 +1546,16 @@ export interface GetDispatchNamespaceScriptContentRequest {
   /** Name of the script. */
   scriptName: string;
 }
-export interface GetDispatchNamespaceScriptContentResponse {}
+export interface GetDispatchNamespaceScriptContentResponse {
+  /** Raw script content as an Effect Stream: a multipart/form-data body with one part per module for an ES module Worker, or the script itself for a service worker syntax Worker. */
+  body: T.BinaryResponseBody;
+  /** Format of the body: `multipart/form-data` with the boundary that separates the module parts, or `application/javascript`. */
+  contentType: string;
+  /** Name of the script's main module, for a multipart body. */
+  cfEntrypoint?: string | undefined;
+  /** The script's etag, a hash of its modules, in double quotes. */
+  etag: string;
+}
 export interface GetDispatchNamespaceScriptSecretRequest {
   /** Identifier. */
   accountId: string;
@@ -2623,6 +2682,26 @@ export type DispatchNamespacesListResultList = Array<DispatchNamespacesListResul
 export interface ListDispatchNamespacesResponse {
   /** The unwrapped `result` payload of the v4 response envelope. */
   result: DispatchNamespacesListResultList;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export interface ListDispatchNamespaceScriptsRequest {
+  /** Identifier. */
+  accountId: string;
+  /** Name of the Workers for Platforms dispatch namespace. */
+  dispatchNamespace: string;
+  /** Comma-separated tag filters, each `<tag>:yes` (has the tag) or `<tag>:no` (doesn't). */
+  tags?: string | undefined;
+  /** How many scripts to return per page. */
+  limit?: number | undefined;
+  /** The `result_info.cursor` of the previous page. */
+  cursor?: string | undefined;
+}
+export type ListDispatchNamespaceScriptsResponseResultList =
+  Array<DispatchNamespacesScriptsGetResponseScript>;
+export interface ListDispatchNamespaceScriptsResponse {
+  /** The namespace's user Workers that match the filter. */
+  result: ListDispatchNamespaceScriptsResponseResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -5745,7 +5824,6 @@ export interface DispatchNamespacesScriptsContentUpdateRequestMetadata {
   /** Name of the part in the multipart request that contains the main module (e.g. the file exporting a `fetch` handler). Indicates a `module syntax` Worker. */
   mainModule?: string | undefined;
 }
-export type DispatchNamespacesScriptsContentUpdateRequestFilesList = Array<string>;
 export interface PutDispatchNamespaceScriptContentRequest {
   /** Identifier. */
   accountId: string;
@@ -5755,8 +5833,8 @@ export interface PutDispatchNamespaceScriptContentRequest {
   scriptName: string;
   /** JSON-encoded metadata about the uploaded parts and Worker configuration. */
   metadata: DispatchNamespacesScriptsContentUpdateRequestMetadata;
-  /** An array of modules (often JavaScript files) comprising a Worker script. At least one module must be present and referenced in the metadata as `main_module` or `body_part` by filename. Possible Content-Type(s) are: `application/javascript+module`, `text/javascript+module`, `application/javascript`, `text/javascript`, `text/x-python`, `text/x-python-requirement`, `application/wasm`, `text/plain`, `application/octet-stream`, `application/source-map`. */
-  files?: DispatchNamespacesScriptsContentUpdateRequestFilesList | undefined;
+  /** Module file parts, appended under their own filenames. */
+  files?: File | Blob | (File | Blob)[] | undefined;
   cfworkerbodypart?: string | undefined;
   cfworkermainmodulepart?: string | undefined;
 }
@@ -6268,7 +6346,9 @@ export interface UpdateDispatchNamespaceResponse {
   /** Whether the Workers in the namespace are executed in a "trusted" manner. When a Worker is trusted, it has access to the shared caches for the zone in the Cache API, and has access to the `request.cf` object on incoming Requests. When a Worker is untrusted, caches are not shared across the zone, and `request.cf` is undefined. By default, Workers in a namespace are "untrusted". */
   trustedWorkers?: boolean | null | undefined;
 }
-export type BulkUpdateDispatchNamespaceScriptSecretsError = CloudflareOpError;
+export type BulkUpdateDispatchNamespaceScriptSecretsError =
+  | DispatchNamespaceScriptNotFound
+  | CloudflareOpError;
 /** Create, update, or delete multiple secrets on a Workers for Platforms script in a single operation using JSON Merge Patch (RFC 7396). This operation creates a single version with all changes included. Prefer this API instead of changing many secrets individually. Usage: - To create or update a secret, set its value to a secret object. - To delete a secret, set its value to `null`. - Secrets not included in the request are left unchanged. */
 export const bulkUpdateDispatchNamespaceScriptSecrets: API.OperationMethod<
   BulkUpdateDispatchNamespaceScriptSecretsRequest,
@@ -6278,7 +6358,7 @@ export const bulkUpdateDispatchNamespaceScriptSecrets: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3, __c0, 3) as any as S.Schema<BulkUpdateDispatchNamespaceScriptSecretsRequest>,
   output: __S(6, __c0, 6) as any as S.Schema<BulkUpdateDispatchNamespaceScriptSecretsResponse>,
-  errors: [],
+  errors: [DispatchNamespaceScriptNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -6368,7 +6448,10 @@ export const deleteDispatchNamespaceScript: API.OperationMethod<
   span: "DeleteDispatchNamespaceScript",
 }));
 
-export type DeleteDispatchNamespaceScriptSecretError = CloudflareOpError;
+export type DeleteDispatchNamespaceScriptSecretError =
+  | DispatchNamespaceScriptNotFound
+  | SecretNotFound
+  | CloudflareOpError;
 /** Remove a secret from a Workers for Platforms script by creating a new version without that secret. When changing more than one secret at a time, prefer the "Patch multiple script secrets" API instead of changing many secrets individually. */
 export const deleteDispatchNamespaceScriptSecret: API.OperationMethod<
   DeleteDispatchNamespaceScriptSecretRequest,
@@ -6378,7 +6461,7 @@ export const deleteDispatchNamespaceScriptSecret: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<DeleteDispatchNamespaceScriptSecretRequest>,
   output: __S(192, __c6, 0) as any as S.Schema<DeleteDispatchNamespaceScriptSecretResponse>,
-  errors: [],
+  errors: [DispatchNamespaceScriptNotFound, SecretNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -6453,7 +6536,7 @@ export const getDispatchNamespaceScript: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<GetDispatchNamespaceScriptRequest>,
-  output: __S(421, __c13, 5) as any as S.Schema<GetDispatchNamespaceScriptResponse>,
+  output: __S(417, __c13, 1) as any as S.Schema<GetDispatchNamespaceScriptResponse>,
   errors: [DispatchNamespaceNotFound, DispatchNamespaceScriptNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6472,8 +6555,8 @@ export const getDispatchNamespaceScriptBinding: API.PaginatedOperationMethod<
   DispatchNamespacesScriptsBindingsGetResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(512, __c16, 0) as any as S.Schema<GetDispatchNamespaceScriptBindingRequest>,
-    output: __S(515, __c16, 3) as any as S.Schema<GetDispatchNamespaceScriptBindingResponse>,
+    input: __S(544, __c17, 0) as any as S.Schema<GetDispatchNamespaceScriptBindingRequest>,
+    output: __S(547, __c17, 3) as any as S.Schema<GetDispatchNamespaceScriptBindingResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -6485,7 +6568,9 @@ export const getDispatchNamespaceScriptBinding: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type GetDispatchNamespaceScriptContentError = CloudflareOpError;
+export type GetDispatchNamespaceScriptContentError =
+  | DispatchNamespaceScriptNotFound
+  | CloudflareOpError;
 /** Fetch content from a script uploaded to a Workers for Platforms dispatch namespace. */
 export const getDispatchNamespaceScriptContent: API.OperationMethod<
   GetDispatchNamespaceScriptContentRequest,
@@ -6493,9 +6578,9 @@ export const getDispatchNamespaceScriptContent: API.OperationMethod<
   GetDispatchNamespaceScriptContentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<GetDispatchNamespaceScriptContentRequest>,
-  output: __S(545, __c17, 1) as any as S.Schema<GetDispatchNamespaceScriptContentResponse>,
-  errors: [],
+  input: __S(576, __c18, 0) as any as S.Schema<GetDispatchNamespaceScriptContentRequest>,
+  output: __S(577, __c18, 1) as any as S.Schema<GetDispatchNamespaceScriptContentResponse>,
+  errors: [DispatchNamespaceScriptNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -6503,7 +6588,10 @@ export const getDispatchNamespaceScriptContent: API.OperationMethod<
   span: "GetDispatchNamespaceScriptContent",
 }));
 
-export type GetDispatchNamespaceScriptSecretError = CloudflareOpError;
+export type GetDispatchNamespaceScriptSecretError =
+  | DispatchNamespaceScriptNotFound
+  | SecretNotFound
+  | CloudflareOpError;
 /** Get a given secret binding (value omitted) on a script uploaded to a Workers for Platforms dispatch namespace. */
 export const getDispatchNamespaceScriptSecret: API.OperationMethod<
   GetDispatchNamespaceScriptSecretRequest,
@@ -6511,9 +6599,9 @@ export const getDispatchNamespaceScriptSecret: API.OperationMethod<
   GetDispatchNamespaceScriptSecretError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<GetDispatchNamespaceScriptSecretRequest>,
-  output: __S(578, __c18, 2) as any as S.Schema<GetDispatchNamespaceScriptSecretResponse>,
-  errors: [],
+  input: __S(608, __c19, 0) as any as S.Schema<GetDispatchNamespaceScriptSecretRequest>,
+  output: __S(610, __c19, 2) as any as S.Schema<GetDispatchNamespaceScriptSecretResponse>,
+  errors: [DispatchNamespaceScriptNotFound, SecretNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -6534,8 +6622,8 @@ export const getDispatchNamespaceScriptSetting: API.OperationMethod<
   GetDispatchNamespaceScriptSettingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<GetDispatchNamespaceScriptSettingRequest>,
-  output: __S(615, __c19, 7) as any as S.Schema<GetDispatchNamespaceScriptSettingResponse>,
+  input: __S(640, __c20, 0) as any as S.Schema<GetDispatchNamespaceScriptSettingRequest>,
+  output: __S(647, __c20, 7) as any as S.Schema<GetDispatchNamespaceScriptSettingResponse>,
   errors: [
     DispatchNamespaceNotFound,
     DispatchNamespaceScriptNotFound,
@@ -6559,8 +6647,8 @@ export const listDispatchNamespaces: API.PaginatedOperationMethod<
   DispatchNamespacesListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(672, __c21, 0) as any as S.Schema<ListDispatchNamespacesRequest>,
-    output: __S(675, __c21, 3) as any as S.Schema<ListDispatchNamespacesResponse>,
+    input: __S(704, __c22, 0) as any as S.Schema<ListDispatchNamespacesRequest>,
+    output: __S(707, __c22, 3) as any as S.Schema<ListDispatchNamespacesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -6572,7 +6660,38 @@ export const listDispatchNamespaces: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type ListDispatchNamespaceScriptSecretsError = CloudflareOpError;
+export type ListDispatchNamespaceScriptsError = DispatchNamespaceNotFound | CloudflareOpError;
+/** List the user Workers in a Workers for Platforms dispatch namespace, optionally filtered by tags (docs-absent endpoint). */
+export const listDispatchNamespaceScripts: API.PaginatedOperationMethod<
+  ListDispatchNamespaceScriptsRequest,
+  ListDispatchNamespaceScriptsResponse,
+  ListDispatchNamespaceScriptsError,
+  CloudflareOpContext,
+  DispatchNamespacesScriptsGetResponseScript
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(736, __c23, 0) as any as S.Schema<ListDispatchNamespaceScriptsRequest>,
+    output: __S(738, __c23, 2) as any as S.Schema<ListDispatchNamespaceScriptsResponse>,
+    errors: [DispatchNamespaceNotFound],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListDispatchNamespaceScripts",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "resultInfo.cursor",
+      items: "result",
+      pageSize: "limit",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type ListDispatchNamespaceScriptSecretsError =
+  | DispatchNamespaceScriptNotFound
+  | CloudflareOpError;
 /** List secrets bound to a script uploaded to a Workers for Platforms dispatch namespace. */
 export const listDispatchNamespaceScriptSecrets: API.PaginatedOperationMethod<
   ListDispatchNamespaceScriptSecretsRequest,
@@ -6582,9 +6701,9 @@ export const listDispatchNamespaceScriptSecrets: API.PaginatedOperationMethod<
   DispatchNamespacesScriptsSecretsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(704, __c22, 0) as any as S.Schema<ListDispatchNamespaceScriptSecretsRequest>,
-    output: __S(707, __c22, 3) as any as S.Schema<ListDispatchNamespaceScriptSecretsResponse>,
-    errors: [],
+    input: __S(768, __c24, 0) as any as S.Schema<ListDispatchNamespaceScriptSecretsRequest>,
+    output: __S(771, __c24, 3) as any as S.Schema<ListDispatchNamespaceScriptSecretsResponse>,
+    errors: [DispatchNamespaceScriptNotFound],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
@@ -6595,7 +6714,9 @@ export const listDispatchNamespaceScriptSecrets: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type ListDispatchNamespaceScriptTagsError = CloudflareOpError;
+export type ListDispatchNamespaceScriptTagsError =
+  | DispatchNamespaceScriptNotFound
+  | CloudflareOpError;
 /** Fetch tags from a script uploaded to a Workers for Platforms dispatch namespace. */
 export const listDispatchNamespaceScriptTags: API.PaginatedOperationMethod<
   ListDispatchNamespaceScriptTagsRequest,
@@ -6605,9 +6726,9 @@ export const listDispatchNamespaceScriptTags: API.PaginatedOperationMethod<
   string
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(736, __c23, 0) as any as S.Schema<ListDispatchNamespaceScriptTagsRequest>,
-    output: __S(768, __c24, 0) as any as S.Schema<ListDispatchNamespaceScriptTagsResponse>,
-    errors: [],
+    input: __S(800, __c25, 0) as any as S.Schema<ListDispatchNamespaceScriptTagsRequest>,
+    output: __S(832, __c26, 0) as any as S.Schema<ListDispatchNamespaceScriptTagsResponse>,
+    errors: [DispatchNamespaceScriptNotFound],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
@@ -6626,8 +6747,8 @@ export const patchDispatchNamespaceScriptSetting: API.OperationMethod<
   PatchDispatchNamespaceScriptSettingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(818, __c25, 18) as any as S.Schema<PatchDispatchNamespaceScriptSettingRequest>,
-  output: __S(825, __c25, 25) as any as S.Schema<PatchDispatchNamespaceScriptSettingResponse>,
+  input: __S(882, __c27, 18) as any as S.Schema<PatchDispatchNamespaceScriptSettingRequest>,
+  output: __S(889, __c27, 25) as any as S.Schema<PatchDispatchNamespaceScriptSettingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6650,6 +6771,9 @@ export type PutDispatchNamespaceScriptError =
   | VectorizeIndexNotFound
   | MtlsCertificateNotFound
   | UnknownWorkerEntrypoint
+  | DurableObjectNamespaceNameInUse
+  | DurableObjectExportsOrphaned
+  | DurableObjectRenamedToOccupied
   | CloudflareOpError;
 /** Upload Worker code and configuration to a Workers for Platforms dispatch namespace. For ES module and other module-based Workers, use `multipart/form-data` with a JSON `metadata` part whose `main_module` field names the entrypoint file. Upload each module as a separate file part; JavaScript ES module parts use the `application/javascript+module` content type. Raw `application/javascript` and `text/javascript` request bodies accept only legacy service-worker syntax using `addEventListener`. They do not accept ES module syntax such as `export default`. To upload a module Worker, use the multipart request format instead. Learn more about multipart metadata in the [documentation](https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/). */
 export const putDispatchNamespaceScript: API.OperationMethod<
@@ -6658,8 +6782,8 @@ export const putDispatchNamespaceScript: API.OperationMethod<
   PutDispatchNamespaceScriptError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(883, __c27, 19) as any as S.Schema<PutDispatchNamespaceScriptRequest>,
-  output: __S(887, __c27, 23) as any as S.Schema<PutDispatchNamespaceScriptResponse>,
+  input: __S(947, __c29, 19) as any as S.Schema<PutDispatchNamespaceScriptRequest>,
+  output: __S(951, __c29, 23) as any as S.Schema<PutDispatchNamespaceScriptResponse>,
   errors: [
     DispatchNamespaceNotFound,
     Forbidden,
@@ -6674,6 +6798,9 @@ export const putDispatchNamespaceScript: API.OperationMethod<
     VectorizeIndexNotFound,
     MtlsCertificateNotFound,
     UnknownWorkerEntrypoint,
+    DurableObjectNamespaceNameInUse,
+    DurableObjectExportsOrphaned,
+    DurableObjectRenamedToOccupied,
   ],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6690,8 +6817,8 @@ export const putDispatchNamespaceScriptContent: API.OperationMethod<
   PutDispatchNamespaceScriptContentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(897, __c28, 1) as any as S.Schema<PutDispatchNamespaceScriptContentRequest>,
-  output: __S(901, __c28, 5) as any as S.Schema<PutDispatchNamespaceScriptContentResponse>,
+  input: __S(961, __c30, 1) as any as S.Schema<PutDispatchNamespaceScriptContentRequest>,
+  output: __S(965, __c30, 5) as any as S.Schema<PutDispatchNamespaceScriptContentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6700,7 +6827,9 @@ export const putDispatchNamespaceScriptContent: API.OperationMethod<
   span: "PutDispatchNamespaceScriptContent",
 }));
 
-export type PutDispatchNamespaceScriptSecretError = CloudflareOpError;
+export type PutDispatchNamespaceScriptSecretError =
+  | DispatchNamespaceScriptNotFound
+  | CloudflareOpError;
 /** Add a secret to a Workers for Platforms script by creating a new version with that secret. When changing more than one secret at a time, prefer the "Patch multiple script secrets" API instead of changing many secrets individually. */
 export const putDispatchNamespaceScriptSecret: API.OperationMethod<
   PutDispatchNamespaceScriptSecretRequest,
@@ -6708,9 +6837,9 @@ export const putDispatchNamespaceScriptSecret: API.OperationMethod<
   PutDispatchNamespaceScriptSecretError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(929, __c29, 1) as any as S.Schema<PutDispatchNamespaceScriptSecretRequest>,
-  output: __S(931, __c29, 3) as any as S.Schema<PutDispatchNamespaceScriptSecretResponse>,
-  errors: [],
+  input: __S(993, __c31, 1) as any as S.Schema<PutDispatchNamespaceScriptSecretRequest>,
+  output: __S(995, __c31, 3) as any as S.Schema<PutDispatchNamespaceScriptSecretResponse>,
+  errors: [DispatchNamespaceScriptNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -6718,7 +6847,9 @@ export const putDispatchNamespaceScriptSecret: API.OperationMethod<
   span: "PutDispatchNamespaceScriptSecret",
 }));
 
-export type PutDispatchNamespaceScriptTagError = CloudflareOpError;
+export type PutDispatchNamespaceScriptTagError =
+  | DispatchNamespaceScriptNotFound
+  | CloudflareOpError;
 /** Replace tags for a script uploaded to a Workers for Platforms dispatch namespace. */
 export const putDispatchNamespaceScriptTag: API.PaginatedOperationMethod<
   PutDispatchNamespaceScriptTagRequest,
@@ -6728,9 +6859,9 @@ export const putDispatchNamespaceScriptTag: API.PaginatedOperationMethod<
   string
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(960, __c30, 0) as any as S.Schema<PutDispatchNamespaceScriptTagRequest>,
-    output: __S(768, __c24, 0) as any as S.Schema<PutDispatchNamespaceScriptTagResponse>,
-    errors: [],
+    input: __S(1024, __c32, 0) as any as S.Schema<PutDispatchNamespaceScriptTagRequest>,
+    output: __S(832, __c26, 0) as any as S.Schema<PutDispatchNamespaceScriptTagResponse>,
+    errors: [DispatchNamespaceScriptNotFound],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
@@ -6749,7 +6880,7 @@ export const updateDispatchNamespace: API.OperationMethod<
   UpdateDispatchNamespaceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<UpdateDispatchNamespaceRequest>,
+  input: __S(1056, __c33, 0) as any as S.Schema<UpdateDispatchNamespaceRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<UpdateDispatchNamespaceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -7055,68 +7186,12 @@ function __c13(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetDispatchNamespaceScriptRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["type", "cache", "state"],
-          ["storage", "type", "container", "state"],
-          ["state", "type"],
-          ["renamedTo", "state", "type"],
-          ["state", "transferredTo", "type"],
-          ["state", "storage", "transferFrom", "type", "container"],
-        ]),
-      );
-    case 2:
-      return S.Record(S.String, __S(417, __c13, 1));
-    case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["mode", "lastAnalyzedAt", "status"],
-          ["region", "lastAnalyzedAt", "status"],
-          ["hostname", "lastAnalyzedAt", "status"],
-          ["host", "lastAnalyzedAt", "status"],
-          ["mode", "region", "lastAnalyzedAt", "status"],
-          ["hostname", "mode", "lastAnalyzedAt", "status"],
-          ["host", "mode", "lastAnalyzedAt", "status"],
-          ["mode", "target", "lastAnalyzedAt", "status"],
-        ]),
-      );
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          cacheOptions: S.optional(S.NullOr(__S(448, __c14, 0)).pipe(T.Body("cache_options"))),
-          compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
-          compatibilityFlags: S.optional(
-            S.NullOr(__S(128, __c4, 0)).pipe(T.Body("compatibility_flags")),
-          ),
-          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
-          etag: S.optional(S.NullOr(S.String)),
-          exports: S.optional(S.NullOr(__S(418, __c13, 2))),
-          handlers: S.optional(S.NullOr(__S(128, __c4, 0))),
-          hasAssets: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_assets"))),
-          hasModules: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_modules"))),
-          lastDeployedFrom: S.optional(S.NullOr(S.String).pipe(T.Body("last_deployed_from"))),
-          logpush: S.optional(S.NullOr(S.Boolean)),
-          migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          namedHandlers: S.optional(S.NullOr(__S(481, __c15, 1)).pipe(T.Body("named_handlers"))),
-          observability: S.optional(S.NullOr(__S(453, __c14, 5))),
-          placement: S.optional(S.NullOr(__S(419, __c13, 3))),
-          placementMode: S.optional(S.NullOr(S.String).pipe(T.Body("placement_mode"))),
-          placementStatus: S.optional(S.NullOr(S.String).pipe(T.Body("placement_status"))),
-          tag: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(128, __c4, 0))),
-          tailConsumers: S.optional(S.NullOr(__S(455, __c14, 7)).pipe(T.Body("tail_consumers"))),
-          usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
-        }),
-      ).annotate({ identifier: "DispatchNamespacesScriptsGetResponseScript" });
-    case 5:
       return S.suspend(() =>
         S.Struct({
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           dispatchNamespace: S.optional(S.NullOr(S.String).pipe(T.Body("dispatch_namespace"))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          script: S.optional(S.NullOr(__S(420, __c13, 4))),
+          script: S.optional(S.NullOr(__S(483, __c15, 3))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetDispatchNamespaceScriptResponse" });
   }
@@ -7191,6 +7266,66 @@ function __c14(j: number): any {
 function __c15(j: number): any {
   switch (j) {
     case 0:
+      return S.Unknown.pipe(
+        /*@__PURE__*/ T.UnionCases([
+          ["type", "cache", "state"],
+          ["storage", "type", "container", "state"],
+          ["state", "type"],
+          ["renamedTo", "state", "type"],
+          ["state", "transferredTo", "type"],
+          ["state", "storage", "transferFrom", "type", "container"],
+        ]),
+      );
+    case 1:
+      return S.Record(S.String, __S(480, __c15, 0));
+    case 2:
+      return S.Unknown.pipe(
+        /*@__PURE__*/ T.UnionCases([
+          ["mode", "lastAnalyzedAt", "status"],
+          ["region", "lastAnalyzedAt", "status"],
+          ["hostname", "lastAnalyzedAt", "status"],
+          ["host", "lastAnalyzedAt", "status"],
+          ["mode", "region", "lastAnalyzedAt", "status"],
+          ["hostname", "mode", "lastAnalyzedAt", "status"],
+          ["host", "mode", "lastAnalyzedAt", "status"],
+          ["mode", "target", "lastAnalyzedAt", "status"],
+        ]),
+      );
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          cacheOptions: S.optional(S.NullOr(__S(448, __c14, 0)).pipe(T.Body("cache_options"))),
+          compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
+          compatibilityFlags: S.optional(
+            S.NullOr(__S(128, __c4, 0)).pipe(T.Body("compatibility_flags")),
+          ),
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          etag: S.optional(S.NullOr(S.String)),
+          exports: S.optional(S.NullOr(__S(481, __c15, 1))),
+          handlers: S.optional(S.NullOr(__S(128, __c4, 0))),
+          hasAssets: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_assets"))),
+          hasModules: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_modules"))),
+          lastDeployedFrom: S.optional(S.NullOr(S.String).pipe(T.Body("last_deployed_from"))),
+          logpush: S.optional(S.NullOr(S.Boolean)),
+          migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          namedHandlers: S.optional(S.NullOr(__S(513, __c16, 1)).pipe(T.Body("named_handlers"))),
+          observability: S.optional(S.NullOr(__S(453, __c14, 5))),
+          placement: S.optional(S.NullOr(__S(482, __c15, 2))),
+          placementMode: S.optional(S.NullOr(S.String).pipe(T.Body("placement_mode"))),
+          placementStatus: S.optional(S.NullOr(S.String).pipe(T.Body("placement_status"))),
+          tag: S.optional(S.NullOr(S.String)),
+          tags: S.optional(S.NullOr(__S(128, __c4, 0))),
+          tailConsumers: S.optional(S.NullOr(__S(455, __c14, 7)).pipe(T.Body("tail_consumers"))),
+          usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
+        }),
+      ).annotate({ identifier: "DispatchNamespacesScriptsGetResponseScript" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           handlers: S.optional(S.NullOr(__S(128, __c4, 0))),
@@ -7198,10 +7333,10 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "DispatchNamespacesScriptsGetResponseScriptNamedHandlersItem" });
     case 1:
-      return S.Array(__S(480, __c15, 0));
+      return S.Array(__S(512, __c16, 0));
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7365,17 +7500,17 @@ function __c16(j: number): any {
         ),
       );
     case 2:
-      return S.Array(__S(513, __c16, 1));
+      return S.Array(__S(545, __c17, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(514, __c16, 2).pipe(T.EnvelopePayload()),
+          result: __S(546, __c17, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetDispatchNamespaceScriptBindingResponse" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7394,12 +7529,17 @@ function __c17(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetDispatchNamespaceScriptContentRequest" });
     case 1:
-      return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
-        identifier: "GetDispatchNamespaceScriptContentResponse",
-      });
+      return S.suspend(() =>
+        S.Struct({
+          body: S.Unknown.pipe(T.BinaryResponseBody()),
+          contentType: S.String.pipe(T.Header("content-type")),
+          cfEntrypoint: S.optional(S.String.pipe(T.Header("cf-entrypoint"))),
+          etag: S.String.pipe(T.Header()),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetDispatchNamespaceScriptContentResponse" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7431,11 +7571,11 @@ function __c18(j: number): any {
       );
     case 2:
       return S.suspend(() =>
-        __S(577, __c18, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(609, __c19, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetDispatchNamespaceScriptSecretResponse" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7599,7 +7739,7 @@ function __c19(j: number): any {
         ),
       );
     case 2:
-      return S.Array(__S(609, __c19, 1));
+      return S.Array(__S(641, __c20, 1));
     case 3:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
@@ -7612,7 +7752,7 @@ function __c19(j: number): any {
         ]),
       );
     case 4:
-      return S.Record(S.String, __S(611, __c19, 3));
+      return S.Record(S.String, __S(643, __c20, 3));
     case 5:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
@@ -7644,21 +7784,21 @@ function __c19(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          bindings: S.optional(S.NullOr(__S(610, __c19, 2))),
+          bindings: S.optional(S.NullOr(__S(642, __c20, 2))),
           cacheOptions: S.optional(S.NullOr(__S(448, __c14, 0)).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(
             S.NullOr(__S(128, __c4, 0)).pipe(T.Body("compatibility_flags")),
           ),
-          exports: S.optional(S.NullOr(__S(612, __c19, 4))),
+          exports: S.optional(S.NullOr(__S(644, __c20, 4))),
           exportsReconciliation: S.optional(
-            S.NullOr(__S(650, __c20, 10)).pipe(T.Body("exports_reconciliation")),
+            S.NullOr(__S(682, __c21, 10)).pipe(T.Body("exports_reconciliation")),
           ),
-          limits: S.optional(S.NullOr(__S(651, __c20, 11))),
+          limits: S.optional(S.NullOr(__S(683, __c21, 11))),
           logpush: S.optional(S.NullOr(S.Boolean)),
-          migrations: S.optional(S.NullOr(__S(613, __c19, 5))),
+          migrations: S.optional(S.NullOr(__S(645, __c20, 5))),
           observability: S.optional(S.NullOr(__S(453, __c14, 5))),
-          placement: S.optional(S.NullOr(__S(614, __c19, 6))),
+          placement: S.optional(S.NullOr(__S(646, __c20, 6))),
           tags: S.optional(S.NullOr(__S(128, __c4, 0))),
           tailConsumers: S.optional(S.NullOr(__S(455, __c14, 7)).pipe(T.Body("tail_consumers"))),
           usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
@@ -7666,7 +7806,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GetDispatchNamespaceScriptSettingResponse" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7683,7 +7823,7 @@ function __c20(j: number): any {
         identifier: "DispatchNamespacesScriptsSettingsGetResponseExportsReconciliationInfoItem",
       });
     case 1:
-      return S.Array(__S(640, __c20, 0));
+      return S.Array(__S(672, __c21, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7694,7 +7834,7 @@ function __c20(j: number): any {
         identifier: "DispatchNamespacesScriptsSettingsGetResponseExportsReconciliationRenamedItem",
       });
     case 3:
-      return S.Array(__S(642, __c20, 2));
+      return S.Array(__S(674, __c21, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -7706,7 +7846,7 @@ function __c20(j: number): any {
           "DispatchNamespacesScriptsSettingsGetResponseExportsReconciliationTransferPendingItem",
       });
     case 5:
-      return S.Array(__S(644, __c20, 4));
+      return S.Array(__S(676, __c21, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -7719,7 +7859,7 @@ function __c20(j: number): any {
           "DispatchNamespacesScriptsSettingsGetResponseExportsReconciliationTransferredItem",
       });
     case 7:
-      return S.Array(__S(646, __c20, 6));
+      return S.Array(__S(678, __c21, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -7732,19 +7872,19 @@ function __c20(j: number): any {
         identifier: "DispatchNamespacesScriptsSettingsGetResponseExportsReconciliationWarningsItem",
       });
     case 9:
-      return S.Array(__S(648, __c20, 8));
+      return S.Array(__S(680, __c21, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
           created: __S(128, __c4, 0),
           deleted: __S(128, __c4, 0),
-          info: __S(641, __c20, 1),
+          info: __S(673, __c21, 1),
           removableEntries: __S(128, __c4, 0).pipe(T.Body("removable_entries")),
-          renamed: __S(643, __c20, 3),
-          transferPending: __S(645, __c20, 5).pipe(T.Body("transfer_pending")),
-          transferred: __S(647, __c20, 7),
+          renamed: __S(675, __c21, 3),
+          transferPending: __S(677, __c21, 5).pipe(T.Body("transfer_pending")),
+          transferred: __S(679, __c21, 7),
           updated: __S(128, __c4, 0),
-          warnings: __S(649, __c20, 9),
+          warnings: __S(681, __c21, 9),
         }),
       ).annotate({
         identifier: "DispatchNamespacesScriptsSettingsGetResponseExportsReconciliation",
@@ -7758,7 +7898,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "DispatchNamespacesScriptsSettingsGetResponseLimits" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7788,17 +7928,48 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "DispatchNamespacesListResultItem" });
     case 2:
-      return S.Array(__S(673, __c21, 1));
+      return S.Array(__S(705, __c22, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(674, __c21, 2).pipe(T.EnvelopePayload()),
+          result: __S(706, __c22, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDispatchNamespacesResponse" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          dispatchNamespace: S.String.pipe(T.Label("dispatch_namespace")),
+          tags: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListDispatchNamespaceScriptsRequest" });
+    case 1:
+      return S.Array(__S(483, __c15, 3));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(737, __c23, 1).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListDispatchNamespaceScriptsResponse" });
+  }
+}
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7827,17 +7998,17 @@ function __c22(j: number): any {
         ),
       );
     case 2:
-      return S.Array(__S(705, __c22, 1));
+      return S.Array(__S(769, __c24, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(706, __c22, 2).pipe(T.EnvelopePayload()),
+          result: __S(770, __c24, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDispatchNamespaceScriptSecretsResponse" });
   }
 }
-function __c23(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7857,7 +8028,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "ListDispatchNamespaceScriptTagsRequest" });
   }
 }
-function __c24(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7868,7 +8039,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "ListDispatchNamespaceScriptTagsResponse" });
   }
 }
-function __c25(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(
@@ -8016,7 +8187,7 @@ function __c25(j: number): any {
         ),
       );
     case 1:
-      return S.Array(__S(800, __c25, 0));
+      return S.Array(__S(864, __c27, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -8038,7 +8209,7 @@ function __c25(j: number): any {
         ]),
       );
     case 4:
-      return S.Record(S.String, __S(803, __c25, 3));
+      return S.Record(S.String, __S(867, __c27, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -8053,7 +8224,7 @@ function __c25(j: number): any {
           "DispatchNamespacesScriptsSettingsEditRequestSettingsExportsReconciliationInfoItem",
       });
     case 6:
-      return S.Array(__S(805, __c25, 5));
+      return S.Array(__S(869, __c27, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -8067,19 +8238,19 @@ function __c25(j: number): any {
           "DispatchNamespacesScriptsSettingsEditRequestSettingsExportsReconciliationWarningsItem",
       });
     case 8:
-      return S.Array(__S(807, __c25, 7));
+      return S.Array(__S(871, __c27, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           created: __S(128, __c4, 0),
           deleted: __S(128, __c4, 0),
-          info: __S(806, __c25, 6),
+          info: __S(870, __c27, 6),
           removableEntries: __S(128, __c4, 0).pipe(T.Body("removable_entries")),
-          renamed: __S(643, __c20, 3),
-          transferPending: __S(645, __c20, 5).pipe(T.Body("transfer_pending")),
-          transferred: __S(647, __c20, 7),
+          renamed: __S(675, __c21, 3),
+          transferPending: __S(677, __c21, 5).pipe(T.Body("transfer_pending")),
+          transferred: __S(679, __c21, 7),
           updated: __S(128, __c4, 0),
-          warnings: __S(808, __c25, 8),
+          warnings: __S(872, __c27, 8),
         }),
       ).annotate({
         identifier: "DispatchNamespacesScriptsSettingsEditRequestSettingsExportsReconciliation",
@@ -8145,12 +8316,12 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
-          agents: S.optional(__S(811, __c25, 11)),
+          agents: S.optional(__S(875, __c27, 11)),
           headSamplingRate: S.optional(S.Number.pipe(T.Body("head_sampling_rate"))),
-          issues: S.optional(__S(812, __c25, 12)),
-          logs: S.optional(__S(813, __c25, 13)),
+          issues: S.optional(__S(876, __c27, 12)),
+          logs: S.optional(__S(877, __c27, 13)),
           redactQueryString: S.optional(S.Boolean.pipe(T.Body("redact_query_string"))),
-          traces: S.optional(__S(814, __c25, 14)),
+          traces: S.optional(__S(878, __c27, 14)),
         }),
       ).annotate({
         identifier: "DispatchNamespacesScriptsSettingsEditRequestSettingsObservability",
@@ -8171,21 +8342,21 @@ function __c25(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          bindings: S.optional(__S(801, __c25, 1)),
-          cacheOptions: S.optional(__S(802, __c25, 2).pipe(T.Body("cache_options"))),
+          bindings: S.optional(__S(865, __c27, 1)),
+          cacheOptions: S.optional(__S(866, __c27, 2).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.String.pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(__S(128, __c4, 0).pipe(T.Body("compatibility_flags"))),
-          exports: S.optional(__S(804, __c25, 4)),
+          exports: S.optional(__S(868, __c27, 4)),
           exportsReconciliation: S.optional(
-            __S(809, __c25, 9).pipe(T.Body("exports_reconciliation")),
+            __S(873, __c27, 9).pipe(T.Body("exports_reconciliation")),
           ),
-          limits: S.optional(__S(832, __c26, 0)),
+          limits: S.optional(__S(896, __c28, 0)),
           logpush: S.optional(S.Boolean),
-          migrations: S.optional(__S(810, __c25, 10)),
-          observability: S.optional(__S(815, __c25, 15)),
-          placement: S.optional(__S(816, __c25, 16)),
+          migrations: S.optional(__S(874, __c27, 10)),
+          observability: S.optional(__S(879, __c27, 15)),
+          placement: S.optional(__S(880, __c27, 16)),
           tags: S.optional(__S(128, __c4, 0)),
-          tailConsumers: S.optional(__S(834, __c26, 2).pipe(T.Body("tail_consumers"))),
+          tailConsumers: S.optional(__S(898, __c28, 2).pipe(T.Body("tail_consumers"))),
           usageModel: S.optional(S.String.pipe(T.Body("usage_model"))),
         }),
       ).annotate({ identifier: "DispatchNamespacesScriptsSettingsEditRequestSettings" });
@@ -8195,7 +8366,7 @@ function __c25(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           dispatchNamespace: S.String.pipe(T.Label("dispatch_namespace")),
           scriptName: S.String.pipe(T.Label("script_name")),
-          settings: S.optional(__S(817, __c25, 17)),
+          settings: S.optional(__S(881, __c27, 17)),
         })
           .pipe(
             T.Http({
@@ -8353,7 +8524,7 @@ function __c25(j: number): any {
         ),
       );
     case 20:
-      return S.Array(__S(819, __c25, 19));
+      return S.Array(__S(883, __c27, 19));
     case 21:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
@@ -8366,7 +8537,7 @@ function __c25(j: number): any {
         ]),
       );
     case 22:
-      return S.Record(S.String, __S(821, __c25, 21));
+      return S.Record(S.String, __S(885, __c27, 21));
     case 23:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
@@ -8398,21 +8569,21 @@ function __c25(j: number): any {
     case 25:
       return S.suspend(() =>
         S.Struct({
-          bindings: S.optional(S.NullOr(__S(820, __c25, 20))),
+          bindings: S.optional(S.NullOr(__S(884, __c27, 20))),
           cacheOptions: S.optional(S.NullOr(__S(448, __c14, 0)).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(
             S.NullOr(__S(128, __c4, 0)).pipe(T.Body("compatibility_flags")),
           ),
-          exports: S.optional(S.NullOr(__S(822, __c25, 22))),
+          exports: S.optional(S.NullOr(__S(886, __c27, 22))),
           exportsReconciliation: S.optional(
-            S.NullOr(__S(650, __c20, 10)).pipe(T.Body("exports_reconciliation")),
+            S.NullOr(__S(682, __c21, 10)).pipe(T.Body("exports_reconciliation")),
           ),
-          limits: S.optional(S.NullOr(__S(651, __c20, 11))),
+          limits: S.optional(S.NullOr(__S(683, __c21, 11))),
           logpush: S.optional(S.NullOr(S.Boolean)),
-          migrations: S.optional(S.NullOr(__S(823, __c25, 23))),
+          migrations: S.optional(S.NullOr(__S(887, __c27, 23))),
           observability: S.optional(S.NullOr(__S(453, __c14, 5))),
-          placement: S.optional(S.NullOr(__S(824, __c25, 24))),
+          placement: S.optional(S.NullOr(__S(888, __c27, 24))),
           tags: S.optional(S.NullOr(__S(128, __c4, 0))),
           tailConsumers: S.optional(S.NullOr(__S(455, __c14, 7)).pipe(T.Body("tail_consumers"))),
           usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
@@ -8420,7 +8591,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "PatchDispatchNamespaceScriptSettingResponse" });
   }
 }
-function __c26(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8440,10 +8611,10 @@ function __c26(j: number): any {
         identifier: "DispatchNamespacesScriptsSettingsEditRequestSettingsTailConsumersItem",
       });
     case 2:
-      return S.Array(__S(833, __c26, 1));
+      return S.Array(__S(897, __c28, 1));
   }
 }
-function __c27(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8468,7 +8639,7 @@ function __c27(j: number): any {
         S.Struct({
           htmlHandling: S.optional(S.String.pipe(T.Body("html_handling"))),
           notFoundHandling: S.optional(S.String.pipe(T.Body("not_found_handling"))),
-          runWorkerFirst: S.optional(__S(866, __c27, 2).pipe(T.Body("run_worker_first"))),
+          runWorkerFirst: S.optional(__S(930, __c29, 2).pipe(T.Body("run_worker_first"))),
           serveDirectly: S.optional(S.Boolean.pipe(T.Body("serve_directly"))),
           headers: S.optional(S.String.pipe(T.Body("_headers"))),
           redirects: S.optional(S.String.pipe(T.Body("_redirects"))),
@@ -8477,7 +8648,7 @@ function __c27(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(867, __c27, 3)),
+          config: S.optional(__S(931, __c29, 3)),
           jwt: S.optional(S.String),
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptMetadataAssets" });
@@ -8627,7 +8798,7 @@ function __c27(j: number): any {
         ),
       );
     case 6:
-      return S.Array(__S(869, __c27, 5));
+      return S.Array(__S(933, __c29, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -8637,7 +8808,7 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptContainer" });
     case 8:
-      return S.Array(__S(871, __c27, 7));
+      return S.Array(__S(935, __c29, 7));
     case 9:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
@@ -8678,9 +8849,9 @@ function __c27(j: number): any {
         S.Struct({
           enabled: S.optional(S.Boolean),
           headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
-          logs: S.optional(S.NullOr(__S(874, __c27, 10))),
-          traces: S.optional(S.NullOr(__S(875, __c27, 11))),
-          issues: S.optional(__S(864, __c27, 0)),
+          logs: S.optional(S.NullOr(__S(938, __c29, 10))),
+          traces: S.optional(S.NullOr(__S(939, __c29, 11))),
+          issues: S.optional(__S(928, __c29, 0)),
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptMetadataObservability" });
     case 13:
@@ -8714,7 +8885,7 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          cache: S.optional(__S(878, __c27, 14)),
+          cache: S.optional(__S(942, __c29, 14)),
           storage: S.optional(S.String),
           container: S.optional(S.String),
           state: S.optional(S.String),
@@ -8724,34 +8895,34 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptMetadataExport" });
     case 17:
-      return S.Record(S.String, __S(880, __c27, 16));
+      return S.Record(S.String, __S(944, __c29, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
-          annotations: S.optional(__S(865, __c27, 1)),
-          assets: S.optional(__S(868, __c27, 4)),
-          bindings: S.optional(__S(870, __c27, 6)),
+          annotations: S.optional(__S(929, __c29, 1)),
+          assets: S.optional(__S(932, __c29, 4)),
+          bindings: S.optional(__S(934, __c29, 6)),
           bodyPart: S.optional(S.String.pipe(T.Body("body_part"))),
           compatibilityDate: S.optional(S.String.pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(__S(128, __c4, 0).pipe(T.Body("compatibility_flags"))),
-          containers: S.optional(__S(872, __c27, 8)),
+          containers: S.optional(__S(936, __c29, 8)),
           keepAssets: S.optional(S.Boolean.pipe(T.Body("keep_assets"))),
           keepBindings: S.optional(__S(128, __c4, 0).pipe(T.Body("keep_bindings"))),
-          limits: S.optional(__S(832, __c26, 0)),
+          limits: S.optional(__S(896, __c28, 0)),
           logpush: S.optional(S.Boolean),
           mainModule: S.optional(S.String.pipe(T.Body("main_module"))),
-          migrations: S.optional(__S(873, __c27, 9)),
-          observability: S.optional(__S(876, __c27, 12)),
-          placement: S.optional(__S(877, __c27, 13)),
+          migrations: S.optional(__S(937, __c29, 9)),
+          observability: S.optional(__S(940, __c29, 12)),
+          placement: S.optional(__S(941, __c29, 13)),
           tags: S.optional(__S(128, __c4, 0)),
-          tailConsumers: S.optional(S.NullOr(__S(834, __c26, 2)).pipe(T.Body("tail_consumers"))),
+          tailConsumers: S.optional(S.NullOr(__S(898, __c28, 2)).pipe(T.Body("tail_consumers"))),
           usageModel: S.optional(S.String.pipe(T.Body("usage_model"))),
-          cacheOptions: S.optional(__S(878, __c27, 14).pipe(T.Body("cache_options"))),
+          cacheOptions: S.optional(__S(942, __c29, 14).pipe(T.Body("cache_options"))),
           streamingTailConsumers: S.optional(
-            S.NullOr(__S(834, __c26, 2)).pipe(T.Body("streaming_tail_consumers")),
+            S.NullOr(__S(898, __c28, 2)).pipe(T.Body("streaming_tail_consumers")),
           ),
-          codeUpdateStrategy: S.optional(__S(879, __c27, 15).pipe(T.Body("code_update_strategy"))),
-          exports: S.optional(__S(881, __c27, 17).pipe(T.KeyDictionary({}))),
+          codeUpdateStrategy: S.optional(__S(943, __c29, 15).pipe(T.Body("code_update_strategy"))),
+          exports: S.optional(__S(945, __c29, 17).pipe(T.KeyDictionary({}))),
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptMetadata" });
     case 19:
@@ -8761,7 +8932,7 @@ function __c27(j: number): any {
           dispatchNamespace: S.String.pipe(T.Label("dispatch_namespace")),
           scriptName: S.String.pipe(T.Label("script_name")),
           bindingsInherit: S.optional(S.String.pipe(T.Query("bindings_inherit"))),
-          metadata: __S(882, __c27, 18).pipe(
+          metadata: __S(946, __c29, 18).pipe(
             T.KeyDictionary({
               abrLevel: "abr_level",
               allowedDestinationAddresses: "allowed_destination_addresses",
@@ -8892,7 +9063,7 @@ function __c27(j: number): any {
         ]),
       );
     case 21:
-      return S.Record(S.String, __S(884, __c27, 20));
+      return S.Record(S.String, __S(948, __c29, 20));
     case 22:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
@@ -8919,7 +9090,7 @@ function __c27(j: number): any {
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           entryPoint: S.optional(S.NullOr(S.String).pipe(T.Body("entry_point"))),
           etag: S.optional(S.NullOr(S.String)),
-          exports: S.optional(S.NullOr(__S(885, __c27, 21))),
+          exports: S.optional(S.NullOr(__S(949, __c29, 21))),
           handlers: S.optional(S.NullOr(__S(128, __c4, 0))),
           hasAssets: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_assets"))),
           hasModules: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_modules"))),
@@ -8927,9 +9098,9 @@ function __c27(j: number): any {
           logpush: S.optional(S.NullOr(S.Boolean)),
           migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          namedHandlers: S.optional(S.NullOr(__S(481, __c15, 1)).pipe(T.Body("named_handlers"))),
+          namedHandlers: S.optional(S.NullOr(__S(513, __c16, 1)).pipe(T.Body("named_handlers"))),
           observability: S.optional(S.NullOr(__S(453, __c14, 5))),
-          placement: S.optional(S.NullOr(__S(886, __c27, 22))),
+          placement: S.optional(S.NullOr(__S(950, __c29, 22))),
           placementMode: S.optional(S.NullOr(S.String).pipe(T.Body("placement_mode"))),
           placementStatus: S.optional(S.NullOr(S.String).pipe(T.Body("placement_status"))),
           tag: S.optional(S.NullOr(S.String)),
@@ -8940,7 +9111,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "PutDispatchNamespaceScriptResponse" });
   }
 }
-function __c28(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8955,8 +9126,8 @@ function __c28(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           dispatchNamespace: S.String.pipe(T.Label("dispatch_namespace")),
           scriptName: S.String.pipe(T.Label("script_name")),
-          metadata: __S(896, __c28, 0),
-          files: S.optional(__S(128, __c4, 0)),
+          metadata: __S(960, __c30, 0),
+          files: S.optional(S.Unknown.pipe(T.FormDataFile())),
           cfworkerbodypart: S.optional(S.String.pipe(T.Header("CF-WORKER-BODY-PART"))),
           cfworkermainmodulepart: S.optional(S.String.pipe(T.Header("CF-WORKER-MAIN-MODULE-PART"))),
         })
@@ -8965,6 +9136,7 @@ function __c28(j: number): any {
               method: "PUT",
               uri: "/accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/content",
               code: 200,
+              contentType: "multipart",
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -8981,7 +9153,7 @@ function __c28(j: number): any {
         ]),
       );
     case 3:
-      return S.Record(S.String, __S(898, __c28, 2));
+      return S.Record(S.String, __S(962, __c30, 2));
     case 4:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
@@ -9006,7 +9178,7 @@ function __c28(j: number): any {
           ),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           etag: S.optional(S.NullOr(S.String)),
-          exports: S.optional(S.NullOr(__S(899, __c28, 3))),
+          exports: S.optional(S.NullOr(__S(963, __c30, 3))),
           handlers: S.optional(S.NullOr(__S(128, __c4, 0))),
           hasAssets: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_assets"))),
           hasModules: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_modules"))),
@@ -9014,9 +9186,9 @@ function __c28(j: number): any {
           logpush: S.optional(S.NullOr(S.Boolean)),
           migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          namedHandlers: S.optional(S.NullOr(__S(481, __c15, 1)).pipe(T.Body("named_handlers"))),
+          namedHandlers: S.optional(S.NullOr(__S(513, __c16, 1)).pipe(T.Body("named_handlers"))),
           observability: S.optional(S.NullOr(__S(453, __c14, 5))),
-          placement: S.optional(S.NullOr(__S(900, __c28, 4))),
+          placement: S.optional(S.NullOr(__S(964, __c30, 4))),
           placementMode: S.optional(S.NullOr(S.String).pipe(T.Body("placement_mode"))),
           placementStatus: S.optional(S.NullOr(S.String).pipe(T.Body("placement_status"))),
           tag: S.optional(S.NullOr(S.String)),
@@ -9027,7 +9199,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "PutDispatchNamespaceScriptContentResponse" });
   }
 }
-function __c29(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -9042,7 +9214,7 @@ function __c29(j: number): any {
           type: S.String,
           algorithm: S.optional(S.Unknown),
           format: S.optional(S.String),
-          usages: S.optional(__S(928, __c29, 0)),
+          usages: S.optional(__S(992, __c31, 0)),
           keyBase64: S.optional(S.String.pipe(T.Body("key_base64"))),
           keyJwk: S.optional(S.Unknown.pipe(T.Body("key_jwk"))),
         })
@@ -9067,11 +9239,11 @@ function __c29(j: number): any {
       );
     case 3:
       return S.suspend(() =>
-        __S(930, __c29, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(994, __c31, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PutDispatchNamespaceScriptSecretResponse" });
   }
 }
-function __c30(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9092,7 +9264,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "PutDispatchNamespaceScriptTagRequest" });
   }
 }
-function __c31(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

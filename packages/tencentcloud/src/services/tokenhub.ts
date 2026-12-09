@@ -675,6 +675,12 @@ export interface UsageDetailItem {
   CacheQuota?: string | undefined;
   OutputQuota?: string | undefined;
   TotalQuota?: string | undefined;
+  Protocol?: string | undefined;
+  SessionId?: string | undefined;
+  CacheWrite5mQuota?: string | undefined;
+  CacheWrite1hQuota?: string | undefined;
+  CacheWrite5mToken?: number | undefined;
+  CacheWrite1hToken?: number | undefined;
 }
 export type UsageDetailItemList = Array<UsageDetailItem>;
 export interface DescribeTokenPlanApiKeyUsageDetailResponse {
@@ -2411,6 +2417,12 @@ function __c25(j: number): any {
           CacheQuota: S.optional(S.String),
           OutputQuota: S.optional(S.String),
           TotalQuota: S.optional(S.String),
+          Protocol: S.optional(S.String),
+          SessionId: S.optional(S.String),
+          CacheWrite5mQuota: S.optional(S.String),
+          CacheWrite1hQuota: S.optional(S.String),
+          CacheWrite5mToken: S.optional(S.Number),
+          CacheWrite1hToken: S.optional(S.Number),
         }),
       ).annotate({ identifier: "UsageDetailItem" });
     case 2:

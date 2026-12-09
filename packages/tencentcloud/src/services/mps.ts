@@ -982,8 +982,15 @@ export interface ImageEraseLogoConfig {
   EraseStrength?: string | undefined;
   WatermarkType?: string | undefined;
 }
+export interface ImageEraseObjectConfig {
+  Switch?: string | undefined;
+  MaskInfo?: MediaInputInfo | undefined;
+  Model?: string | undefined;
+  ErasePrompt?: string | undefined;
+}
 export interface ImageEraseConfig {
   ImageEraseLogo?: ImageEraseLogoConfig | null | undefined;
+  ImageEraseObject?: ImageEraseObjectConfig | null | undefined;
 }
 export interface BlindWatermarkEmbedInfo {
   EmbedText?: string | null | undefined;
@@ -7276,6 +7283,14 @@ export interface SubmitHunyuan3DTaskRequest {
   ResultFormat?: string | undefined;
   Seed?: number | undefined;
   Style?: string | undefined;
+  FaceStrictMode?: boolean | undefined;
+  SeamLess?: boolean | undefined;
+  TexRes?: string | undefined;
+  TexFmt?: string | undefined;
+  BakeLighting?: boolean | undefined;
+  AoStrength?: number | undefined;
+  AddRma?: boolean | undefined;
+  Footnote?: string | undefined;
   StoreCosParam?: AgentStoreCosParam | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -12025,7 +12040,7 @@ function __c18(j: number): any {
           CreateTime: S.optional(S.NullOr(S.String)),
           FinishTime: S.optional(S.NullOr(S.String)),
           Definition: S.optional(S.Number),
-          ImageTask: S.optional(__S(6020, __c188, 4)),
+          ImageTask: S.optional(__S(6021, __c188, 5)),
           InputInfo: S.optional(__S(6274, __c196, 2)),
           RequestId: S.optional(S.String),
         }),
@@ -12292,7 +12307,7 @@ function __c27(j: number): any {
           Name: S.optional(S.String),
           Comment: S.optional(S.String),
           Type: S.optional(S.String),
-          ProcessImageConfig: S.optional(__S(6020, __c188, 4)),
+          ProcessImageConfig: S.optional(__S(6021, __c188, 5)),
           CreateTime: S.optional(S.String),
           UpdateTime: S.optional(S.String),
         }),
@@ -16876,7 +16891,7 @@ function __c126(j: number): any {
           Definition: S.Number,
           Name: S.optional(S.String),
           Comment: S.optional(S.String),
-          ProcessImageTemplate: S.optional(__S(6020, __c188, 4)),
+          ProcessImageTemplate: S.optional(__S(6021, __c188, 5)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "mps", version: "2019-06-12", action: "ModifyProcessImageTemplate" }),
@@ -17887,7 +17902,7 @@ function __c156(j: number): any {
           OutputPath: S.optional(S.String),
           Definition: S.optional(S.Number),
           ResourceId: S.optional(S.String),
-          ImageTask: S.optional(__S(6020, __c188, 4)),
+          ImageTask: S.optional(__S(6021, __c188, 5)),
           ScheduleId: S.optional(S.Number),
           AddOnParameter: S.optional(__S(4997, __c156, 5)),
           TaskNotifyConfig: S.optional(__S(6305, __c197, 1)),
@@ -18251,6 +18266,14 @@ function __c170(j: number): any {
           ResultFormat: S.optional(S.String),
           Seed: S.optional(S.Number),
           Style: S.optional(S.String),
+          FaceStrictMode: S.optional(S.Boolean),
+          SeamLess: S.optional(S.Boolean),
+          TexRes: S.optional(S.String),
+          TexFmt: S.optional(S.String),
+          BakeLighting: S.optional(S.Boolean),
+          AoStrength: S.optional(S.Number),
+          AddRma: S.optional(S.Boolean),
+          Footnote: S.optional(S.String),
           StoreCosParam: S.optional(__S(128, __c4, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "mps", version: "2019-06-12", action: "SubmitHunyuan3DTask" })),
@@ -18678,7 +18701,7 @@ function __c186(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ProcessImageTemplate: __S(6020, __c188, 4),
+          ProcessImageTemplate: __S(6021, __c188, 5),
           Name: S.optional(S.String),
           Comment: S.optional(S.String),
           StdExtInfo: S.optional(S.String),
@@ -18748,37 +18771,47 @@ function __c187(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
+          Switch: S.optional(S.String),
+          MaskInfo: S.optional(__S(6274, __c196, 2)),
+          Model: S.optional(S.String),
+          ErasePrompt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ImageEraseObjectConfig" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
           ImageEraseLogo: S.optional(S.NullOr(__S(5989, __c187, 5))),
+          ImageEraseObject: S.optional(S.NullOr(__S(5990, __c187, 6))),
         }),
       ).annotate({ identifier: "ImageEraseConfig" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           EmbedText: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BlindWatermarkEmbedInfo" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           Switch: S.optional(S.NullOr(S.String)),
-          EmbedInfo: S.optional(S.NullOr(__S(5991, __c187, 7))),
+          EmbedInfo: S.optional(S.NullOr(__S(5992, __c187, 8))),
         }),
       ).annotate({ identifier: "AddBlindWatermarkConfig" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           Switch: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ExtractBlindWatermarkConfig" });
-    case 10:
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          AddBlindWatermark: S.optional(S.NullOr(__S(5992, __c187, 8))),
-          ExtractBlindWatermark: S.optional(S.NullOr(__S(5993, __c187, 9))),
-          RemoveBlindWatermark: S.optional(S.NullOr(__S(5993, __c187, 9))),
+          AddBlindWatermark: S.optional(S.NullOr(__S(5993, __c187, 9))),
+          ExtractBlindWatermark: S.optional(S.NullOr(__S(5994, __c187, 10))),
+          RemoveBlindWatermark: S.optional(S.NullOr(__S(5994, __c187, 10))),
         }),
       ).annotate({ identifier: "BlindWatermarkConfig" });
-    case 11:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           Type: S.String,
@@ -18788,9 +18821,9 @@ function __c187(j: number): any {
           ExtInfo: S.optional(S.String),
         }),
       ).annotate({ identifier: "BeautyEffectItemConfig" });
-    case 12:
-      return S.Array(__S(5995, __c187, 11));
     case 13:
+      return S.Array(__S(5996, __c187, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
           Type: S.String,
@@ -18798,17 +18831,17 @@ function __c187(j: number): any {
           Value: S.optional(S.Number),
         }),
       ).annotate({ identifier: "BeautyFilterItemConfig" });
-    case 14:
-      return S.Array(__S(5997, __c187, 13));
     case 15:
+      return S.Array(__S(5998, __c187, 14));
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          BeautyEffectItems: S.optional(__S(5996, __c187, 12)),
-          BeautyFilterItems: S.optional(__S(5998, __c187, 14)),
+          BeautyEffectItems: S.optional(__S(5997, __c187, 13)),
+          BeautyFilterItems: S.optional(__S(5999, __c187, 15)),
           Type: S.optional(S.String),
         }),
       ).annotate({ identifier: "BeautyConfig" });
-    case 16:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           Switch: S.optional(S.String),
@@ -18820,13 +18853,13 @@ function __c187(j: number): any {
           ShortSide: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ImageResizeConfig" });
-    case 17:
+    case 18:
       return S.suspend(() =>
         S.Struct({
-          ImageResize: S.optional(S.NullOr(__S(6000, __c187, 16))),
+          ImageResize: S.optional(S.NullOr(__S(6001, __c187, 17))),
         }),
       ).annotate({ identifier: "ImageTransformConfig" });
-    case 18:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           Model: S.String,
@@ -18834,38 +18867,38 @@ function __c187(j: number): any {
           Resolution: S.optional(S.String),
         }),
       ).annotate({ identifier: "AiTryOnConfig" });
-    case 19:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           Theme: S.optional(S.String),
           Num: S.optional(S.Number),
         }),
       ).annotate({ identifier: "RecipeItem" });
-    case 20:
-      return S.Array(__S(6003, __c187, 19));
     case 21:
+      return S.Array(__S(6004, __c187, 20));
+    case 22:
       return S.suspend(() =>
         S.Struct({
           Type: S.optional(S.String),
           Description: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomVariable" });
-    case 22:
-      return S.Array(__S(6005, __c187, 21));
     case 23:
+      return S.Array(__S(6006, __c187, 22));
+    case 24:
       return S.suspend(() =>
         S.Struct({
           Mode: S.optional(S.String),
           Definition: S.optional(S.Number),
-          Recipe: S.optional(__S(6004, __c187, 20)),
+          Recipe: S.optional(__S(6005, __c187, 21)),
           Language: S.optional(S.String),
           PanelRatio: S.optional(S.String),
           PanelResolution: S.optional(S.String),
-          CustomVariables: S.optional(__S(6006, __c187, 22)),
+          CustomVariables: S.optional(__S(6007, __c187, 23)),
           Model: S.optional(S.String),
         }),
       ).annotate({ identifier: "AiPosterSuiteConfig" });
-    case 24:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           Model: S.String,
@@ -18875,7 +18908,7 @@ function __c187(j: number): any {
           AdditionalParameters: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateImageConfig" });
-    case 25:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           TransparencyThreshold: S.optional(S.Number),
@@ -18885,16 +18918,16 @@ function __c187(j: number): any {
           EdgeBlendingIntensity: S.optional(S.Number),
         }),
       ).annotate({ identifier: "PatternConfig" });
-    case 26:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           Switch: S.optional(S.String),
           Type: S.optional(S.String),
-          PatternConfig: S.optional(__S(6009, __c187, 25)),
+          PatternConfig: S.optional(__S(6010, __c187, 26)),
           Model: S.optional(S.String),
         }),
       ).annotate({ identifier: "AiCutoutConfig" });
-    case 27:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           Switch: S.optional(S.String),
@@ -18903,14 +18936,14 @@ function __c187(j: number): any {
           Height: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AiExpansionConfig" });
-    case 28:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           Switch: S.optional(S.String),
           ProcessIndex: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AiStoryboardConfig" });
-    case 29:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           Model: S.String,
@@ -18918,13 +18951,17 @@ function __c187(j: number): any {
           Parameters: S.optional(S.String),
         }),
       ).annotate({ identifier: "UnderstandImageConfig" });
-    case 30:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           Attributes: __S(4448, __c139, 0),
         }),
       ).annotate({ identifier: "ImageQualityConfig" });
-    case 31:
+  }
+}
+function __c188(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           Width: S.optional(S.Number),
@@ -18932,11 +18969,7 @@ function __c187(j: number): any {
           Background: S.optional(S.String),
         }),
       ).annotate({ identifier: "ImageComposeCanvas" });
-  }
-}
-function __c188(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           ZIndex: S.optional(S.Number),
@@ -18945,18 +18978,18 @@ function __c188(j: number): any {
           BoundingBoxUnitType: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ImageComposeLayer" });
-    case 1:
-      return S.Array(__S(6016, __c188, 0));
     case 2:
+      return S.Array(__S(6017, __c188, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           Switch: S.optional(S.String),
           Model: S.optional(S.String),
-          Canvas: S.optional(__S(6015, __c187, 31)),
-          Layers: S.optional(__S(6017, __c188, 1)),
+          Canvas: S.optional(__S(6016, __c188, 0)),
+          Layers: S.optional(__S(6018, __c188, 2)),
         }),
       ).annotate({ identifier: "AiComposeConfig" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           Switch: S.optional(S.String),
@@ -18965,25 +18998,25 @@ function __c188(j: number): any {
           Model: S.optional(S.String),
         }),
       ).annotate({ identifier: "AiDecomposeConfig" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           EncodeConfig: S.optional(S.NullOr(__S(5984, __c187, 0))),
           EnhanceConfig: S.optional(S.NullOr(__S(5986, __c187, 2))),
-          EraseConfig: S.optional(S.NullOr(__S(5990, __c187, 6))),
-          BlindWatermarkConfig: S.optional(S.NullOr(__S(5994, __c187, 10))),
-          BeautyConfig: S.optional(__S(5999, __c187, 15)),
-          TransformConfig: S.optional(__S(6001, __c187, 17)),
-          AiTryOnConfig: S.optional(__S(6002, __c187, 18)),
-          AiPosterSuiteConfig: S.optional(__S(6007, __c187, 23)),
-          CreateImageConfig: S.optional(__S(6008, __c187, 24)),
-          AiCutoutConfig: S.optional(__S(6010, __c187, 26)),
-          AiExpansionConfig: S.optional(__S(6011, __c187, 27)),
-          AiStoryboardConfig: S.optional(__S(6012, __c187, 28)),
-          UnderstandImageConfig: S.optional(__S(6013, __c187, 29)),
-          ImageQualityConfig: S.optional(__S(6014, __c187, 30)),
-          AiComposeConfig: S.optional(__S(6018, __c188, 2)),
-          AiDecomposeConfig: S.optional(__S(6019, __c188, 3)),
+          EraseConfig: S.optional(S.NullOr(__S(5991, __c187, 7))),
+          BlindWatermarkConfig: S.optional(S.NullOr(__S(5995, __c187, 11))),
+          BeautyConfig: S.optional(__S(6000, __c187, 16)),
+          TransformConfig: S.optional(__S(6002, __c187, 18)),
+          AiTryOnConfig: S.optional(__S(6003, __c187, 19)),
+          AiPosterSuiteConfig: S.optional(__S(6008, __c187, 24)),
+          CreateImageConfig: S.optional(__S(6009, __c187, 25)),
+          AiCutoutConfig: S.optional(__S(6011, __c187, 27)),
+          AiExpansionConfig: S.optional(__S(6012, __c187, 28)),
+          AiStoryboardConfig: S.optional(__S(6013, __c187, 29)),
+          UnderstandImageConfig: S.optional(__S(6014, __c187, 30)),
+          ImageQualityConfig: S.optional(__S(6015, __c187, 31)),
+          AiComposeConfig: S.optional(__S(6019, __c188, 3)),
+          AiDecomposeConfig: S.optional(__S(6020, __c188, 4)),
         }),
       ).annotate({ identifier: "ImageTaskInput" });
   }

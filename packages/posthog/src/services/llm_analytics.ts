@@ -54,8 +54,8 @@ export interface CreateLlmAnalyticsClusteringConfigSetEventFilterRequest {
   /** PostHog property filters to save for automated clustering jobs. Pass an empty array to clear filters. */
   event_filters: CreateLlmAnalyticsClusteringConfigSetEventFilterRequestEventFiltersList;
 }
-/** * `trace` - trace * `generation` - generation * `evaluation` - evaluation */
-export type ClusteringAnalysisLevelEnum = "trace" | "generation" | "evaluation";
+/** * `trace` - trace * `generation` - generation */
+export type ClusteringAnalysisLevelEnum = "trace" | "generation";
 export type CreateLlmAnalyticsClusteringJobRequestEventFiltersItemMap = {
   [key: string]: unknown | undefined;
 };
@@ -121,7 +121,7 @@ export interface CreateLlmAnalyticsClusteringRunRequest {
   kmeans_min_k?: number | undefined;
   /** Maximum number of clusters to try for k-means */
   kmeans_max_k?: number | undefined;
-  /** Optional label/tag for the clustering run (used as suffix in run_id for tracking experiments) */
+  /** Optional label/tag for the clustering run, used as the suffix of its run_id. Defaults to `manual`. */
   run_label?: string | undefined;
   /** Method for 2D scatter plot visualization: 'umap', 'pca', or 'tsne' * `umap` - umap * `pca` - pca * `tsne` - tsne */
   visualization_method?: VisualizationMethodEnum | (string & {}) | undefined;
@@ -155,7 +155,7 @@ export interface ClusteringRunRequest {
   kmeans_min_k?: number | undefined;
   /** Maximum number of clusters to try for k-means */
   kmeans_max_k?: number | undefined;
-  /** Optional label/tag for the clustering run (used as suffix in run_id for tracking experiments) */
+  /** Optional label/tag for the clustering run, used as the suffix of its run_id. Defaults to `manual`. */
   run_label?: string | undefined;
   /** Method for 2D scatter plot visualization: 'umap', 'pca', or 'tsne' * `umap` - umap * `pca` - pca * `tsne` - tsne */
   visualization_method?: VisualizationMethodEnum | undefined;

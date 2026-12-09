@@ -100,6 +100,8 @@ export type GetFinancialReportRequestLineTypesItem =
   | "balance_reservation_reversal"
   | "billing_percentage_fee"
   | "buyer_fee"
+  | "capital_funding"
+  | "capital_funding_reversal"
   | "capital_withholding"
   | "capital_withholding_reversal"
   | "card_interchange"
@@ -119,6 +121,7 @@ export type GetFinancialReportRequestLineTypesItem =
   | "currency_conversion_outgoing"
   | "dispute_alert_fee"
   | "dispute_hold_adjustment"
+  | "dispute_insurance_fee"
   | "dispute_representment_fee"
   | "economic_intelligence_percentage_fee"
   | "external_card_load_deposit"
@@ -218,6 +221,8 @@ export type GetFinancialReportRequestLineTypesItem =
   | "software_rental_transaction"
   | "stripe_domestic_processing_fee"
   | "stripe_international_processing_fee"
+  | "subaccount_negative_balance_settlement_incoming"
+  | "subaccount_negative_balance_settlement_outgoing"
   | "swap_fee"
   | "three_ds_fixed_fee"
   | "topup"
@@ -267,9 +272,12 @@ export interface GetFinancialReportRequest {
   /** Account-level balance activity only: return only currencies with cashflow in the exact requested window. Requires `from` and `to`. */
   period_only_currencies?: boolean | undefined;
 }
-/** Cashflow currencies ordered by volume in the requested period. Includes lifetime currencies unless `period_only_currencies` is true. */
-export type GetFinancialReportResponseCurrenciesList = Array<string>;
-export type GetFinancialReportResponseFxExcludedCurrenciesList = Array<string>;
+/** Name of the balance. `treasury` holds USDT, `savings` holds whopUSD shares, and `card_collateral` funds the card. */
+export type GetFinancialReportResponseBalancesItemBalance =
+  | "main"
+  | "treasury"
+  | "savings"
+  | "card_collateral";
 export interface Money {
   /** The amount in major units, as an exact decimal string. For example, `"10.00"` is ten dollars. It is a string so that no float rounds it in transit. */
   amount: string;
@@ -280,6 +288,46 @@ export interface Money {
   /** How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this. */
   display_decimals: number;
 }
+/** Other balance in a move between balances. `null` for all other movements. */
+export type GetFinancialReportResponseBalancesItemMovementsItemCounterpartBalance =
+  | "main"
+  | "treasury"
+  | "savings"
+  | "card_collateral";
+export interface GetFinancialReportResponseBalancesItemMovementsItem {
+  /** Signed movement in USD. A savings movement uses the share price when it posted. */
+  amount: Money;
+  /** Other balance in a move between balances. `null` for all other movements. */
+  counterpart_balance: GetFinancialReportResponseBalancesItemMovementsItemCounterpartBalance | null;
+  /** Line category of the movement. `balance_transfer_in` and `balance_transfer_out` are moves between the account's balances. Both sides of a move show the amount that left the sending balance. The gain or loss on arrival is a separate movement on the receiving balance. It is `currency_conversion` between USD and USDT, and `swap` into or out of savings. */
+  line_category: string;
+  /** Signed movement in the balance's currency. `savings_revaluation`, `currency_conversion` and `swap` have zero units. */
+  units: Money;
+}
+/** Money that came into or went out of the balance during the report. Each item adds up one category in one direction. */
+export type GetFinancialReportResponseBalancesItemMovementsList =
+  Array<GetFinancialReportResponseBalancesItemMovementsItem>;
+export interface GetFinancialReportResponseBalancesItem {
+  /** Name of the balance. `treasury` holds USDT, `savings` holds whopUSD shares, and `card_collateral` funds the card. */
+  balance: GetFinancialReportResponseBalancesItemBalance;
+  /** Value of the balance at the end of the report, in USD. Savings shares use the share price at that time. */
+  closing_balance: Money;
+  /** Units in the balance at the end of the report, in the balance's currency. */
+  closing_units: Money;
+  /** Currency code of the units in the balance. `whop_usd` units are savings shares. */
+  currency: string;
+  /** Money that came into or went out of the balance during the report. Each item adds up one category in one direction. */
+  movements: GetFinancialReportResponseBalancesItemMovementsList;
+  /** Value of the balance at the start of the report, in USD. Savings shares use the share price at that time. */
+  opening_balance: Money;
+  /** Units in the balance at the start of the report, in the balance's currency. */
+  opening_units: Money;
+}
+/** Balances that make up the account total, each with its opening value, movements and closing value in USD. Set only on `balance_activity` reports in USD with no `line_types` or `direction` filter. The opening and closing values add up to `beginning_balance` and `ending_balance`. A balance with no value and no movement in the report is left out. */
+export type GetFinancialReportResponseBalancesList = Array<GetFinancialReportResponseBalancesItem>;
+/** Cashflow currencies ordered by volume in the requested period. Includes lifetime currencies unless `period_only_currencies` is true. */
+export type GetFinancialReportResponseCurrenciesList = Array<string>;
+export type GetFinancialReportResponseFxExcludedCurrenciesList = Array<string>;
 /** The customer-facing payment method family or standalone service. */
 export type GetFinancialReportResponsePaymentFeeBreakdownItemCategory =
   | "app_store_payments"
@@ -321,7 +369,7 @@ export type GetFinancialReportResponseRowsItemGrouping =
   | "bad_debt"
   | "balance"
   | "capital"
-  | "card_spend"
+  | "cards"
   | "clawbacks"
   | "crypto"
   | "deposits"
@@ -330,7 +378,7 @@ export type GetFinancialReportResponseRowsItemGrouping =
   | "fx"
   | "invest"
   | "legacy"
-  | "levels_points"
+  | "levels"
   | "misc"
   | "operational_costs"
   | "other"
@@ -344,7 +392,7 @@ export type GetFinancialReportResponseRowsItemGrouping =
   | "transfers"
   | "wallets_and_balance"
   | "withdrawals";
-/** The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the change in the value of savings shares above one dollar each. A `currency_conversion` row is the gain or loss when the account moves its own funds between USD and a USD stablecoin. */
+/** The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the interest that savings shares earn while they are held. A `currency_conversion` row is the gain or loss when the account moves its own funds between USD and a USD stablecoin. */
 export type GetFinancialReportResponseRowsItemLineCategory =
   | "accelerated_settlement_fee"
   | "account_settlement"
@@ -388,8 +436,12 @@ export type GetFinancialReportResponseRowsItemLineCategory =
   | "balance_reservation_reversal"
   | "billing_percentage_fee"
   | "buyer_fee"
+  | "capital_funding"
+  | "capital_funding_reversal"
   | "capital_hold"
   | "capital_hold_release"
+  | "capital_loan_receivable"
+  | "capital_loan_receivable_reversal"
   | "capital_remittance"
   | "capital_remittance_reversal"
   | "capital_withholding"
@@ -428,6 +480,7 @@ export type GetFinancialReportResponseRowsItemLineCategory =
   | "dispute_hold"
   | "dispute_hold_adjustment"
   | "dispute_hold_blocked"
+  | "dispute_insurance_fee"
   | "dispute_management_fee"
   | "dispute_payable_clearing"
   | "dispute_payable_reversal"
@@ -665,6 +718,8 @@ export type GetFinancialReportResponseRowsItemLineCategory =
   | "software_rental_transaction"
   | "stripe_domestic_processing_fee"
   | "stripe_international_processing_fee"
+  | "subaccount_negative_balance_settlement_incoming"
+  | "subaccount_negative_balance_settlement_outgoing"
   | "swap_fee"
   | "tax_filing_fee"
   | "three_ds_fixed_fee"
@@ -706,7 +761,7 @@ export interface GetFinancialReportResponseRowsItem {
   amount: number;
   /** The family the row's `line_category` rolls up into. Balance summary rows are always `balance`. */
   grouping: GetFinancialReportResponseRowsItemGrouping;
-  /** The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the change in the value of savings shares above one dollar each. A `currency_conversion` row is the gain or loss when the account moves its own funds between USD and a USD stablecoin. */
+  /** The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the interest that savings shares earn while they are held. A `currency_conversion` row is the gain or loss when the account moves its own funds between USD and a USD stablecoin. */
   line_category: GetFinancialReportResponseRowsItemLineCategory;
   line_count?: number | null | undefined;
   /** Start of the time bucket this row covers, truncated to `group_by`. */
@@ -718,7 +773,28 @@ export interface GetFinancialReportResponseRowsItem {
     | undefined;
 }
 export type GetFinancialReportResponseRowsList = Array<GetFinancialReportResponseRowsItem>;
+/** Savings shares and share prices behind the `savings_revaluation` rows. Present on USD `balance_activity` reports for one account when the account held or swapped savings shares in the period. Absent when the request filters by `line_types` or `direction`. To rebuild the `savings_revaluation` total, start with the closing shares times the closing price. Subtract the opening shares times the opening price and the `value_swapped_in` amount, then add the `value_swapped_out` amount. */
+export interface GetFinancialReportResponseSavings {
+  /** USD price of one savings share at the end of the report, as a decimal string with six decimal places. `null` when the account held no shares then. */
+  closing_share_price: string | null;
+  /** Savings shares the account held at the end of the report, as a decimal string. */
+  closing_shares: string;
+  /** USD price of one savings share at the start of the report, as a decimal string with six decimal places. `null` when the account held no shares then. */
+  opening_share_price: string | null;
+  /** Savings shares the account held at the start of the report, as a decimal string. */
+  opening_shares: string;
+  /** Savings shares that swaps added during the report, as a decimal string. */
+  shares_swapped_in: string;
+  /** Savings shares that swaps removed during the report, as a decimal string. */
+  shares_swapped_out: string;
+  /** USD value of the shares that swaps added, to eight decimal places. Each swap uses the share price when the swap posted. */
+  value_swapped_in: Money;
+  /** USD value of the shares that swaps removed, to eight decimal places. Each swap uses the share price when the swap posted. */
+  value_swapped_out: Money;
+}
 export interface GetFinancialReportResponse {
+  /** Balances that make up the account total, each with its opening value, movements and closing value in USD. Set only on `balance_activity` reports in USD with no `line_types` or `direction` filter. The opening and closing values add up to `beginning_balance` and `ending_balance`. A balance with no value and no movement in the report is left out. */
+  balances?: GetFinancialReportResponseBalancesList | undefined;
   beginning_balance?: number | null | undefined;
   /** Cashflow currencies ordered by volume in the requested period. Includes lifetime currencies unless `period_only_currencies` is true. */
   currencies?: GetFinancialReportResponseCurrenciesList | undefined;
@@ -729,6 +805,8 @@ export interface GetFinancialReportResponse {
   /** The report that was generated, echoing the requested `report_type`. */
   report_type: GetFinancialReportResponseReportType;
   rows: GetFinancialReportResponseRowsList;
+  /** Savings shares and share prices behind the `savings_revaluation` rows. Present on USD `balance_activity` reports for one account when the account held or swapped savings shares in the period. Absent when the request filters by `line_types` or `direction`. To rebuild the `savings_revaluation` total, start with the closing shares times the closing price. Subtract the opening shares times the opening price and the `value_swapped_in` amount, then add the `value_swapped_out` amount. */
+  savings?: GetFinancialReportResponseSavings | undefined;
   total: number;
 }
 export type GetFinancialReportBreakdownRequestBucket =
@@ -854,6 +932,8 @@ export type ListFinancialActivityRequestLineTypesItem =
   | "balance_reservation_reversal"
   | "billing_percentage_fee"
   | "buyer_fee"
+  | "capital_funding"
+  | "capital_funding_reversal"
   | "capital_withholding"
   | "capital_withholding_reversal"
   | "card_interchange"
@@ -873,6 +953,7 @@ export type ListFinancialActivityRequestLineTypesItem =
   | "currency_conversion_outgoing"
   | "dispute_alert_fee"
   | "dispute_hold_adjustment"
+  | "dispute_insurance_fee"
   | "dispute_representment_fee"
   | "economic_intelligence_percentage_fee"
   | "external_card_load_deposit"
@@ -972,6 +1053,8 @@ export type ListFinancialActivityRequestLineTypesItem =
   | "software_rental_transaction"
   | "stripe_domestic_processing_fee"
   | "stripe_international_processing_fee"
+  | "subaccount_negative_balance_settlement_incoming"
+  | "subaccount_negative_balance_settlement_outgoing"
   | "swap_fee"
   | "three_ds_fixed_fee"
   | "topup"
@@ -1101,6 +1184,7 @@ export type LedgerActivityLineType =
   | "whop_processing_fee"
   | "economic_intelligence_percentage_fee"
   | "high_risk_merchant_fee"
+  | "dispute_insurance_fee"
   | "fraud_prevention_fee"
   | "buyer_fee"
   | "sales_tax_fee"
@@ -1148,6 +1232,10 @@ export type LedgerActivityLineType =
   | "capital_hold_release"
   | "capital_remittance"
   | "capital_remittance_reversal"
+  | "capital_funding"
+  | "capital_funding_reversal"
+  | "capital_loan_receivable"
+  | "capital_loan_receivable_reversal"
   | "treasury_payin"
   | "treasury_payin_receivable"
   | "onchain_deposit"
@@ -1241,6 +1329,8 @@ export type LedgerActivityLineType =
   | "levels_rebate"
   | "marketing_expense"
   | "platform_balance_transfer_outgoing"
+  | "subaccount_negative_balance_settlement_outgoing"
+  | "subaccount_negative_balance_settlement_incoming"
   | "platform_balance_transfer_incoming"
   | "internal_balance_transfer_outgoing"
   | "internal_balance_transfer_incoming"
@@ -1662,7 +1752,7 @@ export interface LedgerActivitySourcePayoutDestination {
   /** The security answer the merchant set when adding this payout method (for example an Interac e-Transfer), needed to claim the payout. null when the destination has no custom answer. Requires payout:destination:read. */
   security_answer?: string | null | undefined;
 }
-/** Source of this ledger activity. Platform markup fees use object platform_fee and the ledger activity ID. Treasury pay-ins use object `crypto_offramp` and an ID prefixed `cofr_`. With `include_resource=false`, a treasury pay-in's source and a deposit's `bank_deposit_id` can be null. */
+/** Source of this ledger activity. Platform markup fees use object `platform_fee` and the ledger activity ID. Treasury pay-ins use object `crypto_offramp` and an ID prefixed `cofr_`. With `include_resource=false`, a treasury pay-in's source and a deposit's `bank_deposit_id` can be null. */
 export interface LedgerActivitySource {
   /** ID of the account that runs the ad campaign (ad_campaign sources only). */
   account_id?: string | null | undefined;
@@ -1741,7 +1831,7 @@ export interface LedgerActivity {
   currency: LedgerActivityCurrency;
   /** Ledger activity ID. */
   id: string;
-  /** The ledger account (a ldgr_ identifier) this row belongs to. Present only when the response aggregates owned accounts (include_owned_accounts=true); omitted otherwise. Pair it with `account` to scope drawers and dashboard links to the owning business. */
+  /** The ledger account (a `ldgr_` identifier) this row belongs to. Present only when the response aggregates owned accounts (include_owned_accounts=true). Pair it with `account` to scope drawers and dashboard links to the owning business. */
   ledger_account_id?: string | null | undefined;
   /** The ledger line category this activity was posted under. */
   line_type: LedgerActivityLineType;
@@ -1762,7 +1852,7 @@ export interface LedgerActivity {
   product_name?: string | null | undefined;
   /** Resource associated with this ledger activity. */
   resource: LedgerActivityResource | null;
-  /** Source of this ledger activity. Platform markup fees use object platform_fee and the ledger activity ID. Treasury pay-ins use object `crypto_offramp` and an ID prefixed `cofr_`. With `include_resource=false`, a treasury pay-in's source and a deposit's `bank_deposit_id` can be null. */
+  /** Source of this ledger activity. Platform markup fees use object `platform_fee` and the ledger activity ID. Treasury pay-ins use object `crypto_offramp` and an ID prefixed `cofr_`. With `include_resource=false`, a treasury pay-in's source and a deposit's `bank_deposit_id` can be null. */
   source: LedgerActivitySource | null;
   /** Dollar value of this movement as a decimal string, signed like `amount`. Converted from the posted amount at the rate that was live when the line posted -- the same pricing the wallet balance chart and the financial reports use -- so a crypto row carries its dollar value too. `null` for a currency Whop holds no exchange rate for. */
   usd_amount: string | null;
@@ -1804,7 +1894,7 @@ export const getFinancialReport: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c1, 0) as any as S.Schema<GetFinancialReportRequest>,
-  output: __S(21, __c1, 5) as any as S.Schema<GetFinancialReportResponse>,
+  output: __S(26, __c1, 10) as any as S.Schema<GetFinancialReportResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -1891,14 +1981,39 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           amount: __S(48, __c3, 0),
+          counterpart_balance: S.NullOr(S.String),
+          line_category: S.String,
+          units: __S(48, __c3, 0),
+        }),
+      ).annotate({ identifier: "GetFinancialReportResponseBalancesItemMovementsItem" });
+    case 2:
+      return S.Array(__S(17, __c1, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          balance: S.String,
+          closing_balance: __S(48, __c3, 0),
+          closing_units: __S(48, __c3, 0),
+          currency: S.String,
+          movements: __S(18, __c1, 2),
+          opening_balance: __S(48, __c3, 0),
+          opening_units: __S(48, __c3, 0),
+        }),
+      ).annotate({ identifier: "GetFinancialReportResponseBalancesItem" });
+    case 4:
+      return S.Array(__S(19, __c1, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          amount: __S(48, __c3, 0),
           category: S.String,
           payment_method: S.String,
           period: S.String,
         }),
       ).annotate({ identifier: "GetFinancialReportResponsePaymentFeeBreakdownItem" });
-    case 2:
-      return S.Array(__S(17, __c1, 1));
-    case 3:
+    case 6:
+      return S.Array(__S(21, __c1, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           account_ik_path: S.optional(S.NullOr(S.String)),
@@ -1912,18 +2027,33 @@ function __c1(j: number): any {
           profit_and_loss_section: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "GetFinancialReportResponseRowsItem" });
-    case 4:
-      return S.Array(__S(19, __c1, 3));
-    case 5:
+    case 8:
+      return S.Array(__S(23, __c1, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
+          closing_share_price: S.NullOr(S.String),
+          closing_shares: S.String,
+          opening_share_price: S.NullOr(S.String),
+          opening_shares: S.String,
+          shares_swapped_in: S.String,
+          shares_swapped_out: S.String,
+          value_swapped_in: __S(48, __c3, 0),
+          value_swapped_out: __S(48, __c3, 0),
+        }),
+      ).annotate({ identifier: "GetFinancialReportResponseSavings" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          balances: S.optional(__S(20, __c1, 4)),
           beginning_balance: S.optional(S.NullOr(S.Number)),
           currencies: S.optional(__S(32, __c2, 0)),
           ending_balance: S.optional(S.NullOr(S.Number)),
           fx_excluded_currencies: S.optional(__S(32, __c2, 0)),
-          payment_fee_breakdown: S.optional(__S(18, __c1, 2)),
+          payment_fee_breakdown: S.optional(__S(22, __c1, 6)),
           report_type: S.String,
-          rows: __S(20, __c1, 4),
+          rows: __S(24, __c1, 8),
+          savings: S.optional(__S(25, __c1, 9)),
           total: S.Number,
         }),
       ).annotate({ identifier: "GetFinancialReportResponse" });

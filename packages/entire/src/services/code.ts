@@ -139,6 +139,7 @@ export interface ContributorIdentity {
   avatar_url: string | null;
   display_name: string | null;
   handles: ContributorIdentityHandlesList | null;
+  /** What sort of principal this is: account, forgeUser, gitAuthor, agent, automation, service_account, or unknown. Clients must tolerate values not listed here. */
   kind: string;
   /** The agent run that acted (GET .../runs/{id}). */
   run_id?: string | undefined;
@@ -244,6 +245,8 @@ export interface CommitCheckpointInfo {
 export type ResolvedRepoCommitCheckpointsList = Array<CommitCheckpointInfo>;
 export type ResolvedRepoCommitFileStatsList = Array<FileStats>;
 export type ResolvedRepoCommitFilesTouchedList = Array<string>;
+/** Direct parent SHAs in Git parent order; empty for a root commit. */
+export type ResolvedRepoCommitParentShasList = Array<string>;
 /** All repository-local change numbers whose head is this commit, ascending */
 export type ResolvedRepoCommitTrailNumbersList = Array<number>;
 export interface ResolvedRepoCommit {
@@ -262,6 +265,8 @@ export interface ResolvedRepoCommit {
   fileStats: ResolvedRepoCommitFileStatsList | null;
   filesChanged: number | null;
   filesTouched: ResolvedRepoCommitFilesTouchedList | null;
+  /** Direct parent SHAs in Git parent order; empty for a root commit. */
+  parentShas: ResolvedRepoCommitParentShasList;
   /** Most recently updated change whose head is this commit; see trailNumbers when several share it */
   trailNumber: number | null;
   /** All repository-local change numbers whose head is this commit, ascending */
@@ -347,6 +352,8 @@ export interface CheckRunStep {
 export type TrailCheckRunJSONStepsList = Array<CheckRunStep>;
 export interface TrailCheckRunJSON {
   app_name: string | null;
+  /** True for a GitHub commit status rather than a check run. The checks gate counts one only when required_checks names it. */
+  commit_status?: boolean | undefined;
   completed_at: string | null;
   conclusion: string | null;
   details_url: string | null;
@@ -387,6 +394,8 @@ export interface ListRepoCommitsRequest {
 export type RepoCommitListItemCheckpointsList = Array<CommitCheckpointInfo>;
 export type RepoCommitListItemFileStatsList = Array<FileStats>;
 export type RepoCommitListItemFilesTouchedList = Array<string>;
+/** Direct parent SHAs in Git parent order; empty for a root commit. */
+export type RepoCommitListItemParentShasList = Array<string>;
 export interface RepoCommitListItem {
   additions: number | null;
   checkpoints: RepoCommitListItemCheckpointsList | null;
@@ -403,6 +412,8 @@ export interface RepoCommitListItem {
   fileStats: RepoCommitListItemFileStatsList | null;
   filesChanged: number | null;
   filesTouched: RepoCommitListItemFilesTouchedList | null;
+  /** Direct parent SHAs in Git parent order; empty for a root commit. */
+  parentShas: RepoCommitListItemParentShasList;
   url: string | null;
 }
 export type RepoCommitsOutputBodyCommitsList = Array<RepoCommitListItem>;
@@ -1039,6 +1050,7 @@ function __c7(j: number): any {
           fileStats: S.NullOr(__S(129, __c8, 1)),
           filesChanged: S.NullOr(S.Number),
           filesTouched: S.NullOr(__S(16, __c1, 0)),
+          parentShas: __S(16, __c1, 0),
           trailNumber: S.NullOr(S.Number),
           trailNumbers: S.NullOr(__S(113, __c7, 1)),
           url: S.NullOr(S.String),
@@ -1219,6 +1231,7 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           app_name: S.NullOr(S.String),
+          commit_status: S.optional(S.Boolean),
           completed_at: S.NullOr(S.String),
           conclusion: S.NullOr(S.String),
           details_url: S.NullOr(S.String),
@@ -1299,6 +1312,7 @@ function __c16(j: number): any {
           fileStats: S.NullOr(__S(129, __c8, 1)),
           filesChanged: S.NullOr(S.Number),
           filesTouched: S.NullOr(__S(16, __c1, 0)),
+          parentShas: __S(16, __c1, 0),
           url: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "RepoCommitListItem" });

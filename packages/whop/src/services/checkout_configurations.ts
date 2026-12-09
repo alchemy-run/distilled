@@ -74,6 +74,21 @@ export class NotFound
   declare readonly body?: V1ErrorResponse | string;
 }
 
+export type CreateCheckoutConfigurationRequestCheckoutStylingBorderStyle =
+  | "rounded"
+  | "pill"
+  | "rectangular";
+/** Checkout appearance over the variant's and account's: hex colors, a font key and a corner shape. */
+export interface CreateCheckoutConfigurationRequestCheckoutStyling {
+  background_color?: string | null | undefined;
+  border_style?:
+    | CreateCheckoutConfigurationRequestCheckoutStylingBorderStyle
+    | (string & {})
+    | null
+    | undefined;
+  button_color?: string | null | undefined;
+  font_family?: string | null | undefined;
+}
 /** Controls whether checkout charges the buyer immediately or saves payment details for later. Defaults to `payment`. */
 export type CreateCheckoutConfigurationRequestMode = "payment" | "setup";
 /** The different types of payment methods that can be used. */
@@ -345,6 +360,8 @@ export interface CreateCheckoutConfigurationRequest {
   account_id?: string | undefined;
   /** Affiliate code to apply to the checkout. */
   affiliate_code?: string | null | undefined;
+  /** Checkout appearance over the variant's and account's: hex colors, a font key and a corner shape. */
+  checkout_styling?: CreateCheckoutConfigurationRequestCheckoutStyling | null | undefined;
   /** Currency used for setup-mode payment method availability. */
   currency?: string | null | undefined;
   /** Custom key-value metadata copied to payments and memberships. */
@@ -795,8 +812,8 @@ export const createCheckoutConfiguration: API.OperationMethod<
   CreateCheckoutConfigurationError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7, __c1, 3) as any as S.Schema<CreateCheckoutConfigurationRequest>,
-  output: __S(11, __c2, 3) as any as S.Schema<CreateCheckoutConfigurationResponse>,
+  input: __S(12, __c1, 4) as any as S.Schema<CreateCheckoutConfigurationRequest>,
+  output: __S(19, __c2, 3) as any as S.Schema<CreateCheckoutConfigurationResponse>,
   errors: [Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -813,8 +830,8 @@ export const deleteCheckoutConfiguration: API.OperationMethod<
   DeleteCheckoutConfigurationError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<DeleteCheckoutConfigurationRequest>,
-  output: __S(13, __c3, 1) as any as S.Schema<DeleteCheckoutConfigurationResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<DeleteCheckoutConfigurationRequest>,
+  output: __S(25, __c3, 1) as any as S.Schema<DeleteCheckoutConfigurationResponse>,
   errors: [NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -831,8 +848,8 @@ export const getCheckoutConfiguration: API.OperationMethod<
   GetCheckoutConfigurationError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<GetCheckoutConfigurationRequest>,
-  output: __S(11, __c2, 3) as any as S.Schema<GetCheckoutConfigurationResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<GetCheckoutConfigurationRequest>,
+  output: __S(19, __c2, 3) as any as S.Schema<GetCheckoutConfigurationResponse>,
   errors: [NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -851,8 +868,8 @@ export const listCheckoutConfigurations: API.PaginatedOperationMethod<
   ListCheckoutConfigurationsResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(20, __c5, 0) as any as S.Schema<ListCheckoutConfigurationsRequest>,
-    output: __S(23, __c5, 3) as any as S.Schema<ListCheckoutConfigurationsResponse>,
+    input: __S(40, __c5, 0) as any as S.Schema<ListCheckoutConfigurationsRequest>,
+    output: __S(43, __c5, 3) as any as S.Schema<ListCheckoutConfigurationsResponse>,
     errors: [BadRequest],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -893,16 +910,25 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          disabled: S.optional(__S(4, __c1, 0)),
-          enabled: S.optional(__S(4, __c1, 0)),
+          background_color: S.optional(S.NullOr(S.String)),
+          border_style: S.optional(S.NullOr(S.String)),
+          button_color: S.optional(S.NullOr(S.String)),
+          font_family: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CreateCheckoutConfigurationRequestCheckoutStyling" });
+    case 1:
+      return S.Array(S.String);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          disabled: S.optional(__S(9, __c1, 1)),
+          enabled: S.optional(__S(9, __c1, 1)),
           include_platform_defaults: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CreateCheckoutConfigurationRequestPaymentMethodConfiguration" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           account_id: S.optional(S.NullOr(S.String)),
@@ -916,7 +942,7 @@ function __c1(j: number): any {
           initial_price: S.optional(S.NullOr(S.Number)),
           metadata: S.optional(S.NullOr(S.Unknown)),
           override_tax_type: S.optional(S.NullOr(S.String)),
-          payment_method_configuration: S.optional(S.NullOr(__S(5, __c1, 1))),
+          payment_method_configuration: S.optional(S.NullOr(__S(10, __c1, 2))),
           product_id: S.optional(S.NullOr(S.String)),
           release_method: S.optional(S.NullOr(S.String)),
           renewal_price: S.optional(S.NullOr(S.Number)),
@@ -928,18 +954,19 @@ function __c1(j: number): any {
           visibility: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CreateCheckoutConfigurationRequestVariant" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           account_id: S.optional(S.String),
           affiliate_code: S.optional(S.NullOr(S.String)),
+          checkout_styling: S.optional(S.NullOr(__S(8, __c1, 0))),
           currency: S.optional(S.NullOr(S.String)),
           metadata: S.optional(S.NullOr(S.Unknown)),
           mode: S.optional(S.String),
-          payment_method_configuration: S.optional(S.NullOr(__S(5, __c1, 1))),
+          payment_method_configuration: S.optional(S.NullOr(__S(10, __c1, 2))),
           redirect_url: S.optional(S.NullOr(S.String)),
           three_ds_level: S.optional(S.NullOr(S.String)),
-          variant: S.optional(S.NullOr(__S(6, __c1, 2))),
+          variant: S.optional(S.NullOr(__S(11, __c1, 3))),
           variant_id: S.optional(S.NullOr(S.String)),
           idempotency_key: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
@@ -955,8 +982,8 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          disabled: S.optional(__S(8, __c2, 0)),
-          enabled: S.optional(__S(8, __c2, 0)),
+          disabled: S.optional(__S(16, __c2, 0)),
+          enabled: S.optional(__S(16, __c2, 0)),
           include_platform_defaults: S.optional(S.Boolean),
         }),
       ).annotate({
@@ -986,16 +1013,16 @@ function __c2(j: number): any {
           affiliate_code: S.optional(S.NullOr(S.String)),
           created_at: S.String,
           currency: S.optional(S.NullOr(S.String)),
-          effective_payment_method_configuration: S.optional(S.NullOr(__S(9, __c2, 1))),
+          effective_payment_method_configuration: S.optional(S.NullOr(__S(17, __c2, 1))),
           id: S.String,
           metadata: S.optional(S.NullOr(S.Unknown)),
           mode: S.String,
-          payment_method_configuration: S.optional(S.NullOr(__S(9, __c2, 1))),
+          payment_method_configuration: S.optional(S.NullOr(__S(17, __c2, 1))),
           purchase_url: S.optional(S.NullOr(S.String)),
           redirect_url: S.optional(S.NullOr(S.String)),
           three_ds_level: S.optional(S.NullOr(S.String)),
           updated_at: S.String,
-          variant: S.optional(S.NullOr(__S(10, __c2, 2))),
+          variant: S.optional(S.NullOr(__S(18, __c2, 2))),
         }),
       ).annotate({ identifier: "CreateCheckoutConfigurationResponse" });
   }
@@ -1043,7 +1070,7 @@ function __c5(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/checkout_configurations", code: 200 })),
       ).annotate({ identifier: "ListCheckoutConfigurationsRequest" });
     case 1:
-      return S.Array(__S(11, __c2, 3));
+      return S.Array(__S(19, __c2, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1056,8 +1083,8 @@ function __c5(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(21, __c5, 1),
-          page_info: __S(22, __c5, 2),
+          data: __S(41, __c5, 1),
+          page_info: __S(42, __c5, 2),
         }),
       ).annotate({ identifier: "ListCheckoutConfigurationsResponse" });
   }

@@ -587,6 +587,8 @@ export interface CreateLogsAlertRequest {
   labels?: CreateLogsAlertRequestLabelsMap | undefined;
   /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. Notifications show annotations. Only an alert the alerts platform evaluates can have annotations. Any other alert reads as empty and rejects a value. Omit it on update to keep the current annotations. A value replaces all of them. */
   annotations?: CreateLogsAlertRequestAnnotationsMap | undefined;
+  /** Whether the alert's destinations get a message when the alert resolves. Incident destinations such as PagerDuty always get the resolve, so their incidents close. Only an alert the alerts platform evaluates can turn it off. Any other alert reads as true and rejects false. Omit it on update to keep the current value. */
+  send_resolved?: boolean | undefined;
 }
 /** * `not_firing` - Not firing * `firing` - Firing * `pending_resolve` - Pending resolve * `errored` - Errored * `snoozed` - Snoozed * `broken` - Broken */
 export type LogsAlertConfigurationStateEnum =
@@ -616,6 +618,8 @@ export type LogsAlertConfigurationDestinationTypesList = Array<LogsAlertDestinat
 export type LogsAlertConfigurationLabelsMap = { [key: string]: string | undefined };
 /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. Notifications show annotations. Only an alert the alerts platform evaluates can have annotations. Any other alert reads as empty and rejects a value. Omit it on update to keep the current annotations. A value replaces all of them. */
 export type LogsAlertConfigurationAnnotationsMap = { [key: string]: string | undefined };
+/** When each infrastructure-as-code client last read or changed this alert, keyed by client name, such as `terraform`. A Terraform run reads every alert it manages, so a recent time means Terraform still manages the alert. Empty when no such client has read or changed it. A Terraform provider older than 1.1.6 also stamps an alert when a plan imports it, even if nobody applies that import. */
+export type LogsAlertConfigurationManagedViaMap = { [key: string]: string | undefined };
 /** * `human` - Human * `service_account` - Service account */
 export type UserTypeEnum = "human" | "service_account";
 export type UserBasicHedgehogConfigMap = { [key: string]: unknown | undefined };
@@ -694,6 +698,10 @@ export interface LogsAlertConfiguration {
   labels?: LogsAlertConfigurationLabelsMap | undefined;
   /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. Notifications show annotations. Only an alert the alerts platform evaluates can have annotations. Any other alert reads as empty and rejects a value. Omit it on update to keep the current annotations. A value replaces all of them. */
   annotations?: LogsAlertConfigurationAnnotationsMap | undefined;
+  /** Whether the alert's destinations get a message when the alert resolves. Incident destinations such as PagerDuty always get the resolve, so their incidents close. Only an alert the alerts platform evaluates can turn it off. Any other alert reads as true and rejects false. Omit it on update to keep the current value. */
+  send_resolved?: boolean | undefined;
+  /** When each infrastructure-as-code client last read or changed this alert, keyed by client name, such as `terraform`. A Terraform run reads every alert it manages, so a recent time means Terraform still manages the alert. Empty when no such client has read or changed it. A Terraform provider older than 1.1.6 also stamps an alert when a plan imports it, even if nobody applies that import. */
+  managed_via: LogsAlertConfigurationManagedViaMap;
   /** Whether the alerts platform evaluates this alert and sends its notifications. Only such an alert can set labels, annotations, or a grouping other than single. */
   platform_owned: boolean;
   /** When the alert was first enabled. Null means the alert is still in draft state. */
@@ -2358,6 +2366,8 @@ export type LogsAlertConfigurationDetailDestinationTypesList = Array<LogsAlertDe
 export type LogsAlertConfigurationDetailLabelsMap = { [key: string]: string | undefined };
 /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. Notifications show annotations. Only an alert the alerts platform evaluates can have annotations. Any other alert reads as empty and rejects a value. Omit it on update to keep the current annotations. A value replaces all of them. */
 export type LogsAlertConfigurationDetailAnnotationsMap = { [key: string]: string | undefined };
+/** When each infrastructure-as-code client last read or changed this alert, keyed by client name, such as `terraform`. A Terraform run reads every alert it manages, so a recent time means Terraform still manages the alert. Empty when no such client has read or changed it. A Terraform provider older than 1.1.6 also stamps an alert when a plan imports it, even if nobody applies that import. */
+export type LogsAlertConfigurationDetailManagedViaMap = { [key: string]: string | undefined };
 /** The HogFunction IDs that delete this destination as a group. A destination moved off HogFunctions keeps the IDs it had, though those HogFunctions are deleted. */
 export type LogsAlertDestinationConfigHogFunctionIdsList = Array<string>;
 export interface LogsAlertDestinationConfig {
@@ -2436,6 +2446,10 @@ export interface LogsAlertConfigurationDetail {
   labels?: LogsAlertConfigurationDetailLabelsMap | undefined;
   /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. Notifications show annotations. Only an alert the alerts platform evaluates can have annotations. Any other alert reads as empty and rejects a value. Omit it on update to keep the current annotations. A value replaces all of them. */
   annotations?: LogsAlertConfigurationDetailAnnotationsMap | undefined;
+  /** Whether the alert's destinations get a message when the alert resolves. Incident destinations such as PagerDuty always get the resolve, so their incidents close. Only an alert the alerts platform evaluates can turn it off. Any other alert reads as true and rejects false. Omit it on update to keep the current value. */
+  send_resolved?: boolean | undefined;
+  /** When each infrastructure-as-code client last read or changed this alert, keyed by client name, such as `terraform`. A Terraform run reads every alert it manages, so a recent time means Terraform still manages the alert. Empty when no such client has read or changed it. A Terraform provider older than 1.1.6 also stamps an alert when a plan imports it, even if nobody applies that import. */
+  managed_via: LogsAlertConfigurationDetailManagedViaMap;
   /** Whether the alerts platform evaluates this alert and sends its notifications. Only such an alert can set labels, annotations, or a grouping other than single. */
   platform_owned: boolean;
   /** When the alert was first enabled. Null means the alert is still in draft state. */
@@ -2803,6 +2817,8 @@ export interface UpdateLogsAlertRequest {
   labels?: UpdateLogsAlertRequestLabelsMap | undefined;
   /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. Notifications show annotations. Only an alert the alerts platform evaluates can have annotations. Any other alert reads as empty and rejects a value. Omit it on update to keep the current annotations. A value replaces all of them. */
   annotations?: UpdateLogsAlertRequestAnnotationsMap | undefined;
+  /** Whether the alert's destinations get a message when the alert resolves. Incident destinations such as PagerDuty always get the resolve, so their incidents close. Only an alert the alerts platform evaluates can turn it off. Any other alert reads as true and rejects false. Omit it on update to keep the current value. */
+  send_resolved?: boolean | undefined;
 }
 /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. Alert routes match on labels to send the alert to shared receivers. Only an alert the alerts platform evaluates can have labels. Any other alert reads as empty and rejects a value. Omit it on update to keep the current labels. A value replaces all of them. */
 export type UpdateLogsAlertsPartialRequestLabelsMap = { [key: string]: string | undefined };
@@ -2841,6 +2857,8 @@ export interface UpdateLogsAlertsPartialRequest {
   labels?: UpdateLogsAlertsPartialRequestLabelsMap | undefined;
   /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. Notifications show annotations. Only an alert the alerts platform evaluates can have annotations. Any other alert reads as empty and rejects a value. Omit it on update to keep the current annotations. A value replaces all of them. */
   annotations?: UpdateLogsAlertsPartialRequestAnnotationsMap | undefined;
+  /** Whether the alert's destinations get a message when the alert resolves. Incident destinations such as PagerDuty always get the resolve, so their incidents close. Only an alert the alerts platform evaluates can turn it off. Any other alert reads as true and rejects false. Omit it on update to keep the current value. */
+  send_resolved?: boolean | undefined;
 }
 /** Up to 5 dimension keys; each distinct value combination becomes its own metric series. For `source=logs` rules allowed: service_name, severity_text, event_name; for `source=spans` rules allowed: service_name, name, status_code, kind; for either, map keys prefixed with `attributes.` / `resource_attributes.`. Avoid high-cardinality keys (user IDs, request IDs) -- excess series are dropped at ingestion. For `source=spans` rules, note that `name` is high-cardinality on poorly instrumented services (route params or SQL fragments in the span name), so grouping by `name` can overflow the per-rule series cap on its own. */
 export type UpdateLogsMetricRuleRequestGroupByList = Array<string>;
@@ -5309,6 +5327,8 @@ function __c34(j: number): any {
           grouping: S.optional(__S(771, __c48, 3)),
           labels: S.optional(__S(736, __c46, 0)),
           annotations: S.optional(__S(736, __c46, 0)),
+          send_resolved: S.optional(S.Boolean),
+          managed_via: __S(736, __c46, 0),
           platform_owned: S.Boolean,
           first_enabled_at: S.NullOr(S.String),
           created_at: S.String,
@@ -5529,6 +5549,7 @@ function __c44(j: number): any {
           grouping: S.optional(__S(771, __c48, 3)),
           labels: S.optional(__S(736, __c46, 0)),
           annotations: S.optional(__S(736, __c46, 0)),
+          send_resolved: S.optional(S.Boolean),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/projects/{project_id}/logs/alerts/", code: 200 }),
         ),
@@ -5634,6 +5655,8 @@ function __c49(j: number): any {
           grouping: S.optional(__S(771, __c48, 3)),
           labels: S.optional(__S(736, __c46, 0)),
           annotations: S.optional(__S(736, __c46, 0)),
+          send_resolved: S.optional(S.Boolean),
+          managed_via: __S(736, __c46, 0),
           platform_owned: S.Boolean,
           first_enabled_at: S.optional(S.NullOr(S.String)),
           created_at: S.optional(S.String),
@@ -6072,6 +6095,7 @@ function __c70(j: number): any {
           grouping: S.optional(__S(771, __c48, 3)),
           labels: S.optional(__S(736, __c46, 0)),
           annotations: S.optional(__S(736, __c46, 0)),
+          send_resolved: S.optional(S.Boolean),
         }).pipe(
           T.Http({ method: "PUT", uri: "/api/projects/{project_id}/logs/alerts/{id}/", code: 200 }),
         ),
@@ -6099,6 +6123,7 @@ function __c71(j: number): any {
           grouping: S.optional(__S(771, __c48, 3)),
           labels: S.optional(__S(736, __c46, 0)),
           annotations: S.optional(__S(736, __c46, 0)),
+          send_resolved: S.optional(S.Boolean),
         }).pipe(
           T.Http({
             method: "PATCH",

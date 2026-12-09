@@ -599,16 +599,28 @@ export interface ListProductsRequest {
   /** Sort order for products in the response. */
   order_by?: ListProductsRequestOrderBy | (string & {}) | undefined;
 }
+/** List of resource types of the product in Mimir/Loki. */
 export type ProductResourceTypesList = Array<string>;
+/** List of available_metrics for this product. */
+export type ProductAvailableMetricsList = Array<string>;
 export interface Product {
+  /** Name of the product. */
   name?: string | undefined;
+  /** Display name of the product. */
   display_name?: string | undefined;
+  /** Name of the family the product belongs to. */
   family_name?: string | undefined;
+  /** List of resource types of the product in Mimir/Loki. */
   resource_types?: ProductResourceTypesList | undefined;
+  /** List of available_metrics for this product. */
+  available_metrics?: ProductAvailableMetricsList | undefined;
 }
+/** List of Scaleway products that send metrics and/or logs to Cockpit. */
 export type ListProductsResponseProductsListList = Array<Product>;
 export interface ListProductsResponse {
+  /** List of Scaleway products that send metrics and/or logs to Cockpit. */
   products_list: ListProductsResponseProductsListList;
+  /** Total count of products matching the request. */
   total_count?: number | undefined;
 }
 export type ListTokensRequestRegion = "fr-par" | "nl-ams" | "pl-waw" | "it-mil";
@@ -1143,7 +1155,7 @@ export const listExporters: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListProductsError = ScalewayOpError;
-/** List Scaleway products List all Scaleway products that send metrics and/or logs to Cockpit. Note that all of those products send at least metrics, but only a subset send logs to Cockpit. For more information, see https://www.scaleway.com/en/docs/cockpit/reference-content/cockpit-product-integration/. */
+/** List Scaleway products List all Scaleway products that send metrics and/or logs to Cockpit. Note that all of those products send at least metrics, but only a subset send logs to Cockpit. The response also returns the list of metric names available for each product. For more information, see https://www.scaleway.com/en/docs/cockpit/reference-content/cockpit-product-integration/. */
 export const listProducts: API.PaginatedOperationMethod<
   ListProductsRequest,
   ListProductsResponse,
@@ -1861,6 +1873,7 @@ function __c22(j: number): any {
           display_name: S.optional(S.String),
           family_name: S.optional(S.String),
           resource_types: S.optional(__S(144, __c18, 0)),
+          available_metrics: S.optional(__S(144, __c18, 0)),
         }),
       ).annotate({ identifier: "Product" });
     case 2:

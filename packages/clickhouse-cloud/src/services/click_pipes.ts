@@ -306,6 +306,8 @@ export interface ClickPipePostPubSubServiceAccountSource {
   enableOrdering?: boolean | null | undefined;
   /** Acknowledgement deadline for messages, in seconds. Must be between 10 and 600. */
   ackDeadline?: number | null | undefined;
+  /** Enable exactly-once delivery. Guarantees every Pub/Sub message is inserted exactly once across restarts and redeliveries. Cannot be combined with enableOrdering. Can only be set at pipe creation. In private preview -- contact support to enable this feature for your organization. */
+  exactlyOnce?: boolean | undefined;
   serviceAccountKey: ServiceAccount;
 }
 /** Format of messages in the Pub/Sub topic. GCP Pub/Sub ClickPipes are in private preview -- contact support to enable this feature for your organization. */
@@ -334,6 +336,8 @@ export interface ClickPipePostPubSubWorkloadIdentitySource {
   enableOrdering?: boolean | null | undefined;
   /** Acknowledgement deadline for messages, in seconds. Must be between 10 and 600. */
   ackDeadline?: number | null | undefined;
+  /** Enable exactly-once delivery. Guarantees every Pub/Sub message is inserted exactly once across restarts and redeliveries. Cannot be combined with enableOrdering. Can only be set at pipe creation. In private preview -- contact support to enable this feature for your organization. */
+  exactlyOnce?: boolean | undefined;
 }
 export type ClickPipePostPubSubSource =
   | ClickPipePostPubSubServiceAccountSource
@@ -799,8 +803,6 @@ export type CreateClickPipeRequestFieldMappingsList = Array<ClickPipeFieldMappin
 export interface ClickPipeScaling {
   /** Desired number of replicas. Only for scalable pipes. */
   replicas?: number | undefined;
-  /** DEPRECATED. Use the `object_storage_concurrency` pipe setting instead. Desired number of concurrency. Only for S3 pipes. If set to 0, concurrency is auto-scaled based on the cluster memory. */
-  concurrency?: number | undefined;
   /** CPU in millicores for each replica. Only for streaming pipes. */
   replicaCpuMillicores?: number | undefined;
   /** Memory in GB for each replica. Only for streaming pipes. */
@@ -1054,6 +1056,8 @@ export interface ClickPipePubSubSource {
   enableOrdering?: boolean | null | undefined;
   /** Acknowledgement deadline for messages, in seconds. Must be between 10 and 600. */
   ackDeadline?: number | null | undefined;
+  /** Enable exactly-once delivery. Guarantees every Pub/Sub message is inserted exactly once across restarts and redeliveries. Cannot be combined with enableOrdering. Can only be set at pipe creation. In private preview -- contact support to enable this feature for your organization. */
+  exactlyOnce?: boolean | undefined;
 }
 /** Type of the Postgres source. Defaults to "postgres" if not specified. */
 export type ClickPipePostgresSourceType =
@@ -1882,8 +1886,6 @@ export interface UpdateClickPipeScalingRequest {
   clickPipeId: string;
   /** Number of replicas to scale to. Use to scale Kafka pipes. */
   replicas?: number | undefined;
-  /** DEPRECATED. Use the `object_storage_concurrency` pipe setting instead. Number of concurrency to scale to. Only for S3 pipes. */
-  concurrency?: number | undefined;
   /** CPU in millicores for each replica. Use to scale streaming pipes. */
   replicaCpuMillicores?: number | undefined;
   /** Memory in GB for each replica. Use to scale streaming pipes. */
@@ -2219,7 +2221,7 @@ export const updateClickPipeSettings: API.OperationMethod<
 }));
 
 export type UpdateClickPipeStateError = ClickHouseCloudOpError;
-/** Update ClickPipe state Start, stop or resync ClickPipe. Stopping a ClickPipe will stop the ingestion process from any state. Starting is allowed for ClickPipes in the "Stopped" state or with a "Failed" state. Resyncing is only for Postgres and MySQL pipes and can be done from any state. */
+/** Update ClickPipe state Start, stop or resync ClickPipe. Stopping a ClickPipe will stop the ingestion process from any state. Starting is allowed for ClickPipes in the "Stopped" state or with a "Failed" state. Resyncing is only for Postgres and MySQL pipes and can be done from any state. Resyncing also requires database access to the service; starting and stopping do not. */
 export const updateClickPipeState: API.OperationMethod<
   UpdateClickPipeStateRequest,
   ClickPipe,
@@ -2340,6 +2342,7 @@ function __c0(j: number): any {
           filter: S.optional(S.NullOr(S.String)),
           enableOrdering: S.optional(S.NullOr(S.Boolean)),
           ackDeadline: S.optional(S.NullOr(S.Number)),
+          exactlyOnce: S.optional(S.Boolean),
           serviceAccountKey: __S(69, __c2, 5),
         }),
       ).annotate({ identifier: "ClickPipePostPubSubServiceAccountSource" });
@@ -2591,6 +2594,7 @@ function __c4(j: number): any {
           filter: S.optional(S.NullOr(S.String)),
           enableOrdering: S.optional(S.NullOr(S.Boolean)),
           ackDeadline: S.optional(S.NullOr(S.Number)),
+          exactlyOnce: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ClickPipePostPubSubWorkloadIdentitySource" });
     case 4:
@@ -2782,7 +2786,6 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           replicas: S.optional(S.Number),
-          concurrency: S.optional(S.Number),
           replicaCpuMillicores: S.optional(S.Number),
           replicaMemoryGb: S.optional(S.Number),
         }),
@@ -3297,7 +3300,6 @@ function __c11(j: number): any {
           serviceId: S.String.pipe(T.Label()),
           clickPipeId: S.String.pipe(T.Label()),
           replicas: S.optional(S.Number),
-          concurrency: S.optional(S.Number),
           replicaCpuMillicores: S.optional(S.Number),
           replicaMemoryGb: S.optional(S.Number),
         }).pipe(

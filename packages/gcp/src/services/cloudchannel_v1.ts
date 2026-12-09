@@ -97,25 +97,25 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface GoogleRpcStatus {
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface GoogleLongrunningOperation {
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: GoogleRpcStatus | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
 }
 /** Request message for CloudChannelService.CancelEntitlement. */
 export type GoogleCloudChannelV1CancelEntitlementRequest =
@@ -142,10 +142,10 @@ export interface GoogleCloudChannelV1Value {
   boolValue?: boolean | undefined;
   /** Represents an int64 value. */
   int64Value?: string | undefined;
-  /** Represents a double value. */
-  doubleValue?: number | undefined;
   /** Represents a string value. */
   stringValue?: string | undefined;
+  /** Represents a double value. */
+  doubleValue?: number | undefined;
 }
 /** Definition for extended entitlement parameters. */
 export interface GoogleCloudChannelV1Parameter {
@@ -159,18 +159,18 @@ export interface GoogleCloudChannelV1Parameter {
 export type GoogleCloudChannelV1ParameterList = Array<GoogleCloudChannelV1Parameter>;
 /** Request message for CloudChannelService.ChangeOffer. */
 export interface GoogleCloudChannelV1ChangeOfferRequest {
-  /** Optional. Price reference ID for the offer. Only for offers that require additional price information. Used to guarantee that the pricing is consistent between quoting the offer and placing the order. */
-  priceReferenceId?: string | undefined;
-  /** Optional. Parameters needed to purchase the Offer. To view the available Parameters refer to the Offer.parameter_definitions from the desired offer. */
-  parameters?: GoogleCloudChannelV1ParameterList | undefined;
   /** Optional. You can specify an optional unique request ID, and if you need to retry your request, the server will know to ignore the request if it's complete. For example, you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if it received the original operation with the same request ID. If it did, it will ignore the second request. The request ID must be a valid [UUID](https://tools.ietf.org/html/rfc4122) with the exception that zero UUID is not supported (`00000000-0000-0000-0000-000000000000`). */
   requestId?: string | undefined;
   /** Required. New Offer. Format: accounts/{account_id}/offers/{offer_id}. */
   offer?: string | undefined;
-  /** Optional. The billing account resource name that is used to pay for this entitlement when setting up billing on a trial subscription. This field is only relevant for multi-currency accounts. It should be left empty for single currency accounts. */
-  billingAccount?: string | undefined;
+  /** Optional. Parameters needed to purchase the Offer. To view the available Parameters refer to the Offer.parameter_definitions from the desired offer. */
+  parameters?: GoogleCloudChannelV1ParameterList | undefined;
   /** Optional. Purchase order id provided by the reseller. */
   purchaseOrderId?: string | undefined;
+  /** Optional. The billing account resource name that is used to pay for this entitlement when setting up billing on a trial subscription. This field is only relevant for multi-currency accounts. It should be left empty for single currency accounts. */
+  billingAccount?: string | undefined;
+  /** Optional. Price reference ID for the offer. Only for offers that require additional price information. Used to guarantee that the pricing is consistent between quoting the offer and placing the order. */
+  priceReferenceId?: string | undefined;
 }
 export interface ChangeOfferAccountsCustomersEntitlementsRequest extends GoogleCloudChannelV1ChangeOfferRequest {
   /** Required. The resource name of the entitlement to update. Name uses the format: accounts/{account_id}/customers/{customer_id}/entitlements/{entitlement_id} */
@@ -178,16 +178,28 @@ export interface ChangeOfferAccountsCustomersEntitlementsRequest extends GoogleC
 }
 /** Request message for CloudChannelService.ChangeParameters. */
 export interface GoogleCloudChannelV1ChangeParametersRequest {
+  /** Required. Entitlement parameters to update. You can only change editable parameters. To view the available Parameters for a request, refer to the Offer.parameter_definitions from the desired offer. */
+  parameters?: GoogleCloudChannelV1ParameterList | undefined;
   /** Optional. You can specify an optional unique request ID, and if you need to retry your request, the server will know to ignore the request if it's complete. For example, you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if it received the original operation with the same request ID. If it did, it will ignore the second request. The request ID must be a valid [UUID](https://tools.ietf.org/html/rfc4122) with the exception that zero UUID is not supported (`00000000-0000-0000-0000-000000000000`). */
   requestId?: string | undefined;
   /** Optional. Purchase order ID provided by the reseller. */
   purchaseOrderId?: string | undefined;
-  /** Required. Entitlement parameters to update. You can only change editable parameters. To view the available Parameters for a request, refer to the Offer.parameter_definitions from the desired offer. */
-  parameters?: GoogleCloudChannelV1ParameterList | undefined;
 }
 export interface ChangeParametersAccountsCustomersEntitlementsRequest extends GoogleCloudChannelV1ChangeParametersRequest {
   /** Required. The name of the entitlement to update. Name uses the format: accounts/{account_id}/customers/{customer_id}/entitlements/{entitlement_id} */
   name: string;
+}
+export type GoogleCloudChannelV1PeriodPeriodTypeEnum =
+  | "PERIOD_TYPE_UNSPECIFIED"
+  | "DAY"
+  | "MONTH"
+  | "YEAR";
+/** Represents period in days/months/years. */
+export interface GoogleCloudChannelV1Period {
+  /** Total duration of Period Type defined. */
+  duration?: number | undefined;
+  /** Period Type. */
+  periodType?: GoogleCloudChannelV1PeriodPeriodTypeEnum | (string & {}) | undefined;
 }
 export type GoogleCloudChannelV1RenewalSettingsPaymentPlanEnum =
   | "PAYMENT_PLAN_UNSPECIFIED"
@@ -196,28 +208,16 @@ export type GoogleCloudChannelV1RenewalSettingsPaymentPlanEnum =
   | "FREE"
   | "TRIAL"
   | "OFFLINE";
-export type GoogleCloudChannelV1PeriodPeriodTypeEnum =
-  | "PERIOD_TYPE_UNSPECIFIED"
-  | "DAY"
-  | "MONTH"
-  | "YEAR";
-/** Represents period in days/months/years. */
-export interface GoogleCloudChannelV1Period {
-  /** Period Type. */
-  periodType?: GoogleCloudChannelV1PeriodPeriodTypeEnum | (string & {}) | undefined;
-  /** Total duration of Period Type defined. */
-  duration?: number | undefined;
-}
 /** Renewal settings for renewable Offers. */
 export interface GoogleCloudChannelV1RenewalSettings {
-  /** Describes how a reseller will be billed. */
-  paymentPlan?: GoogleCloudChannelV1RenewalSettingsPaymentPlanEnum | (string & {}) | undefined;
   /** Describes how frequently the reseller will be billed, such as once per month. */
   paymentCycle?: GoogleCloudChannelV1Period | undefined;
-  /** If true and enable_renewal = true, the unit (for example seats or licenses) will be set to the number of active units at renewal time. */
-  resizeUnitCount?: boolean | undefined;
+  /** Describes how a reseller will be billed. */
+  paymentPlan?: GoogleCloudChannelV1RenewalSettingsPaymentPlanEnum | (string & {}) | undefined;
   /** If false, the plan will be completed at the end date. */
   enableRenewal?: boolean | undefined;
+  /** If true and enable_renewal = true, the unit (for example seats or licenses) will be set to the number of active units at renewal time. */
+  resizeUnitCount?: boolean | undefined;
 }
 /** Request message for CloudChannelService.ChangeRenewalSettings. */
 export interface GoogleCloudChannelV1ChangeRenewalSettingsRequest {
@@ -247,18 +247,18 @@ export type GoogleCloudChannelV1CloudIdentityCustomerAccountCustomerTypeEnum =
   | "TEAM";
 /** Entity representing a Cloud Identity account that may be associated with a Channel Services API partner. */
 export interface GoogleCloudChannelV1CloudIdentityCustomerAccount {
-  /** If existing = true, the Cloud Identity ID of the customer. */
-  customerCloudIdentityId?: string | undefined;
-  /** If existing = true, the type of the customer. */
-  customerType?: GoogleCloudChannelV1CloudIdentityCustomerAccountCustomerTypeEnum | undefined;
   /** If owned = true, the name of the customer that owns the Cloud Identity account. Customer_name uses the format: accounts/{account_id}/customers/{customer_id} */
   customerName?: string | undefined;
-  /** Returns true if a Cloud Identity account exists for a specific domain. */
-  existing?: boolean | undefined;
-  /** Returns true if the Cloud Identity account is associated with a customer of the Channel Services partner (with active subscriptions or purchase consents). */
-  owned?: boolean | undefined;
+  /** If existing = true, the type of the customer. */
+  customerType?: GoogleCloudChannelV1CloudIdentityCustomerAccountCustomerTypeEnum | undefined;
   /** If existing = true, and is 2-tier customer, the channel partner of the customer. */
   channelPartnerCloudIdentityId?: string | undefined;
+  /** If existing = true, the Cloud Identity ID of the customer. */
+  customerCloudIdentityId?: string | undefined;
+  /** Returns true if the Cloud Identity account is associated with a customer of the Channel Services partner (with active subscriptions or purchase consents). */
+  owned?: boolean | undefined;
+  /** Returns true if a Cloud Identity account exists for a specific domain. */
+  existing?: boolean | undefined;
 }
 export type GoogleCloudChannelV1CloudIdentityCustomerAccountList =
   Array<GoogleCloudChannelV1CloudIdentityCustomerAccount>;
@@ -267,20 +267,10 @@ export interface GoogleCloudChannelV1CheckCloudIdentityAccountsExistResponse {
   /** The Cloud Identity accounts associated with the domain. */
   cloudIdentityAccounts?: GoogleCloudChannelV1CloudIdentityCustomerAccountList | undefined;
 }
-export type GoogleCloudChannelV1ChannelPartnerLinkLinkStateEnum =
-  | "CHANNEL_PARTNER_LINK_STATE_UNSPECIFIED"
-  | "INVITED"
-  | "ACTIVE"
-  | "REVOKED"
-  | "SUSPENDED";
 export type GoogleCloudChannelV1CloudIdentityInfoCustomerTypeEnum =
   | "CUSTOMER_TYPE_UNSPECIFIED"
   | "DOMAIN"
   | "TEAM";
-export type GoogleCloudChannelV1EduDataInstituteTypeEnum =
-  | "INSTITUTE_TYPE_UNSPECIFIED"
-  | "K12"
-  | "UNIVERSITY";
 export type GoogleCloudChannelV1EduDataInstituteSizeEnum =
   | "INSTITUTE_SIZE_UNSPECIFIED"
   | "SIZE_1_100"
@@ -290,66 +280,85 @@ export type GoogleCloudChannelV1EduDataInstituteSizeEnum =
   | "SIZE_2001_5000"
   | "SIZE_5001_10000"
   | "SIZE_10001_OR_MORE";
+export type GoogleCloudChannelV1EduDataInstituteTypeEnum =
+  | "INSTITUTE_TYPE_UNSPECIFIED"
+  | "K12"
+  | "UNIVERSITY";
 /** Required Edu Attributes */
 export interface GoogleCloudChannelV1EduData {
+  /** Size of the institute. */
+  instituteSize?: GoogleCloudChannelV1EduDataInstituteSizeEnum | (string & {}) | undefined;
   /** Web address for the edu customer's institution. */
   website?: string | undefined;
   /** Designated institute type of customer. */
   instituteType?: GoogleCloudChannelV1EduDataInstituteTypeEnum | (string & {}) | undefined;
-  /** Size of the institute. */
-  instituteSize?: GoogleCloudChannelV1EduDataInstituteSizeEnum | (string & {}) | undefined;
 }
 /** Cloud Identity information for the Cloud Channel Customer. */
 export interface GoogleCloudChannelV1CloudIdentityInfo {
-  /** Language code. */
-  languageCode?: string | undefined;
-  /** The alternate email. */
-  alternateEmail?: string | undefined;
   /** Phone number associated with the Cloud Identity. */
   phoneNumber?: string | undefined;
-  /** CustomerType indicates verification type needed for using services. */
-  customerType?: GoogleCloudChannelV1CloudIdentityInfoCustomerTypeEnum | (string & {}) | undefined;
+  /** The alternate email. */
+  alternateEmail?: string | undefined;
   /** Output only. URI of Customer's Admin console dashboard. */
   adminConsoleUri?: string | undefined;
+  /** CustomerType indicates verification type needed for using services. */
+  customerType?: GoogleCloudChannelV1CloudIdentityInfoCustomerTypeEnum | (string & {}) | undefined;
   /** Edu information about the customer. */
   eduData?: GoogleCloudChannelV1EduData | undefined;
-  /** Output only. Whether the domain is verified. This field is not returned for a Customer's cloud_identity_info resource. Partners can use the domains.get() method of the Workspace SDK's Directory API, or listen to the PRIMARY_DOMAIN_VERIFIED Pub/Sub event in to track domain verification of their resolve Workspace customers. */
-  isDomainVerified?: boolean | undefined;
   /** Output only. The primary domain name. */
   primaryDomain?: string | undefined;
+  /** Output only. Whether the domain is verified. This field is not returned for a Customer's cloud_identity_info resource. Partners can use the domains.get() method of the Workspace SDK's Directory API, or listen to the PRIMARY_DOMAIN_VERIFIED Pub/Sub event in to track domain verification of their resolve Workspace customers. */
+  isDomainVerified?: boolean | undefined;
+  /** Language code. */
+  languageCode?: string | undefined;
 }
+export type GoogleCloudChannelV1ChannelPartnerLinkLinkStateEnum =
+  | "CHANNEL_PARTNER_LINK_STATE_UNSPECIFIED"
+  | "INVITED"
+  | "ACTIVE"
+  | "REVOKED"
+  | "SUSPENDED";
 /** Entity representing a link between distributors and their indirect resellers in an n-tier resale channel. */
 export interface GoogleCloudChannelV1ChannelPartnerLink {
-  /** Required. State of the channel partner link. */
-  linkState?: GoogleCloudChannelV1ChannelPartnerLinkLinkStateEnum | (string & {}) | undefined;
-  /** Output only. Timestamp of when the channel partner link is updated. */
-  updateTime?: string | undefined;
-  /** Output only. Timestamp of when the channel partner link is created. */
-  createTime?: string | undefined;
+  /** Output only. Cloud Identity info of the channel partner (IR). */
+  channelPartnerCloudIdentityInfo?: GoogleCloudChannelV1CloudIdentityInfo | undefined;
+  /** Output only. Resource name for the channel partner link, in the format accounts/{account_id}/channelPartnerLinks/{id}. */
+  name?: string | undefined;
+  /** Required. Cloud Identity ID of the linked reseller. */
+  resellerCloudIdentityId?: string | undefined;
   /** Output only. Public identifier that a customer must use to generate a transfer token to move to this distributor-reseller combination. */
   publicId?: string | undefined;
   /** Output only. URI of the web page where partner accepts the link invitation. */
   inviteLinkUri?: string | undefined;
-  /** Output only. Cloud Identity info of the channel partner (IR). */
-  channelPartnerCloudIdentityInfo?: GoogleCloudChannelV1CloudIdentityInfo | undefined;
-  /** Required. Cloud Identity ID of the linked reseller. */
-  resellerCloudIdentityId?: string | undefined;
-  /** Output only. Resource name for the channel partner link, in the format accounts/{account_id}/channelPartnerLinks/{id}. */
-  name?: string | undefined;
+  /** Output only. Timestamp of when the channel partner link is updated. */
+  updateTime?: string | undefined;
+  /** Required. State of the channel partner link. */
+  linkState?: GoogleCloudChannelV1ChannelPartnerLinkLinkStateEnum | (string & {}) | undefined;
+  /** Output only. Timestamp of when the channel partner link is created. */
+  createTime?: string | undefined;
 }
 export interface CreateAccountsChannelPartnerLinksRequest extends GoogleCloudChannelV1ChannelPartnerLink {
   /** Required. Create a channel partner link for the provided reseller account's resource name. Parent uses the format: accounts/{account_id} */
   parent: string;
 }
-/** Applies the repricing configuration at the entitlement level. */
-export interface GoogleCloudChannelV1RepricingConfigEntitlementGranularity {
-  /** Resource name of the entitlement. Format: accounts/{account_id}/customers/{customer_id}/entitlements/{entitlement_id} */
-  entitlement?: string | undefined;
+/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
+export interface GoogleTypeDate {
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  year?: number | undefined;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  month?: number | undefined;
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  day?: number | undefined;
 }
 export type GoogleCloudChannelV1RepricingConfigRebillingBasisEnum =
   | "REBILLING_BASIS_UNSPECIFIED"
   | "COST_AT_LIST"
   | "DIRECT_CUSTOMER_COST";
+/** Applies the repricing configuration at the entitlement level. */
+export interface GoogleCloudChannelV1RepricingConfigEntitlementGranularity {
+  /** Resource name of the entitlement. Format: accounts/{account_id}/customers/{customer_id}/entitlements/{entitlement_id} */
+  entitlement?: string | undefined;
+}
 /** A representation of a decimal value, such as 2.5. Clients may convert values into language-native decimal formats, such as Java's [BigDecimal](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/math/BigDecimal.html) or Python's [decimal.Decimal](https://docs.python.org/3/library/decimal.html). */
 export interface GoogleTypeDecimal {
   /** The decimal value, as a string. The string representation consists of an optional sign, `+` (`U+002B`) or `-` (`U+002D`), followed by a sequence of zero or more decimal digits ("the integer"), optionally followed by a fraction, optionally followed by an exponent. An empty string **should** be interpreted as `0`. The fraction consists of a decimal point followed by zero or more decimal digits. The string must contain at least one digit in either the integer or the fraction. The number formed by the sign, the integer and the fraction is referred to as the significand. The exponent consists of the character `e` (`U+0065`) or `E` (`U+0045`) followed by one or more decimal digits. Services **should** normalize decimal values before storing them by: - Removing an explicitly-provided `+` sign (`+2.5` -> `2.5`). - Replacing a zero-length integer value with `0` (`.5` -> `0.5`). - Coercing the exponent character to upper-case, with explicit sign (`2.5e8` -> `2.5E+8`). - Removing an explicitly-provided zero exponent (`2.5E0` -> `2.5`). Services **may** perform additional normalization based on its own needs and the internal decimal implementation selected, such as shifting the decimal point and exponent value together (example: `2.5E-1` <-> `0.25`). Additionally, services **may** preserve trailing zeroes in the fraction to indicate increased precision, but are not required to do so. Note that only the `.` character is supported to divide the integer and the fraction; `,` **should not** be supported regardless of locale. Additionally, thousand separators **should not** be supported. If a service does support them, values **must** be normalized. The ENBF grammar is: DecimalString = '' | [Sign] Significand [Exponent]; Sign = '+' | '-'; Significand = Digits '.' | [Digits] '.' Digits; Exponent = ('e' | 'E') [Sign] Digits; Digits = { '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' }; Services **should** clearly document the range of supported values, the maximum supported precision (total number of digits), and, if applicable, the scale (number of digits after the decimal point), as well as how it behaves when receiving out-of-bounds values. Services **may** choose to accept values passed as input even when the value has a higher precision or scale than the service supports, and **should** round the value to fit the supported scale. Alternatively, the service **may** error with `400 Bad Request` (`INVALID_ARGUMENT` in gRPC) if precision would be lost. Services **should** error with `400 Bad Request` (`INVALID_ARGUMENT` in gRPC) if the service receives a value outside of the supported range. */
@@ -364,15 +373,6 @@ export interface GoogleCloudChannelV1PercentageAdjustment {
 export interface GoogleCloudChannelV1RepricingAdjustment {
   /** Flat markup or markdown on an entire bill. */
   percentageAdjustment?: GoogleCloudChannelV1PercentageAdjustment | undefined;
-}
-/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
-export interface GoogleTypeDate {
-  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  day?: number | undefined;
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  year?: number | undefined;
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  month?: number | undefined;
 }
 /** Applies the repricing configuration at the channel partner level. The channel partner value is derived from the resource name. Takes an empty json object. Deprecated: This is no longer supported. Use RepricingConfig.EntitlementGranularity instead. */
 export type GoogleCloudChannelV1RepricingConfigChannelPartnerGranularity =
@@ -407,17 +407,17 @@ export type GoogleCloudChannelV1ConditionalOverrideList =
   Array<GoogleCloudChannelV1ConditionalOverride>;
 /** Configuration for repricing a Google bill over a period of time. */
 export interface GoogleCloudChannelV1RepricingConfig {
-  /** Required. Applies the repricing configuration at the entitlement level. Note: If a ChannelPartnerRepricingConfig using RepricingConfig.EntitlementGranularity becomes effective, then no existing or future RepricingConfig.ChannelPartnerGranularity will apply to the RepricingConfig.EntitlementGranularity.entitlement. This is the recommended value for both CustomerRepricingConfig and ChannelPartnerRepricingConfig. */
-  entitlementGranularity?: GoogleCloudChannelV1RepricingConfigEntitlementGranularity | undefined;
+  /** Required. The YearMonth when these adjustments activate. The Day field needs to be "0" since we only accept YearMonth repricing boundaries. */
+  effectiveInvoiceMonth?: GoogleTypeDate | undefined;
   /** Required. The RebillingBasis to use for this bill. Specifies the relative cost based on repricing costs you will apply. */
   rebillingBasis?:
     | GoogleCloudChannelV1RepricingConfigRebillingBasisEnum
     | (string & {})
     | undefined;
+  /** Required. Applies the repricing configuration at the entitlement level. Note: If a ChannelPartnerRepricingConfig using RepricingConfig.EntitlementGranularity becomes effective, then no existing or future RepricingConfig.ChannelPartnerGranularity will apply to the RepricingConfig.EntitlementGranularity.entitlement. This is the recommended value for both CustomerRepricingConfig and ChannelPartnerRepricingConfig. */
+  entitlementGranularity?: GoogleCloudChannelV1RepricingConfigEntitlementGranularity | undefined;
   /** Required. Information about the adjustment. */
   adjustment?: GoogleCloudChannelV1RepricingAdjustment | undefined;
-  /** Required. The YearMonth when these adjustments activate. The Day field needs to be "0" since we only accept YearMonth repricing boundaries. */
-  effectiveInvoiceMonth?: GoogleTypeDate | undefined;
   /** Applies the repricing configuration at the channel partner level. Only ChannelPartnerRepricingConfig supports this value. Deprecated: This is no longer supported. Use RepricingConfig.entitlement_granularity instead. */
   channelPartnerGranularity?: GoogleLongrunningCancelOperationRequest | undefined;
   /** The conditional overrides to apply for this configuration. If you list multiple overrides, only the first valid override is used. If you don't list any overrides, the API uses the normal adjustment and rebilling basis. */
@@ -425,10 +425,10 @@ export interface GoogleCloudChannelV1RepricingConfig {
 }
 /** Configuration for how a distributor will rebill a channel partner (also known as a distributor-authorized reseller). */
 export interface GoogleCloudChannelV1ChannelPartnerRepricingConfig {
-  /** Required. The configuration for bill modifications made by a reseller before sending it to ChannelPartner. */
-  repricingConfig?: GoogleCloudChannelV1RepricingConfig | undefined;
   /** Output only. Timestamp of an update to the repricing rule. If `update_time` is after RepricingConfig.effective_invoice_month then it indicates this was set mid-month. */
   updateTime?: string | undefined;
+  /** Required. The configuration for bill modifications made by a reseller before sending it to ChannelPartner. */
+  repricingConfig?: GoogleCloudChannelV1RepricingConfig | undefined;
   /** Output only. Resource name of the ChannelPartnerRepricingConfig. Format: accounts/{account_id}/channelPartnerLinks/{channel_partner_id}/channelPartnerRepricingConfigs/{id}. */
   name?: string | undefined;
 }
@@ -438,82 +438,82 @@ export interface CreateAccountsChannelPartnerLinksChannelPartnerRepricingConfigs
 }
 /** Contact information for a customer account. */
 export interface GoogleCloudChannelV1ContactInfo {
+  /** Output only. The customer account contact's display name, formatted as a combination of the customer's first and last name. */
+  displayName?: string | undefined;
+  /** The customer account contact's first name. Optional for Team customers. */
+  firstName?: string | undefined;
   /** The customer account contact's last name. Optional for Team customers. */
   lastName?: string | undefined;
   /** The customer account's contact email. Required for entitlements that create admin.google.com accounts, and serves as the customer's username for those accounts. Use this email to invite Team customers. */
   email?: string | undefined;
-  /** The customer account contact's first name. Optional for Team customers. */
-  firstName?: string | undefined;
-  /** Output only. The customer account contact's display name, formatted as a combination of the customer's first and last name. */
-  displayName?: string | undefined;
-  /** The customer account's contact phone number. */
-  phone?: string | undefined;
   /** Optional. The customer account contact's job title. */
   title?: string | undefined;
-}
-export type StringList = Array<string>;
-/** Represents a postal address, such as for postal delivery or payments addresses. With a postal address, a postal service can deliver items to a premise, P.O. box, or similar. A postal address is not intended to model geographical locations like roads, towns, or mountains. In typical usage, an address would be created by user input or from importing existing data, depending on the type of process. Advice on address input or editing: - Use an internationalization-ready address widget such as https://github.com/google/libaddressinput. - Users should not be presented with UI elements for input or editing of fields outside countries where that field is used. For more guidance on how to use this schema, see: https://support.google.com/business/answer/6397478. */
-export interface GoogleTypePostalAddress {
-  /** Optional. Sublocality of the address. For example, this can be a neighborhood, borough, or district. */
-  sublocality?: string | undefined;
-  /** Optional. The recipient at the address. This field may, under certain circumstances, contain multiline information. For example, it might contain "care of" information. */
-  recipients?: StringList | undefined;
-  /** Optional. Additional, country-specific, sorting code. This is not used in most regions. Where it is used, the value is either a string like "CEDEX", optionally followed by a number (for example, "CEDEX 7"), or just a number alone, representing the "sector code" (Jamaica), "delivery area indicator" (Malawi) or "post office indicator" (Côte d'Ivoire). */
-  sortingCode?: string | undefined;
-  /** Optional. The name of the organization at the address. */
-  organization?: string | undefined;
-  /** Optional. BCP-47 language code of the contents of this address (if known). This is often the UI language of the input form or is expected to match one of the languages used in the address' country/region, or their transliterated equivalents. This can affect formatting in certain countries, but is not critical to the correctness of the data and will never affect any validation or other non-formatting related operations. If this value is not known, it should be omitted (rather than specifying a possibly incorrect default). Examples: "zh-Hant", "ja", "ja-Latn", "en". */
-  languageCode?: string | undefined;
-  /** Unstructured address lines describing the lower levels of an address. Because values in `address_lines` do not have type information and may sometimes contain multiple values in a single field (for example, "Austin, TX"), it is important that the line order is clear. The order of address lines should be "envelope order" for the country or region of the address. In places where this can vary (for example, Japan), `address_language` is used to make it explicit (for example, "ja" for large-to-small ordering and "ja-Latn" or "en" for small-to-large). In this way, the most specific line of an address can be selected based on the language. The minimum permitted structural representation of an address consists of a `region_code` with all remaining information placed in the `address_lines`. It would be possible to format such an address very approximately without geocoding, but no semantic reasoning could be made about any of the address components until it was at least partially resolved. Creating an address only containing a `region_code` and `address_lines` and then geocoding is the recommended way to handle completely unstructured addresses (as opposed to guessing which parts of the address should be localities or administrative areas). */
-  addressLines?: StringList | undefined;
-  /** Optional. Generally refers to the city or town portion of the address. Examples: US city, IT comune, UK post town. In regions of the world where localities are not well defined or do not fit into this structure well, leave `locality` empty and use `address_lines`. */
-  locality?: string | undefined;
-  /** The schema revision of the `PostalAddress`. This must be set to 0, which is the latest revision. All new revisions **must** be backward compatible with old revisions. */
-  revision?: number | undefined;
-  /** Required. CLDR region code of the country/region of the address. This is never inferred and it is up to the user to ensure the value is correct. See https://cldr.unicode.org/ and https://www.unicode.org/cldr/charts/30/supplemental/territory_information.html for details. Example: "CH" for Switzerland. */
-  regionCode?: string | undefined;
-  /** Optional. Highest administrative subdivision which is used for postal addresses of a country or region. For example, this can be a state, a province, an oblast, or a prefecture. For Spain, this is the province and not the autonomous community (for example, "Barcelona" and not "Catalonia"). Many countries don't use an administrative area in postal addresses. For example, in Switzerland, this should be left unpopulated. */
-  administrativeArea?: string | undefined;
-  /** Optional. Postal code of the address. Not all countries use or require postal codes to be present, but where they are used, they may trigger additional validation with other parts of the address (for example, state or zip code validation in the United States). */
-  postalCode?: string | undefined;
+  /** The customer account's contact phone number. */
+  phone?: string | undefined;
 }
 export type GoogleCloudChannelV1CustomerCustomerAttestationStateEnum =
   | "CUSTOMER_ATTESTATION_STATE_UNSPECIFIED"
   | "EXEMPT"
   | "NON_EXEMPT_AND_INFO_VERIFIED";
+export type StringList = Array<string>;
+/** Represents a postal address, such as for postal delivery or payments addresses. With a postal address, a postal service can deliver items to a premise, P.O. box, or similar. A postal address is not intended to model geographical locations like roads, towns, or mountains. In typical usage, an address would be created by user input or from importing existing data, depending on the type of process. Advice on address input or editing: - Use an internationalization-ready address widget such as https://github.com/google/libaddressinput. - Users should not be presented with UI elements for input or editing of fields outside countries where that field is used. For more guidance on how to use this schema, see: https://support.google.com/business/answer/6397478. */
+export interface GoogleTypePostalAddress {
+  /** The schema revision of the `PostalAddress`. This must be set to 0, which is the latest revision. All new revisions **must** be backward compatible with old revisions. */
+  revision?: number | undefined;
+  /** Optional. The name of the organization at the address. */
+  organization?: string | undefined;
+  /** Unstructured address lines describing the lower levels of an address. Because values in `address_lines` do not have type information and may sometimes contain multiple values in a single field (for example, "Austin, TX"), it is important that the line order is clear. The order of address lines should be "envelope order" for the country or region of the address. In places where this can vary (for example, Japan), `address_language` is used to make it explicit (for example, "ja" for large-to-small ordering and "ja-Latn" or "en" for small-to-large). In this way, the most specific line of an address can be selected based on the language. The minimum permitted structural representation of an address consists of a `region_code` with all remaining information placed in the `address_lines`. It would be possible to format such an address very approximately without geocoding, but no semantic reasoning could be made about any of the address components until it was at least partially resolved. Creating an address only containing a `region_code` and `address_lines` and then geocoding is the recommended way to handle completely unstructured addresses (as opposed to guessing which parts of the address should be localities or administrative areas). */
+  addressLines?: StringList | undefined;
+  /** Optional. Sublocality of the address. For example, this can be a neighborhood, borough, or district. */
+  sublocality?: string | undefined;
+  /** Optional. Generally refers to the city or town portion of the address. Examples: US city, IT comune, UK post town. In regions of the world where localities are not well defined or do not fit into this structure well, leave `locality` empty and use `address_lines`. */
+  locality?: string | undefined;
+  /** Optional. Postal code of the address. Not all countries use or require postal codes to be present, but where they are used, they may trigger additional validation with other parts of the address (for example, state or zip code validation in the United States). */
+  postalCode?: string | undefined;
+  /** Optional. Highest administrative subdivision which is used for postal addresses of a country or region. For example, this can be a state, a province, an oblast, or a prefecture. For Spain, this is the province and not the autonomous community (for example, "Barcelona" and not "Catalonia"). Many countries don't use an administrative area in postal addresses. For example, in Switzerland, this should be left unpopulated. */
+  administrativeArea?: string | undefined;
+  /** Optional. Additional, country-specific, sorting code. This is not used in most regions. Where it is used, the value is either a string like "CEDEX", optionally followed by a number (for example, "CEDEX 7"), or just a number alone, representing the "sector code" (Jamaica), "delivery area indicator" (Malawi) or "post office indicator" (Côte d'Ivoire). */
+  sortingCode?: string | undefined;
+  /** Required. CLDR region code of the country/region of the address. This is never inferred and it is up to the user to ensure the value is correct. See https://cldr.unicode.org/ and https://www.unicode.org/cldr/charts/30/supplemental/territory_information.html for details. Example: "CH" for Switzerland. */
+  regionCode?: string | undefined;
+  /** Optional. The recipient at the address. This field may, under certain circumstances, contain multiline information. For example, it might contain "care of" information. */
+  recipients?: StringList | undefined;
+  /** Optional. BCP-47 language code of the contents of this address (if known). This is often the UI language of the input form or is expected to match one of the languages used in the address' country/region, or their transliterated equivalents. This can affect formatting in certain countries, but is not critical to the correctness of the data and will never affect any validation or other non-formatting related operations. If this value is not known, it should be omitted (rather than specifying a possibly incorrect default). Examples: "zh-Hant", "ja", "ja-Latn", "en". */
+  languageCode?: string | undefined;
+}
 /** Entity representing a customer of a reseller or distributor. */
 export interface GoogleCloudChannelV1Customer {
-  /** Output only. Resource name of the customer. Format: accounts/{account_id}/customers/{customer_id} */
-  name?: string | undefined;
-  /** Output only. Cloud Identity information for the customer. Populated only if a Cloud Identity account exists for this customer. */
-  cloudIdentityInfo?: GoogleCloudChannelV1CloudIdentityInfo | undefined;
-  /** Optional. The BCP-47 language code, such as "en-US" or "sr-Latn". For more information, see https://www.unicode.org/reports/tr35/#Unicode_locale_identifier. */
-  languageCode?: string | undefined;
-  /** Required. Name of the organization that the customer entity represents. */
-  orgDisplayName?: string | undefined;
   /** Cloud Identity ID of the customer's channel partner. Populated only if a channel partner exists for this customer. */
   channelPartnerId?: string | undefined;
   /** Primary contact info. */
   primaryContactInfo?: GoogleCloudChannelV1ContactInfo | undefined;
-  /** Required. The organization address for the customer. To enforce US laws and embargoes, we require a region, postal code, and address lines. You must provide valid addresses for every customer. To set the customer's language, use the Customer-level language code. */
-  orgPostalAddress?: GoogleTypePostalAddress | undefined;
+  /** Output only. Time when the customer was created. */
+  createTime?: string | undefined;
   /** Optional. External CRM ID for the customer. Populated only if a CRM ID exists for this customer. */
   correlationId?: string | undefined;
-  /** Output only. Time when the customer was updated. */
-  updateTime?: string | undefined;
   /** Secondary contact email. You need to provide an alternate email to create different domains if a primary contact email already exists. Users will receive a notification with credentials when you create an admin.google.com account. Secondary emails are also recovery email addresses. Alternate emails are optional when you create Team customers. */
   alternateEmail?: string | undefined;
+  /** Required. Name of the organization that the customer entity represents. */
+  orgDisplayName?: string | undefined;
+  /** Output only. Cloud Identity information for the customer. Populated only if a Cloud Identity account exists for this customer. */
+  cloudIdentityInfo?: GoogleCloudChannelV1CloudIdentityInfo | undefined;
+  /** Output only. Resource name of the customer. Format: accounts/{account_id}/customers/{customer_id} */
+  name?: string | undefined;
   /** Output only. The customer's Cloud Identity ID if the customer has a Cloud Identity resource. */
   cloudIdentityId?: string | undefined;
-  /** Required. The customer's primary domain. Must match the primary contact email's domain. */
-  domain?: string | undefined;
   /** Optional. Indicate if a customer is attesting about the correctness of provided information. Only required if creating a GCP Entitlement. NOTE: This field will be mandatory for all new GCP customers starting Aug 31st, 2026 and this field will also be required for all existing customers purchasing new GCP Entitlements. */
   customerAttestationState?:
     | GoogleCloudChannelV1CustomerCustomerAttestationStateEnum
     | (string & {})
     | undefined;
-  /** Output only. Time when the customer was created. */
-  createTime?: string | undefined;
+  /** Output only. Time when the customer was updated. */
+  updateTime?: string | undefined;
+  /** Required. The organization address for the customer. To enforce US laws and embargoes, we require a region, postal code, and address lines. You must provide valid addresses for every customer. To set the customer's language, use the Customer-level language code. */
+  orgPostalAddress?: GoogleTypePostalAddress | undefined;
+  /** Optional. The BCP-47 language code, such as "en-US" or "sr-Latn". For more information, see https://www.unicode.org/reports/tr35/#Unicode_locale_identifier. */
+  languageCode?: string | undefined;
+  /** Required. The customer's primary domain. Must match the primary contact email's domain. */
+  domain?: string | undefined;
 }
 export interface CreateAccountsChannelPartnerLinksCustomersRequest extends GoogleCloudChannelV1Customer {
   /** Required. The resource name of reseller account in which to create the customer. Parent uses the format: accounts/{account_id} */
@@ -525,12 +525,12 @@ export interface CreateAccountsCustomersRequest extends GoogleCloudChannelV1Cust
 }
 /** Configuration for how a reseller will reprice a Customer. */
 export interface GoogleCloudChannelV1CustomerRepricingConfig {
-  /** Output only. Timestamp of an update to the repricing rule. If `update_time` is after RepricingConfig.effective_invoice_month then it indicates this was set mid-month. */
-  updateTime?: string | undefined;
   /** Required. The configuration for bill modifications made by a reseller before sending it to customers. */
   repricingConfig?: GoogleCloudChannelV1RepricingConfig | undefined;
   /** Output only. Resource name of the CustomerRepricingConfig. Format: accounts/{account_id}/customers/{customer_id}/customerRepricingConfigs/{id}. */
   name?: string | undefined;
+  /** Output only. Timestamp of an update to the repricing rule. If `update_time` is after RepricingConfig.effective_invoice_month then it indicates this was set mid-month. */
+  updateTime?: string | undefined;
 }
 export interface CreateAccountsCustomersCustomerRepricingConfigsRequest extends GoogleCloudChannelV1CustomerRepricingConfig {
   /** Required. The resource name of the customer that will receive this repricing config. Parent uses the format: accounts/{account_id}/customers/{customer_id} */
@@ -546,10 +546,28 @@ export type GoogleCloudChannelV1EntitlementSuspensionReasonsItemEnum =
 export type GoogleCloudChannelV1EntitlementSuspensionReasonsItemEnumList = Array<
   GoogleCloudChannelV1EntitlementSuspensionReasonsItemEnum | (string & {})
 >;
+/** Commitment settings for commitment-based offers. */
+export interface GoogleCloudChannelV1CommitmentSettings {
+  /** Optional. Renewal settings applicable for a commitment-based Offer. */
+  renewalSettings?: GoogleCloudChannelV1RenewalSettings | undefined;
+  /** Output only. Commitment end timestamp. */
+  endTime?: string | undefined;
+  /** Output only. Commitment start timestamp. */
+  startTime?: string | undefined;
+}
 export type GoogleCloudChannelV1EntitlementProvisioningStateEnum =
   | "PROVISIONING_STATE_UNSPECIFIED"
   | "ACTIVE"
   | "SUSPENDED";
+/** Service provisioned for an entitlement. */
+export interface GoogleCloudChannelV1ProvisionedService {
+  /** Output only. The product pertaining to the provisioning resource as specified in the Offer. */
+  productId?: string | undefined;
+  /** Output only. Provisioning ID of the entitlement. For Google Workspace, this is the underlying Subscription ID. For Google Cloud, this is the Billing Account ID of the billing subaccount. */
+  provisioningId?: string | undefined;
+  /** Output only. The SKU pertaining to the provisioning resource as specified in the Offer. */
+  skuId?: string | undefined;
+}
 /** Association links that an entitlement has to other entitlements. */
 export interface GoogleCloudChannelV1AssociationInfo {
   /** The name of the base entitlement, for which this entitlement is an add-on. */
@@ -562,57 +580,39 @@ export interface GoogleCloudChannelV1TrialSettings {
   /** Date when the trial ends. The value is in milliseconds using the UNIX Epoch format. See an example [Epoch converter](https://www.epochconverter.com). */
   endTime?: string | undefined;
 }
-/** Service provisioned for an entitlement. */
-export interface GoogleCloudChannelV1ProvisionedService {
-  /** Output only. Provisioning ID of the entitlement. For Google Workspace, this is the underlying Subscription ID. For Google Cloud, this is the Billing Account ID of the billing subaccount. */
-  provisioningId?: string | undefined;
-  /** Output only. The SKU pertaining to the provisioning resource as specified in the Offer. */
-  skuId?: string | undefined;
-  /** Output only. The product pertaining to the provisioning resource as specified in the Offer. */
-  productId?: string | undefined;
-}
-/** Commitment settings for commitment-based offers. */
-export interface GoogleCloudChannelV1CommitmentSettings {
-  /** Optional. Renewal settings applicable for a commitment-based Offer. */
-  renewalSettings?: GoogleCloudChannelV1RenewalSettings | undefined;
-  /** Output only. Commitment start timestamp. */
-  startTime?: string | undefined;
-  /** Output only. Commitment end timestamp. */
-  endTime?: string | undefined;
-}
 /** An entitlement is a representation of a customer's ability to use a service. */
 export interface GoogleCloudChannelV1Entitlement {
+  /** Optional. The billing account resource name that is used to pay for this entitlement. */
+  billingAccount?: string | undefined;
   /** Output only. The time at which the entitlement is created. */
   createTime?: string | undefined;
-  /** Optional. Price reference ID for the offer. Only for offers that require additional price information. Used to guarantee that the pricing is consistent between quoting the offer and placing the order. */
-  priceReferenceId?: string | undefined;
   /** Output only. Enumerable of all current suspension reasons for an entitlement. */
   suspensionReasons?: GoogleCloudChannelV1EntitlementSuspensionReasonsItemEnumList | undefined;
+  /** Output only. Resource name of an entitlement in the form: accounts/{account_id}/customers/{customer_id}/entitlements/{entitlement_id}. */
+  name?: string | undefined;
+  /** Commitment settings for a commitment-based Offer. Required for commitment based offers. */
+  commitmentSettings?: GoogleCloudChannelV1CommitmentSettings | undefined;
+  /** Extended entitlement parameters. When creating an entitlement, valid parameter names and values are defined in the Offer.parameter_definitions. For Google Workspace, the following Parameters may be accepted as input: - max_units: The maximum assignable units for a flexible offer OR - num_units: The total commitment for commitment-based offers The response may additionally include the following output-only Parameters: - assigned_units: The number of licenses assigned to users. For Google Cloud billing subaccounts, the following Parameter may be accepted as input: - display_name: The display name of the billing subaccount. */
+  parameters?: GoogleCloudChannelV1ParameterList | undefined;
+  /** Optional. Price reference ID for the offer. Only for offers that require additional price information. Used to guarantee that the pricing is consistent between quoting the offer and placing the order. */
+  priceReferenceId?: string | undefined;
+  /** Required. The offer resource name for which the entitlement is to be created. Takes the form: accounts/{account_id}/offers/{offer_id}. */
+  offer?: string | undefined;
   /** Output only. Current provisioning state of the entitlement. */
   provisioningState?:
     | GoogleCloudChannelV1EntitlementProvisioningStateEnum
     | (string & {})
     | undefined;
-  /** Output only. The time at which the entitlement is updated. */
-  updateTime?: string | undefined;
-  /** Association information to other entitlements. */
-  associationInfo?: GoogleCloudChannelV1AssociationInfo | undefined;
-  /** Optional. The billing account resource name that is used to pay for this entitlement. */
-  billingAccount?: string | undefined;
   /** Optional. This purchase order (PO) information is for resellers to use for their company tracking usage. If a purchaseOrderId value is given, it appears in the API responses and shows up in the invoice. The property accepts up to 80 plain text characters. This is only supported for Google Workspace entitlements. */
   purchaseOrderId?: string | undefined;
-  /** Extended entitlement parameters. When creating an entitlement, valid parameter names and values are defined in the Offer.parameter_definitions. For Google Workspace, the following Parameters may be accepted as input: - max_units: The maximum assignable units for a flexible offer OR - num_units: The total commitment for commitment-based offers The response may additionally include the following output-only Parameters: - assigned_units: The number of licenses assigned to users. For Google Cloud billing subaccounts, the following Parameter may be accepted as input: - display_name: The display name of the billing subaccount. */
-  parameters?: GoogleCloudChannelV1ParameterList | undefined;
-  /** Required. The offer resource name for which the entitlement is to be created. Takes the form: accounts/{account_id}/offers/{offer_id}. */
-  offer?: string | undefined;
-  /** Output only. Settings for trial offers. */
-  trialSettings?: GoogleCloudChannelV1TrialSettings | undefined;
-  /** Output only. Resource name of an entitlement in the form: accounts/{account_id}/customers/{customer_id}/entitlements/{entitlement_id}. */
-  name?: string | undefined;
+  /** Output only. The time at which the entitlement is updated. */
+  updateTime?: string | undefined;
   /** Output only. Service provisioning details for the entitlement. */
   provisionedService?: GoogleCloudChannelV1ProvisionedService | undefined;
-  /** Commitment settings for a commitment-based Offer. Required for commitment based offers. */
-  commitmentSettings?: GoogleCloudChannelV1CommitmentSettings | undefined;
+  /** Association information to other entitlements. */
+  associationInfo?: GoogleCloudChannelV1AssociationInfo | undefined;
+  /** Output only. Settings for trial offers. */
+  trialSettings?: GoogleCloudChannelV1TrialSettings | undefined;
 }
 /** Request message for CloudChannelService.CreateEntitlement */
 export interface GoogleCloudChannelV1CreateEntitlementRequest {
@@ -647,89 +647,78 @@ export interface DeleteOperationsRequest {
 }
 /** Request message for CloudChannelReportsService.FetchReportResults. */
 export interface GoogleCloudChannelV1FetchReportResultsRequest {
+  /** Optional. Requested page size of the report. The server may return fewer results than requested. If you don't specify a page size, the server uses a sensible default (may change over time). The maximum value is 30,000; the server will change larger values to 30,000. */
+  pageSize?: number | undefined;
   /** Optional. A token that specifies a page of results beyond the first page. Obtained through FetchReportResultsResponse.next_page_token of the previous CloudChannelReportsService.FetchReportResults call. */
   pageToken?: string | undefined;
   /** Optional. List of keys specifying which report partitions to return. If empty, returns all partitions. */
   partitionKeys?: StringList | undefined;
-  /** Optional. Requested page size of the report. The server may return fewer results than requested. If you don't specify a page size, the server uses a sensible default (may change over time). The maximum value is 30,000; the server will change larger values to 30,000. */
-  pageSize?: number | undefined;
 }
 export interface FetchReportResultsAccountsReportJobsRequest extends GoogleCloudChannelV1FetchReportResultsRequest {
   /** Required. The report job created by CloudChannelReportsService.RunReportJob. Report_job uses the format: accounts/{account_id}/reportJobs/{report_job_id} */
   reportJob: string;
 }
+/** Represents an amount of money with its currency type. */
+export interface GoogleTypeMoney {
+  /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
+  units?: string | undefined;
+  /** The three-letter currency code defined in ISO 4217. */
+  currencyCode?: string | undefined;
+  /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
+  nanos?: number | undefined;
+}
 /** Represents a time zone from the [IANA Time Zone Database](https://www.iana.org/time-zones). */
 export interface GoogleTypeTimeZone {
-  /** Optional. IANA Time Zone Database version number. For example "2019a". */
-  version?: string | undefined;
   /** IANA Time Zone Database time zone. For example "America/New_York". */
   id?: string | undefined;
+  /** Optional. IANA Time Zone Database version number. For example "2019a". */
+  version?: string | undefined;
 }
 /** Represents civil time (or occasionally physical time). This type can represent a civil time in one of a few possible ways: * When utc_offset is set and time_zone is unset: a civil time on a calendar day with a particular offset from UTC. * When time_zone is set and utc_offset is unset: a civil time on a calendar day in a particular time zone. * When neither time_zone nor utc_offset is set: a civil time on a calendar day in local time. The date is relative to the Proleptic Gregorian Calendar. If year, month, or day are 0, the DateTime is considered not to have a specific year, month, or day respectively. This type may also be used to represent a physical time if all the date and time fields are set and either case of the `time_offset` oneof is set. Consider using `Timestamp` message for physical time instead. If your use case also would like to store the user's timezone, that can be done in another field. This type is more flexible than some applications may want. Make sure to document and validate your application's limitations. */
 export interface GoogleTypeDateTime {
-  /** Optional. Seconds of minutes of the time. Must normally be from 0 to 59, defaults to 0. An API may allow the value 60 if it allows leap-seconds. */
-  seconds?: number | undefined;
   /** Time zone. */
   timeZone?: GoogleTypeTimeZone | undefined;
+  /** Optional. Year of date. Must be from 1 to 9999, or 0 if specifying a datetime without a year. */
+  year?: number | undefined;
+  /** Optional. Day of month. Must be from 1 to 31 and valid for the year and month, or 0 if specifying a datetime without a day. */
+  day?: number | undefined;
+  /** Optional. Seconds of minutes of the time. Must normally be from 0 to 59, defaults to 0. An API may allow the value 60 if it allows leap-seconds. */
+  seconds?: number | undefined;
   /** Optional. Minutes of hour of day. Must be from 0 to 59, defaults to 0. */
   minutes?: number | undefined;
   /** Optional. Hours of day in 24 hour format. Should be from 0 to 23, defaults to 0 (midnight). An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
   hours?: number | undefined;
-  /** Optional. Fractions of seconds in nanoseconds. Must be from 0 to 999,999,999, defaults to 0. */
-  nanos?: number | undefined;
-  /** Optional. Year of date. Must be from 1 to 9999, or 0 if specifying a datetime without a year. */
-  year?: number | undefined;
-  /** UTC offset. Must be whole seconds, between -18 hours and +18 hours. For example, a UTC offset of -4:00 would be represented as { seconds: -14400 }. */
-  utcOffset?: string | undefined;
-  /** Optional. Day of month. Must be from 1 to 31 and valid for the year and month, or 0 if specifying a datetime without a day. */
-  day?: number | undefined;
   /** Optional. Month of year. Must be from 1 to 12, or 0 if specifying a datetime without a month. */
   month?: number | undefined;
-}
-/** Represents an amount of money with its currency type. */
-export interface GoogleTypeMoney {
-  /** The three-letter currency code defined in ISO 4217. */
-  currencyCode?: string | undefined;
-  /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
-  units?: string | undefined;
-  /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
+  /** Optional. Fractions of seconds in nanoseconds. Must be from 0 to 999,999,999, defaults to 0. */
   nanos?: number | undefined;
+  /** UTC offset. Must be whole seconds, between -18 hours and +18 hours. For example, a UTC offset of -4:00 would be represented as { seconds: -14400 }. */
+  utcOffset?: string | undefined;
 }
 /** A single report value. */
 export interface GoogleCloudChannelV1ReportValue {
   /** A value of type `int`. */
   intValue?: string | undefined;
-  /** A value of type `google.type.Decimal`, representing non-integer numeric values. */
-  decimalValue?: GoogleTypeDecimal | undefined;
-  /** A value of type `google.type.DateTime` (year, month, day, hour, minute, second, and UTC offset or timezone.) */
-  dateTimeValue?: GoogleTypeDateTime | undefined;
-  /** A value of type `string`. */
-  stringValue?: string | undefined;
-  /** A value of type `google.type.Money` (currency code, whole units, decimal units). */
-  moneyValue?: GoogleTypeMoney | undefined;
   /** A value of type `google.type.Date` (year, month, day). */
   dateValue?: GoogleTypeDate | undefined;
+  /** A value of type `google.type.Money` (currency code, whole units, decimal units). */
+  moneyValue?: GoogleTypeMoney | undefined;
+  /** A value of type `google.type.DateTime` (year, month, day, hour, minute, second, and UTC offset or timezone.) */
+  dateTimeValue?: GoogleTypeDateTime | undefined;
+  /** A value of type `google.type.Decimal`, representing non-integer numeric values. */
+  decimalValue?: GoogleTypeDecimal | undefined;
+  /** A value of type `string`. */
+  stringValue?: string | undefined;
 }
 export type GoogleCloudChannelV1ReportValueList = Array<GoogleCloudChannelV1ReportValue>;
 /** A row of report values. */
 export interface GoogleCloudChannelV1Row {
-  /** The list of values in the row. */
-  values?: GoogleCloudChannelV1ReportValueList | undefined;
   /** The key for the partition this row belongs to. This field is empty if the report is not partitioned. */
   partitionKey?: string | undefined;
+  /** The list of values in the row. */
+  values?: GoogleCloudChannelV1ReportValueList | undefined;
 }
 export type GoogleCloudChannelV1RowList = Array<GoogleCloudChannelV1Row>;
-/** A representation of usage or invoice date ranges. */
-export interface GoogleCloudChannelV1DateRange {
-  /** The latest usage date time (exclusive). If you use time groupings (daily, weekly, etc), each group uses midnight to midnight (Pacific time). The usage end date is rounded down to include all usage from the specified date. We recommend that clients pass `usage_start_date_time` in Pacific time. */
-  usageEndDateTime?: GoogleTypeDateTime | undefined;
-  /** The latest invoice date (inclusive). If this value is not the last day of a month, this will move it forward to the last day of the given month. */
-  invoiceEndDate?: GoogleTypeDate | undefined;
-  /** The earliest invoice date (inclusive). If this value is not the first day of a month, this will move it back to the first day of the given month. */
-  invoiceStartDate?: GoogleTypeDate | undefined;
-  /** The earliest usage date time (inclusive). If you use time groupings (daily, weekly, etc), each group uses midnight to midnight (Pacific time). The usage start date is rounded down to include all usage from the specified date. We recommend that clients pass `usage_start_date_time` in Pacific time. */
-  usageStartDateTime?: GoogleTypeDateTime | undefined;
-}
 export type GoogleCloudChannelV1ColumnDataTypeEnum =
   | "DATA_TYPE_UNSPECIFIED"
   | "STRING"
@@ -742,40 +731,51 @@ export type GoogleCloudChannelV1ColumnDataTypeEnum =
 export interface GoogleCloudChannelV1Column {
   /** The type of the values for this column. */
   dataType?: GoogleCloudChannelV1ColumnDataTypeEnum | undefined;
-  /** The column's display name. */
-  displayName?: string | undefined;
   /** The unique name of the column (for example, customer_domain, channel_partner, customer_cost). You can use column IDs in RunReportJobRequest.filter. To see all reports and their columns, call CloudChannelReportsService.ListReports. */
   columnId?: string | undefined;
+  /** The column's display name. */
+  displayName?: string | undefined;
 }
 export type GoogleCloudChannelV1ColumnList = Array<GoogleCloudChannelV1Column>;
 /** The ID and description of a report that was used to generate report data. For example, "Google Cloud Daily Spend", "Google Workspace License Activity", etc. */
 export interface GoogleCloudChannelV1Report {
-  /** The list of columns included in the report. This defines the schema of the report results. */
-  columns?: GoogleCloudChannelV1ColumnList | undefined;
-  /** Required. The report's resource name. Specifies the account and report used to generate report data. The report_id identifier is a UID (for example, `613bf59q`). Name uses the format: accounts/{account_id}/reports/{report_id} */
-  name?: string | undefined;
   /** A human-readable name for this report. */
   displayName?: string | undefined;
+  /** The list of columns included in the report. This defines the schema of the report results. */
+  columns?: GoogleCloudChannelV1ColumnList | undefined;
   /** A description of other aspects of the report, such as the products it supports. */
   description?: string | undefined;
+  /** Required. The report's resource name. Specifies the account and report used to generate report data. The report_id identifier is a UID (for example, `613bf59q`). Name uses the format: accounts/{account_id}/reports/{report_id} */
+  name?: string | undefined;
+}
+/** A representation of usage or invoice date ranges. */
+export interface GoogleCloudChannelV1DateRange {
+  /** The earliest usage date time (inclusive). If you use time groupings (daily, weekly, etc), each group uses midnight to midnight (Pacific time). The usage start date is rounded down to include all usage from the specified date. We recommend that clients pass `usage_start_date_time` in Pacific time. */
+  usageStartDateTime?: GoogleTypeDateTime | undefined;
+  /** The latest invoice date (inclusive). If this value is not the last day of a month, this will move it forward to the last day of the given month. */
+  invoiceEndDate?: GoogleTypeDate | undefined;
+  /** The latest usage date time (exclusive). If you use time groupings (daily, weekly, etc), each group uses midnight to midnight (Pacific time). The usage end date is rounded down to include all usage from the specified date. We recommend that clients pass `usage_start_date_time` in Pacific time. */
+  usageEndDateTime?: GoogleTypeDateTime | undefined;
+  /** The earliest invoice date (inclusive). If this value is not the first day of a month, this will move it back to the first day of the given month. */
+  invoiceStartDate?: GoogleTypeDate | undefined;
 }
 /** The features describing the data. Returned by CloudChannelReportsService.RunReportJob and CloudChannelReportsService.FetchReportResults. */
 export interface GoogleCloudChannelV1ReportResultsMetadata {
-  /** The date range of reported usage. */
-  dateRange?: GoogleCloudChannelV1DateRange | undefined;
   /** Details of the completed report. */
   report?: GoogleCloudChannelV1Report | undefined;
-  /** The usage dates immediately preceding `date_range` with the same duration. Use this to calculate trending usage and costs. This is only populated if you request trending data. For example, if `date_range` is July 1-15, `preceding_date_range` will be June 16-30. */
-  precedingDateRange?: GoogleCloudChannelV1DateRange | undefined;
   /** The total number of rows of data in the final report. */
   rowCount?: string | undefined;
+  /** The date range of reported usage. */
+  dateRange?: GoogleCloudChannelV1DateRange | undefined;
+  /** The usage dates immediately preceding `date_range` with the same duration. Use this to calculate trending usage and costs. This is only populated if you request trending data. For example, if `date_range` is July 1-15, `preceding_date_range` will be June 16-30. */
+  precedingDateRange?: GoogleCloudChannelV1DateRange | undefined;
 }
 /** Response message for CloudChannelReportsService.FetchReportResults. Contains a tabular representation of the report results. */
 export interface GoogleCloudChannelV1FetchReportResultsResponse {
-  /** Pass this token to FetchReportResultsRequest.page_token to retrieve the next page of results. */
-  nextPageToken?: string | undefined;
   /** The report's lists of values. Each row follows the settings and ordering of the columns from `report_metadata`. */
   rows?: GoogleCloudChannelV1RowList | undefined;
+  /** Pass this token to FetchReportResultsRequest.page_token to retrieve the next page of results. */
+  nextPageToken?: string | undefined;
   /** The metadata for the report results (display name, columns, row count, and date ranges). */
   reportMetadata?: GoogleCloudChannelV1ReportResultsMetadata | undefined;
 }
@@ -812,20 +812,20 @@ export interface GetOperationsRequest {
 }
 /** Request message for CloudChannelService.ImportCustomer */
 export interface GoogleCloudChannelV1ImportCustomerRequest {
-  /** Optional. The super admin of the resold customer generates this token to authorize a reseller to access their Cloud Identity and purchase entitlements on their behalf. You can omit this token after authorization. See https://support.google.com/a/answer/7643790 for more details. */
-  authToken?: string | Redacted.Redacted<string> | undefined;
-  /** Required. Customer domain. */
-  domain?: string | undefined;
-  /** Optional. Specifies the customer that will receive imported Cloud Identity information. Format: accounts/{account_id}/customers/{customer_id} */
-  customer?: string | undefined;
-  /** Optional. Cloud Identity ID of a channel partner who will be the direct reseller for the customer's order. This field is required for 2-tier transfer scenarios and can be provided via the request Parent binding as well. */
-  channelPartnerId?: string | undefined;
-  /** Required. Customer's primary admin email. */
-  primaryAdminEmail?: string | undefined;
-  /** Required. Choose to overwrite an existing customer if found. This must be set to true if there is an existing customer with a conflicting region code or domain. */
-  overwriteIfExists?: boolean | undefined;
   /** Required. Customer's Cloud Identity ID */
   cloudIdentityId?: string | undefined;
+  /** Required. Customer domain. */
+  domain?: string | undefined;
+  /** Optional. The super admin of the resold customer generates this token to authorize a reseller to access their Cloud Identity and purchase entitlements on their behalf. You can omit this token after authorization. See https://support.google.com/a/answer/7643790 for more details. */
+  authToken?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. Cloud Identity ID of a channel partner who will be the direct reseller for the customer's order. This field is required for 2-tier transfer scenarios and can be provided via the request Parent binding as well. */
+  channelPartnerId?: string | undefined;
+  /** Optional. Specifies the customer that will receive imported Cloud Identity information. Format: accounts/{account_id}/customers/{customer_id} */
+  customer?: string | undefined;
+  /** Required. Choose to overwrite an existing customer if found. This must be set to true if there is an existing customer with a conflicting region code or domain. */
+  overwriteIfExists?: boolean | undefined;
+  /** Required. Customer's primary admin email. */
+  primaryAdminEmail?: string | undefined;
 }
 export interface ImportAccountsChannelPartnerLinksCustomersRequest extends GoogleCloudChannelV1ImportCustomerRequest {
   /** Required. The resource name of the reseller's account. Parent takes the format: accounts/{account_id} or accounts/{account_id}/channelPartnerLinks/{channel_partner_id} */
@@ -837,99 +837,99 @@ export interface ImportAccountsCustomersRequest extends GoogleCloudChannelV1Impo
 }
 export type ListAccountsChannelPartnerLinksViewEnum = "UNSPECIFIED" | "BASIC" | "FULL";
 export interface ListAccountsChannelPartnerLinksRequest {
+  /** Optional. Requested page size. Server might return fewer results than requested. If unspecified, server will pick a default size (25). The maximum value is 200; the server will coerce values above 200. */
+  pageSize?: number | undefined;
   /** Required. The resource name of the reseller account for listing channel partner links. Parent uses the format: accounts/{account_id} */
   parent: string;
   /** Optional. A token for a page of results other than the first page. Obtained using ListChannelPartnerLinksResponse.next_page_token of the previous CloudChannelService.ListChannelPartnerLinks call. */
   pageToken?: string | undefined;
   /** Optional. The level of granularity the ChannelPartnerLink will display. */
   view?: ListAccountsChannelPartnerLinksViewEnum | (string & {}) | undefined;
-  /** Optional. Requested page size. Server might return fewer results than requested. If unspecified, server will pick a default size (25). The maximum value is 200; the server will coerce values above 200. */
-  pageSize?: number | undefined;
 }
 export type GoogleCloudChannelV1ChannelPartnerLinkList =
   Array<GoogleCloudChannelV1ChannelPartnerLink>;
 /** Response message for CloudChannelService.ListChannelPartnerLinks. */
 export interface GoogleCloudChannelV1ListChannelPartnerLinksResponse {
-  /** A token to retrieve the next page of results. Pass to ListChannelPartnerLinksRequest.page_token to obtain that page. */
-  nextPageToken?: string | undefined;
   /** The Channel partner links for a reseller. */
   channelPartnerLinks?: GoogleCloudChannelV1ChannelPartnerLinkList | undefined;
+  /** A token to retrieve the next page of results. Pass to ListChannelPartnerLinksRequest.page_token to obtain that page. */
+  nextPageToken?: string | undefined;
 }
 export interface ListAccountsChannelPartnerLinksChannelPartnerRepricingConfigsRequest {
-  /** Optional. A token identifying a page of results beyond the first page. Obtained through ListChannelPartnerRepricingConfigsResponse.next_page_token of the previous CloudChannelService.ListChannelPartnerRepricingConfigs call. */
-  pageToken?: string | undefined;
   /** Optional. A filter for [CloudChannelService.ListChannelPartnerRepricingConfigs] results (channel_partner_link only). You can use this filter when you support a BatchGet-like query. To use the filter, you must set `parent=accounts/{account_id}/channelPartnerLinks/-`. Example: `channel_partner_link = accounts/account_id/channelPartnerLinks/c1` OR `channel_partner_link = accounts/account_id/channelPartnerLinks/c2`. */
   filter?: string | undefined;
-  /** Optional. The maximum number of repricing configs to return. The service may return fewer than this value. If unspecified, returns a maximum of 50 rules. The maximum value is 100; values above 100 will be coerced to 100. */
-  pageSize?: number | undefined;
   /** Required. The resource name of the account's ChannelPartnerLink. Parent uses the format: accounts/{account_id}/channelPartnerLinks/{channel_partner_id}. Supports accounts/{account_id}/channelPartnerLinks/- to retrieve configs for all channel partners. */
   parent: string;
+  /** Optional. A token identifying a page of results beyond the first page. Obtained through ListChannelPartnerRepricingConfigsResponse.next_page_token of the previous CloudChannelService.ListChannelPartnerRepricingConfigs call. */
+  pageToken?: string | undefined;
+  /** Optional. The maximum number of repricing configs to return. The service may return fewer than this value. If unspecified, returns a maximum of 50 rules. The maximum value is 100; values above 100 will be coerced to 100. */
+  pageSize?: number | undefined;
 }
 export type GoogleCloudChannelV1ChannelPartnerRepricingConfigList =
   Array<GoogleCloudChannelV1ChannelPartnerRepricingConfig>;
 /** Response message for CloudChannelService.ListChannelPartnerRepricingConfigs. */
 export interface GoogleCloudChannelV1ListChannelPartnerRepricingConfigsResponse {
+  /** A token to retrieve the next page of results. Pass to ListChannelPartnerRepricingConfigsRequest.page_token to obtain that page. */
+  nextPageToken?: string | undefined;
   /** The repricing configs for this channel partner. */
   channelPartnerRepricingConfigs?:
     | GoogleCloudChannelV1ChannelPartnerRepricingConfigList
     | undefined;
-  /** A token to retrieve the next page of results. Pass to ListChannelPartnerRepricingConfigsRequest.page_token to obtain that page. */
-  nextPageToken?: string | undefined;
 }
 export interface ListAccountsChannelPartnerLinksCustomersRequest {
   /** Optional. Filters applied to the [CloudChannelService.ListCustomers] results. See https://cloud.google.com/channel/docs/concepts/google-cloud/filter-customers for more information. */
   filter?: string | undefined;
   /** Optional. A token identifying a page of results other than the first page. Obtained through ListCustomersResponse.next_page_token of the previous CloudChannelService.ListCustomers call. */
   pageToken?: string | undefined;
-  /** Required. The resource name of the reseller account to list customers from. Parent uses the format: accounts/{account_id}. */
-  parent: string;
   /** Optional. The maximum number of customers to return. The service may return fewer than this value. If unspecified, returns at most 10 customers. The maximum value is 50. */
   pageSize?: number | undefined;
+  /** Required. The resource name of the reseller account to list customers from. Parent uses the format: accounts/{account_id}. */
+  parent: string;
 }
 export type GoogleCloudChannelV1CustomerList = Array<GoogleCloudChannelV1Customer>;
 /** Response message for CloudChannelService.ListCustomers. */
 export interface GoogleCloudChannelV1ListCustomersResponse {
-  /** A token to retrieve the next page of results. Pass to ListCustomersRequest.page_token to obtain that page. */
-  nextPageToken?: string | undefined;
   /** The customers belonging to a reseller or distributor. */
   customers?: GoogleCloudChannelV1CustomerList | undefined;
+  /** A token to retrieve the next page of results. Pass to ListCustomersRequest.page_token to obtain that page. */
+  nextPageToken?: string | undefined;
 }
 export interface ListAccountsCustomersRequest {
   /** Optional. Filters applied to the [CloudChannelService.ListCustomers] results. See https://cloud.google.com/channel/docs/concepts/google-cloud/filter-customers for more information. */
   filter?: string | undefined;
-  /** Optional. The maximum number of customers to return. The service may return fewer than this value. If unspecified, returns at most 10 customers. The maximum value is 50. */
-  pageSize?: number | undefined;
   /** Optional. A token identifying a page of results other than the first page. Obtained through ListCustomersResponse.next_page_token of the previous CloudChannelService.ListCustomers call. */
   pageToken?: string | undefined;
   /** Required. The resource name of the reseller account to list customers from. Parent uses the format: accounts/{account_id}. */
   parent: string;
+  /** Optional. The maximum number of customers to return. The service may return fewer than this value. If unspecified, returns at most 10 customers. The maximum value is 50. */
+  pageSize?: number | undefined;
 }
 export interface ListAccountsCustomersCustomerRepricingConfigsRequest {
   /** Optional. The maximum number of repricing configs to return. The service may return fewer than this value. If unspecified, returns a maximum of 50 rules. The maximum value is 100; values above 100 will be coerced to 100. */
   pageSize?: number | undefined;
+  /** Optional. A token identifying a page of results beyond the first page. Obtained through ListCustomerRepricingConfigsResponse.next_page_token of the previous CloudChannelService.ListCustomerRepricingConfigs call. */
+  pageToken?: string | undefined;
   /** Optional. A filter for [CloudChannelService.ListCustomerRepricingConfigs] results (customer only). You can use this filter when you support a BatchGet-like query. To use the filter, you must set `parent=accounts/{account_id}/customers/-`. Example: customer = accounts/account_id/customers/c1 OR customer = accounts/account_id/customers/c2. */
   filter?: string | undefined;
   /** Required. The resource name of the customer. Parent uses the format: accounts/{account_id}/customers/{customer_id}. Supports accounts/{account_id}/customers/- to retrieve configs for all customers. */
   parent: string;
-  /** Optional. A token identifying a page of results beyond the first page. Obtained through ListCustomerRepricingConfigsResponse.next_page_token of the previous CloudChannelService.ListCustomerRepricingConfigs call. */
-  pageToken?: string | undefined;
 }
 export type GoogleCloudChannelV1CustomerRepricingConfigList =
   Array<GoogleCloudChannelV1CustomerRepricingConfig>;
 /** Response message for CloudChannelService.ListCustomerRepricingConfigs. */
 export interface GoogleCloudChannelV1ListCustomerRepricingConfigsResponse {
-  /** The repricing configs for this channel partner. */
-  customerRepricingConfigs?: GoogleCloudChannelV1CustomerRepricingConfigList | undefined;
   /** A token to retrieve the next page of results. Pass to ListCustomerRepricingConfigsRequest.page_token to obtain that page. */
   nextPageToken?: string | undefined;
+  /** The repricing configs for this channel partner. */
+  customerRepricingConfigs?: GoogleCloudChannelV1CustomerRepricingConfigList | undefined;
 }
 export interface ListAccountsCustomersEntitlementsRequest {
   /** Required. The resource name of the reseller's customer account to list entitlements for. Parent uses the format: accounts/{account_id}/customers/{customer_id} */
   parent: string;
-  /** Optional. A token for a page of results other than the first page. Obtained using ListEntitlementsResponse.next_page_token of the previous CloudChannelService.ListEntitlements call. */
-  pageToken?: string | undefined;
   /** Optional. Requested page size. Server might return fewer results than requested. If unspecified, return at most 50 entitlements. The maximum value is 100; the server will coerce values above 100. */
   pageSize?: number | undefined;
+  /** Optional. A token for a page of results other than the first page. Obtained using ListEntitlementsResponse.next_page_token of the previous CloudChannelService.ListEntitlements call. */
+  pageToken?: string | undefined;
 }
 export type GoogleCloudChannelV1EntitlementList = Array<GoogleCloudChannelV1Entitlement>;
 /** Response message for CloudChannelService.ListEntitlements. */
@@ -940,19 +940,25 @@ export interface GoogleCloudChannelV1ListEntitlementsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsOffersRequest {
-  /** Optional. The BCP-47 language code. For example, "en-US". The response will localize in the corresponding language code, if specified. The default value is "en-US". */
-  languageCode?: string | undefined;
-  /** Required. The resource name of the reseller account from which to list Offers. Parent uses the format: accounts/{account_id}. */
-  parent: string;
   /** Optional. A boolean flag that determines if a response returns future offers 30 days from now. If the show_future_offers is true, the response will only contain offers that are scheduled to be available 30 days from now. */
   showFutureOffers?: boolean | undefined;
-  /** Optional. The expression to filter results by name (name of the Offer), sku.name (name of the SKU), or sku.product.name (name of the Product). Example 1: sku.product.name=products/p1 AND sku.name!=products/p1/skus/s1 Example 2: name=accounts/a1/offers/o1 */
-  filter?: string | undefined;
+  /** Optional. The BCP-47 language code. For example, "en-US". The response will localize in the corresponding language code, if specified. The default value is "en-US". */
+  languageCode?: string | undefined;
   /** Optional. A token for a page of results other than the first page. */
   pageToken?: string | undefined;
+  /** Required. The resource name of the reseller account from which to list Offers. Parent uses the format: accounts/{account_id}. */
+  parent: string;
   /** Optional. Requested page size. Server might return fewer results than requested. If unspecified, returns at most 500 Offers. The maximum value is 1000; the server will coerce values above 1000. */
   pageSize?: number | undefined;
+  /** Optional. The expression to filter results by name (name of the Offer), sku.name (name of the SKU), or sku.product.name (name of the Product). Example 1: sku.product.name=products/p1 AND sku.name!=products/p1/skus/s1 Example 2: name=accounts/a1/offers/o1 */
+  filter?: string | undefined;
 }
+export type GoogleCloudChannelV1CustomerConstraintsAllowedCustomerTypesItemEnum =
+  | "CUSTOMER_TYPE_UNSPECIFIED"
+  | "DOMAIN"
+  | "TEAM";
+export type GoogleCloudChannelV1CustomerConstraintsAllowedCustomerTypesItemEnumList =
+  Array<GoogleCloudChannelV1CustomerConstraintsAllowedCustomerTypesItemEnum>;
 export type GoogleCloudChannelV1CustomerConstraintsPromotionalOrderTypesItemEnum =
   | "PROMOTIONAL_TYPE_UNSPECIFIED"
   | "NEW_UPGRADE"
@@ -960,23 +966,17 @@ export type GoogleCloudChannelV1CustomerConstraintsPromotionalOrderTypesItemEnum
   | "PROMOTION_SWITCH";
 export type GoogleCloudChannelV1CustomerConstraintsPromotionalOrderTypesItemEnumList =
   Array<GoogleCloudChannelV1CustomerConstraintsPromotionalOrderTypesItemEnum>;
-export type GoogleCloudChannelV1CustomerConstraintsAllowedCustomerTypesItemEnum =
-  | "CUSTOMER_TYPE_UNSPECIFIED"
-  | "DOMAIN"
-  | "TEAM";
-export type GoogleCloudChannelV1CustomerConstraintsAllowedCustomerTypesItemEnumList =
-  Array<GoogleCloudChannelV1CustomerConstraintsAllowedCustomerTypesItemEnum>;
 /** Represents constraints required to purchase the Offer for a customer. */
 export interface GoogleCloudChannelV1CustomerConstraints {
-  /** Allowed Promotional Order Type. Present for Promotional offers. */
-  promotionalOrderTypes?:
-    | GoogleCloudChannelV1CustomerConstraintsPromotionalOrderTypesItemEnumList
-    | undefined;
   /** Allowed geographical regions of the customer. */
   allowedRegions?: StringList | undefined;
   /** Allowed Customer Type. */
   allowedCustomerTypes?:
     | GoogleCloudChannelV1CustomerConstraintsAllowedCustomerTypesItemEnumList
+    | undefined;
+  /** Allowed Promotional Order Type. Present for Promotional offers. */
+  promotionalOrderTypes?:
+    | GoogleCloudChannelV1CustomerConstraintsPromotionalOrderTypesItemEnumList
     | undefined;
 }
 /** Represents the constraints for buying the Offer. */
@@ -984,6 +984,10 @@ export interface GoogleCloudChannelV1Constraints {
   /** Represents constraints required to purchase the Offer for a customer. */
   customerConstraints?: GoogleCloudChannelV1CustomerConstraints | undefined;
 }
+export type GoogleCloudChannelV1PlanPaymentTypeEnum =
+  | "PAYMENT_TYPE_UNSPECIFIED"
+  | "PREPAY"
+  | "POSTPAY";
 export type GoogleCloudChannelV1PlanPaymentPlanEnum =
   | "PAYMENT_PLAN_UNSPECIFIED"
   | "COMMITMENT"
@@ -991,55 +995,77 @@ export type GoogleCloudChannelV1PlanPaymentPlanEnum =
   | "FREE"
   | "TRIAL"
   | "OFFLINE";
-export type GoogleCloudChannelV1PlanPaymentTypeEnum =
-  | "PAYMENT_TYPE_UNSPECIFIED"
-  | "PREPAY"
-  | "POSTPAY";
 /** The payment plan for the Offer. Describes how to make a payment. */
 export interface GoogleCloudChannelV1Plan {
-  /** Describes how a reseller will be billed. */
-  paymentPlan?: GoogleCloudChannelV1PlanPaymentPlanEnum | undefined;
-  /** Specifies when the payment needs to happen. */
-  paymentType?: GoogleCloudChannelV1PlanPaymentTypeEnum | undefined;
-  /** Present for Offers with a trial period. For trial-only Offers, a paid service needs to start before the trial period ends for continued service. For Regular Offers with a trial period, the regular pricing goes into effect when trial period ends, or if paid service is started before the end of the trial period. */
-  trialPeriod?: GoogleCloudChannelV1Period | undefined;
   /** Describes how frequently the reseller will be billed, such as once per month. */
   paymentCycle?: GoogleCloudChannelV1Period | undefined;
+  /** Present for Offers with a trial period. For trial-only Offers, a paid service needs to start before the trial period ends for continued service. For Regular Offers with a trial period, the regular pricing goes into effect when trial period ends, or if paid service is started before the end of the trial period. */
+  trialPeriod?: GoogleCloudChannelV1Period | undefined;
+  /** Specifies when the payment needs to happen. */
+  paymentType?: GoogleCloudChannelV1PlanPaymentTypeEnum | undefined;
   /** Reseller Billing account to charge after an offer transaction. Only present for Google Cloud offers. */
   billingAccount?: string | undefined;
+  /** Describes how a reseller will be billed. */
+  paymentPlan?: GoogleCloudChannelV1PlanPaymentPlanEnum | undefined;
 }
-export type GoogleCloudChannelV1DiscountComponentDiscountTypeEnum =
-  | "DISCOUNT_TYPE_UNSPECIFIED"
-  | "REGIONAL_DISCOUNT"
-  | "PROMOTIONAL_DISCOUNT"
-  | "SALES_DISCOUNT"
-  | "RESELLER_MARGIN"
-  | "DEAL_CODE";
-/** Represents a single component of the total discount applicable on a Price. */
-export interface GoogleCloudChannelV1DiscountComponent {
-  /** Fixed value discount. */
-  discountAbsolute?: GoogleTypeMoney | undefined;
-  /** Type of the discount. */
-  discountType?: GoogleCloudChannelV1DiscountComponentDiscountTypeEnum | undefined;
-  /** Discount percentage, represented as decimal. For example, a 20% discount will be represented as 0.2. */
-  discountPercentage?: number | undefined;
+export type GoogleCloudChannelV1MediaTypeEnum = "MEDIA_TYPE_UNSPECIFIED" | "MEDIA_TYPE_IMAGE";
+/** Represents media information. */
+export interface GoogleCloudChannelV1Media {
+  /** Type of the media. */
+  type?: GoogleCloudChannelV1MediaTypeEnum | undefined;
+  /** Title of the media. */
+  title?: string | undefined;
+  /** URL of the media. */
+  content?: string | undefined;
 }
-export type GoogleCloudChannelV1DiscountComponentList =
-  Array<GoogleCloudChannelV1DiscountComponent>;
-/** Represents the price of the Offer. */
-export interface GoogleCloudChannelV1Price {
-  /** Base price. */
-  basePrice?: GoogleTypeMoney | undefined;
-  /** Breakdown of the discount into its components. This will be empty if there is no discount present. */
-  discountComponents?: GoogleCloudChannelV1DiscountComponentList | undefined;
-  /** Effective Price after applying the discounts. */
-  effectivePrice?: GoogleTypeMoney | undefined;
-  /** Link to external price list, such as link to Google Voice rate card. */
-  externalPriceUri?: string | undefined;
-  /** Discount percentage, represented as decimal. For example, a 20% discount will be represent as 0.2. */
-  discount?: number | undefined;
-  /** The time period with respect to which base and effective prices are defined. Example: 1 month, 6 months, 1 year, etc. */
-  pricePeriod?: GoogleCloudChannelV1Period | undefined;
+/** Represents the marketing information for a Product, SKU or Offer. */
+export interface GoogleCloudChannelV1MarketingInfo {
+  /** Default logo. */
+  defaultLogo?: GoogleCloudChannelV1Media | undefined;
+  /** Human readable name. */
+  displayName?: string | undefined;
+  /** Human readable description. Description can contain HTML. */
+  description?: string | undefined;
+}
+export type GoogleCloudChannelV1ValueList = Array<GoogleCloudChannelV1Value>;
+export type GoogleCloudChannelV1ParameterDefinitionParameterTypeEnum =
+  | "PARAMETER_TYPE_UNSPECIFIED"
+  | "INT64"
+  | "STRING"
+  | "DOUBLE"
+  | "BOOLEAN";
+/** Parameter's definition. Specifies what parameter is required to use the current Offer to purchase. */
+export interface GoogleCloudChannelV1ParameterDefinition {
+  /** Maximum value of the parameter, if applicable. Inclusive. For example, maximum seats when purchasing Google Workspace Business Standard. Applicable to INT64 and DOUBLE parameter types. */
+  maxValue?: GoogleCloudChannelV1Value | undefined;
+  /** If not empty, parameter values must be drawn from this list. For example, [us-west1, us-west2, ...] Applicable to STRING parameter type. */
+  allowedValues?: GoogleCloudChannelV1ValueList | undefined;
+  /** If set to true, parameter is optional to purchase this Offer. */
+  optional?: boolean | undefined;
+  /** Minimal value of the parameter, if applicable. Inclusive. For example, minimal commitment when purchasing Anthos is 0.01. Applicable to INT64 and DOUBLE parameter types. */
+  minValue?: GoogleCloudChannelV1Value | undefined;
+  /** Name of the parameter. */
+  name?: string | undefined;
+  /** Data type of the parameter. Minimal value, Maximum value and allowed values will use specified data type here. */
+  parameterType?: GoogleCloudChannelV1ParameterDefinitionParameterTypeEnum | undefined;
+}
+export type GoogleCloudChannelV1ParameterDefinitionList =
+  Array<GoogleCloudChannelV1ParameterDefinition>;
+/** A Product is the entity a customer uses when placing an order. For example, Google Workspace, Google Voice, etc. */
+export interface GoogleCloudChannelV1Product {
+  /** Resource Name of the Product. Format: products/{product_id} */
+  name?: string | undefined;
+  /** Marketing information for the product. */
+  marketingInfo?: GoogleCloudChannelV1MarketingInfo | undefined;
+}
+/** Represents a product's purchasable Stock Keeping Unit (SKU). SKUs represent the different variations of the product. For example, Google Workspace Business Standard and Google Workspace Business Plus are Google Workspace product SKUs. */
+export interface GoogleCloudChannelV1Sku {
+  /** Product the SKU is associated with. */
+  product?: GoogleCloudChannelV1Product | undefined;
+  /** Resource Name of the SKU. Format: products/{product_id}/skus/{sku_id} */
+  name?: string | undefined;
+  /** Marketing information for the SKU. */
+  marketingInfo?: GoogleCloudChannelV1MarketingInfo | undefined;
 }
 export type GoogleCloudChannelV1PriceByResourceResourceTypeEnum =
   | "RESOURCE_TYPE_UNSPECIFIED"
@@ -1051,124 +1077,98 @@ export type GoogleCloudChannelV1PriceByResourceResourceTypeEnum =
   | "IAAS_USAGE"
   | "SUBSCRIPTION"
   | "AI_CREDITS";
-/** Defines price at resource tier level. For example, an offer with following definition : * Tier 1: Provide 25% discount for all seats between 1 and 25. * Tier 2: Provide 10% discount for all seats between 26 and 100. * Tier 3: Provide flat 15% discount for all seats above 100. Each of these tiers is represented as a PriceTier. */
-export interface GoogleCloudChannelV1PriceTier {
-  /** First resource for which the tier price applies. */
-  firstResource?: number | undefined;
-  /** Price of the tier. */
-  price?: GoogleCloudChannelV1Price | undefined;
-  /** Last resource for which the tier price applies. */
-  lastResource?: number | undefined;
+export type GoogleCloudChannelV1DiscountComponentDiscountTypeEnum =
+  | "DISCOUNT_TYPE_UNSPECIFIED"
+  | "REGIONAL_DISCOUNT"
+  | "PROMOTIONAL_DISCOUNT"
+  | "SALES_DISCOUNT"
+  | "RESELLER_MARGIN"
+  | "DEAL_CODE";
+/** Represents a single component of the total discount applicable on a Price. */
+export interface GoogleCloudChannelV1DiscountComponent {
+  /** Type of the discount. */
+  discountType?: GoogleCloudChannelV1DiscountComponentDiscountTypeEnum | undefined;
+  /** Fixed value discount. */
+  discountAbsolute?: GoogleTypeMoney | undefined;
+  /** Discount percentage, represented as decimal. For example, a 20% discount will be represented as 0.2. */
+  discountPercentage?: number | undefined;
 }
-export type GoogleCloudChannelV1PriceTierList = Array<GoogleCloudChannelV1PriceTier>;
+export type GoogleCloudChannelV1DiscountComponentList =
+  Array<GoogleCloudChannelV1DiscountComponent>;
+/** Represents the price of the Offer. */
+export interface GoogleCloudChannelV1Price {
+  /** Effective Price after applying the discounts. */
+  effectivePrice?: GoogleTypeMoney | undefined;
+  /** Discount percentage, represented as decimal. For example, a 20% discount will be represent as 0.2. */
+  discount?: number | undefined;
+  /** Base price. */
+  basePrice?: GoogleTypeMoney | undefined;
+  /** Breakdown of the discount into its components. This will be empty if there is no discount present. */
+  discountComponents?: GoogleCloudChannelV1DiscountComponentList | undefined;
+  /** Link to external price list, such as link to Google Voice rate card. */
+  externalPriceUri?: string | undefined;
+  /** The time period with respect to which base and effective prices are defined. Example: 1 month, 6 months, 1 year, etc. */
+  pricePeriod?: GoogleCloudChannelV1Period | undefined;
+}
 export type GoogleCloudChannelV1PricePhasePeriodTypeEnum =
   | "PERIOD_TYPE_UNSPECIFIED"
   | "DAY"
   | "MONTH"
   | "YEAR";
+/** Defines price at resource tier level. For example, an offer with following definition : * Tier 1: Provide 25% discount for all seats between 1 and 25. * Tier 2: Provide 10% discount for all seats between 26 and 100. * Tier 3: Provide flat 15% discount for all seats above 100. Each of these tiers is represented as a PriceTier. */
+export interface GoogleCloudChannelV1PriceTier {
+  /** Last resource for which the tier price applies. */
+  lastResource?: number | undefined;
+  /** Price of the tier. */
+  price?: GoogleCloudChannelV1Price | undefined;
+  /** First resource for which the tier price applies. */
+  firstResource?: number | undefined;
+}
+export type GoogleCloudChannelV1PriceTierList = Array<GoogleCloudChannelV1PriceTier>;
 /** Specifies the price by the duration of months. For example, a 20% discount for the first six months, then a 10% discount starting on the seventh month. */
 export interface GoogleCloudChannelV1PricePhase {
   /** Defines first period for the phase. */
+  firstPeriod?: number | undefined;
+  /** Defines first period for the phase. */
   lastPeriod?: number | undefined;
-  /** Price by the resource tiers. */
-  priceTiers?: GoogleCloudChannelV1PriceTierList | undefined;
-  /** Defines the phase period type. */
-  periodType?: GoogleCloudChannelV1PricePhasePeriodTypeEnum | undefined;
   /** Price of the phase. Present if there are no price tiers. */
   price?: GoogleCloudChannelV1Price | undefined;
-  /** Defines first period for the phase. */
-  firstPeriod?: number | undefined;
+  /** Defines the phase period type. */
+  periodType?: GoogleCloudChannelV1PricePhasePeriodTypeEnum | undefined;
+  /** Price by the resource tiers. */
+  priceTiers?: GoogleCloudChannelV1PriceTierList | undefined;
 }
 export type GoogleCloudChannelV1PricePhaseList = Array<GoogleCloudChannelV1PricePhase>;
 /** Represents price by resource type. */
 export interface GoogleCloudChannelV1PriceByResource {
-  /** Price of the Offer. Present if there are no price phases. */
-  price?: GoogleCloudChannelV1Price | undefined;
   /** Resource Type. Example: SEAT */
   resourceType?: GoogleCloudChannelV1PriceByResourceResourceTypeEnum | undefined;
+  /** Price of the Offer. Present if there are no price phases. */
+  price?: GoogleCloudChannelV1Price | undefined;
   /** Specifies the price by time range. */
   pricePhases?: GoogleCloudChannelV1PricePhaseList | undefined;
 }
 export type GoogleCloudChannelV1PriceByResourceList = Array<GoogleCloudChannelV1PriceByResource>;
-export type GoogleCloudChannelV1MediaTypeEnum = "MEDIA_TYPE_UNSPECIFIED" | "MEDIA_TYPE_IMAGE";
-/** Represents media information. */
-export interface GoogleCloudChannelV1Media {
-  /** URL of the media. */
-  content?: string | undefined;
-  /** Type of the media. */
-  type?: GoogleCloudChannelV1MediaTypeEnum | undefined;
-  /** Title of the media. */
-  title?: string | undefined;
-}
-/** Represents the marketing information for a Product, SKU or Offer. */
-export interface GoogleCloudChannelV1MarketingInfo {
-  /** Human readable description. Description can contain HTML. */
-  description?: string | undefined;
-  /** Human readable name. */
-  displayName?: string | undefined;
-  /** Default logo. */
-  defaultLogo?: GoogleCloudChannelV1Media | undefined;
-}
-/** A Product is the entity a customer uses when placing an order. For example, Google Workspace, Google Voice, etc. */
-export interface GoogleCloudChannelV1Product {
-  /** Marketing information for the product. */
-  marketingInfo?: GoogleCloudChannelV1MarketingInfo | undefined;
-  /** Resource Name of the Product. Format: products/{product_id} */
-  name?: string | undefined;
-}
-/** Represents a product's purchasable Stock Keeping Unit (SKU). SKUs represent the different variations of the product. For example, Google Workspace Business Standard and Google Workspace Business Plus are Google Workspace product SKUs. */
-export interface GoogleCloudChannelV1Sku {
-  /** Product the SKU is associated with. */
-  product?: GoogleCloudChannelV1Product | undefined;
-  /** Resource Name of the SKU. Format: products/{product_id}/skus/{sku_id} */
-  name?: string | undefined;
-  /** Marketing information for the SKU. */
-  marketingInfo?: GoogleCloudChannelV1MarketingInfo | undefined;
-}
-export type GoogleCloudChannelV1ValueList = Array<GoogleCloudChannelV1Value>;
-export type GoogleCloudChannelV1ParameterDefinitionParameterTypeEnum =
-  | "PARAMETER_TYPE_UNSPECIFIED"
-  | "INT64"
-  | "STRING"
-  | "DOUBLE"
-  | "BOOLEAN";
-/** Parameter's definition. Specifies what parameter is required to use the current Offer to purchase. */
-export interface GoogleCloudChannelV1ParameterDefinition {
-  /** If not empty, parameter values must be drawn from this list. For example, [us-west1, us-west2, ...] Applicable to STRING parameter type. */
-  allowedValues?: GoogleCloudChannelV1ValueList | undefined;
-  /** If set to true, parameter is optional to purchase this Offer. */
-  optional?: boolean | undefined;
-  /** Data type of the parameter. Minimal value, Maximum value and allowed values will use specified data type here. */
-  parameterType?: GoogleCloudChannelV1ParameterDefinitionParameterTypeEnum | undefined;
-  /** Name of the parameter. */
-  name?: string | undefined;
-  /** Minimal value of the parameter, if applicable. Inclusive. For example, minimal commitment when purchasing Anthos is 0.01. Applicable to INT64 and DOUBLE parameter types. */
-  minValue?: GoogleCloudChannelV1Value | undefined;
-  /** Maximum value of the parameter, if applicable. Inclusive. For example, maximum seats when purchasing Google Workspace Business Standard. Applicable to INT64 and DOUBLE parameter types. */
-  maxValue?: GoogleCloudChannelV1Value | undefined;
-}
-export type GoogleCloudChannelV1ParameterDefinitionList =
-  Array<GoogleCloudChannelV1ParameterDefinition>;
 /** Represents an offer made to resellers for purchase. An offer is associated with a Sku, has a plan for payment, a price, and defines the constraints for buying. */
 export interface GoogleCloudChannelV1Offer {
   /** Constraints on transacting the Offer. */
   constraints?: GoogleCloudChannelV1Constraints | undefined;
   /** Describes the payment plan for the Offer. */
   plan?: GoogleCloudChannelV1Plan | undefined;
-  /** Price for each monetizable resource type. */
-  priceByResources?: GoogleCloudChannelV1PriceByResourceList | undefined;
-  /** Start of the Offer validity time. */
-  startTime?: string | undefined;
-  /** The deal code of the offer to get a special promotion or discount. */
-  dealCode?: string | undefined;
   /** Marketing information for the Offer. */
   marketingInfo?: GoogleCloudChannelV1MarketingInfo | undefined;
-  /** Output only. End of the Offer validity time. */
-  endTime?: string | undefined;
-  /** SKU the offer is associated with. */
-  sku?: GoogleCloudChannelV1Sku | undefined;
   /** Parameters required to use current Offer to purchase. */
   parameterDefinitions?: GoogleCloudChannelV1ParameterDefinitionList | undefined;
+  /** SKU the offer is associated with. */
+  sku?: GoogleCloudChannelV1Sku | undefined;
+  /** Price for each monetizable resource type. */
+  priceByResources?: GoogleCloudChannelV1PriceByResourceList | undefined;
+  /** The deal code of the offer to get a special promotion or discount. */
+  dealCode?: string | undefined;
+  /** Output only. End of the Offer validity time. */
+  endTime?: string | undefined;
+  /** Start of the Offer validity time. */
+  startTime?: string | undefined;
   /** Resource Name of the Offer. Format: accounts/{account_id}/offers/{offer_id} */
   name?: string | undefined;
 }
@@ -1193,18 +1193,18 @@ export interface ListAccountsReportsRequest {
 export type GoogleCloudChannelV1ReportList = Array<GoogleCloudChannelV1Report>;
 /** Response message for CloudChannelReportsService.ListReports. */
 export interface GoogleCloudChannelV1ListReportsResponse {
-  /** The reports available to the partner. */
-  reports?: GoogleCloudChannelV1ReportList | undefined;
   /** Pass this token to FetchReportResultsRequest.page_token to retrieve the next page of results. */
   nextPageToken?: string | undefined;
+  /** The reports available to the partner. */
+  reports?: GoogleCloudChannelV1ReportList | undefined;
 }
 export interface ListAccountsSkuGroupsRequest {
+  /** Optional. The maximum number of SKU groups to return. The service may return fewer than this value. If unspecified, returns a maximum of 1000 SKU groups. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
   /** Required. The resource name of the account from which to list SKU groups. Parent uses the format: accounts/{account}. */
   parent: string;
   /** Optional. A token identifying a page of results beyond the first page. Obtained through ListSkuGroupsResponse.next_page_token of the previous CloudChannelService.ListSkuGroups call. */
   pageToken?: string | undefined;
-  /** Optional. The maximum number of SKU groups to return. The service may return fewer than this value. If unspecified, returns a maximum of 1000 SKU groups. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
 }
 /** Represents the SKU group information. */
 export interface GoogleCloudChannelV1SkuGroup {
@@ -1224,21 +1224,21 @@ export interface GoogleCloudChannelV1ListSkuGroupsResponse {
 export interface ListAccountsSkuGroupsBillableSkusRequest {
   /** Optional. The maximum number of SKUs to return. The service may return fewer than this value. If unspecified, returns a maximum of 100000 SKUs. The maximum value is 100000; values above 100000 will be coerced to 100000. */
   pageSize?: number | undefined;
-  /** Required. Resource name of the SKU group. Format: accounts/{account}/skuGroups/{sku_group}. */
-  parent: string;
   /** Optional. A token identifying a page of results beyond the first page. Obtained through ListSkuGroupBillableSkusResponse.next_page_token of the previous CloudChannelService.ListSkuGroupBillableSkus call. */
   pageToken?: string | undefined;
+  /** Required. Resource name of the SKU group. Format: accounts/{account}/skuGroups/{sku_group}. */
+  parent: string;
 }
 /** Represents the Billable SKU information. */
 export interface GoogleCloudChannelV1BillableSku {
-  /** Resource name of Service which contains Repricing SKU. Format: services/{service}. Example: "services/B7D9-FDCB-15D8". */
-  service?: string | undefined;
-  /** Resource name of Billable SKU. Format: billableSkus/{sku}. Example: billableSkus/6E1B-6634-470F". */
-  sku?: string | undefined;
-  /** Unique human readable name for the SKU. */
-  skuDisplayName?: string | undefined;
   /** Unique human readable name for the Service. */
   serviceDisplayName?: string | undefined;
+  /** Resource name of Billable SKU. Format: billableSkus/{sku}. Example: billableSkus/6E1B-6634-470F". */
+  sku?: string | undefined;
+  /** Resource name of Service which contains Repricing SKU. Format: services/{service}. Example: "services/B7D9-FDCB-15D8". */
+  service?: string | undefined;
+  /** Unique human readable name for the SKU. */
+  skuDisplayName?: string | undefined;
 }
 export type GoogleCloudChannelV1BillableSkuList = Array<GoogleCloudChannelV1BillableSku>;
 /** Response message for ListSkuGroupBillableSkus. */
@@ -1251,31 +1251,13 @@ export interface GoogleCloudChannelV1ListSkuGroupBillableSkusResponse {
 export interface ListEntitlementChangesAccountsCustomersEntitlementsRequest {
   /** Optional. A page token, received from a previous CloudChannelService.ListEntitlementChanges call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to CloudChannelService.ListEntitlementChanges must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** Optional. Filters applied to the list results. */
-  filter?: string | undefined;
   /** Optional. The maximum number of entitlement changes to return. The service may return fewer than this value. If unspecified, returns at most 10 entitlement changes. The maximum value is 50; the server will coerce values above 50. */
   pageSize?: number | undefined;
+  /** Optional. Filters applied to the list results. */
+  filter?: string | undefined;
   /** Required. The resource name of the entitlement for which to list entitlement changes. The `-` wildcard may be used to match entitlements across a customer. Formats: * accounts/{account_id}/customers/{customer_id}/entitlements/{entitlement_id} * accounts/{account_id}/customers/{customer_id}/entitlements/- */
   parent: string;
 }
-export type GoogleCloudChannelV1EntitlementChangeSuspensionReasonEnum =
-  | "SUSPENSION_REASON_UNSPECIFIED"
-  | "RESELLER_INITIATED"
-  | "TRIAL_ENDED"
-  | "RENEWAL_WITH_TYPE_CANCEL"
-  | "PENDING_TOS_ACCEPTANCE"
-  | "OTHER";
-export type GoogleCloudChannelV1EntitlementChangeCancellationReasonEnum =
-  | "CANCELLATION_REASON_UNSPECIFIED"
-  | "SERVICE_TERMINATED"
-  | "RELATIONSHIP_ENDED"
-  | "PARTIAL_TRANSFER";
-export type GoogleCloudChannelV1EntitlementChangeActivationReasonEnum =
-  | "ACTIVATION_REASON_UNSPECIFIED"
-  | "RESELLER_REVOKED_SUSPENSION"
-  | "CUSTOMER_ACCEPTED_PENDING_TOS"
-  | "RENEWAL_SETTINGS_CHANGED"
-  | "OTHER_ACTIVATION_REASON";
 export type GoogleCloudChannelV1EntitlementChangeChangeTypeEnum =
   | "CHANGE_TYPE_UNSPECIFIED"
   | "CREATED"
@@ -1292,36 +1274,54 @@ export type GoogleCloudChannelV1EntitlementChangeChangeTypeEnum =
   | "SUSPENSION_DETAILS_CHANGED"
   | "TRIAL_END_DATE_EXTENDED"
   | "TRIAL_STARTED";
+export type GoogleCloudChannelV1EntitlementChangeActivationReasonEnum =
+  | "ACTIVATION_REASON_UNSPECIFIED"
+  | "RESELLER_REVOKED_SUSPENSION"
+  | "CUSTOMER_ACCEPTED_PENDING_TOS"
+  | "RENEWAL_SETTINGS_CHANGED"
+  | "OTHER_ACTIVATION_REASON";
 export type GoogleCloudChannelV1EntitlementChangeOperatorTypeEnum =
   | "OPERATOR_TYPE_UNSPECIFIED"
   | "CUSTOMER_SERVICE_REPRESENTATIVE"
   | "SYSTEM"
   | "CUSTOMER"
   | "RESELLER";
+export type GoogleCloudChannelV1EntitlementChangeCancellationReasonEnum =
+  | "CANCELLATION_REASON_UNSPECIFIED"
+  | "SERVICE_TERMINATED"
+  | "RELATIONSHIP_ENDED"
+  | "PARTIAL_TRANSFER";
+export type GoogleCloudChannelV1EntitlementChangeSuspensionReasonEnum =
+  | "SUSPENSION_REASON_UNSPECIFIED"
+  | "RESELLER_INITIATED"
+  | "TRIAL_ENDED"
+  | "RENEWAL_WITH_TYPE_CANCEL"
+  | "PENDING_TOS_ACCEPTANCE"
+  | "OTHER";
 /** Change event entry for Entitlement order history */
 export interface GoogleCloudChannelV1EntitlementChange {
-  /** Suspension reason for the Entitlement. */
-  suspensionReason?: GoogleCloudChannelV1EntitlementChangeSuspensionReasonEnum | undefined;
-  /** Cancellation reason for the Entitlement. */
-  cancellationReason?: GoogleCloudChannelV1EntitlementChangeCancellationReasonEnum | undefined;
+  /** The change action type. */
+  changeType?: GoogleCloudChannelV1EntitlementChangeChangeTypeEnum | undefined;
+  /** Required. Resource name of an entitlement in the form: accounts/{account_id}/customers/{customer_id}/entitlements/{entitlement_id} */
+  entitlement?: string | undefined;
   /** The Entitlement's activation reason */
   activationReason?: GoogleCloudChannelV1EntitlementChangeActivationReasonEnum | undefined;
-  /** e.g. purchase_number change reason, entered by CRS. */
-  otherChangeReason?: string | undefined;
+  /** Operator type responsible for the change. */
+  operatorType?: GoogleCloudChannelV1EntitlementChangeOperatorTypeEnum | undefined;
+  /** Extended parameters, such as: purchase_order_number, gcp_details; internal_correlation_id, long_running_operation_id, order_id; etc. */
+  parameters?: GoogleCloudChannelV1ParameterList | undefined;
+  /** Cancellation reason for the Entitlement. */
+  cancellationReason?: GoogleCloudChannelV1EntitlementChangeCancellationReasonEnum | undefined;
+  /** Suspension reason for the Entitlement. */
+  suspensionReason?: GoogleCloudChannelV1EntitlementChangeSuspensionReasonEnum | undefined;
+  /** Human-readable identifier that shows what operator made a change. When the operator_type is RESELLER, this is the user's email address. For all other operator types, this is empty. */
+  operator?: string | undefined;
   /** Service provisioned for an Entitlement. */
   provisionedService?: GoogleCloudChannelV1ProvisionedService | undefined;
   /** Required. Resource name of the Offer at the time of change. Takes the form: accounts/{account_id}/offers/{offer_id}. */
   offer?: string | undefined;
-  /** Extended parameters, such as: purchase_order_number, gcp_details; internal_correlation_id, long_running_operation_id, order_id; etc. */
-  parameters?: GoogleCloudChannelV1ParameterList | undefined;
-  /** The change action type. */
-  changeType?: GoogleCloudChannelV1EntitlementChangeChangeTypeEnum | undefined;
-  /** Human-readable identifier that shows what operator made a change. When the operator_type is RESELLER, this is the user's email address. For all other operator types, this is empty. */
-  operator?: string | undefined;
-  /** Required. Resource name of an entitlement in the form: accounts/{account_id}/customers/{customer_id}/entitlements/{entitlement_id} */
-  entitlement?: string | undefined;
-  /** Operator type responsible for the change. */
-  operatorType?: GoogleCloudChannelV1EntitlementChangeOperatorTypeEnum | undefined;
+  /** e.g. purchase_number change reason, entered by CRS. */
+  otherChangeReason?: string | undefined;
   /** The submitted time of the change. */
   createTime?: string | undefined;
 }
@@ -1329,22 +1329,22 @@ export type GoogleCloudChannelV1EntitlementChangeList =
   Array<GoogleCloudChannelV1EntitlementChange>;
 /** Response message for CloudChannelService.ListEntitlementChanges */
 export interface GoogleCloudChannelV1ListEntitlementChangesResponse {
-  /** A token to list the next page of results. */
-  nextPageToken?: string | undefined;
   /** The list of entitlement changes. */
   entitlementChanges?: GoogleCloudChannelV1EntitlementChangeList | undefined;
+  /** A token to list the next page of results. */
+  nextPageToken?: string | undefined;
 }
 export interface ListOperationsRequest {
-  /** The standard list page size. */
-  pageSize?: number | undefined;
-  /** The standard list filter. */
-  filter?: string | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
+  /** The standard list filter. */
+  filter?: string | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
 }
 export type GoogleLongrunningOperationList = Array<GoogleLongrunningOperation>;
 /** The response message for Operations.ListOperations. */
@@ -1357,14 +1357,14 @@ export interface GoogleLongrunningListOperationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProductsRequest {
-  /** Optional. A token for a page of results other than the first page. */
-  pageToken?: string | undefined;
-  /** Optional. Requested page size. Server might return fewer results than requested. If unspecified, returns at most 100 Products. The maximum value is 1000; the server will coerce values above 1000. */
-  pageSize?: number | undefined;
   /** Required. The resource name of the reseller account. Format: accounts/{account_id}. */
   account?: string | undefined;
   /** Optional. The BCP-47 language code. For example, "en-US". The response will localize in the corresponding language code, if specified. The default value is "en-US". */
   languageCode?: string | undefined;
+  /** Optional. A token for a page of results other than the first page. */
+  pageToken?: string | undefined;
+  /** Optional. Requested page size. Server might return fewer results than requested. If unspecified, returns at most 100 Products. The maximum value is 1000; the server will coerce values above 1000. */
+  pageSize?: number | undefined;
 }
 export type GoogleCloudChannelV1ProductList = Array<GoogleCloudChannelV1Product>;
 /** Response message for ListProducts. */
@@ -1375,14 +1375,14 @@ export interface GoogleCloudChannelV1ListProductsResponse {
   products?: GoogleCloudChannelV1ProductList | undefined;
 }
 export interface ListProductsSkusRequest {
-  /** Optional. The BCP-47 language code. For example, "en-US". The response will localize in the corresponding language code, if specified. The default value is "en-US". */
-  languageCode?: string | undefined;
-  /** Required. The resource name of the Product to list SKUs for. Parent uses the format: products/{product_id}. Supports products/- to retrieve SKUs for all products. */
-  parent: string;
   /** Optional. Requested page size. Server might return fewer results than requested. If unspecified, returns at most 100 SKUs. The maximum value is 1000; the server will coerce values above 1000. */
   pageSize?: number | undefined;
+  /** Optional. The BCP-47 language code. For example, "en-US". The response will localize in the corresponding language code, if specified. The default value is "en-US". */
+  languageCode?: string | undefined;
   /** Optional. A token for a page of results other than the first page. Optional. */
   pageToken?: string | undefined;
+  /** Required. The resource name of the Product to list SKUs for. Parent uses the format: products/{product_id}. Supports products/- to retrieve SKUs for all products. */
+  parent: string;
   /** Required. Resource name of the reseller. Format: accounts/{account_id}. */
   account?: string | undefined;
 }
@@ -1395,31 +1395,31 @@ export interface GoogleCloudChannelV1ListSkusResponse {
   skus?: GoogleCloudChannelV1SkuList | undefined;
 }
 export interface ListPurchasableOffersAccountsCustomersRequest {
-  /** Required. Resource name of the entitlement. Format: accounts/{account_id}/customers/{customer_id}/entitlements/{entitlement_id} */
-  "changeOfferPurchase.entitlement"?: string | undefined;
-  /** Optional. Resource name of the new target SKU. Provide this SKU when upgrading or downgrading an entitlement. Format: products/{product_id}/skus/{sku_id} */
-  "changeOfferPurchase.newSku"?: string | undefined;
-  /** Optional. A token for a page of results other than the first page. */
-  pageToken?: string | undefined;
   /** Optional. Billing account that the result should be restricted to. Format: accounts/{account_id}/billingAccounts/{billing_account_id}. */
   "createEntitlementPurchase.billingAccount"?: string | undefined;
-  /** Optional. The BCP-47 language code. For example, "en-US". The response will localize in the corresponding language code, if specified. The default value is "en-US". */
-  languageCode?: string | undefined;
   /** Required. SKU that the result should be restricted to. Format: products/{product_id}/skus/{sku_id}. */
   "createEntitlementPurchase.sku"?: string | undefined;
+  /** Optional. Requested page size. Server might return fewer results than requested. If unspecified, returns at most 100 Offers. The maximum value is 1000; the server will coerce values above 1000. */
+  pageSize?: number | undefined;
   /** Required. The resource name of the customer to list Offers for. Format: accounts/{account_id}/customers/{customer_id}. */
   customer: string;
   /** Optional. Resource name of the new target Billing Account. Provide this Billing Account when setting up billing for a trial subscription. Format: accounts/{account_id}/billingAccounts/{billing_account_id}. This field is only relevant for multi-currency accounts. It should be left empty for single currency accounts. */
   "changeOfferPurchase.billingAccount"?: string | undefined;
-  /** Optional. Requested page size. Server might return fewer results than requested. If unspecified, returns at most 100 Offers. The maximum value is 1000; the server will coerce values above 1000. */
-  pageSize?: number | undefined;
+  /** Optional. Resource name of the new target SKU. Provide this SKU when upgrading or downgrading an entitlement. Format: products/{product_id}/skus/{sku_id} */
+  "changeOfferPurchase.newSku"?: string | undefined;
+  /** Required. Resource name of the entitlement. Format: accounts/{account_id}/customers/{customer_id}/entitlements/{entitlement_id} */
+  "changeOfferPurchase.entitlement"?: string | undefined;
+  /** Optional. A token for a page of results other than the first page. */
+  pageToken?: string | undefined;
+  /** Optional. The BCP-47 language code. For example, "en-US". The response will localize in the corresponding language code, if specified. The default value is "en-US". */
+  languageCode?: string | undefined;
 }
 /** Offer that you can purchase for a customer. This is used in the ListPurchasableOffer API response. */
 export interface GoogleCloudChannelV1PurchasableOffer {
-  /** Offer. */
-  offer?: GoogleCloudChannelV1Offer | undefined;
   /** Optional. Price reference ID for the offer. Only for offers that require additional price information. Used to guarantee that the pricing is consistent between quoting the offer and placing the order. */
   priceReferenceId?: string | undefined;
+  /** Offer. */
+  offer?: GoogleCloudChannelV1Offer | undefined;
 }
 export type GoogleCloudChannelV1PurchasableOfferList = Array<GoogleCloudChannelV1PurchasableOffer>;
 /** Response message for ListPurchasableOffers. */
@@ -1436,21 +1436,21 @@ export type ListPurchasableSkusAccountsCustomersChangeOfferPurchase_changeTypeEn
 export interface ListPurchasableSkusAccountsCustomersRequest {
   /** Optional. Requested page size. Server might return fewer results than requested. If unspecified, returns at most 100 SKUs. The maximum value is 1000; the server will coerce values above 1000. */
   pageSize?: number | undefined;
-  /** Optional. A token for a page of results other than the first page. */
-  pageToken?: string | undefined;
-  /** Required. The resource name of the customer to list SKUs for. Format: accounts/{account_id}/customers/{customer_id}. */
-  customer: string;
-  /** Optional. The BCP-47 language code. For example, "en-US". The response will localize in the corresponding language code, if specified. The default value is "en-US". */
-  languageCode?: string | undefined;
   /** Required. Change Type for the entitlement. */
   "changeOfferPurchase.changeType"?:
     | ListPurchasableSkusAccountsCustomersChangeOfferPurchase_changeTypeEnum
     | (string & {})
     | undefined;
-  /** Required. List SKUs belonging to this Product. Format: products/{product_id}. Supports products/- to retrieve SKUs for all products. */
-  "createEntitlementPurchase.product"?: string | undefined;
   /** Required. Resource name of the entitlement. Format: accounts/{account_id}/customers/{customer_id}/entitlements/{entitlement_id} */
   "changeOfferPurchase.entitlement"?: string | undefined;
+  /** Optional. The BCP-47 language code. For example, "en-US". The response will localize in the corresponding language code, if specified. The default value is "en-US". */
+  languageCode?: string | undefined;
+  /** Required. List SKUs belonging to this Product. Format: products/{product_id}. Supports products/- to retrieve SKUs for all products. */
+  "createEntitlementPurchase.product"?: string | undefined;
+  /** Optional. A token for a page of results other than the first page. */
+  pageToken?: string | undefined;
+  /** Required. The resource name of the customer to list SKUs for. Format: accounts/{account_id}/customers/{customer_id}. */
+  customer: string;
 }
 /** SKU that you can purchase. This is used in ListPurchasableSku API response. */
 export interface GoogleCloudChannelV1PurchasableSku {
@@ -1460,29 +1460,29 @@ export interface GoogleCloudChannelV1PurchasableSku {
 export type GoogleCloudChannelV1PurchasableSkuList = Array<GoogleCloudChannelV1PurchasableSku>;
 /** Response message for ListPurchasableSkus. */
 export interface GoogleCloudChannelV1ListPurchasableSkusResponse {
-  /** A token to retrieve the next page of results. */
-  nextPageToken?: string | undefined;
   /** The list of SKUs requested. */
   purchasableSkus?: GoogleCloudChannelV1PurchasableSkuList | undefined;
+  /** A token to retrieve the next page of results. */
+  nextPageToken?: string | undefined;
 }
 export interface ListSubscribersAccountsRequest {
-  /** Optional. A page token, received from a previous `ListSubscribers` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSubscribers` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Optional. Resource name of the account. Required if integrator is not provided. Otherwise, leave this field empty/unset. */
-  account: string;
-  /** Optional. Resource name of the integrator. Required if account is not provided. Otherwise, leave this field empty/unset. */
-  integrator?: string | undefined;
   /** Optional. The maximum number of service accounts to return. The service may return fewer than this value. If unspecified, returns at most 100 service accounts. The maximum value is 1000; the server will coerce values above 1000. */
   pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListSubscribers` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSubscribers` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Optional. Resource name of the integrator. Required if account is not provided. Otherwise, leave this field empty/unset. */
+  integrator?: string | undefined;
+  /** Optional. Resource name of the account. Required if integrator is not provided. Otherwise, leave this field empty/unset. */
+  account: string;
 }
 /** Response Message for ListSubscribers. */
 export interface GoogleCloudChannelV1ListSubscribersResponse {
-  /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** Name of the topic registered with the reseller. */
   topic?: string | undefined;
   /** List of service accounts which have subscriber access to the topic. */
   serviceAccounts?: StringList | undefined;
+  /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListSubscribersIntegratorsRequest {
   /** Optional. The maximum number of service accounts to return. The service may return fewer than this value. If unspecified, returns at most 100 service accounts. The maximum value is 1000; the server will coerce values above 1000. */
@@ -1496,18 +1496,18 @@ export interface ListSubscribersIntegratorsRequest {
 }
 /** Request message for CloudChannelService.ListTransferableOffers */
 export interface GoogleCloudChannelV1ListTransferableOffersRequest {
-  /** Optional. The BCP-47 language code. For example, "en-US". The response will localize in the corresponding language code, if specified. The default value is "en-US". */
-  languageCode?: string | undefined;
-  /** Customer's Cloud Identity ID */
-  cloudIdentityId?: string | undefined;
-  /** Required. The SKU to look up Offers for. */
-  sku?: string | undefined;
-  /** A token for a page of results other than the first page. Obtained using ListTransferableOffersResponse.next_page_token of the previous CloudChannelService.ListTransferableOffers call. */
-  pageToken?: string | undefined;
-  /** Requested page size. Server might return fewer results than requested. If unspecified, returns at most 100 offers. The maximum value is 1000; the server will coerce values above 1000. */
-  pageSize?: number | undefined;
   /** Optional. The Billing Account to look up Offers for. Format: accounts/{account_id}/billingAccounts/{billing_account_id}. This field is only relevant for multi-currency accounts. It should be left empty for single currency accounts. */
   billingAccount?: string | undefined;
+  /** Customer's Cloud Identity ID */
+  cloudIdentityId?: string | undefined;
+  /** Requested page size. Server might return fewer results than requested. If unspecified, returns at most 100 offers. The maximum value is 1000; the server will coerce values above 1000. */
+  pageSize?: number | undefined;
+  /** Required. The SKU to look up Offers for. */
+  sku?: string | undefined;
+  /** Optional. The BCP-47 language code. For example, "en-US". The response will localize in the corresponding language code, if specified. The default value is "en-US". */
+  languageCode?: string | undefined;
+  /** A token for a page of results other than the first page. Obtained using ListTransferableOffersResponse.next_page_token of the previous CloudChannelService.ListTransferableOffers call. */
+  pageToken?: string | undefined;
   /** A reseller should create a customer and use the resource name of that customer here. */
   customerName?: string | undefined;
 }
@@ -1533,18 +1533,18 @@ export interface GoogleCloudChannelV1ListTransferableOffersResponse {
 }
 /** Request message for CloudChannelService.ListTransferableSkus */
 export interface GoogleCloudChannelV1ListTransferableSkusRequest {
-  /** Optional. The super admin of the resold customer generates this token to authorize a reseller to access their Cloud Identity and purchase entitlements on their behalf. You can omit this token after authorization. See https://support.google.com/a/answer/7643790 for more details. */
-  authToken?: string | Redacted.Redacted<string> | undefined;
-  /** The BCP-47 language code. For example, "en-US". The response will localize in the corresponding language code, if specified. The default value is "en-US". Optional. */
-  languageCode?: string | undefined;
   /** Customer's Cloud Identity ID */
   cloudIdentityId?: string | undefined;
-  /** The requested page size. Server might return fewer results than requested. If unspecified, returns at most 100 SKUs. The maximum value is 1000; the server will coerce values above 1000. Optional. */
-  pageSize?: number | undefined;
   /** A token for a page of results other than the first page. Obtained using ListTransferableSkusResponse.next_page_token of the previous CloudChannelService.ListTransferableSkus call. Optional. */
   pageToken?: string | undefined;
+  /** Optional. The super admin of the resold customer generates this token to authorize a reseller to access their Cloud Identity and purchase entitlements on their behalf. You can omit this token after authorization. See https://support.google.com/a/answer/7643790 for more details. */
+  authToken?: string | Redacted.Redacted<string> | undefined;
+  /** The requested page size. Server might return fewer results than requested. If unspecified, returns at most 100 SKUs. The maximum value is 1000; the server will coerce values above 1000. Optional. */
+  pageSize?: number | undefined;
   /** A reseller is required to create a customer and use the resource name of the created customer here. Customer_name uses the format: accounts/{account_id}/customers/{customer_id} */
   customerName?: string | undefined;
+  /** The BCP-47 language code. For example, "en-US". The response will localize in the corresponding language code, if specified. The default value is "en-US". Optional. */
+  languageCode?: string | undefined;
 }
 export interface ListTransferableSkusAccountsRequest extends GoogleCloudChannelV1ListTransferableSkusRequest {
   /** Required. The reseller account's resource name. Parent uses the format: accounts/{account_id} */
@@ -1560,27 +1560,27 @@ export type GoogleCloudChannelV1TransferEligibilityIneligibilityReasonEnum =
 export interface GoogleCloudChannelV1TransferEligibility {
   /** Whether reseller is eligible to transfer the SKU. */
   isEligible?: boolean | undefined;
-  /** Specified the reason for ineligibility. */
-  ineligibilityReason?: GoogleCloudChannelV1TransferEligibilityIneligibilityReasonEnum | undefined;
   /** Localized description if reseller is not eligible to transfer the SKU. */
   description?: string | undefined;
+  /** Specified the reason for ineligibility. */
+  ineligibilityReason?: GoogleCloudChannelV1TransferEligibilityIneligibilityReasonEnum | undefined;
 }
 /** TransferableSku represents information a reseller needs to view existing provisioned services for a customer that they do not own. Read-only. */
 export interface GoogleCloudChannelV1TransferableSku {
-  /** Optional. The customer to transfer has an entitlement with the populated legacy SKU. */
-  legacySku?: GoogleCloudChannelV1Sku | undefined;
   /** The SKU pertaining to the provisioning resource as specified in the Offer. */
   sku?: GoogleCloudChannelV1Sku | undefined;
+  /** Optional. The customer to transfer has an entitlement with the populated legacy SKU. */
+  legacySku?: GoogleCloudChannelV1Sku | undefined;
   /** Describes the transfer eligibility of a SKU. */
   transferEligibility?: GoogleCloudChannelV1TransferEligibility | undefined;
 }
 export type GoogleCloudChannelV1TransferableSkuList = Array<GoogleCloudChannelV1TransferableSku>;
 /** Response message for CloudChannelService.ListTransferableSkus. */
 export interface GoogleCloudChannelV1ListTransferableSkusResponse {
-  /** Information about existing SKUs for a customer that needs a transfer. */
-  transferableSkus?: GoogleCloudChannelV1TransferableSkuList | undefined;
   /** A token to retrieve the next page of results. Pass to ListTransferableSkusRequest.page_token to obtain that page. */
   nextPageToken?: string | undefined;
+  /** Information about existing SKUs for a customer that needs a transfer. */
+  transferableSkus?: GoogleCloudChannelV1TransferableSkuList | undefined;
 }
 export interface LookupOfferAccountsCustomersEntitlementsRequest {
   /** Required. The resource name of the entitlement to retrieve the Offer. Entitlement uses the format: accounts/{account_id}/customers/{customer_id}/entitlements/{entitlement_id} */
@@ -1614,10 +1614,10 @@ export interface PatchAccountsChannelPartnerLinksCustomersRequest extends Omit<
   name: string;
 }
 export interface PatchAccountsCustomersRequest extends Omit<GoogleCloudChannelV1Customer, "name"> {
-  /** Output only. Resource name of the customer. Format: accounts/{account_id}/customers/{customer_id} */
-  name: string;
   /** The update mask that applies to the resource. Optional. */
   updateMask?: string | undefined;
+  /** Output only. Resource name of the customer. Format: accounts/{account_id}/customers/{customer_id} */
+  name: string;
 }
 export interface PatchAccountsCustomersCustomerRepricingConfigsRequest extends Omit<
   GoogleCloudChannelV1CustomerRepricingConfig,
@@ -1637,10 +1637,10 @@ export interface GoogleCloudChannelV1AdminUser {
 }
 /** Request message for CloudChannelService.ProvisionCloudIdentity */
 export interface GoogleCloudChannelV1ProvisionCloudIdentityRequest {
-  /** Admin user information. */
-  user?: GoogleCloudChannelV1AdminUser | undefined;
   /** CloudIdentity-specific customer information. */
   cloudIdentityInfo?: GoogleCloudChannelV1CloudIdentityInfo | undefined;
+  /** Admin user information. */
+  user?: GoogleCloudChannelV1AdminUser | undefined;
   /** Validate the request and preview the review, but do not post it. */
   validateOnly?: boolean | undefined;
 }
@@ -1649,23 +1649,23 @@ export interface ProvisionCloudIdentityAccountsCustomersRequest extends GoogleCl
   customer: string;
 }
 export interface QueryEligibleBillingAccountsAccountsCustomersRequest {
-  /** Required. The resource name of the customer to list eligible billing accounts for. Format: accounts/{account_id}/customers/{customer_id}. */
-  customer: string;
   /** Required. List of SKUs to list eligible billing accounts for. At least one SKU is required. Format: products/{product_id}/skus/{sku_id}. */
   skus?: StringList | undefined;
+  /** Required. The resource name of the customer to list eligible billing accounts for. Format: accounts/{account_id}/customers/{customer_id}. */
+  customer: string;
 }
 /** Represents a billing account. */
 export interface GoogleCloudChannelV1BillingAccount {
+  /** Output only. The 3-letter currency code defined in ISO 4217. */
+  currencyCode?: string | undefined;
+  /** Output only. Resource name of the billing account. Format: accounts/{account_id}/billingAccounts/{billing_account_id}. */
+  name?: string | undefined;
+  /** Display name of the billing account. */
+  displayName?: string | undefined;
   /** Output only. The time when this billing account was created. */
   createTime?: string | undefined;
   /** Output only. The CLDR region code. */
   regionCode?: string | undefined;
-  /** Display name of the billing account. */
-  displayName?: string | undefined;
-  /** Output only. Resource name of the billing account. Format: accounts/{account_id}/billingAccounts/{billing_account_id}. */
-  name?: string | undefined;
-  /** Output only. The 3-letter currency code defined in ISO 4217. */
-  currencyCode?: string | undefined;
 }
 /** Represents a billing account that can be used to make a purchase. */
 export interface GoogleCloudChannelV1BillingAccountPurchaseInfo {
@@ -1719,10 +1719,10 @@ export interface RegisterSubscriberIntegratorsRequest extends Omit<
 export interface GoogleCloudChannelV1RunReportJobRequest {
   /** Optional. The range of usage or invoice dates to include in the result. */
   dateRange?: GoogleCloudChannelV1DateRange | undefined;
-  /** Optional. A structured string that defines conditions on dimension columns to restrict the report output. Filters support logical operators (AND, OR, NOT) and conditional operators (=, !=, <, >, <=, and >=) using `column_id` as keys. For example: `(customer:"accounts/C123abc/customers/S456def" OR customer:"accounts/C123abc/customers/S789ghi") AND invoice_start_date.year >= 2022` */
-  filter?: string | undefined;
   /** Optional. The BCP-47 language code, such as "en-US". If specified, the response is localized to the corresponding language code if the original data sources support it. Default is "en-US". */
   languageCode?: string | undefined;
+  /** Optional. A structured string that defines conditions on dimension columns to restrict the report output. Filters support logical operators (AND, OR, NOT) and conditional operators (=, !=, <, >, <=, and >=) using `column_id` as keys. For example: `(customer:"accounts/C123abc/customers/S456def" OR customer:"accounts/C123abc/customers/S789ghi") AND invoice_start_date.year >= 2022` */
+  filter?: string | undefined;
 }
 export interface RunAccountsReportsRequest extends GoogleCloudChannelV1RunReportJobRequest {
   /** Required. The report's resource name. Specifies the account and report used to generate report data. The report_id identifier is a UID (for example, `613bf59q`). Name uses the format: accounts/{account_id}/reports/{report_id} */
@@ -1757,10 +1757,10 @@ export interface TransferEntitlementsAccountsCustomersRequest extends GoogleClou
 }
 /** Request message for CloudChannelService.TransferEntitlementsToGoogle. */
 export interface GoogleCloudChannelV1TransferEntitlementsToGoogleRequest {
-  /** Optional. You can specify an optional unique request ID, and if you need to retry your request, the server will know to ignore the request if it's complete. For example, you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if it received the original operation with the same request ID. If it did, it will ignore the second request. The request ID must be a valid [UUID](https://tools.ietf.org/html/rfc4122) with the exception that zero UUID is not supported (`00000000-0000-0000-0000-000000000000`). */
-  requestId?: string | undefined;
   /** Required. The entitlements to transfer to Google. */
   entitlements?: GoogleCloudChannelV1EntitlementList | undefined;
+  /** Optional. You can specify an optional unique request ID, and if you need to retry your request, the server will know to ignore the request if it's complete. For example, you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if it received the original operation with the same request ID. If it did, it will ignore the second request. The request ID must be a valid [UUID](https://tools.ietf.org/html/rfc4122) with the exception that zero UUID is not supported (`00000000-0000-0000-0000-000000000000`). */
+  requestId?: string | undefined;
 }
 export interface TransferEntitlementsToGoogleAccountsCustomersRequest extends GoogleCloudChannelV1TransferEntitlementsToGoogleRequest {
   /** Required. The resource name of the reseller's customer account where the entitlements transfer from. Parent uses the format: accounts/{account_id}/customers/{customer_id} */
@@ -1768,12 +1768,12 @@ export interface TransferEntitlementsToGoogleAccountsCustomersRequest extends Go
 }
 /** Request Message for UnregisterSubscriber. */
 export interface GoogleCloudChannelV1UnregisterSubscriberRequest {
-  /** Optional. Resource name of the integrator. Required if account is not provided. Otherwise, leave this field empty/unset. */
-  integrator?: string | undefined;
-  /** Optional. Resource name of the account. Required if integrator is not provided. Otherwise, leave this field empty/unset. */
-  account?: string | undefined;
   /** Required. Service account to unregister from subscriber access to the topic. */
   serviceAccount?: string | undefined;
+  /** Optional. Resource name of the account. Required if integrator is not provided. Otherwise, leave this field empty/unset. */
+  account?: string | undefined;
+  /** Optional. Resource name of the integrator. Required if account is not provided. Otherwise, leave this field empty/unset. */
+  integrator?: string | undefined;
 }
 export interface UnregisterAccountsRequest extends Omit<
   GoogleCloudChannelV1UnregisterSubscriberRequest,
@@ -1831,7 +1831,7 @@ export const cancelAccountsCustomersEntitlements: API.OperationMethod<
   CancelAccountsCustomersEntitlementsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c67, 0) as any as S.Schema<CancelAccountsCustomersEntitlementsRequest>,
+  input: __S(1056, __c66, 0) as any as S.Schema<CancelAccountsCustomersEntitlementsRequest>,
   output: __S(866, __c54, 2) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -1850,8 +1850,8 @@ export const cancelOperations: API.OperationMethod<
   CancelOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c78, 0) as any as S.Schema<CancelOperationsRequest>,
-  output: __S(1264, __c79, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(1232, __c77, 0) as any as S.Schema<CancelOperationsRequest>,
+  output: __S(1248, __c78, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1873,7 +1873,7 @@ export const changeOfferAccountsCustomersEntitlements: API.OperationMethod<
   ChangeOfferAccountsCustomersEntitlementsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1473, __c92, 1) as any as S.Schema<ChangeOfferAccountsCustomersEntitlementsRequest>,
+  input: __S(1457, __c91, 1) as any as S.Schema<ChangeOfferAccountsCustomersEntitlementsRequest>,
   output: __S(866, __c54, 2) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -1898,8 +1898,8 @@ export const changeParametersAccountsCustomersEntitlements: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1521,
-    __c95,
+    1505,
+    __c94,
     1,
   ) as any as S.Schema<ChangeParametersAccountsCustomersEntitlementsRequest>,
   output: __S(866, __c54, 2) as any as S.Schema<GoogleLongrunningOperation>,
@@ -1926,8 +1926,8 @@ export const changeRenewalSettingsAccountsCustomersEntitlements: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1537,
-    __c96,
+    1521,
+    __c95,
     1,
   ) as any as S.Schema<ChangeRenewalSettingsAccountsCustomersEntitlementsRequest>,
   output: __S(866, __c54, 2) as any as S.Schema<GoogleLongrunningOperation>,
@@ -2132,7 +2132,7 @@ export const deleteAccountsChannelPartnerLinksChannelPartnerRepricingConfigs: AP
     __c19,
     0,
   ) as any as S.Schema<DeleteAccountsChannelPartnerLinksChannelPartnerRepricingConfigsRequest>,
-  output: __S(1264, __c79, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(1248, __c78, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2155,7 +2155,7 @@ export const deleteAccountsChannelPartnerLinksCustomers: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c20, 0) as any as S.Schema<DeleteAccountsChannelPartnerLinksCustomersRequest>,
-  output: __S(1264, __c79, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(1248, __c78, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2178,7 +2178,7 @@ export const deleteAccountsCustomers: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(336, __c21, 0) as any as S.Schema<DeleteAccountsCustomersRequest>,
-  output: __S(1264, __c79, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(1248, __c78, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2205,7 +2205,7 @@ export const deleteAccountsCustomersCustomerRepricingConfigs: API.OperationMetho
     __c22,
     0,
   ) as any as S.Schema<DeleteAccountsCustomersCustomerRepricingConfigsRequest>,
-  output: __S(1264, __c79, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(1248, __c78, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2223,7 +2223,7 @@ export const deleteOperations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(368, __c23, 0) as any as S.Schema<DeleteOperationsRequest>,
-  output: __S(1264, __c79, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(1248, __c78, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2758,7 +2758,7 @@ export const listPurchasableOffersAccountsCustomers: API.PaginatedOperationMetho
   GoogleCloudChannelV1ListPurchasableOffersResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(976, __c61, 0) as any as S.Schema<ListPurchasableOffersAccountsCustomersRequest>,
-  output: __S(977, __c61, 1) as any as S.Schema<GoogleCloudChannelV1ListPurchasableOffersResponse>,
+  output: __S(979, __c61, 3) as any as S.Schema<GoogleCloudChannelV1ListPurchasableOffersResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2777,8 +2777,8 @@ export const listPurchasableSkusAccountsCustomers: API.PaginatedOperationMethod<
   GcpOpContext,
   GoogleCloudChannelV1ListPurchasableSkusResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<ListPurchasableSkusAccountsCustomersRequest>,
-  output: __S(1011, __c63, 3) as any as S.Schema<GoogleCloudChannelV1ListPurchasableSkusResponse>,
+  input: __S(992, __c62, 0) as any as S.Schema<ListPurchasableSkusAccountsCustomersRequest>,
+  output: __S(995, __c62, 3) as any as S.Schema<GoogleCloudChannelV1ListPurchasableSkusResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2797,8 +2797,8 @@ export const listSubscribersAccounts: API.PaginatedOperationMethod<
   GcpOpContext,
   GoogleCloudChannelV1ListSubscribersResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<ListSubscribersAccountsRequest>,
-  output: __S(1040, __c65, 0) as any as S.Schema<GoogleCloudChannelV1ListSubscribersResponse>,
+  input: __S(1008, __c63, 0) as any as S.Schema<ListSubscribersAccountsRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<GoogleCloudChannelV1ListSubscribersResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2817,8 +2817,8 @@ export const listSubscribersIntegrators: API.PaginatedOperationMethod<
   GcpOpContext,
   GoogleCloudChannelV1ListSubscribersResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1056, __c66, 0) as any as S.Schema<ListSubscribersIntegratorsRequest>,
-  output: __S(1040, __c65, 0) as any as S.Schema<GoogleCloudChannelV1ListSubscribersResponse>,
+  input: __S(1040, __c65, 0) as any as S.Schema<ListSubscribersIntegratorsRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<GoogleCloudChannelV1ListSubscribersResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2841,11 +2841,11 @@ export const listTransferableOffersAccounts: API.OperationMethod<
   ListTransferableOffersAccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1089, __c68, 1) as any as S.Schema<ListTransferableOffersAccountsRequest>,
+  input: __S(1073, __c67, 1) as any as S.Schema<ListTransferableOffersAccountsRequest>,
   output: __S(
-    1090,
-    __c68,
-    2,
+    1076,
+    __c67,
+    4,
   ) as any as S.Schema<GoogleCloudChannelV1ListTransferableOffersResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -2868,8 +2868,8 @@ export const listTransferableSkusAccounts: API.OperationMethod<
   ListTransferableSkusAccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1105, __c69, 1) as any as S.Schema<ListTransferableSkusAccountsRequest>,
-  output: __S(1109, __c69, 5) as any as S.Schema<GoogleCloudChannelV1ListTransferableSkusResponse>,
+  input: __S(1089, __c68, 1) as any as S.Schema<ListTransferableSkusAccountsRequest>,
+  output: __S(1093, __c68, 5) as any as S.Schema<GoogleCloudChannelV1ListTransferableSkusResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2886,7 +2886,7 @@ export const lookupOfferAccountsCustomersEntitlements: API.OperationMethod<
   LookupOfferAccountsCustomersEntitlementsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c70, 0) as any as S.Schema<LookupOfferAccountsCustomersEntitlementsRequest>,
+  input: __S(1104, __c69, 0) as any as S.Schema<LookupOfferAccountsCustomersEntitlementsRequest>,
   output: __S(799, __c49, 15) as any as S.Schema<GoogleCloudChannelV1Offer>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -2909,7 +2909,7 @@ export const patchAccountsChannelPartnerLinks: API.OperationMethod<
   PatchAccountsChannelPartnerLinksError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1137, __c71, 1) as any as S.Schema<PatchAccountsChannelPartnerLinksRequest>,
+  input: __S(1121, __c70, 1) as any as S.Schema<PatchAccountsChannelPartnerLinksRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<GoogleCloudChannelV1ChannelPartnerLink>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -2933,8 +2933,8 @@ export const patchAccountsChannelPartnerLinksChannelPartnerRepricingConfigs: API
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1152,
-    __c72,
+    1136,
+    __c71,
     0,
   ) as any as S.Schema<PatchAccountsChannelPartnerLinksChannelPartnerRepricingConfigsRequest>,
   output: __S(128, __c8, 0) as any as S.Schema<GoogleCloudChannelV1ChannelPartnerRepricingConfig>,
@@ -2959,7 +2959,7 @@ export const patchAccountsChannelPartnerLinksCustomers: API.OperationMethod<
   PatchAccountsChannelPartnerLinksCustomersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c73, 0) as any as S.Schema<PatchAccountsChannelPartnerLinksCustomersRequest>,
+  input: __S(1152, __c72, 0) as any as S.Schema<PatchAccountsChannelPartnerLinksCustomersRequest>,
   output: __S(178, __c11, 2) as any as S.Schema<GoogleCloudChannelV1Customer>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -2977,7 +2977,7 @@ export const patchAccountsCustomers: API.OperationMethod<
   PatchAccountsCustomersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c74, 0) as any as S.Schema<PatchAccountsCustomersRequest>,
+  input: __S(1168, __c73, 0) as any as S.Schema<PatchAccountsCustomersRequest>,
   output: __S(178, __c11, 2) as any as S.Schema<GoogleCloudChannelV1Customer>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -3001,8 +3001,8 @@ export const patchAccountsCustomersCustomerRepricingConfigs: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1200,
-    __c75,
+    1184,
+    __c74,
     0,
   ) as any as S.Schema<PatchAccountsCustomersCustomerRepricingConfigsRequest>,
   output: __S(224, __c14, 0) as any as S.Schema<GoogleCloudChannelV1CustomerRepricingConfig>,
@@ -3027,7 +3027,7 @@ export const provisionCloudIdentityAccountsCustomers: API.OperationMethod<
   ProvisionCloudIdentityAccountsCustomersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1218, __c76, 2) as any as S.Schema<ProvisionCloudIdentityAccountsCustomersRequest>,
+  input: __S(1202, __c75, 2) as any as S.Schema<ProvisionCloudIdentityAccountsCustomersRequest>,
   output: __S(866, __c54, 2) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -3047,13 +3047,13 @@ export const queryEligibleBillingAccountsAccountsCustomers: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1232,
-    __c77,
+    1216,
+    __c76,
     0,
   ) as any as S.Schema<QueryEligibleBillingAccountsAccountsCustomersRequest>,
   output: __S(
-    1238,
-    __c77,
+    1222,
+    __c76,
     6,
   ) as any as S.Schema<GoogleCloudChannelV1QueryEligibleBillingAccountsResponse>,
   errors: [NotFound, Forbidden],
@@ -3072,8 +3072,8 @@ export const registerAccounts: API.OperationMethod<
   RegisterAccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c80, 0) as any as S.Schema<RegisterAccountsRequest>,
-  output: __S(1312, __c82, 0) as any as S.Schema<GoogleCloudChannelV1RegisterSubscriberResponse>,
+  input: __S(1264, __c79, 0) as any as S.Schema<RegisterAccountsRequest>,
+  output: __S(1296, __c81, 0) as any as S.Schema<GoogleCloudChannelV1RegisterSubscriberResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3095,8 +3095,8 @@ export const registerSubscriberIntegrators: API.OperationMethod<
   RegisterSubscriberIntegratorsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c83, 0) as any as S.Schema<RegisterSubscriberIntegratorsRequest>,
-  output: __S(1312, __c82, 0) as any as S.Schema<GoogleCloudChannelV1RegisterSubscriberResponse>,
+  input: __S(1312, __c82, 0) as any as S.Schema<RegisterSubscriberIntegratorsRequest>,
+  output: __S(1296, __c81, 0) as any as S.Schema<GoogleCloudChannelV1RegisterSubscriberResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3113,7 +3113,7 @@ export const runAccountsReports: API.OperationMethod<
   RunAccountsReportsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1345, __c84, 1) as any as S.Schema<RunAccountsReportsRequest>,
+  input: __S(1329, __c83, 1) as any as S.Schema<RunAccountsReportsRequest>,
   output: __S(866, __c54, 2) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -3137,8 +3137,8 @@ export const startPaidServiceAccountsCustomersEntitlements: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1360,
-    __c85,
+    1344,
+    __c84,
     0,
   ) as any as S.Schema<StartPaidServiceAccountsCustomersEntitlementsRequest>,
   output: __S(866, __c54, 2) as any as S.Schema<GoogleLongrunningOperation>,
@@ -3164,7 +3164,7 @@ export const suspendAccountsCustomersEntitlements: API.OperationMethod<
   SuspendAccountsCustomersEntitlementsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c86, 0) as any as S.Schema<SuspendAccountsCustomersEntitlementsRequest>,
+  input: __S(1360, __c85, 0) as any as S.Schema<SuspendAccountsCustomersEntitlementsRequest>,
   output: __S(866, __c54, 2) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -3188,7 +3188,7 @@ export const transferEntitlementsAccountsCustomers: API.OperationMethod<
   TransferEntitlementsAccountsCustomersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1393, __c87, 1) as any as S.Schema<TransferEntitlementsAccountsCustomersRequest>,
+  input: __S(1377, __c86, 1) as any as S.Schema<TransferEntitlementsAccountsCustomersRequest>,
   output: __S(866, __c54, 2) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -3213,8 +3213,8 @@ export const transferEntitlementsToGoogleAccountsCustomers: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1409,
-    __c88,
+    1393,
+    __c87,
     1,
   ) as any as S.Schema<TransferEntitlementsToGoogleAccountsCustomersRequest>,
   output: __S(866, __c54, 2) as any as S.Schema<GoogleLongrunningOperation>,
@@ -3235,8 +3235,8 @@ export const unregisterAccounts: API.OperationMethod<
   UnregisterAccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1424, __c89, 0) as any as S.Schema<UnregisterAccountsRequest>,
-  output: __S(1312, __c82, 0) as any as S.Schema<GoogleCloudChannelV1UnregisterSubscriberResponse>,
+  input: __S(1408, __c88, 0) as any as S.Schema<UnregisterAccountsRequest>,
+  output: __S(1296, __c81, 0) as any as S.Schema<GoogleCloudChannelV1UnregisterSubscriberResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3258,8 +3258,8 @@ export const unregisterSubscriberIntegrators: API.OperationMethod<
   UnregisterSubscriberIntegratorsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1456, __c91, 0) as any as S.Schema<UnregisterSubscriberIntegratorsRequest>,
-  output: __S(1312, __c82, 0) as any as S.Schema<GoogleCloudChannelV1UnregisterSubscriberResponse>,
+  input: __S(1440, __c90, 0) as any as S.Schema<UnregisterSubscriberIntegratorsRequest>,
+  output: __S(1296, __c81, 0) as any as S.Schema<GoogleCloudChannelV1UnregisterSubscriberResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3296,12 +3296,12 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          customerCloudIdentityId: S.optional(S.String),
-          customerType: S.optional(S.String),
           customerName: S.optional(S.String),
-          existing: S.optional(S.Boolean),
-          owned: S.optional(S.Boolean),
+          customerType: S.optional(S.String),
           channelPartnerCloudIdentityId: S.optional(S.String),
+          customerCloudIdentityId: S.optional(S.String),
+          owned: S.optional(S.Boolean),
+          existing: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1CloudIdentityCustomerAccount" });
     case 3:
@@ -3338,22 +3338,22 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          instituteSize: S.optional(S.String),
           website: S.optional(S.String),
           instituteType: S.optional(S.String),
-          instituteSize: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1EduData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          languageCode: S.optional(S.String),
-          alternateEmail: S.optional(S.String),
           phoneNumber: S.optional(S.String),
-          customerType: S.optional(S.String),
+          alternateEmail: S.optional(S.String),
           adminConsoleUri: S.optional(S.String),
+          customerType: S.optional(S.String),
           eduData: S.optional(__S(32, __c2, 0)),
-          isDomainVerified: S.optional(S.Boolean),
           primaryDomain: S.optional(S.String),
+          isDomainVerified: S.optional(S.Boolean),
+          languageCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1CloudIdentityInfo" });
   }
@@ -3363,14 +3363,14 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          linkState: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          createTime: S.optional(S.String),
+          channelPartnerCloudIdentityInfo: S.optional(__S(33, __c2, 1)),
+          name: S.optional(S.String),
+          resellerCloudIdentityId: S.optional(S.String),
           publicId: S.optional(S.String),
           inviteLinkUri: S.optional(S.String),
-          channelPartnerCloudIdentityInfo: S.optional(__S(33, __c2, 1)),
-          resellerCloudIdentityId: S.optional(S.String),
-          name: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          linkState: S.optional(S.String),
+          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1ChannelPartnerLink" });
   }
@@ -3411,9 +3411,9 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          day: S.optional(S.Number),
           year: S.optional(S.Number),
           month: S.optional(S.Number),
+          day: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleTypeDate" });
   }
@@ -3463,11 +3463,11 @@ function __c7(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          entitlementGranularity: S.optional(__S(112, __c7, 0)),
-          rebillingBasis: S.optional(S.String),
-          adjustment: S.optional(__S(114, __c7, 2)),
           effectiveInvoiceMonth: S.optional(__S(96, __c6, 0)),
-          channelPartnerGranularity: S.optional(__S(1264, __c79, 0)),
+          rebillingBasis: S.optional(S.String),
+          entitlementGranularity: S.optional(__S(112, __c7, 0)),
+          adjustment: S.optional(__S(114, __c7, 2)),
+          channelPartnerGranularity: S.optional(__S(1248, __c78, 0)),
           conditionalOverrides: S.optional(__S(118, __c7, 6)),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1RepricingConfig" });
@@ -3478,8 +3478,8 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          repricingConfig: S.optional(__S(119, __c7, 7)),
           updateTime: S.optional(S.String),
+          repricingConfig: S.optional(__S(119, __c7, 7)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1ChannelPartnerRepricingConfig" });
@@ -3515,47 +3515,47 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          displayName: S.optional(S.String),
+          firstName: S.optional(S.String),
           lastName: S.optional(S.String),
           email: S.optional(S.String),
-          firstName: S.optional(S.String),
-          displayName: S.optional(S.String),
-          phone: S.optional(S.String),
           title: S.optional(S.String),
+          phone: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1ContactInfo" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sublocality: S.optional(S.String),
-          recipients: S.optional(__S(160, __c10, 0)),
-          sortingCode: S.optional(S.String),
-          organization: S.optional(S.String),
-          languageCode: S.optional(S.String),
-          addressLines: S.optional(__S(160, __c10, 0)),
-          locality: S.optional(S.String),
           revision: S.optional(S.Number),
-          regionCode: S.optional(S.String),
-          administrativeArea: S.optional(S.String),
+          organization: S.optional(S.String),
+          addressLines: S.optional(__S(160, __c10, 0)),
+          sublocality: S.optional(S.String),
+          locality: S.optional(S.String),
           postalCode: S.optional(S.String),
+          administrativeArea: S.optional(S.String),
+          sortingCode: S.optional(S.String),
+          regionCode: S.optional(S.String),
+          recipients: S.optional(__S(160, __c10, 0)),
+          languageCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleTypePostalAddress" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          cloudIdentityInfo: S.optional(__S(33, __c2, 1)),
-          languageCode: S.optional(S.String),
-          orgDisplayName: S.optional(S.String),
           channelPartnerId: S.optional(S.String),
           primaryContactInfo: S.optional(__S(176, __c11, 0)),
-          orgPostalAddress: S.optional(__S(177, __c11, 1)),
-          correlationId: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          alternateEmail: S.optional(S.String),
-          cloudIdentityId: S.optional(S.String),
-          domain: S.optional(S.String),
-          customerAttestationState: S.optional(S.String),
           createTime: S.optional(S.String),
+          correlationId: S.optional(S.String),
+          alternateEmail: S.optional(S.String),
+          orgDisplayName: S.optional(S.String),
+          cloudIdentityInfo: S.optional(__S(33, __c2, 1)),
+          name: S.optional(S.String),
+          cloudIdentityId: S.optional(S.String),
+          customerAttestationState: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          orgPostalAddress: S.optional(__S(177, __c11, 1)),
+          languageCode: S.optional(S.String),
+          domain: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1Customer" });
   }
@@ -3603,9 +3603,9 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
           repricingConfig: S.optional(__S(119, __c7, 7)),
           name: S.optional(S.String),
+          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1CustomerRepricingConfig" });
   }
@@ -3647,9 +3647,9 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          productId: S.optional(S.String),
           provisioningId: S.optional(S.String),
           skuId: S.optional(S.String),
-          productId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1ProvisionedService" });
   }
@@ -3659,41 +3659,41 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          renewalSettings: S.optional(__S(1552, __c97, 0)),
+          endTime: S.optional(S.String),
+          startTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudChannelV1CommitmentSettings" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           baseEntitlement: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1AssociationInfo" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           trial: S.optional(S.Boolean),
           endTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1TrialSettings" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          renewalSettings: S.optional(__S(1568, __c98, 0)),
-          startTime: S.optional(S.String),
-          endTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudChannelV1CommitmentSettings" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          priceReferenceId: S.optional(S.String),
-          suspensionReasons: S.optional(__S(256, __c16, 0)),
-          provisioningState: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          associationInfo: S.optional(__S(288, __c18, 0)),
           billingAccount: S.optional(S.String),
-          purchaseOrderId: S.optional(S.String),
-          parameters: S.optional(__S(1505, __c94, 1)),
-          offer: S.optional(S.String),
-          trialSettings: S.optional(__S(289, __c18, 1)),
+          createTime: S.optional(S.String),
+          suspensionReasons: S.optional(__S(256, __c16, 0)),
           name: S.optional(S.String),
+          commitmentSettings: S.optional(__S(288, __c18, 0)),
+          parameters: S.optional(__S(1489, __c93, 1)),
+          priceReferenceId: S.optional(S.String),
+          offer: S.optional(S.String),
+          provisioningState: S.optional(S.String),
+          purchaseOrderId: S.optional(S.String),
+          updateTime: S.optional(S.String),
           provisionedService: S.optional(__S(272, __c17, 0)),
-          commitmentSettings: S.optional(__S(290, __c18, 2)),
+          associationInfo: S.optional(__S(289, __c18, 1)),
+          trialSettings: S.optional(__S(290, __c18, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1Entitlement" });
   }
@@ -3785,9 +3785,9 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageSize: S.optional(S.Number),
           pageToken: S.optional(S.String),
           partitionKeys: S.optional(__S(160, __c10, 0)),
-          pageSize: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1FetchReportResultsRequest" });
     case 1:
@@ -3809,11 +3809,11 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           intValue: S.optional(S.String),
-          decimalValue: S.optional(__S(80, __c5, 0)),
-          dateTimeValue: S.optional(__S(433, __c27, 1)),
-          stringValue: S.optional(S.String),
-          moneyValue: S.optional(__S(400, __c25, 0)),
           dateValue: S.optional(__S(96, __c6, 0)),
+          moneyValue: S.optional(__S(400, __c25, 0)),
+          dateTimeValue: S.optional(__S(433, __c27, 1)),
+          decimalValue: S.optional(__S(80, __c5, 0)),
+          stringValue: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1ReportValue" });
     case 3:
@@ -3821,8 +3821,8 @@ function __c24(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(387, __c24, 3)),
           partitionKey: S.optional(S.String),
+          values: S.optional(__S(387, __c24, 3)),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1Row" });
     case 5:
@@ -3830,17 +3830,17 @@ function __c24(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          dateRange: S.optional(__S(434, __c27, 2)),
           report: S.optional(__S(418, __c26, 2)),
-          precedingDateRange: S.optional(__S(434, __c27, 2)),
           rowCount: S.optional(S.String),
+          dateRange: S.optional(__S(434, __c27, 2)),
+          precedingDateRange: S.optional(__S(434, __c27, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1ReportResultsMetadata" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           rows: S.optional(__S(389, __c24, 5)),
+          nextPageToken: S.optional(S.String),
           reportMetadata: S.optional(__S(390, __c24, 6)),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1FetchReportResultsResponse" });
@@ -3851,8 +3851,8 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          currencyCode: S.optional(S.String),
           units: S.optional(S.String),
+          currencyCode: S.optional(S.String),
           nanos: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleTypeMoney" });
@@ -3864,8 +3864,8 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dataType: S.optional(S.String),
-          displayName: S.optional(S.String),
           columnId: S.optional(S.String),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1Column" });
     case 1:
@@ -3873,10 +3873,10 @@ function __c26(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          columns: S.optional(__S(417, __c26, 1)),
-          name: S.optional(S.String),
           displayName: S.optional(S.String),
+          columns: S.optional(__S(417, __c26, 1)),
           description: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1Report" });
   }
@@ -3886,31 +3886,31 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.String),
           id: S.optional(S.String),
+          version: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleTypeTimeZone" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          seconds: S.optional(S.Number),
           timeZone: S.optional(__S(432, __c27, 0)),
+          year: S.optional(S.Number),
+          day: S.optional(S.Number),
+          seconds: S.optional(S.Number),
           minutes: S.optional(S.Number),
           hours: S.optional(S.Number),
-          nanos: S.optional(S.Number),
-          year: S.optional(S.Number),
-          utcOffset: S.optional(S.String),
-          day: S.optional(S.Number),
           month: S.optional(S.Number),
+          nanos: S.optional(S.Number),
+          utcOffset: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleTypeDateTime" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          usageEndDateTime: S.optional(__S(433, __c27, 1)),
-          invoiceEndDate: S.optional(__S(96, __c6, 0)),
-          invoiceStartDate: S.optional(__S(96, __c6, 0)),
           usageStartDateTime: S.optional(__S(433, __c27, 1)),
+          invoiceEndDate: S.optional(__S(96, __c6, 0)),
+          usageEndDateTime: S.optional(__S(433, __c27, 1)),
+          invoiceStartDate: S.optional(__S(96, __c6, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1DateRange" });
   }
@@ -4054,13 +4054,13 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          authToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          domain: S.optional(S.String),
-          customer: S.optional(S.String),
-          channelPartnerId: S.optional(S.String),
-          primaryAdminEmail: S.optional(S.String),
-          overwriteIfExists: S.optional(S.Boolean),
           cloudIdentityId: S.optional(S.String),
+          domain: S.optional(S.String),
+          authToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          channelPartnerId: S.optional(S.String),
+          customer: S.optional(S.String),
+          overwriteIfExists: S.optional(S.Boolean),
+          primaryAdminEmail: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1ImportCustomerRequest" });
   }
@@ -4089,10 +4089,10 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4106,8 +4106,8 @@ function __c38(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           channelPartnerLinks: S.optional(__S(609, __c38, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1ListChannelPartnerLinksResponse" });
   }
@@ -4117,10 +4117,10 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4136,8 +4136,8 @@ function __c39(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          channelPartnerRepricingConfigs: S.optional(__S(625, __c39, 1)),
           nextPageToken: S.optional(S.String),
+          channelPartnerRepricingConfigs: S.optional(__S(625, __c39, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1ListChannelPartnerRepricingConfigsResponse" });
   }
@@ -4149,8 +4149,8 @@ function __c40(j: number): any {
         S.Struct({
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4168,8 +4168,8 @@ function __c41(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           customers: S.optional(__S(656, __c41, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1ListCustomersResponse" });
   }
@@ -4180,9 +4180,9 @@ function __c42(j: number): any {
       return S.suspend(() =>
         S.Struct({
           filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4199,9 +4199,9 @@ function __c43(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4215,8 +4215,8 @@ function __c43(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          customerRepricingConfigs: S.optional(__S(689, __c43, 1)),
           nextPageToken: S.optional(S.String),
+          customerRepricingConfigs: S.optional(__S(689, __c43, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1ListCustomerRepricingConfigsResponse" });
   }
@@ -4227,8 +4227,8 @@ function __c44(j: number): any {
       return S.suspend(() =>
         S.Struct({
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4257,12 +4257,12 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          languageCode: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           showFutureOffers: S.optional(S.Boolean.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
+          languageCode: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4287,24 +4287,24 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(S.String),
           type: S.optional(S.String),
           title: S.optional(S.String),
+          content: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1Media" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          displayName: S.optional(S.String),
           defaultLogo: S.optional(__S(752, __c47, 0)),
+          displayName: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1MarketingInfo" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          marketingInfo: S.optional(__S(753, __c47, 1)),
           name: S.optional(S.String),
+          marketingInfo: S.optional(__S(753, __c47, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1Product" });
   }
@@ -4326,9 +4326,9 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          promotionalOrderTypes: S.optional(__S(256, __c16, 0)),
           allowedRegions: S.optional(__S(160, __c10, 0)),
           allowedCustomerTypes: S.optional(__S(256, __c16, 0)),
+          promotionalOrderTypes: S.optional(__S(256, __c16, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1CustomerConstraints" });
     case 1:
@@ -4340,79 +4340,79 @@ function __c49(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          paymentPlan: S.optional(S.String),
+          paymentCycle: S.optional(__S(1536, __c96, 0)),
+          trialPeriod: S.optional(__S(1536, __c96, 0)),
           paymentType: S.optional(S.String),
-          trialPeriod: S.optional(__S(1552, __c97, 0)),
-          paymentCycle: S.optional(__S(1552, __c97, 0)),
           billingAccount: S.optional(S.String),
+          paymentPlan: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1Plan" });
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          discountAbsolute: S.optional(__S(400, __c25, 0)),
-          discountType: S.optional(S.String),
-          discountPercentage: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GoogleCloudChannelV1DiscountComponent" });
+      return S.Array(__S(1472, __c92, 0));
     case 4:
-      return S.Array(__S(787, __c49, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
-          basePrice: S.optional(__S(400, __c25, 0)),
-          discountComponents: S.optional(__S(788, __c49, 4)),
-          effectivePrice: S.optional(__S(400, __c25, 0)),
-          externalPriceUri: S.optional(S.String),
-          discount: S.optional(S.Number),
-          pricePeriod: S.optional(__S(1552, __c97, 0)),
+          maxValue: S.optional(__S(1472, __c92, 0)),
+          allowedValues: S.optional(__S(787, __c49, 3)),
+          optional: S.optional(S.Boolean),
+          minValue: S.optional(__S(1472, __c92, 0)),
+          name: S.optional(S.String),
+          parameterType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudChannelV1Price" });
+      ).annotate({ identifier: "GoogleCloudChannelV1ParameterDefinition" });
+    case 5:
+      return S.Array(__S(788, __c49, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          firstResource: S.optional(S.Number),
-          price: S.optional(__S(789, __c49, 5)),
-          lastResource: S.optional(S.Number),
+          discountType: S.optional(S.String),
+          discountAbsolute: S.optional(__S(400, __c25, 0)),
+          discountPercentage: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "GoogleCloudChannelV1PriceTier" });
+      ).annotate({ identifier: "GoogleCloudChannelV1DiscountComponent" });
     case 7:
       return S.Array(__S(790, __c49, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          lastPeriod: S.optional(S.Number),
-          priceTiers: S.optional(__S(791, __c49, 7)),
-          periodType: S.optional(S.String),
-          price: S.optional(__S(789, __c49, 5)),
-          firstPeriod: S.optional(S.Number),
+          effectivePrice: S.optional(__S(400, __c25, 0)),
+          discount: S.optional(S.Number),
+          basePrice: S.optional(__S(400, __c25, 0)),
+          discountComponents: S.optional(__S(791, __c49, 7)),
+          externalPriceUri: S.optional(S.String),
+          pricePeriod: S.optional(__S(1536, __c96, 0)),
         }),
-      ).annotate({ identifier: "GoogleCloudChannelV1PricePhase" });
+      ).annotate({ identifier: "GoogleCloudChannelV1Price" });
     case 9:
-      return S.Array(__S(792, __c49, 8));
-    case 10:
       return S.suspend(() =>
         S.Struct({
-          price: S.optional(__S(789, __c49, 5)),
-          resourceType: S.optional(S.String),
-          pricePhases: S.optional(__S(793, __c49, 9)),
+          lastResource: S.optional(S.Number),
+          price: S.optional(__S(792, __c49, 8)),
+          firstResource: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "GoogleCloudChannelV1PriceByResource" });
+      ).annotate({ identifier: "GoogleCloudChannelV1PriceTier" });
+    case 10:
+      return S.Array(__S(793, __c49, 9));
     case 11:
-      return S.Array(__S(794, __c49, 10));
+      return S.suspend(() =>
+        S.Struct({
+          firstPeriod: S.optional(S.Number),
+          lastPeriod: S.optional(S.Number),
+          price: S.optional(__S(792, __c49, 8)),
+          periodType: S.optional(S.String),
+          priceTiers: S.optional(__S(794, __c49, 10)),
+        }),
+      ).annotate({ identifier: "GoogleCloudChannelV1PricePhase" });
     case 12:
-      return S.Array(__S(1488, __c93, 0));
+      return S.Array(__S(795, __c49, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          allowedValues: S.optional(__S(796, __c49, 12)),
-          optional: S.optional(S.Boolean),
-          parameterType: S.optional(S.String),
-          name: S.optional(S.String),
-          minValue: S.optional(__S(1488, __c93, 0)),
-          maxValue: S.optional(__S(1488, __c93, 0)),
+          resourceType: S.optional(S.String),
+          price: S.optional(__S(792, __c49, 8)),
+          pricePhases: S.optional(__S(796, __c49, 12)),
         }),
-      ).annotate({ identifier: "GoogleCloudChannelV1ParameterDefinition" });
+      ).annotate({ identifier: "GoogleCloudChannelV1PriceByResource" });
     case 14:
       return S.Array(__S(797, __c49, 13));
     case 15:
@@ -4420,13 +4420,13 @@ function __c49(j: number): any {
         S.Struct({
           constraints: S.optional(__S(785, __c49, 1)),
           plan: S.optional(__S(786, __c49, 2)),
-          priceByResources: S.optional(__S(795, __c49, 11)),
-          startTime: S.optional(S.String),
-          dealCode: S.optional(S.String),
           marketingInfo: S.optional(__S(753, __c47, 1)),
-          endTime: S.optional(S.String),
+          parameterDefinitions: S.optional(__S(789, __c49, 5)),
           sku: S.optional(__S(768, __c48, 0)),
-          parameterDefinitions: S.optional(__S(798, __c49, 14)),
+          priceByResources: S.optional(__S(798, __c49, 14)),
+          dealCode: S.optional(S.String),
+          endTime: S.optional(S.String),
+          startTime: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1Offer" });
@@ -4454,8 +4454,8 @@ function __c50(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          reports: S.optional(__S(801, __c50, 1)),
           nextPageToken: S.optional(S.String),
+          reports: S.optional(__S(801, __c50, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1ListReportsResponse" });
   }
@@ -4502,19 +4502,19 @@ function __c54(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(__S(864, __c54, 0)),
           code: S.optional(S.Number),
+          details: S.optional(__S(864, __c54, 0)),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleRpcStatus" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          metadata: S.optional(__S(848, __c53, 0)),
           done: S.optional(S.Boolean),
           error: S.optional(__S(865, __c54, 1)),
+          metadata: S.optional(__S(848, __c53, 0)),
           response: S.optional(__S(848, __c53, 0)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleLongrunningOperation" });
   }
@@ -4524,9 +4524,9 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4559,8 +4559,8 @@ function __c56(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4572,10 +4572,10 @@ function __c56(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          service: S.optional(S.String),
-          sku: S.optional(S.String),
-          skuDisplayName: S.optional(S.String),
           serviceDisplayName: S.optional(S.String),
+          sku: S.optional(S.String),
+          service: S.optional(S.String),
+          skuDisplayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1BillableSku" });
     case 2:
@@ -4595,8 +4595,8 @@ function __c57(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4609,17 +4609,17 @@ function __c57(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          suspensionReason: S.optional(S.String),
-          cancellationReason: S.optional(S.String),
+          changeType: S.optional(S.String),
+          entitlement: S.optional(S.String),
           activationReason: S.optional(S.String),
-          otherChangeReason: S.optional(S.String),
+          operatorType: S.optional(S.String),
+          parameters: S.optional(__S(1489, __c93, 1)),
+          cancellationReason: S.optional(S.String),
+          suspensionReason: S.optional(S.String),
+          operator: S.optional(S.String),
           provisionedService: S.optional(__S(272, __c17, 0)),
           offer: S.optional(S.String),
-          parameters: S.optional(__S(1505, __c94, 1)),
-          changeType: S.optional(S.String),
-          operator: S.optional(S.String),
-          entitlement: S.optional(S.String),
-          operatorType: S.optional(S.String),
+          otherChangeReason: S.optional(S.String),
           createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1EntitlementChange" });
@@ -4628,8 +4628,8 @@ function __c57(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           entitlementChanges: S.optional(__S(914, __c57, 2)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1ListEntitlementChangesResponse" });
   }
@@ -4639,11 +4639,11 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4669,10 +4669,10 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           account: S.optional(S.String.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4697,10 +4697,10 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          languageCode: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          languageCode: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           account: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4726,15 +4726,15 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          "changeOfferPurchase.entitlement": S.optional(S.String.pipe(T.Query())),
-          "changeOfferPurchase.newSku": S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           "createEntitlementPurchase.billingAccount": S.optional(S.String.pipe(T.Query())),
-          languageCode: S.optional(S.String.pipe(T.Query())),
           "createEntitlementPurchase.sku": S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
           "changeOfferPurchase.billingAccount": S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          "changeOfferPurchase.newSku": S.optional(S.String.pipe(T.Query())),
+          "changeOfferPurchase.entitlement": S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          languageCode: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4746,7 +4746,16 @@ function __c61(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          purchasableOffers: S.optional(__S(993, __c62, 1)),
+          priceReferenceId: S.optional(S.String),
+          offer: S.optional(__S(799, __c49, 15)),
+        }),
+      ).annotate({ identifier: "GoogleCloudChannelV1PurchasableOffer" });
+    case 2:
+      return S.Array(__S(977, __c61, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          purchasableOffers: S.optional(__S(978, __c61, 2)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1ListPurchasableOffersResponse" });
@@ -4757,26 +4766,13 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          offer: S.optional(__S(799, __c49, 15)),
-          priceReferenceId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudChannelV1PurchasableOffer" });
-    case 1:
-      return S.Array(__S(992, __c62, 0));
-  }
-}
-function __c63(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          "changeOfferPurchase.changeType": S.optional(S.String.pipe(T.Query())),
+          "changeOfferPurchase.entitlement": S.optional(S.String.pipe(T.Query())),
+          languageCode: S.optional(S.String.pipe(T.Query())),
+          "createEntitlementPurchase.product": S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
-          languageCode: S.optional(S.String.pipe(T.Query())),
-          "changeOfferPurchase.changeType": S.optional(S.String.pipe(T.Query())),
-          "createEntitlementPurchase.product": S.optional(S.String.pipe(T.Query())),
-          "changeOfferPurchase.entitlement": S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4792,25 +4788,25 @@ function __c63(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1PurchasableSku" });
     case 2:
-      return S.Array(__S(1009, __c63, 1));
+      return S.Array(__S(993, __c62, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
+          purchasableSkus: S.optional(__S(994, __c62, 2)),
           nextPageToken: S.optional(S.String),
-          purchasableSkus: S.optional(__S(1010, __c63, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1ListPurchasableSkusResponse" });
   }
 }
-function __c64(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          account: S.String.pipe(T.Label()),
-          integrator: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          integrator: S.optional(S.String.pipe(T.Query())),
+          account: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4821,19 +4817,19 @@ function __c64(j: number): any {
       ).annotate({ identifier: "ListSubscribersAccountsRequest" });
   }
 }
-function __c65(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           topic: S.optional(S.String),
           serviceAccounts: S.optional(__S(160, __c10, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1ListSubscribersResponse" });
   }
 }
-function __c66(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4852,7 +4848,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "ListSubscribersIntegratorsRequest" });
   }
 }
-function __c67(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4871,24 +4867,24 @@ function __c67(j: number): any {
       ).annotate({ identifier: "CancelAccountsCustomersEntitlementsRequest" });
   }
 }
-function __c68(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          languageCode: S.optional(S.String),
-          cloudIdentityId: S.optional(S.String),
-          sku: S.optional(S.String),
-          pageToken: S.optional(S.String),
-          pageSize: S.optional(S.Number),
           billingAccount: S.optional(S.String),
+          cloudIdentityId: S.optional(S.String),
+          pageSize: S.optional(S.Number),
+          sku: S.optional(S.String),
+          languageCode: S.optional(S.String),
+          pageToken: S.optional(S.String),
           customerName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1ListTransferableOffersRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(1088, __c68, 0),
+          __S(1072, __c67, 0),
           S.Struct({
             parent: S.String.pipe(T.Label()),
           }),
@@ -4903,29 +4899,38 @@ function __c68(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          transferableOffers: S.optional(__S(993, __c62, 1)),
+          offer: S.optional(__S(799, __c49, 15)),
+          priceReferenceId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudChannelV1TransferableOffer" });
+    case 3:
+      return S.Array(__S(1074, __c67, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          transferableOffers: S.optional(__S(1075, __c67, 3)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1ListTransferableOffersResponse" });
   }
 }
-function __c69(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          authToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          languageCode: S.optional(S.String),
           cloudIdentityId: S.optional(S.String),
-          pageSize: S.optional(S.Number),
           pageToken: S.optional(S.String),
+          authToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          pageSize: S.optional(S.Number),
           customerName: S.optional(S.String),
+          languageCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1ListTransferableSkusRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(1104, __c69, 0),
+          __S(1088, __c68, 0),
           S.Struct({
             parent: S.String.pipe(T.Label()),
           }),
@@ -4941,30 +4946,30 @@ function __c69(j: number): any {
       return S.suspend(() =>
         S.Struct({
           isEligible: S.optional(S.Boolean),
-          ineligibilityReason: S.optional(S.String),
           description: S.optional(S.String),
+          ineligibilityReason: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1TransferEligibility" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          legacySku: S.optional(__S(768, __c48, 0)),
           sku: S.optional(__S(768, __c48, 0)),
-          transferEligibility: S.optional(__S(1106, __c69, 2)),
+          legacySku: S.optional(__S(768, __c48, 0)),
+          transferEligibility: S.optional(__S(1090, __c68, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1TransferableSku" });
     case 4:
-      return S.Array(__S(1107, __c69, 3));
+      return S.Array(__S(1091, __c68, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          transferableSkus: S.optional(__S(1108, __c69, 4)),
           nextPageToken: S.optional(S.String),
+          transferableSkus: S.optional(__S(1092, __c68, 4)),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1ListTransferableSkusResponse" });
   }
 }
-function __c70(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4980,7 +4985,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "LookupOfferAccountsCustomersEntitlementsRequest" });
   }
 }
-function __c71(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4992,7 +4997,7 @@ function __c71(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(1136, __c71, 0),
+          __S(1120, __c70, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -5006,7 +5011,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "PatchAccountsChannelPartnerLinksRequest" });
   }
 }
-function __c72(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5027,7 +5032,7 @@ function __c72(j: number): any {
       });
   }
 }
-function __c73(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5047,15 +5052,15 @@ function __c73(j: number): any {
       ).annotate({ identifier: "PatchAccountsChannelPartnerLinksCustomersRequest" });
   }
 }
-function __c74(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
           __S(178, __c11, 2),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5067,7 +5072,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "PatchAccountsCustomersRequest" });
   }
 }
-function __c75(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5086,7 +5091,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "PatchAccountsCustomersCustomerRepricingConfigsRequest" });
   }
 }
-function __c76(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5099,15 +5104,15 @@ function __c76(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          user: S.optional(__S(1216, __c76, 0)),
           cloudIdentityInfo: S.optional(__S(33, __c2, 1)),
+          user: S.optional(__S(1200, __c75, 0)),
           validateOnly: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1ProvisionCloudIdentityRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(1217, __c76, 1),
+          __S(1201, __c75, 1),
           S.Struct({
             customer: S.String.pipe(T.Label()),
           }),
@@ -5121,13 +5126,13 @@ function __c76(j: number): any {
       ).annotate({ identifier: "ProvisionCloudIdentityAccountsCustomersRequest" });
   }
 }
-function __c77(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          customer: S.String.pipe(T.Label()),
           skus: S.optional(__S(160, __c10, 0).pipe(T.Query())),
+          customer: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5139,45 +5144,45 @@ function __c77(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          currencyCode: S.optional(S.String),
+          name: S.optional(S.String),
+          displayName: S.optional(S.String),
           createTime: S.optional(S.String),
           regionCode: S.optional(S.String),
-          displayName: S.optional(S.String),
-          name: S.optional(S.String),
-          currencyCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1BillingAccount" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          billingAccount: S.optional(__S(1233, __c77, 1)),
+          billingAccount: S.optional(__S(1217, __c76, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1BillingAccountPurchaseInfo" });
     case 3:
-      return S.Array(__S(1234, __c77, 2));
+      return S.Array(__S(1218, __c76, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           skus: S.optional(__S(160, __c10, 0)),
-          billingAccountPurchaseInfos: S.optional(__S(1235, __c77, 3)),
+          billingAccountPurchaseInfos: S.optional(__S(1219, __c76, 3)),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1SkuPurchaseGroup" });
     case 5:
-      return S.Array(__S(1236, __c77, 4));
+      return S.Array(__S(1220, __c76, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          skuPurchaseGroups: S.optional(__S(1237, __c77, 5)),
+          skuPurchaseGroups: S.optional(__S(1221, __c76, 5)),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1QueryEligibleBillingAccountsResponse" });
   }
 }
-function __c78(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(1264, __c79, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(1248, __c78, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -5188,7 +5193,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "CancelOperationsRequest" });
   }
 }
-function __c79(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -5196,12 +5201,12 @@ function __c79(j: number): any {
       });
   }
 }
-function __c80(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1296, __c81, 0),
+          __S(1280, __c80, 0),
           S.Struct({
             account: S.String.pipe(T.Label()),
           }),
@@ -5215,7 +5220,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "RegisterAccountsRequest" });
   }
 }
-function __c81(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5227,7 +5232,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "GoogleCloudChannelV1RegisterSubscriberRequest" });
   }
 }
-function __c82(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5237,12 +5242,12 @@ function __c82(j: number): any {
       ).annotate({ identifier: "GoogleCloudChannelV1RegisterSubscriberResponse" });
   }
 }
-function __c83(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1296, __c81, 0),
+          __S(1280, __c80, 0),
           S.Struct({
             integrator: S.String.pipe(T.Label()),
           }),
@@ -5256,20 +5261,20 @@ function __c83(j: number): any {
       ).annotate({ identifier: "RegisterSubscriberIntegratorsRequest" });
   }
 }
-function __c84(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dateRange: S.optional(__S(434, __c27, 2)),
-          filter: S.optional(S.String),
           languageCode: S.optional(S.String),
+          filter: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1RunReportJobRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(1344, __c84, 0),
+          __S(1328, __c83, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -5283,7 +5288,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "RunAccountsReportsRequest" });
   }
 }
-function __c85(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5302,7 +5307,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "StartPaidServiceAccountsCustomersEntitlementsRequest" });
   }
 }
-function __c86(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5321,7 +5326,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "SuspendAccountsCustomersEntitlementsRequest" });
   }
 }
-function __c87(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5334,7 +5339,7 @@ function __c87(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(1392, __c87, 0),
+          __S(1376, __c86, 0),
           S.Struct({
             parent: S.String.pipe(T.Label()),
           }),
@@ -5348,19 +5353,19 @@ function __c87(j: number): any {
       ).annotate({ identifier: "TransferEntitlementsAccountsCustomersRequest" });
   }
 }
-function __c88(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestId: S.optional(S.String),
           entitlements: S.optional(__S(720, __c45, 0)),
+          requestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1TransferEntitlementsToGoogleRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(1408, __c88, 0),
+          __S(1392, __c87, 0),
           S.Struct({
             parent: S.String.pipe(T.Label()),
           }),
@@ -5374,12 +5379,12 @@ function __c88(j: number): any {
       ).annotate({ identifier: "TransferEntitlementsToGoogleAccountsCustomersRequest" });
   }
 }
-function __c89(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1440, __c90, 0),
+          __S(1424, __c89, 0),
           S.Struct({
             account: S.String.pipe(T.Label()),
           }),
@@ -5393,24 +5398,24 @@ function __c89(j: number): any {
       ).annotate({ identifier: "UnregisterAccountsRequest" });
   }
 }
-function __c90(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          integrator: S.optional(S.String),
-          account: S.optional(S.String),
           serviceAccount: S.optional(S.String),
+          account: S.optional(S.String),
+          integrator: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1UnregisterSubscriberRequest" });
   }
 }
-function __c91(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1440, __c90, 0),
+          __S(1424, __c89, 0),
           S.Struct({
             integrator: S.String.pipe(T.Label()),
           }),
@@ -5424,23 +5429,23 @@ function __c91(j: number): any {
       ).annotate({ identifier: "UnregisterSubscriberIntegratorsRequest" });
   }
 }
-function __c92(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          priceReferenceId: S.optional(S.String),
-          parameters: S.optional(__S(1505, __c94, 1)),
           requestId: S.optional(S.String),
           offer: S.optional(S.String),
-          billingAccount: S.optional(S.String),
+          parameters: S.optional(__S(1489, __c93, 1)),
           purchaseOrderId: S.optional(S.String),
+          billingAccount: S.optional(S.String),
+          priceReferenceId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1ChangeOfferRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(1472, __c92, 0),
+          __S(1456, __c91, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -5454,7 +5459,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "ChangeOfferAccountsCustomersEntitlementsRequest" });
   }
 }
-function __c93(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5462,10 +5467,24 @@ function __c93(j: number): any {
           protoValue: S.optional(__S(848, __c53, 0)),
           boolValue: S.optional(S.Boolean),
           int64Value: S.optional(S.String),
-          doubleValue: S.optional(S.Number),
           stringValue: S.optional(S.String),
+          doubleValue: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1Value" });
+  }
+}
+function __c93(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          editable: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          value: S.optional(__S(1472, __c92, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudChannelV1Parameter" });
+    case 1:
+      return S.Array(__S(1488, __c93, 0));
   }
 }
 function __c94(j: number): any {
@@ -5473,29 +5492,15 @@ function __c94(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          editable: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          value: S.optional(__S(1488, __c93, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudChannelV1Parameter" });
-    case 1:
-      return S.Array(__S(1504, __c94, 0));
-  }
-}
-function __c95(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
+          parameters: S.optional(__S(1489, __c93, 1)),
           requestId: S.optional(S.String),
           purchaseOrderId: S.optional(S.String),
-          parameters: S.optional(__S(1505, __c94, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1ChangeParametersRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(1520, __c95, 0),
+          __S(1504, __c94, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -5509,19 +5514,19 @@ function __c95(j: number): any {
       ).annotate({ identifier: "ChangeParametersAccountsCustomersEntitlementsRequest" });
   }
 }
-function __c96(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          renewalSettings: S.optional(__S(1568, __c98, 0)),
+          renewalSettings: S.optional(__S(1552, __c97, 0)),
           requestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1ChangeRenewalSettingsRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(1536, __c96, 0),
+          __S(1520, __c95, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -5535,26 +5540,26 @@ function __c96(j: number): any {
       ).annotate({ identifier: "ChangeRenewalSettingsAccountsCustomersEntitlementsRequest" });
   }
 }
+function __c96(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          duration: S.optional(S.Number),
+          periodType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudChannelV1Period" });
+  }
+}
 function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          periodType: S.optional(S.String),
-          duration: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GoogleCloudChannelV1Period" });
-  }
-}
-function __c98(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
+          paymentCycle: S.optional(__S(1536, __c96, 0)),
           paymentPlan: S.optional(S.String),
-          paymentCycle: S.optional(__S(1552, __c97, 0)),
-          resizeUnitCount: S.optional(S.Boolean),
           enableRenewal: S.optional(S.Boolean),
+          resizeUnitCount: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1RenewalSettings" });
   }
