@@ -27710,7 +27710,11 @@ export const createSecondaryNetwork: API.OperationMethod<
   span: "CreateSecondaryNetwork",
 }));
 
-export type CreateSecondaryNetworkAclError = CommonErrors;
+export type CreateSecondaryNetworkAclError =
+  | InvalidAction
+  | UnsupportedOperation
+  | InvalidSecondaryNetworkIdNotFound
+  | CommonErrors;
 /**
  * Creates a secondary network ACL in a secondary network.
  *
@@ -27726,7 +27730,7 @@ export const createSecondaryNetworkAcl: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14016, __c438, 0) as any as S.Schema<CreateSecondaryNetworkAclRequest>,
   output: __S(14017, __c438, 1) as any as S.Schema<CreateSecondaryNetworkAclResult>,
-  errors: [],
+  errors: [InvalidAction, UnsupportedOperation, InvalidSecondaryNetworkIdNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
@@ -27735,7 +27739,10 @@ export const createSecondaryNetworkAcl: API.OperationMethod<
   span: "CreateSecondaryNetworkAcl",
 }));
 
-export type CreateSecondaryNetworkAclAssociationError = CommonErrors;
+export type CreateSecondaryNetworkAclAssociationError =
+  | InvalidAction
+  | UnsupportedOperation
+  | CommonErrors;
 /**
  * Associates a secondary network ACL with a secondary subnet. The secondary network ACL and the secondary subnet must belong to the same secondary network. The address family of the secondary network ACL must match the address family of the secondary subnet's CIDR block. This operation is supported only for secondary subnets in `virtual-edge` secondary networks.
  */
@@ -27747,7 +27754,7 @@ export const createSecondaryNetworkAclAssociation: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14080, __c440, 0) as any as S.Schema<CreateSecondaryNetworkAclAssociationRequest>,
   output: __S(14081, __c440, 1) as any as S.Schema<CreateSecondaryNetworkAclAssociationResult>,
-  errors: [],
+  errors: [InvalidAction, UnsupportedOperation],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
@@ -27756,7 +27763,10 @@ export const createSecondaryNetworkAclAssociation: API.OperationMethod<
   span: "CreateSecondaryNetworkAclAssociation",
 }));
 
-export type CreateSecondaryNetworkAclEntriesError = CommonErrors;
+export type CreateSecondaryNetworkAclEntriesError =
+  | InvalidAction
+  | UnsupportedOperation
+  | CommonErrors;
 /**
  * Creates one or more entries in a secondary network ACL.
  *
@@ -27770,7 +27780,7 @@ export const createSecondaryNetworkAclEntries: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14148, __c442, 4) as any as S.Schema<CreateSecondaryNetworkAclEntriesRequest>,
   output: __S(14149, __c442, 5) as any as S.Schema<CreateSecondaryNetworkAclEntriesResult>,
-  errors: [],
+  errors: [InvalidAction, UnsupportedOperation],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
@@ -31482,7 +31492,7 @@ export const deleteSecondaryNetwork: API.OperationMethod<
   span: "DeleteSecondaryNetwork",
 }));
 
-export type DeleteSecondaryNetworkAclError = CommonErrors;
+export type DeleteSecondaryNetworkAclError = InvalidAction | UnsupportedOperation | CommonErrors;
 /**
  * Deletes a secondary network ACL. You must delete all associations for the secondary network ACL before you can delete it. You don't need to delete its entries first.
  */
@@ -31494,7 +31504,7 @@ export const deleteSecondaryNetworkAcl: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(19488, __c609, 0) as any as S.Schema<DeleteSecondaryNetworkAclRequest>,
   output: __S(19489, __c609, 1) as any as S.Schema<DeleteSecondaryNetworkAclResult>,
-  errors: [],
+  errors: [InvalidAction, UnsupportedOperation],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
@@ -31503,7 +31513,10 @@ export const deleteSecondaryNetworkAcl: API.OperationMethod<
   span: "DeleteSecondaryNetworkAcl",
 }));
 
-export type DeleteSecondaryNetworkAclAssociationError = CommonErrors;
+export type DeleteSecondaryNetworkAclAssociationError =
+  | InvalidAction
+  | UnsupportedOperation
+  | CommonErrors;
 /**
  * Deletes an association between a secondary network ACL and a secondary subnet.
  *
@@ -31517,7 +31530,7 @@ export const deleteSecondaryNetworkAclAssociation: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(19520, __c610, 0) as any as S.Schema<DeleteSecondaryNetworkAclAssociationRequest>,
   output: __S(19521, __c610, 1) as any as S.Schema<DeleteSecondaryNetworkAclAssociationResult>,
-  errors: [],
+  errors: [InvalidAction, UnsupportedOperation],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
@@ -31526,7 +31539,10 @@ export const deleteSecondaryNetworkAclAssociation: API.OperationMethod<
   span: "DeleteSecondaryNetworkAclAssociation",
 }));
 
-export type DeleteSecondaryNetworkAclEntriesError = CommonErrors;
+export type DeleteSecondaryNetworkAclEntriesError =
+  | InvalidAction
+  | UnsupportedOperation
+  | CommonErrors;
 /**
  * Deletes one or more entries from a secondary network ACL.
  *
@@ -31540,7 +31556,7 @@ export const deleteSecondaryNetworkAclEntries: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(19554, __c611, 2) as any as S.Schema<DeleteSecondaryNetworkAclEntriesRequest>,
   output: __S(19555, __c611, 3) as any as S.Schema<DeleteSecondaryNetworkAclEntriesResult>,
-  errors: [],
+  errors: [InvalidAction, UnsupportedOperation],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
@@ -38097,7 +38113,10 @@ export const describeSecondaryInterfaces: API.PaginatedOperationMethod<
   span: "DescribeSecondaryInterfaces",
 })) as any;
 
-export type DescribeSecondaryNetworkAclAssociationsError = CommonErrors;
+export type DescribeSecondaryNetworkAclAssociationsError =
+  | InvalidAction
+  | UnsupportedOperation
+  | CommonErrors;
 /**
  * Describes one or more secondary network ACL associations.
  */
@@ -38110,7 +38129,7 @@ export const describeSecondaryNetworkAclAssociations: API.PaginatedOperationMeth
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(27489, __c859, 1) as any as S.Schema<DescribeSecondaryNetworkAclAssociationsRequest>,
   output: __S(27491, __c859, 3) as any as S.Schema<DescribeSecondaryNetworkAclAssociationsResult>,
-  errors: [],
+  errors: [InvalidAction, UnsupportedOperation],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
@@ -38125,7 +38144,10 @@ export const describeSecondaryNetworkAclAssociations: API.PaginatedOperationMeth
   span: "DescribeSecondaryNetworkAclAssociations",
 })) as any;
 
-export type DescribeSecondaryNetworkAclEntriesError = CommonErrors;
+export type DescribeSecondaryNetworkAclEntriesError =
+  | InvalidAction
+  | UnsupportedOperation
+  | CommonErrors;
 /**
  * Describes the entries in your secondary network ACLs.
  */
@@ -38138,7 +38160,7 @@ export const describeSecondaryNetworkAclEntries: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(27520, __c860, 0) as any as S.Schema<DescribeSecondaryNetworkAclEntriesRequest>,
   output: __S(27521, __c860, 1) as any as S.Schema<DescribeSecondaryNetworkAclEntriesResult>,
-  errors: [],
+  errors: [InvalidAction, UnsupportedOperation],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
@@ -38153,7 +38175,7 @@ export const describeSecondaryNetworkAclEntries: API.PaginatedOperationMethod<
   span: "DescribeSecondaryNetworkAclEntries",
 })) as any;
 
-export type DescribeSecondaryNetworkAclsError = CommonErrors;
+export type DescribeSecondaryNetworkAclsError = InvalidAction | UnsupportedOperation | CommonErrors;
 /**
  * Describes one or more secondary network ACLs.
  */
@@ -38166,7 +38188,7 @@ export const describeSecondaryNetworkAcls: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(27553, __c861, 1) as any as S.Schema<DescribeSecondaryNetworkAclsRequest>,
   output: __S(27555, __c861, 3) as any as S.Schema<DescribeSecondaryNetworkAclsResult>,
-  errors: [],
+  errors: [InvalidAction, UnsupportedOperation],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,

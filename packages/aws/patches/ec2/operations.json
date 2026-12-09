@@ -18739,6 +18739,139 @@
       "value": {
         "target": "com.amazonaws.ec2#InsufficientHostCapacity"
       }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#CreateSecondaryNetworkAcl/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidAction"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#CreateSecondaryNetworkAcl/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#UnsupportedOperation"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#CreateSecondaryNetworkAcl/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidSecondaryNetworkIdNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#CreateSecondaryNetworkAclAssociation/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidAction"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#CreateSecondaryNetworkAclAssociation/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#UnsupportedOperation"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#CreateSecondaryNetworkAclEntries/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidAction"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#CreateSecondaryNetworkAclEntries/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#UnsupportedOperation"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DeleteSecondaryNetworkAcl/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidAction"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DeleteSecondaryNetworkAcl/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#UnsupportedOperation"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DeleteSecondaryNetworkAclAssociation/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidAction"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DeleteSecondaryNetworkAclAssociation/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#UnsupportedOperation"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DeleteSecondaryNetworkAclEntries/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidAction"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DeleteSecondaryNetworkAclEntries/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#UnsupportedOperation"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DescribeSecondaryNetworkAclAssociations/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidAction"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DescribeSecondaryNetworkAclAssociations/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#UnsupportedOperation"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DescribeSecondaryNetworkAclEntries/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidAction"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DescribeSecondaryNetworkAclEntries/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#UnsupportedOperation"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DescribeSecondaryNetworkAcls/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidAction"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DescribeSecondaryNetworkAcls/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#UnsupportedOperation"
+      }
     }
   ]
 }
