@@ -16,6 +16,7 @@ import * as Stream from "effect/Stream";
 import { SingleShotGen } from "effect/Utils";
 import { getAnn, getProps, rawResponseRootSymbol } from "./annotations.ts";
 import { isThrottling } from "./category.ts";
+import { hex } from "./crypto.ts";
 import * as Pagination from "./pagination.ts";
 import type { Operation, Protocol } from "./protocol.ts";
 import { takeLastRequest } from "./retry-state.ts";
@@ -442,9 +443,8 @@ const uuidv7 = (): string => {
   b[5] = low & 0xff;
   b[6] = (b[6]! & 0x0f) | 0x70;
   b[8] = (b[8]! & 0x3f) | 0x80;
-  let hex = "";
-  for (const x of b) hex += x.toString(16).padStart(2, "0");
-  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+  const h = hex(b);
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
 };
 
 /**

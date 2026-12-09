@@ -1,3 +1,4 @@
+import { Crypto, timingSafeEqual } from "@distilled.cloud/core/crypto";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import { StripeWebhookPayloadParseError, StripeWebhookSignatureError } from "./errors.ts";
@@ -123,7 +124,7 @@ const parseSignatureHeader = (
   return { timestamp, timestampSeconds, signatures };
 };
 
-const signedPayloadBytes = (timestamp: string, payload: WebhookPayload): ArrayBuffer => {
+const signedPayloadBytes = (timestamp: string, payload: WebhookPayload): Uint8Array => {
   const timestampBytes = textEncoder.encode(`${timestamp}.`);
   const bodyBytes = payloadToBytes(payload);
   const signedPayload = new Uint8Array(timestampBytes.byteLength + bodyBytes.byteLength);
@@ -131,7 +132,7 @@ const signedPayloadBytes = (timestamp: string, payload: WebhookPayload): ArrayBu
   signedPayload.set(timestampBytes, 0);
   signedPayload.set(bodyBytes, timestampBytes.byteLength);
 
-  return signedPayload.buffer;
+  return signedPayload;
 };
 
 const hmacSha256 = (
@@ -139,29 +140,18 @@ const hmacSha256 = (
   timestamp: string,
   payload: WebhookPayload,
 ): Effect.Effect<Uint8Array, StripeWebhookSignatureError> =>
-  Effect.tryPromise({
-    try: async () => {
-      const key = await crypto.subtle.importKey(
-        "raw",
-        textEncoder.encode(Redacted.value(secret)),
-        { name: "HMAC", hash: "SHA-256" },
-        false,
-        ["sign"],
-      );
-      const signature = await crypto.subtle.sign(
-        "HMAC",
-        key,
-        signedPayloadBytes(timestamp, payload),
-      );
-
-      return new Uint8Array(signature);
-    },
-    catch: (cause) =>
-      new StripeWebhookSignatureError({
-        message: "Unable to compute Stripe webhook signature",
-        cause,
-      }),
-  });
+  Effect.flatMap(Crypto, (crypto) =>
+    crypto.importHmacKey(Redacted.value(secret)).pipe(
+      Effect.flatMap((key) => crypto.hmacSha256(key, signedPayloadBytes(timestamp, payload))),
+      Effect.mapError(
+        (cause) =>
+          new StripeWebhookSignatureError({
+            message: "Unable to compute Stripe webhook signature",
+            cause,
+          }),
+      ),
+    ),
+  );
 
 const hexToBytes = (hex: string): Uint8Array | undefined => {
   if (hex.length % 2 !== 0 || !/^[0-9a-fA-F]+$/.test(hex)) {
@@ -175,21 +165,6 @@ const hexToBytes = (hex: string): Uint8Array | undefined => {
   return bytes;
 };
 
-const constantTimeEqual = (expected: Uint8Array, candidate: Uint8Array): boolean => {
-  // JavaScript cannot guarantee CPU-level constant time, but length mismatches
-  // are folded into the accumulator so a matching prefix can never succeed.
-  let difference = expected.byteLength ^ candidate.byteLength;
-  const byteLength = Math.max(expected.byteLength, candidate.byteLength);
-
-  for (let index = 0; index < byteLength; index += 1) {
-    const expectedByte = index < expected.byteLength ? expected[index] : 0;
-    const candidateByte = index < candidate.byteLength ? candidate[index] : 0;
-    difference |= expectedByte ^ candidateByte;
-  }
-
-  return difference === 0;
-};
-
 const hasMatchingSignature = (
   expectedSignature: Uint8Array,
   signatures: ReadonlyArray<string>,
@@ -198,7 +173,7 @@ const hasMatchingSignature = (
 
   for (const signature of signatures) {
     const candidate = hexToBytes(signature) ?? new Uint8Array(0);
-    matched = constantTimeEqual(expectedSignature, candidate) || matched;
+    matched = timingSafeEqual(expectedSignature, candidate) || matched;
   }
 
   return matched;

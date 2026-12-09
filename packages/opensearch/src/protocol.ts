@@ -1,5 +1,6 @@
 import * as Signer from "@distilled.cloud/aws4signer";
 import { UnsignableBody } from "@distilled.cloud/aws4signer/AwsClient";
+import { toBase64 } from "@distilled.cloud/core/base64";
 import type { ErrorOf, Protocol, ProtocolOf } from "@distilled.cloud/core/protocol";
 import {
   restProtocol,
@@ -55,7 +56,7 @@ const authorization = (auth: Auth): Record<string, string> => {
   switch (auth.type) {
     case "basic":
       return {
-        Authorization: `Basic ${btoa(`${auth.username}:${Redacted.value(auth.password)}`)}`,
+        Authorization: `Basic ${toBase64(`${auth.username}:${Redacted.value(auth.password)}`)}`,
       };
     case "bearer":
       return { Authorization: `Bearer ${Redacted.value(auth.token)}` };

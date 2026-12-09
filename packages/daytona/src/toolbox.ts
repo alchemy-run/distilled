@@ -19,6 +19,7 @@
  * (`Socket.layerWebSocketConstructorGlobal` on any runtime with a global
  * `WebSocket`).
  */
+import { toBase64Url } from "@distilled.cloud/core/base64";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { encodeLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
 import * as Schema from "@distilled.cloud/core/schema-lite-typed";
@@ -495,12 +496,6 @@ const controlOf = (frame: string): PtyControl | undefined => {
   return value?.type === "control" ? value : undefined;
 };
 
-const base64Url = (text: string) =>
-  btoa(String.fromCharCode(...new TextEncoder().encode(text)))
-    .replaceAll("+", "-")
-    .replaceAll("/", "_")
-    .replace(/=+$/, "");
-
 const attachPty = Effect.fn(function* (
   sessionId: string,
   path: string,
@@ -601,7 +596,7 @@ export const createPty = (
     protocols:
       request.envs && Object.keys(request.envs).length > 0
         ? // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `envs` is the caller's `Record<string, string>` by its type (`CreatePtyRequest`), which always serializes
-          [`X-Daytona-Pty-Envs~${base64Url(JSON.stringify(request.envs))}`]
+          [`X-Daytona-Pty-Envs~${toBase64Url(JSON.stringify(request.envs))}`]
         : [],
   });
 

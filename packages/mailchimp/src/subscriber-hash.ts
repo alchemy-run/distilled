@@ -4,6 +4,7 @@
  * Pure TypeScript because Web Crypto has no MD5, and this has to run in a
  * Cloudflare Worker without `node:crypto`.
  */
+import { hex } from "@distilled.cloud/core/crypto";
 
 const S = [
   7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14,
@@ -78,9 +79,7 @@ export const md5 = (input: string): string => {
   out.setUint32(4, b0, true);
   out.setUint32(8, c0, true);
   out.setUint32(12, d0, true);
-  let hex = "";
-  for (let i = 0; i < 16; i++) hex += out.getUint8(i).toString(16).padStart(2, "0");
-  return hex;
+  return hex(new Uint8Array(out.buffer));
 };
 
 /** The `subscriber_hash` path segment for `email`. */
