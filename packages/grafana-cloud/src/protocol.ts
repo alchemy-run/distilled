@@ -4,9 +4,9 @@
  * The grafana.com API speaks plain bearer-authenticated JSON REST (no
  * success envelope):
  *
- *   request:  credentials -> `Authorization: Bearer <token>` + base URL
- *             (default https://grafana.com/api), resolved on the calling
- *             fiber per request
+ *   request:  credentials -> `Authorization: Bearer <token>`; the base URL
+ *             is the API URL (default https://grafana.com) plus the spec's
+ *             `/api` server prefix, resolved on the calling fiber per request
  *
  *   response: 2xx JSON is the payload; non-2xx `{ code, message }` bodies map
  *             to the operation's typed errors, then core's HTTP status
@@ -35,7 +35,7 @@ export type GrafanaCloudOpContext = Credentials | HttpClient.HttpClient;
 
 export const GrafanaCloudProtocol = /*@__PURE__*/ restProtocol({
   credentials: /*@__PURE__*/ Effect.flatten(Credentials),
-  baseUrl: (creds) => creds.apiBaseUrl,
+  baseUrl: (creds) => `${creds.apiUrl}/api`,
   headers: (creds) => ({ Authorization: `Bearer ${Redacted.value(creds.token)}` }),
   unknownError: (info) => new UnknownGrafanaCloudError(unknownErrorProps(info)),
   parseError: ({ body, cause }) => new GrafanaCloudParseError({ body, cause }),

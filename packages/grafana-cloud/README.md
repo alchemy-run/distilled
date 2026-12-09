@@ -31,8 +31,10 @@ program.pipe(Effect.provide(Live), Effect.runPromise);
 
 ## Auth
 
-- `GRAFANA_CLOUD_TOKEN` (required) — a Grafana Cloud access policy token, sent as `Authorization: Bearer`. Give its access policy the scopes your calls need (for example `stacks:read`).
-- `GRAFANA_CLOUD_API_URL` (optional) — the API base URL, default `https://grafana.com/api`.
+- `GRAFANA_CLOUD_ACCESS_POLICY_TOKEN` (required) — a Grafana Cloud access policy token, sent as `Authorization: Bearer`. Give its access policy the scopes your calls need (for example `stacks:read`).
+- `GRAFANA_CLOUD_API_URL` (optional) — the grafana.com origin, default `https://grafana.com`. The SDK adds `/api`.
+
+These are the names Grafana's Terraform provider reads, so one environment serves both.
 
 Both are read and checked when the layer is built; a missing token fails the layer with `ConfigError`. To pass the token yourself:
 
