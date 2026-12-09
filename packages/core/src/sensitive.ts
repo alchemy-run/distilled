@@ -186,3 +186,7 @@ const wrap = (
   }
   return value;
 };
+
+/** The plain value of a secret given either as text or as a `Redacted`. */
+export const reveal = <A>(value: A | Redacted.Redacted<A>): A =>
+  Redacted.isRedacted(value) ? Redacted.value(value) : value;

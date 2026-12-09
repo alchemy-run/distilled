@@ -1,12 +1,16 @@
 import { Crypto, timingSafeEqual } from "@distilled.cloud/core/crypto";
+import {
+  payloadBytes,
+  type WebhookPayload,
+  type WebhookSecret,
+} from "@distilled.cloud/core/webhooks";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import { StripeWebhookPayloadParseError, StripeWebhookSignatureError } from "./errors.ts";
 
 export const DEFAULT_WEBHOOK_TOLERANCE_SECONDS = 300;
 
-export type WebhookPayload = string | Uint8Array | ArrayBuffer;
-export type WebhookSecret = string | Redacted.Redacted<string>;
+export type { WebhookPayload, WebhookSecret } from "@distilled.cloud/core/webhooks";
 
 export interface StripeEvent {
   readonly id?: string;
@@ -47,24 +51,12 @@ interface ParsedSignatureHeader {
 const textEncoder = /*@__PURE__*/ new TextEncoder();
 const textDecoder = /*@__PURE__*/ new TextDecoder("utf-8", { fatal: true });
 
-const payloadToBytes = (payload: WebhookPayload): Uint8Array => {
-  if (typeof payload === "string") {
-    return textEncoder.encode(payload);
-  }
-
-  if (payload instanceof ArrayBuffer) {
-    return new Uint8Array(payload);
-  }
-
-  return payload;
-};
-
 const payloadToString = (payload: WebhookPayload): string => {
   if (typeof payload === "string") {
     return payload;
   }
 
-  return textDecoder.decode(payloadToBytes(payload));
+  return textDecoder.decode(payloadBytes(payload));
 };
 
 const redactSecret = (secret: WebhookSecret): Redacted.Redacted<string> =>
@@ -126,7 +118,7 @@ const parseSignatureHeader = (
 
 const signedPayloadBytes = (timestamp: string, payload: WebhookPayload): Uint8Array => {
   const timestampBytes = textEncoder.encode(`${timestamp}.`);
-  const bodyBytes = payloadToBytes(payload);
+  const bodyBytes = payloadBytes(payload);
   const signedPayload = new Uint8Array(timestampBytes.byteLength + bodyBytes.byteLength);
 
   signedPayload.set(timestampBytes, 0);

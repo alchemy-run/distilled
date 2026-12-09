@@ -1,3 +1,5 @@
+import { Crypto, hex, timingSafeEqual } from "@distilled.cloud/core/crypto";
+import { reveal } from "@distilled.cloud/core/sensitive";
 /**
  * Boat webhook verification -- hand-written.
  *
@@ -23,17 +25,19 @@
  * });
  * ```
  */
-import { Crypto, hex, timingSafeEqual } from "@distilled.cloud/core/crypto";
+import {
+  payloadBytes,
+  type WebhookPayload,
+  type WebhookSecret,
+} from "@distilled.cloud/core/webhooks";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
-import * as Redacted from "effect/Redacted";
 import { BoatWebhookSignatureError } from "./errors.ts";
 
 /** How far from the clock a delivery's timestamp may be, in seconds. */
 export const DEFAULT_WEBHOOK_TOLERANCE_SECONDS = 300;
 
-export type WebhookPayload = string | Uint8Array | ArrayBuffer;
-export type WebhookSecret = string | Redacted.Redacted<string>;
+export type { WebhookPayload, WebhookSecret } from "@distilled.cloud/core/webhooks";
 
 /** The three signed headers, read off the request. */
 export interface WebhookHeaders {
@@ -57,13 +61,6 @@ export interface VerifySignatureOptions {
 
 const encoder = /*@__PURE__*/ new TextEncoder();
 
-const bytesOf = (payload: WebhookPayload): Uint8Array =>
-  typeof payload === "string"
-    ? encoder.encode(payload)
-    : payload instanceof ArrayBuffer
-      ? new Uint8Array(payload)
-      : payload;
-
 const fail = (message: string, cause?: unknown) =>
   Effect.fail(new BoatWebhookSignatureError({ message, cause }));
 
@@ -75,9 +72,7 @@ const fail = (message: string, cause?: unknown) =>
 export const verifySignature = /*@__PURE__*/ Effect.fn("Boat.Webhooks.verifySignature")(function* (
   options: VerifySignatureOptions,
 ) {
-  const secret = Redacted.isRedacted(options.secret)
-    ? Redacted.value(options.secret)
-    : options.secret;
+  const secret = reveal(options.secret);
   if (secret === "") return yield* fail("The webhook secret is empty");
   const { delivery, timestamp } = options.headers;
   const signature = (options.headers.signature ?? "").replace(/^v1=/, "").toLowerCase();
@@ -97,7 +92,7 @@ export const verifySignature = /*@__PURE__*/ Effect.fn("Boat.Webhooks.verifySign
     }
   }
   const prefix = encoder.encode(`${delivery}.${timestamp}.`);
-  const body = bytesOf(options.payload);
+  const body = payloadBytes(options.payload);
   const signed = new Uint8Array(prefix.byteLength + body.byteLength);
   signed.set(prefix, 0);
   signed.set(body, prefix.byteLength);

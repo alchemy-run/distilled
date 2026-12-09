@@ -1,3 +1,5 @@
+import { reveal } from "@distilled.cloud/core/sensitive";
+import * as StandardWebhooks from "@distilled.cloud/core/standard-webhooks";
 /**
  * Resend webhook verification -- hand-written.
  *
@@ -20,9 +22,8 @@
  * if (event.type === "email.bounced") event.data.bounce.type;
  * ```
  */
-import * as StandardWebhooks from "@distilled.cloud/core/standard-webhooks";
+import { type WebhookPayload, type WebhookSecret } from "@distilled.cloud/core/webhooks";
 import * as Effect from "effect/Effect";
-import * as Redacted from "effect/Redacted";
 import { ResendWebhookPayloadParseError, ResendWebhookSignatureError } from "./errors.ts";
 import type { WebhookEvent } from "./services/webhook_events.ts";
 
@@ -31,8 +32,7 @@ export type { WebhookEvent, WebhookEvents, WebhookEventType } from "./services/w
 /** Standard Webhooks' default: deliveries older or newer than this are refused. */
 export const DEFAULT_WEBHOOK_TOLERANCE_SECONDS = 300;
 
-export type WebhookPayload = string | Uint8Array | ArrayBuffer;
-export type WebhookSecret = string | Redacted.Redacted<string>;
+export type { WebhookPayload, WebhookSecret } from "@distilled.cloud/core/webhooks";
 
 /** The three signature headers, already read off the request. */
 export interface WebhookHeaders {
@@ -99,9 +99,7 @@ export const verifySignature = ({
   toleranceSeconds = DEFAULT_WEBHOOK_TOLERANCE_SECONDS,
 }: VerifySignatureOptions): Effect.Effect<void, ResendWebhookSignatureError> =>
   Effect.gen(function* () {
-    const key = StandardWebhooks.secretKey(
-      Redacted.isRedacted(secret) ? Redacted.value(secret) : secret,
-    );
+    const key = StandardWebhooks.secretKey(reveal(secret));
     if (key === undefined) {
       return yield* signatureError("Resend webhook secret is not a whsec_ base64 secret");
     }

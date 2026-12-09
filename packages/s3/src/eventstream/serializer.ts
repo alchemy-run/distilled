@@ -5,8 +5,8 @@
  * Supports both raw StreamEvent streams and typed input event streams.
  */
 
+import { reveal } from "@distilled.cloud/core/sensitive";
 import * as Effect from "effect/Effect";
-import * as Redacted from "effect/Redacted";
 import type * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import {
@@ -148,9 +148,6 @@ export const serializeInputEventStream = <E extends InputEvent>(
 
 const textEncoder = /*@__PURE__*/ new TextEncoder();
 
-const unwrapRedacted = (value: unknown): unknown =>
-  Redacted.isRedacted(value) ? Redacted.value(value) : value;
-
 const toBytes = (value: unknown): Uint8Array => {
   if (value instanceof Uint8Array) return value;
   if (ArrayBuffer.isView(value)) {
@@ -210,14 +207,14 @@ const buildInputEventMessage = (
 ): MessageEvent => {
   const headers: Headers = {};
   for (const name of bindings?.headers ?? []) {
-    const header = toHeaderValue(unwrapRedacted(member[name]));
+    const header = toHeaderValue(reveal(member[name]));
     if (header) headers[name] = header;
   }
 
   const payloadBinding = bindings?.payload;
   if (payloadBinding) {
     const { name, kind } = payloadBinding;
-    const value = unwrapRedacted(member[name]);
+    const value = reveal(member[name]);
     let payload: Uint8Array;
     if (value === undefined || value === null) {
       payload = new Uint8Array(0);

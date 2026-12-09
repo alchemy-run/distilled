@@ -1,3 +1,7 @@
+import * as Category from "@distilled.cloud/core/category";
+import * as Lite from "@distilled.cloud/core/schema-lite-typed";
+import { reveal } from "@distilled.cloud/core/sensitive";
+import * as StandardWebhooks from "@distilled.cloud/core/standard-webhooks";
 /**
  * Daytona v2 webhooks -- hand-written.
  *
@@ -33,12 +37,9 @@
  * }
  * ```
  */
-import * as Category from "@distilled.cloud/core/category";
-import * as Lite from "@distilled.cloud/core/schema-lite-typed";
-import * as StandardWebhooks from "@distilled.cloud/core/standard-webhooks";
+import { type WebhookPayload, type WebhookSecret } from "@distilled.cloud/core/webhooks";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
-import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 
 //#region Errors
@@ -558,8 +559,7 @@ export const decodeWebhookEvent: (
 /** The spec's window: refuse a delivery whose timestamp is more than five minutes from now. */
 export const DEFAULT_WEBHOOK_TOLERANCE_SECONDS = 300;
 
-export type WebhookPayload = string | Uint8Array | ArrayBuffer;
-export type WebhookSecret = string | Redacted.Redacted<string>;
+export type { WebhookPayload, WebhookSecret } from "@distilled.cloud/core/webhooks";
 
 /** The three Svix headers, already read off the request. */
 export interface WebhookHeaders {
@@ -625,9 +625,7 @@ export const verifySignature = ({
   toleranceSeconds = DEFAULT_WEBHOOK_TOLERANCE_SECONDS,
 }: VerifySignatureOptions): Effect.Effect<void, DaytonaWebhookSignatureError> =>
   Effect.gen(function* () {
-    const key = StandardWebhooks.secretKey(
-      Redacted.isRedacted(secret) ? Redacted.value(secret) : secret,
-    );
+    const key = StandardWebhooks.secretKey(reveal(secret));
     if (key === undefined) {
       return yield* signatureError("Daytona webhook secret is not a whsec_ base64 secret");
     }

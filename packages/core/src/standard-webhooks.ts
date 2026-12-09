@@ -13,14 +13,14 @@ import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import { fromBase64 } from "./base64.ts";
 import { Crypto, timingSafeEqual } from "./crypto.ts";
+import { payloadBytes, type WebhookPayload } from "./webhooks.ts";
 
 /** Standard Webhooks rejects deliveries more than five minutes off the clock. */
 export const DEFAULT_TOLERANCE_SECONDS = 300;
 
-/** The raw request body, exactly as it was sent. */
-export type WebhookPayload = string | Uint8Array | ArrayBuffer;
+export type { WebhookPayload } from "./webhooks.ts";
+export { payloadBytes } from "./webhooks.ts";
 
-/** The three signed values, whatever the provider names their headers. */
 export interface SignedHeaders {
   readonly id: string | null | undefined;
   readonly timestamp: string | null | undefined;
@@ -47,14 +47,6 @@ export class StandardWebhookError
   }> {}
 
 const encoder = /*@__PURE__*/ new TextEncoder();
-
-/** The body's bytes. */
-export const payloadBytes = (payload: WebhookPayload): Uint8Array =>
-  typeof payload === "string"
-    ? encoder.encode(payload)
-    : payload instanceof ArrayBuffer
-      ? new Uint8Array(payload)
-      : payload;
 
 /** Canonical padded base64. */
 const BASE64 = /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/;

@@ -1,3 +1,7 @@
+import { toBase64Url } from "@distilled.cloud/core/base64";
+import { ConfigError } from "@distilled.cloud/core/errors";
+import { encodeLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
+import * as Schema from "@distilled.cloud/core/schema-lite-typed";
 /**
  * Toolbox calls the REST protocol can't make -- hand-written.
  *
@@ -19,10 +23,7 @@
  * (`Socket.layerWebSocketConstructorGlobal` on any runtime with a global
  * `WebSocket`).
  */
-import { toBase64Url } from "@distilled.cloud/core/base64";
-import { ConfigError } from "@distilled.cloud/core/errors";
-import { encodeLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
-import * as Schema from "@distilled.cloud/core/schema-lite-typed";
+import { reveal } from "@distilled.cloud/core/sensitive";
 import type * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -31,7 +32,6 @@ import * as HttpClient from "effect/http/HttpClient";
 import type * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Queue from "effect/Queue";
-import * as Redacted from "effect/Redacted";
 import type * as Scope from "effect/Scope";
 import * as Socket from "effect/socket/Socket";
 import * as Stream from "effect/Stream";
@@ -117,10 +117,7 @@ const socketUrl = Effect.fn(function* (path: string, query: Record<string, strin
   for (const [key, value] of Object.entries(query)) {
     if (value !== undefined) params.set(key, value);
   }
-  params.set(
-    "DAYTONA_SANDBOX_AUTH_KEY",
-    Redacted.isRedacted(token) ? Redacted.value(token) : token,
-  );
+  params.set("DAYTONA_SANDBOX_AUTH_KEY", reveal(token));
   return `${root.replace(/^http/, "ws")}${path}?${params.toString()}`;
 });
 

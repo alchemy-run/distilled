@@ -1,3 +1,5 @@
+import { Crypto, hex, timingSafeEqual } from "@distilled.cloud/core/crypto";
+import { reveal } from "@distilled.cloud/core/sensitive";
 /**
  * GitHub webhook verification -- hand-written.
  *
@@ -18,13 +20,15 @@
  * });
  * ```
  */
-import { Crypto, hex, timingSafeEqual } from "@distilled.cloud/core/crypto";
+import {
+  payloadBytes,
+  type WebhookPayload,
+  type WebhookSecret,
+} from "@distilled.cloud/core/webhooks";
 import * as Effect from "effect/Effect";
-import * as Redacted from "effect/Redacted";
 import { GithubWebhookSignatureError } from "./errors.ts";
 
-export type WebhookPayload = string | Uint8Array | ArrayBuffer;
-export type WebhookSecret = string | Redacted.Redacted<string>;
+export type { WebhookPayload, WebhookSecret } from "@distilled.cloud/core/webhooks";
 
 export interface VerifySignatureOptions {
   /** The raw request body, exactly as GitHub sent it. */
@@ -37,13 +41,6 @@ export interface VerifySignatureOptions {
 
 const encoder = /*@__PURE__*/ new TextEncoder();
 
-const bytesOf = (payload: WebhookPayload): Uint8Array =>
-  typeof payload === "string"
-    ? encoder.encode(payload)
-    : payload instanceof ArrayBuffer
-      ? new Uint8Array(payload)
-      : payload;
-
 const fail = (message: string, cause?: unknown) =>
   Effect.fail(new GithubWebhookSignatureError({ message, cause }));
 
@@ -53,9 +50,7 @@ const fail = (message: string, cause?: unknown) =>
  */
 export const verifySignature = /*@__PURE__*/ Effect.fn("GitHub.Webhooks.verifySignature")(
   function* (options: VerifySignatureOptions) {
-    const secret = Redacted.isRedacted(options.secret)
-      ? Redacted.value(options.secret)
-      : options.secret;
+    const secret = reveal(options.secret);
     if (secret === "") return yield* fail("The webhook secret is empty");
     const signature = options.signature;
     if (!signature || !signature.startsWith("sha256=")) {
@@ -63,7 +58,7 @@ export const verifySignature = /*@__PURE__*/ Effect.fn("GitHub.Webhooks.verifySi
     }
     const crypto = yield* Crypto;
     const digest = yield* crypto.importHmacKey(secret).pipe(
-      Effect.flatMap((key) => crypto.hmacSha256(key, bytesOf(options.payload))),
+      Effect.flatMap((key) => crypto.hmacSha256(key, payloadBytes(options.payload))),
       Effect.mapError(
         (cause) =>
           new GithubWebhookSignatureError({ message: "Unable to compute the signature", cause }),

@@ -1,3 +1,7 @@
+import * as Category from "@distilled.cloud/core/category";
+import type { ConfigError } from "@distilled.cloud/core/errors";
+import { invalidLabel } from "@distilled.cloud/core/protocol-http";
+import * as Lite from "@distilled.cloud/core/schema-lite-typed";
 /**
  * Daytona sandbox events -- hand-written.
  *
@@ -34,17 +38,13 @@
  * );
  * ```
  */
-import * as Category from "@distilled.cloud/core/category";
-import type { ConfigError } from "@distilled.cloud/core/errors";
-import { invalidLabel } from "@distilled.cloud/core/protocol-http";
-import * as Lite from "@distilled.cloud/core/schema-lite-typed";
+import { reveal } from "@distilled.cloud/core/sensitive";
 import type * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Option from "effect/Option";
 import * as Queue from "effect/Queue";
-import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
 import * as Socket from "effect/socket/Socket";
@@ -583,9 +583,7 @@ export const connectSandboxEvents = (
     const ticket = yield* mintSandboxEventTicket({ region }).pipe(
       Effect.provideService(Credentials, Effect.succeed(creds)),
     );
-    const ticketValue = Redacted.isRedacted(ticket.ticket)
-      ? Redacted.value(ticket.ticket)
-      : ticket.ticket;
+    const ticketValue = reveal(ticket.ticket);
     // Acquire the socket in a child scope so that when the reader terminates
     // (e.g. on BUFFER_OVERFLOW or a protocol error) the WebSocket closes at
     // once instead of staying open until the caller's outer scope ends.

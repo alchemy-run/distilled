@@ -8,6 +8,7 @@ import { fromBase64Url, toBase64Url } from "@distilled.cloud/core/base64";
  * - RFC 7638 JWK thumbprints, key authorizations and the DNS-01 TXT value
  */
 import { Crypto } from "@distilled.cloud/core/crypto";
+import { reveal } from "@distilled.cloud/core/sensitive";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import { JoseError } from "./errors.ts";
@@ -80,7 +81,7 @@ export const generateAccountKey = (
 /** Parse a private JWK from its JSON text. */
 export const parseJwk = (key: Redacted.Redacted<string> | string): Effect.Effect<Jwk, JoseError> =>
   Effect.try({
-    try: () => JSON.parse(Redacted.isRedacted(key) ? Redacted.value(key) : key) as Jwk,
+    try: () => JSON.parse(reveal(key)) as Jwk,
     catch: (cause) =>
       new JoseError({
         message: "The account key is not a JSON Web Key.",
@@ -170,9 +171,7 @@ export const signExternalAccountBinding = (options: {
   readonly hmacKey: Redacted.Redacted<string> | string;
 }): Effect.Effect<FlattenedJws, JoseError> =>
   Effect.gen(function* () {
-    const raw = Redacted.isRedacted(options.hmacKey)
-      ? Redacted.value(options.hmacKey)
-      : options.hmacKey;
+    const raw = reveal(options.hmacKey);
     const keyBytes = fromBase64Url(raw);
     if (keyBytes === undefined || keyBytes.byteLength === 0) {
       return yield* new JoseError({
