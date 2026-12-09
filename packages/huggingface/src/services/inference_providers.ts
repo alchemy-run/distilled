@@ -3,6 +3,7 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
+import { HuggingFaceServiceErrors } from "../errors.ts";
 import {
   HuggingFaceProtocol,
   type HuggingFaceOpError,
@@ -29,25 +30,12 @@ const TELEMETRY = {
 } as const;
 
 export type CreateProviderMappingRequestProvider =
-  | "baseten"
-  | "cohere"
-  | "cerebras"
-  | "deepinfra"
-  | "fal-ai"
-  | "featherless-ai"
-  | "fireworks-ai"
-  | "groq"
-  | "hf-inference"
-  | "novita"
-  | "nscale"
   | "openrouter"
-  | "ovhcloud"
-  | "publicai"
+  | "deepinfra"
+  | "hf-inference"
+  | "fal-ai"
   | "replicate"
-  | "scaleway"
-  | "together"
-  | "wavespeed"
-  | "zai-org";
+  | "wavespeed";
 export type CreateProviderMappingRequestBodyCase0Status = "live" | "staging" | "error";
 export type CreateProviderMappingRequestBodyCase0Task =
   | "conversational"
@@ -194,32 +182,6 @@ export interface DefaultBillingEntityRequest {
   orgId?: string | undefined;
 }
 export interface DefaultBillingEntityResponse {}
-export type ListProviderMappingsRequestProvider =
-  | "baseten"
-  | "cohere"
-  | "cerebras"
-  | "deepinfra"
-  | "fal-ai"
-  | "featherless-ai"
-  | "fireworks-ai"
-  | "groq"
-  | "hf-inference"
-  | "novita"
-  | "nscale"
-  | "openrouter"
-  | "ovhcloud"
-  | "publicai"
-  | "replicate"
-  | "scaleway"
-  | "together"
-  | "wavespeed"
-  | "zai-org";
-export type ListProviderMappingsRequestStatus = "live" | "staging" | "error";
-export interface ListProviderMappingsRequest {
-  provider: ListProviderMappingsRequestProvider | (string & {});
-  status?: ListProviderMappingsRequestStatus | (string & {}) | undefined;
-}
-export interface ListProviderMappingsResponse {}
 export interface ReorderInferenceProvidersRequestBodyValue {
   enabled: boolean;
   position: number;
@@ -231,25 +193,7 @@ export interface ReorderInferenceProvidersRequest {
   body?: ReorderInferenceProvidersRequestBodyMap | undefined;
 }
 export interface ReorderInferenceProvidersResponse {}
-export type SetProviderKeyRequestProvider =
-  | "baseten"
-  | "cohere"
-  | "cerebras"
-  | "deepinfra"
-  | "fal-ai"
-  | "featherless-ai"
-  | "fireworks-ai"
-  | "groq"
-  | "novita"
-  | "nscale"
-  | "openrouter"
-  | "ovhcloud"
-  | "publicai"
-  | "replicate"
-  | "scaleway"
-  | "together"
-  | "wavespeed"
-  | "zai-org";
+export type SetProviderKeyRequestProvider = "fal-ai" | "replicate" | "wavespeed";
 export interface SetProviderKeyRequest {
   provider: SetProviderKeyRequestProvider | (string & {});
   apiKey: string | Redacted.Redacted<string>;
@@ -260,25 +204,12 @@ export interface SetSpendingLimitRequest {
 }
 export interface SetSpendingLimitResponse {}
 export type UpdateMappingStatusRequestProvider =
-  | "baseten"
-  | "cohere"
-  | "cerebras"
-  | "deepinfra"
-  | "fal-ai"
-  | "featherless-ai"
-  | "fireworks-ai"
-  | "groq"
-  | "hf-inference"
-  | "novita"
-  | "nscale"
   | "openrouter"
-  | "ovhcloud"
-  | "publicai"
+  | "deepinfra"
+  | "hf-inference"
+  | "fal-ai"
   | "replicate"
-  | "scaleway"
-  | "together"
-  | "wavespeed"
-  | "zai-org";
+  | "wavespeed";
 export type UpdateMappingStatusRequestStatus = "live" | "staging" | "error";
 export interface UpdateMappingStatusRequest {
   provider: UpdateMappingStatusRequestProvider | (string & {});
@@ -297,6 +228,7 @@ export const createProviderMapping: API.OperationMethod<
   input: __S(0, __c0, 0) as any as S.Schema<CreateProviderMappingRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<CreateProviderMappingResponse>,
   errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -314,27 +246,11 @@ export const defaultBillingEntity: API.OperationMethod<
   input: __S(8, __c2, 0) as any as S.Schema<DefaultBillingEntityRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<DefaultBillingEntityResponse>,
   errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DefaultBillingEntity",
-}));
-
-export type ListProviderMappingsError = HuggingFaceOpError;
-/** List provider mappings List the model mappings of an inference provider. */
-export const listProviderMappings: API.OperationMethod<
-  ListProviderMappingsRequest,
-  ListProviderMappingsResponse,
-  ListProviderMappingsError,
-  HuggingFaceOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<ListProviderMappingsRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<ListProviderMappingsResponse>,
-  errors: [],
-  protocol: HuggingFaceProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListProviderMappings",
 }));
 
 export type ReorderInferenceProvidersError = HuggingFaceOpError;
@@ -345,9 +261,10 @@ export const reorderInferenceProviders: API.OperationMethod<
   ReorderInferenceProvidersError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18, __c4, 2) as any as S.Schema<ReorderInferenceProvidersRequest>,
+  input: __S(14, __c3, 2) as any as S.Schema<ReorderInferenceProvidersRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<ReorderInferenceProvidersResponse>,
   errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -362,9 +279,10 @@ export const setProviderKey: API.OperationMethod<
   SetProviderKeyError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<SetProviderKeyRequest>,
+  input: __S(16, __c4, 0) as any as S.Schema<SetProviderKeyRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<SetProviderKeyResponse>,
   errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -379,9 +297,10 @@ export const setSpendingLimit: API.OperationMethod<
   SetSpendingLimitError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<SetSpendingLimitRequest>,
+  input: __S(20, __c5, 0) as any as S.Schema<SetSpendingLimitRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<SetSpendingLimitResponse>,
   errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -396,9 +315,10 @@ export const updateMappingStatus: API.OperationMethod<
   UpdateMappingStatusError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<UpdateMappingStatusRequest>,
+  input: __S(24, __c6, 0) as any as S.Schema<UpdateMappingStatusRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<UpdateMappingStatusResponse>,
   errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -446,32 +366,21 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          provider: S.String.pipe(T.Label()),
-          status: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/api/partners/{provider}/models", code: 200 })),
-      ).annotate({ identifier: "ListProviderMappingsRequest" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           enabled: S.Boolean,
           position: S.Number,
         }),
       ).annotate({ identifier: "ReorderInferenceProvidersRequestBodyValue" });
     case 1:
-      return S.Record(S.String, __S(16, __c4, 0));
+      return S.Record(S.String, __S(12, __c3, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          body: S.optional(__S(17, __c4, 1).pipe(T.HttpBody())),
+          body: S.optional(__S(13, __c3, 1).pipe(T.HttpBody())),
         }).pipe(T.Http({ method: "POST", uri: "/api/settings/inference-providers", code: 200 })),
       ).annotate({ identifier: "ReorderInferenceProvidersRequest" });
   }
 }
-function __c5(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -484,7 +393,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "SetProviderKeyRequest" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -500,7 +409,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "SetSpendingLimitRequest" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

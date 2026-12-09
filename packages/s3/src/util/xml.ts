@@ -2,7 +2,8 @@
  * Shared XML utilities for AWS protocols (aws-query, ec2-query, rest-xml)
  */
 
-import { parseXmlSync, type XmlObject } from "@distilled.cloud/core/xml";
+import { setOwnKey } from "@distilled.cloud/core/plain-values";
+import { parseXmlOrThrow, type XmlObject } from "@distilled.cloud/core/xml";
 import * as Effect from "effect/Effect";
 import type * as AST from "effect/SchemaAST";
 import { Unreadable } from "../client/protocol.ts";
@@ -12,7 +13,7 @@ import { isBooleanAST, isNumberAST } from "./ast.ts";
 export {
   escapeXml,
   wrapTag,
-  parseXmlSync,
+  parseXmlOrThrow,
   XmlParseError,
   type XmlObject,
   type XmlValue,
@@ -31,7 +32,8 @@ export const parseXml = (xml: string): Effect.Effect<XmlObject, ParseError> => {
  */
 export const readXml = (xml: string): XmlObject | Unreadable => {
   try {
-    return parseXmlSync(xml);
+    // oxlint-disable-next-line distilled/or-throw -- a plain try: Effect.try would add an Effect step to every response
+    return parseXmlOrThrow(xml);
   } catch (error) {
     // Any parser failure (malformed XML, a stack overflow on deep nesting)
     // leaves the body unreadable.
@@ -107,7 +109,7 @@ export function readXmlMap(
     if (typeof entry !== "object" || entry === null || Array.isArray(entry)) continue;
     const key = elementText((entry as XmlObject)[keyTag]);
     if (typeof key !== "string") continue;
-    result[key] = readValue((entry as XmlObject)[valueTag]);
+    setOwnKey(result, key, readValue((entry as XmlObject)[valueTag]));
   }
   return result;
 }

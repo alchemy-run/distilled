@@ -1,11 +1,15 @@
 import * as API from "@distilled.cloud/core/api";
+import { toBase64 } from "@distilled.cloud/core/base64";
 import * as CoreCrypto from "@distilled.cloud/core/crypto";
 import {
   type InvalidInput,
   InvalidInput as InvalidInputError,
+  invalidHostLabel,
+  invalidLabel,
 } from "@distilled.cloud/core/protocol-http";
 import type { SdkError } from "@distilled.cloud/core/sdk-error";
 import * as Clock from "effect/Clock";
+import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
@@ -18,14 +22,9 @@ import * as Endpoint from "./endpoint.ts";
 import type { EndpointError, ParseError } from "./errors.ts";
 import * as Region from "./region.ts";
 import { dnsSuffix } from "./rules-engine/aws-functions.ts";
+import { Signer } from "./signer.ts";
 import * as SigV4 from "./sigv4.ts";
-import { toBase64 } from "./util/base64.ts";
-import {
-  encodeGreedyLabel,
-  encodeLabel,
-  invalidAwsLabel,
-  invalidHostLabel,
-} from "./util/serialize-input.ts";
+import { encodeGreedyLabel, encodeLabel, invalidRegion } from "./util/serialize-input.ts";
 import { isStreamBody } from "./util/stream.ts";
 
 /**
@@ -106,13 +105,10 @@ export const presignUrl: (
     const url = yield* parseUrl(options.url);
     url.searchParams.set("X-Amz-Expires", String(options.expiresIn ?? 900));
 
-    const signed = yield* SigV4.sign({
+    const unsigned = {
       method: options.method ?? "GET",
       url: url.toString(),
       headers: options.headers,
-      accessKeyId: Redacted.value(credentials.accessKeyId),
-      secretAccessKey: credentials.secretAccessKey,
-      sessionToken: credentials.sessionToken,
       service: options.service,
       region,
       signQuery: true,
@@ -123,22 +119,36 @@ export const presignUrl: (
       // signs `content-type` when a ContentType is given, which is what pins an
       // uploader to the declared type -- so opt back in.
       allHeaders: options.headers !== undefined,
-    });
+    };
+    // A Signer in context signs in place of the local key (see `signer.ts`).
+    const signer = yield* Effect.serviceOption(Signer);
+    const signed = yield* Option.isSome(signer)
+      ? Effect.mapError(
+          signer.value.sign(unsigned),
+          (cause) => new SigV4.CryptoError({ operation: "hmac", cause }),
+        )
+      : SigV4.sign({
+          ...unsigned,
+          accessKeyId: Redacted.value(credentials.accessKeyId),
+          secretAccessKey: credentials.secretAccessKey,
+          sessionToken: credentials.sessionToken,
+        });
     return signed.url;
   },
 );
 
 /**
- * `path` under the bucket's URL: virtual-hosted
- * (`https://{bucket}.s3.{region}.{dnsSuffix}/{path}`), or path-style under a
- * custom {@link Endpoint.Endpoint}. Fails with `InvalidInput` for a bucket or
- * key that would address another resource.
+ * The bucket's URL, with the key as its path when `withKey`: virtual-hosted
+ * (`https://{bucket}.s3.{region}.{dnsSuffix}/{key}`), or path-style under a
+ * custom {@link Endpoint.Endpoint}. Fails with `InvalidInput` for a region
+ * that is not a DNS label, or a bucket or key that would address another
+ * resource.
  */
 const objectUrl = (
   bucket: string,
   key: string,
   region: string,
-  path: string,
+  withKey: boolean,
 ): Effect.Effect<URL, InvalidInput | SigV4.InvalidSigningUrl> =>
   Effect.flatMap(
     Effect.flatten(
@@ -149,12 +159,17 @@ const objectUrl = (
     ),
     (customEndpoint): Effect.Effect<URL, InvalidInput | SigV4.InvalidSigningUrl> => {
       const invalid =
-        invalidAwsLabel("bucket", bucket, false) ??
-        invalidAwsLabel("key", key, true) ??
+        invalidRegion(region) ??
+        invalidLabel("bucket", bucket, false) ??
+        invalidLabel("key", key, true) ??
+        // A bucket that needs percent-encoding always fails the host check;
+        // the guard keeps unencoded legacy names (`my_bucket`) as before.
         (!customEndpoint && encodeLabel(bucket) !== bucket
-          ? invalidHostLabel("bucket", bucket)
+          ? invalidHostLabel("bucket", bucket, true)
           : undefined);
       if (invalid !== undefined) return Effect.fail(invalid);
+      // Encoded after the checks: they refuse a key that cannot be encoded.
+      const path = withKey ? encodeGreedyLabel(key) : "";
       return parseUrl(
         customEndpoint
           ? `${customEndpoint.replace(/\/+$/, "")}/${encodeLabel(bucket)}/${path}`
@@ -235,12 +250,7 @@ export const presignS3Url: (
 ) => Effect.Effect<string, PresignError, PresignContext> = /*@__PURE__*/ Effect.fnUntraced(
   function* (options: PresignS3UrlOptions) {
     const region = options.region ?? (yield* yield* Region.Region);
-    const url = yield* objectUrl(
-      options.bucket,
-      options.key,
-      region,
-      encodeGreedyLabel(options.key),
-    );
+    const url = yield* objectUrl(options.bucket, options.key, region, true);
     if (options.versionId !== undefined) {
       url.searchParams.set("versionId", options.versionId);
     }
@@ -425,6 +435,23 @@ const presignedRequestOf =
         HttpClientRequest.make(signed.method as HttpMethod)(signed.url),
         signed.headers,
       );
+    // A Signer in context signs in place of the local key (see `signer.ts`).
+    const signer = Context.getOrUndefined(fiber.context as Context.Context<any>, Signer);
+    if (signer !== undefined) {
+      const {
+        accessKeyId: _id,
+        secretAccessKey: _secret,
+        sessionToken: _token,
+        ...unsigned
+      } = sign;
+      return Effect.map(
+        Effect.mapError(
+          signer.sign(unsigned),
+          (cause) => new SigV4.CryptoError({ operation: "hmac", cause }),
+        ),
+        toRequest,
+      );
+    }
     let signed: SigV4.SignedRequest | undefined;
     try {
       signed = SigV4.signSync(sign, fiber);
@@ -534,7 +561,7 @@ export const presignPost: (
   function* (options: PresignPostOptions) {
     const credentials = yield* yield* Credentials.Credentials;
     const region = options.region ?? (yield* yield* Region.Region);
-    const url = yield* objectUrl(options.bucket, options.key, region, "");
+    const url = yield* objectUrl(options.bucket, options.key, region, false);
 
     const datetime = options.datetime ?? amzDate(yield* Clock.currentTimeMillis);
     const date = datetime.slice(0, 8);
@@ -559,6 +586,7 @@ export const presignPost: (
       fields["X-Amz-Security-Token"] = Redacted.value(credentials.sessionToken);
     }
     const filename = options.key.lastIndexOf("${filename}");
+    // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- by their types, the conditions and the fields hold only strings and numbers, which always serialize
     const policy = JSON.stringify({
       expiration,
       conditions: [
@@ -569,7 +597,7 @@ export const presignPost: (
           : { key: options.key },
       ],
     });
-    const encodedPolicy = toBase64(new TextEncoder().encode(policy));
+    const encodedPolicy = toBase64(policy);
 
     const signingKey = yield* SigV4.deriveSigningKey({
       secretAccessKey: credentials.secretAccessKey,

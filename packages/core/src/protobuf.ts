@@ -16,6 +16,8 @@
  * `optional`, message fields and `oneof` members) are omitted when absent.
  * Enum numbers map back to names, and unknown fields are skipped.
  */
+import { fromBase64Url, toBase64 } from "./base64.ts";
+import { setOwnKey } from "./plain-values.ts";
 
 /** A scalar or composite field kind. */
 export type FieldKind =
@@ -82,6 +84,11 @@ export class ProtobufEncodeError extends Error {
 /** Bytes that aren't valid protobuf for the expected message. */
 export class ProtobufDecodeError extends Error {
   readonly _tag: string = "ProtobufDecodeError";
+}
+
+/** A frame whose header announces more bytes than the reader accepts. */
+export class FrameTooLargeError extends ProtobufDecodeError {
+  override readonly _tag: string = "FrameTooLargeError";
 }
 
 /**
@@ -188,10 +195,13 @@ class Writer {
 // Reader
 // ============================================================================
 
+/* oxlint-disable distilled/or-throw, distilled/no-unguarded-throwing-builtin -- Reader and the encode and decode helpers down to readWellKnown throw ProtobufEncodeError, ProtobufDecodeError or what a built-in throws; they are private to this file and used only inside encodeMessageOrThrow and decodeMessageOrThrow */
 class Reader {
   pos = 0;
   readonly view: DataView;
-  constructor(readonly buf: Uint8Array) {
+  readonly buf: Uint8Array;
+  constructor(buf: Uint8Array) {
+    this.buf = buf;
     this.view = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
   }
 
@@ -408,26 +418,12 @@ const toNumber = (value: unknown, field: string, kind: "float" | "double"): numb
   return n;
 };
 
-const base64ToBytes = (value: string): Uint8Array => {
-  const normal = value.replace(/-/g, "+").replace(/_/g, "/");
-  const bin = atob(normal);
-  const out = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-  return out;
-};
-
-const bytesToBase64 = (bytes: Uint8Array): string => {
-  let bin = "";
-  for (let i = 0; i < bytes.length; i += 0x8000) {
-    bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-  }
-  return btoa(bin);
-};
-
 const toBytes = (value: unknown, field: string): Uint8Array => {
   if (value instanceof Uint8Array) return value;
   if (value instanceof ArrayBuffer) return new Uint8Array(value);
-  if (typeof value === "string") return base64ToBytes(value);
+  // proto3 JSON takes base64 in either alphabet.
+  const bytes = typeof value === "string" ? fromBase64Url(value) : undefined;
+  if (bytes !== undefined) return bytes;
   throw new ProtobufEncodeError(`${field}: expected bytes (base64 string or Uint8Array)`);
 };
 
@@ -711,7 +707,7 @@ const writeWellKnown = (
         }
         inner = toBytes(rest.value, field);
       } else {
-        inner = encodeMessage(d, type, CUSTOM_JSON.has(type) ? rest.value : rest);
+        inner = encodeMessageOrThrow(d, type, CUSTOM_JSON.has(type) ? rest.value : rest);
       }
       w.tag(1, 2);
       w.delimited((out) => out.bytes(textEncoder.encode(typeUrl)));
@@ -820,7 +816,11 @@ const isDefault = (
 };
 
 /** Encode a proto3 JSON value of message `name` to protobuf bytes. */
-export const encodeMessage = (d: ProtoDescriptors, name: string, value: unknown): Uint8Array => {
+export const encodeMessageOrThrow = (
+  d: ProtoDescriptors,
+  name: string,
+  value: unknown,
+): Uint8Array => {
   if (value === null && name !== "google.protobuf.Value") {
     throw new ProtobufEncodeError(`${name}: expected a message, got null`);
   }
@@ -893,9 +893,9 @@ const readValue = (
     case "string":
       return textDecoder.decode(r.delimited());
     case "bytes":
-      return bytesToBase64(r.delimited());
+      return toBase64(r.delimited());
     case "message":
-      return decodeMessage(d, ref as string, r.delimited());
+      return decodeMessageOrThrow(d, ref as string, r.delimited());
     default:
       if (wire === 2) throw new ProtobufDecodeError("unexpected length-delimited scalar");
       return readScalar(d, r, kind, typeof ref === "string" ? ref : undefined);
@@ -963,7 +963,7 @@ const readStruct = (bytes: Uint8Array): Record<string, unknown> => {
       else if (n === 2 && w === 2) value = readStructValue(entry.delimited());
       else entry.skip(w, n);
     }
-    out[key] = value;
+    setOwnKey(out, key, value);
   }
   return out;
 };
@@ -1096,9 +1096,8 @@ const readWellKnown = (
       if (typeUrl === "") return { value: {} };
       const type = typeNameOf(typeUrl);
       // A type the descriptors don't know stays opaque: its bytes, base64.
-      if (!isKnownMessage(d, type))
-        return { value: { "@type": typeUrl, value: bytesToBase64(inner) } };
-      const message = decodeMessage(d, type, inner);
+      if (!isKnownMessage(d, type)) return { value: { "@type": typeUrl, value: toBase64(inner) } };
+      const message = decodeMessageOrThrow(d, type, inner);
       return {
         value: CUSTOM_JSON.has(type)
           ? { "@type": typeUrl, value: message }
@@ -1119,6 +1118,7 @@ const readWellKnown = (
     }
   }
 };
+/* oxlint-enable distilled/or-throw, distilled/no-unguarded-throwing-builtin */
 
 const concatBytes = (chunks: ReadonlyArray<Uint8Array>): Uint8Array => {
   if (chunks.length === 1) return chunks[0]!;
@@ -1158,7 +1158,11 @@ const oneofsOf = (fields: ReadonlyArray<FieldDescriptor>): Map<number, string[]>
  * a field whose wire type doesn't match its kind is skipped as unknown, and
  * unknown fields are dropped.
  */
-export const decodeMessage = (d: ProtoDescriptors, name: string, bytes: Uint8Array): unknown => {
+export const decodeMessageOrThrow = (
+  d: ProtoDescriptors,
+  name: string,
+  bytes: Uint8Array,
+): unknown => {
   const wk = readWellKnown(d, name, bytes);
   if (wk) return wk.value;
   const fields = d.messages[name];
@@ -1194,7 +1198,9 @@ export const decodeMessage = (d: ProtoDescriptors, name: string, bytes: Uint8Arr
       const entry = new Reader(r.delimited());
       let key: unknown = defaultOf(d, kk, undefined);
       let value: unknown =
-        vk === "message" ? decodeMessage(d, vr as string, new Uint8Array(0)) : defaultOf(d, vk, vr);
+        vk === "message"
+          ? decodeMessageOrThrow(d, vr as string, new Uint8Array(0))
+          : defaultOf(d, vk, vr);
       while (!entry.done) {
         const [n, w] = entry.tag();
         if (n === 1 && w === wireTypeOf(kk)) key = readValue(d, entry, w, kk, undefined);
@@ -1202,7 +1208,7 @@ export const decodeMessage = (d: ProtoDescriptors, name: string, bytes: Uint8Arr
         else entry.skip(w, n);
       }
       const map = (out[json] ??= {}) as Record<string, unknown>;
-      map[String(key)] = value;
+      setOwnKey(map, String(key), value);
       continue;
     }
     if (repeated) {
@@ -1224,7 +1230,7 @@ export const decodeMessage = (d: ProtoDescriptors, name: string, bytes: Uint8Arr
     out[json] = readValue(d, r, wire, kind, ref);
   }
   for (const [json, { ref, chunks }] of messages) {
-    out[json] = decodeMessage(d, ref, concatBytes(chunks));
+    out[json] = decodeMessageOrThrow(d, ref, concatBytes(chunks));
   }
   for (const [, json, kind, ref, repeated, presence] of fields) {
     // A singular message field has presence; a repeated one reads as [].
@@ -1285,14 +1291,20 @@ export const frame = (payload: Uint8Array): Uint8Array => {
 };
 
 /**
- * Reads gRPC message frames from a body that arrives in chunks: `push` each
- * chunk and get back the messages it completed. `rest` is the number of
+ * Reads gRPC message frames from a body that arrives in chunks: `pushOrThrow`
+ * each chunk and get back the messages it completed. `rest` is the number of
  * bytes held for an incomplete frame (`0` once a body ends cleanly).
  * Compressed frames are rejected. A gRPC-Web trailer frame (flag `0x80`) is
  * not a message: its `name: value` lines are collected in `trailers`.
  */
 export class FrameReader {
   private buf: Uint8Array<ArrayBufferLike> = new Uint8Array(0);
+  private readonly maxBytes: number;
+
+  /** `maxBytes`: the largest frame payload accepted; a larger one throws {@link FrameTooLargeError}. */
+  constructor(maxBytes: number = Infinity) {
+    this.maxBytes = maxBytes;
+  }
 
   /** The trailers of the gRPC-Web trailer frames read so far, names lowercase. */
   readonly trailers: Record<string, string> = {};
@@ -1301,7 +1313,7 @@ export class FrameReader {
     return this.buf.length;
   }
 
-  push(chunk: Uint8Array): Uint8Array[] {
+  pushOrThrow(chunk: Uint8Array): Uint8Array[] {
     if (this.buf.length === 0) this.buf = chunk;
     else {
       const next = new Uint8Array(this.buf.length + chunk.length);
@@ -1315,6 +1327,12 @@ export class FrameReader {
     while (pos + 5 <= this.buf.length) {
       const flag = this.buf[pos]!;
       const len = view.getUint32(pos + 1, false);
+      // Checked before waiting for the payload, so it is never buffered.
+      if (len > this.maxBytes) {
+        throw new FrameTooLargeError(
+          `a ${len}-byte gRPC message is over the ${this.maxBytes}-byte limit (maxMessageBytes)`,
+        );
+      }
       if (pos + 5 + len > this.buf.length) break;
       if (flag & 1 && !(flag & 0x80)) {
         throw new ProtobufDecodeError("compressed gRPC frames are not supported");
@@ -1339,9 +1357,9 @@ export class FrameReader {
 const trailerDecoder = /*@__PURE__*/ new TextDecoder();
 
 /** Split a whole gRPC body into message payloads. */
-export const unframe = (body: Uint8Array): Uint8Array[] => {
+export const unframeOrThrow = (body: Uint8Array): Uint8Array[] => {
   const reader = new FrameReader();
-  const out = reader.push(body);
+  const out = reader.pushOrThrow(body);
   if (reader.rest !== 0) throw new ProtobufDecodeError("truncated gRPC frame");
   return out;
 };

@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -1687,6 +1688,17 @@ export interface StorageConfiguration {
   neptuneAnalyticsConfiguration?: NeptuneAnalyticsConfiguration | undefined;
   s3VectorsConfiguration?: S3VectorsConfiguration | undefined;
 }
+export type UserContextModeForRetrieval =
+  | "API_INPUT_ONLY"
+  | "IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT"
+  | "IDENTITY_ENHANCED_SESSION"
+  | (string & {});
+export type IdentityStoreArn = string;
+export type IdentityProviderArn = string;
+export type TrustedIdentitySource =
+  | { identityStoreArn: string; identityProviderArn?: undefined }
+  | { identityStoreArn?: undefined; identityProviderArn: string };
+export type TrustedIdentitySources = TrustedIdentitySource[];
 export interface CreateKnowledgeBaseRequest {
   clientToken?: string | undefined;
   name: string;
@@ -1694,6 +1706,8 @@ export interface CreateKnowledgeBaseRequest {
   roleArn: string;
   knowledgeBaseConfiguration: KnowledgeBaseConfiguration;
   storageConfiguration?: StorageConfiguration | undefined;
+  userContextModeForRetrieval?: UserContextModeForRetrieval | undefined;
+  trustedIdentitySources?: TrustedIdentitySource[] | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
 }
 export type KnowledgeBaseArn = string;
@@ -1728,6 +1742,8 @@ export interface KnowledgeBase {
   updatedAt: Date;
   failureReasons?: string[] | undefined;
   metadataConfigurations?: MetadataConfiguration[] | undefined;
+  userContextModeForRetrieval?: UserContextModeForRetrieval | undefined;
+  trustedIdentitySources?: TrustedIdentitySource[] | undefined;
 }
 export interface CreateKnowledgeBaseResponse {
   knowledgeBase: KnowledgeBase;
@@ -4241,6 +4257,8 @@ export interface UpdateKnowledgeBaseRequest {
   knowledgeBaseConfiguration: KnowledgeBaseConfiguration;
   storageConfiguration?: StorageConfiguration | undefined;
   metadataConfigurations?: MetadataConfiguration[] | undefined;
+  userContextModeForRetrieval?: UserContextModeForRetrieval | undefined;
+  trustedIdentitySources?: TrustedIdentitySource[] | undefined;
 }
 export interface UpdateKnowledgeBaseResponse {
   knowledgeBase: KnowledgeBase;
@@ -4319,6 +4337,7 @@ export const associateAgentCollaborator: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssociateAgentCollaborator",
@@ -4355,6 +4374,7 @@ export const associateAgentKnowledgeBase: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssociateAgentKnowledgeBase",
@@ -4407,6 +4427,7 @@ export const createAgent: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateAgent",
@@ -4449,6 +4470,7 @@ export const createAgentActionGroup: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateAgentActionGroup",
@@ -4485,6 +4507,7 @@ export const createAgentAlias: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateAgentAlias",
@@ -4523,6 +4546,7 @@ export const createDataSource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateDataSource",
@@ -4557,6 +4581,7 @@ export const createFlow: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateFlow",
@@ -4593,6 +4618,7 @@ export const createFlowAlias: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateFlowAlias",
@@ -4629,6 +4655,7 @@ export const createFlowVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateFlowVersion",
@@ -4674,7 +4701,7 @@ export const createKnowledgeBase: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(704, __c22, 0) as any as S.Schema<CreateKnowledgeBaseRequest>,
-  output: __S(782, __c24, 14) as any as S.Schema<CreateKnowledgeBaseResponse>,
+  output: __S(784, __c24, 16) as any as S.Schema<CreateKnowledgeBaseResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -4683,6 +4710,7 @@ export const createKnowledgeBase: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateKnowledgeBase",
@@ -4717,6 +4745,7 @@ export const createPrompt: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreatePrompt",
@@ -4753,6 +4782,7 @@ export const createPromptVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreatePromptVersion",
@@ -4787,6 +4817,7 @@ export const createRetrievalInstruction: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateRetrievalInstruction",
@@ -4825,6 +4856,7 @@ export const createRetrievalInstructionVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateRetrievalInstructionVersion",
@@ -4861,6 +4893,7 @@ export const createVpcConfiguration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateVpcConfiguration",
@@ -4895,6 +4928,7 @@ export const deleteAgent: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteAgent",
@@ -4929,6 +4963,7 @@ export const deleteAgentActionGroup: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteAgentActionGroup",
@@ -4961,6 +4996,7 @@ export const deleteAgentAlias: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteAgentAlias",
@@ -4995,6 +5031,7 @@ export const deleteAgentVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteAgentVersion",
@@ -5029,6 +5066,7 @@ export const deleteDataSource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteDataSource",
@@ -5063,6 +5101,7 @@ export const deleteFlow: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteFlow",
@@ -5097,6 +5136,7 @@ export const deleteFlowAlias: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteFlowAlias",
@@ -5131,6 +5171,7 @@ export const deleteFlowVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteFlowVersion",
@@ -5165,6 +5206,7 @@ export const deleteKnowledgeBase: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteKnowledgeBase",
@@ -5199,6 +5241,7 @@ export const deleteKnowledgeBaseDocuments: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteKnowledgeBaseDocuments",
@@ -5233,6 +5276,7 @@ export const deletePrompt: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeletePrompt",
@@ -5267,6 +5311,7 @@ export const deleteResourcePolicy: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteResourcePolicy",
@@ -5301,6 +5346,7 @@ export const deleteRetrievalInstruction: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteRetrievalInstruction",
@@ -5335,6 +5381,7 @@ export const deleteVpcConfiguration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteVpcConfiguration",
@@ -5369,6 +5416,7 @@ export const disassociateAgentCollaborator: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisassociateAgentCollaborator",
@@ -5403,6 +5451,7 @@ export const disassociateAgentKnowledgeBase: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisassociateAgentKnowledgeBase",
@@ -5435,6 +5484,7 @@ export const getAgent: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAgent",
@@ -5467,6 +5517,7 @@ export const getAgentActionGroup: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAgentActionGroup",
@@ -5499,6 +5550,7 @@ export const getAgentAlias: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAgentAlias",
@@ -5531,6 +5583,7 @@ export const getAgentCollaborator: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAgentCollaborator",
@@ -5563,6 +5616,7 @@ export const getAgentKnowledgeBase: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAgentKnowledgeBase",
@@ -5595,6 +5649,7 @@ export const getAgentVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAgentVersion",
@@ -5627,6 +5682,7 @@ export const getDataSource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetDataSource",
@@ -5659,6 +5715,7 @@ export const getFlow: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetFlow",
@@ -5691,6 +5748,7 @@ export const getFlowAlias: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetFlowAlias",
@@ -5723,6 +5781,7 @@ export const getFlowVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetFlowVersion",
@@ -5755,6 +5814,7 @@ export const getIngestionJob: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetIngestionJob",
@@ -5779,7 +5839,7 @@ export const getKnowledgeBase: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2176, __c68, 0) as any as S.Schema<GetKnowledgeBaseRequest>,
-  output: __S(782, __c24, 14) as any as S.Schema<GetKnowledgeBaseResponse>,
+  output: __S(784, __c24, 16) as any as S.Schema<GetKnowledgeBaseResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5787,6 +5847,7 @@ export const getKnowledgeBase: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetKnowledgeBase",
@@ -5821,6 +5882,7 @@ export const getKnowledgeBaseDocuments: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetKnowledgeBaseDocuments",
@@ -5853,6 +5915,7 @@ export const getPrompt: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetPrompt",
@@ -5885,6 +5948,7 @@ export const getResourcePolicy: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetResourcePolicy",
@@ -5917,6 +5981,7 @@ export const getRetrievalInstruction: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetRetrievalInstruction",
@@ -5949,6 +6014,7 @@ export const getVpcConfiguration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetVpcConfiguration",
@@ -5983,6 +6049,7 @@ export const ingestKnowledgeBaseDocuments: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "IngestKnowledgeBaseDocuments",
@@ -6016,6 +6083,7 @@ export const listAgentActionGroups: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAgentActionGroups",
@@ -6055,6 +6123,7 @@ export const listAgentAliases: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAgentAliases",
@@ -6094,6 +6163,7 @@ export const listAgentCollaborators: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAgentCollaborators",
@@ -6133,6 +6203,7 @@ export const listAgentKnowledgeBases: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAgentKnowledgeBases",
@@ -6170,6 +6241,7 @@ export const listAgents: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAgents",
@@ -6209,6 +6281,7 @@ export const listAgentVersions: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAgentVersions",
@@ -6248,6 +6321,7 @@ export const listDataSources: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListDataSources",
@@ -6287,6 +6361,7 @@ export const listFlowAliases: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListFlowAliases",
@@ -6324,6 +6399,7 @@ export const listFlows: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListFlows",
@@ -6363,6 +6439,7 @@ export const listFlowVersions: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListFlowVersions",
@@ -6402,6 +6479,7 @@ export const listIngestionJobs: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListIngestionJobs",
@@ -6443,6 +6521,7 @@ export const listKnowledgeBaseDocuments: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListKnowledgeBaseDocuments",
@@ -6480,6 +6559,7 @@ export const listKnowledgeBases: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListKnowledgeBases",
@@ -6519,6 +6599,7 @@ export const listPrompts: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListPrompts",
@@ -6556,6 +6637,7 @@ export const listRetrievalInstructions: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListRetrievalInstructions",
@@ -6595,6 +6677,7 @@ export const listRetrievalInstructionVersions: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListRetrievalInstructionVersions",
@@ -6633,6 +6716,7 @@ export const listTagsForResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -6666,6 +6750,7 @@ export const listVpcConfigurations: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListVpcConfigurations",
@@ -6708,6 +6793,7 @@ export const prepareAgent: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PrepareAgent",
@@ -6744,6 +6830,7 @@ export const prepareFlow: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PrepareFlow",
@@ -6778,6 +6865,7 @@ export const putResourcePolicy: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutResourcePolicy",
@@ -6814,6 +6902,7 @@ export const startIngestionJob: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartIngestionJob",
@@ -6848,6 +6937,7 @@ export const stopIngestionJob: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StopIngestionJob",
@@ -6882,6 +6972,7 @@ export const tagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -6914,6 +7005,7 @@ export const untagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -6950,6 +7042,7 @@ export const updateAgent: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAgent",
@@ -6986,6 +7079,7 @@ export const updateAgentActionGroup: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAgentActionGroup",
@@ -7022,6 +7116,7 @@ export const updateAgentAlias: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAgentAlias",
@@ -7058,6 +7153,7 @@ export const updateAgentCollaborator: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAgentCollaborator",
@@ -7092,6 +7188,7 @@ export const updateAgentKnowledgeBase: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAgentKnowledgeBase",
@@ -7128,6 +7225,7 @@ export const updateDataSource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateDataSource",
@@ -7164,6 +7262,7 @@ export const updateFlow: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateFlow",
@@ -7200,6 +7299,7 @@ export const updateFlowAlias: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateFlowAlias",
@@ -7235,7 +7335,7 @@ export const updateKnowledgeBase: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3648, __c114, 0) as any as S.Schema<UpdateKnowledgeBaseRequest>,
-  output: __S(782, __c24, 14) as any as S.Schema<UpdateKnowledgeBaseResponse>,
+  output: __S(784, __c24, 16) as any as S.Schema<UpdateKnowledgeBaseResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -7244,6 +7344,7 @@ export const updateKnowledgeBase: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateKnowledgeBase",
@@ -7280,6 +7381,7 @@ export const updatePrompt: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdatePrompt",
@@ -7314,6 +7416,7 @@ export const updateRetrievalInstruction: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateRetrievalInstruction",
@@ -7344,6 +7447,7 @@ export const validateFlowDefinition: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ValidateFlowDefinition",
@@ -8360,6 +8464,8 @@ function __c22(j: number): any {
           roleArn: S.String,
           knowledgeBaseConfiguration: __S(766, __c23, 30),
           storageConfiguration: S.optional(__S(778, __c24, 10)),
+          userContextModeForRetrieval: S.optional(S.String),
+          trustedIdentitySources: S.optional(__S(780, __c24, 12)),
           tags: S.optional(__S(3712, __c116, 0)),
         }).pipe(
           T.all(T.Http({ method: "PUT", uri: "/knowledgebases/" }), svc, auth, proto, ver, rules),
@@ -8641,12 +8747,19 @@ function __c24(j: number): any {
         }),
       ).annotate({ identifier: "StorageConfiguration" });
     case 11:
-      return S.suspend(() =>
-        S.Struct({ name: SensitiveString, type: S.String, searchability: S.String }),
-      ).annotate({ identifier: "MetadataConfiguration" });
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ identityStoreArn: S.String }),
+        /*@__PURE__*/ S.Struct({ identityProviderArn: S.String }),
+      ]);
     case 12:
       return S.Array(__S(779, __c24, 11));
     case 13:
+      return S.suspend(() =>
+        S.Struct({ name: SensitiveString, type: S.String, searchability: S.String }),
+      ).annotate({ identifier: "MetadataConfiguration" });
+    case 14:
+      return S.Array(__S(781, __c24, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
           knowledgeBaseId: S.String,
@@ -8660,11 +8773,13 @@ function __c24(j: number): any {
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           failureReasons: S.optional(__S(3744, __c117, 0)),
-          metadataConfigurations: S.optional(__S(780, __c24, 12)),
+          metadataConfigurations: S.optional(__S(782, __c24, 14)),
+          userContextModeForRetrieval: S.optional(S.String),
+          trustedIdentitySources: S.optional(__S(780, __c24, 12)),
         }),
       ).annotate({ identifier: "KnowledgeBase" });
-    case 14:
-      return S.suspend(() => S.Struct({ knowledgeBase: __S(781, __c24, 13) })).annotate({
+    case 16:
+      return S.suspend(() => S.Struct({ knowledgeBase: __S(783, __c24, 15) })).annotate({
         identifier: "CreateKnowledgeBaseResponse",
       });
   }
@@ -11173,7 +11288,9 @@ function __c114(j: number): any {
           roleArn: S.String,
           knowledgeBaseConfiguration: __S(766, __c23, 30),
           storageConfiguration: S.optional(__S(778, __c24, 10)),
-          metadataConfigurations: S.optional(__S(780, __c24, 12)),
+          metadataConfigurations: S.optional(__S(782, __c24, 14)),
+          userContextModeForRetrieval: S.optional(S.String),
+          trustedIdentitySources: S.optional(__S(780, __c24, 12)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/knowledgebases/{knowledgeBaseId}" }),

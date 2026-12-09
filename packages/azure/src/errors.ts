@@ -34,7 +34,7 @@ export {
 export type { DefaultErrors } from "@distilled.cloud/core/errors";
 
 import * as Category from "@distilled.cloud/core/category";
-import { UnknownErrorFields } from "@distilled.cloud/core/errors";
+import { API_ERRORS, UnknownErrorFields } from "@distilled.cloud/core/errors";
 import * as Schema from "@distilled.cloud/core/schema-lite-typed";
 
 // ---------------------------------------------------------------------------
@@ -218,6 +218,18 @@ export class InvalidPropertyValue
     AzureErrorFields,
   ).pipe(Category.withBadRequestError) {}
 
+/**
+ * Returned when an operation is not available on the resource's edition or
+ * tier, e.g. pausing or creating a restore point of an Azure SQL database
+ * that is not a dedicated SQL pool (DW).
+ * Azure error code: `FeatureDisabledOnSelectedEdition`
+ */
+export class FeatureDisabledOnSelectedEdition
+  extends /*@__PURE__*/ Schema.TaggedError<FeatureDisabledOnSelectedEdition>()(
+    "FeatureDisabledOnSelectedEdition",
+    AzureErrorFields,
+  ).pipe(Category.withBadRequestError) {}
+
 // ---------------------------------------------------------------------------
 // Conflict errors
 // ---------------------------------------------------------------------------
@@ -289,7 +301,8 @@ export class InvalidResourceNamespace
  */
 export class QuotaExceeded
   extends /*@__PURE__*/ Schema.TaggedError<QuotaExceeded>()("QuotaExceeded", AzureErrorFields).pipe(
-    Category.withThrottlingError,
+    // A resource quota, not a rate limit: retrying cannot succeed.
+    Category.withQuotaError,
   ) {}
 
 /**
@@ -677,6 +690,19 @@ export class ConnectedCacheCustomerCacheNodesExist
   ).pipe(Category.withDependencyViolationError) {}
 
 /**
+ * Returned by Microsoft.ConnectedCache when creating an ISP cache node under
+ * an ISP customer whose signup (ASN verification through PeeringDB) has not
+ * completed. Matched by message: the response is a bare 400 ("Customer
+ * signup is not complete. Please complete customer signup before creating a
+ * cache node.").
+ */
+export class ConnectedCacheIspSignupIncomplete
+  extends /*@__PURE__*/ Schema.TaggedError<ConnectedCacheIspSignupIncomplete>()(
+    "ConnectedCacheIspSignupIncomplete",
+    AzureErrorFields,
+  ).pipe(Category.withBadRequestError) {}
+
+/**
  * Returned by Microsoft.NetApp when the subscription may not create NetApp
  * accounts in the region (e.g. free-trial subscriptions, or regions closed
  * to new Azure NetApp Files customers). Azure error code:
@@ -747,7 +773,9 @@ export class ApiManagementServiceNotFound
 /**
  * Returned while an API Management service is activating, updating, or
  * being deleted: "The API Service {name} is transitioning at this time.
- * Please try the request again later." Retry after a delay.
+ * Please try the request again later.", or 400 "Invalid state transition
+ * from Activating to Terminating" for a delete during activation. Retry
+ * after a delay.
  */
 export class ApiManagementServiceTransitioning
   extends /*@__PURE__*/ Schema.TaggedError<ApiManagementServiceTransitioning>()(
@@ -1373,6 +1401,19 @@ export class SiteRecoveryNoRegisteredServers
   ).pipe(Category.withBadRequestError) {}
 
 /**
+ * Microsoft.RecoveryServices (Site Recovery) rejects an ASR write with
+ * `BadRequest` "Failed to start operation. Verify input and try operation
+ * again." when its job cannot start: for rejected input (e.g. a protection
+ * cluster without nodes) and while another job on the same vault is
+ * starting (e.g. two fabrics created at once). Matched by message.
+ */
+export class SiteRecoveryOperationNotStarted
+  extends /*@__PURE__*/ Schema.TaggedError<SiteRecoveryOperationNotStarted>()(
+    "SiteRecoveryOperationNotStarted",
+    AzureErrorFields,
+  ).pipe(Category.withBadRequestError) {}
+
+/**
  * Microsoft.ServiceFabric (managed clusters) refuses to delete a cluster's
  * last primary node type: `InvalidParameter` "Cluster must have at least
  * one active primary node type." (matched by message). The node type goes
@@ -1394,6 +1435,19 @@ export class CosmosAccountBeingCreated
     "CosmosAccountBeingCreated",
     AzureErrorFields,
   ).pipe(Category.withConflictError) {}
+
+/**
+ * Microsoft.App rejects a container app or job whose image is in a
+ * container registry it can't resolve yet: `BadRequest` "...is invalid with
+ * details: 'Invalid value: "<registry>.azurecr.io/...": failed to resolve
+ * registry '<registry>.azurecr.io': lookup ... no such host'". A registry
+ * created moments earlier takes a while to resolve (matched by message).
+ */
+export class ContainerRegistryNotResolvable
+  extends /*@__PURE__*/ Schema.TaggedError<ContainerRegistryNotResolvable>()(
+    "ContainerRegistryNotResolvable",
+    AzureErrorFields,
+  ).pipe(Category.withDependencyViolationError) {}
 
 /**
  * Power BI Embedded rejects capacity creation when the tenant has never
@@ -1452,7 +1506,121 @@ export class ContainerAppsEnvironmentQuotaExceeded
     AzureErrorFields,
   ).pipe(Category.withConflictError) {}
 
-export const AZURE_ERROR_CODE_MAP: Record<string, new (props: any) => unknown> = {
+/**
+ * Microsoft.Sql rejects a SQL vulnerability assessment (express
+ * configuration) baseline until the first scan of the database has
+ * finished: HTTP 400 `BadRequest` "SQL vulnerability assessment results are
+ * not available yet, please try again later." (matched by message).
+ * Transient; retry.
+ */
+export class SqlVulnerabilityAssessmentResultsNotReady
+  extends /*@__PURE__*/ Schema.TaggedError<SqlVulnerabilityAssessmentResultsNotReady>()(
+    "SqlVulnerabilityAssessmentResultsNotReady",
+    AzureErrorFields,
+  ).pipe(Category.withConflictError) {}
+
+/**
+ * Microsoft.Sql answers a GET of a missing SQL vulnerability assessment
+ * (express configuration) rule baseline with HTTP 400 `SqlVulnerabilityAssessmentNoRuleBaseline`
+ * "No SQL vulnerability assessment baseline was found for rule '...'".
+ */
+export class SqlVulnerabilityAssessmentBaselineNotFound
+  extends /*@__PURE__*/ Schema.TaggedError<SqlVulnerabilityAssessmentBaselineNotFound>()(
+    "SqlVulnerabilityAssessmentBaselineNotFound",
+    AzureErrorFields,
+  ).pipe(Category.withNotFoundError) {}
+
+/**
+ * Microsoft.AppComplianceAutomation refuses the request: HTTP 502
+ * `BearerFallbackDisabled` ("Server failed to process the request."). It is
+ * returned for every operation sent without the `x-ms-aad-user-token`
+ * header, and for writes (report PUT, onboard, triggerEvaluation) sent with
+ * an app-only (service principal) token in that header. Not transient.
+ */
+export class AppComplianceAutomationBearerFallbackDisabled
+  extends /*@__PURE__*/ Schema.TaggedError<AppComplianceAutomationBearerFallbackDisabled>()(
+    "AppComplianceAutomationBearerFallbackDisabled",
+    AzureErrorFields,
+  ).pipe(Category.withAuthError) {}
+
+/**
+ * Microsoft.Storage: a Blob Access Point, data share, or storage connector
+ * is written to an account whose data collaboration policy does not allow
+ * it. HTTP 409 "... The 'allowBlobAccessPoints' property in the data
+ * collaboration policy is not set or is set to false." (matched by
+ * message). Set the flag on the account; retrying does not help.
+ */
+export class StorageDataCollaborationNotAllowed
+  extends /*@__PURE__*/ Schema.TaggedError<StorageDataCollaborationNotAllowed>()(
+    "StorageDataCollaborationNotAllowed",
+    AzureErrorFields,
+  ).pipe(Category.withConflictError) {}
+
+/**
+ * Microsoft.Compute: a VM (or scale set VM) run command is addressed through
+ * the `diagnosticRunCommands` surface but Azure holds it as a full-privilege
+ * run command, e.g. an earlier diagnostic run command right after a newer
+ * one ran on the same VM. Code `OperationNotAllowed`, "... was created
+ * with higher privilege and cannot be accessed via diagnostic RunCommand."
+ * (matched by message). Use the `runCommands` operations instead.
+ */
+export class RunCommandRequiresFullPrivilege
+  extends /*@__PURE__*/ Schema.TaggedError<RunCommandRequiresFullPrivilege>()(
+    "RunCommandRequiresFullPrivilege",
+    AzureErrorFields,
+  ).pipe(Category.withConflictError) {}
+
+/**
+ * Microsoft.FluidRelay: the service no longer accepts new Fluid Relay
+ * servers (tenants) -- Azure Fluid Relay is retiring. HTTP 503 "New tenant
+ * creation is disabled by Azure Fluid Relay." (matched by message). Not
+ * transient: retrying never succeeds.
+ */
+export class FluidRelayTenantCreationDisabled
+  extends /*@__PURE__*/ Schema.TaggedError<FluidRelayTenantCreationDisabled>()(
+    "FluidRelayTenantCreationDisabled",
+    AzureErrorFields,
+  ).pipe(Category.withBadRequestError) {}
+
+/**
+ * Container Apps: an app or job refers to an image in a registry its
+ * managed identity cannot pull from yet ("unable to pull image using
+ * Managed identity ..."), typically while a new AcrPull role assignment
+ * propagates (matched by message). Transient: retry for a few minutes.
+ */
+export class ContainerAppsImagePullDenied
+  extends /*@__PURE__*/ Schema.TaggedError<ContainerAppsImagePullDenied>()(
+    "ContainerAppsImagePullDenied",
+    AzureErrorFields,
+  ).pipe(Category.withBadRequestError) {}
+
+/**
+ * Returned by Microsoft.Logic when a workflow trigger keeps no state to
+ * reset (`Recurrence`, `Http` and request triggers; only stateful polling
+ * connector triggers support reset).
+ * Azure error code: `WorkflowTriggerResetNotSupported`
+ */
+export class WorkflowTriggerResetNotSupported
+  extends /*@__PURE__*/ Schema.TaggedError<WorkflowTriggerResetNotSupported>()(
+    "WorkflowTriggerResetNotSupported",
+    AzureErrorFields,
+  ).pipe(Category.withBadRequestError) {}
+
+/**
+ * Container Registry: the token server refused to exchange an Entra token
+ * for a registry token (`/oauth2/exchange`, `/oauth2/token`).
+ */
+export class ContainerRegistryTokenExchangeFailed
+  extends /*@__PURE__*/ Schema.TaggedError<ContainerRegistryTokenExchangeFailed>()(
+    "ContainerRegistryTokenExchangeFailed",
+    {
+      message: /*@__PURE__*/ Schema.optional(Schema.String),
+      code: /*@__PURE__*/ Schema.optional(Schema.String),
+      status: /*@__PURE__*/ Schema.optional(Schema.Number),
+    },
+  ).pipe(Category.withAuthError) {}
+
+export const AZURE_ERROR_CODE_MAP: Record<string, new (props: any) => AzureApiError> = {
   TenantNotOnboardedToLegacy: DevBoxTenantNotOnboarded,
   MaxNumberOfGlobalEnvironmentsInSubExceeded: ContainerAppsEnvironmentQuotaExceeded,
   MaxNumberOfRegionalEnvironmentsInSubExceeded: ContainerAppsEnvironmentQuotaExceeded,
@@ -1484,6 +1652,7 @@ export const AZURE_ERROR_CODE_MAP: Record<string, new (props: any) => unknown> =
   PropertyRequired: MissingRequiredProperty,
   InvalidPropertyValue: InvalidPropertyValue,
   PropertyValueExceedsMaxLength: InvalidPropertyValue,
+  FeatureDisabledOnSelectedEdition: FeatureDisabledOnSelectedEdition,
 
   // Conflict
   Conflict: ResourceConflict,
@@ -1548,6 +1717,8 @@ export const AZURE_ERROR_CODE_MAP: Record<string, new (props: any) => unknown> =
   ServiceNotFound: ApiManagementServiceNotFound,
   // Microsoft.ApiManagement gateways/configConnections GET of a missing connection.
   GatewayConfigConnectionNotFound: ResourceNotFound,
+  // ARM's 404 for a child whose parent is missing (e.g. amlFilesystems/autoExportJobs).
+  ParentResourceNotFound: ResourceNotFound,
   ApplicationGroupInvalidSku: EventHubApplicationGroupNotSupported,
   RequestConflict: CognitiveServicesRequestConflict,
   RSVaultUpdateErrorConflictingOperationInProgress: RecoveryServicesVaultOperationInProgress,
@@ -1562,6 +1733,9 @@ export const AZURE_ERROR_CODE_MAP: Record<string, new (props: any) => unknown> =
   ResourceCreationValidateFailed: DatadogMonitorCreationValidateFailed,
   ConcurrentFederatedIdentityCredentialsWritesForSingleManagedIdentity:
     FederatedIdentityCredentialWriteConflict,
+  SqlVulnerabilityAssessmentNoRuleBaseline: SqlVulnerabilityAssessmentBaselineNotFound,
+  BearerFallbackDisabled: AppComplianceAutomationBearerFallbackDisabled,
+  WorkflowTriggerResetNotSupported: WorkflowTriggerResetNotSupported,
 };
 
 /**
@@ -1575,6 +1749,148 @@ export class AppServicePlanCreateThrottled
     "AppServicePlanCreateThrottled",
     AzureErrorFields,
   ).pipe(Category.withThrottlingError) {}
+
+/**
+ * Returned when Microsoft.Web is still creating or updating another App
+ * Service plan in the same scope: `429` "Cannot acquire exclusive lock to
+ * create or update this server farm. Retry the request later." Seen when
+ * several Function apps create their plans at once.
+ */
+export class ServerFarmLocked
+  extends /*@__PURE__*/ Schema.TaggedError<ServerFarmLocked>()(
+    "ServerFarmLocked",
+    AzureErrorFields,
+  ).pipe(Category.withThrottlingError) {}
+
+/**
+ * Returned by Microsoft.HybridCompute when the subscription cannot enroll
+ * in Extended Security Updates: `502` "ESU enrollment is not available."
+ * (even for a deactivated license).
+ */
+export class HybridComputeEsuNotAvailable
+  extends /*@__PURE__*/ Schema.TaggedError<HybridComputeEsuNotAvailable>()(
+    "HybridComputeEsuNotAvailable",
+    AzureErrorFields,
+  ).pipe(Category.withBadRequestError) {}
+
+/**
+ * Returned by Microsoft.Synapse when the subscription already holds its
+ * maximum number of workspaces: "Reached the maximum number of Synapse
+ * workspaces allowed for this subscription. Please contact Microsoft
+ * support to request an exception."
+ */
+export class SynapseWorkspaceQuotaExceeded
+  extends /*@__PURE__*/ Schema.TaggedError<SynapseWorkspaceQuotaExceeded>()(
+    "SynapseWorkspaceQuotaExceeded",
+    AzureErrorFields,
+  ).pipe(Category.withQuotaError) {}
+
+/**
+ * Returned by a Synapse workspace's data plane (dev endpoint) when its
+ * firewall does not admit the caller: `403` "Client Ip address : <ip>".
+ */
+export class SynapseClientIpNotAllowed
+  extends /*@__PURE__*/ Schema.TaggedError<SynapseClientIpNotAllowed>()(
+    "SynapseClientIpNotAllowed",
+    AzureErrorFields,
+  ).pipe(Category.withAuthError) {}
+
+/**
+ * Returned by Microsoft.Web while another operation holds the App Service
+ * plan or webspace: `409` "Cannot modify this web hosting plan because
+ * another operation is in progress" / "Cannot modify this webspace because
+ * another operation is in progress" / "Cannot modify this site because
+ * another operation is in progress". Seen when several apps or certificates
+ * in one resource group change at once.
+ */
+export class WebOperationInProgress
+  extends /*@__PURE__*/ Schema.TaggedError<WebOperationInProgress>()(
+    "WebOperationInProgress",
+    AzureErrorFields,
+  ).pipe(Category.withThrottlingError) {}
+
+/**
+ * Microsoft.App answers a write to a container app or job while another
+ * operation on it runs with 409 "Cannot perform operation on container apps
+ * job '<name>' because another operation is in progress. Please retry the
+ * operation." Categorized as throttling so deploy retries wait it out.
+ */
+export class ContainerAppsOperationInProgress
+  extends /*@__PURE__*/ Schema.TaggedError<ContainerAppsOperationInProgress>()(
+    "ContainerAppsOperationInProgress",
+    AzureErrorFields,
+  ).pipe(Category.withConflictError, Category.withThrottlingError) {}
+
+/**
+ * Microsoft.DocumentDB answers a write to an account or fleetspace while
+ * another operation holds its lock with 412 "There is already an operation
+ * in progress which requires exclusive lock on this service <name>. Please
+ * retry the operation after sometime." Categorized as throttling so deploy
+ * retries wait it out.
+ */
+export class CosmosDBOperationInProgress
+  extends /*@__PURE__*/ Schema.TaggedError<CosmosDBOperationInProgress>()(
+    "CosmosDBOperationInProgress",
+    AzureErrorFields,
+  ).pipe(Category.withConflictError, Category.withThrottlingError) {}
+
+/**
+ * Microsoft.Devices (IoT Hub, Device Provisioning Service) answers a write
+ * to a hub or DPS instance while another operation on it runs with 409
+ * "Operation in progress. ... errorcode: IH409304." Categorized as
+ * throttling so deploy retries wait it out.
+ */
+export class IotOperationInProgress
+  extends /*@__PURE__*/ Schema.TaggedError<IotOperationInProgress>()(
+    "IotOperationInProgress",
+    AzureErrorFields,
+  ).pipe(Category.withConflictError, Category.withThrottlingError) {}
+
+/**
+ * Microsoft.Web answers a plan or app create while its scale unit is full
+ * with 409 "No available instances to satisfy this request. App Service is
+ * attempting to increase capacity. Please retry your request later".
+ * Categorized as throttling so deploy retries wait for the capacity.
+ */
+export class WebCapacityUnavailable
+  extends /*@__PURE__*/ Schema.TaggedError<WebCapacityUnavailable>()(
+    "WebCapacityUnavailable",
+    AzureErrorFields,
+  ).pipe(Category.withConflictError, Category.withThrottlingError) {}
+
+/**
+ * Returned by Microsoft.DataShare when creating an account: "Creation of new
+ * Azure Data Share accounts is no longer supported. You can continue to
+ * manage existing accounts." The service is retired for new accounts.
+ */
+export class DataShareAccountCreationRetired
+  extends /*@__PURE__*/ Schema.TaggedError<DataShareAccountCreationRetired>()(
+    "DataShareAccountCreationRetired",
+    AzureErrorFields,
+  ).pipe(Category.withBadRequestError) {}
+
+/**
+ * Returned by Microsoft.Batch when the account may not create another pool:
+ * `Conflict` "Pool quota for the account has been reached." New
+ * subscriptions get a pool quota of 0 until a quota increase is approved.
+ */
+export class BatchPoolQuotaReached
+  extends /*@__PURE__*/ Schema.TaggedError<BatchPoolQuotaReached>()(
+    "BatchPoolQuotaReached",
+    AzureErrorFields,
+  ).pipe(Category.withQuotaError) {}
+
+/**
+ * Returned by Microsoft.Advisor when a suppression targets a recommendation
+ * Advisor has already resolved (its condition no longer holds): `BadRequest`
+ * "State changes are not allowed for recommendations that have already been
+ * resolved from platform side." (matched by message).
+ */
+export class AdvisorRecommendationResolved
+  extends /*@__PURE__*/ Schema.TaggedError<AdvisorRecommendationResolved>()(
+    "AdvisorRecommendationResolved",
+    AzureErrorFields,
+  ).pipe(Category.withBadRequestError) {}
 
 /**
  * Returned by Microsoft.Web when a custom hostname binding fails domain
@@ -1634,6 +1950,19 @@ export class WebMethodNotImplemented
 export class ServerFarmCreateNotAllowed
   extends /*@__PURE__*/ Schema.TaggedError<ServerFarmCreateNotAllowed>()(
     "ServerFarmCreateNotAllowed",
+    AzureErrorFields,
+  ).pipe(Category.withBadRequestError) {}
+
+/**
+ * Returned by ARM (HTTP 400) when the Azure Marketplace purchase behind a
+ * 3rd-party store resource fails validation, e.g. a Microsoft.Web premier
+ * add-on whose offer does not exist: "User failed validation to purchase
+ * resources. Error message: 'The offer with Offer ID '<id>' was not
+ * found. ...'". Not retryable (matched by message).
+ */
+export class MarketplacePurchaseValidationFailed
+  extends /*@__PURE__*/ Schema.TaggedError<MarketplacePurchaseValidationFailed>()(
+    "MarketplacePurchaseValidationFailed",
     AzureErrorFields,
   ).pipe(Category.withBadRequestError) {}
 
@@ -1856,11 +2185,28 @@ export class CustomLocationClusterExtensionNotFound
  * returns HTTP 409 `InvalidResourceOperation` with "Another 'PUT'
  * operation ... is active/in-progress" or "... is being provisioned with
  * state" (matched by message); retry until it settles. Microsoft.Mission
- * (Virtual Enclaves) hubs return the same error.
+ * (Virtual Enclaves) hubs return the same error, and so do resources such
+ * as Confidential Ledgers written again while a previous write is still
+ * `Accepted`. Categorized as throttling as well, so deploy retries wait it
+ * out.
  */
 export class HybridNetworkOperationInProgress
   extends /*@__PURE__*/ Schema.TaggedError<HybridNetworkOperationInProgress>()(
     "HybridNetworkOperationInProgress",
+    AzureErrorFields,
+  ).pipe(Category.withConflictError, Category.withThrottlingError) {}
+
+/**
+ * HTTP 409 `InvalidResourceOperation` ("Another 'DELETE' operation ... is
+ * active/in-progress", matched by message): a DELETE of the resource is
+ * already running. Microsoft.Orbital GeoCatalogs return it for a repeated
+ * DELETE while the first one still runs (GET may still report
+ * `Succeeded`). Other conflicts with the same code stay
+ * {@link HybridNetworkOperationInProgress}.
+ */
+export class DeleteOperationInProgress
+  extends /*@__PURE__*/ Schema.TaggedError<DeleteOperationInProgress>()(
+    "DeleteOperationInProgress",
     AzureErrorFields,
   ).pipe(Category.withConflictError) {}
 
@@ -2022,6 +2368,20 @@ export class EdgeContextAlreadyExists
 export class EdgeContextCapabilityMissing
   extends /*@__PURE__*/ Schema.TaggedError<EdgeContextCapabilityMissing>()(
     "EdgeContextCapabilityMissing",
+    AzureErrorFields,
+  ).pipe(Category.withBadRequestError) {}
+
+/**
+ * Returned by Microsoft.Edge when a dynamic configuration names a config
+ * or solution template (by unique identifier) the service cannot resolve
+ * yet; seen briefly after the template, its versions, or its hierarchy
+ * link were written. HTTP 400 "No solution template or config template
+ * found with name or unique identifier matching ..." without an error
+ * code (matched by message).
+ */
+export class EdgeTemplateNotResolved
+  extends /*@__PURE__*/ Schema.TaggedError<EdgeTemplateNotResolved>()(
+    "EdgeTemplateNotResolved",
     AzureErrorFields,
   ).pipe(Category.withBadRequestError) {}
 
@@ -2200,6 +2560,18 @@ export class RedisCacheRetiring
   ).pipe(Category.withBadRequestError) {}
 
 /**
+ * Returned by Microsoft.Cache when an Azure Managed Redis cluster is deleted
+ * while an earlier delete of it is still running. HTTP 400 `BadRequest` "A
+ * delete operation is already in progress for resource 'x'. Please wait for
+ * it to complete." (matched by message). Wait for the cluster to go away.
+ */
+export class RedisEnterpriseDeleteInProgress
+  extends /*@__PURE__*/ Schema.TaggedError<RedisEnterpriseDeleteInProgress>()(
+    "RedisEnterpriseDeleteInProgress",
+    AzureErrorFields,
+  ).pipe(Category.withBadRequestError) {}
+
+/**
  * Returned by Microsoft.Automanage when the subscription may not create
  * configuration profiles or assignments (e.g. free-trial subscriptions,
  * Automanage Machine Best Practices onboarding closed). HTTP 400 "The
@@ -2304,6 +2676,28 @@ export class ManagedHsmArmKeyManagementDisabled
   ).pipe(Category.withBadRequestError) {}
 
 /**
+ * Returned by Microsoft.Network for `Hypernet` IP allocations when the
+ * subscription is not allow-listed for Hypernet. Matched by message.
+ */
+export class HypernetNotOnboarded
+  extends /*@__PURE__*/ Schema.TaggedError<HypernetNotOnboarded>()(
+    "HypernetNotOnboarded",
+    AzureErrorFields,
+  ).pipe(Category.withBadRequestError) {}
+
+/**
+ * Returned by Microsoft.MachineLearningServices for any read, write, or
+ * delete of an asset version (e.g. an environment version) that was
+ * deleted: Azure never restores or reuses a deleted version id. Matched by
+ * message: the response is a bare 400.
+ */
+export class MachineLearningAssetVersionDeleted
+  extends /*@__PURE__*/ Schema.TaggedError<MachineLearningAssetVersionDeleted>()(
+    "MachineLearningAssetVersionDeleted",
+    AzureErrorFields,
+  ).pipe(Category.withBadRequestError) {}
+
+/**
  * Errors whose ARM `code` is too generic to type on its own (e.g.
  * Microsoft.Web reports exhausted SKU quota as `Unauthorized`). Checked
  * before {@link AZURE_ERROR_CODE_MAP}; the first matcher whose code (if
@@ -2312,7 +2706,7 @@ export class ManagedHsmArmKeyManagementDisabled
 export const AZURE_ERROR_MESSAGE_MATCHERS: ReadonlyArray<{
   readonly code?: string;
   readonly includes: string;
-  readonly error: new (props: any) => unknown;
+  readonly error: new (props: any) => AzureApiError;
 }> = [
   {
     code: "409",
@@ -2337,6 +2731,10 @@ export const AZURE_ERROR_MESSAGE_MATCHERS: ReadonlyArray<{
   {
     includes: "enable the setting 'AllowKeyManagementOperationsThroughARM'",
     error: ManagedHsmArmKeyManagementDisabled,
+  },
+  {
+    includes: "not onboard to hypernet",
+    error: HypernetNotOnboarded,
   },
   {
     includes: "Sequence contains no matching element",
@@ -2436,6 +2834,72 @@ export const AZURE_ERROR_MESSAGE_MATCHERS: ReadonlyArray<{
     code: "429",
     includes: "App Service Plan Create operation is throttled",
     error: AppServicePlanCreateThrottled,
+  },
+  {
+    includes: "Cannot acquire exclusive lock to create or update this server farm",
+    error: ServerFarmLocked,
+  },
+  {
+    includes: "ESU enrollment is not available",
+    error: HybridComputeEsuNotAvailable,
+  },
+  {
+    includes: "Reached the maximum number of Synapse workspaces",
+    error: SynapseWorkspaceQuotaExceeded,
+  },
+  {
+    includes: "Client Ip address :",
+    error: SynapseClientIpNotAllowed,
+  },
+  {
+    includes: "Cannot modify this web hosting plan because another operation is in progress",
+    error: WebOperationInProgress,
+  },
+  {
+    includes: "Cannot modify this webspace because another operation is in progress",
+    error: WebOperationInProgress,
+  },
+  {
+    includes: "Cannot modify this site because another operation is in progress",
+    error: WebOperationInProgress,
+  },
+  {
+    includes: "Invalid state transition from Activating to",
+    error: ApiManagementServiceTransitioning,
+  },
+  {
+    includes: "No available instances to satisfy this request",
+    error: WebCapacityUnavailable,
+  },
+  {
+    includes: "errorcode: IH409304",
+    error: IotOperationInProgress,
+  },
+  {
+    includes: "There is already an operation in progress which requires exclusive lock",
+    error: CosmosDBOperationInProgress,
+  },
+  {
+    includes: "because another operation is in progress. Please retry the operation",
+    error: ContainerAppsOperationInProgress,
+  },
+  {
+    includes: "Creation of new Azure Data Share accounts is no longer supported",
+    error: DataShareAccountCreationRetired,
+  },
+  {
+    includes: "Pool quota for the account has been reached",
+    error: BatchPoolQuotaReached,
+  },
+  {
+    includes: "already been resolved from platform side",
+    error: AdvisorRecommendationResolved,
+  },
+  // Microsoft.ApiCenter (and others): a write without If-Match raced the
+  // service's own post-create update; reported with no error code.
+  {
+    includes: "does not match the current ETag value",
+    error: PreconditionFailed,
   },
   {
     code: "ResourceNotFound",
@@ -2562,6 +3026,10 @@ export const AZURE_ERROR_MESSAGE_MATCHERS: ReadonlyArray<{
     error: ServerFarmCreateNotAllowed,
   },
   {
+    includes: "User failed validation to purchase resources",
+    error: MarketplacePurchaseValidationFailed,
+  },
+  {
     includes: "Encryption scope is not supported",
     error: CognitiveServicesEncryptionScopeNotSupported,
   },
@@ -2618,6 +3086,11 @@ export const AZURE_ERROR_MESSAGE_MATCHERS: ReadonlyArray<{
   {
     includes: "error in trying to get cluster extension config",
     error: CustomLocationClusterExtensionNotFound,
+  },
+  {
+    code: "InvalidResourceOperation",
+    includes: "'DELETE'",
+    error: DeleteOperationInProgress,
   },
   {
     code: "InvalidResourceOperation",
@@ -2678,6 +3151,10 @@ export const AZURE_ERROR_MESSAGE_MATCHERS: ReadonlyArray<{
   {
     includes: "are missing in context resource",
     error: EdgeContextCapabilityMissing,
+  },
+  {
+    includes: "No solution template or config template found with name or unique identifier",
+    error: EdgeTemplateNotResolved,
   },
   {
     includes: "Operations on Agent Space are not allowed for tenant",
@@ -2837,12 +3314,21 @@ export const AZURE_ERROR_MESSAGE_MATCHERS: ReadonlyArray<{
     error: CosmosAccountBeingCreated,
   },
   {
+    includes: "failed to resolve registry",
+    error: ContainerRegistryNotResolvable,
+  },
+  {
     includes: "isn't registered with the service",
     error: SiteRecoveryVaultNotRegistered,
   },
   {
     includes: "There are no servers registered to the Azure Site Recovery vault",
     error: SiteRecoveryNoRegisteredServers,
+  },
+  {
+    code: "BadRequest",
+    includes: "Failed to start operation. Verify input and try operation again",
+    error: SiteRecoveryOperationNotStarted,
   },
   {
     code: "InvalidParameter",
@@ -2868,6 +3354,39 @@ export const AZURE_ERROR_MESSAGE_MATCHERS: ReadonlyArray<{
   {
     includes: "does not have SQL IaaS extension installed",
     error: SqlVirtualMachineExtensionMissing,
+  },
+  {
+    includes: "SQL vulnerability assessment results are not available yet",
+    error: SqlVulnerabilityAssessmentResultsNotReady,
+  },
+  {
+    includes: "was previously deleted and cannot be restored",
+    error: MachineLearningAssetVersionDeleted,
+  },
+  {
+    includes: "Customer signup is not complete",
+    error: ConnectedCacheIspSignupIncomplete,
+  },
+  {
+    includes: "A delete operation is already in progress for resource",
+    error: RedisEnterpriseDeleteInProgress,
+  },
+  {
+    includes: "property in the data collaboration policy is not set or is set to false",
+    error: StorageDataCollaborationNotAllowed,
+  },
+  {
+    code: "OperationNotAllowed",
+    includes: "was created with higher privilege and cannot be accessed via diagnostic RunCommand",
+    error: RunCommandRequiresFullPrivilege,
+  },
+  {
+    includes: "New tenant creation is disabled by Azure Fluid Relay",
+    error: FluidRelayTenantCreationDisabled,
+  },
+  {
+    includes: "unable to pull image using Managed identity",
+    error: ContainerAppsImagePullDenied,
   },
 ];
 
@@ -2926,6 +3445,7 @@ export type AzureApiError =
   | InvalidRequestContent
   | MissingRequiredProperty
   | InvalidPropertyValue
+  | FeatureDisabledOnSelectedEdition
   | ResourceConflict
   | PreconditionFailed
   | OperationNotAllowed
@@ -2965,6 +3485,7 @@ export type AzureApiError =
   | NetworkInterfaceInUse
   | CannotDeleteResource
   | ConnectedCacheCustomerCacheNodesExist
+  | ConnectedCacheIspSignupIncomplete
   | NetAppCreationRestricted
   | NetAppVolumeGroupNotReadable
   | SubscriptionFeatureNotRegistered
@@ -2975,11 +3496,24 @@ export type AzureApiError =
   | ApiManagementEmailTemplateWritesNotAllowed
   | ApiManagementRouteNotSupported
   | AppServicePlanCreateThrottled
+  | ServerFarmLocked
+  | AdvisorRecommendationResolved
+  | BatchPoolQuotaReached
+  | DataShareAccountCreationRetired
+  | WebOperationInProgress
+  | WebCapacityUnavailable
+  | ContainerAppsOperationInProgress
+  | CosmosDBOperationInProgress
+  | IotOperationInProgress
+  | SynapseClientIpNotAllowed
+  | HybridComputeEsuNotAvailable
+  | SynapseWorkspaceQuotaExceeded
   | HostNameVerificationFailed
   | WebAppSlotsNotSupported
   | WebPublicCertificateNotAllowedOnTier
   | WebMethodNotImplemented
   | ServerFarmCreateNotAllowed
+  | MarketplacePurchaseValidationFailed
   | EventHubApplicationGroupNotSupported
   | EventHubClusterDeleteTooSoon
   | TrafficCollectorOperationInProgress
@@ -2993,6 +3527,7 @@ export type AzureApiError =
   | AvdServicePrincipalAccessDenied
   | AutomationAccountRegionLimit
   | RedisCacheRetiring
+  | RedisEnterpriseDeleteInProgress
   | AutomationLocationNotAllowed
   | MongoClusterPrincipalNotFound
   | AutomationSourceControlTokenInvalid
@@ -3021,6 +3556,7 @@ export type AzureApiError =
   | EdgeSiteScopeTaken
   | EdgeContextAlreadyExists
   | EdgeContextCapabilityMissing
+  | EdgeTemplateNotResolved
   | AgentSpaceNotAllowed
   | FrontDoorFreeTrialForbidden
   | FrontDoorProfileQuotaExceeded
@@ -3056,6 +3592,7 @@ export type AzureApiError =
   | AmlFilesystemContainerInaccessible
   | SignalRCustomCertificateNotFound
   | HybridNetworkOperationInProgress
+  | DeleteOperationInProgress
   | ConnectedClusterOperationInProgress
   | CustomLocationClusterExtensionNotFound
   | StorageTaskAssignmentOperationInProgress
@@ -3074,10 +3611,40 @@ export type AzureApiError =
   | DataTransferConnectionNotApproved
   | IotDpsStateTransitioning
   | CosmosAccountBeingCreated
+  | ContainerRegistryNotResolvable
   | SiteRecoveryVaultNotRegistered
   | SiteRecoveryNoRegisteredServers
+  | SiteRecoveryOperationNotStarted
   | ServiceFabricPrimaryNodeTypeRequired
   | ManagedHsmPoolUpdating
   | ManagedHsmAlreadyBeingDeleted
   | ManagedHsmArmKeyManagementDisabled
-  | HttpResponsePayloadAPISpecValidationFailed;
+  | HypernetNotOnboarded
+  | SqlVulnerabilityAssessmentResultsNotReady
+  | SqlVulnerabilityAssessmentBaselineNotFound
+  | AppComplianceAutomationBearerFallbackDisabled
+  | MachineLearningAssetVersionDeleted
+  | HttpResponsePayloadAPISpecValidationFailed
+  | StorageDataCollaborationNotAllowed
+  | RunCommandRequiresFullPrivilege
+  | FluidRelayTenantCreationDisabled
+  | ContainerAppsImagePullDenied
+  | WorkflowTriggerResetNotSupported
+  | ContainerRegistryTokenExchangeFailed;
+
+/**
+ * The errors declared on the Azure services: any operation can return them,
+ * and every generated operation lists them as its `serviceErrors`. Each of
+ * core's status classes (the protocols build the one for a failed
+ * response's status), and every class an error code or message maps to
+ * ({@link AZURE_ERROR_CODE_MAP}, {@link AZURE_ERROR_MESSAGE_MATCHERS}). The
+ * ARM and the data-plane protocol return the same classes.
+ */
+export const AzureServiceErrors = /*@__PURE__*/ Array.from(
+  /*@__PURE__*/ new Set([
+    ...API_ERRORS,
+    .../*@__PURE__*/ Object.values(AZURE_ERROR_CODE_MAP),
+    .../*@__PURE__*/ AZURE_ERROR_MESSAGE_MATCHERS.map((matcher) => matcher.error),
+  ]),
+);
+export type AzureServiceError = InstanceType<(typeof AzureServiceErrors)[number]>;

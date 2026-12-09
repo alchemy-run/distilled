@@ -1,6 +1,6 @@
 {
   "name": "@distilled.cloud/opensearch",
-  "version": "1.0.0-rc.20",
+  "version": "1.0.0-rc.23",
   "description": "Effect-native OpenSearch SDK for the cluster REST API: search, documents, bulk, indices, point in time, ISM and the security plugin, generated from the official OpenSearch OpenAPI spec.",
   "license": "Apache-2.0",
   "repository": {
@@ -88,7 +88,7 @@
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-11-15",
-    "specUpdatedAt": "2026-11-14"
+    "generatedAt": "2026-12-07",
+    "specUpdatedAt": "2026-12-07"
   }
 }

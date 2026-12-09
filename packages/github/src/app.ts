@@ -1,3 +1,5 @@
+import { fromBase64, toBase64Url } from "@distilled.cloud/core/base64";
+import { refreshing } from "@distilled.cloud/core/token-cache";
 /**
  * GitHub App authentication -- hand-written.
  *
@@ -38,7 +40,6 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
-import * as Semaphore from "effect/Semaphore";
 import {
   type Config,
   Credentials,
@@ -89,12 +90,6 @@ const JWT_LIFETIME_SECONDS = 9 * 60;
 
 const encoder = /*@__PURE__*/ new TextEncoder();
 
-const base64url = (bytes: Uint8Array): string => {
-  let binary = "";
-  for (const byte of bytes) binary += String.fromCharCode(byte);
-  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-};
-
 /** A DER length: short form below 128, else long form. */
 const derLength = (length: number): number[] => {
   if (length < 0x80) return [length];
@@ -128,7 +123,8 @@ const pkcs8Der = (pem: string): Uint8Array | undefined => {
     pem,
   );
   if (!match) return undefined;
-  const body = Uint8Array.from(atob(match[2]!.replace(/\s+/g, "")), (c) => c.charCodeAt(0));
+  const body = fromBase64(match[2]!.replace(/\s+/g, ""));
+  if (body === undefined) return undefined;
   if (!match[1]) return body;
   return Uint8Array.from(der(0x30, [...PKCS8_VERSION, ...RSA_ALGORITHM, ...der(0x04, body)]));
 };
@@ -158,15 +154,14 @@ const signJwt = (
       }),
     );
   }
-  const header = base64url(encoder.encode(JSON.stringify({ alg: "RS256", typ: "JWT" })));
-  const claims = base64url(
-    encoder.encode(
-      JSON.stringify({
-        iss: String(config.appId),
-        iat: issuedAt,
-        exp: issuedAt + JWT_BACKDATE_SECONDS + JWT_LIFETIME_SECONDS,
-      }),
-    ),
+  const header = toBase64Url('{"alg":"RS256","typ":"JWT"}');
+  const claims = toBase64Url(
+    // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- the claims are a string and two numbers that this function builds
+    JSON.stringify({
+      iss: String(config.appId),
+      iat: issuedAt,
+      exp: issuedAt + JWT_BACKDATE_SECONDS + JWT_LIFETIME_SECONDS,
+    }),
   );
   const signingInput = `${header}.${claims}`;
   return Effect.tryPromise({
@@ -183,7 +178,7 @@ const signJwt = (
         cryptoKey,
         encoder.encode(signingInput),
       );
-      return Redacted.make(`${signingInput}.${base64url(new Uint8Array(signature))}`);
+      return Redacted.make(`${signingInput}.${toBase64Url(new Uint8Array(signature))}`);
     },
     // The cause can quote key material, so it is not attached.
     catch: () =>
@@ -211,31 +206,18 @@ const REFRESH_WINDOW_MS = 60_000;
  * reuse the token until a minute before it expires, and concurrent requests
  * share one mint.
  */
-const refreshing = (
+const refreshingLayer = (
   mint: Effect.Effect<Minted, GithubAppAuthError, HttpClient.HttpClient>,
-): Layer.Layer<Credentials> => {
-  const lock = Semaphore.makeUnsafe(1);
-  let cached: Minted | undefined;
-  const fresh = () => cached !== undefined && Date.now() < cached.expiresAt - REFRESH_WINDOW_MS;
-  const resolve = Effect.suspend(() =>
-    fresh()
-      ? Effect.succeed(cached!.config)
-      : Semaphore.withPermit(
-          lock,
-          Effect.suspend(() =>
-            fresh()
-              ? Effect.succeed(cached!.config)
-              : withHttpClient(mint).pipe(
-                  Effect.map((minted) => {
-                    cached = minted;
-                    return minted.config;
-                  }),
-                ),
-          ),
-        ),
+): Layer.Layer<Credentials> =>
+  Layer.succeed(
+    Credentials,
+    refreshing(withHttpClient(mint), (minted) => minted.expiresAt - REFRESH_WINDOW_MS, {
+      onTimeout: (timeoutMs) =>
+        new GithubAppAuthError({
+          message: `GitHub App installation token request timed out after ${timeoutMs / 1000} s`,
+        }),
+    }).pipe(Effect.map((minted) => minted.config)),
   );
-  return Layer.succeed(Credentials, resolve);
-};
 
 /**
  * Run `effect` with the calling fiber's `HttpClient` (an operation always
@@ -262,7 +244,7 @@ const endpoint = (config: AppConfig) => ({
  * endpoints need {@link installationCredentials}.
  */
 export const appCredentials = (config: AppConfig): Layer.Layer<Credentials> =>
-  refreshing(
+  refreshingLayer(
     Effect.map(appJwt(config), (token) => ({
       config: { token, ...endpoint(config) },
       expiresAt: Date.now() + JWT_LIFETIME_SECONDS * 1000,
@@ -278,7 +260,7 @@ export const appCredentials = (config: AppConfig): Layer.Layer<Credentials> =>
  * `cause`.
  */
 export const installationCredentials = (config: InstallationConfig): Layer.Layer<Credentials> =>
-  refreshing(
+  refreshingLayer(
     Effect.gen(function* () {
       const jwt = yield* appJwt(config);
       const minted = yield* createInstallationAccessToken({
@@ -300,7 +282,7 @@ export const installationCredentials = (config: InstallationConfig): Layer.Layer
       );
       return {
         config: {
-          token: Redacted.make(minted.token),
+          token: Redacted.isRedacted(minted.token) ? minted.token : Redacted.make(minted.token),
           ...endpoint(config),
           issuedAt: Date.now(),
         },

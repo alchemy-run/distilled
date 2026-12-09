@@ -6,6 +6,7 @@ import type * as HttpClient from "effect/http/HttpClient";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -386,6 +387,7 @@ export type ExportableVolumeField =
   | "RecommendationOptionsEstimatedMonthlySavingsCurrencyAfterDiscounts"
   | "RecommendationOptionsEstimatedMonthlySavingsValueAfterDiscounts"
   | "EffectiveRecommendationPreferencesLookBackPeriod"
+  | "UtilizationMetricsVolumeConsumedBytesMaximum"
   | (string & {});
 export type ExportableVolumeFields = ExportableVolumeField[];
 export interface ExportEBSVolumeRecommendationsRequest {
@@ -583,6 +585,7 @@ export type ExportableIdleField =
   | "Finding"
   | "FindingDescription"
   | "Tags"
+  | "UtilizationMetricsVolumeConsumedBytesMaximum"
   | (string & {});
 export type ExportableIdleFields = ExportableIdleField[];
 export interface ExportIdleRecommendationsRequest {
@@ -1049,6 +1052,7 @@ export type EBSMetricName =
   | "VolumeWriteBytesPerSecond"
   | "VolumeIOPSExceeded"
   | "VolumeThroughputExceeded"
+  | "VolumeConsumedBytes"
   | (string & {});
 export interface EBSUtilizationMetric {
   name?: EBSMetricName | undefined;
@@ -1546,6 +1550,7 @@ export type IdleMetricName =
   | "SetTypeCmds"
   | "ElastiCacheProcessingUnits"
   | "CurrConnections"
+  | "VolumeConsumedBytes"
   | (string & {});
 export type IdleDimensionKey = string;
 export type IdleDimensionValue = string;
@@ -2100,6 +2105,7 @@ export const deleteRecommendationPreferences: API.OperationMethod<
     ServiceUnavailableException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteRecommendationPreferences",
@@ -2143,6 +2149,7 @@ export const describeRecommendationExportJobs: API.PaginatedOperationMethod<
     ServiceUnavailableException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeRecommendationExportJobs",
@@ -2194,6 +2201,7 @@ export const exportAutoScalingGroupRecommendations: API.OperationMethod<
     ServiceUnavailableException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ExportAutoScalingGroupRecommendations",
@@ -2239,6 +2247,7 @@ export const exportEBSVolumeRecommendations: API.OperationMethod<
     ServiceUnavailableException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ExportEBSVolumeRecommendations",
@@ -2284,6 +2293,7 @@ export const exportEC2InstanceRecommendations: API.OperationMethod<
     ServiceUnavailableException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ExportEC2InstanceRecommendations",
@@ -2329,6 +2339,7 @@ export const exportECSServiceRecommendations: API.OperationMethod<
     ServiceUnavailableException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ExportECSServiceRecommendations",
@@ -2374,6 +2385,7 @@ export const exportIdleRecommendations: API.OperationMethod<
     ServiceUnavailableException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ExportIdleRecommendations",
@@ -2419,6 +2431,7 @@ export const exportLambdaFunctionRecommendations: API.OperationMethod<
     ServiceUnavailableException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ExportLambdaFunctionRecommendations",
@@ -2464,6 +2477,7 @@ export const exportLicenseRecommendations: API.OperationMethod<
     ServiceUnavailableException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ExportLicenseRecommendations",
@@ -2509,6 +2523,7 @@ export const exportRDSDatabaseRecommendations: API.OperationMethod<
     ServiceUnavailableException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ExportRDSDatabaseRecommendations",
@@ -2552,6 +2567,7 @@ export const getAutoScalingGroupRecommendations: API.OperationMethod<
     ServiceUnavailableException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAutoScalingGroupRecommendations",
@@ -2595,6 +2611,7 @@ export const getEBSVolumeRecommendations: API.OperationMethod<
     ServiceUnavailableException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetEBSVolumeRecommendations",
@@ -2638,6 +2655,7 @@ export const getEC2InstanceRecommendations: API.OperationMethod<
     ServiceUnavailableException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetEC2InstanceRecommendations",
@@ -2682,6 +2700,7 @@ export const getEC2RecommendationProjectedMetrics: API.OperationMethod<
     ServiceUnavailableException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetEC2RecommendationProjectedMetrics",
@@ -2724,6 +2743,7 @@ export const getECSServiceRecommendationProjectedMetrics: API.OperationMethod<
     ServiceUnavailableException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetECSServiceRecommendationProjectedMetrics",
@@ -2768,6 +2788,7 @@ export const getECSServiceRecommendations: API.OperationMethod<
     ServiceUnavailableException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetECSServiceRecommendations",
@@ -2812,6 +2833,7 @@ export const getEffectiveRecommendationPreferences: API.OperationMethod<
     ServiceUnavailableException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetEffectiveRecommendationPreferences",
@@ -2851,6 +2873,7 @@ export const getEnrollmentStatus: API.OperationMethod<
     ServiceUnavailableException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetEnrollmentStatus",
@@ -2889,6 +2912,7 @@ export const getEnrollmentStatusesForOrganization: API.PaginatedOperationMethod<
     ServiceUnavailableException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetEnrollmentStatusesForOrganization",
@@ -2936,6 +2960,7 @@ export const getIdleRecommendations: API.OperationMethod<
     ServiceUnavailableException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetIdleRecommendations",
@@ -2980,6 +3005,7 @@ export const getLambdaFunctionRecommendations: API.PaginatedOperationMethod<
     ServiceUnavailableException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetLambdaFunctionRecommendations",
@@ -3029,6 +3055,7 @@ export const getLicenseRecommendations: API.OperationMethod<
     ServiceUnavailableException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetLicenseRecommendations",
@@ -3071,6 +3098,7 @@ export const getRDSDatabaseRecommendationProjectedMetrics: API.OperationMethod<
     ServiceUnavailableException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetRDSDatabaseRecommendationProjectedMetrics",
@@ -3115,6 +3143,7 @@ export const getRDSDatabaseRecommendations: API.OperationMethod<
     ServiceUnavailableException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetRDSDatabaseRecommendations",
@@ -3163,6 +3192,7 @@ export const getRecommendationPreferences: API.PaginatedOperationMethod<
     ServiceUnavailableException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetRecommendationPreferences",
@@ -3230,6 +3260,7 @@ export const getRecommendationSummaries: API.PaginatedOperationMethod<
     ServiceUnavailableException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetRecommendationSummaries",
@@ -3279,6 +3310,7 @@ export const putRecommendationPreferences: API.OperationMethod<
     ServiceUnavailableException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutRecommendationPreferences",
@@ -3323,6 +3355,7 @@ export const updateEnrollmentStatus: API.OperationMethod<
     ServiceUnavailableException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateEnrollmentStatus",

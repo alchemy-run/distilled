@@ -1,6 +1,6 @@
 {
   "name": "@distilled.cloud/whop",
-  "version": "1.0.0-rc.20",
+  "version": "1.0.0-rc.23",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -89,7 +89,7 @@
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-11-15",
-    "specUpdatedAt": "2026-09-28"
+    "generatedAt": "2026-12-07",
+    "specUpdatedAt": "2026-12-07"
   }
 }

@@ -1,0 +1,57 @@
+{
+  "description": "`GET /sandboxes/{sandbox_id}/logs` (get_sandbox_logs) and `GET /sandboxes/{sandbox_id}/console-logs` (get_sandbox_console_logs) answer the log as `text/plain` (`{ type: string }`); the converter reads only JSON bodies, so both converted as no output. Return the text. Source: daytona/clients contract/api-openapi.json.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.sandboxes#GetSandboxLogsResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.daytona.sandboxes#GetSandboxLogs/output",
+      "value": {
+        "target": "com.daytona.sandboxes#GetSandboxLogsResponse"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.sandboxes#GetSandboxConsoleLogsResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.daytona.sandboxes#GetSandboxConsoleLogs/output",
+      "value": {
+        "target": "com.daytona.sandboxes#GetSandboxConsoleLogsResponse"
+      }
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials as Creds } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -96,6 +97,15 @@ const TELEMETRY = {
   propagate: TxXray.propagate,
 } as const;
 
+export class AccessDeniedException
+  extends /*@__PURE__*/ S.TaggedError<AccessDeniedException>()(
+    "AccessDeniedException",
+    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    /*@__PURE__*/ T.all(
+      /*@__PURE__*/ T.AwsQueryError({ code: "AccessDeniedException", httpResponseCode: 403 }),
+      /*@__PURE__*/ T.HttpError(403),
+    ),
+  ).pipe(C.withAuthError) {}
 export class ClusterNotFound
   extends /*@__PURE__*/ S.TaggedError<ClusterNotFound>()(
     "ClusterNotFound",
@@ -108,6 +118,15 @@ export class ClusterNotFound
       message: { matches: "^Cluster id .* is not valid" },
     }),
   ).pipe(C.withNotFoundError) {}
+export class ConflictException
+  extends /*@__PURE__*/ S.TaggedError<ConflictException>()(
+    "ConflictException",
+    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    /*@__PURE__*/ T.all(
+      /*@__PURE__*/ T.AwsQueryError({ code: "ConflictException", httpResponseCode: 409 }),
+      /*@__PURE__*/ T.HttpError(409),
+    ),
+  ).pipe(C.withConflictError) {}
 export class EmrInstanceProfileNotReady
   extends /*@__PURE__*/ S.TaggedError<EmrInstanceProfileNotReady>()(
     "EmrInstanceProfileNotReady",
@@ -204,6 +223,24 @@ export class StudioServiceRoleNotAssumable
       message: { includes: "does not have permissions to assume role" },
     }),
   ).pipe(C.withRetryableError) {}
+export class ThrottlingException
+  extends /*@__PURE__*/ S.TaggedError<ThrottlingException>()(
+    "ThrottlingException",
+    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    /*@__PURE__*/ T.all(
+      /*@__PURE__*/ T.AwsQueryError({ code: "ThrottlingException", httpResponseCode: 429 }),
+      /*@__PURE__*/ T.HttpError(429),
+    ),
+  ).pipe(C.withThrottlingError, C.withRetryableError) {}
+export class ValidationException
+  extends /*@__PURE__*/ S.TaggedError<ValidationException>()(
+    "ValidationException",
+    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    /*@__PURE__*/ T.all(
+      /*@__PURE__*/ T.AwsQueryError({ code: "ValidationException", httpResponseCode: 400 }),
+      /*@__PURE__*/ T.HttpError(400),
+    ),
+  ).pipe(C.withBadRequestError) {}
 export type XmlStringMaxLen256 = string;
 export type InstanceFleetType = "MASTER" | "CORE" | "TASK" | (string & {});
 export type WholeNumber = number;
@@ -1288,6 +1325,46 @@ export interface SessionMappingDetail {
 export interface GetStudioSessionMappingOutput {
   SessionMapping?: SessionMappingDetail | undefined;
 }
+export type SystemTablesPlatform = "EMR_EC2" | "EMR_SERVERLESS" | "EMR_EKS" | (string & {});
+export interface GetSystemTablesConfigurationInput {
+  Platform?: SystemTablesPlatform | undefined;
+}
+export type SystemTablesMode = "ALL" | "NONE" | (string & {});
+export interface SystemTablesSelection {
+  Mode?: SystemTablesMode | undefined;
+}
+export type KmsKeyArn = string;
+export interface SystemTablesEncryptionConfiguration {
+  KmsKeyArn?: string | undefined;
+}
+export type SystemTableType =
+  | "JOB_RUNS"
+  | "JOB_LIFECYCLE"
+  | "SESSIONS"
+  | "SESSION_LIFECYCLE"
+  | (string & {});
+export type SystemTableStatus = "DISABLED" | "PROVISIONING" | "ACTIVE" | "FAILED" | (string & {});
+export type SystemTableStatusReason = string;
+export interface SystemTable {
+  TableType?: SystemTableType | undefined;
+  Status?: SystemTableStatus | undefined;
+  StatusReason?: string | undefined;
+}
+export type SystemTableList = SystemTable[];
+export interface SystemTablesConfigurationSummary {
+  Platform?: SystemTablesPlatform | undefined;
+  SystemTables?: SystemTablesSelection | undefined;
+  EncryptionConfiguration?: SystemTablesEncryptionConfiguration | undefined;
+  Tables?: SystemTable[] | undefined;
+}
+export type SystemTablesConfigurationSummaryList = SystemTablesConfigurationSummary[];
+export interface GetSystemTablesConfigurationOutput {
+  Configurations: (SystemTablesConfigurationSummary & {
+    Platform: SystemTablesPlatform;
+    SystemTables: SystemTablesSelection & { Mode: SystemTablesMode };
+    Tables: (SystemTable & { TableType: SystemTableType; Status: SystemTableStatus })[];
+  })[];
+}
 export type Marker = string;
 export interface ListBootstrapActionsInput {
   ClusterId?: string | undefined;
@@ -1810,6 +1887,22 @@ export interface PutManagedScalingPolicyInput {
   ManagedScalingPolicy?: ManagedScalingPolicy | undefined;
 }
 export interface PutManagedScalingPolicyOutput {}
+export interface SystemTablesConfiguration {
+  Platform?: SystemTablesPlatform | undefined;
+  SystemTables?: SystemTablesSelection | undefined;
+  EncryptionConfiguration?: SystemTablesEncryptionConfiguration | undefined;
+}
+export type SystemTablesConfigurationList = SystemTablesConfiguration[];
+export interface PutSystemTablesConfigurationInput {
+  Platforms?: SystemTablesConfiguration[] | undefined;
+}
+export interface PutSystemTablesConfigurationOutput {
+  Configurations: (SystemTablesConfigurationSummary & {
+    Platform: SystemTablesPlatform;
+    SystemTables: SystemTablesSelection & { Mode: SystemTablesMode };
+    Tables: (SystemTable & { TableType: SystemTableType; Status: SystemTableStatus })[];
+  })[];
+}
 export interface RemoveAutoScalingPolicyInput {
   ClusterId?: string | undefined;
   InstanceGroupId?: string | undefined;
@@ -2016,6 +2109,7 @@ export const addInstanceFleet: API.OperationMethod<
   input: __S(0, __c0, 0) as any as S.Schema<AddInstanceFleetInput>,
   output: __S(1, __c0, 1) as any as S.Schema<AddInstanceFleetOutput>,
   errors: [InternalServerException, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AddInstanceFleet",
@@ -2036,6 +2130,7 @@ export const addInstanceGroups: API.OperationMethod<
   input: __S(144, __c9, 0) as any as S.Schema<AddInstanceGroupsInput>,
   output: __S(145, __c9, 1) as any as S.Schema<AddInstanceGroupsOutput>,
   errors: [InternalServerError],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AddInstanceGroups",
@@ -2077,6 +2172,7 @@ export const addJobFlowSteps: API.OperationMethod<
   input: __S(240, __c15, 0) as any as S.Schema<AddJobFlowStepsInput>,
   output: __S(241, __c15, 1) as any as S.Schema<AddJobFlowStepsOutput>,
   errors: [InternalServerError],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AddJobFlowSteps",
@@ -2101,6 +2197,7 @@ export const addTags: API.OperationMethod<
   input: __S(288, __c18, 0) as any as S.Schema<AddTagsInput>,
   output: __S(304, __c19, 0) as any as S.Schema<AddTagsOutput>,
   errors: [InternalServerException, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AddTags",
@@ -2125,6 +2222,7 @@ export const cancelSteps: API.OperationMethod<
   input: __S(320, __c20, 0) as any as S.Schema<CancelStepsInput>,
   output: __S(323, __c20, 3) as any as S.Schema<CancelStepsOutput>,
   errors: [InternalServerError, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CancelSteps",
@@ -2148,6 +2246,7 @@ export const createPersistentAppUI: API.OperationMethod<
   input: __S(337, __c21, 1) as any as S.Schema<CreatePersistentAppUIInput>,
   output: __S(338, __c21, 2) as any as S.Schema<CreatePersistentAppUIOutput>,
   errors: [InternalServerException, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreatePersistentAppUI",
@@ -2173,6 +2272,7 @@ export const createSecurityConfiguration: API.OperationMethod<
   input: __S(352, __c22, 0) as any as S.Schema<CreateSecurityConfigurationInput>,
   output: __S(353, __c22, 1) as any as S.Schema<CreateSecurityConfigurationOutput>,
   errors: [InternalServerException, InvalidRequestException, SecurityConfigurationAlreadyExists],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateSecurityConfiguration",
@@ -2203,6 +2303,7 @@ export const createStudio: API.OperationMethod<
     StudioServiceRoleNotAssumable,
     StudioServiceRoleMissingS3Access,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateStudio",
@@ -2230,6 +2331,7 @@ export const createStudioSessionMapping: API.OperationMethod<
   input: __S(384, __c24, 0) as any as S.Schema<CreateStudioSessionMappingInput>,
   output: __S(304, __c19, 0) as any as S.Schema<CreateStudioSessionMappingResponse>,
   errors: [InternalServerError, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateStudioSessionMapping",
@@ -2254,6 +2356,7 @@ export const deleteSecurityConfiguration: API.OperationMethod<
   input: __S(400, __c25, 0) as any as S.Schema<DeleteSecurityConfigurationInput>,
   output: __S(304, __c19, 0) as any as S.Schema<DeleteSecurityConfigurationOutput>,
   errors: [InternalServerException, InvalidRequestException, SecurityConfigurationNotFound],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteSecurityConfiguration",
@@ -2278,6 +2381,7 @@ export const deleteStudio: API.OperationMethod<
   input: __S(416, __c26, 0) as any as S.Schema<DeleteStudioInput>,
   output: __S(304, __c19, 0) as any as S.Schema<DeleteStudioResponse>,
   errors: [InternalServerException, InvalidRequestException, StudioNotFound],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteStudio",
@@ -2301,6 +2405,7 @@ export const deleteStudioSessionMapping: API.OperationMethod<
   input: __S(432, __c27, 0) as any as S.Schema<DeleteStudioSessionMappingInput>,
   output: __S(304, __c19, 0) as any as S.Schema<DeleteStudioSessionMappingResponse>,
   errors: [InternalServerError, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteStudioSessionMapping",
@@ -2326,6 +2431,7 @@ export const describeCluster: API.OperationMethod<
   input: __S(448, __c28, 0) as any as S.Schema<DescribeClusterInput>,
   output: __S(451, __c28, 3) as any as S.Schema<DescribeClusterOutput>,
   errors: [InternalServerException, InvalidRequestException, ClusterNotFound],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeCluster",
@@ -2365,6 +2471,7 @@ export const describeJobFlows: API.OperationMethod<
   input: __S(544, __c34, 0) as any as S.Schema<DescribeJobFlowsInput>,
   output: __S(556, __c34, 12) as any as S.Schema<DescribeJobFlowsOutput>,
   errors: [InternalServerError],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeJobFlows",
@@ -2388,6 +2495,7 @@ export const describeNotebookExecution: API.OperationMethod<
   input: __S(592, __c37, 0) as any as S.Schema<DescribeNotebookExecutionInput>,
   output: __S(594, __c37, 2) as any as S.Schema<DescribeNotebookExecutionOutput>,
   errors: [InternalServerError, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeNotebookExecution",
@@ -2411,6 +2519,7 @@ export const describePersistentAppUI: API.OperationMethod<
   input: __S(640, __c40, 0) as any as S.Schema<DescribePersistentAppUIInput>,
   output: __S(642, __c40, 2) as any as S.Schema<DescribePersistentAppUIOutput>,
   errors: [InternalServerException, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribePersistentAppUI",
@@ -2436,6 +2545,7 @@ export const describeReleaseLabel: API.OperationMethod<
   input: __S(656, __c41, 0) as any as S.Schema<DescribeReleaseLabelInput>,
   output: __S(661, __c41, 5) as any as S.Schema<DescribeReleaseLabelOutput>,
   errors: [InternalServerException, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeReleaseLabel",
@@ -2461,6 +2571,7 @@ export const describeSecurityConfiguration: API.OperationMethod<
   input: __S(672, __c42, 0) as any as S.Schema<DescribeSecurityConfigurationInput>,
   output: __S(673, __c42, 1) as any as S.Schema<DescribeSecurityConfigurationOutput>,
   errors: [InternalServerException, InvalidRequestException, SecurityConfigurationNotFound],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeSecurityConfiguration",
@@ -2481,6 +2592,7 @@ export const describeStep: API.OperationMethod<
   input: __S(688, __c43, 0) as any as S.Schema<DescribeStepInput>,
   output: __S(690, __c43, 2) as any as S.Schema<DescribeStepOutput>,
   errors: [InternalServerException, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeStep",
@@ -2506,6 +2618,7 @@ export const describeStudio: API.OperationMethod<
   input: __S(720, __c45, 0) as any as S.Schema<DescribeStudioInput>,
   output: __S(722, __c45, 2) as any as S.Schema<DescribeStudioOutput>,
   errors: [InternalServerException, InvalidRequestException, StudioNotFound],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeStudio",
@@ -2526,6 +2639,7 @@ export const getAutoTerminationPolicy: API.OperationMethod<
   input: __S(736, __c46, 0) as any as S.Schema<GetAutoTerminationPolicyInput>,
   output: __S(737, __c46, 1) as any as S.Schema<GetAutoTerminationPolicyOutput>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAutoTerminationPolicy",
@@ -2551,6 +2665,7 @@ export const getBlockPublicAccessConfiguration: API.OperationMethod<
   input: __S(768, __c48, 0) as any as S.Schema<GetBlockPublicAccessConfigurationInput>,
   output: __S(770, __c48, 2) as any as S.Schema<GetBlockPublicAccessConfigurationOutput>,
   errors: [InternalServerException, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetBlockPublicAccessConfiguration",
@@ -2577,6 +2692,7 @@ export const getClusterSessionCredentials: API.OperationMethod<
   input: __S(800, __c50, 0) as any as S.Schema<GetClusterSessionCredentialsInput>,
   output: __S(801, __c50, 1) as any as S.Schema<GetClusterSessionCredentialsOutput>,
   errors: [InternalServerError, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetClusterSessionCredentials",
@@ -2597,6 +2713,7 @@ export const getManagedScalingPolicy: API.OperationMethod<
   input: __S(832, __c52, 0) as any as S.Schema<GetManagedScalingPolicyInput>,
   output: __S(833, __c52, 1) as any as S.Schema<GetManagedScalingPolicyOutput>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetManagedScalingPolicy",
@@ -2620,6 +2737,7 @@ export const getOnClusterAppUIPresignedURL: API.OperationMethod<
   input: __S(864, __c54, 0) as any as S.Schema<GetOnClusterAppUIPresignedURLInput>,
   output: __S(880, __c55, 0) as any as S.Schema<GetOnClusterAppUIPresignedURLOutput>,
   errors: [InternalServerError, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetOnClusterAppUIPresignedURL",
@@ -2643,6 +2761,7 @@ export const getPersistentAppUIPresignedURL: API.OperationMethod<
   input: __S(896, __c56, 0) as any as S.Schema<GetPersistentAppUIPresignedURLInput>,
   output: __S(880, __c55, 0) as any as S.Schema<GetPersistentAppUIPresignedURLOutput>,
   errors: [InternalServerError, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetPersistentAppUIPresignedURL",
@@ -2663,6 +2782,7 @@ export const getSession: API.OperationMethod<
   input: __S(912, __c57, 0) as any as S.Schema<GetSessionInput>,
   output: __S(913, __c57, 1) as any as S.Schema<GetSessionOutput>,
   errors: [InternalServerException, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetSession",
@@ -2686,6 +2806,7 @@ export const getSessionEndpoint: API.OperationMethod<
   input: __S(960, __c60, 0) as any as S.Schema<GetSessionEndpointInput>,
   output: __S(961, __c60, 1) as any as S.Schema<GetSessionEndpointOutput>,
   errors: [InternalServerException, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetSessionEndpoint",
@@ -2710,11 +2831,43 @@ export const getStudioSessionMapping: API.OperationMethod<
   input: __S(976, __c61, 0) as any as S.Schema<GetStudioSessionMappingInput>,
   output: __S(978, __c61, 2) as any as S.Schema<GetStudioSessionMappingOutput>,
   errors: [InternalServerError, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetStudioSessionMapping",
   telemetry: TELEMETRY,
   span: "GetStudioSessionMapping",
+}));
+
+export type GetSystemTablesConfigurationError =
+  | AccessDeniedException
+  | InternalServerException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Returns the system tables configuration of your account in the current Region. For each Amazon EMR platform, the response shows which system tables are enabled, how they are encrypted, and the status of each table. You can request a single platform.
+ */
+export const getSystemTablesConfiguration: API.OperationMethod<
+  GetSystemTablesConfigurationInput & RegionInput,
+  GetSystemTablesConfigurationOutput,
+  GetSystemTablesConfigurationError,
+  Creds | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(992, __c62, 0) as any as S.Schema<GetSystemTablesConfigurationInput>,
+  output: __S(1014, __c63, 6) as any as S.Schema<GetSystemTablesConfigurationOutput>,
+  errors: [
+    AccessDeniedException,
+    InternalServerException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "GetSystemTablesConfiguration",
+  telemetry: TELEMETRY,
+  span: "GetSystemTablesConfiguration",
 }));
 
 export type ListBootstrapActionsError =
@@ -2731,9 +2884,10 @@ export const listBootstrapActions: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   Command
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(992, __c62, 0) as any as S.Schema<ListBootstrapActionsInput>,
-  output: __S(995, __c62, 3) as any as S.Schema<ListBootstrapActionsOutput>,
+  input: __S(1024, __c64, 0) as any as S.Schema<ListBootstrapActionsInput>,
+  output: __S(1027, __c64, 3) as any as S.Schema<ListBootstrapActionsOutput>,
   errors: [InternalServerException, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListBootstrapActions",
@@ -2757,9 +2911,10 @@ export const listClusters: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   ClusterSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<ListClustersInput>,
-  output: __S(1011, __c63, 3) as any as S.Schema<ListClustersOutput>,
+  input: __S(1040, __c65, 0) as any as S.Schema<ListClustersInput>,
+  output: __S(1043, __c65, 3) as any as S.Schema<ListClustersOutput>,
   errors: [InternalServerException, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListClusters",
@@ -2785,9 +2940,10 @@ export const listInstanceFleets: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   InstanceFleet
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<ListInstanceFleetsInput>,
-  output: __S(1029, __c64, 5) as any as S.Schema<ListInstanceFleetsOutput>,
+  input: __S(1056, __c66, 0) as any as S.Schema<ListInstanceFleetsInput>,
+  output: __S(1061, __c66, 5) as any as S.Schema<ListInstanceFleetsOutput>,
   errors: [InternalServerException, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListInstanceFleets",
@@ -2810,9 +2966,10 @@ export const listInstanceGroups: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   InstanceGroup
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1072, __c67, 0) as any as S.Schema<ListInstanceGroupsInput>,
-  output: __S(1075, __c67, 3) as any as S.Schema<ListInstanceGroupsOutput>,
+  input: __S(1104, __c69, 0) as any as S.Schema<ListInstanceGroupsInput>,
+  output: __S(1107, __c69, 3) as any as S.Schema<ListInstanceGroupsOutput>,
   errors: [InternalServerException, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListInstanceGroups",
@@ -2835,9 +2992,10 @@ export const listInstances: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   Instance
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1120, __c70, 0) as any as S.Schema<ListInstancesInput>,
-  output: __S(1125, __c70, 5) as any as S.Schema<ListInstancesOutput>,
+  input: __S(1152, __c72, 0) as any as S.Schema<ListInstancesInput>,
+  output: __S(1157, __c72, 5) as any as S.Schema<ListInstancesOutput>,
   errors: [InternalServerException, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListInstances",
@@ -2863,9 +3021,10 @@ export const listNotebookExecutions: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   NotebookExecutionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1136, __c71, 0) as any as S.Schema<ListNotebookExecutionsInput>,
-  output: __S(1139, __c71, 3) as any as S.Schema<ListNotebookExecutionsOutput>,
+  input: __S(1168, __c73, 0) as any as S.Schema<ListNotebookExecutionsInput>,
+  output: __S(1171, __c73, 3) as any as S.Schema<ListNotebookExecutionsOutput>,
   errors: [InternalServerError, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListNotebookExecutions",
@@ -2889,9 +3048,10 @@ export const listReleaseLabels: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1153, __c72, 1) as any as S.Schema<ListReleaseLabelsInput>,
-  output: __S(1154, __c72, 2) as any as S.Schema<ListReleaseLabelsOutput>,
+  input: __S(1185, __c74, 1) as any as S.Schema<ListReleaseLabelsInput>,
+  output: __S(1186, __c74, 2) as any as S.Schema<ListReleaseLabelsOutput>,
   errors: [InternalServerException, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListReleaseLabels",
@@ -2921,9 +3081,10 @@ export const listSecurityConfigurations: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   SecurityConfigurationSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1168, __c73, 0) as any as S.Schema<ListSecurityConfigurationsInput>,
-  output: __S(1171, __c73, 3) as any as S.Schema<ListSecurityConfigurationsOutput>,
+  input: __S(1200, __c75, 0) as any as S.Schema<ListSecurityConfigurationsInput>,
+  output: __S(1203, __c75, 3) as any as S.Schema<ListSecurityConfigurationsOutput>,
   errors: [InternalServerException, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListSecurityConfigurations",
@@ -2947,9 +3108,10 @@ export const listSessions: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   Session
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1184, __c74, 0) as any as S.Schema<ListSessionsInput>,
-  output: __S(1186, __c74, 2) as any as S.Schema<ListSessionsOutput>,
+  input: __S(1216, __c76, 0) as any as S.Schema<ListSessionsInput>,
+  output: __S(1218, __c76, 2) as any as S.Schema<ListSessionsOutput>,
   errors: [InternalServerException, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListSessions",
@@ -2974,9 +3136,10 @@ export const listSteps: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   StepSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1200, __c75, 0) as any as S.Schema<ListStepsInput>,
-  output: __S(1203, __c75, 3) as any as S.Schema<ListStepsOutput>,
+  input: __S(1232, __c77, 0) as any as S.Schema<ListStepsInput>,
+  output: __S(1235, __c77, 3) as any as S.Schema<ListStepsOutput>,
   errors: [InternalServerException, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListSteps",
@@ -2997,9 +3160,10 @@ export const listStudios: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   StudioSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1216, __c76, 0) as any as S.Schema<ListStudiosInput>,
-  output: __S(1219, __c76, 3) as any as S.Schema<ListStudiosOutput>,
+  input: __S(1248, __c78, 0) as any as S.Schema<ListStudiosInput>,
+  output: __S(1251, __c78, 3) as any as S.Schema<ListStudiosOutput>,
   errors: [InternalServerException, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListStudios",
@@ -3023,9 +3187,10 @@ export const listStudioSessionMappings: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   SessionMappingSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1232, __c77, 0) as any as S.Schema<ListStudioSessionMappingsInput>,
-  output: __S(1235, __c77, 3) as any as S.Schema<ListStudioSessionMappingsOutput>,
+  input: __S(1264, __c79, 0) as any as S.Schema<ListStudioSessionMappingsInput>,
+  output: __S(1267, __c79, 3) as any as S.Schema<ListStudioSessionMappingsOutput>,
   errors: [InternalServerError, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListStudioSessionMappings",
@@ -3049,9 +3214,10 @@ export const listSupportedInstanceTypes: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1248, __c78, 0) as any as S.Schema<ListSupportedInstanceTypesInput>,
-  output: __S(1251, __c78, 3) as any as S.Schema<ListSupportedInstanceTypesOutput>,
+  input: __S(1280, __c80, 0) as any as S.Schema<ListSupportedInstanceTypesInput>,
+  output: __S(1283, __c80, 3) as any as S.Schema<ListSupportedInstanceTypesOutput>,
   errors: [InternalServerException, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListSupportedInstanceTypes",
@@ -3071,9 +3237,10 @@ export const modifyCluster: API.OperationMethod<
   ModifyClusterError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c79, 0) as any as S.Schema<ModifyClusterInput>,
-  output: __S(1265, __c79, 1) as any as S.Schema<ModifyClusterOutput>,
+  input: __S(1296, __c81, 0) as any as S.Schema<ModifyClusterInput>,
+  output: __S(1297, __c81, 1) as any as S.Schema<ModifyClusterOutput>,
   errors: [InternalServerError, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ModifyCluster",
@@ -3099,9 +3266,10 @@ export const modifyInstanceFleet: API.OperationMethod<
   ModifyInstanceFleetError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1281, __c80, 1) as any as S.Schema<ModifyInstanceFleetInput>,
+  input: __S(1313, __c82, 1) as any as S.Schema<ModifyInstanceFleetInput>,
   output: __S(304, __c19, 0) as any as S.Schema<ModifyInstanceFleetResponse>,
   errors: [InternalServerException, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ModifyInstanceFleet",
@@ -3121,9 +3289,10 @@ export const modifyInstanceGroups: API.OperationMethod<
   ModifyInstanceGroupsError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1298, __c81, 2) as any as S.Schema<ModifyInstanceGroupsInput>,
+  input: __S(1330, __c83, 2) as any as S.Schema<ModifyInstanceGroupsInput>,
   output: __S(304, __c19, 0) as any as S.Schema<ModifyInstanceGroupsResponse>,
   errors: [InternalServerError],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ModifyInstanceGroups",
@@ -3144,9 +3313,10 @@ export const putAutoScalingPolicy: API.OperationMethod<
   PutAutoScalingPolicyError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c82, 0) as any as S.Schema<PutAutoScalingPolicyInput>,
-  output: __S(1313, __c82, 1) as any as S.Schema<PutAutoScalingPolicyOutput>,
+  input: __S(1344, __c84, 0) as any as S.Schema<PutAutoScalingPolicyInput>,
+  output: __S(1345, __c84, 1) as any as S.Schema<PutAutoScalingPolicyOutput>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutAutoScalingPolicy",
@@ -3171,9 +3341,10 @@ export const putAutoTerminationPolicy: API.OperationMethod<
   PutAutoTerminationPolicyError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c83, 0) as any as S.Schema<PutAutoTerminationPolicyInput>,
+  input: __S(1360, __c85, 0) as any as S.Schema<PutAutoTerminationPolicyInput>,
   output: __S(304, __c19, 0) as any as S.Schema<PutAutoTerminationPolicyOutput>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutAutoTerminationPolicy",
@@ -3197,9 +3368,10 @@ export const putBlockPublicAccessConfiguration: API.OperationMethod<
   PutBlockPublicAccessConfigurationError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c84, 0) as any as S.Schema<PutBlockPublicAccessConfigurationInput>,
+  input: __S(1376, __c86, 0) as any as S.Schema<PutBlockPublicAccessConfigurationInput>,
   output: __S(304, __c19, 0) as any as S.Schema<PutBlockPublicAccessConfigurationOutput>,
   errors: [InternalServerException, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutBlockPublicAccessConfiguration",
@@ -3220,14 +3392,48 @@ export const putManagedScalingPolicy: API.OperationMethod<
   PutManagedScalingPolicyError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1360, __c85, 0) as any as S.Schema<PutManagedScalingPolicyInput>,
+  input: __S(1392, __c87, 0) as any as S.Schema<PutManagedScalingPolicyInput>,
   output: __S(304, __c19, 0) as any as S.Schema<PutManagedScalingPolicyOutput>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutManagedScalingPolicy",
   telemetry: TELEMETRY,
   span: "PutManagedScalingPolicy",
+}));
+
+export type PutSystemTablesConfigurationError =
+  | AccessDeniedException
+  | ConflictException
+  | InternalServerException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Enables or disables system tables for one or more Amazon EMR platforms in your account in the current Region. System tables store Amazon EMR operational data as Apache Iceberg tables in Amazon S3 Tables in your account. For each platform in the request, the operation replaces that platform's system tables configuration; platforms that you don't specify are unchanged. The operation isn't atomic across platforms: if it returns an error, some of the platforms in the request might already be updated. Call `GetSystemTablesConfiguration` to see the current configuration of each platform before you retry. Tables are set up asynchronously: a table that you enable reports `PROVISIONING` until it is ready. Use `GetSystemTablesConfiguration` to check its status. If the storage for your system tables is still transitioning after a recent deletion, the operation returns a `ConflictException`. Wait a few minutes and retry.
+ */
+export const putSystemTablesConfiguration: API.OperationMethod<
+  PutSystemTablesConfigurationInput & RegionInput,
+  PutSystemTablesConfigurationOutput,
+  PutSystemTablesConfigurationError,
+  Creds | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1410, __c88, 2) as any as S.Schema<PutSystemTablesConfigurationInput>,
+  output: __S(1014, __c63, 6) as any as S.Schema<PutSystemTablesConfigurationOutput>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    InternalServerException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "PutSystemTablesConfiguration",
+  telemetry: TELEMETRY,
+  span: "PutSystemTablesConfiguration",
 }));
 
 export type RemoveAutoScalingPolicyError = CommonErrors;
@@ -3240,9 +3446,10 @@ export const removeAutoScalingPolicy: API.OperationMethod<
   RemoveAutoScalingPolicyError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c86, 0) as any as S.Schema<RemoveAutoScalingPolicyInput>,
+  input: __S(1424, __c89, 0) as any as S.Schema<RemoveAutoScalingPolicyInput>,
   output: __S(304, __c19, 0) as any as S.Schema<RemoveAutoScalingPolicyOutput>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RemoveAutoScalingPolicy",
@@ -3260,9 +3467,10 @@ export const removeAutoTerminationPolicy: API.OperationMethod<
   RemoveAutoTerminationPolicyError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1392, __c87, 0) as any as S.Schema<RemoveAutoTerminationPolicyInput>,
+  input: __S(1440, __c90, 0) as any as S.Schema<RemoveAutoTerminationPolicyInput>,
   output: __S(304, __c19, 0) as any as S.Schema<RemoveAutoTerminationPolicyOutput>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RemoveAutoTerminationPolicy",
@@ -3280,9 +3488,10 @@ export const removeManagedScalingPolicy: API.OperationMethod<
   RemoveManagedScalingPolicyError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c88, 0) as any as S.Schema<RemoveManagedScalingPolicyInput>,
+  input: __S(1456, __c91, 0) as any as S.Schema<RemoveManagedScalingPolicyInput>,
   output: __S(304, __c19, 0) as any as S.Schema<RemoveManagedScalingPolicyOutput>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RemoveManagedScalingPolicy",
@@ -3305,9 +3514,10 @@ export const removeTags: API.OperationMethod<
   RemoveTagsError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1424, __c89, 0) as any as S.Schema<RemoveTagsInput>,
+  input: __S(1472, __c92, 0) as any as S.Schema<RemoveTagsInput>,
   output: __S(304, __c19, 0) as any as S.Schema<RemoveTagsOutput>,
   errors: [InternalServerException, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RemoveTags",
@@ -3349,9 +3559,10 @@ export const runJobFlow: API.OperationMethod<
   RunJobFlowError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1445, __c90, 5) as any as S.Schema<RunJobFlowInput>,
-  output: __S(1446, __c90, 6) as any as S.Schema<RunJobFlowOutput>,
+  input: __S(1493, __c93, 5) as any as S.Schema<RunJobFlowInput>,
+  output: __S(1494, __c93, 6) as any as S.Schema<RunJobFlowOutput>,
   errors: [InternalServerError, EmrInstanceProfileNotReady],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RunJobFlow",
@@ -3373,9 +3584,10 @@ export const setKeepJobFlowAliveWhenNoSteps: API.OperationMethod<
   SetKeepJobFlowAliveWhenNoStepsError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1456, __c91, 0) as any as S.Schema<SetKeepJobFlowAliveWhenNoStepsInput>,
+  input: __S(1504, __c94, 0) as any as S.Schema<SetKeepJobFlowAliveWhenNoStepsInput>,
   output: __S(304, __c19, 0) as any as S.Schema<SetKeepJobFlowAliveWhenNoStepsResponse>,
   errors: [InternalServerError],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SetKeepJobFlowAliveWhenNoSteps",
@@ -3411,9 +3623,10 @@ export const setTerminationProtection: API.OperationMethod<
   SetTerminationProtectionError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c92, 0) as any as S.Schema<SetTerminationProtectionInput>,
+  input: __S(1520, __c95, 0) as any as S.Schema<SetTerminationProtectionInput>,
   output: __S(304, __c19, 0) as any as S.Schema<SetTerminationProtectionResponse>,
   errors: [InternalServerError, JobFlowNotFound],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SetTerminationProtection",
@@ -3444,9 +3657,10 @@ export const setUnhealthyNodeReplacement: API.OperationMethod<
   SetUnhealthyNodeReplacementError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1488, __c93, 0) as any as S.Schema<SetUnhealthyNodeReplacementInput>,
+  input: __S(1536, __c96, 0) as any as S.Schema<SetUnhealthyNodeReplacementInput>,
   output: __S(304, __c19, 0) as any as S.Schema<SetUnhealthyNodeReplacementResponse>,
   errors: [InternalServerError],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SetUnhealthyNodeReplacement",
@@ -3477,9 +3691,10 @@ export const setVisibleToAllUsers: API.OperationMethod<
   SetVisibleToAllUsersError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c94, 0) as any as S.Schema<SetVisibleToAllUsersInput>,
+  input: __S(1552, __c97, 0) as any as S.Schema<SetVisibleToAllUsersInput>,
   output: __S(304, __c19, 0) as any as S.Schema<SetVisibleToAllUsersResponse>,
   errors: [InternalServerError],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SetVisibleToAllUsers",
@@ -3500,9 +3715,10 @@ export const startNotebookExecution: API.OperationMethod<
   StartNotebookExecutionError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1520, __c95, 0) as any as S.Schema<StartNotebookExecutionInput>,
-  output: __S(1521, __c95, 1) as any as S.Schema<StartNotebookExecutionOutput>,
+  input: __S(1568, __c98, 0) as any as S.Schema<StartNotebookExecutionInput>,
+  output: __S(1569, __c98, 1) as any as S.Schema<StartNotebookExecutionOutput>,
   errors: [InternalServerException, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartNotebookExecution",
@@ -3520,9 +3736,10 @@ export const startSession: API.OperationMethod<
   StartSessionError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c96, 0) as any as S.Schema<StartSessionInput>,
-  output: __S(1537, __c96, 1) as any as S.Schema<StartSessionOutput>,
+  input: __S(1584, __c99, 0) as any as S.Schema<StartSessionInput>,
+  output: __S(1585, __c99, 1) as any as S.Schema<StartSessionOutput>,
   errors: [InternalServerException, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartSession",
@@ -3543,9 +3760,10 @@ export const stopNotebookExecution: API.OperationMethod<
   StopNotebookExecutionError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1552, __c97, 0) as any as S.Schema<StopNotebookExecutionInput>,
+  input: __S(1600, __c100, 0) as any as S.Schema<StopNotebookExecutionInput>,
   output: __S(304, __c19, 0) as any as S.Schema<StopNotebookExecutionResponse>,
   errors: [InternalServerError, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StopNotebookExecution",
@@ -3570,9 +3788,10 @@ export const terminateJobFlows: API.OperationMethod<
   TerminateJobFlowsError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c98, 0) as any as S.Schema<TerminateJobFlowsInput>,
+  input: __S(1616, __c101, 0) as any as S.Schema<TerminateJobFlowsInput>,
   output: __S(304, __c19, 0) as any as S.Schema<TerminateJobFlowsResponse>,
   errors: [InternalServerError, JobFlowNotFound],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TerminateJobFlows",
@@ -3593,9 +3812,10 @@ export const terminateSession: API.OperationMethod<
   TerminateSessionError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1584, __c99, 0) as any as S.Schema<TerminateSessionInput>,
-  output: __S(1585, __c99, 1) as any as S.Schema<TerminateSessionOutput>,
+  input: __S(1632, __c102, 0) as any as S.Schema<TerminateSessionInput>,
+  output: __S(1633, __c102, 1) as any as S.Schema<TerminateSessionOutput>,
   errors: [InternalServerException, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TerminateSession",
@@ -3618,9 +3838,10 @@ export const updateStudio: API.OperationMethod<
   UpdateStudioError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c100, 0) as any as S.Schema<UpdateStudioInput>,
+  input: __S(1648, __c103, 0) as any as S.Schema<UpdateStudioInput>,
   output: __S(304, __c19, 0) as any as S.Schema<UpdateStudioResponse>,
   errors: [InternalServerException, InvalidRequestException, StudioNotFound],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateStudio",
@@ -3641,9 +3862,10 @@ export const updateStudioSessionMapping: API.OperationMethod<
   UpdateStudioSessionMappingError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1616, __c101, 0) as any as S.Schema<UpdateStudioSessionMappingInput>,
+  input: __S(1664, __c104, 0) as any as S.Schema<UpdateStudioSessionMappingInput>,
   output: __S(304, __c19, 0) as any as S.Schema<UpdateStudioSessionMappingResponse>,
   errors: [InternalServerError, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateStudioSessionMapping",
@@ -5027,6 +5249,53 @@ function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({ Platform: S.optional(S.String) }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "GetSystemTablesConfigurationInput" });
+  }
+}
+function __c63(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ Mode: S.optional(S.String) })).annotate({
+        identifier: "SystemTablesSelection",
+      });
+    case 1:
+      return S.suspend(() => S.Struct({ KmsKeyArn: S.optional(S.String) })).annotate({
+        identifier: "SystemTablesEncryptionConfiguration",
+      });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          TableType: S.optional(S.String),
+          Status: S.optional(S.String),
+          StatusReason: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SystemTable" });
+    case 3:
+      return S.Array(__S(1010, __c63, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          Platform: S.optional(S.String),
+          SystemTables: S.optional(__S(1008, __c63, 0)),
+          EncryptionConfiguration: S.optional(__S(1009, __c63, 1)),
+          Tables: S.optional(__S(1011, __c63, 3)),
+        }),
+      ).annotate({ identifier: "SystemTablesConfigurationSummary" });
+    case 5:
+      return S.Array(__S(1012, __c63, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({ Configurations: S.optional(__S(1013, __c63, 5)) }).pipe(ns),
+      ).annotate({ identifier: "GetSystemTablesConfigurationOutput" });
+  }
+}
+function __c64(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({ ClusterId: S.optional(S.String), Marker: S.optional(S.String) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
@@ -5040,17 +5309,17 @@ function __c62(j: number): any {
         }),
       ).annotate({ identifier: "Command" });
     case 2:
-      return S.Array(__S(993, __c62, 1));
+      return S.Array(__S(1025, __c64, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          BootstrapActions: S.optional(__S(994, __c62, 2)),
+          BootstrapActions: S.optional(__S(1026, __c64, 2)),
           Marker: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListBootstrapActionsOutput" });
   }
 }
-function __c63(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5073,16 +5342,16 @@ function __c63(j: number): any {
         }),
       ).annotate({ identifier: "ClusterSummary" });
     case 2:
-      return S.Array(__S(1009, __c63, 1));
+      return S.Array(__S(1041, __c65, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ Clusters: S.optional(__S(1010, __c63, 2)), Marker: S.optional(S.String) }).pipe(
+        S.Struct({ Clusters: S.optional(__S(1042, __c65, 2)), Marker: S.optional(S.String) }).pipe(
           ns,
         ),
       ).annotate({ identifier: "ListClustersOutput" });
   }
 }
-function __c64(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5098,43 +5367,43 @@ function __c64(j: number): any {
           BidPrice: S.optional(S.String),
           BidPriceAsPercentageOfOnDemandPrice: S.optional(S.Number),
           Configurations: S.optional(__S(33, __c2, 1)),
-          EbsBlockDevices: S.optional(__S(1041, __c65, 1)),
+          EbsBlockDevices: S.optional(__S(1073, __c67, 1)),
           EbsOptimized: S.optional(S.Boolean),
           CustomAmiId: S.optional(S.String),
           Priority: S.optional(S.Number),
         }),
       ).annotate({ identifier: "InstanceTypeSpecification" });
     case 2:
-      return S.Array(__S(1025, __c64, 1));
+      return S.Array(__S(1057, __c66, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           Id: S.optional(S.String),
           Name: S.optional(S.String),
-          Status: S.optional(__S(1056, __c66, 0)),
+          Status: S.optional(__S(1088, __c68, 0)),
           InstanceFleetType: S.optional(S.String),
           TargetOnDemandCapacity: S.optional(S.Number),
           TargetSpotCapacity: S.optional(S.Number),
           ProvisionedOnDemandCapacity: S.optional(S.Number),
           ProvisionedSpotCapacity: S.optional(S.Number),
-          InstanceTypeSpecifications: S.optional(__S(1026, __c64, 2)),
+          InstanceTypeSpecifications: S.optional(__S(1058, __c66, 2)),
           LaunchSpecifications: S.optional(__S(98, __c6, 2)),
           ResizeSpecifications: S.optional(__S(83, __c5, 3)),
           Context: S.optional(S.String),
         }),
       ).annotate({ identifier: "InstanceFleet" });
     case 4:
-      return S.Array(__S(1027, __c64, 3));
+      return S.Array(__S(1059, __c66, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          InstanceFleets: S.optional(__S(1028, __c64, 4)),
+          InstanceFleets: S.optional(__S(1060, __c66, 4)),
           Marker: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListInstanceFleetsOutput" });
   }
 }
-function __c65(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5144,10 +5413,10 @@ function __c65(j: number): any {
         }),
       ).annotate({ identifier: "EbsBlockDevice" });
     case 1:
-      return S.Array(__S(1040, __c65, 0));
+      return S.Array(__S(1072, __c67, 0));
   }
 }
-function __c66(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5159,7 +5428,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "InstanceFleetStatus" });
   }
 }
-function __c67(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5178,30 +5447,30 @@ function __c67(j: number): any {
           InstanceType: S.optional(S.String),
           RequestedInstanceCount: S.optional(S.Number),
           RunningInstanceCount: S.optional(S.Number),
-          Status: S.optional(__S(1056, __c66, 0)),
+          Status: S.optional(__S(1088, __c68, 0)),
           Configurations: S.optional(__S(33, __c2, 1)),
           ConfigurationsVersion: S.optional(S.Number),
           LastSuccessfullyAppliedConfigurations: S.optional(__S(33, __c2, 1)),
           LastSuccessfullyAppliedConfigurationsVersion: S.optional(S.Number),
-          EbsBlockDevices: S.optional(__S(1041, __c65, 1)),
+          EbsBlockDevices: S.optional(__S(1073, __c67, 1)),
           EbsOptimized: S.optional(S.Boolean),
-          ShrinkPolicy: S.optional(__S(1089, __c68, 1)),
-          AutoScalingPolicy: S.optional(__S(1105, __c69, 1)),
+          ShrinkPolicy: S.optional(__S(1121, __c70, 1)),
+          AutoScalingPolicy: S.optional(__S(1137, __c71, 1)),
           CustomAmiId: S.optional(S.String),
         }),
       ).annotate({ identifier: "InstanceGroup" });
     case 2:
-      return S.Array(__S(1073, __c67, 1));
+      return S.Array(__S(1105, __c69, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          InstanceGroups: S.optional(__S(1074, __c67, 2)),
+          InstanceGroups: S.optional(__S(1106, __c69, 2)),
           Marker: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListInstanceGroupsOutput" });
   }
 }
-function __c68(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5215,12 +5484,12 @@ function __c68(j: number): any {
       return S.suspend(() =>
         S.Struct({
           DecommissionTimeout: S.optional(S.Number),
-          InstanceResizePolicy: S.optional(__S(1088, __c68, 0)),
+          InstanceResizePolicy: S.optional(__S(1120, __c70, 0)),
         }),
       ).annotate({ identifier: "ShrinkPolicy" });
   }
 }
-function __c69(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5232,14 +5501,14 @@ function __c69(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Status: S.optional(__S(1104, __c69, 0)),
+          Status: S.optional(__S(1136, __c71, 0)),
           Constraints: S.optional(__S(192, __c12, 0)),
           Rules: S.optional(__S(198, __c12, 6)),
         }),
       ).annotate({ identifier: "AutoScalingPolicyDescription" });
   }
 }
-function __c70(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5258,7 +5527,7 @@ function __c70(j: number): any {
         S.Struct({ Device: S.optional(S.String), VolumeId: S.optional(S.String) }),
       ).annotate({ identifier: "EbsVolume" });
     case 2:
-      return S.Array(__S(1121, __c70, 1));
+      return S.Array(__S(1153, __c72, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -5268,25 +5537,25 @@ function __c70(j: number): any {
           PublicIpAddress: S.optional(S.String),
           PrivateDnsName: S.optional(S.String),
           PrivateIpAddress: S.optional(S.String),
-          Status: S.optional(__S(1056, __c66, 0)),
+          Status: S.optional(__S(1088, __c68, 0)),
           InstanceGroupId: S.optional(S.String),
           InstanceFleetId: S.optional(S.String),
           Market: S.optional(S.String),
           InstanceType: S.optional(S.String),
-          EbsVolumes: S.optional(__S(1122, __c70, 2)),
+          EbsVolumes: S.optional(__S(1154, __c72, 2)),
         }),
       ).annotate({ identifier: "Instance" });
     case 4:
-      return S.Array(__S(1123, __c70, 3));
+      return S.Array(__S(1155, __c72, 3));
     case 5:
       return S.suspend(() =>
-        S.Struct({ Instances: S.optional(__S(1124, __c70, 4)), Marker: S.optional(S.String) }).pipe(
+        S.Struct({ Instances: S.optional(__S(1156, __c72, 4)), Marker: S.optional(S.String) }).pipe(
           ns,
         ),
       ).annotate({ identifier: "ListInstancesOutput" });
   }
 }
-function __c71(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5313,17 +5582,17 @@ function __c71(j: number): any {
         }),
       ).annotate({ identifier: "NotebookExecutionSummary" });
     case 2:
-      return S.Array(__S(1137, __c71, 1));
+      return S.Array(__S(1169, __c73, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          NotebookExecutions: S.optional(__S(1138, __c71, 2)),
+          NotebookExecutions: S.optional(__S(1170, __c73, 2)),
           Marker: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListNotebookExecutionsOutput" });
   }
 }
-function __c72(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5332,7 +5601,7 @@ function __c72(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Filters: S.optional(__S(1152, __c72, 0)),
+          Filters: S.optional(__S(1184, __c74, 0)),
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
@@ -5346,7 +5615,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "ListReleaseLabelsOutput" });
   }
 }
-function __c73(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5362,17 +5631,17 @@ function __c73(j: number): any {
         }),
       ).annotate({ identifier: "SecurityConfigurationSummary" });
     case 2:
-      return S.Array(__S(1169, __c73, 1));
+      return S.Array(__S(1201, __c75, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          SecurityConfigurations: S.optional(__S(1170, __c73, 2)),
+          SecurityConfigurations: S.optional(__S(1202, __c75, 2)),
           Marker: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListSecurityConfigurationsOutput" });
   }
 }
-function __c74(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5388,13 +5657,13 @@ function __c74(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Sessions: S.optional(__S(1185, __c74, 1)),
+          Sessions: S.optional(__S(1217, __c76, 1)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListSessionsOutput" });
   }
 }
-function __c75(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5419,14 +5688,14 @@ function __c75(j: number): any {
         }),
       ).annotate({ identifier: "StepSummary" });
     case 2:
-      return S.Array(__S(1201, __c75, 1));
+      return S.Array(__S(1233, __c77, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ Steps: S.optional(__S(1202, __c75, 2)), Marker: S.optional(S.String) }).pipe(ns),
+        S.Struct({ Steps: S.optional(__S(1234, __c77, 2)), Marker: S.optional(S.String) }).pipe(ns),
       ).annotate({ identifier: "ListStepsOutput" });
   }
 }
-function __c76(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5447,16 +5716,16 @@ function __c76(j: number): any {
         }),
       ).annotate({ identifier: "StudioSummary" });
     case 2:
-      return S.Array(__S(1217, __c76, 1));
+      return S.Array(__S(1249, __c78, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ Studios: S.optional(__S(1218, __c76, 2)), Marker: S.optional(S.String) }).pipe(
+        S.Struct({ Studios: S.optional(__S(1250, __c78, 2)), Marker: S.optional(S.String) }).pipe(
           ns,
         ),
       ).annotate({ identifier: "ListStudiosOutput" });
   }
 }
-function __c77(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5478,17 +5747,17 @@ function __c77(j: number): any {
         }),
       ).annotate({ identifier: "SessionMappingSummary" });
     case 2:
-      return S.Array(__S(1233, __c77, 1));
+      return S.Array(__S(1265, __c79, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          SessionMappings: S.optional(__S(1234, __c77, 2)),
+          SessionMappings: S.optional(__S(1266, __c79, 2)),
           Marker: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListStudioSessionMappingsOutput" });
   }
 }
-function __c78(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5513,17 +5782,17 @@ function __c78(j: number): any {
         }),
       ).annotate({ identifier: "SupportedInstanceType" });
     case 2:
-      return S.Array(__S(1249, __c78, 1));
+      return S.Array(__S(1281, __c80, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          SupportedInstanceTypes: S.optional(__S(1250, __c78, 2)),
+          SupportedInstanceTypes: S.optional(__S(1282, __c80, 2)),
           Marker: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListSupportedInstanceTypesOutput" });
   }
 }
-function __c79(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5542,7 +5811,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "ModifyClusterOutput" });
   }
 }
-function __c80(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5559,12 +5828,12 @@ function __c80(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ClusterId: S.optional(S.String),
-          InstanceFleet: S.optional(__S(1280, __c80, 0)),
+          InstanceFleet: S.optional(__S(1312, __c82, 0)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "ModifyInstanceFleetInput" });
   }
 }
-function __c81(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5572,23 +5841,23 @@ function __c81(j: number): any {
           InstanceGroupId: S.optional(S.String),
           InstanceCount: S.optional(S.Number),
           EC2InstanceIdsToTerminate: S.optional(__S(176, __c11, 0)),
-          ShrinkPolicy: S.optional(__S(1089, __c68, 1)),
+          ShrinkPolicy: S.optional(__S(1121, __c70, 1)),
           ReconfigurationType: S.optional(S.String),
           Configurations: S.optional(__S(33, __c2, 1)),
         }),
       ).annotate({ identifier: "InstanceGroupModifyConfig" });
     case 1:
-      return S.Array(__S(1296, __c81, 0));
+      return S.Array(__S(1328, __c83, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ClusterId: S.optional(S.String),
-          InstanceGroups: S.optional(__S(1297, __c81, 1)),
+          InstanceGroups: S.optional(__S(1329, __c83, 1)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "ModifyInstanceGroupsInput" });
   }
 }
-function __c82(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5603,13 +5872,13 @@ function __c82(j: number): any {
         S.Struct({
           ClusterId: S.optional(S.String),
           InstanceGroupId: S.optional(S.String),
-          AutoScalingPolicy: S.optional(__S(1105, __c69, 1)),
+          AutoScalingPolicy: S.optional(__S(1137, __c71, 1)),
           ClusterArn: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "PutAutoScalingPolicyOutput" });
   }
 }
-function __c83(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5620,7 +5889,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "PutAutoTerminationPolicyInput" });
   }
 }
-function __c84(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5630,7 +5899,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "PutBlockPublicAccessConfigurationInput" });
   }
 }
-function __c85(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5641,7 +5910,27 @@ function __c85(j: number): any {
       ).annotate({ identifier: "PutManagedScalingPolicyInput" });
   }
 }
-function __c86(j: number): any {
+function __c88(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Platform: S.optional(S.String),
+          SystemTables: S.optional(__S(1008, __c63, 0)),
+          EncryptionConfiguration: S.optional(__S(1009, __c63, 1)),
+        }),
+      ).annotate({ identifier: "SystemTablesConfiguration" });
+    case 1:
+      return S.Array(__S(1408, __c88, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({ Platforms: S.optional(__S(1409, __c88, 1)) }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "PutSystemTablesConfigurationInput" });
+  }
+}
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5651,7 +5940,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "RemoveAutoScalingPolicyInput" });
   }
 }
-function __c87(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5661,7 +5950,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "RemoveAutoTerminationPolicyInput" });
   }
 }
-function __c88(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5671,7 +5960,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "RemoveManagedScalingPolicyInput" });
   }
 }
-function __c89(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5683,7 +5972,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "RemoveTagsInput" });
   }
 }
-function __c90(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(128, __c8, 0));
@@ -5694,7 +5983,7 @@ function __c90(j: number): any {
           SlaveInstanceType: S.optional(S.String),
           InstanceCount: S.optional(S.Number),
           InstanceGroups: S.optional(__S(225, __c14, 1)),
-          InstanceFleets: S.optional(__S(1440, __c90, 0)),
+          InstanceFleets: S.optional(__S(1488, __c93, 0)),
           Ec2KeyName: S.optional(S.String),
           Placement: S.optional(__S(576, __c36, 0)),
           KeepJobFlowAliveWhenNoSteps: S.optional(S.Boolean),
@@ -5717,7 +6006,7 @@ function __c90(j: number): any {
         S.Struct({ Name: S.optional(S.String), Args: S.optional(__S(176, __c11, 0)) }),
       ).annotate({ identifier: "SupportedProductConfig" });
     case 4:
-      return S.Array(__S(1443, __c90, 3));
+      return S.Array(__S(1491, __c93, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -5727,12 +6016,12 @@ function __c90(j: number): any {
           AdditionalInfo: S.optional(S.String),
           AmiVersion: S.optional(S.String),
           ReleaseLabel: S.optional(S.String),
-          Instances: S.optional(__S(1441, __c90, 1)),
+          Instances: S.optional(__S(1489, __c93, 1)),
           Steps: S.optional(__S(272, __c17, 0)),
           StepExecutionRoleArn: S.optional(S.String),
-          BootstrapActions: S.optional(__S(1442, __c90, 2)),
+          BootstrapActions: S.optional(__S(1490, __c93, 2)),
           SupportedProducts: S.optional(__S(176, __c11, 0)),
-          NewSupportedProducts: S.optional(__S(1444, __c90, 4)),
+          NewSupportedProducts: S.optional(__S(1492, __c93, 4)),
           Applications: S.optional(__S(529, __c33, 1)),
           Configurations: S.optional(__S(33, __c2, 1)),
           VisibleToAllUsers: S.optional(S.Boolean),
@@ -5764,7 +6053,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "RunJobFlowOutput" });
   }
 }
-function __c91(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5775,7 +6064,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "SetKeepJobFlowAliveWhenNoStepsInput" });
   }
 }
-function __c92(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5786,7 +6075,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "SetTerminationProtectionInput" });
   }
 }
-function __c93(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5797,7 +6086,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "SetUnhealthyNodeReplacementInput" });
   }
 }
-function __c94(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5808,7 +6097,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "SetVisibleToAllUsersInput" });
   }
 }
-function __c95(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5833,7 +6122,7 @@ function __c95(j: number): any {
       ).annotate({ identifier: "StartNotebookExecutionOutput" });
   }
 }
-function __c96(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5860,7 +6149,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "StartSessionOutput" });
   }
 }
-function __c97(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5870,7 +6159,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "StopNotebookExecutionInput" });
   }
 }
-function __c98(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5880,7 +6169,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "TerminateJobFlowsInput" });
   }
 }
-function __c99(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5898,7 +6187,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "TerminateSessionOutput" });
   }
 }
-function __c100(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5913,7 +6202,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "UpdateStudioInput" });
   }
 }
-function __c101(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

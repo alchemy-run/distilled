@@ -9,7 +9,9 @@
  * - Default timestamp format is epoch-seconds
  */
 
+import { fromBase64, toBase64 } from "@distilled.cloud/core/base64";
 import { InvalidInput } from "@distilled.cloud/core/protocol-http";
+import type { SdkError } from "@distilled.cloud/core/sdk-error";
 import type { Operation } from "@distilled.cloud/s3/client/operation";
 import {
   Unreadable,
@@ -22,7 +24,6 @@ import type { Request } from "@distilled.cloud/s3/client/request";
 import type { Response } from "@distilled.cloud/s3/client/response";
 import type { InputEvent } from "@distilled.cloud/s3/eventstream/serializer";
 import { getEncodedPropertySignatures, getIdentifier } from "@distilled.cloud/s3/util/ast";
-import { fromBase64 } from "@distilled.cloud/s3/util/base64";
 import { inputEncoderSync, outputBody } from "@distilled.cloud/s3/util/codec";
 import {
   extractJsonErrorCode,
@@ -184,6 +185,7 @@ export const restJson1Protocol: ProtocolImpl = (operation: Operation): ProtocolH
   // members (AWS SDK v3; Smithy RestJsonHttpWithEmptyStructurePayload).
   const payloadIsStructure = payloadMember !== undefined && isStructure(payloadMember.type);
 
+  /* oxlint-disable distilled/no-unguarded-throwing-builtin -- serialize runs under the plain try of the request builder's callers (encodeWith, serializeEffect): what throws here fails the call with InvalidInput */
   const serialize = (input: unknown): Serialized => {
     const encoded = encodeInput(input);
 
@@ -205,7 +207,7 @@ export const restJson1Protocol: ProtocolImpl = (operation: Operation): ProtocolH
     // Track if user set Content-Type explicitly via httpHeader binding
     const userSetContentType = request.headers["Content-Type"] !== undefined;
     // An input event stream's body, once its codec has loaded.
-    let eventBody: Effect.Effect<Stream.Stream<Uint8Array, unknown>> | undefined;
+    let eventBody: Effect.Effect<Stream.Stream<Uint8Array, unknown>, SdkError> | undefined;
 
     // Serialize body
     if (payloadValue !== undefined && payloadAst !== undefined) {
@@ -285,6 +287,7 @@ export const restJson1Protocol: ProtocolImpl = (operation: Operation): ProtocolH
     const built = request;
     return eventBody === undefined ? built : Effect.map(eventBody, (body) => ({ ...built, body }));
   };
+  /* oxlint-enable distilled/no-unguarded-throwing-builtin */
 
   /**
    * The members bound to the status code and headers, or {@link Unreadable}
@@ -365,7 +368,7 @@ export const restJson1Protocol: ProtocolImpl = (operation: Operation): ProtocolH
       // The body is binary, not a JSON document, so JSON parsing is skipped.
       return Effect.map(readStreamAsBytes(response.body), (bytes) => {
         if (bytes.byteLength > 0) {
-          result[outputPayloadProp.name] = bytesToBase64(bytes);
+          result[outputPayloadProp.name] = toBase64(bytes);
         }
         return result;
       });
@@ -491,14 +494,4 @@ function isRawPayload(ast: AST.AST): boolean {
 function isBlobPayload(ast: AST.AST): boolean {
   if (ast._tag === "Union") return ast.types.some(isBlobPayload);
   return getIdentifier(ast) === "Blob";
-}
-
-/** Base64-encode bytes without blowing the stack on large payloads. */
-function bytesToBase64(bytes: Uint8Array): string {
-  let binary = "";
-  const chunkSize = 0x2000;
-  for (let i = 0; i < bytes.length; i += chunkSize) {
-    binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
-  }
-  return btoa(binary);
 }

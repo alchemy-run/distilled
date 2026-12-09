@@ -1,0 +1,21 @@
+{
+  "description": "PUT .../dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/content takes a multipart/form-data body (a JSON metadata part and one part per module), as the script upload does, and refused a JSON body with 415 code 10001 \"Content-Type must be one of: application/javascript, text/javascript, multipart/form-data\" (measured 2026-11-14 with a one-module body). Its module parts are typed as the script upload's are (files as form-data file parts, not strings).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers_for_platforms#PutDispatchNamespaceScriptContent/traits/smithy.api#http/contentType",
+      "value": "multipart"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers_for_platforms#PutDispatchNamespaceScriptContentRequest/members/files",
+      "value": {
+        "target": "smithy.api#Document",
+        "traits": {
+          "com.cloudflare.protocols#formDataFile": {},
+          "smithy.api#documentation": "Module file parts, appended under their own filenames."
+        }
+      }
+    }
+  ]
+}

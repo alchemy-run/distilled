@@ -3,12 +3,15 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import * as TxXray from "@distilled.cloud/core/telemetry-xray";
 import type * as HttpClient from "effect/http/HttpClient";
+import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { awsServiceErrorsWith } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
+import { SensitiveString } from "../sensitive.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
@@ -227,9 +230,31 @@ export interface CreateFileSystemResponse {
   tags?: Tag[] | undefined;
   name?: string | undefined;
 }
-export type SubnetId = string;
+export type AvailabilityZoneId = string;
+export type NetworkOrigin = "AWS_NETWORK" | "EXTERNAL_NETWORK" | (string & {});
+export interface CreateMountSessionRequest {
+  fileSystemId: string;
+  preferredAvailabilityZoneId?: string | undefined;
+  networkOrigin?: NetworkOrigin | undefined;
+}
 export type Ipv4Address = string;
 export type Ipv6Address = string;
+export type MountToken = string | redacted.Redacted<string>;
+export interface MountSessionEndpoint {
+  availabilityZoneId?: string | undefined;
+  ipv4Address?: string | undefined;
+  ipv6Address?: string | undefined;
+  port?: number | undefined;
+  mountToken?: string | redacted.Redacted<string> | undefined;
+  issuedAt?: Date | undefined;
+}
+export type MountSessionEndpoints = MountSessionEndpoint[];
+export interface CreateMountSessionResponse {
+  fileSystemId?: string | undefined;
+  preferredAvailabilityZoneId?: string | undefined;
+  endpoints?: MountSessionEndpoint[] | undefined;
+}
+export type SubnetId = string;
 export type IpAddressType = "IPV4_ONLY" | "IPV6_ONLY" | "DUAL_STACK" | (string & {});
 export type SecurityGroup = string;
 export type SecurityGroups = string[];
@@ -241,7 +266,6 @@ export interface CreateMountTargetRequest {
   ipAddressType?: IpAddressType | undefined;
   securityGroups?: string[] | undefined;
 }
-export type AvailabilityZoneId = string;
 export type MountTargetId = string;
 export type NetworkInterfaceId = string;
 export type VpcId = string;
@@ -486,16 +510,16 @@ export const createAccessPoint: API.OperationMethod<
   CreateAccessPointError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c18, 0) as any as S.Schema<CreateAccessPointRequest>,
-  output: __S(76, __c19, 0) as any as S.Schema<CreateAccessPointResponse>,
+  input: __S(80, __c20, 0) as any as S.Schema<CreateAccessPointRequest>,
+  output: __S(84, __c21, 0) as any as S.Schema<CreateAccessPointResponse>,
   errors: [
     ConflictException,
     InternalServerException,
     ResourceNotFoundException,
     ServiceQuotaExceededException,
     ValidationException,
-    ThrottlingException,
   ],
+  serviceErrors: awsServiceErrorsWith(ThrottlingException),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateAccessPoint",
@@ -520,21 +544,53 @@ export const createFileSystem: API.OperationMethod<
   CreateFileSystemError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c22, 0) as any as S.Schema<CreateFileSystemRequest>,
-  output: __S(92, __c23, 0) as any as S.Schema<CreateFileSystemResponse>,
+  input: __S(96, __c24, 0) as any as S.Schema<CreateFileSystemRequest>,
+  output: __S(100, __c25, 0) as any as S.Schema<CreateFileSystemResponse>,
   errors: [
     ConflictException,
     InternalServerException,
     ResourceNotFoundException,
     ServiceQuotaExceededException,
     ValidationException,
-    ThrottlingException,
   ],
+  serviceErrors: awsServiceErrorsWith(ThrottlingException),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateFileSystem",
   telemetry: TELEMETRY,
   span: "CreateFileSystem",
+}));
+
+export type CreateMountSessionError =
+  | ConflictException
+  | InternalServerException
+  | ResourceNotFoundException
+  | ValidationException
+  | ThrottlingException
+  | CommonErrors;
+/**
+ * Creates a mount session for an S3 File System and returns a set of endpoints that you can use to mount the file system. Each endpoint includes an IP address, a port, and a mount token that a client presents when it connects to the endpoint.
+ */
+export const createMountSession: API.OperationMethod<
+  CreateMountSessionRequest & RegionInput,
+  CreateMountSessionResponse,
+  CreateMountSessionError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(104, __c26, 0) as any as S.Schema<CreateMountSessionRequest>,
+  output: __S(107, __c26, 3) as any as S.Schema<CreateMountSessionResponse>,
+  errors: [
+    ConflictException,
+    InternalServerException,
+    ResourceNotFoundException,
+    ValidationException,
+  ],
+  serviceErrors: awsServiceErrorsWith(ThrottlingException),
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "CreateMountSession",
+  telemetry: TELEMETRY,
+  span: "CreateMountSession",
 }));
 
 export type CreateMountTargetError =
@@ -554,16 +610,16 @@ export const createMountTarget: API.OperationMethod<
   CreateMountTargetError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c24, 0) as any as S.Schema<CreateMountTargetRequest>,
-  output: __S(104, __c26, 0) as any as S.Schema<CreateMountTargetResponse>,
+  input: __S(108, __c27, 0) as any as S.Schema<CreateMountTargetRequest>,
+  output: __S(116, __c29, 0) as any as S.Schema<CreateMountTargetResponse>,
   errors: [
     ConflictException,
     InternalServerException,
     ResourceNotFoundException,
     ServiceQuotaExceededException,
     ValidationException,
-    ThrottlingException,
   ],
+  serviceErrors: awsServiceErrorsWith(ThrottlingException),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateMountTarget",
@@ -587,15 +643,15 @@ export const deleteAccessPoint: API.OperationMethod<
   DeleteAccessPointError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(108, __c27, 0) as any as S.Schema<DeleteAccessPointRequest>,
-  output: __S(112, __c28, 0) as any as S.Schema<DeleteAccessPointResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<DeleteAccessPointRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<DeleteAccessPointResponse>,
   errors: [
     ConflictException,
     InternalServerException,
     ResourceNotFoundException,
     ValidationException,
-    ThrottlingException,
   ],
+  serviceErrors: awsServiceErrorsWith(ThrottlingException),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteAccessPoint",
@@ -619,15 +675,15 @@ export const deleteFileSystem: API.OperationMethod<
   DeleteFileSystemError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<DeleteFileSystemRequest>,
-  output: __S(112, __c28, 0) as any as S.Schema<DeleteFileSystemResponse>,
+  input: __S(8, __c2, 0) as any as S.Schema<DeleteFileSystemRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<DeleteFileSystemResponse>,
   errors: [
     ConflictException,
     InternalServerException,
     ResourceNotFoundException,
     ValidationException,
-    ThrottlingException,
   ],
+  serviceErrors: awsServiceErrorsWith(ThrottlingException),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteFileSystem",
@@ -650,14 +706,10 @@ export const deleteFileSystemPolicy: API.OperationMethod<
   DeleteFileSystemPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<DeleteFileSystemPolicyRequest>,
-  output: __S(112, __c28, 0) as any as S.Schema<DeleteFileSystemPolicyResponse>,
-  errors: [
-    InternalServerException,
-    ResourceNotFoundException,
-    ValidationException,
-    ThrottlingException,
-  ],
+  input: __S(12, __c3, 0) as any as S.Schema<DeleteFileSystemPolicyRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<DeleteFileSystemPolicyResponse>,
+  errors: [InternalServerException, ResourceNotFoundException, ValidationException],
+  serviceErrors: awsServiceErrorsWith(ThrottlingException),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteFileSystemPolicy",
@@ -681,15 +733,15 @@ export const deleteMountTarget: API.OperationMethod<
   DeleteMountTargetError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<DeleteMountTargetRequest>,
-  output: __S(112, __c28, 0) as any as S.Schema<DeleteMountTargetResponse>,
+  input: __S(16, __c4, 0) as any as S.Schema<DeleteMountTargetRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<DeleteMountTargetResponse>,
   errors: [
     ConflictException,
     InternalServerException,
     ResourceNotFoundException,
     ValidationException,
-    ThrottlingException,
   ],
+  serviceErrors: awsServiceErrorsWith(ThrottlingException),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteMountTarget",
@@ -712,14 +764,10 @@ export const getAccessPoint: API.OperationMethod<
   GetAccessPointError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<GetAccessPointRequest>,
-  output: __S(76, __c19, 0) as any as S.Schema<GetAccessPointResponse>,
-  errors: [
-    InternalServerException,
-    ResourceNotFoundException,
-    ValidationException,
-    ThrottlingException,
-  ],
+  input: __S(20, __c5, 0) as any as S.Schema<GetAccessPointRequest>,
+  output: __S(84, __c21, 0) as any as S.Schema<GetAccessPointResponse>,
+  errors: [InternalServerException, ResourceNotFoundException, ValidationException],
+  serviceErrors: awsServiceErrorsWith(ThrottlingException),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAccessPoint",
@@ -742,14 +790,10 @@ export const getFileSystem: API.OperationMethod<
   GetFileSystemError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<GetFileSystemRequest>,
-  output: __S(92, __c23, 0) as any as S.Schema<GetFileSystemResponse>,
-  errors: [
-    InternalServerException,
-    ResourceNotFoundException,
-    ValidationException,
-    ThrottlingException,
-  ],
+  input: __S(24, __c6, 0) as any as S.Schema<GetFileSystemRequest>,
+  output: __S(100, __c25, 0) as any as S.Schema<GetFileSystemResponse>,
+  errors: [InternalServerException, ResourceNotFoundException, ValidationException],
+  serviceErrors: awsServiceErrorsWith(ThrottlingException),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetFileSystem",
@@ -772,14 +816,10 @@ export const getFileSystemPolicy: API.OperationMethod<
   GetFileSystemPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<GetFileSystemPolicyRequest>,
-  output: __S(21, __c5, 1) as any as S.Schema<GetFileSystemPolicyResponse>,
-  errors: [
-    InternalServerException,
-    ResourceNotFoundException,
-    ValidationException,
-    ThrottlingException,
-  ],
+  input: __S(28, __c7, 0) as any as S.Schema<GetFileSystemPolicyRequest>,
+  output: __S(29, __c7, 1) as any as S.Schema<GetFileSystemPolicyResponse>,
+  errors: [InternalServerException, ResourceNotFoundException, ValidationException],
+  serviceErrors: awsServiceErrorsWith(ThrottlingException),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetFileSystemPolicy",
@@ -802,14 +842,10 @@ export const getMountTarget: API.OperationMethod<
   GetMountTargetError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<GetMountTargetRequest>,
-  output: __S(104, __c26, 0) as any as S.Schema<GetMountTargetResponse>,
-  errors: [
-    InternalServerException,
-    ResourceNotFoundException,
-    ValidationException,
-    ThrottlingException,
-  ],
+  input: __S(32, __c8, 0) as any as S.Schema<GetMountTargetRequest>,
+  output: __S(116, __c29, 0) as any as S.Schema<GetMountTargetResponse>,
+  errors: [InternalServerException, ResourceNotFoundException, ValidationException],
+  serviceErrors: awsServiceErrorsWith(ThrottlingException),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetMountTarget",
@@ -832,14 +868,10 @@ export const getSynchronizationConfiguration: API.OperationMethod<
   GetSynchronizationConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<GetSynchronizationConfigurationRequest>,
-  output: __S(29, __c7, 1) as any as S.Schema<GetSynchronizationConfigurationResponse>,
-  errors: [
-    InternalServerException,
-    ResourceNotFoundException,
-    ValidationException,
-    ThrottlingException,
-  ],
+  input: __S(36, __c9, 0) as any as S.Schema<GetSynchronizationConfigurationRequest>,
+  output: __S(37, __c9, 1) as any as S.Schema<GetSynchronizationConfigurationResponse>,
+  errors: [InternalServerException, ResourceNotFoundException, ValidationException],
+  serviceErrors: awsServiceErrorsWith(ThrottlingException),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetSynchronizationConfiguration",
@@ -863,14 +895,10 @@ export const listAccessPoints: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ListAccessPointsDescription
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<ListAccessPointsRequest>,
-  output: __S(39, __c9, 3) as any as S.Schema<ListAccessPointsResponse>,
-  errors: [
-    InternalServerException,
-    ResourceNotFoundException,
-    ValidationException,
-    ThrottlingException,
-  ],
+  input: __S(44, __c11, 0) as any as S.Schema<ListAccessPointsRequest>,
+  output: __S(47, __c11, 3) as any as S.Schema<ListAccessPointsResponse>,
+  errors: [InternalServerException, ResourceNotFoundException, ValidationException],
+  serviceErrors: awsServiceErrorsWith(ThrottlingException),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAccessPoints",
@@ -899,9 +927,10 @@ export const listFileSystems: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ListFileSystemsDescription
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<ListFileSystemsRequest>,
-  output: __S(43, __c10, 3) as any as S.Schema<ListFileSystemsResponse>,
-  errors: [InternalServerException, ValidationException, ThrottlingException],
+  input: __S(48, __c12, 0) as any as S.Schema<ListFileSystemsRequest>,
+  output: __S(51, __c12, 3) as any as S.Schema<ListFileSystemsResponse>,
+  errors: [InternalServerException, ValidationException],
+  serviceErrors: awsServiceErrorsWith(ThrottlingException),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListFileSystems",
@@ -931,14 +960,10 @@ export const listMountTargets: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ListMountTargetsDescription
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<ListMountTargetsRequest>,
-  output: __S(47, __c11, 3) as any as S.Schema<ListMountTargetsResponse>,
-  errors: [
-    InternalServerException,
-    ResourceNotFoundException,
-    ValidationException,
-    ThrottlingException,
-  ],
+  input: __S(52, __c13, 0) as any as S.Schema<ListMountTargetsRequest>,
+  output: __S(55, __c13, 3) as any as S.Schema<ListMountTargetsResponse>,
+  errors: [InternalServerException, ResourceNotFoundException, ValidationException],
+  serviceErrors: awsServiceErrorsWith(ThrottlingException),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListMountTargets",
@@ -968,14 +993,10 @@ export const listTagsForResource: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   Tag
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<ListTagsForResourceRequest>,
-  output: __S(49, __c12, 1) as any as S.Schema<ListTagsForResourceResponse>,
-  errors: [
-    InternalServerException,
-    ResourceNotFoundException,
-    ValidationException,
-    ThrottlingException,
-  ],
+  input: __S(56, __c14, 0) as any as S.Schema<ListTagsForResourceRequest>,
+  output: __S(57, __c14, 1) as any as S.Schema<ListTagsForResourceResponse>,
+  errors: [InternalServerException, ResourceNotFoundException, ValidationException],
+  serviceErrors: awsServiceErrorsWith(ThrottlingException),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -1004,14 +1025,10 @@ export const putFileSystemPolicy: API.OperationMethod<
   PutFileSystemPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<PutFileSystemPolicyRequest>,
-  output: __S(112, __c28, 0) as any as S.Schema<PutFileSystemPolicyResponse>,
-  errors: [
-    InternalServerException,
-    ResourceNotFoundException,
-    ValidationException,
-    ThrottlingException,
-  ],
+  input: __S(60, __c15, 0) as any as S.Schema<PutFileSystemPolicyRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<PutFileSystemPolicyResponse>,
+  errors: [InternalServerException, ResourceNotFoundException, ValidationException],
+  serviceErrors: awsServiceErrorsWith(ThrottlingException),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutFileSystemPolicy",
@@ -1035,15 +1052,15 @@ export const putSynchronizationConfiguration: API.OperationMethod<
   PutSynchronizationConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<PutSynchronizationConfigurationRequest>,
-  output: __S(112, __c28, 0) as any as S.Schema<PutSynchronizationConfigurationResponse>,
+  input: __S(64, __c16, 0) as any as S.Schema<PutSynchronizationConfigurationRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<PutSynchronizationConfigurationResponse>,
   errors: [
     ConflictException,
     InternalServerException,
     ResourceNotFoundException,
     ValidationException,
-    ThrottlingException,
   ],
+  serviceErrors: awsServiceErrorsWith(ThrottlingException),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutSynchronizationConfiguration",
@@ -1066,14 +1083,10 @@ export const tagResource: API.OperationMethod<
   TagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<TagResourceRequest>,
-  output: __S(112, __c28, 0) as any as S.Schema<TagResourceResponse>,
-  errors: [
-    InternalServerException,
-    ResourceNotFoundException,
-    ValidationException,
-    ThrottlingException,
-  ],
+  input: __S(68, __c17, 0) as any as S.Schema<TagResourceRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<TagResourceResponse>,
+  errors: [InternalServerException, ResourceNotFoundException, ValidationException],
+  serviceErrors: awsServiceErrorsWith(ThrottlingException),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -1096,14 +1109,10 @@ export const untagResource: API.OperationMethod<
   UntagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<UntagResourceRequest>,
-  output: __S(112, __c28, 0) as any as S.Schema<UntagResourceResponse>,
-  errors: [
-    InternalServerException,
-    ResourceNotFoundException,
-    ValidationException,
-    ThrottlingException,
-  ],
+  input: __S(72, __c18, 0) as any as S.Schema<UntagResourceRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<UntagResourceResponse>,
+  errors: [InternalServerException, ResourceNotFoundException, ValidationException],
+  serviceErrors: awsServiceErrorsWith(ThrottlingException),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -1126,14 +1135,10 @@ export const updateMountTarget: API.OperationMethod<
   UpdateMountTargetError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c17, 0) as any as S.Schema<UpdateMountTargetRequest>,
-  output: __S(104, __c26, 0) as any as S.Schema<UpdateMountTargetResponse>,
-  errors: [
-    InternalServerException,
-    ResourceNotFoundException,
-    ValidationException,
-    ThrottlingException,
-  ],
+  input: __S(76, __c19, 0) as any as S.Schema<UpdateMountTargetRequest>,
+  output: __S(116, __c29, 0) as any as S.Schema<UpdateMountTargetResponse>,
+  errors: [InternalServerException, ResourceNotFoundException, ValidationException],
+  serviceErrors: awsServiceErrorsWith(ThrottlingException),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateMountTarget",
@@ -1143,6 +1148,32 @@ export const updateMountTarget: API.OperationMethod<
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ accessPointId: S.String.pipe(T.HttpLabel("accessPointId")) }).pipe(
+          T.all(
+            ns,
+            T.Http({ method: "DELETE", uri: "/access-points/{accessPointId}" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "DeleteAccessPointRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({}).pipe(ns)).annotate({
+        identifier: "DeleteAccessPointResponse",
+      });
+  }
+}
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1163,7 +1194,7 @@ function __c0(j: number): any {
       ).annotate({ identifier: "DeleteFileSystemRequest" });
   }
 }
-function __c1(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1181,7 +1212,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "DeleteFileSystemPolicyRequest" });
   }
 }
-function __c2(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1199,7 +1230,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "DeleteMountTargetRequest" });
   }
 }
-function __c3(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1217,7 +1248,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "GetAccessPointRequest" });
   }
 }
-function __c4(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1235,7 +1266,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetFileSystemRequest" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1257,7 +1288,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "GetFileSystemPolicyResponse" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1275,7 +1306,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GetMountTargetRequest" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1298,29 +1329,29 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           latestVersionNumber: S.optional(S.Number),
-          importDataRules: __S(33, __c8, 1),
-          expirationDataRules: __S(35, __c8, 3),
+          importDataRules: __S(41, __c10, 1),
+          expirationDataRules: __S(43, __c10, 3),
         }).pipe(ns),
       ).annotate({ identifier: "GetSynchronizationConfigurationResponse" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ prefix: S.String, trigger: S.String, sizeLessThan: S.Number }),
       ).annotate({ identifier: "ImportDataRule" });
     case 1:
-      return S.Array(__S(32, __c8, 0));
+      return S.Array(__S(40, __c10, 0));
     case 2:
       return S.suspend(() => S.Struct({ daysAfterLastAccess: S.Number })).annotate({
         identifier: "ExpirationDataRule",
       });
     case 3:
-      return S.Array(__S(34, __c8, 2));
+      return S.Array(__S(42, __c10, 2));
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1340,20 +1371,20 @@ function __c9(j: number): any {
           fileSystemId: S.String,
           status: S.String,
           ownerId: S.String,
-          posixUser: S.optional(__S(81, __c20, 1)),
-          rootDirectory: S.optional(__S(83, __c20, 3)),
+          posixUser: S.optional(__S(89, __c22, 1)),
+          rootDirectory: S.optional(__S(91, __c22, 3)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAccessPointsDescription" });
     case 2:
-      return S.Array(__S(37, __c9, 1));
+      return S.Array(__S(45, __c11, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ nextToken: S.optional(S.String), accessPoints: __S(38, __c9, 2) }).pipe(ns),
+        S.Struct({ nextToken: S.optional(S.String), accessPoints: __S(46, __c11, 2) }).pipe(ns),
       ).annotate({ identifier: "ListAccessPointsResponse" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1380,14 +1411,14 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "ListFileSystemsDescription" });
     case 2:
-      return S.Array(__S(41, __c10, 1));
+      return S.Array(__S(49, __c12, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ nextToken: S.optional(S.String), fileSystems: __S(42, __c10, 2) }).pipe(ns),
+        S.Struct({ nextToken: S.optional(S.String), fileSystems: __S(50, __c12, 2) }).pipe(ns),
       ).annotate({ identifier: "ListFileSystemsResponse" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1417,14 +1448,14 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "ListMountTargetsDescription" });
     case 2:
-      return S.Array(__S(45, __c11, 1));
+      return S.Array(__S(53, __c13, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ nextToken: S.optional(S.String), mountTargets: __S(46, __c11, 2) }).pipe(ns),
+        S.Struct({ nextToken: S.optional(S.String), mountTargets: __S(54, __c13, 2) }).pipe(ns),
       ).annotate({ identifier: "ListMountTargetsResponse" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1446,11 +1477,11 @@ function __c12(j: number): any {
       ).annotate({ identifier: "ListTagsForResourceRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ tags: S.optional(__S(85, __c21, 1)), nextToken: S.optional(S.String) }).pipe(ns),
+        S.Struct({ tags: S.optional(__S(93, __c23, 1)), nextToken: S.optional(S.String) }).pipe(ns),
       ).annotate({ identifier: "ListTagsForResourceResponse" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1471,15 +1502,15 @@ function __c13(j: number): any {
       ).annotate({ identifier: "PutFileSystemPolicyRequest" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fileSystemId: S.String.pipe(T.HttpLabel("fileSystemId")),
           latestVersionNumber: S.optional(S.Number),
-          importDataRules: __S(33, __c8, 1),
-          expirationDataRules: __S(35, __c8, 3),
+          importDataRules: __S(41, __c10, 1),
+          expirationDataRules: __S(43, __c10, 3),
         }).pipe(
           T.all(
             ns,
@@ -1497,13 +1528,13 @@ function __c14(j: number): any {
       ).annotate({ identifier: "PutSynchronizationConfigurationRequest" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.HttpLabel("resourceId")),
-          tags: __S(85, __c21, 1),
+          tags: __S(93, __c23, 1),
         }).pipe(
           T.all(
             ns,
@@ -1518,13 +1549,13 @@ function __c15(j: number): any {
       ).annotate({ identifier: "TagResourceRequest" });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.HttpLabel("resourceId")),
-          tagKeys: __S(100, __c25, 0).pipe(T.HttpQuery("tagKeys")),
+          tagKeys: __S(112, __c28, 0).pipe(T.HttpQuery("tagKeys")),
         }).pipe(
           T.all(
             ns,
@@ -1539,13 +1570,13 @@ function __c16(j: number): any {
       ).annotate({ identifier: "UntagResourceRequest" });
   }
 }
-function __c17(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           mountTargetId: S.String.pipe(T.HttpLabel("mountTargetId")),
-          securityGroups: __S(100, __c25, 0),
+          securityGroups: __S(112, __c28, 0),
         }).pipe(
           T.all(
             ns,
@@ -1560,23 +1591,23 @@ function __c17(j: number): any {
       ).annotate({ identifier: "UpdateMountTargetRequest" });
   }
 }
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          tags: S.optional(__S(85, __c21, 1)),
+          tags: S.optional(__S(93, __c23, 1)),
           fileSystemId: S.String,
-          posixUser: S.optional(__S(81, __c20, 1)),
-          rootDirectory: S.optional(__S(83, __c20, 3)),
+          posixUser: S.optional(__S(89, __c22, 1)),
+          rootDirectory: S.optional(__S(91, __c22, 3)),
         }).pipe(
           T.all(ns, T.Http({ method: "PUT", uri: "/access-points" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "CreateAccessPointRequest" });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1587,21 +1618,21 @@ function __c19(j: number): any {
           fileSystemId: S.String,
           status: S.String,
           ownerId: S.String,
-          posixUser: S.optional(__S(81, __c20, 1)),
-          rootDirectory: S.optional(__S(83, __c20, 3)),
-          tags: S.optional(__S(85, __c21, 1)),
+          posixUser: S.optional(__S(89, __c22, 1)),
+          rootDirectory: S.optional(__S(91, __c22, 3)),
+          tags: S.optional(__S(93, __c23, 1)),
           name: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "CreateAccessPointResponse" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
     case 1:
       return S.suspend(() =>
-        S.Struct({ uid: S.Number, gid: S.Number, secondaryGids: S.optional(__S(80, __c20, 0)) }),
+        S.Struct({ uid: S.Number, gid: S.Number, secondaryGids: S.optional(__S(88, __c22, 0)) }),
       ).annotate({ identifier: "PosixUser" });
     case 2:
       return S.suspend(() =>
@@ -1611,22 +1642,22 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           path: S.optional(S.String),
-          creationPermissions: S.optional(__S(82, __c20, 2)),
+          creationPermissions: S.optional(__S(90, __c22, 2)),
         }),
       ).annotate({ identifier: "RootDirectory" });
   }
 }
-function __c21(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ key: S.String, value: S.String })).annotate({
         identifier: "Tag",
       });
     case 1:
-      return S.Array(__S(84, __c21, 0));
+      return S.Array(__S(92, __c23, 0));
   }
 }
-function __c22(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1636,7 +1667,7 @@ function __c22(j: number): any {
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           kmsKeyId: S.optional(S.String),
           roleArn: S.String,
-          tags: S.optional(__S(85, __c21, 1)),
+          tags: S.optional(__S(93, __c23, 1)),
           acceptBucketWarning: S.optional(S.Boolean),
         }).pipe(
           T.all(ns, T.Http({ method: "PUT", uri: "/file-systems" }), svc, auth, proto, ver, rules),
@@ -1644,7 +1675,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "CreateFileSystemRequest" });
   }
 }
-function __c23(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1660,13 +1691,56 @@ function __c23(j: number): any {
           statusMessage: S.optional(S.String),
           roleArn: S.optional(S.String),
           ownerId: S.optional(S.String),
-          tags: S.optional(__S(85, __c21, 1)),
+          tags: S.optional(__S(93, __c23, 1)),
           name: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "CreateFileSystemResponse" });
   }
 }
-function __c24(j: number): any {
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fileSystemId: S.String.pipe(T.HttpLabel("fileSystemId")),
+          preferredAvailabilityZoneId: S.optional(S.String),
+          networkOrigin: S.optional(S.String),
+        }).pipe(
+          T.all(
+            ns,
+            T.Http({ method: "POST", uri: "/file-systems/{fileSystemId}/mount-sessions" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "CreateMountSessionRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          availabilityZoneId: S.optional(S.String),
+          ipv4Address: S.optional(S.String),
+          ipv6Address: S.optional(S.String),
+          port: S.optional(S.Number),
+          mountToken: S.optional(SensitiveString),
+          issuedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+        }),
+      ).annotate({ identifier: "MountSessionEndpoint" });
+    case 2:
+      return S.Array(__S(105, __c26, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          fileSystemId: S.optional(S.String),
+          preferredAvailabilityZoneId: S.optional(S.String),
+          endpoints: S.optional(__S(106, __c26, 2)),
+        }).pipe(ns),
+      ).annotate({ identifier: "CreateMountSessionResponse" });
+  }
+}
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1676,20 +1750,20 @@ function __c24(j: number): any {
           ipv4Address: S.optional(S.String),
           ipv6Address: S.optional(S.String),
           ipAddressType: S.optional(S.String),
-          securityGroups: S.optional(__S(100, __c25, 0)),
+          securityGroups: S.optional(__S(112, __c28, 0)),
         }).pipe(
           T.all(ns, T.Http({ method: "PUT", uri: "/mount-targets" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "CreateMountTargetRequest" });
   }
 }
-function __c25(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c26(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1703,37 +1777,11 @@ function __c26(j: number): any {
           ipv6Address: S.optional(S.String),
           networkInterfaceId: S.optional(S.String),
           vpcId: S.optional(S.String),
-          securityGroups: S.optional(__S(100, __c25, 0)),
+          securityGroups: S.optional(__S(112, __c28, 0)),
           status: S.optional(S.String),
           statusMessage: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "CreateMountTargetResponse" });
-  }
-}
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ accessPointId: S.String.pipe(T.HttpLabel("accessPointId")) }).pipe(
-          T.all(
-            ns,
-            T.Http({ method: "DELETE", uri: "/access-points/{accessPointId}" }),
-            svc,
-            auth,
-            proto,
-            ver,
-            rules,
-          ),
-        ),
-      ).annotate({ identifier: "DeleteAccessPointRequest" });
-  }
-}
-function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({}).pipe(ns)).annotate({
-        identifier: "DeleteAccessPointResponse",
-      });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

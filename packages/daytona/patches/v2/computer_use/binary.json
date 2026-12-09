@@ -1,0 +1,38 @@
+{
+  "description": "`GET /computeruse/recordings/{id}/download` (recordings_download) \"Streams one recording file as `video/mp4`\" with no schema, which converted as no output: return the bytes. Source: daytona/clients contract/toolbox-openapi.json.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.computer_use#RecordingsDownloadResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Blob",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {}
+            }
+          },
+          "contentType": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "Content-Type",
+              "smithy.api#documentation": "Media type of the body, from the response's `Content-Type` header."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.daytona.computer_use#RecordingsDownload/output",
+      "value": {
+        "target": "com.daytona.computer_use#RecordingsDownloadResponse"
+      }
+    }
+  ]
+}

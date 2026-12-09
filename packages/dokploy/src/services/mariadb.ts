@@ -4,7 +4,7 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
-import { UnknownDokployError } from "../errors.ts";
+import { DokployServiceErrors } from "../errors.ts";
 import { DokployProtocol, type DokployOpError, type DokployOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
@@ -243,6 +243,11 @@ export interface UpdateMariadbRequestEndpointSpecSwarm {
   Mode?: string | undefined;
   Ports?: UpdateMariadbRequestEndpointSpecSwarmPortsList | undefined;
 }
+export type UpdateMariadbRequestLogDriverSwarmOptionsMap = { [key: string]: string | undefined };
+export interface UpdateMariadbRequestLogDriverSwarm {
+  Name?: string | undefined;
+  Options?: UpdateMariadbRequestLogDriverSwarmOptionsMap | undefined;
+}
 export interface UpdateMariadbRequestUlimitsSwarmItem {
   Name: string;
   Soft: number;
@@ -267,6 +272,7 @@ export interface UpdateMariadbRequest {
   memoryLimit?: string | null | undefined;
   cpuReservation?: string | null | undefined;
   cpuLimit?: string | null | undefined;
+  shmSize?: string | null | undefined;
   externalPort?: number | null | undefined;
   applicationStatus?: UpdateMariadbRequestApplicationStatus | (string & {}) | undefined;
   healthCheckSwarm?: UpdateMariadbRequestHealthCheckSwarm | null | undefined;
@@ -279,6 +285,7 @@ export interface UpdateMariadbRequest {
   networkSwarm?: UpdateMariadbRequestNetworkSwarmList | null | undefined;
   stopGracePeriodSwarm?: number | null | undefined;
   endpointSpecSwarm?: UpdateMariadbRequestEndpointSpecSwarm | null | undefined;
+  logDriverSwarm?: UpdateMariadbRequestLogDriverSwarm | null | undefined;
   ulimitsSwarm?: UpdateMariadbRequestUlimitsSwarmList | null | undefined;
   replicas?: number | undefined;
   createdAt?: string | undefined;
@@ -333,7 +340,8 @@ export const changeMariadbPassword: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<ChangeMariadbPasswordRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<ChangeMariadbPasswordResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -349,7 +357,8 @@ export const changeMariadbStatus: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<ChangeMariadbStatusRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<ChangeMariadbStatusResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -365,7 +374,8 @@ export const createMariadb: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<CreateMariadbRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<CreateMariadbResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -381,7 +391,8 @@ export const deleteMariadb: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<DeleteMariadbRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<DeleteMariadbResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -397,7 +408,8 @@ export const deployMariadb: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<DeployMariadbRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<DeployMariadbResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -413,7 +425,8 @@ export const getMariadb: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<GetMariadbRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<GetMariadbResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownDokployError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -429,7 +442,8 @@ export const moveMariadb: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<MoveMariadbRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<MoveMariadbResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -445,7 +459,8 @@ export const readMariadbLogs: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c1, 0) as any as S.Schema<ReadMariadbLogsRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<ReadMariadbLogsResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownDokployError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -461,7 +476,8 @@ export const rebuildMariadb: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<RebuildMariadbRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<RebuildMariadbResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -477,7 +493,8 @@ export const reloadMariadb: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c3, 0) as any as S.Schema<ReloadMariadbRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<ReloadMariadbResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -493,7 +510,8 @@ export const saveMariadbEnvironment: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<SaveMariadbEnvironmentRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<SaveMariadbEnvironmentResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -509,7 +527,8 @@ export const saveMariadbExternalPort: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<SaveMariadbExternalPortRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<SaveMariadbExternalPortResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -525,7 +544,8 @@ export const searchMariadb: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<SearchMariadbRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<SearchMariadbResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownDokployError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -541,7 +561,8 @@ export const startMariadb: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<StartMariadbRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<StartMariadbResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -557,7 +578,8 @@ export const stopMariadb: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<StopMariadbRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<StopMariadbResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -571,9 +593,10 @@ export const updateMariadb: API.OperationMethod<
   UpdateMariadbError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(309, __c9, 21) as any as S.Schema<UpdateMariadbRequest>,
+  input: __S(310, __c9, 22) as any as S.Schema<UpdateMariadbRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<UpdateMariadbResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -815,14 +838,21 @@ function __c9(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
+          Name: S.optional(S.String),
+          Options: S.optional(__S(301, __c9, 13)),
+        }),
+      ).annotate({ identifier: "UpdateMariadbRequestLogDriverSwarm" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
           Name: S.String,
           Soft: S.Number,
           Hard: S.Number,
         }),
       ).annotate({ identifier: "UpdateMariadbRequestUlimitsSwarmItem" });
-    case 20:
-      return S.Array(__S(307, __c9, 19));
     case 21:
+      return S.Array(__S(308, __c9, 20));
+    case 22:
       return S.suspend(() =>
         S.Struct({
           mariadbId: S.String,
@@ -841,6 +871,7 @@ function __c9(j: number): any {
           memoryLimit: S.optional(S.NullOr(S.String)),
           cpuReservation: S.optional(S.NullOr(S.String)),
           cpuLimit: S.optional(S.NullOr(S.String)),
+          shmSize: S.optional(S.NullOr(S.String)),
           externalPort: S.optional(S.NullOr(S.Number)),
           applicationStatus: S.optional(S.String),
           healthCheckSwarm: S.optional(S.NullOr(__S(289, __c9, 1))),
@@ -853,7 +884,8 @@ function __c9(j: number): any {
           networkSwarm: S.optional(S.NullOr(__S(303, __c9, 15))),
           stopGracePeriodSwarm: S.optional(S.NullOr(S.Number)),
           endpointSpecSwarm: S.optional(S.NullOr(__S(306, __c9, 18))),
-          ulimitsSwarm: S.optional(S.NullOr(__S(308, __c9, 20))),
+          logDriverSwarm: S.optional(S.NullOr(__S(307, __c9, 19))),
+          ulimitsSwarm: S.optional(S.NullOr(__S(309, __c9, 21))),
           replicas: S.optional(S.Number),
           createdAt: S.optional(S.String),
           networkIds: S.optional(S.NullOr(__S(288, __c9, 0))),

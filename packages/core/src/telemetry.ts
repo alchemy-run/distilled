@@ -27,7 +27,6 @@
  *
  * No span is recorded unless the app installs a tracer (an exporter).
  */
-import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import type * as Exit from "effect/Exit";
@@ -308,11 +307,13 @@ const transform = (rule: AttributeRule, raw: unknown): unknown => {
     case "arn":
       return typeof value === "string" && value.startsWith("arn:") ? value : undefined;
     case "jsonList":
+      /* oxlint-disable distilled/no-unguarded-throwing-builtin -- a value JSON cannot carry (a BigInt, an object that contains itself) throws here; an operation's rules run under its defect boundary (core/api `failed`), which fails the call with `SdkError` */
       return Array.isArray(value)
         ? value.map((v) => JSON.stringify(v))
         : typeof value === "object"
           ? [JSON.stringify(value)]
           : undefined;
+    /* oxlint-enable distilled/no-unguarded-throwing-builtin */
   }
 };
 
@@ -566,7 +567,9 @@ const tracedExecute = (
     );
   }
   annotateRequest(context, request.method, request.url);
-  const propagate = call.info.propagate;
+  const propagate = Context.get(context, HttpClient.TracerPropagationEnabled)
+    ? call.info.propagate
+    : undefined;
   if (propagate !== undefined) request = traceHeader(request, propagate, call.attempt ?? call.span);
   return Effect.map(client.execute(request), (response) => {
     annotateResponse(
@@ -689,36 +692,6 @@ const exporting = (fiber: Fiber.Fiber<unknown, unknown>): boolean => {
 };
 
 /**
- * On failure only, add the operation as a stack frame at the caller's line,
- * so `Cause.pretty` prints `at S3.GetObject (user.ts:12:5)`. Success pays
- * one `catchCause`; no stack-frame context is provided per call.
- */
-const withFailureFrame = <A, E, R>(
-  body: Effect.Effect<A, E, R>,
-  name: string,
-  callSite: (() => string | undefined) | undefined,
-): Effect.Effect<A, E, R> =>
-  callSite === undefined
-    ? body
-    : Effect.catchCause(body, (cause) =>
-        Effect.withFiber((fiber) =>
-          Effect.failCause(
-            Cause.annotate(
-              cause,
-              Context.make(Cause.StackTrace, {
-                name,
-                stack: callSite,
-                parent:
-                  Context.getOrUndefined(Cause.annotations(cause), Cause.StackTrace) ??
-                  fiber.getRef(References.CurrentStackFrame),
-              }),
-              { overwrite: true },
-            ),
-          ),
-        ),
-      );
-
-/**
  * One operation call (every attempt), with or without debug hooks.
  *
  *   no exporter: no span. Effect's HTTP span is switched off too (nobody
@@ -730,6 +703,13 @@ const withFailureFrame = <A, E, R>(
  *                this span, so one span per call.
  *   debug:       the span is the parent of Effect's HTTP span (one per
  *                attempt) and of distilled's internal spans.
+ *
+ * Effect's switches apply as Effect's HttpClient applies them, for one call
+ * or for the operations bound under them (`yield* operation`):
+ * `Effect.withTracerEnabled(false)` or `Tracer.DisablePropagation` runs the
+ * call as with no exporter and sends no trace header;
+ * `HttpClient.TracerPropagationEnabled` false keeps the span and sends no
+ * trace header, and writes no trace context into the operation's messages.
  *
  * Failures set `error.type` to the error's tag; Effect sets the status.
  * An operation whose trait names a streamed output member (`stream`:
@@ -760,16 +740,22 @@ const traceCall = <A, E, R>(
   input: unknown,
   run: (input: unknown) => Effect.Effect<A, E, R>,
 ): Effect.Effect<A, E, R> => {
-  if (!exporting(fiber)) {
+  // Effect's own switches, read as Effect's HttpClient reads them: tracing
+  // off (or DisablePropagation) means no span and no header; propagation
+  // off keeps the span and sends no trace context.
+  const traceOff =
+    !fiber.getRef(References.TracerEnabled) || fiber.getRef(Tracer.DisablePropagation);
+  const propagating = !traceOff && fiber.getRef(HttpClient.TracerPropagationEnabled);
+  const propagate = propagating ? info.propagate : undefined;
+  if (traceOff || !exporting(fiber)) {
     let body = run(input);
     if (debug === undefined)
       body = Effect.provideService(body, HttpClient.TracerDisabledWhen, always);
-    const propagate = info.propagate;
     if (propagate !== undefined) {
       const span = Context.getOrUndefined(fiber.context, Tracer.ParentSpan);
       if (span !== undefined) body = Effect.provideService(body, Forward, { span, propagate });
     }
-    return withFailureFrame(body, info.name, callSite);
+    return body;
   }
   const attributes: Record<string, unknown> =
     debug !== undefined
@@ -779,7 +765,7 @@ const traceCall = <A, E, R>(
   const hooks = fiber.getRef(Hooks);
   const inSpan = (span: Tracer.Span): Effect.Effect<A, E, R> => {
     const extract = info.extract;
-    let sent = info.inject === undefined ? input : info.inject(span, input);
+    let sent = info.inject === undefined || !propagating ? input : info.inject(span, input);
     if (extract !== undefined) sent = extract.request(sent);
     let body = Effect.tapError(run(sent), (error) =>
       Effect.sync(() => span.attribute("error.type", tagOf(error))),
@@ -826,7 +812,7 @@ const traceCall = <A, E, R>(
     info.hold === undefined
       ? Effect.useSpan(name, options, inSpan)
       : info.hold(fiber, name, options, debug, inSpan);
-  return withFailureFrame(traced, info.name, callSite);
+  return traced;
 };
 
 //#endregion

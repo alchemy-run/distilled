@@ -4,6 +4,7 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
+import { HuggingFaceServiceErrors } from "../errors.ts";
 import {
   HuggingFaceProtocol,
   type HuggingFaceOpError,
@@ -93,22 +94,22 @@ export class UnprocessableEntity
   declare readonly body?: Error422Body | string;
 }
 
-export interface AddResourceGroupRequest {
+export interface AssignResourceGroupRequest {
   namespace: string;
   repo: string;
-  /** The resource group to add the repository to, if null, the repository will be removed from the resource group */
+  /** The resource group to assign the repository to. If null, the repository is removed from any resource group. */
   resourceGroupId: string | null;
 }
-export type AddResourceGroupResponseType =
+export type AssignResourceGroupResponseType =
   | "dataset"
   | "model"
   | "space"
   | "bucket"
   | "kernel"
   | "container";
-export interface AddResourceGroupResponse {
+export interface AssignResourceGroupResponse {
   name: string;
-  type: AddResourceGroupResponseType;
+  type: AssignResourceGroupResponseType;
   private: boolean;
   addedBy: string;
 }
@@ -245,6 +246,12 @@ export interface GetFileMetadataResponse {
   contentType?: string | undefined;
   /** ISO 8601 timestamp of when the file was added to the bucket */
   uploadedAt: string;
+  /** ISO 8601 original file modification time, when set by the uploader */
+  mtime?: string | undefined;
+  /** Sub-millisecond remainder of mtime, in nanoseconds (0-999_999) */
+  mtimeNanos?: number | undefined;
+  /** POSIX st_mode of the file, when set by the uploader */
+  mode?: number | undefined;
 }
 export interface GetResourceGroupRequest {
   namespace: string;
@@ -283,6 +290,8 @@ export interface ListFilesResponseBodyItem {
   mtimeNanos?: number | undefined;
   uploadedAt: string;
   contentType?: string | undefined;
+  /** POSIX st_mode, when set by the uploader. With the S_IFLNK type bits (0o120000), the file is a symlink whose content is the target */
+  mode?: number | undefined;
 }
 export type ListFilesResponseBodyList = Array<ListFilesResponseBodyItem>;
 export type ListFilesResponse = ListFilesResponseBodyList;
@@ -346,6 +355,8 @@ export interface ListPathsInfoResponseBodyItem {
   mtimeNanos?: number | undefined;
   uploadedAt: string;
   contentType?: string | undefined;
+  /** POSIX st_mode, when set by the uploader. With the S_IFLNK type bits (0o120000), the file is a symlink whose content is the target */
+  mode?: number | undefined;
 }
 export type ListPathsInfoResponseBodyList = Array<ListPathsInfoResponseBodyItem>;
 export type ListPathsInfoResponse = ListPathsInfoResponseBodyList;
@@ -358,7 +369,7 @@ export interface RegistryTokenRequest {
 }
 export interface RegistryTokenResponse {
   /** EdDSA JWT signed by the moon JWT key, carrying `access[]`. */
-  token: string;
+  token: string | Redacted.Redacted<string>;
   /** Identical to `token` -- Docker Distribution v2 accepts either field. */
   access_token: string | Redacted.Redacted<string>;
   /** JWT lifetime in seconds. */
@@ -378,6 +389,8 @@ export interface UpdateBucketSettingsRequest {
   namespace: string;
   repo: string;
   private?: unknown | undefined;
+  /** Free-text description. An empty string removes it. */
+  description?: string | undefined;
   cdnRegions?: UpdateBucketSettingsRequestCdnRegionsList | undefined;
 }
 export type UpdateBucketSettingsResponseCdnRegionsItemProvider = "gcp" | "aws";
@@ -390,6 +403,8 @@ export type UpdateBucketSettingsResponseCdnRegionsList =
   Array<UpdateBucketSettingsResponseCdnRegionsItem>;
 export interface UpdateBucketSettingsResponse {
   private?: boolean | undefined;
+  /** Free-text description. An empty string removes it. */
+  description?: string | undefined;
   cdnRegions?: UpdateBucketSettingsResponseCdnRegionsList | undefined;
 }
 export interface XetReadTokenRequest {
@@ -432,25 +447,26 @@ export interface Error422Body {
   /** List of failed operations */
   failed: Error422BodyFailedList;
 }
-export type AddResourceGroupError = HuggingFaceOpError;
-/** Add resource group Add the repository to a resource group */
-export const addResourceGroup: API.OperationMethod<
-  AddResourceGroupRequest,
-  AddResourceGroupResponse,
-  AddResourceGroupError,
+export type AssignResourceGroupError = HuggingFaceOpError;
+/** Assign resource group Assign, move, or unassign an organization-owned repository to a resource group. Pass null to unassign. User-owned repositories are not eligible. */
+export const assignResourceGroup: API.OperationMethod<
+  AssignResourceGroupRequest,
+  AssignResourceGroupResponse,
+  AssignResourceGroupError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<AddResourceGroupRequest>,
-  output: __S(57, __c14, 1) as any as S.Schema<AddResourceGroupResponse>,
+  input: __S(56, __c14, 0) as any as S.Schema<AssignResourceGroupRequest>,
+  output: __S(57, __c14, 1) as any as S.Schema<AssignResourceGroupResponse>,
   errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "AddResourceGroup",
+  span: "AssignResourceGroup",
 }));
 
 export type BatchFileOperationsError = UnprocessableEntity | HuggingFaceOpError;
-/** Batch file operations Accepts NDJSON (newline-delimited JSON) where each line is an addFile, copyFile, or deleteFile instruction. All add/copy operations must come before all delete operations. JSON-lines payload: ```json '{"type":"addFile","path":"...","xetHash":"...","mtime":...,"mtimeNanos":...,"contentType":"..."}' + '{"type":"copyFile","path":"...","xetHash":"...","sourceRepoType":"...","sourceRepoId":"...","mtime":...,"mtimeNanos":...,"contentType":"..."}' + '{"type":"deleteFile","path":"..."}' ``` */
+/** Batch file operations Accepts NDJSON (newline-delimited JSON) where each line is an addFile, copyFile, updateMetadata, or deleteFile instruction. All add/copy/update operations must come before all delete operations. addFile and copyFile set the whole state of the file: `mtime` and `mode` are cleared when omitted. updateMetadata only changes the metadata it is given, on an existing file, without touching its content or `uploadedAt`. `mode` is the POSIX st_mode (decimal integer); with the S_IFLNK file type bits, the file is a symlink whose content is the target. JSON-lines payload: ```json '{"type":"addFile","path":"...","xetHash":"...","mtime":...,"mtimeNanos":...,"contentType":"...","mode":...}' + '{"type":"copyFile","path":"...","xetHash":"...","sourceRepoType":"...","sourceRepoId":"...","mtime":...,"mtimeNanos":...,"contentType":"...","mode":...}' + '{"type":"updateMetadata","path":"...","mtime":...,"mtimeNanos":...,"contentType":"...","mode":...}' + '{"type":"deleteFile","path":"..."}' ``` */
 export const batchFileOperations: API.OperationMethod<
   BatchFileOperationsRequest,
   BatchFileOperationsResponse,
@@ -460,6 +476,7 @@ export const batchFileOperations: API.OperationMethod<
   input: __S(60, __c15, 0) as any as S.Schema<BatchFileOperationsRequest>,
   output: __S(54, __c13, 2) as any as S.Schema<BatchFileOperationsResponse>,
   errors: [UnprocessableEntity],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -477,6 +494,7 @@ export const createBucket: API.OperationMethod<
   input: __S(64, __c16, 0) as any as S.Schema<CreateBucketRequest>,
   output: __S(65, __c16, 1) as any as S.Schema<CreateBucketResponse>,
   errors: [Conflict],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -494,6 +512,7 @@ export const deleteBucket: API.OperationMethod<
   input: __S(72, __c18, 0) as any as S.Schema<DeleteBucketRequest>,
   output: __S(76, __c19, 0) as any as S.Schema<DeleteBucketResponse>,
   errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -511,6 +530,7 @@ export const deleteTag: API.OperationMethod<
   input: __S(80, __c20, 0) as any as S.Schema<DeleteTagRequest>,
   output: __S(76, __c19, 0) as any as S.Schema<DeleteTagResponse>,
   errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -528,6 +548,7 @@ export const getBucketDetails: API.OperationMethod<
   input: __S(84, __c21, 0) as any as S.Schema<GetBucketDetailsRequest>,
   output: __S(94, __c23, 2) as any as S.Schema<GetBucketDetailsResponse>,
   errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -545,6 +566,7 @@ export const getFileMetadata: API.OperationMethod<
   input: __S(8, __c2, 0) as any as S.Schema<GetFileMetadataRequest>,
   output: __S(9, __c2, 1) as any as S.Schema<GetFileMetadataResponse>,
   errors: [BadRequest, NotFound],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -562,6 +584,7 @@ export const getResourceGroup: API.OperationMethod<
   input: __S(12, __c3, 0) as any as S.Schema<GetResourceGroupRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GetResourceGroupResponse>,
   errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -579,6 +602,7 @@ export const listFiles: API.OperationMethod<
   input: __S(16, __c4, 0) as any as S.Schema<ListFilesRequest>,
   output: __S(22, __c5, 2) as any as S.Schema<ListFilesResponse>,
   errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -596,6 +620,7 @@ export const listNamespaceBuckets: API.OperationMethod<
   input: __S(24, __c6, 0) as any as S.Schema<ListNamespaceBucketsRequest>,
   output: __S(26, __c6, 2) as any as S.Schema<ListNamespaceBucketsResponse>,
   errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -613,6 +638,7 @@ export const listPathsInfo: API.OperationMethod<
   input: __S(28, __c7, 0) as any as S.Schema<ListPathsInfoRequest>,
   output: __S(22, __c5, 2) as any as S.Schema<ListPathsInfoResponse>,
   errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -630,6 +656,7 @@ export const registryToken: API.OperationMethod<
   input: __S(32, __c8, 0) as any as S.Schema<RegistryTokenRequest>,
   output: __S(33, __c8, 1) as any as S.Schema<RegistryTokenResponse>,
   errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -647,6 +674,7 @@ export const updateBucketSettings: API.OperationMethod<
   input: __S(36, __c9, 0) as any as S.Schema<UpdateBucketSettingsRequest>,
   output: __S(37, __c9, 1) as any as S.Schema<UpdateBucketSettingsResponse>,
   errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -664,6 +692,7 @@ export const xetReadToken: API.OperationMethod<
   input: __S(40, __c10, 0) as any as S.Schema<XetReadTokenRequest>,
   output: __S(44, __c11, 0) as any as S.Schema<XetReadTokenResponse>,
   errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -681,6 +710,7 @@ export const xetWriteToken: API.OperationMethod<
   input: __S(48, __c12, 0) as any as S.Schema<XetWriteTokenRequest>,
   output: __S(44, __c11, 0) as any as S.Schema<XetWriteTokenResponse>,
   errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -739,6 +769,9 @@ function __c2(j: number): any {
           size: S.Number,
           contentType: S.optional(S.String),
           uploadedAt: S.String,
+          mtime: S.optional(S.String),
+          mtimeNanos: S.optional(S.Number),
+          mode: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GetFileMetadataResponse" });
   }
@@ -797,6 +830,7 @@ function __c5(j: number): any {
           mtimeNanos: S.optional(S.Number),
           uploadedAt: S.String,
           contentType: S.optional(S.String),
+          mode: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListFilesResponseBodyItem" });
     case 1:
@@ -854,7 +888,7 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          token: S.String,
+          token: S.String.pipe(T.SensitiveValue({})),
           access_token: S.String.pipe(T.SensitiveValue({})),
           expires_in: S.Number,
           issued_at: S.String,
@@ -870,6 +904,7 @@ function __c9(j: number): any {
           namespace: S.String.pipe(T.Label()),
           repo: S.String.pipe(T.Label()),
           private: S.optional(S.Unknown),
+          description: S.optional(S.String),
           cdnRegions: S.optional(__S(69, __c17, 1)),
         }).pipe(
           T.Http({ method: "PUT", uri: "/api/containers/{namespace}/{repo}/settings", code: 200 }),
@@ -879,6 +914,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           private: S.optional(S.Boolean),
+          description: S.optional(S.String),
           cdnRegions: S.optional(__S(69, __c17, 1)),
         }),
       ).annotate({ identifier: "UpdateBucketSettingsResponse" });
@@ -967,7 +1003,7 @@ function __c14(j: number): any {
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "AddResourceGroupRequest" });
+      ).annotate({ identifier: "AssignResourceGroupRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -976,7 +1012,7 @@ function __c14(j: number): any {
           private: S.Boolean,
           addedBy: S.String,
         }),
-      ).annotate({ identifier: "AddResourceGroupResponse" });
+      ).annotate({ identifier: "AssignResourceGroupResponse" });
   }
 }
 function __c15(j: number): any {

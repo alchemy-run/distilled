@@ -18,6 +18,7 @@ const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
 const ERROR_MATCHERS_TRAIT = "com.distilled.openapi#errorMatchers";
 const RAW_RESPONSE_TRAIT = "com.distilled.openapi#rawResponse";
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
+const COMMA_DELIMITED_TRAIT = "com.distilled.resend#commaDelimited";
 
 /** Resend's provider spec for the shared smithy→SDK compiler. */
 const resendSpec: SdkSpec = {
@@ -40,6 +41,9 @@ const resendSpec: SdkSpec = {
   // on input.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
+    // Query lists sent as one comma-separated value (`explode: false`);
+    // patches/comma-delimited-queries.json stamps them.
+    [COMMA_DELIMITED_TRAIT]: "T.CommaDelimited",
   },
   memberTsType: (m) =>
     SENSITIVE_TRAIT in m.traits
@@ -70,21 +74,7 @@ const resendSpec: SdkSpec = {
   operationDecl: {
     contextType: "ResendOpContext",
     commonErrorType: "ResendOpError",
-    // Errors any operation can answer (src/errors.ts), then the fallback.
-    commonErrorClasses: [
-      "MissingApiKey",
-      "InvalidApiKey",
-      "RestrictedApiKey",
-      "InactiveApiKey",
-      "SuspendedApiKey",
-      "InvalidPermission",
-      "ValidationError",
-      "MissingRequiredField",
-      "MissingRequiredParameter",
-      "InvalidParameter",
-      "ResourceLocked",
-      "UnknownResendError",
-    ],
+    serviceErrors: "ResendServiceErrors",
     protocol: "ResendProtocol",
     retry: "Retry.Retry",
   },
@@ -134,8 +124,6 @@ const webhookEventsSpec = (model: any): SdkSpec => {
   ].join("\n");
   return {
     ...resendSpec,
-    // No operations, so nothing reads the error classes.
-    operationDecl: { ...resendSpec.operationDecl!, commonErrorClasses: [] },
     extraRoots: () => events.map(([, name]) => `com.resend.webhooks#${name}`),
     postProcess: (code) => resendSpec.postProcess!(code) + tail,
   };

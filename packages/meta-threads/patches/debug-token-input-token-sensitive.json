@@ -1,0 +1,10 @@
+{
+  "description": "`GET /debug_token` takes the access token to inspect as `input_token` (https://developers.facebook.com/documentation/threads/reference/debug). It is a credential like the `access_token` it describes, so it is sensitive: a `Redacted` value is accepted and never logged.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.threads#GetDebugTokenRequest/members/input_token/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

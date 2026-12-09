@@ -3,7 +3,7 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
-import { UnknownCoinflowError } from "../errors.ts";
+import { CoinflowServiceErrors } from "../errors.ts";
 import { CoinflowProtocol, type CoinflowOpError, type CoinflowOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
@@ -30,6 +30,7 @@ export class PreconditionFailed
     /*@__PURE__*/ S.TaggedError<PreconditionFailed>()("PreconditionFailed", {
       message: S.String,
       body: S.Unknown,
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 412 }],
   ) {}
@@ -49,6 +50,7 @@ export class VerificationRequired
           readonly message?: string;
         }>,
       ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 451 }],
   ) {}
@@ -75,12 +77,13 @@ export interface AddBankAccountRequest {
   alias: string;
   type: BankAccountType | (string & {});
   routingNumber: string;
-  plaidAccessToken?: string | undefined;
+  plaidAccessToken?: string | Redacted.Redacted<string> | undefined;
   lastName: string;
   address1: string;
   address2?: string | undefined;
   account_number: string;
   businessName?: string | undefined;
+  plaidItemId?: string | undefined;
   plaidAccountType?: string | undefined;
   plaidAccountSubtype?: string | undefined;
   /** The web3 wallet of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
@@ -113,7 +116,7 @@ export interface AddIbanRequest {
 }
 export interface AddIbanResponse {}
 export interface CustomerPlaidCheckPostRequestBodyContentApplicationJsonSchemaAccountsItems {
-  bankAccountToken?: string | undefined;
+  bankAccountToken?: string | Redacted.Redacted<string> | undefined;
   customerId: string;
 }
 export type CheckPlaidRequestAccountsList =
@@ -142,13 +145,13 @@ export interface MultiPlaidAccountStatusResponse {
   accountType?: string | undefined;
   accountSubtype?: string | undefined;
   customerId: string;
-  bankAccountToken?: string | undefined;
+  bankAccountToken?: string | Redacted.Redacted<string> | undefined;
 }
 export type CheckPlaidResponseBodyList = Array<MultiPlaidAccountStatusResponse>;
 export type CheckPlaidResponse = CheckPlaidResponseBodyList;
 export interface CardData {
   /** This is the card token received from the `CoinflowCardNumberInput` */
-  cardToken: string;
+  cardToken: string | Redacted.Redacted<string>;
   /** The Cards Expiration Year ex: 2026 => 26 */
   expYear: string;
   /** The Cards Expiration Month ex: January => 01 December => 12 */
@@ -175,7 +178,7 @@ export type CustomerVenmoAccountType = "venmo";
 export interface CustomerVenmoAccount {
   isDeleted?: boolean | undefined;
   alias: string;
-  token: string;
+  token: string | Redacted.Redacted<string>;
   type: CustomerVenmoAccountType;
   /** Derived, not persisted: true when the account holds a Venmo vault token and the merchant has vaulting enabled -- the frontend's signal to use the one-click vaulted checkout. */
   vaulted?: boolean | undefined;
@@ -185,8 +188,10 @@ export type CustomerPayPalAccountType = "paypal";
 export interface CustomerPayPalAccount {
   isDeleted?: boolean | undefined;
   alias: string;
-  token: string;
+  token: string | Redacted.Redacted<string>;
   type: CustomerPayPalAccountType;
+  linkedAt?: string | undefined;
+  deletedAt?: string | undefined;
   /** Derived, not persisted: true when the account holds a PayPal vault token and the merchant has vaulting enabled -- the frontend's signal to use the one-click vaulted checkout. */
   vaulted?: boolean | undefined;
 }
@@ -210,7 +215,7 @@ export interface Verification {
   vendor: VerificationVendor;
   name?: string | undefined;
   attested?: boolean | undefined;
-  shareToken?: string | undefined;
+  shareToken?: string | Redacted.Redacted<string> | undefined;
   shareTokenStatus?: string | undefined;
   sessionToken?: string | Redacted.Redacted<string> | undefined;
   rejectionReasons?: VerificationRejectionReasonsList | undefined;
@@ -319,6 +324,7 @@ export interface PartialRecordWithdrawSpeedWithdrawFeeConfig {
   wire?: WithdrawFeeConfig | undefined;
   interac?: WithdrawFeeConfig | undefined;
   swift?: WithdrawFeeConfig | undefined;
+  npp?: WithdrawFeeConfig | undefined;
   crypto?: WithdrawFeeConfig | undefined;
 }
 export interface IMerchantStringWithdrawFees {
@@ -517,6 +523,7 @@ export interface CustomWithdrawFeesConfig {
   wire?: CustomWithdrawFeeValue | undefined;
   interac?: CustomWithdrawFeeValue | undefined;
   swift?: CustomWithdrawFeeValue | undefined;
+  npp?: CustomWithdrawFeeValue | undefined;
   crypto?: CustomWithdrawFeeValue | undefined;
   global: CustomWithdrawFeeValue;
   lineItemLabel: string;
@@ -540,16 +547,12 @@ export interface CustomPayInFeeConfig {
   lineItemLabel: string;
 }
 export type CustomPayInFeesConfig = Array<CustomPayInFeeConfig>;
-export interface IMerchantStringWalletsStellar {
-  usdcPayer: string;
-}
 export interface IMerchantStringWalletsEvm {
   usdcPayer: string;
   feePayer: string;
 }
 export type IMerchantStringWalletsSolana = IMerchantStringWalletsEvm;
 export interface IMerchantStringWallets {
-  stellar: IMerchantStringWalletsStellar;
   evm: IMerchantStringWalletsEvm;
   solana: IMerchantStringWalletsEvm;
 }
@@ -557,13 +560,16 @@ export interface IMerchantStringWallets {
 export type MerchantScope =
   | "admin"
   | "editor"
+  | "payouts"
   | "chargeback"
   | "chargeback_analyst"
   | "chargeback_analyst_read"
   | "viewer"
   | "seller"
   | "pos_device"
-  | "destructive";
+  | "destructive"
+  | "cardholder"
+  | "accounts_payable";
 export type IMerchantStringApiKeysItemsIpsList = Array<string>;
 export interface IMerchantStringApiKeysItems {
   createdAt?: string | undefined;
@@ -578,10 +584,11 @@ export type IMerchantStringApiKeysList = Array<IMerchantStringApiKeysItems>;
 export type KycType = "person" | "business" | "both";
 export type StableCoin = "USDC" | "SBC" | "EUROe" | "FXUSD" | "HSUSD" | "CFUSD" | "YPUSD";
 export type DirectVendorSettlement = "brale";
-export type MpcWalletProvider = "metakeep" | "brale";
+export type MpcWalletProvider = "metakeep" | "brale" | "turnkey";
 export interface IMerchantStringSettlementAddressesRecipientAddressesItems {
   info?: unknown | undefined;
   createdAt: string;
+  name?: string | undefined;
   recipient: string;
 }
 export type IMerchantStringSettlementAddressesRecipientAddressesList =
@@ -601,16 +608,31 @@ export interface IMerchantStringSettlementAddresses {
   recipientAddresses?: IMerchantStringSettlementAddressesRecipientAddressesList | undefined;
   verification?: Verification | undefined;
 }
+export type IMerchantUserPasskeyTransportsList = Array<string>;
+export interface IMerchantUserPasskey {
+  credentialId: string;
+  publicKey: string;
+  counter: number;
+  transports?: IMerchantUserPasskeyTransportsList | undefined;
+  aaguid: string;
+  name: string;
+  rpId: string;
+  createdAt: string;
+  lastUsedAt?: string | undefined;
+}
+export type IMerchantUserPasskeysList = Array<IMerchantUserPasskey>;
 export type SsoProvider = "google";
 export interface IMerchantUser {
   email: string;
   password?: string | Redacted.Redacted<string> | undefined;
   scope: MerchantScope;
   secret?: string | Redacted.Redacted<string> | undefined;
+  passkeys?: IMerchantUserPasskeysList | undefined;
   resetNonce?: string | undefined;
   resetNonceUsed?: boolean | undefined;
   ssoProvider?: SsoProvider | undefined;
   ssoId?: string | undefined;
+  mpcSignerId?: string | undefined;
 }
 export type IMerchantStringUsersList = Array<IMerchantUser>;
 export type UboEntryRejectionReasonsList = Array<string>;
@@ -620,7 +642,7 @@ export interface UboEntry {
   vendor: VerificationVendor;
   name?: string | undefined;
   attested?: boolean | undefined;
-  shareToken?: string | undefined;
+  shareToken?: string | Redacted.Redacted<string> | undefined;
   shareTokenStatus?: string | undefined;
   sessionToken?: string | Redacted.Redacted<string> | undefined;
   rejectionReasons?: UboEntryRejectionReasonsList | undefined;
@@ -655,6 +677,11 @@ export interface MerchantGoLiveChecklist {
   applicationSubmittedAt?: string | undefined;
   lockIndustry?: boolean | undefined;
 }
+export interface MerchantKybVendorAccount {
+  vendor?: VerificationVendor | undefined;
+  accountId?: string | undefined;
+  referenceId?: string | undefined;
+}
 export type WebhookSettingsWebhookUrlsList = Array<string>;
 export type WebhookSettingsDisabledWebhookUrlsList = Array<string>;
 export type WebhookVersion = "Legacy" | "Version 1" | "Version 2" | "Version 3";
@@ -673,6 +700,7 @@ export type WebhookEventType =
   | "PIX Expiration"
   | "Payment Authorized"
   | "Payment Expiration"
+  | "Payment Reversed"
   | "Settled"
   | "Wire Initiated"
   | "USDC Payment Received"
@@ -705,6 +733,7 @@ export type WebhookEventType =
   | "Withdraw On Hold"
   | "Payout Account Linked"
   | "Bank Account Name Match Failed"
+  | "Bank Account Status Updated"
   | "Interac PIN"
   | "Seller Blocked"
   | "Refund"
@@ -757,6 +786,7 @@ export type PaymentProcessor =
   | "mock"
   | "shift4"
   | "greenlight"
+  | "netevia"
   | "nmi_direct"
   | "mvb"
   | "fifththird"
@@ -795,6 +825,7 @@ export interface GreenlightMerchantArgs {
   securityKey: string;
   mid: string;
 }
+export type NeteviaMerchantArgs = GreenlightMerchantArgs;
 export interface NuveiV1MerchantArgs {
   merchantId: string;
   merchantSiteId: string;
@@ -820,15 +851,19 @@ export interface HighnoteMerchantSettings {
   /** Network-assigned MID (Visa Field 42), from the approved contract. */
   visaCardAcceptorId?: string | undefined;
   mastercardCardAcceptorId?: string | undefined;
+  /** Only set once this MID has Amex acceptance live at Highnote; without it Amex skips Highnote, since auths on an MID without Amex set up decline. */
+  amexEnabled?: boolean | undefined;
   /** Set when onboardBusiness (the ProductApplication submission) succeeded. A re-run while underwriting is still Pending must not re-submit the application -- Highnote rejects duplicates, which would overwrite a healthy Pending status with an error. */
   applicationSubmittedAt?: string | undefined;
 }
 /** From T, pick a set of properties whose keys are in the union K */
-export interface PickHighnoteMerchantSettingsMerchantAcceptorIdOrVisaCardAcceptorIdOrMastercardCardAcceptorId {
+export interface PickHighnoteMerchantSettingsMerchantAcceptorIdOrVisaCardAcceptorIdOrMastercardCardAcceptorIdOrAmexEnabled {
   merchantAcceptorId?: string | undefined;
   /** Network-assigned MID (Visa Field 42), from the approved contract. */
   visaCardAcceptorId?: string | undefined;
   mastercardCardAcceptorId?: string | undefined;
+  /** Only set once this MID has Amex acceptance live at Highnote; without it Amex skips Highnote, since auths on an MID without Amex set up decline. */
+  amexEnabled?: boolean | undefined;
 }
 export interface PayarcMerchantArgs {
   apiKey: string | Redacted.Redacted<string>;
@@ -1229,11 +1264,12 @@ export interface CardSettings {
   threeDsChallengePreference: ThreeDsChallengePreference;
   enforce3DSWhenProtectionExempt: boolean;
   greenlightMerchantArgs?: GreenlightMerchantArgs | undefined;
+  neteviaMerchantArgs?: GreenlightMerchantArgs | undefined;
   nuveiV1MerchantArgs?: NuveiV1MerchantArgs | undefined;
   crbMerchantArgs?: CrbMerchantSettings | undefined;
   highnoteMerchantArgs?: HighnoteMerchantSettings | undefined;
   highnote2MerchantArgs?:
-    | PickHighnoteMerchantSettingsMerchantAcceptorIdOrVisaCardAcceptorIdOrMastercardCardAcceptorId
+    | PickHighnoteMerchantSettingsMerchantAcceptorIdOrVisaCardAcceptorIdOrMastercardCardAcceptorIdOrAmexEnabled
     | undefined;
   payarcMerchantArgs?: PayarcMerchantArgs | undefined;
   threeDSArgs?: ThreeDSArgs | undefined;
@@ -1352,7 +1388,7 @@ export interface TierSettings {
   enabled: boolean;
 }
 /** Crypto pay-in providers, ordered by the merchant in edit settings (mirrors `CryptoPayoutProvider`). The first provider in the ordered list that supports a chosen chain/token services the payment. */
-export type CryptoPayinProvider = "glide" | "relay" | "flashnet";
+export type CryptoPayinProvider = "glide" | "relay" | "flashnet" | "solana_direct";
 export type CryptoPayInSettingsCryptoPayinProvidersList = Array<CryptoPayinProvider>;
 export interface CryptoPayInSettings {
   stables: TierSettings;
@@ -1371,6 +1407,7 @@ export interface CryptoPayInSettings {
   fixedFee?: Cents | undefined;
   enableStableDepositAddresses?: boolean | undefined;
   inlineCheckout?: boolean | undefined;
+  directSolanaUsdcEnabled?: boolean | undefined;
   /** Cap on the number of simultaneously-active customer pay-in passive deposit addresses for this merchant. Undefined = no cap. Paused addresses don't count against the cap. */
   maxActivePassiveAddresses?: number | undefined;
 }
@@ -1405,6 +1442,8 @@ export interface CashAppSettings {
   merchantEmailNotifications: boolean;
 }
 export type RainCardApplicationStatus =
+  | "notStarted"
+  | "tosNotAccepted"
   | "approved"
   | "pending"
   | "needsInformation"
@@ -1413,6 +1452,71 @@ export type RainCardApplicationStatus =
   | "denied"
   | "locked"
   | "canceled";
+export type CardIssuanceApplicationStatement =
+  | "I accept the E-Sign Consent."
+  | "I accept the Coinflow Card Terms and the Coinflow Spend Cashback Program Terms."
+  | "I accept the Issuer Privacy Policy."
+  | "I certify that the information I have provided is accurate and that I will abide by all the rules and requirements related to my Coinflow Spend Card."
+  | "I acknowledge that applying for the Coinflow Spend Card does not constitute unauthorized solicitation.";
+export type RainCompanyCardsSettingsTermsAcceptedStatementsList =
+  Array<CardIssuanceApplicationStatement>;
+export type USState =
+  | "AL"
+  | "AK"
+  | "AS"
+  | "AZ"
+  | "AR"
+  | "CA"
+  | "CO"
+  | "CT"
+  | "DE"
+  | "DC"
+  | "FL"
+  | "GA"
+  | "GU"
+  | "HI"
+  | "ID"
+  | "IL"
+  | "IN"
+  | "IA"
+  | "KS"
+  | "KY"
+  | "LA"
+  | "ME"
+  | "MD"
+  | "MA"
+  | "MI"
+  | "MN"
+  | "MS"
+  | "MO"
+  | "MT"
+  | "NE"
+  | "NV"
+  | "NH"
+  | "NJ"
+  | "NM"
+  | "NY"
+  | "NC"
+  | "ND"
+  | "MP"
+  | "OH"
+  | "OK"
+  | "OR"
+  | "PA"
+  | "PR"
+  | "RI"
+  | "SC"
+  | "SD"
+  | "TN"
+  | "TX"
+  | "UT"
+  | "VT"
+  | "VA"
+  | "VI"
+  | "WA"
+  | "WV"
+  | "WI"
+  | "WY";
 export type RainContractInfoAdminAddressesList = Array<string>;
 export interface RainAccountDetails {
   beneficiaryName: string;
@@ -1449,6 +1553,10 @@ export interface RainAutoTopUpSettings {
   updatedAt?: string | undefined;
   updatedBy?: string | undefined;
 }
+export interface RainLowBalanceAlert {
+  thresholdUsd: number;
+  armed: boolean;
+}
 export interface RainPendingTopUp {
   amount: number;
   queuedAt: string;
@@ -1476,14 +1584,23 @@ export interface RainCompanyCardsSettings {
   applicationReason?: string | undefined;
   completionLink?: string | undefined;
   submittedAt?: string | undefined;
+  enabledBy?: string | undefined;
+  termsAcceptedAt?: string | undefined;
   termsAcceptedIpAddress?: string | undefined;
   termsAcceptedBy?: string | undefined;
+  termsAcceptedStatements?: RainCompanyCardsSettingsTermsAcceptedStatementsList | undefined;
+  incorporationCountry?: Country | undefined;
+  incorporationState?: USState | undefined;
   lastSyncedAt?: string | undefined;
   contract?: RainContractInfo | undefined;
   autoTopUp?: RainAutoTopUpSettings | undefined;
+  lowBalanceAlert?: RainLowBalanceAlert | undefined;
+  lastAlertedTopUpFailureAt?: string | undefined;
   pendingTopUps?: RainCompanyCardsSettingsPendingTopUpsList | undefined;
   processedSpendTxnIds?: RainCompanyCardsSettingsProcessedSpendTxnIdsList | undefined;
   livenessInquiries?: RainCompanyCardsSettingsLivenessInquiriesList | undefined;
+  /** Overrides the global CoinflowSpendRewardsRateBps for this merchant. */
+  rewardsRateBps?: number | undefined;
 }
 export type PayPalProcessor = "mock" | "paypal";
 export interface PayPalSettings {
@@ -1558,71 +1675,18 @@ export interface VerisoulSettings {
   enabled: boolean;
   riskThresholds: VerisoulRiskThresholds;
 }
-/** Per-merchant chargeback-fight enrollment. This is the only per-merchant dimension of the `shouldFight` flag: when `enabled` is false (or the settings are absent) `shouldFight` is always false for that merchant. The actual match rules (processor + protection decision) live in the global {@link ChargebackFightRuleset }, configured by ops on the Chargeback Ops page. */
-export interface ChargebackFightSettings {
-  /** Master enrollment switch. When false, shouldFight is always false. */
+export interface ChargebackFightVendorSettings {
   enabled: boolean;
 }
+export interface ChargebackFightSettings {
+  enabled: boolean;
+  justt?: ChargebackFightVendorSettings | undefined;
+}
+/** Card BINs declined at checkout before orchestration. Each entry is a 6-8 digit prefix or an inclusive equal-length range (`411100-411199`); see `BlockedBins`. */
+export type IMerchantStringBlockConfigBlockedBinsList = Array<string>;
 export type BlockingRuleScope = "WITHDRAWAL" | "CHECKOUT" | "GLOBAL";
 export type BlockingRuleMethod = "KYC_ADDRESS" | "IP" | "BILLING_ADDRESS" | "GEOLOCATION" | "BIN";
 export type BlockingRuleListMode = "DENY" | "ALLOW";
-export type USState =
-  | "AL"
-  | "AK"
-  | "AS"
-  | "AZ"
-  | "AR"
-  | "CA"
-  | "CO"
-  | "CT"
-  | "DE"
-  | "DC"
-  | "FL"
-  | "GA"
-  | "GU"
-  | "HI"
-  | "ID"
-  | "IL"
-  | "IN"
-  | "IA"
-  | "KS"
-  | "KY"
-  | "LA"
-  | "ME"
-  | "MD"
-  | "MA"
-  | "MI"
-  | "MN"
-  | "MS"
-  | "MO"
-  | "MT"
-  | "NE"
-  | "NV"
-  | "NH"
-  | "NJ"
-  | "NM"
-  | "NY"
-  | "NC"
-  | "ND"
-  | "MP"
-  | "OH"
-  | "OK"
-  | "OR"
-  | "PA"
-  | "PR"
-  | "RI"
-  | "SC"
-  | "SD"
-  | "TN"
-  | "TX"
-  | "UT"
-  | "VT"
-  | "VA"
-  | "VI"
-  | "WA"
-  | "WV"
-  | "WI"
-  | "WY";
 export type IBlockingRuleStatesList = Array<USState>;
 export type IBlockingRuleCountriesList = Array<Country>;
 /** A single geo-blocking rule on a merchant. Multiple rules of the same scope are OR-combined: any matching rule blocks the request. When both DENY and ALLOW rules are configured, DENY rules are evaluated first -- a matching DENY blocks the request even if the user is on a separate ALLOW list. `listMode` controls interpretation (defaults to `DENY`): - `DENY`: the listed countries/states are blocked. - `ALLOW`: ONLY the listed countries/states are permitted; everything else is blocked. A rule may specify `countries` (ISO 3166-1 alpha-2 codes), `states` (US state codes), or both. - `scope: GLOBAL` applies to BOTH withdrawal and checkout flows; only valid with `method: IP` (the only method that makes sense for both flows). - `method: KYC_ADDRESS` is only valid with `scope: WITHDRAWAL`. - `method: BILLING_ADDRESS` is only valid with `scope: CHECKOUT`. - `method: IP` is **strictly** fail-closed in both DENY and ALLOW modes: missing IP, failed lookup, or an unresolvable US state resolved from the IP rejects the withdrawal. Both the resolved country and the resolved state (US-only) are evaluated on every request against the rule's `countries` and `states` lists. Skipped on merchant-initiated payouts where no end-user IP exists (`merchantInitiated: true`). - `method: GEOLOCATION` is a **best-effort, optional** signal and only valid with `scope: WITHDRAWAL`. When the caller supplies a fresh, resolvable `userLocation`, the rule enforces strictly against the block list. When the signal is absent (browser permission denied, merchant did not send coords, stale capture, or reverse-geocode failure), enforcement is skipped -- pair with an `IP` rule for hard real-time enforcement. */
@@ -1648,6 +1712,8 @@ export interface IMerchantStringBlockConfig {
   enableNmiSettlement?: boolean | undefined;
   /** When true, disables wallet balance payments for invoices. Merchants must use checkout. */
   disableInvoiceWalletPayment?: boolean | undefined;
+  /** Card BINs declined at checkout before orchestration. Each entry is a 6-8 digit prefix or an inclusive equal-length range (`411100-411199`); see `BlockedBins`. */
+  blockedBins?: IMerchantStringBlockConfigBlockedBinsList | undefined;
   /** Independent geo-blocking rules for withdrawals vs card checkout, with explicit per-rule enforcement methods (KYC address / IP / billing address). Read via `getBlockingRules` so callers transparently see the legacy `bannedWithdrawalStates` for un-migrated merchants. */
   blockingRules?: IMerchantStringBlockConfigBlockingRulesList | undefined;
   bannedWithdrawalStates?: IMerchantStringBlockConfigBannedWithdrawalStatesList | undefined;
@@ -1680,6 +1746,14 @@ export interface IMerchantStringWithdrawFeePayment {
   paysSwapFees?: boolean | undefined;
   paysWithdrawFees?: boolean | undefined;
 }
+export type CardNameMatchResult =
+  | "match"
+  | "partial_match"
+  | "no_match"
+  | "unverified"
+  | "not_supported";
+/** ANI/MAV results that block push to card. Unset blocks only NoMatch; Match never blocks. */
+export type IMerchantStringAniBlockedResultsList = Array<CardNameMatchResult>;
 export type PayoutProviderOption = "aptpay" | "coinfx" | "checkbook" | "BRAID" | "brale" | "mock";
 export type IMerchantStringBankPayoutProviderList = Array<PayoutProviderOption>;
 export type IbanPayoutProvider = "merge" | "mock" | "ivy" | "conduit";
@@ -1692,83 +1766,13 @@ export type PixPayoutProvider = "avenia" | "brla" | "mock";
 export type IMerchantStringPixPayoutProvidersList = Array<PixPayoutProvider>;
 export type EftPayoutProvider = "checkbook" | "aptpay" | "mock";
 export type IMerchantStringEftPayoutProvidersList = Array<EftPayoutProvider>;
-export type CardPayoutProvider = "aptpay" | "checkbook" | "shift4" | "citcon" | "crb" | "MOCK";
-export type IMerchantStringP2cPayoutProvidersList = Array<CardPayoutProvider>;
-export type ApplePayPayoutProvider = "aptpay" | "MOCK";
-export type VenmoPayoutProvider = "checkbook" | "citcon" | "mock" | "paypal";
-export type IMerchantStringVenmoPayoutProvidersList = Array<VenmoPayoutProvider>;
-export type PayPalPayoutProvider = "checkbook" | "citcon" | "mock" | "paypal";
-export type IMerchantStringPaypalPayoutProvidersList = Array<PayPalPayoutProvider>;
-export type WirePayoutProvider = "MOCK" | "BRAID";
-export type IMerchantStringWirePayoutProviderList = Array<WirePayoutProvider>;
-export type CryptoPayoutProvider = "glide" | "relay" | "direct" | "mock";
-export type IMerchantStringCryptoPayoutProvidersList = Array<CryptoPayoutProvider>;
-export type InteracPayoutProvider = "checkbook" | "mock" | "aptpay";
-export type IMerchantStringInteracPayoutProvidersList = Array<InteracPayoutProvider>;
-export type InteracProcessor = "mock" | "aptpay";
-export interface InteracSettings {
-  rebateBps?: number | undefined;
-  rebateFixed?: Cents | undefined;
-  processor?: InteracProcessor | undefined;
-  feeMode?: FeePayerMode | undefined;
-  fxFeeMode?: FeePayerMode | undefined;
-  fixedFee?: Cents | undefined;
-  feeBps?: number | undefined;
-  minFee?: Cents | undefined;
-  customerEmailNotifications: boolean;
-  merchantEmailNotifications: boolean;
-}
-export type WithdrawSort = "DEFAULT" | "CHEAPEST" | "ORDERED" | "LIMIT_CONSUMPTION";
+export type LocalBankPayoutProvider = "citcon";
+export type PartialRecordLocalRailSpeedLocalBankPayoutProviderArrayNppList =
+  Array<LocalBankPayoutProvider>;
 /** Make all properties in T optional */
-export interface PartialRecordWithdrawSpeedWithdrawSort {
-  asap?: WithdrawSort | undefined;
-  same_day?: WithdrawSort | undefined;
-  standard?: WithdrawSort | undefined;
-  card?: WithdrawSort | undefined;
-  iban?: WithdrawSort | undefined;
-  pix?: WithdrawSort | undefined;
-  eft?: WithdrawSort | undefined;
-  venmo?: WithdrawSort | undefined;
-  paypal?: WithdrawSort | undefined;
-  wire?: WithdrawSort | undefined;
-  interac?: WithdrawSort | undefined;
-  swift?: WithdrawSort | undefined;
-  crypto?: WithdrawSort | undefined;
+export interface PartialRecordLocalRailSpeedLocalBankPayoutProviderArray {
+  npp?: PartialRecordLocalRailSpeedLocalBankPayoutProviderArrayNppList | undefined;
 }
-export type IMerchantStringWithdrawRulesList = Array<string>;
-export type IMerchantStringFirstPartyPayoutOverridesWirePayoutProviderList =
-  Array<WirePayoutProvider>;
-export type IMerchantStringFirstPartyPayoutOverridesBankPayoutProviderList =
-  Array<PayoutProviderOption>;
-export interface IMerchantStringFirstPartyPayoutOverrides {
-  interacPayoutProvider?: InteracPayoutProvider | undefined;
-  wirePayoutProvider?: IMerchantStringFirstPartyPayoutOverridesWirePayoutProviderList | undefined;
-  paypalPayoutProvider?: PayPalPayoutProvider | undefined;
-  venmoPayoutProvider?: VenmoPayoutProvider | undefined;
-  appleP2cPayoutProvider?: ApplePayPayoutProvider | undefined;
-  globalP2cPayoutProvider?: CardPayoutProvider | undefined;
-  p2cPayoutProvider?: CardPayoutProvider | undefined;
-  eftPayoutProvider?: EftPayoutProvider | undefined;
-  pixPayoutProvider?: PixPayoutProvider | undefined;
-  rtpPayoutProvider?: RtpPayoutProvider | undefined;
-  ibanPayoutProvider?: IbanPayoutProvider | undefined;
-  bankPayoutProvider?: IMerchantStringFirstPartyPayoutOverridesBankPayoutProviderList | undefined;
-}
-export type OnboardingVersion = "legacy" | "sdd" | "global";
-export type OnboardingStepState = "blocked" | "action_required" | "in_review" | "complete";
-/** Make all properties in T optional */
-export interface PartialRecordOnboardingStepKeyOnboardingStepState {
-  profile?: OnboardingStepState | undefined;
-  corporate_structure?: OnboardingStepState | undefined;
-  verification?: OnboardingStepState | undefined;
-  questions?: OnboardingStepState | undefined;
-  terms?: OnboardingStepState | undefined;
-  application?: OnboardingStepState | undefined;
-  wallet?: OnboardingStepState | undefined;
-  bank_account?: OnboardingStepState | undefined;
-}
-export type SettlementLocations = "circle" | "brale" | "paper" | "brale_youpay" | "bastion";
-export type IMerchantStringWhitelistedAncestorUrlsList = Array<string>;
 /** Make all properties in T optional */
 export interface PartialRecordCurrencyNumber {
   USD?: number | undefined;
@@ -1928,6 +1932,85 @@ export interface PartialRecordCurrencyNumber {
   SSP?: number | undefined;
   VES?: number | undefined;
 }
+export type CardPayoutProvider = "aptpay" | "checkbook" | "shift4" | "citcon" | "crb" | "MOCK";
+export type IMerchantStringP2cPayoutProvidersList = Array<CardPayoutProvider>;
+export type ApplePayPayoutProvider = "aptpay" | "MOCK";
+export type VenmoPayoutProvider = "checkbook" | "citcon" | "mock" | "paypal";
+export type IMerchantStringVenmoPayoutProvidersList = Array<VenmoPayoutProvider>;
+export type PayPalPayoutProvider = "checkbook" | "citcon" | "mock" | "paypal";
+export type IMerchantStringPaypalPayoutProvidersList = Array<PayPalPayoutProvider>;
+export type WirePayoutProvider = "MOCK" | "BRAID";
+export type IMerchantStringWirePayoutProviderList = Array<WirePayoutProvider>;
+export type CryptoPayoutProvider = "glide" | "relay" | "direct" | "mock";
+export type IMerchantStringCryptoPayoutProvidersList = Array<CryptoPayoutProvider>;
+export type InteracPayoutProvider = "checkbook" | "mock" | "aptpay";
+export type IMerchantStringInteracPayoutProvidersList = Array<InteracPayoutProvider>;
+export type InteracProcessor = "mock" | "aptpay";
+export interface InteracSettings {
+  rebateBps?: number | undefined;
+  rebateFixed?: Cents | undefined;
+  processor?: InteracProcessor | undefined;
+  feeMode?: FeePayerMode | undefined;
+  fxFeeMode?: FeePayerMode | undefined;
+  fixedFee?: Cents | undefined;
+  feeBps?: number | undefined;
+  minFee?: Cents | undefined;
+  customerEmailNotifications: boolean;
+  merchantEmailNotifications: boolean;
+}
+export type WithdrawSort = "DEFAULT" | "CHEAPEST" | "ORDERED" | "LIMIT_CONSUMPTION";
+/** Make all properties in T optional */
+export interface PartialRecordWithdrawSpeedWithdrawSort {
+  asap?: WithdrawSort | undefined;
+  same_day?: WithdrawSort | undefined;
+  standard?: WithdrawSort | undefined;
+  card?: WithdrawSort | undefined;
+  iban?: WithdrawSort | undefined;
+  pix?: WithdrawSort | undefined;
+  eft?: WithdrawSort | undefined;
+  venmo?: WithdrawSort | undefined;
+  paypal?: WithdrawSort | undefined;
+  wire?: WithdrawSort | undefined;
+  interac?: WithdrawSort | undefined;
+  swift?: WithdrawSort | undefined;
+  npp?: WithdrawSort | undefined;
+  crypto?: WithdrawSort | undefined;
+}
+export type IMerchantStringWithdrawRulesList = Array<string>;
+export type IMerchantStringFirstPartyPayoutOverridesWirePayoutProviderList =
+  Array<WirePayoutProvider>;
+export type IMerchantStringFirstPartyPayoutOverridesBankPayoutProviderList =
+  Array<PayoutProviderOption>;
+export interface IMerchantStringFirstPartyPayoutOverrides {
+  interacPayoutProvider?: InteracPayoutProvider | undefined;
+  wirePayoutProvider?: IMerchantStringFirstPartyPayoutOverridesWirePayoutProviderList | undefined;
+  paypalPayoutProvider?: PayPalPayoutProvider | undefined;
+  venmoPayoutProvider?: VenmoPayoutProvider | undefined;
+  appleP2cPayoutProvider?: ApplePayPayoutProvider | undefined;
+  globalP2cPayoutProvider?: CardPayoutProvider | undefined;
+  p2cPayoutProvider?: CardPayoutProvider | undefined;
+  eftPayoutProvider?: EftPayoutProvider | undefined;
+  pixPayoutProvider?: PixPayoutProvider | undefined;
+  rtpPayoutProvider?: RtpPayoutProvider | undefined;
+  ibanPayoutProvider?: IbanPayoutProvider | undefined;
+  bankPayoutProvider?: IMerchantStringFirstPartyPayoutOverridesBankPayoutProviderList | undefined;
+}
+export type OnboardingVersion = "legacy" | "sdd" | "global";
+export type OnboardingStepState = "blocked" | "action_required" | "in_review" | "complete";
+/** Make all properties in T optional */
+export interface PartialRecordOnboardingStepKeyOnboardingStepState {
+  profile?: OnboardingStepState | undefined;
+  corporate_structure?: OnboardingStepState | undefined;
+  verification?: OnboardingStepState | undefined;
+  questions?: OnboardingStepState | undefined;
+  terms?: OnboardingStepState | undefined;
+  application?: OnboardingStepState | undefined;
+  wallet?: OnboardingStepState | undefined;
+  bank_account?: OnboardingStepState | undefined;
+}
+export type SettlementLocations = "circle" | "brale" | "paper" | "brale_youpay" | "bastion";
+export type IMerchantStringWhitelistedAncestorUrlsList = Array<string>;
+export type DuplicateWithdrawerPolicy = "allow_all" | "block_blocked" | "block_all";
 export type BlockedLevel = "Unverified" | "Suspended";
 export interface BlockedStatus {
   level: BlockedLevel;
@@ -1994,6 +2077,10 @@ export interface VendorSettingsKoard {
   apiKey?: string | Redacted.Redacted<string> | undefined;
   accountId: string;
 }
+export interface VendorSettingsTurnkey {
+  signerTagId?: string | undefined;
+  organizationId: string;
+}
 export interface VendorSettingsPaze {
   name: string;
   profileId?: string | undefined;
@@ -2019,12 +2106,48 @@ export interface VendorSettings {
   conduit?: ConduitSettings | undefined;
   paypal?: PayPalVendorSettings | undefined;
   koard?: VendorSettingsKoard | undefined;
+  turnkey?: VendorSettingsTurnkey | undefined;
   paze?: VendorSettingsPaze | undefined;
   justtSettings?: JusttSettings | undefined;
   verisoul?: VerisoulVendorSettings | undefined;
 }
+export type MpcMigrationStatus = "initial" | "setup" | "transfer" | "complete" | "failed";
+export interface MpcMigrationTransfer {
+  stableCoin: StableCoin;
+  amount?: Cents | undefined;
+  transferredAt?: string | undefined;
+  failedAt?: string | undefined;
+  reason?: string | undefined;
+}
+export type MpcMigrationTransfersList = Array<MpcMigrationTransfer>;
+export type EditorType = "Coinflow" | "Merchant" | "System" | "Isv";
+export interface MerchantEditor {
+  editor: string;
+  editorType: EditorType;
+  /** `merchantId` of the ISV whose credentials made the change, for an ISV write or an embed session. May be a grandparent of the merchant changed. */
+  parentMerchantId?: string | undefined;
+  /** `publicUuid` of the API key the change was made with. */
+  apiKeyId?: string | undefined;
+  /** A Coinflow admin acting through merchant impersonation. */
+  impersonated?: boolean | undefined;
+  ipAddress: string;
+  userAgent?: string | undefined;
+}
+export interface MpcMigration {
+  status: MpcMigrationStatus;
+  priorAddress: string;
+  priorProvider: MpcWalletProvider;
+  newAddress?: string | undefined;
+  newProvider: MpcWalletProvider;
+  transfers?: MpcMigrationTransfersList | undefined;
+  completedAt?: string | undefined;
+  reason?: string | undefined;
+  /** Email of the dashboard user given signer access to the new Turnkey wallet */
+  grantAccessTo?: string | undefined;
+  startedBy?: MerchantEditor | undefined;
+}
 export interface MerchantBankSettlementOptions {
-  token: string;
+  token: string | Redacted.Redacted<string>;
   minRemainingBalance: Cents;
   useWire?: boolean | undefined;
 }
@@ -2101,6 +2224,8 @@ export interface IMerchantStringRiskControls {
 export interface MerchantSsoSettings {
   requireSso: boolean;
 }
+/** IPs/CIDRs allowed to use merchant dashboard sessions. Empty or unset means no restriction. */
+export type IMerchantStringDashboardAllowedIpsList = Array<string>;
 /** The zones a merchant can save as their statement timezone. */
 export type StatementTimezone =
   | "UTC"
@@ -2133,7 +2258,7 @@ export interface LinkedBankAccount {
   accountNumber: string;
   accountType: LinkedBankAccountAccountType;
   institutionName?: string | undefined;
-  plaidAccessToken: string;
+  plaidAccessToken: string | Redacted.Redacted<string>;
   plaidAccountId: string;
 }
 export interface IMerchantStringProcessing {
@@ -2158,7 +2283,7 @@ export interface IMerchantString {
   apiKey: string | Redacted.Redacted<string>;
   webhookValidationKey?: string | undefined;
   nmiWebhookValidationKey?: string | undefined;
-  nmiApiKey?: string | undefined;
+  nmiApiKey?: string | Redacted.Redacted<string> | undefined;
   apiKeys: IMerchantStringApiKeysList;
   kycType: KycType;
   settlementToken: StableCoin;
@@ -2167,6 +2292,7 @@ export interface IMerchantString {
   ubos: IMerchantStringUbosList;
   goLiveChecklist: MerchantGoLiveChecklist;
   documentRegistrySyncedAt?: string | undefined;
+  kybVendorAccount?: MerchantKybVendorAccount | undefined;
   webhookSettings?: WebhookSettings | undefined;
   cardSettings: CardSettings;
   achSettings: ACHSettings;
@@ -2199,6 +2325,8 @@ export interface IMerchantString {
   withdrawFeePayment?: IMerchantStringWithdrawFeePayment | undefined;
   pushToCardEnabled: boolean;
   requireAniCheck: boolean;
+  /** ANI/MAV results that block push to card. Unset blocks only NoMatch; Match never blocks. */
+  aniBlockedResults?: IMerchantStringAniBlockedResultsList | undefined;
   /** Opts AptPay push to card into credit cards; other providers stay debit-only. */
   allowCreditForPushToCard?: boolean | undefined;
   bankPayoutProvider?: IMerchantStringBankPayoutProviderList | undefined;
@@ -2210,6 +2338,8 @@ export interface IMerchantString {
   pixPayoutProviders?: IMerchantStringPixPayoutProvidersList | undefined;
   pixPayoutProvider?: PixPayoutProvider | undefined;
   eftPayoutProviders?: IMerchantStringEftPayoutProvidersList | undefined;
+  localRailPayoutProviders?: PartialRecordLocalRailSpeedLocalBankPayoutProviderArray | undefined;
+  payoutFxMarkupBps?: PartialRecordCurrencyNumber | undefined;
   eftPayoutProvider?: EftPayoutProvider | undefined;
   p2cPayoutProviders?: IMerchantStringP2cPayoutProvidersList | undefined;
   p2cPayoutProvider?: CardPayoutProvider | undefined;
@@ -2230,12 +2360,17 @@ export interface IMerchantString {
   firstPartyPayoutOverrides?: IMerchantStringFirstPartyPayoutOverrides | undefined;
   maxTransactionAmount?: Cents | undefined;
   minTransactionAmount?: Cents | undefined;
+  /** Sandbox-only per-purchase cap; when unset, the SandboxPurchaseLimitCents platform config applies. */
+  sandboxPurchaseLimit?: Cents | null | undefined;
   refundBalanceLimit: Cents;
   parent?: string | undefined;
   /** Set on a parent: lets its submerchants' customers inherit each other's fraud-control overrides. */
   inheritCustomerSettingsAcrossSubmerchants?: boolean | undefined;
+  isIsv?: boolean | undefined;
   onboardingVersion?: OnboardingVersion | undefined;
   childDefaultOnboardingVersion?: OnboardingVersion | null | undefined;
+  /** Blueprint chosen at creation; seeds the onboarding profile in place of ISV defaults. */
+  profileBlueprintId?: string | undefined;
   onboardingRequirementsRevision?: number | undefined;
   onboardingStepStates?: PartialRecordOnboardingStepKeyOnboardingStepState | undefined;
   creditSeed: string;
@@ -2245,6 +2380,7 @@ export interface IMerchantString {
   externalVerificationLinks?: boolean | undefined;
   whitelistedAncestorUrls?: IMerchantStringWhitelistedAncestorUrlsList | undefined;
   banDuplicateAccounts?: boolean | undefined;
+  duplicateWithdrawerPolicy?: DuplicateWithdrawerPolicy | undefined;
   fxFees?: PartialRecordCurrencyNumber | undefined;
   blocked?: BlockedStatus | undefined;
   dealOwnerAdminId?: string | undefined;
@@ -2253,10 +2389,13 @@ export interface IMerchantString {
   attioDealRecordId?: string | undefined;
   crmSyncedAt?: string | undefined;
   vendorSettings?: VendorSettings | undefined;
+  mpcMigration?: MpcMigration | undefined;
   generatedDescription?: string | undefined;
   bankSettlementOptions?: MerchantBankSettlementOptions | undefined;
   allowAttestedKyc?: boolean | undefined;
   attestedKycSsnNotRequired?: boolean | undefined;
+  /** Attested KYC registrations must carry overallResult and kycEvidence, and the end user's ID front must already be uploaded. */
+  attestedKycEvidenceRequired?: boolean | undefined;
   allowAccountSharing?: boolean | undefined;
   personaKycShareTokenTemplate?: string | undefined;
   /** Per-country Persona inquiry templates that replace the platform default template for this merchant's users from that country. */
@@ -2278,6 +2417,8 @@ export interface IMerchantString {
   riskControls?: IMerchantStringRiskControls | undefined;
   acceptedToS?: boolean | undefined;
   ssoSettings?: MerchantSsoSettings | undefined;
+  /** IPs/CIDRs allowed to use merchant dashboard sessions. Empty or unset means no restriction. */
+  dashboardAllowedIps?: IMerchantStringDashboardAllowedIpsList | undefined;
   chargebackFeeCents?: number | undefined;
   /** Opt in to daily statements. Beta-gated per merchant rather than fleet-wide: `wallet_movements` sorts on `tokenAccount` and partitions by month, so a daily query prunes to the same partition a monthly one does and costs about the same -- fleet-wide daily is ~30x today's warehouse load until a per-day rollup exists. */
   dailyStatementsEnabled?: boolean | undefined;
@@ -2295,7 +2436,6 @@ export interface IMerchantString {
   disableForgotPassword?: boolean | undefined;
   mcc?: string | undefined;
   processing?: IMerchantStringProcessing | undefined;
-  experimentalTempoV2Credits?: boolean | undefined;
   createdAt?: string | undefined;
   updatedAt?: string | undefined;
 }
@@ -2309,7 +2449,7 @@ export type Funding = "credit" | "debit" | "prepaid";
 export interface ICardAccountWithExpiry {
   last4: string;
   isDeleted?: boolean | undefined;
-  token: string;
+  token: string | Redacted.Redacted<string>;
   type: CardType;
   disbursementStatus: DisbursementStatus;
   currency?: Currency | undefined;
@@ -2332,7 +2472,7 @@ export interface SerializedBankAccount {
   statementFileKey?: string | undefined;
   statementUploadedAt?: string | undefined;
   alias: string;
-  token: string;
+  token: string | Redacted.Redacted<string>;
   reference: string;
   routingNumber?: string | undefined;
   wireRoutingNumber?: string | undefined;
@@ -2363,7 +2503,7 @@ export interface PickIIbanAccountExcludeKeyofIIbanAccountVendorData {
   statementFileKey?: string | undefined;
   statementUploadedAt?: string | undefined;
   alias: string;
-  token: string;
+  token: string | Redacted.Redacted<string>;
   reference: string;
   sortCode: string;
   bic?: string | undefined;
@@ -2372,12 +2512,15 @@ export type PickICustomerWithAccountsExcludeKeyofICustomerWithAccountsFraudContr
   Array<PickIIbanAccountExcludeKeyofIIbanAccountVendorData>;
 export type PickICustomerWithAccountsExcludeKeyofICustomerWithAccountsFraudControlFieldsFasterPaymentsList =
   Array<PickIIbanAccountExcludeKeyofIIbanAccountVendorData>;
+/** Active PayPal accounts, most recently linked first. */
+export type PickICustomerWithAccountsExcludeKeyofICustomerWithAccountsFraudControlFieldsPaypalsList =
+  Array<CustomerPayPalAccount>;
 export type PickIInteracExcludeKeyofIInteracVendorDataType = "interac";
 /** From T, pick a set of properties whose keys are in the union K */
 export interface PickIInteracExcludeKeyofIInteracVendorData {
   isDeleted?: boolean | undefined;
   alias: string;
-  token: string;
+  token: string | Redacted.Redacted<string>;
   type: PickIInteracExcludeKeyofIInteracVendorDataType;
 }
 export type PickICustomerWithAccountsExcludeKeyofICustomerWithAccountsFraudControlFieldsInteracsList =
@@ -2386,13 +2529,13 @@ export type IMobileAccountWithExpiryType = "mobile";
 export type IMobileAccountWithExpiryRetiredTokensList = Array<string>;
 export interface IMobileAccountWithExpiry {
   alias: string;
-  token: string;
+  token: string | Redacted.Redacted<string>;
   type: IMobileAccountWithExpiryType;
   disbursementStatus?: DisbursementStatus | undefined;
   currency?: Currency | undefined;
   retiredTokens?: IMobileAccountWithExpiryRetiredTokensList | undefined;
-  genus: MobileGenus;
   deletedAt?: string | undefined;
+  genus: MobileGenus;
   hasAddress: boolean;
   expMonth?: string | undefined;
   expYear?: string | undefined;
@@ -2413,6 +2556,8 @@ export interface PickICustomerWithAccountsExcludeKeyofICustomerWithAccountsFraud
   bankAccounts: PickICustomerWithAccountsExcludeKeyofICustomerWithAccountsFraudControlFieldsBankAccountsList;
   sepas: PickICustomerWithAccountsExcludeKeyofICustomerWithAccountsFraudControlFieldsSepasList;
   fasterPayments: PickICustomerWithAccountsExcludeKeyofICustomerWithAccountsFraudControlFieldsFasterPaymentsList;
+  /** Active PayPal accounts, most recently linked first. */
+  paypals: PickICustomerWithAccountsExcludeKeyofICustomerWithAccountsFraudControlFieldsPaypalsList;
   interacs: PickICustomerWithAccountsExcludeKeyofICustomerWithAccountsFraudControlFieldsInteracsList;
   mobiles?:
     | PickICustomerWithAccountsExcludeKeyofICustomerWithAccountsFraudControlFieldsMobilesList
@@ -2606,6 +2751,31 @@ export type CustomersGetHistoryResponse200HistoryList = Array<PaymentHistory>;
 export interface CustomersGetHistoryResponse200 {
   history: CustomersGetHistoryResponse200HistoryList;
 }
+export interface AdditionalVerification {
+  name: string;
+  link: string;
+  reference: string;
+  vendor: VerificationVendor;
+  sessionToken?: string | Redacted.Redacted<string> | undefined;
+}
+/** Additional links which can be hosted in an iframe or redirect the user to complete verification. */
+export type VerificationRequiredResponseAdditionalVerificationLinksList =
+  Array<AdditionalVerification>;
+/** List of reasons as to why the verification was rejected. */
+export type VerificationRequiredResponseRejectionReasonsList = Array<string>;
+export interface VerificationRequiredResponse {
+  verification: Verification;
+  /** Link which can be hosted in an iframe or redirect the user to complete verification. */
+  verificationLink?: string | undefined;
+  /** Link where the user will be redirected to upon successful verification. */
+  redirectLink?: string | undefined;
+  /** Additional links which can be hosted in an iframe or redirect the user to complete verification. */
+  additionalVerificationLinks?:
+    | VerificationRequiredResponseAdditionalVerificationLinksList
+    | undefined;
+  /** List of reasons as to why the verification was rejected. */
+  rejectionReasons?: VerificationRequiredResponseRejectionReasonsList | undefined;
+}
 export type AddBankAccountError = CoinflowOpError;
 /** Add Bank Account Adds a bank account for a given customer */
 export const addBankAccount: API.OperationMethod<
@@ -2614,9 +2784,10 @@ export const addBankAccount: API.OperationMethod<
   AddBankAccountError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<AddBankAccountRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<AddBankAccountResponse>,
-  errors: [UnknownCoinflowError],
+  input: __S(256, __c8, 0) as any as S.Schema<AddBankAccountRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<AddBankAccountResponse>,
+  errors: [],
+  serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2631,9 +2802,10 @@ export const addIban: API.OperationMethod<
   AddIbanError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(161, __c10, 1) as any as S.Schema<AddIbanRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<AddIbanResponse>,
-  errors: [UnknownCoinflowError],
+  input: __S(321, __c10, 1) as any as S.Schema<AddIbanRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<AddIbanResponse>,
+  errors: [],
+  serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2641,16 +2813,17 @@ export const addIban: API.OperationMethod<
 }));
 
 export type CheckPlaidError = CoinflowOpError;
-/** Bank Account Status Check Checks whether a customer's linked bank account is still active and valid. Returns a normalized status (`active`, `removed`, `login_required`, or `error`) that merchants can use to gate transaction attempts before submission. */
+/** Bank Account Status Check Checks whether a customer's linked bank account is still active and valid. Returns a normalized status (`active`, `removed`, `login_required`, or `error`) that merchants can use to gate transaction attempts before submission. Instead of polling this endpoint, you can subscribe to the `Bank Account Status Updated` webhook, which is sent whenever a linked bank account's status changes. */
 export const checkPlaid: API.OperationMethod<
   CheckPlaidRequest,
   CheckPlaidResponse,
   CheckPlaidError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(178, __c11, 2) as any as S.Schema<CheckPlaidRequest>,
-  output: __S(182, __c11, 6) as any as S.Schema<CheckPlaidResponse>,
-  errors: [UnknownCoinflowError],
+  input: __S(354, __c11, 2) as any as S.Schema<CheckPlaidRequest>,
+  output: __S(358, __c11, 6) as any as S.Schema<CheckPlaidResponse>,
+  errors: [],
+  serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2665,9 +2838,10 @@ export const createCardForCustomer: API.OperationMethod<
   CreateCardForCustomerError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(193, __c12, 1) as any as S.Schema<CreateCardForCustomerRequest>,
-  output: __S(222, __c13, 14) as any as S.Schema<GetCustomerResponse>,
-  errors: [UnknownCoinflowError],
+  input: __S(385, __c12, 1) as any as S.Schema<CreateCardForCustomerRequest>,
+  output: __S(432, __c13, 16) as any as S.Schema<GetCustomerResponse>,
+  errors: [],
+  serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2682,9 +2856,10 @@ export const createCustomer: API.OperationMethod<
   CreateCustomerError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<CreateCustomerRequest>,
-  output: __S(222, __c13, 14) as any as S.Schema<GetCustomerResponse>,
-  errors: [UnknownCoinflowError],
+  input: __S(448, __c14, 0) as any as S.Schema<CreateCustomerRequest>,
+  output: __S(432, __c13, 16) as any as S.Schema<GetCustomerResponse>,
+  errors: [],
+  serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2699,9 +2874,10 @@ export const deleteBankAccount: API.OperationMethod<
   DeleteBankAccountError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<DeleteBankAccountRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<DeleteBankAccountResponse>,
-  errors: [UnknownCoinflowError],
+  input: __S(480, __c15, 0) as any as S.Schema<DeleteBankAccountRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<DeleteBankAccountResponse>,
+  errors: [],
+  serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2716,9 +2892,10 @@ export const deleteCard: API.OperationMethod<
   DeleteCardError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<DeleteCardRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<DeleteCardResponse>,
-  errors: [UnknownCoinflowError],
+  input: __S(512, __c16, 0) as any as S.Schema<DeleteCardRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<DeleteCardResponse>,
+  errors: [],
+  serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2733,9 +2910,10 @@ export const deleteIban: API.OperationMethod<
   DeleteIbanError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<DeleteIbanRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<DeleteIbanResponse>,
-  errors: [UnknownCoinflowError],
+  input: __S(544, __c17, 0) as any as S.Schema<DeleteIbanRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<DeleteIbanResponse>,
+  errors: [],
+  serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2751,8 +2929,9 @@ export const deleteInterac: API.OperationMethod<
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DeleteInteracRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<DeleteInteracResponse>,
-  errors: [UnknownCoinflowError],
+  output: __S(288, __c9, 0) as any as S.Schema<DeleteInteracResponse>,
+  errors: [],
+  serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2767,9 +2946,10 @@ export const deletePaypal: API.OperationMethod<
   DeletePaypalError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<DeletePaypalRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<DeletePaypalResponse>,
-  errors: [UnknownCoinflowError],
+  input: __S(32, __c1, 0) as any as S.Schema<DeletePaypalRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<DeletePaypalResponse>,
+  errors: [],
+  serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2784,9 +2964,10 @@ export const deleteVenmo: API.OperationMethod<
   DeleteVenmoError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<DeleteVenmoRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<DeleteVenmoResponse>,
-  errors: [UnknownCoinflowError],
+  input: __S(64, __c2, 0) as any as S.Schema<DeleteVenmoRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<DeleteVenmoResponse>,
+  errors: [],
+  serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2801,9 +2982,10 @@ export const getCheckoutBalances: API.OperationMethod<
   GetCheckoutBalancesError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(49, __c3, 1) as any as S.Schema<GetCheckoutBalancesRequest>,
-  output: __S(50, __c3, 2) as any as S.Schema<CustomerBalances>,
-  errors: [UnknownCoinflowError],
+  input: __S(97, __c3, 1) as any as S.Schema<GetCheckoutBalancesRequest>,
+  output: __S(98, __c3, 2) as any as S.Schema<CustomerBalances>,
+  errors: [],
+  serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2818,9 +3000,10 @@ export const getCustomer: API.OperationMethod<
   GetCustomerError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<GetCustomerRequest>,
-  output: __S(222, __c13, 14) as any as S.Schema<GetCustomerResponse>,
-  errors: [PreconditionFailed, VerificationRequired, UnknownCoinflowError],
+  input: __S(128, __c4, 0) as any as S.Schema<GetCustomerRequest>,
+  output: __S(432, __c13, 16) as any as S.Schema<GetCustomerResponse>,
+  errors: [PreconditionFailed, VerificationRequired],
+  serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2835,9 +3018,10 @@ export const getCustomerPaymentById: API.OperationMethod<
   GetCustomerPaymentByIdError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<GetCustomerPaymentByIdRequest>,
-  output: __S(81, __c5, 1) as any as S.Schema<CustomersGetCustomerPaymentByIdResponse200>,
-  errors: [UnknownCoinflowError],
+  input: __S(160, __c5, 0) as any as S.Schema<GetCustomerPaymentByIdRequest>,
+  output: __S(161, __c5, 1) as any as S.Schema<CustomersGetCustomerPaymentByIdResponse200>,
+  errors: [],
+  serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2852,9 +3036,10 @@ export const getHistory: API.OperationMethod<
   GetHistoryError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<GetHistoryRequest>,
-  output: __S(114, __c7, 2) as any as S.Schema<CustomersGetHistoryResponse200>,
-  errors: [UnknownCoinflowError],
+  input: __S(224, __c7, 0) as any as S.Schema<GetHistoryRequest>,
+  output: __S(226, __c7, 2) as any as S.Schema<CustomersGetHistoryResponse200>,
+  errors: [],
+  serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2927,8 +3112,8 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          credits: __S(48, __c3, 0),
-          usdc: __S(48, __c3, 0),
+          credits: __S(96, __c3, 0),
+          usdc: __S(96, __c3, 0),
         }),
       ).annotate({ identifier: "CustomerBalances" });
   }
@@ -2961,7 +3146,7 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          payment: __S(100, __c6, 4),
+          payment: __S(196, __c6, 4),
         }),
       ).annotate({ identifier: "CustomersGetCustomerPaymentByIdResponse200" });
   }
@@ -2978,27 +3163,27 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          subtotal: __S(96, __c6, 0),
-          creditCardFees: __S(96, __c6, 0),
-          chargebackProtectionFees: __S(96, __c6, 0),
-          gasFees: __S(96, __c6, 0),
-          fxFees: __S(96, __c6, 0),
-          networkFees: S.optional(__S(96, __c6, 0)),
-          payInFees: S.optional(__S(96, __c6, 0)),
-          total: __S(96, __c6, 0),
-          reserve: S.optional(__S(96, __c6, 0)),
-          merchantPaidCreditCardFees: S.optional(__S(96, __c6, 0)),
-          merchantPaidChargebackProtectionFees: S.optional(__S(96, __c6, 0)),
-          merchantPaidGasFees: S.optional(__S(96, __c6, 0)),
-          merchantPaidFxFees: S.optional(__S(96, __c6, 0)),
-          merchantPaidNetworkFees: S.optional(__S(96, __c6, 0)),
-          invoicedCreditCardFees: S.optional(__S(96, __c6, 0)),
-          invoicedChargebackProtectionFees: S.optional(__S(96, __c6, 0)),
-          invoicedGasFees: S.optional(__S(96, __c6, 0)),
-          invoicedFxFees: S.optional(__S(96, __c6, 0)),
-          invoicedNetworkFees: S.optional(__S(96, __c6, 0)),
-          rebate: S.optional(__S(96, __c6, 0)),
-          invoicedRebate: S.optional(__S(96, __c6, 0)),
+          subtotal: __S(192, __c6, 0),
+          creditCardFees: __S(192, __c6, 0),
+          chargebackProtectionFees: __S(192, __c6, 0),
+          gasFees: __S(192, __c6, 0),
+          fxFees: __S(192, __c6, 0),
+          networkFees: S.optional(__S(192, __c6, 0)),
+          payInFees: S.optional(__S(192, __c6, 0)),
+          total: __S(192, __c6, 0),
+          reserve: S.optional(__S(192, __c6, 0)),
+          merchantPaidCreditCardFees: S.optional(__S(192, __c6, 0)),
+          merchantPaidChargebackProtectionFees: S.optional(__S(192, __c6, 0)),
+          merchantPaidGasFees: S.optional(__S(192, __c6, 0)),
+          merchantPaidFxFees: S.optional(__S(192, __c6, 0)),
+          merchantPaidNetworkFees: S.optional(__S(192, __c6, 0)),
+          invoicedCreditCardFees: S.optional(__S(192, __c6, 0)),
+          invoicedChargebackProtectionFees: S.optional(__S(192, __c6, 0)),
+          invoicedGasFees: S.optional(__S(192, __c6, 0)),
+          invoicedFxFees: S.optional(__S(192, __c6, 0)),
+          invoicedNetworkFees: S.optional(__S(192, __c6, 0)),
+          rebate: S.optional(__S(192, __c6, 0)),
+          invoicedRebate: S.optional(__S(192, __c6, 0)),
         }),
       ).annotate({ identifier: "TotalsResponse" });
     case 2:
@@ -3031,12 +3216,12 @@ function __c6(j: number): any {
         S.Struct({
           paymentId: S.String,
           merchant: S.String,
-          totals: __S(97, __c6, 1),
+          totals: __S(193, __c6, 1),
           createdAt: S.String,
           status: S.String,
           signature: S.optional(S.String),
-          subscription: S.optional(__S(98, __c6, 2)),
-          crypto: S.optional(__S(99, __c6, 3)),
+          subscription: S.optional(__S(194, __c6, 2)),
+          crypto: S.optional(__S(195, __c6, 3)),
         }),
       ).annotate({ identifier: "PaymentHistory" });
   }
@@ -3054,11 +3239,11 @@ function __c7(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/customer/history", code: 200 })),
       ).annotate({ identifier: "GetHistoryRequest" });
     case 1:
-      return S.Array(__S(100, __c6, 4));
+      return S.Array(__S(196, __c6, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          history: __S(113, __c7, 1),
+          history: __S(225, __c7, 1),
         }),
       ).annotate({ identifier: "CustomersGetHistoryResponse200" });
   }
@@ -3078,12 +3263,13 @@ function __c8(j: number): any {
           alias: S.String,
           type: S.String,
           routingNumber: S.String,
-          plaidAccessToken: S.optional(S.String),
+          plaidAccessToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           lastName: S.String,
           address1: S.String,
           address2: S.optional(S.String),
           account_number: S.String,
           businessName: S.optional(S.String),
+          plaidItemId: S.optional(S.String),
           plaidAccountType: S.optional(S.String),
           plaidAccountSubtype: S.optional(S.String),
           authWallet: S.String.pipe(T.Header("x-coinflow-auth-wallet")),
@@ -3119,7 +3305,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           merchantId: S.String,
-          data: __S(160, __c10, 0),
+          data: __S(320, __c10, 0),
           authSessionKey: S.String.pipe(
             T.Header("x-coinflow-auth-session-key"),
             T.SensitiveValue({}),
@@ -3133,18 +3319,18 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          bankAccountToken: S.optional(S.String),
+          bankAccountToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           customerId: S.String,
         }),
       ).annotate({
         identifier: "CustomerPlaidCheckPostRequestBodyContentApplicationJsonSchemaAccountsItems",
       });
     case 1:
-      return S.Array(__S(176, __c11, 0));
+      return S.Array(__S(352, __c11, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          accounts: __S(177, __c11, 1),
+          accounts: __S(353, __c11, 1),
         }).pipe(T.Http({ method: "POST", uri: "/customer/plaid-check", code: 200 })),
       ).annotate({ identifier: "CheckPlaidRequest" });
     case 3:
@@ -3163,17 +3349,17 @@ function __c11(j: number): any {
           status: S.String,
           errorCode: S.optional(S.String),
           errorMessage: S.optional(S.String),
-          balance: S.optional(S.NullOr(__S(179, __c11, 3))),
+          balance: S.optional(S.NullOr(__S(355, __c11, 3))),
           accountType: S.optional(S.String),
           accountSubtype: S.optional(S.String),
           customerId: S.String,
-          bankAccountToken: S.optional(S.String),
+          bankAccountToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "MultiPlaidAccountStatusResponse" });
     case 5:
-      return S.Array(__S(180, __c11, 4));
+      return S.Array(__S(356, __c11, 4));
     case 6:
-      return S.suspend(() => __S(181, __c11, 5).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(357, __c11, 5).pipe(T.RawResponseRoot())).annotate({
         identifier: "CheckPlaidResponse",
       });
   }
@@ -3183,7 +3369,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cardToken: S.String,
+          cardToken: S.String.pipe(T.SensitiveValue({})),
           expYear: S.String,
           expMonth: S.String,
           additionalVendorData: S.optional(S.Unknown),
@@ -3201,7 +3387,7 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          card: __S(192, __c12, 0),
+          card: __S(384, __c12, 0),
           authUserId: S.String.pipe(T.Header("x-coinflow-auth-user-id")),
         }).pipe(T.Http({ method: "POST", uri: "/customer/card", code: 200 })),
       ).annotate({ identifier: "CreateCardForCustomerRequest" });
@@ -3214,35 +3400,47 @@ function __c13(j: number): any {
         S.Struct({
           isDeleted: S.optional(S.Boolean),
           alias: S.String,
-          token: S.String,
+          token: S.String.pipe(T.SensitiveValue({})),
           type: S.String,
           vaulted: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CustomerVenmoAccount" });
     case 1:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          isDeleted: S.optional(S.Boolean),
+          alias: S.String,
+          token: S.String.pipe(T.SensitiveValue({})),
+          type: S.String,
+          linkedAt: S.optional(S.String),
+          deletedAt: S.optional(S.String),
+          vaulted: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CustomerPayPalAccount" });
     case 2:
+      return S.Array(S.String);
+    case 3:
       return S.suspend(() =>
         S.Struct({
           last4: S.String,
           isDeleted: S.optional(S.Boolean),
-          token: S.String,
+          token: S.String.pipe(T.SensitiveValue({})),
           type: S.String,
           disbursementStatus: S.String,
           currency: S.optional(S.String),
           nameOnCard: S.optional(S.String),
           createdAt: S.String,
           walletGenus: S.optional(S.String),
-          retiredTokens: S.optional(__S(209, __c13, 1)),
+          retiredTokens: S.optional(__S(418, __c13, 2)),
           funding: S.optional(S.String),
           hasAddress: S.Boolean,
           expMonth: S.optional(S.String),
           expYear: S.optional(S.String),
         }),
       ).annotate({ identifier: "ICardAccountWithExpiry" });
-    case 3:
-      return S.Array(__S(210, __c13, 2));
     case 4:
+      return S.Array(__S(419, __c13, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           last4: S.String,
@@ -3252,19 +3450,19 @@ function __c13(j: number): any {
           statementFileKey: S.optional(S.String),
           statementUploadedAt: S.optional(S.String),
           alias: S.String,
-          token: S.String,
+          token: S.String.pipe(T.SensitiveValue({})),
           reference: S.String,
           routingNumber: S.optional(S.String),
           wireRoutingNumber: S.optional(S.String),
           rtpEligible: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SerializedBankAccount" });
-    case 5:
-      return S.Array(__S(212, __c13, 4));
     case 6:
+      return S.Array(__S(421, __c13, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          accountOwnerNames: S.optional(__S(209, __c13, 1)),
+          accountOwnerNames: S.optional(__S(418, __c13, 2)),
           nameMatchStatus: S.optional(S.String),
           accountHash: S.String,
           last4: S.String,
@@ -3272,77 +3470,80 @@ function __c13(j: number): any {
           statementFileKey: S.optional(S.String),
           statementUploadedAt: S.optional(S.String),
           alias: S.String,
-          token: S.String,
+          token: S.String.pipe(T.SensitiveValue({})),
           reference: S.String,
           sortCode: S.String,
           bic: S.optional(S.String),
         }),
       ).annotate({ identifier: "PickIIbanAccountExcludeKeyofIIbanAccountVendorData" });
-    case 7:
-      return S.Array(__S(214, __c13, 6));
     case 8:
+      return S.Array(__S(423, __c13, 7));
+    case 9:
+      return S.Array(__S(417, __c13, 1));
+    case 10:
       return S.suspend(() =>
         S.Struct({
           isDeleted: S.optional(S.Boolean),
           alias: S.String,
-          token: S.String,
+          token: S.String.pipe(T.SensitiveValue({})),
           type: S.String,
         }),
       ).annotate({ identifier: "PickIInteracExcludeKeyofIInteracVendorData" });
-    case 9:
-      return S.Array(__S(216, __c13, 8));
-    case 10:
+    case 11:
+      return S.Array(__S(426, __c13, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
           alias: S.String,
-          token: S.String,
+          token: S.String.pipe(T.SensitiveValue({})),
           type: S.String,
           disbursementStatus: S.optional(S.String),
           currency: S.optional(S.String),
-          retiredTokens: S.optional(__S(209, __c13, 1)),
-          genus: S.String,
+          retiredTokens: S.optional(__S(418, __c13, 2)),
           deletedAt: S.optional(S.String),
+          genus: S.String,
           hasAddress: S.Boolean,
           expMonth: S.optional(S.String),
           expYear: S.optional(S.String),
         }),
       ).annotate({ identifier: "IMobileAccountWithExpiry" });
-    case 11:
-      return S.Array(__S(218, __c13, 10));
-    case 12:
+    case 13:
+      return S.Array(__S(428, __c13, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
           email: S.String,
           createdAt: S.String,
-          venmo: S.optional(__S(208, __c13, 0)),
-          paypal: S.optional(__S(208, __c13, 0)),
+          venmo: S.optional(__S(416, __c13, 0)),
+          paypal: S.optional(__S(417, __c13, 1)),
           _id: S.String,
           blockchain: S.optional(S.String),
           merchant: S.Unknown,
           customerId: S.String,
-          cards: __S(211, __c13, 3),
-          bankAccounts: __S(213, __c13, 5),
-          sepas: __S(215, __c13, 7),
-          fasterPayments: __S(215, __c13, 7),
-          interacs: __S(217, __c13, 9),
-          mobiles: S.optional(__S(219, __c13, 11)),
+          cards: __S(420, __c13, 4),
+          bankAccounts: __S(422, __c13, 6),
+          sepas: __S(424, __c13, 8),
+          fasterPayments: __S(424, __c13, 8),
+          paypals: __S(425, __c13, 9),
+          interacs: __S(427, __c13, 11),
+          mobiles: S.optional(__S(429, __c13, 13)),
         }),
       ).annotate({
         identifier: "PickICustomerWithAccountsExcludeKeyofICustomerWithAccountsFraudControlFields",
       });
-    case 13:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           name: S.Boolean,
           address: S.Boolean,
         }),
       ).annotate({ identifier: "CustomerInfoOnFile" });
-    case 14:
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          customer: S.NullOr(__S(220, __c13, 12)),
+          customer: S.NullOr(__S(430, __c13, 14)),
           kycApproved: S.optional(S.Boolean),
-          customerInfoOnFile: S.optional(__S(221, __c13, 13)),
+          customerInfoOnFile: S.optional(__S(431, __c13, 15)),
         }),
       ).annotate({ identifier: "GetCustomerResponse" });
   }

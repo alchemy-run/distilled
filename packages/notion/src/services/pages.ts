@@ -3,7 +3,7 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
-import { UnknownNotionError } from "../errors.ts";
+import { NotionServiceErrors } from "../errors.ts";
 import { NotionProtocol, type NotionOpError, type NotionOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
@@ -1374,7 +1374,7 @@ export type BlockObjectRequest =
   | BlockObjectRequestCase30;
 export type CreatePageRequestContentList = Array<BlockObjectRequest>;
 export type CreatePageRequestChildrenList = Array<BlockObjectRequest>;
-/** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on current Notion-Versions. The next Notion-Version rejects `v1` with a `400` `validation_error`. */
+/** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`. */
 export type CreatePageRequestMarkdownVersion = "v1" | "v2";
 export interface CreatePageRequestTemplateCase0 {
   type: string;
@@ -1416,11 +1416,11 @@ export interface CreatePageRequest {
   cover?: PageCoverRequest | null | undefined;
   content?: CreatePageRequestContentList | undefined;
   children?: CreatePageRequestChildrenList | undefined;
-  /** Page content as Markdown, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on current Notion-Versions). Mutually exclusive with content/children. */
+  /** Page content as Markdown, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on `2026-03-11` and older). Mutually exclusive with content/children. */
   markdown?: string | undefined;
   /** Set to true to receive an async_task response for markdown page creation. Only supported when markdown is provided. */
   allow_async?: boolean | undefined;
-  /** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on current Notion-Versions. The next Notion-Version rejects `v1` with a `400` `validation_error`. */
+  /** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`. */
   markdown_version?: CreatePageRequestMarkdownVersion | (string & {}) | undefined;
   template?: CreatePageRequestTemplate | undefined;
   position?: PagePositionSchema | undefined;
@@ -1594,6 +1594,8 @@ export interface UserObjectResponse {
   name: string | null;
   /** The avatar URL of the user. */
   avatar_url: string | null;
+  /** The ID of the Custom Agent this bot acts for. Only present when the user is a Custom Agent's bot. */
+  agent_id?: string | undefined;
   /** Indicates this user is a person. */
   type?: string | undefined;
   /** Details about the person, when the `type` of the user is `person`. */
@@ -2142,7 +2144,7 @@ export interface GetPageRequest {
 }
 export type GetPageResponseBody = PartialPageObjectResponse | PageObjectResponse;
 export type GetPageResponse = GetPageResponseBody;
-/** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on current Notion-Versions. The next Notion-Version rejects `v1` with a `400` `validation_error`. */
+/** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`. */
 export type GetPageMarkdownRequestMarkdownVersion = "v1" | "v2";
 export interface GetPageMarkdownRequest {
   page_id: string;
@@ -2164,7 +2166,7 @@ export interface PageMarkdownResponse {
   object: string;
   /** The ID of the page or block. */
   id: string;
-  /** The page content as Markdown, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on current Notion-Versions). */
+  /** The page content as Markdown, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on `2026-03-11` and older). */
   markdown: string;
   /** Whether the content was truncated due to exceeding the record count limit. */
   truncated: boolean;
@@ -2508,10 +2510,14 @@ export interface MovePageRequestParentCase1 {
 }
 /** The new parent of the page. */
 export type MovePageRequestParent = MovePageRequestParentCase0 | MovePageRequestParentCase1;
+/** Applies to moves into a data source. `add` (default) adds supported properties with values when you can edit the destination schema. `omit` skips adding properties, as does `add` without schema edit permission. Both modes carry supported values into compatible properties. Relations need a unique match by name and target data source, and both sides must be one-way. Moves don't copy unique IDs or verification values to a different property. */
+export type MovePageRequestMissingProperties = "add" | "omit";
 export interface MovePageRequest {
   page_id: string;
   /** The new parent of the page. */
   parent: MovePageRequestParent;
+  /** Applies to moves into a data source. `add` (default) adds supported properties with values when you can edit the destination schema. `omit` skips adding properties, as does `add` without schema edit permission. Both modes carry supported values into compatible properties. Relations need a unique match by name and target data source, and both sides must be one-way. Moves don't copy unique IDs or verification values to a different property. */
+  missing_properties?: MovePageRequestMissingProperties | (string & {}) | undefined;
 }
 export type MovePageResponseBody = PartialPageObjectResponse | PageObjectResponse;
 export type MovePageResponse = MovePageResponseBody;
@@ -2539,7 +2545,7 @@ export interface UpdatePageRequest {
 }
 export type UpdatePageResponseBody = PageObjectResponse | PartialPageObjectResponse;
 export type UpdatePageResponse = UpdatePageResponseBody;
-/** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on current Notion-Versions. The next Notion-Version rejects `v1` with a `400` `validation_error`. */
+/** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`. */
 export type UpdatePageMarkdownRequestMarkdownVersion = "v1" | "v2";
 export interface UpdatePageMarkdownRequestInsertContentPositionCase0 {
   /** Insert the content at the start of the page. */
@@ -2549,22 +2555,36 @@ export interface UpdatePageMarkdownRequestInsertContentPositionCase1 {
   /** Insert the content at the end of the page. */
   type: string;
 }
-/** Explicit position for inserted content. Use {"type":"start"} to prepend or {"type":"end"} to append. Cannot be combined with after. */
+export interface UpdatePageMarkdownRequestInsertContentPositionCase2 {
+  /** Insert the content after the block where the anchor ends, at that block's nesting level, so anchoring on a parent block inserts after its children. */
+  type: string;
+  /** Text copied exactly from the page, starting at the beginning of a line with its leading syntax, such as `## ` or `- `, and keeping its inline formatting and escapes. It doesn't need the whole line, only enough to match exactly one place on the page. If the target's text repeats, extend the anchor without moving its end for after_content or its start for before_content: start after_content at an earlier unique line, and continue before_content into the lines after it. */
+  anchor: string;
+}
+export interface UpdatePageMarkdownRequestInsertContentPositionCase3 {
+  /** Insert the content before the block where the anchor starts, at that block's nesting level. */
+  type: string;
+  /** Text copied exactly from the page, starting at the beginning of a line with its leading syntax, such as `## ` or `- `, and keeping its inline formatting and escapes. It doesn't need the whole line, only enough to match exactly one place on the page. If the target's text repeats, extend the anchor without moving its end for after_content or its start for before_content: start after_content at an earlier unique line, and continue before_content into the lines after it. */
+  anchor: string;
+}
+/** Where to insert the content. Use `{"type":"start"}` to prepend or `{"type":"end"}` to append. Use `{"type":"after_content","anchor":"..."}` or `{"type":"before_content","anchor":"..."}` to insert next to the block that the anchor matches; anchored positions require `markdown_version: "v2"`. Omit to append at the end of the page. */
 export type UpdatePageMarkdownRequestInsertContentPosition =
   | UpdatePageMarkdownRequestInsertContentPositionCase0
-  | UpdatePageMarkdownRequestInsertContentPositionCase1;
+  | UpdatePageMarkdownRequestInsertContentPositionCase1
+  | UpdatePageMarkdownRequestInsertContentPositionCase2
+  | UpdatePageMarkdownRequestInsertContentPositionCase3;
 /** Insert new content into the page. */
 export interface UpdatePageMarkdownRequestInsertContent {
-  /** The Markdown content to insert into the page, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on current Notion-Versions). */
+  /** The Markdown content to insert into the page, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on `2026-03-11` and older). */
   content: string;
-  /** Selection of existing content to insert after, using the ellipsis format ("start text...end text"). Omit to append at the end of the page. */
+  /** Deprecated: use `position` with `{"type":"after_content","anchor":"..."}` instead. Selection of existing content to insert after, using the ellipsis format ("start text...end text"). Cannot be combined with `position`. */
   after?: string | undefined;
-  /** Explicit position for inserted content. Use {"type":"start"} to prepend or {"type":"end"} to append. Cannot be combined with after. */
+  /** Where to insert the content. Use `{"type":"start"}` to prepend or `{"type":"end"}` to append. Use `{"type":"after_content","anchor":"..."}` or `{"type":"before_content","anchor":"..."}` to insert next to the block that the anchor matches; anchored positions require `markdown_version: "v2"`. Omit to append at the end of the page. */
   position?: UpdatePageMarkdownRequestInsertContentPosition | undefined;
 }
 /** Replace a range of content in the page. */
 export interface UpdatePageMarkdownRequestReplaceContentRange {
-  /** The new Markdown content to replace the matched range, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on current Notion-Versions). */
+  /** The new Markdown content to replace the matched range, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on `2026-03-11` and older). */
   content: string;
   /** Selection of existing content to replace, using the ellipsis format ("start text...end text"). */
   content_range: string;
@@ -2591,7 +2611,7 @@ export interface UpdatePageMarkdownRequestUpdateContent {
 }
 /** Replace the entire page content with new markdown. */
 export interface UpdatePageMarkdownRequestReplaceContent {
-  /** The new Markdown content to replace the entire page content, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on current Notion-Versions). */
+  /** The new Markdown content to replace the entire page content, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on `2026-03-11` and older). */
   new_str: string;
   /** Set to true to allow the operation to delete child pages or databases. Defaults to false. */
   allow_deleting_content?: boolean | undefined;
@@ -2600,7 +2620,7 @@ export interface UpdatePageMarkdownRequest {
   page_id: string;
   /** Set to true to opt into receiving an async_task result when this update operation is accepted for background execution. If omitted or false, the endpoint keeps the existing synchronous response shape. */
   allow_async?: boolean | undefined;
-  /** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on current Notion-Versions. The next Notion-Version rejects `v1` with a `400` `validation_error`. */
+  /** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`. */
   markdown_version?: UpdatePageMarkdownRequestMarkdownVersion | (string & {}) | undefined;
   /** Always `insert_content` */
   type?: string | undefined;
@@ -2623,7 +2643,8 @@ export const createPage: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1, __c0, 1) as any as S.Schema<CreatePageRequest>,
   output: __S(2, __c0, 2) as any as S.Schema<CreatePageResponse>,
-  errors: [UnknownNotionError],
+  errors: [],
+  serviceErrors: NotionServiceErrors,
   protocol: NotionProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2640,7 +2661,8 @@ export const getPage: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(24, __c3, 0) as any as S.Schema<GetPageRequest>,
   output: __S(25, __c3, 1) as any as S.Schema<GetPageResponse>,
-  errors: [UnknownNotionError],
+  errors: [],
+  serviceErrors: NotionServiceErrors,
   protocol: NotionProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2657,7 +2679,8 @@ export const getPageMarkdown: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c4, 0) as any as S.Schema<GetPageMarkdownRequest>,
   output: __S(42, __c5, 2) as any as S.Schema<PageMarkdownResponse>,
-  errors: [UnknownNotionError],
+  errors: [],
+  serviceErrors: NotionServiceErrors,
   protocol: NotionProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2674,7 +2697,8 @@ export const getPageProperty: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c6, 0) as any as S.Schema<GetPagePropertyRequest>,
   output: __S(49, __c6, 1) as any as S.Schema<GetPagePropertyResponse>,
-  errors: [UnknownNotionError],
+  errors: [],
+  serviceErrors: NotionServiceErrors,
   protocol: NotionProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2691,7 +2715,8 @@ export const movePage: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(56, __c7, 0) as any as S.Schema<MovePageRequest>,
   output: __S(57, __c7, 1) as any as S.Schema<MovePageResponse>,
-  errors: [UnknownNotionError],
+  errors: [],
+  serviceErrors: NotionServiceErrors,
   protocol: NotionProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2708,7 +2733,8 @@ export const updatePage: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c8, 0) as any as S.Schema<UpdatePageRequest>,
   output: __S(65, __c8, 1) as any as S.Schema<UpdatePageResponse>,
-  errors: [UnknownNotionError],
+  errors: [],
+  serviceErrors: NotionServiceErrors,
   protocol: NotionProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2725,7 +2751,8 @@ export const updatePageMarkdown: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(78, __c9, 6) as any as S.Schema<UpdatePageMarkdownRequest>,
   output: __S(42, __c5, 2) as any as S.Schema<PageMarkdownResponse>,
-  errors: [UnknownNotionError],
+  errors: [],
+  serviceErrors: NotionServiceErrors,
   protocol: NotionProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2856,6 +2883,7 @@ function __c7(j: number): any {
         S.Struct({
           page_id: S.String.pipe(T.Label()),
           parent: S.Unknown,
+          missing_properties: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/v1/pages/{page_id}/move", code: 200 })),
       ).annotate({ identifier: "MovePageRequest" });
     case 1:

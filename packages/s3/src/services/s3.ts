@@ -9,6 +9,7 @@ import type * as stream from "effect/Stream";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { awsServiceErrorsWith } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -2855,6 +2856,12 @@ export class NoSuchLifecycleConfiguration
     "NoSuchLifecycleConfiguration",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
   ) {}
+export class NoSuchPart
+  extends /*@__PURE__*/ S.TaggedError<NoSuchPart>()(
+    "NoSuchPart",
+    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    /*@__PURE__*/ T.HttpError(404),
+  ).pipe(C.withBadRequestError) {}
 export class NoSuchPublicAccessBlockConfiguration
   extends /*@__PURE__*/ S.TaggedError<NoSuchPublicAccessBlockConfiguration>()(
     "NoSuchPublicAccessBlockConfiguration",
@@ -2971,8 +2978,10 @@ export interface AbortMultipartUploadRequest {
   IfMatchInitiatedTime?: Date | undefined;
 }
 export type RequestCharged = "requester" | (string & {});
+export type ObjectVersionId = string;
 export interface AbortMultipartUploadOutput {
   RequestCharged?: RequestCharged | undefined;
+  VersionId?: string | undefined;
 }
 export type ETag = string;
 export type ChecksumCRC32 = string;
@@ -3045,7 +3054,6 @@ export type ServerSideEncryption =
   | "aws:kms"
   | "aws:kms:dsse"
   | (string & {});
-export type ObjectVersionId = string;
 export type SSEKMSKeyId = string | redacted.Redacted<string>;
 export type BucketKeyEnabled = boolean;
 export interface CompleteMultipartUploadOutput {
@@ -3429,6 +3437,7 @@ export interface CreateMultipartUploadOutput {
   RequestCharged?: RequestCharged | undefined;
   ChecksumAlgorithm?: ChecksumAlgorithm | undefined;
   ChecksumType?: ChecksumType | undefined;
+  VersionId?: string | undefined;
 }
 export type SessionMode = "ReadOnly" | "ReadWrite" | (string & {});
 export interface CreateSessionRequest {
@@ -3756,6 +3765,17 @@ export interface CORSRule {
 export type CORSRules = CORSRule[];
 export interface GetBucketCorsOutput {
   CORSRules?: CORSRule[] | undefined;
+}
+export interface GetBucketDefaultStorageClassRequest {
+  Bucket: string;
+  ExpectedBucketOwner?: string | undefined;
+}
+export type BucketDefaultStorageClass = "STANDARD" | "INTELLIGENT_TIERING" | (string & {});
+export interface DefaultStorageClassConfiguration {
+  DefaultStorageClass: BucketDefaultStorageClass;
+}
+export interface GetBucketDefaultStorageClassOutput {
+  DefaultStorageClassConfiguration?: DefaultStorageClassConfiguration | undefined;
 }
 export interface GetBucketEncryptionRequest {
   Bucket: string;
@@ -4128,6 +4148,10 @@ export type Event =
   | "s3:ObjectAnnotation:Put"
   | "s3:ObjectAnnotation:Delete"
   | "s3:ObjectRetention:Put"
+  | "s3:MultipartUpload:*"
+  | "s3:MultipartUpload:PartUploaded"
+  | "s3:MultipartUpload:PartCopied"
+  | "s3:MultipartUpload:Aborted"
   | (string & {});
 export type EventList = Event[];
 export type FilterRuleName = "prefix" | "suffix" | (string & {});
@@ -4211,14 +4235,26 @@ export interface GetBucketReplicationRequest {
   ExpectedBucketOwner?: string | undefined;
 }
 export type Priority = number;
+export type ReplicationPrefixList = string[];
+export interface ReplicationRuleOrOperator {
+  Prefixes?: string[] | undefined;
+  Tags?: Tag[] | undefined;
+}
+export interface ReplicationRuleNotOperator {
+  Prefix?: string | undefined;
+  Tag?: Tag | undefined;
+  Or?: ReplicationRuleOrOperator | undefined;
+}
 export interface ReplicationRuleAndOperator {
   Prefix?: string | undefined;
   Tags?: Tag[] | undefined;
+  Not?: ReplicationRuleNotOperator | undefined;
 }
 export interface ReplicationRuleFilter {
   Prefix?: string | undefined;
   Tag?: Tag | undefined;
   And?: ReplicationRuleAndOperator | undefined;
+  Not?: ReplicationRuleNotOperator | undefined;
 }
 export type ReplicationRuleStatus = "Enabled" | "Disabled" | (string & {});
 export type SseKmsEncryptedObjectsStatus = "Enabled" | "Disabled" | (string & {});
@@ -4242,8 +4278,13 @@ export interface AccessControlTranslation {
   Owner: OwnerOverride;
 }
 export type ReplicaKmsKeyID = string;
+export type UseSourceMultiRegionKeyStatus = "Enabled" | "Disabled" | (string & {});
+export interface UseSourceMultiRegionKey {
+  Status: UseSourceMultiRegionKeyStatus;
+}
 export interface EncryptionConfiguration {
   ReplicaKmsKeyID?: string | undefined;
+  UseSourceMultiRegionKey?: UseSourceMultiRegionKey | undefined;
 }
 export type ReplicationTimeStatus = "Enabled" | "Disabled" | (string & {});
 export type Minutes = number;
@@ -4647,6 +4688,41 @@ export interface GetObjectTorrentOutput {
   Body?: T.StreamingOutputBody | undefined;
   RequestCharged?: RequestCharged | undefined;
 }
+export interface GetPartRequest {
+  Bucket: string;
+  Key: string;
+  Range?: string | undefined;
+  RequestPayer?: RequestPayer | undefined;
+  UploadId: string;
+  PartNumber: number;
+  ExpectedBucketOwner?: string | undefined;
+  ChecksumMode?: ChecksumMode | undefined;
+}
+export type MultipartUploadStatus = "IN_PROGRESS" | "COMPLETED" | (string & {});
+export interface GetPartOutput {
+  Body?: T.StreamingOutputBody | undefined;
+  AcceptRanges?: string | undefined;
+  ContentLength?: number | undefined;
+  ETag?: string | undefined;
+  MultipartUploadStatus?: MultipartUploadStatus | undefined;
+  ChecksumCRC32?: string | undefined;
+  ChecksumCRC32C?: string | undefined;
+  ChecksumCRC64NVME?: string | undefined;
+  ChecksumSHA1?: string | undefined;
+  ChecksumSHA256?: string | undefined;
+  ChecksumSHA512?: string | undefined;
+  ChecksumMD5?: string | undefined;
+  ChecksumXXHASH64?: string | undefined;
+  ChecksumXXHASH3?: string | undefined;
+  ChecksumXXHASH128?: string | undefined;
+  VersionId?: string | undefined;
+  ContentRange?: string | undefined;
+  ServerSideEncryption?: ServerSideEncryption | undefined;
+  SSEKMSKeyId?: string | redacted.Redacted<string> | undefined;
+  BucketKeyEnabled?: boolean | undefined;
+  StorageClass?: StorageClass | undefined;
+  RequestCharged?: RequestCharged | undefined;
+}
 export interface GetPublicAccessBlockRequest {
   Bucket: string;
   ExpectedBucketOwner?: string | undefined;
@@ -4812,7 +4888,7 @@ export interface Bucket {
   BucketRegion?: string | undefined;
   BucketArn?: string | undefined;
 }
-const Bucket = /*@__PURE__*/ __L.at(__c80, 0) as any as S.Schema<Bucket>;
+const Bucket = /*@__PURE__*/ __L.at(__c85, 0) as any as S.Schema<Bucket>;
 export type Buckets = Bucket[];
 export interface ListBucketsOutput {
   Buckets?: Bucket[] | undefined;
@@ -4862,6 +4938,7 @@ export interface MultipartUpload {
   Initiator?: Initiator | undefined;
   ChecksumAlgorithm?: ChecksumAlgorithm | undefined;
   ChecksumType?: ChecksumType | undefined;
+  VersionId?: string | undefined;
 }
 export type MultipartUploadList = MultipartUpload[];
 export interface CommonPrefix {
@@ -5113,6 +5190,7 @@ export interface ListPartsOutput {
   RequestCharged?: RequestCharged | undefined;
   ChecksumAlgorithm?: ChecksumAlgorithm | undefined;
   ChecksumType?: ChecksumType | undefined;
+  VersionId?: string | undefined;
 }
 export interface PutBucketAbacRequest {
   Bucket: string;
@@ -5168,6 +5246,14 @@ export interface PutBucketCorsRequest {
   ExpectedBucketOwner?: string | undefined;
 }
 export interface PutBucketCorsResponse {}
+export interface PutBucketDefaultStorageClassRequest {
+  Bucket: string;
+  ContentMD5?: string | undefined;
+  ChecksumAlgorithm?: ChecksumAlgorithm | undefined;
+  ExpectedBucketOwner?: string | undefined;
+  DefaultStorageClassConfiguration: DefaultStorageClassConfiguration;
+}
+export interface PutBucketDefaultStorageClassResponse {}
 export interface PutBucketEncryptionRequest {
   Bucket: string;
   ContentMD5?: string | undefined;
@@ -5815,6 +5901,7 @@ export interface UploadPartOutput {
   SSEKMSKeyId?: string | redacted.Redacted<string> | undefined;
   BucketKeyEnabled?: boolean | undefined;
   RequestCharged?: RequestCharged | undefined;
+  VersionId?: string | undefined;
 }
 export type CopySourceRange = string;
 export interface UploadPartCopyRequest {
@@ -5861,6 +5948,7 @@ export interface UploadPartCopyOutput {
   SSEKMSKeyId?: string | redacted.Redacted<string> | undefined;
   BucketKeyEnabled?: boolean | undefined;
   RequestCharged?: RequestCharged | undefined;
+  VersionId?: string | undefined;
 }
 export type RequestRoute = string;
 export type RequestToken = string;
@@ -5982,16 +6070,10 @@ export const abortMultipartUpload: API.OperationMethod<
   AbortMultipartUploadError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c79, 0) as any as S.Schema<AbortMultipartUploadRequest>,
-  output: __S(1265, __c79, 1) as any as S.Schema<AbortMultipartUploadOutput>,
-  errors: [
-    NoSuchUpload,
-    RequestLimitExceeded,
-    SlowDown,
-    NoSuchBucket,
-    NotFound,
-    InvalidAccessKeyId,
-  ],
+  input: __S(2688, __c84, 0) as any as S.Schema<AbortMultipartUploadRequest>,
+  output: __S(2689, __c84, 1) as any as S.Schema<AbortMultipartUploadOutput>,
+  errors: [NoSuchUpload, RequestLimitExceeded, SlowDown, NoSuchBucket, NotFound],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AbortMultipartUpload",
@@ -6119,9 +6201,10 @@ export const completeMultipartUpload: API.OperationMethod<
   CompleteMultipartUploadError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1299, __c81, 3) as any as S.Schema<CompleteMultipartUploadRequest>,
-  output: __S(1300, __c81, 4) as any as S.Schema<CompleteMultipartUploadOutput>,
-  errors: [NoSuchUpload, InvalidAccessKeyId],
+  input: __S(2755, __c86, 3) as any as S.Schema<CompleteMultipartUploadRequest>,
+  output: __S(2756, __c86, 4) as any as S.Schema<CompleteMultipartUploadOutput>,
+  errors: [NoSuchUpload],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CompleteMultipartUpload",
@@ -6307,8 +6390,8 @@ export const copyObject: API.OperationMethod<
   CopyObjectError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c82, 0) as any as S.Schema<CopyObjectRequest>,
-  output: __S(1314, __c82, 2) as any as S.Schema<CopyObjectOutput>,
+  input: __S(2784, __c87, 0) as any as S.Schema<CopyObjectRequest>,
+  output: __S(2786, __c87, 2) as any as S.Schema<CopyObjectOutput>,
   errors: [
     ObjectNotInActiveTierError,
     RequestLimitExceeded,
@@ -6318,8 +6401,8 @@ export const copyObject: API.OperationMethod<
     NoSuchKey,
     NoSuchVersion,
     InvalidRequest,
-    InvalidAccessKeyId,
   ],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CopyObject",
@@ -6458,8 +6541,8 @@ export const createBucket: API.OperationMethod<
   CreateBucketError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1347, __c84, 3) as any as S.Schema<CreateBucketRequest>,
-  output: __S(1348, __c84, 4) as any as S.Schema<CreateBucketOutput>,
+  input: __S(2851, __c89, 3) as any as S.Schema<CreateBucketRequest>,
+  output: __S(2852, __c89, 4) as any as S.Schema<CreateBucketOutput>,
   errors: [
     BucketAlreadyExists,
     BucketAlreadyOwnedByYou,
@@ -6469,8 +6552,8 @@ export const createBucket: API.OperationMethod<
     InvalidArgument,
     InvalidBucketName,
     InvalidLocationConstraint,
-    InvalidAccessKeyId,
   ],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateBucket",
@@ -6553,9 +6636,10 @@ export const createBucketMetadataConfiguration: API.OperationMethod<
   CreateBucketMetadataConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1380, __c86, 4) as any as S.Schema<CreateBucketMetadataConfigurationRequest>,
-  output: __S(1381, __c86, 5) as any as S.Schema<CreateBucketMetadataConfigurationResponse>,
-  errors: [InvalidAccessKeyId],
+  input: __S(2916, __c91, 4) as any as S.Schema<CreateBucketMetadataConfigurationRequest>,
+  output: __S(2917, __c91, 5) as any as S.Schema<CreateBucketMetadataConfigurationResponse>,
+  errors: [],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateBucketMetadataConfiguration",
@@ -6618,9 +6702,10 @@ export const createBucketMetadataTableConfiguration: API.OperationMethod<
   CreateBucketMetadataTableConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1426, __c89, 2) as any as S.Schema<CreateBucketMetadataTableConfigurationRequest>,
-  output: __S(1427, __c89, 3) as any as S.Schema<CreateBucketMetadataTableConfigurationResponse>,
-  errors: [InvalidAccessKeyId],
+  input: __S(3010, __c94, 2) as any as S.Schema<CreateBucketMetadataTableConfigurationRequest>,
+  output: __S(3011, __c94, 3) as any as S.Schema<CreateBucketMetadataTableConfigurationResponse>,
+  errors: [],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateBucketMetadataTableConfiguration",
@@ -6648,10 +6733,16 @@ export type CreateMultipartUploadError =
  * multipart uploads, see Multipart
  * Upload Overview in the *Amazon S3 User Guide*.
  *
- * After you initiate a multipart upload and upload one or more parts, to stop being charged for
+ * - After you initiate a multipart upload and upload one or more parts, to stop being charged for
  * storing the uploaded parts, you must either complete or abort the multipart upload. Amazon S3 frees up the
  * space used to store the parts and stops charging you for storing them only after you either complete
  * or abort a multipart upload.
+ *
+ * - When you initiate a multipart upload, Amazon S3 records the bucket configuration in place at that
+ * time and uses it for the rest of the upload. Changes that you make to the bucket configuration
+ * after you initiate the upload don't apply to that upload. To apply new bucket configuration to
+ * uploads in progress, use ListMultipartUploads to find
+ * them and AbortMultipartUpload to stop them. Then start the uploads again.
  *
  * If you have configured a lifecycle rule to abort incomplete multipart uploads, the created multipart
  * upload must be completed within the number of days specified in the bucket lifecycle configuration.
@@ -6815,9 +6906,10 @@ export const createMultipartUpload: API.OperationMethod<
   CreateMultipartUploadError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c90, 0) as any as S.Schema<CreateMultipartUploadRequest>,
-  output: __S(1441, __c90, 1) as any as S.Schema<CreateMultipartUploadOutput>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId],
+  input: __S(3040, __c95, 0) as any as S.Schema<CreateMultipartUploadRequest>,
+  output: __S(3041, __c95, 1) as any as S.Schema<CreateMultipartUploadOutput>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateMultipartUpload",
@@ -6927,9 +7019,10 @@ export const createSession: API.OperationMethod<
   CreateSessionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1456, __c91, 0) as any as S.Schema<CreateSessionRequest>,
-  output: __S(1458, __c91, 2) as any as S.Schema<CreateSessionOutput>,
-  errors: [NoSuchBucket, InvalidAccessKeyId],
+  input: __S(3072, __c96, 0) as any as S.Schema<CreateSessionRequest>,
+  output: __S(3074, __c96, 2) as any as S.Schema<CreateSessionOutput>,
+  errors: [NoSuchBucket],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateSession",
@@ -6987,8 +7080,8 @@ export const deleteBucket: API.OperationMethod<
   DeleteBucketError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c92, 0) as any as S.Schema<DeleteBucketRequest>,
-  output: __S(1473, __c92, 1) as any as S.Schema<DeleteBucketResponse>,
+  input: __S(3104, __c97, 0) as any as S.Schema<DeleteBucketRequest>,
+  output: __S(3105, __c97, 1) as any as S.Schema<DeleteBucketResponse>,
   errors: [
     RequestLimitExceeded,
     SlowDown,
@@ -6996,8 +7089,8 @@ export const deleteBucket: API.OperationMethod<
     BucketHasAccessPointsAttached,
     NoSuchBucket,
     PermanentRedirect,
-    InvalidAccessKeyId,
   ],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteBucket",
@@ -7041,9 +7134,10 @@ export const deleteBucketAnalyticsConfiguration: API.OperationMethod<
   DeleteBucketAnalyticsConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1488, __c93, 0) as any as S.Schema<DeleteBucketAnalyticsConfigurationRequest>,
-  output: __S(1489, __c93, 1) as any as S.Schema<DeleteBucketAnalyticsConfigurationResponse>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId],
+  input: __S(3136, __c98, 0) as any as S.Schema<DeleteBucketAnalyticsConfigurationRequest>,
+  output: __S(3137, __c98, 1) as any as S.Schema<DeleteBucketAnalyticsConfigurationResponse>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteBucketAnalyticsConfiguration",
@@ -7082,9 +7176,10 @@ export const deleteBucketCors: API.OperationMethod<
   DeleteBucketCorsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c94, 0) as any as S.Schema<DeleteBucketCorsRequest>,
-  output: __S(1505, __c94, 1) as any as S.Schema<DeleteBucketCorsResponse>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId],
+  input: __S(3168, __c99, 0) as any as S.Schema<DeleteBucketCorsRequest>,
+  output: __S(3169, __c99, 1) as any as S.Schema<DeleteBucketCorsResponse>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteBucketCors",
@@ -7142,9 +7237,10 @@ export const deleteBucketEncryption: API.OperationMethod<
   DeleteBucketEncryptionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1520, __c95, 0) as any as S.Schema<DeleteBucketEncryptionRequest>,
-  output: __S(1521, __c95, 1) as any as S.Schema<DeleteBucketEncryptionResponse>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId],
+  input: __S(3200, __c100, 0) as any as S.Schema<DeleteBucketEncryptionRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<DeleteBucketEncryptionResponse>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteBucketEncryption",
@@ -7185,13 +7281,18 @@ export const deleteBucketIntelligentTieringConfiguration: API.OperationMethod<
   DeleteBucketIntelligentTieringConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c96, 0) as any as S.Schema<DeleteBucketIntelligentTieringConfigurationRequest>,
+  input: __S(
+    3232,
+    __c101,
+    0,
+  ) as any as S.Schema<DeleteBucketIntelligentTieringConfigurationRequest>,
   output: __S(
-    1537,
-    __c96,
+    3233,
+    __c101,
     1,
   ) as any as S.Schema<DeleteBucketIntelligentTieringConfigurationResponse>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId],
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteBucketIntelligentTieringConfiguration",
@@ -7256,9 +7357,10 @@ export const deleteBucketInventoryConfiguration: API.OperationMethod<
   DeleteBucketInventoryConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1552, __c97, 0) as any as S.Schema<DeleteBucketInventoryConfigurationRequest>,
-  output: __S(1553, __c97, 1) as any as S.Schema<DeleteBucketInventoryConfigurationResponse>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId],
+  input: __S(3264, __c102, 0) as any as S.Schema<DeleteBucketInventoryConfigurationRequest>,
+  output: __S(3265, __c102, 1) as any as S.Schema<DeleteBucketInventoryConfigurationResponse>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteBucketInventoryConfiguration",
@@ -7327,9 +7429,10 @@ export const deleteBucketLifecycle: API.OperationMethod<
   DeleteBucketLifecycleError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c98, 0) as any as S.Schema<DeleteBucketLifecycleRequest>,
-  output: __S(1569, __c98, 1) as any as S.Schema<DeleteBucketLifecycleResponse>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId],
+  input: __S(3296, __c103, 0) as any as S.Schema<DeleteBucketLifecycleRequest>,
+  output: __S(3297, __c103, 1) as any as S.Schema<DeleteBucketLifecycleResponse>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteBucketLifecycle",
@@ -7380,9 +7483,10 @@ export const deleteBucketMetadataConfiguration: API.OperationMethod<
   DeleteBucketMetadataConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1584, __c99, 0) as any as S.Schema<DeleteBucketMetadataConfigurationRequest>,
-  output: __S(1585, __c99, 1) as any as S.Schema<DeleteBucketMetadataConfigurationResponse>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId],
+  input: __S(3328, __c104, 0) as any as S.Schema<DeleteBucketMetadataConfigurationRequest>,
+  output: __S(3329, __c104, 1) as any as S.Schema<DeleteBucketMetadataConfigurationResponse>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteBucketMetadataConfiguration",
@@ -7398,7 +7502,7 @@ export type DeleteBucketMetadataTableConfigurationError =
   | CommonErrors;
 /**
  * We recommend that you delete your S3 Metadata configurations by using the V2
- * DeleteBucketMetadataTableConfiguration API operation. We no longer recommend using
+ * DeleteBucketMetadataConfiguration API operation. We no longer recommend using
  * the V1 `DeleteBucketMetadataTableConfiguration` API operation.
  *
  * If you created your S3 Metadata configuration before July 15, 2025, we recommend that you delete
@@ -7439,9 +7543,10 @@ export const deleteBucketMetadataTableConfiguration: API.OperationMethod<
   DeleteBucketMetadataTableConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c100, 0) as any as S.Schema<DeleteBucketMetadataTableConfigurationRequest>,
-  output: __S(1601, __c100, 1) as any as S.Schema<DeleteBucketMetadataTableConfigurationResponse>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId],
+  input: __S(3360, __c105, 0) as any as S.Schema<DeleteBucketMetadataTableConfigurationRequest>,
+  output: __S(3361, __c105, 1) as any as S.Schema<DeleteBucketMetadataTableConfigurationResponse>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteBucketMetadataTableConfiguration",
@@ -7507,9 +7612,10 @@ export const deleteBucketMetricsConfiguration: API.OperationMethod<
   DeleteBucketMetricsConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1616, __c101, 0) as any as S.Schema<DeleteBucketMetricsConfigurationRequest>,
-  output: __S(1617, __c101, 1) as any as S.Schema<DeleteBucketMetricsConfigurationResponse>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId],
+  input: __S(3392, __c106, 0) as any as S.Schema<DeleteBucketMetricsConfigurationRequest>,
+  output: __S(3393, __c106, 1) as any as S.Schema<DeleteBucketMetricsConfigurationResponse>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteBucketMetricsConfiguration",
@@ -7547,9 +7653,10 @@ export const deleteBucketOwnershipControls: API.OperationMethod<
   DeleteBucketOwnershipControlsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c102, 0) as any as S.Schema<DeleteBucketOwnershipControlsRequest>,
-  output: __S(1633, __c102, 1) as any as S.Schema<DeleteBucketOwnershipControlsResponse>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId],
+  input: __S(3424, __c107, 0) as any as S.Schema<DeleteBucketOwnershipControlsRequest>,
+  output: __S(3425, __c107, 1) as any as S.Schema<DeleteBucketOwnershipControlsResponse>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteBucketOwnershipControls",
@@ -7620,16 +7727,10 @@ export const deleteBucketPolicy: API.OperationMethod<
   DeleteBucketPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1648, __c103, 0) as any as S.Schema<DeleteBucketPolicyRequest>,
-  output: __S(1649, __c103, 1) as any as S.Schema<DeleteBucketPolicyResponse>,
-  errors: [
-    RequestLimitExceeded,
-    SlowDown,
-    NoSuchBucket,
-    PermanentRedirect,
-    SignatureDoesNotMatch,
-    InvalidAccessKeyId,
-  ],
+  input: __S(3456, __c108, 0) as any as S.Schema<DeleteBucketPolicyRequest>,
+  output: __S(3457, __c108, 1) as any as S.Schema<DeleteBucketPolicyResponse>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, SignatureDoesNotMatch],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteBucketPolicy",
@@ -7672,9 +7773,10 @@ export const deleteBucketReplication: API.OperationMethod<
   DeleteBucketReplicationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c104, 0) as any as S.Schema<DeleteBucketReplicationRequest>,
-  output: __S(1665, __c104, 1) as any as S.Schema<DeleteBucketReplicationResponse>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId],
+  input: __S(3488, __c109, 0) as any as S.Schema<DeleteBucketReplicationRequest>,
+  output: __S(3489, __c109, 1) as any as S.Schema<DeleteBucketReplicationResponse>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteBucketReplication",
@@ -7710,9 +7812,10 @@ export const deleteBucketTagging: API.OperationMethod<
   DeleteBucketTaggingError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1680, __c105, 0) as any as S.Schema<DeleteBucketTaggingRequest>,
-  output: __S(1681, __c105, 1) as any as S.Schema<DeleteBucketTaggingResponse>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId],
+  input: __S(3520, __c110, 0) as any as S.Schema<DeleteBucketTaggingRequest>,
+  output: __S(3521, __c110, 1) as any as S.Schema<DeleteBucketTaggingResponse>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteBucketTagging",
@@ -7756,9 +7859,10 @@ export const deleteBucketWebsite: API.OperationMethod<
   DeleteBucketWebsiteError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c106, 0) as any as S.Schema<DeleteBucketWebsiteRequest>,
-  output: __S(1697, __c106, 1) as any as S.Schema<DeleteBucketWebsiteResponse>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId],
+  input: __S(3552, __c111, 0) as any as S.Schema<DeleteBucketWebsiteRequest>,
+  output: __S(3553, __c111, 1) as any as S.Schema<DeleteBucketWebsiteResponse>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteBucketWebsite",
@@ -7870,16 +7974,10 @@ export const deleteObject: API.OperationMethod<
   DeleteObjectError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1712, __c107, 0) as any as S.Schema<DeleteObjectRequest>,
-  output: __S(1713, __c107, 1) as any as S.Schema<DeleteObjectOutput>,
-  errors: [
-    RequestLimitExceeded,
-    SlowDown,
-    NoSuchBucket,
-    NoSuchKey,
-    PermanentRedirect,
-    InvalidAccessKeyId,
-  ],
+  input: __S(3584, __c112, 0) as any as S.Schema<DeleteObjectRequest>,
+  output: __S(3585, __c112, 1) as any as S.Schema<DeleteObjectOutput>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, NoSuchKey, PermanentRedirect],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteObject",
@@ -7922,9 +8020,10 @@ export const deleteObjectAnnotation: API.OperationMethod<
   DeleteObjectAnnotationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c108, 0) as any as S.Schema<DeleteObjectAnnotationRequest>,
-  output: __S(1729, __c108, 1) as any as S.Schema<DeleteObjectAnnotationOutput>,
-  errors: [NoSuchBucket, NoSuchKey, InvalidAccessKeyId],
+  input: __S(3616, __c113, 0) as any as S.Schema<DeleteObjectAnnotationRequest>,
+  output: __S(3617, __c113, 1) as any as S.Schema<DeleteObjectAnnotationOutput>,
+  errors: [NoSuchBucket, NoSuchKey],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteObjectAnnotation",
@@ -8037,9 +8136,10 @@ export const deleteObjects: API.OperationMethod<
   DeleteObjectsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1747, __c109, 3) as any as S.Schema<DeleteObjectsRequest>,
-  output: __S(1752, __c109, 8) as any as S.Schema<DeleteObjectsOutput>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId],
+  input: __S(3651, __c114, 3) as any as S.Schema<DeleteObjectsRequest>,
+  output: __S(3656, __c114, 8) as any as S.Schema<DeleteObjectsOutput>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteObjects",
@@ -8083,8 +8183,8 @@ export const deleteObjectTagging: API.OperationMethod<
   DeleteObjectTaggingError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c110, 0) as any as S.Schema<DeleteObjectTaggingRequest>,
-  output: __S(1761, __c110, 1) as any as S.Schema<DeleteObjectTaggingOutput>,
+  input: __S(3680, __c115, 0) as any as S.Schema<DeleteObjectTaggingRequest>,
+  output: __S(3681, __c115, 1) as any as S.Schema<DeleteObjectTaggingOutput>,
   errors: [
     RequestLimitExceeded,
     SlowDown,
@@ -8092,8 +8192,8 @@ export const deleteObjectTagging: API.OperationMethod<
     PermanentRedirect,
     NoSuchVersion,
     MethodNotAllowed,
-    InvalidAccessKeyId,
   ],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteObjectTagging",
@@ -8136,9 +8236,10 @@ export const deletePublicAccessBlock: API.OperationMethod<
   DeletePublicAccessBlockError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1776, __c111, 0) as any as S.Schema<DeletePublicAccessBlockRequest>,
-  output: __S(1777, __c111, 1) as any as S.Schema<DeletePublicAccessBlockResponse>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId],
+  input: __S(3712, __c116, 0) as any as S.Schema<DeletePublicAccessBlockRequest>,
+  output: __S(3713, __c116, 1) as any as S.Schema<DeletePublicAccessBlockResponse>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeletePublicAccessBlock",
@@ -8161,9 +8262,10 @@ export const getBucketAbac: API.OperationMethod<
   GetBucketAbacError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c112, 0) as any as S.Schema<GetBucketAbacRequest>,
-  output: __S(1793, __c112, 1) as any as S.Schema<GetBucketAbacOutput>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId],
+  input: __S(3744, __c117, 0) as any as S.Schema<GetBucketAbacRequest>,
+  output: __S(3745, __c117, 1) as any as S.Schema<GetBucketAbacOutput>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetBucketAbac",
@@ -8213,9 +8315,10 @@ export const getBucketAccelerateConfiguration: API.OperationMethod<
   GetBucketAccelerateConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c114, 0) as any as S.Schema<GetBucketAccelerateConfigurationRequest>,
-  output: __S(1825, __c114, 1) as any as S.Schema<GetBucketAccelerateConfigurationOutput>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId],
+  input: __S(3808, __c119, 0) as any as S.Schema<GetBucketAccelerateConfigurationRequest>,
+  output: __S(3809, __c119, 1) as any as S.Schema<GetBucketAccelerateConfigurationOutput>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetBucketAccelerateConfiguration",
@@ -8263,9 +8366,10 @@ export const getBucketAcl: API.OperationMethod<
   GetBucketAclError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1840, __c115, 0) as any as S.Schema<GetBucketAclRequest>,
-  output: __S(1841, __c115, 1) as any as S.Schema<GetBucketAclOutput>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId],
+  input: __S(3840, __c120, 0) as any as S.Schema<GetBucketAclRequest>,
+  output: __S(3841, __c120, 1) as any as S.Schema<GetBucketAclOutput>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetBucketAcl",
@@ -8310,9 +8414,10 @@ export const getBucketAnalyticsConfiguration: API.OperationMethod<
   GetBucketAnalyticsConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1904, __c119, 0) as any as S.Schema<GetBucketAnalyticsConfigurationRequest>,
-  output: __S(1905, __c119, 1) as any as S.Schema<GetBucketAnalyticsConfigurationOutput>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, NoSuchConfiguration, InvalidAccessKeyId],
+  input: __S(3968, __c124, 0) as any as S.Schema<GetBucketAnalyticsConfigurationRequest>,
+  output: __S(3969, __c124, 1) as any as S.Schema<GetBucketAnalyticsConfigurationOutput>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, NoSuchConfiguration],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetBucketAnalyticsConfiguration",
@@ -8360,21 +8465,56 @@ export const getBucketCors: API.OperationMethod<
   GetBucketCorsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1936, __c121, 0) as any as S.Schema<GetBucketCorsRequest>,
-  output: __S(1937, __c121, 1) as any as S.Schema<GetBucketCorsOutput>,
+  input: __S(4032, __c126, 0) as any as S.Schema<GetBucketCorsRequest>,
+  output: __S(4033, __c126, 1) as any as S.Schema<GetBucketCorsOutput>,
   errors: [
     RequestLimitExceeded,
     SlowDown,
     NoSuchBucket,
     NoSuchCORSConfiguration,
     PermanentRedirect,
-    InvalidAccessKeyId,
   ],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetBucketCors",
   telemetry: TELEMETRY,
   span: "GetBucketCors",
+}));
+
+export type GetBucketDefaultStorageClassError = InvalidAccessKeyId | CommonErrors;
+/**
+ * This operation is not supported for directory buckets.
+ *
+ * Returns the default storage class of the general purpose bucket. Amazon S3 uses the default storage class for new objects that you write to the bucket without the `x-amz-storage-class` request header. If you haven't set a default storage class for the bucket, Amazon S3 returns `STANDARD`. For more information, see Setting the default storage class for a bucket in the *Amazon S3 User Guide*.
+ *
+ * To use this operation, you must have the `s3:GetBucketDefaultStorageClass` permission.
+ *
+ * The following operations are related to `GetBucketDefaultStorageClass`:
+ *
+ * - PutBucketDefaultStorageClass
+ *
+ * - PutObject
+ *
+ * - CopyObject
+ *
+ * - CreateMultipartUpload
+ */
+export const getBucketDefaultStorageClass: API.OperationMethod<
+  GetBucketDefaultStorageClassRequest & RegionInput,
+  GetBucketDefaultStorageClassOutput,
+  GetBucketDefaultStorageClassError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4096, __c128, 0) as any as S.Schema<GetBucketDefaultStorageClassRequest>,
+  output: __S(4097, __c128, 1) as any as S.Schema<GetBucketDefaultStorageClassOutput>,
+  errors: [],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "GetBucketDefaultStorageClass",
+  telemetry: TELEMETRY,
+  span: "GetBucketDefaultStorageClass",
 }));
 
 export type GetBucketEncryptionError =
@@ -8429,16 +8569,10 @@ export const getBucketEncryption: API.OperationMethod<
   GetBucketEncryptionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1968, __c123, 0) as any as S.Schema<GetBucketEncryptionRequest>,
-  output: __S(1969, __c123, 1) as any as S.Schema<GetBucketEncryptionOutput>,
-  errors: [
-    RequestLimitExceeded,
-    SlowDown,
-    NoSuchBucket,
-    ParseError,
-    PermanentRedirect,
-    InvalidAccessKeyId,
-  ],
+  input: __S(4160, __c130, 0) as any as S.Schema<GetBucketEncryptionRequest>,
+  output: __S(4161, __c130, 1) as any as S.Schema<GetBucketEncryptionOutput>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, ParseError, PermanentRedirect],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetBucketEncryption",
@@ -8480,9 +8614,10 @@ export const getBucketIntelligentTieringConfiguration: API.OperationMethod<
   GetBucketIntelligentTieringConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2000, __c125, 0) as any as S.Schema<GetBucketIntelligentTieringConfigurationRequest>,
-  output: __S(2001, __c125, 1) as any as S.Schema<GetBucketIntelligentTieringConfigurationOutput>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, NoSuchConfiguration, InvalidAccessKeyId],
+  input: __S(4224, __c132, 0) as any as S.Schema<GetBucketIntelligentTieringConfigurationRequest>,
+  output: __S(4225, __c132, 1) as any as S.Schema<GetBucketIntelligentTieringConfigurationOutput>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, NoSuchConfiguration],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetBucketIntelligentTieringConfiguration",
@@ -8546,9 +8681,10 @@ export const getBucketInventoryConfiguration: API.OperationMethod<
   GetBucketInventoryConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2032, __c127, 0) as any as S.Schema<GetBucketInventoryConfigurationRequest>,
-  output: __S(2033, __c127, 1) as any as S.Schema<GetBucketInventoryConfigurationOutput>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, NoSuchConfiguration, InvalidAccessKeyId],
+  input: __S(4288, __c134, 0) as any as S.Schema<GetBucketInventoryConfigurationRequest>,
+  output: __S(4289, __c134, 1) as any as S.Schema<GetBucketInventoryConfigurationOutput>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, NoSuchConfiguration],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetBucketInventoryConfiguration",
@@ -8618,8 +8754,6 @@ export type GetBucketLifecycleConfigurationError =
  *
  * - HTTP Status Code: 404 Not Found
  *
- * - SOAP Fault Code Prefix: Client
- *
  * The following operations are related to `GetBucketLifecycleConfiguration`:
  *
  * - GetBucketLifecycle
@@ -8636,16 +8770,16 @@ export const getBucketLifecycleConfiguration: API.OperationMethod<
   GetBucketLifecycleConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2064, __c129, 0) as any as S.Schema<GetBucketLifecycleConfigurationRequest>,
-  output: __S(2065, __c129, 1) as any as S.Schema<GetBucketLifecycleConfigurationOutput>,
+  input: __S(4352, __c136, 0) as any as S.Schema<GetBucketLifecycleConfigurationRequest>,
+  output: __S(4353, __c136, 1) as any as S.Schema<GetBucketLifecycleConfigurationOutput>,
   errors: [
     RequestLimitExceeded,
     SlowDown,
     NoSuchBucket,
     NoSuchLifecycleConfiguration,
     PermanentRedirect,
-    InvalidAccessKeyId,
   ],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetBucketLifecycleConfiguration",
@@ -8700,9 +8834,10 @@ export const getBucketLocation: API.OperationMethod<
   GetBucketLocationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2096, __c131, 0) as any as S.Schema<GetBucketLocationRequest>,
-  output: __S(2097, __c131, 1) as any as S.Schema<GetBucketLocationOutput>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId],
+  input: __S(4416, __c138, 0) as any as S.Schema<GetBucketLocationRequest>,
+  output: __S(4417, __c138, 1) as any as S.Schema<GetBucketLocationOutput>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetBucketLocation",
@@ -8737,9 +8872,10 @@ export const getBucketLogging: API.OperationMethod<
   GetBucketLoggingError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c132, 0) as any as S.Schema<GetBucketLoggingRequest>,
-  output: __S(2113, __c132, 1) as any as S.Schema<GetBucketLoggingOutput>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId],
+  input: __S(4448, __c139, 0) as any as S.Schema<GetBucketLoggingRequest>,
+  output: __S(4449, __c139, 1) as any as S.Schema<GetBucketLoggingOutput>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetBucketLogging",
@@ -8789,9 +8925,10 @@ export const getBucketMetadataConfiguration: API.OperationMethod<
   GetBucketMetadataConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c134, 0) as any as S.Schema<GetBucketMetadataConfigurationRequest>,
-  output: __S(2151, __c134, 7) as any as S.Schema<GetBucketMetadataConfigurationOutput>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId],
+  input: __S(4512, __c141, 0) as any as S.Schema<GetBucketMetadataConfigurationRequest>,
+  output: __S(4519, __c141, 7) as any as S.Schema<GetBucketMetadataConfigurationOutput>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetBucketMetadataConfiguration",
@@ -8807,7 +8944,7 @@ export type GetBucketMetadataTableConfigurationError =
   | CommonErrors;
 /**
  * We recommend that you retrieve your S3 Metadata configurations by using the V2
- * GetBucketMetadataTableConfiguration API operation. We no longer recommend using the V1
+ * GetBucketMetadataConfiguration API operation. We no longer recommend using the V1
  * `GetBucketMetadataTableConfiguration` API operation.
  *
  * If you created your S3 Metadata configuration before July 15, 2025, we recommend that you delete
@@ -8847,9 +8984,10 @@ export const getBucketMetadataTableConfiguration: API.OperationMethod<
   GetBucketMetadataTableConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c136, 0) as any as S.Schema<GetBucketMetadataTableConfigurationRequest>,
-  output: __S(2180, __c136, 4) as any as S.Schema<GetBucketMetadataTableConfigurationOutput>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId],
+  input: __S(4576, __c143, 0) as any as S.Schema<GetBucketMetadataTableConfigurationRequest>,
+  output: __S(4580, __c143, 4) as any as S.Schema<GetBucketMetadataTableConfigurationOutput>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetBucketMetadataTableConfiguration",
@@ -8917,9 +9055,10 @@ export const getBucketMetricsConfiguration: API.OperationMethod<
   GetBucketMetricsConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2192, __c137, 0) as any as S.Schema<GetBucketMetricsConfigurationRequest>,
-  output: __S(2193, __c137, 1) as any as S.Schema<GetBucketMetricsConfigurationOutput>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, NoSuchConfiguration, InvalidAccessKeyId],
+  input: __S(4608, __c144, 0) as any as S.Schema<GetBucketMetricsConfigurationRequest>,
+  output: __S(4609, __c144, 1) as any as S.Schema<GetBucketMetricsConfigurationOutput>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, NoSuchConfiguration],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetBucketMetricsConfiguration",
@@ -8968,9 +9107,10 @@ export const getBucketNotificationConfiguration: API.OperationMethod<
   GetBucketNotificationConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2224, __c139, 0) as any as S.Schema<GetBucketNotificationConfigurationRequest>,
-  output: __S(2252, __c140, 12) as any as S.Schema<NotificationConfiguration>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId],
+  input: __S(4672, __c146, 0) as any as S.Schema<GetBucketNotificationConfigurationRequest>,
+  output: __S(4716, __c147, 12) as any as S.Schema<NotificationConfiguration>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetBucketNotificationConfiguration",
@@ -9019,15 +9159,10 @@ export const getBucketOwnershipControls: API.OperationMethod<
   GetBucketOwnershipControlsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2256, __c141, 0) as any as S.Schema<GetBucketOwnershipControlsRequest>,
-  output: __S(2257, __c141, 1) as any as S.Schema<GetBucketOwnershipControlsOutput>,
-  errors: [
-    RequestLimitExceeded,
-    SlowDown,
-    NoSuchBucket,
-    OwnershipControlsNotFoundError,
-    InvalidAccessKeyId,
-  ],
+  input: __S(4736, __c148, 0) as any as S.Schema<GetBucketOwnershipControlsRequest>,
+  output: __S(4737, __c148, 1) as any as S.Schema<GetBucketOwnershipControlsOutput>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, OwnershipControlsNotFoundError],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetBucketOwnershipControls",
@@ -9105,8 +9240,8 @@ export const getBucketPolicy: API.OperationMethod<
   GetBucketPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2288, __c143, 0) as any as S.Schema<GetBucketPolicyRequest>,
-  output: __S(2289, __c143, 1) as any as S.Schema<GetBucketPolicyOutput>,
+  input: __S(4800, __c150, 0) as any as S.Schema<GetBucketPolicyRequest>,
+  output: __S(4801, __c150, 1) as any as S.Schema<GetBucketPolicyOutput>,
   errors: [
     RequestLimitExceeded,
     SlowDown,
@@ -9114,8 +9249,8 @@ export const getBucketPolicy: API.OperationMethod<
     NoSuchBucketPolicy,
     PermanentRedirect,
     SignatureDoesNotMatch,
-    InvalidAccessKeyId,
   ],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetBucketPolicy",
@@ -9158,9 +9293,10 @@ export const getBucketPolicyStatus: API.OperationMethod<
   GetBucketPolicyStatusError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c144, 0) as any as S.Schema<GetBucketPolicyStatusRequest>,
-  output: __S(2306, __c144, 2) as any as S.Schema<GetBucketPolicyStatusOutput>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId],
+  input: __S(4832, __c151, 0) as any as S.Schema<GetBucketPolicyStatusRequest>,
+  output: __S(4834, __c151, 2) as any as S.Schema<GetBucketPolicyStatusOutput>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetBucketPolicyStatus",
@@ -9211,15 +9347,10 @@ export const getBucketReplication: API.OperationMethod<
   GetBucketReplicationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2320, __c145, 0) as any as S.Schema<GetBucketReplicationRequest>,
-  output: __S(2321, __c145, 1) as any as S.Schema<GetBucketReplicationOutput>,
-  errors: [
-    RequestLimitExceeded,
-    SlowDown,
-    NoSuchBucket,
-    ReplicationConfigurationNotFoundError,
-    InvalidAccessKeyId,
-  ],
+  input: __S(0, __c0, 0) as any as S.Schema<GetBucketReplicationRequest>,
+  output: __S(1, __c0, 1) as any as S.Schema<GetBucketReplicationOutput>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, ReplicationConfigurationNotFoundError],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetBucketReplication",
@@ -9252,9 +9383,10 @@ export const getBucketRequestPayment: API.OperationMethod<
   GetBucketRequestPaymentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2352, __c147, 0) as any as S.Schema<GetBucketRequestPaymentRequest>,
-  output: __S(2353, __c147, 1) as any as S.Schema<GetBucketRequestPaymentOutput>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId],
+  input: __S(64, __c2, 0) as any as S.Schema<GetBucketRequestPaymentRequest>,
+  output: __S(65, __c2, 1) as any as S.Schema<GetBucketRequestPaymentOutput>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetBucketRequestPayment",
@@ -9298,16 +9430,10 @@ export const getBucketTagging: API.OperationMethod<
   GetBucketTaggingError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<GetBucketTaggingRequest>,
-  output: __S(1, __c0, 1) as any as S.Schema<GetBucketTaggingOutput>,
-  errors: [
-    RequestLimitExceeded,
-    SlowDown,
-    NoSuchBucket,
-    NoSuchTagSet,
-    PermanentRedirect,
-    InvalidAccessKeyId,
-  ],
+  input: __S(96, __c3, 0) as any as S.Schema<GetBucketTaggingRequest>,
+  output: __S(97, __c3, 1) as any as S.Schema<GetBucketTaggingOutput>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, NoSuchTagSet, PermanentRedirect],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetBucketTagging",
@@ -9349,9 +9475,10 @@ export const getBucketVersioning: API.OperationMethod<
   GetBucketVersioningError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<GetBucketVersioningRequest>,
-  output: __S(17, __c1, 1) as any as S.Schema<GetBucketVersioningOutput>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId],
+  input: __S(128, __c4, 0) as any as S.Schema<GetBucketVersioningRequest>,
+  output: __S(129, __c4, 1) as any as S.Schema<GetBucketVersioningOutput>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetBucketVersioning",
@@ -9392,16 +9519,16 @@ export const getBucketWebsite: API.OperationMethod<
   GetBucketWebsiteError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<GetBucketWebsiteRequest>,
-  output: __S(33, __c2, 1) as any as S.Schema<GetBucketWebsiteOutput>,
+  input: __S(160, __c5, 0) as any as S.Schema<GetBucketWebsiteRequest>,
+  output: __S(161, __c5, 1) as any as S.Schema<GetBucketWebsiteOutput>,
   errors: [
     RequestLimitExceeded,
     SlowDown,
     NoSuchBucket,
     NoSuchWebsiteConfiguration,
     PermanentRedirect,
-    InvalidAccessKeyId,
   ],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetBucketWebsite",
@@ -9558,8 +9685,8 @@ export const getObject: API.OperationMethod<
   GetObjectError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<GetObjectRequest>,
-  output: __S(65, __c4, 1) as any as S.Schema<GetObjectOutput>,
+  input: __S(224, __c7, 0) as any as S.Schema<GetObjectRequest>,
+  output: __S(225, __c7, 1) as any as S.Schema<GetObjectOutput>,
   errors: [
     InvalidObjectState,
     NoSuchKey,
@@ -9569,8 +9696,8 @@ export const getObject: API.OperationMethod<
     PermanentRedirect,
     NoSuchVersion,
     MethodNotAllowed,
-    InvalidAccessKeyId,
   ],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetObject",
@@ -9622,16 +9749,10 @@ export const getObjectAcl: API.OperationMethod<
   GetObjectAclError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<GetObjectAclRequest>,
-  output: __S(81, __c5, 1) as any as S.Schema<GetObjectAclOutput>,
-  errors: [
-    NoSuchKey,
-    RequestLimitExceeded,
-    SlowDown,
-    NoSuchBucket,
-    PermanentRedirect,
-    InvalidAccessKeyId,
-  ],
+  input: __S(256, __c8, 0) as any as S.Schema<GetObjectAclRequest>,
+  output: __S(257, __c8, 1) as any as S.Schema<GetObjectAclOutput>,
+  errors: [NoSuchKey, RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetObjectAcl",
@@ -9670,9 +9791,10 @@ export const getObjectAnnotation: API.OperationMethod<
   GetObjectAnnotationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<GetObjectAnnotationRequest>,
-  output: __S(97, __c6, 1) as any as S.Schema<GetObjectAnnotationOutput>,
-  errors: [NoSuchAnnotation, NoSuchBucket, NoSuchKey, InvalidAccessKeyId],
+  input: __S(288, __c9, 0) as any as S.Schema<GetObjectAnnotationRequest>,
+  output: __S(289, __c9, 1) as any as S.Schema<GetObjectAnnotationOutput>,
+  errors: [NoSuchAnnotation, NoSuchBucket, NoSuchKey],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetObjectAnnotation",
@@ -9832,9 +9954,10 @@ export const getObjectAttributes: API.OperationMethod<
   GetObjectAttributesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(113, __c7, 1) as any as S.Schema<GetObjectAttributesRequest>,
-  output: __S(118, __c7, 6) as any as S.Schema<GetObjectAttributesOutput>,
-  errors: [NoSuchKey, NoSuchVersion, MethodNotAllowed, InvalidAccessKeyId],
+  input: __S(321, __c10, 1) as any as S.Schema<GetObjectAttributesRequest>,
+  output: __S(326, __c10, 6) as any as S.Schema<GetObjectAttributesOutput>,
+  errors: [NoSuchKey, NoSuchVersion, MethodNotAllowed],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetObjectAttributes",
@@ -9870,8 +9993,8 @@ export const getObjectLegalHold: API.OperationMethod<
   GetObjectLegalHoldError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<GetObjectLegalHoldRequest>,
-  output: __S(129, __c8, 1) as any as S.Schema<GetObjectLegalHoldOutput>,
+  input: __S(352, __c11, 0) as any as S.Schema<GetObjectLegalHoldRequest>,
+  output: __S(353, __c11, 1) as any as S.Schema<GetObjectLegalHoldOutput>,
   errors: [
     RequestLimitExceeded,
     SlowDown,
@@ -9879,8 +10002,8 @@ export const getObjectLegalHold: API.OperationMethod<
     NoSuchKey,
     NoSuchVersion,
     MethodNotAllowed,
-    InvalidAccessKeyId,
   ],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetObjectLegalHold",
@@ -9915,16 +10038,16 @@ export const getObjectLockConfiguration: API.OperationMethod<
   GetObjectLockConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<GetObjectLockConfigurationRequest>,
-  output: __S(161, __c10, 1) as any as S.Schema<GetObjectLockConfigurationOutput>,
+  input: __S(416, __c13, 0) as any as S.Schema<GetObjectLockConfigurationRequest>,
+  output: __S(417, __c13, 1) as any as S.Schema<GetObjectLockConfigurationOutput>,
   errors: [
     RequestLimitExceeded,
     SlowDown,
     NoSuchBucket,
     ObjectLockConfigurationNotFoundError,
     PermanentRedirect,
-    InvalidAccessKeyId,
   ],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetObjectLockConfiguration",
@@ -9960,8 +10083,8 @@ export const getObjectRetention: API.OperationMethod<
   GetObjectRetentionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<GetObjectRetentionRequest>,
-  output: __S(209, __c13, 1) as any as S.Schema<GetObjectRetentionOutput>,
+  input: __S(512, __c16, 0) as any as S.Schema<GetObjectRetentionRequest>,
+  output: __S(513, __c16, 1) as any as S.Schema<GetObjectRetentionOutput>,
   errors: [
     RequestLimitExceeded,
     SlowDown,
@@ -9969,8 +10092,8 @@ export const getObjectRetention: API.OperationMethod<
     NoSuchKey,
     NoSuchVersion,
     MethodNotAllowed,
-    InvalidAccessKeyId,
   ],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetObjectRetention",
@@ -10020,8 +10143,8 @@ export const getObjectTagging: API.OperationMethod<
   GetObjectTaggingError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<GetObjectTaggingRequest>,
-  output: __S(241, __c15, 1) as any as S.Schema<GetObjectTaggingOutput>,
+  input: __S(576, __c18, 0) as any as S.Schema<GetObjectTaggingRequest>,
+  output: __S(577, __c18, 1) as any as S.Schema<GetObjectTaggingOutput>,
   errors: [
     RequestLimitExceeded,
     SlowDown,
@@ -10030,8 +10153,8 @@ export const getObjectTagging: API.OperationMethod<
     PermanentRedirect,
     NoSuchVersion,
     MethodNotAllowed,
-    InvalidAccessKeyId,
   ],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetObjectTagging",
@@ -10065,14 +10188,122 @@ export const getObjectTorrent: API.OperationMethod<
   GetObjectTorrentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<GetObjectTorrentRequest>,
-  output: __S(257, __c16, 1) as any as S.Schema<GetObjectTorrentOutput>,
-  errors: [InvalidAccessKeyId],
+  input: __S(608, __c19, 0) as any as S.Schema<GetObjectTorrentRequest>,
+  output: __S(609, __c19, 1) as any as S.Schema<GetObjectTorrentOutput>,
+  errors: [],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetObjectTorrent",
   telemetry: TELEMETRY,
   span: "GetObjectTorrent",
+}));
+
+export type GetPartError =
+  | InvalidObjectState
+  | NoSuchBucket
+  | NoSuchPart
+  | NoSuchUpload
+  | InvalidAccessKeyId
+  | CommonErrors;
+/**
+ * Retrieves a single part of an in-progress or completed multipart upload.
+ *
+ * Before retrieving any part corresponding to an upload ID, a multipart upload must be
+ * initiated (see CreateMultipartUpload).
+ * In response to the initiate request, S3 returns an upload ID, a unique identifier that
+ * must be included in the `GetPart` request.
+ *
+ * Part numbers can be any number from 1 to 10,000, inclusive. A part number uniquely
+ * identifies a part and also defines its position within the object being created.
+ *
+ * The `GetPart` request must specify the full key name for the object. To retrieve a
+ * specific range of bytes from a part, use the `Range` header to specify the byte range (for
+ * example, `bytes=0-9`).
+ *
+ * Both the virtual-hosted-style requests and the path-style requests are supported. For a virtual
+ * hosted-style request example, the object `photos/2006/February/sample.jpg` is
+ * specified as `/photos/2006/February/sample.jpg`. For a path-style request example,
+ * the object `photos/2006/February/sample.jpg` in the bucket named
+ * `examplebucket` is specified as
+ * `/examplebucket/photos/2006/February/sample.jpg`. For more
+ * information about request types, see HTTP Host Header Bucket
+ * Specification in the *Amazon S3 User Guide*.
+ *
+ * ### Permissions
+ *
+ * **General purpose bucket permissions** - The
+ * `s3:GetObject` permission is required to use `GetPart` for
+ * unversioned objects or uploads. For versioned objects or uploads, the
+ * `s3:GetObjectVersion` permission is required instead. For all requests to
+ * in-progress multipart uploads, the `s3:GetIncompleteUpload` permission is
+ * also required. For more information, see Specifying permissions in a
+ * policy in the *Amazon S3 User Guide*.
+ *
+ * ### Storage classes
+ *
+ * For completed multipart uploads, `GetPart` does not support retrieving a part from an object that is stored in the
+ * S3 Glacier Flexible Retrieval storage class, the S3 Glacier Deep Archive storage class, or the S3 Intelligent-Tiering storage class.
+ * Such requests will return an `InvalidObjectState` error. Restoring is not supported for `GetPart`. For more information about storage classes, see
+ * Using Amazon S3 storage classes in the *Amazon S3 User Guide*.
+ *
+ * ### Encryption
+ *
+ * Encryption request headers, like `x-amz-server-side-encryption`, should not be sent
+ * for the `GetPart` requests, if your object uses server-side encryption with Amazon S3
+ * managed encryption keys (SSE-S3), server-side encryption with Key Management Service (KMS) keys (SSE-KMS), or
+ * dual-layer server-side encryption with Amazon Web Services KMS keys (DSSE-KMS). If you include the header in
+ * your `GetPart` requests for the object that uses these types of keys, you'll get an
+ * HTTP `400 Bad Request` error.
+ *
+ * Server-side encryption with customer-provided keys (SSE-C) is not supported for
+ * `GetPart`.
+ *
+ * `GetPart` is only supported for Amazon S3 general purpose buckets. It is not supported for
+ * Amazon S3 on Outposts,
+ * S3 directory buckets, and S3 Access Points.
+ *
+ * `GetPart` is only supported for multipart uploads that were initiated after
+ * November 29, 2026, 00:00 UTC. `GetPart` is also not supported for multipart uploads completed with
+ * non-consecutive part numbers. Use GetObject instead.
+ *
+ * The following operations are related to `GetPart`:
+ *
+ * - CreateMultipartUpload
+ *
+ * - UploadPart
+ *
+ * - CompleteMultipartUpload
+ *
+ * - AbortMultipartUpload
+ *
+ * - ListParts
+ *
+ * - ListMultipartUploads
+ *
+ * You must URL encode any signed header values that contain spaces. For example, if your header value is `my file.txt`, containing two spaces after `my`, you must URL encode this value to `my%20%20file.txt`.
+ */
+export const getPart: API.OperationMethod<
+  GetPartRequest & RegionInput,
+  GetPartOutput,
+  GetPartError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(640, __c20, 0) as any as S.Schema<GetPartRequest>,
+  output: __S(641, __c20, 1) as any as S.Schema<GetPartOutput>,
+  errors: [InvalidObjectState, NoSuchBucket, NoSuchPart, NoSuchUpload],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "GetPart",
+  telemetry: TELEMETRY,
+  span: {
+    op: "GetPart",
+    input: {
+      UploadId: [{ name: "aws.s3.upload_id" }],
+      PartNumber: [{ name: "aws.s3.part_number" }],
+    },
+  },
 }));
 
 export type GetPublicAccessBlockError =
@@ -10122,16 +10353,16 @@ export const getPublicAccessBlock: API.OperationMethod<
   GetPublicAccessBlockError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<GetPublicAccessBlockRequest>,
-  output: __S(273, __c17, 1) as any as S.Schema<GetPublicAccessBlockOutput>,
+  input: __S(672, __c21, 0) as any as S.Schema<GetPublicAccessBlockRequest>,
+  output: __S(673, __c21, 1) as any as S.Schema<GetPublicAccessBlockOutput>,
   errors: [
     RequestLimitExceeded,
     SlowDown,
     NoSuchBucket,
     NoSuchPublicAccessBlockConfiguration,
     PermanentRedirect,
-    InvalidAccessKeyId,
   ],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetPublicAccessBlock",
@@ -10216,9 +10447,10 @@ export const headBucket: API.OperationMethod<
   HeadBucketError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<HeadBucketRequest>,
-  output: __S(305, __c19, 1) as any as S.Schema<HeadBucketOutput>,
-  errors: [NotFound, RequestLimitExceeded, SlowDown, ParseError, NoSuchBucket, InvalidAccessKeyId],
+  input: __S(736, __c23, 0) as any as S.Schema<HeadBucketRequest>,
+  output: __S(737, __c23, 1) as any as S.Schema<HeadBucketOutput>,
+  errors: [NotFound, RequestLimitExceeded, SlowDown, ParseError, NoSuchBucket],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "HeadBucket",
@@ -10349,17 +10581,10 @@ export const headObject: API.OperationMethod<
   HeadObjectError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<HeadObjectRequest>,
-  output: __S(321, __c20, 1) as any as S.Schema<HeadObjectOutput>,
-  errors: [
-    NotFound,
-    RequestLimitExceeded,
-    SlowDown,
-    ParseError,
-    NoSuchBucket,
-    MethodNotAllowed,
-    InvalidAccessKeyId,
-  ],
+  input: __S(768, __c24, 0) as any as S.Schema<HeadObjectRequest>,
+  output: __S(769, __c24, 1) as any as S.Schema<HeadObjectOutput>,
+  errors: [NotFound, RequestLimitExceeded, SlowDown, ParseError, NoSuchBucket, MethodNotAllowed],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "HeadObject",
@@ -10411,9 +10636,10 @@ export const listBucketAnalyticsConfigurations: API.OperationMethod<
   ListBucketAnalyticsConfigurationsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<ListBucketAnalyticsConfigurationsRequest>,
-  output: __S(338, __c21, 2) as any as S.Schema<ListBucketAnalyticsConfigurationsOutput>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId],
+  input: __S(800, __c25, 0) as any as S.Schema<ListBucketAnalyticsConfigurationsRequest>,
+  output: __S(802, __c25, 2) as any as S.Schema<ListBucketAnalyticsConfigurationsOutput>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListBucketAnalyticsConfigurations",
@@ -10454,9 +10680,10 @@ export const listBucketIntelligentTieringConfigurations: API.OperationMethod<
   ListBucketIntelligentTieringConfigurationsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<ListBucketIntelligentTieringConfigurationsRequest>,
-  output: __S(354, __c22, 2) as any as S.Schema<ListBucketIntelligentTieringConfigurationsOutput>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId],
+  input: __S(832, __c26, 0) as any as S.Schema<ListBucketIntelligentTieringConfigurationsRequest>,
+  output: __S(834, __c26, 2) as any as S.Schema<ListBucketIntelligentTieringConfigurationsOutput>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListBucketIntelligentTieringConfigurations",
@@ -10526,9 +10753,10 @@ export const listBucketInventoryConfigurations: API.OperationMethod<
   ListBucketInventoryConfigurationsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<ListBucketInventoryConfigurationsRequest>,
-  output: __S(370, __c23, 2) as any as S.Schema<ListBucketInventoryConfigurationsOutput>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId],
+  input: __S(864, __c27, 0) as any as S.Schema<ListBucketInventoryConfigurationsRequest>,
+  output: __S(866, __c27, 2) as any as S.Schema<ListBucketInventoryConfigurationsOutput>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListBucketInventoryConfigurations",
@@ -10600,9 +10828,10 @@ export const listBucketMetricsConfigurations: API.OperationMethod<
   ListBucketMetricsConfigurationsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<ListBucketMetricsConfigurationsRequest>,
-  output: __S(386, __c24, 2) as any as S.Schema<ListBucketMetricsConfigurationsOutput>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId],
+  input: __S(896, __c28, 0) as any as S.Schema<ListBucketMetricsConfigurationsRequest>,
+  output: __S(898, __c28, 2) as any as S.Schema<ListBucketMetricsConfigurationsOutput>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListBucketMetricsConfigurations",
@@ -10641,9 +10870,10 @@ export const listBuckets: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   Bucket
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<ListBucketsRequest>,
-  output: __S(401, __c25, 1) as any as S.Schema<ListBucketsOutput>,
-  errors: [RequestLimitExceeded, SlowDown, RequestError, InvalidAccessKeyId],
+  input: __S(928, __c29, 0) as any as S.Schema<ListBucketsRequest>,
+  output: __S(929, __c29, 1) as any as S.Schema<ListBucketsOutput>,
+  errors: [RequestLimitExceeded, SlowDown, RequestError],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListBuckets",
@@ -10692,9 +10922,10 @@ export const listDirectoryBuckets: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   Bucket
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<ListDirectoryBucketsRequest>,
-  output: __S(433, __c27, 1) as any as S.Schema<ListDirectoryBucketsOutput>,
-  errors: [InvalidAccessKeyId],
+  input: __S(992, __c31, 0) as any as S.Schema<ListDirectoryBucketsRequest>,
+  output: __S(993, __c31, 1) as any as S.Schema<ListDirectoryBucketsOutput>,
+  errors: [],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListDirectoryBuckets",
@@ -10808,9 +11039,10 @@ export const listMultipartUploads: API.OperationMethod<
   ListMultipartUploadsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<ListMultipartUploadsRequest>,
-  output: __S(451, __c28, 3) as any as S.Schema<ListMultipartUploadsOutput>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId],
+  input: __S(1024, __c32, 0) as any as S.Schema<ListMultipartUploadsRequest>,
+  output: __S(1027, __c32, 3) as any as S.Schema<ListMultipartUploadsOutput>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListMultipartUploads",
@@ -10850,9 +11082,10 @@ export const listObjectAnnotations: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AnnotationEntry
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<ListObjectAnnotationsRequest>,
-  output: __S(499, __c31, 3) as any as S.Schema<ListObjectAnnotationsOutput>,
-  errors: [InvalidPrefix, NoSuchBucket, NoSuchKey, InvalidAccessKeyId],
+  input: __S(1120, __c35, 0) as any as S.Schema<ListObjectAnnotationsRequest>,
+  output: __S(1123, __c35, 3) as any as S.Schema<ListObjectAnnotationsOutput>,
+  errors: [InvalidPrefix, NoSuchBucket, NoSuchKey],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListObjectAnnotations",
@@ -10905,9 +11138,10 @@ export const listObjects: API.OperationMethod<
   ListObjectsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<ListObjectsRequest>,
-  output: __S(529, __c33, 1) as any as S.Schema<ListObjectsOutput>,
-  errors: [NoSuchBucket, RequestLimitExceeded, SlowDown, PermanentRedirect, InvalidAccessKeyId],
+  input: __S(1184, __c37, 0) as any as S.Schema<ListObjectsRequest>,
+  output: __S(1185, __c37, 1) as any as S.Schema<ListObjectsOutput>,
+  errors: [NoSuchBucket, RequestLimitExceeded, SlowDown, PermanentRedirect],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListObjects",
@@ -10995,9 +11229,10 @@ export const listObjectsV2: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<ListObjectsV2Request>,
-  output: __S(577, __c36, 1) as any as S.Schema<ListObjectsV2Output>,
-  errors: [NoSuchBucket, RequestLimitExceeded, SlowDown, PermanentRedirect, InvalidAccessKeyId],
+  input: __S(1280, __c40, 0) as any as S.Schema<ListObjectsV2Request>,
+  output: __S(1281, __c40, 1) as any as S.Schema<ListObjectsV2Output>,
+  errors: [NoSuchBucket, RequestLimitExceeded, SlowDown, PermanentRedirect],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListObjectsV2",
@@ -11049,9 +11284,10 @@ export const listObjectVersions: API.OperationMethod<
   ListObjectVersionsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<ListObjectVersionsRequest>,
-  output: __S(597, __c37, 5) as any as S.Schema<ListObjectVersionsOutput>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId],
+  input: __S(1312, __c41, 0) as any as S.Schema<ListObjectVersionsRequest>,
+  output: __S(1317, __c41, 5) as any as S.Schema<ListObjectVersionsOutput>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListObjectVersions",
@@ -11135,9 +11371,10 @@ export const listParts: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   Part
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<ListPartsRequest>,
-  output: __S(611, __c38, 3) as any as S.Schema<ListPartsOutput>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, NoSuchUpload, InvalidAccessKeyId],
+  input: __S(1344, __c42, 0) as any as S.Schema<ListPartsRequest>,
+  output: __S(1347, __c42, 3) as any as S.Schema<ListPartsOutput>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, NoSuchUpload],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListParts",
@@ -11161,9 +11398,10 @@ export const putBucketAbac: API.OperationMethod<
   PutBucketAbacError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<PutBucketAbacRequest>,
-  output: __S(625, __c39, 1) as any as S.Schema<PutBucketAbacResponse>,
-  errors: [InvalidAccessKeyId],
+  input: __S(1376, __c43, 0) as any as S.Schema<PutBucketAbacRequest>,
+  output: __S(1377, __c43, 1) as any as S.Schema<PutBucketAbacResponse>,
+  errors: [],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutBucketAbac",
@@ -11220,9 +11458,10 @@ export const putBucketAccelerateConfiguration: API.OperationMethod<
   PutBucketAccelerateConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(641, __c40, 1) as any as S.Schema<PutBucketAccelerateConfigurationRequest>,
-  output: __S(642, __c40, 2) as any as S.Schema<PutBucketAccelerateConfigurationResponse>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId],
+  input: __S(1409, __c44, 1) as any as S.Schema<PutBucketAccelerateConfigurationRequest>,
+  output: __S(1410, __c44, 2) as any as S.Schema<PutBucketAccelerateConfigurationResponse>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutBucketAccelerateConfiguration",
@@ -11388,9 +11627,10 @@ export const putBucketAcl: API.OperationMethod<
   PutBucketAclError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<PutBucketAclRequest>,
-  output: __S(657, __c41, 1) as any as S.Schema<PutBucketAclResponse>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId],
+  input: __S(1440, __c45, 0) as any as S.Schema<PutBucketAclRequest>,
+  output: __S(1441, __c45, 1) as any as S.Schema<PutBucketAclResponse>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutBucketAcl",
@@ -11468,9 +11708,10 @@ export const putBucketAnalyticsConfiguration: API.OperationMethod<
   PutBucketAnalyticsConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<PutBucketAnalyticsConfigurationRequest>,
-  output: __S(689, __c43, 1) as any as S.Schema<PutBucketAnalyticsConfigurationResponse>,
-  errors: [InvalidAccessKeyId],
+  input: __S(1504, __c47, 0) as any as S.Schema<PutBucketAnalyticsConfigurationRequest>,
+  output: __S(1505, __c47, 1) as any as S.Schema<PutBucketAnalyticsConfigurationResponse>,
+  errors: [],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutBucketAnalyticsConfiguration",
@@ -11537,14 +11778,52 @@ export const putBucketCors: API.OperationMethod<
   PutBucketCorsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(705, __c44, 1) as any as S.Schema<PutBucketCorsRequest>,
-  output: __S(706, __c44, 2) as any as S.Schema<PutBucketCorsResponse>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId],
+  input: __S(1537, __c48, 1) as any as S.Schema<PutBucketCorsRequest>,
+  output: __S(1538, __c48, 2) as any as S.Schema<PutBucketCorsResponse>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutBucketCors",
   telemetry: TELEMETRY,
   span: "PutBucketCors",
+}));
+
+export type PutBucketDefaultStorageClassError = InvalidAccessKeyId | CommonErrors;
+/**
+ * This operation is not supported for directory buckets.
+ *
+ * Sets the default storage class of the general purpose bucket. Amazon S3 uses the default storage class for new objects that you write to the bucket without the `x-amz-storage-class` request header. A storage class that you specify on the write request takes precedence over the bucket default. For more information, see Setting the default storage class for a bucket in the *Amazon S3 User Guide*.
+ *
+ * Changing the default storage class applies only to objects that you write after you change it. Amazon S3 doesn't change the storage class of objects that are already in the bucket. There is no operation to delete the default storage class. To revert the bucket to its original default, set the storage class to `STANDARD`.
+ *
+ * To use this operation, you must have the `s3:PutBucketDefaultStorageClass` permission.
+ *
+ * The following operations are related to `PutBucketDefaultStorageClass`:
+ *
+ * - GetBucketDefaultStorageClass
+ *
+ * - PutObject
+ *
+ * - CopyObject
+ *
+ * - CreateMultipartUpload
+ */
+export const putBucketDefaultStorageClass: API.OperationMethod<
+  PutBucketDefaultStorageClassRequest & RegionInput,
+  PutBucketDefaultStorageClassResponse,
+  PutBucketDefaultStorageClassError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1568, __c49, 0) as any as S.Schema<PutBucketDefaultStorageClassRequest>,
+  output: __S(1569, __c49, 1) as any as S.Schema<PutBucketDefaultStorageClassResponse>,
+  errors: [],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "PutBucketDefaultStorageClass",
+  telemetry: TELEMETRY,
+  span: "PutBucketDefaultStorageClass",
 }));
 
 export type PutBucketEncryptionError =
@@ -11645,9 +11924,10 @@ export const putBucketEncryption: API.OperationMethod<
   PutBucketEncryptionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<PutBucketEncryptionRequest>,
-  output: __S(721, __c45, 1) as any as S.Schema<PutBucketEncryptionResponse>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId],
+  input: __S(1600, __c50, 0) as any as S.Schema<PutBucketEncryptionRequest>,
+  output: __S(1601, __c50, 1) as any as S.Schema<PutBucketEncryptionResponse>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutBucketEncryption",
@@ -11714,9 +11994,10 @@ export const putBucketIntelligentTieringConfiguration: API.OperationMethod<
   PutBucketIntelligentTieringConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<PutBucketIntelligentTieringConfigurationRequest>,
-  output: __S(737, __c46, 1) as any as S.Schema<PutBucketIntelligentTieringConfigurationResponse>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId],
+  input: __S(1632, __c51, 0) as any as S.Schema<PutBucketIntelligentTieringConfigurationRequest>,
+  output: __S(1633, __c51, 1) as any as S.Schema<PutBucketIntelligentTieringConfigurationResponse>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutBucketIntelligentTieringConfiguration",
@@ -11826,9 +12107,10 @@ export const putBucketInventoryConfiguration: API.OperationMethod<
   PutBucketInventoryConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<PutBucketInventoryConfigurationRequest>,
-  output: __S(753, __c47, 1) as any as S.Schema<PutBucketInventoryConfigurationResponse>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId],
+  input: __S(1664, __c52, 0) as any as S.Schema<PutBucketInventoryConfigurationRequest>,
+  output: __S(1665, __c52, 1) as any as S.Schema<PutBucketInventoryConfigurationResponse>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutBucketInventoryConfiguration",
@@ -11947,8 +12229,8 @@ export const putBucketLifecycleConfiguration: API.OperationMethod<
   PutBucketLifecycleConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(769, __c48, 1) as any as S.Schema<PutBucketLifecycleConfigurationRequest>,
-  output: __S(770, __c48, 2) as any as S.Schema<PutBucketLifecycleConfigurationOutput>,
+  input: __S(1697, __c53, 1) as any as S.Schema<PutBucketLifecycleConfigurationRequest>,
+  output: __S(1698, __c53, 2) as any as S.Schema<PutBucketLifecycleConfigurationOutput>,
   errors: [
     RequestLimitExceeded,
     SlowDown,
@@ -11956,8 +12238,8 @@ export const putBucketLifecycleConfiguration: API.OperationMethod<
     MalformedXML,
     NoSuchBucket,
     PermanentRedirect,
-    InvalidAccessKeyId,
   ],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutBucketLifecycleConfiguration",
@@ -12046,9 +12328,10 @@ export const putBucketLogging: API.OperationMethod<
   PutBucketLoggingError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(785, __c49, 1) as any as S.Schema<PutBucketLoggingRequest>,
-  output: __S(786, __c49, 2) as any as S.Schema<PutBucketLoggingResponse>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId],
+  input: __S(1729, __c54, 1) as any as S.Schema<PutBucketLoggingRequest>,
+  output: __S(1730, __c54, 2) as any as S.Schema<PutBucketLoggingResponse>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutBucketLogging",
@@ -12123,9 +12406,10 @@ export const putBucketMetricsConfiguration: API.OperationMethod<
   PutBucketMetricsConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<PutBucketMetricsConfigurationRequest>,
-  output: __S(801, __c50, 1) as any as S.Schema<PutBucketMetricsConfigurationResponse>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId],
+  input: __S(1760, __c55, 0) as any as S.Schema<PutBucketMetricsConfigurationRequest>,
+  output: __S(1761, __c55, 1) as any as S.Schema<PutBucketMetricsConfigurationResponse>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutBucketMetricsConfiguration",
@@ -12198,9 +12482,10 @@ export const putBucketNotificationConfiguration: API.OperationMethod<
   PutBucketNotificationConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<PutBucketNotificationConfigurationRequest>,
-  output: __S(817, __c51, 1) as any as S.Schema<PutBucketNotificationConfigurationResponse>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId],
+  input: __S(1792, __c56, 0) as any as S.Schema<PutBucketNotificationConfigurationRequest>,
+  output: __S(1793, __c56, 1) as any as S.Schema<PutBucketNotificationConfigurationResponse>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutBucketNotificationConfiguration",
@@ -12237,9 +12522,10 @@ export const putBucketOwnershipControls: API.OperationMethod<
   PutBucketOwnershipControlsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<PutBucketOwnershipControlsRequest>,
-  output: __S(833, __c52, 1) as any as S.Schema<PutBucketOwnershipControlsResponse>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, InvalidAccessKeyId],
+  input: __S(1824, __c57, 0) as any as S.Schema<PutBucketOwnershipControlsRequest>,
+  output: __S(1825, __c57, 1) as any as S.Schema<PutBucketOwnershipControlsResponse>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutBucketOwnershipControls",
@@ -12323,8 +12609,8 @@ export const putBucketPolicy: API.OperationMethod<
   PutBucketPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<PutBucketPolicyRequest>,
-  output: __S(849, __c53, 1) as any as S.Schema<PutBucketPolicyResponse>,
+  input: __S(1856, __c58, 0) as any as S.Schema<PutBucketPolicyRequest>,
+  output: __S(1857, __c58, 1) as any as S.Schema<PutBucketPolicyResponse>,
   errors: [
     RequestLimitExceeded,
     SlowDown,
@@ -12336,8 +12622,8 @@ export const putBucketPolicy: API.OperationMethod<
     NoSuchBucket,
     PermanentRedirect,
     SignatureDoesNotMatch,
-    InvalidAccessKeyId,
   ],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutBucketPolicy",
@@ -12419,9 +12705,10 @@ export const putBucketReplication: API.OperationMethod<
   PutBucketReplicationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<PutBucketReplicationRequest>,
-  output: __S(865, __c54, 1) as any as S.Schema<PutBucketReplicationResponse>,
-  errors: [RequestLimitExceeded, SlowDown, InvalidRequest, NoSuchBucket, InvalidAccessKeyId],
+  input: __S(1888, __c59, 0) as any as S.Schema<PutBucketReplicationRequest>,
+  output: __S(1889, __c59, 1) as any as S.Schema<PutBucketReplicationResponse>,
+  errors: [RequestLimitExceeded, SlowDown, InvalidRequest, NoSuchBucket],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutBucketReplication",
@@ -12458,9 +12745,10 @@ export const putBucketRequestPayment: API.OperationMethod<
   PutBucketRequestPaymentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(881, __c55, 1) as any as S.Schema<PutBucketRequestPaymentRequest>,
-  output: __S(882, __c55, 2) as any as S.Schema<PutBucketRequestPaymentResponse>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId],
+  input: __S(1921, __c60, 1) as any as S.Schema<PutBucketRequestPaymentRequest>,
+  output: __S(1922, __c60, 2) as any as S.Schema<PutBucketRequestPaymentResponse>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutBucketRequestPayment",
@@ -12523,9 +12811,10 @@ export const putBucketTagging: API.OperationMethod<
   PutBucketTaggingError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<PutBucketTaggingRequest>,
-  output: __S(897, __c56, 1) as any as S.Schema<PutBucketTaggingResponse>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId],
+  input: __S(1952, __c61, 0) as any as S.Schema<PutBucketTaggingRequest>,
+  output: __S(1953, __c61, 1) as any as S.Schema<PutBucketTaggingResponse>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutBucketTagging",
@@ -12589,9 +12878,10 @@ export const putBucketVersioning: API.OperationMethod<
   PutBucketVersioningError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(929, __c58, 1) as any as S.Schema<PutBucketVersioningRequest>,
-  output: __S(930, __c58, 2) as any as S.Schema<PutBucketVersioningResponse>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId],
+  input: __S(2017, __c63, 1) as any as S.Schema<PutBucketVersioningRequest>,
+  output: __S(2018, __c63, 2) as any as S.Schema<PutBucketVersioningResponse>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutBucketVersioning",
@@ -12683,9 +12973,10 @@ export const putBucketWebsite: API.OperationMethod<
   PutBucketWebsiteError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(945, __c59, 1) as any as S.Schema<PutBucketWebsiteRequest>,
-  output: __S(946, __c59, 2) as any as S.Schema<PutBucketWebsiteResponse>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId],
+  input: __S(2049, __c64, 1) as any as S.Schema<PutBucketWebsiteRequest>,
+  output: __S(2050, __c64, 2) as any as S.Schema<PutBucketWebsiteResponse>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutBucketWebsite",
@@ -12835,8 +13126,8 @@ export const putObject: API.OperationMethod<
   PutObjectError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<PutObjectRequest>,
-  output: __S(961, __c60, 1) as any as S.Schema<PutObjectOutput>,
+  input: __S(2080, __c65, 0) as any as S.Schema<PutObjectRequest>,
+  output: __S(2081, __c65, 1) as any as S.Schema<PutObjectOutput>,
   errors: [
     EncryptionTypeMismatch,
     InvalidRequest,
@@ -12848,8 +13139,8 @@ export const putObject: API.OperationMethod<
     PermanentRedirect,
     PreconditionFailed,
     ConditionalRequestConflict,
-    InvalidAccessKeyId,
   ],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutObject",
@@ -13013,9 +13304,10 @@ export const putObjectAcl: API.OperationMethod<
   PutObjectAclError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<PutObjectAclRequest>,
-  output: __S(977, __c61, 1) as any as S.Schema<PutObjectAclOutput>,
-  errors: [NoSuchKey, RequestLimitExceeded, SlowDown, PermanentRedirect, InvalidAccessKeyId],
+  input: __S(2112, __c66, 0) as any as S.Schema<PutObjectAclRequest>,
+  output: __S(2113, __c66, 1) as any as S.Schema<PutObjectAclOutput>,
+  errors: [NoSuchKey, RequestLimitExceeded, SlowDown, PermanentRedirect],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutObjectAcl",
@@ -13066,8 +13358,8 @@ export const putObjectAnnotation: API.OperationMethod<
   PutObjectAnnotationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Schema<PutObjectAnnotationRequest>,
-  output: __S(993, __c62, 1) as any as S.Schema<PutObjectAnnotationOutput>,
+  input: __S(2144, __c67, 0) as any as S.Schema<PutObjectAnnotationRequest>,
+  output: __S(2145, __c67, 1) as any as S.Schema<PutObjectAnnotationOutput>,
   errors: [
     AnnotationLimitExceeded,
     AnnotationNameTooLong,
@@ -13076,8 +13368,8 @@ export const putObjectAnnotation: API.OperationMethod<
     NoSuchBucket,
     NoSuchKey,
     UnsupportedMediaType,
-    InvalidAccessKeyId,
   ],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutObjectAnnotation",
@@ -13110,8 +13402,8 @@ export const putObjectLegalHold: API.OperationMethod<
   PutObjectLegalHoldError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<PutObjectLegalHoldRequest>,
-  output: __S(1009, __c63, 1) as any as S.Schema<PutObjectLegalHoldOutput>,
+  input: __S(2176, __c68, 0) as any as S.Schema<PutObjectLegalHoldRequest>,
+  output: __S(2177, __c68, 1) as any as S.Schema<PutObjectLegalHoldOutput>,
   errors: [
     RequestLimitExceeded,
     SlowDown,
@@ -13120,8 +13412,8 @@ export const putObjectLegalHold: API.OperationMethod<
     NoSuchKey,
     NoSuchVersion,
     MethodNotAllowed,
-    InvalidAccessKeyId,
   ],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutObjectLegalHold",
@@ -13162,16 +13454,10 @@ export const putObjectLockConfiguration: API.OperationMethod<
   PutObjectLockConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<PutObjectLockConfigurationRequest>,
-  output: __S(1025, __c64, 1) as any as S.Schema<PutObjectLockConfigurationOutput>,
-  errors: [
-    RequestLimitExceeded,
-    SlowDown,
-    InvalidBucketState,
-    NoSuchBucket,
-    PermanentRedirect,
-    InvalidAccessKeyId,
-  ],
+  input: __S(2208, __c69, 0) as any as S.Schema<PutObjectLockConfigurationRequest>,
+  output: __S(2209, __c69, 1) as any as S.Schema<PutObjectLockConfigurationOutput>,
+  errors: [RequestLimitExceeded, SlowDown, InvalidBucketState, NoSuchBucket, PermanentRedirect],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutObjectLockConfiguration",
@@ -13206,8 +13492,8 @@ export const putObjectRetention: API.OperationMethod<
   PutObjectRetentionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<PutObjectRetentionRequest>,
-  output: __S(1041, __c65, 1) as any as S.Schema<PutObjectRetentionOutput>,
+  input: __S(2240, __c70, 0) as any as S.Schema<PutObjectRetentionRequest>,
+  output: __S(2241, __c70, 1) as any as S.Schema<PutObjectRetentionOutput>,
   errors: [
     RequestLimitExceeded,
     SlowDown,
@@ -13215,8 +13501,8 @@ export const putObjectRetention: API.OperationMethod<
     NoSuchKey,
     NoSuchVersion,
     MethodNotAllowed,
-    InvalidAccessKeyId,
   ],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutObjectRetention",
@@ -13279,8 +13565,8 @@ export const putObjectTagging: API.OperationMethod<
   PutObjectTaggingError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c66, 0) as any as S.Schema<PutObjectTaggingRequest>,
-  output: __S(1057, __c66, 1) as any as S.Schema<PutObjectTaggingOutput>,
+  input: __S(2272, __c71, 0) as any as S.Schema<PutObjectTaggingRequest>,
+  output: __S(2273, __c71, 1) as any as S.Schema<PutObjectTaggingOutput>,
   errors: [
     RequestLimitExceeded,
     SlowDown,
@@ -13288,8 +13574,8 @@ export const putObjectTagging: API.OperationMethod<
     PermanentRedirect,
     NoSuchVersion,
     MethodNotAllowed,
-    InvalidAccessKeyId,
   ],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutObjectTagging",
@@ -13340,9 +13626,10 @@ export const putPublicAccessBlock: API.OperationMethod<
   PutPublicAccessBlockError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c67, 0) as any as S.Schema<PutPublicAccessBlockRequest>,
-  output: __S(1073, __c67, 1) as any as S.Schema<PutPublicAccessBlockResponse>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, InvalidAccessKeyId],
+  input: __S(2304, __c72, 0) as any as S.Schema<PutPublicAccessBlockRequest>,
+  output: __S(2305, __c72, 1) as any as S.Schema<PutPublicAccessBlockResponse>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutPublicAccessBlock",
@@ -13402,9 +13689,10 @@ export const renameObject: API.OperationMethod<
   RenameObjectError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c68, 0) as any as S.Schema<RenameObjectRequest>,
-  output: __S(1089, __c68, 1) as any as S.Schema<RenameObjectOutput>,
-  errors: [IdempotencyParameterMismatch, InvalidAccessKeyId],
+  input: __S(2336, __c73, 0) as any as S.Schema<RenameObjectRequest>,
+  output: __S(2337, __c73, 1) as any as S.Schema<RenameObjectOutput>,
+  errors: [IdempotencyParameterMismatch],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RenameObject",
@@ -13540,8 +13828,6 @@ export type RestoreObjectError =
  *
  * - *HTTP Status Code: 409 Conflict*
  *
- * - *SOAP Fault Code Prefix: Client*
- *
  * -
  *
  * - *Code: GlacierExpeditedRetrievalNotAvailable*
@@ -13552,8 +13838,6 @@ export type RestoreObjectError =
  * retrievals.)
  *
  * - *HTTP Status Code: 503*
- *
- * - *SOAP Fault Code Prefix: N/A*
  *
  * The following operations are related to `RestoreObject`:
  *
@@ -13569,8 +13853,8 @@ export const restoreObject: API.OperationMethod<
   RestoreObjectError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1112, __c69, 8) as any as S.Schema<RestoreObjectRequest>,
-  output: __S(1113, __c69, 9) as any as S.Schema<RestoreObjectOutput>,
+  input: __S(2376, __c74, 8) as any as S.Schema<RestoreObjectRequest>,
+  output: __S(2377, __c74, 9) as any as S.Schema<RestoreObjectOutput>,
   errors: [
     ObjectAlreadyInActiveTierError,
     RequestLimitExceeded,
@@ -13580,8 +13864,8 @@ export const restoreObject: API.OperationMethod<
     InvalidObjectState,
     NoSuchVersion,
     MethodNotAllowed,
-    InvalidAccessKeyId,
   ],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RestoreObject",
@@ -13692,9 +13976,10 @@ export const selectObjectContent: API.OperationMethod<
   SelectObjectContentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1138, __c71, 2) as any as S.Schema<SelectObjectContentRequest>,
-  output: __S(1147, __c71, 11) as any as S.Schema<SelectObjectContentOutput>,
-  errors: [RequestLimitExceeded, SlowDown, PermanentRedirect, InvalidAccessKeyId],
+  input: __S(2434, __c76, 2) as any as S.Schema<SelectObjectContentRequest>,
+  output: __S(2443, __c76, 11) as any as S.Schema<SelectObjectContentOutput>,
+  errors: [RequestLimitExceeded, SlowDown, PermanentRedirect],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SelectObjectContent",
@@ -13736,16 +14021,17 @@ export const updateBucketMetadataAnnotationTableConfiguration: API.OperationMeth
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1153,
-    __c72,
+    2465,
+    __c77,
     1,
   ) as any as S.Schema<UpdateBucketMetadataAnnotationTableConfigurationRequest>,
   output: __S(
-    1154,
-    __c72,
+    2466,
+    __c77,
     2,
   ) as any as S.Schema<UpdateBucketMetadataAnnotationTableConfigurationResponse>,
-  errors: [InvalidAccessKeyId],
+  errors: [],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateBucketMetadataAnnotationTableConfiguration",
@@ -13809,16 +14095,17 @@ export const updateBucketMetadataInventoryTableConfiguration: API.OperationMetho
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1169,
-    __c73,
+    2497,
+    __c78,
     1,
   ) as any as S.Schema<UpdateBucketMetadataInventoryTableConfigurationRequest>,
   output: __S(
-    1170,
-    __c73,
+    2498,
+    __c78,
     2,
   ) as any as S.Schema<UpdateBucketMetadataInventoryTableConfigurationResponse>,
-  errors: [InvalidAccessKeyId],
+  errors: [],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateBucketMetadataInventoryTableConfiguration",
@@ -13858,16 +14145,17 @@ export const updateBucketMetadataJournalTableConfiguration: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1185,
-    __c74,
+    2529,
+    __c79,
     1,
   ) as any as S.Schema<UpdateBucketMetadataJournalTableConfigurationRequest>,
   output: __S(
-    1186,
-    __c74,
+    2530,
+    __c79,
     2,
   ) as any as S.Schema<UpdateBucketMetadataJournalTableConfigurationResponse>,
-  errors: [InvalidAccessKeyId],
+  errors: [],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateBucketMetadataJournalTableConfiguration",
@@ -13996,9 +14284,10 @@ export const updateObjectEncryption: API.OperationMethod<
   UpdateObjectEncryptionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1202, __c75, 2) as any as S.Schema<UpdateObjectEncryptionRequest>,
-  output: __S(1203, __c75, 3) as any as S.Schema<UpdateObjectEncryptionResponse>,
-  errors: [AccessDenied, InvalidRequest, NoSuchKey, InvalidAccessKeyId],
+  input: __S(2562, __c80, 2) as any as S.Schema<UpdateObjectEncryptionRequest>,
+  output: __S(2563, __c80, 3) as any as S.Schema<UpdateObjectEncryptionResponse>,
+  errors: [AccessDenied, InvalidRequest, NoSuchKey],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateObjectEncryption",
@@ -14133,8 +14422,6 @@ export type UploadPartError =
  *
  * - HTTP Status Code: 404 Not Found
  *
- * - SOAP Fault Code Prefix: Client
- *
  * ### HTTP Host header syntax
  *
  * **Directory buckets ** - The HTTP Host header syntax is
@@ -14160,16 +14447,10 @@ export const uploadPart: API.OperationMethod<
   UploadPartError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c76, 0) as any as S.Schema<UploadPartRequest>,
-  output: __S(1217, __c76, 1) as any as S.Schema<UploadPartOutput>,
-  errors: [
-    RequestLimitExceeded,
-    SlowDown,
-    NoSuchBucket,
-    PermanentRedirect,
-    NoSuchUpload,
-    InvalidAccessKeyId,
-  ],
+  input: __S(2592, __c81, 0) as any as S.Schema<UploadPartRequest>,
+  output: __S(2593, __c81, 1) as any as S.Schema<UploadPartOutput>,
+  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, PermanentRedirect, NoSuchUpload],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UploadPart",
@@ -14360,8 +14641,8 @@ export const uploadPartCopy: API.OperationMethod<
   UploadPartCopyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c77, 0) as any as S.Schema<UploadPartCopyRequest>,
-  output: __S(1234, __c77, 2) as any as S.Schema<UploadPartCopyOutput>,
+  input: __S(2624, __c82, 0) as any as S.Schema<UploadPartCopyRequest>,
+  output: __S(2626, __c82, 2) as any as S.Schema<UploadPartCopyOutput>,
   errors: [
     RequestLimitExceeded,
     SlowDown,
@@ -14370,8 +14651,8 @@ export const uploadPartCopy: API.OperationMethod<
     NoSuchVersion,
     NoSuchKey,
     InvalidRequest,
-    InvalidAccessKeyId,
   ],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UploadPartCopy",
@@ -14436,9 +14717,10 @@ export const writeGetObjectResponse: API.OperationMethod<
   WriteGetObjectResponseError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c78, 0) as any as S.Schema<WriteGetObjectResponseRequest>,
-  output: __S(1249, __c78, 1) as any as S.Schema<WriteGetObjectResponseResponse>,
-  errors: [InvalidAccessKeyId],
+  input: __S(2656, __c83, 0) as any as S.Schema<WriteGetObjectResponseRequest>,
+  output: __S(2657, __c83, 1) as any as S.Schema<WriteGetObjectResponseResponse>,
+  errors: [],
+  serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "WriteGetObjectResponse",
@@ -14449,6 +14731,191 @@ export const writeGetObjectResponse: API.OperationMethod<
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Bucket: S.String.pipe(T.HttpLabel("Bucket"), T.ContextParam("Bucket")),
+          ExpectedBucketOwner: S.optional(S.String).pipe(
+            T.HttpHeader("x-amz-expected-bucket-owner"),
+          ),
+        }).pipe(
+          T.all(
+            ns,
+            T.Http({ method: "GET", uri: "/{Bucket}?replication" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+            T.StaticContextParams({ UseS3ExpressControlEndpoint: { value: true } }),
+          ),
+        ),
+      ).annotate({ identifier: "GetBucketReplicationRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ReplicationConfiguration: S.optional(__S(51, __c1, 19))
+            .pipe(T.HttpPayload())
+            .annotate({ identifier: "ReplicationConfiguration" }),
+        }).pipe(ns),
+      ).annotate({ identifier: "GetBucketReplicationOutput" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(/*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.XmlName("Prefix")));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Prefixes: S.optional(__S(32, __c1, 0)).pipe(T.XmlName("Prefix"), T.XmlFlattened()),
+          Tags: S.optional(__S(2881, __c90, 1)).pipe(T.XmlName("Tag"), T.XmlFlattened()),
+        }),
+      ).annotate({ identifier: "ReplicationRuleOrOperator" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Prefix: S.optional(S.String),
+          Tag: S.optional(__S(2880, __c90, 0)),
+          Or: S.optional(__S(33, __c1, 1)),
+        }),
+      ).annotate({ identifier: "ReplicationRuleNotOperator" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Prefix: S.optional(S.String),
+          Tags: S.optional(__S(2881, __c90, 1)).pipe(T.XmlName("Tag"), T.XmlFlattened()),
+          Not: S.optional(__S(34, __c1, 2)),
+        }),
+      ).annotate({ identifier: "ReplicationRuleAndOperator" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          Prefix: S.optional(S.String),
+          Tag: S.optional(__S(2880, __c90, 0)),
+          And: S.optional(__S(35, __c1, 3)),
+          Not: S.optional(__S(34, __c1, 2)),
+        }),
+      ).annotate({ identifier: "ReplicationRuleFilter" });
+    case 5:
+      return S.suspend(() => S.Struct({ Status: S.String })).annotate({
+        identifier: "SseKmsEncryptedObjects",
+      });
+    case 6:
+      return S.suspend(() => S.Struct({ Status: S.String })).annotate({
+        identifier: "ReplicaModifications",
+      });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          SseKmsEncryptedObjects: S.optional(__S(37, __c1, 5)),
+          ReplicaModifications: S.optional(__S(38, __c1, 6)),
+        }),
+      ).annotate({ identifier: "SourceSelectionCriteria" });
+    case 8:
+      return S.suspend(() => S.Struct({ Status: S.String })).annotate({
+        identifier: "ExistingObjectReplication",
+      });
+    case 9:
+      return S.suspend(() => S.Struct({ Owner: S.String })).annotate({
+        identifier: "AccessControlTranslation",
+      });
+    case 10:
+      return S.suspend(() => S.Struct({ Status: S.String })).annotate({
+        identifier: "UseSourceMultiRegionKey",
+      });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          ReplicaKmsKeyID: S.optional(S.String),
+          UseSourceMultiRegionKey: S.optional(__S(42, __c1, 10)),
+        }),
+      ).annotate({ identifier: "EncryptionConfiguration" });
+    case 12:
+      return S.suspend(() => S.Struct({ Minutes: S.optional(S.Number) })).annotate({
+        identifier: "ReplicationTimeValue",
+      });
+    case 13:
+      return S.suspend(() => S.Struct({ Status: S.String, Time: __S(44, __c1, 12) })).annotate({
+        identifier: "ReplicationTime",
+      });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({ Status: S.String, EventThreshold: S.optional(__S(44, __c1, 12)) }),
+      ).annotate({ identifier: "Metrics" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          Bucket: S.String,
+          Account: S.optional(S.String),
+          StorageClass: S.optional(S.String),
+          AccessControlTranslation: S.optional(__S(41, __c1, 9)),
+          EncryptionConfiguration: S.optional(__S(43, __c1, 11)),
+          ReplicationTime: S.optional(__S(45, __c1, 13)),
+          Metrics: S.optional(__S(46, __c1, 14)),
+        }),
+      ).annotate({ identifier: "Destination" });
+    case 16:
+      return S.suspend(() => S.Struct({ Status: S.optional(S.String) })).annotate({
+        identifier: "DeleteMarkerReplication",
+      });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          ID: S.optional(S.String),
+          Priority: S.optional(S.Number),
+          Prefix: S.optional(S.String),
+          Filter: S.optional(__S(36, __c1, 4)),
+          Status: S.String,
+          SourceSelectionCriteria: S.optional(__S(39, __c1, 7)),
+          ExistingObjectReplication: S.optional(__S(40, __c1, 8)),
+          Destination: __S(47, __c1, 15),
+          DeleteMarkerReplication: S.optional(__S(48, __c1, 16)),
+        }),
+      ).annotate({ identifier: "ReplicationRule" });
+    case 18:
+      return S.Array(__S(49, __c1, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          Role: S.String,
+          Rules: __S(50, __c1, 18).pipe(T.XmlName("Rule"), T.XmlFlattened()),
+        }),
+      ).annotate({ identifier: "ReplicationConfiguration" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Bucket: S.String.pipe(T.HttpLabel("Bucket"), T.ContextParam("Bucket")),
+          ExpectedBucketOwner: S.optional(S.String).pipe(
+            T.HttpHeader("x-amz-expected-bucket-owner"),
+          ),
+        }).pipe(
+          T.all(
+            ns,
+            T.Http({ method: "GET", uri: "/{Bucket}?requestPayment" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+            T.StaticContextParams({ UseS3ExpressControlEndpoint: { value: true } }),
+          ),
+        ),
+      ).annotate({ identifier: "GetBucketRequestPaymentRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({ Payer: S.optional(S.String) }).pipe(
+          T.all(T.XmlName("RequestPaymentConfiguration"), ns),
+        ),
+      ).annotate({ identifier: "GetBucketRequestPaymentOutput" });
+  }
+}
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14472,11 +14939,11 @@ function __c0(j: number): any {
       ).annotate({ identifier: "GetBucketTaggingRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ TagSet: __S(1361, __c85, 1) }).pipe(T.all(T.XmlName("Tagging"), ns)),
+        S.Struct({ TagSet: __S(2881, __c90, 1) }).pipe(T.all(T.XmlName("Tagging"), ns)),
       ).annotate({ identifier: "GetBucketTaggingOutput" });
   }
 }
-function __c1(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14507,7 +14974,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "GetBucketVersioningOutput" });
   }
 }
-function __c2(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14532,15 +14999,15 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          RedirectAllRequestsTo: S.optional(__S(48, __c3, 0)),
-          IndexDocument: S.optional(__S(49, __c3, 1)),
-          ErrorDocument: S.optional(__S(50, __c3, 2)),
-          RoutingRules: S.optional(__S(54, __c3, 6)),
+          RedirectAllRequestsTo: S.optional(__S(192, __c6, 0)),
+          IndexDocument: S.optional(__S(193, __c6, 1)),
+          ErrorDocument: S.optional(__S(194, __c6, 2)),
+          RoutingRules: S.optional(__S(198, __c6, 6)),
         }).pipe(T.all(T.XmlName("WebsiteConfiguration"), ns)),
       ).annotate({ identifier: "GetBucketWebsiteOutput" });
   }
 }
-function __c3(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14571,17 +15038,17 @@ function __c3(j: number): any {
       ).annotate({ identifier: "Redirect" });
     case 5:
       return S.suspend(() =>
-        S.Struct({ Condition: S.optional(__S(51, __c3, 3)), Redirect: __S(52, __c3, 4) }),
+        S.Struct({ Condition: S.optional(__S(195, __c6, 3)), Redirect: __S(196, __c6, 4) }),
       ).annotate({ identifier: "RoutingRule" });
     case 6:
       return S.Array(
-        /*@__PURE__*/ __S(53, __c3, 5)
+        /*@__PURE__*/ __S(197, __c6, 5)
           .pipe(/*@__PURE__*/ T.XmlName("RoutingRule"))
           .annotate({ identifier: "RoutingRule" }),
       );
   }
 }
-function __c4(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14692,7 +15159,7 @@ function __c4(j: number): any {
           ServerSideEncryption: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-server-side-encryption"),
           ),
-          Metadata: S.optional(__S(1328, __c83, 0)).pipe(T.HttpPrefixHeaders("x-amz-meta-")),
+          Metadata: S.optional(__S(2816, __c88, 0)).pipe(T.HttpPrefixHeaders("x-amz-meta-")),
           SSECustomerAlgorithm: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-server-side-encryption-customer-algorithm"),
           ),
@@ -14730,7 +15197,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetObjectOutput" });
   }
 }
-function __c5(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14757,14 +15224,14 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Owner: S.optional(__S(1856, __c116, 0)),
-          Grants: S.optional(__S(1873, __c117, 1)).pipe(T.XmlName("AccessControlList")),
+          Owner: S.optional(__S(3872, __c121, 0)),
+          Grants: S.optional(__S(3905, __c122, 1)).pipe(T.XmlName("AccessControlList")),
           RequestCharged: S.optional(S.String).pipe(T.HttpHeader("x-amz-request-charged")),
         }).pipe(T.all(T.XmlName("AccessControlPolicy"), ns)),
       ).annotate({ identifier: "GetObjectAclOutput" });
   }
 }
-function __c6(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14834,7 +15301,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GetObjectAnnotationOutput" });
   }
 }
-function __c7(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -14859,7 +15326,7 @@ function __c7(j: number): any {
           ExpectedBucketOwner: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-expected-bucket-owner"),
           ),
-          ObjectAttributes: __S(112, __c7, 0).pipe(T.HttpHeader("x-amz-object-attributes")),
+          ObjectAttributes: __S(320, __c10, 0).pipe(T.HttpHeader("x-amz-object-attributes")),
         }).pipe(
           T.all(
             ns,
@@ -14906,7 +15373,7 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "ObjectPart" });
     case 4:
-      return S.Array(__S(115, __c7, 3));
+      return S.Array(__S(323, __c10, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -14915,7 +15382,7 @@ function __c7(j: number): any {
           NextPartNumberMarker: S.optional(S.String),
           MaxParts: S.optional(S.Number),
           IsTruncated: S.optional(S.Boolean),
-          Parts: S.optional(__S(116, __c7, 4)).pipe(T.XmlName("Part"), T.XmlFlattened()),
+          Parts: S.optional(__S(324, __c10, 4)).pipe(T.XmlName("Part"), T.XmlFlattened()),
         }),
       ).annotate({ identifier: "GetObjectAttributesParts" });
     case 6:
@@ -14928,15 +15395,15 @@ function __c7(j: number): any {
           VersionId: S.optional(S.String).pipe(T.HttpHeader("x-amz-version-id")),
           RequestCharged: S.optional(S.String).pipe(T.HttpHeader("x-amz-request-charged")),
           ETag: S.optional(S.String),
-          Checksum: S.optional(__S(114, __c7, 2)),
-          ObjectParts: S.optional(__S(117, __c7, 5)),
+          Checksum: S.optional(__S(322, __c10, 2)),
+          ObjectParts: S.optional(__S(325, __c10, 5)),
           StorageClass: S.optional(S.String),
           ObjectSize: S.optional(S.Number),
         }).pipe(T.all(T.XmlName("GetObjectAttributesResponse"), ns)),
       ).annotate({ identifier: "GetObjectAttributesOutput" });
   }
 }
-function __c8(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14963,14 +15430,14 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          LegalHold: S.optional(__S(144, __c9, 0))
+          LegalHold: S.optional(__S(384, __c12, 0))
             .pipe(T.HttpPayload(), T.XmlName("LegalHold"))
             .annotate({ identifier: "ObjectLockLegalHold" }),
         }).pipe(ns),
       ).annotate({ identifier: "GetObjectLegalHoldOutput" });
   }
 }
-function __c9(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Status: S.optional(S.String) })).annotate({
@@ -14978,7 +15445,7 @@ function __c9(j: number): any {
       });
   }
 }
-function __c10(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15002,14 +15469,14 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ObjectLockConfiguration: S.optional(__S(194, __c12, 2))
+          ObjectLockConfiguration: S.optional(__S(482, __c15, 2))
             .pipe(T.HttpPayload())
             .annotate({ identifier: "ObjectLockConfiguration" }),
         }).pipe(ns),
       ).annotate({ identifier: "GetObjectLockConfigurationOutput" });
   }
 }
-function __c11(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15017,7 +15484,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "EventHoldDuration" });
   }
 }
-function __c12(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15025,20 +15492,20 @@ function __c12(j: number): any {
           Mode: S.optional(S.String),
           Days: S.optional(S.Number),
           Years: S.optional(S.Number),
-          DefaultEventHold: S.optional(__S(176, __c11, 0)),
+          DefaultEventHold: S.optional(__S(448, __c14, 0)),
         }),
       ).annotate({ identifier: "DefaultRetention" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ DefaultRetention: S.optional(__S(192, __c12, 0)) }),
+        S.Struct({ DefaultRetention: S.optional(__S(480, __c15, 0)) }),
       ).annotate({ identifier: "ObjectLockRule" });
     case 2:
       return S.suspend(() =>
-        S.Struct({ ObjectLockEnabled: S.optional(S.String), Rule: S.optional(__S(193, __c12, 1)) }),
+        S.Struct({ ObjectLockEnabled: S.optional(S.String), Rule: S.optional(__S(481, __c15, 1)) }),
       ).annotate({ identifier: "ObjectLockConfiguration" });
   }
 }
-function __c13(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15065,14 +15532,14 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Retention: S.optional(__S(224, __c14, 0))
+          Retention: S.optional(__S(544, __c17, 0))
             .pipe(T.HttpPayload(), T.XmlName("Retention"))
             .annotate({ identifier: "ObjectLockRetention" }),
         }).pipe(ns),
       ).annotate({ identifier: "GetObjectRetentionOutput" });
   }
 }
-function __c14(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15080,12 +15547,12 @@ function __c14(j: number): any {
           Mode: S.optional(S.String),
           RetainUntilDate: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           EventHold: S.optional(S.String),
-          EventHoldDuration: S.optional(__S(176, __c11, 0)),
+          EventHoldDuration: S.optional(__S(448, __c14, 0)),
         }),
       ).annotate({ identifier: "ObjectLockRetention" });
   }
 }
-function __c15(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15113,12 +15580,12 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           VersionId: S.optional(S.String).pipe(T.HttpHeader("x-amz-version-id")),
-          TagSet: S.optional(__S(1361, __c85, 1)),
+          TagSet: S.optional(__S(2881, __c90, 1)),
         }).pipe(T.all(T.XmlName("Tagging"), ns)),
       ).annotate({ identifier: "GetObjectTaggingOutput" });
   }
 }
-function __c16(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15150,7 +15617,85 @@ function __c16(j: number): any {
       ).annotate({ identifier: "GetObjectTorrentOutput" });
   }
 }
-function __c17(j: number): any {
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Bucket: S.String.pipe(T.HttpLabel("Bucket"), T.ContextParam("Bucket")),
+          Key: S.String.pipe(T.HttpLabel("Key"), T.ContextParam("Key")),
+          Range: S.optional(S.String).pipe(T.HttpHeader("Range")),
+          RequestPayer: S.optional(S.String).pipe(T.HttpHeader("x-amz-request-payer")),
+          UploadId: S.String.pipe(T.HttpQuery("uploadId")),
+          PartNumber: S.Number.pipe(T.HttpQuery("partNumber")),
+          ExpectedBucketOwner: S.optional(S.String).pipe(
+            T.HttpHeader("x-amz-expected-bucket-owner"),
+          ),
+          ChecksumMode: S.optional(S.String).pipe(T.HttpHeader("x-amz-checksum-mode")),
+        }).pipe(
+          T.all(
+            ns,
+            T.Http({ method: "GET", uri: "/{Bucket}/{Key+}?part" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+            T.AwsProtocolsHttpChecksum({
+              responseAlgorithms: [
+                "CRC64NVME",
+                "CRC32",
+                "CRC32C",
+                "SHA256",
+                "SHA1",
+                "SHA512",
+                "MD5",
+                "XXHASH64",
+                "XXHASH3",
+                "XXHASH128",
+              ],
+            }),
+          ),
+        ),
+      ).annotate({ identifier: "GetPartRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Body: S.optional(T.StreamingOutput).pipe(T.HttpPayload()),
+          AcceptRanges: S.optional(S.String).pipe(T.HttpHeader("accept-ranges")),
+          ContentLength: S.optional(S.Number).pipe(T.HttpHeader("Content-Length")),
+          ETag: S.optional(S.String).pipe(T.HttpHeader("ETag")),
+          MultipartUploadStatus: S.optional(S.String).pipe(
+            T.HttpHeader("x-amz-multipart-upload-status"),
+          ),
+          ChecksumCRC32: S.optional(S.String).pipe(T.HttpHeader("x-amz-checksum-crc32")),
+          ChecksumCRC32C: S.optional(S.String).pipe(T.HttpHeader("x-amz-checksum-crc32c")),
+          ChecksumCRC64NVME: S.optional(S.String).pipe(T.HttpHeader("x-amz-checksum-crc64nvme")),
+          ChecksumSHA1: S.optional(S.String).pipe(T.HttpHeader("x-amz-checksum-sha1")),
+          ChecksumSHA256: S.optional(S.String).pipe(T.HttpHeader("x-amz-checksum-sha256")),
+          ChecksumSHA512: S.optional(S.String).pipe(T.HttpHeader("x-amz-checksum-sha512")),
+          ChecksumMD5: S.optional(S.String).pipe(T.HttpHeader("x-amz-checksum-md5")),
+          ChecksumXXHASH64: S.optional(S.String).pipe(T.HttpHeader("x-amz-checksum-xxhash64")),
+          ChecksumXXHASH3: S.optional(S.String).pipe(T.HttpHeader("x-amz-checksum-xxhash3")),
+          ChecksumXXHASH128: S.optional(S.String).pipe(T.HttpHeader("x-amz-checksum-xxhash128")),
+          VersionId: S.optional(S.String).pipe(T.HttpHeader("x-amz-version-id")),
+          ContentRange: S.optional(S.String).pipe(T.HttpHeader("Content-Range")),
+          ServerSideEncryption: S.optional(S.String).pipe(
+            T.HttpHeader("x-amz-server-side-encryption"),
+          ),
+          SSEKMSKeyId: S.optional(SensitiveString).pipe(
+            T.HttpHeader("x-amz-server-side-encryption-aws-kms-key-id"),
+          ),
+          BucketKeyEnabled: S.optional(S.Boolean).pipe(
+            T.HttpHeader("x-amz-server-side-encryption-bucket-key-enabled"),
+          ),
+          StorageClass: S.optional(S.String).pipe(T.HttpHeader("x-amz-storage-class")),
+          RequestCharged: S.optional(S.String).pipe(T.HttpHeader("x-amz-request-charged")),
+        }).pipe(ns),
+      ).annotate({ identifier: "GetPartOutput" });
+  }
+}
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15175,14 +15720,14 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          PublicAccessBlockConfiguration: S.optional(__S(288, __c18, 0))
+          PublicAccessBlockConfiguration: S.optional(__S(704, __c22, 0))
             .pipe(T.HttpPayload())
             .annotate({ identifier: "PublicAccessBlockConfiguration" }),
         }).pipe(ns),
       ).annotate({ identifier: "GetPublicAccessBlockOutput" });
   }
 }
-function __c18(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15195,7 +15740,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "PublicAccessBlockConfiguration" });
   }
 }
-function __c19(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15220,7 +15765,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "HeadBucketOutput" });
   }
 }
-function __c20(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15317,7 +15862,7 @@ function __c20(j: number): any {
           ServerSideEncryption: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-server-side-encryption"),
           ),
-          Metadata: S.optional(__S(1328, __c83, 0)).pipe(T.HttpPrefixHeaders("x-amz-meta-")),
+          Metadata: S.optional(__S(2816, __c88, 0)).pipe(T.HttpPrefixHeaders("x-amz-meta-")),
           SSECustomerAlgorithm: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-server-side-encryption-customer-algorithm"),
           ),
@@ -15355,7 +15900,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "HeadObjectOutput" });
   }
 }
-function __c21(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15382,14 +15927,14 @@ function __c21(j: number): any {
         ),
       ).annotate({ identifier: "ListBucketAnalyticsConfigurationsRequest" });
     case 1:
-      return S.Array(__S(1926, __c120, 6));
+      return S.Array(__S(4006, __c125, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({
           IsTruncated: S.optional(S.Boolean),
           ContinuationToken: S.optional(S.String),
           NextContinuationToken: S.optional(S.String),
-          AnalyticsConfigurationList: S.optional(__S(337, __c21, 1)).pipe(
+          AnalyticsConfigurationList: S.optional(__S(801, __c25, 1)).pipe(
             T.XmlName("AnalyticsConfiguration"),
             T.XmlFlattened(),
           ),
@@ -15397,7 +15942,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "ListBucketAnalyticsConfigurationsOutput" });
   }
 }
-function __c22(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15424,14 +15969,14 @@ function __c22(j: number): any {
         ),
       ).annotate({ identifier: "ListBucketIntelligentTieringConfigurationsRequest" });
     case 1:
-      return S.Array(__S(2020, __c126, 4));
+      return S.Array(__S(4260, __c133, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
           IsTruncated: S.optional(S.Boolean),
           ContinuationToken: S.optional(S.String),
           NextContinuationToken: S.optional(S.String),
-          IntelligentTieringConfigurationList: S.optional(__S(353, __c22, 1)).pipe(
+          IntelligentTieringConfigurationList: S.optional(__S(833, __c26, 1)).pipe(
             T.XmlName("IntelligentTieringConfiguration"),
             T.XmlFlattened(),
           ),
@@ -15439,7 +15984,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "ListBucketIntelligentTieringConfigurationsOutput" });
   }
 }
-function __c23(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15466,12 +16011,12 @@ function __c23(j: number): any {
         ),
       ).annotate({ identifier: "ListBucketInventoryConfigurationsRequest" });
     case 1:
-      return S.Array(__S(2056, __c128, 8));
+      return S.Array(__S(4328, __c135, 8));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ContinuationToken: S.optional(S.String),
-          InventoryConfigurationList: S.optional(__S(369, __c23, 1)).pipe(
+          InventoryConfigurationList: S.optional(__S(865, __c27, 1)).pipe(
             T.XmlName("InventoryConfiguration"),
             T.XmlFlattened(),
           ),
@@ -15481,7 +16026,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "ListBucketInventoryConfigurationsOutput" });
   }
 }
-function __c24(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15508,14 +16053,14 @@ function __c24(j: number): any {
         ),
       ).annotate({ identifier: "ListBucketMetricsConfigurationsRequest" });
     case 1:
-      return S.Array(__S(2210, __c138, 2));
+      return S.Array(__S(4642, __c145, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
           IsTruncated: S.optional(S.Boolean),
           ContinuationToken: S.optional(S.String),
           NextContinuationToken: S.optional(S.String),
-          MetricsConfigurationList: S.optional(__S(385, __c24, 1)).pipe(
+          MetricsConfigurationList: S.optional(__S(897, __c28, 1)).pipe(
             T.XmlName("MetricsConfiguration"),
             T.XmlFlattened(),
           ),
@@ -15523,7 +16068,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "ListBucketMetricsConfigurationsOutput" });
   }
 }
-function __c25(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15547,15 +16092,15 @@ function __c25(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Buckets: S.optional(__S(416, __c26, 0)),
-          Owner: S.optional(__S(1856, __c116, 0)),
+          Buckets: S.optional(__S(960, __c30, 0)),
+          Owner: S.optional(__S(3872, __c121, 0)),
           ContinuationToken: S.optional(S.String),
           Prefix: S.optional(S.String),
         }).pipe(T.all(T.XmlName("ListAllMyBucketsResult"), ns)),
       ).annotate({ identifier: "ListBucketsOutput" });
   }
 }
-function __c26(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.Array(
@@ -15565,7 +16110,7 @@ function __c26(j: number): any {
       );
   }
 }
-function __c27(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15588,13 +16133,13 @@ function __c27(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Buckets: S.optional(__S(416, __c26, 0)),
+          Buckets: S.optional(__S(960, __c30, 0)),
           ContinuationToken: S.optional(S.String),
         }).pipe(T.all(T.XmlName("ListAllMyDirectoryBucketsResult"), ns)),
       ).annotate({ identifier: "ListDirectoryBucketsOutput" });
   }
 }
-function __c28(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15629,14 +16174,15 @@ function __c28(j: number): any {
           Key: S.optional(S.String),
           Initiated: S.optional(T.DateFromString),
           StorageClass: S.optional(S.String),
-          Owner: S.optional(__S(1856, __c116, 0)),
-          Initiator: S.optional(__S(480, __c30, 0)),
+          Owner: S.optional(__S(3872, __c121, 0)),
+          Initiator: S.optional(__S(1088, __c34, 0)),
           ChecksumAlgorithm: S.optional(S.String),
           ChecksumType: S.optional(S.String),
+          VersionId: S.optional(S.String),
         }),
       ).annotate({ identifier: "MultipartUpload" });
     case 2:
-      return S.Array(__S(449, __c28, 1));
+      return S.Array(__S(1025, __c32, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -15649,25 +16195,25 @@ function __c28(j: number): any {
           NextUploadIdMarker: S.optional(S.String),
           MaxUploads: S.optional(S.Number),
           IsTruncated: S.optional(S.Boolean),
-          Uploads: S.optional(__S(450, __c28, 2)).pipe(T.XmlName("Upload"), T.XmlFlattened()),
-          CommonPrefixes: S.optional(__S(465, __c29, 1)).pipe(T.XmlFlattened()),
+          Uploads: S.optional(__S(1026, __c32, 2)).pipe(T.XmlName("Upload"), T.XmlFlattened()),
+          CommonPrefixes: S.optional(__S(1057, __c33, 1)).pipe(T.XmlFlattened()),
           EncodingType: S.optional(S.String),
           RequestCharged: S.optional(S.String).pipe(T.HttpHeader("x-amz-request-charged")),
         }).pipe(T.all(T.XmlName("ListMultipartUploadsResult"), ns)),
       ).annotate({ identifier: "ListMultipartUploadsOutput" });
   }
 }
-function __c29(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Prefix: S.optional(S.String) })).annotate({
         identifier: "CommonPrefix",
       });
     case 1:
-      return S.Array(__S(464, __c29, 0));
+      return S.Array(__S(1056, __c33, 0));
   }
 }
-function __c30(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15675,7 +16221,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "Initiator" });
   }
 }
-function __c31(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15711,21 +16257,21 @@ function __c31(j: number): any {
           AnnotationName: S.String,
           LastModified: T.DateFromString,
           ETag: S.optional(S.String),
-          ChecksumAlgorithm: S.optional(__S(512, __c32, 0)).pipe(T.XmlFlattened()),
+          ChecksumAlgorithm: S.optional(__S(1152, __c36, 0)).pipe(T.XmlFlattened()),
           Size: S.Number,
           ReplicationStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "AnnotationEntry" });
     case 2:
       return S.Array(
-        /*@__PURE__*/ __S(497, __c31, 1)
+        /*@__PURE__*/ __S(1121, __c35, 1)
           .pipe(/*@__PURE__*/ T.XmlName("AnnotationEntry"))
           .annotate({ identifier: "AnnotationEntry" }),
       );
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Annotations: S.optional(__S(498, __c31, 2)),
+          Annotations: S.optional(__S(1122, __c35, 2)),
           Bucket: S.optional(S.String),
           Key: S.optional(S.String),
           ObjectVersionId: S.optional(S.String).pipe(T.HttpHeader("x-amz-object-version-id")),
@@ -15739,13 +16285,13 @@ function __c31(j: number): any {
       ).annotate({ identifier: "ListObjectAnnotationsOutput" });
   }
 }
-function __c32(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c33(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15760,7 +16306,7 @@ function __c33(j: number): any {
           ExpectedBucketOwner: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-expected-bucket-owner"),
           ),
-          OptionalObjectAttributes: S.optional(__S(560, __c35, 0)).pipe(
+          OptionalObjectAttributes: S.optional(__S(1248, __c39, 0)).pipe(
             T.HttpHeader("x-amz-optional-object-attributes"),
           ),
         }).pipe(
@@ -15773,19 +16319,19 @@ function __c33(j: number): any {
           IsTruncated: S.optional(S.Boolean),
           Marker: S.optional(S.String),
           NextMarker: S.optional(S.String),
-          Contents: S.optional(__S(545, __c34, 1)).pipe(T.XmlFlattened()),
+          Contents: S.optional(__S(1217, __c38, 1)).pipe(T.XmlFlattened()),
           Name: S.optional(S.String),
           Prefix: S.optional(S.String),
           Delimiter: S.optional(S.String),
           MaxKeys: S.optional(S.Number),
-          CommonPrefixes: S.optional(__S(465, __c29, 1)).pipe(T.XmlFlattened()),
+          CommonPrefixes: S.optional(__S(1057, __c33, 1)).pipe(T.XmlFlattened()),
           EncodingType: S.optional(S.String),
           RequestCharged: S.optional(S.String).pipe(T.HttpHeader("x-amz-request-charged")),
         }).pipe(T.all(T.XmlName("ListBucketResult"), ns)),
       ).annotate({ identifier: "ListObjectsOutput" });
   }
 }
-function __c34(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15793,19 +16339,19 @@ function __c34(j: number): any {
           Key: S.optional(S.String),
           LastModified: S.optional(T.DateFromString),
           ETag: S.optional(S.String),
-          ChecksumAlgorithm: S.optional(__S(512, __c32, 0)).pipe(T.XmlFlattened()),
+          ChecksumAlgorithm: S.optional(__S(1152, __c36, 0)).pipe(T.XmlFlattened()),
           ChecksumType: S.optional(S.String),
           Size: S.optional(S.Number),
           StorageClass: S.optional(S.String),
-          Owner: S.optional(__S(1856, __c116, 0)),
-          RestoreStatus: S.optional(__S(561, __c35, 1)),
+          Owner: S.optional(__S(3872, __c121, 0)),
+          RestoreStatus: S.optional(__S(1249, __c39, 1)),
         }),
       ).annotate({ identifier: "Object" });
     case 1:
-      return S.Array(__S(544, __c34, 0));
+      return S.Array(__S(1216, __c38, 0));
   }
 }
-function __c35(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -15818,7 +16364,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "RestoreStatus" });
   }
 }
-function __c36(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15835,7 +16381,7 @@ function __c36(j: number): any {
           ExpectedBucketOwner: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-expected-bucket-owner"),
           ),
-          OptionalObjectAttributes: S.optional(__S(560, __c35, 0)).pipe(
+          OptionalObjectAttributes: S.optional(__S(1248, __c39, 0)).pipe(
             T.HttpHeader("x-amz-optional-object-attributes"),
           ),
         }).pipe(
@@ -15854,12 +16400,12 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           IsTruncated: S.optional(S.Boolean),
-          Contents: S.optional(__S(545, __c34, 1)).pipe(T.XmlFlattened()),
+          Contents: S.optional(__S(1217, __c38, 1)).pipe(T.XmlFlattened()),
           Name: S.optional(S.String),
           Prefix: S.optional(S.String),
           Delimiter: S.optional(S.String),
           MaxKeys: S.optional(S.Number),
-          CommonPrefixes: S.optional(__S(465, __c29, 1)).pipe(T.XmlFlattened()),
+          CommonPrefixes: S.optional(__S(1057, __c33, 1)).pipe(T.XmlFlattened()),
           EncodingType: S.optional(S.String),
           KeyCount: S.optional(S.Number),
           ContinuationToken: S.optional(S.String),
@@ -15870,7 +16416,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "ListObjectsV2Output" });
   }
 }
-function __c37(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15886,7 +16432,7 @@ function __c37(j: number): any {
             T.HttpHeader("x-amz-expected-bucket-owner"),
           ),
           RequestPayer: S.optional(S.String).pipe(T.HttpHeader("x-amz-request-payer")),
-          OptionalObjectAttributes: S.optional(__S(560, __c35, 0)).pipe(
+          OptionalObjectAttributes: S.optional(__S(1248, __c39, 0)).pipe(
             T.HttpHeader("x-amz-optional-object-attributes"),
           ),
         }).pipe(
@@ -15905,7 +16451,7 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ETag: S.optional(S.String),
-          ChecksumAlgorithm: S.optional(__S(512, __c32, 0)).pipe(T.XmlFlattened()),
+          ChecksumAlgorithm: S.optional(__S(1152, __c36, 0)).pipe(T.XmlFlattened()),
           ChecksumType: S.optional(S.String),
           Size: S.optional(S.Number),
           StorageClass: S.optional(S.String),
@@ -15913,16 +16459,16 @@ function __c37(j: number): any {
           VersionId: S.optional(S.String),
           IsLatest: S.optional(S.Boolean),
           LastModified: S.optional(T.DateFromString),
-          Owner: S.optional(__S(1856, __c116, 0)),
-          RestoreStatus: S.optional(__S(561, __c35, 1)),
+          Owner: S.optional(__S(3872, __c121, 0)),
+          RestoreStatus: S.optional(__S(1249, __c39, 1)),
         }),
       ).annotate({ identifier: "ObjectVersion" });
     case 2:
-      return S.Array(__S(593, __c37, 1));
+      return S.Array(__S(1313, __c41, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Owner: S.optional(__S(1856, __c116, 0)),
+          Owner: S.optional(__S(3872, __c121, 0)),
           Key: S.optional(S.String),
           VersionId: S.optional(S.String),
           IsLatest: S.optional(S.Boolean),
@@ -15930,7 +16476,7 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "DeleteMarkerEntry" });
     case 4:
-      return S.Array(__S(595, __c37, 3));
+      return S.Array(__S(1315, __c41, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -15939,8 +16485,8 @@ function __c37(j: number): any {
           VersionIdMarker: S.optional(S.String),
           NextKeyMarker: S.optional(S.String),
           NextVersionIdMarker: S.optional(S.String),
-          Versions: S.optional(__S(594, __c37, 2)).pipe(T.XmlName("Version"), T.XmlFlattened()),
-          DeleteMarkers: S.optional(__S(596, __c37, 4)).pipe(
+          Versions: S.optional(__S(1314, __c41, 2)).pipe(T.XmlName("Version"), T.XmlFlattened()),
+          DeleteMarkers: S.optional(__S(1316, __c41, 4)).pipe(
             T.XmlName("DeleteMarker"),
             T.XmlFlattened(),
           ),
@@ -15948,14 +16494,14 @@ function __c37(j: number): any {
           Prefix: S.optional(S.String),
           Delimiter: S.optional(S.String),
           MaxKeys: S.optional(S.Number),
-          CommonPrefixes: S.optional(__S(465, __c29, 1)).pipe(T.XmlFlattened()),
+          CommonPrefixes: S.optional(__S(1057, __c33, 1)).pipe(T.XmlFlattened()),
           EncodingType: S.optional(S.String),
           RequestCharged: S.optional(S.String).pipe(T.HttpHeader("x-amz-request-charged")),
         }).pipe(T.all(T.XmlName("ListVersionsResult"), ns)),
       ).annotate({ identifier: "ListObjectVersionsOutput" });
   }
 }
-function __c38(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16010,7 +16556,7 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "Part" });
     case 2:
-      return S.Array(__S(609, __c38, 1));
+      return S.Array(__S(1345, __c42, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -16025,18 +16571,19 @@ function __c38(j: number): any {
           NextPartNumberMarker: S.optional(S.String),
           MaxParts: S.optional(S.Number),
           IsTruncated: S.optional(S.Boolean),
-          Parts: S.optional(__S(610, __c38, 2)).pipe(T.XmlName("Part"), T.XmlFlattened()),
-          Initiator: S.optional(__S(480, __c30, 0)),
-          Owner: S.optional(__S(1856, __c116, 0)),
+          Parts: S.optional(__S(1346, __c42, 2)).pipe(T.XmlName("Part"), T.XmlFlattened()),
+          Initiator: S.optional(__S(1088, __c34, 0)),
+          Owner: S.optional(__S(3872, __c121, 0)),
           StorageClass: S.optional(S.String),
           RequestCharged: S.optional(S.String).pipe(T.HttpHeader("x-amz-request-charged")),
           ChecksumAlgorithm: S.optional(S.String),
           ChecksumType: S.optional(S.String),
+          VersionId: S.optional(S.String).pipe(T.HttpHeader("x-amz-version-id")),
         }).pipe(T.all(T.XmlName("ListPartsResult"), ns)),
       ).annotate({ identifier: "ListPartsOutput" });
   }
 }
-function __c39(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16049,7 +16596,7 @@ function __c39(j: number): any {
           ExpectedBucketOwner: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-expected-bucket-owner"),
           ),
-          AbacStatus: __S(1808, __c113, 0)
+          AbacStatus: __S(3776, __c118, 0)
             .pipe(T.HttpPayload(), T.XmlName("AbacStatus"))
             .annotate({ identifier: "AbacStatus" }),
         }).pipe(
@@ -16071,7 +16618,7 @@ function __c39(j: number): any {
       });
   }
 }
-function __c40(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Status: S.optional(S.String) })).annotate({
@@ -16081,7 +16628,7 @@ function __c40(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Bucket: S.String.pipe(T.HttpLabel("Bucket"), T.ContextParam("Bucket")),
-          AccelerateConfiguration: __S(640, __c40, 0)
+          AccelerateConfiguration: __S(1408, __c44, 0)
             .pipe(T.HttpPayload(), T.XmlName("AccelerateConfiguration"))
             .annotate({ identifier: "AccelerateConfiguration" }),
           ExpectedBucketOwner: S.optional(S.String).pipe(
@@ -16110,13 +16657,13 @@ function __c40(j: number): any {
       });
   }
 }
-function __c41(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ACL: S.optional(S.String).pipe(T.HttpHeader("x-amz-acl")),
-          AccessControlPolicy: S.optional(__S(672, __c42, 0))
+          AccessControlPolicy: S.optional(__S(1472, __c46, 0))
             .pipe(T.HttpPayload(), T.XmlName("AccessControlPolicy"))
             .annotate({ identifier: "AccessControlPolicy" }),
           Bucket: S.String.pipe(T.HttpLabel("Bucket"), T.ContextParam("Bucket")),
@@ -16155,25 +16702,25 @@ function __c41(j: number): any {
       });
   }
 }
-function __c42(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Grants: S.optional(__S(1873, __c117, 1)).pipe(T.XmlName("AccessControlList")),
-          Owner: S.optional(__S(1856, __c116, 0)),
+          Grants: S.optional(__S(3905, __c122, 1)).pipe(T.XmlName("AccessControlList")),
+          Owner: S.optional(__S(3872, __c121, 0)),
         }),
       ).annotate({ identifier: "AccessControlPolicy" });
   }
 }
-function __c43(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Bucket: S.String.pipe(T.HttpLabel("Bucket"), T.ContextParam("Bucket")),
           Id: S.String.pipe(T.HttpQuery("id")),
-          AnalyticsConfiguration: __S(1926, __c120, 6)
+          AnalyticsConfiguration: __S(4006, __c125, 6)
             .pipe(T.HttpPayload(), T.XmlName("AnalyticsConfiguration"))
             .annotate({ identifier: "AnalyticsConfiguration" }),
           ExpectedBucketOwner: S.optional(S.String).pipe(
@@ -16198,17 +16745,17 @@ function __c43(j: number): any {
       });
   }
 }
-function __c44(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ CORSRules: __S(1957, __c122, 5).pipe(T.XmlName("CORSRule"), T.XmlFlattened()) }),
+        S.Struct({ CORSRules: __S(4069, __c127, 5).pipe(T.XmlName("CORSRule"), T.XmlFlattened()) }),
       ).annotate({ identifier: "CORSConfiguration" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           Bucket: S.String.pipe(T.HttpLabel("Bucket"), T.ContextParam("Bucket")),
-          CORSConfiguration: __S(704, __c44, 0)
+          CORSConfiguration: __S(1536, __c48, 0)
             .pipe(T.HttpPayload(), T.XmlName("CORSConfiguration"))
             .annotate({ identifier: "CORSConfiguration" }),
           ContentMD5: S.optional(S.String).pipe(T.HttpHeader("Content-MD5")),
@@ -16241,7 +16788,7 @@ function __c44(j: number): any {
       });
   }
 }
-function __c45(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16251,7 +16798,46 @@ function __c45(j: number): any {
           ChecksumAlgorithm: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-sdk-checksum-algorithm"),
           ),
-          ServerSideEncryptionConfiguration: __S(1989, __c124, 5)
+          ExpectedBucketOwner: S.optional(S.String).pipe(
+            T.HttpHeader("x-amz-expected-bucket-owner"),
+          ),
+          DefaultStorageClassConfiguration: __S(4128, __c129, 0)
+            .pipe(T.HttpPayload(), T.XmlName("DefaultStorageClassConfiguration"))
+            .annotate({ identifier: "DefaultStorageClassConfiguration" }),
+        }).pipe(
+          T.all(
+            ns,
+            T.Http({ method: "PUT", uri: "/{Bucket}?default-storage-class" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+            T.AwsProtocolsHttpChecksum({
+              requestAlgorithmMember: "ChecksumAlgorithm",
+              requestChecksumRequired: true,
+            }),
+            T.StaticContextParams({ UseS3ExpressControlEndpoint: { value: true } }),
+          ),
+        ),
+      ).annotate({ identifier: "PutBucketDefaultStorageClassRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({}).pipe(ns)).annotate({
+        identifier: "PutBucketDefaultStorageClassResponse",
+      });
+  }
+}
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Bucket: S.String.pipe(T.HttpLabel("Bucket"), T.ContextParam("Bucket")),
+          ContentMD5: S.optional(S.String).pipe(T.HttpHeader("Content-MD5")),
+          ChecksumAlgorithm: S.optional(S.String).pipe(
+            T.HttpHeader("x-amz-sdk-checksum-algorithm"),
+          ),
+          ServerSideEncryptionConfiguration: __S(4197, __c131, 5)
             .pipe(T.HttpPayload(), T.XmlName("ServerSideEncryptionConfiguration"))
             .annotate({ identifier: "ServerSideEncryptionConfiguration" }),
           ExpectedBucketOwner: S.optional(S.String).pipe(
@@ -16280,7 +16866,7 @@ function __c45(j: number): any {
       });
   }
 }
-function __c46(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16290,7 +16876,7 @@ function __c46(j: number): any {
           ExpectedBucketOwner: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-expected-bucket-owner"),
           ),
-          IntelligentTieringConfiguration: __S(2020, __c126, 4)
+          IntelligentTieringConfiguration: __S(4260, __c133, 4)
             .pipe(T.HttpPayload(), T.XmlName("IntelligentTieringConfiguration"))
             .annotate({ identifier: "IntelligentTieringConfiguration" }),
         }).pipe(
@@ -16312,14 +16898,14 @@ function __c46(j: number): any {
       });
   }
 }
-function __c47(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Bucket: S.String.pipe(T.HttpLabel("Bucket"), T.ContextParam("Bucket")),
           Id: S.String.pipe(T.HttpQuery("id")),
-          InventoryConfiguration: __S(2056, __c128, 8)
+          InventoryConfiguration: __S(4328, __c135, 8)
             .pipe(T.HttpPayload(), T.XmlName("InventoryConfiguration"))
             .annotate({ identifier: "InventoryConfiguration" }),
           ExpectedBucketOwner: S.optional(S.String).pipe(
@@ -16344,11 +16930,11 @@ function __c47(j: number): any {
       });
   }
 }
-function __c48(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ Rules: __S(2090, __c130, 10).pipe(T.XmlName("Rule"), T.XmlFlattened()) }),
+        S.Struct({ Rules: __S(4394, __c137, 10).pipe(T.XmlName("Rule"), T.XmlFlattened()) }),
       ).annotate({ identifier: "BucketLifecycleConfiguration" });
     case 1:
       return S.suspend(() =>
@@ -16357,7 +16943,7 @@ function __c48(j: number): any {
           ChecksumAlgorithm: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-sdk-checksum-algorithm"),
           ),
-          LifecycleConfiguration: S.optional(__S(768, __c48, 0))
+          LifecycleConfiguration: S.optional(__S(1696, __c53, 0))
             .pipe(T.HttpPayload(), T.XmlName("LifecycleConfiguration"))
             .annotate({ identifier: "BucketLifecycleConfiguration" }),
           ExpectedBucketOwner: S.optional(S.String).pipe(
@@ -16393,17 +16979,17 @@ function __c48(j: number): any {
       ).annotate({ identifier: "PutBucketLifecycleConfigurationOutput" });
   }
 }
-function __c49(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ LoggingEnabled: S.optional(__S(2133, __c133, 5)) }),
+        S.Struct({ LoggingEnabled: S.optional(__S(4485, __c140, 5)) }),
       ).annotate({ identifier: "BucketLoggingStatus" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           Bucket: S.String.pipe(T.HttpLabel("Bucket"), T.ContextParam("Bucket")),
-          BucketLoggingStatus: __S(784, __c49, 0)
+          BucketLoggingStatus: __S(1728, __c54, 0)
             .pipe(T.HttpPayload(), T.XmlName("BucketLoggingStatus"))
             .annotate({ identifier: "BucketLoggingStatus" }),
           ContentMD5: S.optional(S.String).pipe(T.HttpHeader("Content-MD5")),
@@ -16436,14 +17022,14 @@ function __c49(j: number): any {
       });
   }
 }
-function __c50(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Bucket: S.String.pipe(T.HttpLabel("Bucket"), T.ContextParam("Bucket")),
           Id: S.String.pipe(T.HttpQuery("id")),
-          MetricsConfiguration: __S(2210, __c138, 2)
+          MetricsConfiguration: __S(4642, __c145, 2)
             .pipe(T.HttpPayload(), T.XmlName("MetricsConfiguration"))
             .annotate({ identifier: "MetricsConfiguration" }),
           ExpectedBucketOwner: S.optional(S.String).pipe(
@@ -16468,13 +17054,13 @@ function __c50(j: number): any {
       });
   }
 }
-function __c51(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Bucket: S.String.pipe(T.HttpLabel("Bucket"), T.ContextParam("Bucket")),
-          NotificationConfiguration: __S(2252, __c140, 12)
+          NotificationConfiguration: __S(4716, __c147, 12)
             .pipe(T.HttpPayload(), T.XmlName("NotificationConfiguration"))
             .annotate({ identifier: "NotificationConfiguration" }),
           ExpectedBucketOwner: S.optional(S.String).pipe(
@@ -16502,7 +17088,7 @@ function __c51(j: number): any {
       });
   }
 }
-function __c52(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16512,7 +17098,7 @@ function __c52(j: number): any {
           ExpectedBucketOwner: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-expected-bucket-owner"),
           ),
-          OwnershipControls: __S(2274, __c142, 2)
+          OwnershipControls: __S(4770, __c149, 2)
             .pipe(T.HttpPayload(), T.XmlName("OwnershipControls"))
             .annotate({ identifier: "OwnershipControls" }),
           ChecksumAlgorithm: S.optional(S.String).pipe(
@@ -16541,7 +17127,7 @@ function __c52(j: number): any {
       });
   }
 }
-function __c53(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16581,7 +17167,7 @@ function __c53(j: number): any {
       });
   }
 }
-function __c54(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16591,7 +17177,7 @@ function __c54(j: number): any {
           ChecksumAlgorithm: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-sdk-checksum-algorithm"),
           ),
-          ReplicationConfiguration: __S(2351, __c146, 15)
+          ReplicationConfiguration: __S(51, __c1, 19)
             .pipe(T.HttpPayload(), T.XmlName("ReplicationConfiguration"))
             .annotate({ identifier: "ReplicationConfiguration" }),
           Token: S.optional(S.String).pipe(T.HttpHeader("x-amz-bucket-object-lock-token")),
@@ -16621,7 +17207,7 @@ function __c54(j: number): any {
       });
   }
 }
-function __c55(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Payer: S.String })).annotate({
@@ -16635,7 +17221,7 @@ function __c55(j: number): any {
           ChecksumAlgorithm: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-sdk-checksum-algorithm"),
           ),
-          RequestPaymentConfiguration: __S(880, __c55, 0)
+          RequestPaymentConfiguration: __S(1920, __c60, 0)
             .pipe(T.HttpPayload(), T.XmlName("RequestPaymentConfiguration"))
             .annotate({ identifier: "RequestPaymentConfiguration" }),
           ExpectedBucketOwner: S.optional(S.String).pipe(
@@ -16664,7 +17250,7 @@ function __c55(j: number): any {
       });
   }
 }
-function __c56(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16674,7 +17260,7 @@ function __c56(j: number): any {
           ChecksumAlgorithm: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-sdk-checksum-algorithm"),
           ),
-          Tagging: __S(912, __c57, 0)
+          Tagging: __S(1984, __c62, 0)
             .pipe(T.HttpPayload(), T.XmlName("Tagging"))
             .annotate({ identifier: "Tagging" }),
           ExpectedBucketOwner: S.optional(S.String).pipe(
@@ -16703,15 +17289,15 @@ function __c56(j: number): any {
       });
   }
 }
-function __c57(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ TagSet: __S(1361, __c85, 1) })).annotate({
+      return S.suspend(() => S.Struct({ TagSet: __S(2881, __c90, 1) })).annotate({
         identifier: "Tagging",
       });
   }
 }
-function __c58(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16729,7 +17315,7 @@ function __c58(j: number): any {
             T.HttpHeader("x-amz-sdk-checksum-algorithm"),
           ),
           MFA: S.optional(S.String).pipe(T.HttpHeader("x-amz-mfa")),
-          VersioningConfiguration: __S(928, __c58, 0)
+          VersioningConfiguration: __S(2016, __c63, 0)
             .pipe(T.HttpPayload(), T.XmlName("VersioningConfiguration"))
             .annotate({ identifier: "VersioningConfiguration" }),
           ExpectedBucketOwner: S.optional(S.String).pipe(
@@ -16758,15 +17344,15 @@ function __c58(j: number): any {
       });
   }
 }
-function __c59(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ErrorDocument: S.optional(__S(50, __c3, 2)),
-          IndexDocument: S.optional(__S(49, __c3, 1)),
-          RedirectAllRequestsTo: S.optional(__S(48, __c3, 0)),
-          RoutingRules: S.optional(__S(54, __c3, 6)),
+          ErrorDocument: S.optional(__S(194, __c6, 2)),
+          IndexDocument: S.optional(__S(193, __c6, 1)),
+          RedirectAllRequestsTo: S.optional(__S(192, __c6, 0)),
+          RoutingRules: S.optional(__S(198, __c6, 6)),
         }),
       ).annotate({ identifier: "WebsiteConfiguration" });
     case 1:
@@ -16777,7 +17363,7 @@ function __c59(j: number): any {
           ChecksumAlgorithm: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-sdk-checksum-algorithm"),
           ),
-          WebsiteConfiguration: __S(944, __c59, 0)
+          WebsiteConfiguration: __S(2048, __c64, 0)
             .pipe(T.HttpPayload(), T.XmlName("WebsiteConfiguration"))
             .annotate({ identifier: "WebsiteConfiguration" }),
           ExpectedBucketOwner: S.optional(S.String).pipe(
@@ -16806,7 +17392,7 @@ function __c59(j: number): any {
       });
   }
 }
-function __c60(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16843,7 +17429,7 @@ function __c60(j: number): any {
           GrantWriteACP: S.optional(S.String).pipe(T.HttpHeader("x-amz-grant-write-acp")),
           Key: S.String.pipe(T.HttpLabel("Key"), T.ContextParam("Key")),
           WriteOffsetBytes: S.optional(S.Number).pipe(T.HttpHeader("x-amz-write-offset-bytes")),
-          Metadata: S.optional(__S(1328, __c83, 0)).pipe(T.HttpPrefixHeaders("x-amz-meta-")),
+          Metadata: S.optional(__S(2816, __c88, 0)).pipe(T.HttpPrefixHeaders("x-amz-meta-")),
           ServerSideEncryption: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-server-side-encryption"),
           ),
@@ -16944,13 +17530,13 @@ function __c60(j: number): any {
       ).annotate({ identifier: "PutObjectOutput" });
   }
 }
-function __c61(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ACL: S.optional(S.String).pipe(T.HttpHeader("x-amz-acl")),
-          AccessControlPolicy: S.optional(__S(672, __c42, 0))
+          AccessControlPolicy: S.optional(__S(1472, __c46, 0))
             .pipe(T.HttpPayload(), T.XmlName("AccessControlPolicy"))
             .annotate({ identifier: "AccessControlPolicy" }),
           Bucket: S.String.pipe(T.HttpLabel("Bucket"), T.ContextParam("Bucket")),
@@ -16993,7 +17579,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "PutObjectAclOutput" });
   }
 }
-function __c62(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17061,14 +17647,14 @@ function __c62(j: number): any {
       ).annotate({ identifier: "PutObjectAnnotationOutput" });
   }
 }
-function __c63(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Bucket: S.String.pipe(T.HttpLabel("Bucket"), T.ContextParam("Bucket")),
           Key: S.String.pipe(T.HttpLabel("Key")),
-          LegalHold: S.optional(__S(144, __c9, 0))
+          LegalHold: S.optional(__S(384, __c12, 0))
             .pipe(T.HttpPayload(), T.XmlName("LegalHold"))
             .annotate({ identifier: "ObjectLockLegalHold" }),
           RequestPayer: S.optional(S.String).pipe(T.HttpHeader("x-amz-request-payer")),
@@ -17104,13 +17690,13 @@ function __c63(j: number): any {
       ).annotate({ identifier: "PutObjectLegalHoldOutput" });
   }
 }
-function __c64(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Bucket: S.String.pipe(T.HttpLabel("Bucket"), T.ContextParam("Bucket")),
-          ObjectLockConfiguration: S.optional(__S(194, __c12, 2))
+          ObjectLockConfiguration: S.optional(__S(482, __c15, 2))
             .pipe(T.HttpPayload(), T.XmlName("ObjectLockConfiguration"))
             .annotate({ identifier: "ObjectLockConfiguration" }),
           RequestPayer: S.optional(S.String).pipe(T.HttpHeader("x-amz-request-payer")),
@@ -17146,14 +17732,14 @@ function __c64(j: number): any {
       ).annotate({ identifier: "PutObjectLockConfigurationOutput" });
   }
 }
-function __c65(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Bucket: S.String.pipe(T.HttpLabel("Bucket"), T.ContextParam("Bucket")),
           Key: S.String.pipe(T.HttpLabel("Key")),
-          Retention: S.optional(__S(224, __c14, 0))
+          Retention: S.optional(__S(544, __c17, 0))
             .pipe(T.HttpPayload(), T.XmlName("Retention"))
             .annotate({ identifier: "ObjectLockRetention" }),
           RequestPayer: S.optional(S.String).pipe(T.HttpHeader("x-amz-request-payer")),
@@ -17192,7 +17778,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "PutObjectRetentionOutput" });
   }
 }
-function __c66(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17204,7 +17790,7 @@ function __c66(j: number): any {
           ChecksumAlgorithm: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-sdk-checksum-algorithm"),
           ),
-          Tagging: __S(912, __c57, 0)
+          Tagging: __S(1984, __c62, 0)
             .pipe(T.HttpPayload(), T.XmlName("Tagging"))
             .annotate({ identifier: "Tagging" }),
           ExpectedBucketOwner: S.optional(S.String).pipe(
@@ -17235,7 +17821,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "PutObjectTaggingOutput" });
   }
 }
-function __c67(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17245,7 +17831,7 @@ function __c67(j: number): any {
           ChecksumAlgorithm: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-sdk-checksum-algorithm"),
           ),
-          PublicAccessBlockConfiguration: __S(288, __c18, 0)
+          PublicAccessBlockConfiguration: __S(704, __c22, 0)
             .pipe(T.HttpPayload(), T.XmlName("PublicAccessBlockConfiguration"))
             .annotate({ identifier: "PublicAccessBlockConfiguration" }),
           ExpectedBucketOwner: S.optional(S.String).pipe(
@@ -17274,7 +17860,7 @@ function __c67(j: number): any {
       });
   }
 }
-function __c68(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17320,7 +17906,7 @@ function __c68(j: number): any {
       return S.suspend(() => S.Struct({}).pipe(ns)).annotate({ identifier: "RenameObjectOutput" });
   }
 }
-function __c69(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Tier: S.String })).annotate({
@@ -17329,10 +17915,10 @@ function __c69(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          InputSerialization: __S(1123, __c70, 3),
+          InputSerialization: __S(2403, __c75, 3),
           ExpressionType: S.String,
           Expression: S.String,
-          OutputSerialization: __S(1126, __c70, 6),
+          OutputSerialization: __S(2406, __c75, 6),
         }),
       ).annotate({ identifier: "SelectParameters" });
     case 2:
@@ -17349,7 +17935,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "MetadataEntry" });
     case 4:
       return S.Array(
-        /*@__PURE__*/ __S(1107, __c69, 3)
+        /*@__PURE__*/ __S(2371, __c74, 3)
           .pipe(/*@__PURE__*/ T.XmlName("MetadataEntry"))
           .annotate({ identifier: "MetadataEntry" }),
       );
@@ -17358,28 +17944,28 @@ function __c69(j: number): any {
         S.Struct({
           BucketName: S.String,
           Prefix: S.String,
-          Encryption: S.optional(__S(1106, __c69, 2)),
+          Encryption: S.optional(__S(2370, __c74, 2)),
           CannedACL: S.optional(S.String),
-          AccessControlList: S.optional(__S(1873, __c117, 1)),
-          Tagging: S.optional(__S(912, __c57, 0)),
-          UserMetadata: S.optional(__S(1108, __c69, 4)),
+          AccessControlList: S.optional(__S(3905, __c122, 1)),
+          Tagging: S.optional(__S(1984, __c62, 0)),
+          UserMetadata: S.optional(__S(2372, __c74, 4)),
           StorageClass: S.optional(S.String),
         }),
       ).annotate({ identifier: "S3Location" });
     case 6:
-      return S.suspend(() => S.Struct({ S3: S.optional(__S(1109, __c69, 5)) })).annotate({
+      return S.suspend(() => S.Struct({ S3: S.optional(__S(2373, __c74, 5)) })).annotate({
         identifier: "OutputLocation",
       });
     case 7:
       return S.suspend(() =>
         S.Struct({
           Days: S.optional(S.Number),
-          GlacierJobParameters: S.optional(__S(1104, __c69, 0)),
+          GlacierJobParameters: S.optional(__S(2368, __c74, 0)),
           Type: S.optional(S.String),
           Tier: S.optional(S.String),
           Description: S.optional(S.String),
-          SelectParameters: S.optional(__S(1105, __c69, 1)),
-          OutputLocation: S.optional(__S(1110, __c69, 6)),
+          SelectParameters: S.optional(__S(2369, __c74, 1)),
+          OutputLocation: S.optional(__S(2374, __c74, 6)),
         }),
       ).annotate({ identifier: "RestoreRequest" });
     case 8:
@@ -17388,7 +17974,7 @@ function __c69(j: number): any {
           Bucket: S.String.pipe(T.HttpLabel("Bucket"), T.ContextParam("Bucket")),
           Key: S.String.pipe(T.HttpLabel("Key")),
           VersionId: S.optional(S.String).pipe(T.HttpQuery("versionId")),
-          RestoreRequest: S.optional(__S(1111, __c69, 7))
+          RestoreRequest: S.optional(__S(2375, __c74, 7))
             .pipe(T.HttpPayload(), T.XmlName("RestoreRequest"))
             .annotate({ identifier: "RestoreRequest" }),
           RequestPayer: S.optional(S.String).pipe(T.HttpHeader("x-amz-request-payer")),
@@ -17420,7 +18006,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "RestoreObjectOutput" });
   }
 }
-function __c70(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17443,10 +18029,10 @@ function __c70(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          CSV: S.optional(__S(1120, __c70, 0)),
+          CSV: S.optional(__S(2400, __c75, 0)),
           CompressionType: S.optional(S.String),
-          JSON: S.optional(__S(1121, __c70, 1)),
-          Parquet: S.optional(__S(1122, __c70, 2)),
+          JSON: S.optional(__S(2401, __c75, 1)),
+          Parquet: S.optional(__S(2402, __c75, 2)),
         }),
       ).annotate({ identifier: "InputSerialization" });
     case 4:
@@ -17465,11 +18051,11 @@ function __c70(j: number): any {
       });
     case 6:
       return S.suspend(() =>
-        S.Struct({ CSV: S.optional(__S(1124, __c70, 4)), JSON: S.optional(__S(1125, __c70, 5)) }),
+        S.Struct({ CSV: S.optional(__S(2404, __c75, 4)), JSON: S.optional(__S(2405, __c75, 5)) }),
       ).annotate({ identifier: "OutputSerialization" });
   }
 }
-function __c71(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Enabled: S.optional(S.Boolean) })).annotate({
@@ -17495,10 +18081,10 @@ function __c71(j: number): any {
           ),
           Expression: S.String,
           ExpressionType: S.String,
-          RequestProgress: S.optional(__S(1136, __c71, 0)),
-          InputSerialization: __S(1123, __c70, 3),
-          OutputSerialization: __S(1126, __c70, 6),
-          ScanRange: S.optional(__S(1137, __c71, 1)),
+          RequestProgress: S.optional(__S(2432, __c76, 0)),
+          InputSerialization: __S(2403, __c75, 3),
+          OutputSerialization: __S(2406, __c75, 6),
+          ScanRange: S.optional(__S(2433, __c76, 1)),
           ExpectedBucketOwner: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-expected-bucket-owner"),
           ),
@@ -17529,7 +18115,7 @@ function __c71(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          Details: S.optional(__S(1140, __c71, 4))
+          Details: S.optional(__S(2436, __c76, 4))
             .pipe(T.EventPayload())
             .annotate({ identifier: "Stats" }),
         }),
@@ -17545,7 +18131,7 @@ function __c71(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          Details: S.optional(__S(1142, __c71, 6))
+          Details: S.optional(__S(2438, __c76, 6))
             .pipe(T.EventPayload())
             .annotate({ identifier: "Progress" }),
         }),
@@ -17557,26 +18143,26 @@ function __c71(j: number): any {
     case 10:
       return T.EventStream(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.Struct({ Records: __S(1139, __c71, 3) }),
-          /*@__PURE__*/ S.Struct({ Stats: __S(1141, __c71, 5) }),
-          /*@__PURE__*/ S.Struct({ Progress: __S(1143, __c71, 7) }),
-          /*@__PURE__*/ S.Struct({ Cont: __S(1144, __c71, 8) }),
-          /*@__PURE__*/ S.Struct({ End: __S(1145, __c71, 9) }),
+          /*@__PURE__*/ S.Struct({ Records: __S(2435, __c76, 3) }),
+          /*@__PURE__*/ S.Struct({ Stats: __S(2437, __c76, 5) }),
+          /*@__PURE__*/ S.Struct({ Progress: __S(2439, __c76, 7) }),
+          /*@__PURE__*/ S.Struct({ Cont: __S(2440, __c76, 8) }),
+          /*@__PURE__*/ S.Struct({ End: __S(2441, __c76, 9) }),
         ]),
       );
     case 11:
       return S.suspend(() =>
-        S.Struct({ Payload: S.optional(__S(1146, __c71, 10)).pipe(T.HttpPayload()) }).pipe(ns),
+        S.Struct({ Payload: S.optional(__S(2442, __c76, 10)).pipe(T.HttpPayload()) }).pipe(ns),
       ).annotate({ identifier: "SelectObjectContentOutput" });
   }
 }
-function __c72(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ConfigurationState: S.String,
-          EncryptionConfiguration: S.optional(__S(1392, __c87, 0)),
+          EncryptionConfiguration: S.optional(__S(2944, __c92, 0)),
           Role: S.optional(S.String),
         }),
       ).annotate({ identifier: "AnnotationTableConfigurationUpdates" });
@@ -17588,7 +18174,7 @@ function __c72(j: number): any {
           ChecksumAlgorithm: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-sdk-checksum-algorithm"),
           ),
-          AnnotationTableConfiguration: __S(1152, __c72, 0)
+          AnnotationTableConfiguration: __S(2464, __c77, 0)
             .pipe(T.HttpPayload(), T.XmlName("AnnotationTableConfiguration"))
             .annotate({ identifier: "AnnotationTableConfigurationUpdates" }),
           ExpectedBucketOwner: S.optional(S.String).pipe(
@@ -17617,13 +18203,13 @@ function __c72(j: number): any {
       });
   }
 }
-function __c73(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ConfigurationState: S.String,
-          EncryptionConfiguration: S.optional(__S(1392, __c87, 0)),
+          EncryptionConfiguration: S.optional(__S(2944, __c92, 0)),
         }),
       ).annotate({ identifier: "InventoryTableConfigurationUpdates" });
     case 1:
@@ -17634,7 +18220,7 @@ function __c73(j: number): any {
           ChecksumAlgorithm: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-sdk-checksum-algorithm"),
           ),
-          InventoryTableConfiguration: __S(1168, __c73, 0)
+          InventoryTableConfiguration: __S(2496, __c78, 0)
             .pipe(T.HttpPayload(), T.XmlName("InventoryTableConfiguration"))
             .annotate({ identifier: "InventoryTableConfigurationUpdates" }),
           ExpectedBucketOwner: S.optional(S.String).pipe(
@@ -17663,10 +18249,10 @@ function __c73(j: number): any {
       });
   }
 }
-function __c74(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ RecordExpiration: __S(1408, __c88, 0) })).annotate({
+      return S.suspend(() => S.Struct({ RecordExpiration: __S(2976, __c93, 0) })).annotate({
         identifier: "JournalTableConfigurationUpdates",
       });
     case 1:
@@ -17677,7 +18263,7 @@ function __c74(j: number): any {
           ChecksumAlgorithm: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-sdk-checksum-algorithm"),
           ),
-          JournalTableConfiguration: __S(1184, __c74, 0)
+          JournalTableConfiguration: __S(2528, __c79, 0)
             .pipe(T.HttpPayload(), T.XmlName("JournalTableConfiguration"))
             .annotate({ identifier: "JournalTableConfigurationUpdates" }),
           ExpectedBucketOwner: S.optional(S.String).pipe(
@@ -17706,7 +18292,7 @@ function __c74(j: number): any {
       });
   }
 }
-function __c75(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17717,7 +18303,7 @@ function __c75(j: number): any {
     case 1:
       return S.Union([
         /*@__PURE__*/ S.Struct({
-          SSEKMS: /*@__PURE__*/ __S(1200, __c75, 0)
+          SSEKMS: /*@__PURE__*/ __S(2560, __c80, 0)
             .pipe(/*@__PURE__*/ T.XmlName("SSE-KMS"))
             .annotate({ identifier: "SSEKMSEncryption" }),
         }),
@@ -17728,7 +18314,7 @@ function __c75(j: number): any {
           Bucket: S.String.pipe(T.HttpLabel("Bucket"), T.ContextParam("Bucket")),
           Key: S.String.pipe(T.HttpLabel("Key")),
           VersionId: S.optional(S.String).pipe(T.HttpQuery("versionId")),
-          ObjectEncryption: __S(1201, __c75, 1).pipe(T.HttpPayload()),
+          ObjectEncryption: __S(2561, __c80, 1).pipe(T.HttpPayload()),
           RequestPayer: S.optional(S.String).pipe(T.HttpHeader("x-amz-request-payer")),
           ExpectedBucketOwner: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-expected-bucket-owner"),
@@ -17761,7 +18347,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "UpdateObjectEncryptionResponse" });
   }
 }
-function __c76(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17842,11 +18428,12 @@ function __c76(j: number): any {
             T.HttpHeader("x-amz-server-side-encryption-bucket-key-enabled"),
           ),
           RequestCharged: S.optional(S.String).pipe(T.HttpHeader("x-amz-request-charged")),
+          VersionId: S.optional(S.String).pipe(T.HttpHeader("x-amz-version-id")),
         }).pipe(ns),
       ).annotate({ identifier: "UploadPartOutput" });
   }
 }
-function __c77(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17928,7 +18515,7 @@ function __c77(j: number): any {
           CopySourceVersionId: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-copy-source-version-id"),
           ),
-          CopyPartResult: S.optional(__S(1233, __c77, 1))
+          CopyPartResult: S.optional(__S(2625, __c82, 1))
             .pipe(T.HttpPayload())
             .annotate({ identifier: "CopyPartResult" }),
           ServerSideEncryption: S.optional(S.String).pipe(
@@ -17947,11 +18534,12 @@ function __c77(j: number): any {
             T.HttpHeader("x-amz-server-side-encryption-bucket-key-enabled"),
           ),
           RequestCharged: S.optional(S.String).pipe(T.HttpHeader("x-amz-request-charged")),
+          VersionId: S.optional(S.String).pipe(T.HttpHeader("x-amz-version-id")),
         }).pipe(ns),
       ).annotate({ identifier: "UploadPartCopyOutput" });
   }
 }
-function __c78(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18018,7 +18606,7 @@ function __c78(j: number): any {
           MissingMeta: S.optional(S.Number).pipe(
             T.HttpHeader("x-amz-fwd-header-x-amz-missing-meta"),
           ),
-          Metadata: S.optional(__S(1328, __c83, 0)).pipe(T.HttpPrefixHeaders("x-amz-meta-")),
+          Metadata: S.optional(__S(2816, __c88, 0)).pipe(T.HttpPrefixHeaders("x-amz-meta-")),
           ObjectLockMode: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-fwd-header-x-amz-object-lock-mode"),
           ),
@@ -18077,7 +18665,7 @@ function __c78(j: number): any {
       });
   }
 }
-function __c79(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18108,11 +18696,12 @@ function __c79(j: number): any {
       return S.suspend(() =>
         S.Struct({
           RequestCharged: S.optional(S.String).pipe(T.HttpHeader("x-amz-request-charged")),
+          VersionId: S.optional(S.String).pipe(T.HttpHeader("x-amz-version-id")),
         }).pipe(ns),
       ).annotate({ identifier: "AbortMultipartUploadOutput" });
   }
 }
-function __c80(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18125,7 +18714,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "Bucket" });
   }
 }
-function __c81(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18145,11 +18734,11 @@ function __c81(j: number): any {
         }),
       ).annotate({ identifier: "CompletedPart" });
     case 1:
-      return S.Array(__S(1296, __c81, 0));
+      return S.Array(__S(2752, __c86, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Parts: S.optional(__S(1297, __c81, 1)).pipe(T.XmlName("Part"), T.XmlFlattened()),
+          Parts: S.optional(__S(2753, __c86, 1)).pipe(T.XmlName("Part"), T.XmlFlattened()),
         }),
       ).annotate({ identifier: "CompletedMultipartUpload" });
     case 3:
@@ -18157,7 +18746,7 @@ function __c81(j: number): any {
         S.Struct({
           Bucket: S.String.pipe(T.HttpLabel("Bucket"), T.ContextParam("Bucket")),
           Key: S.String.pipe(T.HttpLabel("Key"), T.ContextParam("Key")),
-          MultipartUpload: S.optional(__S(1298, __c81, 2))
+          MultipartUpload: S.optional(__S(2754, __c86, 2))
             .pipe(T.HttpPayload(), T.XmlName("CompleteMultipartUpload"))
             .annotate({ identifier: "CompletedMultipartUpload" }),
           UploadId: S.String.pipe(T.HttpQuery("uploadId")),
@@ -18234,7 +18823,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "CompleteMultipartUploadOutput" });
   }
 }
-function __c82(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18269,7 +18858,7 @@ function __c82(j: number): any {
           IfMatch: S.optional(S.String).pipe(T.HttpHeader("If-Match")),
           IfNoneMatch: S.optional(S.String).pipe(T.HttpHeader("If-None-Match")),
           Key: S.String.pipe(T.HttpLabel("Key"), T.ContextParam("Key")),
-          Metadata: S.optional(__S(1328, __c83, 0)).pipe(T.HttpPrefixHeaders("x-amz-meta-")),
+          Metadata: S.optional(__S(2816, __c88, 0)).pipe(T.HttpPrefixHeaders("x-amz-meta-")),
           MetadataDirective: S.optional(S.String).pipe(T.HttpHeader("x-amz-metadata-directive")),
           TaggingDirective: S.optional(S.String).pipe(T.HttpHeader("x-amz-tagging-directive")),
           AnnotationDirective: S.optional(S.String).pipe(
@@ -18367,7 +18956,7 @@ function __c82(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          CopyObjectResult: S.optional(__S(1313, __c82, 1))
+          CopyObjectResult: S.optional(__S(2785, __c87, 1))
             .pipe(T.HttpPayload())
             .annotate({ identifier: "CopyObjectResult" }),
           Expiration: S.optional(S.String).pipe(T.HttpHeader("x-amz-expiration")),
@@ -18398,13 +18987,13 @@ function __c82(j: number): any {
       ).annotate({ identifier: "CopyObjectOutput" });
   }
 }
-function __c83(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
   }
 }
-function __c84(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18418,9 +19007,9 @@ function __c84(j: number): any {
       return S.suspend(() =>
         S.Struct({
           LocationConstraint: S.optional(S.String),
-          Location: S.optional(__S(1344, __c84, 0)),
-          Bucket: S.optional(__S(1345, __c84, 1)),
-          Tags: S.optional(__S(1361, __c85, 1)),
+          Location: S.optional(__S(2848, __c89, 0)),
+          Bucket: S.optional(__S(2849, __c89, 1)),
+          Tags: S.optional(__S(2881, __c90, 1)),
         }),
       ).annotate({ identifier: "CreateBucketConfiguration" });
     case 3:
@@ -18428,7 +19017,7 @@ function __c84(j: number): any {
         S.Struct({
           ACL: S.optional(S.String).pipe(T.HttpHeader("x-amz-acl")),
           Bucket: S.String.pipe(T.HttpLabel("Bucket"), T.ContextParam("Bucket")),
-          CreateBucketConfiguration: S.optional(__S(1346, __c84, 2))
+          CreateBucketConfiguration: S.optional(__S(2850, __c89, 2))
             .pipe(T.HttpPayload(), T.XmlName("CreateBucketConfiguration"))
             .annotate({ identifier: "CreateBucketConfiguration" }),
           GrantFullControl: S.optional(S.String).pipe(T.HttpHeader("x-amz-grant-full-control")),
@@ -18466,7 +19055,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "CreateBucketOutput" });
   }
 }
-function __c85(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Key: S.String, Value: S.String })).annotate({
@@ -18474,42 +19063,42 @@ function __c85(j: number): any {
       });
     case 1:
       return S.Array(
-        /*@__PURE__*/ __S(1360, __c85, 0)
+        /*@__PURE__*/ __S(2880, __c90, 0)
           .pipe(/*@__PURE__*/ T.XmlName("Tag"))
           .annotate({ identifier: "Tag" }),
       );
   }
 }
-function __c86(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          RecordExpiration: __S(1408, __c88, 0),
-          EncryptionConfiguration: S.optional(__S(1392, __c87, 0)),
+          RecordExpiration: __S(2976, __c93, 0),
+          EncryptionConfiguration: S.optional(__S(2944, __c92, 0)),
         }),
       ).annotate({ identifier: "JournalTableConfiguration" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           ConfigurationState: S.String,
-          EncryptionConfiguration: S.optional(__S(1392, __c87, 0)),
+          EncryptionConfiguration: S.optional(__S(2944, __c92, 0)),
         }),
       ).annotate({ identifier: "InventoryTableConfiguration" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           ConfigurationState: S.String,
-          EncryptionConfiguration: S.optional(__S(1392, __c87, 0)),
+          EncryptionConfiguration: S.optional(__S(2944, __c92, 0)),
           Role: S.optional(S.String),
         }),
       ).annotate({ identifier: "AnnotationTableConfiguration" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          JournalTableConfiguration: __S(1376, __c86, 0),
-          InventoryTableConfiguration: S.optional(__S(1377, __c86, 1)),
-          AnnotationTableConfiguration: S.optional(__S(1378, __c86, 2)),
+          JournalTableConfiguration: __S(2912, __c91, 0),
+          InventoryTableConfiguration: S.optional(__S(2913, __c91, 1)),
+          AnnotationTableConfiguration: S.optional(__S(2914, __c91, 2)),
         }),
       ).annotate({ identifier: "MetadataConfiguration" });
     case 4:
@@ -18520,7 +19109,7 @@ function __c86(j: number): any {
           ChecksumAlgorithm: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-sdk-checksum-algorithm"),
           ),
-          MetadataConfiguration: __S(1379, __c86, 3)
+          MetadataConfiguration: __S(2915, __c91, 3)
             .pipe(T.HttpPayload(), T.XmlName("MetadataConfiguration"))
             .annotate({ identifier: "MetadataConfiguration" }),
           ExpectedBucketOwner: S.optional(S.String).pipe(
@@ -18549,7 +19138,7 @@ function __c86(j: number): any {
       });
   }
 }
-function __c87(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18557,7 +19146,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "MetadataTableEncryptionConfiguration" });
   }
 }
-function __c88(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18565,14 +19154,14 @@ function __c88(j: number): any {
       ).annotate({ identifier: "RecordExpiration" });
   }
 }
-function __c89(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ TableBucketArn: S.String, TableName: S.String })).annotate({
         identifier: "S3TablesDestination",
       });
     case 1:
-      return S.suspend(() => S.Struct({ S3TablesDestination: __S(1424, __c89, 0) })).annotate({
+      return S.suspend(() => S.Struct({ S3TablesDestination: __S(3008, __c94, 0) })).annotate({
         identifier: "MetadataTableConfiguration",
       });
     case 2:
@@ -18583,7 +19172,7 @@ function __c89(j: number): any {
           ChecksumAlgorithm: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-sdk-checksum-algorithm"),
           ),
-          MetadataTableConfiguration: __S(1425, __c89, 1)
+          MetadataTableConfiguration: __S(3009, __c94, 1)
             .pipe(T.HttpPayload(), T.XmlName("MetadataTableConfiguration"))
             .annotate({ identifier: "MetadataTableConfiguration" }),
           ExpectedBucketOwner: S.optional(S.String).pipe(
@@ -18612,7 +19201,7 @@ function __c89(j: number): any {
       });
   }
 }
-function __c90(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18630,7 +19219,7 @@ function __c90(j: number): any {
           GrantReadACP: S.optional(S.String).pipe(T.HttpHeader("x-amz-grant-read-acp")),
           GrantWriteACP: S.optional(S.String).pipe(T.HttpHeader("x-amz-grant-write-acp")),
           Key: S.String.pipe(T.HttpLabel("Key"), T.ContextParam("Key")),
-          Metadata: S.optional(__S(1328, __c83, 0)).pipe(T.HttpPrefixHeaders("x-amz-meta-")),
+          Metadata: S.optional(__S(2816, __c88, 0)).pipe(T.HttpPrefixHeaders("x-amz-meta-")),
           ServerSideEncryption: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-server-side-encryption"),
           ),
@@ -18722,11 +19311,12 @@ function __c90(j: number): any {
           RequestCharged: S.optional(S.String).pipe(T.HttpHeader("x-amz-request-charged")),
           ChecksumAlgorithm: S.optional(S.String).pipe(T.HttpHeader("x-amz-checksum-algorithm")),
           ChecksumType: S.optional(S.String).pipe(T.HttpHeader("x-amz-checksum-type")),
+          VersionId: S.optional(S.String).pipe(T.HttpHeader("x-amz-version-id")),
         }).pipe(T.all(T.XmlName("InitiateMultipartUploadResult"), ns)),
       ).annotate({ identifier: "CreateMultipartUploadOutput" });
   }
 }
-function __c91(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18782,14 +19372,14 @@ function __c91(j: number): any {
           BucketKeyEnabled: S.optional(S.Boolean).pipe(
             T.HttpHeader("x-amz-server-side-encryption-bucket-key-enabled"),
           ),
-          Credentials: __S(1457, __c91, 1)
+          Credentials: __S(3073, __c96, 1)
             .pipe(T.XmlName("Credentials"))
             .annotate({ identifier: "SessionCredentials" }),
         }).pipe(T.all(T.XmlName("CreateSessionResult"), ns)),
       ).annotate({ identifier: "CreateSessionOutput" });
   }
 }
-function __c92(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18817,7 +19407,7 @@ function __c92(j: number): any {
       });
   }
 }
-function __c93(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18846,7 +19436,7 @@ function __c93(j: number): any {
       });
   }
 }
-function __c94(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18874,7 +19464,7 @@ function __c94(j: number): any {
       });
   }
 }
-function __c95(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18902,7 +19492,7 @@ function __c95(j: number): any {
       });
   }
 }
-function __c96(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18931,7 +19521,7 @@ function __c96(j: number): any {
       });
   }
 }
-function __c97(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18960,7 +19550,7 @@ function __c97(j: number): any {
       });
   }
 }
-function __c98(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18988,7 +19578,7 @@ function __c98(j: number): any {
       });
   }
 }
-function __c99(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19016,7 +19606,7 @@ function __c99(j: number): any {
       });
   }
 }
-function __c100(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19044,7 +19634,7 @@ function __c100(j: number): any {
       });
   }
 }
-function __c101(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19073,7 +19663,7 @@ function __c101(j: number): any {
       });
   }
 }
-function __c102(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19101,7 +19691,7 @@ function __c102(j: number): any {
       });
   }
 }
-function __c103(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19129,7 +19719,7 @@ function __c103(j: number): any {
       });
   }
 }
-function __c104(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19157,7 +19747,7 @@ function __c104(j: number): any {
       });
   }
 }
-function __c105(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19185,7 +19775,7 @@ function __c105(j: number): any {
       });
   }
 }
-function __c106(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19213,7 +19803,7 @@ function __c106(j: number): any {
       });
   }
 }
-function __c107(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19256,7 +19846,7 @@ function __c107(j: number): any {
       ).annotate({ identifier: "DeleteObjectOutput" });
   }
 }
-function __c108(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19291,7 +19881,7 @@ function __c108(j: number): any {
       ).annotate({ identifier: "DeleteObjectAnnotationOutput" });
   }
 }
-function __c109(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19304,11 +19894,11 @@ function __c109(j: number): any {
         }),
       ).annotate({ identifier: "ObjectIdentifier" });
     case 1:
-      return S.Array(__S(1744, __c109, 0));
+      return S.Array(__S(3648, __c114, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Objects: __S(1745, __c109, 1).pipe(T.XmlName("Object"), T.XmlFlattened()),
+          Objects: __S(3649, __c114, 1).pipe(T.XmlName("Object"), T.XmlFlattened()),
           Quiet: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Delete" });
@@ -19316,7 +19906,7 @@ function __c109(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Bucket: S.String.pipe(T.HttpLabel("Bucket"), T.ContextParam("Bucket")),
-          Delete: __S(1746, __c109, 2)
+          Delete: __S(3650, __c114, 2)
             .pipe(T.HttpPayload(), T.XmlName("Delete"))
             .annotate({ identifier: "Delete" }),
           MFA: S.optional(S.String).pipe(T.HttpHeader("x-amz-mfa")),
@@ -19356,7 +19946,7 @@ function __c109(j: number): any {
         }),
       ).annotate({ identifier: "DeletedObject" });
     case 5:
-      return S.Array(__S(1748, __c109, 4));
+      return S.Array(__S(3652, __c114, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -19367,18 +19957,18 @@ function __c109(j: number): any {
         }),
       ).annotate({ identifier: "Error" });
     case 7:
-      return S.Array(__S(1750, __c109, 6));
+      return S.Array(__S(3654, __c114, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          Deleted: S.optional(__S(1749, __c109, 5)).pipe(T.XmlFlattened()),
+          Deleted: S.optional(__S(3653, __c114, 5)).pipe(T.XmlFlattened()),
           RequestCharged: S.optional(S.String).pipe(T.HttpHeader("x-amz-request-charged")),
-          Errors: S.optional(__S(1751, __c109, 7)).pipe(T.XmlName("Error"), T.XmlFlattened()),
+          Errors: S.optional(__S(3655, __c114, 7)).pipe(T.XmlName("Error"), T.XmlFlattened()),
         }).pipe(T.all(T.XmlName("DeleteResult"), ns)),
       ).annotate({ identifier: "DeleteObjectsOutput" });
   }
 }
-function __c110(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19409,7 +19999,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "DeleteObjectTaggingOutput" });
   }
 }
-function __c111(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19437,7 +20027,7 @@ function __c111(j: number): any {
       });
   }
 }
-function __c112(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19453,14 +20043,14 @@ function __c112(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          AbacStatus: S.optional(__S(1808, __c113, 0))
+          AbacStatus: S.optional(__S(3776, __c118, 0))
             .pipe(T.HttpPayload())
             .annotate({ identifier: "AbacStatus" }),
         }).pipe(ns),
       ).annotate({ identifier: "GetBucketAbacOutput" });
   }
 }
-function __c113(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Status: S.optional(S.String) })).annotate({
@@ -19468,7 +20058,7 @@ function __c113(j: number): any {
       });
   }
 }
-function __c114(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19500,7 +20090,7 @@ function __c114(j: number): any {
       ).annotate({ identifier: "GetBucketAccelerateConfigurationOutput" });
   }
 }
-function __c115(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19525,13 +20115,13 @@ function __c115(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Owner: S.optional(__S(1856, __c116, 0)),
-          Grants: S.optional(__S(1873, __c117, 1)).pipe(T.XmlName("AccessControlList")),
+          Owner: S.optional(__S(3872, __c121, 0)),
+          Grants: S.optional(__S(3905, __c122, 1)).pipe(T.XmlName("AccessControlList")),
         }).pipe(T.all(T.XmlName("AccessControlPolicy"), ns)),
       ).annotate({ identifier: "GetBucketAclOutput" });
   }
 }
-function __c116(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19539,12 +20129,12 @@ function __c116(j: number): any {
       ).annotate({ identifier: "Owner" });
   }
 }
-function __c117(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Grantee: S.optional(__S(1888, __c118, 0))
+          Grantee: S.optional(__S(3936, __c123, 0))
             .pipe(T.XmlNamespace("http://www.w3.org/2001/XMLSchema-instance", "xsi"))
             .annotate({ identifier: "Grantee" }),
           Permission: S.optional(S.String),
@@ -19552,13 +20142,13 @@ function __c117(j: number): any {
       ).annotate({ identifier: "Grant" });
     case 1:
       return S.Array(
-        /*@__PURE__*/ __S(1872, __c117, 0)
+        /*@__PURE__*/ __S(3904, __c122, 0)
           .pipe(/*@__PURE__*/ T.XmlName("Grant"))
           .annotate({ identifier: "Grant" }),
       );
   }
 }
-function __c118(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19572,7 +20162,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "Grantee" });
   }
 }
-function __c119(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19601,27 +20191,27 @@ function __c119(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          AnalyticsConfiguration: S.optional(__S(1926, __c120, 6))
+          AnalyticsConfiguration: S.optional(__S(4006, __c125, 6))
             .pipe(T.HttpPayload())
             .annotate({ identifier: "AnalyticsConfiguration" }),
         }).pipe(ns),
       ).annotate({ identifier: "GetBucketAnalyticsConfigurationOutput" });
   }
 }
-function __c120(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Prefix: S.optional(S.String),
-          Tags: S.optional(__S(1361, __c85, 1)).pipe(T.XmlName("Tag"), T.XmlFlattened()),
+          Tags: S.optional(__S(2881, __c90, 1)).pipe(T.XmlName("Tag"), T.XmlFlattened()),
         }),
       ).annotate({ identifier: "AnalyticsAndOperator" });
     case 1:
       return S.Union([
         /*@__PURE__*/ S.Struct({ Prefix: S.String }),
-        /*@__PURE__*/ S.Struct({ Tag: __S(1360, __c85, 0) }),
-        /*@__PURE__*/ S.Struct({ And: __S(1920, __c120, 0) }),
+        /*@__PURE__*/ S.Struct({ Tag: __S(2880, __c90, 0) }),
+        /*@__PURE__*/ S.Struct({ And: __S(4000, __c125, 0) }),
       ]);
     case 2:
       return S.suspend(() =>
@@ -19633,28 +20223,28 @@ function __c120(j: number): any {
         }),
       ).annotate({ identifier: "AnalyticsS3BucketDestination" });
     case 3:
-      return S.suspend(() => S.Struct({ S3BucketDestination: __S(1922, __c120, 2) })).annotate({
+      return S.suspend(() => S.Struct({ S3BucketDestination: __S(4002, __c125, 2) })).annotate({
         identifier: "AnalyticsExportDestination",
       });
     case 4:
       return S.suspend(() =>
-        S.Struct({ OutputSchemaVersion: S.String, Destination: __S(1923, __c120, 3) }),
+        S.Struct({ OutputSchemaVersion: S.String, Destination: __S(4003, __c125, 3) }),
       ).annotate({ identifier: "StorageClassAnalysisDataExport" });
     case 5:
-      return S.suspend(() => S.Struct({ DataExport: S.optional(__S(1924, __c120, 4)) })).annotate({
+      return S.suspend(() => S.Struct({ DataExport: S.optional(__S(4004, __c125, 4)) })).annotate({
         identifier: "StorageClassAnalysis",
       });
     case 6:
       return S.suspend(() =>
         S.Struct({
           Id: S.String,
-          Filter: S.optional(__S(1921, __c120, 1)),
-          StorageClassAnalysis: __S(1925, __c120, 5),
+          Filter: S.optional(__S(4001, __c125, 1)),
+          StorageClassAnalysis: __S(4005, __c125, 5),
         }),
       ).annotate({ identifier: "AnalyticsConfiguration" });
   }
 }
-function __c121(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19679,12 +20269,12 @@ function __c121(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          CORSRules: S.optional(__S(1957, __c122, 5)).pipe(T.XmlName("CORSRule"), T.XmlFlattened()),
+          CORSRules: S.optional(__S(4069, __c127, 5)).pipe(T.XmlName("CORSRule"), T.XmlFlattened()),
         }).pipe(T.all(T.XmlName("CORSConfiguration"), ns)),
       ).annotate({ identifier: "GetBucketCorsOutput" });
   }
 }
-function __c122(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -19698,13 +20288,13 @@ function __c122(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ID: S.optional(S.String),
-          AllowedHeaders: S.optional(__S(1952, __c122, 0)).pipe(
+          AllowedHeaders: S.optional(__S(4064, __c127, 0)).pipe(
             T.XmlName("AllowedHeader"),
             T.XmlFlattened(),
           ),
-          AllowedMethods: __S(1953, __c122, 1).pipe(T.XmlName("AllowedMethod"), T.XmlFlattened()),
-          AllowedOrigins: __S(1954, __c122, 2).pipe(T.XmlName("AllowedOrigin"), T.XmlFlattened()),
-          ExposeHeaders: S.optional(__S(1955, __c122, 3)).pipe(
+          AllowedMethods: __S(4065, __c127, 1).pipe(T.XmlName("AllowedMethod"), T.XmlFlattened()),
+          AllowedOrigins: __S(4066, __c127, 2).pipe(T.XmlName("AllowedOrigin"), T.XmlFlattened()),
+          ExposeHeaders: S.optional(__S(4067, __c127, 3)).pipe(
             T.XmlName("ExposeHeader"),
             T.XmlFlattened(),
           ),
@@ -19712,10 +20302,52 @@ function __c122(j: number): any {
         }),
       ).annotate({ identifier: "CORSRule" });
     case 5:
-      return S.Array(__S(1956, __c122, 4));
+      return S.Array(__S(4068, __c127, 4));
   }
 }
-function __c123(j: number): any {
+function __c128(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Bucket: S.String.pipe(T.HttpLabel("Bucket"), T.ContextParam("Bucket")),
+          ExpectedBucketOwner: S.optional(S.String).pipe(
+            T.HttpHeader("x-amz-expected-bucket-owner"),
+          ),
+        }).pipe(
+          T.all(
+            ns,
+            T.Http({ method: "GET", uri: "/{Bucket}?default-storage-class" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+            T.StaticContextParams({ UseS3ExpressControlEndpoint: { value: true } }),
+          ),
+        ),
+      ).annotate({ identifier: "GetBucketDefaultStorageClassRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          DefaultStorageClassConfiguration: S.optional(__S(4128, __c129, 0))
+            .pipe(T.HttpPayload())
+            .annotate({ identifier: "DefaultStorageClassConfiguration" }),
+        }).pipe(ns),
+      ).annotate({ identifier: "GetBucketDefaultStorageClassOutput" });
+  }
+}
+function __c129(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ DefaultStorageClass: S.String }).pipe(
+          T.XmlName("DefaultStorageClassConfiguration"),
+        ),
+      ).annotate({ identifier: "DefaultStorageClassConfiguration" });
+  }
+}
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19740,14 +20372,14 @@ function __c123(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ServerSideEncryptionConfiguration: S.optional(__S(1989, __c124, 5))
+          ServerSideEncryptionConfiguration: S.optional(__S(4197, __c131, 5))
             .pipe(T.HttpPayload())
             .annotate({ identifier: "ServerSideEncryptionConfiguration" }),
         }).pipe(ns),
       ).annotate({ identifier: "GetBucketEncryptionOutput" });
   }
 }
-function __c124(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19757,25 +20389,25 @@ function __c124(j: number): any {
       return S.Array(/*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.XmlName("EncryptionType")));
     case 2:
       return S.suspend(() =>
-        S.Struct({ EncryptionType: S.optional(__S(1985, __c124, 1)).pipe(T.XmlFlattened()) }),
+        S.Struct({ EncryptionType: S.optional(__S(4193, __c131, 1)).pipe(T.XmlFlattened()) }),
       ).annotate({ identifier: "BlockedEncryptionTypes" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ApplyServerSideEncryptionByDefault: S.optional(__S(1984, __c124, 0)),
+          ApplyServerSideEncryptionByDefault: S.optional(__S(4192, __c131, 0)),
           BucketKeyEnabled: S.optional(S.Boolean),
-          BlockedEncryptionTypes: S.optional(__S(1986, __c124, 2)),
+          BlockedEncryptionTypes: S.optional(__S(4194, __c131, 2)),
         }),
       ).annotate({ identifier: "ServerSideEncryptionRule" });
     case 4:
-      return S.Array(__S(1987, __c124, 3));
+      return S.Array(__S(4195, __c131, 3));
     case 5:
       return S.suspend(() =>
-        S.Struct({ Rules: __S(1988, __c124, 4).pipe(T.XmlName("Rule"), T.XmlFlattened()) }),
+        S.Struct({ Rules: __S(4196, __c131, 4).pipe(T.XmlName("Rule"), T.XmlFlattened()) }),
       ).annotate({ identifier: "ServerSideEncryptionConfiguration" });
   }
 }
-function __c125(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19804,28 +20436,28 @@ function __c125(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          IntelligentTieringConfiguration: S.optional(__S(2020, __c126, 4))
+          IntelligentTieringConfiguration: S.optional(__S(4260, __c133, 4))
             .pipe(T.HttpPayload())
             .annotate({ identifier: "IntelligentTieringConfiguration" }),
         }).pipe(ns),
       ).annotate({ identifier: "GetBucketIntelligentTieringConfigurationOutput" });
   }
 }
-function __c126(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Prefix: S.optional(S.String),
-          Tags: S.optional(__S(1361, __c85, 1)).pipe(T.XmlName("Tag"), T.XmlFlattened()),
+          Tags: S.optional(__S(2881, __c90, 1)).pipe(T.XmlName("Tag"), T.XmlFlattened()),
         }),
       ).annotate({ identifier: "IntelligentTieringAndOperator" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           Prefix: S.optional(S.String),
-          Tag: S.optional(__S(1360, __c85, 0)),
-          And: S.optional(__S(2016, __c126, 0)),
+          Tag: S.optional(__S(2880, __c90, 0)),
+          And: S.optional(__S(4256, __c133, 0)),
         }),
       ).annotate({ identifier: "IntelligentTieringFilter" });
     case 2:
@@ -19833,19 +20465,19 @@ function __c126(j: number): any {
         identifier: "Tiering",
       });
     case 3:
-      return S.Array(__S(2018, __c126, 2));
+      return S.Array(__S(4258, __c133, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           Id: S.String,
-          Filter: S.optional(__S(2017, __c126, 1)),
+          Filter: S.optional(__S(4257, __c133, 1)),
           Status: S.String,
-          Tierings: __S(2019, __c126, 3).pipe(T.XmlName("Tiering"), T.XmlFlattened()),
+          Tierings: __S(4259, __c133, 3).pipe(T.XmlName("Tiering"), T.XmlFlattened()),
         }),
       ).annotate({ identifier: "IntelligentTieringConfiguration" });
   }
 }
-function __c127(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19874,14 +20506,14 @@ function __c127(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          InventoryConfiguration: S.optional(__S(2056, __c128, 8))
+          InventoryConfiguration: S.optional(__S(4328, __c135, 8))
             .pipe(T.HttpPayload())
             .annotate({ identifier: "InventoryConfiguration" }),
         }).pipe(ns),
       ).annotate({ identifier: "GetBucketInventoryConfigurationOutput" });
   }
 }
-function __c128(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({}).pipe(T.XmlName("SSE-S3"))).annotate({
@@ -19894,10 +20526,10 @@ function __c128(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          SSES3: S.optional(__S(2048, __c128, 0))
+          SSES3: S.optional(__S(4320, __c135, 0))
             .pipe(T.XmlName("SSE-S3"))
             .annotate({ identifier: "SSES3" }),
-          SSEKMS: S.optional(__S(2049, __c128, 1))
+          SSEKMS: S.optional(__S(4321, __c135, 1))
             .pipe(T.XmlName("SSE-KMS"))
             .annotate({ identifier: "SSEKMS" }),
         }),
@@ -19909,11 +20541,11 @@ function __c128(j: number): any {
           Bucket: S.String,
           Format: S.String,
           Prefix: S.optional(S.String),
-          Encryption: S.optional(__S(2050, __c128, 2)),
+          Encryption: S.optional(__S(4322, __c135, 2)),
         }),
       ).annotate({ identifier: "InventoryS3BucketDestination" });
     case 4:
-      return S.suspend(() => S.Struct({ S3BucketDestination: __S(2051, __c128, 3) })).annotate({
+      return S.suspend(() => S.Struct({ S3BucketDestination: __S(4323, __c135, 3) })).annotate({
         identifier: "InventoryDestination",
       });
     case 5:
@@ -19929,18 +20561,18 @@ function __c128(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          Destination: __S(2052, __c128, 4),
+          Destination: __S(4324, __c135, 4),
           IsEnabled: S.Boolean,
-          Filter: S.optional(__S(2053, __c128, 5)),
+          Filter: S.optional(__S(4325, __c135, 5)),
           Id: S.String,
           IncludedObjectVersions: S.String,
-          OptionalFields: S.optional(__S(2054, __c128, 6)),
-          Schedule: __S(2055, __c128, 7),
+          OptionalFields: S.optional(__S(4326, __c135, 6)),
+          Schedule: __S(4327, __c135, 7),
         }),
       ).annotate({ identifier: "InventoryConfiguration" });
   }
 }
-function __c129(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19965,7 +20597,7 @@ function __c129(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Rules: S.optional(__S(2090, __c130, 10)).pipe(T.XmlName("Rule"), T.XmlFlattened()),
+          Rules: S.optional(__S(4394, __c137, 10)).pipe(T.XmlName("Rule"), T.XmlFlattened()),
           TransitionDefaultMinimumObjectSize: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-transition-default-minimum-object-size"),
           ),
@@ -19973,7 +20605,7 @@ function __c129(j: number): any {
       ).annotate({ identifier: "GetBucketLifecycleConfigurationOutput" });
   }
 }
-function __c130(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19987,7 +20619,7 @@ function __c130(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Prefix: S.optional(S.String),
-          Tags: S.optional(__S(1361, __c85, 1)).pipe(T.XmlName("Tag"), T.XmlFlattened()),
+          Tags: S.optional(__S(2881, __c90, 1)).pipe(T.XmlName("Tag"), T.XmlFlattened()),
           ObjectSizeGreaterThan: S.optional(S.Number),
           ObjectSizeLessThan: S.optional(S.Number),
         }),
@@ -19996,10 +20628,10 @@ function __c130(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Prefix: S.optional(S.String),
-          Tag: S.optional(__S(1360, __c85, 0)),
+          Tag: S.optional(__S(2880, __c90, 0)),
           ObjectSizeGreaterThan: S.optional(S.Number),
           ObjectSizeLessThan: S.optional(S.Number),
-          And: S.optional(__S(2081, __c130, 1)),
+          And: S.optional(__S(4385, __c137, 1)),
         }),
       ).annotate({ identifier: "LifecycleRuleFilter" });
     case 3:
@@ -20011,7 +20643,7 @@ function __c130(j: number): any {
         }),
       ).annotate({ identifier: "Transition" });
     case 4:
-      return S.Array(__S(2083, __c130, 3));
+      return S.Array(__S(4387, __c137, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -20021,7 +20653,7 @@ function __c130(j: number): any {
         }),
       ).annotate({ identifier: "NoncurrentVersionTransition" });
     case 6:
-      return S.Array(__S(2085, __c130, 5));
+      return S.Array(__S(4389, __c137, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -20036,28 +20668,28 @@ function __c130(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          Expiration: S.optional(__S(2080, __c130, 0)),
+          Expiration: S.optional(__S(4384, __c137, 0)),
           ID: S.optional(S.String),
           Prefix: S.optional(S.String),
-          Filter: S.optional(__S(2082, __c130, 2)),
+          Filter: S.optional(__S(4386, __c137, 2)),
           Status: S.String,
-          Transitions: S.optional(__S(2084, __c130, 4)).pipe(
+          Transitions: S.optional(__S(4388, __c137, 4)).pipe(
             T.XmlName("Transition"),
             T.XmlFlattened(),
           ),
-          NoncurrentVersionTransitions: S.optional(__S(2086, __c130, 6)).pipe(
+          NoncurrentVersionTransitions: S.optional(__S(4390, __c137, 6)).pipe(
             T.XmlName("NoncurrentVersionTransition"),
             T.XmlFlattened(),
           ),
-          NoncurrentVersionExpiration: S.optional(__S(2087, __c130, 7)),
-          AbortIncompleteMultipartUpload: S.optional(__S(2088, __c130, 8)),
+          NoncurrentVersionExpiration: S.optional(__S(4391, __c137, 7)),
+          AbortIncompleteMultipartUpload: S.optional(__S(4392, __c137, 8)),
         }),
       ).annotate({ identifier: "LifecycleRule" });
     case 10:
-      return S.Array(__S(2089, __c130, 9));
+      return S.Array(__S(4393, __c137, 9));
   }
 }
-function __c131(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20087,7 +20719,7 @@ function __c131(j: number): any {
       ).annotate({ identifier: "GetBucketLocationOutput" });
   }
 }
-function __c132(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20111,18 +20743,18 @@ function __c132(j: number): any {
       ).annotate({ identifier: "GetBucketLoggingRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ LoggingEnabled: S.optional(__S(2133, __c133, 5)) }).pipe(
+        S.Struct({ LoggingEnabled: S.optional(__S(4485, __c140, 5)) }).pipe(
           T.all(T.XmlName("BucketLoggingStatus"), ns),
         ),
       ).annotate({ identifier: "GetBucketLoggingOutput" });
   }
 }
-function __c133(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Grantee: S.optional(__S(1888, __c118, 0))
+          Grantee: S.optional(__S(3936, __c123, 0))
             .pipe(T.XmlNamespace("http://www.w3.org/2001/XMLSchema-instance", "xsi"))
             .annotate({ identifier: "Grantee" }),
           Permission: S.optional(S.String),
@@ -20130,7 +20762,7 @@ function __c133(j: number): any {
       ).annotate({ identifier: "TargetGrant" });
     case 1:
       return S.Array(
-        /*@__PURE__*/ __S(2128, __c133, 0)
+        /*@__PURE__*/ __S(4480, __c140, 0)
           .pipe(/*@__PURE__*/ T.XmlName("Grant"))
           .annotate({ identifier: "TargetGrant" }),
       );
@@ -20147,10 +20779,10 @@ function __c133(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          SimplePrefix: S.optional(__S(2130, __c133, 2))
+          SimplePrefix: S.optional(__S(4482, __c140, 2))
             .pipe(T.XmlName("SimplePrefix"))
             .annotate({ identifier: "SimplePrefix" }),
-          PartitionedPrefix: S.optional(__S(2131, __c133, 3))
+          PartitionedPrefix: S.optional(__S(4483, __c140, 3))
             .pipe(T.XmlName("PartitionedPrefix"))
             .annotate({ identifier: "PartitionedPrefix" }),
         }),
@@ -20159,14 +20791,14 @@ function __c133(j: number): any {
       return S.suspend(() =>
         S.Struct({
           TargetBucket: S.String,
-          TargetGrants: S.optional(__S(2129, __c133, 1)),
+          TargetGrants: S.optional(__S(4481, __c140, 1)),
           TargetPrefix: S.String,
-          TargetObjectKeyFormat: S.optional(__S(2132, __c133, 4)),
+          TargetObjectKeyFormat: S.optional(__S(4484, __c140, 4)),
         }),
       ).annotate({ identifier: "LoggingEnabled" });
   }
 }
-function __c134(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20200,10 +20832,10 @@ function __c134(j: number): any {
       return S.suspend(() =>
         S.Struct({
           TableStatus: S.String,
-          Error: S.optional(__S(2160, __c135, 0)),
+          Error: S.optional(__S(4544, __c142, 0)),
           TableName: S.String,
           TableArn: S.optional(S.String),
-          RecordExpiration: __S(1408, __c88, 0),
+          RecordExpiration: __S(2976, __c93, 0),
         }),
       ).annotate({ identifier: "JournalTableConfigurationResult" });
     case 3:
@@ -20211,7 +20843,7 @@ function __c134(j: number): any {
         S.Struct({
           ConfigurationState: S.String,
           TableStatus: S.optional(S.String),
-          Error: S.optional(__S(2160, __c135, 0)),
+          Error: S.optional(__S(4544, __c142, 0)),
           TableName: S.optional(S.String),
           TableArn: S.optional(S.String),
         }),
@@ -20221,7 +20853,7 @@ function __c134(j: number): any {
         S.Struct({
           ConfigurationState: S.String,
           TableStatus: S.optional(S.String),
-          Error: S.optional(__S(2160, __c135, 0)),
+          Error: S.optional(__S(4544, __c142, 0)),
           TableName: S.optional(S.String),
           TableArn: S.optional(S.String),
           Role: S.optional(S.String),
@@ -20230,27 +20862,27 @@ function __c134(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          DestinationResult: __S(2145, __c134, 1),
-          JournalTableConfigurationResult: S.optional(__S(2146, __c134, 2)),
-          InventoryTableConfigurationResult: S.optional(__S(2147, __c134, 3)),
-          AnnotationTableConfigurationResult: S.optional(__S(2148, __c134, 4)),
+          DestinationResult: __S(4513, __c141, 1),
+          JournalTableConfigurationResult: S.optional(__S(4514, __c141, 2)),
+          InventoryTableConfigurationResult: S.optional(__S(4515, __c141, 3)),
+          AnnotationTableConfigurationResult: S.optional(__S(4516, __c141, 4)),
         }),
       ).annotate({ identifier: "MetadataConfigurationResult" });
     case 6:
       return S.suspend(() =>
-        S.Struct({ MetadataConfigurationResult: __S(2149, __c134, 5) }),
+        S.Struct({ MetadataConfigurationResult: __S(4517, __c141, 5) }),
       ).annotate({ identifier: "GetBucketMetadataConfigurationResult" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          GetBucketMetadataConfigurationResult: S.optional(__S(2150, __c134, 6))
+          GetBucketMetadataConfigurationResult: S.optional(__S(4518, __c141, 6))
             .pipe(T.HttpPayload())
             .annotate({ identifier: "GetBucketMetadataConfigurationResult" }),
         }).pipe(ns),
       ).annotate({ identifier: "GetBucketMetadataConfigurationOutput" });
   }
 }
-function __c135(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20258,7 +20890,7 @@ function __c135(j: number): any {
       ).annotate({ identifier: "ErrorDetails" });
   }
 }
-function __c136(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20291,27 +20923,27 @@ function __c136(j: number): any {
       ).annotate({ identifier: "S3TablesDestinationResult" });
     case 2:
       return S.suspend(() =>
-        S.Struct({ S3TablesDestinationResult: __S(2177, __c136, 1) }),
+        S.Struct({ S3TablesDestinationResult: __S(4577, __c143, 1) }),
       ).annotate({ identifier: "MetadataTableConfigurationResult" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          MetadataTableConfigurationResult: __S(2178, __c136, 2),
+          MetadataTableConfigurationResult: __S(4578, __c143, 2),
           Status: S.String,
-          Error: S.optional(__S(2160, __c135, 0)),
+          Error: S.optional(__S(4544, __c142, 0)),
         }),
       ).annotate({ identifier: "GetBucketMetadataTableConfigurationResult" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          GetBucketMetadataTableConfigurationResult: S.optional(__S(2179, __c136, 3))
+          GetBucketMetadataTableConfigurationResult: S.optional(__S(4579, __c143, 3))
             .pipe(T.HttpPayload())
             .annotate({ identifier: "GetBucketMetadataTableConfigurationResult" }),
         }).pipe(ns),
       ).annotate({ identifier: "GetBucketMetadataTableConfigurationOutput" });
   }
 }
-function __c137(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20337,37 +20969,37 @@ function __c137(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          MetricsConfiguration: S.optional(__S(2210, __c138, 2))
+          MetricsConfiguration: S.optional(__S(4642, __c145, 2))
             .pipe(T.HttpPayload())
             .annotate({ identifier: "MetricsConfiguration" }),
         }).pipe(ns),
       ).annotate({ identifier: "GetBucketMetricsConfigurationOutput" });
   }
 }
-function __c138(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Prefix: S.optional(S.String),
-          Tags: S.optional(__S(1361, __c85, 1)).pipe(T.XmlName("Tag"), T.XmlFlattened()),
+          Tags: S.optional(__S(2881, __c90, 1)).pipe(T.XmlName("Tag"), T.XmlFlattened()),
           AccessPointArn: S.optional(S.String),
         }),
       ).annotate({ identifier: "MetricsAndOperator" });
     case 1:
       return S.Union([
         /*@__PURE__*/ S.Struct({ Prefix: S.String }),
-        /*@__PURE__*/ S.Struct({ Tag: __S(1360, __c85, 0) }),
+        /*@__PURE__*/ S.Struct({ Tag: __S(2880, __c90, 0) }),
         /*@__PURE__*/ S.Struct({ AccessPointArn: S.String }),
-        /*@__PURE__*/ S.Struct({ And: __S(2208, __c138, 0) }),
+        /*@__PURE__*/ S.Struct({ And: __S(4640, __c145, 0) }),
       ]);
     case 2:
       return S.suspend(() =>
-        S.Struct({ Id: S.String, Filter: S.optional(__S(2209, __c138, 1)) }),
+        S.Struct({ Id: S.String, Filter: S.optional(__S(4641, __c145, 1)) }),
       ).annotate({ identifier: "MetricsConfiguration" });
   }
 }
-function __c139(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20391,7 +21023,7 @@ function __c139(j: number): any {
       ).annotate({ identifier: "GetBucketNotificationConfigurationRequest" });
   }
 }
-function __c140(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -20400,11 +21032,11 @@ function __c140(j: number): any {
         S.Struct({ Name: S.optional(S.String), Value: S.optional(S.String) }),
       ).annotate({ identifier: "FilterRule" });
     case 2:
-      return S.Array(__S(2241, __c140, 1));
+      return S.Array(__S(4705, __c147, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          FilterRules: S.optional(__S(2242, __c140, 2)).pipe(
+          FilterRules: S.optional(__S(4706, __c147, 2)).pipe(
             T.XmlName("FilterRule"),
             T.XmlFlattened(),
           ),
@@ -20413,7 +21045,7 @@ function __c140(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          Key: S.optional(__S(2243, __c140, 3))
+          Key: S.optional(__S(4707, __c147, 3))
             .pipe(T.XmlName("S3Key"))
             .annotate({ identifier: "S3KeyFilter" }),
         }),
@@ -20423,57 +21055,57 @@ function __c140(j: number): any {
         S.Struct({
           Id: S.optional(S.String),
           TopicArn: S.String.pipe(T.XmlName("Topic")),
-          Events: __S(2240, __c140, 0).pipe(T.XmlName("Event"), T.XmlFlattened()),
-          Filter: S.optional(__S(2244, __c140, 4)),
+          Events: __S(4704, __c147, 0).pipe(T.XmlName("Event"), T.XmlFlattened()),
+          Filter: S.optional(__S(4708, __c147, 4)),
         }),
       ).annotate({ identifier: "TopicConfiguration" });
     case 6:
-      return S.Array(__S(2245, __c140, 5));
+      return S.Array(__S(4709, __c147, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           Id: S.optional(S.String),
           QueueArn: S.String.pipe(T.XmlName("Queue")),
-          Events: __S(2240, __c140, 0).pipe(T.XmlName("Event"), T.XmlFlattened()),
-          Filter: S.optional(__S(2244, __c140, 4)),
+          Events: __S(4704, __c147, 0).pipe(T.XmlName("Event"), T.XmlFlattened()),
+          Filter: S.optional(__S(4708, __c147, 4)),
         }),
       ).annotate({ identifier: "QueueConfiguration" });
     case 8:
-      return S.Array(__S(2247, __c140, 7));
+      return S.Array(__S(4711, __c147, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           Id: S.optional(S.String),
           LambdaFunctionArn: S.String.pipe(T.XmlName("CloudFunction")),
-          Events: __S(2240, __c140, 0).pipe(T.XmlName("Event"), T.XmlFlattened()),
-          Filter: S.optional(__S(2244, __c140, 4)),
+          Events: __S(4704, __c147, 0).pipe(T.XmlName("Event"), T.XmlFlattened()),
+          Filter: S.optional(__S(4708, __c147, 4)),
         }),
       ).annotate({ identifier: "LambdaFunctionConfiguration" });
     case 10:
-      return S.Array(__S(2249, __c140, 9));
+      return S.Array(__S(4713, __c147, 9));
     case 11:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "EventBridgeConfiguration" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          TopicConfigurations: S.optional(__S(2246, __c140, 6)).pipe(
+          TopicConfigurations: S.optional(__S(4710, __c147, 6)).pipe(
             T.XmlName("TopicConfiguration"),
             T.XmlFlattened(),
           ),
-          QueueConfigurations: S.optional(__S(2248, __c140, 8)).pipe(
+          QueueConfigurations: S.optional(__S(4712, __c147, 8)).pipe(
             T.XmlName("QueueConfiguration"),
             T.XmlFlattened(),
           ),
-          LambdaFunctionConfigurations: S.optional(__S(2250, __c140, 10)).pipe(
+          LambdaFunctionConfigurations: S.optional(__S(4714, __c147, 10)).pipe(
             T.XmlName("CloudFunctionConfiguration"),
             T.XmlFlattened(),
           ),
-          EventBridgeConfiguration: S.optional(__S(2251, __c140, 11)),
+          EventBridgeConfiguration: S.optional(__S(4715, __c147, 11)),
         }).pipe(ns),
       ).annotate({ identifier: "NotificationConfiguration" });
   }
 }
-function __c141(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20498,28 +21130,28 @@ function __c141(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          OwnershipControls: S.optional(__S(2274, __c142, 2))
+          OwnershipControls: S.optional(__S(4770, __c149, 2))
             .pipe(T.HttpPayload())
             .annotate({ identifier: "OwnershipControls" }),
         }).pipe(ns),
       ).annotate({ identifier: "GetBucketOwnershipControlsOutput" });
   }
 }
-function __c142(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ ObjectOwnership: S.String })).annotate({
         identifier: "OwnershipControlsRule",
       });
     case 1:
-      return S.Array(__S(2272, __c142, 0));
+      return S.Array(__S(4768, __c149, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ Rules: __S(2273, __c142, 1).pipe(T.XmlName("Rule"), T.XmlFlattened()) }),
+        S.Struct({ Rules: __S(4769, __c149, 1).pipe(T.XmlName("Rule"), T.XmlFlattened()) }),
       ).annotate({ identifier: "OwnershipControls" });
   }
 }
-function __c143(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20547,7 +21179,7 @@ function __c143(j: number): any {
       ).annotate({ identifier: "GetBucketPolicyOutput" });
   }
 }
-function __c144(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20576,170 +21208,11 @@ function __c144(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          PolicyStatus: S.optional(__S(2305, __c144, 1))
+          PolicyStatus: S.optional(__S(4833, __c151, 1))
             .pipe(T.HttpPayload())
             .annotate({ identifier: "PolicyStatus" }),
         }).pipe(ns),
       ).annotate({ identifier: "GetBucketPolicyStatusOutput" });
-  }
-}
-function __c145(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Bucket: S.String.pipe(T.HttpLabel("Bucket"), T.ContextParam("Bucket")),
-          ExpectedBucketOwner: S.optional(S.String).pipe(
-            T.HttpHeader("x-amz-expected-bucket-owner"),
-          ),
-        }).pipe(
-          T.all(
-            ns,
-            T.Http({ method: "GET", uri: "/{Bucket}?replication" }),
-            svc,
-            auth,
-            proto,
-            ver,
-            rules,
-            T.StaticContextParams({ UseS3ExpressControlEndpoint: { value: true } }),
-          ),
-        ),
-      ).annotate({ identifier: "GetBucketReplicationRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ReplicationConfiguration: S.optional(__S(2351, __c146, 15))
-            .pipe(T.HttpPayload())
-            .annotate({ identifier: "ReplicationConfiguration" }),
-        }).pipe(ns),
-      ).annotate({ identifier: "GetBucketReplicationOutput" });
-  }
-}
-function __c146(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Prefix: S.optional(S.String),
-          Tags: S.optional(__S(1361, __c85, 1)).pipe(T.XmlName("Tag"), T.XmlFlattened()),
-        }),
-      ).annotate({ identifier: "ReplicationRuleAndOperator" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Prefix: S.optional(S.String),
-          Tag: S.optional(__S(1360, __c85, 0)),
-          And: S.optional(__S(2336, __c146, 0)),
-        }),
-      ).annotate({ identifier: "ReplicationRuleFilter" });
-    case 2:
-      return S.suspend(() => S.Struct({ Status: S.String })).annotate({
-        identifier: "SseKmsEncryptedObjects",
-      });
-    case 3:
-      return S.suspend(() => S.Struct({ Status: S.String })).annotate({
-        identifier: "ReplicaModifications",
-      });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          SseKmsEncryptedObjects: S.optional(__S(2338, __c146, 2)),
-          ReplicaModifications: S.optional(__S(2339, __c146, 3)),
-        }),
-      ).annotate({ identifier: "SourceSelectionCriteria" });
-    case 5:
-      return S.suspend(() => S.Struct({ Status: S.String })).annotate({
-        identifier: "ExistingObjectReplication",
-      });
-    case 6:
-      return S.suspend(() => S.Struct({ Owner: S.String })).annotate({
-        identifier: "AccessControlTranslation",
-      });
-    case 7:
-      return S.suspend(() => S.Struct({ ReplicaKmsKeyID: S.optional(S.String) })).annotate({
-        identifier: "EncryptionConfiguration",
-      });
-    case 8:
-      return S.suspend(() => S.Struct({ Minutes: S.optional(S.Number) })).annotate({
-        identifier: "ReplicationTimeValue",
-      });
-    case 9:
-      return S.suspend(() => S.Struct({ Status: S.String, Time: __S(2344, __c146, 8) })).annotate({
-        identifier: "ReplicationTime",
-      });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({ Status: S.String, EventThreshold: S.optional(__S(2344, __c146, 8)) }),
-      ).annotate({ identifier: "Metrics" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          Bucket: S.String,
-          Account: S.optional(S.String),
-          StorageClass: S.optional(S.String),
-          AccessControlTranslation: S.optional(__S(2342, __c146, 6)),
-          EncryptionConfiguration: S.optional(__S(2343, __c146, 7)),
-          ReplicationTime: S.optional(__S(2345, __c146, 9)),
-          Metrics: S.optional(__S(2346, __c146, 10)),
-        }),
-      ).annotate({ identifier: "Destination" });
-    case 12:
-      return S.suspend(() => S.Struct({ Status: S.optional(S.String) })).annotate({
-        identifier: "DeleteMarkerReplication",
-      });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          ID: S.optional(S.String),
-          Priority: S.optional(S.Number),
-          Prefix: S.optional(S.String),
-          Filter: S.optional(__S(2337, __c146, 1)),
-          Status: S.String,
-          SourceSelectionCriteria: S.optional(__S(2340, __c146, 4)),
-          ExistingObjectReplication: S.optional(__S(2341, __c146, 5)),
-          Destination: __S(2347, __c146, 11),
-          DeleteMarkerReplication: S.optional(__S(2348, __c146, 12)),
-        }),
-      ).annotate({ identifier: "ReplicationRule" });
-    case 14:
-      return S.Array(__S(2349, __c146, 13));
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          Role: S.String,
-          Rules: __S(2350, __c146, 14).pipe(T.XmlName("Rule"), T.XmlFlattened()),
-        }),
-      ).annotate({ identifier: "ReplicationConfiguration" });
-  }
-}
-function __c147(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Bucket: S.String.pipe(T.HttpLabel("Bucket"), T.ContextParam("Bucket")),
-          ExpectedBucketOwner: S.optional(S.String).pipe(
-            T.HttpHeader("x-amz-expected-bucket-owner"),
-          ),
-        }).pipe(
-          T.all(
-            ns,
-            T.Http({ method: "GET", uri: "/{Bucket}?requestPayment" }),
-            svc,
-            auth,
-            proto,
-            ver,
-            rules,
-            T.StaticContextParams({ UseS3ExpressControlEndpoint: { value: true } }),
-          ),
-        ),
-      ).annotate({ identifier: "GetBucketRequestPaymentRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({ Payer: S.optional(S.String) }).pipe(
-          T.all(T.XmlName("RequestPaymentConfiguration"), ns),
-        ),
-      ).annotate({ identifier: "GetBucketRequestPaymentOutput" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

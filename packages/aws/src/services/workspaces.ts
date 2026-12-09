@@ -3,12 +3,15 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import * as TxXray from "@distilled.cloud/core/telemetry-xray";
 import type * as HttpClient from "effect/http/HttpClient";
+import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
+import { SensitiveString } from "../sensitive.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
@@ -111,6 +114,7 @@ export class ComputeNotCompatibleException
 export class ConflictException
   extends /*@__PURE__*/ S.TaggedError<ConflictException>()("ConflictException", {
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+    ResourceId: /*@__PURE__*/ S.optional(S.String),
   }) {}
 export class IncompatibleApplicationsException
   extends /*@__PURE__*/ S.TaggedError<IncompatibleApplicationsException>()(
@@ -154,6 +158,10 @@ export class OperationNotSupportedException
       reason: /*@__PURE__*/ S.optional(S.String),
     },
   ) {}
+export class PolicyApplyFailedException
+  extends /*@__PURE__*/ S.TaggedError<PolicyApplyFailedException>()("PolicyApplyFailedException", {
+    message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+  }) {}
 export class ResourceAlreadyExistsException
   extends /*@__PURE__*/ S.TaggedError<ResourceAlreadyExistsException>()(
     "ResourceAlreadyExistsException",
@@ -183,6 +191,7 @@ export class ResourceNotFoundException
   extends /*@__PURE__*/ S.TaggedError<ResourceNotFoundException>()("ResourceNotFoundException", {
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
     ResourceId: /*@__PURE__*/ S.optional(S.String),
+    ResourceType: /*@__PURE__*/ S.optional(S.String),
   }) {}
 export class ResourceUnavailableException
   extends /*@__PURE__*/ S.TaggedError<ResourceUnavailableException>()(
@@ -192,6 +201,21 @@ export class ResourceUnavailableException
       ResourceId: /*@__PURE__*/ S.optional(S.String),
     },
   ) {}
+export class ServiceQuotaExceededException
+  extends /*@__PURE__*/ S.TaggedError<ServiceQuotaExceededException>()(
+    "ServiceQuotaExceededException",
+    {
+      message: /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.ErrorMessage()),
+      ResourceId: /*@__PURE__*/ S.optional(S.String),
+      ResourceType: /*@__PURE__*/ S.optional(S.String),
+      ServiceCode: /*@__PURE__*/ S.optional(S.String),
+      QuotaCode: /*@__PURE__*/ S.optional(S.String),
+    },
+  ) {}
+export class ThrottlingException
+  extends /*@__PURE__*/ S.TaggedError<ThrottlingException>()("ThrottlingException", {
+    message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+  }).pipe(C.withThrottlingError, C.withRetryableError) {}
 export class UnsupportedNetworkConfigurationException
   extends /*@__PURE__*/ S.TaggedError<UnsupportedNetworkConfigurationException>()(
     "UnsupportedNetworkConfigurationException",
@@ -234,6 +258,19 @@ export interface AccountLink {
 export interface AcceptAccountLinkInvitationResult {
   AccountLink?: AccountLink | undefined;
 }
+export type ModelId = string;
+export type AccountModelIdList = string[];
+export interface AssociateAccountModelsRequest {
+  ModelIds: string[];
+}
+export interface AssociateAccountModelsResult {}
+export type WorkspaceId = string;
+export type AgentEnforcedPolicyId = string;
+export interface AssociateAgentEnforcedPolicyRequest {
+  WorkspaceId: string;
+  PolicyId: string;
+}
+export interface AssociateAgentEnforcedPolicyResult {}
 export type ConnectionAliasId = string;
 export type NonEmptyString = string;
 export interface AssociateConnectionAliasRequest {
@@ -252,7 +289,20 @@ export interface AssociateIpGroupsRequest {
   GroupIds: string[];
 }
 export interface AssociateIpGroupsResult {}
-export type WorkspaceId = string;
+export type AgenticConnectorId = string;
+export type WorkspaceAgenticConnectorIdList = string[];
+export interface AssociateWorkspaceAgenticConnectorsRequest {
+  WorkspaceId: string;
+  AgenticConnectorIds: string[];
+}
+export interface AssociateWorkspaceAgenticConnectorsResult {}
+export type AgenticContextId = string;
+export type WorkspaceAgenticContextIdList = string[];
+export interface AssociateWorkspaceAgenticContextsRequest {
+  WorkspaceId: string;
+  AgenticContextIds: string[];
+}
+export interface AssociateWorkspaceAgenticContextsResult {}
 export type WorkSpaceApplicationId = string;
 export interface AssociateWorkspaceApplicationRequest {
   WorkspaceId: string;
@@ -295,6 +345,18 @@ export interface WorkspaceResourceAssociation {
 export interface AssociateWorkspaceApplicationResult {
   Association?: WorkspaceResourceAssociation | undefined;
 }
+export type WorkspaceEnforcedPolicyId = string;
+export interface AssociateWorkspaceEnforcedPolicyRequest {
+  WorkspaceId: string;
+  PolicyId: string;
+}
+export interface AssociateWorkspaceEnforcedPolicyResult {}
+export type WorkspaceModelIdList = string[];
+export interface AssociateWorkspaceModelsRequest {
+  WorkspaceId: string;
+  ModelIds: string[];
+}
+export interface AssociateWorkspaceModelsResult {}
 export type IpRule = string;
 export type IpRuleDesc = string;
 export interface IpRuleItem {
@@ -307,6 +369,226 @@ export interface AuthorizeIpRulesRequest {
   UserRules: IpRuleItem[];
 }
 export interface AuthorizeIpRulesResult {}
+export type AgentEnforcedPolicyLookupIdList = string[];
+export interface BatchGetAgentEnforcedPolicyRequest {
+  PolicyIds: string[];
+}
+export type EnforcedPolicyName = string;
+export type EnforcedPolicyBody = string | redacted.Redacted<string>;
+export type ResourceOwnerType = "SELF" | "AMAZON" | (string & {});
+export interface AgentEnforcedPolicy {
+  Id: string;
+  Name: string;
+  PolicyBody: string | redacted.Redacted<string>;
+  CreatedAt: Date;
+  Owner: ResourceOwnerType;
+}
+export type AgentEnforcedPolicyList = AgentEnforcedPolicy[];
+export type AgentEnforcedPolicyErrorCode = "NOT_FOUND" | (string & {});
+export type AgenticBatchErrorMessage = string;
+export interface AgentEnforcedPolicyError {
+  PolicyId: string;
+  ErrorCode: AgentEnforcedPolicyErrorCode;
+  Message: string;
+}
+export type AgentEnforcedPolicyErrorList = AgentEnforcedPolicyError[];
+export interface BatchGetAgentEnforcedPolicyResult {
+  Policies: AgentEnforcedPolicy[];
+  Errors: AgentEnforcedPolicyError[];
+}
+export type AgenticConnectorLookupIdList = string[];
+export interface BatchGetAgenticConnectorRequest {
+  AgenticConnectorIds: string[];
+}
+export type AgenticConnectorName = string;
+export type AgenticConnectorDescription = string;
+export type AgenticConnectorServerType = "HOSTED" | "LOCAL" | (string & {});
+export type AgenticConnectorUrl = string;
+export type AgenticConnectorCommand = string;
+export type AgenticConnectorArgument = string;
+export type AgenticConnectorArguments = string[];
+export type AgenticConnectorAuthType = "OAUTH" | "API_KEY" | "NONE" | (string & {});
+export type OAuthClientId = string;
+export type SecretsManagerArn = string;
+export type OAuthScope = string;
+export type OAuthScopes = string[];
+export interface AgenticConnectorOAuthConfig {
+  ClientId?: string | undefined;
+  ClientSecretArn?: string | undefined;
+  Scopes?: string[] | undefined;
+  AuthorizationUrl?: string | undefined;
+  TokenUrl?: string | undefined;
+}
+export type AgenticConnectorToolName = string;
+export type AgenticConnectorToolNames = string[];
+export type AgenticConnectorActivationStatus =
+  | "ACTIVATED"
+  | "DEACTIVATED"
+  | "PENDING"
+  | "PENDING_DELETE"
+  | "ACTIVATION_ERROR"
+  | "DEACTIVATION_ERROR"
+  | (string & {});
+export interface AgenticConnector {
+  Id: string;
+  Name: string;
+  Description?: string | undefined;
+  ServerType: AgenticConnectorServerType;
+  Url?: string | undefined;
+  Command?: string | undefined;
+  Args?: string[] | undefined;
+  AuthType: AgenticConnectorAuthType;
+  OAuthConfig?: AgenticConnectorOAuthConfig | undefined;
+  ApiKeySecretArn?: string | undefined;
+  AllowedTools?: string[] | undefined;
+  BlockedTools?: string[] | undefined;
+  CreatedAt?: Date | undefined;
+  UpdatedAt?: Date | undefined;
+  ActivationStatus: AgenticConnectorActivationStatus;
+}
+export type AgenticConnectorDetailList = AgenticConnector[];
+export type AgenticConnectorErrorCode = "NOT_FOUND" | (string & {});
+export interface AgenticConnectorError {
+  AgenticConnectorId: string;
+  ErrorCode: AgenticConnectorErrorCode;
+  Message: string;
+}
+export type AgenticConnectorErrorList = AgenticConnectorError[];
+export interface BatchGetAgenticConnectorResult {
+  Connectors: AgenticConnector[];
+  Errors: AgenticConnectorError[];
+}
+export type AgenticContextLookupIdList = string[];
+export interface BatchGetAgenticContextMetadataRequest {
+  AgenticContextIds: string[];
+}
+export type AgenticContextName = string;
+export type AgenticContextDescription = string;
+export type AgenticContextType = "STEERING" | "SKILL" | "WORKFLOW" | (string & {});
+export type AgenticContextTargetFilePath = string;
+export type AgenticContextBodySizeBytes = number;
+export interface AgenticContextMetadata {
+  Id: string;
+  Name: string;
+  Description?: string | undefined;
+  ContextType: AgenticContextType;
+  TargetFilePath: string;
+  ContextBodySizeBytes?: number | undefined;
+  CreatedAt: Date;
+  UpdatedAt: Date;
+}
+export type AgenticContextMetadataList = AgenticContextMetadata[];
+export type AgenticContextErrorCode = "NOT_FOUND" | (string & {});
+export interface AgenticContextError {
+  AgenticContextId: string;
+  ErrorCode: AgenticContextErrorCode;
+  Message: string;
+}
+export type AgenticContextErrorList = AgenticContextError[];
+export interface BatchGetAgenticContextMetadataResult {
+  AgenticContextMetadata: AgenticContextMetadata[];
+  Errors: AgenticContextError[];
+}
+export type AgenticPersonaConfigurationId = string;
+export type AgenticPersonaConfigurationLookupIdList = string[];
+export interface BatchGetAgenticPersonaConfigurationRequest {
+  AgenticPersonaConfigurationIds: string[];
+}
+export type AgenticPersonaConfigurationName = string;
+export type AgenticPersonaConfigurationDescription = string;
+export type AgentRuntimeId = string;
+export type AgenticModelIdList = string[];
+export type AgenticConnectorIdList = string[];
+export type AgenticContextIdList = string[];
+export interface AgenticPersonaConfiguration {
+  Id: string;
+  Name: string;
+  Description?: string | undefined;
+  AgentRuntimeId: string;
+  ModelIds: string[];
+  AgenticConnectorIds?: string[] | undefined;
+  AgenticContextIds?: string[] | undefined;
+  CreatedAt: Date;
+  WorkspaceEnforcedPolicyId?: string | undefined;
+  AgentEnforcedPolicyId?: string | undefined;
+}
+export type AgenticPersonaConfigurationList = AgenticPersonaConfiguration[];
+export type AgenticPersonaConfigurationErrorCode = "NOT_FOUND" | (string & {});
+export interface AgenticPersonaConfigurationError {
+  AgenticPersonaConfigurationId: string;
+  ErrorCode: AgenticPersonaConfigurationErrorCode;
+  Message: string;
+}
+export type AgenticPersonaConfigurationErrorList = AgenticPersonaConfigurationError[];
+export interface BatchGetAgenticPersonaConfigurationResult {
+  AgenticPersonaConfigurations: AgenticPersonaConfiguration[];
+  Errors: AgenticPersonaConfigurationError[];
+}
+export type AgentRuntimeLookupIdList = string[];
+export interface BatchGetAgentRuntimeRequest {
+  AgentRuntimeIds: string[];
+}
+export type AgentRuntimeName = string;
+export interface AgentRuntime {
+  Id: string;
+  Name: string;
+}
+export type AgentRuntimeList = AgentRuntime[];
+export type AgentRuntimeErrorCode = "NOT_FOUND" | (string & {});
+export interface AgentRuntimeError {
+  AgentRuntimeId: string;
+  ErrorCode: AgentRuntimeErrorCode;
+  Message: string;
+}
+export type AgentRuntimeErrorList = AgentRuntimeError[];
+export interface BatchGetAgentRuntimeResult {
+  AgentRuntimes: AgentRuntime[];
+  Errors: AgentRuntimeError[];
+}
+export type ModelLookupIdList = string[];
+export interface BatchGetModelRequest {
+  ModelIds: string[];
+}
+export type ModelName = string;
+export interface Model {
+  ModelId: string;
+  Name: string;
+}
+export type ModelList = Model[];
+export type ModelErrorCode = "NOT_FOUND" | (string & {});
+export interface ModelError {
+  ModelId: string;
+  ErrorCode: ModelErrorCode;
+  Message: string;
+}
+export type ModelErrorList = ModelError[];
+export interface BatchGetModelResult {
+  Models: Model[];
+  Errors: ModelError[];
+}
+export type WorkspaceEnforcedPolicyLookupIdList = string[];
+export interface BatchGetWorkspaceEnforcedPolicyRequest {
+  PolicyIds: string[];
+}
+export interface WorkspaceEnforcedPolicy {
+  Id: string;
+  Name: string;
+  PolicyBody: string | redacted.Redacted<string>;
+  CreatedAt: Date;
+  Owner: ResourceOwnerType;
+}
+export type WorkspaceEnforcedPolicyList = WorkspaceEnforcedPolicy[];
+export type WorkspaceEnforcedPolicyErrorCode = "NOT_FOUND" | (string & {});
+export interface WorkspaceEnforcedPolicyError {
+  PolicyId: string;
+  ErrorCode: WorkspaceEnforcedPolicyErrorCode;
+  Message: string;
+}
+export type WorkspaceEnforcedPolicyErrorList = WorkspaceEnforcedPolicyError[];
+export interface BatchGetWorkspaceEnforcedPolicyResult {
+  Policies: WorkspaceEnforcedPolicy[];
+  Errors: WorkspaceEnforcedPolicyError[];
+}
 export type WorkspaceImageName = string;
 export type WorkspaceImageDescription = string;
 export type WorkspaceImageId = string;
@@ -334,6 +616,49 @@ export interface CreateAccountLinkInvitationRequest {
 }
 export interface CreateAccountLinkInvitationResult {
   AccountLink?: AccountLink | undefined;
+}
+export type IdempotencyToken = string;
+export interface CreateAgentEnforcedPolicyRequest {
+  ClientToken?: string | undefined;
+  Name: string;
+  PolicyBody: string | redacted.Redacted<string>;
+  Tags?: Tag[] | undefined;
+}
+export interface AgentEnforcedPolicySummary {
+  Id: string;
+  Name: string;
+  CreatedAt: Date;
+  Owner: ResourceOwnerType;
+}
+export interface CreateAgentEnforcedPolicyResult {
+  PolicySummary: AgentEnforcedPolicySummary;
+}
+export type AgenticContextBody = string | redacted.Redacted<string>;
+export interface CreateAgenticContextRequest {
+  ClientToken?: string | undefined;
+  Name: string;
+  Description?: string | undefined;
+  ContextType: AgenticContextType;
+  TargetFilePath: string;
+  ContextBody?: string | redacted.Redacted<string> | undefined;
+  Tags?: Tag[] | undefined;
+}
+export interface CreateAgenticContextResult {
+  AgenticContextId: string;
+}
+export interface CreateAgenticPersonaConfigurationRequest {
+  ClientToken?: string | undefined;
+  Name: string;
+  Description?: string | undefined;
+  ModelIds: string[];
+  AgenticConnectorIds?: string[] | undefined;
+  AgenticContextIds?: string[] | undefined;
+  WorkspaceEnforcedPolicyId?: string | undefined;
+  AgentEnforcedPolicyId?: string | undefined;
+  Tags?: Tag[] | undefined;
+}
+export interface CreateAgenticPersonaConfigurationResult {
+  AgenticPersonaConfigurationId: string;
 }
 export type AddInName = string;
 export type AddInUrl = string;
@@ -502,6 +827,21 @@ export interface WorkspaceBundle {
 export interface CreateWorkspaceBundleResult {
   WorkspaceBundle?: WorkspaceBundle | undefined;
 }
+export interface CreateWorkspaceEnforcedPolicyRequest {
+  ClientToken?: string | undefined;
+  Name: string;
+  PolicyBody: string | redacted.Redacted<string>;
+  Tags?: Tag[] | undefined;
+}
+export interface WorkspaceEnforcedPolicySummary {
+  Id: string;
+  Name: string;
+  CreatedAt: Date;
+  Owner: ResourceOwnerType;
+}
+export interface CreateWorkspaceEnforcedPolicyResult {
+  PolicySummary: WorkspaceEnforcedPolicySummary;
+}
 export interface CreateWorkspaceImageRequest {
   Name: string;
   Description: string;
@@ -582,6 +922,7 @@ export interface WorkspaceRequest {
   Tags?: Tag[] | undefined;
   WorkspaceName?: string | undefined;
   Ipv6Address?: string | undefined;
+  AgenticPersonaConfigurationId?: string | undefined;
 }
 export type WorkspaceRequestList = WorkspaceRequest[];
 export interface CreateWorkspacesRequest {
@@ -632,6 +973,7 @@ export interface StandbyWorkspacesProperties {
   RecoverySnapshotTime?: Date | undefined;
 }
 export type StandbyWorkspacesPropertiesList = StandbyWorkspacesProperties[];
+export type WorkspaceCategory = "PERSONAL" | "AGENTIC" | (string & {});
 export interface Workspace {
   WorkspaceId?: string | undefined;
   DirectoryId?: string | undefined;
@@ -653,6 +995,7 @@ export interface Workspace {
   RelatedWorkspaces?: RelatedWorkspaceProperties[] | undefined;
   DataReplicationSettings?: DataReplicationSettings | undefined;
   StandbyWorkspacesProperties?: StandbyWorkspacesProperties[] | undefined;
+  WorkspaceCategory?: WorkspaceCategory | undefined;
 }
 export type WorkspaceList = Workspace[];
 export interface CreateWorkspacesResult {
@@ -790,6 +1133,18 @@ export interface DeleteAccountLinkInvitationRequest {
 export interface DeleteAccountLinkInvitationResult {
   AccountLink?: AccountLink | undefined;
 }
+export interface DeleteAgentEnforcedPolicyRequest {
+  PolicyId: string;
+}
+export interface DeleteAgentEnforcedPolicyResult {}
+export interface DeleteAgenticContextRequest {
+  AgenticContextId: string;
+}
+export interface DeleteAgenticContextResult {}
+export interface DeleteAgenticPersonaConfigurationRequest {
+  AgenticPersonaConfigurationId: string;
+}
+export interface DeleteAgenticPersonaConfigurationResult {}
 export type ClientDeviceType =
   | "DeviceTypeWindows"
   | "DeviceTypeOsx"
@@ -827,6 +1182,10 @@ export interface DeleteWorkspaceBundleRequest {
   BundleId?: string | undefined;
 }
 export interface DeleteWorkspaceBundleResult {}
+export interface DeleteWorkspaceEnforcedPolicyRequest {
+  PolicyId: string;
+}
+export interface DeleteWorkspaceEnforcedPolicyResult {}
 export interface DeleteWorkspaceImageRequest {
   ImageId: string;
 }
@@ -1265,6 +1624,8 @@ export interface SelfservicePermissions {
   ChangeComputeType?: ReconnectEnum | undefined;
   SwitchRunningMode?: ReconnectEnum | undefined;
   RebuildWorkspace?: ReconnectEnum | undefined;
+  NestedVirtualization?: ReconnectEnum | undefined;
+  EnableEndUserAdvisor?: ReconnectEnum | undefined;
 }
 export type SamlStatusEnum =
   | "DISABLED"
@@ -1285,7 +1646,6 @@ export interface CertificateBasedAuthProperties {
 }
 export type EndpointEncryptionMode = "STANDARD_TLS" | "FIPS_VALIDATED" | (string & {});
 export type MicrosoftEntraConfigTenantId = string;
-export type SecretsManagerArn = string;
 export interface MicrosoftEntraConfig {
   TenantId?: string | undefined;
   ApplicationConfigSecretArn?: string | undefined;
@@ -1340,6 +1700,12 @@ export interface StreamingProperties {
   StorageConnectors?: StorageConnector[] | undefined;
   GlobalAccelerator?: GlobalAcceleratorForDirectory | undefined;
 }
+export type WorkspaceOSUserMode =
+  | "LOCAL_USER"
+  | "DOMAIN_JOIN"
+  | "ENTRA_JOIN"
+  | "SELF_MANAGED"
+  | (string & {});
 export interface WorkspaceDirectory {
   DirectoryId?: string | undefined;
   Alias?: string | undefined;
@@ -1369,6 +1735,7 @@ export interface WorkspaceDirectory {
   IDCConfig?: IDCConfig | undefined;
   ActiveDirectoryConfig?: ActiveDirectoryConfig | undefined;
   StreamingProperties?: StreamingProperties | undefined;
+  WorkspaceOsUserMode?: WorkspaceOSUserMode | undefined;
   ErrorMessage?: string | undefined;
 }
 export type DirectoryList = WorkspaceDirectory[];
@@ -1576,6 +1943,10 @@ export interface DescribeWorkspacesPoolSessionsResult {
   Sessions?: WorkspacesPoolSession[] | undefined;
   NextToken?: string | undefined;
 }
+export interface DisassociateAccountModelsRequest {
+  ModelIds: string[];
+}
+export interface DisassociateAccountModelsResult {}
 export interface DisassociateConnectionAliasRequest {
   AliasId: string;
 }
@@ -1585,6 +1956,16 @@ export interface DisassociateIpGroupsRequest {
   GroupIds: string[];
 }
 export interface DisassociateIpGroupsResult {}
+export interface DisassociateWorkspaceAgenticConnectorsRequest {
+  WorkspaceId: string;
+  AgenticConnectorIds: string[];
+}
+export interface DisassociateWorkspaceAgenticConnectorsResult {}
+export interface DisassociateWorkspaceAgenticContextsRequest {
+  WorkspaceId: string;
+  AgenticContextIds: string[];
+}
+export interface DisassociateWorkspaceAgenticContextsResult {}
 export interface DisassociateWorkspaceApplicationRequest {
   WorkspaceId: string;
   ApplicationId: string;
@@ -1592,12 +1973,145 @@ export interface DisassociateWorkspaceApplicationRequest {
 export interface DisassociateWorkspaceApplicationResult {
   Association?: WorkspaceResourceAssociation | undefined;
 }
+export interface DisassociateWorkspaceModelsRequest {
+  WorkspaceId: string;
+  ModelIds: string[];
+}
+export interface DisassociateWorkspaceModelsResult {}
 export interface GetAccountLinkRequest {
   LinkId?: string | undefined;
   LinkedAccountId?: string | undefined;
 }
 export interface GetAccountLinkResult {
   AccountLink?: AccountLink | undefined;
+}
+export interface GetAgenticAccountSetupRequest {}
+export type AgenticAccountSetupStatus =
+  | "NOT_SET_UP"
+  | "SETTING_UP"
+  | "READY"
+  | "SETUP_FAILED"
+  | "FAILED"
+  | "UPDATING"
+  | "UPDATE_FAILED"
+  | (string & {});
+export type AgenticAccountSetupErrorCode =
+  | "INFERENCE_PROVIDER_ACCESS_DENIED"
+  | "GATEWAY_FAILED"
+  | "ROLE_NOT_ASSUMABLE"
+  | "INSUFFICIENT_CAPACITY"
+  | "UNKNOWN"
+  | "INTERNAL_ERROR"
+  | (string & {});
+export type AgenticAccountSetupErrorMessage = string;
+export interface AgenticAccountSetup {
+  Status: AgenticAccountSetupStatus;
+  ErrorCode?: AgenticAccountSetupErrorCode | undefined;
+  ErrorMessage?: string | undefined;
+}
+export interface GetAgenticAccountSetupResult {
+  AgenticAccountSetup: AgenticAccountSetup;
+}
+export interface GetAgenticContextRequest {
+  AgenticContextId: string;
+}
+export interface AgenticContext {
+  Id: string;
+  Name: string;
+  Description?: string | undefined;
+  ContextType: AgenticContextType;
+  TargetFilePath: string;
+  ContextBody?: string | redacted.Redacted<string> | undefined;
+  ContextBodySizeBytes?: number | undefined;
+  CreatedAt: Date;
+  UpdatedAt: Date;
+}
+export interface GetAgenticContextResult {
+  AgenticContext: AgenticContext;
+}
+export interface GetAgenticWorkspaceConfigurationRequest {
+  WorkspaceId: string;
+}
+export interface WorkspaceModel {
+  Id: string;
+  Name: string;
+}
+export type WorkspaceModelList = WorkspaceModel[];
+export interface WorkspaceAgentRuntime {
+  Id: string;
+  Name: string;
+}
+export interface WorkspaceAgenticConnector {
+  Id: string;
+  Name: string;
+}
+export type WorkspaceAgenticConnectorList = WorkspaceAgenticConnector[];
+export type ContextFileName = string;
+export interface WorkspaceAgenticContext {
+  Id: string;
+  Name: string;
+  ContextType: AgenticContextType;
+  FileName: string;
+}
+export type WorkspaceAgenticContextList = WorkspaceAgenticContext[];
+export type EnforcedPolicySyncStatus = "PENDING_UPDATE" | "IN_SYNC" | "FAILED" | (string & {});
+export type EnforcedPolicyErrorCode = "POLICY_APPLY_FAILED" | (string & {});
+export type AgenticRuntimeErrorMessage = string;
+export interface WorkspaceEnforcedPolicyAssociation {
+  PolicyId: string;
+  SyncStatus?: EnforcedPolicySyncStatus | undefined;
+  ErrorCode?: EnforcedPolicyErrorCode | undefined;
+  ErrorMessage?: string | undefined;
+}
+export interface AgentEnforcedPolicyAssociation {
+  PolicyId: string;
+  SyncStatus?: EnforcedPolicySyncStatus | undefined;
+  ErrorCode?: EnforcedPolicyErrorCode | undefined;
+  ErrorMessage?: string | undefined;
+}
+export type AgenticRuntimeStatus =
+  | "AVAILABLE"
+  | "PENDING"
+  | "IMPAIRED"
+  | "ERROR"
+  | "UNKNOWN"
+  | (string & {});
+export type AgenticRuntimeErrorCode =
+  | "BOOT"
+  | "INSTALL"
+  | "RECONCILE"
+  | "SELF_UPDATE"
+  | "ROLLBACK"
+  | "AGENT_UPDATE_REQUIRED"
+  | "CREDENTIAL_REFRESH_FAILING"
+  | "PERMISSION_DENIED"
+  | "SESSION_CAPACITY_EXHAUSTED"
+  | "BOOT_TIMED_OUT"
+  | "RECONCILE_TIMED_OUT"
+  | "CODING_AGENT_BINARY_MISSING"
+  | "CODING_AGENT_BINARY_CORRUPT"
+  | "CREDENTIALS_EXPIRED"
+  | "CONFIG_APPLY_FAILED"
+  | "DCV_CHANNEL_UNAVAILABLE"
+  | "WORKSPACE_NOT_RUNNING"
+  | "AGENT_UNREACHABLE"
+  | (string & {});
+export interface AgenticRuntimeState {
+  Status: AgenticRuntimeStatus;
+  ErrorCode?: AgenticRuntimeErrorCode | undefined;
+  ErrorMessage?: string | undefined;
+}
+export interface AgenticWorkspaceConfiguration {
+  Models: WorkspaceModel[];
+  AgentRuntime: WorkspaceAgentRuntime;
+  Connectors?: WorkspaceAgenticConnector[] | undefined;
+  Contexts?: WorkspaceAgenticContext[] | undefined;
+  WorkspaceEnforcedPolicy?: WorkspaceEnforcedPolicyAssociation | undefined;
+  AgentEnforcedPolicy?: AgentEnforcedPolicyAssociation | undefined;
+  AgenticRuntimeState?: AgenticRuntimeState | undefined;
+}
+export interface GetAgenticWorkspaceConfigurationResult {
+  AgenticWorkspaceConfiguration: AgenticWorkspaceConfiguration;
 }
 export type DefaultLogo = Uint8Array;
 export interface DefaultImportClientBrandingAttributes {
@@ -1696,6 +2210,85 @@ export interface ListAccountLinksResult {
   AccountLinks?: AccountLink[] | undefined;
   NextToken?: string | undefined;
 }
+export type Limit100 = number;
+export interface ListAccountModelsRequest {
+  MaxResults?: number | undefined;
+  NextToken?: string | undefined;
+}
+export type AccountModelStatus = "ASSOCIATED" | (string & {});
+export interface AccountModel {
+  ModelId: string;
+  Name?: string | undefined;
+  Status: AccountModelStatus;
+}
+export type AccountModelList = AccountModel[];
+export interface ListAccountModelsResult {
+  Models: AccountModel[];
+  NextToken?: string | undefined;
+}
+export interface ListAgentEnforcedPoliciesRequest {
+  Owner?: ResourceOwnerType | undefined;
+  MaxResults?: number | undefined;
+  NextToken?: string | undefined;
+}
+export interface AgentEnforcedPolicyListSummary {
+  Id: string;
+  Name: string;
+  Owner: ResourceOwnerType;
+}
+export type AgentEnforcedPolicyListSummaryPage = AgentEnforcedPolicyListSummary[];
+export interface ListAgentEnforcedPoliciesResult {
+  PolicySummaries: AgentEnforcedPolicyListSummary[];
+  NextToken?: string | undefined;
+}
+export interface ListAgenticConnectorsRequest {
+  ActivationStatus?: AgenticConnectorActivationStatus | undefined;
+  MaxResults?: number | undefined;
+  NextToken?: string | undefined;
+}
+export interface AgenticConnectorSummary {
+  Id: string;
+  Name: string;
+  Description?: string | undefined;
+  ServerType: AgenticConnectorServerType;
+  AuthType: AgenticConnectorAuthType;
+  ActivationStatus: AgenticConnectorActivationStatus;
+}
+export type AgenticConnectorSummaryPage = AgenticConnectorSummary[];
+export interface ListAgenticConnectorsResult {
+  AgenticConnectorSummaries: AgenticConnectorSummary[];
+  NextToken?: string | undefined;
+}
+export interface ListAgenticContextsRequest {
+  ContextType?: AgenticContextType | undefined;
+  MaxResults?: number | undefined;
+  NextToken?: string | undefined;
+}
+export interface AgenticContextSummary {
+  Id: string;
+  Name: string;
+  Description?: string | undefined;
+  ContextType: AgenticContextType;
+}
+export type AgenticContextSummaryPage = AgenticContextSummary[];
+export interface ListAgenticContextsResult {
+  AgenticContextSummaries: AgenticContextSummary[];
+  NextToken?: string | undefined;
+}
+export interface ListAgenticPersonaConfigurationsRequest {
+  MaxResults?: number | undefined;
+  NextToken?: string | undefined;
+}
+export interface AgenticPersonaConfigurationSummary {
+  Id: string;
+  Name: string;
+  Description?: string | undefined;
+}
+export type AgenticPersonaConfigurationSummaryPage = AgenticPersonaConfigurationSummary[];
+export interface ListAgenticPersonaConfigurationsResult {
+  AgenticPersonaConfigurationSummaries: AgenticPersonaConfigurationSummary[];
+  NextToken?: string | undefined;
+}
 export type ManagementCidrRangeConstraint = string;
 export type ManagementCidrRangeMaxResults = number;
 export interface ListAvailableManagementCidrRangesRequest {
@@ -1706,6 +2299,34 @@ export interface ListAvailableManagementCidrRangesRequest {
 export type DedicatedTenancyCidrRangeList = string[];
 export interface ListAvailableManagementCidrRangesResult {
   ManagementCidrRanges?: string[] | undefined;
+  NextToken?: string | undefined;
+}
+export interface ListSupportedModelsRequest {
+  MaxResults?: number | undefined;
+  NextToken?: string | undefined;
+}
+export interface ModelSummary {
+  ModelId: string;
+  Name: string;
+}
+export type ModelSummaryList = ModelSummary[];
+export interface ListSupportedModelsResult {
+  ModelSummaries: ModelSummary[];
+  NextToken?: string | undefined;
+}
+export interface ListWorkspaceEnforcedPoliciesRequest {
+  Owner?: ResourceOwnerType | undefined;
+  MaxResults?: number | undefined;
+  NextToken?: string | undefined;
+}
+export interface WorkspaceEnforcedPolicyListSummary {
+  Id: string;
+  Name: string;
+  Owner: ResourceOwnerType;
+}
+export type WorkspaceEnforcedPolicyListSummaryPage = WorkspaceEnforcedPolicyListSummary[];
+export interface ListWorkspaceEnforcedPoliciesResult {
+  PolicySummaries: WorkspaceEnforcedPolicyListSummary[];
   NextToken?: string | undefined;
 }
 export interface MigrateWorkspaceRequest {
@@ -1831,6 +2452,7 @@ export interface RegisterWorkspaceDirectoryRequest {
   WorkspaceDirectoryName?: string | undefined;
   WorkspaceDirectoryDescription?: string | undefined;
   UserIdentityType?: UserIdentityType | undefined;
+  WorkspaceOsUserMode?: WorkspaceOSUserMode | undefined;
   IdcInstanceArn?: string | undefined;
   MicrosoftEntraConfig?: MicrosoftEntraConfig | undefined;
   WorkspaceType?: WorkspaceType | undefined;
@@ -1857,6 +2479,12 @@ export interface RevokeIpRulesRequest {
   UserRules: string[];
 }
 export interface RevokeIpRulesResult {}
+export interface StartAgenticAccountSetupRequest {
+  ClientToken?: string | undefined;
+}
+export interface StartAgenticAccountSetupResult {
+  AgenticAccountSetup: AgenticAccountSetup;
+}
 export interface StartRequest {
   WorkspaceId?: string | undefined;
 }
@@ -1906,6 +2534,14 @@ export interface TerminateWorkspacesPoolSessionRequest {
   SessionId: string;
 }
 export interface TerminateWorkspacesPoolSessionResult {}
+export type AgenticConnectorTargetActivationStatus = "ACTIVATED" | "DEACTIVATED" | (string & {});
+export interface UpdateAgenticConnectorActivationStatusRequest {
+  AgenticConnectorId: string;
+  ActivationStatus: AgenticConnectorTargetActivationStatus;
+}
+export interface UpdateAgenticConnectorActivationStatusResult {
+  AgenticConnector: AgenticConnector;
+}
 export interface UpdateConnectClientAddInRequest {
   AddInId: string;
   ResourceId: string;
@@ -1948,6 +2584,10 @@ export interface UpdateWorkspacesPoolResult {
   WorkspacesPool?: WorkspacesPool | undefined;
 }
 export type ExceptionMessage = string;
+export type ExceptionResourceId = string;
+export type ExceptionResourceType = string;
+export type ExceptionServiceCode = string;
+export type ExceptionQuotaCode = string;
 export type ExceptionErrorCode = string;
 export type AcceptAccountLinkInvitationError =
   | AccessDeniedException
@@ -1967,8 +2607,8 @@ export const acceptAccountLinkInvitation: API.OperationMethod<
   AcceptAccountLinkInvitationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<AcceptAccountLinkInvitationRequest>,
-  output: __S(272, __c17, 0) as any as S.Schema<AcceptAccountLinkInvitationResult>,
+  input: __S(960, __c60, 0) as any as S.Schema<AcceptAccountLinkInvitationRequest>,
+  output: __S(992, __c62, 0) as any as S.Schema<AcceptAccountLinkInvitationResult>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1976,11 +2616,82 @@ export const acceptAccountLinkInvitation: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AcceptAccountLinkInvitation",
   telemetry: TELEMETRY,
   span: "AcceptAccountLinkInvitation",
+}));
+
+export type AssociateAccountModelsError =
+  | AccessDeniedException
+  | ConflictException
+  | ResourceNotFoundException
+  | ServiceQuotaExceededException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Adds models from the supported model catalog to your account's model list. The operation ignores models that are already on the list. You can specify up to 25 models in a request. If a model isn't in the supported model catalog, the operation returns an error. If the request would exceed the maximum number of models on your account's model list, the operation returns `ServiceQuotaExceededException`.
+ */
+export const associateAccountModels: API.OperationMethod<
+  AssociateAccountModelsRequest & RegionInput,
+  AssociateAccountModelsResult,
+  AssociateAccountModelsError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1008, __c63, 0) as any as S.Schema<AssociateAccountModelsRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<AssociateAccountModelsResult>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    ResourceNotFoundException,
+    ServiceQuotaExceededException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "AssociateAccountModels",
+  telemetry: TELEMETRY,
+  span: "AssociateAccountModels",
+}));
+
+export type AssociateAgentEnforcedPolicyError =
+  | AccessDeniedException
+  | ConflictException
+  | PolicyApplyFailedException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Associates an agent-enforced policy with the specified WorkSpace, replacing its current agent-enforced policy. If the WorkSpace can't apply the policy, the policy stays associated and the operation returns `PolicyApplyFailedException`. If the WorkSpace is in a state that doesn't allow the change, the policy is being deleted, or another request changed the WorkSpace's agent-enforced policy at the same time, the operation returns `ConflictException`.
+ */
+export const associateAgentEnforcedPolicy: API.OperationMethod<
+  AssociateAgentEnforcedPolicyRequest & RegionInput,
+  AssociateAgentEnforcedPolicyResult,
+  AssociateAgentEnforcedPolicyError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1056, __c66, 0) as any as S.Schema<AssociateAgentEnforcedPolicyRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<AssociateAgentEnforcedPolicyResult>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    PolicyApplyFailedException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "AssociateAgentEnforcedPolicy",
+  telemetry: TELEMETRY,
+  span: "AssociateAgentEnforcedPolicy",
 }));
 
 export type AssociateConnectionAliasError =
@@ -2006,8 +2717,8 @@ export const associateConnectionAlias: API.OperationMethod<
   AssociateConnectionAliasError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<AssociateConnectionAliasRequest>,
-  output: __S(289, __c18, 1) as any as S.Schema<AssociateConnectionAliasResult>,
+  input: __S(1072, __c67, 0) as any as S.Schema<AssociateConnectionAliasRequest>,
+  output: __S(1073, __c67, 1) as any as S.Schema<AssociateConnectionAliasResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
@@ -2016,6 +2727,7 @@ export const associateConnectionAlias: API.OperationMethod<
     ResourceAssociatedException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssociateConnectionAlias",
@@ -2040,8 +2752,8 @@ export const associateIpGroups: API.OperationMethod<
   AssociateIpGroupsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<AssociateIpGroupsRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<AssociateIpGroupsResult>,
+  input: __S(1088, __c68, 0) as any as S.Schema<AssociateIpGroupsRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<AssociateIpGroupsResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
@@ -2050,11 +2762,82 @@ export const associateIpGroups: API.OperationMethod<
     ResourceLimitExceededException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssociateIpGroups",
   telemetry: TELEMETRY,
   span: "AssociateIpGroups",
+}));
+
+export type AssociateWorkspaceAgenticConnectorsError =
+  | AccessDeniedException
+  | ConflictException
+  | ResourceNotFoundException
+  | ServiceQuotaExceededException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Associates agentic connectors with the specified WorkSpace. The operation ignores connectors that are already associated with the WorkSpace. The connectors must be activated for your account. To activate a connector, call `UpdateAgenticConnectorActivationStatus`. A WorkSpace can have up to 25 connectors. If the request would exceed this limit, the operation returns `ServiceQuotaExceededException`.
+ */
+export const associateWorkspaceAgenticConnectors: API.OperationMethod<
+  AssociateWorkspaceAgenticConnectorsRequest & RegionInput,
+  AssociateWorkspaceAgenticConnectorsResult,
+  AssociateWorkspaceAgenticConnectorsError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1104, __c69, 0) as any as S.Schema<AssociateWorkspaceAgenticConnectorsRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<AssociateWorkspaceAgenticConnectorsResult>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    ResourceNotFoundException,
+    ServiceQuotaExceededException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "AssociateWorkspaceAgenticConnectors",
+  telemetry: TELEMETRY,
+  span: "AssociateWorkspaceAgenticConnectors",
+}));
+
+export type AssociateWorkspaceAgenticContextsError =
+  | AccessDeniedException
+  | ConflictException
+  | ResourceNotFoundException
+  | ServiceQuotaExceededException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Associates agentic contexts with the specified WorkSpace. The operation ignores contexts that are already associated with the WorkSpace. A WorkSpace can have up to 50 contexts. If the request would exceed this limit, the operation returns `ServiceQuotaExceededException`.
+ */
+export const associateWorkspaceAgenticContexts: API.OperationMethod<
+  AssociateWorkspaceAgenticContextsRequest & RegionInput,
+  AssociateWorkspaceAgenticContextsResult,
+  AssociateWorkspaceAgenticContextsError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1120, __c70, 0) as any as S.Schema<AssociateWorkspaceAgenticContextsRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<AssociateWorkspaceAgenticContextsResult>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    ResourceNotFoundException,
+    ServiceQuotaExceededException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "AssociateWorkspaceAgenticContexts",
+  telemetry: TELEMETRY,
+  span: "AssociateWorkspaceAgenticContexts",
 }));
 
 export type AssociateWorkspaceApplicationError =
@@ -2078,8 +2861,8 @@ export const associateWorkspaceApplication: API.OperationMethod<
   AssociateWorkspaceApplicationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<AssociateWorkspaceApplicationRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<AssociateWorkspaceApplicationResult>,
+  input: __S(1136, __c71, 0) as any as S.Schema<AssociateWorkspaceApplicationRequest>,
+  output: __S(1152, __c72, 0) as any as S.Schema<AssociateWorkspaceApplicationResult>,
   errors: [
     AccessDeniedException,
     ApplicationNotSupportedException,
@@ -2092,11 +2875,82 @@ export const associateWorkspaceApplication: API.OperationMethod<
     ResourceInUseException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssociateWorkspaceApplication",
   telemetry: TELEMETRY,
   span: "AssociateWorkspaceApplication",
+}));
+
+export type AssociateWorkspaceEnforcedPolicyError =
+  | AccessDeniedException
+  | ConflictException
+  | PolicyApplyFailedException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Associates a WorkSpace-enforced policy with the specified WorkSpace, replacing its current WorkSpace-enforced policy. If the WorkSpace can't apply the policy, the policy stays associated and the operation returns `PolicyApplyFailedException`. If the WorkSpace is in a state that doesn't allow the change, the policy is being deleted, or another request changed the WorkSpace's WorkSpace-enforced policy at the same time, the operation returns `ConflictException`.
+ */
+export const associateWorkspaceEnforcedPolicy: API.OperationMethod<
+  AssociateWorkspaceEnforcedPolicyRequest & RegionInput,
+  AssociateWorkspaceEnforcedPolicyResult,
+  AssociateWorkspaceEnforcedPolicyError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1200, __c75, 0) as any as S.Schema<AssociateWorkspaceEnforcedPolicyRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<AssociateWorkspaceEnforcedPolicyResult>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    PolicyApplyFailedException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "AssociateWorkspaceEnforcedPolicy",
+  telemetry: TELEMETRY,
+  span: "AssociateWorkspaceEnforcedPolicy",
+}));
+
+export type AssociateWorkspaceModelsError =
+  | AccessDeniedException
+  | ConflictException
+  | ResourceNotFoundException
+  | ServiceQuotaExceededException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Associates models with the specified WorkSpace. The models must be on your account's model list. The operation ignores models that are already associated with the WorkSpace. A WorkSpace can have up to 25 models. If the request would exceed this limit, the operation returns `ServiceQuotaExceededException`.
+ */
+export const associateWorkspaceModels: API.OperationMethod<
+  AssociateWorkspaceModelsRequest & RegionInput,
+  AssociateWorkspaceModelsResult,
+  AssociateWorkspaceModelsError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1216, __c76, 0) as any as S.Schema<AssociateWorkspaceModelsRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<AssociateWorkspaceModelsResult>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    ResourceNotFoundException,
+    ServiceQuotaExceededException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "AssociateWorkspaceModels",
+  telemetry: TELEMETRY,
+  span: "AssociateWorkspaceModels",
 }));
 
 export type AuthorizeIpRulesError =
@@ -2118,8 +2972,8 @@ export const authorizeIpRules: API.OperationMethod<
   AuthorizeIpRulesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<AuthorizeIpRulesRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<AuthorizeIpRulesResult>,
+  input: __S(1232, __c77, 0) as any as S.Schema<AuthorizeIpRulesRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<AuthorizeIpRulesResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
@@ -2127,11 +2981,187 @@ export const authorizeIpRules: API.OperationMethod<
     ResourceLimitExceededException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AuthorizeIpRules",
   telemetry: TELEMETRY,
   span: "AuthorizeIpRules",
+}));
+
+export type BatchGetAgentEnforcedPolicyError =
+  | AccessDeniedException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Describes the specified agent-enforced policies.
+ */
+export const batchGetAgentEnforcedPolicy: API.OperationMethod<
+  BatchGetAgentEnforcedPolicyRequest & RegionInput,
+  BatchGetAgentEnforcedPolicyResult,
+  BatchGetAgentEnforcedPolicyError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1264, __c79, 0) as any as S.Schema<BatchGetAgentEnforcedPolicyRequest>,
+  output: __S(1284, __c80, 4) as any as S.Schema<BatchGetAgentEnforcedPolicyResult>,
+  errors: [AccessDeniedException, ThrottlingException, ValidationException],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "BatchGetAgentEnforcedPolicy",
+  telemetry: TELEMETRY,
+  span: "BatchGetAgentEnforcedPolicy",
+}));
+
+export type BatchGetAgenticConnectorError =
+  | AccessDeniedException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Describes the specified agentic connectors.
+ */
+export const batchGetAgenticConnector: API.OperationMethod<
+  BatchGetAgenticConnectorRequest & RegionInput,
+  BatchGetAgenticConnectorResult,
+  BatchGetAgenticConnectorError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1296, __c81, 0) as any as S.Schema<BatchGetAgenticConnectorRequest>,
+  output: __S(1300, __c81, 4) as any as S.Schema<BatchGetAgenticConnectorResult>,
+  errors: [AccessDeniedException, ThrottlingException, ValidationException],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "BatchGetAgenticConnector",
+  telemetry: TELEMETRY,
+  span: "BatchGetAgenticConnector",
+}));
+
+export type BatchGetAgenticContextMetadataError =
+  | AccessDeniedException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Describes the specified agentic contexts, without their bodies. To get the body of a context, call `GetAgenticContext`. If you don't have permission to describe any one of the specified contexts, the operation returns `AccessDeniedException` and no results.
+ */
+export const batchGetAgenticContextMetadata: API.OperationMethod<
+  BatchGetAgenticContextMetadataRequest & RegionInput,
+  BatchGetAgenticContextMetadataResult,
+  BatchGetAgenticContextMetadataError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1328, __c83, 0) as any as S.Schema<BatchGetAgenticContextMetadataRequest>,
+  output: __S(1333, __c83, 5) as any as S.Schema<BatchGetAgenticContextMetadataResult>,
+  errors: [AccessDeniedException, ThrottlingException, ValidationException],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "BatchGetAgenticContextMetadata",
+  telemetry: TELEMETRY,
+  span: "BatchGetAgenticContextMetadata",
+}));
+
+export type BatchGetAgenticPersonaConfigurationError =
+  | AccessDeniedException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Describes the specified agentic persona configurations. If you don't have permission to describe any one of the specified persona configurations, the operation returns `AccessDeniedException` and no results.
+ */
+export const batchGetAgenticPersonaConfiguration: API.OperationMethod<
+  BatchGetAgenticPersonaConfigurationRequest & RegionInput,
+  BatchGetAgenticPersonaConfigurationResult,
+  BatchGetAgenticPersonaConfigurationError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1344, __c84, 0) as any as S.Schema<BatchGetAgenticPersonaConfigurationRequest>,
+  output: __S(1349, __c84, 5) as any as S.Schema<BatchGetAgenticPersonaConfigurationResult>,
+  errors: [AccessDeniedException, ThrottlingException, ValidationException],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "BatchGetAgenticPersonaConfiguration",
+  telemetry: TELEMETRY,
+  span: "BatchGetAgenticPersonaConfiguration",
+}));
+
+export type BatchGetAgentRuntimeError =
+  | AccessDeniedException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Describes the specified agent runtimes.
+ */
+export const batchGetAgentRuntime: API.OperationMethod<
+  BatchGetAgentRuntimeRequest & RegionInput,
+  BatchGetAgentRuntimeResult,
+  BatchGetAgentRuntimeError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1360, __c85, 0) as any as S.Schema<BatchGetAgentRuntimeRequest>,
+  output: __S(1363, __c85, 3) as any as S.Schema<BatchGetAgentRuntimeResult>,
+  errors: [AccessDeniedException, ThrottlingException, ValidationException],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "BatchGetAgentRuntime",
+  telemetry: TELEMETRY,
+  span: "BatchGetAgentRuntime",
+}));
+
+export type BatchGetModelError =
+  | AccessDeniedException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Describes the specified models from the supported model catalog.
+ */
+export const batchGetModel: API.OperationMethod<
+  BatchGetModelRequest & RegionInput,
+  BatchGetModelResult,
+  BatchGetModelError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1392, __c87, 0) as any as S.Schema<BatchGetModelRequest>,
+  output: __S(1395, __c87, 3) as any as S.Schema<BatchGetModelResult>,
+  errors: [AccessDeniedException, ThrottlingException, ValidationException],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "BatchGetModel",
+  telemetry: TELEMETRY,
+  span: "BatchGetModel",
+}));
+
+export type BatchGetWorkspaceEnforcedPolicyError =
+  | AccessDeniedException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Describes the specified WorkSpace-enforced policies.
+ */
+export const batchGetWorkspaceEnforcedPolicy: API.OperationMethod<
+  BatchGetWorkspaceEnforcedPolicyRequest & RegionInput,
+  BatchGetWorkspaceEnforcedPolicyResult,
+  BatchGetWorkspaceEnforcedPolicyError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1424, __c89, 0) as any as S.Schema<BatchGetWorkspaceEnforcedPolicyRequest>,
+  output: __S(1284, __c80, 4) as any as S.Schema<BatchGetWorkspaceEnforcedPolicyResult>,
+  errors: [AccessDeniedException, ThrottlingException, ValidationException],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "BatchGetWorkspaceEnforcedPolicy",
+  telemetry: TELEMETRY,
+  span: "BatchGetWorkspaceEnforcedPolicy",
 }));
 
 export type CopyWorkspaceImageError =
@@ -2162,8 +3192,8 @@ export const copyWorkspaceImage: API.OperationMethod<
   CopyWorkspaceImageError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<CopyWorkspaceImageRequest>,
-  output: __S(480, __c30, 0) as any as S.Schema<CopyWorkspaceImageResult>,
+  input: __S(1440, __c90, 0) as any as S.Schema<CopyWorkspaceImageRequest>,
+  output: __S(1472, __c92, 0) as any as S.Schema<CopyWorkspaceImageResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
@@ -2173,6 +3203,7 @@ export const copyWorkspaceImage: API.OperationMethod<
     ResourceNotFoundException,
     ResourceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CopyWorkspaceImage",
@@ -2195,14 +3226,120 @@ export const createAccountLinkInvitation: API.OperationMethod<
   CreateAccountLinkInvitationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<CreateAccountLinkInvitationRequest>,
-  output: __S(272, __c17, 0) as any as S.Schema<CreateAccountLinkInvitationResult>,
+  input: __S(1488, __c93, 0) as any as S.Schema<CreateAccountLinkInvitationRequest>,
+  output: __S(992, __c62, 0) as any as S.Schema<CreateAccountLinkInvitationResult>,
   errors: [AccessDeniedException, ConflictException, InternalServerException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateAccountLinkInvitation",
   telemetry: TELEMETRY,
   span: "CreateAccountLinkInvitation",
+}));
+
+export type CreateAgentEnforcedPolicyError =
+  | AccessDeniedException
+  | ConflictException
+  | ServiceQuotaExceededException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Creates an agent-enforced policy, which the agent on the WorkSpace applies. The name must be unique among the agent-enforced policies in your account. If it isn't, the operation returns `ConflictException`, and its `ResourceId` identifies the existing policy. If your account would exceed its maximum number of agent-enforced policies, the operation returns `ServiceQuotaExceededException`.
+ */
+export const createAgentEnforcedPolicy: API.OperationMethod<
+  CreateAgentEnforcedPolicyRequest & RegionInput,
+  CreateAgentEnforcedPolicyResult,
+  CreateAgentEnforcedPolicyError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1504, __c94, 0) as any as S.Schema<CreateAgentEnforcedPolicyRequest>,
+  output: __S(1521, __c95, 1) as any as S.Schema<CreateAgentEnforcedPolicyResult>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    ServiceQuotaExceededException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "CreateAgentEnforcedPolicy",
+  telemetry: TELEMETRY,
+  span: "CreateAgentEnforcedPolicy",
+}));
+
+export type CreateAgenticContextError =
+  | AccessDeniedException
+  | ConflictException
+  | ResourceNotFoundException
+  | ServiceQuotaExceededException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Creates an agentic context, which is Markdown content that the service writes to a file on the WorkSpace for the agent to use. The name must be unique among the contexts in your account. If it isn't, the operation returns `ConflictException`, and its `ResourceId` identifies the existing context. If the tags would exceed the limit of 50 tags per resource, the operation returns `ServiceQuotaExceededException`.
+ */
+export const createAgenticContext: API.OperationMethod<
+  CreateAgenticContextRequest & RegionInput,
+  CreateAgenticContextResult,
+  CreateAgenticContextError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1536, __c96, 0) as any as S.Schema<CreateAgenticContextRequest>,
+  output: __S(1537, __c96, 1) as any as S.Schema<CreateAgenticContextResult>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    ResourceNotFoundException,
+    ServiceQuotaExceededException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "CreateAgenticContext",
+  telemetry: TELEMETRY,
+  span: "CreateAgenticContext",
+}));
+
+export type CreateAgenticPersonaConfigurationError =
+  | AccessDeniedException
+  | ConflictException
+  | ResourceNotFoundException
+  | ServiceQuotaExceededException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Creates an Amazon WorkSpaces agentic persona configuration with the specified models, connectors, contexts, and enforced policies. The name must be unique among the persona configurations in your account.
+ *
+ * If the name is in use, the operation returns `ConflictException`, and its `ResourceId` identifies the existing persona configuration. If you exceed the persona or tag limit, it returns `ServiceQuotaExceededException`.
+ */
+export const createAgenticPersonaConfiguration: API.OperationMethod<
+  CreateAgenticPersonaConfigurationRequest & RegionInput,
+  CreateAgenticPersonaConfigurationResult,
+  CreateAgenticPersonaConfigurationError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1552, __c97, 0) as any as S.Schema<CreateAgenticPersonaConfigurationRequest>,
+  output: __S(1553, __c97, 1) as any as S.Schema<CreateAgenticPersonaConfigurationResult>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    ResourceNotFoundException,
+    ServiceQuotaExceededException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "CreateAgenticPersonaConfiguration",
+  telemetry: TELEMETRY,
+  span: "CreateAgenticPersonaConfiguration",
 }));
 
 export type CreateConnectClientAddInError =
@@ -2224,8 +3361,8 @@ export const createConnectClientAddIn: API.OperationMethod<
   CreateConnectClientAddInError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<CreateConnectClientAddInRequest>,
-  output: __S(513, __c32, 1) as any as S.Schema<CreateConnectClientAddInResult>,
+  input: __S(1568, __c98, 0) as any as S.Schema<CreateConnectClientAddInRequest>,
+  output: __S(1569, __c98, 1) as any as S.Schema<CreateConnectClientAddInResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
@@ -2233,6 +3370,7 @@ export const createConnectClientAddIn: API.OperationMethod<
     ResourceCreationFailedException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateConnectClientAddIn",
@@ -2259,8 +3397,8 @@ export const createConnectionAlias: API.OperationMethod<
   CreateConnectionAliasError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<CreateConnectionAliasRequest>,
-  output: __S(529, __c33, 1) as any as S.Schema<CreateConnectionAliasResult>,
+  input: __S(1584, __c99, 0) as any as S.Schema<CreateConnectionAliasRequest>,
+  output: __S(1585, __c99, 1) as any as S.Schema<CreateConnectionAliasResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
@@ -2269,6 +3407,7 @@ export const createConnectionAlias: API.OperationMethod<
     ResourceAlreadyExistsException,
     ResourceLimitExceededException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateConnectionAlias",
@@ -2302,8 +3441,8 @@ export const createIpGroup: API.OperationMethod<
   CreateIpGroupError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<CreateIpGroupRequest>,
-  output: __S(545, __c34, 1) as any as S.Schema<CreateIpGroupResult>,
+  input: __S(1600, __c100, 0) as any as S.Schema<CreateIpGroupRequest>,
+  output: __S(1601, __c100, 1) as any as S.Schema<CreateIpGroupResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
@@ -2311,6 +3450,7 @@ export const createIpGroup: API.OperationMethod<
     ResourceCreationFailedException,
     ResourceLimitExceededException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateIpGroup",
@@ -2334,8 +3474,8 @@ export const createStandbyWorkspaces: API.OperationMethod<
   CreateStandbyWorkspacesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(562, __c35, 2) as any as S.Schema<CreateStandbyWorkspacesRequest>,
-  output: __S(567, __c35, 7) as any as S.Schema<CreateStandbyWorkspacesResult>,
+  input: __S(1618, __c101, 2) as any as S.Schema<CreateStandbyWorkspacesRequest>,
+  output: __S(1623, __c101, 7) as any as S.Schema<CreateStandbyWorkspacesResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
@@ -2343,6 +3483,7 @@ export const createStandbyWorkspaces: API.OperationMethod<
     ResourceLimitExceededException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateStandbyWorkspaces",
@@ -2364,13 +3505,14 @@ export const createTags: API.OperationMethod<
   CreateTagsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<CreateTagsRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<CreateTagsResult>,
+  input: __S(1632, __c102, 0) as any as S.Schema<CreateTagsRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<CreateTagsResult>,
   errors: [
     InvalidParameterValuesException,
     ResourceLimitExceededException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateTags",
@@ -2411,8 +3553,8 @@ export const createUpdatedWorkspaceImage: API.OperationMethod<
   CreateUpdatedWorkspaceImageError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<CreateUpdatedWorkspaceImageRequest>,
-  output: __S(480, __c30, 0) as any as S.Schema<CreateUpdatedWorkspaceImageResult>,
+  input: __S(1648, __c103, 0) as any as S.Schema<CreateUpdatedWorkspaceImageRequest>,
+  output: __S(1472, __c92, 0) as any as S.Schema<CreateUpdatedWorkspaceImageResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
@@ -2422,6 +3564,7 @@ export const createUpdatedWorkspaceImage: API.OperationMethod<
     ResourceLimitExceededException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateUpdatedWorkspaceImage",
@@ -2448,8 +3591,8 @@ export const createWorkspaceBundle: API.OperationMethod<
   CreateWorkspaceBundleError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<CreateWorkspaceBundleRequest>,
-  output: __S(609, __c38, 1) as any as S.Schema<CreateWorkspaceBundleResult>,
+  input: __S(1664, __c104, 0) as any as S.Schema<CreateWorkspaceBundleRequest>,
+  output: __S(1665, __c104, 1) as any as S.Schema<CreateWorkspaceBundleResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
@@ -2458,11 +3601,45 @@ export const createWorkspaceBundle: API.OperationMethod<
     ResourceNotFoundException,
     ResourceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateWorkspaceBundle",
   telemetry: TELEMETRY,
   span: "CreateWorkspaceBundle",
+}));
+
+export type CreateWorkspaceEnforcedPolicyError =
+  | AccessDeniedException
+  | ConflictException
+  | ServiceQuotaExceededException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Creates a WorkSpace-enforced policy, which the WorkSpace applies. The name must be unique among the WorkSpace-enforced policies in your account. If it isn't, the operation returns `ConflictException`, and its `ResourceId` identifies the existing policy. If your account would exceed its maximum number of WorkSpace-enforced policies, the operation returns `ServiceQuotaExceededException`.
+ */
+export const createWorkspaceEnforcedPolicy: API.OperationMethod<
+  CreateWorkspaceEnforcedPolicyRequest & RegionInput,
+  CreateWorkspaceEnforcedPolicyResult,
+  CreateWorkspaceEnforcedPolicyError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1696, __c106, 0) as any as S.Schema<CreateWorkspaceEnforcedPolicyRequest>,
+  output: __S(1521, __c95, 1) as any as S.Schema<CreateWorkspaceEnforcedPolicyResult>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    ServiceQuotaExceededException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "CreateWorkspaceEnforcedPolicy",
+  telemetry: TELEMETRY,
+  span: "CreateWorkspaceEnforcedPolicy",
 }));
 
 export type CreateWorkspaceImageError =
@@ -2483,8 +3660,8 @@ export const createWorkspaceImage: API.OperationMethod<
   CreateWorkspaceImageError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<CreateWorkspaceImageRequest>,
-  output: __S(641, __c40, 1) as any as S.Schema<CreateWorkspaceImageResult>,
+  input: __S(1712, __c107, 0) as any as S.Schema<CreateWorkspaceImageRequest>,
+  output: __S(1713, __c107, 1) as any as S.Schema<CreateWorkspaceImageResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
@@ -2494,6 +3671,7 @@ export const createWorkspaceImage: API.OperationMethod<
     ResourceLimitExceededException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateWorkspaceImage",
@@ -2532,9 +3710,10 @@ export const createWorkspaces: API.OperationMethod<
   CreateWorkspacesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(674, __c42, 2) as any as S.Schema<CreateWorkspacesRequest>,
-  output: __S(677, __c42, 5) as any as S.Schema<CreateWorkspacesResult>,
+  input: __S(1746, __c109, 2) as any as S.Schema<CreateWorkspacesRequest>,
+  output: __S(1749, __c109, 5) as any as S.Schema<CreateWorkspacesResult>,
   errors: [InvalidParameterValuesException, ResourceLimitExceededException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateWorkspaces",
@@ -2563,8 +3742,8 @@ export const createWorkspacesPool: API.OperationMethod<
   CreateWorkspacesPoolError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<CreateWorkspacesPoolRequest>,
-  output: __S(770, __c48, 2) as any as S.Schema<CreateWorkspacesPoolResult>,
+  input: __S(1824, __c114, 0) as any as S.Schema<CreateWorkspacesPoolRequest>,
+  output: __S(1842, __c115, 2) as any as S.Schema<CreateWorkspacesPoolResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
@@ -2573,6 +3752,7 @@ export const createWorkspacesPool: API.OperationMethod<
     ResourceLimitExceededException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateWorkspacesPool",
@@ -2596,8 +3776,8 @@ export const deleteAccountLinkInvitation: API.OperationMethod<
   DeleteAccountLinkInvitationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<DeleteAccountLinkInvitationRequest>,
-  output: __S(272, __c17, 0) as any as S.Schema<DeleteAccountLinkInvitationResult>,
+  input: __S(1888, __c118, 0) as any as S.Schema<DeleteAccountLinkInvitationRequest>,
+  output: __S(992, __c62, 0) as any as S.Schema<DeleteAccountLinkInvitationResult>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -2605,11 +3785,111 @@ export const deleteAccountLinkInvitation: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteAccountLinkInvitation",
   telemetry: TELEMETRY,
   span: "DeleteAccountLinkInvitation",
+}));
+
+export type DeleteAgentEnforcedPolicyError =
+  | AccessDeniedException
+  | ConflictException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Deletes an agent-enforced policy that you created. You can't undo this action. You can't delete a policy that Amazon owns. If you try, the operation returns `ValidationException`. You can't delete a policy that a persona configuration or a WorkSpace uses. If you try, the operation returns `ConflictException`, and its `ResourceId` identifies a persona configuration or WorkSpace that uses the policy.
+ */
+export const deleteAgentEnforcedPolicy: API.OperationMethod<
+  DeleteAgentEnforcedPolicyRequest & RegionInput,
+  DeleteAgentEnforcedPolicyResult,
+  DeleteAgentEnforcedPolicyError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1904, __c119, 0) as any as S.Schema<DeleteAgentEnforcedPolicyRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<DeleteAgentEnforcedPolicyResult>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "DeleteAgentEnforcedPolicy",
+  telemetry: TELEMETRY,
+  span: "DeleteAgentEnforcedPolicy",
+}));
+
+export type DeleteAgenticContextError =
+  | AccessDeniedException
+  | ConflictException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Deletes an agentic context. You can't undo this action. You can't delete a context that a persona configuration or WorkSpace uses. If you try, the operation returns `ConflictException`, and its `ResourceId` identifies a persona configuration or WorkSpace that uses the context.
+ */
+export const deleteAgenticContext: API.OperationMethod<
+  DeleteAgenticContextRequest & RegionInput,
+  DeleteAgenticContextResult,
+  DeleteAgenticContextError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1920, __c120, 0) as any as S.Schema<DeleteAgenticContextRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<DeleteAgenticContextResult>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "DeleteAgenticContext",
+  telemetry: TELEMETRY,
+  span: "DeleteAgenticContext",
+}));
+
+export type DeleteAgenticPersonaConfigurationError =
+  | AccessDeniedException
+  | ConflictException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Deletes an agentic persona configuration. You can't undo this action. Deleting a persona configuration doesn't affect WorkSpaces that you already created with it. If another request is already deleting the persona configuration, the operation returns `ConflictException`.
+ */
+export const deleteAgenticPersonaConfiguration: API.OperationMethod<
+  DeleteAgenticPersonaConfigurationRequest & RegionInput,
+  DeleteAgenticPersonaConfigurationResult,
+  DeleteAgenticPersonaConfigurationError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1936, __c121, 0) as any as S.Schema<DeleteAgenticPersonaConfigurationRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<DeleteAgenticPersonaConfigurationResult>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "DeleteAgenticPersonaConfiguration",
+  telemetry: TELEMETRY,
+  span: "DeleteAgenticPersonaConfiguration",
 }));
 
 export type DeleteClientBrandingError =
@@ -2632,9 +3912,10 @@ export const deleteClientBranding: API.OperationMethod<
   DeleteClientBrandingError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<DeleteClientBrandingRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<DeleteClientBrandingResult>,
+  input: __S(1952, __c122, 0) as any as S.Schema<DeleteClientBrandingRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<DeleteClientBrandingResult>,
   errors: [AccessDeniedException, InvalidParameterValuesException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteClientBranding",
@@ -2657,9 +3938,10 @@ export const deleteConnectClientAddIn: API.OperationMethod<
   DeleteConnectClientAddInError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<DeleteConnectClientAddInRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<DeleteConnectClientAddInResult>,
+  input: __S(1968, __c123, 0) as any as S.Schema<DeleteConnectClientAddInRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<DeleteConnectClientAddInResult>,
   errors: [AccessDeniedException, InvalidParameterValuesException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteConnectClientAddIn",
@@ -2696,8 +3978,8 @@ export const deleteConnectionAlias: API.OperationMethod<
   DeleteConnectionAliasError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<DeleteConnectionAliasRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<DeleteConnectionAliasResult>,
+  input: __S(1984, __c124, 0) as any as S.Schema<DeleteConnectionAliasRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<DeleteConnectionAliasResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
@@ -2706,6 +3988,7 @@ export const deleteConnectionAlias: API.OperationMethod<
     ResourceAssociatedException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteConnectionAlias",
@@ -2730,14 +4013,15 @@ export const deleteIpGroup: API.OperationMethod<
   DeleteIpGroupError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<DeleteIpGroupRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<DeleteIpGroupResult>,
+  input: __S(2000, __c125, 0) as any as S.Schema<DeleteIpGroupRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<DeleteIpGroupResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
     ResourceAssociatedException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteIpGroup",
@@ -2758,9 +4042,10 @@ export const deleteTags: API.OperationMethod<
   DeleteTagsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<DeleteTagsRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<DeleteTagsResult>,
+  input: __S(2016, __c126, 0) as any as S.Schema<DeleteTagsRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<DeleteTagsResult>,
   errors: [InvalidParameterValuesException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteTags",
@@ -2785,19 +4070,53 @@ export const deleteWorkspaceBundle: API.OperationMethod<
   DeleteWorkspaceBundleError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<DeleteWorkspaceBundleRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<DeleteWorkspaceBundleResult>,
+  input: __S(2032, __c127, 0) as any as S.Schema<DeleteWorkspaceBundleRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<DeleteWorkspaceBundleResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
     ResourceAssociatedException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteWorkspaceBundle",
   telemetry: TELEMETRY,
   span: "DeleteWorkspaceBundle",
+}));
+
+export type DeleteWorkspaceEnforcedPolicyError =
+  | AccessDeniedException
+  | ConflictException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Deletes a WorkSpace-enforced policy that you created. You can't undo this action. You can't delete a policy that Amazon owns. If you try, the operation returns `ValidationException`. You can't delete a policy that a persona configuration or a WorkSpace uses. If you try, the operation returns `ConflictException`, and its `ResourceId` identifies a persona configuration or WorkSpace that uses the policy.
+ */
+export const deleteWorkspaceEnforcedPolicy: API.OperationMethod<
+  DeleteWorkspaceEnforcedPolicyRequest & RegionInput,
+  DeleteWorkspaceEnforcedPolicyResult,
+  DeleteWorkspaceEnforcedPolicyError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2048, __c128, 0) as any as S.Schema<DeleteWorkspaceEnforcedPolicyRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<DeleteWorkspaceEnforcedPolicyResult>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "DeleteWorkspaceEnforcedPolicy",
+  telemetry: TELEMETRY,
+  span: "DeleteWorkspaceEnforcedPolicy",
 }));
 
 export type DeleteWorkspaceImageError =
@@ -2816,9 +4135,10 @@ export const deleteWorkspaceImage: API.OperationMethod<
   DeleteWorkspaceImageError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<DeleteWorkspaceImageRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<DeleteWorkspaceImageResult>,
+  input: __S(2064, __c129, 0) as any as S.Schema<DeleteWorkspaceImageRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<DeleteWorkspaceImageResult>,
   errors: [AccessDeniedException, InvalidResourceStateException, ResourceAssociatedException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteWorkspaceImage",
@@ -2843,8 +4163,8 @@ export const deployWorkspaceApplications: API.OperationMethod<
   DeployWorkspaceApplicationsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<DeployWorkspaceApplicationsRequest>,
-  output: __S(946, __c59, 2) as any as S.Schema<DeployWorkspaceApplicationsResult>,
+  input: __S(2080, __c130, 0) as any as S.Schema<DeployWorkspaceApplicationsRequest>,
+  output: __S(2082, __c130, 2) as any as S.Schema<DeployWorkspaceApplicationsResult>,
   errors: [
     AccessDeniedException,
     IncompatibleApplicationsException,
@@ -2853,6 +4173,7 @@ export const deployWorkspaceApplications: API.OperationMethod<
     ResourceInUseException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeployWorkspaceApplications",
@@ -2889,8 +4210,8 @@ export const deregisterWorkspaceDirectory: API.OperationMethod<
   DeregisterWorkspaceDirectoryError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<DeregisterWorkspaceDirectoryRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<DeregisterWorkspaceDirectoryResult>,
+  input: __S(2112, __c132, 0) as any as S.Schema<DeregisterWorkspaceDirectoryRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<DeregisterWorkspaceDirectoryResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
@@ -2898,6 +4219,7 @@ export const deregisterWorkspaceDirectory: API.OperationMethod<
     OperationNotSupportedException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeregisterWorkspaceDirectory",
@@ -2916,9 +4238,10 @@ export const describeAccount: API.OperationMethod<
   DescribeAccountError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Schema<DescribeAccountRequest>,
-  output: __S(993, __c62, 1) as any as S.Schema<DescribeAccountResult>,
+  input: __S(2128, __c133, 0) as any as S.Schema<DescribeAccountRequest>,
+  output: __S(2129, __c133, 1) as any as S.Schema<DescribeAccountResult>,
   errors: [AccessDeniedException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeAccount",
@@ -2937,9 +4260,10 @@ export const describeAccountModifications: API.OperationMethod<
   DescribeAccountModificationsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<DescribeAccountModificationsRequest>,
-  output: __S(1011, __c63, 3) as any as S.Schema<DescribeAccountModificationsResult>,
+  input: __S(2144, __c134, 0) as any as S.Schema<DescribeAccountModificationsRequest>,
+  output: __S(2147, __c134, 3) as any as S.Schema<DescribeAccountModificationsResult>,
   errors: [AccessDeniedException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeAccountModifications",
@@ -2963,14 +4287,15 @@ export const describeApplicationAssociations: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<DescribeApplicationAssociationsRequest>,
-  output: __S(1027, __c64, 3) as any as S.Schema<DescribeApplicationAssociationsResult>,
+  input: __S(2160, __c135, 0) as any as S.Schema<DescribeApplicationAssociationsRequest>,
+  output: __S(2163, __c135, 3) as any as S.Schema<DescribeApplicationAssociationsResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
     OperationNotSupportedException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeApplicationAssociations",
@@ -2999,14 +4324,15 @@ export const describeApplications: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<DescribeApplicationsRequest>,
-  output: __S(1043, __c65, 3) as any as S.Schema<DescribeApplicationsResult>,
+  input: __S(2176, __c136, 0) as any as S.Schema<DescribeApplicationsRequest>,
+  output: __S(2179, __c136, 3) as any as S.Schema<DescribeApplicationsResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
     OperationNotSupportedException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeApplications",
@@ -3034,14 +4360,15 @@ export const describeBundleAssociations: API.OperationMethod<
   DescribeBundleAssociationsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c66, 0) as any as S.Schema<DescribeBundleAssociationsRequest>,
-  output: __S(1059, __c66, 3) as any as S.Schema<DescribeBundleAssociationsResult>,
+  input: __S(2192, __c137, 0) as any as S.Schema<DescribeBundleAssociationsRequest>,
+  output: __S(2195, __c137, 3) as any as S.Schema<DescribeBundleAssociationsResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
     OperationNotSupportedException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeBundleAssociations",
@@ -3069,9 +4396,10 @@ export const describeClientBranding: API.OperationMethod<
   DescribeClientBrandingError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c67, 0) as any as S.Schema<DescribeClientBrandingRequest>,
-  output: __S(1091, __c68, 3) as any as S.Schema<DescribeClientBrandingResult>,
+  input: __S(2208, __c138, 0) as any as S.Schema<DescribeClientBrandingRequest>,
+  output: __S(2227, __c139, 3) as any as S.Schema<DescribeClientBrandingResult>,
   errors: [AccessDeniedException, InvalidParameterValuesException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeClientBranding",
@@ -3093,9 +4421,10 @@ export const describeClientProperties: API.OperationMethod<
   DescribeClientPropertiesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1104, __c69, 0) as any as S.Schema<DescribeClientPropertiesRequest>,
-  output: __S(1107, __c69, 3) as any as S.Schema<DescribeClientPropertiesResult>,
+  input: __S(2240, __c140, 0) as any as S.Schema<DescribeClientPropertiesRequest>,
+  output: __S(2243, __c140, 3) as any as S.Schema<DescribeClientPropertiesResult>,
   errors: [AccessDeniedException, InvalidParameterValuesException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeClientProperties",
@@ -3117,9 +4446,10 @@ export const describeConnectClientAddIns: API.OperationMethod<
   DescribeConnectClientAddInsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1136, __c71, 0) as any as S.Schema<DescribeConnectClientAddInsRequest>,
-  output: __S(1139, __c71, 3) as any as S.Schema<DescribeConnectClientAddInsResult>,
+  input: __S(2272, __c142, 0) as any as S.Schema<DescribeConnectClientAddInsRequest>,
+  output: __S(2275, __c142, 3) as any as S.Schema<DescribeConnectClientAddInsResult>,
   errors: [AccessDeniedException, InvalidParameterValuesException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeConnectClientAddIns",
@@ -3143,9 +4473,10 @@ export const describeConnectionAliases: API.OperationMethod<
   DescribeConnectionAliasesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c72, 0) as any as S.Schema<DescribeConnectionAliasesRequest>,
-  output: __S(1157, __c72, 5) as any as S.Schema<DescribeConnectionAliasesResult>,
+  input: __S(2288, __c143, 0) as any as S.Schema<DescribeConnectionAliasesRequest>,
+  output: __S(2293, __c143, 5) as any as S.Schema<DescribeConnectionAliasesResult>,
   errors: [AccessDeniedException, InvalidParameterValuesException, OperationNotSupportedException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeConnectionAliases",
@@ -3171,14 +4502,15 @@ export const describeConnectionAliasPermissions: API.OperationMethod<
   DescribeConnectionAliasPermissionsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c73, 0) as any as S.Schema<DescribeConnectionAliasPermissionsRequest>,
-  output: __S(1170, __c73, 2) as any as S.Schema<DescribeConnectionAliasPermissionsResult>,
+  input: __S(2304, __c144, 0) as any as S.Schema<DescribeConnectionAliasPermissionsRequest>,
+  output: __S(2306, __c144, 2) as any as S.Schema<DescribeConnectionAliasPermissionsResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
     OperationNotSupportedException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeConnectionAliasPermissions",
@@ -3199,9 +4531,10 @@ export const describeCustomWorkspaceImageImport: API.OperationMethod<
   DescribeCustomWorkspaceImageImportError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1200, __c75, 0) as any as S.Schema<DescribeCustomWorkspaceImageImportRequest>,
-  output: __S(1203, __c75, 3) as any as S.Schema<DescribeCustomWorkspaceImageImportResult>,
+  input: __S(2336, __c146, 0) as any as S.Schema<DescribeCustomWorkspaceImageImportRequest>,
+  output: __S(2339, __c146, 3) as any as S.Schema<DescribeCustomWorkspaceImageImportResult>,
   errors: [AccessDeniedException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeCustomWorkspaceImageImport",
@@ -3224,14 +4557,15 @@ export const describeImageAssociations: API.OperationMethod<
   DescribeImageAssociationsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c77, 0) as any as S.Schema<DescribeImageAssociationsRequest>,
-  output: __S(1235, __c77, 3) as any as S.Schema<DescribeImageAssociationsResult>,
+  input: __S(2368, __c148, 0) as any as S.Schema<DescribeImageAssociationsRequest>,
+  output: __S(2371, __c148, 3) as any as S.Schema<DescribeImageAssociationsResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
     OperationNotSupportedException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeImageAssociations",
@@ -3252,9 +4586,10 @@ export const describeIpGroups: API.OperationMethod<
   DescribeIpGroupsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c78, 0) as any as S.Schema<DescribeIpGroupsRequest>,
-  output: __S(1251, __c78, 3) as any as S.Schema<DescribeIpGroupsResult>,
+  input: __S(2384, __c149, 0) as any as S.Schema<DescribeIpGroupsRequest>,
+  output: __S(2387, __c149, 3) as any as S.Schema<DescribeIpGroupsResult>,
   errors: [AccessDeniedException, InvalidParameterValuesException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeIpGroups",
@@ -3272,9 +4607,10 @@ export const describeTags: API.OperationMethod<
   DescribeTagsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c79, 0) as any as S.Schema<DescribeTagsRequest>,
-  output: __S(1265, __c79, 1) as any as S.Schema<DescribeTagsResult>,
+  input: __S(2400, __c150, 0) as any as S.Schema<DescribeTagsRequest>,
+  output: __S(2401, __c150, 1) as any as S.Schema<DescribeTagsResult>,
   errors: [ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeTags",
@@ -3297,14 +4633,15 @@ export const describeWorkspaceAssociations: API.OperationMethod<
   DescribeWorkspaceAssociationsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c80, 0) as any as S.Schema<DescribeWorkspaceAssociationsRequest>,
-  output: __S(1281, __c80, 1) as any as S.Schema<DescribeWorkspaceAssociationsResult>,
+  input: __S(2416, __c151, 0) as any as S.Schema<DescribeWorkspaceAssociationsRequest>,
+  output: __S(2417, __c151, 1) as any as S.Schema<DescribeWorkspaceAssociationsResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
     OperationNotSupportedException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeWorkspaceAssociations",
@@ -3325,9 +4662,10 @@ export const describeWorkspaceBundles: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   WorkspaceBundle
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1296, __c81, 0) as any as S.Schema<DescribeWorkspaceBundlesRequest>,
-  output: __S(1298, __c81, 2) as any as S.Schema<DescribeWorkspaceBundlesResult>,
+  input: __S(2432, __c152, 0) as any as S.Schema<DescribeWorkspaceBundlesRequest>,
+  output: __S(2434, __c152, 2) as any as S.Schema<DescribeWorkspaceBundlesResult>,
   errors: [InvalidParameterValuesException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeWorkspaceBundles",
@@ -3347,9 +4685,10 @@ export const describeWorkspaceDirectories: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   WorkspaceDirectory
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1314, __c82, 2) as any as S.Schema<DescribeWorkspaceDirectoriesRequest>,
-  output: __S(1318, __c82, 6) as any as S.Schema<DescribeWorkspaceDirectoriesResult>,
+  input: __S(2450, __c153, 2) as any as S.Schema<DescribeWorkspaceDirectoriesRequest>,
+  output: __S(2454, __c153, 6) as any as S.Schema<DescribeWorkspaceDirectoriesResult>,
   errors: [InvalidParameterValuesException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeWorkspaceDirectories",
@@ -3372,9 +4711,10 @@ export const describeWorkspaceImagePermissions: API.OperationMethod<
   DescribeWorkspaceImagePermissionsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c90, 0) as any as S.Schema<DescribeWorkspaceImagePermissionsRequest>,
-  output: __S(1443, __c90, 3) as any as S.Schema<DescribeWorkspaceImagePermissionsResult>,
+  input: __S(2576, __c161, 0) as any as S.Schema<DescribeWorkspaceImagePermissionsRequest>,
+  output: __S(2579, __c161, 3) as any as S.Schema<DescribeWorkspaceImagePermissionsResult>,
   errors: [AccessDeniedException, InvalidParameterValuesException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeWorkspaceImagePermissions",
@@ -3393,9 +4733,10 @@ export const describeWorkspaceImages: API.OperationMethod<
   DescribeWorkspaceImagesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1456, __c91, 0) as any as S.Schema<DescribeWorkspaceImagesRequest>,
-  output: __S(1460, __c91, 4) as any as S.Schema<DescribeWorkspaceImagesResult>,
+  input: __S(2592, __c162, 0) as any as S.Schema<DescribeWorkspaceImagesRequest>,
+  output: __S(2596, __c162, 4) as any as S.Schema<DescribeWorkspaceImagesResult>,
   errors: [AccessDeniedException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeWorkspaceImages",
@@ -3420,9 +4761,10 @@ export const describeWorkspaces: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   Workspace
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1472, __c92, 0) as any as S.Schema<DescribeWorkspacesRequest>,
-  output: __S(1473, __c92, 1) as any as S.Schema<DescribeWorkspacesResult>,
+  input: __S(2608, __c163, 0) as any as S.Schema<DescribeWorkspacesRequest>,
+  output: __S(2609, __c163, 1) as any as S.Schema<DescribeWorkspacesResult>,
   errors: [InvalidParameterValuesException, ResourceUnavailableException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeWorkspaces",
@@ -3448,9 +4790,10 @@ export const describeWorkspacesConnectionStatus: API.OperationMethod<
   DescribeWorkspacesConnectionStatusError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1488, __c93, 0) as any as S.Schema<DescribeWorkspacesConnectionStatusRequest>,
-  output: __S(1491, __c93, 3) as any as S.Schema<DescribeWorkspacesConnectionStatusResult>,
+  input: __S(2624, __c164, 0) as any as S.Schema<DescribeWorkspacesConnectionStatusRequest>,
+  output: __S(2627, __c164, 3) as any as S.Schema<DescribeWorkspacesConnectionStatusResult>,
   errors: [InvalidParameterValuesException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeWorkspacesConnectionStatus",
@@ -3472,9 +4815,10 @@ export const describeWorkspaceSnapshots: API.OperationMethod<
   DescribeWorkspaceSnapshotsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c94, 0) as any as S.Schema<DescribeWorkspaceSnapshotsRequest>,
-  output: __S(1507, __c94, 3) as any as S.Schema<DescribeWorkspaceSnapshotsResult>,
+  input: __S(2640, __c165, 0) as any as S.Schema<DescribeWorkspaceSnapshotsRequest>,
+  output: __S(2643, __c165, 3) as any as S.Schema<DescribeWorkspaceSnapshotsResult>,
   errors: [AccessDeniedException, InvalidParameterValuesException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeWorkspaceSnapshots",
@@ -3500,9 +4844,10 @@ export const describeWorkspacesPools: API.OperationMethod<
   DescribeWorkspacesPoolsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1522, __c95, 2) as any as S.Schema<DescribeWorkspacesPoolsRequest>,
-  output: __S(1524, __c95, 4) as any as S.Schema<DescribeWorkspacesPoolsResult>,
+  input: __S(2658, __c166, 2) as any as S.Schema<DescribeWorkspacesPoolsRequest>,
+  output: __S(2660, __c166, 4) as any as S.Schema<DescribeWorkspacesPoolsResult>,
   errors: [AccessDeniedException, InvalidParameterValuesException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeWorkspacesPools",
@@ -3528,14 +4873,41 @@ export const describeWorkspacesPoolSessions: API.OperationMethod<
   DescribeWorkspacesPoolSessionsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c96, 0) as any as S.Schema<DescribeWorkspacesPoolSessionsRequest>,
-  output: __S(1540, __c96, 4) as any as S.Schema<DescribeWorkspacesPoolSessionsResult>,
+  input: __S(2672, __c167, 0) as any as S.Schema<DescribeWorkspacesPoolSessionsRequest>,
+  output: __S(2676, __c167, 4) as any as S.Schema<DescribeWorkspacesPoolSessionsResult>,
   errors: [AccessDeniedException, InvalidParameterValuesException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeWorkspacesPoolSessions",
   telemetry: TELEMETRY,
   span: "DescribeWorkspacesPoolSessions",
+}));
+
+export type DisassociateAccountModelsError =
+  | AccessDeniedException
+  | ConflictException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Removes models from your account's model list. The operation ignores models that aren't on the list. WorkSpaces and persona configurations that use a removed model continue to reference it in their configuration, but the service blocks requests to the model. Your account must keep at least one model. If the request would remove the last model, the operation returns `ValidationException`.
+ */
+export const disassociateAccountModels: API.OperationMethod<
+  DisassociateAccountModelsRequest & RegionInput,
+  DisassociateAccountModelsResult,
+  DisassociateAccountModelsError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2688, __c168, 0) as any as S.Schema<DisassociateAccountModelsRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<DisassociateAccountModelsResult>,
+  errors: [AccessDeniedException, ConflictException, ThrottlingException, ValidationException],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "DisassociateAccountModels",
+  telemetry: TELEMETRY,
+  span: "DisassociateAccountModels",
 }));
 
 export type DisassociateConnectionAliasError =
@@ -3561,8 +4933,8 @@ export const disassociateConnectionAlias: API.OperationMethod<
   DisassociateConnectionAliasError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1552, __c97, 0) as any as S.Schema<DisassociateConnectionAliasRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<DisassociateConnectionAliasResult>,
+  input: __S(2704, __c169, 0) as any as S.Schema<DisassociateConnectionAliasRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<DisassociateConnectionAliasResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
@@ -3570,6 +4942,7 @@ export const disassociateConnectionAlias: API.OperationMethod<
     OperationNotSupportedException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisassociateConnectionAlias",
@@ -3593,8 +4966,8 @@ export const disassociateIpGroups: API.OperationMethod<
   DisassociateIpGroupsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c98, 0) as any as S.Schema<DisassociateIpGroupsRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<DisassociateIpGroupsResult>,
+  input: __S(0, __c0, 0) as any as S.Schema<DisassociateIpGroupsRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<DisassociateIpGroupsResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
@@ -3602,11 +4975,78 @@ export const disassociateIpGroups: API.OperationMethod<
     OperationNotSupportedException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisassociateIpGroups",
   telemetry: TELEMETRY,
   span: "DisassociateIpGroups",
+}));
+
+export type DisassociateWorkspaceAgenticConnectorsError =
+  | AccessDeniedException
+  | ConflictException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Disassociates agentic connectors from the specified WorkSpace. The operation ignores connectors that aren't associated with the WorkSpace. If the WorkSpace is in a state that doesn't allow the change, the operation returns `ConflictException`.
+ */
+export const disassociateWorkspaceAgenticConnectors: API.OperationMethod<
+  DisassociateWorkspaceAgenticConnectorsRequest & RegionInput,
+  DisassociateWorkspaceAgenticConnectorsResult,
+  DisassociateWorkspaceAgenticConnectorsError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(16, __c1, 0) as any as S.Schema<DisassociateWorkspaceAgenticConnectorsRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<DisassociateWorkspaceAgenticConnectorsResult>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "DisassociateWorkspaceAgenticConnectors",
+  telemetry: TELEMETRY,
+  span: "DisassociateWorkspaceAgenticConnectors",
+}));
+
+export type DisassociateWorkspaceAgenticContextsError =
+  | AccessDeniedException
+  | ConflictException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Disassociates agentic contexts from the specified WorkSpace. The operation ignores contexts that aren't associated with the WorkSpace. If the WorkSpace is in a state that doesn't allow the change, the operation returns `ConflictException`.
+ */
+export const disassociateWorkspaceAgenticContexts: API.OperationMethod<
+  DisassociateWorkspaceAgenticContextsRequest & RegionInput,
+  DisassociateWorkspaceAgenticContextsResult,
+  DisassociateWorkspaceAgenticContextsError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c2, 0) as any as S.Schema<DisassociateWorkspaceAgenticContextsRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<DisassociateWorkspaceAgenticContextsResult>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "DisassociateWorkspaceAgenticContexts",
+  telemetry: TELEMETRY,
+  span: "DisassociateWorkspaceAgenticContexts",
 }));
 
 export type DisassociateWorkspaceApplicationError =
@@ -3625,8 +5065,8 @@ export const disassociateWorkspaceApplication: API.OperationMethod<
   DisassociateWorkspaceApplicationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1584, __c99, 0) as any as S.Schema<DisassociateWorkspaceApplicationRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<DisassociateWorkspaceApplicationResult>,
+  input: __S(48, __c3, 0) as any as S.Schema<DisassociateWorkspaceApplicationRequest>,
+  output: __S(1152, __c72, 0) as any as S.Schema<DisassociateWorkspaceApplicationResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
@@ -3634,11 +5074,45 @@ export const disassociateWorkspaceApplication: API.OperationMethod<
     ResourceInUseException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisassociateWorkspaceApplication",
   telemetry: TELEMETRY,
   span: "DisassociateWorkspaceApplication",
+}));
+
+export type DisassociateWorkspaceModelsError =
+  | AccessDeniedException
+  | ConflictException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Disassociates models from the specified WorkSpace. The operation ignores models that aren't associated with the WorkSpace. A WorkSpace must keep at least one model. If the request would remove the last model, the operation returns `ValidationException`. If the WorkSpace is in a state that doesn't allow the change, the operation returns `ConflictException`.
+ */
+export const disassociateWorkspaceModels: API.OperationMethod<
+  DisassociateWorkspaceModelsRequest & RegionInput,
+  DisassociateWorkspaceModelsResult,
+  DisassociateWorkspaceModelsError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(64, __c4, 0) as any as S.Schema<DisassociateWorkspaceModelsRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<DisassociateWorkspaceModelsResult>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "DisassociateWorkspaceModels",
+  telemetry: TELEMETRY,
+  span: "DisassociateWorkspaceModels",
 }));
 
 export type GetAccountLinkError =
@@ -3656,19 +5130,106 @@ export const getAccountLink: API.OperationMethod<
   GetAccountLinkError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c100, 0) as any as S.Schema<GetAccountLinkRequest>,
-  output: __S(272, __c17, 0) as any as S.Schema<GetAccountLinkResult>,
+  input: __S(80, __c5, 0) as any as S.Schema<GetAccountLinkRequest>,
+  output: __S(992, __c62, 0) as any as S.Schema<GetAccountLinkResult>,
   errors: [
     AccessDeniedException,
     InternalServerException,
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAccountLink",
   telemetry: TELEMETRY,
   span: "GetAccountLink",
+}));
+
+export type GetAgenticAccountSetupError =
+  | AccessDeniedException
+  | ThrottlingException
+  | CommonErrors;
+/**
+ * Describes the agentic setup of your account in the current Region. If you haven't set up your account, the status is `NOT_SET_UP`.
+ */
+export const getAgenticAccountSetup: API.OperationMethod<
+  GetAgenticAccountSetupRequest & RegionInput,
+  GetAgenticAccountSetupResult,
+  GetAgenticAccountSetupError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(96, __c6, 0) as any as S.Schema<GetAgenticAccountSetupRequest>,
+  output: __S(128, __c8, 0) as any as S.Schema<GetAgenticAccountSetupResult>,
+  errors: [AccessDeniedException, ThrottlingException],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "GetAgenticAccountSetup",
+  telemetry: TELEMETRY,
+  span: "GetAgenticAccountSetup",
+}));
+
+export type GetAgenticContextError =
+  | AccessDeniedException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Describes an agentic context, including its body.
+ */
+export const getAgenticContext: API.OperationMethod<
+  GetAgenticContextRequest & RegionInput,
+  GetAgenticContextResult,
+  GetAgenticContextError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(144, __c9, 0) as any as S.Schema<GetAgenticContextRequest>,
+  output: __S(146, __c9, 2) as any as S.Schema<GetAgenticContextResult>,
+  errors: [
+    AccessDeniedException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "GetAgenticContext",
+  telemetry: TELEMETRY,
+  span: "GetAgenticContext",
+}));
+
+export type GetAgenticWorkspaceConfigurationError =
+  | AccessDeniedException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Describes the agentic configuration of the specified WorkSpace, including its models, agent runtime, connectors, contexts, enforced policies, and agent health.
+ */
+export const getAgenticWorkspaceConfiguration: API.OperationMethod<
+  GetAgenticWorkspaceConfigurationRequest & RegionInput,
+  GetAgenticWorkspaceConfigurationResult,
+  GetAgenticWorkspaceConfigurationError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(160, __c10, 0) as any as S.Schema<GetAgenticWorkspaceConfigurationRequest>,
+  output: __S(165, __c10, 5) as any as S.Schema<GetAgenticWorkspaceConfigurationResult>,
+  errors: [
+    AccessDeniedException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "GetAgenticWorkspaceConfiguration",
+  telemetry: TELEMETRY,
+  span: "GetAgenticWorkspaceConfiguration",
 }));
 
 export type ImportClientBrandingError =
@@ -3706,14 +5267,15 @@ export const importClientBranding: API.OperationMethod<
   ImportClientBrandingError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1618, __c101, 2) as any as S.Schema<ImportClientBrandingRequest>,
-  output: __S(1091, __c68, 3) as any as S.Schema<ImportClientBrandingResult>,
+  input: __S(178, __c11, 2) as any as S.Schema<ImportClientBrandingRequest>,
+  output: __S(2227, __c139, 3) as any as S.Schema<ImportClientBrandingResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
     ResourceLimitExceededException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ImportClientBranding",
@@ -3742,8 +5304,8 @@ export const importCustomWorkspaceImage: API.OperationMethod<
   ImportCustomWorkspaceImageError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c102, 0) as any as S.Schema<ImportCustomWorkspaceImageRequest>,
-  output: __S(1633, __c102, 1) as any as S.Schema<ImportCustomWorkspaceImageResult>,
+  input: __S(192, __c12, 0) as any as S.Schema<ImportCustomWorkspaceImageRequest>,
+  output: __S(193, __c12, 1) as any as S.Schema<ImportCustomWorkspaceImageResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
@@ -3752,6 +5314,7 @@ export const importCustomWorkspaceImage: API.OperationMethod<
     ResourceLimitExceededException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ImportCustomWorkspaceImage",
@@ -3780,8 +5343,8 @@ export const importWorkspaceImage: API.OperationMethod<
   ImportWorkspaceImageError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1648, __c103, 0) as any as S.Schema<ImportWorkspaceImageRequest>,
-  output: __S(480, __c30, 0) as any as S.Schema<ImportWorkspaceImageResult>,
+  input: __S(208, __c13, 0) as any as S.Schema<ImportWorkspaceImageRequest>,
+  output: __S(1472, __c92, 0) as any as S.Schema<ImportWorkspaceImageResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
@@ -3790,6 +5353,7 @@ export const importWorkspaceImage: API.OperationMethod<
     ResourceLimitExceededException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ImportWorkspaceImage",
@@ -3812,9 +5376,10 @@ export const listAccountLinks: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AccountLink
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1664, __c104, 0) as any as S.Schema<ListAccountLinksRequest>,
-  output: __S(1666, __c104, 2) as any as S.Schema<ListAccountLinksResult>,
+  input: __S(224, __c14, 0) as any as S.Schema<ListAccountLinksRequest>,
+  output: __S(226, __c14, 2) as any as S.Schema<ListAccountLinksResult>,
   errors: [AccessDeniedException, InternalServerException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAccountLinks",
@@ -3826,6 +5391,166 @@ export const listAccountLinks: API.PaginatedOperationMethod<
   } as const,
   telemetry: TELEMETRY,
   span: "ListAccountLinks",
+})) as any;
+
+export type ListAccountModelsError =
+  | AccessDeniedException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Lists the models on your account's model list, sorted by model ID. This operation is paginated. To get the next page, pass the `NextToken` from the previous response.
+ */
+export const listAccountModels: API.PaginatedOperationMethod<
+  ListAccountModelsRequest & RegionInput,
+  ListAccountModelsResult,
+  ListAccountModelsError,
+  Credentials | HttpClient.HttpClient,
+  AccountModel
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(240, __c15, 0) as any as S.Schema<ListAccountModelsRequest>,
+  output: __S(243, __c15, 3) as any as S.Schema<ListAccountModelsResult>,
+  errors: [AccessDeniedException, ThrottlingException, ValidationException],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "ListAccountModels",
+  pagination: {
+    inputToken: "NextToken",
+    outputToken: "NextToken",
+    items: "Models",
+    pageSize: "MaxResults",
+  } as const,
+  telemetry: TELEMETRY,
+  span: "ListAccountModels",
+})) as any;
+
+export type ListAgentEnforcedPoliciesError =
+  | AccessDeniedException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Lists the agent-enforced policies that you can use, including policies that Amazon owns. This operation is paginated. To get the next page, pass the `NextToken` from the previous response.
+ */
+export const listAgentEnforcedPolicies: API.PaginatedOperationMethod<
+  ListAgentEnforcedPoliciesRequest & RegionInput,
+  ListAgentEnforcedPoliciesResult,
+  ListAgentEnforcedPoliciesError,
+  Credentials | HttpClient.HttpClient,
+  AgentEnforcedPolicyListSummary
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(256, __c16, 0) as any as S.Schema<ListAgentEnforcedPoliciesRequest>,
+  output: __S(274, __c17, 2) as any as S.Schema<ListAgentEnforcedPoliciesResult>,
+  errors: [AccessDeniedException, ThrottlingException, ValidationException],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "ListAgentEnforcedPolicies",
+  pagination: {
+    inputToken: "NextToken",
+    outputToken: "NextToken",
+    items: "PolicySummaries",
+    pageSize: "MaxResults",
+  } as const,
+  telemetry: TELEMETRY,
+  span: "ListAgentEnforcedPolicies",
+})) as any;
+
+export type ListAgenticConnectorsError =
+  | AccessDeniedException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Lists the agentic connectors available to your account, with their activation status. This operation is paginated. To get the next page, pass the `NextToken` from the previous response.
+ */
+export const listAgenticConnectors: API.PaginatedOperationMethod<
+  ListAgenticConnectorsRequest & RegionInput,
+  ListAgenticConnectorsResult,
+  ListAgenticConnectorsError,
+  Credentials | HttpClient.HttpClient,
+  AgenticConnectorSummary
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(288, __c18, 0) as any as S.Schema<ListAgenticConnectorsRequest>,
+  output: __S(291, __c18, 3) as any as S.Schema<ListAgenticConnectorsResult>,
+  errors: [AccessDeniedException, ThrottlingException, ValidationException],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "ListAgenticConnectors",
+  pagination: {
+    inputToken: "NextToken",
+    outputToken: "NextToken",
+    items: "AgenticConnectorSummaries",
+    pageSize: "MaxResults",
+  } as const,
+  telemetry: TELEMETRY,
+  span: "ListAgenticConnectors",
+})) as any;
+
+export type ListAgenticContextsError =
+  | AccessDeniedException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Lists the agentic contexts in your account. This operation is paginated. To get the next page, pass the `NextToken` from the previous response.
+ */
+export const listAgenticContexts: API.PaginatedOperationMethod<
+  ListAgenticContextsRequest & RegionInput,
+  ListAgenticContextsResult,
+  ListAgenticContextsError,
+  Credentials | HttpClient.HttpClient,
+  AgenticContextSummary
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(304, __c19, 0) as any as S.Schema<ListAgenticContextsRequest>,
+  output: __S(307, __c19, 3) as any as S.Schema<ListAgenticContextsResult>,
+  errors: [AccessDeniedException, ThrottlingException, ValidationException],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "ListAgenticContexts",
+  pagination: {
+    inputToken: "NextToken",
+    outputToken: "NextToken",
+    items: "AgenticContextSummaries",
+    pageSize: "MaxResults",
+  } as const,
+  telemetry: TELEMETRY,
+  span: "ListAgenticContexts",
+})) as any;
+
+export type ListAgenticPersonaConfigurationsError =
+  | AccessDeniedException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Lists the agentic persona configurations in your account. This operation is paginated. To get the next page, pass the `NextToken` from the previous response.
+ */
+export const listAgenticPersonaConfigurations: API.PaginatedOperationMethod<
+  ListAgenticPersonaConfigurationsRequest & RegionInput,
+  ListAgenticPersonaConfigurationsResult,
+  ListAgenticPersonaConfigurationsError,
+  Credentials | HttpClient.HttpClient,
+  AgenticPersonaConfigurationSummary
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(320, __c20, 0) as any as S.Schema<ListAgenticPersonaConfigurationsRequest>,
+  output: __S(323, __c20, 3) as any as S.Schema<ListAgenticPersonaConfigurationsResult>,
+  errors: [AccessDeniedException, ThrottlingException, ValidationException],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "ListAgenticPersonaConfigurations",
+  pagination: {
+    inputToken: "NextToken",
+    outputToken: "NextToken",
+    items: "AgenticPersonaConfigurationSummaries",
+    pageSize: "MaxResults",
+  } as const,
+  telemetry: TELEMETRY,
+  span: "ListAgenticPersonaConfigurations",
 })) as any;
 
 export type ListAvailableManagementCidrRangesError =
@@ -3850,15 +5575,80 @@ export const listAvailableManagementCidrRanges: API.OperationMethod<
   ListAvailableManagementCidrRangesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1680, __c105, 0) as any as S.Schema<ListAvailableManagementCidrRangesRequest>,
-  output: __S(1681, __c105, 1) as any as S.Schema<ListAvailableManagementCidrRangesResult>,
+  input: __S(336, __c21, 0) as any as S.Schema<ListAvailableManagementCidrRangesRequest>,
+  output: __S(337, __c21, 1) as any as S.Schema<ListAvailableManagementCidrRangesResult>,
   errors: [AccessDeniedException, InvalidParameterValuesException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAvailableManagementCidrRanges",
   telemetry: TELEMETRY,
   span: "ListAvailableManagementCidrRanges",
 }));
+
+export type ListSupportedModelsError =
+  | AccessDeniedException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Lists the models that you can add to your account's model list, sorted by model ID. This operation is paginated. To get the next page, pass the `NextToken` from the previous response.
+ */
+export const listSupportedModels: API.PaginatedOperationMethod<
+  ListSupportedModelsRequest & RegionInput,
+  ListSupportedModelsResult,
+  ListSupportedModelsError,
+  Credentials | HttpClient.HttpClient,
+  ModelSummary
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(352, __c22, 0) as any as S.Schema<ListSupportedModelsRequest>,
+  output: __S(353, __c22, 1) as any as S.Schema<ListSupportedModelsResult>,
+  errors: [AccessDeniedException, ThrottlingException, ValidationException],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "ListSupportedModels",
+  pagination: {
+    inputToken: "NextToken",
+    outputToken: "NextToken",
+    items: "ModelSummaries",
+    pageSize: "MaxResults",
+  } as const,
+  telemetry: TELEMETRY,
+  span: "ListSupportedModels",
+})) as any;
+
+export type ListWorkspaceEnforcedPoliciesError =
+  | AccessDeniedException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Lists the WorkSpace-enforced policies that you can use, including policies that Amazon owns. This operation is paginated. To get the next page, pass the `NextToken` from the previous response.
+ */
+export const listWorkspaceEnforcedPolicies: API.PaginatedOperationMethod<
+  ListWorkspaceEnforcedPoliciesRequest & RegionInput,
+  ListWorkspaceEnforcedPoliciesResult,
+  ListWorkspaceEnforcedPoliciesError,
+  Credentials | HttpClient.HttpClient,
+  WorkspaceEnforcedPolicyListSummary
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(368, __c23, 0) as any as S.Schema<ListWorkspaceEnforcedPoliciesRequest>,
+  output: __S(274, __c17, 2) as any as S.Schema<ListWorkspaceEnforcedPoliciesResult>,
+  errors: [AccessDeniedException, ThrottlingException, ValidationException],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "ListWorkspaceEnforcedPolicies",
+  pagination: {
+    inputToken: "NextToken",
+    outputToken: "NextToken",
+    items: "PolicySummaries",
+    pageSize: "MaxResults",
+  } as const,
+  telemetry: TELEMETRY,
+  span: "ListWorkspaceEnforcedPolicies",
+})) as any;
 
 export type MigrateWorkspaceError =
   | AccessDeniedException
@@ -3892,8 +5682,8 @@ export const migrateWorkspace: API.OperationMethod<
   MigrateWorkspaceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c106, 0) as any as S.Schema<MigrateWorkspaceRequest>,
-  output: __S(1697, __c106, 1) as any as S.Schema<MigrateWorkspaceResult>,
+  input: __S(384, __c24, 0) as any as S.Schema<MigrateWorkspaceRequest>,
+  output: __S(385, __c24, 1) as any as S.Schema<MigrateWorkspaceResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
@@ -3902,6 +5692,7 @@ export const migrateWorkspace: API.OperationMethod<
     ResourceNotFoundException,
     ResourceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "MigrateWorkspace",
@@ -3926,8 +5717,8 @@ export const modifyAccount: API.OperationMethod<
   ModifyAccountError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1712, __c107, 0) as any as S.Schema<ModifyAccountRequest>,
-  output: __S(1713, __c107, 1) as any as S.Schema<ModifyAccountResult>,
+  input: __S(400, __c25, 0) as any as S.Schema<ModifyAccountRequest>,
+  output: __S(401, __c25, 1) as any as S.Schema<ModifyAccountResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
@@ -3935,6 +5726,7 @@ export const modifyAccount: API.OperationMethod<
     ResourceNotFoundException,
     ResourceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ModifyAccount",
@@ -3958,14 +5750,15 @@ export const modifyCertificateBasedAuthProperties: API.OperationMethod<
   ModifyCertificateBasedAuthPropertiesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c108, 0) as any as S.Schema<ModifyCertificateBasedAuthPropertiesRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<ModifyCertificateBasedAuthPropertiesResult>,
+  input: __S(416, __c26, 0) as any as S.Schema<ModifyCertificateBasedAuthPropertiesRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<ModifyCertificateBasedAuthPropertiesResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
     OperationNotSupportedException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ModifyCertificateBasedAuthProperties",
@@ -3988,14 +5781,15 @@ export const modifyClientProperties: API.OperationMethod<
   ModifyClientPropertiesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1744, __c109, 0) as any as S.Schema<ModifyClientPropertiesRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<ModifyClientPropertiesResult>,
+  input: __S(432, __c27, 0) as any as S.Schema<ModifyClientPropertiesRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<ModifyClientPropertiesResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
     OperationNotSupportedException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ModifyClientProperties",
@@ -4018,9 +5812,10 @@ export const modifyEndpointEncryptionMode: API.OperationMethod<
   ModifyEndpointEncryptionModeError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c110, 0) as any as S.Schema<ModifyEndpointEncryptionModeRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<ModifyEndpointEncryptionModeResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<ModifyEndpointEncryptionModeRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<ModifyEndpointEncryptionModeResponse>,
   errors: [AccessDeniedException, OperationNotSupportedException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ModifyEndpointEncryptionMode",
@@ -4045,14 +5840,15 @@ export const modifySamlProperties: API.OperationMethod<
   ModifySamlPropertiesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1776, __c111, 0) as any as S.Schema<ModifySamlPropertiesRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<ModifySamlPropertiesResult>,
+  input: __S(464, __c29, 0) as any as S.Schema<ModifySamlPropertiesRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<ModifySamlPropertiesResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
     OperationNotSupportedException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ModifySamlProperties",
@@ -4076,14 +5872,15 @@ export const modifySelfservicePermissions: API.OperationMethod<
   ModifySelfservicePermissionsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c112, 0) as any as S.Schema<ModifySelfservicePermissionsRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<ModifySelfservicePermissionsResult>,
+  input: __S(480, __c30, 0) as any as S.Schema<ModifySelfservicePermissionsRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<ModifySelfservicePermissionsResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
     OperationNotSupportedException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ModifySelfservicePermissions",
@@ -4106,14 +5903,15 @@ export const modifyStreamingProperties: API.OperationMethod<
   ModifyStreamingPropertiesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1808, __c113, 0) as any as S.Schema<ModifyStreamingPropertiesRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<ModifyStreamingPropertiesResult>,
+  input: __S(496, __c31, 0) as any as S.Schema<ModifyStreamingPropertiesRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<ModifyStreamingPropertiesResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
     OperationNotSupportedException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ModifyStreamingProperties",
@@ -4139,8 +5937,8 @@ export const modifyWorkspaceAccessProperties: API.OperationMethod<
   ModifyWorkspaceAccessPropertiesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c114, 0) as any as S.Schema<ModifyWorkspaceAccessPropertiesRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<ModifyWorkspaceAccessPropertiesResult>,
+  input: __S(512, __c32, 0) as any as S.Schema<ModifyWorkspaceAccessPropertiesRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<ModifyWorkspaceAccessPropertiesResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterCombinationException,
@@ -4148,6 +5946,7 @@ export const modifyWorkspaceAccessProperties: API.OperationMethod<
     OperationNotSupportedException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ModifyWorkspaceAccessProperties",
@@ -4170,14 +5969,15 @@ export const modifyWorkspaceCreationProperties: API.OperationMethod<
   ModifyWorkspaceCreationPropertiesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1840, __c115, 0) as any as S.Schema<ModifyWorkspaceCreationPropertiesRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<ModifyWorkspaceCreationPropertiesResult>,
+  input: __S(528, __c33, 0) as any as S.Schema<ModifyWorkspaceCreationPropertiesRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<ModifyWorkspaceCreationPropertiesResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
     OperationNotSupportedException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ModifyWorkspaceCreationProperties",
@@ -4209,8 +6009,8 @@ export const modifyWorkspaceProperties: API.OperationMethod<
   ModifyWorkspacePropertiesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c116, 0) as any as S.Schema<ModifyWorkspacePropertiesRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<ModifyWorkspacePropertiesResult>,
+  input: __S(544, __c34, 0) as any as S.Schema<ModifyWorkspacePropertiesRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<ModifyWorkspacePropertiesResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
@@ -4220,6 +6020,7 @@ export const modifyWorkspaceProperties: API.OperationMethod<
     ResourceUnavailableException,
     UnsupportedWorkspaceConfigurationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ModifyWorkspaceProperties",
@@ -4248,14 +6049,15 @@ export const modifyWorkspaceState: API.OperationMethod<
   ModifyWorkspaceStateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1872, __c117, 0) as any as S.Schema<ModifyWorkspaceStateRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<ModifyWorkspaceStateResult>,
+  input: __S(560, __c35, 0) as any as S.Schema<ModifyWorkspaceStateRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<ModifyWorkspaceStateResult>,
   errors: [
     InvalidParameterValuesException,
     InvalidResourceStateException,
     OperationNotSupportedException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ModifyWorkspaceState",
@@ -4279,9 +6081,10 @@ export const rebootWorkspaces: API.OperationMethod<
   RebootWorkspacesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c118, 0) as any as S.Schema<RebootWorkspacesRequest>,
-  output: __S(1906, __c119, 2) as any as S.Schema<RebootWorkspacesResult>,
+  input: __S(576, __c36, 0) as any as S.Schema<RebootWorkspacesRequest>,
+  output: __S(594, __c37, 2) as any as S.Schema<RebootWorkspacesResult>,
   errors: [OperationNotSupportedException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RebootWorkspaces",
@@ -4310,9 +6113,10 @@ export const rebuildWorkspaces: API.OperationMethod<
   RebuildWorkspacesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1936, __c121, 0) as any as S.Schema<RebuildWorkspacesRequest>,
-  output: __S(1906, __c119, 2) as any as S.Schema<RebuildWorkspacesResult>,
+  input: __S(624, __c39, 0) as any as S.Schema<RebuildWorkspacesRequest>,
+  output: __S(594, __c37, 2) as any as S.Schema<RebuildWorkspacesResult>,
   errors: [OperationNotSupportedException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RebuildWorkspaces",
@@ -4344,8 +6148,8 @@ export const registerWorkspaceDirectory: API.OperationMethod<
   RegisterWorkspaceDirectoryError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c122, 0) as any as S.Schema<RegisterWorkspaceDirectoryRequest>,
-  output: __S(1953, __c122, 1) as any as S.Schema<RegisterWorkspaceDirectoryResult>,
+  input: __S(640, __c40, 0) as any as S.Schema<RegisterWorkspaceDirectoryRequest>,
+  output: __S(641, __c40, 1) as any as S.Schema<RegisterWorkspaceDirectoryResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
@@ -4357,6 +6161,7 @@ export const registerWorkspaceDirectory: API.OperationMethod<
     UnsupportedNetworkConfigurationException,
     WorkspacesDefaultRoleNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RegisterWorkspaceDirectory",
@@ -4380,8 +6185,8 @@ export const rejectAccountLinkInvitation: API.OperationMethod<
   RejectAccountLinkInvitationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1968, __c123, 0) as any as S.Schema<RejectAccountLinkInvitationRequest>,
-  output: __S(272, __c17, 0) as any as S.Schema<RejectAccountLinkInvitationResult>,
+  input: __S(656, __c41, 0) as any as S.Schema<RejectAccountLinkInvitationRequest>,
+  output: __S(992, __c62, 0) as any as S.Schema<RejectAccountLinkInvitationResult>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -4389,6 +6194,7 @@ export const rejectAccountLinkInvitation: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RejectAccountLinkInvitation",
@@ -4421,14 +6227,15 @@ export const restoreWorkspace: API.OperationMethod<
   RestoreWorkspaceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c124, 0) as any as S.Schema<RestoreWorkspaceRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<RestoreWorkspaceResult>,
+  input: __S(672, __c42, 0) as any as S.Schema<RestoreWorkspaceRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<RestoreWorkspaceResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
     OperationNotSupportedException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RestoreWorkspace",
@@ -4451,19 +6258,45 @@ export const revokeIpRules: API.OperationMethod<
   RevokeIpRulesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<RevokeIpRulesRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<RevokeIpRulesResult>,
+  input: __S(688, __c43, 0) as any as S.Schema<RevokeIpRulesRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<RevokeIpRulesResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
     InvalidResourceStateException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RevokeIpRules",
   telemetry: TELEMETRY,
   span: "RevokeIpRules",
+}));
+
+export type StartAgenticAccountSetupError =
+  | AccessDeniedException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Starts setting up Agentic WorkSpaces for your account in the current Region. Setup is asynchronous. To track its progress, call `GetAgenticAccountSetup`. If setup fails, this operation doesn't return an error. Instead, `GetAgenticAccountSetup` returns the `SETUP_FAILED` status.
+ */
+export const startAgenticAccountSetup: API.OperationMethod<
+  StartAgenticAccountSetupRequest & RegionInput,
+  StartAgenticAccountSetupResult,
+  StartAgenticAccountSetupError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(704, __c44, 0) as any as S.Schema<StartAgenticAccountSetupRequest>,
+  output: __S(128, __c8, 0) as any as S.Schema<StartAgenticAccountSetupResult>,
+  errors: [AccessDeniedException, ThrottlingException, ValidationException],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "StartAgenticAccountSetup",
+  telemetry: TELEMETRY,
+  span: "StartAgenticAccountSetup",
 }));
 
 export type StartWorkspacesError = CommonErrors;
@@ -4479,9 +6312,10 @@ export const startWorkspaces: API.OperationMethod<
   StartWorkspacesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<StartWorkspacesRequest>,
-  output: __S(1906, __c119, 2) as any as S.Schema<StartWorkspacesResult>,
+  input: __S(720, __c45, 0) as any as S.Schema<StartWorkspacesRequest>,
+  output: __S(594, __c37, 2) as any as S.Schema<StartWorkspacesResult>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartWorkspaces",
@@ -4514,8 +6348,8 @@ export const startWorkspacesPool: API.OperationMethod<
   StartWorkspacesPoolError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<StartWorkspacesPoolRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<StartWorkspacesPoolResult>,
+  input: __S(752, __c47, 0) as any as S.Schema<StartWorkspacesPoolRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<StartWorkspacesPoolResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
@@ -4525,6 +6359,7 @@ export const startWorkspacesPool: API.OperationMethod<
     ResourceLimitExceededException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartWorkspacesPool",
@@ -4546,9 +6381,10 @@ export const stopWorkspaces: API.OperationMethod<
   StopWorkspacesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<StopWorkspacesRequest>,
-  output: __S(1906, __c119, 2) as any as S.Schema<StopWorkspacesResult>,
+  input: __S(768, __c48, 0) as any as S.Schema<StopWorkspacesRequest>,
+  output: __S(594, __c37, 2) as any as S.Schema<StopWorkspacesResult>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StopWorkspaces",
@@ -4579,8 +6415,8 @@ export const stopWorkspacesPool: API.OperationMethod<
   StopWorkspacesPoolError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<StopWorkspacesPoolRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<StopWorkspacesPoolResult>,
+  input: __S(784, __c49, 0) as any as S.Schema<StopWorkspacesPoolRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<StopWorkspacesPoolResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
@@ -4588,6 +6424,7 @@ export const stopWorkspacesPool: API.OperationMethod<
     OperationInProgressException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StopWorkspacesPool",
@@ -4630,9 +6467,10 @@ export const terminateWorkspaces: API.OperationMethod<
   TerminateWorkspacesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<TerminateWorkspacesRequest>,
-  output: __S(1906, __c119, 2) as any as S.Schema<TerminateWorkspacesResult>,
+  input: __S(800, __c50, 0) as any as S.Schema<TerminateWorkspacesRequest>,
+  output: __S(594, __c37, 2) as any as S.Schema<TerminateWorkspacesResult>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TerminateWorkspaces",
@@ -4660,8 +6498,8 @@ export const terminateWorkspacesPool: API.OperationMethod<
   TerminateWorkspacesPoolError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<TerminateWorkspacesPoolRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<TerminateWorkspacesPoolResult>,
+  input: __S(816, __c51, 0) as any as S.Schema<TerminateWorkspacesPoolRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<TerminateWorkspacesPoolResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
@@ -4669,6 +6507,7 @@ export const terminateWorkspacesPool: API.OperationMethod<
     OperationInProgressException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TerminateWorkspacesPool",
@@ -4696,8 +6535,8 @@ export const terminateWorkspacesPoolSession: API.OperationMethod<
   TerminateWorkspacesPoolSessionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<TerminateWorkspacesPoolSessionRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<TerminateWorkspacesPoolSessionResult>,
+  input: __S(832, __c52, 0) as any as S.Schema<TerminateWorkspacesPoolSessionRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<TerminateWorkspacesPoolSessionResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
@@ -4705,11 +6544,47 @@ export const terminateWorkspacesPoolSession: API.OperationMethod<
     OperationNotSupportedException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TerminateWorkspacesPoolSession",
   telemetry: TELEMETRY,
   span: "TerminateWorkspacesPoolSession",
+}));
+
+export type UpdateAgenticConnectorActivationStatusError =
+  | AccessDeniedException
+  | ConflictException
+  | ResourceNotFoundException
+  | ServiceQuotaExceededException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Activates or deactivates an agentic connector for your account. Your account setup must be `READY` first. The change is asynchronous. To track it, check the connector's `ActivationStatus`. You can repeat the same change safely. An account can have up to 25 activated connectors. If activating a connector would exceed this limit, the operation returns `ServiceQuotaExceededException`.
+ */
+export const updateAgenticConnectorActivationStatus: API.OperationMethod<
+  UpdateAgenticConnectorActivationStatusRequest & RegionInput,
+  UpdateAgenticConnectorActivationStatusResult,
+  UpdateAgenticConnectorActivationStatusError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(848, __c53, 0) as any as S.Schema<UpdateAgenticConnectorActivationStatusRequest>,
+  output: __S(849, __c53, 1) as any as S.Schema<UpdateAgenticConnectorActivationStatusResult>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    ResourceNotFoundException,
+    ServiceQuotaExceededException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "UpdateAgenticConnectorActivationStatus",
+  telemetry: TELEMETRY,
+  span: "UpdateAgenticConnectorActivationStatus",
 }));
 
 export type UpdateConnectClientAddInError =
@@ -4727,9 +6602,10 @@ export const updateConnectClientAddIn: API.OperationMethod<
   UpdateConnectClientAddInError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<UpdateConnectClientAddInRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<UpdateConnectClientAddInResult>,
+  input: __S(864, __c54, 0) as any as S.Schema<UpdateConnectClientAddInRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<UpdateConnectClientAddInResult>,
   errors: [AccessDeniedException, InvalidParameterValuesException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateConnectClientAddIn",
@@ -4770,8 +6646,8 @@ export const updateConnectionAliasPermission: API.OperationMethod<
   UpdateConnectionAliasPermissionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<UpdateConnectionAliasPermissionRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<UpdateConnectionAliasPermissionResult>,
+  input: __S(880, __c55, 0) as any as S.Schema<UpdateConnectionAliasPermissionRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<UpdateConnectionAliasPermissionResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
@@ -4781,6 +6657,7 @@ export const updateConnectionAliasPermission: API.OperationMethod<
     ResourceLimitExceededException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateConnectionAliasPermission",
@@ -4805,8 +6682,8 @@ export const updateRulesOfIpGroup: API.OperationMethod<
   UpdateRulesOfIpGroupError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<UpdateRulesOfIpGroupRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<UpdateRulesOfIpGroupResult>,
+  input: __S(896, __c56, 0) as any as S.Schema<UpdateRulesOfIpGroupRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<UpdateRulesOfIpGroupResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
@@ -4814,6 +6691,7 @@ export const updateRulesOfIpGroup: API.OperationMethod<
     ResourceLimitExceededException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateRulesOfIpGroup",
@@ -4843,8 +6721,8 @@ export const updateWorkspaceBundle: API.OperationMethod<
   UpdateWorkspaceBundleError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<UpdateWorkspaceBundleRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<UpdateWorkspaceBundleResult>,
+  input: __S(912, __c57, 0) as any as S.Schema<UpdateWorkspaceBundleRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<UpdateWorkspaceBundleResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
@@ -4852,6 +6730,7 @@ export const updateWorkspaceBundle: API.OperationMethod<
     ResourceNotFoundException,
     ResourceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateWorkspaceBundle",
@@ -4895,8 +6774,8 @@ export const updateWorkspaceImagePermission: API.OperationMethod<
   UpdateWorkspaceImagePermissionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<UpdateWorkspaceImagePermissionRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<UpdateWorkspaceImagePermissionResult>,
+  input: __S(928, __c58, 0) as any as S.Schema<UpdateWorkspaceImagePermissionRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<UpdateWorkspaceImagePermissionResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
@@ -4904,6 +6783,7 @@ export const updateWorkspaceImagePermission: API.OperationMethod<
     ResourceNotFoundException,
     ResourceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateWorkspaceImagePermission",
@@ -4933,8 +6813,8 @@ export const updateWorkspacesPool: API.OperationMethod<
   UpdateWorkspacesPoolError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<UpdateWorkspacesPoolRequest>,
-  output: __S(770, __c48, 2) as any as S.Schema<UpdateWorkspacesPoolResult>,
+  input: __S(944, __c59, 0) as any as S.Schema<UpdateWorkspacesPoolRequest>,
+  output: __S(1842, __c115, 2) as any as S.Schema<UpdateWorkspacesPoolResult>,
   errors: [
     AccessDeniedException,
     InvalidParameterValuesException,
@@ -4944,6 +6824,7 @@ export const updateWorkspacesPool: API.OperationMethod<
     ResourceLimitExceededException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateWorkspacesPool",
@@ -4956,33 +6837,708 @@ function __c0(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ GroupId: S.String, UserRules: __S(336, __c21, 0) }).pipe(
+        S.Struct({ DirectoryId: S.String, GroupIds: __S(1040, __c65, 0) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
-      ).annotate({ identifier: "RevokeIpRulesRequest" });
+      ).annotate({ identifier: "DisassociateIpGroupsRequest" });
   }
 }
 function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ StartWorkspaceRequests: __S(33, __c2, 1) }).pipe(
+        S.Struct({ WorkspaceId: S.String, AgenticConnectorIds: __S(1040, __c65, 0) }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "DisassociateWorkspaceAgenticConnectorsRequest" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ WorkspaceId: S.String, AgenticContextIds: __S(1040, __c65, 0) }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "DisassociateWorkspaceAgenticContextsRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ WorkspaceId: S.String, ApplicationId: S.String }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "DisassociateWorkspaceApplicationRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ WorkspaceId: S.String, ModelIds: __S(1040, __c65, 0) }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "DisassociateWorkspaceModelsRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ LinkId: S.optional(S.String), LinkedAccountId: S.optional(S.String) }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "GetAccountLinkRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "GetAgenticAccountSetupRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Status: S.String,
+          ErrorCode: S.optional(S.String),
+          ErrorMessage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AgenticAccountSetup" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ AgenticAccountSetup: __S(112, __c7, 0) }).pipe(ns),
+      ).annotate({ identifier: "GetAgenticAccountSetupResult" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ AgenticContextId: S.String }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "GetAgenticContextRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Id: S.String,
+          Name: S.String,
+          Description: S.optional(S.String),
+          ContextType: S.String,
+          TargetFilePath: S.String,
+          ContextBody: S.optional(SensitiveString),
+          ContextBodySizeBytes: S.optional(S.Number),
+          CreatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
+          UpdatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
+        }),
+      ).annotate({ identifier: "AgenticContext" });
+    case 2:
+      return S.suspend(() => S.Struct({ AgenticContext: __S(145, __c9, 1) }).pipe(ns)).annotate({
+        identifier: "GetAgenticContextResult",
+      });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ WorkspaceId: S.String }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "GetAgenticWorkspaceConfigurationRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({ Id: S.String, Name: S.String, ContextType: S.String, FileName: S.String }),
+      ).annotate({ identifier: "WorkspaceAgenticContext" });
+    case 2:
+      return S.Array(__S(161, __c10, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          PolicyId: S.String,
+          SyncStatus: S.optional(S.String),
+          ErrorCode: S.optional(S.String),
+          ErrorMessage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WorkspaceEnforcedPolicyAssociation" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          Models: __S(1377, __c86, 1),
+          AgentRuntime: __S(1376, __c86, 0),
+          Connectors: S.optional(__S(1377, __c86, 1)),
+          Contexts: S.optional(__S(162, __c10, 2)),
+          WorkspaceEnforcedPolicy: S.optional(__S(163, __c10, 3)),
+          AgentEnforcedPolicy: S.optional(__S(163, __c10, 3)),
+          AgenticRuntimeState: S.optional(__S(112, __c7, 0)),
+        }),
+      ).annotate({ identifier: "AgenticWorkspaceConfiguration" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({ AgenticWorkspaceConfiguration: __S(164, __c10, 4) }).pipe(ns),
+      ).annotate({ identifier: "GetAgenticWorkspaceConfigurationResult" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Logo: S.optional(T.Blob),
+          SupportEmail: S.optional(S.String),
+          SupportLink: S.optional(S.String),
+          ForgotPasswordLink: S.optional(S.String),
+          LoginMessage: S.optional(__S(2224, __c139, 0)),
+        }),
+      ).annotate({ identifier: "DefaultImportClientBrandingAttributes" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Logo: S.optional(T.Blob),
+          Logo2x: S.optional(T.Blob),
+          Logo3x: S.optional(T.Blob),
+          SupportEmail: S.optional(S.String),
+          SupportLink: S.optional(S.String),
+          ForgotPasswordLink: S.optional(S.String),
+          LoginMessage: S.optional(__S(2224, __c139, 0)),
+        }),
+      ).annotate({ identifier: "IosImportClientBrandingAttributes" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          ResourceId: S.String,
+          DeviceTypeWindows: S.optional(__S(176, __c11, 0)),
+          DeviceTypeOsx: S.optional(__S(176, __c11, 0)),
+          DeviceTypeAndroid: S.optional(__S(176, __c11, 0)),
+          DeviceTypeIos: S.optional(__S(177, __c11, 1)),
+          DeviceTypeLinux: S.optional(__S(176, __c11, 0)),
+          DeviceTypeWeb: S.optional(__S(176, __c11, 0)),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "ImportClientBrandingRequest" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ImageName: S.String,
+          ImageDescription: S.String,
+          ComputeType: S.String,
+          Protocol: S.String,
+          ImageSource: __S(2352, __c147, 0),
+          InfrastructureConfigurationArn: S.String,
+          Platform: S.String,
+          OsVersion: S.String,
+          Tags: S.optional(__S(1457, __c91, 1)),
+          ImageValidationMode: S.optional(S.String),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "ImportCustomWorkspaceImageRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({ ImageId: S.optional(S.String), State: S.optional(S.String) }).pipe(ns),
+      ).annotate({ identifier: "ImportCustomWorkspaceImageResult" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Ec2ImageId: S.String,
+          IngestionProcess: S.String,
+          ImageName: S.String,
+          ImageDescription: S.String,
+          Tags: S.optional(__S(1457, __c91, 1)),
+          Applications: S.optional(__S(1760, __c110, 0)),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "ImportWorkspaceImageRequest" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          LinkStatusFilter: S.optional(__S(1760, __c110, 0)),
+          NextToken: S.optional(S.String),
+          MaxResults: S.optional(S.Number),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "ListAccountLinksRequest" });
+    case 1:
+      return S.Array(__S(976, __c61, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          AccountLinks: S.optional(__S(225, __c14, 1)),
+          NextToken: S.optional(S.String),
+        }).pipe(ns),
+      ).annotate({ identifier: "ListAccountLinksResult" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ MaxResults: S.optional(S.Number), NextToken: S.optional(S.String) }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "ListAccountModelsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({ ModelId: S.String, Name: S.optional(S.String), Status: S.String }),
+      ).annotate({ identifier: "AccountModel" });
+    case 2:
+      return S.Array(__S(241, __c15, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({ Models: __S(242, __c15, 2), NextToken: S.optional(S.String) }).pipe(ns),
+      ).annotate({ identifier: "ListAccountModelsResult" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Owner: S.optional(S.String),
+          MaxResults: S.optional(S.Number),
+          NextToken: S.optional(S.String),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "ListAgentEnforcedPoliciesRequest" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ Id: S.String, Name: S.String, Owner: S.String })).annotate({
+        identifier: "AgentEnforcedPolicyListSummary",
+      });
+    case 1:
+      return S.Array(__S(272, __c17, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({ PolicySummaries: __S(273, __c17, 1), NextToken: S.optional(S.String) }).pipe(ns),
+      ).annotate({ identifier: "ListAgentEnforcedPoliciesResult" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ActivationStatus: S.optional(S.String),
+          MaxResults: S.optional(S.Number),
+          NextToken: S.optional(S.String),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "ListAgenticConnectorsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Id: S.String,
+          Name: S.String,
+          Description: S.optional(S.String),
+          ServerType: S.String,
+          AuthType: S.String,
+          ActivationStatus: S.String,
+        }),
+      ).annotate({ identifier: "AgenticConnectorSummary" });
+    case 2:
+      return S.Array(__S(289, __c18, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          AgenticConnectorSummaries: __S(290, __c18, 2),
+          NextToken: S.optional(S.String),
+        }).pipe(ns),
+      ).annotate({ identifier: "ListAgenticConnectorsResult" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ContextType: S.optional(S.String),
+          MaxResults: S.optional(S.Number),
+          NextToken: S.optional(S.String),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "ListAgenticContextsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Id: S.String,
+          Name: S.String,
+          Description: S.optional(S.String),
+          ContextType: S.String,
+        }),
+      ).annotate({ identifier: "AgenticContextSummary" });
+    case 2:
+      return S.Array(__S(305, __c19, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          AgenticContextSummaries: __S(306, __c19, 2),
+          NextToken: S.optional(S.String),
+        }).pipe(ns),
+      ).annotate({ identifier: "ListAgenticContextsResult" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ MaxResults: S.optional(S.Number), NextToken: S.optional(S.String) }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "ListAgenticPersonaConfigurationsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({ Id: S.String, Name: S.String, Description: S.optional(S.String) }),
+      ).annotate({ identifier: "AgenticPersonaConfigurationSummary" });
+    case 2:
+      return S.Array(__S(321, __c20, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          AgenticPersonaConfigurationSummaries: __S(322, __c20, 2),
+          NextToken: S.optional(S.String),
+        }).pipe(ns),
+      ).annotate({ identifier: "ListAgenticPersonaConfigurationsResult" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ManagementCidrRangeConstraint: S.String,
+          MaxResults: S.optional(S.Number),
+          NextToken: S.optional(S.String),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "ListAvailableManagementCidrRangesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ManagementCidrRanges: S.optional(__S(1040, __c65, 0)),
+          NextToken: S.optional(S.String),
+        }).pipe(ns),
+      ).annotate({ identifier: "ListAvailableManagementCidrRangesResult" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ MaxResults: S.optional(S.Number), NextToken: S.optional(S.String) }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "ListSupportedModelsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({ ModelSummaries: __S(1409, __c88, 1), NextToken: S.optional(S.String) }).pipe(ns),
+      ).annotate({ identifier: "ListSupportedModelsResult" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Owner: S.optional(S.String),
+          MaxResults: S.optional(S.Number),
+          NextToken: S.optional(S.String),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "ListWorkspaceEnforcedPoliciesRequest" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ SourceWorkspaceId: S.String, BundleId: S.String }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "MigrateWorkspaceRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          SourceWorkspaceId: S.optional(S.String),
+          TargetWorkspaceId: S.optional(S.String),
+        }).pipe(ns),
+      ).annotate({ identifier: "MigrateWorkspaceResult" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          DedicatedTenancySupport: S.optional(S.String),
+          DedicatedTenancyManagementCidrRange: S.optional(S.String),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "ModifyAccountRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({ Message: S.optional(S.String) }).pipe(ns)).annotate({
+        identifier: "ModifyAccountResult",
+      });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ResourceId: S.String,
+          CertificateBasedAuthProperties: S.optional(__S(2464, __c154, 0)),
+          PropertiesToDelete: S.optional(__S(1760, __c110, 0)),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "ModifyCertificateBasedAuthPropertiesRequest" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ ResourceId: S.String, ClientProperties: __S(2256, __c141, 0) }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "ModifyClientPropertiesRequest" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ DirectoryId: S.String, EndpointEncryptionMode: S.String }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "ModifyEndpointEncryptionModeRequest" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ResourceId: S.String,
+          SamlProperties: S.optional(__S(2480, __c155, 0)),
+          PropertiesToDelete: S.optional(__S(1760, __c110, 0)),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "ModifySamlPropertiesRequest" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ ResourceId: S.String, SelfservicePermissions: __S(2496, __c156, 0) }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "ModifySelfservicePermissionsRequest" });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ResourceId: S.String,
+          StreamingProperties: S.optional(__S(2516, __c157, 4)),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "ModifyStreamingPropertiesRequest" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ ResourceId: S.String, WorkspaceAccessProperties: __S(2531, __c158, 3) }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "ModifyWorkspaceAccessPropertiesRequest" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ ResourceId: S.String, WorkspaceCreationProperties: __S(2544, __c159, 0) }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "ModifyWorkspaceCreationPropertiesRequest" });
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.String,
+          WorkspaceProperties: S.optional(__S(1808, __c113, 0)),
+          DataReplication: S.optional(S.String),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "ModifyWorkspacePropertiesRequest" });
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ WorkspaceId: S.String, WorkspaceState: S.String }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "ModifyWorkspaceStateRequest" });
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ RebootWorkspaceRequests: __S(609, __c38, 1) }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "RebootWorkspacesRequest" });
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.optional(S.String),
+          ErrorCode: S.optional(S.String),
+          ErrorMessage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FailedWorkspaceChangeRequest" });
+    case 1:
+      return S.Array(__S(592, __c37, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({ FailedRequests: S.optional(__S(593, __c37, 1)) }).pipe(ns),
+      ).annotate({ identifier: "RebootWorkspacesResult" });
+  }
+}
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ WorkspaceId: S.String })).annotate({
+        identifier: "RebootRequest",
+      });
+    case 1:
+      return S.Array(__S(608, __c38, 0));
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ RebuildWorkspaceRequests: __S(609, __c38, 1) }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "RebuildWorkspacesRequest" });
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          DirectoryId: S.optional(S.String),
+          SubnetIds: S.optional(__S(1040, __c65, 0)),
+          EnableSelfService: S.optional(S.Boolean),
+          Tenancy: S.optional(S.String),
+          Tags: S.optional(__S(1457, __c91, 1)),
+          WorkspaceDirectoryName: S.optional(S.String),
+          WorkspaceDirectoryDescription: S.optional(S.String),
+          UserIdentityType: S.optional(S.String),
+          WorkspaceOsUserMode: S.optional(S.String),
+          IdcInstanceArn: S.optional(S.String),
+          MicrosoftEntraConfig: S.optional(__S(2560, __c160, 0)),
+          WorkspaceType: S.optional(S.String),
+          ActiveDirectoryConfig: S.optional(__S(2561, __c160, 1)),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "RegisterWorkspaceDirectoryRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({ DirectoryId: S.optional(S.String), State: S.optional(S.String) }).pipe(ns),
+      ).annotate({ identifier: "RegisterWorkspaceDirectoryResult" });
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ LinkId: S.String, ClientToken: S.optional(S.String) }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "RejectAccountLinkInvitationRequest" });
+  }
+}
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ WorkspaceId: S.String }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "RestoreWorkspaceRequest" });
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ GroupId: S.String, UserRules: __S(1040, __c65, 0) }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "RevokeIpRulesRequest" });
+  }
+}
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()) }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "StartAgenticAccountSetupRequest" });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ StartWorkspaceRequests: __S(737, __c46, 1) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "StartWorkspacesRequest" });
   }
 }
-function __c2(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ WorkspaceId: S.optional(S.String) })).annotate({
         identifier: "StartRequest",
       });
     case 1:
-      return S.Array(__S(32, __c2, 0));
+      return S.Array(__S(736, __c46, 0));
   }
 }
-function __c3(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4992,17 +7548,17 @@ function __c3(j: number): any {
       ).annotate({ identifier: "StartWorkspacesPoolRequest" });
   }
 }
-function __c4(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ StopWorkspaceRequests: __S(33, __c2, 1) }).pipe(
+        S.Struct({ StopWorkspaceRequests: __S(737, __c46, 1) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "StopWorkspacesRequest" });
   }
 }
-function __c5(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5012,17 +7568,17 @@ function __c5(j: number): any {
       ).annotate({ identifier: "StopWorkspacesPoolRequest" });
   }
 }
-function __c6(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ TerminateWorkspaceRequests: __S(1921, __c120, 1) }).pipe(
+        S.Struct({ TerminateWorkspaceRequests: __S(609, __c38, 1) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "TerminateWorkspacesRequest" });
   }
 }
-function __c7(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5032,7 +7588,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "TerminateWorkspacesPoolRequest" });
   }
 }
-function __c8(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5042,7 +7598,21 @@ function __c8(j: number): any {
       ).annotate({ identifier: "TerminateWorkspacesPoolSessionRequest" });
   }
 }
-function __c9(j: number): any {
+function __c53(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ AgenticConnectorId: S.String, ActivationStatus: S.String }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "UpdateAgenticConnectorActivationStatusRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({ AgenticConnector: __S(1313, __c82, 1) }).pipe(ns)).annotate(
+        { identifier: "UpdateAgenticConnectorActivationStatusResult" },
+      );
+  }
+}
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5055,27 +7625,27 @@ function __c9(j: number): any {
       ).annotate({ identifier: "UpdateConnectClientAddInRequest" });
   }
 }
-function __c10(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ AliasId: S.String, ConnectionAliasPermission: __S(1184, __c74, 0) }).pipe(
+        S.Struct({ AliasId: S.String, ConnectionAliasPermission: __S(2320, __c145, 0) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "UpdateConnectionAliasPermissionRequest" });
   }
 }
-function __c11(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ GroupId: S.String, UserRules: __S(433, __c27, 1) }).pipe(
+        S.Struct({ GroupId: S.String, UserRules: __S(1249, __c78, 1) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "UpdateRulesOfIpGroupRequest" });
   }
 }
-function __c12(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5085,7 +7655,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "UpdateWorkspaceBundleRequest" });
   }
 }
-function __c13(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5095,7 +7665,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "UpdateWorkspaceImagePermissionRequest" });
   }
 }
-function __c14(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5104,15 +7674,15 @@ function __c14(j: number): any {
           Description: S.optional(S.String),
           BundleId: S.optional(S.String),
           DirectoryId: S.optional(S.String),
-          Capacity: S.optional(__S(768, __c48, 0)),
-          ApplicationSettings: S.optional(__S(769, __c48, 1)),
-          TimeoutSettings: S.optional(__S(800, __c50, 0)),
+          Capacity: S.optional(__S(1840, __c115, 0)),
+          ApplicationSettings: S.optional(__S(1841, __c115, 1)),
+          TimeoutSettings: S.optional(__S(1872, __c117, 0)),
           RunningMode: S.optional(S.String),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateWorkspacesPoolRequest" });
   }
 }
-function __c15(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5122,7 +7692,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "AcceptAccountLinkInvitationRequest" });
   }
 }
-function __c16(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5135,15 +7705,49 @@ function __c16(j: number): any {
       ).annotate({ identifier: "AccountLink" });
   }
 }
-function __c17(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ AccountLink: S.optional(__S(256, __c16, 0)) }).pipe(ns),
+        S.Struct({ AccountLink: S.optional(__S(976, __c61, 0)) }).pipe(ns),
       ).annotate({ identifier: "AcceptAccountLinkInvitationResult" });
   }
 }
-function __c18(j: number): any {
+function __c63(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ ModelIds: __S(1040, __c65, 0) }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "AssociateAccountModelsRequest" });
+  }
+}
+function __c64(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({}).pipe(ns)).annotate({
+        identifier: "AssociateAccountModelsResult",
+      });
+  }
+}
+function __c65(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c66(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ WorkspaceId: S.String, PolicyId: S.String }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "AssociateAgentEnforcedPolicyRequest" });
+  }
+}
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5157,31 +7761,37 @@ function __c18(j: number): any {
       ).annotate({ identifier: "AssociateConnectionAliasResult" });
   }
 }
-function __c19(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ DirectoryId: S.String, GroupIds: __S(336, __c21, 0) }).pipe(
+        S.Struct({ DirectoryId: S.String, GroupIds: __S(1040, __c65, 0) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "AssociateIpGroupsRequest" });
   }
 }
-function __c20(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({}).pipe(ns)).annotate({
-        identifier: "AssociateIpGroupsResult",
-      });
+      return S.suspend(() =>
+        S.Struct({ WorkspaceId: S.String, AgenticConnectorIds: __S(1040, __c65, 0) }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "AssociateWorkspaceAgenticConnectorsRequest" });
   }
 }
-function __c21(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({ WorkspaceId: S.String, AgenticContextIds: __S(1040, __c65, 0) }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "AssociateWorkspaceAgenticContextsRequest" });
   }
 }
-function __c22(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5191,7 +7801,15 @@ function __c22(j: number): any {
       ).annotate({ identifier: "AssociateWorkspaceApplicationRequest" });
   }
 }
-function __c23(j: number): any {
+function __c72(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ Association: S.optional(__S(1184, __c74, 0)) }).pipe(ns),
+      ).annotate({ identifier: "AssociateWorkspaceApplicationResult" });
+  }
+}
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5199,7 +7817,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "AssociationStateReason" });
   }
 }
-function __c24(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5209,41 +7827,296 @@ function __c24(j: number): any {
           Created: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastUpdatedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           State: S.optional(S.String),
-          StateReason: S.optional(__S(368, __c23, 0)),
+          StateReason: S.optional(__S(1168, __c73, 0)),
           WorkspaceId: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkspaceResourceAssociation" });
   }
 }
-function __c25(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ Association: S.optional(__S(384, __c24, 0)) }).pipe(ns),
-      ).annotate({ identifier: "AssociateWorkspaceApplicationResult" });
+        S.Struct({ WorkspaceId: S.String, PolicyId: S.String }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "AssociateWorkspaceEnforcedPolicyRequest" });
   }
 }
-function __c26(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ GroupId: S.String, UserRules: __S(433, __c27, 1) }).pipe(
+        S.Struct({ WorkspaceId: S.String, ModelIds: __S(1040, __c65, 0) }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "AssociateWorkspaceModelsRequest" });
+  }
+}
+function __c77(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ GroupId: S.String, UserRules: __S(1249, __c78, 1) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "AuthorizeIpRulesRequest" });
   }
 }
-function __c27(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ ipRule: S.optional(S.String), ruleDesc: S.optional(S.String) }),
       ).annotate({ identifier: "IpRuleItem" });
     case 1:
-      return S.Array(__S(432, __c27, 0));
+      return S.Array(__S(1248, __c78, 0));
   }
 }
-function __c28(j: number): any {
+function __c79(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ PolicyIds: __S(1040, __c65, 0) }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "BatchGetAgentEnforcedPolicyRequest" });
+  }
+}
+function __c80(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Id: S.String,
+          Name: S.String,
+          PolicyBody: SensitiveString,
+          CreatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
+          Owner: S.String,
+        }),
+      ).annotate({ identifier: "AgentEnforcedPolicy" });
+    case 1:
+      return S.Array(__S(1280, __c80, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({ PolicyId: S.String, ErrorCode: S.String, Message: S.String }),
+      ).annotate({ identifier: "AgentEnforcedPolicyError" });
+    case 3:
+      return S.Array(__S(1282, __c80, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({ Policies: __S(1281, __c80, 1), Errors: __S(1283, __c80, 3) }).pipe(ns),
+      ).annotate({ identifier: "BatchGetAgentEnforcedPolicyResult" });
+  }
+}
+function __c81(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ AgenticConnectorIds: __S(1040, __c65, 0) }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "BatchGetAgenticConnectorRequest" });
+    case 1:
+      return S.Array(__S(1313, __c82, 1));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({ AgenticConnectorId: S.String, ErrorCode: S.String, Message: S.String }),
+      ).annotate({ identifier: "AgenticConnectorError" });
+    case 3:
+      return S.Array(__S(1298, __c81, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({ Connectors: __S(1297, __c81, 1), Errors: __S(1299, __c81, 3) }).pipe(ns),
+      ).annotate({ identifier: "BatchGetAgenticConnectorResult" });
+  }
+}
+function __c82(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ClientId: S.optional(S.String),
+          ClientSecretArn: S.optional(S.String),
+          Scopes: S.optional(__S(1040, __c65, 0)),
+          AuthorizationUrl: S.optional(S.String),
+          TokenUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AgenticConnectorOAuthConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Id: S.String,
+          Name: S.String,
+          Description: S.optional(S.String),
+          ServerType: S.String,
+          Url: S.optional(S.String),
+          Command: S.optional(S.String),
+          Args: S.optional(__S(1040, __c65, 0)),
+          AuthType: S.String,
+          OAuthConfig: S.optional(__S(1312, __c82, 0)),
+          ApiKeySecretArn: S.optional(S.String),
+          AllowedTools: S.optional(__S(1040, __c65, 0)),
+          BlockedTools: S.optional(__S(1040, __c65, 0)),
+          CreatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          UpdatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          ActivationStatus: S.String,
+        }),
+      ).annotate({ identifier: "AgenticConnector" });
+  }
+}
+function __c83(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ AgenticContextIds: __S(1040, __c65, 0) }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "BatchGetAgenticContextMetadataRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Id: S.String,
+          Name: S.String,
+          Description: S.optional(S.String),
+          ContextType: S.String,
+          TargetFilePath: S.String,
+          ContextBodySizeBytes: S.optional(S.Number),
+          CreatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
+          UpdatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
+        }),
+      ).annotate({ identifier: "AgenticContextMetadata" });
+    case 2:
+      return S.Array(__S(1329, __c83, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({ AgenticContextId: S.String, ErrorCode: S.String, Message: S.String }),
+      ).annotate({ identifier: "AgenticContextError" });
+    case 4:
+      return S.Array(__S(1331, __c83, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({ AgenticContextMetadata: __S(1330, __c83, 2), Errors: __S(1332, __c83, 4) }).pipe(
+          ns,
+        ),
+      ).annotate({ identifier: "BatchGetAgenticContextMetadataResult" });
+  }
+}
+function __c84(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ AgenticPersonaConfigurationIds: __S(1040, __c65, 0) }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "BatchGetAgenticPersonaConfigurationRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Id: S.String,
+          Name: S.String,
+          Description: S.optional(S.String),
+          AgentRuntimeId: S.String,
+          ModelIds: __S(1040, __c65, 0),
+          AgenticConnectorIds: S.optional(__S(1040, __c65, 0)),
+          AgenticContextIds: S.optional(__S(1040, __c65, 0)),
+          CreatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
+          WorkspaceEnforcedPolicyId: S.optional(S.String),
+          AgentEnforcedPolicyId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AgenticPersonaConfiguration" });
+    case 2:
+      return S.Array(__S(1345, __c84, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          AgenticPersonaConfigurationId: S.String,
+          ErrorCode: S.String,
+          Message: S.String,
+        }),
+      ).annotate({ identifier: "AgenticPersonaConfigurationError" });
+    case 4:
+      return S.Array(__S(1347, __c84, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          AgenticPersonaConfigurations: __S(1346, __c84, 2),
+          Errors: __S(1348, __c84, 4),
+        }).pipe(ns),
+      ).annotate({ identifier: "BatchGetAgenticPersonaConfigurationResult" });
+  }
+}
+function __c85(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ AgentRuntimeIds: __S(1040, __c65, 0) }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "BatchGetAgentRuntimeRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({ AgentRuntimeId: S.String, ErrorCode: S.String, Message: S.String }),
+      ).annotate({ identifier: "AgentRuntimeError" });
+    case 2:
+      return S.Array(__S(1361, __c85, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({ AgentRuntimes: __S(1377, __c86, 1), Errors: __S(1362, __c85, 2) }).pipe(ns),
+      ).annotate({ identifier: "BatchGetAgentRuntimeResult" });
+  }
+}
+function __c86(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ Id: S.String, Name: S.String })).annotate({
+        identifier: "AgentRuntime",
+      });
+    case 1:
+      return S.Array(__S(1376, __c86, 0));
+  }
+}
+function __c87(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ ModelIds: __S(1040, __c65, 0) }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "BatchGetModelRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({ ModelId: S.String, ErrorCode: S.String, Message: S.String }),
+      ).annotate({ identifier: "ModelError" });
+    case 2:
+      return S.Array(__S(1393, __c87, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({ Models: __S(1409, __c88, 1), Errors: __S(1394, __c87, 2) }).pipe(ns),
+      ).annotate({ identifier: "BatchGetModelResult" });
+  }
+}
+function __c88(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ ModelId: S.String, Name: S.String })).annotate({
+        identifier: "Model",
+      });
+    case 1:
+      return S.Array(__S(1408, __c88, 0));
+  }
+}
+function __c89(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ PolicyIds: __S(1040, __c65, 0) }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "BatchGetWorkspaceEnforcedPolicyRequest" });
+  }
+}
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5252,22 +8125,22 @@ function __c28(j: number): any {
           Description: S.optional(S.String),
           SourceImageId: S.String,
           SourceRegion: S.String,
-          Tags: S.optional(__S(465, __c29, 1)),
+          Tags: S.optional(__S(1457, __c91, 1)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CopyWorkspaceImageRequest" });
   }
 }
-function __c29(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Key: S.String, Value: S.optional(S.String) })).annotate({
         identifier: "Tag",
       });
     case 1:
-      return S.Array(__S(464, __c29, 0));
+      return S.Array(__S(1456, __c91, 0));
   }
 }
-function __c30(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ ImageId: S.optional(S.String) }).pipe(ns)).annotate({
@@ -5275,7 +8148,7 @@ function __c30(j: number): any {
       });
   }
 }
-function __c31(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5285,7 +8158,79 @@ function __c31(j: number): any {
       ).annotate({ identifier: "CreateAccountLinkInvitationRequest" });
   }
 }
-function __c32(j: number): any {
+function __c94(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
+          Name: S.String,
+          PolicyBody: SensitiveString,
+          Tags: S.optional(__S(1457, __c91, 1)),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "CreateAgentEnforcedPolicyRequest" });
+  }
+}
+function __c95(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Id: S.String,
+          Name: S.String,
+          CreatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
+          Owner: S.String,
+        }),
+      ).annotate({ identifier: "AgentEnforcedPolicySummary" });
+    case 1:
+      return S.suspend(() => S.Struct({ PolicySummary: __S(1520, __c95, 0) }).pipe(ns)).annotate({
+        identifier: "CreateAgentEnforcedPolicyResult",
+      });
+  }
+}
+function __c96(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
+          Name: S.String,
+          Description: S.optional(S.String),
+          ContextType: S.String,
+          TargetFilePath: S.String,
+          ContextBody: S.optional(SensitiveString),
+          Tags: S.optional(__S(1457, __c91, 1)),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "CreateAgenticContextRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({ AgenticContextId: S.String }).pipe(ns)).annotate({
+        identifier: "CreateAgenticContextResult",
+      });
+  }
+}
+function __c97(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
+          Name: S.String,
+          Description: S.optional(S.String),
+          ModelIds: __S(1040, __c65, 0),
+          AgenticConnectorIds: S.optional(__S(1040, __c65, 0)),
+          AgenticContextIds: S.optional(__S(1040, __c65, 0)),
+          WorkspaceEnforcedPolicyId: S.optional(S.String),
+          AgentEnforcedPolicyId: S.optional(S.String),
+          Tags: S.optional(__S(1457, __c91, 1)),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "CreateAgenticPersonaConfigurationRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({ AgenticPersonaConfigurationId: S.String }).pipe(ns),
+      ).annotate({ identifier: "CreateAgenticPersonaConfigurationResult" });
+  }
+}
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5299,11 +8244,11 @@ function __c32(j: number): any {
       });
   }
 }
-function __c33(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ ConnectionString: S.String, Tags: S.optional(__S(465, __c29, 1)) }).pipe(
+        S.Struct({ ConnectionString: S.String, Tags: S.optional(__S(1457, __c91, 1)) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "CreateConnectionAliasRequest" });
@@ -5313,15 +8258,15 @@ function __c33(j: number): any {
       });
   }
 }
-function __c34(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           GroupName: S.String,
           GroupDesc: S.optional(S.String),
-          UserRules: S.optional(__S(433, __c27, 1)),
-          Tags: S.optional(__S(465, __c29, 1)),
+          UserRules: S.optional(__S(1249, __c78, 1)),
+          Tags: S.optional(__S(1457, __c91, 1)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateIpGroupRequest" });
     case 1:
@@ -5330,7 +8275,7 @@ function __c34(j: number): any {
       });
   }
 }
-function __c35(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5338,28 +8283,28 @@ function __c35(j: number): any {
           PrimaryWorkspaceId: S.String,
           VolumeEncryptionKey: S.optional(S.String),
           DirectoryId: S.String,
-          Tags: S.optional(__S(465, __c29, 1)),
+          Tags: S.optional(__S(1457, __c91, 1)),
           DataReplication: S.optional(S.String),
         }),
       ).annotate({ identifier: "StandbyWorkspace" });
     case 1:
-      return S.Array(__S(560, __c35, 0));
+      return S.Array(__S(1616, __c101, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ PrimaryRegion: S.String, StandbyWorkspaces: __S(561, __c35, 1) }).pipe(
+        S.Struct({ PrimaryRegion: S.String, StandbyWorkspaces: __S(1617, __c101, 1) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "CreateStandbyWorkspacesRequest" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          StandbyWorkspaceRequest: S.optional(__S(560, __c35, 0)),
+          StandbyWorkspaceRequest: S.optional(__S(1616, __c101, 0)),
           ErrorCode: S.optional(S.String),
           ErrorMessage: S.optional(S.String),
         }),
       ).annotate({ identifier: "FailedCreateStandbyWorkspacesRequest" });
     case 4:
-      return S.Array(__S(563, __c35, 3));
+      return S.Array(__S(1619, __c101, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -5370,27 +8315,27 @@ function __c35(j: number): any {
         }),
       ).annotate({ identifier: "PendingCreateStandbyWorkspacesRequest" });
     case 6:
-      return S.Array(__S(565, __c35, 5));
+      return S.Array(__S(1621, __c101, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          FailedStandbyRequests: S.optional(__S(564, __c35, 4)),
-          PendingStandbyRequests: S.optional(__S(566, __c35, 6)),
+          FailedStandbyRequests: S.optional(__S(1620, __c101, 4)),
+          PendingStandbyRequests: S.optional(__S(1622, __c101, 6)),
         }).pipe(ns),
       ).annotate({ identifier: "CreateStandbyWorkspacesResult" });
   }
 }
-function __c36(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ ResourceId: S.String, Tags: __S(465, __c29, 1) }).pipe(
+        S.Struct({ ResourceId: S.String, Tags: __S(1457, __c91, 1) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "CreateTagsRequest" });
   }
 }
-function __c37(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5398,12 +8343,12 @@ function __c37(j: number): any {
           Name: S.String,
           Description: S.String,
           SourceImageId: S.String,
-          Tags: S.optional(__S(465, __c29, 1)),
+          Tags: S.optional(__S(1457, __c91, 1)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateUpdatedWorkspaceImageRequest" });
   }
 }
-function __c38(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5411,19 +8356,19 @@ function __c38(j: number): any {
           BundleName: S.String,
           BundleDescription: S.String,
           ImageId: S.String,
-          ComputeType: __S(624, __c39, 0),
-          UserStorage: __S(625, __c39, 1),
-          RootStorage: S.optional(__S(625, __c39, 1)),
-          Tags: S.optional(__S(465, __c29, 1)),
+          ComputeType: __S(1680, __c105, 0),
+          UserStorage: __S(1681, __c105, 1),
+          RootStorage: S.optional(__S(1681, __c105, 1)),
+          Tags: S.optional(__S(1457, __c91, 1)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateWorkspaceBundleRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ WorkspaceBundle: S.optional(__S(626, __c39, 2)) }).pipe(ns),
+        S.Struct({ WorkspaceBundle: S.optional(__S(1682, __c105, 2)) }).pipe(ns),
       ).annotate({ identifier: "CreateWorkspaceBundleResult" });
   }
 }
-function __c39(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Name: S.optional(S.String) })).annotate({
@@ -5441,9 +8386,9 @@ function __c39(j: number): any {
           Owner: S.optional(S.String),
           Description: S.optional(S.String),
           ImageId: S.optional(S.String),
-          RootStorage: S.optional(__S(625, __c39, 1)),
-          UserStorage: S.optional(__S(625, __c39, 1)),
-          ComputeType: S.optional(__S(624, __c39, 0)),
+          RootStorage: S.optional(__S(1681, __c105, 1)),
+          UserStorage: S.optional(__S(1681, __c105, 1)),
+          ComputeType: S.optional(__S(1680, __c105, 0)),
           LastUpdatedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           State: S.optional(S.String),
@@ -5452,7 +8397,20 @@ function __c39(j: number): any {
       ).annotate({ identifier: "WorkspaceBundle" });
   }
 }
-function __c40(j: number): any {
+function __c106(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
+          Name: S.String,
+          PolicyBody: SensitiveString,
+          Tags: S.optional(__S(1457, __c91, 1)),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "CreateWorkspaceEnforcedPolicyRequest" });
+  }
+}
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5460,7 +8418,7 @@ function __c40(j: number): any {
           Name: S.String,
           Description: S.String,
           WorkspaceId: S.String,
-          Tags: S.optional(__S(465, __c29, 1)),
+          Tags: S.optional(__S(1457, __c91, 1)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateWorkspaceImageRequest" });
     case 1:
@@ -5469,7 +8427,7 @@ function __c40(j: number): any {
           ImageId: S.optional(S.String),
           Name: S.optional(S.String),
           Description: S.optional(S.String),
-          OperatingSystem: S.optional(__S(656, __c41, 0)),
+          OperatingSystem: S.optional(__S(1728, __c108, 0)),
           State: S.optional(S.String),
           RequiredTenancy: S.optional(S.String),
           Created: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -5478,7 +8436,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "CreateWorkspaceImageResult" });
   }
 }
-function __c41(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Type: S.optional(S.String) })).annotate({
@@ -5486,7 +8444,7 @@ function __c41(j: number): any {
       });
   }
 }
-function __c42(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5497,46 +8455,47 @@ function __c42(j: number): any {
           VolumeEncryptionKey: S.optional(S.String),
           UserVolumeEncryptionEnabled: S.optional(S.Boolean),
           RootVolumeEncryptionEnabled: S.optional(S.Boolean),
-          WorkspaceProperties: S.optional(__S(736, __c46, 0)),
-          Tags: S.optional(__S(465, __c29, 1)),
+          WorkspaceProperties: S.optional(__S(1808, __c113, 0)),
+          Tags: S.optional(__S(1457, __c91, 1)),
           WorkspaceName: S.optional(S.String),
           Ipv6Address: S.optional(S.String),
+          AgenticPersonaConfigurationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkspaceRequest" });
     case 1:
-      return S.Array(__S(672, __c42, 0));
+      return S.Array(__S(1744, __c109, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ Workspaces: __S(673, __c42, 1) }).pipe(
+        S.Struct({ Workspaces: __S(1745, __c109, 1) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "CreateWorkspacesRequest" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          WorkspaceRequest: S.optional(__S(672, __c42, 0)),
+          WorkspaceRequest: S.optional(__S(1744, __c109, 0)),
           ErrorCode: S.optional(S.String),
           ErrorMessage: S.optional(S.String),
         }),
       ).annotate({ identifier: "FailedCreateWorkspaceRequest" });
     case 4:
-      return S.Array(__S(675, __c42, 3));
+      return S.Array(__S(1747, __c109, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          FailedRequests: S.optional(__S(676, __c42, 4)),
-          PendingRequests: S.optional(__S(728, __c45, 8)),
+          FailedRequests: S.optional(__S(1748, __c109, 4)),
+          PendingRequests: S.optional(__S(1800, __c112, 8)),
         }).pipe(ns),
       ).annotate({ identifier: "CreateWorkspacesResult" });
   }
 }
-function __c43(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c44(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5544,14 +8503,14 @@ function __c44(j: number): any {
       ).annotate({ identifier: "GlobalAcceleratorForWorkSpace" });
   }
 }
-function __c45(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ Resource: S.optional(S.String), State: S.optional(S.String) }),
       ).annotate({ identifier: "ModificationState" });
     case 1:
-      return S.Array(__S(720, __c45, 0));
+      return S.Array(__S(1792, __c112, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -5562,7 +8521,7 @@ function __c45(j: number): any {
         }),
       ).annotate({ identifier: "RelatedWorkspaceProperties" });
     case 3:
-      return S.Array(__S(722, __c45, 2));
+      return S.Array(__S(1794, __c112, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -5579,7 +8538,7 @@ function __c45(j: number): any {
         }),
       ).annotate({ identifier: "StandbyWorkspacesProperties" });
     case 6:
-      return S.Array(__S(725, __c45, 5));
+      return S.Array(__S(1797, __c112, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -5598,18 +8557,19 @@ function __c45(j: number): any {
           UserVolumeEncryptionEnabled: S.optional(S.Boolean),
           RootVolumeEncryptionEnabled: S.optional(S.Boolean),
           WorkspaceName: S.optional(S.String),
-          WorkspaceProperties: S.optional(__S(736, __c46, 0)),
-          ModificationStates: S.optional(__S(721, __c45, 1)),
-          RelatedWorkspaces: S.optional(__S(723, __c45, 3)),
-          DataReplicationSettings: S.optional(__S(724, __c45, 4)),
-          StandbyWorkspacesProperties: S.optional(__S(726, __c45, 6)),
+          WorkspaceProperties: S.optional(__S(1808, __c113, 0)),
+          ModificationStates: S.optional(__S(1793, __c112, 1)),
+          RelatedWorkspaces: S.optional(__S(1795, __c112, 3)),
+          DataReplicationSettings: S.optional(__S(1796, __c112, 4)),
+          StandbyWorkspacesProperties: S.optional(__S(1798, __c112, 6)),
+          WorkspaceCategory: S.optional(S.String),
         }),
       ).annotate({ identifier: "Workspace" });
     case 8:
-      return S.Array(__S(727, __c45, 7));
+      return S.Array(__S(1799, __c112, 7));
   }
 }
-function __c46(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5619,15 +8579,15 @@ function __c46(j: number): any {
           RootVolumeSizeGib: S.optional(S.Number),
           UserVolumeSizeGib: S.optional(S.Number),
           ComputeTypeName: S.optional(S.String),
-          Protocols: S.optional(__S(688, __c43, 0)),
+          Protocols: S.optional(__S(1760, __c110, 0)),
           OperatingSystemName: S.optional(S.String),
-          GlobalAccelerator: S.optional(__S(704, __c44, 0)),
+          GlobalAccelerator: S.optional(__S(1776, __c111, 0)),
           NestedVirtualizationEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "WorkspaceProperties" });
   }
 }
-function __c47(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5636,16 +8596,16 @@ function __c47(j: number): any {
           Description: S.String,
           BundleId: S.String,
           DirectoryId: S.String,
-          Capacity: __S(768, __c48, 0),
-          Tags: S.optional(__S(465, __c29, 1)),
-          ApplicationSettings: S.optional(__S(769, __c48, 1)),
-          TimeoutSettings: S.optional(__S(800, __c50, 0)),
+          Capacity: __S(1840, __c115, 0),
+          Tags: S.optional(__S(1457, __c91, 1)),
+          ApplicationSettings: S.optional(__S(1841, __c115, 1)),
+          TimeoutSettings: S.optional(__S(1872, __c117, 0)),
           RunningMode: S.optional(S.String),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateWorkspacesPoolRequest" });
   }
 }
-function __c48(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ DesiredUserSessions: S.Number })).annotate({
@@ -5657,17 +8617,17 @@ function __c48(j: number): any {
       ).annotate({ identifier: "ApplicationSettingsRequest" });
     case 2:
       return S.suspend(() =>
-        S.Struct({ WorkspacesPool: S.optional(__S(803, __c50, 3)) }).pipe(ns),
+        S.Struct({ WorkspacesPool: S.optional(__S(1875, __c117, 3)) }).pipe(ns),
       ).annotate({ identifier: "CreateWorkspacesPoolResult" });
   }
 }
-function __c49(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(368, __c23, 0));
+      return S.Array(__S(1168, __c73, 0));
   }
 }
-function __c50(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5699,22 +8659,22 @@ function __c50(j: number): any {
         S.Struct({
           PoolId: S.String,
           PoolArn: S.String,
-          CapacityStatus: __S(801, __c50, 1),
+          CapacityStatus: __S(1873, __c117, 1),
           PoolName: S.String,
           Description: S.optional(S.String),
           State: S.String,
           CreatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           BundleId: S.String,
           DirectoryId: S.String,
-          Errors: S.optional(__S(784, __c49, 0)),
-          ApplicationSettings: S.optional(__S(802, __c50, 2)),
-          TimeoutSettings: S.optional(__S(800, __c50, 0)),
+          Errors: S.optional(__S(1856, __c116, 0)),
+          ApplicationSettings: S.optional(__S(1874, __c117, 2)),
+          TimeoutSettings: S.optional(__S(1872, __c117, 0)),
           RunningMode: S.String,
         }),
       ).annotate({ identifier: "WorkspacesPool" });
   }
 }
-function __c51(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5724,17 +8684,47 @@ function __c51(j: number): any {
       ).annotate({ identifier: "DeleteAccountLinkInvitationRequest" });
   }
 }
-function __c52(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ ResourceId: S.String, Platforms: __S(688, __c43, 0) }).pipe(
+        S.Struct({ PolicyId: S.String }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "DeleteAgentEnforcedPolicyRequest" });
+  }
+}
+function __c120(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ AgenticContextId: S.String }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "DeleteAgenticContextRequest" });
+  }
+}
+function __c121(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ AgenticPersonaConfigurationId: S.String }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "DeleteAgenticPersonaConfigurationRequest" });
+  }
+}
+function __c122(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ ResourceId: S.String, Platforms: __S(1760, __c110, 0) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "DeleteClientBrandingRequest" });
   }
 }
-function __c53(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5744,7 +8734,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "DeleteConnectClientAddInRequest" });
   }
 }
-function __c54(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5754,7 +8744,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "DeleteConnectionAliasRequest" });
   }
 }
-function __c55(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5764,17 +8754,17 @@ function __c55(j: number): any {
       ).annotate({ identifier: "DeleteIpGroupRequest" });
   }
 }
-function __c56(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ ResourceId: S.String, TagKeys: __S(336, __c21, 0) }).pipe(
+        S.Struct({ ResourceId: S.String, TagKeys: __S(1040, __c65, 0) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "DeleteTagsRequest" });
   }
 }
-function __c57(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5784,7 +8774,17 @@ function __c57(j: number): any {
       ).annotate({ identifier: "DeleteWorkspaceBundleRequest" });
   }
 }
-function __c58(j: number): any {
+function __c128(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ PolicyId: S.String }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "DeleteWorkspaceEnforcedPolicyRequest" });
+  }
+}
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5794,7 +8794,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "DeleteWorkspaceImageRequest" });
   }
 }
-function __c59(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5803,22 +8803,22 @@ function __c59(j: number): any {
         ),
       ).annotate({ identifier: "DeployWorkspaceApplicationsRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ Associations: S.optional(__S(960, __c60, 0)) })).annotate({
-        identifier: "WorkSpaceApplicationDeployment",
-      });
+      return S.suspend(() => S.Struct({ Associations: S.optional(__S(2096, __c131, 0)) })).annotate(
+        { identifier: "WorkSpaceApplicationDeployment" },
+      );
     case 2:
       return S.suspend(() =>
-        S.Struct({ Deployment: S.optional(__S(945, __c59, 1)) }).pipe(ns),
+        S.Struct({ Deployment: S.optional(__S(2081, __c130, 1)) }).pipe(ns),
       ).annotate({ identifier: "DeployWorkspaceApplicationsResult" });
   }
 }
-function __c60(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(384, __c24, 0));
+      return S.Array(__S(1184, __c74, 0));
   }
 }
-function __c61(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5828,7 +8828,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "DeregisterWorkspaceDirectoryRequest" });
   }
 }
-function __c62(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5847,7 +8847,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "DescribeAccountResult" });
   }
 }
-function __c63(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5867,17 +8867,17 @@ function __c63(j: number): any {
         }),
       ).annotate({ identifier: "AccountModification" });
     case 2:
-      return S.Array(__S(1009, __c63, 1));
+      return S.Array(__S(2145, __c134, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          AccountModifications: S.optional(__S(1010, __c63, 2)),
+          AccountModifications: S.optional(__S(2146, __c134, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeAccountModificationsResult" });
   }
 }
-function __c64(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5885,7 +8885,7 @@ function __c64(j: number): any {
           MaxResults: S.optional(S.Number),
           NextToken: S.optional(S.String),
           ApplicationId: S.String,
-          AssociatedResourceTypes: __S(688, __c43, 0),
+          AssociatedResourceTypes: __S(1760, __c110, 0),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "DescribeApplicationAssociationsRequest" });
     case 1:
@@ -5897,29 +8897,29 @@ function __c64(j: number): any {
           Created: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastUpdatedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           State: S.optional(S.String),
-          StateReason: S.optional(__S(368, __c23, 0)),
+          StateReason: S.optional(__S(1168, __c73, 0)),
         }),
       ).annotate({ identifier: "ApplicationResourceAssociation" });
     case 2:
-      return S.Array(__S(1025, __c64, 1));
+      return S.Array(__S(2161, __c135, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Associations: S.optional(__S(1026, __c64, 2)),
+          Associations: S.optional(__S(2162, __c135, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeApplicationAssociationsResult" });
   }
 }
-function __c65(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ApplicationIds: S.optional(__S(336, __c21, 0)),
-          ComputeTypeNames: S.optional(__S(688, __c43, 0)),
+          ApplicationIds: S.optional(__S(1040, __c65, 0)),
+          ComputeTypeNames: S.optional(__S(1760, __c110, 0)),
           LicenseType: S.optional(S.String),
-          OperatingSystemNames: S.optional(__S(688, __c43, 0)),
+          OperatingSystemNames: S.optional(__S(1760, __c110, 0)),
           Owner: S.optional(S.String),
           MaxResults: S.optional(S.Number),
           NextToken: S.optional(S.String),
@@ -5935,26 +8935,26 @@ function __c65(j: number): any {
           Name: S.optional(S.String),
           Owner: S.optional(S.String),
           State: S.optional(S.String),
-          SupportedComputeTypeNames: S.optional(__S(688, __c43, 0)),
-          SupportedOperatingSystemNames: S.optional(__S(688, __c43, 0)),
+          SupportedComputeTypeNames: S.optional(__S(1760, __c110, 0)),
+          SupportedOperatingSystemNames: S.optional(__S(1760, __c110, 0)),
         }),
       ).annotate({ identifier: "WorkSpaceApplication" });
     case 2:
-      return S.Array(__S(1041, __c65, 1));
+      return S.Array(__S(2177, __c136, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Applications: S.optional(__S(1042, __c65, 2)),
+          Applications: S.optional(__S(2178, __c136, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeApplicationsResult" });
   }
 }
-function __c66(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ BundleId: S.String, AssociatedResourceTypes: __S(688, __c43, 0) }).pipe(
+        S.Struct({ BundleId: S.String, AssociatedResourceTypes: __S(1760, __c110, 0) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "DescribeBundleAssociationsRequest" });
@@ -5967,18 +8967,18 @@ function __c66(j: number): any {
           Created: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastUpdatedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           State: S.optional(S.String),
-          StateReason: S.optional(__S(368, __c23, 0)),
+          StateReason: S.optional(__S(1168, __c73, 0)),
         }),
       ).annotate({ identifier: "BundleResourceAssociation" });
     case 2:
-      return S.Array(__S(1057, __c66, 1));
+      return S.Array(__S(2193, __c137, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ Associations: S.optional(__S(1058, __c66, 2)) }).pipe(ns),
+        S.Struct({ Associations: S.optional(__S(2194, __c137, 2)) }).pipe(ns),
       ).annotate({ identifier: "DescribeBundleAssociationsResult" });
   }
 }
-function __c67(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5988,7 +8988,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "DescribeClientBrandingRequest" });
   }
 }
-function __c68(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
@@ -5999,7 +8999,7 @@ function __c68(j: number): any {
           SupportEmail: S.optional(S.String),
           SupportLink: S.optional(S.String),
           ForgotPasswordLink: S.optional(S.String),
-          LoginMessage: S.optional(__S(1088, __c68, 0)),
+          LoginMessage: S.optional(__S(2224, __c139, 0)),
         }),
       ).annotate({ identifier: "DefaultClientBrandingAttributes" });
     case 2:
@@ -6011,27 +9011,27 @@ function __c68(j: number): any {
           SupportEmail: S.optional(S.String),
           SupportLink: S.optional(S.String),
           ForgotPasswordLink: S.optional(S.String),
-          LoginMessage: S.optional(__S(1088, __c68, 0)),
+          LoginMessage: S.optional(__S(2224, __c139, 0)),
         }),
       ).annotate({ identifier: "IosClientBrandingAttributes" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DeviceTypeWindows: S.optional(__S(1089, __c68, 1)),
-          DeviceTypeOsx: S.optional(__S(1089, __c68, 1)),
-          DeviceTypeAndroid: S.optional(__S(1089, __c68, 1)),
-          DeviceTypeIos: S.optional(__S(1090, __c68, 2)),
-          DeviceTypeLinux: S.optional(__S(1089, __c68, 1)),
-          DeviceTypeWeb: S.optional(__S(1089, __c68, 1)),
+          DeviceTypeWindows: S.optional(__S(2225, __c139, 1)),
+          DeviceTypeOsx: S.optional(__S(2225, __c139, 1)),
+          DeviceTypeAndroid: S.optional(__S(2225, __c139, 1)),
+          DeviceTypeIos: S.optional(__S(2226, __c139, 2)),
+          DeviceTypeLinux: S.optional(__S(2225, __c139, 1)),
+          DeviceTypeWeb: S.optional(__S(2225, __c139, 1)),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeClientBrandingResult" });
   }
 }
-function __c69(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ ResourceIds: __S(336, __c21, 0) }).pipe(
+        S.Struct({ ResourceIds: __S(1040, __c65, 0) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "DescribeClientPropertiesRequest" });
@@ -6039,18 +9039,18 @@ function __c69(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ResourceId: S.optional(S.String),
-          ClientProperties: S.optional(__S(1120, __c70, 0)),
+          ClientProperties: S.optional(__S(2256, __c141, 0)),
         }),
       ).annotate({ identifier: "ClientPropertiesResult" });
     case 2:
-      return S.Array(__S(1105, __c69, 1));
+      return S.Array(__S(2241, __c140, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ ClientPropertiesList: S.optional(__S(1106, __c69, 2)) }).pipe(ns),
+        S.Struct({ ClientPropertiesList: S.optional(__S(2242, __c140, 2)) }).pipe(ns),
       ).annotate({ identifier: "DescribeClientPropertiesResult" });
   }
 }
-function __c70(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6062,7 +9062,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "ClientProperties" });
   }
 }
-function __c71(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6082,21 +9082,22 @@ function __c71(j: number): any {
         }),
       ).annotate({ identifier: "ConnectClientAddIn" });
     case 2:
-      return S.Array(__S(1137, __c71, 1));
+      return S.Array(__S(2273, __c142, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ AddIns: S.optional(__S(1138, __c71, 2)), NextToken: S.optional(S.String) }).pipe(
-          ns,
-        ),
+        S.Struct({
+          AddIns: S.optional(__S(2274, __c142, 2)),
+          NextToken: S.optional(S.String),
+        }).pipe(ns),
       ).annotate({ identifier: "DescribeConnectClientAddInsResult" });
   }
 }
-function __c72(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          AliasIds: S.optional(__S(336, __c21, 0)),
+          AliasIds: S.optional(__S(1040, __c65, 0)),
           ResourceId: S.optional(S.String),
           Limit: S.optional(S.Number),
           NextToken: S.optional(S.String),
@@ -6112,7 +9113,7 @@ function __c72(j: number): any {
         }),
       ).annotate({ identifier: "ConnectionAliasAssociation" });
     case 2:
-      return S.Array(__S(1153, __c72, 1));
+      return S.Array(__S(2289, __c143, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -6120,21 +9121,21 @@ function __c72(j: number): any {
           AliasId: S.optional(S.String),
           State: S.optional(S.String),
           OwnerAccountId: S.optional(S.String),
-          Associations: S.optional(__S(1154, __c72, 2)),
+          Associations: S.optional(__S(2290, __c143, 2)),
         }),
       ).annotate({ identifier: "ConnectionAlias" });
     case 4:
-      return S.Array(__S(1155, __c72, 3));
+      return S.Array(__S(2291, __c143, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          ConnectionAliases: S.optional(__S(1156, __c72, 4)),
+          ConnectionAliases: S.optional(__S(2292, __c143, 4)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeConnectionAliasesResult" });
   }
 }
-function __c73(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6145,18 +9146,18 @@ function __c73(j: number): any {
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "DescribeConnectionAliasPermissionsRequest" });
     case 1:
-      return S.Array(__S(1184, __c74, 0));
+      return S.Array(__S(2320, __c145, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           AliasId: S.optional(S.String),
-          ConnectionAliasPermissions: S.optional(__S(1169, __c73, 1)),
+          ConnectionAliasPermissions: S.optional(__S(2305, __c144, 1)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeConnectionAliasPermissionsResult" });
   }
 }
-function __c74(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6164,7 +9165,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "ConnectionAliasPermission" });
   }
 }
-function __c75(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6177,7 +9178,7 @@ function __c75(j: number): any {
         S.Struct({ ErrorCode: S.optional(S.String), ErrorMessage: S.optional(S.String) }),
       ).annotate({ identifier: "CustomWorkspaceImageImportErrorDetails" });
     case 2:
-      return S.Array(__S(1201, __c75, 1));
+      return S.Array(__S(2337, __c146, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -6188,14 +9189,14 @@ function __c75(j: number): any {
           ProgressPercentage: S.optional(S.Number),
           Created: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastUpdatedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          ImageSource: S.optional(__S(1216, __c76, 0)),
+          ImageSource: S.optional(__S(2352, __c147, 0)),
           ImageBuilderInstanceId: S.optional(S.String),
-          ErrorDetails: S.optional(__S(1202, __c75, 2)),
+          ErrorDetails: S.optional(__S(2338, __c146, 2)),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeCustomWorkspaceImageImportResult" });
   }
 }
-function __c76(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.Union([
@@ -6205,11 +9206,11 @@ function __c76(j: number): any {
       ]);
   }
 }
-function __c77(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ ImageId: S.String, AssociatedResourceTypes: __S(688, __c43, 0) }).pipe(
+        S.Struct({ ImageId: S.String, AssociatedResourceTypes: __S(1760, __c110, 0) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "DescribeImageAssociationsRequest" });
@@ -6222,23 +9223,23 @@ function __c77(j: number): any {
           LastUpdatedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           ImageId: S.optional(S.String),
           State: S.optional(S.String),
-          StateReason: S.optional(__S(368, __c23, 0)),
+          StateReason: S.optional(__S(1168, __c73, 0)),
         }),
       ).annotate({ identifier: "ImageResourceAssociation" });
     case 2:
-      return S.Array(__S(1233, __c77, 1));
+      return S.Array(__S(2369, __c148, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ Associations: S.optional(__S(1234, __c77, 2)) }).pipe(ns),
+        S.Struct({ Associations: S.optional(__S(2370, __c148, 2)) }).pipe(ns),
       ).annotate({ identifier: "DescribeImageAssociationsResult" });
   }
 }
-function __c78(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          GroupIds: S.optional(__S(336, __c21, 0)),
+          GroupIds: S.optional(__S(1040, __c65, 0)),
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
@@ -6249,20 +9250,21 @@ function __c78(j: number): any {
           groupId: S.optional(S.String),
           groupName: S.optional(S.String),
           groupDesc: S.optional(S.String),
-          userRules: S.optional(__S(433, __c27, 1)),
+          userRules: S.optional(__S(1249, __c78, 1)),
         }),
       ).annotate({ identifier: "WorkspacesIpGroup" });
     case 2:
-      return S.Array(__S(1249, __c78, 1));
+      return S.Array(__S(2385, __c149, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ Result: S.optional(__S(1250, __c78, 2)), NextToken: S.optional(S.String) }).pipe(
-          ns,
-        ),
+        S.Struct({
+          Result: S.optional(__S(2386, __c149, 2)),
+          NextToken: S.optional(S.String),
+        }).pipe(ns),
       ).annotate({ identifier: "DescribeIpGroupsResult" });
   }
 }
-function __c79(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6272,61 +9274,61 @@ function __c79(j: number): any {
       ).annotate({ identifier: "DescribeTagsRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ TagList: S.optional(__S(465, __c29, 1)) }).pipe(ns),
+        S.Struct({ TagList: S.optional(__S(1457, __c91, 1)) }).pipe(ns),
       ).annotate({ identifier: "DescribeTagsResult" });
   }
 }
-function __c80(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ WorkspaceId: S.String, AssociatedResourceTypes: __S(688, __c43, 0) }).pipe(
+        S.Struct({ WorkspaceId: S.String, AssociatedResourceTypes: __S(1760, __c110, 0) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "DescribeWorkspaceAssociationsRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ Associations: S.optional(__S(960, __c60, 0)) }).pipe(ns),
+        S.Struct({ Associations: S.optional(__S(2096, __c131, 0)) }).pipe(ns),
       ).annotate({ identifier: "DescribeWorkspaceAssociationsResult" });
   }
 }
-function __c81(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          BundleIds: S.optional(__S(336, __c21, 0)),
+          BundleIds: S.optional(__S(1040, __c65, 0)),
           Owner: S.optional(S.String),
           NextToken: S.optional(S.String),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "DescribeWorkspaceBundlesRequest" });
     case 1:
-      return S.Array(__S(626, __c39, 2));
+      return S.Array(__S(1682, __c105, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Bundles: S.optional(__S(1297, __c81, 1)),
+          Bundles: S.optional(__S(2433, __c152, 1)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeWorkspaceBundlesResult" });
   }
 }
-function __c82(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ Name: S.String, Values: __S(336, __c21, 0) })).annotate({
+      return S.suspend(() => S.Struct({ Name: S.String, Values: __S(1040, __c65, 0) })).annotate({
         identifier: "DescribeWorkspaceDirectoriesFilter",
       });
     case 1:
-      return S.Array(__S(1312, __c82, 0));
+      return S.Array(__S(2448, __c153, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          DirectoryIds: S.optional(__S(336, __c21, 0)),
-          WorkspaceDirectoryNames: S.optional(__S(336, __c21, 0)),
+          DirectoryIds: S.optional(__S(1040, __c65, 0)),
+          WorkspaceDirectoryNames: S.optional(__S(1040, __c65, 0)),
           Limit: S.optional(S.Number),
           NextToken: S.optional(S.String),
-          Filters: S.optional(__S(1313, __c82, 1)),
+          Filters: S.optional(__S(2449, __c153, 1)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "DescribeWorkspaceDirectoriesRequest" });
     case 3:
@@ -6340,45 +9342,46 @@ function __c82(j: number): any {
           Alias: S.optional(S.String),
           DirectoryName: S.optional(S.String),
           RegistrationCode: S.optional(S.String),
-          SubnetIds: S.optional(__S(336, __c21, 0)),
-          DnsIpAddresses: S.optional(__S(336, __c21, 0)),
-          DnsIpv6Addresses: S.optional(__S(336, __c21, 0)),
+          SubnetIds: S.optional(__S(1040, __c65, 0)),
+          DnsIpAddresses: S.optional(__S(1040, __c65, 0)),
+          DnsIpv6Addresses: S.optional(__S(1040, __c65, 0)),
           CustomerUserName: S.optional(S.String),
           IamRoleId: S.optional(S.String),
           DirectoryType: S.optional(S.String),
           WorkspaceSecurityGroupId: S.optional(S.String),
           State: S.optional(S.String),
-          WorkspaceCreationProperties: S.optional(__S(1408, __c88, 0)),
-          ipGroupIds: S.optional(__S(336, __c21, 0)),
-          WorkspaceAccessProperties: S.optional(__S(1395, __c87, 3)),
+          WorkspaceCreationProperties: S.optional(__S(2544, __c159, 0)),
+          ipGroupIds: S.optional(__S(1040, __c65, 0)),
+          WorkspaceAccessProperties: S.optional(__S(2531, __c158, 3)),
           Tenancy: S.optional(S.String),
-          SelfservicePermissions: S.optional(__S(1360, __c85, 0)),
-          SamlProperties: S.optional(__S(1344, __c84, 0)),
-          CertificateBasedAuthProperties: S.optional(__S(1328, __c83, 0)),
+          SelfservicePermissions: S.optional(__S(2496, __c156, 0)),
+          SamlProperties: S.optional(__S(2480, __c155, 0)),
+          CertificateBasedAuthProperties: S.optional(__S(2464, __c154, 0)),
           EndpointEncryptionMode: S.optional(S.String),
-          MicrosoftEntraConfig: S.optional(__S(1424, __c89, 0)),
+          MicrosoftEntraConfig: S.optional(__S(2560, __c160, 0)),
           WorkspaceDirectoryName: S.optional(S.String),
           WorkspaceDirectoryDescription: S.optional(S.String),
           UserIdentityType: S.optional(S.String),
           WorkspaceType: S.optional(S.String),
-          IDCConfig: S.optional(__S(1315, __c82, 3)),
-          ActiveDirectoryConfig: S.optional(__S(1425, __c89, 1)),
-          StreamingProperties: S.optional(__S(1380, __c86, 4)),
+          IDCConfig: S.optional(__S(2451, __c153, 3)),
+          ActiveDirectoryConfig: S.optional(__S(2561, __c160, 1)),
+          StreamingProperties: S.optional(__S(2516, __c157, 4)),
+          WorkspaceOsUserMode: S.optional(S.String),
           ErrorMessage: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkspaceDirectory" });
     case 5:
-      return S.Array(__S(1316, __c82, 4));
+      return S.Array(__S(2452, __c153, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          Directories: S.optional(__S(1317, __c82, 5)),
+          Directories: S.optional(__S(2453, __c153, 5)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeWorkspaceDirectoriesResult" });
   }
 }
-function __c83(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6386,7 +9389,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "CertificateBasedAuthProperties" });
   }
 }
-function __c84(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6398,7 +9401,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "SamlProperties" });
   }
 }
-function __c85(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6408,48 +9411,50 @@ function __c85(j: number): any {
           ChangeComputeType: S.optional(S.String),
           SwitchRunningMode: S.optional(S.String),
           RebuildWorkspace: S.optional(S.String),
+          NestedVirtualization: S.optional(S.String),
+          EnableEndUserAdvisor: S.optional(S.String),
         }),
       ).annotate({ identifier: "SelfservicePermissions" });
   }
 }
-function __c86(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ Action: S.String, Permission: S.String, MaximumLength: S.optional(S.Number) }),
       ).annotate({ identifier: "UserSetting" });
     case 1:
-      return S.Array(__S(1376, __c86, 0));
+      return S.Array(__S(2512, __c157, 0));
     case 2:
       return S.suspend(() => S.Struct({ ConnectorType: S.String, Status: S.String })).annotate({
         identifier: "StorageConnector",
       });
     case 3:
-      return S.Array(__S(1378, __c86, 2));
+      return S.Array(__S(2514, __c157, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           StreamingExperiencePreferredProtocol: S.optional(S.String),
-          UserSettings: S.optional(__S(1377, __c86, 1)),
-          StorageConnectors: S.optional(__S(1379, __c86, 3)),
-          GlobalAccelerator: S.optional(__S(704, __c44, 0)),
+          UserSettings: S.optional(__S(2513, __c157, 1)),
+          StorageConnectors: S.optional(__S(2515, __c157, 3)),
+          GlobalAccelerator: S.optional(__S(1776, __c111, 0)),
         }),
       ).annotate({ identifier: "StreamingProperties" });
   }
 }
-function __c87(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ AccessEndpointType: S.optional(S.String), VpcEndpointId: S.optional(S.String) }),
       ).annotate({ identifier: "AccessEndpoint" });
     case 1:
-      return S.Array(__S(1392, __c87, 0));
+      return S.Array(__S(2528, __c158, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          AccessEndpoints: __S(1393, __c87, 1),
-          InternetFallbackProtocols: S.optional(__S(688, __c43, 0)),
+          AccessEndpoints: __S(2529, __c158, 1),
+          InternetFallbackProtocols: S.optional(__S(1760, __c110, 0)),
         }),
       ).annotate({ identifier: "AccessEndpointConfig" });
     case 3:
@@ -6464,12 +9469,12 @@ function __c87(j: number): any {
           DeviceTypeZeroClient: S.optional(S.String),
           DeviceTypeLinux: S.optional(S.String),
           DeviceTypeWorkSpacesThinClient: S.optional(S.String),
-          AccessEndpointConfig: S.optional(__S(1394, __c87, 2)),
+          AccessEndpointConfig: S.optional(__S(2530, __c158, 2)),
         }),
       ).annotate({ identifier: "WorkspaceAccessProperties" });
   }
 }
-function __c88(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6484,7 +9489,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "DefaultWorkspaceCreationProperties" });
   }
 }
-function __c89(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6499,7 +9504,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "ActiveDirectoryConfig" });
   }
 }
-function __c90(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6514,23 +9519,23 @@ function __c90(j: number): any {
         identifier: "ImagePermission",
       });
     case 2:
-      return S.Array(__S(1441, __c90, 1));
+      return S.Array(__S(2577, __c161, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ImageId: S.optional(S.String),
-          ImagePermissions: S.optional(__S(1442, __c90, 2)),
+          ImagePermissions: S.optional(__S(2578, __c161, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeWorkspaceImagePermissionsResult" });
   }
 }
-function __c91(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ImageIds: S.optional(__S(336, __c21, 0)),
+          ImageIds: S.optional(__S(1040, __c65, 0)),
           ImageType: S.optional(S.String),
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
@@ -6546,33 +9551,34 @@ function __c91(j: number): any {
           ImageId: S.optional(S.String),
           Name: S.optional(S.String),
           Description: S.optional(S.String),
-          OperatingSystem: S.optional(__S(656, __c41, 0)),
+          OperatingSystem: S.optional(__S(1728, __c108, 0)),
           State: S.optional(S.String),
           RequiredTenancy: S.optional(S.String),
           ErrorCode: S.optional(S.String),
           ErrorMessage: S.optional(S.String),
           Created: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           OwnerAccountId: S.optional(S.String),
-          Updates: S.optional(__S(1457, __c91, 1)),
-          ErrorDetails: S.optional(__S(784, __c49, 0)),
+          Updates: S.optional(__S(2593, __c162, 1)),
+          ErrorDetails: S.optional(__S(1856, __c116, 0)),
         }),
       ).annotate({ identifier: "WorkspaceImage" });
     case 3:
-      return S.Array(__S(1458, __c91, 2));
+      return S.Array(__S(2594, __c162, 2));
     case 4:
       return S.suspend(() =>
-        S.Struct({ Images: S.optional(__S(1459, __c91, 3)), NextToken: S.optional(S.String) }).pipe(
-          ns,
-        ),
+        S.Struct({
+          Images: S.optional(__S(2595, __c162, 3)),
+          NextToken: S.optional(S.String),
+        }).pipe(ns),
       ).annotate({ identifier: "DescribeWorkspaceImagesResult" });
   }
 }
-function __c92(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          WorkspaceIds: S.optional(__S(336, __c21, 0)),
+          WorkspaceIds: S.optional(__S(1040, __c65, 0)),
           DirectoryId: S.optional(S.String),
           UserName: S.optional(S.String),
           BundleId: S.optional(S.String),
@@ -6584,18 +9590,18 @@ function __c92(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Workspaces: S.optional(__S(728, __c45, 8)),
+          Workspaces: S.optional(__S(1800, __c112, 8)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeWorkspacesResult" });
   }
 }
-function __c93(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          WorkspaceIds: S.optional(__S(336, __c21, 0)),
+          WorkspaceIds: S.optional(__S(1040, __c65, 0)),
           NextToken: S.optional(S.String),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "DescribeWorkspacesConnectionStatusRequest" });
@@ -6613,17 +9619,17 @@ function __c93(j: number): any {
         }),
       ).annotate({ identifier: "WorkspaceConnectionStatus" });
     case 2:
-      return S.Array(__S(1489, __c93, 1));
+      return S.Array(__S(2625, __c164, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          WorkspacesConnectionStatus: S.optional(__S(1490, __c93, 2)),
+          WorkspacesConnectionStatus: S.optional(__S(2626, __c164, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeWorkspacesConnectionStatusResult" });
   }
 }
-function __c94(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6636,45 +9642,45 @@ function __c94(j: number): any {
         S.Struct({ SnapshotTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))) }),
       ).annotate({ identifier: "Snapshot" });
     case 2:
-      return S.Array(__S(1505, __c94, 1));
+      return S.Array(__S(2641, __c165, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          RebuildSnapshots: S.optional(__S(1506, __c94, 2)),
-          RestoreSnapshots: S.optional(__S(1506, __c94, 2)),
+          RebuildSnapshots: S.optional(__S(2642, __c165, 2)),
+          RestoreSnapshots: S.optional(__S(2642, __c165, 2)),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeWorkspaceSnapshotsResult" });
   }
 }
-function __c95(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ Name: S.String, Values: __S(336, __c21, 0), Operator: S.String }),
+        S.Struct({ Name: S.String, Values: __S(1040, __c65, 0), Operator: S.String }),
       ).annotate({ identifier: "DescribeWorkspacesPoolsFilter" });
     case 1:
-      return S.Array(__S(1520, __c95, 0));
+      return S.Array(__S(2656, __c166, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          PoolIds: S.optional(__S(336, __c21, 0)),
-          Filters: S.optional(__S(1521, __c95, 1)),
+          PoolIds: S.optional(__S(1040, __c65, 0)),
+          Filters: S.optional(__S(2657, __c166, 1)),
           Limit: S.optional(S.Number),
           NextToken: S.optional(S.String),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "DescribeWorkspacesPoolsRequest" });
     case 3:
-      return S.Array(__S(803, __c50, 3));
+      return S.Array(__S(1875, __c117, 3));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          WorkspacesPools: S.optional(__S(1523, __c95, 3)),
+          WorkspacesPools: S.optional(__S(2659, __c166, 3)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeWorkspacesPoolsResult" });
   }
 }
-function __c96(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6698,23 +9704,33 @@ function __c96(j: number): any {
           InstanceId: S.optional(S.String),
           PoolId: S.String,
           ExpirationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          NetworkAccessConfiguration: S.optional(__S(1537, __c96, 1)),
+          NetworkAccessConfiguration: S.optional(__S(2673, __c167, 1)),
           StartTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           UserId: S.String,
         }),
       ).annotate({ identifier: "WorkspacesPoolSession" });
     case 3:
-      return S.Array(__S(1538, __c96, 2));
+      return S.Array(__S(2674, __c167, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          Sessions: S.optional(__S(1539, __c96, 3)),
+          Sessions: S.optional(__S(2675, __c167, 3)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeWorkspacesPoolSessionsResult" });
   }
 }
-function __c97(j: number): any {
+function __c168(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ ModelIds: __S(1040, __c65, 0) }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "DisassociateAccountModelsRequest" });
+  }
+}
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6722,384 +9738,6 @@ function __c97(j: number): any {
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "DisassociateConnectionAliasRequest" });
-  }
-}
-function __c98(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ DirectoryId: S.String, GroupIds: __S(336, __c21, 0) }).pipe(
-          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
-        ),
-      ).annotate({ identifier: "DisassociateIpGroupsRequest" });
-  }
-}
-function __c99(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ WorkspaceId: S.String, ApplicationId: S.String }).pipe(
-          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
-        ),
-      ).annotate({ identifier: "DisassociateWorkspaceApplicationRequest" });
-  }
-}
-function __c100(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ LinkId: S.optional(S.String), LinkedAccountId: S.optional(S.String) }).pipe(
-          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
-        ),
-      ).annotate({ identifier: "GetAccountLinkRequest" });
-  }
-}
-function __c101(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Logo: S.optional(T.Blob),
-          SupportEmail: S.optional(S.String),
-          SupportLink: S.optional(S.String),
-          ForgotPasswordLink: S.optional(S.String),
-          LoginMessage: S.optional(__S(1088, __c68, 0)),
-        }),
-      ).annotate({ identifier: "DefaultImportClientBrandingAttributes" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Logo: S.optional(T.Blob),
-          Logo2x: S.optional(T.Blob),
-          Logo3x: S.optional(T.Blob),
-          SupportEmail: S.optional(S.String),
-          SupportLink: S.optional(S.String),
-          ForgotPasswordLink: S.optional(S.String),
-          LoginMessage: S.optional(__S(1088, __c68, 0)),
-        }),
-      ).annotate({ identifier: "IosImportClientBrandingAttributes" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          ResourceId: S.String,
-          DeviceTypeWindows: S.optional(__S(1616, __c101, 0)),
-          DeviceTypeOsx: S.optional(__S(1616, __c101, 0)),
-          DeviceTypeAndroid: S.optional(__S(1616, __c101, 0)),
-          DeviceTypeIos: S.optional(__S(1617, __c101, 1)),
-          DeviceTypeLinux: S.optional(__S(1616, __c101, 0)),
-          DeviceTypeWeb: S.optional(__S(1616, __c101, 0)),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
-      ).annotate({ identifier: "ImportClientBrandingRequest" });
-  }
-}
-function __c102(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ImageName: S.String,
-          ImageDescription: S.String,
-          ComputeType: S.String,
-          Protocol: S.String,
-          ImageSource: __S(1216, __c76, 0),
-          InfrastructureConfigurationArn: S.String,
-          Platform: S.String,
-          OsVersion: S.String,
-          Tags: S.optional(__S(465, __c29, 1)),
-          ImageValidationMode: S.optional(S.String),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
-      ).annotate({ identifier: "ImportCustomWorkspaceImageRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({ ImageId: S.optional(S.String), State: S.optional(S.String) }).pipe(ns),
-      ).annotate({ identifier: "ImportCustomWorkspaceImageResult" });
-  }
-}
-function __c103(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Ec2ImageId: S.String,
-          IngestionProcess: S.String,
-          ImageName: S.String,
-          ImageDescription: S.String,
-          Tags: S.optional(__S(465, __c29, 1)),
-          Applications: S.optional(__S(688, __c43, 0)),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
-      ).annotate({ identifier: "ImportWorkspaceImageRequest" });
-  }
-}
-function __c104(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          LinkStatusFilter: S.optional(__S(688, __c43, 0)),
-          NextToken: S.optional(S.String),
-          MaxResults: S.optional(S.Number),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
-      ).annotate({ identifier: "ListAccountLinksRequest" });
-    case 1:
-      return S.Array(__S(256, __c16, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          AccountLinks: S.optional(__S(1665, __c104, 1)),
-          NextToken: S.optional(S.String),
-        }).pipe(ns),
-      ).annotate({ identifier: "ListAccountLinksResult" });
-  }
-}
-function __c105(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ManagementCidrRangeConstraint: S.String,
-          MaxResults: S.optional(S.Number),
-          NextToken: S.optional(S.String),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
-      ).annotate({ identifier: "ListAvailableManagementCidrRangesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ManagementCidrRanges: S.optional(__S(336, __c21, 0)),
-          NextToken: S.optional(S.String),
-        }).pipe(ns),
-      ).annotate({ identifier: "ListAvailableManagementCidrRangesResult" });
-  }
-}
-function __c106(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ SourceWorkspaceId: S.String, BundleId: S.String }).pipe(
-          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
-        ),
-      ).annotate({ identifier: "MigrateWorkspaceRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          SourceWorkspaceId: S.optional(S.String),
-          TargetWorkspaceId: S.optional(S.String),
-        }).pipe(ns),
-      ).annotate({ identifier: "MigrateWorkspaceResult" });
-  }
-}
-function __c107(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          DedicatedTenancySupport: S.optional(S.String),
-          DedicatedTenancyManagementCidrRange: S.optional(S.String),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
-      ).annotate({ identifier: "ModifyAccountRequest" });
-    case 1:
-      return S.suspend(() => S.Struct({ Message: S.optional(S.String) }).pipe(ns)).annotate({
-        identifier: "ModifyAccountResult",
-      });
-  }
-}
-function __c108(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ResourceId: S.String,
-          CertificateBasedAuthProperties: S.optional(__S(1328, __c83, 0)),
-          PropertiesToDelete: S.optional(__S(688, __c43, 0)),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
-      ).annotate({ identifier: "ModifyCertificateBasedAuthPropertiesRequest" });
-  }
-}
-function __c109(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ ResourceId: S.String, ClientProperties: __S(1120, __c70, 0) }).pipe(
-          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
-        ),
-      ).annotate({ identifier: "ModifyClientPropertiesRequest" });
-  }
-}
-function __c110(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ DirectoryId: S.String, EndpointEncryptionMode: S.String }).pipe(
-          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
-        ),
-      ).annotate({ identifier: "ModifyEndpointEncryptionModeRequest" });
-  }
-}
-function __c111(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ResourceId: S.String,
-          SamlProperties: S.optional(__S(1344, __c84, 0)),
-          PropertiesToDelete: S.optional(__S(688, __c43, 0)),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
-      ).annotate({ identifier: "ModifySamlPropertiesRequest" });
-  }
-}
-function __c112(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ ResourceId: S.String, SelfservicePermissions: __S(1360, __c85, 0) }).pipe(
-          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
-        ),
-      ).annotate({ identifier: "ModifySelfservicePermissionsRequest" });
-  }
-}
-function __c113(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ResourceId: S.String,
-          StreamingProperties: S.optional(__S(1380, __c86, 4)),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
-      ).annotate({ identifier: "ModifyStreamingPropertiesRequest" });
-  }
-}
-function __c114(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ ResourceId: S.String, WorkspaceAccessProperties: __S(1395, __c87, 3) }).pipe(
-          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
-        ),
-      ).annotate({ identifier: "ModifyWorkspaceAccessPropertiesRequest" });
-  }
-}
-function __c115(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ ResourceId: S.String, WorkspaceCreationProperties: __S(1408, __c88, 0) }).pipe(
-          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
-        ),
-      ).annotate({ identifier: "ModifyWorkspaceCreationPropertiesRequest" });
-  }
-}
-function __c116(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          WorkspaceId: S.String,
-          WorkspaceProperties: S.optional(__S(736, __c46, 0)),
-          DataReplication: S.optional(S.String),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
-      ).annotate({ identifier: "ModifyWorkspacePropertiesRequest" });
-  }
-}
-function __c117(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ WorkspaceId: S.String, WorkspaceState: S.String }).pipe(
-          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
-        ),
-      ).annotate({ identifier: "ModifyWorkspaceStateRequest" });
-  }
-}
-function __c118(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ RebootWorkspaceRequests: __S(1921, __c120, 1) }).pipe(
-          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
-        ),
-      ).annotate({ identifier: "RebootWorkspacesRequest" });
-  }
-}
-function __c119(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          WorkspaceId: S.optional(S.String),
-          ErrorCode: S.optional(S.String),
-          ErrorMessage: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FailedWorkspaceChangeRequest" });
-    case 1:
-      return S.Array(__S(1904, __c119, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({ FailedRequests: S.optional(__S(1905, __c119, 1)) }).pipe(ns),
-      ).annotate({ identifier: "RebootWorkspacesResult" });
-  }
-}
-function __c120(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({ WorkspaceId: S.String })).annotate({
-        identifier: "RebootRequest",
-      });
-    case 1:
-      return S.Array(__S(1920, __c120, 0));
-  }
-}
-function __c121(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ RebuildWorkspaceRequests: __S(1921, __c120, 1) }).pipe(
-          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
-        ),
-      ).annotate({ identifier: "RebuildWorkspacesRequest" });
-  }
-}
-function __c122(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          DirectoryId: S.optional(S.String),
-          SubnetIds: S.optional(__S(336, __c21, 0)),
-          EnableSelfService: S.optional(S.Boolean),
-          Tenancy: S.optional(S.String),
-          Tags: S.optional(__S(465, __c29, 1)),
-          WorkspaceDirectoryName: S.optional(S.String),
-          WorkspaceDirectoryDescription: S.optional(S.String),
-          UserIdentityType: S.optional(S.String),
-          IdcInstanceArn: S.optional(S.String),
-          MicrosoftEntraConfig: S.optional(__S(1424, __c89, 0)),
-          WorkspaceType: S.optional(S.String),
-          ActiveDirectoryConfig: S.optional(__S(1425, __c89, 1)),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
-      ).annotate({ identifier: "RegisterWorkspaceDirectoryRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({ DirectoryId: S.optional(S.String), State: S.optional(S.String) }).pipe(ns),
-      ).annotate({ identifier: "RegisterWorkspaceDirectoryResult" });
-  }
-}
-function __c123(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ LinkId: S.String, ClientToken: S.optional(S.String) }).pipe(
-          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
-        ),
-      ).annotate({ identifier: "RejectAccountLinkInvitationRequest" });
-  }
-}
-function __c124(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ WorkspaceId: S.String }).pipe(
-          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
-        ),
-      ).annotate({ identifier: "RestoreWorkspaceRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

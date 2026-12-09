@@ -114,6 +114,7 @@ export const labelEncodingSymbol = /*@__PURE__*/ Symbol.for(
 /** Preserve selected RFC 3986 pchar delimiters inside a single URI label. */
 export const LabelEncoding = (options: { readonly preserve: string }) => {
   if (!/^[!$&'()*+,;=:@]*$/.test(options.preserve)) {
+    // oxlint-disable-next-line distilled/or-throw -- generated code calls this while its module is defined, in no Effect: a bad `preserve` is the generator's own data, an SDK bug
     throw new TypeError("LabelEncoding can preserve only URI path-segment delimiters");
   }
   return makeAnnotation(labelEncodingSymbol, options.preserve);
@@ -132,6 +133,19 @@ export const Body = (name?: string) => makeAnnotation(bodySymbol, name ?? true);
 
 export const querySymbol = /*@__PURE__*/ Symbol.for("@distilled.cloud/core/http/query");
 export const Query = (name?: string) => makeAnnotation(querySymbol, name ?? true);
+
+export const idempotencyTokenSymbol = /*@__PURE__*/ Symbol.for(
+  "@distilled.cloud/core/idempotency-token",
+);
+/**
+ * `smithy.api#idempotencyToken`: an input member the API uses to recognize
+ * a retried request. When the caller leaves it out, each call fills it with
+ * a new UUID, and every automatic retry of that call sends the same one.
+ * The UUID is random (v4), or time-ordered (v7, RFC 9562) with `"uuidv7"`
+ * for APIs that require it (`distilled.idempotency#format` in the model).
+ */
+export const IdempotencyToken = (format?: "uuidv7") =>
+  makeAnnotation(idempotencyTokenSymbol, format ?? true);
 
 export const commaDelimitedSymbol = /*@__PURE__*/ Symbol.for(
   "@distilled.cloud/core/http/comma-delimited",

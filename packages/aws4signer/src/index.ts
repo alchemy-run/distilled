@@ -7,6 +7,7 @@
  * duplicate-query-key handling, the derived-key cache, and service/region
  * guessing from the host when they are not given.
  */
+import { fromBase64Url, toBase64Url } from "@distilled.cloud/core/base64";
 import * as CoreCrypto from "@distilled.cloud/core/crypto";
 import * as Context from "effect/Context";
 import * as Data from "effect/Data";
@@ -225,40 +226,6 @@ interface Canonical {
 /** An HTTP header name (RFC 9110 token). */
 const TOKEN = /^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/;
 
-/**
- * `options.headers` as `Headers` normalizes them -- lower-case names,
- * trimmed values, repeated names joined with ", " -- as a record. Plain
- * headers are copied directly; anything else (invalid names or values,
- * non-string values, set-cookie) goes through `Headers`, which also decides
- * what is invalid. Throws {@link InvalidSigningHeaders}.
- */
-const headerRecord = (input: Record<string, string> | undefined): Record<string, string> => {
-  const out: Record<string, string> = Object.create(null);
-  if (input === undefined) return out;
-  for (const name of Object.keys(input)) {
-    const value = input[name] as unknown;
-    const lower = name.toLowerCase();
-    if (
-      typeof value !== "string" ||
-      !TOKEN.test(name) ||
-      /^[\t\n\r ]|[\t\n\r ]$|[\0\r\n\u0100-\uffff]/.test(value) ||
-      lower === "set-cookie"
-    ) {
-      let headers: Headers;
-      try {
-        headers = new Headers(input);
-      } catch (cause) {
-        throw new InvalidSigningHeaders({ cause });
-      }
-      const all: Record<string, string> = Object.create(null);
-      for (const key of headers.keys()) all[key] = headers.get(key)!;
-      return all;
-    }
-    out[lower] = lower in out ? `${out[lower]}, ${value}` : value;
-  }
-  return out;
-};
-
 /** SigV4 (`AWS4-HMAC-SHA256`) or SigV4A (`AWS4-ECDSA-P256-SHA256`) scoping. */
 interface Algorithm {
   readonly name: string;
@@ -268,8 +235,11 @@ interface Algorithm {
 
 const SIGV4: Algorithm = { name: "AWS4-HMAC-SHA256" };
 
-/** Canonicalise `options`; throws {@link InvalidSigningUrl} / {@link InvalidSigningHeaders}. */
-const canonicalize = (options: SignOptions, algorithm: Algorithm = SIGV4): Canonical => {
+/** `options` in canonical form, or the error for a URL or headers that have none. */
+const canonicalize = (
+  options: SignOptions,
+  algorithm: Algorithm = SIGV4,
+): Canonical | InvalidSigningUrl | InvalidSigningHeaders => {
   const { accessKeyId, service, region, signQuery, allHeaders, body } = options;
   const sessionToken = options.sessionToken ? Redacted.value(options.sessionToken) : undefined;
   const method = options.method ?? (body ? "POST" : "GET");
@@ -277,9 +247,38 @@ const canonicalize = (options: SignOptions, algorithm: Algorithm = SIGV4): Canon
   try {
     url = new URL(options.url);
   } catch (cause) {
-    throw new InvalidSigningUrl({ url: options.url, cause });
+    return new InvalidSigningUrl({ url: options.url, cause });
   }
-  const headers = headerRecord(options.headers);
+  // `options.headers` as `Headers` normalizes them -- lower-case names,
+  // trimmed values, repeated names joined with ", " -- as a record. Plain
+  // headers are copied directly; anything else (invalid names or values,
+  // non-string values, set-cookie) goes through `Headers`, which also decides
+  // what is invalid.
+  const input = options.headers;
+  let headers: Record<string, string> = Object.create(null);
+  if (input !== undefined) {
+    for (const name of Object.keys(input)) {
+      const value = input[name] as unknown;
+      const lower = name.toLowerCase();
+      if (
+        typeof value !== "string" ||
+        !TOKEN.test(name) ||
+        /^[\t\n\r ]|[\t\n\r ]$|[\0\r\n\u0100-\uffff]/.test(value) ||
+        lower === "set-cookie"
+      ) {
+        let all: Headers;
+        try {
+          all = new Headers(input);
+        } catch (cause) {
+          return new InvalidSigningHeaders({ cause });
+        }
+        headers = Object.create(null);
+        for (const key of all.keys()) headers[key] = all.get(key)!;
+        break;
+      }
+      headers[lower] = lower in headers ? `${headers[lower]}, ${value}` : value;
+    }
+  }
   delete headers.host;
   const datetime = options.datetime ?? new Date().toISOString().replace(/[:-]|\.\d{3}/g, "");
   const appendSessionToken = options.appendSessionToken || service === "iotdevicegateway";
@@ -339,6 +338,7 @@ const canonicalize = (options: SignOptions, algorithm: Algorithm = SIGV4): Canon
   } else {
     encodedPath = url.pathname.replace(/\/+/g, "/");
   }
+  // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `encodeURIComponent` throws on one kind of text only: a string that holds half of an emoji (a "lone surrogate", such as "\ud83d"). `encodedPath` is the path of a parsed URL, or what `decodeURIComponent` gave for it: neither holds one
   if (!options.singleEncode) encodedPath = encodeURIComponent(encodedPath).replace(/%2F/g, "/");
   encodedPath = encodeRfc3986(encodedPath);
 
@@ -355,6 +355,7 @@ const canonicalize = (options: SignOptions, algorithm: Algorithm = SIGV4): Canon
     })
     .map(
       ([k, v]) =>
+        // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `encodeURIComponent` throws on one kind of text only: a string that holds half of an emoji (a "lone surrogate", such as "\ud83d"). `k` and `v` come from `url.searchParams`, which never gives one
         [encodeRfc3986(encodeURIComponent(k)), encodeRfc3986(encodeURIComponent(v))] as const,
     )
     .sort(([k1, v1], [k2, v2]) => (k1 < k2 ? -1 : k1 > k2 ? 1 : v1 < v2 ? -1 : v1 > v2 ? 1 : 0))
@@ -440,6 +441,7 @@ const syncSigningKey = (
   return key;
 };
 
+/* oxlint-disable distilled/or-throw -- signSync is the public synchronous signer of this package (and of @distilled.cloud/s3/SigV4 and @distilled.cloud/aws/SigV4), so its name stays; it throws a SigningError, as documented, and its callers catch it in a plain try on the per-call path */
 /**
  * {@link sign} without effects, for callers already running on a fiber.
  * Returns `undefined` when the
@@ -468,6 +470,7 @@ export const signSync = (
     options = withPayloadHash(options, hash);
   }
   const canonical = canonicalize(options);
+  if (canonical instanceof Error) throw canonical;
   try {
     const payloadHash = canonical.payloadHash ?? sha256Hex(toBytes(options.body || ""));
     const stringToSign = stringToSignOf(
@@ -484,6 +487,7 @@ export const signSync = (
     throw new CryptoError({ operation: "hmac", cause });
   }
 };
+/* oxlint-enable distilled/or-throw */
 
 /**
  * Sign a request with SigV4. Fails with a {@link SigningError} when the URL
@@ -509,10 +513,8 @@ const signAsync: (options: SignOptions) => Effect.Effect<SignedRequest, SigningE
     if (options.hashPayload) {
       options = withPayloadHash(options, yield* sha256Hex(options.body || ""));
     }
-    const canonical = yield* Effect.try({
-      try: () => canonicalize(options),
-      catch: (e) => e as InvalidSigningUrl | InvalidSigningHeaders,
-    });
+    const canonical = canonicalize(options);
+    if (canonical instanceof Error) return yield* canonical;
     const payloadHash = canonical.payloadHash ?? (yield* sha256Hex(options.body || ""));
     const canonicalRequest = canonical.canonicalPrefix + "\n" + payloadHash;
     const stringToSign = stringToSignOf(canonical, yield* sha256Hex(canonicalRequest));
@@ -641,9 +643,9 @@ const jwkOf = (d: bigint): JsonWebKey => {
   return {
     kty: "EC",
     crv: "P-256",
-    d: P256.base64Url(P256.toBytes32(d)),
-    x: P256.base64Url(P256.toBytes32(x)),
-    y: P256.base64Url(P256.toBytes32(y)),
+    d: toBase64Url(P256.toBytes32(d)),
+    x: toBase64Url(P256.toBytes32(x)),
+    y: toBase64Url(P256.toBytes32(y)),
   };
 };
 
@@ -710,10 +712,8 @@ export const signV4a: (options: SignV4aOptions) => Effect.Effect<SignedRequest, 
     if (options.hashPayload) {
       options = withPayloadHash(options, yield* sha256Hex(options.body || ""));
     }
-    const canonical = yield* Effect.try({
-      try: () => canonicalize(options, { name: SIGV4A, regionSet: input.regionSet.join(",") }),
-      catch: (e) => e as InvalidSigningUrl | InvalidSigningHeaders,
-    });
+    const canonical = canonicalize(options, { name: SIGV4A, regionSet: input.regionSet.join(",") });
+    if (canonical instanceof Error) return yield* canonical;
     const payloadHash = canonical.payloadHash ?? (yield* sha256Hex(options.body || ""));
     const stringToSign = stringToSignOf(
       canonical,
@@ -735,8 +735,8 @@ export const signingPublicKeyV4a = (
 ): Effect.Effect<{ readonly x: string; readonly y: string }, CryptoError> =>
   Effect.flatMap(deriveSigningKeyV4a(accessKeyId, secretAccessKey), (key) => {
     const hexOf = (jwk: JsonWebKey) => ({
-      x: CoreCrypto.hex(P256.fromBase64Url(jwk.x!)),
-      y: CoreCrypto.hex(P256.fromBase64Url(jwk.y!)),
+      x: CoreCrypto.hex(fromBase64Url(jwk.x!)!),
+      y: CoreCrypto.hex(fromBase64Url(jwk.y!)!),
     });
     const node = via === "auto" ? nodeEcdsa() : undefined;
     if (via === "javascript") return Effect.sync(() => hexOf(jwkOf(key.d)));

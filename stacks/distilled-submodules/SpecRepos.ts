@@ -52,12 +52,17 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "aws" },
   { package: "axiom" },
   { package: "azure" },
+  { package: "bitbucket" },
+  // Lexicon files from bluesky-social/atproto and bluesky-social/bsky.
+  { package: "bluesky" },
   { package: "boat-dev" },
   { package: "boxd" },
+  { package: "browserbase" },
   // celld publishes no API description: its models are hand-written in
   // spec-repos/celld/models/ and shipped by the mirror.
   { package: "celld" },
   { package: "chronosphere" },
+  { package: "clawhub" },
   { package: "clerk" },
   { package: "clickhouse-cloud" },
   { package: "cloudflare" },
@@ -68,6 +73,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "customerio" },
   { package: "datadog" },
   { package: "daytona" },
+  { package: "dev-to" },
   { package: "digitalocean" },
   { package: "discord" },
   { package: "docker" },
@@ -77,15 +83,16 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "elasticsearch" },
   { package: "entire" },
   { package: "exa" },
+  { package: "executor" },
   { package: "expo-eas" },
   { package: "fly-io" },
   { package: "forgejo" },
   { package: "gcp" },
   { package: "github" },
-  { package: "google-workspace" },
   { package: "grafana" },
   { package: "growthbook" },
   { package: "gusto" },
+  { package: "hashnode" },
   { package: "hetzner" },
   { package: "hostinger" },
   { package: "huggingface" },
@@ -94,16 +101,35 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "infisical" },
   { package: "inngest" },
   { package: "intercom" },
+  { package: "jira" },
   { package: "kubernetes" },
   { package: "launchdarkly" },
+  { package: "limrun" },
+  { package: "line" },
   { package: "linear" },
+  // Markdown of the learn.microsoft.com/linkedin pages.
+  { package: "linkedin" },
   { package: "mailchimp" },
+  // Mastodon publishes no machine-readable description; the mirror saves the
+  // Markdown source of the docs.joinmastodon.org method and entity pages.
+  { package: "mastodon" },
+  { package: "mcp-registry" },
   { package: "meilisearch" },
   { package: "mercury" },
+  { package: "meta-business" },
+  // Markdown twins of the developers.facebook.com/documentation/threads pages.
+  { package: "meta-threads" },
   { package: "metabase" },
+  { package: "microsoft-graph" },
   { package: "mongodb-atlas" },
   { package: "modal" },
   { package: "modrinth" },
+  { package: "mollie" },
+  // Multica publishes an OpenAPI document only for its Plugin API; the
+  // mirror saves the official TypeScript client of its main REST API.
+  { package: "multica" },
+  { package: "mux" },
+  { package: "n8n" },
   { package: "namespacelabs" },
   { package: "neon" },
   { package: "netbird" },
@@ -115,6 +141,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "opensearch" },
   { package: "ovh" },
   { package: "paypal" },
+  { package: "pinterest" },
   { package: "plaid" },
   { package: "planetscale" },
   { package: "polar" },
@@ -128,6 +155,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   // documentation pages.
   { package: "questrade" },
   { package: "railway" },
+  { package: "reddit", mirror: "reddit-ads" },
   { package: "redis-cloud" },
   { package: "remote" },
   { package: "render" },
@@ -137,10 +165,15 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "s2" },
   { package: "scaleway" },
   { package: "sentry" },
+  { package: "shotstack" },
   // Slack publishes no OpenAPI document; the mirror snapshots the JSON twins
   // of the docs.slack.dev reference pages.
   { package: "slack" },
+  // Snap publishes an OpenAPI document only for the Conversions API (in its
+  // Java business SDK); the Marketing and Public Profile APIs have none.
+  { package: "snapchat" },
   { package: "spacetimedb" },
+  { package: "sproutboat" },
   { package: "stackit" },
   { package: "squarespace" },
   { package: "starburst-galaxy" },
@@ -150,18 +183,36 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "surrealdb" },
   { package: "tailscale" },
   { package: "technitium" },
+  // Telegram publishes no machine-readable description; the mirror saves the
+  // Markdown twins of the core.telegram.org/bots/api reference pages.
+  { package: "telegram" },
   { package: "temporal" },
   { package: "tencentcloud" },
+  { package: "tiktok-business" },
+  { package: "tinybird" },
   { package: "trigger-dev" },
   { package: "turbopuffer" },
   { package: "turso" },
+  { package: "twitch" },
   { package: "typesense" },
+  { package: "unifi" },
   { package: "unkey" },
   { package: "vanta" },
   { package: "vercel" },
+  { package: "verified" },
+  // Viber publishes no API description: the mirror transcribes the REST Bot
+  // API and Channels Post API reference pages.
+  { package: "viber" },
+  // WeChat publishes no machine-readable description; the mirror saves the
+  // Markdown twins of the Official Account API reference pages, in Chinese
+  // and in English.
+  { package: "wechat", mirror: "wechat-official-account" },
+  { package: "whatsapp" },
   { package: "whop" },
   { package: "workos" },
+  { package: "x" },
   { package: "xata" },
+  { package: "yandex-cloud" },
   { package: "zendesk" },
   { package: "zerossl" },
 ];
@@ -181,6 +232,7 @@ type ScaffoldEntry = readonly [source: string, target: string];
 export const SHARED: readonly ScaffoldEntry[] = [
   ["gitignore", ".gitignore"],
   ["tsconfig.json", ".meta/tsconfig.json"],
+  ["report-issues.ts", ".meta/report-issues.ts"],
   ["update-specs.yml", ".github/workflows/update-specs.yml"],
 ];
 

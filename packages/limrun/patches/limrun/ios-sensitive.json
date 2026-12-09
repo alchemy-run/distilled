@@ -1,0 +1,17 @@
+{
+  "description": "Mark the presigned download URLs the spec leaves plain. On 2026-12-03, an iOS instance created with `spec.deviceState.restoreMode: client` over a saved key returned `status.deviceState.restore.downloadUrl` as a signed URL (query string present) on create and get, and the SDK decoded it as a plain string. The official SDK documents it as \"a presigned URL, so do not log it\" (limrun-inc/typescript-sdk src/resources/ios-instances.ts, `Status.DeviceState.Restore.downloadUrl`), and documents `SessionArtifact.downloadUrl` as a \"Short-lived presigned GET URL for the raw artifact\" (src/resources/session-artifacts.ts); no iOS session artifact existed to observe live.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#IOSDeviceStateRestoreStatus/members/downloadUrl/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#SessionArtifact/members/downloadUrl/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}
