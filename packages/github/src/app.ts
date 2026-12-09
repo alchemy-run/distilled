@@ -154,8 +154,9 @@ const signJwt = (
       }),
     );
   }
-  const header = toBase64Url(JSON.stringify({ alg: "RS256", typ: "JWT" }));
+  const header = toBase64Url('{"alg":"RS256","typ":"JWT"}');
   const claims = toBase64Url(
+    // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- the claims are a string and two numbers that this function builds
     JSON.stringify({
       iss: String(config.appId),
       iat: issuedAt,

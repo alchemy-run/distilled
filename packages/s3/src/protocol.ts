@@ -360,15 +360,16 @@ const toHttpRequest = (
     }
   }
 
-  // A query name or value with a lone UTF-16 surrogate (`"\ud800"`) can't be
-  // percent-encoded: `encodeURIComponent` throws `URIError` on it. The `=`
-  // keeps a surrogate at the end of the name from pairing with the value's.
+  // A query name or value that holds half of a character such as an emoji (a
+  // lone UTF-16 surrogate, `"\ud800"`) can't be percent-encoded:
+  // `encodeURIComponent` throws `URIError` on it. The `=` keeps a half at the
+  // end of the name from pairing with one at the start of the value.
   for (const [name, value] of Object.entries(resolvedRequest.query)) {
     if (!`${name}=${value}`.isWellFormed()) {
       return Effect.fail(
         new InvalidInput({
           member: name,
-          message: `Query parameter ${name} has a lone UTF-16 surrogate, which a URL cannot carry`,
+          message: `Query parameter ${name}: a URL cannot carry half of a character such as an emoji`,
         }),
       );
     }
@@ -381,9 +382,11 @@ const toHttpRequest = (
       // Handle arrays as repeated query parameters (e.g., tagKeys=A&tagKeys=B)
       if (Array.isArray(v)) {
         return v.map((item) =>
+          // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `encodeURIComponent` throws on one kind of text only: a string that holds half of an emoji (a "lone surrogate", such as "\ud83d"). The loop above refused such a name or value
           item ? `${encodeURIComponent(k)}=${encodeURIComponent(item)}` : encodeURIComponent(k),
         );
       }
+      // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `encodeURIComponent` throws on one kind of text only: a string that holds half of an emoji (a "lone surrogate", such as "\ud83d"). The loop above refused such a name or value
       return v ? `${encodeURIComponent(k)}=${encodeURIComponent(v)}` : encodeURIComponent(k);
     })
     .join("&");
@@ -407,17 +410,7 @@ const toHttpRequest = (
     );
   }
 
-  if (sigv2) {
-    // The SigV2 signer parses this URL synchronously; fail an unparseable
-    // one (e.g. a malformed custom endpoint) as SigV4 does.
-    const url = `${endpoint}${fullPath}`;
-    try {
-      void new URL(url);
-    } catch (cause) {
-      return Effect.fail(new SigV4.InvalidSigningUrl({ url, cause }));
-    }
-    return sigv2.sign(resolvedRequest, endpoint, fullPath, credentials);
-  }
+  if (sigv2) return sigv2.sign(resolvedRequest, endpoint, fullPath, credentials);
 
   // For streaming bodies, we can't compute a hash
   // so we use UNSIGNED-PAYLOAD and don't pass the body to the signer

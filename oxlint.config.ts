@@ -86,6 +86,8 @@ export default defineConfig({
         "typescript/no-implied-eval": "error",
         "distilled/no-function-constructor": "error",
         "distilled/no-throw-in-effect": "error",
+        "distilled/or-throw": "error",
+        "distilled/no-unguarded-throwing-builtin": "error",
       },
     },
     {
@@ -99,6 +101,8 @@ export default defineConfig({
         "distilled/explain-ignored-failure": "off",
         "distilled/no-function-constructor": "off",
         "distilled/no-throw-in-effect": "off",
+        "distilled/or-throw": "off",
+        "distilled/no-unguarded-throwing-builtin": "off",
       },
     },
   ],

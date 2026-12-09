@@ -278,6 +278,7 @@ const fileSource = (json: Json, path: string, scopes?: ReadonlyArray<string>): T
         break;
       default:
         return yield* fail(
+          // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `json.type` is from the credentials file, which is not checked member by member. `JSON.stringify` throws `RangeError` on a value nested thousands of levels deep, and the defect boundary of the operation that resolves the credentials then fails the call with `SdkError`
           `The credentials file ${path} has type ${JSON.stringify(json.type)}; expected authorized_user, service_account, external_account or impersonated_service_account.`,
         );
     }

@@ -64,7 +64,7 @@ export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigErro
       Effect.succeed(config as Checked<Config>)
     : Effect.fail(
         new ConfigError({
-          message: `The configured Graph API version ${JSON.stringify(config.apiVersion)} cannot be a URL path segment`,
+          message: `The configured Graph API version ${JSON.stringify(String(config.apiVersion))} cannot be a URL path segment`,
         }),
       );
 

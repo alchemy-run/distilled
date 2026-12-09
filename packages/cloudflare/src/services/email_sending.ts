@@ -550,9 +550,58 @@ export interface ListSuppressionsResultItem {
 }
 export type ListSuppressionsResultList = Array<ListSuppressionsResultItem>;
 export type ListSuppressionsResponse = ListSuppressionsResultList;
+export interface SendEmailSendingAddress {
+  /** The email address. */
+  address: string;
+  /** The display name. */
+  name?: string | undefined;
+}
+/** An email address, or `{ address, name }`. */
+export type SendEmailSendingMailbox = string | SendEmailSendingAddress;
+export type SendEmailSendingMailboxList = Array<SendEmailSendingMailbox>;
+/** An address, an `{ address, name }` object, or a list of either. */
+export type SendEmailSendingRecipients =
+  | string
+  | SendEmailSendingAddress
+  | SendEmailSendingMailboxList;
+export type SendEmailSendingHeaders = { [key: string]: string | undefined };
+export type SendEmailSendingAttachmentDisposition = "attachment" | "inline";
+export interface SendEmailSendingAttachment {
+  /** The file content, base64-encoded. */
+  content: string;
+  /** `attachment` for a file, `inline` for an image the HTML body references by `content_id`. */
+  disposition: SendEmailSendingAttachmentDisposition | (string & {});
+  /** The file name. */
+  filename: string;
+  /** The MIME type. */
+  type: string;
+  /** The Content-ID an inline image is referenced by. */
+  contentId?: string | undefined;
+}
+export type SendEmailSendingAttachmentList = Array<SendEmailSendingAttachment>;
 export interface SendEmailSendingRequest {
   /** Identifier of the account. */
   accountId: string;
+  /** The sender: an email address, or `{ address, name }`. */
+  from: SendEmailSendingMailbox;
+  /** The subject line. */
+  subject: string;
+  /** Recipients. Optional when `cc` or `bcc` is set. */
+  to?: SendEmailSendingRecipients | undefined;
+  /** Carbon copy recipients. */
+  cc?: SendEmailSendingRecipients | undefined;
+  /** Blind carbon copy recipients. */
+  bcc?: SendEmailSendingRecipients | undefined;
+  /** The reply-to address. */
+  replyTo?: SendEmailSendingMailbox | undefined;
+  /** The plain-text body. Provide at least one of `text` or `html`. */
+  text?: string | undefined;
+  /** The HTML body. Provide at least one of `text` or `html`. */
+  html?: string | undefined;
+  /** Custom headers, by name. */
+  headers?: SendEmailSendingHeaders | undefined;
+  /** Files and inline images. */
+  attachments?: SendEmailSendingAttachmentList | undefined;
 }
 export type SendResponseDeliveredList = Array<string>;
 export type SendResponsePermanentBouncesList = Array<string>;
@@ -833,7 +882,7 @@ export const sendEmailSending: API.OperationMethod<
   SendEmailSendingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<SendEmailSendingRequest>,
+  input: __S(45, __c5, 5) as any as S.Schema<SendEmailSendingRequest>,
   output: __S(49, __c6, 1) as any as S.Schema<SendEmailSendingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -1101,9 +1150,37 @@ function __c4(j: number): any {
 function __c5(j: number): any {
   switch (j) {
     case 0:
+      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], ["address", "name"]]));
+    case 1:
+      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], ["address", "name"], []]));
+    case 2:
+      return S.Record(S.String, S.String);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.String,
+          disposition: S.String,
+          filename: S.String,
+          type: S.String,
+          contentId: S.optional(S.String.pipe(T.Body("content_id"))),
+        }),
+      ).annotate({ identifier: "SendEmailSendingAttachment" });
+    case 4:
+      return S.Array(__S(43, __c5, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          from: __S(40, __c5, 0),
+          subject: S.String,
+          to: S.optional(__S(41, __c5, 1)),
+          cc: S.optional(__S(41, __c5, 1)),
+          bcc: S.optional(__S(41, __c5, 1)),
+          replyTo: S.optional(__S(40, __c5, 0).pipe(T.Body("reply_to"))),
+          text: S.optional(S.String),
+          html: S.optional(S.String),
+          headers: S.optional(__S(42, __c5, 2)),
+          attachments: S.optional(__S(44, __c5, 4)),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/accounts/{account_id}/email/sending/send", code: 200 }),

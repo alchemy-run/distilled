@@ -889,6 +889,7 @@ function __c0(j: number): any {
               method: "POST",
               uri: "/accounts/{account_id}/images/v2/direct_upload",
               code: 200,
+              contentType: "multipart",
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -1256,7 +1257,14 @@ function __c18(j: number): any {
           requireSignedURLs: S.optional(S.Boolean),
           url: S.optional(S.String),
         })
-          .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/images/v1", code: 200 }))
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/images/v1",
+              code: 200,
+              contentType: "multipart",
+            }),
+          )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateV1Request" });
   }
