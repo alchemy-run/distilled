@@ -295,6 +295,17 @@ export class HostnameAlreadyInUse
     [{ code: 100116 }],
   ) {}
 
+export class HostnameHasExternalDnsRecords
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<HostnameHasExternalDnsRecords>()("HostnameHasExternalDnsRecords", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ code: 100117 }],
+  ) {}
+
 export class HyperdriveConfigNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<HyperdriveConfigNotFound>()("HyperdriveConfigNotFound", {
@@ -13318,8 +13329,8 @@ export const addObservabilityIssue: API.OperationMethod<
   AddObservabilityIssueError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<AddObservabilityIssueRequest>,
-  output: __S(1440, __c45, 0) as any as S.Schema<AddObservabilityIssueResponse>,
+  input: __S(1472, __c46, 0) as any as S.Schema<AddObservabilityIssueRequest>,
+  output: __S(1504, __c47, 0) as any as S.Schema<AddObservabilityIssueResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13336,8 +13347,8 @@ export const bulkUpdateScriptSecrets: API.OperationMethod<
   BulkUpdateScriptSecretsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1538, __c48, 2) as any as S.Schema<BulkUpdateScriptSecretsRequest>,
-  output: __S(1541, __c48, 5) as any as S.Schema<BulkUpdateScriptSecretsResponse>,
+  input: __S(1602, __c50, 2) as any as S.Schema<BulkUpdateScriptSecretsRequest>,
+  output: __S(1605, __c50, 5) as any as S.Schema<BulkUpdateScriptSecretsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13354,8 +13365,8 @@ export const createAssetUpload: API.OperationMethod<
   CreateAssetUploadError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<CreateAssetUploadRequest>,
-  output: __S(1601, __c50, 1) as any as S.Schema<CreateAssetUploadResponse>,
+  input: __S(1664, __c52, 0) as any as S.Schema<CreateAssetUploadRequest>,
+  output: __S(1665, __c52, 1) as any as S.Schema<CreateAssetUploadResponse>,
   errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13375,8 +13386,8 @@ export const createObservabilityDestination: API.OperationMethod<
   CreateObservabilityDestinationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1633, __c51, 1) as any as S.Schema<CreateObservabilityDestinationRequest>,
-  output: __S(1728, __c54, 0) as any as S.Schema<CreateObservabilityDestinationResponse>,
+  input: __S(1697, __c53, 1) as any as S.Schema<CreateObservabilityDestinationRequest>,
+  output: __S(1792, __c56, 0) as any as S.Schema<CreateObservabilityDestinationResponse>,
   errors: [ObservabilityDestinationCreateFailed, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13396,8 +13407,8 @@ export const createObservabilityIssueAutomation: API.OperationMethod<
   CreateObservabilityIssueAutomationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<CreateObservabilityIssueAutomationRequest>,
-  output: __S(1824, __c57, 0) as any as S.Schema<ObservabilityIssueAutomationResponse>,
+  input: __S(1824, __c57, 0) as any as S.Schema<CreateObservabilityIssueAutomationRequest>,
+  output: __S(1888, __c59, 0) as any as S.Schema<ObservabilityIssueAutomationResponse>,
   errors: [ObservabilityIssueAutomationInvalid, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13414,8 +13425,8 @@ export const createObservabilityIssuesAutomation: API.OperationMethod<
   CreateObservabilityIssuesAutomationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<CreateObservabilityIssuesAutomationRequest>,
-  output: __S(1920, __c60, 0) as any as S.Schema<CreateObservabilityIssuesAutomationResponse>,
+  input: __S(1920, __c60, 0) as any as S.Schema<CreateObservabilityIssuesAutomationRequest>,
+  output: __S(1984, __c62, 0) as any as S.Schema<CreateObservabilityIssuesAutomationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13432,8 +13443,8 @@ export const createObservabilityQuery: API.OperationMethod<
   CreateObservabilityQueryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1957, __c61, 5) as any as S.Schema<CreateObservabilityQueryRequest>,
-  output: __S(1963, __c61, 11) as any as S.Schema<CreateObservabilityQueryResponse>,
+  input: __S(2021, __c63, 5) as any as S.Schema<CreateObservabilityQueryRequest>,
+  output: __S(2027, __c63, 11) as any as S.Schema<CreateObservabilityQueryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13450,8 +13461,8 @@ export const createObservabilitySharedQuery: API.OperationMethod<
   CreateObservabilitySharedQueryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2149, __c67, 5) as any as S.Schema<CreateObservabilitySharedQueryRequest>,
-  output: __S(2150, __c67, 6) as any as S.Schema<CreateObservabilitySharedQueryResponse>,
+  input: __S(2213, __c69, 5) as any as S.Schema<CreateObservabilitySharedQueryRequest>,
+  output: __S(2214, __c69, 6) as any as S.Schema<CreateObservabilitySharedQueryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13468,8 +13479,8 @@ export const createPreview: API.OperationMethod<
   CreatePreviewError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<CreatePreviewRequest>,
-  output: __S(2340, __c73, 4) as any as S.Schema<PreviewResource>,
+  input: __S(2272, __c71, 0) as any as S.Schema<CreatePreviewRequest>,
+  output: __S(2404, __c75, 4) as any as S.Schema<PreviewResource>,
   errors: [WorkerNotFound, PreviewAlreadyExists],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13490,8 +13501,8 @@ export const createPreviewDeployment: API.OperationMethod<
   CreatePreviewDeploymentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2402, __c75, 2) as any as S.Schema<CreatePreviewDeploymentRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<PreviewDeploymentResource>,
+  input: __S(2466, __c77, 2) as any as S.Schema<CreatePreviewDeploymentRequest>,
+  output: __S(2560, __c80, 0) as any as S.Schema<PreviewDeploymentResource>,
   errors: [PreviewNotFound, WorkerNotFound, UnknownWorkerEntrypoint],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13513,8 +13524,8 @@ export const createRoute: API.OperationMethod<
   CreateRouteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<CreateRouteRequest>,
-  output: __S(2560, __c80, 0) as any as S.Schema<CreateRouteResponse>,
+  input: __S(2592, __c81, 0) as any as S.Schema<CreateRouteRequest>,
+  output: __S(2624, __c82, 0) as any as S.Schema<CreateRouteResponse>,
   errors: [InvalidRoutePattern, InvalidRoute, Forbidden, RouteScriptNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13531,8 +13542,8 @@ export const createScriptAssetUpload: API.OperationMethod<
   CreateScriptAssetUploadError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2594, __c81, 2) as any as S.Schema<CreateScriptAssetUploadRequest>,
-  output: __S(2596, __c81, 4) as any as S.Schema<CreateScriptAssetUploadResponse>,
+  input: __S(2658, __c83, 2) as any as S.Schema<CreateScriptAssetUploadRequest>,
+  output: __S(2660, __c83, 4) as any as S.Schema<CreateScriptAssetUploadResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13552,8 +13563,8 @@ export const createScriptDeployment: API.OperationMethod<
   CreateScriptDeploymentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2625, __c82, 1) as any as S.Schema<CreateScriptDeploymentRequest>,
-  output: __S(2688, __c84, 0) as any as S.Schema<CreateScriptDeploymentResponse>,
+  input: __S(2689, __c84, 1) as any as S.Schema<CreateScriptDeploymentRequest>,
+  output: __S(2752, __c86, 0) as any as S.Schema<CreateScriptDeploymentResponse>,
   errors: [WorkerNotFound, DurableObjectExportNotInCode],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13570,8 +13581,8 @@ export const createScriptEdgePreview: API.OperationMethod<
   CreateScriptEdgePreviewError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<CreateScriptEdgePreviewRequest>,
-  output: __S(2834, __c88, 18) as any as S.Schema<CreateScriptEdgePreviewResponse>,
+  input: __S(2816, __c88, 0) as any as S.Schema<CreateScriptEdgePreviewRequest>,
+  output: __S(2898, __c90, 18) as any as S.Schema<CreateScriptEdgePreviewResponse>,
   errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13588,8 +13599,8 @@ export const createScriptSubdomain: API.OperationMethod<
   CreateScriptSubdomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<CreateScriptSubdomainRequest>,
-  output: __S(2880, __c90, 0) as any as S.Schema<CreateScriptSubdomainResponse>,
+  input: __S(2912, __c91, 0) as any as S.Schema<CreateScriptSubdomainRequest>,
+  output: __S(2944, __c92, 0) as any as S.Schema<CreateScriptSubdomainResponse>,
   errors: [WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13606,8 +13617,8 @@ export const createScriptTail: API.OperationMethod<
   CreateScriptTailError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2913, __c91, 1) as any as S.Schema<CreateScriptTailRequest>,
-  output: __S(2944, __c92, 0) as any as S.Schema<CreateScriptTailResponse>,
+  input: __S(2977, __c93, 1) as any as S.Schema<CreateScriptTailRequest>,
+  output: __S(3008, __c94, 0) as any as S.Schema<CreateScriptTailResponse>,
   errors: [WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13624,8 +13635,8 @@ export const createScriptVersion: API.OperationMethod<
   CreateScriptVersionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<CreateScriptVersionRequest>,
-  output: __S(2981, __c93, 5) as any as S.Schema<CreateScriptVersionResponse>,
+  input: __S(3040, __c95, 0) as any as S.Schema<CreateScriptVersionRequest>,
+  output: __S(3045, __c95, 5) as any as S.Schema<CreateScriptVersionResponse>,
   errors: [WorkerNotFound, UnknownWorkerEntrypoint],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13642,8 +13653,8 @@ export const createServiceEdgePreview: API.OperationMethod<
   CreateServiceEdgePreviewError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c102, 0) as any as S.Schema<CreateServiceEdgePreviewRequest>,
-  output: __S(2834, __c88, 18) as any as S.Schema<CreateServiceEdgePreviewResponse>,
+  input: __S(3328, __c104, 0) as any as S.Schema<CreateServiceEdgePreviewRequest>,
+  output: __S(2898, __c90, 18) as any as S.Schema<CreateServiceEdgePreviewResponse>,
   errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13660,8 +13671,8 @@ export const createSubdomainEdgePreviewSession: API.OperationMethod<
   CreateSubdomainEdgePreviewSessionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c103, 0) as any as S.Schema<CreateSubdomainEdgePreviewSessionRequest>,
-  output: __S(3328, __c104, 0) as any as S.Schema<CreateSubdomainEdgePreviewSessionResponse>,
+  input: __S(3360, __c105, 0) as any as S.Schema<CreateSubdomainEdgePreviewSessionRequest>,
+  output: __S(3392, __c106, 0) as any as S.Schema<CreateSubdomainEdgePreviewSessionResponse>,
   errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13678,8 +13689,8 @@ export const createZoneEdgePreviewSession: API.OperationMethod<
   CreateZoneEdgePreviewSessionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c105, 0) as any as S.Schema<CreateZoneEdgePreviewSessionRequest>,
-  output: __S(3328, __c104, 0) as any as S.Schema<CreateZoneEdgePreviewSessionResponse>,
+  input: __S(3424, __c107, 0) as any as S.Schema<CreateZoneEdgePreviewSessionRequest>,
+  output: __S(3392, __c106, 0) as any as S.Schema<CreateZoneEdgePreviewSessionResponse>,
   errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13696,8 +13707,8 @@ export const deleteDomain: API.OperationMethod<
   DeleteDomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<DeleteDomainRequest>,
-  output: __S(3424, __c107, 0) as any as S.Schema<DeleteDomainResponse>,
+  input: __S(3456, __c108, 0) as any as S.Schema<DeleteDomainRequest>,
+  output: __S(3488, __c109, 0) as any as S.Schema<DeleteDomainResponse>,
   errors: [DomainNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13717,8 +13728,8 @@ export const deleteObservabilityDestination: API.OperationMethod<
   DeleteObservabilityDestinationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c108, 0) as any as S.Schema<DeleteObservabilityDestinationRequest>,
-  output: __S(1728, __c54, 0) as any as S.Schema<DeleteObservabilityDestinationResponse>,
+  input: __S(3520, __c110, 0) as any as S.Schema<DeleteObservabilityDestinationRequest>,
+  output: __S(1792, __c56, 0) as any as S.Schema<DeleteObservabilityDestinationResponse>,
   errors: [ObservabilityDestinationNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13738,8 +13749,8 @@ export const deleteObservabilityIssueAutomation: API.OperationMethod<
   DeleteObservabilityIssueAutomationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<DeleteObservabilityIssueAutomationRequest>,
-  output: __S(1824, __c57, 0) as any as S.Schema<ObservabilityIssueAutomationResponse>,
+  input: __S(3552, __c111, 0) as any as S.Schema<DeleteObservabilityIssueAutomationRequest>,
+  output: __S(1888, __c59, 0) as any as S.Schema<ObservabilityIssueAutomationResponse>,
   errors: [ObservabilityIssueAutomationNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13756,8 +13767,8 @@ export const deleteObservabilityIssuesAutomation: API.OperationMethod<
   DeleteObservabilityIssuesAutomationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<DeleteObservabilityIssuesAutomationRequest>,
-  output: __S(1920, __c60, 0) as any as S.Schema<DeleteObservabilityIssuesAutomationResponse>,
+  input: __S(3584, __c112, 0) as any as S.Schema<DeleteObservabilityIssuesAutomationRequest>,
+  output: __S(1984, __c62, 0) as any as S.Schema<DeleteObservabilityIssuesAutomationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13774,8 +13785,8 @@ export const deletePreview: API.OperationMethod<
   DeletePreviewError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<DeletePreviewRequest>,
-  output: __S(3424, __c107, 0) as any as S.Schema<DeletePreviewResponse>,
+  input: __S(3616, __c113, 0) as any as S.Schema<DeletePreviewRequest>,
+  output: __S(3488, __c109, 0) as any as S.Schema<DeletePreviewResponse>,
   errors: [PreviewNotFound, WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13792,8 +13803,8 @@ export const deleteRoute: API.OperationMethod<
   DeleteRouteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<DeleteRouteRequest>,
-  output: __S(3585, __c112, 1) as any as S.Schema<DeleteRouteResponse>,
+  input: __S(3648, __c114, 0) as any as S.Schema<DeleteRouteRequest>,
+  output: __S(3649, __c114, 1) as any as S.Schema<DeleteRouteResponse>,
   errors: [RouteNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13814,8 +13825,8 @@ export const deleteScript: API.OperationMethod<
   DeleteScriptError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<DeleteScriptRequest>,
-  output: __S(3648, __c114, 0) as any as S.Schema<DeleteScriptResponse>,
+  input: __S(3680, __c115, 0) as any as S.Schema<DeleteScriptRequest>,
+  output: __S(3712, __c116, 0) as any as S.Schema<DeleteScriptResponse>,
   errors: [WorkerNotFound, QueueConsumerConflict, ServiceBindingConflict],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13832,8 +13843,8 @@ export const deleteScriptDeployment: API.OperationMethod<
   DeleteScriptDeploymentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<DeleteScriptDeploymentRequest>,
-  output: __S(3424, __c107, 0) as any as S.Schema<DeleteScriptDeploymentResponse>,
+  input: __S(3744, __c117, 0) as any as S.Schema<DeleteScriptDeploymentRequest>,
+  output: __S(3488, __c109, 0) as any as S.Schema<DeleteScriptDeploymentResponse>,
   errors: [WorkerNotFound, DeploymentNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13850,8 +13861,8 @@ export const deleteScriptSecret: API.OperationMethod<
   DeleteScriptSecretError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c116, 0) as any as S.Schema<DeleteScriptSecretRequest>,
-  output: __S(3648, __c114, 0) as any as S.Schema<DeleteScriptSecretResponse>,
+  input: __S(3776, __c118, 0) as any as S.Schema<DeleteScriptSecretRequest>,
+  output: __S(3712, __c116, 0) as any as S.Schema<DeleteScriptSecretResponse>,
   errors: [WorkerNotFound, SecretNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13868,8 +13879,8 @@ export const deleteScriptSubdomain: API.OperationMethod<
   DeleteScriptSubdomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<DeleteScriptSubdomainRequest>,
-  output: __S(2880, __c90, 0) as any as S.Schema<DeleteScriptSubdomainResponse>,
+  input: __S(3808, __c119, 0) as any as S.Schema<DeleteScriptSubdomainRequest>,
+  output: __S(2944, __c92, 0) as any as S.Schema<DeleteScriptSubdomainResponse>,
   errors: [WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13886,8 +13897,8 @@ export const deleteScriptTail: API.OperationMethod<
   DeleteScriptTailError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<DeleteScriptTailRequest>,
-  output: __S(3424, __c107, 0) as any as S.Schema<DeleteScriptTailResponse>,
+  input: __S(3840, __c120, 0) as any as S.Schema<DeleteScriptTailRequest>,
+  output: __S(3488, __c109, 0) as any as S.Schema<DeleteScriptTailResponse>,
   errors: [WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13904,8 +13915,8 @@ export const deleteSubdomain: API.OperationMethod<
   DeleteSubdomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<DeleteSubdomainRequest>,
-  output: __S(3424, __c107, 0) as any as S.Schema<DeleteSubdomainResponse>,
+  input: __S(3872, __c121, 0) as any as S.Schema<DeleteSubdomainRequest>,
+  output: __S(3488, __c109, 0) as any as S.Schema<DeleteSubdomainResponse>,
   errors: [InvalidRoute, SubdomainNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13922,8 +13933,8 @@ export const getAccountSetting: API.OperationMethod<
   GetAccountSettingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<GetAccountSettingRequest>,
-  output: __S(3872, __c121, 0) as any as S.Schema<GetAccountSettingResponse>,
+  input: __S(3904, __c122, 0) as any as S.Schema<GetAccountSettingRequest>,
+  output: __S(3936, __c123, 0) as any as S.Schema<GetAccountSettingResponse>,
   errors: [InvalidRoute, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13940,8 +13951,8 @@ export const getDomain: API.OperationMethod<
   GetDomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c122, 0) as any as S.Schema<GetDomainRequest>,
-  output: __S(3936, __c123, 0) as any as S.Schema<GetDomainResponse>,
+  input: __S(3968, __c124, 0) as any as S.Schema<GetDomainRequest>,
+  output: __S(4000, __c125, 0) as any as S.Schema<GetDomainResponse>,
   errors: [DomainNotFound, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13958,8 +13969,8 @@ export const getObservabilityAgentsTrace: API.OperationMethod<
   GetObservabilityAgentsTraceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c124, 0) as any as S.Schema<GetObservabilityAgentsTraceRequest>,
-  output: __S(3969, __c124, 1) as any as S.Schema<GetObservabilityAgentsTraceResponse>,
+  input: __S(4032, __c126, 0) as any as S.Schema<GetObservabilityAgentsTraceRequest>,
+  output: __S(4033, __c126, 1) as any as S.Schema<GetObservabilityAgentsTraceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13976,8 +13987,8 @@ export const getObservabilityIssue: API.OperationMethod<
   GetObservabilityIssueError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c125, 0) as any as S.Schema<GetObservabilityIssueRequest>,
-  output: __S(4001, __c125, 1) as any as S.Schema<GetObservabilityIssueResponse>,
+  input: __S(4064, __c127, 0) as any as S.Schema<GetObservabilityIssueRequest>,
+  output: __S(4065, __c127, 1) as any as S.Schema<GetObservabilityIssueResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -13997,8 +14008,8 @@ export const getObservabilityIssueAutomation: API.OperationMethod<
   GetObservabilityIssueAutomationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c127, 0) as any as S.Schema<GetObservabilityIssueAutomationRequest>,
-  output: __S(1824, __c57, 0) as any as S.Schema<ObservabilityIssueAutomationResponse>,
+  input: __S(4128, __c129, 0) as any as S.Schema<GetObservabilityIssueAutomationRequest>,
+  output: __S(1888, __c59, 0) as any as S.Schema<ObservabilityIssueAutomationResponse>,
   errors: [ObservabilityIssueAutomationNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14015,8 +14026,8 @@ export const getObservabilityIssuesAutomation: API.OperationMethod<
   GetObservabilityIssuesAutomationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4096, __c128, 0) as any as S.Schema<GetObservabilityIssuesAutomationRequest>,
-  output: __S(1920, __c60, 0) as any as S.Schema<GetObservabilityIssuesAutomationResponse>,
+  input: __S(4160, __c130, 0) as any as S.Schema<GetObservabilityIssuesAutomationRequest>,
+  output: __S(1984, __c62, 0) as any as S.Schema<GetObservabilityIssuesAutomationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14033,8 +14044,8 @@ export const getObservabilitySharedQuery: API.OperationMethod<
   GetObservabilitySharedQueryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4128, __c129, 0) as any as S.Schema<GetObservabilitySharedQueryRequest>,
-  output: __S(4180, __c130, 20) as any as S.Schema<GetObservabilitySharedQueryResponse>,
+  input: __S(4192, __c131, 0) as any as S.Schema<GetObservabilitySharedQueryRequest>,
+  output: __S(4244, __c132, 20) as any as S.Schema<GetObservabilitySharedQueryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14051,8 +14062,8 @@ export const getPreview: API.OperationMethod<
   GetPreviewError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4256, __c133, 0) as any as S.Schema<GetPreviewRequest>,
-  output: __S(2340, __c73, 4) as any as S.Schema<PreviewResource>,
+  input: __S(4320, __c135, 0) as any as S.Schema<GetPreviewRequest>,
+  output: __S(2404, __c75, 4) as any as S.Schema<PreviewResource>,
   errors: [PreviewNotFound, WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14073,8 +14084,8 @@ export const getPreviewDeployment: API.OperationMethod<
   GetPreviewDeploymentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c134, 0) as any as S.Schema<GetPreviewDeploymentRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<PreviewDeploymentResource>,
+  input: __S(4352, __c136, 0) as any as S.Schema<GetPreviewDeploymentRequest>,
+  output: __S(2560, __c80, 0) as any as S.Schema<PreviewDeploymentResource>,
   errors: [PreviewNotFound, PreviewDeploymentNotFound, WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14096,8 +14107,8 @@ export const getRoute: API.OperationMethod<
   GetRouteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<GetRouteRequest>,
-  output: __S(2560, __c80, 0) as any as S.Schema<GetRouteResponse>,
+  input: __S(4384, __c137, 0) as any as S.Schema<GetRouteRequest>,
+  output: __S(2624, __c82, 0) as any as S.Schema<GetRouteResponse>,
   errors: [WorkerNotFound, RouteNotFound, InvalidRoute, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14118,8 +14129,8 @@ export const getScript: API.OperationMethod<
   GetScriptError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<GetScriptRequest>,
-  output: __S(3424, __c107, 0) as any as S.Schema<GetScriptResponse>,
+  input: __S(4416, __c138, 0) as any as S.Schema<GetScriptRequest>,
+  output: __S(3488, __c109, 0) as any as S.Schema<GetScriptResponse>,
   errors: [WorkerNotFound, InvalidRoute, WorkerHasNoVersions],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14136,8 +14147,8 @@ export const getScriptContent: API.OperationMethod<
   GetScriptContentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<GetScriptContentRequest>,
-  output: __S(3424, __c107, 0) as any as S.Schema<GetScriptContentResponse>,
+  input: __S(4448, __c139, 0) as any as S.Schema<GetScriptContentRequest>,
+  output: __S(3488, __c109, 0) as any as S.Schema<GetScriptContentResponse>,
   errors: [WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14154,8 +14165,8 @@ export const getScriptDeployment: API.OperationMethod<
   GetScriptDeploymentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c138, 0) as any as S.Schema<GetScriptDeploymentRequest>,
-  output: __S(2688, __c84, 0) as any as S.Schema<GetScriptDeploymentResponse>,
+  input: __S(4480, __c140, 0) as any as S.Schema<GetScriptDeploymentRequest>,
+  output: __S(2752, __c86, 0) as any as S.Schema<GetScriptDeploymentResponse>,
   errors: [WorkerNotFound, DeploymentNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14172,8 +14183,8 @@ export const getScriptEventTriggers: API.OperationMethod<
   GetScriptEventTriggersError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4448, __c139, 0) as any as S.Schema<GetScriptEventTriggersRequest>,
-  output: __S(4486, __c140, 6) as any as S.Schema<GetScriptEventTriggersResponse>,
+  input: __S(4512, __c141, 0) as any as S.Schema<GetScriptEventTriggersRequest>,
+  output: __S(4550, __c142, 6) as any as S.Schema<GetScriptEventTriggersResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14190,8 +14201,8 @@ export const getScriptSchedule: API.OperationMethod<
   GetScriptScheduleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4512, __c141, 0) as any as S.Schema<GetScriptScheduleRequest>,
-  output: __S(4546, __c142, 2) as any as S.Schema<GetScriptScheduleResponse>,
+  input: __S(4576, __c143, 0) as any as S.Schema<GetScriptScheduleRequest>,
+  output: __S(4610, __c144, 2) as any as S.Schema<GetScriptScheduleResponse>,
   errors: [WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14211,8 +14222,8 @@ export const getScriptScriptAndVersionSetting: API.OperationMethod<
   GetScriptScriptAndVersionSettingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4576, __c143, 0) as any as S.Schema<GetScriptScriptAndVersionSettingRequest>,
-  output: __S(4581, __c143, 5) as any as S.Schema<GetScriptScriptAndVersionSettingResponse>,
+  input: __S(4640, __c145, 0) as any as S.Schema<GetScriptScriptAndVersionSettingRequest>,
+  output: __S(4645, __c145, 5) as any as S.Schema<GetScriptScriptAndVersionSettingResponse>,
   errors: [WorkerNotFound, WorkerHasNoVersions],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14229,8 +14240,8 @@ export const getScriptSecret: API.OperationMethod<
   GetScriptSecretError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4704, __c147, 0) as any as S.Schema<GetScriptSecretRequest>,
-  output: __S(4706, __c147, 2) as any as S.Schema<GetScriptSecretResponse>,
+  input: __S(4768, __c149, 0) as any as S.Schema<GetScriptSecretRequest>,
+  output: __S(4770, __c149, 2) as any as S.Schema<GetScriptSecretResponse>,
   errors: [WorkerNotFound, SecretNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14247,8 +14258,8 @@ export const getScriptSetting: API.OperationMethod<
   GetScriptSettingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4736, __c148, 0) as any as S.Schema<GetScriptSettingRequest>,
-  output: __S(4768, __c149, 0) as any as S.Schema<GetScriptSettingResponse>,
+  input: __S(4800, __c150, 0) as any as S.Schema<GetScriptSettingRequest>,
+  output: __S(4832, __c151, 0) as any as S.Schema<GetScriptSettingResponse>,
   errors: [WorkerNotFound, WorkerHasNoVersions],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14265,8 +14276,8 @@ export const getScriptSubdomain: API.OperationMethod<
   GetScriptSubdomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4800, __c150, 0) as any as S.Schema<GetScriptSubdomainRequest>,
-  output: __S(2880, __c90, 0) as any as S.Schema<GetScriptSubdomainResponse>,
+  input: __S(4864, __c152, 0) as any as S.Schema<GetScriptSubdomainRequest>,
+  output: __S(2944, __c92, 0) as any as S.Schema<GetScriptSubdomainResponse>,
   errors: [WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14283,8 +14294,8 @@ export const getScriptTail: API.OperationMethod<
   GetScriptTailError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4832, __c151, 0) as any as S.Schema<GetScriptTailRequest>,
-  output: __S(2944, __c92, 0) as any as S.Schema<GetScriptTailResponse>,
+  input: __S(4896, __c153, 0) as any as S.Schema<GetScriptTailRequest>,
+  output: __S(3008, __c94, 0) as any as S.Schema<GetScriptTailResponse>,
   errors: [WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14301,8 +14312,8 @@ export const getScriptVersion: API.OperationMethod<
   GetScriptVersionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4864, __c152, 0) as any as S.Schema<GetScriptVersionRequest>,
-  output: __S(4869, __c152, 5) as any as S.Schema<GetScriptVersionResponse>,
+  input: __S(4928, __c154, 0) as any as S.Schema<GetScriptVersionRequest>,
+  output: __S(4933, __c154, 5) as any as S.Schema<GetScriptVersionResponse>,
   errors: [WorkerNotFound, VersionNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14319,8 +14330,8 @@ export const getSubdomain: API.OperationMethod<
   GetSubdomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4896, __c153, 0) as any as S.Schema<GetSubdomainRequest>,
-  output: __S(4928, __c154, 0) as any as S.Schema<GetSubdomainResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<GetSubdomainRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetSubdomainResponse>,
   errors: [InvalidRoute, SubdomainNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14339,8 +14350,8 @@ export const keysObservabilityTelemetry: API.PaginatedOperationMethod<
   ObservabilityTelemetryKeysResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2, __c0, 2) as any as S.Schema<KeysObservabilityTelemetryRequest>,
-    output: __S(5, __c0, 5) as any as S.Schema<KeysObservabilityTelemetryResponse>,
+    input: __S(66, __c2, 2) as any as S.Schema<KeysObservabilityTelemetryRequest>,
+    output: __S(69, __c2, 5) as any as S.Schema<KeysObservabilityTelemetryResponse>,
     errors: [InvalidRoute],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -14362,8 +14373,8 @@ export const listDomains: API.PaginatedOperationMethod<
   DomainsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(32, __c1, 0) as any as S.Schema<ListDomainsRequest>,
-    output: __S(35, __c1, 3) as any as S.Schema<ListDomainsResponse>,
+    input: __S(96, __c3, 0) as any as S.Schema<ListDomainsRequest>,
+    output: __S(99, __c3, 3) as any as S.Schema<ListDomainsResponse>,
     errors: [InvalidRoute],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -14383,8 +14394,8 @@ export const listObservabilityAgentsTraces: API.OperationMethod<
   ListObservabilityAgentsTracesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<ListObservabilityAgentsTracesRequest>,
-  output: __S(67, __c2, 3) as any as S.Schema<ListObservabilityAgentsTracesResponse>,
+  input: __S(128, __c4, 0) as any as S.Schema<ListObservabilityAgentsTracesRequest>,
+  output: __S(131, __c4, 3) as any as S.Schema<ListObservabilityAgentsTracesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14403,8 +14414,8 @@ export const listObservabilityDestinations: API.PaginatedOperationMethod<
   ObservabilityDestinationsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(96, __c3, 0) as any as S.Schema<ListObservabilityDestinationsRequest>,
-    output: __S(99, __c3, 3) as any as S.Schema<ListObservabilityDestinationsResponse>,
+    input: __S(160, __c5, 0) as any as S.Schema<ListObservabilityDestinationsRequest>,
+    output: __S(163, __c5, 3) as any as S.Schema<ListObservabilityDestinationsResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -14424,8 +14435,8 @@ export const listObservabilityIssueAutomations: API.OperationMethod<
   ListObservabilityIssueAutomationsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<ListObservabilityIssueAutomationsRequest>,
-  output: __S(130, __c4, 2) as any as S.Schema<ListObservabilityIssueAutomationsResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<ListObservabilityIssueAutomationsRequest>,
+  output: __S(194, __c6, 2) as any as S.Schema<ListObservabilityIssueAutomationsResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14442,8 +14453,8 @@ export const listObservabilityIssues: API.OperationMethod<
   ListObservabilityIssuesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<ListObservabilityIssuesRequest>,
-  output: __S(162, __c5, 2) as any as S.Schema<ListObservabilityIssuesResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<ListObservabilityIssuesRequest>,
+  output: __S(226, __c7, 2) as any as S.Schema<ListObservabilityIssuesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14460,8 +14471,8 @@ export const listObservabilityIssuesAutomations: API.OperationMethod<
   ListObservabilityIssuesAutomationsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<ListObservabilityIssuesAutomationsRequest>,
-  output: __S(194, __c6, 2) as any as S.Schema<ListObservabilityIssuesAutomationsResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<ListObservabilityIssuesAutomationsRequest>,
+  output: __S(258, __c8, 2) as any as S.Schema<ListObservabilityIssuesAutomationsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14480,8 +14491,8 @@ export const listObservabilityQueries: API.PaginatedOperationMethod<
   ObservabilityQueriesListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(224, __c7, 0) as any as S.Schema<ListObservabilityQueriesRequest>,
-    output: __S(232, __c7, 8) as any as S.Schema<ListObservabilityQueriesResponse>,
+    input: __S(288, __c9, 0) as any as S.Schema<ListObservabilityQueriesRequest>,
+    output: __S(296, __c9, 8) as any as S.Schema<ListObservabilityQueriesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -14503,8 +14514,8 @@ export const listRoutes: API.PaginatedOperationMethod<
   RoutesListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(256, __c8, 0) as any as S.Schema<ListRoutesRequest>,
-    output: __S(257, __c8, 1) as any as S.Schema<ListRoutesResponse>,
+    input: __S(320, __c10, 0) as any as S.Schema<ListRoutesRequest>,
+    output: __S(321, __c10, 1) as any as S.Schema<ListRoutesResponse>,
     errors: [InvalidRoute, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -14524,8 +14535,8 @@ export const listScriptDeployments: API.OperationMethod<
   ListScriptDeploymentsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<ListScriptDeploymentsRequest>,
-  output: __S(323, __c10, 3) as any as S.Schema<ListScriptDeploymentsResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<ListScriptDeploymentsRequest>,
+  output: __S(387, __c12, 3) as any as S.Schema<ListScriptDeploymentsResponse>,
   errors: [WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14544,8 +14555,8 @@ export const listScripts: API.PaginatedOperationMethod<
   ScriptsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(352, __c11, 0) as any as S.Schema<ListScriptsRequest>,
-    output: __S(358, __c11, 6) as any as S.Schema<ListScriptsResponse>,
+    input: __S(416, __c13, 0) as any as S.Schema<ListScriptsRequest>,
+    output: __S(422, __c13, 6) as any as S.Schema<ListScriptsResponse>,
     errors: [InvalidRoute],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -14567,8 +14578,8 @@ export const listScriptSecrets: API.PaginatedOperationMethod<
   ScriptsSecretsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(384, __c12, 0) as any as S.Schema<ListScriptSecretsRequest>,
-    output: __S(387, __c12, 3) as any as S.Schema<ListScriptSecretsResponse>,
+    input: __S(448, __c14, 0) as any as S.Schema<ListScriptSecretsRequest>,
+    output: __S(451, __c14, 3) as any as S.Schema<ListScriptSecretsResponse>,
     errors: [WorkerNotFound],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -14588,8 +14599,8 @@ export const listScriptVersions: API.OperationMethod<
   ListScriptVersionsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<ListScriptVersionsRequest>,
-  output: __S(419, __c13, 3) as any as S.Schema<ListScriptVersionsResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<ListScriptVersionsRequest>,
+  output: __S(483, __c15, 3) as any as S.Schema<ListScriptVersionsResponse>,
   errors: [WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14606,8 +14617,8 @@ export const liveTailHeartbeatObservabilityTelemetry: API.OperationMethod<
   LiveTailHeartbeatObservabilityTelemetryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<LiveTailHeartbeatObservabilityTelemetryRequest>,
-  output: __S(3648, __c114, 0) as any as S.Schema<LiveTailHeartbeatObservabilityTelemetryResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<LiveTailHeartbeatObservabilityTelemetryRequest>,
+  output: __S(3712, __c116, 0) as any as S.Schema<LiveTailHeartbeatObservabilityTelemetryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14624,8 +14635,8 @@ export const liveTailObservabilityTelemetry: API.OperationMethod<
   LiveTailObservabilityTelemetryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(482, __c15, 2) as any as S.Schema<LiveTailObservabilityTelemetryRequest>,
-  output: __S(483, __c15, 3) as any as S.Schema<LiveTailObservabilityTelemetryResponse>,
+  input: __S(546, __c17, 2) as any as S.Schema<LiveTailObservabilityTelemetryRequest>,
+  output: __S(547, __c17, 3) as any as S.Schema<LiveTailObservabilityTelemetryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14642,8 +14653,8 @@ export const notifyObservabilityIssue: API.OperationMethod<
   NotifyObservabilityIssueError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<NotifyObservabilityIssueRequest>,
-  output: __S(514, __c16, 2) as any as S.Schema<NotifyObservabilityIssueResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<NotifyObservabilityIssueRequest>,
+  output: __S(578, __c18, 2) as any as S.Schema<NotifyObservabilityIssueResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14660,8 +14671,8 @@ export const observabilityAgentsTracesEvents: API.OperationMethod<
   ObservabilityAgentsTracesEventsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<ObservabilityAgentsTracesEventsRequest>,
-  output: __S(549, __c17, 5) as any as S.Schema<ObservabilityAgentsTracesEventsResponse>,
+  input: __S(608, __c19, 0) as any as S.Schema<ObservabilityAgentsTracesEventsRequest>,
+  output: __S(613, __c19, 5) as any as S.Schema<ObservabilityAgentsTracesEventsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14678,8 +14689,8 @@ export const observabilityIssuesGroup: API.OperationMethod<
   ObservabilityIssuesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<ObservabilityIssuesGroupRequest>,
-  output: __S(1440, __c45, 0) as any as S.Schema<ObservabilityIssuesGroupResponse>,
+  input: __S(640, __c20, 0) as any as S.Schema<ObservabilityIssuesGroupRequest>,
+  output: __S(1504, __c47, 0) as any as S.Schema<ObservabilityIssuesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14696,8 +14707,8 @@ export const observabilityIssuesOccurrences: API.OperationMethod<
   ObservabilityIssuesOccurrencesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<ObservabilityIssuesOccurrencesRequest>,
-  output: __S(619, __c19, 11) as any as S.Schema<ObservabilityIssuesOccurrencesResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<ObservabilityIssuesOccurrencesRequest>,
+  output: __S(683, __c21, 11) as any as S.Schema<ObservabilityIssuesOccurrencesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14714,8 +14725,8 @@ export const observabilityIssuesSummary: API.OperationMethod<
   ObservabilityIssuesSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<ObservabilityIssuesSummaryRequest>,
-  output: __S(641, __c20, 1) as any as S.Schema<ObservabilityIssuesSummaryResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<ObservabilityIssuesSummaryRequest>,
+  output: __S(705, __c22, 1) as any as S.Schema<ObservabilityIssuesSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14732,8 +14743,8 @@ export const observabilityIssuesUngroup: API.OperationMethod<
   ObservabilityIssuesUngroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<ObservabilityIssuesUngroupRequest>,
-  output: __S(673, __c21, 1) as any as S.Schema<ObservabilityIssuesUngroupResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<ObservabilityIssuesUngroupRequest>,
+  output: __S(737, __c23, 1) as any as S.Schema<ObservabilityIssuesUngroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14754,8 +14765,8 @@ export const patchObservabilityDestination: API.OperationMethod<
   PatchObservabilityDestinationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(705, __c22, 1) as any as S.Schema<PatchObservabilityDestinationRequest>,
-  output: __S(1728, __c54, 0) as any as S.Schema<PatchObservabilityDestinationResponse>,
+  input: __S(769, __c24, 1) as any as S.Schema<PatchObservabilityDestinationRequest>,
+  output: __S(1792, __c56, 0) as any as S.Schema<PatchObservabilityDestinationResponse>,
   errors: [ObservabilityDestinationNotFound, ObservabilityDestinationPreflightFailed, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14775,8 +14786,8 @@ export const patchScriptScriptAndVersionSetting: API.OperationMethod<
   PatchScriptScriptAndVersionSettingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(751, __c23, 15) as any as S.Schema<PatchScriptScriptAndVersionSettingRequest>,
-  output: __S(758, __c23, 22) as any as S.Schema<PatchScriptScriptAndVersionSettingResponse>,
+  input: __S(815, __c25, 15) as any as S.Schema<PatchScriptScriptAndVersionSettingRequest>,
+  output: __S(822, __c25, 22) as any as S.Schema<PatchScriptScriptAndVersionSettingResponse>,
   errors: [WorkerNotFound, ContentTypeRequired],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14793,8 +14804,8 @@ export const patchScriptSetting: API.OperationMethod<
   PatchScriptSettingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(801, __c25, 1) as any as S.Schema<PatchScriptSettingRequest>,
-  output: __S(4768, __c149, 0) as any as S.Schema<PatchScriptSettingResponse>,
+  input: __S(865, __c27, 1) as any as S.Schema<PatchScriptSettingRequest>,
+  output: __S(4832, __c151, 0) as any as S.Schema<PatchScriptSettingResponse>,
   errors: [WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14811,8 +14822,8 @@ export const putAccountSetting: API.OperationMethod<
   PutAccountSettingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<PutAccountSettingRequest>,
-  output: __S(3872, __c121, 0) as any as S.Schema<PutAccountSettingResponse>,
+  input: __S(896, __c28, 0) as any as S.Schema<PutAccountSettingRequest>,
+  output: __S(3936, __c123, 0) as any as S.Schema<PutAccountSettingResponse>,
   errors: [InvalidRoute, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14825,6 +14836,7 @@ export type PutDomainError =
   | WorkerNotFound
   | InvalidRoute
   | HostnameAlreadyInUse
+  | HostnameHasExternalDnsRecords
   | CloudflareOpError;
 /** Attaches a domain that routes traffic to a Worker. */
 export const putDomain: API.OperationMethod<
@@ -14833,9 +14845,9 @@ export const putDomain: API.OperationMethod<
   PutDomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<PutDomainRequest>,
-  output: __S(3936, __c123, 0) as any as S.Schema<PutDomainResponse>,
-  errors: [WorkerNotFound, InvalidRoute, HostnameAlreadyInUse],
+  input: __S(928, __c29, 0) as any as S.Schema<PutDomainRequest>,
+  output: __S(4000, __c125, 0) as any as S.Schema<PutDomainResponse>,
+  errors: [WorkerNotFound, InvalidRoute, HostnameAlreadyInUse, HostnameHasExternalDnsRecords],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -14872,8 +14884,8 @@ export const putScript: API.OperationMethod<
   PutScriptError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<PutScriptRequest>,
-  output: __S(900, __c28, 4) as any as S.Schema<PutScriptResponse>,
+  input: __S(960, __c30, 0) as any as S.Schema<PutScriptRequest>,
+  output: __S(964, __c30, 4) as any as S.Schema<PutScriptResponse>,
   errors: [
     InvalidRoute,
     InvalidWorkerScript,
@@ -14916,8 +14928,8 @@ export const putScriptContent: API.OperationMethod<
   PutScriptContentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(929, __c29, 1) as any as S.Schema<PutScriptContentRequest>,
-  output: __S(933, __c29, 5) as any as S.Schema<PutScriptContentResponse>,
+  input: __S(993, __c31, 1) as any as S.Schema<PutScriptContentRequest>,
+  output: __S(997, __c31, 5) as any as S.Schema<PutScriptContentResponse>,
   errors: [WorkerNotFound, InvalidWorkerScript, ScriptStartupError, ScriptModuleNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14937,8 +14949,8 @@ export const putScriptEventTriggers: API.OperationMethod<
   PutScriptEventTriggersError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<PutScriptEventTriggersRequest>,
-  output: __S(4486, __c140, 6) as any as S.Schema<PutScriptEventTriggersResponse>,
+  input: __S(1024, __c32, 0) as any as S.Schema<PutScriptEventTriggersRequest>,
+  output: __S(4550, __c142, 6) as any as S.Schema<PutScriptEventTriggersResponse>,
   errors: [EventTriggerWorkflowNotFound, InvalidEventTriggers],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14955,8 +14967,8 @@ export const putScriptSchedule: API.OperationMethod<
   PutScriptScheduleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(994, __c31, 2) as any as S.Schema<PutScriptScheduleRequest>,
-  output: __S(4546, __c142, 2) as any as S.Schema<PutScriptScheduleResponse>,
+  input: __S(1058, __c33, 2) as any as S.Schema<PutScriptScheduleRequest>,
+  output: __S(4610, __c144, 2) as any as S.Schema<PutScriptScheduleResponse>,
   errors: [WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14973,8 +14985,8 @@ export const putScriptSecret: API.OperationMethod<
   PutScriptSecretError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1025, __c32, 1) as any as S.Schema<PutScriptSecretRequest>,
-  output: __S(1027, __c32, 3) as any as S.Schema<PutScriptSecretResponse>,
+  input: __S(1089, __c34, 1) as any as S.Schema<PutScriptSecretRequest>,
+  output: __S(1091, __c34, 3) as any as S.Schema<PutScriptSecretResponse>,
   errors: [WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -14995,8 +15007,8 @@ export const putSubdomain: API.OperationMethod<
   PutSubdomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<PutSubdomainRequest>,
-  output: __S(4928, __c154, 0) as any as S.Schema<PutSubdomainResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<PutSubdomainRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<PutSubdomainResponse>,
   errors: [SubdomainAlreadyExists, InvalidRoute, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -15013,8 +15025,8 @@ export const queryObservabilityTelemetry: API.OperationMethod<
   QueryObservabilityTelemetryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1093, __c34, 5) as any as S.Schema<QueryObservabilityTelemetryRequest>,
-  output: __S(1145, __c35, 25) as any as S.Schema<QueryObservabilityTelemetryResponse>,
+  input: __S(1157, __c36, 5) as any as S.Schema<QueryObservabilityTelemetryRequest>,
+  output: __S(1209, __c37, 25) as any as S.Schema<QueryObservabilityTelemetryResponse>,
   errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -15031,8 +15043,8 @@ export const removeObservabilityIssue: API.OperationMethod<
   RemoveObservabilityIssueError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<RemoveObservabilityIssueRequest>,
-  output: __S(1440, __c45, 0) as any as S.Schema<RemoveObservabilityIssueResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<RemoveObservabilityIssueRequest>,
+  output: __S(1504, __c47, 0) as any as S.Schema<RemoveObservabilityIssueResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -15049,8 +15061,8 @@ export const searchScript: API.OperationMethod<
   SearchScriptError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<SearchScriptRequest>,
-  output: __S(1187, __c37, 3) as any as S.Schema<SearchScriptResponse>,
+  input: __S(1248, __c39, 0) as any as S.Schema<SearchScriptRequest>,
+  output: __S(1251, __c39, 3) as any as S.Schema<SearchScriptResponse>,
   errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -15067,8 +15079,8 @@ export const updateObservabilityIssue: API.OperationMethod<
   UpdateObservabilityIssueError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<UpdateObservabilityIssueRequest>,
-  output: __S(1440, __c45, 0) as any as S.Schema<UpdateObservabilityIssueResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<UpdateObservabilityIssueRequest>,
+  output: __S(1504, __c47, 0) as any as S.Schema<UpdateObservabilityIssueResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -15089,8 +15101,8 @@ export const updateObservabilityIssueAutomation: API.OperationMethod<
   UpdateObservabilityIssueAutomationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<UpdateObservabilityIssueAutomationRequest>,
-  output: __S(1824, __c57, 0) as any as S.Schema<ObservabilityIssueAutomationResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<UpdateObservabilityIssueAutomationRequest>,
+  output: __S(1888, __c59, 0) as any as S.Schema<ObservabilityIssueAutomationResponse>,
   errors: [ObservabilityIssueAutomationNotFound, ObservabilityIssueAutomationInvalid, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -15107,8 +15119,8 @@ export const updateObservabilityIssuesAutomation: API.OperationMethod<
   UpdateObservabilityIssuesAutomationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<UpdateObservabilityIssuesAutomationRequest>,
-  output: __S(1920, __c60, 0) as any as S.Schema<UpdateObservabilityIssuesAutomationResponse>,
+  input: __S(1344, __c42, 0) as any as S.Schema<UpdateObservabilityIssuesAutomationRequest>,
+  output: __S(1984, __c62, 0) as any as S.Schema<UpdateObservabilityIssuesAutomationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -15125,8 +15137,8 @@ export const updatePreview: API.OperationMethod<
   UpdatePreviewError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<UpdatePreviewRequest>,
-  output: __S(2340, __c73, 4) as any as S.Schema<PreviewResource>,
+  input: __S(1376, __c43, 0) as any as S.Schema<UpdatePreviewRequest>,
+  output: __S(2404, __c75, 4) as any as S.Schema<PreviewResource>,
   errors: [PreviewNotFound, WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -15143,8 +15155,8 @@ export const updateRoute: API.OperationMethod<
   UpdateRouteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<UpdateRouteRequest>,
-  output: __S(2560, __c80, 0) as any as S.Schema<UpdateRouteResponse>,
+  input: __S(1408, __c44, 0) as any as S.Schema<UpdateRouteRequest>,
+  output: __S(2624, __c82, 0) as any as S.Schema<UpdateRouteResponse>,
   errors: [RouteNotFound, InvalidRoutePattern],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -15163,8 +15175,8 @@ export const valuesObservabilityTelemetry: API.PaginatedOperationMethod<
   ObservabilityTelemetryValuesResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1378, __c43, 2) as any as S.Schema<ValuesObservabilityTelemetryRequest>,
-    output: __S(1382, __c43, 6) as any as S.Schema<ValuesObservabilityTelemetryResponse>,
+    input: __S(1442, __c45, 2) as any as S.Schema<ValuesObservabilityTelemetryRequest>,
+    output: __S(1446, __c45, 6) as any as S.Schema<ValuesObservabilityTelemetryResponse>,
     errors: [InvalidRoute],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -15180,6 +15192,30 @@ export const valuesObservabilityTelemetry: API.PaginatedOperationMethod<
 function __c0(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/accounts/{account_id}/workers/subdomain", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetSubdomainRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subdomain: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetSubdomainResponse" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases(
           [
@@ -15190,17 +15226,17 @@ function __c0(j: number): any {
         ),
       );
     case 1:
-      return S.Array(__S(0, __c0, 0));
+      return S.Array(__S(64, __c2, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          datasets: S.optional(__S(1472, __c46, 0)),
-          filters: S.optional(__S(1, __c0, 1)),
+          datasets: S.optional(__S(1536, __c48, 0)),
+          filters: S.optional(__S(65, __c2, 1)),
           from: S.optional(S.Number),
-          keyNeedle: S.optional(__S(2016, __c63, 0)),
+          keyNeedle: S.optional(__S(2080, __c65, 0)),
           limit: S.optional(S.Number),
-          needle: S.optional(__S(2016, __c63, 0)),
+          needle: S.optional(__S(2080, __c65, 0)),
           to: S.optional(S.Number),
         })
           .pipe(
@@ -15221,17 +15257,17 @@ function __c0(j: number): any {
         }),
       ).annotate({ identifier: "ObservabilityTelemetryKeysResultItem" });
     case 4:
-      return S.Array(__S(3, __c0, 3));
+      return S.Array(__S(67, __c2, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          result: __S(4, __c0, 4).pipe(T.EnvelopePayload()),
+          result: __S(68, __c2, 4).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "KeysObservabilityTelemetryResponse" });
   }
 }
-function __c1(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15263,17 +15299,17 @@ function __c1(j: number): any {
         }),
       ).annotate({ identifier: "DomainsListResultItem" });
     case 2:
-      return S.Array(__S(33, __c1, 1));
+      return S.Array(__S(97, __c3, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(34, __c1, 2).pipe(T.EnvelopePayload()),
+          result: __S(98, __c3, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDomainsResponse" });
   }
 }
-function __c2(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15298,19 +15334,19 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          agents: __S(1472, __c46, 0),
-          conversationIds: __S(1472, __c46, 0),
+          agents: __S(1536, __c48, 0),
+          conversationIds: __S(1536, __c48, 0),
           errorCount: S.Number,
           inputTokens: S.Number,
           lastActivityMs: S.Number,
           llmCallCount: S.Number,
           llmErrorCount: S.Number,
-          models: __S(1472, __c46, 0),
+          models: __S(1536, __c48, 0),
           outputTokens: S.Number,
-          providers: __S(1472, __c46, 0),
+          providers: __S(1536, __c48, 0),
           rootSpanName: S.String,
           rootTransactionName: S.String,
-          services: __S(1472, __c46, 0),
+          services: __S(1536, __c48, 0),
           spans: S.Number,
           toolCallCount: S.Number,
           toolErrorCount: S.Number,
@@ -15319,18 +15355,18 @@ function __c2(j: number): any {
           traceEndMs: S.Number,
           traceId: S.String,
           traceStartMs: S.Number,
-          errors: S.optional(S.NullOr(__S(1472, __c46, 0))),
+          errors: S.optional(S.NullOr(__S(1536, __c48, 0))),
         }),
       ).annotate({ identifier: "ListObservabilityAgentsTracesResultItem" });
     case 2:
-      return S.Array(__S(65, __c2, 1));
+      return S.Array(__S(129, __c4, 1));
     case 3:
       return S.suspend(() =>
-        __S(66, __c2, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(130, __c4, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListObservabilityAgentsTracesResponse" });
   }
 }
-function __c3(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15353,25 +15389,25 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          configuration: __S(1697, __c53, 1),
+          configuration: __S(1761, __c55, 1),
           enabled: S.Boolean,
           name: S.String,
-          scripts: __S(1472, __c46, 0),
+          scripts: __S(1536, __c48, 0),
           slug: S.String,
         }),
       ).annotate({ identifier: "ObservabilityDestinationsListResultItem" });
     case 2:
-      return S.Array(__S(97, __c3, 1));
+      return S.Array(__S(161, __c5, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(98, __c3, 2).pipe(T.EnvelopePayload()),
+          result: __S(162, __c5, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListObservabilityDestinationsResponse" });
   }
 }
-function __c4(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15389,16 +15425,16 @@ function __c4(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListObservabilityIssueAutomationsRequest" });
     case 1:
-      return S.Array(__S(1792, __c56, 0));
+      return S.Array(__S(1856, __c58, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          automations: __S(129, __c4, 1),
+          automations: __S(193, __c6, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListObservabilityIssueAutomationsResponse" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15423,14 +15459,14 @@ function __c5(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListObservabilityIssuesRequest" });
     case 1:
-      return S.Array(__S(4034, __c126, 2));
+      return S.Array(__S(4098, __c128, 2));
     case 2:
       return S.suspend(() =>
-        __S(161, __c5, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(225, __c7, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListObservabilityIssuesResponse" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15448,16 +15484,16 @@ function __c6(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListObservabilityIssuesAutomationsRequest" });
     case 1:
-      return S.Array(__S(1888, __c59, 0));
+      return S.Array(__S(1952, __c61, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          automations: __S(193, __c6, 1),
+          automations: __S(257, __c8, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListObservabilityIssuesAutomationsResponse" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15485,7 +15521,7 @@ function __c7(j: number): any {
         ]),
       );
     case 2:
-      return S.Array(__S(225, __c7, 1));
+      return S.Array(__S(289, __c9, 1));
     case 3:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases(
@@ -15497,19 +15533,19 @@ function __c7(j: number): any {
         ),
       );
     case 4:
-      return S.Array(__S(227, __c7, 3));
+      return S.Array(__S(291, __c9, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          calculations: S.optional(S.NullOr(__S(226, __c7, 2))),
-          datasets: S.optional(S.NullOr(__S(1472, __c46, 0))),
+          calculations: S.optional(S.NullOr(__S(290, __c9, 2))),
+          datasets: S.optional(S.NullOr(__S(1536, __c48, 0))),
           filterCombination: S.optional(S.NullOr(S.String)),
-          filters: S.optional(S.NullOr(__S(228, __c7, 4))),
-          groupBys: S.optional(S.NullOr(__S(2081, __c65, 1))),
-          havings: S.optional(S.NullOr(__S(2083, __c65, 3))),
+          filters: S.optional(S.NullOr(__S(292, __c9, 4))),
+          groupBys: S.optional(S.NullOr(__S(2145, __c67, 1))),
+          havings: S.optional(S.NullOr(__S(2147, __c67, 3))),
           limit: S.optional(S.NullOr(S.Number)),
-          needle: S.optional(S.NullOr(__S(1984, __c62, 0))),
-          orderBy: S.optional(S.NullOr(__S(2112, __c66, 0))),
+          needle: S.optional(S.NullOr(__S(2048, __c64, 0))),
+          orderBy: S.optional(S.NullOr(__S(2176, __c68, 0))),
         }),
       ).annotate({ identifier: "ObservabilityQueriesListResultItemParameters" });
     case 6:
@@ -15521,23 +15557,23 @@ function __c7(j: number): any {
           createdBy: S.String,
           description: S.String,
           name: S.String,
-          parameters: __S(229, __c7, 5),
+          parameters: __S(293, __c9, 5),
           updated: S.String,
           updatedBy: S.String,
         }),
       ).annotate({ identifier: "ObservabilityQueriesListResultItem" });
     case 7:
-      return S.Array(__S(230, __c7, 6));
+      return S.Array(__S(294, __c9, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          result: __S(231, __c7, 7).pipe(T.EnvelopePayload()),
+          result: __S(295, __c9, 7).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListObservabilityQueriesResponse" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15550,13 +15586,13 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          result: __S(289, __c9, 1).pipe(T.EnvelopePayload()),
+          result: __S(353, __c11, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListRoutesResponse" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15567,10 +15603,10 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "RoutesListResultItem" });
     case 1:
-      return S.Array(__S(288, __c9, 0));
+      return S.Array(__S(352, __c11, 0));
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15598,23 +15634,23 @@ function __c10(j: number): any {
           createdOn: S.String.pipe(T.Body("created_on")),
           source: S.String,
           strategy: S.String,
-          versions: __S(2721, __c85, 1),
-          annotations: S.optional(S.NullOr(__S(2722, __c85, 2))),
+          versions: __S(2785, __c87, 1),
+          annotations: S.optional(S.NullOr(__S(2786, __c87, 2))),
           authorEmail: S.optional(S.NullOr(S.String).pipe(T.Body("author_email"))),
           codeUpdateStrategy: S.optional(S.NullOr(S.Unknown).pipe(T.Body("code_update_strategy"))),
         }),
       ).annotate({ identifier: "ScriptsDeploymentsListResponseDeploymentsItem" });
     case 2:
-      return S.Array(__S(321, __c10, 1));
+      return S.Array(__S(385, __c12, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          deployments: __S(322, __c10, 2),
+          deployments: __S(386, __c12, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListScriptDeploymentsResponse" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15637,7 +15673,7 @@ function __c11(j: number): any {
         ]),
       );
     case 2:
-      return S.Record(S.String, __S(353, __c11, 1));
+      return S.Record(S.String, __S(417, __c13, 1));
     case 3:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
@@ -15655,45 +15691,45 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
-          cacheOptions: S.optional(S.NullOr(__S(4608, __c144, 0)).pipe(T.Body("cache_options"))),
+          cacheOptions: S.optional(S.NullOr(__S(4672, __c146, 0)).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(
-            S.NullOr(__S(1472, __c46, 0)).pipe(T.Body("compatibility_flags")),
+            S.NullOr(__S(1536, __c48, 0)).pipe(T.Body("compatibility_flags")),
           ),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           etag: S.optional(S.NullOr(S.String)),
-          exports: S.optional(S.NullOr(__S(354, __c11, 2))),
-          handlers: S.optional(S.NullOr(__S(1472, __c46, 0))),
+          exports: S.optional(S.NullOr(__S(418, __c13, 2))),
+          handlers: S.optional(S.NullOr(__S(1536, __c48, 0))),
           hasAssets: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_assets"))),
           hasModules: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_modules"))),
           lastDeployedFrom: S.optional(S.NullOr(S.String).pipe(T.Body("last_deployed_from"))),
           logpush: S.optional(S.NullOr(S.Boolean)),
           migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          namedHandlers: S.optional(S.NullOr(__S(3201, __c100, 1)).pipe(T.Body("named_handlers"))),
-          observability: S.optional(S.NullOr(__S(4673, __c146, 1))),
-          placement: S.optional(S.NullOr(__S(355, __c11, 3))),
+          namedHandlers: S.optional(S.NullOr(__S(3265, __c102, 1)).pipe(T.Body("named_handlers"))),
+          observability: S.optional(S.NullOr(__S(4737, __c148, 1))),
+          placement: S.optional(S.NullOr(__S(419, __c13, 3))),
           placementMode: S.optional(S.NullOr(S.String).pipe(T.Body("placement_mode"))),
           placementStatus: S.optional(S.NullOr(S.String).pipe(T.Body("placement_status"))),
-          routes: S.optional(S.NullOr(__S(289, __c9, 1))),
+          routes: S.optional(S.NullOr(__S(353, __c11, 1))),
           tag: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(1472, __c46, 0))),
-          tailConsumers: S.optional(S.NullOr(__S(4675, __c146, 3)).pipe(T.Body("tail_consumers"))),
+          tags: S.optional(S.NullOr(__S(1536, __c48, 0))),
+          tailConsumers: S.optional(S.NullOr(__S(4739, __c148, 3)).pipe(T.Body("tail_consumers"))),
           usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
         }),
       ).annotate({ identifier: "ScriptsListResultItem" });
     case 5:
-      return S.Array(__S(356, __c11, 4));
+      return S.Array(__S(420, __c13, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          result: __S(357, __c11, 5).pipe(T.EnvelopePayload()),
+          result: __S(421, __c13, 5).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListScriptsResponse" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15721,17 +15757,17 @@ function __c12(j: number): any {
         ),
       );
     case 2:
-      return S.Array(__S(385, __c12, 1));
+      return S.Array(__S(449, __c14, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(386, __c12, 2).pipe(T.EnvelopePayload()),
+          result: __S(450, __c14, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListScriptSecretsResponse" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15755,21 +15791,21 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(3232, __c101, 0))),
+          metadata: S.optional(S.NullOr(__S(3296, __c103, 0))),
           number: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ScriptsVersionsListResponseItemsItem" });
     case 2:
-      return S.Array(__S(417, __c13, 1));
+      return S.Array(__S(481, __c15, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(S.NullOr(__S(418, __c13, 2))),
+          items: S.optional(S.NullOr(__S(482, __c15, 2))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListScriptVersionsResponse" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15788,7 +15824,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "LiveTailHeartbeatObservabilityTelemetryRequest" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(
@@ -15801,13 +15837,13 @@ function __c15(j: number): any {
         ),
       );
     case 1:
-      return S.Array(__S(480, __c15, 0));
+      return S.Array(__S(544, __c17, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           filterCombination: S.optional(S.String),
-          filters: S.optional(__S(481, __c15, 1)),
+          filters: S.optional(__S(545, __c17, 1)),
           scriptId: S.optional(S.String),
         })
           .pipe(
@@ -15827,7 +15863,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "LiveTailObservabilityTelemetryResponse" });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15869,12 +15905,12 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          run: __S(513, __c16, 1),
+          run: __S(577, __c18, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "NotifyObservabilityIssueResponse" });
   }
 }
-function __c17(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15941,29 +15977,29 @@ function __c17(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          metadata: __S(4192, __c131, 0).pipe(T.Body("$metadata")),
+          metadata: __S(4256, __c133, 0).pipe(T.Body("$metadata")),
           dataset: S.String,
-          source: __S(545, __c17, 1),
+          source: __S(609, __c19, 1),
           timestamp: S.Number,
-          containers: S.optional(S.NullOr(__S(1568, __c49, 0)).pipe(T.Body("$containers"))),
-          workers: S.optional(S.NullOr(__S(546, __c17, 2)).pipe(T.Body("$workers"))),
+          containers: S.optional(S.NullOr(__S(1632, __c51, 0)).pipe(T.Body("$containers"))),
+          workers: S.optional(S.NullOr(__S(610, __c19, 2)).pipe(T.Body("$workers"))),
         }),
       ).annotate({ identifier: "ObservabilityAgentsTracesEventsResultItem" });
     case 4:
-      return S.Array(__S(547, __c17, 3));
+      return S.Array(__S(611, __c19, 3));
     case 5:
       return S.suspend(() =>
-        __S(548, __c17, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(612, __c19, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ObservabilityAgentsTracesEventsResponse" });
   }
 }
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          issueIds: __S(1472, __c46, 0),
+          issueIds: __S(1536, __c48, 0),
           title: S.String,
         })
           .pipe(
@@ -15977,7 +16013,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "ObservabilityIssuesGroupRequest" });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16042,7 +16078,7 @@ function __c19(j: number): any {
         ),
       );
     case 4:
-      return S.Array(__S(611, __c19, 3));
+      return S.Array(__S(675, __c21, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -16055,10 +16091,10 @@ function __c19(j: number): any {
         S.Struct({
           executionModel: S.String,
           scriptName: S.String,
-          scriptTags: __S(1472, __c46, 0),
+          scriptTags: __S(1536, __c48, 0),
           dispatchNamespace: S.optional(S.NullOr(S.String)),
           entrypoint: S.optional(S.NullOr(S.String)),
-          scriptVersion: S.optional(S.NullOr(__S(613, __c19, 5))),
+          scriptVersion: S.optional(S.NullOr(__S(677, __c21, 5))),
         }),
       ).annotate({ identifier: "ObservabilityIssuesOccurrencesResultItemWorker" });
     case 7:
@@ -16072,31 +16108,31 @@ function __c19(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          headers: __S(1664, __c52, 0),
+          headers: __S(1728, __c54, 0),
         }),
       ).annotate({ identifier: "ObservabilityIssuesOccurrencesResultItemRequest" });
     case 9:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          error: __S(609, __c19, 1),
-          invocation: __S(610, __c19, 2),
+          error: __S(673, __c21, 1),
+          invocation: __S(674, __c21, 2),
           timestamp: S.Number,
-          trail: __S(612, __c19, 4),
-          worker: __S(614, __c19, 6),
-          context: S.optional(S.NullOr(__S(615, __c19, 7))),
-          request: S.optional(S.NullOr(__S(616, __c19, 8))),
+          trail: __S(676, __c21, 4),
+          worker: __S(678, __c21, 6),
+          context: S.optional(S.NullOr(__S(679, __c21, 7))),
+          request: S.optional(S.NullOr(__S(680, __c21, 8))),
         }),
       ).annotate({ identifier: "ObservabilityIssuesOccurrencesResultItem" });
     case 10:
-      return S.Array(__S(617, __c19, 9));
+      return S.Array(__S(681, __c21, 9));
     case 11:
       return S.suspend(() =>
-        __S(618, __c19, 10).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(682, __c21, 10).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ObservabilityIssuesOccurrencesResponse" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16124,7 +16160,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "ObservabilityIssuesSummaryResponse" });
   }
 }
-function __c21(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16149,12 +16185,12 @@ function __c21(j: number): any {
       ).annotate({ identifier: "ObservabilityIssuesUngroupResponse" });
   }
 }
-function __c22(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          headers: __S(1664, __c52, 0),
+          headers: __S(1728, __c54, 0),
           type: S.String,
           url: S.String,
           replaceHeaders: S.optional(S.Boolean),
@@ -16166,7 +16202,7 @@ function __c22(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           slug: S.String.pipe(T.Label()),
           enabled: S.Boolean,
-          configuration: S.optional(__S(704, __c22, 0)),
+          configuration: S.optional(__S(768, __c24, 0)),
         })
           .pipe(
             T.Http({
@@ -16179,7 +16215,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "PatchObservabilityDestinationRequest" });
   }
 }
-function __c23(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16335,7 +16371,7 @@ function __c23(j: number): any {
         ),
       );
     case 2:
-      return S.Array(__S(737, __c23, 1));
+      return S.Array(__S(801, __c25, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -16355,7 +16391,7 @@ function __c23(j: number): any {
         ]),
       );
     case 5:
-      return S.Record(S.String, __S(740, __c23, 4));
+      return S.Record(S.String, __S(804, __c25, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -16363,14 +16399,14 @@ function __c23(j: number): any {
           message: S.String,
           scenario: S.String,
           namespaceId: S.optional(S.String.pipe(T.Body("namespace_id"))),
-          referencingScripts: S.optional(__S(1472, __c46, 0).pipe(T.Body("referencing_scripts"))),
+          referencingScripts: S.optional(__S(1536, __c48, 0).pipe(T.Body("referencing_scripts"))),
         }),
       ).annotate({
         identifier:
           "ScriptsScriptAndVersionSettingsEditRequestSettingsExportsReconciliationInfoItem",
       });
     case 7:
-      return S.Array(__S(742, __c23, 6));
+      return S.Array(__S(806, __c25, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -16384,19 +16420,19 @@ function __c23(j: number): any {
           "ScriptsScriptAndVersionSettingsEditRequestSettingsExportsReconciliationWarningsItem",
       });
     case 9:
-      return S.Array(__S(744, __c23, 8));
+      return S.Array(__S(808, __c25, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          created: __S(1472, __c46, 0),
-          deleted: __S(1472, __c46, 0),
-          info: __S(743, __c23, 7),
-          removableEntries: __S(1472, __c46, 0).pipe(T.Body("removable_entries")),
-          renamed: __S(3075, __c96, 3),
-          transferPending: __S(3077, __c96, 5).pipe(T.Body("transfer_pending")),
-          transferred: __S(3079, __c96, 7),
-          updated: __S(1472, __c46, 0),
-          warnings: __S(745, __c23, 9),
+          created: __S(1536, __c48, 0),
+          deleted: __S(1536, __c48, 0),
+          info: __S(807, __c25, 7),
+          removableEntries: __S(1536, __c48, 0).pipe(T.Body("removable_entries")),
+          renamed: __S(3139, __c98, 3),
+          transferPending: __S(3141, __c98, 5).pipe(T.Body("transfer_pending")),
+          transferred: __S(3143, __c98, 7),
+          updated: __S(1536, __c48, 0),
+          warnings: __S(809, __c25, 9),
         }),
       ).annotate({
         identifier: "ScriptsScriptAndVersionSettingsEditRequestSettingsExportsReconciliation",
@@ -16420,12 +16456,12 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
-          agents: S.optional(__S(2240, __c70, 0)),
+          agents: S.optional(__S(2304, __c72, 0)),
           headSamplingRate: S.optional(S.Number.pipe(T.Body("head_sampling_rate"))),
-          issues: S.optional(__S(2304, __c72, 0)),
-          logs: S.optional(__S(768, __c24, 0)),
+          issues: S.optional(__S(2368, __c74, 0)),
+          logs: S.optional(__S(832, __c26, 0)),
           redactQueryString: S.optional(S.Boolean.pipe(T.Body("redact_query_string"))),
-          traces: S.optional(__S(2241, __c70, 1)),
+          traces: S.optional(__S(2305, __c72, 1)),
         }),
       ).annotate({ identifier: "ScriptsScriptAndVersionSettingsEditRequestSettingsObservability" });
     case 13:
@@ -16444,22 +16480,22 @@ function __c23(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          annotations: S.optional(__S(736, __c23, 0)),
-          bindings: S.optional(__S(738, __c23, 2)),
-          cacheOptions: S.optional(__S(739, __c23, 3).pipe(T.Body("cache_options"))),
+          annotations: S.optional(__S(800, __c25, 0)),
+          bindings: S.optional(__S(802, __c25, 2)),
+          cacheOptions: S.optional(__S(803, __c25, 3).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.String.pipe(T.Body("compatibility_date"))),
-          compatibilityFlags: S.optional(__S(1472, __c46, 0).pipe(T.Body("compatibility_flags"))),
-          exports: S.optional(__S(741, __c23, 5)),
+          compatibilityFlags: S.optional(__S(1536, __c48, 0).pipe(T.Body("compatibility_flags"))),
+          exports: S.optional(__S(805, __c25, 5)),
           exportsReconciliation: S.optional(
-            __S(746, __c23, 10).pipe(T.Body("exports_reconciliation")),
+            __S(810, __c25, 10).pipe(T.Body("exports_reconciliation")),
           ),
-          limits: S.optional(__S(2784, __c87, 0)),
+          limits: S.optional(__S(2848, __c89, 0)),
           logpush: S.optional(S.Boolean),
-          migrations: S.optional(__S(747, __c23, 11)),
-          observability: S.optional(__S(748, __c23, 12)),
-          placement: S.optional(__S(749, __c23, 13)),
-          tags: S.optional(__S(1472, __c46, 0)),
-          tailConsumers: S.optional(__S(3009, __c94, 1).pipe(T.Body("tail_consumers"))),
+          migrations: S.optional(__S(811, __c25, 11)),
+          observability: S.optional(__S(812, __c25, 12)),
+          placement: S.optional(__S(813, __c25, 13)),
+          tags: S.optional(__S(1536, __c48, 0)),
+          tailConsumers: S.optional(__S(3073, __c96, 1).pipe(T.Body("tail_consumers"))),
           usageModel: S.optional(S.String.pipe(T.Body("usage_model"))),
         }),
       ).annotate({ identifier: "ScriptsScriptAndVersionSettingsEditRequestSettings" });
@@ -16468,7 +16504,7 @@ function __c23(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           scriptName: S.String.pipe(T.Label("script_name")),
-          settings: S.optional(__S(750, __c23, 14)),
+          settings: S.optional(__S(814, __c25, 14)),
         })
           .pipe(
             T.Http({
@@ -16626,7 +16662,7 @@ function __c23(j: number): any {
         ),
       );
     case 17:
-      return S.Array(__S(752, __c23, 16));
+      return S.Array(__S(816, __c25, 16));
     case 18:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
@@ -16639,7 +16675,7 @@ function __c23(j: number): any {
         ]),
       );
     case 19:
-      return S.Record(S.String, __S(754, __c23, 18));
+      return S.Record(S.String, __S(818, __c25, 18));
     case 20:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
@@ -16671,37 +16707,37 @@ function __c23(j: number): any {
     case 22:
       return S.suspend(() =>
         S.Struct({
-          annotations: S.optional(S.NullOr(__S(4640, __c145, 0))),
-          bindings: S.optional(S.NullOr(__S(753, __c23, 17))),
-          cacheOptions: S.optional(S.NullOr(__S(4608, __c144, 0)).pipe(T.Body("cache_options"))),
+          annotations: S.optional(S.NullOr(__S(4704, __c147, 0))),
+          bindings: S.optional(S.NullOr(__S(817, __c25, 17))),
+          cacheOptions: S.optional(S.NullOr(__S(4672, __c146, 0)).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(
-            S.NullOr(__S(1472, __c46, 0)).pipe(T.Body("compatibility_flags")),
+            S.NullOr(__S(1536, __c48, 0)).pipe(T.Body("compatibility_flags")),
           ),
-          exports: S.optional(S.NullOr(__S(755, __c23, 19))),
+          exports: S.optional(S.NullOr(__S(819, __c25, 19))),
           exportsReconciliation: S.optional(
-            S.NullOr(__S(3082, __c96, 10)).pipe(T.Body("exports_reconciliation")),
+            S.NullOr(__S(3146, __c98, 10)).pipe(T.Body("exports_reconciliation")),
           ),
-          limits: S.optional(S.NullOr(__S(3136, __c98, 0))),
+          limits: S.optional(S.NullOr(__S(3200, __c100, 0))),
           logpush: S.optional(S.NullOr(S.Boolean)),
-          migrations: S.optional(S.NullOr(__S(756, __c23, 20))),
-          observability: S.optional(S.NullOr(__S(4673, __c146, 1))),
-          placement: S.optional(S.NullOr(__S(757, __c23, 21))),
-          tags: S.optional(S.NullOr(__S(1472, __c46, 0))),
-          tailConsumers: S.optional(S.NullOr(__S(4675, __c146, 3)).pipe(T.Body("tail_consumers"))),
+          migrations: S.optional(S.NullOr(__S(820, __c25, 20))),
+          observability: S.optional(S.NullOr(__S(4737, __c148, 1))),
+          placement: S.optional(S.NullOr(__S(821, __c25, 21))),
+          tags: S.optional(S.NullOr(__S(1536, __c48, 0))),
+          tailConsumers: S.optional(S.NullOr(__S(4739, __c148, 3)).pipe(T.Body("tail_consumers"))),
           usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PatchScriptScriptAndVersionSettingResponse" });
   }
 }
-function __c24(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
           invocationLogs: S.Boolean.pipe(T.Body("invocation_logs")),
-          destinations: S.optional(__S(1472, __c46, 0)),
+          destinations: S.optional(__S(1536, __c48, 0)),
           headSamplingRate: S.optional(S.Number.pipe(T.Body("head_sampling_rate"))),
           persist: S.optional(S.Boolean),
         }),
@@ -16710,18 +16746,18 @@ function __c24(j: number): any {
       });
   }
 }
-function __c25(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
-          agents: S.optional(__S(2240, __c70, 0)),
+          agents: S.optional(__S(2304, __c72, 0)),
           headSamplingRate: S.optional(S.Number.pipe(T.Body("head_sampling_rate"))),
-          issues: S.optional(__S(2304, __c72, 0)),
-          logs: S.optional(__S(768, __c24, 0)),
+          issues: S.optional(__S(2368, __c74, 0)),
+          logs: S.optional(__S(832, __c26, 0)),
           redactQueryString: S.optional(S.Boolean.pipe(T.Body("redact_query_string"))),
-          traces: S.optional(__S(2241, __c70, 1)),
+          traces: S.optional(__S(2305, __c72, 1)),
         }),
       ).annotate({ identifier: "ScriptsSettingsEditRequestObservability" });
     case 1:
@@ -16730,9 +16766,9 @@ function __c25(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           scriptName: S.String.pipe(T.Label("script_name")),
           logpush: S.optional(S.Boolean),
-          observability: S.optional(__S(800, __c25, 0)),
-          tags: S.optional(__S(1472, __c46, 0)),
-          tailConsumers: S.optional(__S(3009, __c94, 1).pipe(T.Body("tail_consumers"))),
+          observability: S.optional(__S(864, __c27, 0)),
+          tags: S.optional(__S(1536, __c48, 0)),
+          tailConsumers: S.optional(__S(3073, __c96, 1).pipe(T.Body("tail_consumers"))),
         })
           .pipe(
             T.Http({
@@ -16745,7 +16781,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "PatchScriptSettingRequest" });
   }
 }
-function __c26(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16765,7 +16801,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "PutAccountSettingRequest" });
   }
 }
-function __c27(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16783,7 +16819,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "PutDomainRequest" });
   }
 }
-function __c28(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16791,7 +16827,7 @@ function __c28(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           scriptName: S.String.pipe(T.Label("script_name")),
           bindingsInherit: S.optional(S.String.pipe(T.Query("bindings_inherit"))),
-          metadata: __S(3052, __c95, 12).pipe(
+          metadata: __S(3116, __c97, 12).pipe(
             T.KeyDictionary({
               abrLevel: "abr_level",
               allowedDestinationAddresses: "allowed_destination_addresses",
@@ -16922,7 +16958,7 @@ function __c28(j: number): any {
         ]),
       );
     case 2:
-      return S.Record(S.String, __S(897, __c28, 1));
+      return S.Record(S.String, __S(961, __c30, 1));
     case 3:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
@@ -16942,37 +16978,37 @@ function __c28(j: number): any {
         S.Struct({
           startupTimeMs: S.Number.pipe(T.Body("startup_time_ms")),
           id: S.optional(S.NullOr(S.String)),
-          cacheOptions: S.optional(S.NullOr(__S(4608, __c144, 0)).pipe(T.Body("cache_options"))),
+          cacheOptions: S.optional(S.NullOr(__S(4672, __c146, 0)).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(
-            S.NullOr(__S(1472, __c46, 0)).pipe(T.Body("compatibility_flags")),
+            S.NullOr(__S(1536, __c48, 0)).pipe(T.Body("compatibility_flags")),
           ),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           entryPoint: S.optional(S.NullOr(S.String).pipe(T.Body("entry_point"))),
           etag: S.optional(S.NullOr(S.String)),
-          exports: S.optional(S.NullOr(__S(898, __c28, 2))),
-          handlers: S.optional(S.NullOr(__S(1472, __c46, 0))),
+          exports: S.optional(S.NullOr(__S(962, __c30, 2))),
+          handlers: S.optional(S.NullOr(__S(1536, __c48, 0))),
           hasAssets: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_assets"))),
           hasModules: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_modules"))),
           lastDeployedFrom: S.optional(S.NullOr(S.String).pipe(T.Body("last_deployed_from"))),
           logpush: S.optional(S.NullOr(S.Boolean)),
           migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          namedHandlers: S.optional(S.NullOr(__S(3201, __c100, 1)).pipe(T.Body("named_handlers"))),
-          observability: S.optional(S.NullOr(__S(4673, __c146, 1))),
-          placement: S.optional(S.NullOr(__S(899, __c28, 3))),
+          namedHandlers: S.optional(S.NullOr(__S(3265, __c102, 1)).pipe(T.Body("named_handlers"))),
+          observability: S.optional(S.NullOr(__S(4737, __c148, 1))),
+          placement: S.optional(S.NullOr(__S(963, __c30, 3))),
           placementMode: S.optional(S.NullOr(S.String).pipe(T.Body("placement_mode"))),
           placementStatus: S.optional(S.NullOr(S.String).pipe(T.Body("placement_status"))),
           tag: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(1472, __c46, 0))),
-          tailConsumers: S.optional(S.NullOr(__S(4675, __c146, 3)).pipe(T.Body("tail_consumers"))),
+          tags: S.optional(S.NullOr(__S(1536, __c48, 0))),
+          tailConsumers: S.optional(S.NullOr(__S(4739, __c148, 3)).pipe(T.Body("tail_consumers"))),
           usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
           deploymentId: S.optional(S.NullOr(S.String).pipe(T.Body("deployment_id"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PutScriptResponse" });
   }
 }
-function __c29(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16986,8 +17022,8 @@ function __c29(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           scriptName: S.String.pipe(T.Label("script_name")),
-          metadata: __S(928, __c29, 0),
-          files: S.optional(__S(1472, __c46, 0)),
+          metadata: __S(992, __c31, 0),
+          files: S.optional(__S(1536, __c48, 0)),
           cfworkerbodypart: S.optional(S.String.pipe(T.Header("CF-WORKER-BODY-PART"))),
           cfworkermainmodulepart: S.optional(S.String.pipe(T.Header("CF-WORKER-MAIN-MODULE-PART"))),
         })
@@ -17012,7 +17048,7 @@ function __c29(j: number): any {
         ]),
       );
     case 3:
-      return S.Record(S.String, __S(930, __c29, 2));
+      return S.Record(S.String, __S(994, __c31, 2));
     case 4:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
@@ -17030,42 +17066,42 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
-          cacheOptions: S.optional(S.NullOr(__S(4608, __c144, 0)).pipe(T.Body("cache_options"))),
+          cacheOptions: S.optional(S.NullOr(__S(4672, __c146, 0)).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(
-            S.NullOr(__S(1472, __c46, 0)).pipe(T.Body("compatibility_flags")),
+            S.NullOr(__S(1536, __c48, 0)).pipe(T.Body("compatibility_flags")),
           ),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           etag: S.optional(S.NullOr(S.String)),
-          exports: S.optional(S.NullOr(__S(931, __c29, 3))),
-          handlers: S.optional(S.NullOr(__S(1472, __c46, 0))),
+          exports: S.optional(S.NullOr(__S(995, __c31, 3))),
+          handlers: S.optional(S.NullOr(__S(1536, __c48, 0))),
           hasAssets: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_assets"))),
           hasModules: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_modules"))),
           lastDeployedFrom: S.optional(S.NullOr(S.String).pipe(T.Body("last_deployed_from"))),
           logpush: S.optional(S.NullOr(S.Boolean)),
           migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          namedHandlers: S.optional(S.NullOr(__S(3201, __c100, 1)).pipe(T.Body("named_handlers"))),
-          observability: S.optional(S.NullOr(__S(4673, __c146, 1))),
-          placement: S.optional(S.NullOr(__S(932, __c29, 4))),
+          namedHandlers: S.optional(S.NullOr(__S(3265, __c102, 1)).pipe(T.Body("named_handlers"))),
+          observability: S.optional(S.NullOr(__S(4737, __c148, 1))),
+          placement: S.optional(S.NullOr(__S(996, __c31, 4))),
           placementMode: S.optional(S.NullOr(S.String).pipe(T.Body("placement_mode"))),
           placementStatus: S.optional(S.NullOr(S.String).pipe(T.Body("placement_status"))),
           tag: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(1472, __c46, 0))),
-          tailConsumers: S.optional(S.NullOr(__S(4675, __c146, 3)).pipe(T.Body("tail_consumers"))),
+          tags: S.optional(S.NullOr(__S(1536, __c48, 0))),
+          tailConsumers: S.optional(S.NullOr(__S(4739, __c148, 3)).pipe(T.Body("tail_consumers"))),
           usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PutScriptContentResponse" });
   }
 }
-function __c30(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           scriptName: S.String.pipe(T.Label("script_name")),
-          body: __S(4484, __c140, 4).pipe(T.HttpBody()),
+          body: __S(4548, __c142, 4).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -17078,7 +17114,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "PutScriptEventTriggersRequest" });
   }
 }
-function __c31(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17089,13 +17125,13 @@ function __c31(j: number): any {
         }),
       ).annotate({ identifier: "ScriptsSchedulesUpdateRequestBodyItem" });
     case 1:
-      return S.Array(__S(992, __c31, 0));
+      return S.Array(__S(1056, __c33, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           scriptName: S.String.pipe(T.Label("script_name")),
-          body: __S(993, __c31, 1).pipe(T.HttpBody()),
+          body: __S(1057, __c33, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -17108,7 +17144,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "PutScriptScheduleRequest" });
   }
 }
-function __c32(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -17122,7 +17158,7 @@ function __c32(j: number): any {
           type: S.String,
           algorithm: S.optional(S.Unknown),
           format: S.optional(S.String),
-          usages: S.optional(__S(1024, __c32, 0)),
+          usages: S.optional(__S(1088, __c34, 0)),
           keyBase64: S.optional(S.String.pipe(T.Body("key_base64"))),
           keyJwk: S.optional(S.Unknown.pipe(T.Body("key_jwk"))),
         })
@@ -17147,11 +17183,11 @@ function __c32(j: number): any {
       );
     case 3:
       return S.suspend(() =>
-        __S(1026, __c32, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(1090, __c34, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PutScriptSecretResponse" });
   }
 }
-function __c33(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17166,7 +17202,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "PutSubdomainRequest" });
   }
 }
-function __c34(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(
@@ -17176,7 +17212,7 @@ function __c34(j: number): any {
         ]),
       );
     case 1:
-      return S.Array(__S(1088, __c34, 0));
+      return S.Array(__S(1152, __c36, 0));
     case 2:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases(
@@ -17188,19 +17224,19 @@ function __c34(j: number): any {
         ),
       );
     case 3:
-      return S.Array(__S(1090, __c34, 2));
+      return S.Array(__S(1154, __c36, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          calculations: S.optional(__S(1089, __c34, 1)),
-          datasets: S.optional(__S(1472, __c46, 0)),
+          calculations: S.optional(__S(1153, __c36, 1)),
+          datasets: S.optional(__S(1536, __c48, 0)),
           filterCombination: S.optional(S.String),
-          filters: S.optional(__S(1091, __c34, 3)),
-          groupBys: S.optional(__S(2081, __c65, 1)),
-          havings: S.optional(__S(2083, __c65, 3)),
+          filters: S.optional(__S(1155, __c36, 3)),
+          groupBys: S.optional(__S(2145, __c67, 1)),
+          havings: S.optional(__S(2147, __c67, 3)),
           limit: S.optional(S.Number),
-          needle: S.optional(__S(2016, __c63, 0)),
-          orderBy: S.optional(__S(2048, __c64, 0)),
+          needle: S.optional(__S(2080, __c65, 0)),
+          orderBy: S.optional(__S(2112, __c66, 0)),
         }),
       ).annotate({ identifier: "ObservabilityTelemetryQueryRequestParameters" });
     case 5:
@@ -17208,7 +17244,7 @@ function __c34(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           queryId: S.String,
-          timeframe: __S(2176, __c68, 0),
+          timeframe: __S(2240, __c70, 0),
           chart: S.optional(S.Boolean),
           chartType: S.optional(S.String),
           compare: S.optional(S.Boolean),
@@ -17220,7 +17256,7 @@ function __c34(j: number): any {
           offset: S.optional(S.String),
           offsetBy: S.optional(S.Number),
           offsetDirection: S.optional(S.String),
-          parameters: S.optional(__S(1092, __c34, 4)),
+          parameters: S.optional(__S(1156, __c36, 4)),
           view: S.optional(S.String),
         })
           .pipe(
@@ -17240,7 +17276,7 @@ function __c34(j: number): any {
         ]),
       );
     case 7:
-      return S.Array(__S(1094, __c34, 6));
+      return S.Array(__S(1158, __c36, 6));
     case 8:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases(
@@ -17252,19 +17288,19 @@ function __c34(j: number): any {
         ),
       );
     case 9:
-      return S.Array(__S(1096, __c34, 8));
+      return S.Array(__S(1160, __c36, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          calculations: S.optional(S.NullOr(__S(1095, __c34, 7))),
-          datasets: S.optional(S.NullOr(__S(1472, __c46, 0))),
+          calculations: S.optional(S.NullOr(__S(1159, __c36, 7))),
+          datasets: S.optional(S.NullOr(__S(1536, __c48, 0))),
           filterCombination: S.optional(S.NullOr(S.String)),
-          filters: S.optional(S.NullOr(__S(1097, __c34, 9))),
-          groupBys: S.optional(S.NullOr(__S(2081, __c65, 1))),
-          havings: S.optional(S.NullOr(__S(2083, __c65, 3))),
+          filters: S.optional(S.NullOr(__S(1161, __c36, 9))),
+          groupBys: S.optional(S.NullOr(__S(2145, __c67, 1))),
+          havings: S.optional(S.NullOr(__S(2147, __c67, 3))),
           limit: S.optional(S.NullOr(S.Number)),
-          needle: S.optional(S.NullOr(__S(4224, __c132, 0))),
-          orderBy: S.optional(S.NullOr(__S(2112, __c66, 0))),
+          needle: S.optional(S.NullOr(__S(4288, __c134, 0))),
+          orderBy: S.optional(S.NullOr(__S(2176, __c68, 0))),
         }),
       ).annotate({ identifier: "ObservabilityTelemetryQueryResponseRunQueryParameters" });
     case 11:
@@ -17276,7 +17312,7 @@ function __c34(j: number): any {
           createdBy: S.String,
           description: S.String,
           name: S.String,
-          parameters: __S(1098, __c34, 10),
+          parameters: __S(1162, __c36, 10),
           updated: S.String,
           updatedBy: S.String,
         }),
@@ -17288,12 +17324,12 @@ function __c34(j: number): any {
           accountId: S.String,
           dry: S.Boolean,
           granularity: S.Number,
-          query: __S(1099, __c34, 11),
+          query: __S(1163, __c36, 11),
           status: S.String,
-          timeframe: __S(2176, __c68, 0),
+          timeframe: __S(2240, __c70, 0),
           userId: S.String,
           created: S.optional(S.NullOr(S.String)),
-          statistics: S.optional(S.NullOr(__S(4225, __c132, 1))),
+          statistics: S.optional(S.NullOr(__S(4289, __c134, 1))),
           updated: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ObservabilityTelemetryQueryResponseRun" });
@@ -17303,13 +17339,13 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           key: S.String,
-          value: __S(1101, __c34, 13),
+          value: __S(1165, __c36, 13),
         }),
       ).annotate({
         identifier: "ObservabilityTelemetryQueryResponseCalculationsItemAggregatesItemGroupsItem",
       });
     case 15:
-      return S.Array(__S(1102, __c34, 14));
+      return S.Array(__S(1166, __c36, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
@@ -17317,27 +17353,27 @@ function __c34(j: number): any {
           interval: S.Number,
           sampleInterval: S.Number,
           value: S.Number,
-          groups: S.optional(S.NullOr(__S(1103, __c34, 15))),
+          groups: S.optional(S.NullOr(__S(1167, __c36, 15))),
         }),
       ).annotate({
         identifier: "ObservabilityTelemetryQueryResponseCalculationsItemAggregatesItem",
       });
     case 17:
-      return S.Array(__S(1104, __c34, 16));
+      return S.Array(__S(1168, __c36, 16));
     case 18:
       return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
     case 19:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
-          value: __S(1106, __c34, 18),
+          value: __S(1170, __c36, 18),
         }),
       ).annotate({
         identifier:
           "ObservabilityTelemetryQueryResponseCalculationsItemSeriesItemDataItemGroupsItem",
       });
     case 20:
-      return S.Array(__S(1107, __c34, 19));
+      return S.Array(__S(1171, __c36, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
@@ -17346,47 +17382,47 @@ function __c34(j: number): any {
           sampleInterval: S.Number,
           value: S.Number,
           firstSeen: S.optional(S.NullOr(S.String)),
-          groups: S.optional(S.NullOr(__S(1108, __c34, 20))),
+          groups: S.optional(S.NullOr(__S(1172, __c36, 20))),
           lastSeen: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({
         identifier: "ObservabilityTelemetryQueryResponseCalculationsItemSeriesItemDataItem",
       });
     case 22:
-      return S.Array(__S(1109, __c34, 21));
+      return S.Array(__S(1173, __c36, 21));
     case 23:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1110, __c34, 22),
+          data: __S(1174, __c36, 22),
           time: S.String,
         }),
       ).annotate({ identifier: "ObservabilityTelemetryQueryResponseCalculationsItemSeriesItem" });
     case 24:
-      return S.Array(__S(1111, __c34, 23));
+      return S.Array(__S(1175, __c36, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
-          aggregates: __S(1105, __c34, 17),
+          aggregates: __S(1169, __c36, 17),
           calculation: S.String,
-          series: __S(1112, __c34, 24),
+          series: __S(1176, __c36, 24),
           alias: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ObservabilityTelemetryQueryResponseCalculationsItem" });
     case 26:
-      return S.Array(__S(1113, __c34, 25));
+      return S.Array(__S(1177, __c36, 25));
     case 27:
       return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
     case 28:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
-          value: __S(1115, __c34, 27),
+          value: __S(1179, __c36, 27),
         }),
       ).annotate({
         identifier: "ObservabilityTelemetryQueryResponseCompareItemAggregatesItemGroupsItem",
       });
     case 29:
-      return S.Array(__S(1116, __c34, 28));
+      return S.Array(__S(1180, __c36, 28));
     case 30:
       return S.suspend(() =>
         S.Struct({
@@ -17394,14 +17430,14 @@ function __c34(j: number): any {
           interval: S.Number,
           sampleInterval: S.Number,
           value: S.Number,
-          groups: S.optional(S.NullOr(__S(1117, __c34, 29))),
+          groups: S.optional(S.NullOr(__S(1181, __c36, 29))),
         }),
       ).annotate({ identifier: "ObservabilityTelemetryQueryResponseCompareItemAggregatesItem" });
     case 31:
-      return S.Array(__S(1118, __c34, 30));
+      return S.Array(__S(1182, __c36, 30));
   }
 }
-function __c35(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
@@ -17409,13 +17445,13 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           key: S.String,
-          value: __S(1120, __c35, 0),
+          value: __S(1184, __c37, 0),
         }),
       ).annotate({
         identifier: "ObservabilityTelemetryQueryResponseCompareItemSeriesItemDataItemGroupsItem",
       });
     case 2:
-      return S.Array(__S(1121, __c35, 1));
+      return S.Array(__S(1185, __c37, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -17424,34 +17460,34 @@ function __c35(j: number): any {
           sampleInterval: S.Number,
           value: S.Number,
           firstSeen: S.optional(S.NullOr(S.String)),
-          groups: S.optional(S.NullOr(__S(1122, __c35, 2))),
+          groups: S.optional(S.NullOr(__S(1186, __c37, 2))),
           lastSeen: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({
         identifier: "ObservabilityTelemetryQueryResponseCompareItemSeriesItemDataItem",
       });
     case 4:
-      return S.Array(__S(1123, __c35, 3));
+      return S.Array(__S(1187, __c37, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1124, __c35, 4),
+          data: __S(1188, __c37, 4),
           time: S.String,
         }),
       ).annotate({ identifier: "ObservabilityTelemetryQueryResponseCompareItemSeriesItem" });
     case 6:
-      return S.Array(__S(1125, __c35, 5));
+      return S.Array(__S(1189, __c37, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          aggregates: __S(1119, __c34, 31),
+          aggregates: __S(1183, __c36, 31),
           calculation: S.String,
-          series: __S(1126, __c35, 6),
+          series: __S(1190, __c37, 6),
           alias: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ObservabilityTelemetryQueryResponseCompareItem" });
     case 8:
-      return S.Array(__S(1127, __c35, 7));
+      return S.Array(__S(1191, __c37, 7));
     case 9:
       return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
     case 10:
@@ -17498,49 +17534,49 @@ function __c35(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          metadata: __S(4192, __c131, 0).pipe(T.Body("$metadata")),
+          metadata: __S(4256, __c133, 0).pipe(T.Body("$metadata")),
           dataset: S.String,
-          source: __S(1129, __c35, 9),
+          source: __S(1193, __c37, 9),
           timestamp: S.Number,
-          containers: S.optional(S.NullOr(__S(1568, __c49, 0)).pipe(T.Body("$containers"))),
-          workers: S.optional(S.NullOr(__S(1130, __c35, 10)).pipe(T.Body("$workers"))),
+          containers: S.optional(S.NullOr(__S(1632, __c51, 0)).pipe(T.Body("$containers"))),
+          workers: S.optional(S.NullOr(__S(1194, __c37, 10)).pipe(T.Body("$workers"))),
         }),
       ).annotate({ identifier: "ObservabilityTelemetryQueryResponseEventsEventsItem" });
     case 12:
-      return S.Array(__S(1131, __c35, 11));
+      return S.Array(__S(1195, __c37, 11));
     case 13:
       return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
     case 14:
-      return S.Record(S.String, __S(1133, __c35, 13));
+      return S.Record(S.String, __S(1197, __c37, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          aggregates: __S(4233, __c132, 9),
+          aggregates: __S(4297, __c134, 9),
           count: S.Number,
           interval: S.Number,
           sampleInterval: S.Number,
           errors: S.optional(S.NullOr(S.Number)),
-          groups: S.optional(S.NullOr(__S(1134, __c35, 14))),
+          groups: S.optional(S.NullOr(__S(1198, __c37, 14))),
         }),
       ).annotate({ identifier: "ObservabilityTelemetryQueryResponseEventsSeriesItemDataItem" });
     case 16:
-      return S.Array(__S(1135, __c35, 15));
+      return S.Array(__S(1199, __c37, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1136, __c35, 16),
+          data: __S(1200, __c37, 16),
           time: S.String,
         }),
       ).annotate({ identifier: "ObservabilityTelemetryQueryResponseEventsSeriesItem" });
     case 18:
-      return S.Array(__S(1137, __c35, 17));
+      return S.Array(__S(1201, __c37, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.NullOr(S.Number)),
-          events: S.optional(S.NullOr(__S(1132, __c35, 12))),
-          fields: S.optional(S.NullOr(__S(4232, __c132, 8))),
-          series: S.optional(S.NullOr(__S(1138, __c35, 18))),
+          events: S.optional(S.NullOr(__S(1196, __c37, 12))),
+          fields: S.optional(S.NullOr(__S(4296, __c134, 8))),
+          series: S.optional(S.NullOr(__S(1202, __c37, 18))),
         }),
       ).annotate({ identifier: "ObservabilityTelemetryQueryResponseEvents" });
     case 20:
@@ -17589,35 +17625,35 @@ function __c35(j: number): any {
     case 22:
       return S.suspend(() =>
         S.Struct({
-          metadata: __S(4192, __c131, 0).pipe(T.Body("$metadata")),
+          metadata: __S(4256, __c133, 0).pipe(T.Body("$metadata")),
           dataset: S.String,
-          source: __S(1140, __c35, 20),
+          source: __S(1204, __c37, 20),
           timestamp: S.Number,
-          containers: S.optional(S.NullOr(__S(1568, __c49, 0)).pipe(T.Body("$containers"))),
-          workers: S.optional(S.NullOr(__S(1141, __c35, 21)).pipe(T.Body("$workers"))),
+          containers: S.optional(S.NullOr(__S(1632, __c51, 0)).pipe(T.Body("$containers"))),
+          workers: S.optional(S.NullOr(__S(1205, __c37, 21)).pipe(T.Body("$workers"))),
         }),
       ).annotate({ identifier: "ObservabilityTelemetryQueryResponseInvocationsValueItem" });
     case 23:
-      return S.Array(__S(1142, __c35, 22));
+      return S.Array(__S(1206, __c37, 22));
     case 24:
-      return S.Record(S.String, __S(1143, __c35, 23));
+      return S.Record(S.String, __S(1207, __c37, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
-          run: __S(1100, __c34, 12),
-          statistics: __S(4225, __c132, 1),
-          agents: S.optional(S.NullOr(__S(4227, __c132, 3))),
-          calculations: S.optional(S.NullOr(__S(1114, __c34, 26))),
-          compare: S.optional(S.NullOr(__S(1128, __c35, 8))),
-          distribution: S.optional(S.NullOr(__S(4230, __c132, 6))),
-          events: S.optional(S.NullOr(__S(1139, __c35, 19))),
-          invocations: S.optional(S.NullOr(__S(1144, __c35, 24))),
-          traces: S.optional(S.NullOr(__S(4235, __c132, 11))),
+          run: __S(1164, __c36, 12),
+          statistics: __S(4289, __c134, 1),
+          agents: S.optional(S.NullOr(__S(4291, __c134, 3))),
+          calculations: S.optional(S.NullOr(__S(1178, __c36, 26))),
+          compare: S.optional(S.NullOr(__S(1192, __c37, 8))),
+          distribution: S.optional(S.NullOr(__S(4294, __c134, 6))),
+          events: S.optional(S.NullOr(__S(1203, __c37, 19))),
+          invocations: S.optional(S.NullOr(__S(1208, __c37, 24))),
+          traces: S.optional(S.NullOr(__S(4299, __c134, 11))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "QueryObservabilityTelemetryResponse" });
   }
 }
-function __c36(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17637,7 +17673,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "RemoveObservabilityIssueRequest" });
   }
 }
-function __c37(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17673,14 +17709,14 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "ScriptsSearchResultItem" });
     case 2:
-      return S.Array(__S(1185, __c37, 1));
+      return S.Array(__S(1249, __c39, 1));
     case 3:
       return S.suspend(() =>
-        __S(1186, __c37, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(1250, __c39, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SearchScriptResponse" });
   }
 }
-function __c38(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17701,7 +17737,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "UpdateObservabilityIssueRequest" });
   }
 }
-function __c39(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17726,7 +17762,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "UpdateObservabilityIssueAutomationRequest" });
   }
 }
-function __c40(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17751,7 +17787,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "UpdateObservabilityIssuesAutomationRequest" });
   }
 }
-function __c41(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17759,9 +17795,9 @@ function __c41(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           workerId: S.String.pipe(T.Label("worker_id")),
           previewId: S.String.pipe(T.Label("preview_id")),
-          observability: S.optional(__S(2273, __c71, 1)),
+          observability: S.optional(__S(2337, __c73, 1)),
           logpush: S.optional(S.Boolean),
-          tailConsumers: S.optional(__S(2337, __c73, 1).pipe(T.Body("tail_consumers"))),
+          tailConsumers: S.optional(__S(2401, __c75, 1).pipe(T.Body("tail_consumers"))),
         })
           .pipe(
             T.Http({
@@ -17774,7 +17810,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "UpdatePreviewRequest" });
   }
 }
-function __c42(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17791,7 +17827,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "UpdateRouteRequest" });
   }
 }
-function __c43(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(
@@ -17804,18 +17840,18 @@ function __c43(j: number): any {
         ),
       );
     case 1:
-      return S.Array(__S(1376, __c43, 0));
+      return S.Array(__S(1440, __c45, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          datasets: __S(1472, __c46, 0),
+          datasets: __S(1536, __c48, 0),
           key: S.String,
-          timeframe: __S(2176, __c68, 0),
+          timeframe: __S(2240, __c70, 0),
           type: S.String,
-          filters: S.optional(__S(1377, __c43, 1)),
+          filters: S.optional(__S(1441, __c45, 1)),
           limit: S.optional(S.Number),
-          needle: S.optional(__S(2016, __c63, 0)),
+          needle: S.optional(__S(2080, __c65, 0)),
         })
           .pipe(
             T.Http({
@@ -17834,28 +17870,28 @@ function __c43(j: number): any {
           dataset: S.String,
           key: S.String,
           type: S.String,
-          value: __S(1379, __c43, 3),
+          value: __S(1443, __c45, 3),
         }),
       ).annotate({ identifier: "ObservabilityTelemetryValuesResultItem" });
     case 5:
-      return S.Array(__S(1380, __c43, 4));
+      return S.Array(__S(1444, __c45, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          result: __S(1381, __c43, 5).pipe(T.EnvelopePayload()),
+          result: __S(1445, __c45, 5).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ValuesObservabilityTelemetryResponse" });
   }
 }
-function __c44(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           groupId: S.String.pipe(T.Label()),
-          issueIds: __S(1472, __c46, 0),
+          issueIds: __S(1536, __c48, 0),
         })
           .pipe(
             T.Http({
@@ -17868,7 +17904,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "AddObservabilityIssueRequest" });
   }
 }
-function __c45(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17884,19 +17920,19 @@ function __c45(j: number): any {
           title: S.String,
           updated: S.Number,
           fingerprint: S.optional(S.NullOr(S.String)),
-          members: S.optional(S.NullOr(__S(1505, __c47, 1))),
+          members: S.optional(S.NullOr(__S(1569, __c49, 1))),
           type: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "AddObservabilityIssueResponse" });
   }
 }
-function __c46(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c47(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17907,10 +17943,10 @@ function __c47(j: number): any {
         }),
       ).annotate({ identifier: "AddObservabilityIssueResponseMembersItem" });
     case 1:
-      return S.Array(__S(1504, __c47, 0));
+      return S.Array(__S(1568, __c49, 0));
   }
 }
-function __c48(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(
@@ -17923,14 +17959,14 @@ function __c48(j: number): any {
         ),
       );
     case 1:
-      return S.Record(S.String, __S(1536, __c48, 0));
+      return S.Record(S.String, __S(1600, __c50, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           scriptName: S.String.pipe(T.Label("script_name")),
-          secrets: S.optional(__S(1537, __c48, 1)),
-          versionTags: S.optional(__S(1568, __c49, 0).pipe(T.Body("version_tags"))),
+          secrets: S.optional(__S(1601, __c50, 1)),
+          versionTags: S.optional(__S(1632, __c51, 0).pipe(T.Body("version_tags"))),
         })
           .pipe(
             T.Http({
@@ -17952,27 +17988,27 @@ function __c48(j: number): any {
         ),
       );
     case 4:
-      return S.Record(S.String, __S(1539, __c48, 3));
+      return S.Record(S.String, __S(1603, __c50, 3));
     case 5:
       return S.suspend(() =>
-        __S(1540, __c48, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(1604, __c50, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BulkUpdateScriptSecretsResponse" });
   }
 }
-function __c49(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c50(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           base64: S.Boolean.pipe(T.Query()),
-          body: S.optional(__S(1568, __c49, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(1632, __c51, 0).pipe(T.HttpBody())),
           jwtToken: S.optional(S.String.pipe(T.Header("Authorization"))),
         })
           .pipe(
@@ -17993,12 +18029,12 @@ function __c50(j: number): any {
       ).annotate({ identifier: "CreateAssetUploadResponse" });
   }
 }
-function __c51(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          headers: __S(1664, __c52, 0),
+          headers: __S(1728, __c54, 0),
           logpushDataset: S.String,
           type: S.String,
           url: S.String,
@@ -18008,7 +18044,7 @@ function __c51(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          configuration: __S(1632, __c51, 0),
+          configuration: __S(1696, __c53, 0),
           enabled: S.Boolean,
           name: S.String,
           skipPreflightCheck: S.optional(S.Boolean),
@@ -18024,13 +18060,13 @@ function __c51(j: number): any {
       ).annotate({ identifier: "CreateObservabilityDestinationRequest" });
   }
 }
-function __c52(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c53(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18043,8 +18079,8 @@ function __c53(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          headers: __S(1664, __c52, 0),
-          jobStatus: __S(1696, __c53, 0),
+          headers: __S(1728, __c54, 0),
+          jobStatus: __S(1760, __c55, 0),
           logpushDataset: S.String,
           type: S.String,
           url: S.String,
@@ -18053,21 +18089,21 @@ function __c53(j: number): any {
       ).annotate({ identifier: "ObservabilityDestinationsCreateResponseConfiguration" });
   }
 }
-function __c54(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          configuration: __S(1697, __c53, 1),
+          configuration: __S(1761, __c55, 1),
           enabled: S.Boolean,
           name: S.String,
-          scripts: __S(1472, __c46, 0),
+          scripts: __S(1536, __c48, 0),
           slug: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateObservabilityDestinationResponse" });
   }
 }
-function __c55(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18091,7 +18127,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "CreateObservabilityIssueAutomationRequest" });
   }
 }
-function __c56(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18115,17 +18151,17 @@ function __c56(j: number): any {
       ).annotate({ identifier: "ObservabilityIssueAutomation" });
   }
 }
-function __c57(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          automation: __S(1792, __c56, 0),
+          automation: __S(1856, __c58, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ObservabilityIssueAutomationResponse" });
   }
 }
-function __c58(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18149,7 +18185,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "CreateObservabilityIssuesAutomationRequest" });
   }
 }
-function __c59(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18173,17 +18209,17 @@ function __c59(j: number): any {
       ).annotate({ identifier: "CreateObservabilityIssuesAutomationResponseAutomation" });
   }
 }
-function __c60(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          automation: __S(1888, __c59, 0),
+          automation: __S(1952, __c61, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateObservabilityIssuesAutomationResponse" });
   }
 }
-function __c61(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(
@@ -18193,7 +18229,7 @@ function __c61(j: number): any {
         ]),
       );
     case 1:
-      return S.Array(__S(1952, __c61, 0));
+      return S.Array(__S(2016, __c63, 0));
     case 2:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases(
@@ -18205,19 +18241,19 @@ function __c61(j: number): any {
         ),
       );
     case 3:
-      return S.Array(__S(1954, __c61, 2));
+      return S.Array(__S(2018, __c63, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          calculations: S.optional(__S(1953, __c61, 1)),
-          datasets: S.optional(__S(1472, __c46, 0)),
+          calculations: S.optional(__S(2017, __c63, 1)),
+          datasets: S.optional(__S(1536, __c48, 0)),
           filterCombination: S.optional(S.String),
-          filters: S.optional(__S(1955, __c61, 3)),
-          groupBys: S.optional(__S(2081, __c65, 1)),
-          havings: S.optional(__S(2083, __c65, 3)),
+          filters: S.optional(__S(2019, __c63, 3)),
+          groupBys: S.optional(__S(2145, __c67, 1)),
+          havings: S.optional(__S(2147, __c67, 3)),
           limit: S.optional(S.Number),
-          needle: S.optional(__S(2016, __c63, 0)),
-          orderBy: S.optional(__S(2048, __c64, 0)),
+          needle: S.optional(__S(2080, __c65, 0)),
+          orderBy: S.optional(__S(2112, __c66, 0)),
         }),
       ).annotate({ identifier: "ObservabilityQueriesCreateRequestParameters" });
     case 5:
@@ -18226,7 +18262,7 @@ function __c61(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           description: S.String,
           name: S.String,
-          parameters: __S(1956, __c61, 4),
+          parameters: __S(2020, __c63, 4),
         })
           .pipe(
             T.Http({
@@ -18245,7 +18281,7 @@ function __c61(j: number): any {
         ]),
       );
     case 7:
-      return S.Array(__S(1958, __c61, 6));
+      return S.Array(__S(2022, __c63, 6));
     case 8:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases(
@@ -18257,19 +18293,19 @@ function __c61(j: number): any {
         ),
       );
     case 9:
-      return S.Array(__S(1960, __c61, 8));
+      return S.Array(__S(2024, __c63, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          calculations: S.optional(S.NullOr(__S(1959, __c61, 7))),
-          datasets: S.optional(S.NullOr(__S(1472, __c46, 0))),
+          calculations: S.optional(S.NullOr(__S(2023, __c63, 7))),
+          datasets: S.optional(S.NullOr(__S(1536, __c48, 0))),
           filterCombination: S.optional(S.NullOr(S.String)),
-          filters: S.optional(S.NullOr(__S(1961, __c61, 9))),
-          groupBys: S.optional(S.NullOr(__S(2081, __c65, 1))),
-          havings: S.optional(S.NullOr(__S(2083, __c65, 3))),
+          filters: S.optional(S.NullOr(__S(2025, __c63, 9))),
+          groupBys: S.optional(S.NullOr(__S(2145, __c67, 1))),
+          havings: S.optional(S.NullOr(__S(2147, __c67, 3))),
           limit: S.optional(S.NullOr(S.Number)),
-          needle: S.optional(S.NullOr(__S(1984, __c62, 0))),
-          orderBy: S.optional(S.NullOr(__S(2112, __c66, 0))),
+          needle: S.optional(S.NullOr(__S(2048, __c64, 0))),
+          orderBy: S.optional(S.NullOr(__S(2176, __c68, 0))),
         }),
       ).annotate({ identifier: "ObservabilityQueriesCreateResponseParameters" });
     case 11:
@@ -18281,14 +18317,14 @@ function __c61(j: number): any {
           createdBy: S.String,
           description: S.String,
           name: S.String,
-          parameters: __S(1962, __c61, 10),
+          parameters: __S(2026, __c63, 10),
           updated: S.String,
           updatedBy: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateObservabilityQueryResponse" });
   }
 }
-function __c62(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18300,7 +18336,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "ObservabilityQueriesCreateResponseParametersNeedle" });
   }
 }
-function __c63(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18312,7 +18348,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "ObservabilityQueriesCreateRequestParametersNeedle" });
   }
 }
-function __c64(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18323,7 +18359,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "ObservabilityQueriesCreateRequestParametersOrderBy" });
   }
 }
-function __c65(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18333,7 +18369,7 @@ function __c65(j: number): any {
         }),
       ).annotate({ identifier: "ObservabilityQueriesCreateRequestParametersGroupBysItem" });
     case 1:
-      return S.Array(__S(2080, __c65, 0));
+      return S.Array(__S(2144, __c67, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -18343,10 +18379,10 @@ function __c65(j: number): any {
         }),
       ).annotate({ identifier: "ObservabilityQueriesCreateRequestParametersHavingsItem" });
     case 3:
-      return S.Array(__S(2082, __c65, 2));
+      return S.Array(__S(2146, __c67, 2));
   }
 }
-function __c66(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18357,7 +18393,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "ObservabilityQueriesCreateResponseParametersOrderBy" });
   }
 }
-function __c67(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(
@@ -18367,7 +18403,7 @@ function __c67(j: number): any {
         ]),
       );
     case 1:
-      return S.Array(__S(2144, __c67, 0));
+      return S.Array(__S(2208, __c69, 0));
     case 2:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases(
@@ -18379,19 +18415,19 @@ function __c67(j: number): any {
         ),
       );
     case 3:
-      return S.Array(__S(2146, __c67, 2));
+      return S.Array(__S(2210, __c69, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          calculations: S.optional(__S(2145, __c67, 1)),
-          datasets: S.optional(__S(1472, __c46, 0)),
+          calculations: S.optional(__S(2209, __c69, 1)),
+          datasets: S.optional(__S(1536, __c48, 0)),
           filterCombination: S.optional(S.String),
-          filters: S.optional(__S(2147, __c67, 3)),
-          groupBys: S.optional(__S(2081, __c65, 1)),
-          havings: S.optional(__S(2083, __c65, 3)),
+          filters: S.optional(__S(2211, __c69, 3)),
+          groupBys: S.optional(__S(2145, __c67, 1)),
+          havings: S.optional(__S(2147, __c67, 3)),
           limit: S.optional(S.Number),
-          needle: S.optional(__S(2016, __c63, 0)),
-          orderBy: S.optional(__S(2048, __c64, 0)),
+          needle: S.optional(__S(2080, __c65, 0)),
+          orderBy: S.optional(__S(2112, __c66, 0)),
         }),
       ).annotate({ identifier: "ObservabilitySharedQueriesCreateRequestParameters" });
     case 5:
@@ -18399,7 +18435,7 @@ function __c67(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           queryId: S.String,
-          timeframe: __S(2176, __c68, 0),
+          timeframe: __S(2240, __c70, 0),
           chart: S.optional(S.Boolean),
           chartType: S.optional(S.String),
           compare: S.optional(S.Boolean),
@@ -18411,7 +18447,7 @@ function __c67(j: number): any {
           offset: S.optional(S.String),
           offsetBy: S.optional(S.Number),
           offsetDirection: S.optional(S.String),
-          parameters: S.optional(__S(2148, __c67, 4)),
+          parameters: S.optional(__S(2212, __c69, 4)),
           view: S.optional(S.String),
         })
           .pipe(
@@ -18431,7 +18467,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "CreateObservabilitySharedQueryResponse" });
   }
 }
-function __c68(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18442,7 +18478,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "ObservabilitySharedQueriesCreateRequestTimeframe" });
   }
 }
-function __c69(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18452,8 +18488,8 @@ function __c69(j: number): any {
           ignoreBaseConfig: S.optional(S.Boolean.pipe(T.Query("ignore_base_config"))),
           name: S.String,
           logpush: S.optional(S.Boolean),
-          tailConsumers: S.optional(__S(2337, __c73, 1).pipe(T.Body("tail_consumers"))),
-          observability: S.optional(__S(2273, __c71, 1)),
+          tailConsumers: S.optional(__S(2401, __c75, 1).pipe(T.Body("tail_consumers"))),
+          observability: S.optional(__S(2337, __c73, 1)),
         })
           .pipe(
             T.Http({
@@ -18466,7 +18502,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "CreatePreviewRequest" });
   }
 }
-function __c70(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18479,7 +18515,7 @@ function __c70(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          destinations: S.optional(__S(1472, __c46, 0)),
+          destinations: S.optional(__S(1536, __c48, 0)),
           enabled: S.optional(S.Boolean),
           headSamplingRate: S.optional(S.Number.pipe(T.Body("head_sampling_rate"))),
           persist: S.optional(S.Boolean),
@@ -18488,12 +18524,12 @@ function __c70(j: number): any {
       ).annotate({ identifier: "BetaWorkersCreateRequestPreviewsBaseConfigObservabilityTraces" });
   }
 }
-function __c71(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          destinations: S.optional(__S(1472, __c46, 0)),
+          destinations: S.optional(__S(1536, __c48, 0)),
           enabled: S.optional(S.Boolean),
           headSamplingRate: S.optional(S.Number.pipe(T.Body("head_sampling_rate"))),
           invocationLogs: S.optional(S.Boolean.pipe(T.Body("invocation_logs"))),
@@ -18503,18 +18539,18 @@ function __c71(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          agents: S.optional(__S(2240, __c70, 0)),
+          agents: S.optional(__S(2304, __c72, 0)),
           enabled: S.optional(S.Boolean),
           headSamplingRate: S.optional(S.Number.pipe(T.Body("head_sampling_rate"))),
-          issues: S.optional(__S(2304, __c72, 0)),
-          logs: S.optional(__S(2272, __c71, 0)),
+          issues: S.optional(__S(2368, __c74, 0)),
+          logs: S.optional(__S(2336, __c73, 0)),
           redactQueryString: S.optional(S.Boolean.pipe(T.Body("redact_query_string"))),
-          traces: S.optional(__S(2241, __c70, 1)),
+          traces: S.optional(__S(2305, __c72, 1)),
         }),
       ).annotate({ identifier: "BetaWorkersCreateRequestPreviewsBaseConfigObservability" });
   }
 }
-function __c72(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18524,7 +18560,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "BetaWorkersCreateRequestPreviewsBaseConfigObservabilityIssues" });
   }
 }
-function __c73(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18533,11 +18569,11 @@ function __c73(j: number): any {
         }),
       ).annotate({ identifier: "PreviewTailConsumer" });
     case 1:
-      return S.Array(__S(2336, __c73, 0));
+      return S.Array(__S(2400, __c75, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          destinations: S.optional(S.NullOr(__S(1472, __c46, 0))),
+          destinations: S.optional(S.NullOr(__S(1536, __c48, 0))),
           enabled: S.optional(S.NullOr(S.Boolean)),
           headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
           invocationLogs: S.optional(S.NullOr(S.Boolean).pipe(T.Body("invocation_logs"))),
@@ -18547,13 +18583,13 @@ function __c73(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          agents: S.optional(S.NullOr(__S(2368, __c74, 0))),
+          agents: S.optional(S.NullOr(__S(2432, __c76, 0))),
           enabled: S.optional(S.NullOr(S.Boolean)),
           headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
-          issues: S.optional(S.NullOr(__S(2369, __c74, 1))),
-          logs: S.optional(S.NullOr(__S(2338, __c73, 2))),
+          issues: S.optional(S.NullOr(__S(2433, __c76, 1))),
+          logs: S.optional(S.NullOr(__S(2402, __c75, 2))),
           redactQueryString: S.optional(S.NullOr(S.Boolean).pipe(T.Body("redact_query_string"))),
-          traces: S.optional(S.NullOr(__S(2370, __c74, 2))),
+          traces: S.optional(S.NullOr(__S(2434, __c76, 2))),
         }),
       ).annotate({ identifier: "BetaWorkersGetResponsePreviewsBaseConfigObservability" });
     case 4:
@@ -18563,18 +18599,18 @@ function __c73(j: number): any {
           name: S.String,
           slug: S.String,
           workerName: S.String.pipe(T.Body("worker_name")),
-          urls: S.optional(S.NullOr(__S(1472, __c46, 0))),
-          tags: S.optional(S.NullOr(__S(1472, __c46, 0))),
+          urls: S.optional(S.NullOr(__S(1536, __c48, 0))),
+          tags: S.optional(S.NullOr(__S(1536, __c48, 0))),
           logpush: S.optional(S.NullOr(S.Boolean)),
-          tailConsumers: S.optional(S.NullOr(__S(2337, __c73, 1)).pipe(T.Body("tail_consumers"))),
+          tailConsumers: S.optional(S.NullOr(__S(2401, __c75, 1)).pipe(T.Body("tail_consumers"))),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           updatedOn: S.optional(S.NullOr(S.String).pipe(T.Body("updated_on"))),
-          observability: S.optional(S.NullOr(__S(2339, __c73, 3))),
+          observability: S.optional(S.NullOr(__S(2403, __c75, 3))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PreviewResource" });
   }
 }
-function __c74(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18593,7 +18629,7 @@ function __c74(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          destinations: S.optional(S.NullOr(__S(1472, __c46, 0))),
+          destinations: S.optional(S.NullOr(__S(1536, __c48, 0))),
           enabled: S.optional(S.NullOr(S.Boolean)),
           headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
           persist: S.optional(S.NullOr(S.Boolean)),
@@ -18602,7 +18638,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "BetaWorkersGetResponsePreviewsBaseConfigObservabilityTraces" });
   }
 }
-function __c75(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18615,17 +18651,17 @@ function __c75(j: number): any {
       return S.suspend(() =>
         S.Struct({
           mainModule: S.optional(S.String.pipe(T.Body("main_module"))),
-          assets: S.optional(__S(2400, __c75, 0)),
+          assets: S.optional(__S(2464, __c77, 0)),
           compatibilityDate: S.optional(S.String.pipe(T.Body("compatibility_date"))),
-          compatibilityFlags: S.optional(__S(1472, __c46, 0).pipe(T.Body("compatibility_flags"))),
+          compatibilityFlags: S.optional(__S(1536, __c48, 0).pipe(T.Body("compatibility_flags"))),
           annotations: S.optional(S.Unknown),
           migrations: S.optional(S.Unknown),
           limits: S.optional(S.Unknown),
           placement: S.optional(S.Unknown),
           cacheOptions: S.optional(S.Unknown.pipe(T.Body("cache_options"))),
           env: S.optional(S.Unknown),
-          containers: S.optional(__S(2433, __c76, 1)),
-          exports: S.optional(__S(2466, __c77, 2).pipe(T.KeyDictionary({}))),
+          containers: S.optional(__S(2497, __c78, 1)),
+          exports: S.optional(__S(2530, __c79, 2).pipe(T.KeyDictionary({}))),
         }),
       ).annotate({ identifier: "CreatePreviewDeploymentMetadata" });
     case 2:
@@ -18634,7 +18670,7 @@ function __c75(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           workerId: S.String.pipe(T.Label("worker_id")),
           previewId: S.String.pipe(T.Label("preview_id")),
-          metadata: __S(2401, __c75, 1),
+          metadata: __S(2465, __c77, 1),
           files: S.optional(S.Unknown.pipe(T.FormDataFile())),
         })
           .pipe(
@@ -18649,21 +18685,21 @@ function __c75(j: number): any {
       ).annotate({ identifier: "CreatePreviewDeploymentRequest" });
   }
 }
-function __c76(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           className: S.String.pipe(T.Body("class_name")),
           name: S.optional(S.String),
-          images: S.optional(__S(1664, __c52, 0).pipe(T.KeyDictionary({}))),
+          images: S.optional(__S(1728, __c54, 0).pipe(T.KeyDictionary({}))),
         }),
       ).annotate({ identifier: "CreatePreviewDeploymentMetadataContainer" });
     case 1:
-      return S.Array(__S(2432, __c76, 0));
+      return S.Array(__S(2496, __c78, 0));
   }
 }
-function __c77(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18676,7 +18712,7 @@ function __c77(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          cache: S.optional(__S(2464, __c77, 0)),
+          cache: S.optional(__S(2528, __c79, 0)),
           storage: S.optional(S.String),
           container: S.optional(S.String),
           state: S.optional(S.String),
@@ -18686,10 +18722,10 @@ function __c77(j: number): any {
         }),
       ).annotate({ identifier: "PutScriptMetadataExport" });
     case 2:
-      return S.Record(S.String, __S(2465, __c77, 1));
+      return S.Record(S.String, __S(2529, __c79, 1));
   }
 }
-function __c78(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18698,14 +18734,14 @@ function __c78(j: number): any {
           previewId: S.optional(S.NullOr(S.String).pipe(T.Body("preview_id"))),
           previewName: S.optional(S.NullOr(S.String).pipe(T.Body("preview_name"))),
           migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
-          urls: S.optional(S.NullOr(__S(1472, __c46, 0))),
+          urls: S.optional(S.NullOr(__S(1536, __c48, 0))),
           compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PreviewDeploymentResource" });
   }
 }
-function __c79(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18719,7 +18755,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "CreateRouteRequest" });
   }
 }
-function __c80(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18731,7 +18767,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "CreateRouteResponse" });
   }
 }
-function __c81(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18741,13 +18777,13 @@ function __c81(j: number): any {
         }),
       ).annotate({ identifier: "ScriptsAssetsUploadCreateRequestManifestValue" });
     case 1:
-      return S.Record(S.String, __S(2592, __c81, 0));
+      return S.Record(S.String, __S(2656, __c83, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           scriptName: S.String.pipe(T.Label("script_name")),
-          manifest: __S(2593, __c81, 1),
+          manifest: __S(2657, __c83, 1),
         })
           .pipe(
             T.Http({
@@ -18759,17 +18795,17 @@ function __c81(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateScriptAssetUploadRequest" });
     case 3:
-      return S.Array(__S(1472, __c46, 0));
+      return S.Array(__S(1536, __c48, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          buckets: S.optional(S.NullOr(__S(2595, __c81, 3))),
+          buckets: S.optional(S.NullOr(__S(2659, __c83, 3))),
           jwt: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateScriptAssetUploadResponse" });
   }
 }
-function __c82(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18785,9 +18821,9 @@ function __c82(j: number): any {
           scriptName: S.String.pipe(T.Label("script_name")),
           force: S.optional(S.Boolean.pipe(T.Query())),
           strategy: S.String,
-          versions: __S(2721, __c85, 1),
-          annotations: S.optional(__S(2624, __c82, 0)),
-          codeUpdateStrategy: S.optional(__S(2656, __c83, 0).pipe(T.Body("code_update_strategy"))),
+          versions: __S(2785, __c87, 1),
+          annotations: S.optional(__S(2688, __c84, 0)),
+          codeUpdateStrategy: S.optional(__S(2720, __c85, 0).pipe(T.Body("code_update_strategy"))),
         })
           .pipe(
             T.Http({
@@ -18800,7 +18836,7 @@ function __c82(j: number): any {
       ).annotate({ identifier: "CreateScriptDeploymentRequest" });
   }
 }
-function __c83(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18811,7 +18847,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "CodeUpdateStrategy" });
   }
 }
-function __c84(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18820,15 +18856,15 @@ function __c84(j: number): any {
           createdOn: S.String.pipe(T.Body("created_on")),
           source: S.String,
           strategy: S.String,
-          versions: __S(2721, __c85, 1),
-          annotations: S.optional(S.NullOr(__S(2722, __c85, 2))),
+          versions: __S(2785, __c87, 1),
+          annotations: S.optional(S.NullOr(__S(2786, __c87, 2))),
           authorEmail: S.optional(S.NullOr(S.String).pipe(T.Body("author_email"))),
           codeUpdateStrategy: S.optional(S.NullOr(S.Unknown).pipe(T.Body("code_update_strategy"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateScriptDeploymentResponse" });
   }
 }
-function __c85(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18838,7 +18874,7 @@ function __c85(j: number): any {
         }),
       ).annotate({ identifier: "ScriptsDeploymentsCreateRequestVersionsItem" });
     case 1:
-      return S.Array(__S(2720, __c85, 0));
+      return S.Array(__S(2784, __c87, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -18848,7 +18884,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "ScriptsDeploymentsCreateResponseAnnotations" });
   }
 }
-function __c86(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18858,9 +18894,9 @@ function __c86(j: number): any {
           cfPreviewUploadConfigToken: S.String.pipe(T.Header("cf-preview-upload-config-token")),
           files: S.optional(S.Unknown.pipe(T.FormDataFile())),
           wranglerSessionConfig: S.optional(
-            __S(2816, __c88, 0).pipe(T.Body("wrangler-session-config")),
+            __S(2880, __c90, 0).pipe(T.Body("wrangler-session-config")),
           ),
-          metadata: S.optional(__S(2833, __c88, 17)),
+          metadata: S.optional(__S(2897, __c90, 17)),
         })
           .pipe(
             T.Http({
@@ -18874,7 +18910,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "CreateScriptEdgePreviewRequest" });
   }
 }
-function __c87(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18885,7 +18921,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "CreateScriptEdgePreviewMetadataLimits" });
   }
 }
-function __c88(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(
@@ -19032,7 +19068,7 @@ function __c88(j: number): any {
         ),
       );
     case 2:
-      return S.Array(__S(2817, __c88, 1));
+      return S.Array(__S(2881, __c90, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -19041,24 +19077,24 @@ function __c88(j: number): any {
         }),
       ).annotate({ identifier: "CreateScriptEdgePreviewMetadataMigrationRenamedClass" });
     case 4:
-      return S.Array(__S(2819, __c88, 3));
+      return S.Array(__S(2883, __c90, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          newClasses: S.optional(__S(1472, __c46, 0).pipe(T.Body("new_classes"))),
-          newSqliteClasses: S.optional(__S(1472, __c46, 0).pipe(T.Body("new_sqlite_classes"))),
-          renamedClasses: S.optional(__S(2820, __c88, 4).pipe(T.Body("renamed_classes"))),
-          deletedClasses: S.optional(__S(1472, __c46, 0).pipe(T.Body("deleted_classes"))),
+          newClasses: S.optional(__S(1536, __c48, 0).pipe(T.Body("new_classes"))),
+          newSqliteClasses: S.optional(__S(1536, __c48, 0).pipe(T.Body("new_sqlite_classes"))),
+          renamedClasses: S.optional(__S(2884, __c90, 4).pipe(T.Body("renamed_classes"))),
+          deletedClasses: S.optional(__S(1536, __c48, 0).pipe(T.Body("deleted_classes"))),
         }),
       ).annotate({ identifier: "CreateScriptEdgePreviewMetadataMigrationStep" });
     case 6:
-      return S.Array(__S(2821, __c88, 5));
+      return S.Array(__S(2885, __c90, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           oldTag: S.optional(S.String.pipe(T.Body("old_tag"))),
           newTag: S.optional(S.String.pipe(T.Body("new_tag"))),
-          steps: S.optional(__S(2822, __c88, 6)),
+          steps: S.optional(__S(2886, __c90, 6)),
         }),
       ).annotate({ identifier: "CreateScriptEdgePreviewMetadataMigrations" });
     case 8:
@@ -19073,7 +19109,7 @@ function __c88(j: number): any {
         }),
       ).annotate({ identifier: "CreateScriptEdgePreviewMetadataTailConsumer" });
     case 10:
-      return S.Array(__S(2825, __c88, 9));
+      return S.Array(__S(2889, __c90, 9));
     case 11:
       return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
     case 12:
@@ -19081,7 +19117,7 @@ function __c88(j: number): any {
         S.Struct({
           htmlHandling: S.optional(S.String.pipe(T.Body("html_handling"))),
           notFoundHandling: S.optional(S.String.pipe(T.Body("not_found_handling"))),
-          runWorkerFirst: S.optional(__S(2827, __c88, 11).pipe(T.Body("run_worker_first"))),
+          runWorkerFirst: S.optional(__S(2891, __c90, 11).pipe(T.Body("run_worker_first"))),
           redirects: S.optional(S.String),
           headers: S.optional(S.String),
         }),
@@ -19090,7 +19126,7 @@ function __c88(j: number): any {
       return S.suspend(() =>
         S.Struct({
           jwt: S.optional(S.String),
-          config: S.optional(__S(2828, __c88, 12)),
+          config: S.optional(__S(2892, __c90, 12)),
         }),
       ).annotate({ identifier: "CreateScriptEdgePreviewMetadataAssets" });
     case 14:
@@ -19100,7 +19136,7 @@ function __c88(j: number): any {
           headSamplingRate: S.optional(S.Number.pipe(T.Body("head_sampling_rate"))),
           invocationLogs: S.optional(S.Boolean.pipe(T.Body("invocation_logs"))),
           persist: S.optional(S.Boolean),
-          destinations: S.optional(__S(1472, __c46, 0)),
+          destinations: S.optional(__S(1536, __c48, 0)),
         }),
       ).annotate({ identifier: "CreateScriptEdgePreviewMetadataObservabilityLogs" });
     case 15:
@@ -19109,7 +19145,7 @@ function __c88(j: number): any {
           enabled: S.optional(S.Boolean),
           headSamplingRate: S.optional(S.Number.pipe(T.Body("head_sampling_rate"))),
           persist: S.optional(S.Boolean),
-          destinations: S.optional(__S(1472, __c46, 0)),
+          destinations: S.optional(__S(1536, __c48, 0)),
         }),
       ).annotate({ identifier: "CreateScriptEdgePreviewMetadataObservabilityTraces" });
     case 16:
@@ -19117,10 +19153,10 @@ function __c88(j: number): any {
         S.Struct({
           enabled: S.optional(S.Boolean),
           headSamplingRate: S.optional(S.Number.pipe(T.Body("head_sampling_rate"))),
-          logs: S.optional(__S(2830, __c88, 14)),
+          logs: S.optional(__S(2894, __c90, 14)),
           redactQueryString: S.optional(S.Boolean.pipe(T.Body("redact_query_string"))),
-          issues: S.optional(__S(2304, __c72, 0)),
-          traces: S.optional(__S(2831, __c88, 15)),
+          issues: S.optional(__S(2368, __c74, 0)),
+          traces: S.optional(__S(2895, __c90, 15)),
         }),
       ).annotate({ identifier: "CreateScriptEdgePreviewMetadataObservability" });
     case 17:
@@ -19129,25 +19165,25 @@ function __c88(j: number): any {
           mainModule: S.optional(S.String.pipe(T.Body("main_module"))),
           bodyPart: S.optional(S.String.pipe(T.Body("body_part"))),
           compatibilityDate: S.optional(S.String.pipe(T.Body("compatibility_date"))),
-          compatibilityFlags: S.optional(__S(1472, __c46, 0).pipe(T.Body("compatibility_flags"))),
+          compatibilityFlags: S.optional(__S(1536, __c48, 0).pipe(T.Body("compatibility_flags"))),
           usageModel: S.optional(S.String.pipe(T.Body("usage_model"))),
-          bindings: S.optional(__S(2818, __c88, 2)),
-          keepBindings: S.optional(__S(1472, __c46, 0).pipe(T.Body("keep_bindings"))),
-          migrations: S.optional(__S(2823, __c88, 7)),
+          bindings: S.optional(__S(2882, __c90, 2)),
+          keepBindings: S.optional(__S(1536, __c48, 0).pipe(T.Body("keep_bindings"))),
+          migrations: S.optional(__S(2887, __c90, 7)),
           capnpSchema: S.optional(S.String.pipe(T.Body("capnp_schema"))),
           logpush: S.optional(S.Boolean),
-          placement: S.optional(__S(2824, __c88, 8)),
-          tailConsumers: S.optional(__S(2826, __c88, 10).pipe(T.Body("tail_consumers"))),
+          placement: S.optional(__S(2888, __c90, 8)),
+          tailConsumers: S.optional(__S(2890, __c90, 10).pipe(T.Body("tail_consumers"))),
           streamingTailConsumers: S.optional(
-            __S(2826, __c88, 10).pipe(T.Body("streaming_tail_consumers")),
+            __S(2890, __c90, 10).pipe(T.Body("streaming_tail_consumers")),
           ),
-          limits: S.optional(__S(2784, __c87, 0)),
-          assets: S.optional(__S(2829, __c88, 13)),
-          observability: S.optional(__S(2832, __c88, 16)),
-          containers: S.optional(__S(2433, __c76, 1)),
+          limits: S.optional(__S(2848, __c89, 0)),
+          assets: S.optional(__S(2893, __c90, 13)),
+          observability: S.optional(__S(2896, __c90, 16)),
+          containers: S.optional(__S(2497, __c78, 1)),
           annotations: S.optional(S.Unknown),
           keepAssets: S.optional(S.Boolean.pipe(T.Body("keep_assets"))),
-          tags: S.optional(__S(1472, __c46, 0)),
+          tags: S.optional(__S(1536, __c48, 0)),
         }),
       ).annotate({ identifier: "CreateScriptEdgePreviewMetadata" });
     case 18:
@@ -19159,7 +19195,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "CreateScriptEdgePreviewResponse" });
   }
 }
-function __c89(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19180,7 +19216,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "CreateScriptSubdomainRequest" });
   }
 }
-function __c90(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19191,7 +19227,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "CreateScriptSubdomainResponse" });
   }
 }
-function __c91(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -19200,7 +19236,7 @@ function __c91(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           scriptName: S.String.pipe(T.Label("script_name")),
-          filters: S.optional(__S(2912, __c91, 0)),
+          filters: S.optional(__S(2976, __c93, 0)),
         })
           .pipe(
             T.Http({
@@ -19213,7 +19249,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "CreateScriptTailRequest" });
   }
 }
-function __c92(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19225,7 +19261,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "CreateScriptTailResponse" });
   }
 }
-function __c93(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19233,7 +19269,7 @@ function __c93(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           scriptName: S.String.pipe(T.Label("script_name")),
           bindingsInherit: S.optional(S.String.pipe(T.Query("bindings_inherit"))),
-          metadata: __S(3052, __c95, 12).pipe(
+          metadata: __S(3116, __c97, 12).pipe(
             T.KeyDictionary({
               abrLevel: "abr_level",
               allowedDestinationAddresses: "allowed_destination_addresses",
@@ -19364,45 +19400,45 @@ function __c93(j: number): any {
         ]),
       );
     case 2:
-      return S.Record(S.String, __S(2977, __c93, 1));
+      return S.Record(S.String, __S(3041, __c95, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(
-            S.NullOr(__S(1472, __c46, 0)).pipe(T.Body("compatibility_flags")),
+            S.NullOr(__S(1536, __c48, 0)).pipe(T.Body("compatibility_flags")),
           ),
-          exports: S.optional(S.NullOr(__S(2978, __c93, 2))),
-          limits: S.optional(S.NullOr(__S(3136, __c98, 0))),
+          exports: S.optional(S.NullOr(__S(3042, __c95, 2))),
+          limits: S.optional(S.NullOr(__S(3200, __c100, 0))),
           migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
           usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
-          containers: S.optional(S.NullOr(__S(3170, __c99, 2))),
+          containers: S.optional(S.NullOr(__S(3234, __c101, 2))),
         }),
       ).annotate({ identifier: "ScriptsVersionsCreateResponseResourcesScriptRuntime" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          bindings: __S(3105, __c97, 1),
-          script: S.optional(S.NullOr(__S(3168, __c99, 0))),
-          scriptRuntime: S.optional(S.NullOr(__S(2979, __c93, 3)).pipe(T.Body("script_runtime"))),
+          bindings: __S(3169, __c99, 1),
+          script: S.optional(S.NullOr(__S(3232, __c101, 0))),
+          scriptRuntime: S.optional(S.NullOr(__S(3043, __c95, 3)).pipe(T.Body("script_runtime"))),
         }),
       ).annotate({ identifier: "ScriptsVersionsCreateResponseResources" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          resources: __S(2980, __c93, 4),
+          resources: __S(3044, __c95, 4),
           id: S.optional(S.NullOr(S.String)),
           exportsReconciliation: S.optional(
-            S.NullOr(__S(3082, __c96, 10)).pipe(T.Body("exports_reconciliation")),
+            S.NullOr(__S(3146, __c98, 10)).pipe(T.Body("exports_reconciliation")),
           ),
-          metadata: S.optional(S.NullOr(__S(3232, __c101, 0))),
+          metadata: S.optional(S.NullOr(__S(3296, __c103, 0))),
           number: S.optional(S.NullOr(S.Number)),
           startupTimeMs: S.optional(S.NullOr(S.Number).pipe(T.Body("startup_time_ms"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateScriptVersionResponse" });
   }
 }
-function __c94(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19413,10 +19449,10 @@ function __c94(j: number): any {
         }),
       ).annotate({ identifier: "PutScriptTailConsumer" });
     case 1:
-      return S.Array(__S(3008, __c94, 0));
+      return S.Array(__S(3072, __c96, 0));
   }
 }
-function __c95(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19433,7 +19469,7 @@ function __c95(j: number): any {
         S.Struct({
           htmlHandling: S.optional(S.String.pipe(T.Body("html_handling"))),
           notFoundHandling: S.optional(S.String.pipe(T.Body("not_found_handling"))),
-          runWorkerFirst: S.optional(__S(3041, __c95, 1).pipe(T.Body("run_worker_first"))),
+          runWorkerFirst: S.optional(__S(3105, __c97, 1).pipe(T.Body("run_worker_first"))),
           serveDirectly: S.optional(S.Boolean.pipe(T.Body("serve_directly"))),
           headers: S.optional(S.String.pipe(T.Body("_headers"))),
           redirects: S.optional(S.String.pipe(T.Body("_redirects"))),
@@ -19442,7 +19478,7 @@ function __c95(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(3042, __c95, 2)),
+          config: S.optional(__S(3106, __c97, 2)),
           jwt: S.optional(S.String),
         }),
       ).annotate({ identifier: "PutScriptMetadataAssets" });
@@ -19592,7 +19628,7 @@ function __c95(j: number): any {
         ),
       );
     case 5:
-      return S.Array(__S(3044, __c95, 4));
+      return S.Array(__S(3108, __c97, 4));
     case 6:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
@@ -19613,7 +19649,7 @@ function __c95(j: number): any {
         S.Struct({
           enabled: S.Boolean,
           invocationLogs: S.Boolean.pipe(T.Body("invocation_logs")),
-          destinations: S.optional(__S(1472, __c46, 0)),
+          destinations: S.optional(__S(1536, __c48, 0)),
           headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
           persist: S.optional(S.Boolean),
         }),
@@ -19621,7 +19657,7 @@ function __c95(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          destinations: S.optional(__S(1472, __c46, 0)),
+          destinations: S.optional(__S(1536, __c48, 0)),
           enabled: S.optional(S.Boolean),
           headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
           persist: S.optional(S.Boolean),
@@ -19639,9 +19675,9 @@ function __c95(j: number): any {
         S.Struct({
           enabled: S.optional(S.Boolean),
           headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
-          logs: S.optional(S.NullOr(__S(3047, __c95, 7))),
-          traces: S.optional(S.NullOr(__S(3048, __c95, 8))),
-          issues: S.optional(__S(3049, __c95, 9)),
+          logs: S.optional(S.NullOr(__S(3111, __c97, 7))),
+          traces: S.optional(S.NullOr(__S(3112, __c97, 8))),
+          issues: S.optional(__S(3113, __c97, 9)),
           redactQueryString: S.optional(S.Boolean.pipe(T.Body("redact_query_string"))),
         }),
       ).annotate({ identifier: "PutScriptMetadataObservability" });
@@ -19661,35 +19697,35 @@ function __c95(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          annotations: S.optional(__S(3040, __c95, 0)),
-          assets: S.optional(__S(3043, __c95, 3)),
-          bindings: S.optional(__S(3045, __c95, 5)),
+          annotations: S.optional(__S(3104, __c97, 0)),
+          assets: S.optional(__S(3107, __c97, 3)),
+          bindings: S.optional(__S(3109, __c97, 5)),
           bodyPart: S.optional(S.String.pipe(T.Body("body_part"))),
           compatibilityDate: S.optional(S.String.pipe(T.Body("compatibility_date"))),
-          compatibilityFlags: S.optional(__S(1472, __c46, 0).pipe(T.Body("compatibility_flags"))),
-          containers: S.optional(__S(2433, __c76, 1)),
+          compatibilityFlags: S.optional(__S(1536, __c48, 0).pipe(T.Body("compatibility_flags"))),
+          containers: S.optional(__S(2497, __c78, 1)),
           keepAssets: S.optional(S.Boolean.pipe(T.Body("keep_assets"))),
-          keepBindings: S.optional(__S(1472, __c46, 0).pipe(T.Body("keep_bindings"))),
-          limits: S.optional(__S(2784, __c87, 0)),
+          keepBindings: S.optional(__S(1536, __c48, 0).pipe(T.Body("keep_bindings"))),
+          limits: S.optional(__S(2848, __c89, 0)),
           logpush: S.optional(S.Boolean),
           mainModule: S.optional(S.String.pipe(T.Body("main_module"))),
-          migrations: S.optional(__S(3046, __c95, 6)),
-          observability: S.optional(__S(3050, __c95, 10)),
-          placement: S.optional(__S(3051, __c95, 11)),
-          tags: S.optional(__S(1472, __c46, 0)),
-          tailConsumers: S.optional(S.NullOr(__S(3009, __c94, 1)).pipe(T.Body("tail_consumers"))),
+          migrations: S.optional(__S(3110, __c97, 6)),
+          observability: S.optional(__S(3114, __c97, 10)),
+          placement: S.optional(__S(3115, __c97, 11)),
+          tags: S.optional(__S(1536, __c48, 0)),
+          tailConsumers: S.optional(S.NullOr(__S(3073, __c96, 1)).pipe(T.Body("tail_consumers"))),
           usageModel: S.optional(S.String.pipe(T.Body("usage_model"))),
-          cacheOptions: S.optional(__S(2464, __c77, 0).pipe(T.Body("cache_options"))),
+          cacheOptions: S.optional(__S(2528, __c79, 0).pipe(T.Body("cache_options"))),
           streamingTailConsumers: S.optional(
-            S.NullOr(__S(3009, __c94, 1)).pipe(T.Body("streaming_tail_consumers")),
+            S.NullOr(__S(3073, __c96, 1)).pipe(T.Body("streaming_tail_consumers")),
           ),
-          codeUpdateStrategy: S.optional(__S(2656, __c83, 0).pipe(T.Body("code_update_strategy"))),
-          exports: S.optional(__S(2466, __c77, 2).pipe(T.KeyDictionary({}))),
+          codeUpdateStrategy: S.optional(__S(2720, __c85, 0).pipe(T.Body("code_update_strategy"))),
+          exports: S.optional(__S(2530, __c79, 2).pipe(T.KeyDictionary({}))),
         }),
       ).annotate({ identifier: "PutScriptMetadata" });
   }
 }
-function __c96(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19699,12 +19735,12 @@ function __c96(j: number): any {
           scenario: S.String,
           namespaceId: S.optional(S.NullOr(S.String).pipe(T.Body("namespace_id"))),
           referencingScripts: S.optional(
-            S.NullOr(__S(1472, __c46, 0)).pipe(T.Body("referencing_scripts")),
+            S.NullOr(__S(1536, __c48, 0)).pipe(T.Body("referencing_scripts")),
           ),
         }),
       ).annotate({ identifier: "ScriptsVersionsCreateResponseExportsReconciliationInfoItem" });
     case 1:
-      return S.Array(__S(3072, __c96, 0));
+      return S.Array(__S(3136, __c98, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -19713,7 +19749,7 @@ function __c96(j: number): any {
         }),
       ).annotate({ identifier: "ScriptsVersionsCreateResponseExportsReconciliationRenamedItem" });
     case 3:
-      return S.Array(__S(3074, __c96, 2));
+      return S.Array(__S(3138, __c98, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -19724,7 +19760,7 @@ function __c96(j: number): any {
         identifier: "ScriptsVersionsCreateResponseExportsReconciliationTransferPendingItem",
       });
     case 5:
-      return S.Array(__S(3076, __c96, 4));
+      return S.Array(__S(3140, __c98, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -19736,7 +19772,7 @@ function __c96(j: number): any {
         identifier: "ScriptsVersionsCreateResponseExportsReconciliationTransferredItem",
       });
     case 7:
-      return S.Array(__S(3078, __c96, 6));
+      return S.Array(__S(3142, __c98, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -19747,24 +19783,24 @@ function __c96(j: number): any {
         }),
       ).annotate({ identifier: "ScriptsVersionsCreateResponseExportsReconciliationWarningsItem" });
     case 9:
-      return S.Array(__S(3080, __c96, 8));
+      return S.Array(__S(3144, __c98, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          created: __S(1472, __c46, 0),
-          deleted: __S(1472, __c46, 0),
-          info: __S(3073, __c96, 1),
-          removableEntries: __S(1472, __c46, 0).pipe(T.Body("removable_entries")),
-          renamed: __S(3075, __c96, 3),
-          transferPending: __S(3077, __c96, 5).pipe(T.Body("transfer_pending")),
-          transferred: __S(3079, __c96, 7),
-          updated: __S(1472, __c46, 0),
-          warnings: __S(3081, __c96, 9),
+          created: __S(1536, __c48, 0),
+          deleted: __S(1536, __c48, 0),
+          info: __S(3137, __c98, 1),
+          removableEntries: __S(1536, __c48, 0).pipe(T.Body("removable_entries")),
+          renamed: __S(3139, __c98, 3),
+          transferPending: __S(3141, __c98, 5).pipe(T.Body("transfer_pending")),
+          transferred: __S(3143, __c98, 7),
+          updated: __S(1536, __c48, 0),
+          warnings: __S(3145, __c98, 9),
         }),
       ).annotate({ identifier: "ScriptsVersionsCreateResponseExportsReconciliation" });
   }
 }
-function __c97(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(
@@ -19912,10 +19948,10 @@ function __c97(j: number): any {
         ),
       );
     case 1:
-      return S.Array(__S(3104, __c97, 0));
+      return S.Array(__S(3168, __c99, 0));
   }
 }
-function __c98(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19926,15 +19962,15 @@ function __c98(j: number): any {
       ).annotate({ identifier: "ScriptsVersionsCreateResponseResourcesScriptRuntimeLimits" });
   }
 }
-function __c99(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           etag: S.optional(S.NullOr(S.String)),
-          handlers: S.optional(S.NullOr(__S(1472, __c46, 0))),
+          handlers: S.optional(S.NullOr(__S(1536, __c48, 0))),
           lastDeployedFrom: S.optional(S.NullOr(S.String).pipe(T.Body("last_deployed_from"))),
-          namedHandlers: S.optional(S.NullOr(__S(3201, __c100, 1)).pipe(T.Body("named_handlers"))),
+          namedHandlers: S.optional(S.NullOr(__S(3265, __c102, 1)).pipe(T.Body("named_handlers"))),
         }),
       ).annotate({ identifier: "ScriptsVersionsCreateResponseResourcesScript" });
     case 1:
@@ -19942,27 +19978,27 @@ function __c99(j: number): any {
         S.Struct({
           className: S.String.pipe(T.Body("class_name")),
           name: S.optional(S.NullOr(S.String)),
-          images: S.optional(S.NullOr(__S(1664, __c52, 0)).pipe(T.KeyDictionary({}))),
+          images: S.optional(S.NullOr(__S(1728, __c54, 0)).pipe(T.KeyDictionary({}))),
         }),
       ).annotate({ identifier: "BetaWorkersVersionsCreateResponseContainersItem" });
     case 2:
-      return S.Array(__S(3169, __c99, 1));
+      return S.Array(__S(3233, __c101, 1));
   }
 }
-function __c100(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          handlers: S.optional(S.NullOr(__S(1472, __c46, 0))),
+          handlers: S.optional(S.NullOr(__S(1536, __c48, 0))),
           name: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ScriptsVersionsCreateResponseResourcesScriptNamedHandlersItem" });
     case 1:
-      return S.Array(__S(3200, __c100, 0));
+      return S.Array(__S(3264, __c102, 0));
   }
 }
-function __c101(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19977,7 +20013,7 @@ function __c101(j: number): any {
       ).annotate({ identifier: "ScriptsVersionsCreateResponseMetadata" });
   }
 }
-function __c102(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19986,10 +20022,10 @@ function __c102(j: number): any {
           serviceName: S.String.pipe(T.Label("service_name")),
           environmentName: S.String.pipe(T.Label("environment_name")),
           cfPreviewUploadConfigToken: S.String.pipe(T.Header("cf-preview-upload-config-token")),
-          metadata: S.optional(__S(2833, __c88, 17)),
+          metadata: S.optional(__S(2897, __c90, 17)),
           files: S.optional(S.Unknown.pipe(T.FormDataFile())),
           wranglerSessionConfig: S.optional(
-            __S(2816, __c88, 0).pipe(T.Body("wrangler-session-config")),
+            __S(2880, __c90, 0).pipe(T.Body("wrangler-session-config")),
           ),
         })
           .pipe(
@@ -20004,7 +20040,7 @@ function __c102(j: number): any {
       ).annotate({ identifier: "CreateServiceEdgePreviewRequest" });
   }
 }
-function __c103(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20022,7 +20058,7 @@ function __c103(j: number): any {
       ).annotate({ identifier: "CreateSubdomainEdgePreviewSessionRequest" });
   }
 }
-function __c104(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20033,7 +20069,7 @@ function __c104(j: number): any {
       ).annotate({ identifier: "CreateSubdomainEdgePreviewSessionResponse" });
   }
 }
-function __c105(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20045,7 +20081,7 @@ function __c105(j: number): any {
       ).annotate({ identifier: "CreateZoneEdgePreviewSessionRequest" });
   }
 }
-function __c106(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20064,7 +20100,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "DeleteDomainRequest" });
   }
 }
-function __c107(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
@@ -20072,7 +20108,7 @@ function __c107(j: number): any {
       });
   }
 }
-function __c108(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20091,7 +20127,7 @@ function __c108(j: number): any {
       ).annotate({ identifier: "DeleteObservabilityDestinationRequest" });
   }
 }
-function __c109(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20110,7 +20146,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "DeleteObservabilityIssueAutomationRequest" });
   }
 }
-function __c110(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20129,7 +20165,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "DeleteObservabilityIssuesAutomationRequest" });
   }
 }
-function __c111(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20149,7 +20185,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "DeletePreviewRequest" });
   }
 }
-function __c112(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20174,7 +20210,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "DeleteRouteResponse" });
   }
 }
-function __c113(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20194,7 +20230,7 @@ function __c113(j: number): any {
       ).annotate({ identifier: "DeleteScriptRequest" });
   }
 }
-function __c114(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20202,7 +20238,7 @@ function __c114(j: number): any {
       ).annotate({ identifier: "DeleteScriptResponse" });
   }
 }
-function __c115(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20222,7 +20258,7 @@ function __c115(j: number): any {
       ).annotate({ identifier: "DeleteScriptDeploymentRequest" });
   }
 }
-function __c116(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20243,7 +20279,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "DeleteScriptSecretRequest" });
   }
 }
-function __c117(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20262,7 +20298,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "DeleteScriptSubdomainRequest" });
   }
 }
-function __c118(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20282,7 +20318,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "DeleteScriptTailRequest" });
   }
 }
-function __c119(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20300,7 +20336,7 @@ function __c119(j: number): any {
       ).annotate({ identifier: "DeleteSubdomainRequest" });
   }
 }
-function __c120(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20318,7 +20354,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "GetAccountSettingRequest" });
   }
 }
-function __c121(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20329,7 +20365,7 @@ function __c121(j: number): any {
       ).annotate({ identifier: "GetAccountSettingResponse" });
   }
 }
-function __c122(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20348,7 +20384,7 @@ function __c122(j: number): any {
       ).annotate({ identifier: "GetDomainRequest" });
   }
 }
-function __c123(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20366,7 +20402,7 @@ function __c123(j: number): any {
       ).annotate({ identifier: "GetDomainResponse" });
   }
 }
-function __c124(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20388,19 +20424,19 @@ function __c124(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          agents: __S(1472, __c46, 0),
-          conversationIds: __S(1472, __c46, 0),
+          agents: __S(1536, __c48, 0),
+          conversationIds: __S(1536, __c48, 0),
           errorCount: S.Number,
           inputTokens: S.Number,
           lastActivityMs: S.Number,
           llmCallCount: S.Number,
           llmErrorCount: S.Number,
-          models: __S(1472, __c46, 0),
+          models: __S(1536, __c48, 0),
           outputTokens: S.Number,
-          providers: __S(1472, __c46, 0),
+          providers: __S(1536, __c48, 0),
           rootSpanName: S.String,
           rootTransactionName: S.String,
-          services: __S(1472, __c46, 0),
+          services: __S(1536, __c48, 0),
           spans: S.Number,
           toolCallCount: S.Number,
           toolErrorCount: S.Number,
@@ -20409,12 +20445,12 @@ function __c124(j: number): any {
           traceEndMs: S.Number,
           traceId: S.String,
           traceStartMs: S.Number,
-          errors: S.optional(S.NullOr(__S(1472, __c46, 0))),
+          errors: S.optional(S.NullOr(__S(1536, __c48, 0))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetObservabilityAgentsTraceResponse" });
   }
 }
-function __c125(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20434,12 +20470,12 @@ function __c125(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          issue: __S(4034, __c126, 2),
+          issue: __S(4098, __c128, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetObservabilityIssueResponse" });
   }
 }
-function __c126(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20464,12 +20500,12 @@ function __c126(j: number): any {
         }),
       ).annotate({ identifier: "GetObservabilityIssueResponseIssueActivityItem" });
     case 1:
-      return S.Array(__S(4032, __c126, 0));
+      return S.Array(__S(4096, __c128, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          activity: __S(4033, __c126, 1),
+          activity: __S(4097, __c128, 1),
           count: S.Number,
           created: S.Number,
           firstObserved: S.Number,
@@ -20480,13 +20516,13 @@ function __c126(j: number): any {
           title: S.String,
           updated: S.Number,
           fingerprint: S.optional(S.NullOr(S.String)),
-          members: S.optional(S.NullOr(__S(1505, __c47, 1))),
+          members: S.optional(S.NullOr(__S(1569, __c49, 1))),
           type: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "GetObservabilityIssueResponseIssue" });
   }
 }
-function __c127(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20505,7 +20541,7 @@ function __c127(j: number): any {
       ).annotate({ identifier: "GetObservabilityIssueAutomationRequest" });
   }
 }
-function __c128(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20524,7 +20560,7 @@ function __c128(j: number): any {
       ).annotate({ identifier: "GetObservabilityIssuesAutomationRequest" });
   }
 }
-function __c129(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20550,7 +20586,7 @@ function __c129(j: number): any {
         ]),
       );
     case 2:
-      return S.Array(__S(4129, __c129, 1));
+      return S.Array(__S(4193, __c131, 1));
     case 3:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases(
@@ -20562,19 +20598,19 @@ function __c129(j: number): any {
         ),
       );
     case 4:
-      return S.Array(__S(4131, __c129, 3));
+      return S.Array(__S(4195, __c131, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          calculations: S.optional(S.NullOr(__S(4130, __c129, 2))),
-          datasets: S.optional(S.NullOr(__S(1472, __c46, 0))),
+          calculations: S.optional(S.NullOr(__S(4194, __c131, 2))),
+          datasets: S.optional(S.NullOr(__S(1536, __c48, 0))),
           filterCombination: S.optional(S.NullOr(S.String)),
-          filters: S.optional(S.NullOr(__S(4132, __c129, 4))),
-          groupBys: S.optional(S.NullOr(__S(2081, __c65, 1))),
-          havings: S.optional(S.NullOr(__S(2083, __c65, 3))),
+          filters: S.optional(S.NullOr(__S(4196, __c131, 4))),
+          groupBys: S.optional(S.NullOr(__S(2145, __c67, 1))),
+          havings: S.optional(S.NullOr(__S(2147, __c67, 3))),
           limit: S.optional(S.NullOr(S.Number)),
-          needle: S.optional(S.NullOr(__S(4224, __c132, 0))),
-          orderBy: S.optional(S.NullOr(__S(2112, __c66, 0))),
+          needle: S.optional(S.NullOr(__S(4288, __c134, 0))),
+          orderBy: S.optional(S.NullOr(__S(2176, __c68, 0))),
         }),
       ).annotate({ identifier: "ObservabilitySharedQueriesGetResponseRunQueryParameters" });
     case 6:
@@ -20586,7 +20622,7 @@ function __c129(j: number): any {
           createdBy: S.String,
           description: S.String,
           name: S.String,
-          parameters: __S(4133, __c129, 5),
+          parameters: __S(4197, __c131, 5),
           updated: S.String,
           updatedBy: S.String,
         }),
@@ -20598,12 +20634,12 @@ function __c129(j: number): any {
           accountId: S.String,
           dry: S.Boolean,
           granularity: S.Number,
-          query: __S(4134, __c129, 6),
+          query: __S(4198, __c131, 6),
           status: S.String,
-          timeframe: __S(2176, __c68, 0),
+          timeframe: __S(2240, __c70, 0),
           userId: S.String,
           created: S.optional(S.NullOr(S.String)),
-          statistics: S.optional(S.NullOr(__S(4225, __c132, 1))),
+          statistics: S.optional(S.NullOr(__S(4289, __c134, 1))),
           updated: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ObservabilitySharedQueriesGetResponseRun" });
@@ -20613,13 +20649,13 @@ function __c129(j: number): any {
       return S.suspend(() =>
         S.Struct({
           key: S.String,
-          value: __S(4136, __c129, 8),
+          value: __S(4200, __c131, 8),
         }),
       ).annotate({
         identifier: "ObservabilitySharedQueriesGetResponseCalculationsItemAggregatesItemGroupsItem",
       });
     case 10:
-      return S.Array(__S(4137, __c129, 9));
+      return S.Array(__S(4201, __c131, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -20627,27 +20663,27 @@ function __c129(j: number): any {
           interval: S.Number,
           sampleInterval: S.Number,
           value: S.Number,
-          groups: S.optional(S.NullOr(__S(4138, __c129, 10))),
+          groups: S.optional(S.NullOr(__S(4202, __c131, 10))),
         }),
       ).annotate({
         identifier: "ObservabilitySharedQueriesGetResponseCalculationsItemAggregatesItem",
       });
     case 12:
-      return S.Array(__S(4139, __c129, 11));
+      return S.Array(__S(4203, __c131, 11));
     case 13:
       return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
     case 14:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
-          value: __S(4141, __c129, 13),
+          value: __S(4205, __c131, 13),
         }),
       ).annotate({
         identifier:
           "ObservabilitySharedQueriesGetResponseCalculationsItemSeriesItemDataItemGroupsItem",
       });
     case 15:
-      return S.Array(__S(4142, __c129, 14));
+      return S.Array(__S(4206, __c131, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
@@ -20656,47 +20692,47 @@ function __c129(j: number): any {
           sampleInterval: S.Number,
           value: S.Number,
           firstSeen: S.optional(S.NullOr(S.String)),
-          groups: S.optional(S.NullOr(__S(4143, __c129, 15))),
+          groups: S.optional(S.NullOr(__S(4207, __c131, 15))),
           lastSeen: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({
         identifier: "ObservabilitySharedQueriesGetResponseCalculationsItemSeriesItemDataItem",
       });
     case 17:
-      return S.Array(__S(4144, __c129, 16));
+      return S.Array(__S(4208, __c131, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
-          data: __S(4145, __c129, 17),
+          data: __S(4209, __c131, 17),
           time: S.String,
         }),
       ).annotate({ identifier: "ObservabilitySharedQueriesGetResponseCalculationsItemSeriesItem" });
     case 19:
-      return S.Array(__S(4146, __c129, 18));
+      return S.Array(__S(4210, __c131, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
-          aggregates: __S(4140, __c129, 12),
+          aggregates: __S(4204, __c131, 12),
           calculation: S.String,
-          series: __S(4147, __c129, 19),
+          series: __S(4211, __c131, 19),
           alias: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ObservabilitySharedQueriesGetResponseCalculationsItem" });
     case 21:
-      return S.Array(__S(4148, __c129, 20));
+      return S.Array(__S(4212, __c131, 20));
     case 22:
       return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
     case 23:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
-          value: __S(4150, __c129, 22),
+          value: __S(4214, __c131, 22),
         }),
       ).annotate({
         identifier: "ObservabilitySharedQueriesGetResponseCompareItemAggregatesItemGroupsItem",
       });
     case 24:
-      return S.Array(__S(4151, __c129, 23));
+      return S.Array(__S(4215, __c131, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
@@ -20704,24 +20740,24 @@ function __c129(j: number): any {
           interval: S.Number,
           sampleInterval: S.Number,
           value: S.Number,
-          groups: S.optional(S.NullOr(__S(4152, __c129, 24))),
+          groups: S.optional(S.NullOr(__S(4216, __c131, 24))),
         }),
       ).annotate({ identifier: "ObservabilitySharedQueriesGetResponseCompareItemAggregatesItem" });
     case 26:
-      return S.Array(__S(4153, __c129, 25));
+      return S.Array(__S(4217, __c131, 25));
     case 27:
       return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
     case 28:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
-          value: __S(4155, __c129, 27),
+          value: __S(4219, __c131, 27),
         }),
       ).annotate({
         identifier: "ObservabilitySharedQueriesGetResponseCompareItemSeriesItemDataItemGroupsItem",
       });
     case 29:
-      return S.Array(__S(4156, __c129, 28));
+      return S.Array(__S(4220, __c131, 28));
     case 30:
       return S.suspend(() =>
         S.Struct({
@@ -20730,38 +20766,38 @@ function __c129(j: number): any {
           sampleInterval: S.Number,
           value: S.Number,
           firstSeen: S.optional(S.NullOr(S.String)),
-          groups: S.optional(S.NullOr(__S(4157, __c129, 29))),
+          groups: S.optional(S.NullOr(__S(4221, __c131, 29))),
           lastSeen: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({
         identifier: "ObservabilitySharedQueriesGetResponseCompareItemSeriesItemDataItem",
       });
     case 31:
-      return S.Array(__S(4158, __c129, 30));
+      return S.Array(__S(4222, __c131, 30));
   }
 }
-function __c130(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(4159, __c129, 31),
+          data: __S(4223, __c131, 31),
           time: S.String,
         }),
       ).annotate({ identifier: "ObservabilitySharedQueriesGetResponseCompareItemSeriesItem" });
     case 1:
-      return S.Array(__S(4160, __c130, 0));
+      return S.Array(__S(4224, __c132, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          aggregates: __S(4154, __c129, 26),
+          aggregates: __S(4218, __c131, 26),
           calculation: S.String,
-          series: __S(4161, __c130, 1),
+          series: __S(4225, __c132, 1),
           alias: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ObservabilitySharedQueriesGetResponseCompareItem" });
     case 3:
-      return S.Array(__S(4162, __c130, 2));
+      return S.Array(__S(4226, __c132, 2));
     case 4:
       return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
     case 5:
@@ -20808,49 +20844,49 @@ function __c130(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          metadata: __S(4192, __c131, 0).pipe(T.Body("$metadata")),
+          metadata: __S(4256, __c133, 0).pipe(T.Body("$metadata")),
           dataset: S.String,
-          source: __S(4164, __c130, 4),
+          source: __S(4228, __c132, 4),
           timestamp: S.Number,
-          containers: S.optional(S.NullOr(__S(1568, __c49, 0)).pipe(T.Body("$containers"))),
-          workers: S.optional(S.NullOr(__S(4165, __c130, 5)).pipe(T.Body("$workers"))),
+          containers: S.optional(S.NullOr(__S(1632, __c51, 0)).pipe(T.Body("$containers"))),
+          workers: S.optional(S.NullOr(__S(4229, __c132, 5)).pipe(T.Body("$workers"))),
         }),
       ).annotate({ identifier: "ObservabilitySharedQueriesGetResponseEventsEventsItem" });
     case 7:
-      return S.Array(__S(4166, __c130, 6));
+      return S.Array(__S(4230, __c132, 6));
     case 8:
       return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
     case 9:
-      return S.Record(S.String, __S(4168, __c130, 8));
+      return S.Record(S.String, __S(4232, __c132, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          aggregates: __S(4233, __c132, 9),
+          aggregates: __S(4297, __c134, 9),
           count: S.Number,
           interval: S.Number,
           sampleInterval: S.Number,
           errors: S.optional(S.NullOr(S.Number)),
-          groups: S.optional(S.NullOr(__S(4169, __c130, 9))),
+          groups: S.optional(S.NullOr(__S(4233, __c132, 9))),
         }),
       ).annotate({ identifier: "ObservabilitySharedQueriesGetResponseEventsSeriesItemDataItem" });
     case 11:
-      return S.Array(__S(4170, __c130, 10));
+      return S.Array(__S(4234, __c132, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          data: __S(4171, __c130, 11),
+          data: __S(4235, __c132, 11),
           time: S.String,
         }),
       ).annotate({ identifier: "ObservabilitySharedQueriesGetResponseEventsSeriesItem" });
     case 13:
-      return S.Array(__S(4172, __c130, 12));
+      return S.Array(__S(4236, __c132, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.NullOr(S.Number)),
-          events: S.optional(S.NullOr(__S(4167, __c130, 7))),
-          fields: S.optional(S.NullOr(__S(4232, __c132, 8))),
-          series: S.optional(S.NullOr(__S(4173, __c130, 13))),
+          events: S.optional(S.NullOr(__S(4231, __c132, 7))),
+          fields: S.optional(S.NullOr(__S(4296, __c134, 8))),
+          series: S.optional(S.NullOr(__S(4237, __c132, 13))),
         }),
       ).annotate({ identifier: "ObservabilitySharedQueriesGetResponseEvents" });
     case 15:
@@ -20899,35 +20935,35 @@ function __c130(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          metadata: __S(4192, __c131, 0).pipe(T.Body("$metadata")),
+          metadata: __S(4256, __c133, 0).pipe(T.Body("$metadata")),
           dataset: S.String,
-          source: __S(4175, __c130, 15),
+          source: __S(4239, __c132, 15),
           timestamp: S.Number,
-          containers: S.optional(S.NullOr(__S(1568, __c49, 0)).pipe(T.Body("$containers"))),
-          workers: S.optional(S.NullOr(__S(4176, __c130, 16)).pipe(T.Body("$workers"))),
+          containers: S.optional(S.NullOr(__S(1632, __c51, 0)).pipe(T.Body("$containers"))),
+          workers: S.optional(S.NullOr(__S(4240, __c132, 16)).pipe(T.Body("$workers"))),
         }),
       ).annotate({ identifier: "ObservabilitySharedQueriesGetResponseInvocationsValueItem" });
     case 18:
-      return S.Array(__S(4177, __c130, 17));
+      return S.Array(__S(4241, __c132, 17));
     case 19:
-      return S.Record(S.String, __S(4178, __c130, 18));
+      return S.Record(S.String, __S(4242, __c132, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
-          run: __S(4135, __c129, 7),
-          statistics: __S(4225, __c132, 1),
-          agents: S.optional(S.NullOr(__S(4227, __c132, 3))),
-          calculations: S.optional(S.NullOr(__S(4149, __c129, 21))),
-          compare: S.optional(S.NullOr(__S(4163, __c130, 3))),
-          distribution: S.optional(S.NullOr(__S(4230, __c132, 6))),
-          events: S.optional(S.NullOr(__S(4174, __c130, 14))),
-          invocations: S.optional(S.NullOr(__S(4179, __c130, 19))),
-          traces: S.optional(S.NullOr(__S(4235, __c132, 11))),
+          run: __S(4199, __c131, 7),
+          statistics: __S(4289, __c134, 1),
+          agents: S.optional(S.NullOr(__S(4291, __c134, 3))),
+          calculations: S.optional(S.NullOr(__S(4213, __c131, 21))),
+          compare: S.optional(S.NullOr(__S(4227, __c132, 3))),
+          distribution: S.optional(S.NullOr(__S(4294, __c134, 6))),
+          events: S.optional(S.NullOr(__S(4238, __c132, 14))),
+          invocations: S.optional(S.NullOr(__S(4243, __c132, 19))),
+          traces: S.optional(S.NullOr(__S(4299, __c134, 11))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetObservabilitySharedQueryResponse" });
   }
 }
-function __c131(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20974,7 +21010,7 @@ function __c131(j: number): any {
       ).annotate({ identifier: "ObservabilitySharedQueriesGetResponseEventsEventsItemMetadata" });
   }
 }
-function __c132(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20997,10 +21033,10 @@ function __c132(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          errors: __S(1472, __c46, 0),
-          models: __S(1472, __c46, 0),
-          providers: __S(1472, __c46, 0),
-          services: __S(1472, __c46, 0),
+          errors: __S(1536, __c48, 0),
+          models: __S(1536, __c48, 0),
+          providers: __S(1536, __c48, 0),
+          services: __S(1536, __c48, 0),
           spans: S.Number,
           status: S.String,
           traceDurationMs: S.Number,
@@ -21015,19 +21051,19 @@ function __c132(j: number): any {
         }),
       ).annotate({ identifier: "ObservabilitySharedQueriesGetResponseAgentsItem" });
     case 3:
-      return S.Array(__S(4226, __c132, 2));
+      return S.Array(__S(4290, __c134, 2));
     case 4:
       return S.Array(S.Number);
     case 5:
-      return S.Array(__S(4228, __c132, 4));
+      return S.Array(__S(4292, __c134, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          bins: __S(1472, __c46, 0),
-          bucketBoundaries: __S(4228, __c132, 4),
+          bins: __S(1536, __c48, 0),
+          bucketBoundaries: __S(4292, __c134, 4),
           bucketMode: S.String,
-          buckets: __S(1472, __c46, 0),
-          matrix: __S(4229, __c132, 5),
+          buckets: __S(1536, __c48, 0),
+          matrix: __S(4293, __c134, 5),
         }),
       ).annotate({ identifier: "ObservabilitySharedQueriesGetResponseDistribution" });
     case 7:
@@ -21038,7 +21074,7 @@ function __c132(j: number): any {
         }),
       ).annotate({ identifier: "ObservabilitySharedQueriesGetResponseEventsFieldsItem" });
     case 8:
-      return S.Array(__S(4231, __c132, 7));
+      return S.Array(__S(4295, __c134, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -21056,20 +21092,20 @@ function __c132(j: number): any {
         S.Struct({
           rootSpanName: S.String,
           rootTransactionName: S.String,
-          service: __S(1472, __c46, 0),
+          service: __S(1536, __c48, 0),
           spans: S.Number,
           traceDurationMs: S.Number,
           traceEndMs: S.Number,
           traceId: S.String,
           traceStartMs: S.Number,
-          errors: S.optional(S.NullOr(__S(1472, __c46, 0))),
+          errors: S.optional(S.NullOr(__S(1536, __c48, 0))),
         }),
       ).annotate({ identifier: "ObservabilitySharedQueriesGetResponseTracesItem" });
     case 11:
-      return S.Array(__S(4234, __c132, 10));
+      return S.Array(__S(4298, __c134, 10));
   }
 }
-function __c133(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21089,7 +21125,7 @@ function __c133(j: number): any {
       ).annotate({ identifier: "GetPreviewRequest" });
   }
 }
-function __c134(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21110,7 +21146,7 @@ function __c134(j: number): any {
       ).annotate({ identifier: "GetPreviewDeploymentRequest" });
   }
 }
-function __c135(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21125,7 +21161,7 @@ function __c135(j: number): any {
       ).annotate({ identifier: "GetRouteRequest" });
   }
 }
-function __c136(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21144,7 +21180,7 @@ function __c136(j: number): any {
       ).annotate({ identifier: "GetScriptRequest" });
   }
 }
-function __c137(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21163,7 +21199,7 @@ function __c137(j: number): any {
       ).annotate({ identifier: "GetScriptContentRequest" });
   }
 }
-function __c138(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21183,7 +21219,7 @@ function __c138(j: number): any {
       ).annotate({ identifier: "GetScriptDeploymentRequest" });
   }
 }
-function __c139(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21202,7 +21238,7 @@ function __c139(j: number): any {
       ).annotate({ identifier: "GetScriptEventTriggersRequest" });
   }
 }
-function __c140(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21220,31 +21256,31 @@ function __c140(j: number): any {
         }),
       ).annotate({ identifier: "EventTriggerTarget" });
     case 2:
-      return S.Array(__S(4481, __c140, 1));
+      return S.Array(__S(4545, __c142, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          filter: S.optional(S.NullOr(__S(4480, __c140, 0))),
-          targets: __S(4482, __c140, 2),
+          filter: S.optional(S.NullOr(__S(4544, __c142, 0))),
+          targets: __S(4546, __c142, 2),
         }),
       ).annotate({ identifier: "EventTrigger" });
     case 4:
-      return S.Array(__S(4483, __c140, 3));
+      return S.Array(__S(4547, __c142, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           scriptName: S.String.pipe(T.Body("script_name")),
-          triggers: __S(4484, __c140, 4),
+          triggers: __S(4548, __c142, 4),
         }),
       ).annotate({ identifier: "ScriptEventTriggers" });
     case 6:
       return S.suspend(() =>
-        __S(4485, __c140, 5).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(4549, __c142, 5).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetScriptEventTriggersResponse" });
   }
 }
-function __c141(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21263,7 +21299,7 @@ function __c141(j: number): any {
       ).annotate({ identifier: "GetScriptScheduleRequest" });
   }
 }
-function __c142(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21274,16 +21310,16 @@ function __c142(j: number): any {
         }),
       ).annotate({ identifier: "ScriptsSchedulesGetResponseSchedulesItem" });
     case 1:
-      return S.Array(__S(4544, __c142, 0));
+      return S.Array(__S(4608, __c144, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          schedules: __S(4545, __c142, 1),
+          schedules: __S(4609, __c144, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetScriptScheduleResponse" });
   }
 }
-function __c143(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21312,7 +21348,7 @@ function __c143(j: number): any {
         ]),
       );
     case 2:
-      return S.Record(S.String, __S(4577, __c143, 1));
+      return S.Record(S.String, __S(4641, __c145, 1));
     case 3:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
@@ -21344,30 +21380,30 @@ function __c143(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          annotations: S.optional(S.NullOr(__S(4640, __c145, 0))),
-          bindings: S.optional(S.NullOr(__S(3105, __c97, 1))),
-          cacheOptions: S.optional(S.NullOr(__S(4608, __c144, 0)).pipe(T.Body("cache_options"))),
+          annotations: S.optional(S.NullOr(__S(4704, __c147, 0))),
+          bindings: S.optional(S.NullOr(__S(3169, __c99, 1))),
+          cacheOptions: S.optional(S.NullOr(__S(4672, __c146, 0)).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(
-            S.NullOr(__S(1472, __c46, 0)).pipe(T.Body("compatibility_flags")),
+            S.NullOr(__S(1536, __c48, 0)).pipe(T.Body("compatibility_flags")),
           ),
-          exports: S.optional(S.NullOr(__S(4578, __c143, 2))),
+          exports: S.optional(S.NullOr(__S(4642, __c145, 2))),
           exportsReconciliation: S.optional(
-            S.NullOr(__S(3082, __c96, 10)).pipe(T.Body("exports_reconciliation")),
+            S.NullOr(__S(3146, __c98, 10)).pipe(T.Body("exports_reconciliation")),
           ),
-          limits: S.optional(S.NullOr(__S(3136, __c98, 0))),
+          limits: S.optional(S.NullOr(__S(3200, __c100, 0))),
           logpush: S.optional(S.NullOr(S.Boolean)),
-          migrations: S.optional(S.NullOr(__S(4579, __c143, 3))),
-          observability: S.optional(S.NullOr(__S(4673, __c146, 1))),
-          placement: S.optional(S.NullOr(__S(4580, __c143, 4))),
-          tags: S.optional(S.NullOr(__S(1472, __c46, 0))),
-          tailConsumers: S.optional(S.NullOr(__S(4675, __c146, 3)).pipe(T.Body("tail_consumers"))),
+          migrations: S.optional(S.NullOr(__S(4643, __c145, 3))),
+          observability: S.optional(S.NullOr(__S(4737, __c148, 1))),
+          placement: S.optional(S.NullOr(__S(4644, __c145, 4))),
+          tags: S.optional(S.NullOr(__S(1536, __c48, 0))),
+          tailConsumers: S.optional(S.NullOr(__S(4739, __c148, 3)).pipe(T.Body("tail_consumers"))),
           usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetScriptScriptAndVersionSettingResponse" });
   }
 }
-function __c144(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21378,7 +21414,7 @@ function __c144(j: number): any {
       ).annotate({ identifier: "ScriptsScriptAndVersionSettingsGetResponseCacheOptions" });
   }
 }
-function __c145(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21390,14 +21426,14 @@ function __c145(j: number): any {
       ).annotate({ identifier: "ScriptsScriptAndVersionSettingsGetResponseAnnotations" });
   }
 }
-function __c146(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
           invocationLogs: S.Boolean.pipe(T.Body("invocation_logs")),
-          destinations: S.optional(S.NullOr(__S(1472, __c46, 0))),
+          destinations: S.optional(S.NullOr(__S(1536, __c48, 0))),
           headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
           persist: S.optional(S.NullOr(S.Boolean)),
         }),
@@ -21406,12 +21442,12 @@ function __c146(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
-          agents: S.optional(S.NullOr(__S(2368, __c74, 0))),
+          agents: S.optional(S.NullOr(__S(2432, __c76, 0))),
           headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
-          issues: S.optional(S.NullOr(__S(2369, __c74, 1))),
-          logs: S.optional(S.NullOr(__S(4672, __c146, 0))),
+          issues: S.optional(S.NullOr(__S(2433, __c76, 1))),
+          logs: S.optional(S.NullOr(__S(4736, __c148, 0))),
           redactQueryString: S.optional(S.NullOr(S.Boolean).pipe(T.Body("redact_query_string"))),
-          traces: S.optional(S.NullOr(__S(2370, __c74, 2))),
+          traces: S.optional(S.NullOr(__S(2434, __c76, 2))),
         }),
       ).annotate({ identifier: "ScriptsScriptAndVersionSettingsGetResponseObservability" });
     case 2:
@@ -21423,10 +21459,10 @@ function __c146(j: number): any {
         }),
       ).annotate({ identifier: "ScriptsScriptAndVersionSettingsGetResponseTailConsumersItem" });
     case 3:
-      return S.Array(__S(4674, __c146, 2));
+      return S.Array(__S(4738, __c148, 2));
   }
 }
-function __c147(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21457,11 +21493,11 @@ function __c147(j: number): any {
       );
     case 2:
       return S.suspend(() =>
-        __S(4705, __c147, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(4769, __c149, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetScriptSecretResponse" });
   }
 }
-function __c148(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21480,20 +21516,20 @@ function __c148(j: number): any {
       ).annotate({ identifier: "GetScriptSettingRequest" });
   }
 }
-function __c149(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           logpush: S.optional(S.NullOr(S.Boolean)),
-          observability: S.optional(S.NullOr(__S(4673, __c146, 1))),
-          tags: S.optional(S.NullOr(__S(1472, __c46, 0))),
-          tailConsumers: S.optional(S.NullOr(__S(4675, __c146, 3)).pipe(T.Body("tail_consumers"))),
+          observability: S.optional(S.NullOr(__S(4737, __c148, 1))),
+          tags: S.optional(S.NullOr(__S(1536, __c48, 0))),
+          tailConsumers: S.optional(S.NullOr(__S(4739, __c148, 3)).pipe(T.Body("tail_consumers"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetScriptSettingResponse" });
   }
 }
-function __c150(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21512,7 +21548,7 @@ function __c150(j: number): any {
       ).annotate({ identifier: "GetScriptSubdomainRequest" });
   }
 }
-function __c151(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21531,7 +21567,7 @@ function __c151(j: number): any {
       ).annotate({ identifier: "GetScriptTailRequest" });
   }
 }
-function __c152(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21561,62 +21597,38 @@ function __c152(j: number): any {
         ]),
       );
     case 2:
-      return S.Record(S.String, __S(4865, __c152, 1));
+      return S.Record(S.String, __S(4929, __c154, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(
-            S.NullOr(__S(1472, __c46, 0)).pipe(T.Body("compatibility_flags")),
+            S.NullOr(__S(1536, __c48, 0)).pipe(T.Body("compatibility_flags")),
           ),
-          exports: S.optional(S.NullOr(__S(4866, __c152, 2))),
-          limits: S.optional(S.NullOr(__S(3136, __c98, 0))),
+          exports: S.optional(S.NullOr(__S(4930, __c154, 2))),
+          limits: S.optional(S.NullOr(__S(3200, __c100, 0))),
           migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
           usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
-          containers: S.optional(S.NullOr(__S(3170, __c99, 2))),
+          containers: S.optional(S.NullOr(__S(3234, __c101, 2))),
         }),
       ).annotate({ identifier: "ScriptsVersionsGetResponseResourcesScriptRuntime" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          bindings: __S(3105, __c97, 1),
-          script: S.optional(S.NullOr(__S(3168, __c99, 0))),
-          scriptRuntime: S.optional(S.NullOr(__S(4867, __c152, 3)).pipe(T.Body("script_runtime"))),
+          bindings: __S(3169, __c99, 1),
+          script: S.optional(S.NullOr(__S(3232, __c101, 0))),
+          scriptRuntime: S.optional(S.NullOr(__S(4931, __c154, 3)).pipe(T.Body("script_runtime"))),
         }),
       ).annotate({ identifier: "ScriptsVersionsGetResponseResources" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          resources: __S(4868, __c152, 4),
+          resources: __S(4932, __c154, 4),
           id: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(3232, __c101, 0))),
+          metadata: S.optional(S.NullOr(__S(3296, __c103, 0))),
           number: S.optional(S.NullOr(S.Number)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetScriptVersionResponse" });
-  }
-}
-function __c153(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({ method: "GET", uri: "/accounts/{account_id}/workers/subdomain", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSubdomainRequest" });
-  }
-}
-function __c154(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          subdomain: S.String,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSubdomainResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
