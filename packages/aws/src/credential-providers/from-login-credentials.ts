@@ -355,7 +355,16 @@ const refresh = (
             expiresAt(token) > Date.now()
             ? Effect.succeed(undefined)
             : Effect.fail(
-                invalidToken(`Failed to refresh the login token: ${String(cause)}.`, cause),
+                // The malformed-response failure above is final as it is.
+                cause._tag === "AWS::CredentialSourceError"
+                  ? cause
+                  : invalidToken(
+                      // The tag and the message, read from the value: a service
+                      // error whose body does not match its class is a plain
+                      // tagged object, which `String` prints as "[object Object]".
+                      `Failed to refresh the login token: ${cause._tag}${cause.message ? `: ${cause.message}` : ""}.`,
+                      cause,
+                    ),
               ),
       ),
     );
