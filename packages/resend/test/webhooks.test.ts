@@ -117,7 +117,7 @@ describe("verifySignature", () => {
 
   test("rejects a delivery outside the tolerance window, in either direction", async () => {
     const old = await failure(verifySignature({ payload: PAYLOAD, headers, secret: SECRET }));
-    expect(old.message).toContain("tolerance window");
+    expect(old.message).toContain("seconds off the current time");
     const future = String(Math.floor(Date.now() / 1000) + 600);
     const early = await failure(
       verifySignature({
@@ -126,7 +126,7 @@ describe("verifySignature", () => {
         secret: SECRET,
       }),
     );
-    expect(early.message).toContain("tolerance window");
+    expect(early.message).toContain("seconds off the current time");
   });
 
   test("accepts a fresh delivery under the default tolerance", async () => {
@@ -148,7 +148,7 @@ describe("verifySignature", () => {
         secret: SECRET,
       }),
     );
-    expect(timestamp.message).toContain("svix-timestamp header is invalid");
+    expect(timestamp.message).toContain("timestamp header is not a whole number");
     const secret = await failure(
       verifySignature({ payload: PAYLOAD, headers, secret: "whsec_%%%", toleranceSeconds: 0 }),
     );
