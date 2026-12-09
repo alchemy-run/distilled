@@ -5,48 +5,32 @@
       "op": "add",
       "path": "/shapes/com.gcp.beyondcorp_v1#GetProjectsLocationsSecurityGateways/traits/com.distilled.iam#operation",
       "value": {
-        "actions": [
-          "beyondcorp.securityGateways.get"
-        ],
-        "roles": [
-          "roles/beyondcorp.viewer"
-        ]
+        "actions": ["beyondcorp.securityGateways.get"],
+        "roles": ["roles/beyondcorp.viewer"]
       }
     },
     {
       "op": "add",
       "path": "/shapes/com.gcp.beyondcorp_v1#GetProjectsLocationsSecurityGatewaysApplications/traits/com.distilled.iam#operation",
       "value": {
-        "actions": [
-          "beyondcorp.securityGateways.get"
-        ],
-        "roles": [
-          "roles/beyondcorp.viewer"
-        ]
+        "actions": ["beyondcorp.securityGateways.get"],
+        "roles": ["roles/beyondcorp.viewer"]
       }
     },
     {
       "op": "add",
       "path": "/shapes/com.gcp.beyondcorp_v1#ListProjectsLocationsSecurityGateways/traits/com.distilled.iam#operation",
       "value": {
-        "actions": [
-          "beyondcorp.securityGateways.list"
-        ],
-        "roles": [
-          "roles/beyondcorp.viewer"
-        ]
+        "actions": ["beyondcorp.securityGateways.list"],
+        "roles": ["roles/beyondcorp.viewer"]
       }
     },
     {
       "op": "add",
       "path": "/shapes/com.gcp.beyondcorp_v1#ListProjectsLocationsSecurityGatewaysApplications/traits/com.distilled.iam#operation",
       "value": {
-        "actions": [
-          "beyondcorp.securityGateways.get"
-        ],
-        "roles": [
-          "roles/beyondcorp.viewer"
-        ]
+        "actions": ["beyondcorp.securityGateways.get"],
+        "roles": ["roles/beyondcorp.viewer"]
       }
     }
   ]
