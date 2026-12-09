@@ -1,5 +1,5 @@
+import { reveal } from "@distilled.cloud/core/redacted";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
-import { reveal } from "@distilled.cloud/core/sensitive";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 /**

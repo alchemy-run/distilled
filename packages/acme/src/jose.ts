@@ -7,8 +7,7 @@ import { fromBase64Url, toBase64Url } from "@distilled.cloud/core/base64";
  *   (RFC 8555 §6.2), including the HS256 External Account Binding
  * - RFC 7638 JWK thumbprints, key authorizations and the DNS-01 TXT value
  */
-import { Crypto } from "@distilled.cloud/core/crypto";
-import { reveal } from "@distilled.cloud/core/sensitive";
+import { reveal } from "@distilled.cloud/core/redacted";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import { JoseError } from "./errors.ts";
@@ -188,13 +187,21 @@ export const signExternalAccountBinding = (options: {
       catch: (cause) =>
         new JoseError({ message: "Signing the External Account Binding failed.", cause }),
     });
-    const crypto = yield* Crypto;
-    const signature = yield* crypto.importHmacKey(keyBytes).pipe(
-      Effect.flatMap((key) => crypto.hmacSha256(key, `${protectedB64}.${payloadB64}`)),
-      Effect.mapError(
-        (cause) =>
-          new JoseError({ message: "Signing the External Account Binding failed.", cause }),
-      ),
-    );
-    return { protected: protectedB64, payload: payloadB64, signature: toBase64Url(signature) };
+    // WebCrypto, like this module's RSA and ECDSA signing: core `Crypto` would
+    // add its Node fallback to every ACME bundle for this one HMAC.
+    const signature = yield* Effect.tryPromise({
+      try: async () => {
+        const key = await crypto.subtle.importKey(
+          "raw",
+          keyBytes,
+          { name: "HMAC", hash: "SHA-256" },
+          false,
+          ["sign"],
+        );
+        return crypto.subtle.sign("HMAC", key, encoder.encode(`${protectedB64}.${payloadB64}`));
+      },
+      catch: (cause) =>
+        new JoseError({ message: "Signing the External Account Binding failed.", cause }),
+    });
+    return { protected: protectedB64, payload: payloadB64, signature: base64url(signature) };
   });

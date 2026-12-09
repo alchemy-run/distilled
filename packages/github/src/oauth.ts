@@ -1,5 +1,4 @@
 import * as Category from "@distilled.cloud/core/category";
-import * as Schema from "@distilled.cloud/core/schema-lite-typed";
 /**
  * GitHub OAuth token exchange -- hand-written.
  *
@@ -28,7 +27,8 @@ import * as Schema from "@distilled.cloud/core/schema-lite-typed";
  * }).pipe(Effect.catchTag("BadVerificationCode", () => restartLogin));
  * ```
  */
-import { reveal } from "@distilled.cloud/core/sensitive";
+import { reveal } from "@distilled.cloud/core/redacted";
+import * as Schema from "@distilled.cloud/core/schema-lite-typed";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
 import type * as HttpClientError from "effect/http/HttpClientError";

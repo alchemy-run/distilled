@@ -1,6 +1,6 @@
 import { toBase64 } from "@distilled.cloud/core/base64";
 import { Crypto, timingSafeEqual } from "@distilled.cloud/core/crypto";
-import { reveal } from "@distilled.cloud/core/sensitive";
+import { reveal } from "@distilled.cloud/core/redacted";
 /**
  * E2B webhook verification -- hand-written.
  *

@@ -1,7 +1,6 @@
 import { toBase64Url } from "@distilled.cloud/core/base64";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { encodeLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
-import * as Schema from "@distilled.cloud/core/schema-lite-typed";
 /**
  * Toolbox calls the REST protocol can't make -- hand-written.
  *
@@ -23,7 +22,8 @@ import * as Schema from "@distilled.cloud/core/schema-lite-typed";
  * (`Socket.layerWebSocketConstructorGlobal` on any runtime with a global
  * `WebSocket`).
  */
-import { reveal } from "@distilled.cloud/core/sensitive";
+import { reveal } from "@distilled.cloud/core/redacted";
+import * as Schema from "@distilled.cloud/core/schema-lite-typed";
 import type * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

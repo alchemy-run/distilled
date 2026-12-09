@@ -1,5 +1,5 @@
 import { Crypto, hex, timingSafeEqual } from "@distilled.cloud/core/crypto";
-import { reveal } from "@distilled.cloud/core/sensitive";
+import { reveal } from "@distilled.cloud/core/redacted";
 /**
  * Boat webhook verification -- hand-written.
  *

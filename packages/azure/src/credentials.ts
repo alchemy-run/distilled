@@ -33,7 +33,7 @@ import { encodeLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
  * calling fiber's `HttpClient` when one is in scope (an operation always has
  * one), else the platform `fetch` client.
  */
-import { reveal } from "@distilled.cloud/core/sensitive";
+import { reveal } from "@distilled.cloud/core/redacted";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";

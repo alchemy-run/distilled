@@ -1,4 +1,3 @@
-import * as CoreSchema from "@distilled.cloud/core/schema-lite-typed";
 /**
  * Requests to a macOS instance's agent over its signaling WebSocket --
  * hand-written.
@@ -11,7 +10,8 @@ import * as CoreSchema from "@distilled.cloud/core/schema-lite-typed";
  * refuses. `keepAlive` messages get no reply. The message set mirrors
  * `MacosClient` in Limrun's TypeScript SDK.
  */
-import { reveal } from "@distilled.cloud/core/sensitive";
+import { reveal } from "@distilled.cloud/core/redacted";
+import * as CoreSchema from "@distilled.cloud/core/schema-lite-typed";
 import * as Deferred from "effect/Deferred";
 import type * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

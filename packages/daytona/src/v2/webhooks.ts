@@ -1,6 +1,6 @@
 import * as Category from "@distilled.cloud/core/category";
+import { reveal } from "@distilled.cloud/core/redacted";
 import * as Lite from "@distilled.cloud/core/schema-lite-typed";
-import { reveal } from "@distilled.cloud/core/sensitive";
 import * as StandardWebhooks from "@distilled.cloud/core/standard-webhooks";
 /**
  * Daytona v2 webhooks -- hand-written.

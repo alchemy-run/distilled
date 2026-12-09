@@ -1,4 +1,4 @@
-import { reveal } from "@distilled.cloud/core/sensitive";
+import { reveal } from "@distilled.cloud/core/redacted";
 import * as StandardWebhooks from "@distilled.cloud/core/standard-webhooks";
 /**
  * Verify Polar webhook deliveries -- hand-written.

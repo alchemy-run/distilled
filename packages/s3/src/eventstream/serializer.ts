@@ -5,7 +5,7 @@
  * Supports both raw StreamEvent streams and typed input event streams.
  */
 
-import { reveal } from "@distilled.cloud/core/sensitive";
+import { reveal } from "@distilled.cloud/core/redacted";
 import * as Effect from "effect/Effect";
 import type * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
