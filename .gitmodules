@@ -758,3 +758,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-mcp-registry.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/agent37/specs/spec-mirror-agent37"]
+	path = packages/agent37/specs/spec-mirror-agent37
+	url = https://github.com/distilled-mirror/spec-mirror-agent37.git
+	ignore = dirty
+	shallow = true

@@ -1,0 +1,65 @@
+{
+  "description": "Billing facts the pages give in prose (https://www.agent37.com/docs/agents-api/billing). `tier`: \"`0` before the first top-up, then `1`, `2`, `3`, or `4` as total top-ups pass the thresholds\". `auto_top_up`: \"The refill rule, or `null` until a top-up arms one\". `GET /v1/usage`: \"Add `instance_id` to narrow `instances` to one instance.\"",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#BillingTier",
+      "value": {
+        "type": "intEnum",
+        "members": {
+          "_0": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": 0
+            }
+          },
+          "_1": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": 1
+            }
+          },
+          "_2": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": 2
+            }
+          },
+          "_3": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": 3
+            }
+          },
+          "_4": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": 4
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#Billing/members/tier/target",
+      "value": "com.agent37.sandbox#BillingTier"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#Billing/members/auto_top_up/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#GetUsageRequest/members/instance_id",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpQuery": "instance_id"
+        }
+      }
+    }
+  ]
+}

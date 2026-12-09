@@ -1,0 +1,38 @@
+{
+  "description": "`PATCH /v1/instances/{id}` merges `metadata` into the stored object. https://www.agent37.com/docs/agents-api/instances/edit says the opposite (\"The object replaces the stored one, it is not merged. `null` or `{}` clears it.\"), so the evidence is a live run on 2026-12-04: metadata `{k1, k2}`, then an edit with `{k3}` read back `{k1, k2, k3}`, an edit with `{k1: null}` read back `{k2, k3, k1: null}`, and an edit with `{}` read back `null`. A key sent with `null` is therefore stored as `null` and echoed back, so the values of the map are strings or `null` on the edit and on the instance (whose page, https://www.agent37.com/docs/agents-api/instances/object, types no value: \"Your key/value pairs, echoed back.\"). The member's description is replaced with what was observed. A webhook event carries the same map: \"The instance's `metadata`\" (https://www.agent37.com/docs/agents-api/webhooks).",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#EditInstanceRequest/members/metadata/traits/smithy.api#documentation",
+      "value": "Key/value pairs to merge into the stored object, up to 4 KB serialized. Unsent keys are kept, and a key sent with `null` is stored as `null`, not removed. `null` or `{}` clears the whole object."
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#EditInstanceRequestMetadataMap/value/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#InstanceMetadataMap/value/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#InstanceMetadataMap/value/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#WebhookEventData/members/metadata/target",
+      "value": "com.agent37.sandbox#InstanceMetadataMap"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.agent37.sandbox#WebhookEventDataMetadata"
+    }
+  ]
+}

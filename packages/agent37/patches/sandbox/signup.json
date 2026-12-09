@@ -1,0 +1,25 @@
+{
+  "description": "Signup facts the page gives in prose (https://www.agent37.com/docs/agents-api/signup). `POST /v1/signup` takes no credentials: \"It is the only endpoint on the Sandbox API that takes no `Authorization` header, because it is where the key comes from.\" Smithy's empty `auth` trait says so, and scripts/generate.ts sends operations that carry it through `Agent37PublicProtocol`. `top_up_url`: \"`null` if the link could not be created\". `claim_url` has no type on the page; it is a link, and whoever holds it becomes an admin: \"An admin invitation link for `email`, so a human can take over the workspace in the dashboard. Give it to the person who owns that address.\"",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#Signup/traits/smithy.api#auth",
+      "value": []
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#SignupResponse/members/top_up_url/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#SignupResponse/members/claim_url/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#SignupResponse/members/claim_url/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

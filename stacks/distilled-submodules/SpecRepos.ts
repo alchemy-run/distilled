@@ -44,6 +44,9 @@ export const repositoryName = (specRepo: SpecRepo) => `spec-mirror-${mirrorId(sp
 export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "acme" },
   { package: "adyen" },
+  // Agent37 publishes no machine-readable description; the mirror saves the
+  // Markdown twins of the agent37.com/docs/agents-api pages.
+  { package: "agent37" },
   { package: "anthropic" },
   { package: "apache-superset" },
   { package: "archil" },
