@@ -1,5 +1,7 @@
 import { createHash } from "node:crypto";
 import { isHostLabel } from "@distilled.cloud/core/protocol-http";
+import { additionalProperties } from "@distilled.cloud/core/response-validation";
+import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { dnsSuffix } from "@distilled.cloud/s3/rules-engine/aws-functions";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
@@ -20,6 +22,7 @@ import {
   AwsCredentialProviderError,
   ConflictingSSORegion,
   ConflictingSSOStartUrl,
+  Credentials,
   ExpiredSSOToken,
   fromAwsCredentialIdentity,
   InvalidSSOProfile,
@@ -67,7 +70,8 @@ export interface CachedSsoRoleCredentials {
 
 const sha1 = (input: string) => createHash("sha1").update(input).digest("hex");
 
-const isText = (value: unknown): value is string => typeof value === "string" && value !== "";
+const unredact = (value: string | Redacted.Redacted<string> | undefined): string | undefined =>
+  Redacted.isRedacted(value) ? Redacted.value(value) : value;
 
 /**
  * Cache file name (without extension) of the SSO access token: sha1 of the
@@ -482,66 +486,55 @@ export const makeAuthService = () =>
             })
           : ssoToken.accessToken;
 
-        const response = yield* client.get(
-          // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `encodeURIComponent` throws on one kind of text only: a string that holds half of an emoji (a "lone surrogate", such as "\ud83d"). The account id and the role name come from the AWS config file, and text read from a file as UTF-8 never holds one: bytes that are no character are read as the replacement character U+FFFD
-          `https://portal.sso.${profile.sso_region}.${dnsSuffix(profile.sso_region!)}/federation/credentials?account_id=${encodeURIComponent(profile.sso_account_id!)}&role_name=${encodeURIComponent(profile.sso_role_name!)}`,
-          {
-            headers: {
-              "User-Agent": "alchemy.run",
-              "Content-Type": "application/json",
-              "x-amz-sso_bearer_token": accessToken,
-            },
-          },
-        );
-
-        const json = yield* response.json;
-        // A body that is not a JSON object carries no credentials.
-        const body = (typeof json === "object" && json !== null ? json : {}) as {
-          roleCredentials?: {
-            accessKeyId?: unknown;
-            secretAccessKey?: unknown;
-            sessionToken?: unknown;
-            expiration?: unknown;
-          };
-          message?: string;
-          __type?: string;
-        };
-
-        // On non-200 responses (e.g. ForbiddenException when an IAM Identity
-        // Center role assignment is in a stale state) the portal returns a
-        // body without `roleCredentials`. Surface the real error instead of
-        // letting `.accessKeyId` throw `undefined is not an object`.
-        if (!body.roleCredentials) {
-          return yield* new SsoPortalError({
-            message: `AWS SSO portal did not return roleCredentials for profile=${profileName} (account=${profile.sso_account_id} role=${profile.sso_role_name}, status=${response.status}${body.message ? `, ${body.message}` : ""}${body.__type ? `, ${body.__type}` : ""}). ${REFRESH_MESSAGE}`,
-            profile: profileName,
-            account_id: profile.sso_account_id,
-            role_name: profile.sso_role_name,
-            status: response.status,
-          });
-        }
-        // Role credentials are three non-empty strings and a time. A
-        // response that holds anything else (a corrupted body, a proxy's
-        // answer) is no credential: it is neither cached nor used to sign.
-        // The AWS SDK for JavaScript refuses it too ("SSO returns an invalid
-        // temporary credential").
-        const { accessKeyId, secretAccessKey, sessionToken, expiration } = body.roleCredentials;
-        const malformed = () =>
+        let status: number | undefined;
+        const failed = (detail?: string) =>
           new SsoPortalError({
-            message: `AWS SSO portal returned malformed roleCredentials for profile=${profileName} (account=${sso_account_id} role=${sso_role_name}, status=${response.status}).`,
+            message: `AWS SSO portal did not return roleCredentials for profile=${profileName} (account=${sso_account_id} role=${sso_role_name}${status ? `, status=${status}` : ""}${detail ? `, ${detail}` : ""}). ${REFRESH_MESSAGE}`,
             profile: profileName,
             account_id: sso_account_id,
             role_name: sso_role_name,
-            status: response.status,
+            status,
           });
-        if (
-          !isText(accessKeyId) ||
-          !isText(secretAccessKey) ||
-          !isText(sessionToken) ||
-          typeof expiration !== "number" ||
-          !Number.isFinite(expiration)
-        ) {
-          return yield* malformed();
+
+        const { roleCredentials } = yield* loadModule(() => import("./services/sso.ts")).pipe(
+          Effect.flatMap((SSO) =>
+            SSO.getRoleCredentials({
+              roleName: sso_role_name,
+              accountId: sso_account_id,
+              accessToken,
+            }).pipe(
+              Effect.provide(additionalProperties),
+              Effect.provideService(
+                Credentials,
+                Effect.succeed(
+                  fromAwsCredentialIdentity(
+                    { accessKeyId: "", secretAccessKey: "" },
+                    profile.sso_region!,
+                  ),
+                ),
+              ),
+              Effect.provideService(
+                HttpClient.HttpClient,
+                HttpClient.tap(client, (response) =>
+                  Effect.sync(() => {
+                    status = response.status;
+                  }),
+                ),
+              ),
+            ),
+          ),
+          Effect.mapError((cause) =>
+            failed(
+              `${"code" in cause ? cause.code : cause._tag}${cause.message ? `: ${cause.message}` : ""}`,
+            ),
+          ),
+        );
+        const accessKeyId = roleCredentials?.accessKeyId;
+        const secretAccessKey = unredact(roleCredentials?.secretAccessKey);
+        const sessionToken = unredact(roleCredentials?.sessionToken);
+        const expiration = roleCredentials?.expiration;
+        if (!accessKeyId || !secretAccessKey || !sessionToken || !expiration) {
+          return yield* failed();
         }
 
         const cached = yield* Effect.try({
@@ -554,7 +547,7 @@ export const makeAuthService = () =>
               sso_account_id,
               sso_role_name,
             } satisfies CachedSsoRoleCredentials),
-          catch: malformed,
+          catch: () => failed(),
         });
         yield* writePrivateFile(cachedCredsFilePath, cached);
 
