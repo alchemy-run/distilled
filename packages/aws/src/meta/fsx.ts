@@ -50,6 +50,18 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "fsx:TagResource": "Tags" },
     },
   },
+  createClusterPeer: {
+    iam: {
+      actions: ["fsx:CreateClusterPeer", "fsx:TagResource"],
+      resources: {
+        "fsx:CreateClusterPeer": [
+          "arn:${Partition}:fsx:${Region}:${Account}:cluster-peer/${FileSystemId}/${ClusterPeerId}",
+          "arn:${Partition}:fsx:${Region}:${Account}:file-system/${FileSystemId}",
+        ],
+      },
+      conditional: { "fsx:TagResource": "Tags" },
+    },
+  },
   createDataRepositoryAssociation: {
     iam: {
       actions: ["fsx:CreateDataRepositoryAssociation", "fsx:TagResource"],
@@ -109,9 +121,27 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "fsx:TagResource": "Tags" },
     },
   },
+  createSnapmirrorPolicy: {
+    iam: {
+      actions: ["fsx:CreateSnapmirrorPolicy", "fsx:TagResource"],
+      conditional: { "fsx:TagResource": "Tags" },
+    },
+  },
+  createSnapmirrorRelationship: {
+    iam: {
+      actions: ["fsx:CreateSnapmirrorRelationship", "fsx:TagResource"],
+      conditional: { "fsx:TagResource": "Tags" },
+    },
+  },
   createSnapshot: {
     iam: {
       actions: ["fsx:CreateSnapshot", "fsx:TagResource"],
+      conditional: { "fsx:TagResource": "Tags" },
+    },
+  },
+  createSnapshotPolicy: {
+    iam: {
+      actions: ["fsx:CreateSnapshotPolicy", "fsx:TagResource"],
       conditional: { "fsx:TagResource": "Tags" },
     },
   },
@@ -122,6 +152,18 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "fsx:CreateStorageVirtualMachine": [
           "arn:${Partition}:fsx:${Region}:${Account}:file-system/${FileSystemId}",
           "arn:${Partition}:fsx:${Region}:${Account}:storage-virtual-machine/${FileSystemId}/${StorageVirtualMachineId}",
+        ],
+      },
+      conditional: { "fsx:TagResource": "Tags" },
+    },
+  },
+  createStorageVirtualMachinePeer: {
+    iam: {
+      actions: ["fsx:CreateStorageVirtualMachinePeer", "fsx:TagResource"],
+      resources: {
+        "fsx:CreateStorageVirtualMachinePeer": [
+          "arn:${Partition}:fsx:${Region}:${Account}:storage-virtual-machine/${FileSystemId}/${StorageVirtualMachineId}",
+          "arn:${Partition}:fsx:${Region}:${Account}:svm-peer/${FileSystemId}/${StorageVirtualMachineId}/${StorageVirtualMachinePeerId}",
         ],
       },
       conditional: { "fsx:TagResource": "Tags" },
@@ -154,6 +196,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  deleteClusterPeer: {
+    iam: {
+      actions: ["fsx:DeleteClusterPeer"],
+      resources: {
+        "fsx:DeleteClusterPeer": [
+          "arn:${Partition}:fsx:${Region}:${Account}:cluster-peer/${FileSystemId}/${ClusterPeerId}",
+        ],
+      },
+    },
+  },
   deleteDataRepositoryAssociation: {
     iam: {
       actions: ["fsx:DeleteDataRepositoryAssociation"],
@@ -177,6 +229,26 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   deleteFileSystem: {
     iam: { actions: ["fsx:CreateBackup", "fsx:DeleteFileSystem", "fsx:TagResource"] },
   },
+  deleteSnapmirrorPolicy: {
+    iam: {
+      actions: ["fsx:DeleteSnapmirrorPolicy"],
+      resources: {
+        "fsx:DeleteSnapmirrorPolicy": [
+          "arn:${Partition}:fsx:${Region}:${Account}:snapmirror-policy/${FileSystemIdOrStorageVirtualMachineId}/${SnapmirrorPolicyId}",
+        ],
+      },
+    },
+  },
+  deleteSnapmirrorRelationship: {
+    iam: {
+      actions: ["fsx:DeleteSnapmirrorRelationship"],
+      resources: {
+        "fsx:DeleteSnapmirrorRelationship": [
+          "arn:${Partition}:fsx:${Region}:${Account}:snapmirror-relationship/${FileSystemId}/${VolumeId}/${SnapmirrorRelationshipId}",
+        ],
+      },
+    },
+  },
   deleteSnapshot: {
     iam: {
       actions: ["fsx:DeleteSnapshot"],
@@ -187,12 +259,32 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  deleteSnapshotPolicy: {
+    iam: {
+      actions: ["fsx:DeleteSnapshotPolicy"],
+      resources: {
+        "fsx:DeleteSnapshotPolicy": [
+          "arn:${Partition}:fsx:${Region}:${Account}:snapshot-policy/${FileSystemIdOrStorageVirtualMachineId}/${SnapshotPolicyId}",
+        ],
+      },
+    },
+  },
   deleteStorageVirtualMachine: {
     iam: {
       actions: ["fsx:DeleteStorageVirtualMachine"],
       resources: {
         "fsx:DeleteStorageVirtualMachine": [
           "arn:${Partition}:fsx:${Region}:${Account}:storage-virtual-machine/${FileSystemId}/${StorageVirtualMachineId}",
+        ],
+      },
+    },
+  },
+  deleteStorageVirtualMachinePeer: {
+    iam: {
+      actions: ["fsx:DeleteStorageVirtualMachinePeer"],
+      resources: {
+        "fsx:DeleteStorageVirtualMachinePeer": [
+          "arn:${Partition}:fsx:${Region}:${Account}:svm-peer/${FileSystemId}/${StorageVirtualMachineId}/${StorageVirtualMachinePeerId}",
         ],
       },
     },
@@ -208,6 +300,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   describeBackups: { iam: { actions: ["fsx:DescribeBackups"] } },
+  describeClusterPeers: { iam: { actions: ["fsx:DescribeClusterPeers"] } },
   describeDataRepositoryAssociations: {
     iam: { actions: ["fsx:DescribeDataRepositoryAssociations"] },
   },
@@ -226,7 +319,13 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   describeFileSystems: { iam: { actions: ["fsx:DescribeFileSystems"] } },
   describeS3AccessPointAttachments: { iam: { actions: ["fsx:DescribeS3AccessPointAttachments"] } },
   describeSharedVpcConfiguration: { iam: { actions: ["fsx:DescribeSharedVpcConfiguration"] } },
+  describeSnapmirrorPolicies: { iam: { actions: ["fsx:DescribeSnapmirrorPolicies"] } },
+  describeSnapmirrorRelationships: { iam: { actions: ["fsx:DescribeSnapmirrorRelationships"] } },
+  describeSnapshotPolicies: { iam: { actions: ["fsx:DescribeSnapshotPolicies"] } },
   describeSnapshots: { iam: { actions: ["fsx:DescribeSnapshots"] } },
+  describeStorageVirtualMachinePeers: {
+    iam: { actions: ["fsx:DescribeStorageVirtualMachinePeers"] },
+  },
   describeStorageVirtualMachines: { iam: { actions: ["fsx:DescribeStorageVirtualMachines"] } },
   describeVolumes: { iam: { actions: ["fsx:DescribeVolumes"] } },
   detachAndDeleteS3AccessPoint: { iam: { actions: ["fsx:DetachAndDeleteS3AccessPoint"] } },
@@ -264,6 +363,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   tagResource: { iam: { actions: ["fsx:TagResource"] } },
   untagResource: { iam: { actions: ["fsx:UntagResource"] } },
+  updateClusterPeer: {
+    iam: {
+      actions: ["fsx:UpdateClusterPeer"],
+      resources: {
+        "fsx:UpdateClusterPeer": [
+          "arn:${Partition}:fsx:${Region}:${Account}:cluster-peer/${FileSystemId}/${ClusterPeerId}",
+        ],
+      },
+    },
+  },
   updateDataRepositoryAssociation: {
     iam: {
       actions: ["fsx:UpdateDataRepositoryAssociation"],
@@ -295,6 +404,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   updateSharedVpcConfiguration: { iam: { actions: ["fsx:UpdateSharedVpcConfiguration"] } },
+  updateSnapmirrorPolicy: {
+    iam: {
+      actions: ["fsx:UpdateSnapmirrorPolicy"],
+      resources: {
+        "fsx:UpdateSnapmirrorPolicy": [
+          "arn:${Partition}:fsx:${Region}:${Account}:snapmirror-policy/${FileSystemIdOrStorageVirtualMachineId}/${SnapmirrorPolicyId}",
+        ],
+      },
+    },
+  },
+  updateSnapmirrorRelationship: { iam: { actions: ["fsx:UpdateSnapmirrorRelationship"] } },
   updateSnapshot: {
     iam: {
       actions: ["fsx:UpdateSnapshot"],
@@ -305,12 +425,32 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  updateSnapshotPolicy: {
+    iam: {
+      actions: ["fsx:UpdateSnapshotPolicy"],
+      resources: {
+        "fsx:UpdateSnapshotPolicy": [
+          "arn:${Partition}:fsx:${Region}:${Account}:snapshot-policy/${FileSystemIdOrStorageVirtualMachineId}/${SnapshotPolicyId}",
+        ],
+      },
+    },
+  },
   updateStorageVirtualMachine: {
     iam: {
       actions: ["fsx:UpdateStorageVirtualMachine"],
       resources: {
         "fsx:UpdateStorageVirtualMachine": [
           "arn:${Partition}:fsx:${Region}:${Account}:storage-virtual-machine/${FileSystemId}/${StorageVirtualMachineId}",
+        ],
+      },
+    },
+  },
+  updateStorageVirtualMachinePeer: {
+    iam: {
+      actions: ["fsx:UpdateStorageVirtualMachinePeer"],
+      resources: {
+        "fsx:UpdateStorageVirtualMachinePeer": [
+          "arn:${Partition}:fsx:${Region}:${Account}:svm-peer/${FileSystemId}/${StorageVirtualMachineId}/${StorageVirtualMachinePeerId}",
         ],
       },
     },

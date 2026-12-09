@@ -57,6 +57,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  acceptTransitGatewaySseConnectAttachment: {
+    iam: {
+      actions: ["ec2:AcceptTransitGatewaySseConnectAttachment"],
+      resources: {
+        "ec2:AcceptTransitGatewaySseConnectAttachment": [
+          "arn:${Partition}:ec2:${Region}:${Account}:transit-gateway-attachment/${TransitGatewayAttachmentId}",
+        ],
+      },
+    },
+  },
   acceptTransitGatewayVpcAttachment: {
     iam: {
       actions: ["ec2:AcceptTransitGatewayVpcAttachment"],
@@ -549,16 +559,20 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   createCapacityReservationDateChangeQuote: {
-    iam: { actions: ["ec2:CreateTags"], conditional: { "ec2:CreateTags": "TagSpecifications" } },
+    iam: {
+      actions: ["ec2:CreateCapacityReservationDateChangeQuote", "ec2:CreateTags"],
+      resources: {
+        "ec2:CreateCapacityReservationDateChangeQuote": [
+          "arn:${Partition}:ec2:${Region}:${Account}:capacity-reservation/${CapacityReservationId}",
+          "arn:${Partition}:ec2:${Region}:${Account}:capacity-reservation-modification-quote/${CapacityReservationModificationQuoteId}",
+        ],
+      },
+      conditional: { "ec2:CreateTags": "TagSpecifications" },
+    },
   },
   createCapacityReservationFleet: {
     iam: {
       actions: ["ec2:CreateCapacityReservationFleet", "ec2:CreateTags"],
-      resources: {
-        "ec2:CreateCapacityReservationFleet": [
-          "arn:${Partition}:ec2:${Region}:${Account}:capacity-reservation-fleet/${CapacityReservationFleetId}",
-        ],
-      },
       conditional: { "ec2:CreateTags": "TagSpecifications" },
     },
   },
@@ -986,6 +1000,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "ec2:CreateTags": "TagSpecifications" },
     },
   },
+  createMetricCategory: {
+    iam: { actions: ["ec2:CreateTags"], conditional: { "ec2:CreateTags": "TagSpecifications" } },
+  },
   createNatGateway: {
     iam: {
       actions: ["ec2:CreateNatGateway", "ec2:CreateTags"],
@@ -1046,6 +1063,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         ],
       },
     },
+  },
+  createNetworkingFlexCostAllocationPolicy: {
+    iam: { actions: ["ec2:CreateTags"], conditional: { "ec2:CreateTags": "TagSpecifications" } },
   },
   createPlacementGroup: {
     iam: {
@@ -1153,6 +1173,12 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
       conditional: { "ec2:CreateTags": "TagSpecifications" },
     },
+  },
+  createSecondaryNetworkAcl: {
+    iam: { actions: ["ec2:CreateTags"], conditional: { "ec2:CreateTags": "TagSpecifications" } },
+  },
+  createSecondaryNetworkAclAssociation: {
+    iam: { actions: ["ec2:CreateTags"], conditional: { "ec2:CreateTags": "TagSpecifications" } },
   },
   createSecondarySubnet: {
     iam: {
@@ -1322,6 +1348,18 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "ec2:CreateTags": "TagSpecifications" },
     },
   },
+  createTransitGatewayNetworkFunctionAttachment: {
+    iam: {
+      actions: ["ec2:CreateTags", "ec2:CreateTransitGatewayNetworkFunctionAttachment"],
+      resources: {
+        "ec2:CreateTransitGatewayNetworkFunctionAttachment": [
+          "arn:${Partition}:ec2:${Region}:${Account}:transit-gateway/${TransitGatewayId}",
+          "arn:${Partition}:ec2:${Region}:${Account}:transit-gateway-attachment/${TransitGatewayAttachmentId}",
+        ],
+      },
+      conditional: { "ec2:CreateTags": "TagSpecifications" },
+    },
+  },
   createTransitGatewayPeeringAttachment: {
     iam: {
       actions: ["ec2:CreateTags", "ec2:CreateTransitGatewayPeeringAttachment"],
@@ -1439,6 +1477,18 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
       conditional: { "ec2:CreateTags": "TagSpecifications" },
     },
+  },
+  createVirtualEdgeNetworkGateway: {
+    iam: { actions: ["ec2:CreateTags"], conditional: { "ec2:CreateTags": "TagSpecifications" } },
+  },
+  createVirtualEdgeNetworkGatewayRouteTable: {
+    iam: { actions: ["ec2:CreateTags"], conditional: { "ec2:CreateTags": "TagSpecifications" } },
+  },
+  createVirtualEdgeNetworkGatewayRouteTableAssociation: {
+    iam: { actions: ["ec2:CreateTags"], conditional: { "ec2:CreateTags": "TagSpecifications" } },
+  },
+  createVirtualEdgeNetworkRouteServerPeer: {
+    iam: { actions: ["ec2:CreateTags"], conditional: { "ec2:CreateTags": "TagSpecifications" } },
   },
   createVolume: {
     iam: {
@@ -1570,6 +1620,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["ec2:DeleteClientVpnEndpoint"],
       resources: {
         "ec2:DeleteClientVpnEndpoint": [
+          "arn:${Partition}:ec2:${Region}:${Account}:client-vpn-endpoint/${ClientVpnEndpointId}",
+        ],
+      },
+    },
+  },
+  deleteClientVpnEndpointAuthorizationPolicy: {
+    iam: {
+      actions: ["ec2:DeleteClientVpnEndpointAuthorizationPolicy"],
+      resources: {
+        "ec2:DeleteClientVpnEndpointAuthorizationPolicy": [
           "arn:${Partition}:ec2:${Region}:${Account}:client-vpn-endpoint/${ClientVpnEndpointId}",
         ],
       },
@@ -2185,6 +2245,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  deleteTransitGatewayNetworkFunctionAttachment: {
+    iam: {
+      actions: ["ec2:DeleteTransitGatewayNetworkFunctionAttachment"],
+      resources: {
+        "ec2:DeleteTransitGatewayNetworkFunctionAttachment": [
+          "arn:${Partition}:ec2:${Region}:${Account}:transit-gateway-attachment/${TransitGatewayAttachmentId}",
+        ],
+      },
+    },
+  },
   deleteTransitGatewayPeeringAttachment: {
     iam: {
       actions: ["ec2:DeleteTransitGatewayPeeringAttachment"],
@@ -2499,6 +2569,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   describeCapacityReservationCancellationQuotes: {
     iam: { actions: ["ec2:DescribeCapacityReservationCancellationQuotes"] },
   },
+  describeCapacityReservationDateChangeQuotes: {
+    iam: { actions: ["ec2:DescribeCapacityReservationDateChangeQuotes"] },
+  },
   describeCapacityReservationFleets: {
     iam: { actions: ["ec2:DescribeCapacityReservationFleets"] },
   },
@@ -2806,6 +2879,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   describeTransitGatewayMulticastDomains: {
     iam: { actions: ["ec2:DescribeTransitGatewayMulticastDomains"] },
+  },
+  describeTransitGatewayNetworkFunctionAttachments: {
+    iam: { actions: ["ec2:DescribeTransitGatewayNetworkFunctionAttachments"] },
   },
   describeTransitGatewayPeeringAttachments: {
     iam: { actions: ["ec2:DescribeTransitGatewayPeeringAttachments"] },
@@ -3373,6 +3449,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  failoverVolumes: { iam: { actions: ["ec2:FailoverVolumes"] } },
   getActiveVpnTunnelStatus: {
     iam: {
       actions: ["ec2:GetActiveVpnTunnelStatus"],
@@ -3419,6 +3496,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "ec2:GetCapacityReservationUsage": [
           "arn:${Partition}:ec2:${Region}:${Account}:capacity-reservation/${CapacityReservationId}",
+        ],
+      },
+    },
+  },
+  getClientVpnEndpointAuthorizationPolicy: {
+    iam: {
+      actions: ["ec2:GetClientVpnEndpointAuthorizationPolicy"],
+      resources: {
+        "ec2:GetClientVpnEndpointAuthorizationPolicy": [
+          "arn:${Partition}:ec2:${Region}:${Account}:client-vpn-endpoint/${ClientVpnEndpointId}",
         ],
       },
     },
@@ -3497,6 +3584,12 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   getImageBlockPublicAccessState: { iam: { actions: ["ec2:GetImageBlockPublicAccessState"] } },
+  getImageFindings: {
+    iam: {
+      actions: ["ec2:GetImageFindings"],
+      resources: { "ec2:GetImageFindings": ["arn:${Partition}:ec2:${Region}::image/${ImageId}"] },
+    },
+  },
   getInstanceMetadataDefaults: { iam: { actions: ["ec2:GetInstanceMetadataDefaults"] } },
   getInstanceTpmEkPub: {
     iam: {
@@ -3798,6 +3891,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   getSpotPlacementScores: { iam: { actions: ["ec2:GetSpotPlacementScores"] } },
   getSubnetCidrReservations: { iam: { actions: ["ec2:GetSubnetCidrReservations"] } },
+  getTransitGatewayAttachmentNatConfiguration: {
+    iam: {
+      actions: ["ec2:GetTransitGatewayAttachmentNatConfiguration"],
+      resources: {
+        "ec2:GetTransitGatewayAttachmentNatConfiguration": [
+          "arn:${Partition}:ec2:${Region}:${Account}:transit-gateway-attachment/${TransitGatewayAttachmentId}",
+        ],
+      },
+    },
+  },
   getTransitGatewayAttachmentPropagations: {
     iam: { actions: ["ec2:GetTransitGatewayAttachmentPropagations"] },
   },
@@ -3982,16 +4085,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   modifyApplicationStatusCheck: { iam: { actions: ["ec2:ModifyApplicationStatusCheck"] } },
   modifyAvailabilityZoneGroup: { iam: { actions: ["ec2:ModifyAvailabilityZoneGroup"] } },
-  modifyCapacityReservation: {
-    iam: {
-      actions: ["ec2:ModifyCapacityReservation"],
-      resources: {
-        "ec2:ModifyCapacityReservation": [
-          "arn:${Partition}:ec2:${Region}:${Account}:capacity-reservation/${CapacityReservationId}",
-        ],
-      },
-    },
-  },
+  modifyCapacityReservation: { iam: { actions: ["ec2:ModifyCapacityReservation"] } },
   modifyCapacityReservationFleet: {
     iam: {
       actions: ["ec2:ModifyCapacityReservationFleet"],
@@ -4003,6 +4097,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   modifyClientVpnEndpoint: { iam: { actions: ["ec2:ModifyClientVpnEndpoint"] } },
+  modifyClientVpnEndpointAuthorizationPolicy: {
+    iam: {
+      actions: ["ec2:ModifyClientVpnEndpointAuthorizationPolicy"],
+      resources: {
+        "ec2:ModifyClientVpnEndpointAuthorizationPolicy": [
+          "arn:${Partition}:ec2:${Region}:${Account}:client-vpn-endpoint/${ClientVpnEndpointId}",
+        ],
+      },
+    },
+  },
   modifyDefaultCreditSpecification: { iam: { actions: ["ec2:ModifyDefaultCreditSpecification"] } },
   modifyEbsDefaultKmsKeyId: { iam: { actions: ["ec2:ModifyEbsDefaultKmsKeyId"] } },
   modifyFleet: { iam: { actions: ["ec2:ModifyFleet"] } },
@@ -4301,8 +4405,28 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   modifyTrafficMirrorSession: { iam: { actions: ["ec2:ModifyTrafficMirrorSession"] } },
   modifyTransitGateway: { iam: { actions: ["ec2:ModifyTransitGateway"] } },
+  modifyTransitGatewayAttachmentNatConfiguration: {
+    iam: {
+      actions: ["ec2:ModifyTransitGatewayAttachmentNatConfiguration"],
+      resources: {
+        "ec2:ModifyTransitGatewayAttachmentNatConfiguration": [
+          "arn:${Partition}:ec2:${Region}:${Account}:transit-gateway-attachment/${TransitGatewayAttachmentId}",
+        ],
+      },
+    },
+  },
   modifyTransitGatewayMeteringPolicy: {
     iam: { actions: ["ec2:ModifyTransitGatewayMeteringPolicy"] },
+  },
+  modifyTransitGatewayNetworkFunctionAttachment: {
+    iam: {
+      actions: ["ec2:ModifyTransitGatewayNetworkFunctionAttachment"],
+      resources: {
+        "ec2:ModifyTransitGatewayNetworkFunctionAttachment": [
+          "arn:${Partition}:ec2:${Region}:${Account}:transit-gateway-attachment/${TransitGatewayAttachmentId}",
+        ],
+      },
+    },
   },
   modifyTransitGatewayPolicyTableEntry: {
     iam: { actions: ["ec2:ModifyTransitGatewayPolicyTableEntry"] },
@@ -4660,6 +4784,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["ec2:RejectTransitGatewayPeeringAttachment"],
       resources: {
         "ec2:RejectTransitGatewayPeeringAttachment": [
+          "arn:${Partition}:ec2:${Region}:${Account}:transit-gateway-attachment/${TransitGatewayAttachmentId}",
+        ],
+      },
+    },
+  },
+  rejectTransitGatewaySseConnectAttachment: {
+    iam: {
+      actions: ["ec2:RejectTransitGatewaySseConnectAttachment"],
+      resources: {
+        "ec2:RejectTransitGatewaySseConnectAttachment": [
           "arn:${Partition}:ec2:${Region}:${Account}:transit-gateway-attachment/${TransitGatewayAttachmentId}",
         ],
       },

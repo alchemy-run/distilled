@@ -15,6 +15,37 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "iam:PassRole": "OperatorRole", "lambda:TagResource": "Tags" },
     },
   },
+  createRuntime: {
+    iam: {
+      actions: ["lambda:CreateRuntime", "lambda:TagResource"],
+      resources: {
+        "lambda:CreateRuntime": [
+          "arn:${Partition}:lambda:${Region}:${Account}:runtime/${RuntimeName}",
+        ],
+      },
+      conditional: { "lambda:TagResource": "Tags" },
+    },
+  },
+  createRuntimeAlias: {
+    iam: {
+      actions: ["lambda:CreateRuntimeAlias"],
+      resources: {
+        "lambda:CreateRuntimeAlias": [
+          "arn:${Partition}:lambda:${Region}:${Account}:runtime/${RuntimeName}/alias/${Name}",
+        ],
+      },
+    },
+  },
+  createRuntimeVersion: {
+    iam: {
+      actions: ["lambda:CreateRuntimeVersion"],
+      resources: {
+        "lambda:CreateRuntimeVersion": [
+          "arn:${Partition}:lambda:${Region}:${Account}:runtime/${RuntimeName}/version/${Name}",
+        ],
+      },
+    },
+  },
   deleteNetworkConnector: {
     iam: {
       actions: ["lambda:DeleteNetworkConnector"],
@@ -25,12 +56,72 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  deleteRuntime: {
+    iam: {
+      actions: ["lambda:DeleteRuntime"],
+      resources: {
+        "lambda:DeleteRuntime": [
+          "arn:${Partition}:lambda:${Region}:${Account}:runtime/${RuntimeName}",
+        ],
+      },
+    },
+  },
+  deleteRuntimeAlias: {
+    iam: {
+      actions: ["lambda:DeleteRuntimeAlias"],
+      resources: {
+        "lambda:DeleteRuntimeAlias": [
+          "arn:${Partition}:lambda:${Region}:${Account}:runtime/${RuntimeName}/alias/${Name}",
+        ],
+      },
+    },
+  },
+  deleteRuntimeVersion: {
+    iam: {
+      actions: ["lambda:DeleteRuntimeVersion"],
+      resources: {
+        "lambda:DeleteRuntimeVersion": [
+          "arn:${Partition}:lambda:${Region}:${Account}:runtime/${RuntimeName}/version/${Name}",
+        ],
+      },
+    },
+  },
   getNetworkConnector: {
     iam: {
       actions: ["lambda:GetNetworkConnector"],
       resources: {
         "lambda:GetNetworkConnector": [
           "arn:${Partition}:lambda:${Region}:${Account}:network-connector:${NetworkConnectorId}",
+        ],
+      },
+    },
+  },
+  getRuntime: {
+    iam: {
+      actions: ["lambda:GetRuntime"],
+      resources: {
+        "lambda:GetRuntime": [
+          "arn:${Partition}:lambda:${Region}:${Account}:runtime/${RuntimeName}",
+        ],
+      },
+    },
+  },
+  getRuntimeAlias: {
+    iam: {
+      actions: ["lambda:GetRuntimeAlias"],
+      resources: {
+        "lambda:GetRuntimeAlias": [
+          "arn:${Partition}:lambda:${Region}:${Account}:runtime/${RuntimeName}/alias/${Name}",
+        ],
+      },
+    },
+  },
+  getRuntimeVersion: {
+    iam: {
+      actions: ["lambda:GetRuntimeVersion"],
+      resources: {
+        "lambda:GetRuntimeVersion": [
+          "arn:${Partition}:lambda:${Region}:${Account}:runtime/${RuntimeName}/version/${Name}",
         ],
       },
     },
@@ -46,6 +137,37 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   listNetworkConnectors: { iam: { actions: ["lambda:ListNetworkConnectors"] } },
+  listRuntimeAliases: {
+    iam: {
+      actions: ["lambda:ListRuntimeAliases"],
+      resources: {
+        "lambda:ListRuntimeAliases": [
+          "arn:${Partition}:lambda:${Region}:${Account}:runtime/${RuntimeName}",
+        ],
+      },
+    },
+  },
+  listRuntimeVersions: {
+    iam: {
+      actions: ["lambda:ListRuntimeVersions"],
+      resources: {
+        "lambda:ListRuntimeVersions": [
+          "arn:${Partition}:lambda:${Region}:${Account}:runtime/${RuntimeName}",
+        ],
+      },
+    },
+  },
+  listRuntimes: { iam: { actions: ["lambda:ListRuntimes"] } },
+  restoreRuntime: {
+    iam: {
+      actions: ["lambda:RestoreRuntime"],
+      resources: {
+        "lambda:RestoreRuntime": [
+          "arn:${Partition}:lambda:${Region}:${Account}:runtime/${RuntimeName}",
+        ],
+      },
+    },
+  },
   updateNetworkConnector: {
     iam: {
       actions: ["iam:PassRole", "lambda:UpdateNetworkConnector"],
@@ -56,6 +178,36 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         ],
       },
       conditional: { "iam:PassRole": "OperatorRole" },
+    },
+  },
+  updateRuntime: {
+    iam: {
+      actions: ["lambda:UpdateRuntime"],
+      resources: {
+        "lambda:UpdateRuntime": [
+          "arn:${Partition}:lambda:${Region}:${Account}:runtime/${RuntimeName}",
+        ],
+      },
+    },
+  },
+  updateRuntimeAlias: {
+    iam: {
+      actions: ["lambda:UpdateRuntimeAlias"],
+      resources: {
+        "lambda:UpdateRuntimeAlias": [
+          "arn:${Partition}:lambda:${Region}:${Account}:runtime/${RuntimeName}/alias/${Name}",
+        ],
+      },
+    },
+  },
+  updateRuntimeVersion: {
+    iam: {
+      actions: ["lambda:UpdateRuntimeVersion"],
+      resources: {
+        "lambda:UpdateRuntimeVersion": [
+          "arn:${Partition}:lambda:${Region}:${Account}:runtime/${RuntimeName}/version/${Name}",
+        ],
+      },
     },
   },
 };

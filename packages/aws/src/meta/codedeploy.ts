@@ -74,11 +74,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
-  continueDeployment: {
-    iam: {
-      actions: ["codedeploy:ContinueDeployment", "codedeploy:CreateCloudFormationDeployment"],
-    },
-  },
+  continueDeployment: { iam: { actions: ["codedeploy:ContinueDeployment"] } },
   createApplication: {
     iam: {
       actions: ["codedeploy:CreateApplication", "codedeploy:TagResource"],
@@ -338,12 +334,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   skipWaitTimeForInstanceTermination: {
-    iam: {
-      actions: [
-        "codedeploy:CreateCloudFormationDeployment",
-        "codedeploy:SkipWaitTimeForInstanceTermination",
-      ],
-    },
+    iam: { actions: ["codedeploy:SkipWaitTimeForInstanceTermination"] },
   },
   stopDeployment: {
     iam: { actions: ["codedeploy:CreateCloudFormationDeployment", "codedeploy:StopDeployment"] },

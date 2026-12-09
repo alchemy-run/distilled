@@ -3,6 +3,7 @@ import type { OperationMeta } from "@distilled.cloud/core/api";
 
 /** What each operation needs, as data: no SDK code is loaded with it. */
 export const operations: { readonly [operation: string]: OperationMeta } = {
+  acceptAgreementApproval: { iam: { actions: ["aws-marketplace:AcceptAgreementApproval"] } },
   acceptAgreementCancellationRequest: {
     iam: {
       actions: [
@@ -20,7 +21,13 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   acceptAgreementRequest: {
-    iam: { actions: ["aws-marketplace:AcceptAgreementRequest", "aws-marketplace:Subscribe"] },
+    iam: {
+      actions: [
+        "aws-marketplace:AcceptAgreementRequest",
+        "aws-marketplace:Subscribe",
+        "aws-marketplace:UpdatePurchaseOrders",
+      ],
+    },
   },
   batchCreateBillingAdjustmentRequest: {
     iam: { actions: ["aws-marketplace:BatchCreateBillingAdjustmentRequest"] },
@@ -34,27 +41,36 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   cancelAgreementPaymentRequest: {
     iam: { actions: ["aws-marketplace:CancelAgreementPaymentRequest"] },
   },
+  cancelAgreementRequest: { iam: { actions: ["aws-marketplace:CancelAgreementRequest"] } },
   createAgreementRequest: {
     iam: { actions: ["aws-marketplace:CreateAgreementRequest", "aws-marketplace:Subscribe"] },
   },
   describeAgreement: {
     iam: { actions: ["aws-marketplace:DescribeAgreement", "aws-marketplace:ViewSubscriptions"] },
   },
+  getAgreementApproval: { iam: { actions: ["aws-marketplace:GetAgreementApproval"] } },
   getAgreementCancellationRequest: {
     iam: { actions: ["aws-marketplace:GetAgreementCancellationRequest"] },
   },
+  getAgreementContacts: { iam: { actions: ["aws-marketplace:GetAgreementContacts"] } },
   getAgreementEntitlements: {
     iam: {
       actions: ["aws-marketplace:GetAgreementEntitlements", "aws-marketplace:ViewSubscriptions"],
     },
   },
   getAgreementPaymentRequest: { iam: { actions: ["aws-marketplace:GetAgreementPaymentRequest"] } },
+  getAgreementRequest: { iam: { actions: ["aws-marketplace:GetAgreementRequest"] } },
+  getAgreementRequestApprovalPlans: {
+    iam: { actions: ["aws-marketplace:GetAgreementRequestApprovalPlans"] },
+  },
+  getAgreementRequestTerms: { iam: { actions: ["aws-marketplace:GetAgreementRequestTerms"] } },
   getAgreementTerms: {
     iam: { actions: ["aws-marketplace:GetAgreementTerms", "aws-marketplace:ViewSubscriptions"] },
   },
   getBillingAdjustmentRequest: {
     iam: { actions: ["aws-marketplace:GetBillingAdjustmentRequest"] },
   },
+  listAgreementApprovals: { iam: { actions: ["aws-marketplace:ListAgreementApprovals"] } },
   listAgreementCancellationRequests: {
     iam: { actions: ["aws-marketplace:ListAgreementCancellationRequests"] },
   },
@@ -65,9 +81,11 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   listAgreementPaymentRequests: {
     iam: { actions: ["aws-marketplace:ListAgreementPaymentRequests"] },
   },
+  listAgreementRequests: { iam: { actions: ["aws-marketplace:ListAgreementRequests"] } },
   listBillingAdjustmentRequests: {
     iam: { actions: ["aws-marketplace:ListBillingAdjustmentRequests"] },
   },
+  rejectAgreementApproval: { iam: { actions: ["aws-marketplace:RejectAgreementApproval"] } },
   rejectAgreementCancellationRequest: {
     iam: { actions: ["aws-marketplace:RejectAgreementCancellationRequest"] },
   },

@@ -251,6 +251,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  getChat: {
+    iam: {
+      actions: ["aidevops:GetChat"],
+      resources: {
+        "aidevops:GetChat": [
+          "arn:${Partition}:aidevops:${Region}:${Account}:agentspace/${AgentSpaceId}",
+        ],
+      },
+    },
+  },
   getOperatorApp: {
     iam: {
       actions: ["aidevops:GetOperatorApp"],
@@ -509,6 +519,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["aidevops:UpdateBacklogTask"],
       resources: {
         "aidevops:UpdateBacklogTask": [
+          "arn:${Partition}:aidevops:${Region}:${Account}:agentspace/${AgentSpaceId}",
+        ],
+      },
+    },
+  },
+  updateChat: {
+    iam: {
+      actions: ["aidevops:UpdateChat"],
+      resources: {
+        "aidevops:UpdateChat": [
           "arn:${Partition}:aidevops:${Region}:${Account}:agentspace/${AgentSpaceId}",
         ],
       },

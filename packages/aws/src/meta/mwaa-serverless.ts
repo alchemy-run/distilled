@@ -3,6 +3,7 @@ import type { OperationMeta } from "@distilled.cloud/core/api";
 
 /** What each operation needs, as data: no SDK code is loaded with it. */
 export const operations: { readonly [operation: string]: OperationMeta } = {
+  createAirflowUiUrl: { iam: { actions: ["airflow-serverless:CreateAirflowUiUrl"] } },
   createWorkflow: {
     iam: {
       actions: [

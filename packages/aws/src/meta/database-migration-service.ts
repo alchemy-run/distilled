@@ -134,14 +134,15 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   createReplicationTask: {
     iam: {
-      actions: ["dms:AddTagsToResource", "dms:CreateReplicationTask"],
+      actions: ["dms:AddTagsToResource", "dms:CreateReplicationTask", "iam:PassRole"],
       resources: {
         "dms:CreateReplicationTask": [
           "arn:${Partition}:dms:${Region}:${Account}:endpoint:*",
           "arn:${Partition}:dms:${Region}:${Account}:rep:*",
         ],
+        "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
       },
-      conditional: { "dms:AddTagsToResource": "Tags" },
+      conditional: { "iam:PassRole": "a role the request names", "dms:AddTagsToResource": "Tags" },
     },
   },
   deleteCertificate: {
@@ -576,10 +577,12 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   modifyReplicationTask: {
     iam: {
-      actions: ["dms:ModifyReplicationTask"],
+      actions: ["dms:ModifyReplicationTask", "iam:PassRole"],
       resources: {
         "dms:ModifyReplicationTask": ["arn:${Partition}:dms:${Region}:${Account}:task:*"],
+        "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
       },
+      conditional: { "iam:PassRole": "a role the request names" },
     },
   },
   moveReplicationTask: {

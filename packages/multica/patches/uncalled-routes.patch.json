@@ -1,0 +1,782 @@
+{
+  "description": "Routes Multica's server registers (server/cmd/server/router.go and server/ee/projectfolder/handler.go in multica-ai/multica@6a42e75) that its typed client never calls, so the client-derived spec leaves them out, plus the wrong response type of GetProjectSubscription. Each was called live on 2026-12-07 against a self-hosted Multica server: GET /api/agents/{id}/skills returned 200 with the agent's skills (SkillSummary, with `enabled`); GET /api/workspaces/{id}/runtime-profiles/{profileId} returned 200 with a RuntimeProfile and 404 after delete; GET /api/issue-workflows/{id} returned 200 with an IssueWorkflow; GET, POST /api/project-folders, PATCH and DELETE /api/project-folders/{id} and POST /api/project-folders/file returned 200/201/200/204/200 (project folders are an `ee` handler). PUT and DELETE /api/projects/{id}/subscription returned 200 with `{\"subscribed\":true}` and `{\"subscribed\":false}`; the client unwraps that object to a boolean (`parseProjectSubscription`), which is why the spec typed GET /api/projects/{id}/subscription as a bare boolean while the wire sends the object.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#Multica/operations/-",
+      "value": {
+        "target": "ai.multica.api#ListAgentSkills"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#ListAgentSkillsRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "agentId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {},
+              "com.distilled.telemetry#attributes": [
+                {
+                  "name": "multica.agent_id"
+                }
+              ]
+            }
+          },
+          "xWorkspaceID": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "X-Workspace-ID",
+              "smithy.api#documentation": "The workspace this call acts on. Defaults to the credentials' workspace (MULTICA_WORKSPACE_ID)."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#ListAgentSkills",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "ai.multica.api#ListAgentSkillsRequest"
+        },
+        "output": {
+          "target": "ai.multica.api#ListAgentSkillsResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/api/agents/{agentId}/skills",
+            "code": 200
+          },
+          "smithy.api#documentation": "Lists the skills assigned to an agent, each with whether it is enabled."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#ListAgentSkillsResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "ai.multica.api#ListSkillsResponseBodyList",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#Multica/operations/-",
+      "value": {
+        "target": "ai.multica.api#GetRuntimeProfile"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#GetRuntimeProfileRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "workspaceId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {},
+              "com.distilled.telemetry#attributes": [
+                {
+                  "name": "multica.workspace_id"
+                }
+              ]
+            }
+          },
+          "profileId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {},
+              "com.distilled.telemetry#attributes": [
+                {
+                  "name": "multica.profile_id"
+                }
+              ]
+            }
+          },
+          "xWorkspaceID": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "X-Workspace-ID",
+              "smithy.api#documentation": "The workspace this call acts on. Defaults to the credentials' workspace (MULTICA_WORKSPACE_ID)."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#GetRuntimeProfile",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "ai.multica.api#GetRuntimeProfileRequest"
+        },
+        "output": {
+          "target": "ai.multica.api#RuntimeProfile"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/api/workspaces/{workspaceId}/runtime-profiles/{profileId}",
+            "code": 200
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#Multica/operations/-",
+      "value": {
+        "target": "ai.multica.api#GetIssueWorkflow"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#GetIssueWorkflowRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {},
+              "com.distilled.telemetry#attributes": [
+                {
+                  "name": "multica.id"
+                }
+              ]
+            }
+          },
+          "xWorkspaceID": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "X-Workspace-ID",
+              "smithy.api#documentation": "The workspace this call acts on. Defaults to the credentials' workspace (MULTICA_WORKSPACE_ID)."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#GetIssueWorkflow",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "ai.multica.api#GetIssueWorkflowRequest"
+        },
+        "output": {
+          "target": "ai.multica.api#IssueWorkflow"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/api/issue-workflows/{id}",
+            "code": 200
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#ProjectFolder",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "workspace_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "creator_type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "creator_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "created_at": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "updated_at": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#ProjectFolderList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "ai.multica.api#ProjectFolder"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#FiledProject",
+      "value": {
+        "type": "structure",
+        "members": {
+          "project_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "folder_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#FiledProjectList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "ai.multica.api#FiledProject"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#ListProjectFoldersResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "folders": {
+            "target": "ai.multica.api#ProjectFolderList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "filed": {
+            "target": "ai.multica.api#FiledProjectList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#FileProjectResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "project_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "folder_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#Multica/operations/-",
+      "value": {
+        "target": "ai.multica.api#ListProjectFolders"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#ListProjectFoldersRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "xWorkspaceID": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "X-Workspace-ID",
+              "smithy.api#documentation": "The workspace this call acts on. Defaults to the credentials' workspace (MULTICA_WORKSPACE_ID)."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#ListProjectFolders",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "ai.multica.api#ListProjectFoldersRequest"
+        },
+        "output": {
+          "target": "ai.multica.api#ListProjectFoldersResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/api/project-folders",
+            "code": 200
+          },
+          "smithy.api#documentation": "Lists the workspace's project folders and which projects are filed in them."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#Multica/operations/-",
+      "value": {
+        "target": "ai.multica.api#CreateProjectFolder"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#CreateProjectFolderRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "xWorkspaceID": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "X-Workspace-ID",
+              "smithy.api#documentation": "The workspace this call acts on. Defaults to the credentials' workspace (MULTICA_WORKSPACE_ID)."
+            }
+          },
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#CreateProjectFolder",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "ai.multica.api#CreateProjectFolderRequest"
+        },
+        "output": {
+          "target": "ai.multica.api#ProjectFolder"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/api/project-folders",
+            "code": 200
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#Multica/operations/-",
+      "value": {
+        "target": "ai.multica.api#RenameProjectFolder"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#RenameProjectFolderRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {},
+              "com.distilled.telemetry#attributes": [
+                {
+                  "name": "multica.id"
+                }
+              ]
+            }
+          },
+          "xWorkspaceID": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "X-Workspace-ID",
+              "smithy.api#documentation": "The workspace this call acts on. Defaults to the credentials' workspace (MULTICA_WORKSPACE_ID)."
+            }
+          },
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#RenameProjectFolder",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "ai.multica.api#RenameProjectFolderRequest"
+        },
+        "output": {
+          "target": "ai.multica.api#ProjectFolder"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "PATCH",
+            "uri": "/api/project-folders/{id}",
+            "code": 200
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#Multica/operations/-",
+      "value": {
+        "target": "ai.multica.api#DeleteProjectFolder"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#DeleteProjectFolderRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {},
+              "com.distilled.telemetry#attributes": [
+                {
+                  "name": "multica.id"
+                }
+              ]
+            }
+          },
+          "xWorkspaceID": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "X-Workspace-ID",
+              "smithy.api#documentation": "The workspace this call acts on. Defaults to the credentials' workspace (MULTICA_WORKSPACE_ID)."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#DeleteProjectFolder",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "ai.multica.api#DeleteProjectFolderRequest"
+        },
+        "output": {
+          "target": "smithy.api#Unit"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "DELETE",
+            "uri": "/api/project-folders/{id}",
+            "code": 200
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#Multica/operations/-",
+      "value": {
+        "target": "ai.multica.api#FileProject"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#FileProjectRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "xWorkspaceID": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "X-Workspace-ID",
+              "smithy.api#documentation": "The workspace this call acts on. Defaults to the credentials' workspace (MULTICA_WORKSPACE_ID)."
+            }
+          },
+          "project_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "folder_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#FileProject",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "ai.multica.api#FileProjectRequest"
+        },
+        "output": {
+          "target": "ai.multica.api#FileProjectResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/api/project-folders/file",
+            "code": 200
+          },
+          "smithy.api#documentation": "Files a project in a folder, or takes it out of its folder when `folder_id` is null."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#ProjectSubscription",
+      "value": {
+        "type": "structure",
+        "members": {
+          "subscribed": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/ai.multica.api#GetProjectSubscription/output/target",
+      "value": "ai.multica.api#ProjectSubscription"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#GetProjectSubscriptionResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#Multica/operations/-",
+      "value": {
+        "target": "ai.multica.api#SubscribeToProject"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#SubscribeToProjectRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {},
+              "com.distilled.telemetry#attributes": [
+                {
+                  "name": "multica.id"
+                }
+              ]
+            }
+          },
+          "xWorkspaceID": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "X-Workspace-ID",
+              "smithy.api#documentation": "The workspace this call acts on. Defaults to the credentials' workspace (MULTICA_WORKSPACE_ID)."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#SubscribeToProject",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "ai.multica.api#SubscribeToProjectRequest"
+        },
+        "output": {
+          "target": "ai.multica.api#ProjectSubscription"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "PUT",
+            "uri": "/api/projects/{id}/subscription",
+            "code": 200
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#Multica/operations/-",
+      "value": {
+        "target": "ai.multica.api#UnsubscribeFromProject"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#UnsubscribeFromProjectRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {},
+              "com.distilled.telemetry#attributes": [
+                {
+                  "name": "multica.id"
+                }
+              ]
+            }
+          },
+          "xWorkspaceID": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "X-Workspace-ID",
+              "smithy.api#documentation": "The workspace this call acts on. Defaults to the credentials' workspace (MULTICA_WORKSPACE_ID)."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#UnsubscribeFromProject",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "ai.multica.api#UnsubscribeFromProjectRequest"
+        },
+        "output": {
+          "target": "ai.multica.api#ProjectSubscription"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "DELETE",
+            "uri": "/api/projects/{id}/subscription",
+            "code": 200
+          }
+        }
+      }
+    }
+  ]
+}

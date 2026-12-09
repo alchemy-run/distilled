@@ -3,6 +3,7 @@ import type { OperationMeta } from "@distilled.cloud/core/api";
 
 /** What each operation needs, as data: no SDK code is loaded with it. */
 export const operations: { readonly [operation: string]: OperationMeta } = {
+  associateGlossaryTerms: { iam: { actions: ["glue:AssociateGlossaryTerms"] } },
   batchCreatePartition: { iam: { actions: ["glue:BatchCreatePartition"] } },
   batchDeleteConnection: {
     iam: {
@@ -93,6 +94,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  batchGetIterableForms: { iam: { actions: ["glue:BatchGetIterableForms"] } },
   batchGetJobs: {
     iam: {
       actions: ["glue:BatchGetJobs", "glue:GetJob"],
@@ -262,6 +264,18 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "glue:TagResource": "Tags" },
     },
   },
+  createDataQualityEvaluationConfig: {
+    iam: {
+      actions: ["glue:CreateDataQualityEvaluationConfig", "iam:PassRole", "glue:TagResource"],
+      resources: {
+        "glue:CreateDataQualityEvaluationConfig": [
+          "arn:${Partition}:glue:${Region}:${Account}:dataQualityEvaluationConfig/${EvaluationConfigName}",
+        ],
+        "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
+      },
+      conditional: { "glue:TagResource": "Tags" },
+    },
+  },
   createDataQualityRuleset: {
     iam: {
       actions: ["glue:CreateDataQualityRuleset", "glue:TagResource"],
@@ -286,6 +300,8 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "glue:TagResource": "Tags" },
     },
   },
+  createGlossary: { iam: { actions: ["glue:CreateGlossary"] } },
+  createGlossaryTerm: { iam: { actions: ["glue:CreateGlossaryTerm"] } },
   createGlueIdentityCenterConfiguration: {
     iam: { actions: ["glue:CreateGlueIdentityCenterConfiguration"] },
   },
@@ -454,6 +470,8 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "glue:TagResource": "Tags" },
     },
   },
+  deleteAsset: { iam: { actions: ["glue:DeleteAsset"] } },
+  deleteAttachment: { iam: { actions: ["glue:DeleteAttachment"] } },
   deleteBlueprint: {
     iam: {
       actions: ["glue:DeleteBlueprint"],
@@ -510,6 +528,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   deleteCustomEntityType: { iam: { actions: ["glue:DeleteCustomEntityType"] } },
+  deleteDataQualityEvaluationConfig: {
+    iam: {
+      actions: ["glue:DeleteDataQualityEvaluationConfig"],
+      resources: {
+        "glue:DeleteDataQualityEvaluationConfig": [
+          "arn:${Partition}:glue:${Region}:${Account}:dataQualityEvaluationConfig/${EvaluationConfigName}",
+        ],
+      },
+    },
+  },
   deleteDataQualityRuleset: {
     iam: {
       actions: ["glue:DeleteDataQualityRuleset"],
@@ -531,6 +559,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  deleteFormType: { iam: { actions: ["glue:DeleteFormType"] } },
+  deleteGlossary: { iam: { actions: ["glue:DeleteGlossary"] } },
+  deleteGlossaryTerm: { iam: { actions: ["glue:DeleteGlossaryTerm"] } },
   deleteGlueIdentityCenterConfiguration: {
     iam: { actions: ["glue:DeleteGlueIdentityCenterConfiguration"] },
   },
@@ -687,6 +718,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  disassociateGlossaryTerms: { iam: { actions: ["glue:DisassociateGlossaryTerms"] } },
+  getAsset: { iam: { actions: ["glue:GetAsset"] } },
+  getAssetType: { iam: { actions: ["glue:GetAssetType"] } },
   getBlueprint: {
     iam: {
       actions: ["glue:GetBlueprint"],
@@ -718,6 +752,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   getCatalog: { iam: { actions: ["glue:GetCatalog"] } },
+  getCatalogDiscovery: { iam: { actions: ["aws-catalog:GetCatalogDiscovery"] } },
   getCatalogImportStatus: {
     iam: {
       actions: ["glue:GetCatalogImportStatus"],
@@ -781,6 +816,19 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "glue:GetDataCatalogEncryptionSettings": [
           "arn:${Partition}:glue:${Region}:${Account}:catalog",
+        ],
+      },
+    },
+  },
+  getDataCatalogExportConfiguration: {
+    iam: { actions: ["glue:GetDataCatalogExportConfiguration"] },
+  },
+  getDataQualityEvaluationConfig: {
+    iam: {
+      actions: ["glue:GetDataQualityEvaluationConfig"],
+      resources: {
+        "glue:GetDataQualityEvaluationConfig": [
+          "arn:${Partition}:glue:${Region}:${Account}:dataQualityEvaluationConfig/${EvaluationConfigName}",
         ],
       },
     },
@@ -872,6 +920,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   getDevEndpoints: { iam: { actions: ["glue:GetDevEndpoints"] } },
   getEntityRecords: { iam: { actions: ["glue:GetEntityRecords"] } },
+  getFormType: { iam: { actions: ["glue:GetFormType"] } },
+  getGlossary: { iam: { actions: ["glue:GetGlossary"] } },
+  getGlossaryTerm: { iam: { actions: ["glue:GetGlossaryTerm"] } },
   getGlueIdentityCenterConfiguration: {
     iam: { actions: ["glue:GetGlueIdentityCenterConfiguration"] },
   },
@@ -942,6 +993,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "iam:PassRole": "a role the request names" },
     },
   },
+  getLineageNode: { iam: { actions: ["glue:GetLineageNode"] } },
   getMLTaskRun: {
     iam: {
       actions: ["glue:GetMLTaskRun"],
@@ -983,6 +1035,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   getMapping: { iam: { actions: ["glue:GetMapping"] } },
+  getMaterializedViewRefreshTaskRun: {
+    iam: { actions: ["glue:GetMaterializedViewRefreshTaskRun"] },
+  },
   getPartition: { iam: { actions: ["glue:GetPartition"] } },
   getPartitionIndexes: { iam: { actions: ["glue:GetPartitionIndexes"] } },
   getPartitions: { iam: { actions: ["glue:GetPartitions"] } },
@@ -1086,6 +1141,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  getSystemTable: { iam: { actions: ["glue:GetSystemTable"] } },
   getTable: { iam: { actions: ["glue:GetTable"] } },
   getTableOptimizer: {
     iam: {
@@ -1170,6 +1226,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  listAssetTypes: { iam: { actions: ["glue:ListAssetTypes"] } },
   listBlueprints: { iam: { actions: ["glue:ListBlueprints"] } },
   listColumnStatisticsTaskRuns: { iam: { actions: ["glue:ListColumnStatisticsTaskRuns"] } },
   listConnectionTypes: { iam: { actions: ["glue:ListConnectionTypes"] } },
@@ -1183,6 +1240,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   listCustomEntityTypes: { iam: { actions: ["glue:ListCustomEntityTypes"] } },
+  listDataQualityEvaluationConfigs: {
+    iam: {
+      actions: ["glue:ListDataQualityEvaluationConfigs"],
+      resources: {
+        "glue:ListDataQualityEvaluationConfigs": [
+          "arn:${Partition}:glue:${Region}:${Account}:dataQualityEvaluationConfig/${EvaluationConfigName}",
+        ],
+      },
+    },
+  },
   listDataQualityResults: {
     iam: {
       actions: ["glue:ListDataQualityResults"],
@@ -1255,6 +1322,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   listDevEndpoints: { iam: { actions: ["glue:ListDevEndpoints"] } },
   listEntities: { iam: { actions: ["glue:ListEntities"] } },
+  listFormTypes: { iam: { actions: ["glue:ListFormTypes"] } },
+  listGlossaries: { iam: { actions: ["glue:ListGlossaries"] } },
+  listGlossaryTerms: { iam: { actions: ["glue:ListGlossaryTerms"] } },
   listIntegrationResourceProperties: {
     iam: {
       actions: ["glue:ListIntegrationResourceProperties"],
@@ -1268,6 +1338,8 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  listIntegrationTableProperties: { iam: { actions: ["glue:ListIntegrationTableProperties"] } },
+  listIterableForms: { iam: { actions: ["glue:ListIterableForms"] } },
   listJobs: { iam: { actions: ["glue:ListJobs"] } },
   listMLTransforms: {
     iam: {
@@ -1278,6 +1350,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         ],
       },
     },
+  },
+  listMaterializedViewRefreshTaskRuns: {
+    iam: { actions: ["glue:ListMaterializedViewRefreshTaskRuns"] },
   },
   listRegistries: { iam: { actions: ["glue:ListRegistries"] } },
   listSchemaVersions: {
@@ -1326,6 +1401,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  postLineageEvent: { iam: { actions: ["glue:PostLineageEvent"] } },
   publishDataQualityResultV2: {
     iam: {
       actions: ["glue:PublishDataQuality"],
@@ -1336,6 +1412,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  putAsset: { iam: { actions: ["glue:PutAsset"] } },
+  putAttachment: { iam: { actions: ["glue:PutAttachment"] } },
+  putCatalogDiscovery: { iam: { actions: ["aws-catalog:PutCatalogDiscovery"] } },
   putDataCatalogEncryptionSettings: {
     iam: {
       actions: ["iam:PassRole", "glue:PutDataCatalogEncryptionSettings"],
@@ -1348,6 +1427,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "iam:PassRole": "a role the request names" },
     },
   },
+  putDataCatalogExportConfiguration: {
+    iam: { actions: ["glue:PutDataCatalogExportConfiguration"] },
+  },
   putDataQualityProfileAnnotation: {
     iam: {
       actions: ["glue:PutDataQualityProfileAnnotation"],
@@ -1359,6 +1441,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  putFormType: { iam: { actions: ["glue:PutFormType"] } },
   putResourcePolicy: { iam: { actions: ["glue:PutResourcePolicy"] } },
   putSchemaVersionMetadata: { iam: { actions: ["glue:PutSchemaVersionMetadata"] } },
   putWorkflowRunProperties: {
@@ -1414,6 +1497,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  searchAssets: { iam: { actions: ["glue:SearchAssets"] } },
   searchTables: { iam: { actions: ["glue:SearchTables"] } },
   startBlueprintRun: {
     iam: {
@@ -1540,6 +1624,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  startMaterializedViewRefreshTaskRun: {
+    iam: { actions: ["glue:StartMaterializedViewRefreshTaskRun"] },
+  },
   startTrigger: {
     iam: {
       actions: ["glue:StartTrigger"],
@@ -1601,6 +1688,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  stopMaterializedViewRefreshTaskRun: {
+    iam: { actions: ["glue:StopMaterializedViewRefreshTaskRun"] },
+  },
   stopSession: {
     iam: {
       actions: ["glue:StopSession"],
@@ -1636,6 +1726,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   untagResource: { iam: { actions: ["glue:UntagResource"] } },
+  updateAsset: { iam: { actions: ["glue:UpdateAsset"] } },
   updateBlueprint: {
     iam: {
       actions: ["glue:UpdateBlueprint"],
@@ -1688,6 +1779,18 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   updateCrawlerSchedule: { iam: { actions: ["glue:UpdateCrawlerSchedule"] } },
+  updateDataQualityEvaluationConfig: {
+    iam: {
+      actions: ["iam:PassRole", "glue:UpdateDataQualityEvaluationConfig"],
+      resources: {
+        "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
+        "glue:UpdateDataQualityEvaluationConfig": [
+          "arn:${Partition}:glue:${Region}:${Account}:dataQualityEvaluationConfig/${EvaluationConfigName}",
+        ],
+      },
+      conditional: { "iam:PassRole": "Role" },
+    },
+  },
   updateDataQualityRuleset: {
     iam: {
       actions: ["glue:UpdateDataQualityRuleset"],
@@ -1709,6 +1812,8 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  updateGlossary: { iam: { actions: ["glue:UpdateGlossary"] } },
+  updateGlossaryTerm: { iam: { actions: ["glue:UpdateGlossaryTerm"] } },
   updateGlueIdentityCenterConfiguration: {
     iam: { actions: ["glue:UpdateGlueIdentityCenterConfiguration"] },
   },
@@ -1806,6 +1911,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  updateSystemTable: { iam: { actions: ["glue:UpdateSystemTable"] } },
   updateTable: {
     iam: {
       actions: ["glue:PassConnection", "iam:PassRole", "glue:UpdateTable"],

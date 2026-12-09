@@ -4,7 +4,7 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
-import { UnknownDokployError } from "../errors.ts";
+import { DokployServiceErrors } from "../errors.ts";
 import { DokployProtocol, type DokployOpError, type DokployOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
@@ -131,6 +131,15 @@ export interface GetApplicationRequest {
   applicationId: string;
 }
 export type GetApplicationResponse = unknown;
+export interface GetApplicationHighAvailabilityReplicasRequest {
+  applicationId: string;
+}
+export type GetApplicationHighAvailabilityReplicasResponse = unknown;
+export interface GetApplicationHighAvailabilityStatusRequest {
+  applicationId: string;
+  workersOnly?: boolean | undefined;
+}
+export type GetApplicationHighAvailabilityStatusResponse = unknown;
 export interface KillApplicationBuildRequest {
   applicationId: string;
 }
@@ -146,6 +155,7 @@ export interface MoveApplicationRequest {
 export type MoveApplicationResponse = unknown;
 export interface ReadApplicationAppMonitoringRequest {
   appName: string;
+  serviceId?: string | undefined;
 }
 export type ReadApplicationAppMonitoringResponse = unknown;
 export interface ReadApplicationLogsRequest {
@@ -159,6 +169,10 @@ export interface ReadApplicationTraefikConfigRequest {
   applicationId: string;
 }
 export type ReadApplicationTraefikConfigResponse = unknown;
+export interface RebalanceApplicationHighAvailabilityRequest {
+  applicationId: string;
+}
+export type RebalanceApplicationHighAvailabilityResponse = unknown;
 export interface RedeployApplicationRequest {
   applicationId: string;
   title?: string | undefined;
@@ -287,6 +301,12 @@ export interface SearchApplicationRequest {
   offset?: number | undefined;
 }
 export type SearchApplicationResponse = unknown;
+export interface SetApplicationHighAvailabilityRequest {
+  applicationId: string;
+  enabled: boolean;
+  workersOnly?: boolean | undefined;
+}
+export type SetApplicationHighAvailabilityResponse = unknown;
 export interface StartApplicationRequest {
   applicationId: string;
 }
@@ -389,6 +409,13 @@ export interface UpdateApplicationRequestEndpointSpecSwarm {
   Mode?: string | undefined;
   Ports?: UpdateApplicationRequestEndpointSpecSwarmPortsList | undefined;
 }
+export type UpdateApplicationRequestLogDriverSwarmOptionsMap = {
+  [key: string]: string | undefined;
+};
+export interface UpdateApplicationRequestLogDriverSwarm {
+  Name?: string | undefined;
+  Options?: UpdateApplicationRequestLogDriverSwarmOptionsMap | undefined;
+}
 export interface UpdateApplicationRequestUlimitsSwarmItem {
   Name: string;
   Soft: number;
@@ -435,6 +462,7 @@ export interface UpdateApplicationRequest {
   memoryLimit?: string | null | undefined;
   cpuReservation?: string | null | undefined;
   cpuLimit?: string | null | undefined;
+  shmSize?: string | null | undefined;
   title?: string | null | undefined;
   enabled?: boolean | null | undefined;
   subtitle?: string | null | undefined;
@@ -488,6 +516,7 @@ export interface UpdateApplicationRequest {
   networkSwarm?: UpdateApplicationRequestNetworkSwarmList | null | undefined;
   stopGracePeriodSwarm?: number | null | undefined;
   endpointSpecSwarm?: UpdateApplicationRequestEndpointSpecSwarm | null | undefined;
+  logDriverSwarm?: UpdateApplicationRequestLogDriverSwarm | null | undefined;
   ulimitsSwarm?: UpdateApplicationRequestUlimitsSwarmList | null | undefined;
   replicas?: number | undefined;
   applicationStatus?: UpdateApplicationRequestApplicationStatus | (string & {}) | undefined;
@@ -562,7 +591,8 @@ export const cancelApplicationDeployment: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(704, __c22, 0) as any as S.Schema<CancelApplicationDeploymentRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<CancelApplicationDeploymentResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -576,9 +606,10 @@ export const cleanApplicationQueues: API.OperationMethod<
   CleanApplicationQueuesError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<CleanApplicationQueuesRequest>,
+  input: __S(1056, __c33, 0) as any as S.Schema<CleanApplicationQueuesRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<CleanApplicationQueuesResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -592,9 +623,10 @@ export const clearApplicationDeployments: API.OperationMethod<
   ClearApplicationDeploymentsError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<ClearApplicationDeploymentsRequest>,
+  input: __S(1088, __c34, 0) as any as S.Schema<ClearApplicationDeploymentsRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<ClearApplicationDeploymentsResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -608,9 +640,10 @@ export const createApplication: API.OperationMethod<
   CreateApplicationError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<CreateApplicationRequest>,
+  input: __S(1120, __c35, 0) as any as S.Schema<CreateApplicationRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<CreateApplicationResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -624,9 +657,10 @@ export const deleteApplication: API.OperationMethod<
   DeleteApplicationError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<DeleteApplicationRequest>,
+  input: __S(1152, __c36, 0) as any as S.Schema<DeleteApplicationRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<DeleteApplicationResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -640,9 +674,10 @@ export const deployApplication: API.OperationMethod<
   DeployApplicationError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<DeployApplicationRequest>,
+  input: __S(1184, __c37, 0) as any as S.Schema<DeployApplicationRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<DeployApplicationResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -656,9 +691,10 @@ export const deployApplicationNginxQuickstart: API.OperationMethod<
   DeployApplicationNginxQuickstartError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<DeployApplicationNginxQuickstartRequest>,
+  input: __S(1216, __c38, 0) as any as S.Schema<DeployApplicationNginxQuickstartRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<DeployApplicationNginxQuickstartResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -674,7 +710,8 @@ export const disconnectApplicationGitProvider: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c1, 0) as any as S.Schema<DisconnectApplicationGitProviderRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<DisconnectApplicationGitProviderResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -690,7 +727,8 @@ export const dropApplicationDeployment: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<DropApplicationDeploymentRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<DropApplicationDeploymentResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -706,11 +744,54 @@ export const getApplication: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c3, 0) as any as S.Schema<GetApplicationRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<GetApplicationResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownDokployError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetApplication",
+}));
+
+export type GetApplicationHighAvailabilityReplicasError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | DokployOpError;
+export const getApplicationHighAvailabilityReplicas: API.OperationMethod<
+  GetApplicationHighAvailabilityReplicasRequest,
+  GetApplicationHighAvailabilityReplicasResponse,
+  GetApplicationHighAvailabilityReplicasError,
+  DokployOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(128, __c4, 0) as any as S.Schema<GetApplicationHighAvailabilityReplicasRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<GetApplicationHighAvailabilityReplicasResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: DokployServiceErrors,
+  protocol: DokployProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetApplicationHighAvailabilityReplicas",
+}));
+
+export type GetApplicationHighAvailabilityStatusError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | DokployOpError;
+export const getApplicationHighAvailabilityStatus: API.OperationMethod<
+  GetApplicationHighAvailabilityStatusRequest,
+  GetApplicationHighAvailabilityStatusResponse,
+  GetApplicationHighAvailabilityStatusError,
+  DokployOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(160, __c5, 0) as any as S.Schema<GetApplicationHighAvailabilityStatusRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<GetApplicationHighAvailabilityStatusResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: DokployServiceErrors,
+  protocol: DokployProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetApplicationHighAvailabilityStatus",
 }));
 
 export type KillApplicationBuildError = BadRequest | Forbidden | DokployOpError;
@@ -720,9 +801,10 @@ export const killApplicationBuild: API.OperationMethod<
   KillApplicationBuildError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<KillApplicationBuildRequest>,
+  input: __S(192, __c6, 0) as any as S.Schema<KillApplicationBuildRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<KillApplicationBuildResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -736,9 +818,10 @@ export const markApplicationRunning: API.OperationMethod<
   MarkApplicationRunningError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<MarkApplicationRunningRequest>,
+  input: __S(224, __c7, 0) as any as S.Schema<MarkApplicationRunningRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<MarkApplicationRunningResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -752,9 +835,10 @@ export const moveApplication: API.OperationMethod<
   MoveApplicationError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<MoveApplicationRequest>,
+  input: __S(256, __c8, 0) as any as S.Schema<MoveApplicationRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<MoveApplicationResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -768,9 +852,10 @@ export const readApplicationAppMonitoring: API.OperationMethod<
   ReadApplicationAppMonitoringError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<ReadApplicationAppMonitoringRequest>,
+  input: __S(288, __c9, 0) as any as S.Schema<ReadApplicationAppMonitoringRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<ReadApplicationAppMonitoringResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownDokployError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -784,9 +869,10 @@ export const readApplicationLogs: API.OperationMethod<
   ReadApplicationLogsError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<ReadApplicationLogsRequest>,
+  input: __S(320, __c10, 0) as any as S.Schema<ReadApplicationLogsRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<ReadApplicationLogsResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownDokployError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -800,13 +886,31 @@ export const readApplicationTraefikConfig: API.OperationMethod<
   ReadApplicationTraefikConfigError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<ReadApplicationTraefikConfigRequest>,
+  input: __S(352, __c11, 0) as any as S.Schema<ReadApplicationTraefikConfigRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<ReadApplicationTraefikConfigResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownDokployError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReadApplicationTraefikConfig",
+}));
+
+export type RebalanceApplicationHighAvailabilityError = BadRequest | Forbidden | DokployOpError;
+export const rebalanceApplicationHighAvailability: API.OperationMethod<
+  RebalanceApplicationHighAvailabilityRequest,
+  RebalanceApplicationHighAvailabilityResponse,
+  RebalanceApplicationHighAvailabilityError,
+  DokployOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(384, __c12, 0) as any as S.Schema<RebalanceApplicationHighAvailabilityRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<RebalanceApplicationHighAvailabilityResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
+  protocol: DokployProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RebalanceApplicationHighAvailability",
 }));
 
 export type RedeployApplicationError = BadRequest | Forbidden | DokployOpError;
@@ -816,9 +920,10 @@ export const redeployApplication: API.OperationMethod<
   RedeployApplicationError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<RedeployApplicationRequest>,
+  input: __S(416, __c13, 0) as any as S.Schema<RedeployApplicationRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<RedeployApplicationResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -832,9 +937,10 @@ export const refreshApplicationToken: API.OperationMethod<
   RefreshApplicationTokenError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<RefreshApplicationTokenRequest>,
+  input: __S(448, __c14, 0) as any as S.Schema<RefreshApplicationTokenRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<RefreshApplicationTokenResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -848,9 +954,10 @@ export const reloadApplication: API.OperationMethod<
   ReloadApplicationError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<ReloadApplicationRequest>,
+  input: __S(480, __c15, 0) as any as S.Schema<ReloadApplicationRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<ReloadApplicationResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -864,9 +971,10 @@ export const saveApplicationBitbucketProvider: API.OperationMethod<
   SaveApplicationBitbucketProviderError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<SaveApplicationBitbucketProviderRequest>,
+  input: __S(512, __c16, 0) as any as S.Schema<SaveApplicationBitbucketProviderRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<SaveApplicationBitbucketProviderResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -880,9 +988,10 @@ export const saveApplicationBuildType: API.OperationMethod<
   SaveApplicationBuildTypeError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<SaveApplicationBuildTypeRequest>,
+  input: __S(576, __c18, 0) as any as S.Schema<SaveApplicationBuildTypeRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<SaveApplicationBuildTypeResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -896,9 +1005,10 @@ export const saveApplicationDockerProvider: API.OperationMethod<
   SaveApplicationDockerProviderError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<SaveApplicationDockerProviderRequest>,
+  input: __S(608, __c19, 0) as any as S.Schema<SaveApplicationDockerProviderRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<SaveApplicationDockerProviderResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -912,9 +1022,10 @@ export const saveApplicationEnvironment: API.OperationMethod<
   SaveApplicationEnvironmentError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<SaveApplicationEnvironmentRequest>,
+  input: __S(640, __c20, 0) as any as S.Schema<SaveApplicationEnvironmentRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<SaveApplicationEnvironmentResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -928,9 +1039,10 @@ export const saveApplicationGiteaProvider: API.OperationMethod<
   SaveApplicationGiteaProviderError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<SaveApplicationGiteaProviderRequest>,
+  input: __S(672, __c21, 0) as any as S.Schema<SaveApplicationGiteaProviderRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<SaveApplicationGiteaProviderResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -944,9 +1056,10 @@ export const saveApplicationGithubProvider: API.OperationMethod<
   SaveApplicationGithubProviderError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<SaveApplicationGithubProviderRequest>,
+  input: __S(768, __c24, 0) as any as S.Schema<SaveApplicationGithubProviderRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<SaveApplicationGithubProviderResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -960,9 +1073,10 @@ export const saveApplicationGitlabProvider: API.OperationMethod<
   SaveApplicationGitlabProviderError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<SaveApplicationGitlabProviderRequest>,
+  input: __S(800, __c25, 0) as any as S.Schema<SaveApplicationGitlabProviderRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<SaveApplicationGitlabProviderResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -976,9 +1090,10 @@ export const saveApplicationGitProvider: API.OperationMethod<
   SaveApplicationGitProviderError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<SaveApplicationGitProviderRequest>,
+  input: __S(832, __c26, 0) as any as S.Schema<SaveApplicationGitProviderRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<SaveApplicationGitProviderResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -992,13 +1107,31 @@ export const searchApplication: API.OperationMethod<
   SearchApplicationError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<SearchApplicationRequest>,
+  input: __S(864, __c27, 0) as any as S.Schema<SearchApplicationRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<SearchApplicationResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownDokployError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchApplication",
+}));
+
+export type SetApplicationHighAvailabilityError = BadRequest | Forbidden | DokployOpError;
+export const setApplicationHighAvailability: API.OperationMethod<
+  SetApplicationHighAvailabilityRequest,
+  SetApplicationHighAvailabilityResponse,
+  SetApplicationHighAvailabilityError,
+  DokployOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(896, __c28, 0) as any as S.Schema<SetApplicationHighAvailabilityRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<SetApplicationHighAvailabilityResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
+  protocol: DokployProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SetApplicationHighAvailability",
 }));
 
 export type StartApplicationError = BadRequest | Forbidden | DokployOpError;
@@ -1008,9 +1141,10 @@ export const startApplication: API.OperationMethod<
   StartApplicationError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<StartApplicationRequest>,
+  input: __S(928, __c29, 0) as any as S.Schema<StartApplicationRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<StartApplicationResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1024,9 +1158,10 @@ export const stopApplication: API.OperationMethod<
   StopApplicationError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<StopApplicationRequest>,
+  input: __S(960, __c30, 0) as any as S.Schema<StopApplicationRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<StopApplicationResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1040,9 +1175,10 @@ export const updateApplication: API.OperationMethod<
   UpdateApplicationError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(884, __c27, 20) as any as S.Schema<UpdateApplicationRequest>,
+  input: __S(1013, __c31, 21) as any as S.Schema<UpdateApplicationRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<UpdateApplicationResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1056,9 +1192,10 @@ export const updateApplicationTraefikConfig: API.OperationMethod<
   UpdateApplicationTraefikConfigError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<UpdateApplicationTraefikConfigRequest>,
+  input: __S(1024, __c32, 0) as any as S.Schema<UpdateApplicationTraefikConfigRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<UpdateApplicationTraefikConfigResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1130,12 +1267,33 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          applicationId: S.String.pipe(T.Query()),
+        }).pipe(T.Http({ method: "GET", uri: "/application.highAvailabilityReplicas", code: 200 })),
+      ).annotate({ identifier: "GetApplicationHighAvailabilityReplicasRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          applicationId: S.String.pipe(T.Query()),
+          workersOnly: S.optional(S.Boolean.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/application.highAvailabilityStatus", code: 200 })),
+      ).annotate({ identifier: "GetApplicationHighAvailabilityStatusRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           applicationId: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/application.killBuild", code: 200 })),
       ).annotate({ identifier: "KillApplicationBuildRequest" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1145,7 +1303,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "MarkApplicationRunningRequest" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1156,17 +1314,18 @@ function __c6(j: number): any {
       ).annotate({ identifier: "MoveApplicationRequest" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           appName: S.String.pipe(T.Query()),
+          serviceId: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/application.readAppMonitoring", code: 200 })),
       ).annotate({ identifier: "ReadApplicationAppMonitoringRequest" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1179,7 +1338,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "ReadApplicationLogsRequest" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1189,7 +1348,19 @@ function __c9(j: number): any {
       ).annotate({ identifier: "ReadApplicationTraefikConfigRequest" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          applicationId: S.String,
+        }).pipe(
+          T.Http({ method: "POST", uri: "/application.rebalanceHighAvailability", code: 200 }),
+        ),
+      ).annotate({ identifier: "RebalanceApplicationHighAvailabilityRequest" });
+  }
+}
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1201,7 +1372,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "RedeployApplicationRequest" });
   }
 }
-function __c11(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1211,7 +1382,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "RefreshApplicationTokenRequest" });
   }
 }
-function __c12(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1222,7 +1393,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "ReloadApplicationRequest" });
   }
 }
-function __c13(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1235,18 +1406,18 @@ function __c13(j: number): any {
           applicationId: S.String,
           bitbucketBranch: S.String,
           enableSubmodules: S.optional(S.Boolean),
-          watchPaths: S.optional(S.NullOr(__S(448, __c14, 0))),
+          watchPaths: S.optional(S.NullOr(__S(544, __c17, 0))),
         }).pipe(T.Http({ method: "POST", uri: "/application.saveBitbucketProvider", code: 200 })),
       ).annotate({ identifier: "SaveApplicationBitbucketProviderRequest" });
   }
 }
-function __c14(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c15(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1264,7 +1435,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "SaveApplicationBuildTypeRequest" });
   }
 }
-function __c16(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1278,7 +1449,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "SaveApplicationDockerProviderRequest" });
   }
 }
-function __c17(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1292,7 +1463,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "SaveApplicationEnvironmentRequest" });
   }
 }
-function __c18(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1304,62 +1475,9 @@ function __c18(j: number): any {
           giteaId: S.NullOr(S.String),
           giteaBranch: S.String,
           enableSubmodules: S.optional(S.Boolean),
-          watchPaths: S.optional(S.NullOr(__S(448, __c14, 0))),
+          watchPaths: S.optional(S.NullOr(__S(544, __c17, 0))),
         }).pipe(T.Http({ method: "POST", uri: "/application.saveGiteaProvider", code: 200 })),
       ).annotate({ identifier: "SaveApplicationGiteaProviderRequest" });
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          applicationId: S.String,
-          repository: S.NullOr(S.String),
-          owner: S.NullOr(S.String),
-          buildPath: S.NullOr(S.String),
-          githubId: S.NullOr(S.String),
-          branch: S.String,
-          triggerType: S.String,
-          enableSubmodules: S.optional(S.Boolean),
-          watchPaths: S.optional(S.NullOr(__S(448, __c14, 0))),
-        }).pipe(T.Http({ method: "POST", uri: "/application.saveGithubProvider", code: 200 })),
-      ).annotate({ identifier: "SaveApplicationGithubProviderRequest" });
-  }
-}
-function __c20(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          applicationId: S.String,
-          gitlabBuildPath: S.NullOr(S.String),
-          gitlabOwner: S.NullOr(S.String),
-          gitlabRepository: S.NullOr(S.String),
-          gitlabId: S.NullOr(S.String),
-          gitlabProjectId: S.NullOr(S.Number),
-          gitlabPathNamespace: S.NullOr(S.String),
-          gitlabBranch: S.String,
-          enableSubmodules: S.optional(S.Boolean),
-          watchPaths: S.optional(S.NullOr(__S(448, __c14, 0))),
-        }).pipe(T.Http({ method: "POST", uri: "/application.saveGitlabProvider", code: 200 })),
-      ).annotate({ identifier: "SaveApplicationGitlabProviderRequest" });
-  }
-}
-function __c21(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          applicationId: S.String,
-          customGitBuildPath: S.NullOr(S.String),
-          customGitUrl: S.NullOr(S.String),
-          watchPaths: S.NullOr(__S(448, __c14, 0)),
-          enableSubmodules: S.optional(S.Boolean),
-          customGitBranch: S.String,
-          customGitSSHKeyId: S.optional(S.NullOr(S.String)),
-        }).pipe(T.Http({ method: "POST", uri: "/application.saveGitProvider", code: 200 })),
-      ).annotate({ identifier: "SaveApplicationGitProviderRequest" });
   }
 }
 function __c22(j: number): any {
@@ -1385,6 +1503,59 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          applicationId: S.String,
+          repository: S.NullOr(S.String),
+          owner: S.NullOr(S.String),
+          buildPath: S.NullOr(S.String),
+          githubId: S.NullOr(S.String),
+          branch: S.String,
+          triggerType: S.String,
+          enableSubmodules: S.optional(S.Boolean),
+          watchPaths: S.optional(S.NullOr(__S(544, __c17, 0))),
+        }).pipe(T.Http({ method: "POST", uri: "/application.saveGithubProvider", code: 200 })),
+      ).annotate({ identifier: "SaveApplicationGithubProviderRequest" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          applicationId: S.String,
+          gitlabBuildPath: S.NullOr(S.String),
+          gitlabOwner: S.NullOr(S.String),
+          gitlabRepository: S.NullOr(S.String),
+          gitlabId: S.NullOr(S.String),
+          gitlabProjectId: S.NullOr(S.Number),
+          gitlabPathNamespace: S.NullOr(S.String),
+          gitlabBranch: S.String,
+          enableSubmodules: S.optional(S.Boolean),
+          watchPaths: S.optional(S.NullOr(__S(544, __c17, 0))),
+        }).pipe(T.Http({ method: "POST", uri: "/application.saveGitlabProvider", code: 200 })),
+      ).annotate({ identifier: "SaveApplicationGitlabProviderRequest" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          applicationId: S.String,
+          customGitBuildPath: S.NullOr(S.String),
+          customGitUrl: S.NullOr(S.String),
+          watchPaths: S.NullOr(__S(544, __c17, 0)),
+          enableSubmodules: S.optional(S.Boolean),
+          customGitBranch: S.String,
+          customGitSSHKeyId: S.optional(S.NullOr(S.String)),
+        }).pipe(T.Http({ method: "POST", uri: "/application.saveGitProvider", code: 200 })),
+      ).annotate({ identifier: "SaveApplicationGitProviderRequest" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           q: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
           appName: S.optional(S.String.pipe(T.Query())),
@@ -1400,7 +1571,19 @@ function __c24(j: number): any {
       ).annotate({ identifier: "SearchApplicationRequest" });
   }
 }
-function __c25(j: number): any {
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          applicationId: S.String,
+          enabled: S.Boolean,
+          workersOnly: S.optional(S.Boolean),
+        }).pipe(T.Http({ method: "POST", uri: "/application.setHighAvailability", code: 200 })),
+      ).annotate({ identifier: "SetApplicationHighAvailabilityRequest" });
+  }
+}
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1410,7 +1593,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "StartApplicationRequest" });
   }
 }
-function __c26(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1420,12 +1603,12 @@ function __c26(j: number): any {
       ).annotate({ identifier: "StopApplicationRequest" });
   }
 }
-function __c27(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Test: S.optional(__S(448, __c14, 0)),
+          Test: S.optional(__S(544, __c17, 0)),
           Interval: S.optional(S.Number),
           Timeout: S.optional(S.Number),
           StartPeriod: S.optional(S.Number),
@@ -1450,11 +1633,11 @@ function __c27(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Spread: __S(866, __c27, 2),
+          Spread: __S(994, __c31, 2),
         }),
       ).annotate({ identifier: "UpdateApplicationRequestPlacementSwarmPreferencesItem" });
     case 4:
-      return S.Array(__S(867, __c27, 3));
+      return S.Array(__S(995, __c31, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -1463,14 +1646,14 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "UpdateApplicationRequestPlacementSwarmPlatformsItem" });
     case 6:
-      return S.Array(__S(869, __c27, 5));
+      return S.Array(__S(997, __c31, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          Constraints: S.optional(__S(448, __c14, 0)),
-          Preferences: S.optional(__S(868, __c27, 4)),
+          Constraints: S.optional(__S(544, __c17, 0)),
+          Preferences: S.optional(__S(996, __c31, 4)),
           MaxReplicas: S.optional(S.Number),
-          Platforms: S.optional(__S(870, __c27, 6)),
+          Platforms: S.optional(__S(998, __c31, 6)),
         }),
       ).annotate({ identifier: "UpdateApplicationRequestPlacementSwarm" });
     case 8:
@@ -1500,9 +1683,9 @@ function __c27(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          Replicated: S.optional(__S(873, __c27, 9)),
+          Replicated: S.optional(__S(1001, __c31, 9)),
           Global: S.optional(S.Unknown),
-          ReplicatedJob: S.optional(__S(874, __c27, 10)),
+          ReplicatedJob: S.optional(__S(1002, __c31, 10)),
           GlobalJob: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "UpdateApplicationRequestModeSwarm" });
@@ -1512,12 +1695,12 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Target: S.optional(S.String),
-          Aliases: S.optional(__S(448, __c14, 0)),
-          DriverOpts: S.optional(__S(876, __c27, 12)),
+          Aliases: S.optional(__S(544, __c17, 0)),
+          DriverOpts: S.optional(__S(1004, __c31, 12)),
         }),
       ).annotate({ identifier: "UpdateApplicationRequestNetworkSwarmItem" });
     case 14:
-      return S.Array(__S(877, __c27, 13));
+      return S.Array(__S(1005, __c31, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
@@ -1528,15 +1711,22 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "UpdateApplicationRequestEndpointSpecSwarmPortsItem" });
     case 16:
-      return S.Array(__S(879, __c27, 15));
+      return S.Array(__S(1007, __c31, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
           Mode: S.optional(S.String),
-          Ports: S.optional(__S(880, __c27, 16)),
+          Ports: S.optional(__S(1008, __c31, 16)),
         }),
       ).annotate({ identifier: "UpdateApplicationRequestEndpointSpecSwarm" });
     case 18:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.optional(S.String),
+          Options: S.optional(__S(1004, __c31, 12)),
+        }),
+      ).annotate({ identifier: "UpdateApplicationRequestLogDriverSwarm" });
+    case 19:
       return S.suspend(() =>
         S.Struct({
           Name: S.String,
@@ -1544,9 +1734,9 @@ function __c27(j: number): any {
           Hard: S.Number,
         }),
       ).annotate({ identifier: "UpdateApplicationRequestUlimitsSwarmItem" });
-    case 19:
-      return S.Array(__S(882, __c27, 18));
     case 20:
+      return S.Array(__S(1011, __c31, 19));
+    case 21:
       return S.suspend(() =>
         S.Struct({
           applicationId: S.String,
@@ -1555,10 +1745,10 @@ function __c27(j: number): any {
           description: S.optional(S.NullOr(S.String)),
           env: S.optional(S.NullOr(S.String)),
           previewEnv: S.optional(S.NullOr(S.String)),
-          watchPaths: S.optional(S.NullOr(__S(448, __c14, 0))),
+          watchPaths: S.optional(S.NullOr(__S(544, __c17, 0))),
           previewBuildArgs: S.optional(S.NullOr(S.String)),
           previewBuildSecrets: S.optional(S.NullOr(S.String)),
-          previewLabels: S.optional(S.NullOr(__S(448, __c14, 0))),
+          previewLabels: S.optional(S.NullOr(__S(544, __c17, 0))),
           previewWildcard: S.optional(S.NullOr(S.String)),
           previewPort: S.optional(S.NullOr(S.Number)),
           previewHttps: S.optional(S.Boolean),
@@ -1575,11 +1765,12 @@ function __c27(j: number): any {
           memoryLimit: S.optional(S.NullOr(S.String)),
           cpuReservation: S.optional(S.NullOr(S.String)),
           cpuLimit: S.optional(S.NullOr(S.String)),
+          shmSize: S.optional(S.NullOr(S.String)),
           title: S.optional(S.NullOr(S.String)),
           enabled: S.optional(S.NullOr(S.Boolean)),
           subtitle: S.optional(S.NullOr(S.String)),
           command: S.optional(S.NullOr(S.String)),
-          args: S.optional(S.NullOr(__S(448, __c14, 0))),
+          args: S.optional(S.NullOr(__S(544, __c17, 0))),
           icon: S.optional(S.NullOr(S.String)),
           refreshToken: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           sourceType: S.optional(S.String),
@@ -1618,17 +1809,18 @@ function __c27(j: number): any {
           dockerContextPath: S.optional(S.NullOr(S.String)),
           dockerBuildStage: S.optional(S.NullOr(S.String)),
           dropBuildPath: S.optional(S.NullOr(S.String)),
-          healthCheckSwarm: S.optional(S.NullOr(__S(864, __c27, 0))),
-          restartPolicySwarm: S.optional(S.NullOr(__S(865, __c27, 1))),
-          placementSwarm: S.optional(S.NullOr(__S(871, __c27, 7))),
-          updateConfigSwarm: S.optional(S.NullOr(__S(872, __c27, 8))),
-          rollbackConfigSwarm: S.optional(S.NullOr(__S(872, __c27, 8))),
-          modeSwarm: S.optional(S.NullOr(__S(875, __c27, 11))),
-          labelsSwarm: S.optional(S.NullOr(__S(876, __c27, 12))),
-          networkSwarm: S.optional(S.NullOr(__S(878, __c27, 14))),
+          healthCheckSwarm: S.optional(S.NullOr(__S(992, __c31, 0))),
+          restartPolicySwarm: S.optional(S.NullOr(__S(993, __c31, 1))),
+          placementSwarm: S.optional(S.NullOr(__S(999, __c31, 7))),
+          updateConfigSwarm: S.optional(S.NullOr(__S(1000, __c31, 8))),
+          rollbackConfigSwarm: S.optional(S.NullOr(__S(1000, __c31, 8))),
+          modeSwarm: S.optional(S.NullOr(__S(1003, __c31, 11))),
+          labelsSwarm: S.optional(S.NullOr(__S(1004, __c31, 12))),
+          networkSwarm: S.optional(S.NullOr(__S(1006, __c31, 14))),
           stopGracePeriodSwarm: S.optional(S.NullOr(S.Number)),
-          endpointSpecSwarm: S.optional(S.NullOr(__S(881, __c27, 17))),
-          ulimitsSwarm: S.optional(S.NullOr(__S(883, __c27, 19))),
+          endpointSpecSwarm: S.optional(S.NullOr(__S(1009, __c31, 17))),
+          logDriverSwarm: S.optional(S.NullOr(__S(1010, __c31, 18))),
+          ulimitsSwarm: S.optional(S.NullOr(__S(1012, __c31, 20))),
           replicas: S.optional(S.Number),
           applicationStatus: S.optional(S.String),
           buildType: S.optional(S.String),
@@ -1646,13 +1838,13 @@ function __c27(j: number): any {
           bitbucketId: S.optional(S.NullOr(S.String)),
           buildServerId: S.optional(S.NullOr(S.String)),
           buildRegistryId: S.optional(S.NullOr(S.String)),
-          networkIds: S.optional(S.NullOr(__S(448, __c14, 0))),
+          networkIds: S.optional(S.NullOr(__S(544, __c17, 0))),
           detachDokployNetwork: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/application.update", code: 200 })),
       ).annotate({ identifier: "UpdateApplicationRequest" });
   }
 }
-function __c28(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1663,7 +1855,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "UpdateApplicationTraefikConfigRequest" });
   }
 }
-function __c29(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1673,7 +1865,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "CleanApplicationQueuesRequest" });
   }
 }
-function __c30(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1683,7 +1875,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "ClearApplicationDeploymentsRequest" });
   }
 }
-function __c31(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1698,7 +1890,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "CreateApplicationRequest" });
   }
 }
-function __c32(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1708,7 +1900,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "DeleteApplicationRequest" });
   }
 }
-function __c33(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1720,7 +1912,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "DeployApplicationRequest" });
   }
 }
-function __c34(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

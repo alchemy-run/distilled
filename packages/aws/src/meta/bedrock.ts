@@ -3,6 +3,16 @@ import type { OperationMeta } from "@distilled.cloud/core/api";
 
 /** What each operation needs, as data: no SDK code is loaded with it. */
 export const operations: { readonly [operation: string]: OperationMeta } = {
+  archiveProject: {
+    iam: {
+      actions: ["bedrock:ArchiveProject"],
+      resources: {
+        "bedrock:ArchiveProject": [
+          "arn:${Partition}:bedrock:${Region}:${Account}:project/${ResourceId}",
+        ],
+      },
+    },
+  },
   batchDeleteAdvancedPromptOptimizationJob: {
     iam: {
       actions: ["bedrock:BatchDeleteAdvancedPromptOptimizationJob"],
@@ -114,12 +124,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   createEvaluationJob: {
     iam: {
-      actions: [
-        "bedrock:CallWithBearerToken",
-        "bedrock:CreateEvaluationJob",
-        "iam:PassRole",
-        "bedrock:TagResource",
-      ],
+      actions: ["bedrock:CreateEvaluationJob", "iam:PassRole", "bedrock:TagResource"],
       resources: {
         "bedrock:CreateEvaluationJob": [
           "arn:${Partition}:bedrock:${Region}:${Account}:custom-model/${ResourceId}",
@@ -235,6 +240,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "bedrock:TagResource": "tags" },
     },
   },
+  createProject: {
+    iam: {
+      actions: ["bedrock:CallWithBearerToken", "bedrock:CreateProject", "bedrock:TagResource"],
+      resources: {
+        "bedrock:CreateProject": [
+          "arn:${Partition}:bedrock:${Region}:${Account}:project/${ResourceId}",
+        ],
+      },
+      conditional: { "bedrock:TagResource": "tags" },
+    },
+  },
   createPromptRouter: {
     iam: {
       actions: ["bedrock:CallWithBearerToken", "bedrock:CreatePromptRouter", "bedrock:TagResource"],
@@ -263,6 +279,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
       conditional: { "bedrock:TagResource": "tags" },
     },
+  },
+  deleteAccountDataRetentionStorage: {
+    iam: { actions: ["bedrock:DeleteAccountDataRetentionStorage"] },
   },
   deleteAutomatedReasoningPolicy: {
     iam: {
@@ -362,6 +381,19 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   deleteModelInvocationLoggingConfiguration: {
     iam: { actions: ["bedrock:DeleteModelInvocationLoggingConfiguration"] },
   },
+  deleteOrganizationDataRetentionStorage: {
+    iam: { actions: ["bedrock:DeleteOrganizationDataRetentionStorage"] },
+  },
+  deleteProjectDataRetentionStorage: {
+    iam: {
+      actions: ["bedrock:DeleteProjectDataRetentionStorage"],
+      resources: {
+        "bedrock:DeleteProjectDataRetentionStorage": [
+          "arn:${Partition}:bedrock:${Region}:${Account}:project/${ResourceId}",
+        ],
+      },
+    },
+  },
   deletePromptRouter: {
     iam: {
       actions: ["bedrock:CallWithBearerToken", "bedrock:DeletePromptRouter"],
@@ -408,6 +440,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   getAccountDataRetention: {
     iam: { actions: ["bedrock:CallWithBearerToken", "bedrock:GetAccountDataRetention"] },
+  },
+  getAccountDataRetentionStorage: {
+    iam: { actions: ["bedrock:CallWithBearerToken", "bedrock:GetAccountDataRetentionStorage"] },
   },
   getAdvancedPromptOptimizationJob: {
     iam: {
@@ -619,6 +654,29 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["bedrock:CallWithBearerToken", "bedrock:GetModelInvocationLoggingConfiguration"],
     },
   },
+  getOrganizationDataRetentionStorage: {
+    iam: { actions: ["bedrock:GetOrganizationDataRetentionStorage"] },
+  },
+  getProject: {
+    iam: {
+      actions: ["bedrock:CallWithBearerToken", "bedrock:GetProject"],
+      resources: {
+        "bedrock:GetProject": [
+          "arn:${Partition}:bedrock:${Region}:${Account}:project/${ResourceId}",
+        ],
+      },
+    },
+  },
+  getProjectDataRetentionStorage: {
+    iam: {
+      actions: ["bedrock:GetProjectDataRetentionStorage"],
+      resources: {
+        "bedrock:GetProjectDataRetentionStorage": [
+          "arn:${Partition}:bedrock:${Region}:${Account}:project/${ResourceId}",
+        ],
+      },
+    },
+  },
   getPromptRouter: {
     iam: {
       actions: ["bedrock:CallWithBearerToken", "bedrock:GetPromptRouter"],
@@ -641,6 +699,38 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   getResourcePolicy: { iam: { actions: ["bedrock:GetResourcePolicy"] } },
+  getTrustedAccessProgram: { iam: { actions: ["bedrock:GetTrustedAccessProgram"] } },
+  getTrustedAccessProgramAccountEnrollment: {
+    iam: {
+      actions: ["bedrock:GetTrustedAccessProgramAccountEnrollment"],
+      resources: {
+        "bedrock:GetTrustedAccessProgramAccountEnrollment": [
+          "arn:${Partition}:bedrock::aws:trusted-access-program/${ProgramId}",
+        ],
+      },
+    },
+  },
+  getTrustedAccessProgramOrganizationEnrollment: {
+    iam: {
+      actions: ["bedrock:GetTrustedAccessProgramOrganizationEnrollment"],
+      resources: {
+        "bedrock:GetTrustedAccessProgramOrganizationEnrollment": [
+          "arn:${Partition}:bedrock::aws:trusted-access-program/${ProgramId}",
+        ],
+      },
+    },
+  },
+  getTrustedAccessProgramProjectEnrollment: {
+    iam: {
+      actions: ["bedrock:GetTrustedAccessProgramProjectEnrollment"],
+      resources: {
+        "bedrock:GetTrustedAccessProgramProjectEnrollment": [
+          "arn:${Partition}:bedrock:${Region}:${Account}:project/${ResourceId}",
+          "arn:${Partition}:bedrock::aws:trusted-access-program/${ProgramId}",
+        ],
+      },
+    },
+  },
   getUseCaseForModelAccess: {
     iam: { actions: ["bedrock:CallWithBearerToken", "bedrock:GetUseCaseForModelAccess"] },
   },
@@ -672,7 +762,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   listAutomatedReasoningPolicyTestResults: {
     iam: {
-      actions: ["bedrock:CallWithBearerToken", "bedrock:ListAutomatedReasoningPolicyTestResults"],
+      actions: ["bedrock:ListAutomatedReasoningPolicyTestResults"],
       resources: {
         "bedrock:ListAutomatedReasoningPolicyTestResults": [
           "arn:${Partition}:bedrock:${Region}:${Account}:automated-reasoning-policy/${AutomatedReasoningPolicyId}",
@@ -699,7 +789,15 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   listGuardrails: { iam: { actions: ["bedrock:CallWithBearerToken", "bedrock:ListGuardrails"] } },
   listImportedModels: { iam: { actions: ["bedrock:ListImportedModels"] } },
   listInferenceProfiles: {
-    iam: { actions: ["bedrock:CallWithBearerToken", "bedrock:ListInferenceProfiles"] },
+    iam: {
+      actions: ["bedrock:CallWithBearerToken", "bedrock:ListInferenceProfiles"],
+      resources: {
+        "bedrock:ListInferenceProfiles": [
+          "arn:${Partition}:bedrock:${Region}:${Account}:application-inference-profile/${ResourceId}",
+          "arn:${Partition}:bedrock:${Region}:${Account}:inference-profile/${ResourceId}",
+        ],
+      },
+    },
   },
   listMarketplaceModelEndpoints: {
     iam: { actions: ["bedrock:CallWithBearerToken", "bedrock:ListMarketplaceModelEndpoints"] },
@@ -711,8 +809,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     iam: { actions: ["bedrock:CallWithBearerToken", "bedrock:ListModelCustomizationJobs"] },
   },
   listModelImportJobs: { iam: { actions: ["bedrock:ListModelImportJobs"] } },
-  listModelInvocationJobs: {
-    iam: { actions: ["bedrock:CallWithBearerToken", "bedrock:ListModelInvocationJobs"] },
+  listModelInvocationJobs: { iam: { actions: ["bedrock:ListModelInvocationJobs"] } },
+  listProjects: {
+    iam: {
+      actions: ["bedrock:ListProjects"],
+      resources: {
+        "bedrock:ListProjects": [
+          "arn:${Partition}:bedrock:${Region}:${Account}:project/${ResourceId}",
+        ],
+      },
+    },
   },
   listPromptRouters: {
     iam: { actions: ["bedrock:CallWithBearerToken", "bedrock:ListPromptRouters"] },
@@ -728,6 +834,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
           "arn:${Partition}:bedrock:${Region}:${Account}:advanced-prompt-optimization-job/${ResourceId}",
           "arn:${Partition}:bedrock:${Region}:${Account}:agent/${AgentId}",
           "arn:${Partition}:bedrock:${Region}:${Account}:agent-alias/${AgentId}/${AgentAliasId}",
+          "arn:${Partition}:bedrock:${Region}:${Account}:project/${ProjectId}/anthropic-agent/${AgentId}",
+          "arn:${Partition}:bedrock:${Region}:${Account}:project/${ProjectId}/anthropic-memory-store/${MemoryStoreId}",
+          "arn:${Partition}:bedrock:${Region}:${Account}:project/${ProjectId}/anthropic-session/${SessionId}",
           "arn:${Partition}:bedrock:${Region}:${Account}:application-inference-profile/${ResourceId}",
           "arn:${Partition}:bedrock:${Region}:${Account}:async-invoke/${ResourceId}",
           "arn:${Partition}:bedrock:${Region}:${Account}:automated-reasoning-policy/${AutomatedReasoningPolicyId}",
@@ -751,19 +860,25 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
           "arn:${Partition}:bedrock:${Region}:${Account}:model-evaluation-job/${ResourceId}",
           "arn:${Partition}:bedrock:${Region}:${Account}:model-import-job/${ResourceId}",
           "arn:${Partition}:bedrock:${Region}:${Account}:model-invocation-job/${JobIdentifier}",
+          "arn:${Partition}:bedrock:${Region}:${Account}:project/${ResourceId}",
           "arn:${Partition}:bedrock:${Region}:${Account}:prompt/${PromptId}",
           "arn:${Partition}:bedrock:${Region}:${Account}:prompt-router/${ResourceId}",
           "arn:${Partition}:bedrock:${Region}:${Account}:prompt/${PromptId}:${PromptVersion}",
           "arn:${Partition}:bedrock:${Region}:${Account}:provisioned-model/${ResourceId}",
           "arn:${Partition}:bedrock:${Region}:${Account}:retrieval-instruction/${RetrievalInstructionId}",
           "arn:${Partition}:bedrock:${Region}:${Account}:session/${SessionId}",
+          "arn:${Partition}:bedrock:${Region}:${Account}:smart-router/${ResourceId}",
         ],
       },
     },
   },
+  listTrustedAccessPrograms: {
+    iam: { actions: ["bedrock:CallWithBearerToken", "bedrock:ListTrustedAccessPrograms"] },
+  },
   putAccountDataRetention: {
     iam: { actions: ["bedrock:CallWithBearerToken", "bedrock:PutAccountDataRetention"] },
   },
+  putAccountDataRetentionStorage: { iam: { actions: ["bedrock:PutAccountDataRetentionStorage"] } },
   putEnforcedGuardrailConfiguration: {
     iam: { actions: ["bedrock:PutEnforcedGuardrailConfiguration"] },
   },
@@ -778,7 +893,51 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "iam:PassRole": "a role the request names" },
     },
   },
+  putOrganizationDataRetentionStorage: {
+    iam: { actions: ["bedrock:PutOrganizationDataRetentionStorage"] },
+  },
+  putProjectDataRetentionStorage: {
+    iam: {
+      actions: ["bedrock:PutProjectDataRetentionStorage"],
+      resources: {
+        "bedrock:PutProjectDataRetentionStorage": [
+          "arn:${Partition}:bedrock:${Region}:${Account}:project/${ResourceId}",
+        ],
+      },
+    },
+  },
   putResourcePolicy: { iam: { actions: ["bedrock:PutResourcePolicy"] } },
+  putTrustedAccessProgramAccountEnrollment: {
+    iam: {
+      actions: ["bedrock:PutTrustedAccessProgramAccountEnrollment"],
+      resources: {
+        "bedrock:PutTrustedAccessProgramAccountEnrollment": [
+          "arn:${Partition}:bedrock::aws:trusted-access-program/${ProgramId}",
+        ],
+      },
+    },
+  },
+  putTrustedAccessProgramOrganizationEnrollment: {
+    iam: {
+      actions: ["bedrock:PutTrustedAccessProgramOrganizationEnrollment"],
+      resources: {
+        "bedrock:PutTrustedAccessProgramOrganizationEnrollment": [
+          "arn:${Partition}:bedrock::aws:trusted-access-program/${ProgramId}",
+        ],
+      },
+    },
+  },
+  putTrustedAccessProgramProjectEnrollment: {
+    iam: {
+      actions: ["bedrock:PutTrustedAccessProgramProjectEnrollment"],
+      resources: {
+        "bedrock:PutTrustedAccessProgramProjectEnrollment": [
+          "arn:${Partition}:bedrock:${Region}:${Account}:project/${ResourceId}",
+          "arn:${Partition}:bedrock::aws:trusted-access-program/${ProgramId}",
+        ],
+      },
+    },
+  },
   putUseCaseForModelAccess: {
     iam: { actions: ["bedrock:CallWithBearerToken", "bedrock:PutUseCaseForModelAccess"] },
   },
@@ -805,7 +964,6 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   startAutomatedReasoningPolicyTestWorkflow: {
     iam: {
       actions: [
-        "bedrock:CallWithBearerToken",
         "bedrock:InvokeAutomatedReasoningPolicy",
         "bedrock:StartAutomatedReasoningPolicyTestWorkflow",
       ],
@@ -816,6 +974,40 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         ],
         "bedrock:StartAutomatedReasoningPolicyTestWorkflow": [
           "arn:${Partition}:bedrock:${Region}:${Account}:automated-reasoning-policy/${AutomatedReasoningPolicyId}",
+        ],
+      },
+    },
+  },
+  startTrustedAccessProgramAccountApplication: {
+    iam: {
+      actions: [
+        "bedrock:CallWithBearerToken",
+        "bedrock:StartTrustedAccessProgramAccountApplication",
+      ],
+      resources: {
+        "bedrock:StartTrustedAccessProgramAccountApplication": [
+          "arn:${Partition}:bedrock::aws:trusted-access-program/${ProgramId}",
+        ],
+      },
+    },
+  },
+  startTrustedAccessProgramOrganizationApplication: {
+    iam: {
+      actions: ["bedrock:StartTrustedAccessProgramOrganizationApplication"],
+      resources: {
+        "bedrock:StartTrustedAccessProgramOrganizationApplication": [
+          "arn:${Partition}:bedrock::aws:trusted-access-program/${ProgramId}",
+        ],
+      },
+    },
+  },
+  startTrustedAccessProgramProjectApplication: {
+    iam: {
+      actions: ["bedrock:StartTrustedAccessProgramProjectApplication"],
+      resources: {
+        "bedrock:StartTrustedAccessProgramProjectApplication": [
+          "arn:${Partition}:bedrock:${Region}:${Account}:project/${ResourceId}",
+          "arn:${Partition}:bedrock::aws:trusted-access-program/${ProgramId}",
         ],
       },
     },
@@ -918,6 +1110,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         ],
       },
       conditional: { "iam:PassRole": "a role the request names" },
+    },
+  },
+  updateProject: {
+    iam: {
+      actions: ["bedrock:CallWithBearerToken", "bedrock:UpdateProject"],
+      resources: {
+        "bedrock:UpdateProject": [
+          "arn:${Partition}:bedrock:${Region}:${Account}:project/${ResourceId}",
+        ],
+      },
     },
   },
   updateProvisionedModelThroughput: {

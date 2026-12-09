@@ -26,6 +26,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  batchDeletePolicyAssignmentByPolicy: {
+    iam: {
+      actions: ["quicksight:BatchDeletePolicyAssignmentByPolicy"],
+      resources: {
+        "quicksight:BatchDeletePolicyAssignmentByPolicy": [
+          "arn:${Partition}:quicksight:${Region}:${Account}:custompermissions/${ResourceId}",
+          "arn:${Partition}:quicksight:${Region}:${Account}:limits-profile/${ResourceId}",
+        ],
+      },
+    },
+  },
   batchDeleteTopicReviewedAnswer: {
     iam: {
       actions: ["quicksight:BatchDeleteTopicReviewedAnswer"],
@@ -46,12 +57,49 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  batchPutPolicyAssignmentByPolicy: {
+    iam: {
+      actions: ["quicksight:BatchPutPolicyAssignmentByPolicy"],
+      resources: {
+        "quicksight:BatchPutPolicyAssignmentByPolicy": [
+          "arn:${Partition}:quicksight:${Region}:${Account}:custompermissions/${ResourceId}",
+          "arn:${Partition}:quicksight:${Region}:${Account}:limits-profile/${ResourceId}",
+        ],
+      },
+    },
+  },
   cancelIngestion: {
     iam: {
       actions: ["quicksight:CancelIngestion"],
       resources: {
         "quicksight:CancelIngestion": [
           "arn:${Partition}:quicksight:${Region}:${Account}:dataset/${DatasetId}/ingestion/${ResourceId}",
+        ],
+      },
+    },
+  },
+  createAccessControlApplication: {
+    iam: {
+      actions: [
+        "quicksight:CreateAccessControlApplication",
+        "iam:PassRole",
+        "quicksight:TagResource",
+      ],
+      resources: {
+        "quicksight:CreateAccessControlApplication": [
+          "arn:${Partition}:quicksight:${Region}:${Account}:access-control-application/${ResourceId}",
+        ],
+        "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
+      },
+      conditional: { "iam:PassRole": "a role the request names", "quicksight:TagResource": "Tags" },
+    },
+  },
+  createAccessControlApplicationSecret: {
+    iam: {
+      actions: ["quicksight:CreateAccessControlApplicationSecret"],
+      resources: {
+        "quicksight:CreateAccessControlApplicationSecret": [
+          "arn:${Partition}:quicksight:${Region}:${Account}:access-control-application/${ResourceId}",
         ],
       },
     },
@@ -313,6 +361,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  createInboundConnector: {
+    iam: {
+      actions: ["quicksight:CreateInboundConnector", "quicksight:TagResource"],
+      resources: {
+        "quicksight:CreateInboundConnector": [
+          "arn:${Partition}:quicksight:${Region}:${Account}:inbound-connector/${ResourceId}",
+        ],
+      },
+      conditional: { "quicksight:TagResource": "Tags" },
+    },
+  },
   createIngestion: {
     iam: {
       actions: ["quicksight:CreateIngestion"],
@@ -340,6 +399,19 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         ],
       },
       conditional: { "quicksight:TagResource": "Tags" },
+    },
+  },
+  createKnowledgeBaseRefreshSchedule: {
+    iam: {
+      actions: ["quicksight:CreateKnowledgeBaseRefreshSchedule", "quicksight:PassDataSource"],
+      resources: {
+        "quicksight:CreateKnowledgeBaseRefreshSchedule": [
+          "arn:${Partition}:quicksight:${Region}:${Account}:knowledge-base/${ResourceId}",
+        ],
+        "quicksight:PassDataSource": [
+          "arn:${Partition}:quicksight:${Region}:${Account}:datasource/${ResourceId}",
+        ],
+      },
     },
   },
   createLimitsProfile: {
@@ -447,7 +519,12 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   createTopic: {
     iam: {
-      actions: ["quicksight:CreateTopic", "quicksight:PassDataSet", "quicksight:TagResource"],
+      actions: [
+        "quicksight:CreateFolderMembership",
+        "quicksight:CreateTopic",
+        "quicksight:PassDataSet",
+        "quicksight:TagResource",
+      ],
       resources: {
         "quicksight:CreateTopic": [
           "arn:${Partition}:quicksight:${Region}:${Account}:dataset/${ResourceId}",
@@ -493,6 +570,26 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["quicksight:CreateVPCConnection", "iam:PassRole", "quicksight:TagResource"],
       resources: { "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"] },
       conditional: { "quicksight:TagResource": "Tags" },
+    },
+  },
+  deleteAccessControlApplication: {
+    iam: {
+      actions: ["quicksight:DeleteAccessControlApplication"],
+      resources: {
+        "quicksight:DeleteAccessControlApplication": [
+          "arn:${Partition}:quicksight:${Region}:${Account}:access-control-application/${ResourceId}",
+        ],
+      },
+    },
+  },
+  deleteAccessControlApplicationSecret: {
+    iam: {
+      actions: ["quicksight:DeleteAccessControlApplicationSecret"],
+      resources: {
+        "quicksight:DeleteAccessControlApplicationSecret": [
+          "arn:${Partition}:quicksight:${Region}:${Account}:access-control-application/${ResourceId}",
+        ],
+      },
     },
   },
   deleteAccountCustomPermission: { iam: { actions: ["quicksight:DeleteAccountCustomPermission"] } },
@@ -713,11 +810,31 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   deleteIdentityPropagationConfig: {
     iam: { actions: ["quicksight:DeleteIdentityPropagationConfig"] },
   },
+  deleteInboundConnector: {
+    iam: {
+      actions: ["quicksight:DeleteInboundConnector"],
+      resources: {
+        "quicksight:DeleteInboundConnector": [
+          "arn:${Partition}:quicksight:${Region}:${Account}:inbound-connector/${ResourceId}",
+        ],
+      },
+    },
+  },
   deleteKnowledgeBase: {
     iam: {
       actions: ["quicksight:DeleteKnowledgeBase"],
       resources: {
         "quicksight:DeleteKnowledgeBase": [
+          "arn:${Partition}:quicksight:${Region}:${Account}:knowledge-base/${ResourceId}",
+        ],
+      },
+    },
+  },
+  deleteKnowledgeBaseRefreshSchedule: {
+    iam: {
+      actions: ["quicksight:DeleteKnowledgeBaseRefreshSchedule"],
+      resources: {
+        "quicksight:DeleteKnowledgeBaseRefreshSchedule": [
           "arn:${Partition}:quicksight:${Region}:${Account}:knowledge-base/${ResourceId}",
         ],
       },
@@ -749,6 +866,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "quicksight:DeleteOAuthClientApplication": [
           "arn:${Partition}:quicksight:${Region}:${Account}:oauthClientApplication/${ResourceId}",
+        ],
+      },
+    },
+  },
+  deletePolicyAssignment: {
+    iam: {
+      actions: ["quicksight:DeletePolicyAssignment"],
+      resources: {
+        "quicksight:DeletePolicyAssignment": [
+          "arn:${Partition}:quicksight:${Region}:${Account}:custompermissions/${ResourceId}",
+          "arn:${Partition}:quicksight:${Region}:${Account}:limits-profile/${ResourceId}",
         ],
       },
     },
@@ -890,6 +1018,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
       },
       conditional: { "iam:PassRole": "a role the request names" },
+    },
+  },
+  describeAccessControlApplication: {
+    iam: {
+      actions: ["quicksight:DescribeAccessControlApplication"],
+      resources: {
+        "quicksight:DescribeAccessControlApplication": [
+          "arn:${Partition}:quicksight:${Region}:${Account}:access-control-application/${ResourceId}",
+        ],
+      },
     },
   },
   describeAccountCustomPermission: {
@@ -1263,6 +1401,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  describeInboundConnector: {
+    iam: {
+      actions: ["quicksight:DescribeInboundConnector"],
+      resources: {
+        "quicksight:DescribeInboundConnector": [
+          "arn:${Partition}:quicksight:${Region}:${Account}:inbound-connector/${ResourceId}",
+        ],
+      },
+    },
+  },
   describeIngestion: {
     iam: {
       actions: ["quicksight:DescribeIngestion"],
@@ -1292,6 +1440,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["quicksight:DescribeKnowledgeBasePermissions"],
       resources: {
         "quicksight:DescribeKnowledgeBasePermissions": [
+          "arn:${Partition}:quicksight:${Region}:${Account}:knowledge-base/${ResourceId}",
+        ],
+      },
+    },
+  },
+  describeKnowledgeBaseRefreshSchedule: {
+    iam: {
+      actions: ["quicksight:DescribeKnowledgeBaseRefreshSchedule"],
+      resources: {
+        "quicksight:DescribeKnowledgeBaseRefreshSchedule": [
           "arn:${Partition}:quicksight:${Region}:${Account}:knowledge-base/${ResourceId}",
         ],
       },
@@ -1343,6 +1501,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  describeResourcePermissions: { iam: { actions: ["quicksight:DescribeResourcePermissions"] } },
   describeRoleCustomPermission: { iam: { actions: ["quicksight:DescribeRoleCustomPermission"] } },
   describeSelfUpgradeConfiguration: {
     iam: { actions: ["quicksight:DescribeSelfUpgradeConfiguration"] },
@@ -1580,6 +1739,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  getPolicyAssignment: {
+    iam: {
+      actions: ["quicksight:GetPolicyAssignment"],
+      resources: {
+        "quicksight:GetPolicyAssignment": [
+          "arn:${Partition}:quicksight:${Region}:${Account}:custompermissions/${ResourceId}",
+          "arn:${Partition}:quicksight:${Region}:${Account}:limits-profile/${ResourceId}",
+        ],
+      },
+    },
+  },
   getSessionEmbedUrl: {
     iam: {
       actions: ["quicksight:GetAuthCode", "quicksight:GetSessionEmbedUrl"],
@@ -1590,6 +1760,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  listAccessControlApplications: { iam: { actions: ["quicksight:ListAccessControlApplications"] } },
   listActionConnectors: { iam: { actions: ["quicksight:ListActionConnectors"] } },
   listAgents: {
     iam: {
@@ -1750,7 +1921,28 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   listIdentityPropagationConfigs: {
     iam: { actions: ["quicksight:ListIdentityPropagationConfigs"] },
   },
+  listInboundConnectorApplicationAssociations: {
+    iam: {
+      actions: ["quicksight:ListInboundConnectorApplicationAssociations"],
+      resources: {
+        "quicksight:ListInboundConnectorApplicationAssociations": [
+          "arn:${Partition}:quicksight:${Region}:${Account}:inbound-connector/${ResourceId}",
+        ],
+      },
+    },
+  },
+  listInboundConnectors: { iam: { actions: ["quicksight:ListInboundConnectors"] } },
   listIngestions: { iam: { actions: ["quicksight:ListIngestions"] } },
+  listKnowledgeBaseRefreshSchedules: {
+    iam: {
+      actions: ["quicksight:ListKnowledgeBaseRefreshSchedules"],
+      resources: {
+        "quicksight:ListKnowledgeBaseRefreshSchedules": [
+          "arn:${Partition}:quicksight:${Region}:${Account}:knowledge-base/${ResourceId}",
+        ],
+      },
+    },
+  },
   listKnowledgeBases: { iam: { actions: ["quicksight:ListKnowledgeBases"] } },
   listLimitsProfiles: {
     iam: {
@@ -1764,6 +1956,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   listNamespaces: { iam: { actions: ["quicksight:ListNamespaces"] } },
   listOAuthClientApplications: { iam: { actions: ["quicksight:ListOAuthClientApplications"] } },
+  listPrincipalsForPolicy: {
+    iam: {
+      actions: ["quicksight:ListPrincipalsForPolicy"],
+      resources: {
+        "quicksight:ListPrincipalsForPolicy": [
+          "arn:${Partition}:quicksight:${Region}:${Account}:custompermissions/${ResourceId}",
+          "arn:${Partition}:quicksight:${Region}:${Account}:limits-profile/${ResourceId}",
+        ],
+      },
+    },
+  },
   listRefreshSchedules: { iam: { actions: ["quicksight:ListRefreshSchedules"] } },
   listRoleMemberships: {
     iam: { actions: ["quicksight:GetGroupMapping", "quicksight:ListRoleMemberships"] },
@@ -1887,6 +2090,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  putPolicyAssignment: {
+    iam: {
+      actions: ["quicksight:PutPolicyAssignment"],
+      resources: {
+        "quicksight:PutPolicyAssignment": [
+          "arn:${Partition}:quicksight:${Region}:${Account}:custompermissions/${ResourceId}",
+          "arn:${Partition}:quicksight:${Region}:${Account}:limits-profile/${ResourceId}",
+        ],
+      },
+    },
+  },
   registerUser: {
     iam: {
       actions: ["quicksight:RegisterUser", "quicksight:TagResource"],
@@ -2003,16 +2217,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
-  searchKnowledgeBases: {
-    iam: {
-      actions: ["quicksight:SearchKnowledgeBases"],
-      resources: {
-        "quicksight:SearchKnowledgeBases": [
-          "arn:${Partition}:quicksight:${Region}:${Account}:knowledge-base/${ResourceId}",
-        ],
-      },
-    },
-  },
+  searchKnowledgeBases: { iam: { actions: ["quicksight:SearchKnowledgeBases"] } },
   searchSpaces: { iam: { actions: ["quicksight:SearchSpaces"] } },
   searchTopics: {
     iam: {
@@ -2079,6 +2284,26 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   tagResource: { iam: { actions: ["quicksight:TagResource"] } },
   untagResource: { iam: { actions: ["quicksight:UntagResource"] } },
+  updateAccessControlApplication: {
+    iam: {
+      actions: ["quicksight:UpdateAccessControlApplication"],
+      resources: {
+        "quicksight:UpdateAccessControlApplication": [
+          "arn:${Partition}:quicksight:${Region}:${Account}:access-control-application/${ResourceId}",
+        ],
+      },
+    },
+  },
+  updateAccessControlApplicationSecret: {
+    iam: {
+      actions: ["quicksight:UpdateAccessControlApplicationSecret"],
+      resources: {
+        "quicksight:UpdateAccessControlApplicationSecret": [
+          "arn:${Partition}:quicksight:${Region}:${Account}:access-control-application/${ResourceId}",
+        ],
+      },
+    },
+  },
   updateAccountCustomPermission: { iam: { actions: ["quicksight:UpdateAccountCustomPermission"] } },
   updateAccountCustomization: {
     iam: {
@@ -2407,6 +2632,26 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   updateIdentityPropagationConfig: {
     iam: { actions: ["quicksight:UpdateIdentityPropagationConfig"] },
   },
+  updateInboundConnector: {
+    iam: {
+      actions: ["quicksight:UpdateInboundConnector"],
+      resources: {
+        "quicksight:UpdateInboundConnector": [
+          "arn:${Partition}:quicksight:${Region}:${Account}:inbound-connector/${ResourceId}",
+        ],
+      },
+    },
+  },
+  updateInboundConnectorApplicationAssociations: {
+    iam: {
+      actions: ["quicksight:UpdateInboundConnectorApplicationAssociations"],
+      resources: {
+        "quicksight:UpdateInboundConnectorApplicationAssociations": [
+          "arn:${Partition}:quicksight:${Region}:${Account}:inbound-connector/${ResourceId}",
+        ],
+      },
+    },
+  },
   updateIpRestriction: { iam: { actions: ["quicksight:UpdateIpRestriction"] } },
   updateKeyRegistration: {
     iam: {
@@ -2432,6 +2677,19 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["quicksight:UpdateKnowledgeBasePermissions"],
       resources: {
         "quicksight:UpdateKnowledgeBasePermissions": [
+          "arn:${Partition}:quicksight:${Region}:${Account}:knowledge-base/${ResourceId}",
+        ],
+      },
+    },
+  },
+  updateKnowledgeBaseRefreshSchedule: {
+    iam: {
+      actions: ["quicksight:PassDataSource", "quicksight:UpdateKnowledgeBaseRefreshSchedule"],
+      resources: {
+        "quicksight:PassDataSource": [
+          "arn:${Partition}:quicksight:${Region}:${Account}:datasource/${ResourceId}",
+        ],
+        "quicksight:UpdateKnowledgeBaseRefreshSchedule": [
           "arn:${Partition}:quicksight:${Region}:${Account}:knowledge-base/${ResourceId}",
         ],
       },

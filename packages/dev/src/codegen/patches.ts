@@ -14,6 +14,8 @@ import {
   type JsonPatchOperation,
   type PatchFile,
 } from "../json-patch.ts";
+import { addBinaryContentType } from "./binary-response.ts";
+import { markIdempotencyKeyHeaders } from "./idempotency.ts";
 import { diffModels } from "./model-diff.ts";
 import { listModels, modelText, readModelText, writeModelText } from "./models.ts";
 import {
@@ -241,8 +243,8 @@ export interface FinalizeOptions {
   readonly patchesDir?: string | false;
   /**
    * The directory holding a model's patches, relative to `patchesDir`.
-   * Default `<resource>`; `""` for a single-model package whose patches sit
-   * at the root of `patchesDir`; `undefined` for none.
+   * Default `<resource>` when that directory exists, else `""` (the root of
+   * `patchesDir`) for a single-model package; `undefined` for none.
    */
   readonly patchesFor?: (resource: string) => string | undefined;
   readonly exclude?: (file: string) => boolean;
@@ -314,6 +316,8 @@ const finalizeModel = (
   let applied = 0;
   let stale = 0;
   const errors: string[] = [];
+  // Before the patches, so a patch can remove or change the mark.
+  markIdempotencyKeyHeaders(model);
   for (const p of patches) {
     if (skip && skip.key === p.key && skip.index === undefined) continue;
     files++;
@@ -378,6 +382,9 @@ const finalizeModel = (
     applyTelemetryTraits(model, resource, providerDefaults(o.root, o.telemetry));
   }
 
+  // After the patches, so an output a patch makes binary gets it too.
+  addBinaryContentType(model);
+
   syncServiceOperations(model);
 
   const dangling = danglingTargets(model);
@@ -401,7 +408,7 @@ const finalizeModel = (
  * operation names, then an optional model transform, then a reference
  * check. Reads and writes the models through `./models.ts` — in memory
  * under generate, on disk under a bare `convert` — so the result is what
- * generate compiles. `outDir` may be nested (GCP `stable/` / `unstable/`).
+ * generate compiles.
  *
  * Input must be FRESHLY converted models. Smithy patches are `move`/`add`
  * ops that are not idempotent, and a `transform` may not be either, so
@@ -411,6 +418,19 @@ const finalizeModel = (
  * Under {@link PATCH_AUDIT_ENV} it also judges the requested patch files
  * in memory (see `./patch-audit.ts`).
  */
+/**
+ * A model's patch directory when the package passes no `patchesFor`:
+ * `<resource>/` when it exists, else the root of `patchesDir` for a
+ * single-model package. Same layout as `runOpenApiConvert`, so a package's
+ * first patch needs no converter change.
+ */
+const defaultPatchDir = async (
+  patchesDir: string,
+  resource: string,
+  models: number,
+): Promise<string> =>
+  models === 1 && !(await exists(path.join(patchesDir, resource))) ? "" : resource;
+
 export const finalizeConvert = async (o: FinalizeOptions): Promise<void> => {
   const specsRoot = path.resolve(o.root, ".generated-specs");
   const specsDir = path.resolve(o.root, o.outDir ?? ".generated-specs");
@@ -431,7 +451,12 @@ export const finalizeConvert = async (o: FinalizeOptions): Promise<void> => {
       );
     }
     const patches = patchesDir
-      ? await loadSmithyPatches(patchesDir, o.patchesFor ? o.patchesFor(resource) : resource)
+      ? await loadSmithyPatches(
+          patchesDir,
+          o.patchesFor
+            ? o.patchesFor(resource)
+            : await defaultPatchDir(patchesDir, resource, files.length),
+        )
       : [];
     const run = finalizeModel(model, resource, patches, o, undefined, false);
     const label = path.relative(specsRoot, modelPath).split(path.sep).join("/");

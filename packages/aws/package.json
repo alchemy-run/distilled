@@ -1,6 +1,6 @@
 {
   "name": "@distilled.cloud/aws",
-  "version": "1.0.0-rc.20",
+  "version": "1.0.0-rc.23",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -18,7 +18,8 @@
     "./lib/_bundle/sdk.js": "./lib/_browser/_bundle/sdk.js",
     "./lib/auth.browser.js": "./lib/_browser/auth.browser.js",
     "./lib/endpoint.js": "./lib/_browser/endpoint.js",
-    "./lib/protocols/rest-json.js": "./lib/_browser/protocols/rest-json.js"
+    "./lib/protocols/rest-json.js": "./lib/_browser/protocols/rest-json.js",
+    "./lib/protocols/rpcv2-cbor.js": "./lib/_browser/protocols/rpcv2-cbor.js"
   },
   "exports": {
     ".": {
@@ -32,6 +33,18 @@
       "bun": "./src/meta/*.ts",
       "worker": "./src/meta/*.ts",
       "default": "./lib/meta/*.js"
+    },
+    "./unstable/meta/*": {
+      "types": "./lib/unstable-meta/*.d.ts",
+      "bun": "./src/unstable-meta/*.ts",
+      "worker": "./src/unstable-meta/*.ts",
+      "default": "./lib/unstable-meta/*.js"
+    },
+    "./unstable/*": {
+      "types": "./lib/unstable-services/*.d.ts",
+      "bun": "./src/unstable-services/*.ts",
+      "worker": "./src/unstable-services/*.ts",
+      "default": "./lib/unstable-services/*.js"
     },
     "./*": {
       "types": "./lib/services/*.d.ts",
@@ -137,6 +150,12 @@
       "bun": "./src/sigv4.ts",
       "worker": "./src/sigv4.ts",
       "default": "./lib/sigv4.js"
+    },
+    "./Signer": {
+      "types": "./lib/signer.d.ts",
+      "bun": "./src/signer.ts",
+      "worker": "./src/signer.ts",
+      "default": "./lib/signer.js"
     }
   },
   "scripts": {
@@ -162,7 +181,7 @@
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-11-17",
-    "specUpdatedAt": "2026-11-14"
+    "generatedAt": "2026-12-09",
+    "specUpdatedAt": "2026-12-05"
   }
 }

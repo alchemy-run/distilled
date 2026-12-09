@@ -48,6 +48,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   resendOperationAuthorization: {
     iam: { actions: ["route53domains:ResendOperationAuthorization"] },
   },
+  restoreDomain: { iam: { actions: ["route53domains:RestoreDomain"] } },
   retrieveDomainAuthCode: { iam: { actions: ["route53domains:RetrieveDomainAuthCode"] } },
   transferDomain: { iam: { actions: ["route53domains:TransferDomain"] } },
   transferDomainToAnotherAwsAccount: {

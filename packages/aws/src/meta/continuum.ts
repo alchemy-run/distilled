@@ -5,11 +5,12 @@ import type { OperationMeta } from "@distilled.cloud/core/api";
 export const operations: { readonly [operation: string]: OperationMeta } = {
   associateCollector: {
     iam: {
-      actions: ["continuum:AssociateCollector"],
+      actions: ["continuum:AssociateCollector", "iam:PassRole"],
       resources: {
         "continuum:AssociateCollector": [
           "arn:${Partition}:continuum:${Region}:${Account}:environments/${EnvironmentId}",
         ],
+        "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
       },
     },
   },
@@ -37,23 +38,56 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   createCollector: {
     iam: {
-      actions: ["continuum:CreateCollector"],
+      actions: ["continuum:CreateCollector", "iam:PassRole"],
       resources: {
         "continuum:CreateCollector": [
           "arn:${Partition}:continuum:${Region}:${Account}:collectors/${CollectorId}",
         ],
+        "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
       },
+      conditional: { "iam:PassRole": "kubernetesClusterRole" },
     },
   },
-  createEnvironment: { iam: { actions: ["continuum:CreateEnvironment"] } },
+  createEnvironment: {
+    iam: {
+      actions: ["continuum:CreateEnvironment", "iam:PassRole"],
+      resources: { "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"] },
+      conditional: { "iam:PassRole": "a role the request names" },
+    },
+  },
   createIntegration: {
     iam: {
-      actions: ["continuum:CreateIntegration"],
+      actions: ["continuum:CreateIntegration", "iam:PassRole", "continuum:TagResource"],
       resources: {
         "continuum:CreateIntegration": [
           "arn:${Partition}:continuum:${Region}:${Account}:integrations/${IntegrationId}",
         ],
+        "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
       },
+      conditional: { "iam:PassRole": "a role the request names", "continuum:TagResource": "tags" },
+    },
+  },
+  createPackageDecision: { iam: { actions: ["continuum:CreatePackageDecision"] } },
+  createSupplyChainPolicy: {
+    iam: {
+      actions: ["continuum:CreateSupplyChainPolicy", "continuum:TagResource"],
+      resources: {
+        "continuum:CreateSupplyChainPolicy": [
+          "arn:${Partition}:continuum:${Region}:${Account}:supply-chain-policy/${PolicyId}",
+        ],
+      },
+      conditional: { "continuum:TagResource": "tags" },
+    },
+  },
+  createSupplyChainPolicyException: {
+    iam: {
+      actions: ["continuum:CreateSupplyChainPolicyException", "continuum:TagResource"],
+      resources: {
+        "continuum:CreateSupplyChainPolicyException": [
+          "arn:${Partition}:continuum:${Region}:${Account}:supply-chain-policy-exception/${PolicyExceptionId}",
+        ],
+      },
+      conditional: { "continuum:TagResource": "tags" },
     },
   },
   deleteCollector: {
@@ -82,6 +116,26 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "continuum:DeleteIntegration": [
           "arn:${Partition}:continuum:${Region}:${Account}:integrations/${IntegrationId}",
+        ],
+      },
+    },
+  },
+  deleteSupplyChainPolicy: {
+    iam: {
+      actions: ["continuum:DeleteSupplyChainPolicy"],
+      resources: {
+        "continuum:DeleteSupplyChainPolicy": [
+          "arn:${Partition}:continuum:${Region}:${Account}:supply-chain-policy/${PolicyId}",
+        ],
+      },
+    },
+  },
+  deleteSupplyChainPolicyException: {
+    iam: {
+      actions: ["continuum:DeleteSupplyChainPolicyException"],
+      resources: {
+        "continuum:DeleteSupplyChainPolicyException": [
+          "arn:${Partition}:continuum:${Region}:${Account}:supply-chain-policy-exception/${PolicyExceptionId}",
         ],
       },
     },
@@ -176,6 +230,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  getPackageDecision: { iam: { actions: ["continuum:GetPackageDecision"] } },
   getResourcePolicy: {
     iam: {
       actions: ["continuum:GetResourcePolicy"],
@@ -186,6 +241,37 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  getSupplyChainManagedPolicy: {
+    iam: {
+      actions: ["continuum:GetSupplyChainManagedPolicy"],
+      resources: {
+        "continuum:GetSupplyChainManagedPolicy": [
+          "arn:${Partition}:continuum:${Region}:${Account}:supply-chain-managed-policy/${ManagedPolicyId}",
+        ],
+      },
+    },
+  },
+  getSupplyChainPolicy: {
+    iam: {
+      actions: ["continuum:GetSupplyChainPolicy"],
+      resources: {
+        "continuum:GetSupplyChainPolicy": [
+          "arn:${Partition}:continuum:${Region}:${Account}:supply-chain-policy/${PolicyId}",
+        ],
+      },
+    },
+  },
+  getSupplyChainPolicyException: {
+    iam: {
+      actions: ["continuum:GetSupplyChainPolicyException"],
+      resources: {
+        "continuum:GetSupplyChainPolicyException": [
+          "arn:${Partition}:continuum:${Region}:${Account}:supply-chain-policy-exception/${PolicyExceptionId}",
+        ],
+      },
+    },
+  },
+  getVulnerability: { iam: { actions: ["continuum:GetVulnerability"] } },
   listAssociatedCollectors: {
     iam: {
       actions: ["continuum:ListAssociatedCollectors"],
@@ -256,6 +342,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  listDecisionEvidence: { iam: { actions: ["continuum:ListDecisionEvidence"] } },
   listEnvironments: {
     iam: {
       actions: ["continuum:ListEnvironments"],
@@ -276,6 +363,28 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  listPackageDecisions: { iam: { actions: ["continuum:ListPackageDecisions"] } },
+  listSupplyChainPolicies: {
+    iam: {
+      actions: ["continuum:ListSupplyChainPolicies"],
+      resources: {
+        "continuum:ListSupplyChainPolicies": [
+          "arn:${Partition}:continuum:${Region}:${Account}:supply-chain-policy/${PolicyId}",
+        ],
+      },
+    },
+  },
+  listSupplyChainPolicyExceptions: {
+    iam: {
+      actions: ["continuum:ListSupplyChainPolicyExceptions"],
+      resources: {
+        "continuum:ListSupplyChainPolicyExceptions": [
+          "arn:${Partition}:continuum:${Region}:${Account}:supply-chain-policy-exception/${PolicyExceptionId}",
+        ],
+      },
+    },
+  },
+  listTagsForResource: { iam: { actions: ["continuum:ListTagsForResource"] } },
   putResourcePolicy: {
     iam: {
       actions: ["continuum:PutResourcePolicy"],
@@ -287,23 +396,55 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   startIntegrationAuthorization: { iam: { actions: ["continuum:StartIntegrationAuthorization"] } },
+  tagResource: { iam: { actions: ["continuum:TagResource"] } },
+  untagResource: { iam: { actions: ["continuum:UntagResource"] } },
   updateCollector: {
     iam: {
-      actions: ["continuum:UpdateCollector"],
+      actions: ["iam:PassRole", "continuum:UpdateCollector"],
       resources: {
+        "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
         "continuum:UpdateCollector": [
           "arn:${Partition}:continuum:${Region}:${Account}:collectors/${CollectorId}",
         ],
       },
+      conditional: { "iam:PassRole": "kubernetesClusterRole" },
     },
   },
-  updateEnvironment: { iam: { actions: ["continuum:UpdateEnvironment"] } },
+  updateEnvironment: {
+    iam: {
+      actions: ["iam:PassRole", "continuum:UpdateEnvironment"],
+      resources: { "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"] },
+      conditional: { "iam:PassRole": "a role the request names" },
+    },
+  },
   updateIntegration: {
     iam: {
-      actions: ["continuum:UpdateIntegration"],
+      actions: ["iam:PassRole", "continuum:UpdateIntegration"],
       resources: {
+        "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
         "continuum:UpdateIntegration": [
           "arn:${Partition}:continuum:${Region}:${Account}:integrations/${IntegrationId}",
+        ],
+      },
+      conditional: { "iam:PassRole": "a role the request names" },
+    },
+  },
+  updateSupplyChainPolicy: {
+    iam: {
+      actions: ["continuum:UpdateSupplyChainPolicy"],
+      resources: {
+        "continuum:UpdateSupplyChainPolicy": [
+          "arn:${Partition}:continuum:${Region}:${Account}:supply-chain-policy/${PolicyId}",
+        ],
+      },
+    },
+  },
+  updateSupplyChainPolicyException: {
+    iam: {
+      actions: ["continuum:UpdateSupplyChainPolicyException"],
+      resources: {
+        "continuum:UpdateSupplyChainPolicyException": [
+          "arn:${Partition}:continuum:${Region}:${Account}:supply-chain-policy-exception/${PolicyExceptionId}",
         ],
       },
     },

@@ -77,6 +77,12 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "mgn:TagResource": "tags" },
     },
   },
+  createRemoteSourceAction: {
+    iam: {
+      actions: ["mgn:CreateRemoteSourceAction", "mgn:TagResource"],
+      conditional: { "mgn:TagResource": "tags" },
+    },
+  },
   createReplicationConfigurationTemplate: {
     iam: {
       actions: ["mgn:CreateReplicationConfigurationTemplate", "mgn:TagResource"],
@@ -131,6 +137,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "mgn:DeleteNetworkMigrationDefinition": [
           "arn:${Partition}:mgn:${Region}:${Account}:network-migration-definition/${NetworkMigrationDefinitionID}",
+        ],
+      },
+    },
+  },
+  deleteRemoteSourceAction: {
+    iam: {
+      actions: ["mgn:DeleteRemoteSourceAction"],
+      resources: {
+        "mgn:DeleteRemoteSourceAction": [
+          "arn:${Partition}:mgn:${Region}:${Account}:remote-source-action/${RemoteSourceActionID}",
         ],
       },
     },
@@ -235,6 +251,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["mgn:GetLaunchConfiguration"],
       resources: {
         "mgn:GetLaunchConfiguration": [
+          "arn:${Partition}:mgn:${Region}:${Account}:source-server/${SourceServerID}",
+        ],
+      },
+    },
+  },
+  getLaunchConfigurationDefaults: {
+    iam: {
+      actions: ["mgn:GetLaunchConfigurationDefaults"],
+      resources: {
+        "mgn:GetLaunchConfigurationDefaults": [
           "arn:${Partition}:mgn:${Region}:${Account}:source-server/${SourceServerID}",
         ],
       },
@@ -364,6 +390,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  listNetworkMigrationInsights: {
+    iam: {
+      actions: ["mgn:ListNetworkMigrationInsights"],
+      resources: {
+        "mgn:ListNetworkMigrationInsights": [
+          "arn:${Partition}:mgn:${Region}:${Account}:network-migration-definition/${NetworkMigrationDefinitionID}",
+        ],
+      },
+    },
+  },
   listNetworkMigrationMapperSegmentConstructs: {
     iam: {
       actions: ["mgn:ListNetworkMigrationMapperSegmentConstructs"],
@@ -404,6 +440,28 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  listRemoteSourceActionInvocationResults: {
+    iam: {
+      actions: ["mgn:ListRemoteSourceActionInvocationResults"],
+      resources: {
+        "mgn:ListRemoteSourceActionInvocationResults": [
+          "arn:${Partition}:mgn:${Region}:${Account}:source-server/${SourceServerID}",
+        ],
+      },
+    },
+  },
+  listRemoteSourceActionInvocations: {
+    iam: {
+      actions: ["mgn:ListRemoteSourceActionInvocations"],
+      resources: {
+        "mgn:ListRemoteSourceActionInvocations": [
+          "arn:${Partition}:mgn:${Region}:${Account}:remote-source-action-job/${RemoteSourceActionJobID}",
+        ],
+      },
+    },
+  },
+  listRemoteSourceActionJobs: { iam: { actions: ["mgn:ListRemoteSourceActionJobs"] } },
+  listRemoteSourceActions: { iam: { actions: ["mgn:ListRemoteSourceActions"] } },
   listSourceServerActions: {
     iam: {
       actions: ["mgn:ListSourceServerActions"],
@@ -580,6 +638,19 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  startRemoteSourceActionJob: {
+    iam: {
+      actions: ["mgn:StartRemoteSourceActionJob", "mgn:TagResource"],
+      resources: {
+        "mgn:StartRemoteSourceActionJob": [
+          "arn:${Partition}:mgn:${Region}:${Account}:connector/${ConnectorID}",
+          "arn:${Partition}:mgn:${Region}:${Account}:remote-source-action/${RemoteSourceActionID}",
+          "arn:${Partition}:mgn:${Region}:${Account}:source-server/${SourceServerID}",
+        ],
+      },
+      conditional: { "mgn:TagResource": "tags" },
+    },
+  },
   startReplication: {
     iam: {
       actions: ["mgn:StartReplication"],
@@ -672,6 +743,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  updateLaunchConfigurationDefaults: {
+    iam: {
+      actions: ["mgn:UpdateLaunchConfigurationDefaults"],
+      resources: {
+        "mgn:UpdateLaunchConfigurationDefaults": [
+          "arn:${Partition}:mgn:${Region}:${Account}:source-server/${SourceServerID}",
+        ],
+      },
+    },
+  },
   updateLaunchConfigurationTemplate: {
     iam: {
       actions: ["mgn:UpdateLaunchConfigurationTemplate"],
@@ -698,6 +779,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "mgn:UpdateNetworkMigrationMapperSegment": [
           "arn:${Partition}:mgn:${Region}:${Account}:network-migration-definition/${NetworkMigrationDefinitionID}",
+        ],
+      },
+    },
+  },
+  updateRemoteSourceAction: {
+    iam: {
+      actions: ["mgn:UpdateRemoteSourceAction"],
+      resources: {
+        "mgn:UpdateRemoteSourceAction": [
+          "arn:${Partition}:mgn:${Region}:${Account}:remote-source-action/${RemoteSourceActionID}",
         ],
       },
     },

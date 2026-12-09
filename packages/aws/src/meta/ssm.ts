@@ -209,6 +209,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   deleteResourcePolicy: { iam: { actions: ["ssm:DeleteResourcePolicy"] } },
+  deregisterDefaultHostManagementConfiguration: {
+    iam: { actions: ["ssm:DeregisterDefaultHostManagementConfiguration"] },
+  },
   deregisterManagedInstance: {
     iam: {
       actions: ["ssm:DeregisterManagedInstance"],
@@ -717,6 +720,13 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   putResourcePolicy: { iam: { actions: ["ssm:PutResourcePolicy"] } },
+  registerDefaultHostManagementConfiguration: {
+    iam: {
+      actions: ["iam:PassRole", "ssm:RegisterDefaultHostManagementConfiguration"],
+      resources: { "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"] },
+      conditional: { "iam:PassRole": "RoleArn" },
+    },
+  },
   registerDefaultPatchBaseline: {
     iam: {
       actions: ["ssm:RegisterDefaultPatchBaseline"],
@@ -825,7 +835,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "iam:PassRole": "a role the request names" },
     },
   },
-  startExecutionPreview: { iam: { actions: ["ssm:StartExecutionPreview"] } },
+  startExecutionPreview: {
+    iam: { actions: ["ssm:AddTagsToResource", "ssm:StartExecutionPreview"] },
+  },
   startSession: { iam: { actions: ["ssm:StartSession"] } },
   stopAutomationExecution: {
     iam: {

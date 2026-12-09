@@ -1,6 +1,6 @@
 # spec-mirror-gcp
 
-A git mirror of Google's [API Discovery Service](https://developers.google.com/discovery). All versions of all APIs are fetched and committed as JSON files so the repo serves as a versioned snapshot of the full discovery catalog.
+A git mirror of Google's [API Discovery Service](https://developers.google.com/discovery). All versions of all APIs are fetched and committed as JSON files so the repo serves as a versioned snapshot of the full discovery catalog. A few APIs that Google publishes outside the central directory, such as the Google Ads API, are fetched from their own discovery URLs.
 
 It also keeps, under `specs/googleapis/`, the retry policies Google's client libraries use, which discovery documents do not carry: every `*_grpc_service_config.json` from [googleapis/googleapis](https://github.com/googleapis/googleapis), verbatim, and `http-rules.json`, the `google.api.http` bindings of each gRPC method (read from the `.proto` files next to each config) and `hosts.json`, each gRPC service's `google.api.default_host`, so a method name can be matched to a discovery method of the same API.
 

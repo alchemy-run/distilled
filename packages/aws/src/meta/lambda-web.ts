@@ -45,10 +45,6 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     iam: {
       actions: ["lambda:DeleteResourcePolicy", "lambda:RemovePermission"],
       resources: {
-        "lambda:DeleteResourcePolicy": [
-          "arn:${Partition}:lambda:${Region}:${Account}:function:${FunctionName}",
-          "arn:${Partition}:lambda:${Region}:${Account}:web-function/${FunctionName}",
-        ],
         "lambda:RemovePermission": [
           "arn:${Partition}:lambda:${Region}:${Account}:function:${FunctionName}",
         ],
@@ -91,10 +87,6 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "lambda:GetPolicy": [
           "arn:${Partition}:lambda:${Region}:${Account}:function:${FunctionName}",
-        ],
-        "lambda:GetResourcePolicy": [
-          "arn:${Partition}:lambda:${Region}:${Account}:function:${FunctionName}",
-          "arn:${Partition}:lambda:${Region}:${Account}:web-function/${FunctionName}",
         ],
       },
     },
@@ -158,10 +150,6 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "lambda:AddPermission": [
           "arn:${Partition}:lambda:${Region}:${Account}:function:${FunctionName}",
-        ],
-        "lambda:PutResourcePolicy": [
-          "arn:${Partition}:lambda:${Region}:${Account}:function:${FunctionName}",
-          "arn:${Partition}:lambda:${Region}:${Account}:web-function/${FunctionName}",
         ],
         "lambda:RemovePermission": [
           "arn:${Partition}:lambda:${Region}:${Account}:function:${FunctionName}",

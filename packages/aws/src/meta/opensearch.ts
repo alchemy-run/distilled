@@ -701,6 +701,14 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  updateClone: {
+    iam: {
+      actions: ["es:UpdateClone"],
+      resources: {
+        "es:UpdateClone": ["arn:${Partition}:es:${Region}:${Account}:domain/${DomainName}"],
+      },
+    },
+  },
   updateDataSource: {
     iam: {
       actions: ["iam:PassRole", "es:UpdateDataSource"],

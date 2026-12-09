@@ -88,6 +88,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "backup:TagResource": "Tags" },
     },
   },
+  createLocalBackupVault: {
+    iam: {
+      actions: ["backup:CreateLocalBackupVault"],
+      resources: {
+        "backup:CreateLocalBackupVault": [
+          "arn:${Partition}:backup:${Region}:${Account}:backup-vault:${BackupVaultName}",
+        ],
+      },
+    },
+  },
   createLogicallyAirGappedBackupVault: {
     iam: {
       actions: ["backup:CreateLogicallyAirGappedBackupVault", "backup:TagResource"],

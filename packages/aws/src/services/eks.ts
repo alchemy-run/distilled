@@ -6,6 +6,7 @@ import type * as HttpClient from "effect/http/HttpClient";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -1323,6 +1324,11 @@ export interface Nodegroup {
 export interface CreateNodegroupResponse {
   nodegroup?: Nodegroup | undefined;
 }
+export interface WorkloadIdentityConfigRequest {
+  enabled?: boolean | undefined;
+  templateArn?: string | undefined;
+  providerArn?: string | undefined;
+}
 export interface CreatePodIdentityAssociationRequest {
   clusterName: string;
   namespace: string;
@@ -1333,6 +1339,12 @@ export interface CreatePodIdentityAssociationRequest {
   disableSessionTags?: boolean | undefined;
   targetRoleArn?: string | undefined;
   policy?: string | undefined;
+  workloadIdentityConfig?: WorkloadIdentityConfigRequest | undefined;
+}
+export interface WorkloadIdentityConfigResponse {
+  enabled?: boolean | undefined;
+  templateArn?: string | undefined;
+  providerArn?: string | undefined;
 }
 export interface PodIdentityAssociation {
   clusterName?: string | undefined;
@@ -1349,6 +1361,7 @@ export interface PodIdentityAssociation {
   targetRoleArn?: string | undefined;
   externalId?: string | undefined;
   policy?: string | undefined;
+  workloadIdentityConfig?: WorkloadIdentityConfigResponse | undefined;
 }
 export interface CreatePodIdentityAssociationResponse {
   association?: PodIdentityAssociation | undefined;
@@ -2187,6 +2200,7 @@ export interface UpdatePodIdentityAssociationRequest {
   disableSessionTags?: boolean | undefined;
   targetRoleArn?: string | undefined;
   policy?: string | undefined;
+  workloadIdentityConfig?: WorkloadIdentityConfigRequest | undefined;
 }
 export interface UpdatePodIdentityAssociationResponse {
   association?: PodIdentityAssociation | undefined;
@@ -2233,6 +2247,7 @@ export const activateCertificateAuthority: API.OperationMethod<
     ServerException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ActivateCertificateAuthority",
@@ -2265,6 +2280,7 @@ export const associateAccessPolicy: API.OperationMethod<
     ResourceNotFoundException,
     ServerException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssociateAccessPolicy",
@@ -2305,6 +2321,7 @@ export const associateEncryptionConfig: API.OperationMethod<
     ServerException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssociateEncryptionConfig",
@@ -2349,6 +2366,7 @@ export const associateIdentityProviderConfig: API.OperationMethod<
     ServerException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssociateIdentityProviderConfig",
@@ -2394,6 +2412,7 @@ export const cancelUpdate: API.OperationMethod<
     ServerException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CancelUpdate",
@@ -2442,6 +2461,7 @@ export const createAccessEntry: API.OperationMethod<
     ResourceNotFoundException,
     ServerException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateAccessEntry",
@@ -2480,6 +2500,7 @@ export const createAddon: API.OperationMethod<
     ResourceNotFoundException,
     ServerException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateAddon",
@@ -2522,6 +2543,7 @@ export const createCapability: API.OperationMethod<
     ServerException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateCapability",
@@ -2581,6 +2603,7 @@ export const createCertificateAuthority: API.OperationMethod<
     ServerException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateCertificateAuthority",
@@ -2660,6 +2683,7 @@ export const createCluster: API.OperationMethod<
     ServiceUnavailableException,
     UnsupportedAvailabilityZoneException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateCluster",
@@ -2695,6 +2719,7 @@ export const createEksAnywhereSubscription: API.OperationMethod<
     ServerException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateEksAnywhereSubscription",
@@ -2760,6 +2785,7 @@ export const createFargateProfile: API.OperationMethod<
     UnsupportedAvailabilityZoneException,
     ResourceInUseException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateFargateProfile",
@@ -2815,6 +2841,7 @@ export const createNodegroup: API.OperationMethod<
     ServerException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateNodegroup",
@@ -2867,7 +2894,7 @@ export const createPodIdentityAssociation: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1280, __c40, 0) as any as S.Schema<CreatePodIdentityAssociationRequest>,
-  output: __S(1313, __c41, 1) as any as S.Schema<CreatePodIdentityAssociationResponse>,
+  output: __S(1314, __c41, 2) as any as S.Schema<CreatePodIdentityAssociationResponse>,
   errors: [
     InvalidParameterException,
     InvalidRequestException,
@@ -2876,6 +2903,7 @@ export const createPodIdentityAssociation: API.OperationMethod<
     ResourceNotFoundException,
     ServerException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreatePodIdentityAssociation",
@@ -2904,6 +2932,7 @@ export const deleteAccessEntry: API.OperationMethod<
   input: __S(1344, __c42, 0) as any as S.Schema<DeleteAccessEntryRequest>,
   output: __S(1376, __c43, 0) as any as S.Schema<DeleteAccessEntryResponse>,
   errors: [InvalidRequestException, ResourceNotFoundException, ServerException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteAccessEntry",
@@ -2939,6 +2968,7 @@ export const deleteAddon: API.OperationMethod<
     ResourceNotFoundException,
     ServerException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteAddon",
@@ -2973,6 +3003,7 @@ export const deleteCapability: API.OperationMethod<
     ResourceNotFoundException,
     ServerException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteCapability",
@@ -3015,6 +3046,7 @@ export const deleteCertificateAuthority: API.OperationMethod<
     ServerException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteCertificateAuthority",
@@ -3059,6 +3091,7 @@ export const deleteCluster: API.OperationMethod<
     ServerException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteCluster",
@@ -3087,6 +3120,7 @@ export const deleteEksAnywhereSubscription: API.OperationMethod<
   input: __S(1536, __c48, 0) as any as S.Schema<DeleteEksAnywhereSubscriptionRequest>,
   output: __S(1056, __c33, 0) as any as S.Schema<DeleteEksAnywhereSubscriptionResponse>,
   errors: [ClientException, InvalidRequestException, ResourceNotFoundException, ServerException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteEksAnywhereSubscription",
@@ -3129,6 +3163,7 @@ export const deleteFargateProfile: API.OperationMethod<
     ServerException,
     ResourceInUseException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteFargateProfile",
@@ -3163,6 +3198,7 @@ export const deleteNodegroup: API.OperationMethod<
     ServerException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteNodegroup",
@@ -3188,13 +3224,14 @@ export const deletePodIdentityAssociation: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1632, __c51, 0) as any as S.Schema<DeletePodIdentityAssociationRequest>,
-  output: __S(1313, __c41, 1) as any as S.Schema<DeletePodIdentityAssociationResponse>,
+  output: __S(1314, __c41, 2) as any as S.Schema<DeletePodIdentityAssociationResponse>,
   errors: [
     InvalidParameterException,
     InvalidRequestException,
     ResourceNotFoundException,
     ServerException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeletePodIdentityAssociation",
@@ -3232,6 +3269,7 @@ export const deregisterCluster: API.OperationMethod<
     ServerException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeregisterCluster",
@@ -3256,6 +3294,7 @@ export const describeAccessEntry: API.OperationMethod<
   input: __S(1696, __c53, 0) as any as S.Schema<DescribeAccessEntryRequest>,
   output: __S(481, __c15, 1) as any as S.Schema<DescribeAccessEntryResponse>,
   errors: [InvalidRequestException, ResourceNotFoundException, ServerException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeAccessEntry",
@@ -3288,6 +3327,7 @@ export const describeAddon: API.OperationMethod<
     ResourceNotFoundException,
     ServerException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeAddon",
@@ -3312,6 +3352,7 @@ export const describeAddonConfiguration: API.OperationMethod<
   input: __S(1760, __c55, 0) as any as S.Schema<DescribeAddonConfigurationRequest>,
   output: __S(1763, __c55, 3) as any as S.Schema<DescribeAddonConfigurationResponse>,
   errors: [InvalidParameterException, ResourceNotFoundException, ServerException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeAddonConfiguration",
@@ -3341,6 +3382,7 @@ export const describeAddonVersions: API.PaginatedOperationMethod<
   input: __S(1792, __c56, 0) as any as S.Schema<DescribeAddonVersionsRequest>,
   output: __S(1799, __c56, 7) as any as S.Schema<DescribeAddonVersionsResponse>,
   errors: [InvalidParameterException, ResourceNotFoundException, ServerException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeAddonVersions",
@@ -3377,6 +3419,7 @@ export const describeCapability: API.OperationMethod<
     ResourceNotFoundException,
     ServerException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeCapability",
@@ -3403,6 +3446,7 @@ export const describeCertificateAuthority: API.OperationMethod<
   input: __S(1856, __c58, 0) as any as S.Schema<DescribeCertificateAuthorityRequest>,
   output: __S(1860, __c58, 4) as any as S.Schema<DescribeCertificateAuthorityResponse>,
   errors: [ResourceNotFoundException, ServerException, ServiceUnavailableException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeCertificateAuthority",
@@ -3441,6 +3485,7 @@ export const describeCluster: API.OperationMethod<
     ServerException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeCluster",
@@ -3466,6 +3511,7 @@ export const describeClusterVersions: API.PaginatedOperationMethod<
   input: __S(1920, __c60, 0) as any as S.Schema<DescribeClusterVersionsRequest>,
   output: __S(1942, __c60, 22) as any as S.Schema<DescribeClusterVersionsResponse>,
   errors: [InvalidParameterException, InvalidRequestException, ServerException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeClusterVersions",
@@ -3502,6 +3548,7 @@ export const describeEksAnywhereSubscription: API.OperationMethod<
     ServerException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeEksAnywhereSubscription",
@@ -3527,6 +3574,7 @@ export const describeFargateProfile: API.OperationMethod<
   input: __S(1984, __c62, 0) as any as S.Schema<DescribeFargateProfileRequest>,
   output: __S(1123, __c35, 3) as any as S.Schema<DescribeFargateProfileResponse>,
   errors: [ClientException, InvalidParameterException, ResourceNotFoundException, ServerException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeFargateProfile",
@@ -3559,6 +3607,7 @@ export const describeIdentityProviderConfig: API.OperationMethod<
     ServerException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeIdentityProviderConfig",
@@ -3589,6 +3638,7 @@ export const describeInsight: API.OperationMethod<
     ResourceNotFoundException,
     ServerException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeInsight",
@@ -3619,6 +3669,7 @@ export const describeInsightsRefresh: API.OperationMethod<
     ResourceNotFoundException,
     ServerException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeInsightsRefresh",
@@ -3651,6 +3702,7 @@ export const describeNodegroup: API.OperationMethod<
     ServerException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeNodegroup",
@@ -3679,13 +3731,14 @@ export const describePodIdentityAssociation: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2176, __c68, 0) as any as S.Schema<DescribePodIdentityAssociationRequest>,
-  output: __S(1313, __c41, 1) as any as S.Schema<DescribePodIdentityAssociationResponse>,
+  output: __S(1314, __c41, 2) as any as S.Schema<DescribePodIdentityAssociationResponse>,
   errors: [
     InvalidParameterException,
     InvalidRequestException,
     ResourceNotFoundException,
     ServerException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribePodIdentityAssociation",
@@ -3715,6 +3768,7 @@ export const describeUpdate: API.OperationMethod<
   input: __S(2208, __c69, 0) as any as S.Schema<DescribeUpdateRequest>,
   output: __S(288, __c9, 0) as any as S.Schema<DescribeUpdateResponse>,
   errors: [ClientException, InvalidParameterException, ResourceNotFoundException, ServerException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeUpdate",
@@ -3739,6 +3793,7 @@ export const disassociateAccessPolicy: API.OperationMethod<
   input: __S(2240, __c70, 0) as any as S.Schema<DisassociateAccessPolicyRequest>,
   output: __S(1376, __c43, 0) as any as S.Schema<DisassociateAccessPolicyResponse>,
   errors: [InvalidRequestException, ResourceNotFoundException, ServerException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisassociateAccessPolicy",
@@ -3779,6 +3834,7 @@ export const disassociateIdentityProviderConfig: API.OperationMethod<
     ServerException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisassociateIdentityProviderConfig",
@@ -3810,6 +3866,7 @@ export const listAccessEntries: API.PaginatedOperationMethod<
     ResourceNotFoundException,
     ServerException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAccessEntries",
@@ -3837,6 +3894,7 @@ export const listAccessPolicies: API.PaginatedOperationMethod<
   input: __S(2336, __c73, 0) as any as S.Schema<ListAccessPoliciesRequest>,
   output: __S(2339, __c73, 3) as any as S.Schema<ListAccessPoliciesResponse>,
   errors: [ServerException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAccessPolicies",
@@ -3876,6 +3934,7 @@ export const listAddons: API.PaginatedOperationMethod<
     ResourceNotFoundException,
     ServerException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAddons",
@@ -3907,6 +3966,7 @@ export const listAssociatedAccessPolicies: API.PaginatedOperationMethod<
   input: __S(2400, __c75, 0) as any as S.Schema<ListAssociatedAccessPoliciesRequest>,
   output: __S(2402, __c75, 2) as any as S.Schema<ListAssociatedAccessPoliciesResponse>,
   errors: [InvalidRequestException, ResourceNotFoundException, ServerException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAssociatedAccessPolicies",
@@ -3934,6 +3994,7 @@ export const listCapabilities: API.PaginatedOperationMethod<
   input: __S(2432, __c76, 0) as any as S.Schema<ListCapabilitiesRequest>,
   output: __S(2435, __c76, 3) as any as S.Schema<ListCapabilitiesResponse>,
   errors: [InvalidParameterException, ServerException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListCapabilities",
@@ -3973,6 +4034,7 @@ export const listCertificateAuthorities: API.PaginatedOperationMethod<
     ServerException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListCertificateAuthorities",
@@ -4010,6 +4072,7 @@ export const listClusters: API.PaginatedOperationMethod<
     ServerException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListClusters",
@@ -4047,6 +4110,7 @@ export const listEksAnywhereSubscriptions: API.PaginatedOperationMethod<
     ServerException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListEksAnywhereSubscriptions",
@@ -4080,6 +4144,7 @@ export const listFargateProfiles: API.PaginatedOperationMethod<
   input: __S(2560, __c80, 0) as any as S.Schema<ListFargateProfilesRequest>,
   output: __S(2561, __c80, 1) as any as S.Schema<ListFargateProfilesResponse>,
   errors: [ClientException, InvalidParameterException, ResourceNotFoundException, ServerException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListFargateProfiles",
@@ -4119,6 +4184,7 @@ export const listIdentityProviderConfigs: API.PaginatedOperationMethod<
     ServerException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListIdentityProviderConfigs",
@@ -4167,6 +4233,7 @@ export const listInsights: API.PaginatedOperationMethod<
     ResourceNotFoundException,
     ServerException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListInsights",
@@ -4207,6 +4274,7 @@ export const listNodegroups: API.PaginatedOperationMethod<
     ServerException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListNodegroups",
@@ -4245,6 +4313,7 @@ export const listPodIdentityAssociations: API.PaginatedOperationMethod<
     ResourceNotFoundException,
     ServerException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListPodIdentityAssociations",
@@ -4271,6 +4340,7 @@ export const listTagsForResource: API.OperationMethod<
   input: __S(2720, __c85, 0) as any as S.Schema<ListTagsForResourceRequest>,
   output: __S(2721, __c85, 1) as any as S.Schema<ListTagsForResourceResponse>,
   errors: [BadRequestException, NotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -4298,6 +4368,7 @@ export const listUpdates: API.PaginatedOperationMethod<
   input: __S(2752, __c86, 0) as any as S.Schema<ListUpdatesRequest>,
   output: __S(2753, __c86, 1) as any as S.Schema<ListUpdatesResponse>,
   errors: [ClientException, InvalidParameterException, ResourceNotFoundException, ServerException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListUpdates",
@@ -4359,6 +4430,7 @@ export const registerCluster: API.OperationMethod<
     ServerException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RegisterCluster",
@@ -4389,6 +4461,7 @@ export const startInsightsRefresh: API.OperationMethod<
     ResourceNotFoundException,
     ServerException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartInsightsRefresh",
@@ -4415,6 +4488,7 @@ export const tagResource: API.OperationMethod<
   input: __S(2848, __c89, 0) as any as S.Schema<TagResourceRequest>,
   output: __S(1376, __c43, 0) as any as S.Schema<TagResourceResponse>,
   errors: [BadRequestException, NotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -4435,6 +4509,7 @@ export const untagResource: API.OperationMethod<
   input: __S(2880, __c90, 0) as any as S.Schema<UntagResourceRequest>,
   output: __S(1376, __c43, 0) as any as S.Schema<UntagResourceResponse>,
   errors: [BadRequestException, NotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -4465,6 +4540,7 @@ export const updateAccessEntry: API.OperationMethod<
     ResourceNotFoundException,
     ServerException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAccessEntry",
@@ -4499,6 +4575,7 @@ export const updateAddon: API.OperationMethod<
     ResourceNotFoundException,
     ServerException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAddon",
@@ -4533,6 +4610,7 @@ export const updateCapability: API.OperationMethod<
     ResourceNotFoundException,
     ServerException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateCapability",
@@ -4615,6 +4693,7 @@ export const updateClusterConfig: API.OperationMethod<
     ServerException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateClusterConfig",
@@ -4666,6 +4745,7 @@ export const updateClusterVersion: API.OperationMethod<
     ServerException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateClusterVersion",
@@ -4699,6 +4779,7 @@ export const updateEksAnywhereSubscription: API.OperationMethod<
     ResourceNotFoundException,
     ServerException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateEksAnywhereSubscription",
@@ -4738,6 +4819,7 @@ export const updateNodegroupConfig: API.OperationMethod<
     ResourceNotFoundException,
     ServerException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateNodegroupConfig",
@@ -4798,6 +4880,7 @@ export const updateNodegroupVersion: API.OperationMethod<
     ResourceNotFoundException,
     ServerException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateNodegroupVersion",
@@ -4812,7 +4895,8 @@ export type UpdatePodIdentityAssociationError =
   | ServerException
   | CommonErrors;
 /**
- * Updates a EKS Pod Identity association. In an update, you can change the IAM role, the target IAM role, or `disableSessionTags`.
+ * Updates a EKS Pod Identity association. In an update, you can change the IAM role, the target IAM role,
+ * `disableSessionTags`, or `workloadIdentityConfig`.
  * You must change at least one of these in an update. An association can't be moved
  * between clusters, namespaces, or service accounts. If you need to edit the namespace
  * or service account, you need to delete the association and then create a new
@@ -4839,13 +4923,14 @@ export const updatePodIdentityAssociation: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3168, __c99, 0) as any as S.Schema<UpdatePodIdentityAssociationRequest>,
-  output: __S(1313, __c41, 1) as any as S.Schema<UpdatePodIdentityAssociationResponse>,
+  output: __S(1314, __c41, 2) as any as S.Schema<UpdatePodIdentityAssociationResponse>,
   errors: [
     InvalidParameterException,
     InvalidRequestException,
     ResourceNotFoundException,
     ServerException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdatePodIdentityAssociation",
@@ -6001,6 +6086,7 @@ function __c40(j: number): any {
           disableSessionTags: S.optional(S.Boolean),
           targetRoleArn: S.optional(S.String),
           policy: S.optional(S.String),
+          workloadIdentityConfig: S.optional(__S(1312, __c41, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/clusters/{clusterName}/pod-identity-associations" }),
@@ -6019,6 +6105,14 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          enabled: S.optional(S.Boolean),
+          templateArn: S.optional(S.String),
+          providerArn: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WorkloadIdentityConfigRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           clusterName: S.optional(S.String),
           namespace: S.optional(S.String),
           serviceAccount: S.optional(S.String),
@@ -6033,10 +6127,11 @@ function __c41(j: number): any {
           targetRoleArn: S.optional(S.String),
           externalId: S.optional(S.String),
           policy: S.optional(S.String),
+          workloadIdentityConfig: S.optional(__S(1312, __c41, 0)),
         }),
       ).annotate({ identifier: "PodIdentityAssociation" });
-    case 1:
-      return S.suspend(() => S.Struct({ association: S.optional(__S(1312, __c41, 0)) })).annotate({
+    case 2:
+      return S.suspend(() => S.Struct({ association: S.optional(__S(1313, __c41, 1)) })).annotate({
         identifier: "CreatePodIdentityAssociationResponse",
       });
   }
@@ -7779,6 +7874,7 @@ function __c99(j: number): any {
           disableSessionTags: S.optional(S.Boolean),
           targetRoleArn: S.optional(S.String),
           policy: S.optional(S.String),
+          workloadIdentityConfig: S.optional(__S(1312, __c41, 0)),
         }).pipe(
           T.all(
             T.Http({

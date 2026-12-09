@@ -177,4 +177,14 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  updateMetadataConfiguration: {
+    iam: {
+      actions: ["s3vectors:UpdateMetadataConfiguration"],
+      resources: {
+        "s3vectors:UpdateMetadataConfiguration": [
+          "arn:${Partition}:s3vectors:${Region}:${Account}:bucket/${BucketName}/index/${IndexName}",
+        ],
+      },
+    },
+  },
 };

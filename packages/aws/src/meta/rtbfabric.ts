@@ -147,6 +147,8 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  getAvailableModule: { iam: { actions: ["rtbfabric:GetAvailableModule"] } },
+  getAvailableModuleVersion: { iam: { actions: ["rtbfabric:GetAvailableModuleVersion"] } },
   getCertificateAssociation: {
     iam: {
       actions: ["rtbfabric:GetCertificateAssociation"],
@@ -220,6 +222,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  getUpdate: { iam: { actions: ["rtbfabric:GetUpdate"] } },
+  listAvailableModuleVersions: { iam: { actions: ["rtbfabric:ListAvailableModuleVersions"] } },
+  listAvailableModules: { iam: { actions: ["rtbfabric:ListAvailableModules"] } },
   listCertificateAssociations: {
     iam: {
       actions: ["rtbfabric:ListCertificateAssociations"],
@@ -244,6 +249,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   listRequesterGateways: { iam: { actions: ["rtbfabric:ListRequesterGateways"] } },
   listResponderGateways: { iam: { actions: ["rtbfabric:ListResponderGateways"] } },
   listTagsForResource: { iam: { actions: ["rtbfabric:ListTagsForResource"] } },
+  listUpdates: { iam: { actions: ["rtbfabric:ListUpdates"] } },
+  putLinkFlows: {
+    iam: {
+      actions: ["rtbfabric:PutLinkFlows"],
+      resources: {
+        "rtbfabric:PutLinkFlows": [
+          "arn:${Partition}:rtbfabric:${Region}:${Account}:gateway/${GatewayId}/link/${LinkId}",
+        ],
+      },
+    },
+  },
   rejectLink: {
     iam: {
       actions: ["rtbfabric:RejectLink"],

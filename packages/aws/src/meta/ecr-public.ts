@@ -3,34 +3,29 @@ import type { OperationMeta } from "@distilled.cloud/core/api";
 
 /** What each operation needs, as data: no SDK code is loaded with it. */
 export const operations: { readonly [operation: string]: OperationMeta } = {
-  batchCheckLayerAvailability: {
+  associateRepositories: {
     iam: {
-      actions: ["ecr-public:BatchCheckLayerAvailability"],
+      actions: ["ecr-public:AssociateRepositories"],
       resources: {
-        "ecr-public:BatchCheckLayerAvailability": [
+        "ecr-public:AssociateRepositories": [
+          "arn:${Partition}:ecr-public::${Account}:premium-repository/${RepositoryName}",
           "arn:${Partition}:ecr-public::${Account}:repository/${RepositoryName}",
         ],
       },
     },
   },
-  batchDeleteImage: {
+  batchCheckLayerAvailability: { iam: { actions: ["ecr-public:BatchCheckLayerAvailability"] } },
+  batchDeleteImage: { iam: { actions: ["ecr-public:BatchDeleteImage"] } },
+  completeLayerUpload: { iam: { actions: ["ecr-public:CompleteLayerUpload"] } },
+  createPremiumRepository: {
     iam: {
-      actions: ["ecr-public:BatchDeleteImage"],
+      actions: ["ecr-public:CreatePremiumRepository", "ecr-public:TagResource"],
       resources: {
-        "ecr-public:BatchDeleteImage": [
-          "arn:${Partition}:ecr-public::${Account}:repository/${RepositoryName}",
+        "ecr-public:CreatePremiumRepository": [
+          "arn:${Partition}:ecr-public::${Account}:premium-repository/${RepositoryName}",
         ],
       },
-    },
-  },
-  completeLayerUpload: {
-    iam: {
-      actions: ["ecr-public:CompleteLayerUpload"],
-      resources: {
-        "ecr-public:CompleteLayerUpload": [
-          "arn:${Partition}:ecr-public::${Account}:repository/${RepositoryName}",
-        ],
-      },
+      conditional: { "ecr-public:TagResource": "tags" },
     },
   },
   createRepository: {
@@ -40,11 +35,28 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "ecr-public:CreateRepository": [
           "arn:${Partition}:ecr-public::${Account}:repository/${RepositoryName}",
         ],
-        "ecr-public:TagResource": [
-          "arn:${Partition}:ecr-public::${Account}:repository/${RepositoryName}",
-        ],
       },
       conditional: { "ecr-public:TagResource": "tags" },
+    },
+  },
+  deletePremiumRepository: {
+    iam: {
+      actions: ["ecr-public:DeletePremiumRepository"],
+      resources: {
+        "ecr-public:DeletePremiumRepository": [
+          "arn:${Partition}:ecr-public::${Account}:premium-repository/${RepositoryName}",
+        ],
+      },
+    },
+  },
+  deletePremiumRepositoryPolicy: {
+    iam: {
+      actions: ["ecr-public:DeletePremiumRepositoryPolicy"],
+      resources: {
+        "ecr-public:DeletePremiumRepositoryPolicy": [
+          "arn:${Partition}:ecr-public::${Account}:premium-repository/${RepositoryName}",
+        ],
+      },
     },
   },
   deleteRepository: {
@@ -67,26 +79,49 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
-  describeImageTags: {
+  describeEntitledImageTags: {
     iam: {
-      actions: ["ecr-public:DescribeImageTags"],
+      actions: ["ecr-public:DescribeEntitledImageTags"],
       resources: {
-        "ecr-public:DescribeImageTags": [
-          "arn:${Partition}:ecr-public::${Account}:repository/${RepositoryName}",
+        "ecr-public:DescribeEntitledImageTags": [
+          "arn:${Partition}:ecr-public:::entitled-repository/${RegistryAlias}/${RepositoryName}",
         ],
       },
     },
   },
-  describeImages: {
+  describeEntitledImages: {
     iam: {
-      actions: ["ecr-public:DescribeImages"],
+      actions: ["ecr-public:DescribeEntitledImages"],
       resources: {
-        "ecr-public:DescribeImages": [
-          "arn:${Partition}:ecr-public::${Account}:repository/${RepositoryName}",
+        "ecr-public:DescribeEntitledImages": [
+          "arn:${Partition}:ecr-public:::entitled-repository/${RegistryAlias}/${RepositoryName}",
         ],
       },
     },
   },
+  describeEntitledRepositories: {
+    iam: {
+      actions: ["ecr-public:DescribeEntitledRepositories"],
+      resources: {
+        "ecr-public:DescribeEntitledRepositories": [
+          "arn:${Partition}:ecr-public:::entitled-repository/${RegistryAlias}/${RepositoryName}",
+        ],
+      },
+    },
+  },
+  describeImageScanFindings: {
+    iam: {
+      actions: ["ecr-public:DescribeImageScanFindings"],
+      resources: {
+        "ecr-public:DescribeImageScanFindings": [
+          "arn:${Partition}:ecr-public::${Account}:premium-repository/${RepositoryName}",
+        ],
+      },
+    },
+  },
+  describeImageTags: { iam: { actions: ["ecr-public:DescribeImageTags"] } },
+  describeImages: { iam: { actions: ["ecr-public:DescribeImages"] } },
+  describePremiumRepositories: { iam: { actions: ["ecr-public:DescribePremiumRepositories"] } },
   describeRegistries: {
     iam: {
       actions: ["ecr-public:DescribeRegistries"],
@@ -98,8 +133,49 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   describeRepositories: { iam: { actions: ["ecr-public:DescribeRepositories"] } },
+  disassociateRepositories: {
+    iam: {
+      actions: ["ecr-public:DisassociateRepositories"],
+      resources: {
+        "ecr-public:DisassociateRepositories": [
+          "arn:${Partition}:ecr-public::${Account}:premium-repository/${RepositoryName}",
+          "arn:${Partition}:ecr-public::${Account}:repository/${RepositoryName}",
+        ],
+      },
+    },
+  },
   getAuthorizationToken: {
     iam: { actions: ["ecr-public:GetAuthorizationToken", "sts:GetServiceBearerToken"] },
+  },
+  getDownloadUrlForPublisherReport: {
+    iam: {
+      actions: ["ecr-public:GetDownloadUrlForPublisherReport"],
+      resources: {
+        "ecr-public:GetDownloadUrlForPublisherReport": [
+          "arn:${Partition}:ecr-public::${Account}:registry/${RegistryId}",
+        ],
+      },
+    },
+  },
+  getPremiumRepositoryCatalogData: {
+    iam: {
+      actions: ["ecr-public:GetPremiumRepositoryCatalogData"],
+      resources: {
+        "ecr-public:GetPremiumRepositoryCatalogData": [
+          "arn:${Partition}:ecr-public::${Account}:premium-repository/${RepositoryName}",
+        ],
+      },
+    },
+  },
+  getPremiumRepositoryPolicy: {
+    iam: {
+      actions: ["ecr-public:GetPremiumRepositoryPolicy"],
+      resources: {
+        "ecr-public:GetPremiumRepositoryPolicy": [
+          "arn:${Partition}:ecr-public::${Account}:premium-repository/${RepositoryName}",
+        ],
+      },
+    },
   },
   getRegistryCatalogData: {
     iam: {
@@ -131,32 +207,35 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
-  initiateLayerUpload: {
+  initiateLayerUpload: { iam: { actions: ["ecr-public:InitiateLayerUpload"] } },
+  listPublisherReports: {
     iam: {
-      actions: ["ecr-public:InitiateLayerUpload"],
+      actions: ["ecr-public:ListPublisherReports"],
       resources: {
-        "ecr-public:InitiateLayerUpload": [
-          "arn:${Partition}:ecr-public::${Account}:repository/${RepositoryName}",
+        "ecr-public:ListPublisherReports": [
+          "arn:${Partition}:ecr-public::${Account}:registry/${RegistryId}",
         ],
       },
     },
   },
-  listTagsForResource: {
+  listTagsForResource: { iam: { actions: ["ecr-public:ListTagsForResource"] } },
+  putImage: { iam: { actions: ["ecr-public:PutImage"] } },
+  putPremiumRepositoryCatalogData: {
     iam: {
-      actions: ["ecr-public:ListTagsForResource"],
+      actions: ["ecr-public:PutPremiumRepositoryCatalogData"],
       resources: {
-        "ecr-public:ListTagsForResource": [
-          "arn:${Partition}:ecr-public::${Account}:repository/${RepositoryName}",
+        "ecr-public:PutPremiumRepositoryCatalogData": [
+          "arn:${Partition}:ecr-public::${Account}:premium-repository/${RepositoryName}",
         ],
       },
     },
   },
-  putImage: {
+  putPremiumRepositoryProducts: {
     iam: {
-      actions: ["ecr-public:PutImage"],
+      actions: ["ecr-public:PutPremiumRepositoryProducts"],
       resources: {
-        "ecr-public:PutImage": [
-          "arn:${Partition}:ecr-public::${Account}:repository/${RepositoryName}",
+        "ecr-public:PutPremiumRepositoryProducts": [
+          "arn:${Partition}:ecr-public::${Account}:premium-repository/${RepositoryName}",
         ],
       },
     },
@@ -181,6 +260,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  setImageStatus: { iam: { actions: ["ecr-public:SetImageStatus"] } },
+  setPremiumRepositoryPolicy: {
+    iam: {
+      actions: ["ecr-public:SetPremiumRepositoryPolicy"],
+      resources: {
+        "ecr-public:SetPremiumRepositoryPolicy": [
+          "arn:${Partition}:ecr-public::${Account}:premium-repository/${RepositoryName}",
+        ],
+      },
+    },
+  },
   setRepositoryPolicy: {
     iam: {
       actions: ["ecr-public:SetRepositoryPolicy"],
@@ -191,34 +281,8 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
-  tagResource: {
-    iam: {
-      actions: ["ecr-public:TagResource"],
-      resources: {
-        "ecr-public:TagResource": [
-          "arn:${Partition}:ecr-public::${Account}:repository/${RepositoryName}",
-        ],
-      },
-    },
-  },
-  untagResource: {
-    iam: {
-      actions: ["ecr-public:UntagResource"],
-      resources: {
-        "ecr-public:UntagResource": [
-          "arn:${Partition}:ecr-public::${Account}:repository/${RepositoryName}",
-        ],
-      },
-    },
-  },
-  uploadLayerPart: {
-    iam: {
-      actions: ["ecr-public:UploadLayerPart"],
-      resources: {
-        "ecr-public:UploadLayerPart": [
-          "arn:${Partition}:ecr-public::${Account}:repository/${RepositoryName}",
-        ],
-      },
-    },
-  },
+  setRepositoryState: { iam: { actions: ["ecr-public:SetRepositoryState"] } },
+  tagResource: { iam: { actions: ["ecr-public:TagResource"] } },
+  untagResource: { iam: { actions: ["ecr-public:UntagResource"] } },
+  uploadLayerPart: { iam: { actions: ["ecr-public:UploadLayerPart"] } },
 };

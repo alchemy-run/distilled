@@ -250,6 +250,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   listDeployments: { iam: { actions: ["network-security-manager:ListDeployments"] } },
+  listEntityCoverages: {
+    iam: {
+      actions: ["network-security-manager:ListEntityCoverages"],
+      resources: {
+        "network-security-manager:ListEntityCoverages": [
+          "arn:${Partition}:network-security-manager:${Region}:${Account}:policy:${PolicyId}",
+        ],
+      },
+    },
+  },
   listPolicies: { iam: { actions: ["network-security-manager:ListPolicies"] } },
   listPolicySnapshots: {
     iam: {
@@ -260,6 +270,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         ],
       },
     },
+  },
+  listProtectedResourceCoverages: {
+    iam: { actions: ["network-security-manager:ListProtectedResourceCoverages"] },
   },
   listResourceAssociations: {
     iam: {

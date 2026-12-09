@@ -3,6 +3,7 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
+import { PosthogServiceErrors } from "../errors.ts";
 import { PosthogProtocol, type PosthogOpError, type PosthogOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
@@ -71,256 +72,8 @@ export interface BillingActivationResponse {
   error?: string | null | undefined;
 }
 export interface BillingDeactivateCreateRequest {
-  plan: string;
-  billing_limit: number;
-}
-export interface BillingDeactivateCreateResponse {}
-export interface BillingGetInvoicesRetrieveRequest {}
-export interface BillingGetInvoicesRetrieveResponse {}
-export interface BillingProjectSpendExportDownloadRequest {
-  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
-  project_id: string;
-  /** JSON-encoded array of breakdown dimensions. Omit it for one series across the project. Pass `["type"]` for a series per product. */
-  breakdowns?: string | undefined;
-  /** End date (YYYY-MM-DD, UTC), inclusive. Defaults to yesterday if both dates are omitted, or today if only start_date is provided. */
-  end_date?: string | undefined;
-  interval?: string | undefined;
-  /** Start date (YYYY-MM-DD, UTC), or "all" for 2020-01-01. If both dates are omitted, defaults to 30 days ago. */
-  start_date?: string | undefined;
-  /** JSON-encoded array of usage type identifiers to filter on. Valid values: event_count_in_period, exceptions_captured_in_period, recording_count_in_period, rows_synced_in_period, free_historical_rows_synced_in_period, survey_responses_count_in_period, mobile_recording_count_in_period, mobile_billable_recording_count_in_period, billable_feature_flag_requests_count_in_period, enhanced_persons_event_count_in_period, ai_event_count_in_period, cdp_billable_invocations_in_period, rows_exported_in_period, ai_credits_used_in_period, signals_credits_used_in_period, signals_spend_credits_used_in_period, posthog_code_credits_used_in_period, posthog_code_token_credits_used_in_period, sandbox_compute_credits_used_in_period, sandbox_compute_cpu_millicore_seconds_in_period, sandbox_compute_memory_mib_seconds_in_period, workflow_emails_sent_in_period, workflow_billable_invocations_in_period, logs_and_traces_mb_in_period, logs_mb_in_period, apm_tracing_mb_in_period, logs_retention_30d_mb_in_period, logs_retention_mb_days_in_period, replay_vision_credits_used_in_period, data_pipelines, group_analytics. E.g. ["event_count_in_period","recording_count_in_period"]. Omit for all types. */
-  usage_types?: string | undefined;
-}
-export interface BillingProjectSpendExportDownloadResponse {}
-export interface BillingProjectUsageExportDownloadRequest {
-  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
-  project_id: string;
-  /** JSON-encoded array of breakdown dimensions. Omit it for one series across the project. Pass `["type"]` for a series per product. */
-  breakdowns?: string | undefined;
-  /** End date (YYYY-MM-DD, UTC), inclusive. Defaults to yesterday if both dates are omitted, or today if only start_date is provided. */
-  end_date?: string | undefined;
-  interval?: string | undefined;
-  /** Start date (YYYY-MM-DD, UTC), or "all" for 2020-01-01. If both dates are omitted, defaults to 30 days ago. */
-  start_date?: string | undefined;
-  /** JSON-encoded array of usage type identifiers to filter on. Valid values: event_count_in_period, exceptions_captured_in_period, recording_count_in_period, rows_synced_in_period, free_historical_rows_synced_in_period, survey_responses_count_in_period, mobile_recording_count_in_period, mobile_billable_recording_count_in_period, billable_feature_flag_requests_count_in_period, enhanced_persons_event_count_in_period, ai_event_count_in_period, cdp_billable_invocations_in_period, rows_exported_in_period, ai_credits_used_in_period, signals_credits_used_in_period, signals_spend_credits_used_in_period, posthog_code_credits_used_in_period, posthog_code_token_credits_used_in_period, sandbox_compute_credits_used_in_period, sandbox_compute_cpu_millicore_seconds_in_period, sandbox_compute_memory_mib_seconds_in_period, workflow_emails_sent_in_period, workflow_billable_invocations_in_period, logs_and_traces_mb_in_period, logs_mb_in_period, apm_tracing_mb_in_period, logs_retention_30d_mb_in_period, logs_retention_mb_days_in_period, replay_vision_credits_used_in_period, data_pipelines, group_analytics. E.g. ["event_count_in_period","recording_count_in_period"]. Omit for all types. */
-  usage_types?: string | undefined;
-}
-export interface BillingProjectUsageExportDownloadResponse {}
-export interface BillingSpendExportRetrieveRequest {
-  /** The `next` cursor from the previous page. Opaque. Ignored without page_size. */
-  after?: string | undefined;
-  /** JSON-encoded array of breakdown dimensions. Valid values are "type" and "team", for example ["type","team"]. Omit for a single aggregate series. */
-  breakdowns?: string | undefined;
-  /** End date (YYYY-MM-DD, UTC), inclusive. Defaults to yesterday if both dates are omitted, or today if only start_date is provided. */
-  end_date?: string | undefined;
-  interval?: string | undefined;
-  /** Return at most this many series, ranked by total, with a `next` cursor for the page after. A caller that pages never approaches the size this endpoint refuses oversized breakdowns at. Requires a project breakdown. */
-  page_size?: number | undefined;
-  /** Start date (YYYY-MM-DD, UTC), or "all" for 2020-01-01. If both dates are omitted, defaults to 30 days ago. */
-  start_date?: string | undefined;
-  /** JSON-encoded array of numeric team/project IDs to filter on, for example [1,2]. Omit for all projects available to the caller. Full billing-access callers can read all organization projects; member read-only callers are limited to visible projects and any project scope on their token. */
-  team_ids?: string | undefined;
-  /** With a project breakdown, return only this many highest-usage projects and fold the rest into a single 'all other projects' series, so the totals still reconcile. Omit it to get every project. */
-  top_projects?: number | undefined;
-  /** JSON-encoded array of usage type identifiers to filter on. Valid values: event_count_in_period, exceptions_captured_in_period, recording_count_in_period, rows_synced_in_period, free_historical_rows_synced_in_period, survey_responses_count_in_period, mobile_recording_count_in_period, mobile_billable_recording_count_in_period, billable_feature_flag_requests_count_in_period, enhanced_persons_event_count_in_period, ai_event_count_in_period, cdp_billable_invocations_in_period, rows_exported_in_period, ai_credits_used_in_period, signals_credits_used_in_period, signals_spend_credits_used_in_period, posthog_code_credits_used_in_period, posthog_code_token_credits_used_in_period, sandbox_compute_credits_used_in_period, sandbox_compute_cpu_millicore_seconds_in_period, sandbox_compute_memory_mib_seconds_in_period, workflow_emails_sent_in_period, workflow_billable_invocations_in_period, logs_and_traces_mb_in_period, logs_mb_in_period, apm_tracing_mb_in_period, logs_retention_30d_mb_in_period, logs_retention_mb_days_in_period, replay_vision_credits_used_in_period, data_pipelines, group_analytics. E.g. ["event_count_in_period","recording_count_in_period"]. Omit for all types. */
-  usage_types?: string | undefined;
-}
-export interface BillingSpendExportRetrieveResponse {}
-export interface BillingStartupsApplyCreateRequest {
-  plan: string;
-  billing_limit: number;
-}
-export interface BillingStartupsApplyCreateResponse {}
-export interface BillingTrialsActivateCreateRequest {
-  plan: string;
-  billing_limit: number;
-}
-export interface BillingTrialsActivateCreateResponse {}
-export interface BillingTrialsCancelCreateRequest {
-  plan: string;
-  billing_limit: number;
-}
-export interface BillingTrialsCancelCreateResponse {}
-export interface BillingUsageExportRetrieveRequest {
-  /** The `next` cursor from the previous page. Opaque. Ignored without page_size. */
-  after?: string | undefined;
-  /** JSON-encoded array of breakdown dimensions. Valid values are "type" and "team", for example ["type","team"]. Omit for a single aggregate series. */
-  breakdowns?: string | undefined;
-  /** End date (YYYY-MM-DD, UTC), inclusive. Defaults to yesterday if both dates are omitted, or today if only start_date is provided. */
-  end_date?: string | undefined;
-  interval?: string | undefined;
-  /** Return at most this many series, ranked by total, with a `next` cursor for the page after. A caller that pages never approaches the size this endpoint refuses oversized breakdowns at. Requires a project breakdown. */
-  page_size?: number | undefined;
-  /** Start date (YYYY-MM-DD, UTC), or "all" for 2020-01-01. If both dates are omitted, defaults to 30 days ago. */
-  start_date?: string | undefined;
-  /** JSON-encoded array of numeric team/project IDs to filter on, for example [1,2]. Omit for all projects available to the caller. Full billing-access callers can read all organization projects; member read-only callers are limited to visible projects and any project scope on their token. */
-  team_ids?: string | undefined;
-  /** With a project breakdown, return only this many highest-usage projects and fold the rest into a single 'all other projects' series, so the totals still reconcile. Omit it to get every project. */
-  top_projects?: number | undefined;
-  /** JSON-encoded array of usage type identifiers to filter on. Valid values: event_count_in_period, exceptions_captured_in_period, recording_count_in_period, rows_synced_in_period, free_historical_rows_synced_in_period, survey_responses_count_in_period, mobile_recording_count_in_period, mobile_billable_recording_count_in_period, billable_feature_flag_requests_count_in_period, enhanced_persons_event_count_in_period, ai_event_count_in_period, cdp_billable_invocations_in_period, rows_exported_in_period, ai_credits_used_in_period, signals_credits_used_in_period, signals_spend_credits_used_in_period, posthog_code_credits_used_in_period, posthog_code_token_credits_used_in_period, sandbox_compute_credits_used_in_period, sandbox_compute_cpu_millicore_seconds_in_period, sandbox_compute_memory_mib_seconds_in_period, workflow_emails_sent_in_period, workflow_billable_invocations_in_period, logs_and_traces_mb_in_period, logs_mb_in_period, apm_tracing_mb_in_period, logs_retention_30d_mb_in_period, logs_retention_mb_days_in_period, replay_vision_credits_used_in_period, data_pipelines, group_analytics. E.g. ["event_count_in_period","recording_count_in_period"]. Omit for all types. */
-  usage_types?: string | undefined;
-}
-export interface BillingUsageExportRetrieveResponse {}
-export interface CreateBillingCouponsClaimRequest {
-  plan: string;
-  billing_limit: number;
-}
-export interface CreateBillingCouponsClaimResponse {}
-export interface CreateBillingCreditsPurchaseRequest {
-  plan: string;
-  billing_limit: number;
-}
-export interface CreateBillingCreditsPurchaseResponse {}
-export interface CreateBillingSubscriptionSwitchPlanRequest {
-  plan: string;
-  billing_limit: number;
-}
-export interface CreateBillingSubscriptionSwitchPlanResponse {}
-export interface GetBillingCouponsOverviewRequest {}
-export interface GetBillingCouponsOverviewResponse {}
-export interface GetBillingCreditsOverviewRequest {}
-export interface GetBillingCreditsOverviewResponse {}
-export interface GetBillingPeriodRequest {}
-export interface BillingPeriodResponse {
-  /** Start of the organization's current billing period, or null when billing has not synced a period. */
-  current_period_start: string | null;
-  /** End of the organization's current billing period, or null when billing has not synced a period. */
-  current_period_end: string | null;
-}
-export interface GetBillingPortalRequest {}
-export interface GetBillingPortalResponse {}
-export interface GetBillingProjectSpendTimeseriesRequest {
-  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
-  project_id: string;
-  /** JSON-encoded array of breakdown dimensions. Omit it for one series across the project. Pass `["type"]` for a series per product. */
-  breakdowns?: string | undefined;
-  /** End date (YYYY-MM-DD, UTC), inclusive. Defaults to yesterday if both dates are omitted, or today if only start_date is provided. */
-  end_date?: string | undefined;
-  interval?: string | undefined;
-  /** Start date (YYYY-MM-DD, UTC), or "all" for 2020-01-01. If both dates are omitted, defaults to 30 days ago. */
-  start_date?: string | undefined;
-  /** JSON-encoded array of usage type identifiers to filter on. Valid values: event_count_in_period, exceptions_captured_in_period, recording_count_in_period, rows_synced_in_period, free_historical_rows_synced_in_period, survey_responses_count_in_period, mobile_recording_count_in_period, mobile_billable_recording_count_in_period, billable_feature_flag_requests_count_in_period, enhanced_persons_event_count_in_period, ai_event_count_in_period, cdp_billable_invocations_in_period, rows_exported_in_period, ai_credits_used_in_period, signals_credits_used_in_period, signals_spend_credits_used_in_period, posthog_code_credits_used_in_period, posthog_code_token_credits_used_in_period, sandbox_compute_credits_used_in_period, sandbox_compute_cpu_millicore_seconds_in_period, sandbox_compute_memory_mib_seconds_in_period, workflow_emails_sent_in_period, workflow_billable_invocations_in_period, logs_and_traces_mb_in_period, logs_mb_in_period, apm_tracing_mb_in_period, logs_retention_30d_mb_in_period, logs_retention_mb_days_in_period, replay_vision_credits_used_in_period, data_pipelines, group_analytics. E.g. ["event_count_in_period","recording_count_in_period"]. Omit for all types. */
-  usage_types?: string | undefined;
-}
-export type BillingTimeSeriesPointDataList = Array<number>;
-export type BillingTimeSeriesPointDatesList = Array<string>;
-/** * `type` - type * `team` - team * `multiple` - multiple */
-export type BreakdownTypeEnum = "type" | "team" | "multiple";
-export interface BillingTimeSeriesPoint {
-  id?: number | undefined;
-  label?: string | undefined;
-  data?: BillingTimeSeriesPointDataList | undefined;
-  dates?: BillingTimeSeriesPointDatesList | undefined;
-  breakdown_type?: BreakdownTypeEnum | null | undefined;
-  breakdown_value?: unknown | undefined;
-}
-export type PaginatedBillingTimeSeriesPointListResultsList = Array<BillingTimeSeriesPoint>;
-export interface PaginatedBillingTimeSeriesPointList {
-  count: number;
-  next: string | null;
-  previous: string | null;
-  results: PaginatedBillingTimeSeriesPointListResultsList;
-}
-export interface GetBillingProjectUsageRequest {
-  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
-  project_id: string;
-}
-/** * `month` - month * `year` - year */
-export type BillingPeriodIntervalEnum = "month" | "year";
-export interface BillingPeriod {
-  current_period_start: string;
-  current_period_end: string;
-  interval: BillingPeriodIntervalEnum;
-}
-export interface ProjectUsageItem {
-  /** The usage counter, as the usage series names it. */
-  usage_key: string;
-  /** The counter's display name. */
-  name: string;
-  /** The project's usage of the counter so far this billing period. */
-  usage: number;
-}
-/** One entry per usage counter the project reported. */
-export type ProjectUsageSummaryResultsList = Array<ProjectUsageItem>;
-export interface ProjectUsageSummary {
-  /** The period the usage covers. Null when the organization has no billing period yet, and the usage then covers the current calendar month in UTC. */
-  billing_period: BillingPeriod | null;
-  /** One entry per usage counter the project reported. */
-  results: ProjectUsageSummaryResultsList;
-}
-export interface GetBillingProjectUsageTimeseriesRequest {
-  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
-  project_id: string;
-  /** JSON-encoded array of breakdown dimensions. Omit it for one series across the project. Pass `["type"]` for a series per product. */
-  breakdowns?: string | undefined;
-  /** End date (YYYY-MM-DD, UTC), inclusive. Defaults to yesterday if both dates are omitted, or today if only start_date is provided. */
-  end_date?: string | undefined;
-  interval?: string | undefined;
-  /** Start date (YYYY-MM-DD, UTC), or "all" for 2020-01-01. If both dates are omitted, defaults to 30 days ago. */
-  start_date?: string | undefined;
-  /** JSON-encoded array of usage type identifiers to filter on. Valid values: event_count_in_period, exceptions_captured_in_period, recording_count_in_period, rows_synced_in_period, free_historical_rows_synced_in_period, survey_responses_count_in_period, mobile_recording_count_in_period, mobile_billable_recording_count_in_period, billable_feature_flag_requests_count_in_period, enhanced_persons_event_count_in_period, ai_event_count_in_period, cdp_billable_invocations_in_period, rows_exported_in_period, ai_credits_used_in_period, signals_credits_used_in_period, signals_spend_credits_used_in_period, posthog_code_credits_used_in_period, posthog_code_token_credits_used_in_period, sandbox_compute_credits_used_in_period, sandbox_compute_cpu_millicore_seconds_in_period, sandbox_compute_memory_mib_seconds_in_period, workflow_emails_sent_in_period, workflow_billable_invocations_in_period, logs_and_traces_mb_in_period, logs_mb_in_period, apm_tracing_mb_in_period, logs_retention_30d_mb_in_period, logs_retention_mb_days_in_period, replay_vision_credits_used_in_period, data_pipelines, group_analytics. E.g. ["event_count_in_period","recording_count_in_period"]. Omit for all types. */
-  usage_types?: string | undefined;
-}
-export interface GetBillingSpendRequest {
-  /** The `next` cursor from the previous page. Opaque. Ignored without page_size. */
-  after?: string | undefined;
-  /** JSON-encoded array of breakdown dimensions. Valid values are "type" and "team", for example ["type","team"]. Omit for a single aggregate series. */
-  breakdowns?: string | undefined;
-  /** End date (YYYY-MM-DD, UTC), inclusive. Defaults to yesterday if both dates are omitted, or today if only start_date is provided. */
-  end_date?: string | undefined;
-  interval?: string | undefined;
-  /** Return at most this many series, ranked by total, with a `next` cursor for the page after. A caller that pages never approaches the size this endpoint refuses oversized breakdowns at. Requires a project breakdown. */
-  page_size?: number | undefined;
-  /** Start date (YYYY-MM-DD, UTC), or "all" for 2020-01-01. If both dates are omitted, defaults to 30 days ago. */
-  start_date?: string | undefined;
-  /** JSON-encoded array of numeric team/project IDs to filter on, for example [1,2]. Omit for all projects available to the caller. Full billing-access callers can read all organization projects; member read-only callers are limited to visible projects and any project scope on their token. */
-  team_ids?: string | undefined;
-  /** With a project breakdown, return only this many highest-usage projects and fold the rest into a single 'all other projects' series, so the totals still reconcile. Omit it to get every project. */
-  top_projects?: number | undefined;
-  /** JSON-encoded array of usage type identifiers to filter on. Valid values: event_count_in_period, exceptions_captured_in_period, recording_count_in_period, rows_synced_in_period, free_historical_rows_synced_in_period, survey_responses_count_in_period, mobile_recording_count_in_period, mobile_billable_recording_count_in_period, billable_feature_flag_requests_count_in_period, enhanced_persons_event_count_in_period, ai_event_count_in_period, cdp_billable_invocations_in_period, rows_exported_in_period, ai_credits_used_in_period, signals_credits_used_in_period, signals_spend_credits_used_in_period, posthog_code_credits_used_in_period, posthog_code_token_credits_used_in_period, sandbox_compute_credits_used_in_period, sandbox_compute_cpu_millicore_seconds_in_period, sandbox_compute_memory_mib_seconds_in_period, workflow_emails_sent_in_period, workflow_billable_invocations_in_period, logs_and_traces_mb_in_period, logs_mb_in_period, apm_tracing_mb_in_period, logs_retention_30d_mb_in_period, logs_retention_mb_days_in_period, replay_vision_credits_used_in_period, data_pipelines, group_analytics. E.g. ["event_count_in_period","recording_count_in_period"]. Omit for all types. */
-  usage_types?: string | undefined;
-}
-export type BillingTimeSeriesResponseResultsList = Array<BillingTimeSeriesPoint>;
-export type BillingTimeSeriesResponseTeamIdOptionsList = Array<number>;
-export interface BillingTimeSeriesResponse {
-  status?: string | undefined;
-  type?: string | undefined;
-  customer_id?: number | undefined;
-  results: BillingTimeSeriesResponseResultsList;
-  team_id_options?: BillingTimeSeriesResponseTeamIdOptionsList | undefined;
-  next?: string | undefined;
-  total_count?: number | undefined;
-}
-export interface GetBillingUsageRequest {
-  /** The `next` cursor from the previous page. Opaque. Ignored without page_size. */
-  after?: string | undefined;
-  /** JSON-encoded array of breakdown dimensions. Valid values are "type" and "team", for example ["type","team"]. Omit for a single aggregate series. */
-  breakdowns?: string | undefined;
-  /** End date (YYYY-MM-DD, UTC), inclusive. Defaults to yesterday if both dates are omitted, or today if only start_date is provided. */
-  end_date?: string | undefined;
-  interval?: string | undefined;
-  /** Return at most this many series, ranked by total, with a `next` cursor for the page after. A caller that pages never approaches the size this endpoint refuses oversized breakdowns at. Requires a project breakdown. */
-  page_size?: number | undefined;
-  /** Start date (YYYY-MM-DD, UTC), or "all" for 2020-01-01. If both dates are omitted, defaults to 30 days ago. */
-  start_date?: string | undefined;
-  /** JSON-encoded array of numeric team/project IDs to filter on, for example [1,2]. Omit for all projects available to the caller. Full billing-access callers can read all organization projects; member read-only callers are limited to visible projects and any project scope on their token. */
-  team_ids?: string | undefined;
-  /** With a project breakdown, return only this many highest-usage projects and fold the rest into a single 'all other projects' series, so the totals still reconcile. Omit it to get every project. */
-  top_projects?: number | undefined;
-  /** JSON-encoded array of usage type identifiers to filter on. Valid values: event_count_in_period, exceptions_captured_in_period, recording_count_in_period, rows_synced_in_period, free_historical_rows_synced_in_period, survey_responses_count_in_period, mobile_recording_count_in_period, mobile_billable_recording_count_in_period, billable_feature_flag_requests_count_in_period, enhanced_persons_event_count_in_period, ai_event_count_in_period, cdp_billable_invocations_in_period, rows_exported_in_period, ai_credits_used_in_period, signals_credits_used_in_period, signals_spend_credits_used_in_period, posthog_code_credits_used_in_period, posthog_code_token_credits_used_in_period, sandbox_compute_credits_used_in_period, sandbox_compute_cpu_millicore_seconds_in_period, sandbox_compute_memory_mib_seconds_in_period, workflow_emails_sent_in_period, workflow_billable_invocations_in_period, logs_and_traces_mb_in_period, logs_mb_in_period, apm_tracing_mb_in_period, logs_retention_30d_mb_in_period, logs_retention_mb_days_in_period, replay_vision_credits_used_in_period, data_pipelines, group_analytics. E.g. ["event_count_in_period","recording_count_in_period"]. Omit for all types. */
-  usage_types?: string | undefined;
-}
-export interface GetBillingUsageTeamOptionRequest {}
-/** Project ids that appear in the organization's usage reports. */
-export type BillingTeamOptionsResponseTeamIdOptionsList = Array<number>;
-export interface BillingTeamOptionsResponse {
-  /** Project ids that appear in the organization's usage reports. */
-  team_id_options: BillingTeamOptionsResponseTeamIdOptionsList;
-}
-export interface ListBillingRequest {
-  /** Whether to include usage forecasting. */
-  include_forecasting?: boolean | undefined;
-  /** Explicit organization to refresh after payment. */
-  organization_id?: string | undefined;
+  /** Comma-separated product types to unsubscribe from. */
+  products: string;
 }
 export type BillingOverviewResponseProductsItemMap = { [key: string]: unknown | undefined };
 /** Subscribed and available products/addons with pricing, plan, limit, usage, and entitlement metadata. */
@@ -365,11 +118,602 @@ export interface BillingOverviewResponse {
   /** Set when a provisioning partner pays for this organization and the organization has no Stripe customer of its own. Self-serve subscription and payment changes are refused while it is set. Null otherwise. */
   billing_managed_by_partner: BillingManagedByPartner | null;
 }
+export interface BillingGetInvoicesRetrieveRequest {
+  /** Stripe invoice status to count, for example `open` or `uncollectible`. */
+  status?: string | undefined;
+}
+export interface BillingInvoiceSummaryResponse {
+  /** Link to pay the invoices: the hosted invoice when there is one, the billing portal otherwise. */
+  link?: string | null | undefined;
+  /** Number of invoices with the requested status. */
+  count?: number | null | undefined;
+}
+export interface BillingOrganizationActivateAuthorizeCreateRequest {
+  /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
+  organization_id: string;
+}
+export interface BillingOrganizationActivateAuthorizeStatusCreateRequest {
+  /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
+  organization_id: string;
+  /** Stripe payment intent created for this organization. */
+  payment_intent_id?: string | null | undefined;
+}
+export interface BillingOrganizationActivateCreateRequest {
+  /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
+  organization_id: string;
+  /** Product and plan keys to activate. */
+  products?: string | undefined;
+  /** Product that prompted the subscription upgrade. */
+  intent_product?: string | undefined;
+  /** JSON-encoded custom product limits to apply on activation. */
+  custom_limits_usd?: string | undefined;
+}
+export interface BillingOrganizationDeactivateCreateRequest {
+  /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
+  organization_id: string;
+  /** Comma-separated product types to unsubscribe from. */
+  products: string;
+}
+export interface BillingOrganizationGetInvoicesRetrieveRequest {
+  /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
+  organization_id: string;
+  /** Stripe invoice status to count, for example `open` or `uncollectible`. */
+  status?: string | undefined;
+}
+export interface BillingOrganizationStartupsApplyCreateRequest {
+  /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
+  organization_id: string;
+  /** Program to apply to: `YC` or `startup`. */
+  program: string;
+  /** Number of YC merch items the founders want. */
+  yc_merch_count?: number | null | undefined;
+  /** YC Bookface link that proves the founder is in YC. */
+  yc_verification_url?: string | null | undefined;
+  /** YC batch, for example `W25`. */
+  yc_batch?: string | null | undefined;
+  /** Uploaded screenshot that proves the founder is in YC. */
+  yc_proof_screenshot_url?: string | null | undefined;
+  /** Total funding raised, in USD. */
+  raised?: string | null | undefined;
+  /** Date the company was incorporated, as YYYY-MM-DD. */
+  incorporation_date?: string | null | undefined;
+  /** Partner that referred the startup, in lowercase. */
+  referrer?: string | null | undefined;
+}
+export interface BillingOrganizationStartupsApplyCreateResponse {}
+export interface BillingOrganizationTrialsActivateCreateRequest {
+  /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
+  organization_id: string;
+  /** Trial type: `autosubscribe` or `standard`. */
+  type: string;
+  /** Product type or plan the trial is for. */
+  target: string;
+}
+export interface BillingOrganizationTrialsActivateCreateResponse {}
+export interface BillingOrganizationTrialsCancelCreateRequest {
+  /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
+  organization_id: string;
+}
+export interface BillingOrganizationTrialsCancelCreateResponse {}
+export interface BillingProjectSpendExportDownloadRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** JSON-encoded array of breakdown dimensions. Omit it for one series across the project. Pass `["type"]` for a series per product. */
+  breakdowns?: string | undefined;
+  /** End date (YYYY-MM-DD, UTC), inclusive. Defaults to yesterday if both dates are omitted, or today if only start_date is provided. */
+  end_date?: string | undefined;
+  interval?: string | undefined;
+  /** Start date (YYYY-MM-DD, UTC), or "all" for 2020-01-01. If both dates are omitted, defaults to 30 days ago. */
+  start_date?: string | undefined;
+  /** JSON-encoded array of usage type identifiers to filter on. Valid values: event_count_in_period, exceptions_captured_in_period, recording_count_in_period, rows_synced_in_period, free_historical_rows_synced_in_period, survey_responses_count_in_period, mobile_recording_count_in_period, mobile_billable_recording_count_in_period, billable_feature_flag_requests_count_in_period, enhanced_persons_event_count_in_period, ai_event_count_in_period, cdp_billable_invocations_in_period, rows_exported_in_period, ai_credits_used_in_period, signals_credits_used_in_period, signals_spend_credits_used_in_period, posthog_code_credits_used_in_period, posthog_code_token_credits_used_in_period, sandbox_compute_credits_used_in_period, sandbox_compute_cpu_millicore_seconds_in_period, sandbox_compute_memory_mib_seconds_in_period, workflow_emails_sent_in_period, workflow_billable_invocations_in_period, logs_and_traces_mb_in_period, logs_mb_in_period, apm_tracing_mb_in_period, logs_retention_30d_mb_in_period, logs_retention_mb_days_in_period, replay_vision_credits_used_in_period, mcp_event_count_in_period, data_pipelines, group_analytics. E.g. ["event_count_in_period","recording_count_in_period"]. Omit for all types. */
+  usage_types?: string | undefined;
+}
+export interface BillingProjectSpendExportDownloadResponse {}
+export interface BillingProjectUsageExportDownloadRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** JSON-encoded array of breakdown dimensions. Omit it for one series across the project. Pass `["type"]` for a series per product. */
+  breakdowns?: string | undefined;
+  /** End date (YYYY-MM-DD, UTC), inclusive. Defaults to yesterday if both dates are omitted, or today if only start_date is provided. */
+  end_date?: string | undefined;
+  interval?: string | undefined;
+  /** Start date (YYYY-MM-DD, UTC), or "all" for 2020-01-01. If both dates are omitted, defaults to 30 days ago. */
+  start_date?: string | undefined;
+  /** JSON-encoded array of usage type identifiers to filter on. Valid values: event_count_in_period, exceptions_captured_in_period, recording_count_in_period, rows_synced_in_period, free_historical_rows_synced_in_period, survey_responses_count_in_period, mobile_recording_count_in_period, mobile_billable_recording_count_in_period, billable_feature_flag_requests_count_in_period, enhanced_persons_event_count_in_period, ai_event_count_in_period, cdp_billable_invocations_in_period, rows_exported_in_period, ai_credits_used_in_period, signals_credits_used_in_period, signals_spend_credits_used_in_period, posthog_code_credits_used_in_period, posthog_code_token_credits_used_in_period, sandbox_compute_credits_used_in_period, sandbox_compute_cpu_millicore_seconds_in_period, sandbox_compute_memory_mib_seconds_in_period, workflow_emails_sent_in_period, workflow_billable_invocations_in_period, logs_and_traces_mb_in_period, logs_mb_in_period, apm_tracing_mb_in_period, logs_retention_30d_mb_in_period, logs_retention_mb_days_in_period, replay_vision_credits_used_in_period, mcp_event_count_in_period, data_pipelines, group_analytics. E.g. ["event_count_in_period","recording_count_in_period"]. Omit for all types. */
+  usage_types?: string | undefined;
+}
+export interface BillingProjectUsageExportDownloadResponse {}
+export interface BillingSpendExportRetrieveRequest {
+  /** The `next` cursor from the previous page. Opaque. Ignored without page_size. */
+  after?: string | undefined;
+  /** JSON-encoded array of breakdown dimensions. Valid values are "type" and "team", for example ["type","team"]. Omit for a single aggregate series. */
+  breakdowns?: string | undefined;
+  /** End date (YYYY-MM-DD, UTC), inclusive. Defaults to yesterday if both dates are omitted, or today if only start_date is provided. */
+  end_date?: string | undefined;
+  interval?: string | undefined;
+  /** Return at most this many series, ranked by total, with a `next` cursor for the page after. A caller that pages never approaches the size this endpoint refuses oversized breakdowns at. Requires a project breakdown. */
+  page_size?: number | undefined;
+  /** Start date (YYYY-MM-DD, UTC), or "all" for 2020-01-01. If both dates are omitted, defaults to 30 days ago. */
+  start_date?: string | undefined;
+  /** JSON-encoded array of numeric team/project IDs to filter on, for example [1,2]. Omit for all projects available to the caller. Full billing-access callers can read all organization projects; member read-only callers are limited to visible projects and any project scope on their token. */
+  team_ids?: string | undefined;
+  /** With a project breakdown, return only this many highest-usage projects and fold the rest into a single 'all other projects' series, so the totals still reconcile. Omit it to get every project. */
+  top_projects?: number | undefined;
+  /** JSON-encoded array of usage type identifiers to filter on. Valid values: event_count_in_period, exceptions_captured_in_period, recording_count_in_period, rows_synced_in_period, free_historical_rows_synced_in_period, survey_responses_count_in_period, mobile_recording_count_in_period, mobile_billable_recording_count_in_period, billable_feature_flag_requests_count_in_period, enhanced_persons_event_count_in_period, ai_event_count_in_period, cdp_billable_invocations_in_period, rows_exported_in_period, ai_credits_used_in_period, signals_credits_used_in_period, signals_spend_credits_used_in_period, posthog_code_credits_used_in_period, posthog_code_token_credits_used_in_period, sandbox_compute_credits_used_in_period, sandbox_compute_cpu_millicore_seconds_in_period, sandbox_compute_memory_mib_seconds_in_period, workflow_emails_sent_in_period, workflow_billable_invocations_in_period, logs_and_traces_mb_in_period, logs_mb_in_period, apm_tracing_mb_in_period, logs_retention_30d_mb_in_period, logs_retention_mb_days_in_period, replay_vision_credits_used_in_period, mcp_event_count_in_period, data_pipelines, group_analytics. E.g. ["event_count_in_period","recording_count_in_period"]. Omit for all types. */
+  usage_types?: string | undefined;
+}
+export interface BillingSpendExportRetrieveResponse {}
+export interface BillingStartupsApplyCreateRequest {
+  /** Organization that applies to the startup program. */
+  organization_id: string;
+  /** Program to apply to: `YC` or `startup`. */
+  program: string;
+  /** Number of YC merch items the founders want. */
+  yc_merch_count?: number | null | undefined;
+  /** YC Bookface link that proves the founder is in YC. */
+  yc_verification_url?: string | null | undefined;
+  /** YC batch, for example `W25`. */
+  yc_batch?: string | null | undefined;
+  /** Uploaded screenshot that proves the founder is in YC. */
+  yc_proof_screenshot_url?: string | null | undefined;
+  /** Total funding raised, in USD. */
+  raised?: string | null | undefined;
+  /** Date the company was incorporated, as YYYY-MM-DD. */
+  incorporation_date?: string | null | undefined;
+  /** Partner that referred the startup, in lowercase. */
+  referrer?: string | null | undefined;
+}
+export interface BillingStartupsApplyCreateResponse {}
+export interface BillingTrialsActivateCreateRequest {
+  /** Trial type: `autosubscribe` or `standard`. */
+  type: string;
+  /** Product type or plan the trial is for. */
+  target: string;
+}
+export interface BillingTrialsActivateCreateResponse {}
+export interface BillingTrialsCancelCreateRequest {}
+export interface BillingTrialsCancelCreateResponse {}
+export interface BillingUsageExportRetrieveRequest {
+  /** The `next` cursor from the previous page. Opaque. Ignored without page_size. */
+  after?: string | undefined;
+  /** JSON-encoded array of breakdown dimensions. Valid values are "type" and "team", for example ["type","team"]. Omit for a single aggregate series. */
+  breakdowns?: string | undefined;
+  /** End date (YYYY-MM-DD, UTC), inclusive. Defaults to yesterday if both dates are omitted, or today if only start_date is provided. */
+  end_date?: string | undefined;
+  interval?: string | undefined;
+  /** Return at most this many series, ranked by total, with a `next` cursor for the page after. A caller that pages never approaches the size this endpoint refuses oversized breakdowns at. Requires a project breakdown. */
+  page_size?: number | undefined;
+  /** Start date (YYYY-MM-DD, UTC), or "all" for 2020-01-01. If both dates are omitted, defaults to 30 days ago. */
+  start_date?: string | undefined;
+  /** JSON-encoded array of numeric team/project IDs to filter on, for example [1,2]. Omit for all projects available to the caller. Full billing-access callers can read all organization projects; member read-only callers are limited to visible projects and any project scope on their token. */
+  team_ids?: string | undefined;
+  /** With a project breakdown, return only this many highest-usage projects and fold the rest into a single 'all other projects' series, so the totals still reconcile. Omit it to get every project. */
+  top_projects?: number | undefined;
+  /** JSON-encoded array of usage type identifiers to filter on. Valid values: event_count_in_period, exceptions_captured_in_period, recording_count_in_period, rows_synced_in_period, free_historical_rows_synced_in_period, survey_responses_count_in_period, mobile_recording_count_in_period, mobile_billable_recording_count_in_period, billable_feature_flag_requests_count_in_period, enhanced_persons_event_count_in_period, ai_event_count_in_period, cdp_billable_invocations_in_period, rows_exported_in_period, ai_credits_used_in_period, signals_credits_used_in_period, signals_spend_credits_used_in_period, posthog_code_credits_used_in_period, posthog_code_token_credits_used_in_period, sandbox_compute_credits_used_in_period, sandbox_compute_cpu_millicore_seconds_in_period, sandbox_compute_memory_mib_seconds_in_period, workflow_emails_sent_in_period, workflow_billable_invocations_in_period, logs_and_traces_mb_in_period, logs_mb_in_period, apm_tracing_mb_in_period, logs_retention_30d_mb_in_period, logs_retention_mb_days_in_period, replay_vision_credits_used_in_period, mcp_event_count_in_period, data_pipelines, group_analytics. E.g. ["event_count_in_period","recording_count_in_period"]. Omit for all types. */
+  usage_types?: string | undefined;
+}
+export interface BillingUsageExportRetrieveResponse {}
+export interface CreateBillingCouponsClaimRequest {
+  /** Coupon code to redeem. Give this or `campaign_slug`, never both. Needs billing access. */
+  code?: string | undefined;
+  /** Slug of a campaign to redeem. Give this or `code`, never both. Any organization member can redeem an allowlisted campaign. */
+  campaign_slug?: string | undefined;
+}
+export interface BillingCouponClaimResponse {
+  /** Name of the campaign the claimed coupon belongs to. */
+  campaign?: string | null | undefined;
+  /** When the claimed coupon credit expires, if it does. */
+  expires_at?: string | null | undefined;
+}
+export interface CreateBillingCreditsPurchaseRequest {
+  /** Amount of credits in USD to buy for one year. */
+  annual_credit_amount_usd: number;
+  /** How to pay: `charge_automatically` charges the card on file, `send_invoice` emails an invoice. */
+  collection_method: string;
+}
+export interface CreateBillingCreditsPurchaseResponse {}
+export interface CreateBillingOrganizationCouponsClaimRequest {
+  /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
+  organization_id: string;
+  /** Coupon code to redeem. Give this or `campaign_slug`, never both. Needs billing access. */
+  code?: string | undefined;
+  /** Slug of a campaign to redeem. Give this or `code`, never both. Any organization member can redeem an allowlisted campaign. */
+  campaign_slug?: string | undefined;
+}
+export interface CreateBillingOrganizationCreditsPurchaseRequest {
+  /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
+  organization_id: string;
+  /** Amount of credits in USD to buy for one year. */
+  annual_credit_amount_usd: number;
+  /** How to pay: `charge_automatically` charges the card on file, `send_invoice` emails an invoice. */
+  collection_method: string;
+}
+export interface CreateBillingOrganizationCreditsPurchaseResponse {}
+export interface CreateBillingOrganizationSubscriptionSwitchPlanRequest {
+  /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
+  organization_id: string;
+  /** Product the organization is subscribed to now. */
+  from_product_key: string;
+  /** Plan the organization is subscribed to now. */
+  from_plan_key: string;
+  /** Product to switch to. */
+  to_product_key: string;
+  /** Plan to switch to. */
+  to_plan_key: string;
+}
+export interface CreateBillingOrganizationSubscriptionSwitchPlanResponse {}
+export interface CreateBillingSubscriptionSwitchPlanRequest {
+  /** Product the organization is subscribed to now. */
+  from_product_key: string;
+  /** Plan the organization is subscribed to now. */
+  from_plan_key: string;
+  /** Product to switch to. */
+  to_product_key: string;
+  /** Plan to switch to. */
+  to_plan_key: string;
+}
+export interface CreateBillingSubscriptionSwitchPlanResponse {}
+export interface GetBillingCouponsOverviewRequest {}
+export interface BillingClaimedCoupon {
+  /** Coupon code that was claimed. */
+  code: string;
+  /** Name of the campaign the coupon belongs to. */
+  campaign_name: string;
+  /** Slug of the campaign, if it has one. */
+  campaign_slug: string | null;
+  /** When the coupon was claimed. */
+  claimed_at: string;
+  /** When the coupon credit expires, if it does. */
+  expires_at: string | null;
+  /** Coupon state: `claimed` or `expired`. */
+  status: string;
+}
+/** Coupons the organization has claimed, active and expired. */
+export type BillingCouponsOverviewResponseClaimedCouponsList = Array<BillingClaimedCoupon>;
+export interface BillingCouponsOverviewResponse {
+  /** Coupons the organization has claimed, active and expired. */
+  claimed_coupons: BillingCouponsOverviewResponseClaimedCouponsList;
+}
+export interface GetBillingCreditsOverviewRequest {}
+export interface BillingCreditBracket {
+  /** Smallest annual credit amount in USD that gets this discount. */
+  annual_credit_from_inclusive: number;
+  /** Annual credit amount in USD where the next bracket starts. Null for the last bracket. */
+  annual_credit_to_exclusive?: number | null | undefined;
+  /** Discount for this bracket, as a fraction from 0 to 1. */
+  discount: number;
+}
+/** Discount for each range of annual credit amounts. */
+export type BillingCreditsOverviewResponseCreditBracketsList = Array<BillingCreditBracket>;
+export interface BillingCreditsOverviewResponse {
+  /** Whether the organization can buy prepaid credits at a discount. */
+  eligible?: boolean | undefined;
+  /** State of the latest credit purchase: `none`, `pending`, or `paid`. */
+  status?: string | undefined;
+  /** Monthly spend in USD that billing suggests as the base of a credit purchase. */
+  estimated_monthly_credit_amount_usd?: number | null | undefined;
+  /** Hosted invoice for a pending credit purchase. */
+  invoice_url?: string | null | undefined;
+  /** How the pending credit purchase is paid: `charge_automatically` or `send_invoice`. */
+  collection_method?: string | null | undefined;
+  /** Last four digits of the card on file. */
+  cc_last_four?: string | null | undefined;
+  /** Billing email that gets invoices. */
+  email?: string | null | undefined;
+  /** Discount for each range of annual credit amounts. */
+  credit_brackets?: BillingCreditsOverviewResponseCreditBracketsList | undefined;
+}
+export interface GetBillingOrganizationCouponsOverviewRequest {
+  /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
+  organization_id: string;
+}
+export interface GetBillingOrganizationCreditsOverviewRequest {
+  /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
+  organization_id: string;
+}
+export interface GetBillingOrganizationPeriodRequest {
+  /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
+  organization_id: string;
+}
+export interface BillingPeriodResponse {
+  /** Start of the organization's current billing period, or null when billing has not synced a period. */
+  current_period_start: string | null;
+  /** End of the organization's current billing period, or null when billing has not synced a period. */
+  current_period_end: string | null;
+}
+export interface GetBillingOrganizationPortalRequest {
+  /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
+  organization_id: string;
+}
+export interface GetBillingOrganizationPortalResponse {}
+export interface GetBillingPeriodRequest {}
+export interface GetBillingPortalRequest {}
+export interface GetBillingPortalResponse {}
+export interface GetBillingProjectFeatureRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+}
+export interface ProductFeature {
+  key: string;
+  name: string;
+  description: string;
+  unit?: string | null | undefined;
+  limit?: number | null | undefined;
+  note?: string | null | undefined;
+  is_plan_default?: boolean | undefined;
+  entitlement_only?: boolean | null | undefined;
+  category?: string | null | undefined;
+}
+export type BillingFeaturesAvailableProductFeaturesList = Array<ProductFeature>;
+export interface BillingFeatures {
+  available_product_features: BillingFeaturesAvailableProductFeaturesList;
+}
+export interface GetBillingProjectPeriodRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+}
+export interface GetBillingProjectProductsSummaryRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+}
+export interface BillingProductsSummaryAddon {
+  /** The add-on key. */
+  key: string;
+  /** The add-on name, as the billing page shows it. */
+  name: string;
+  /** What the add-on does. */
+  description: string;
+  /** Whether the organization subscribes to the add-on. */
+  subscribed: boolean | null;
+}
+/** The product's add-ons. */
+export type BillingProductsSummaryProductAddonsList = Array<BillingProductsSummaryAddon>;
+/** The add-ons of this product that carry the feature. Empty when only the product carries it. */
+export type BillingProductsSummaryFeatureAddonKeysList = Array<string>;
+export interface BillingProductsSummaryFeature {
+  /** The feature key. */
+  key: string;
+  /** The feature name, as the billing page shows it. */
+  name: string;
+  /** Whether the feature is available to the organization, trials and overrides included. */
+  included: boolean;
+  /** The add-ons of this product that carry the feature. Empty when only the product carries it. */
+  addon_keys: BillingProductsSummaryFeatureAddonKeysList;
+}
+/** The features the product and its add-ons carry, each one listed once. */
+export type BillingProductsSummaryProductFeaturesList = Array<BillingProductsSummaryFeature>;
+export interface BillingProductsSummaryProduct {
+  /** The product key. Pass it to the product route for prices and plans. */
+  key: string;
+  /** The product name, as the billing page shows it. */
+  name: string;
+  /** What the product does. */
+  description: string;
+  /** Whether the organization subscribes to the product. Null for an inclusion-only product that carries no price of its own, such as Platform and support, where the plan the organization is on is what counts. */
+  subscribed: boolean | null;
+  /** The product's add-ons. */
+  addons: BillingProductsSummaryProductAddonsList;
+  /** The features the product and its add-ons carry, each one listed once. */
+  features: BillingProductsSummaryProductFeaturesList;
+}
+/** Every product, add-ons included. */
+export type BillingProductsSummaryResultsList = Array<BillingProductsSummaryProduct>;
+export interface BillingProductsSummary {
+  /** Every product, add-ons included. */
+  results: BillingProductsSummaryResultsList;
+}
+export interface GetBillingProjectSpendTimeseriesRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** JSON-encoded array of breakdown dimensions. Omit it for one series across the project. Pass `["type"]` for a series per product. */
+  breakdowns?: string | undefined;
+  /** End date (YYYY-MM-DD, UTC), inclusive. Defaults to yesterday if both dates are omitted, or today if only start_date is provided. */
+  end_date?: string | undefined;
+  interval?: string | undefined;
+  /** Start date (YYYY-MM-DD, UTC), or "all" for 2020-01-01. If both dates are omitted, defaults to 30 days ago. */
+  start_date?: string | undefined;
+  /** JSON-encoded array of usage type identifiers to filter on. Valid values: event_count_in_period, exceptions_captured_in_period, recording_count_in_period, rows_synced_in_period, free_historical_rows_synced_in_period, survey_responses_count_in_period, mobile_recording_count_in_period, mobile_billable_recording_count_in_period, billable_feature_flag_requests_count_in_period, enhanced_persons_event_count_in_period, ai_event_count_in_period, cdp_billable_invocations_in_period, rows_exported_in_period, ai_credits_used_in_period, signals_credits_used_in_period, signals_spend_credits_used_in_period, posthog_code_credits_used_in_period, posthog_code_token_credits_used_in_period, sandbox_compute_credits_used_in_period, sandbox_compute_cpu_millicore_seconds_in_period, sandbox_compute_memory_mib_seconds_in_period, workflow_emails_sent_in_period, workflow_billable_invocations_in_period, logs_and_traces_mb_in_period, logs_mb_in_period, apm_tracing_mb_in_period, logs_retention_30d_mb_in_period, logs_retention_mb_days_in_period, replay_vision_credits_used_in_period, mcp_event_count_in_period, data_pipelines, group_analytics. E.g. ["event_count_in_period","recording_count_in_period"]. Omit for all types. */
+  usage_types?: string | undefined;
+}
+export type BillingTimeSeriesPointDataList = Array<number>;
+export type BillingTimeSeriesPointDatesList = Array<string>;
+/** * `type` - type * `team` - team * `multiple` - multiple */
+export type BreakdownTypeEnum = "type" | "team" | "multiple";
+export interface BillingTimeSeriesPoint {
+  id?: number | undefined;
+  label?: string | undefined;
+  data?: BillingTimeSeriesPointDataList | undefined;
+  dates?: BillingTimeSeriesPointDatesList | undefined;
+  breakdown_type?: BreakdownTypeEnum | null | undefined;
+  breakdown_value?: unknown | undefined;
+}
+export type PaginatedBillingSpendTimeSeriesListResultsList = Array<BillingTimeSeriesPoint>;
+/** Usage dates (YYYY-MM-DD) in the requested range where the organization's known reported billing-period assignment changes. These dates can differ from subscription renewal dates. Organization-wide, even on filtered or project-scoped responses, and independent of interval and pagination. An empty or omitted list does not establish whether a renewal occurred. */
+export type PaginatedBillingSpendTimeSeriesListPricingResetDatesList = Array<string>;
+export interface PaginatedBillingSpendTimeSeriesList {
+  count: number;
+  next: string | null;
+  previous: string | null;
+  results: PaginatedBillingSpendTimeSeriesListResultsList;
+  /** Usage dates (YYYY-MM-DD) in the requested range where the organization's known reported billing-period assignment changes. These dates can differ from subscription renewal dates. Organization-wide, even on filtered or project-scoped responses, and independent of interval and pagination. An empty or omitted list does not establish whether a renewal occurred. */
+  pricing_reset_dates?: PaginatedBillingSpendTimeSeriesListPricingResetDatesList | undefined;
+}
+export interface GetBillingProjectUsageRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+}
+/** * `month` - month * `year` - year */
+export type BillingPeriodIntervalEnum = "month" | "year";
+export interface BillingPeriod {
+  current_period_start: string;
+  current_period_end: string;
+  interval: BillingPeriodIntervalEnum;
+}
+export interface ProjectUsageItem {
+  /** The usage counter, as the usage series names it. */
+  usage_key: string;
+  /** The counter's display name. */
+  name: string;
+  /** The project's usage of the counter so far this billing period. */
+  usage: number;
+}
+/** One entry per usage counter the project reported. */
+export type ProjectUsageSummaryResultsList = Array<ProjectUsageItem>;
+export interface ProjectUsageSummary {
+  /** The billing period the usage covers. An organization without a subscription has a rolling 30-day period. Null when billing returns no period, and the usage then covers the current calendar month in UTC. */
+  billing_period: BillingPeriod | null;
+  /** One entry per usage counter the project reported. */
+  results: ProjectUsageSummaryResultsList;
+}
+export interface GetBillingProjectUsageStatusRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+}
+/** * `product` - Product * `addon` - Addon */
+export type CatalogKindEnum = "product" | "addon";
+/** A usage status item as the project routes serve it, without the limit. */
+export interface ProjectUsageStatusItem {
+  kind: CatalogKindEnum;
+  key: string;
+  usage_key: string | null;
+  has_exceeded_limit: boolean;
+  approaching_limit: boolean;
+  quota_limited_until: string | null;
+  quota_limiting_suspended_until: string | null;
+}
+export type ProjectProductUsageStatusAddonsList = Array<ProjectUsageStatusItem>;
+/** A usage status item as the project routes serve it, without the limit. */
+export interface ProjectProductUsageStatus {
+  kind: CatalogKindEnum;
+  key: string;
+  usage_key: string | null;
+  has_exceeded_limit: boolean;
+  approaching_limit: boolean;
+  quota_limited_until: string | null;
+  quota_limiting_suspended_until: string | null;
+  addons: ProjectProductUsageStatusAddonsList;
+}
+export type ProjectBillingUsageStatusProductsList = Array<ProjectProductUsageStatus>;
+export interface ProjectBillingUsageStatus {
+  billing_period: BillingPeriod | null;
+  usage_reported_through: string | null;
+  products: ProjectBillingUsageStatusProductsList;
+}
+export interface GetBillingProjectUsageTimeseriesRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** JSON-encoded array of breakdown dimensions. Omit it for one series across the project. Pass `["type"]` for a series per product. */
+  breakdowns?: string | undefined;
+  /** End date (YYYY-MM-DD, UTC), inclusive. Defaults to yesterday if both dates are omitted, or today if only start_date is provided. */
+  end_date?: string | undefined;
+  interval?: string | undefined;
+  /** Start date (YYYY-MM-DD, UTC), or "all" for 2020-01-01. If both dates are omitted, defaults to 30 days ago. */
+  start_date?: string | undefined;
+  /** JSON-encoded array of usage type identifiers to filter on. Valid values: event_count_in_period, exceptions_captured_in_period, recording_count_in_period, rows_synced_in_period, free_historical_rows_synced_in_period, survey_responses_count_in_period, mobile_recording_count_in_period, mobile_billable_recording_count_in_period, billable_feature_flag_requests_count_in_period, enhanced_persons_event_count_in_period, ai_event_count_in_period, cdp_billable_invocations_in_period, rows_exported_in_period, ai_credits_used_in_period, signals_credits_used_in_period, signals_spend_credits_used_in_period, posthog_code_credits_used_in_period, posthog_code_token_credits_used_in_period, sandbox_compute_credits_used_in_period, sandbox_compute_cpu_millicore_seconds_in_period, sandbox_compute_memory_mib_seconds_in_period, workflow_emails_sent_in_period, workflow_billable_invocations_in_period, logs_and_traces_mb_in_period, logs_mb_in_period, apm_tracing_mb_in_period, logs_retention_30d_mb_in_period, logs_retention_mb_days_in_period, replay_vision_credits_used_in_period, mcp_event_count_in_period, data_pipelines, group_analytics. E.g. ["event_count_in_period","recording_count_in_period"]. Omit for all types. */
+  usage_types?: string | undefined;
+}
+export type PaginatedBillingTimeSeriesPointListResultsList = Array<BillingTimeSeriesPoint>;
+export interface PaginatedBillingTimeSeriesPointList {
+  count: number;
+  next: string | null;
+  previous: string | null;
+  results: PaginatedBillingTimeSeriesPointListResultsList;
+}
+export interface GetBillingSpendRequest {
+  /** The `next` cursor from the previous page. Opaque. Ignored without page_size. */
+  after?: string | undefined;
+  /** JSON-encoded array of breakdown dimensions. Valid values are "type" and "team", for example ["type","team"]. Omit for a single aggregate series. */
+  breakdowns?: string | undefined;
+  /** End date (YYYY-MM-DD, UTC), inclusive. Defaults to yesterday if both dates are omitted, or today if only start_date is provided. */
+  end_date?: string | undefined;
+  interval?: string | undefined;
+  /** Return at most this many series, ranked by total, with a `next` cursor for the page after. A caller that pages never approaches the size this endpoint refuses oversized breakdowns at. Requires a project breakdown. */
+  page_size?: number | undefined;
+  /** Start date (YYYY-MM-DD, UTC), or "all" for 2020-01-01. If both dates are omitted, defaults to 30 days ago. */
+  start_date?: string | undefined;
+  /** JSON-encoded array of numeric team/project IDs to filter on, for example [1,2]. Omit for all projects available to the caller. Full billing-access callers can read all organization projects; member read-only callers are limited to visible projects and any project scope on their token. */
+  team_ids?: string | undefined;
+  /** With a project breakdown, return only this many highest-usage projects and fold the rest into a single 'all other projects' series, so the totals still reconcile. Omit it to get every project. */
+  top_projects?: number | undefined;
+  /** JSON-encoded array of usage type identifiers to filter on. Valid values: event_count_in_period, exceptions_captured_in_period, recording_count_in_period, rows_synced_in_period, free_historical_rows_synced_in_period, survey_responses_count_in_period, mobile_recording_count_in_period, mobile_billable_recording_count_in_period, billable_feature_flag_requests_count_in_period, enhanced_persons_event_count_in_period, ai_event_count_in_period, cdp_billable_invocations_in_period, rows_exported_in_period, ai_credits_used_in_period, signals_credits_used_in_period, signals_spend_credits_used_in_period, posthog_code_credits_used_in_period, posthog_code_token_credits_used_in_period, sandbox_compute_credits_used_in_period, sandbox_compute_cpu_millicore_seconds_in_period, sandbox_compute_memory_mib_seconds_in_period, workflow_emails_sent_in_period, workflow_billable_invocations_in_period, logs_and_traces_mb_in_period, logs_mb_in_period, apm_tracing_mb_in_period, logs_retention_30d_mb_in_period, logs_retention_mb_days_in_period, replay_vision_credits_used_in_period, mcp_event_count_in_period, data_pipelines, group_analytics. E.g. ["event_count_in_period","recording_count_in_period"]. Omit for all types. */
+  usage_types?: string | undefined;
+}
+export type BillingSpendTimeSeriesResponseResultsList = Array<BillingTimeSeriesPoint>;
+export type BillingSpendTimeSeriesResponseTeamIdOptionsList = Array<number>;
+/** Usage dates (YYYY-MM-DD) in the requested range where the organization's known reported billing-period assignment changes. These dates can differ from subscription renewal dates. Organization-wide, even on filtered or project-scoped responses, and independent of interval and pagination. An empty or omitted list does not establish whether a renewal occurred. */
+export type BillingSpendTimeSeriesResponsePricingResetDatesList = Array<string>;
+export interface BillingSpendTimeSeriesResponse {
+  status?: string | undefined;
+  type?: string | undefined;
+  customer_id?: number | undefined;
+  results: BillingSpendTimeSeriesResponseResultsList;
+  team_id_options?: BillingSpendTimeSeriesResponseTeamIdOptionsList | undefined;
+  next?: string | undefined;
+  total_count?: number | undefined;
+  /** Usage dates (YYYY-MM-DD) in the requested range where the organization's known reported billing-period assignment changes. These dates can differ from subscription renewal dates. Organization-wide, even on filtered or project-scoped responses, and independent of interval and pagination. An empty or omitted list does not establish whether a renewal occurred. */
+  pricing_reset_dates?: BillingSpendTimeSeriesResponsePricingResetDatesList | undefined;
+}
+export interface GetBillingUsageRequest {
+  /** The `next` cursor from the previous page. Opaque. Ignored without page_size. */
+  after?: string | undefined;
+  /** JSON-encoded array of breakdown dimensions. Valid values are "type" and "team", for example ["type","team"]. Omit for a single aggregate series. */
+  breakdowns?: string | undefined;
+  /** End date (YYYY-MM-DD, UTC), inclusive. Defaults to yesterday if both dates are omitted, or today if only start_date is provided. */
+  end_date?: string | undefined;
+  interval?: string | undefined;
+  /** Return at most this many series, ranked by total, with a `next` cursor for the page after. A caller that pages never approaches the size this endpoint refuses oversized breakdowns at. Requires a project breakdown. */
+  page_size?: number | undefined;
+  /** Start date (YYYY-MM-DD, UTC), or "all" for 2020-01-01. If both dates are omitted, defaults to 30 days ago. */
+  start_date?: string | undefined;
+  /** JSON-encoded array of numeric team/project IDs to filter on, for example [1,2]. Omit for all projects available to the caller. Full billing-access callers can read all organization projects; member read-only callers are limited to visible projects and any project scope on their token. */
+  team_ids?: string | undefined;
+  /** With a project breakdown, return only this many highest-usage projects and fold the rest into a single 'all other projects' series, so the totals still reconcile. Omit it to get every project. */
+  top_projects?: number | undefined;
+  /** JSON-encoded array of usage type identifiers to filter on. Valid values: event_count_in_period, exceptions_captured_in_period, recording_count_in_period, rows_synced_in_period, free_historical_rows_synced_in_period, survey_responses_count_in_period, mobile_recording_count_in_period, mobile_billable_recording_count_in_period, billable_feature_flag_requests_count_in_period, enhanced_persons_event_count_in_period, ai_event_count_in_period, cdp_billable_invocations_in_period, rows_exported_in_period, ai_credits_used_in_period, signals_credits_used_in_period, signals_spend_credits_used_in_period, posthog_code_credits_used_in_period, posthog_code_token_credits_used_in_period, sandbox_compute_credits_used_in_period, sandbox_compute_cpu_millicore_seconds_in_period, sandbox_compute_memory_mib_seconds_in_period, workflow_emails_sent_in_period, workflow_billable_invocations_in_period, logs_and_traces_mb_in_period, logs_mb_in_period, apm_tracing_mb_in_period, logs_retention_30d_mb_in_period, logs_retention_mb_days_in_period, replay_vision_credits_used_in_period, mcp_event_count_in_period, data_pipelines, group_analytics. E.g. ["event_count_in_period","recording_count_in_period"]. Omit for all types. */
+  usage_types?: string | undefined;
+}
+export type BillingTimeSeriesResponseResultsList = Array<BillingTimeSeriesPoint>;
+export type BillingTimeSeriesResponseTeamIdOptionsList = Array<number>;
+export interface BillingTimeSeriesResponse {
+  status?: string | undefined;
+  type?: string | undefined;
+  customer_id?: number | undefined;
+  results: BillingTimeSeriesResponseResultsList;
+  team_id_options?: BillingTimeSeriesResponseTeamIdOptionsList | undefined;
+  next?: string | undefined;
+  total_count?: number | undefined;
+}
+export interface GetBillingUsageTeamOptionRequest {}
+/** Project ids that appear in the organization's usage reports. */
+export type BillingTeamOptionsResponseTeamIdOptionsList = Array<number>;
+export interface BillingTeamOptionsResponse {
+  /** Project ids that appear in the organization's usage reports. */
+  team_id_options: BillingTeamOptionsResponseTeamIdOptionsList;
+}
+export interface ListBillingRequest {
+  /** Whether to include usage forecasting. */
+  include_forecasting?: boolean | undefined;
+  /** Explicit organization to refresh after payment. */
+  organization_id?: string | undefined;
+}
+export interface ListBillingOrganizationRequest {
+  /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
+  organization_id: string;
+  /** Whether to include usage forecasting. */
+  include_forecasting?: boolean | undefined;
+}
 export interface UpdateBillingLicensePartialRequest {
-  plan?: string | undefined;
-  billing_limit?: number | undefined;
+  /** License key to activate on this self-hosted instance. */
+  license?: string | undefined;
 }
 export interface UpdateBillingLicensePartialResponse {}
+export interface UpdateBillingOrganizationLicensePartialRequest {
+  /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
+  organization_id: string;
+  /** License key to activate on this self-hosted instance. */
+  license?: string | undefined;
+}
+export interface UpdateBillingOrganizationLicensePartialResponse {}
 export type BillingActivateAuthorizeCreateError = PosthogOpError;
 export const billingActivateAuthorizeCreate: API.OperationMethod<
   BillingActivateAuthorizeCreateRequest,
@@ -378,8 +722,9 @@ export const billingActivateAuthorizeCreate: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<BillingActivateAuthorizeCreateRequest>,
-  output: __S(1, __c0, 1) as any as S.Schema<BillingAuthorizationResponse>,
+  output: __S(8, __c1, 0) as any as S.Schema<BillingAuthorizationResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -393,9 +738,10 @@ export const billingActivateAuthorizeStatusCreate: API.OperationMethod<
   BillingActivateAuthorizeStatusCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<BillingActivateAuthorizeStatusCreateRequest>,
-  output: __S(9, __c1, 1) as any as S.Schema<BillingAuthorizationStatusResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<BillingActivateAuthorizeStatusCreateRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<BillingAuthorizationStatusResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -410,8 +756,9 @@ export const billingActivateCreate: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(120, __c15, 0) as any as S.Schema<BillingActivateCreateRequest>,
-  output: __S(121, __c15, 1) as any as S.Schema<BillingActivationResponse>,
+  output: __S(136, __c17, 0) as any as S.Schema<BillingActivationResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -421,13 +768,14 @@ export const billingActivateCreate: API.OperationMethod<
 export type BillingDeactivateCreateError = PosthogOpError;
 export const billingDeactivateCreate: API.OperationMethod<
   BillingDeactivateCreateRequest,
-  BillingDeactivateCreateResponse,
+  BillingOverviewResponse,
   BillingDeactivateCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<BillingDeactivateCreateRequest>,
-  output: __S(208, __c26, 0) as any as S.Schema<BillingDeactivateCreateResponse>,
+  input: __S(248, __c31, 0) as any as S.Schema<BillingDeactivateCreateRequest>,
+  output: __S(259, __c32, 3) as any as S.Schema<BillingOverviewResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -437,30 +785,180 @@ export const billingDeactivateCreate: API.OperationMethod<
 export type BillingGetInvoicesRetrieveError = PosthogOpError;
 export const billingGetInvoicesRetrieve: API.OperationMethod<
   BillingGetInvoicesRetrieveRequest,
-  BillingGetInvoicesRetrieveResponse,
+  BillingInvoiceSummaryResponse,
   BillingGetInvoicesRetrieveError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<BillingGetInvoicesRetrieveRequest>,
-  output: __S(208, __c26, 0) as any as S.Schema<BillingGetInvoicesRetrieveResponse>,
+  input: __S(376, __c47, 0) as any as S.Schema<BillingGetInvoicesRetrieveRequest>,
+  output: __S(384, __c48, 0) as any as S.Schema<BillingInvoiceSummaryResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "BillingGetInvoicesRetrieve",
 }));
 
+export type BillingOrganizationActivateAuthorizeCreateError = PosthogOpError;
+/** The billing API at /api/organizations/:organization_id/billing/, which names the organization instead of following the user's current project. It shares that prefix with OrganizationBillingViewSet, which serves usage, spend and their exports at the same paths in its own shapes, so this viewset leaves those reads to it. */
+export const billingOrganizationActivateAuthorizeCreate: API.OperationMethod<
+  BillingOrganizationActivateAuthorizeCreateRequest,
+  BillingAuthorizationResponse,
+  BillingOrganizationActivateAuthorizeCreateError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(456, __c57, 0) as any as S.Schema<BillingOrganizationActivateAuthorizeCreateRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<BillingAuthorizationResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BillingOrganizationActivateAuthorizeCreate",
+}));
+
+export type BillingOrganizationActivateAuthorizeStatusCreateError = PosthogOpError;
+/** The billing API at /api/organizations/:organization_id/billing/, which names the organization instead of following the user's current project. It shares that prefix with OrganizationBillingViewSet, which serves usage, spend and their exports at the same paths in its own shapes, so this viewset leaves those reads to it. */
+export const billingOrganizationActivateAuthorizeStatusCreate: API.OperationMethod<
+  BillingOrganizationActivateAuthorizeStatusCreateRequest,
+  BillingAuthorizationStatusResponse,
+  BillingOrganizationActivateAuthorizeStatusCreateError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    464,
+    __c58,
+    0,
+  ) as any as S.Schema<BillingOrganizationActivateAuthorizeStatusCreateRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<BillingAuthorizationStatusResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BillingOrganizationActivateAuthorizeStatusCreate",
+}));
+
+export type BillingOrganizationActivateCreateError = PosthogOpError;
+/** The billing API at /api/organizations/:organization_id/billing/, which names the organization instead of following the user's current project. It shares that prefix with OrganizationBillingViewSet, which serves usage, spend and their exports at the same paths in its own shapes, so this viewset leaves those reads to it. */
+export const billingOrganizationActivateCreate: API.OperationMethod<
+  BillingOrganizationActivateCreateRequest,
+  BillingActivationResponse,
+  BillingOrganizationActivateCreateError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(472, __c59, 0) as any as S.Schema<BillingOrganizationActivateCreateRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<BillingActivationResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BillingOrganizationActivateCreate",
+}));
+
+export type BillingOrganizationDeactivateCreateError = PosthogOpError;
+/** The billing API at /api/organizations/:organization_id/billing/, which names the organization instead of following the user's current project. It shares that prefix with OrganizationBillingViewSet, which serves usage, spend and their exports at the same paths in its own shapes, so this viewset leaves those reads to it. */
+export const billingOrganizationDeactivateCreate: API.OperationMethod<
+  BillingOrganizationDeactivateCreateRequest,
+  BillingOverviewResponse,
+  BillingOrganizationDeactivateCreateError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(480, __c60, 0) as any as S.Schema<BillingOrganizationDeactivateCreateRequest>,
+  output: __S(259, __c32, 3) as any as S.Schema<BillingOverviewResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BillingOrganizationDeactivateCreate",
+}));
+
+export type BillingOrganizationGetInvoicesRetrieveError = PosthogOpError;
+/** The billing API at /api/organizations/:organization_id/billing/, which names the organization instead of following the user's current project. It shares that prefix with OrganizationBillingViewSet, which serves usage, spend and their exports at the same paths in its own shapes, so this viewset leaves those reads to it. */
+export const billingOrganizationGetInvoicesRetrieve: API.OperationMethod<
+  BillingOrganizationGetInvoicesRetrieveRequest,
+  BillingInvoiceSummaryResponse,
+  BillingOrganizationGetInvoicesRetrieveError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(488, __c61, 0) as any as S.Schema<BillingOrganizationGetInvoicesRetrieveRequest>,
+  output: __S(384, __c48, 0) as any as S.Schema<BillingInvoiceSummaryResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BillingOrganizationGetInvoicesRetrieve",
+}));
+
+export type BillingOrganizationStartupsApplyCreateError = PosthogOpError;
+/** The billing API at /api/organizations/:organization_id/billing/, which names the organization instead of following the user's current project. It shares that prefix with OrganizationBillingViewSet, which serves usage, spend and their exports at the same paths in its own shapes, so this viewset leaves those reads to it. */
+export const billingOrganizationStartupsApplyCreate: API.OperationMethod<
+  BillingOrganizationStartupsApplyCreateRequest,
+  BillingOrganizationStartupsApplyCreateResponse,
+  BillingOrganizationStartupsApplyCreateError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c4, 0) as any as S.Schema<BillingOrganizationStartupsApplyCreateRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<BillingOrganizationStartupsApplyCreateResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BillingOrganizationStartupsApplyCreate",
+}));
+
+export type BillingOrganizationTrialsActivateCreateError = PosthogOpError;
+/** The billing API at /api/organizations/:organization_id/billing/, which names the organization instead of following the user's current project. It shares that prefix with OrganizationBillingViewSet, which serves usage, spend and their exports at the same paths in its own shapes, so this viewset leaves those reads to it. */
+export const billingOrganizationTrialsActivateCreate: API.OperationMethod<
+  BillingOrganizationTrialsActivateCreateRequest,
+  BillingOrganizationTrialsActivateCreateResponse,
+  BillingOrganizationTrialsActivateCreateError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(48, __c6, 0) as any as S.Schema<BillingOrganizationTrialsActivateCreateRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<BillingOrganizationTrialsActivateCreateResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BillingOrganizationTrialsActivateCreate",
+}));
+
+export type BillingOrganizationTrialsCancelCreateError = PosthogOpError;
+/** The billing API at /api/organizations/:organization_id/billing/, which names the organization instead of following the user's current project. It shares that prefix with OrganizationBillingViewSet, which serves usage, spend and their exports at the same paths in its own shapes, so this viewset leaves those reads to it. */
+export const billingOrganizationTrialsCancelCreate: API.OperationMethod<
+  BillingOrganizationTrialsCancelCreateRequest,
+  BillingOrganizationTrialsCancelCreateResponse,
+  BillingOrganizationTrialsCancelCreateError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(56, __c7, 0) as any as S.Schema<BillingOrganizationTrialsCancelCreateRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<BillingOrganizationTrialsCancelCreateResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BillingOrganizationTrialsCancelCreate",
+}));
+
 export type BillingProjectSpendExportDownloadError = PosthogOpError;
-/** Export a project's share of spend as CSV In beta: the organization billing API is behind the organization-billing-api feature flag and answers 403 without it, so ask support for access. Its shapes may change while it is in beta. */
+/** Export a project's share of spend as CSV Read one project's usage and its share of the organization's spend, and its organization's features, products and usage status. A credential reaches a project when it covers the project. An organization-wide session, personal key or OAuth token covers every project. A project-scoped key covers its projects, and a project secret key with `billing:read` covers its own project. */
 export const billingProjectSpendExportDownload: API.OperationMethod<
   BillingProjectSpendExportDownloadRequest,
   BillingProjectSpendExportDownloadResponse,
   BillingProjectSpendExportDownloadError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<BillingProjectSpendExportDownloadRequest>,
-  output: __S(208, __c26, 0) as any as S.Schema<BillingProjectSpendExportDownloadResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<BillingProjectSpendExportDownloadRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<BillingProjectSpendExportDownloadResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -468,16 +966,17 @@ export const billingProjectSpendExportDownload: API.OperationMethod<
 }));
 
 export type BillingProjectUsageExportDownloadError = PosthogOpError;
-/** Export a project's usage as CSV In beta: the organization billing API is behind the organization-billing-api feature flag and answers 403 without it, so ask support for access. Its shapes may change while it is in beta. */
+/** Export a project's usage as CSV Read one project's usage and its share of the organization's spend, and its organization's features, products and usage status. A credential reaches a project when it covers the project. An organization-wide session, personal key or OAuth token covers every project. A project-scoped key covers its projects, and a project secret key with `billing:read` covers its own project. */
 export const billingProjectUsageExportDownload: API.OperationMethod<
   BillingProjectUsageExportDownloadRequest,
   BillingProjectUsageExportDownloadResponse,
   BillingProjectUsageExportDownloadError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<BillingProjectUsageExportDownloadRequest>,
-  output: __S(208, __c26, 0) as any as S.Schema<BillingProjectUsageExportDownloadResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<BillingProjectUsageExportDownloadRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<BillingProjectUsageExportDownloadResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -492,9 +991,10 @@ export const billingSpendExportRetrieve: API.OperationMethod<
   BillingSpendExportRetrieveError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<BillingSpendExportRetrieveRequest>,
-  output: __S(208, __c26, 0) as any as S.Schema<BillingSpendExportRetrieveResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<BillingSpendExportRetrieveRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<BillingSpendExportRetrieveResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -508,9 +1008,10 @@ export const billingStartupsApplyCreate: API.OperationMethod<
   BillingStartupsApplyCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<BillingStartupsApplyCreateRequest>,
-  output: __S(208, __c26, 0) as any as S.Schema<BillingStartupsApplyCreateResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<BillingStartupsApplyCreateRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<BillingStartupsApplyCreateResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -524,9 +1025,10 @@ export const billingTrialsActivateCreate: API.OperationMethod<
   BillingTrialsActivateCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<BillingTrialsActivateCreateRequest>,
-  output: __S(208, __c26, 0) as any as S.Schema<BillingTrialsActivateCreateResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<BillingTrialsActivateCreateRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<BillingTrialsActivateCreateResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -540,9 +1042,10 @@ export const billingTrialsCancelCreate: API.OperationMethod<
   BillingTrialsCancelCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<BillingTrialsCancelCreateRequest>,
-  output: __S(208, __c26, 0) as any as S.Schema<BillingTrialsCancelCreateResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<BillingTrialsCancelCreateRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<BillingTrialsCancelCreateResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -557,9 +1060,10 @@ export const billingUsageExportRetrieve: API.OperationMethod<
   BillingUsageExportRetrieveError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<BillingUsageExportRetrieveRequest>,
-  output: __S(208, __c26, 0) as any as S.Schema<BillingUsageExportRetrieveResponse>,
+  input: __S(112, __c14, 0) as any as S.Schema<BillingUsageExportRetrieveRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<BillingUsageExportRetrieveResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -569,13 +1073,14 @@ export const billingUsageExportRetrieve: API.OperationMethod<
 export type CreateBillingCouponsClaimError = PosthogOpError;
 export const createBillingCouponsClaim: API.OperationMethod<
   CreateBillingCouponsClaimRequest,
-  CreateBillingCouponsClaimResponse,
+  BillingCouponClaimResponse,
   CreateBillingCouponsClaimError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<CreateBillingCouponsClaimRequest>,
-  output: __S(208, __c26, 0) as any as S.Schema<CreateBillingCouponsClaimResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<CreateBillingCouponsClaimRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<BillingCouponClaimResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -589,13 +1094,76 @@ export const createBillingCreditsPurchase: API.OperationMethod<
   CreateBillingCreditsPurchaseError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<CreateBillingCreditsPurchaseRequest>,
-  output: __S(208, __c26, 0) as any as S.Schema<CreateBillingCreditsPurchaseResponse>,
+  input: __S(160, __c20, 0) as any as S.Schema<CreateBillingCreditsPurchaseRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<CreateBillingCreditsPurchaseResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateBillingCreditsPurchase",
+}));
+
+export type CreateBillingOrganizationCouponsClaimError = PosthogOpError;
+/** The billing API at /api/organizations/:organization_id/billing/, which names the organization instead of following the user's current project. It shares that prefix with OrganizationBillingViewSet, which serves usage, spend and their exports at the same paths in its own shapes, so this viewset leaves those reads to it. */
+export const createBillingOrganizationCouponsClaim: API.OperationMethod<
+  CreateBillingOrganizationCouponsClaimRequest,
+  BillingCouponClaimResponse,
+  CreateBillingOrganizationCouponsClaimError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(168, __c21, 0) as any as S.Schema<CreateBillingOrganizationCouponsClaimRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<BillingCouponClaimResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateBillingOrganizationCouponsClaim",
+}));
+
+export type CreateBillingOrganizationCreditsPurchaseError = PosthogOpError;
+/** The billing API at /api/organizations/:organization_id/billing/, which names the organization instead of following the user's current project. It shares that prefix with OrganizationBillingViewSet, which serves usage, spend and their exports at the same paths in its own shapes, so this viewset leaves those reads to it. */
+export const createBillingOrganizationCreditsPurchase: API.OperationMethod<
+  CreateBillingOrganizationCreditsPurchaseRequest,
+  CreateBillingOrganizationCreditsPurchaseResponse,
+  CreateBillingOrganizationCreditsPurchaseError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(176, __c22, 0) as any as S.Schema<CreateBillingOrganizationCreditsPurchaseRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<CreateBillingOrganizationCreditsPurchaseResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateBillingOrganizationCreditsPurchase",
+}));
+
+export type CreateBillingOrganizationSubscriptionSwitchPlanError = PosthogOpError;
+/** The billing API at /api/organizations/:organization_id/billing/, which names the organization instead of following the user's current project. It shares that prefix with OrganizationBillingViewSet, which serves usage, spend and their exports at the same paths in its own shapes, so this viewset leaves those reads to it. */
+export const createBillingOrganizationSubscriptionSwitchPlan: API.OperationMethod<
+  CreateBillingOrganizationSubscriptionSwitchPlanRequest,
+  CreateBillingOrganizationSubscriptionSwitchPlanResponse,
+  CreateBillingOrganizationSubscriptionSwitchPlanError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    184,
+    __c23,
+    0,
+  ) as any as S.Schema<CreateBillingOrganizationSubscriptionSwitchPlanRequest>,
+  output: __S(
+    40,
+    __c5,
+    0,
+  ) as any as S.Schema<CreateBillingOrganizationSubscriptionSwitchPlanResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateBillingOrganizationSubscriptionSwitchPlan",
 }));
 
 export type CreateBillingSubscriptionSwitchPlanError = PosthogOpError;
@@ -605,9 +1173,10 @@ export const createBillingSubscriptionSwitchPlan: API.OperationMethod<
   CreateBillingSubscriptionSwitchPlanError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<CreateBillingSubscriptionSwitchPlanRequest>,
-  output: __S(208, __c26, 0) as any as S.Schema<CreateBillingSubscriptionSwitchPlanResponse>,
+  input: __S(192, __c24, 0) as any as S.Schema<CreateBillingSubscriptionSwitchPlanRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<CreateBillingSubscriptionSwitchPlanResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -617,13 +1186,14 @@ export const createBillingSubscriptionSwitchPlan: API.OperationMethod<
 export type GetBillingCouponsOverviewError = PosthogOpError;
 export const getBillingCouponsOverview: API.OperationMethod<
   GetBillingCouponsOverviewRequest,
-  GetBillingCouponsOverviewResponse,
+  BillingCouponsOverviewResponse,
   GetBillingCouponsOverviewError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<GetBillingCouponsOverviewRequest>,
-  output: __S(208, __c26, 0) as any as S.Schema<GetBillingCouponsOverviewResponse>,
+  input: __S(200, __c25, 0) as any as S.Schema<GetBillingCouponsOverviewRequest>,
+  output: __S(210, __c26, 2) as any as S.Schema<BillingCouponsOverviewResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -633,17 +1203,90 @@ export const getBillingCouponsOverview: API.OperationMethod<
 export type GetBillingCreditsOverviewError = PosthogOpError;
 export const getBillingCreditsOverview: API.OperationMethod<
   GetBillingCreditsOverviewRequest,
-  GetBillingCreditsOverviewResponse,
+  BillingCreditsOverviewResponse,
   GetBillingCreditsOverviewError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<GetBillingCreditsOverviewRequest>,
-  output: __S(208, __c26, 0) as any as S.Schema<GetBillingCreditsOverviewResponse>,
+  input: __S(216, __c27, 0) as any as S.Schema<GetBillingCreditsOverviewRequest>,
+  output: __S(226, __c28, 2) as any as S.Schema<BillingCreditsOverviewResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetBillingCreditsOverview",
+}));
+
+export type GetBillingOrganizationCouponsOverviewError = PosthogOpError;
+/** The billing API at /api/organizations/:organization_id/billing/, which names the organization instead of following the user's current project. It shares that prefix with OrganizationBillingViewSet, which serves usage, spend and their exports at the same paths in its own shapes, so this viewset leaves those reads to it. */
+export const getBillingOrganizationCouponsOverview: API.OperationMethod<
+  GetBillingOrganizationCouponsOverviewRequest,
+  BillingCouponsOverviewResponse,
+  GetBillingOrganizationCouponsOverviewError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(232, __c29, 0) as any as S.Schema<GetBillingOrganizationCouponsOverviewRequest>,
+  output: __S(210, __c26, 2) as any as S.Schema<BillingCouponsOverviewResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetBillingOrganizationCouponsOverview",
+}));
+
+export type GetBillingOrganizationCreditsOverviewError = PosthogOpError;
+/** The billing API at /api/organizations/:organization_id/billing/, which names the organization instead of following the user's current project. It shares that prefix with OrganizationBillingViewSet, which serves usage, spend and their exports at the same paths in its own shapes, so this viewset leaves those reads to it. */
+export const getBillingOrganizationCreditsOverview: API.OperationMethod<
+  GetBillingOrganizationCreditsOverviewRequest,
+  BillingCreditsOverviewResponse,
+  GetBillingOrganizationCreditsOverviewError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(240, __c30, 0) as any as S.Schema<GetBillingOrganizationCreditsOverviewRequest>,
+  output: __S(226, __c28, 2) as any as S.Schema<BillingCreditsOverviewResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetBillingOrganizationCreditsOverview",
+}));
+
+export type GetBillingOrganizationPeriodError = PosthogOpError;
+/** Get the current organization billing period The billing API at /api/organizations/:organization_id/billing/, which names the organization instead of following the user's current project. It shares that prefix with OrganizationBillingViewSet, which serves usage, spend and their exports at the same paths in its own shapes, so this viewset leaves those reads to it. */
+export const getBillingOrganizationPeriod: API.OperationMethod<
+  GetBillingOrganizationPeriodRequest,
+  BillingPeriodResponse,
+  GetBillingOrganizationPeriodError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(264, __c33, 0) as any as S.Schema<GetBillingOrganizationPeriodRequest>,
+  output: __S(272, __c34, 0) as any as S.Schema<BillingPeriodResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetBillingOrganizationPeriod",
+}));
+
+export type GetBillingOrganizationPortalError = PosthogOpError;
+/** The billing API at /api/organizations/:organization_id/billing/, which names the organization instead of following the user's current project. It shares that prefix with OrganizationBillingViewSet, which serves usage, spend and their exports at the same paths in its own shapes, so this viewset leaves those reads to it. */
+export const getBillingOrganizationPortal: API.OperationMethod<
+  GetBillingOrganizationPortalRequest,
+  GetBillingOrganizationPortalResponse,
+  GetBillingOrganizationPortalError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(280, __c35, 0) as any as S.Schema<GetBillingOrganizationPortalRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<GetBillingOrganizationPortalResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetBillingOrganizationPortal",
 }));
 
 export type GetBillingPeriodError = PosthogOpError;
@@ -654,9 +1297,10 @@ export const getBillingPeriod: API.OperationMethod<
   GetBillingPeriodError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetBillingPeriodRequest>,
-  output: __S(73, __c9, 1) as any as S.Schema<BillingPeriodResponse>,
+  input: __S(288, __c36, 0) as any as S.Schema<GetBillingPeriodRequest>,
+  output: __S(272, __c34, 0) as any as S.Schema<BillingPeriodResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -670,26 +1314,82 @@ export const getBillingPortal: API.OperationMethod<
   GetBillingPortalError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetBillingPortalRequest>,
-  output: __S(208, __c26, 0) as any as S.Schema<GetBillingPortalResponse>,
+  input: __S(296, __c37, 0) as any as S.Schema<GetBillingPortalRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<GetBillingPortalResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetBillingPortal",
 }));
 
+export type GetBillingProjectFeatureError = PosthogOpError;
+/** Get the features the project's organization has Read one project's usage and its share of the organization's spend, and its organization's features, products and usage status. A credential reaches a project when it covers the project. An organization-wide session, personal key or OAuth token covers every project. A project-scoped key covers its projects, and a project secret key with `billing:read` covers its own project. */
+export const getBillingProjectFeature: API.OperationMethod<
+  GetBillingProjectFeatureRequest,
+  BillingFeatures,
+  GetBillingProjectFeatureError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(304, __c38, 0) as any as S.Schema<GetBillingProjectFeatureRequest>,
+  output: __S(307, __c38, 3) as any as S.Schema<BillingFeatures>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetBillingProjectFeature",
+}));
+
+export type GetBillingProjectPeriodError = PosthogOpError;
+/** Get the current billing period of the project's organization The billing period at /api/projects/:project_id/billing/period/, for callers that know the project but not its organization. */
+export const getBillingProjectPeriod: API.OperationMethod<
+  GetBillingProjectPeriodRequest,
+  BillingPeriodResponse,
+  GetBillingProjectPeriodError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(312, __c39, 0) as any as S.Schema<GetBillingProjectPeriodRequest>,
+  output: __S(272, __c34, 0) as any as S.Schema<BillingPeriodResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetBillingProjectPeriod",
+}));
+
+export type GetBillingProjectProductsSummaryError = PosthogOpError;
+/** Get every product in summary for the project's organization Read one project's usage and its share of the organization's spend, and its organization's features, products and usage status. A credential reaches a project when it covers the project. An organization-wide session, personal key or OAuth token covers every project. A project-scoped key covers its projects, and a project secret key with `billing:read` covers its own project. */
+export const getBillingProjectProductsSummary: API.OperationMethod<
+  GetBillingProjectProductsSummaryRequest,
+  BillingProductsSummary,
+  GetBillingProjectProductsSummaryError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(320, __c40, 0) as any as S.Schema<GetBillingProjectProductsSummaryRequest>,
+  output: __S(327, __c40, 7) as any as S.Schema<BillingProductsSummary>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetBillingProjectProductsSummary",
+}));
+
 export type GetBillingProjectSpendTimeseriesError = PosthogOpError;
-/** A project's share of spend over time In beta: the organization billing API is behind the organization-billing-api feature flag and answers 403 without it, so ask support for access. Its shapes may change while it is in beta. */
+/** A project's share of spend over time Read one project's usage and its share of the organization's spend, and its organization's features, products and usage status. A credential reaches a project when it covers the project. An organization-wide session, personal key or OAuth token covers every project. A project-scoped key covers its projects, and a project secret key with `billing:read` covers its own project. */
 export const getBillingProjectSpendTimeseries: API.OperationMethod<
   GetBillingProjectSpendTimeseriesRequest,
-  PaginatedBillingTimeSeriesPointList,
+  PaginatedBillingSpendTimeSeriesList,
   GetBillingProjectSpendTimeseriesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<GetBillingProjectSpendTimeseriesRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<PaginatedBillingTimeSeriesPointList>,
+  input: __S(328, __c41, 0) as any as S.Schema<GetBillingProjectSpendTimeseriesRequest>,
+  output: __S(329, __c41, 1) as any as S.Schema<PaginatedBillingSpendTimeSeriesList>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -697,33 +1397,53 @@ export const getBillingProjectSpendTimeseries: API.OperationMethod<
 }));
 
 export type GetBillingProjectUsageError = PosthogOpError;
-/** Get a project's usage so far this billing period In beta: the organization billing API is behind the organization-billing-api feature flag and answers 403 without it, so ask support for access. Its shapes may change while it is in beta. */
+/** Get a project's usage so far this billing period Read one project's usage and its share of the organization's spend, and its organization's features, products and usage status. A credential reaches a project when it covers the project. An organization-wide session, personal key or OAuth token covers every project. A project-scoped key covers its projects, and a project secret key with `billing:read` covers its own project. */
 export const getBillingProjectUsage: API.OperationMethod<
   GetBillingProjectUsageRequest,
   ProjectUsageSummary,
   GetBillingProjectUsageError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<GetBillingProjectUsageRequest>,
-  output: __S(140, __c17, 4) as any as S.Schema<ProjectUsageSummary>,
+  input: __S(352, __c44, 0) as any as S.Schema<GetBillingProjectUsageRequest>,
+  output: __S(355, __c44, 3) as any as S.Schema<ProjectUsageSummary>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetBillingProjectUsage",
 }));
 
+export type GetBillingProjectUsageStatusError = PosthogOpError;
+/** Get whether the project's organization is over or near its limits, without the counts or limits Read one project's usage and its share of the organization's spend, and its organization's features, products and usage status. A credential reaches a project when it covers the project. An organization-wide session, personal key or OAuth token covers every project. A project-scoped key covers its projects, and a project secret key with `billing:read` covers its own project. */
+export const getBillingProjectUsageStatus: API.OperationMethod<
+  GetBillingProjectUsageStatusRequest,
+  ProjectBillingUsageStatus,
+  GetBillingProjectUsageStatusError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(368, __c46, 0) as any as S.Schema<GetBillingProjectUsageStatusRequest>,
+  output: __S(373, __c46, 5) as any as S.Schema<ProjectBillingUsageStatus>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetBillingProjectUsageStatus",
+}));
+
 export type GetBillingProjectUsageTimeseriesError = PosthogOpError;
-/** A project's usage over time In beta: the organization billing API is behind the organization-billing-api feature flag and answers 403 without it, so ask support for access. Its shapes may change while it is in beta. */
+/** A project's usage over time Read one project's usage and its share of the organization's spend, and its organization's features, products and usage status. A credential reaches a project when it covers the project. An organization-wide session, personal key or OAuth token covers every project. A project-scoped key covers its projects, and a project secret key with `billing:read` covers its own project. */
 export const getBillingProjectUsageTimeseries: API.OperationMethod<
   GetBillingProjectUsageTimeseriesRequest,
   PaginatedBillingTimeSeriesPointList,
   GetBillingProjectUsageTimeseriesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<GetBillingProjectUsageTimeseriesRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<PaginatedBillingTimeSeriesPointList>,
+  input: __S(392, __c49, 0) as any as S.Schema<GetBillingProjectUsageTimeseriesRequest>,
+  output: __S(393, __c49, 1) as any as S.Schema<PaginatedBillingTimeSeriesPointList>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -734,13 +1454,14 @@ export type GetBillingSpendError = PosthogOpError;
 /** Endpoint to fetch spend data (proxy to billing service). */
 export const getBillingSpend: API.OperationMethod<
   GetBillingSpendRequest,
-  BillingTimeSeriesResponse,
+  BillingSpendTimeSeriesResponse,
   GetBillingSpendError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<GetBillingSpendRequest>,
-  output: __S(160, __c20, 0) as any as S.Schema<BillingTimeSeriesResponse>,
+  input: __S(400, __c50, 0) as any as S.Schema<GetBillingSpendRequest>,
+  output: __S(401, __c50, 1) as any as S.Schema<BillingSpendTimeSeriesResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -754,9 +1475,10 @@ export const getBillingUsage: API.OperationMethod<
   GetBillingUsageError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<GetBillingUsageRequest>,
-  output: __S(160, __c20, 0) as any as S.Schema<BillingTimeSeriesResponse>,
+  input: __S(408, __c51, 0) as any as S.Schema<GetBillingUsageRequest>,
+  output: __S(409, __c51, 1) as any as S.Schema<BillingTimeSeriesResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -771,9 +1493,10 @@ export const getBillingUsageTeamOption: API.OperationMethod<
   GetBillingUsageTeamOptionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<GetBillingUsageTeamOptionRequest>,
-  output: __S(177, __c22, 1) as any as S.Schema<BillingTeamOptionsResponse>,
+  input: __S(416, __c52, 0) as any as S.Schema<GetBillingUsageTeamOptionRequest>,
+  output: __S(417, __c52, 1) as any as S.Schema<BillingTeamOptionsResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -787,13 +1510,32 @@ export const listBilling: API.OperationMethod<
   ListBillingError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<ListBillingRequest>,
-  output: __S(188, __c23, 4) as any as S.Schema<BillingOverviewResponse>,
+  input: __S(424, __c53, 0) as any as S.Schema<ListBillingRequest>,
+  output: __S(259, __c32, 3) as any as S.Schema<BillingOverviewResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBilling",
+}));
+
+export type ListBillingOrganizationError = PosthogOpError;
+/** The billing API at /api/organizations/:organization_id/billing/, which names the organization instead of following the user's current project. It shares that prefix with OrganizationBillingViewSet, which serves usage, spend and their exports at the same paths in its own shapes, so this viewset leaves those reads to it. */
+export const listBillingOrganization: API.OperationMethod<
+  ListBillingOrganizationRequest,
+  BillingOverviewResponse,
+  ListBillingOrganizationError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(432, __c54, 0) as any as S.Schema<ListBillingOrganizationRequest>,
+  output: __S(259, __c32, 3) as any as S.Schema<BillingOverviewResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListBillingOrganization",
 }));
 
 export type UpdateBillingLicensePartialError = PosthogOpError;
@@ -803,13 +1545,32 @@ export const updateBillingLicensePartial: API.OperationMethod<
   UpdateBillingLicensePartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<UpdateBillingLicensePartialRequest>,
-  output: __S(208, __c26, 0) as any as S.Schema<UpdateBillingLicensePartialResponse>,
+  input: __S(440, __c55, 0) as any as S.Schema<UpdateBillingLicensePartialRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<UpdateBillingLicensePartialResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateBillingLicensePartial",
+}));
+
+export type UpdateBillingOrganizationLicensePartialError = PosthogOpError;
+/** The billing API at /api/organizations/:organization_id/billing/, which names the organization instead of following the user's current project. It shares that prefix with OrganizationBillingViewSet, which serves usage, spend and their exports at the same paths in its own shapes, so this viewset leaves those reads to it. */
+export const updateBillingOrganizationLicensePartial: API.OperationMethod<
+  UpdateBillingOrganizationLicensePartialRequest,
+  UpdateBillingOrganizationLicensePartialResponse,
+  UpdateBillingOrganizationLicensePartialError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(448, __c56, 0) as any as S.Schema<UpdateBillingOrganizationLicensePartialRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<UpdateBillingOrganizationLicensePartialResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateBillingOrganizationLicensePartial",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -821,7 +1582,11 @@ function __c0(j: number): any {
           organization_id: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/api/billing/activate/authorize/", code: 200 })),
       ).annotate({ identifier: "BillingActivateAuthorizeCreateRequest" });
-    case 1:
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -830,7 +1595,7 @@ function __c0(j: number): any {
       ).annotate({ identifier: "BillingAuthorizationResponse" });
   }
 }
-function __c1(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -841,7 +1606,11 @@ function __c1(j: number): any {
           T.Http({ method: "POST", uri: "/api/billing/activate/authorize/status/", code: 200 }),
         ),
       ).annotate({ identifier: "BillingActivateAuthorizeStatusCreateRequest" });
-    case 1:
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
@@ -851,18 +1620,172 @@ function __c1(j: number): any {
       ).annotate({ identifier: "BillingAuthorizationStatusResponse" });
   }
 }
-function __c2(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          plan: S.String,
-          billing_limit: S.Number,
-        }).pipe(T.Http({ method: "POST", uri: "/api/billing/trials/cancel/", code: 200 })),
+          organization_id: S.String.pipe(T.Label()),
+          program: S.String,
+          yc_merch_count: S.optional(S.NullOr(S.Number)),
+          yc_verification_url: S.optional(S.NullOr(S.String)),
+          yc_batch: S.optional(S.NullOr(S.String)),
+          yc_proof_screenshot_url: S.optional(S.NullOr(S.String)),
+          raised: S.optional(S.NullOr(S.String)),
+          incorporation_date: S.optional(S.NullOr(S.String)),
+          referrer: S.optional(S.NullOr(S.String)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/organizations/{organization_id}/billing/startups/apply/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "BillingOrganizationStartupsApplyCreateRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "BillingOrganizationStartupsApplyCreateResponse",
+      });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+          type: S.String,
+          target: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/organizations/{organization_id}/billing/trials/activate/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "BillingOrganizationTrialsActivateCreateRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/organizations/{organization_id}/billing/trials/cancel/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "BillingOrganizationTrialsCancelCreateRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          breakdowns: S.optional(S.String.pipe(T.Query())),
+          end_date: S.optional(S.String.pipe(T.Query())),
+          interval: S.optional(S.String.pipe(T.Query())),
+          start_date: S.optional(S.String.pipe(T.Query())),
+          usage_types: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/billing/spend/export/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "BillingProjectSpendExportDownloadRequest" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          breakdowns: S.optional(S.String.pipe(T.Query())),
+          end_date: S.optional(S.String.pipe(T.Query())),
+          interval: S.optional(S.String.pipe(T.Query())),
+          start_date: S.optional(S.String.pipe(T.Query())),
+          usage_types: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/billing/usage/export/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "BillingProjectUsageExportDownloadRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          after: S.optional(S.String.pipe(T.Query())),
+          breakdowns: S.optional(S.String.pipe(T.Query())),
+          end_date: S.optional(S.String.pipe(T.Query())),
+          interval: S.optional(S.String.pipe(T.Query())),
+          page_size: S.optional(S.Number.pipe(T.Query())),
+          start_date: S.optional(S.String.pipe(T.Query())),
+          team_ids: S.optional(S.String.pipe(T.Query())),
+          top_projects: S.optional(S.Number.pipe(T.Query())),
+          usage_types: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/api/billing/spend/export/", code: 200 })),
+      ).annotate({ identifier: "BillingSpendExportRetrieveRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String,
+          program: S.String,
+          yc_merch_count: S.optional(S.NullOr(S.Number)),
+          yc_verification_url: S.optional(S.NullOr(S.String)),
+          yc_batch: S.optional(S.NullOr(S.String)),
+          yc_proof_screenshot_url: S.optional(S.NullOr(S.String)),
+          raised: S.optional(S.NullOr(S.String)),
+          incorporation_date: S.optional(S.NullOr(S.String)),
+          referrer: S.optional(S.NullOr(S.String)),
+        }).pipe(T.Http({ method: "POST", uri: "/api/billing/startups/apply/", code: 200 })),
+      ).annotate({ identifier: "BillingStartupsApplyCreateRequest" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          target: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/api/billing/trials/activate/", code: 200 })),
+      ).annotate({ identifier: "BillingTrialsActivateCreateRequest" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({ method: "POST", uri: "/api/billing/trials/cancel/", code: 200 }),
+        ),
       ).annotate({ identifier: "BillingTrialsCancelCreateRequest" });
   }
 }
-function __c3(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -880,141 +1803,6 @@ function __c3(j: number): any {
       ).annotate({ identifier: "BillingUsageExportRetrieveRequest" });
   }
 }
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          plan: S.String,
-          billing_limit: S.Number,
-        }).pipe(T.Http({ method: "POST", uri: "/api/billing/coupons/claim/", code: 200 })),
-      ).annotate({ identifier: "CreateBillingCouponsClaimRequest" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          plan: S.String,
-          billing_limit: S.Number,
-        }).pipe(T.Http({ method: "POST", uri: "/api/billing/credits/purchase/", code: 200 })),
-      ).annotate({ identifier: "CreateBillingCreditsPurchaseRequest" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          plan: S.String,
-          billing_limit: S.Number,
-        }).pipe(
-          T.Http({ method: "POST", uri: "/api/billing/subscription/switch-plan/", code: 200 }),
-        ),
-      ).annotate({ identifier: "CreateBillingSubscriptionSwitchPlanRequest" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(
-          T.Http({ method: "GET", uri: "/api/billing/coupons/overview/", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetBillingCouponsOverviewRequest" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(
-          T.Http({ method: "GET", uri: "/api/billing/credits/overview/", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetBillingCreditsOverviewRequest" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/api/billing/period/", code: 200 })),
-      ).annotate({ identifier: "GetBillingPeriodRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          current_period_start: S.NullOr(S.String),
-          current_period_end: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "BillingPeriodResponse" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/api/billing/portal/", code: 200 })),
-      ).annotate({ identifier: "GetBillingPortalRequest" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          breakdowns: S.optional(S.String.pipe(T.Query())),
-          end_date: S.optional(S.String.pipe(T.Query())),
-          interval: S.optional(S.String.pipe(T.Query())),
-          start_date: S.optional(S.String.pipe(T.Query())),
-          usage_types: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/billing/spend/timeseries/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetBillingProjectSpendTimeseriesRequest" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.Number,
-          next: S.NullOr(S.String),
-          previous: S.NullOr(S.String),
-          results: __S(105, __c13, 1),
-        }),
-      ).annotate({ identifier: "PaginatedBillingTimeSeriesPointList" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.Number),
-          label: S.optional(S.String),
-          data: S.optional(__S(112, __c14, 0)),
-          dates: S.optional(__S(128, __c16, 0)),
-          breakdown_type: S.optional(S.NullOr(S.String)),
-          breakdown_value: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "BillingTimeSeriesPoint" });
-    case 1:
-      return S.Array(__S(104, __c13, 0));
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Number);
-  }
-}
 function __c15(j: number): any {
   switch (j) {
     case 0:
@@ -1026,15 +1814,6 @@ function __c15(j: number): any {
           custom_limits_usd: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/api/billing/activate/", code: 200 })),
       ).annotate({ identifier: "BillingActivateCreateRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          success: S.optional(S.Boolean),
-          must_setup_payment: S.optional(S.Boolean),
-          products: S.optional(__S(128, __c16, 0)),
-          error: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "BillingActivationResponse" });
   }
 }
 function __c16(j: number): any {
@@ -1048,36 +1827,12 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          project_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/api/projects/{project_id}/billing/usage/", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetBillingProjectUsageRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          current_period_start: S.String,
-          current_period_end: S.String,
-          interval: S.String,
+          success: S.optional(S.Boolean),
+          must_setup_payment: S.optional(S.Boolean),
+          products: S.optional(__S(128, __c16, 0)),
+          error: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "BillingPeriod" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          usage_key: S.String,
-          name: S.String,
-          usage: S.Number,
-        }),
-      ).annotate({ identifier: "ProjectUsageItem" });
-    case 3:
-      return S.Array(__S(138, __c17, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          billing_period: S.NullOr(__S(137, __c17, 1)),
-          results: __S(139, __c17, 3),
-        }),
-      ).annotate({ identifier: "ProjectUsageSummary" });
+      ).annotate({ identifier: "BillingActivationResponse" });
   }
 }
 function __c18(j: number): any {
@@ -1085,20 +1840,10 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          breakdowns: S.optional(S.String.pipe(T.Query())),
-          end_date: S.optional(S.String.pipe(T.Query())),
-          interval: S.optional(S.String.pipe(T.Query())),
-          start_date: S.optional(S.String.pipe(T.Query())),
-          usage_types: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/billing/usage/timeseries/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetBillingProjectUsageTimeseriesRequest" });
+          code: S.optional(S.String),
+          campaign_slug: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/api/billing/coupons/claim/", code: 200 })),
+      ).annotate({ identifier: "CreateBillingCouponsClaimRequest" });
   }
 }
 function __c19(j: number): any {
@@ -1106,17 +1851,10 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          after: S.optional(S.String.pipe(T.Query())),
-          breakdowns: S.optional(S.String.pipe(T.Query())),
-          end_date: S.optional(S.String.pipe(T.Query())),
-          interval: S.optional(S.String.pipe(T.Query())),
-          page_size: S.optional(S.Number.pipe(T.Query())),
-          start_date: S.optional(S.String.pipe(T.Query())),
-          team_ids: S.optional(S.String.pipe(T.Query())),
-          top_projects: S.optional(S.Number.pipe(T.Query())),
-          usage_types: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/api/billing/spend/", code: 200 })),
-      ).annotate({ identifier: "GetBillingSpendRequest" });
+          campaign: S.optional(S.NullOr(S.String)),
+          expires_at: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BillingCouponClaimResponse" });
   }
 }
 function __c20(j: number): any {
@@ -1124,15 +1862,10 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(S.String),
-          type: S.optional(S.String),
-          customer_id: S.optional(S.Number),
-          results: __S(105, __c13, 1),
-          team_id_options: S.optional(__S(112, __c14, 0)),
-          next: S.optional(S.String),
-          total_count: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "BillingTimeSeriesResponse" });
+          annual_credit_amount_usd: S.Number,
+          collection_method: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/api/billing/credits/purchase/", code: 200 })),
+      ).annotate({ identifier: "CreateBillingCreditsPurchaseRequest" });
   }
 }
 function __c21(j: number): any {
@@ -1140,33 +1873,35 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          after: S.optional(S.String.pipe(T.Query())),
-          breakdowns: S.optional(S.String.pipe(T.Query())),
-          end_date: S.optional(S.String.pipe(T.Query())),
-          interval: S.optional(S.String.pipe(T.Query())),
-          page_size: S.optional(S.Number.pipe(T.Query())),
-          start_date: S.optional(S.String.pipe(T.Query())),
-          team_ids: S.optional(S.String.pipe(T.Query())),
-          top_projects: S.optional(S.Number.pipe(T.Query())),
-          usage_types: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/api/billing/usage/", code: 200 })),
-      ).annotate({ identifier: "GetBillingUsageRequest" });
+          organization_id: S.String.pipe(T.Label()),
+          code: S.optional(S.String),
+          campaign_slug: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/organizations/{organization_id}/billing/coupons/claim/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateBillingOrganizationCouponsClaimRequest" });
   }
 }
 function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
-          T.Http({ method: "GET", uri: "/api/billing/usage/team_options/", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetBillingUsageTeamOptionRequest" });
-    case 1:
-      return S.suspend(() =>
         S.Struct({
-          team_id_options: __S(112, __c14, 0),
-        }),
-      ).annotate({ identifier: "BillingTeamOptionsResponse" });
+          organization_id: S.String.pipe(T.Label()),
+          annual_credit_amount_usd: S.Number,
+          collection_method: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/organizations/{organization_id}/billing/credits/purchase/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateBillingOrganizationCreditsPurchaseRequest" });
   }
 }
 function __c23(j: number): any {
@@ -1174,21 +1909,161 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          include_forecasting: S.optional(S.Boolean.pipe(T.Query())),
-          organization_id: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/api/billing/", code: 200 })),
-      ).annotate({ identifier: "ListBillingRequest" });
+          organization_id: S.String.pipe(T.Label()),
+          from_product_key: S.String,
+          from_plan_key: S.String,
+          to_product_key: S.String,
+          to_plan_key: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/organizations/{organization_id}/billing/subscription/switch-plan/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateBillingOrganizationSubscriptionSwitchPlanRequest" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          from_product_key: S.String,
+          from_plan_key: S.String,
+          to_product_key: S.String,
+          to_plan_key: S.String,
+        }).pipe(
+          T.Http({ method: "POST", uri: "/api/billing/subscription/switch-plan/", code: 200 }),
+        ),
+      ).annotate({ identifier: "CreateBillingSubscriptionSwitchPlanRequest" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({ method: "GET", uri: "/api/billing/coupons/overview/", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetBillingCouponsOverviewRequest" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String,
+          campaign_name: S.String,
+          campaign_slug: S.NullOr(S.String),
+          claimed_at: S.String,
+          expires_at: S.NullOr(S.String),
+          status: S.String,
+        }),
+      ).annotate({ identifier: "BillingClaimedCoupon" });
     case 1:
-      return S.Record(S.String, S.Unknown);
+      return S.Array(__S(208, __c26, 0));
     case 2:
-      return S.Array(__S(185, __c23, 1));
-    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          claimed_coupons: __S(209, __c26, 1),
+        }),
+      ).annotate({ identifier: "BillingCouponsOverviewResponse" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({ method: "GET", uri: "/api/billing/credits/overview/", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetBillingCreditsOverviewRequest" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          annual_credit_from_inclusive: S.Number,
+          annual_credit_to_exclusive: S.optional(S.NullOr(S.Number)),
+          discount: S.Number,
+        }),
+      ).annotate({ identifier: "BillingCreditBracket" });
+    case 1:
+      return S.Array(__S(224, __c28, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          eligible: S.optional(S.Boolean),
+          status: S.optional(S.String),
+          estimated_monthly_credit_amount_usd: S.optional(S.NullOr(S.Number)),
+          invoice_url: S.optional(S.NullOr(S.String)),
+          collection_method: S.optional(S.NullOr(S.String)),
+          cc_last_four: S.optional(S.NullOr(S.String)),
+          email: S.optional(S.NullOr(S.String)),
+          credit_brackets: S.optional(__S(225, __c28, 1)),
+        }),
+      ).annotate({ identifier: "BillingCreditsOverviewResponse" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/organizations/{organization_id}/billing/coupons/overview/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetBillingOrganizationCouponsOverviewRequest" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/organizations/{organization_id}/billing/credits/overview/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetBillingOrganizationCreditsOverviewRequest" });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          products: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/api/billing/deactivate/", code: 200 })),
+      ).annotate({ identifier: "BillingDeactivateCreateRequest" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+    case 1:
+      return S.Array(__S(256, __c32, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           partner_name: S.String,
         }),
       ).annotate({ identifier: "BillingManagedByPartner" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           customer_id: S.optional(S.NullOr(S.String)),
@@ -1210,7 +2085,7 @@ function __c23(j: number): any {
           startup_program_label_previous: S.optional(S.NullOr(S.String)),
           stripe_portal_url: S.optional(S.String),
           external_billing_provider_invoices_url: S.optional(S.String),
-          products: S.optional(__S(186, __c23, 2)),
+          products: S.optional(__S(257, __c32, 1)),
           available_product_features: S.optional(__S(128, __c16, 0)),
           usage_summary: S.optional(S.Unknown),
           billing_period: S.optional(S.Unknown),
@@ -1221,50 +2096,343 @@ function __c23(j: number): any {
           account_owner: S.optional(S.Unknown),
           customer_trust_scores: S.optional(S.Unknown),
           never_drop_data: S.optional(S.Boolean),
-          billing_managed_by_partner: S.NullOr(__S(187, __c23, 3)),
+          billing_managed_by_partner: S.NullOr(__S(258, __c32, 2)),
         }),
       ).annotate({ identifier: "BillingOverviewResponse" });
   }
 }
-function __c24(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          plan: S.optional(S.String),
-          billing_limit: S.optional(S.Number),
-        }).pipe(T.Http({ method: "PATCH", uri: "/api/billing/license/", code: 200 })),
-      ).annotate({ identifier: "UpdateBillingLicensePartialRequest" });
+          organization_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/organizations/{organization_id}/billing/period/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetBillingOrganizationPeriodRequest" });
   }
 }
-function __c25(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          plan: S.String,
-          billing_limit: S.Number,
-        }).pipe(T.Http({ method: "POST", uri: "/api/billing/deactivate/", code: 200 })),
-      ).annotate({ identifier: "BillingDeactivateCreateRequest" });
+          current_period_start: S.NullOr(S.String),
+          current_period_end: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "BillingPeriodResponse" });
   }
 }
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({
-        identifier: "BillingDeactivateCreateResponse",
-      });
-  }
-}
-function __c27(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/api/billing/get_invoices/", code: 200 })),
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/organizations/{organization_id}/billing/portal/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetBillingOrganizationPortalRequest" });
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/api/billing/period/", code: 200 })),
+      ).annotate({ identifier: "GetBillingPeriodRequest" });
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/api/billing/portal/", code: 200 })),
+      ).annotate({ identifier: "GetBillingPortalRequest" });
+  }
+}
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/api/projects/{project_id}/billing/features/", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetBillingProjectFeatureRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          name: S.String,
+          description: S.String,
+          unit: S.optional(S.NullOr(S.String)),
+          limit: S.optional(S.NullOr(S.Number)),
+          note: S.optional(S.NullOr(S.String)),
+          is_plan_default: S.optional(S.Boolean),
+          entitlement_only: S.optional(S.NullOr(S.Boolean)),
+          category: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ProductFeature" });
+    case 2:
+      return S.Array(__S(305, __c38, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          available_product_features: __S(306, __c38, 2),
+        }),
+      ).annotate({ identifier: "BillingFeatures" });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/api/projects/{project_id}/billing/period/", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetBillingProjectPeriodRequest" });
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/billing/products/summary/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetBillingProjectProductsSummaryRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          name: S.String,
+          description: S.String,
+          subscribed: S.NullOr(S.Boolean),
+        }),
+      ).annotate({ identifier: "BillingProductsSummaryAddon" });
+    case 2:
+      return S.Array(__S(321, __c40, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          name: S.String,
+          included: S.Boolean,
+          addon_keys: __S(128, __c16, 0),
+        }),
+      ).annotate({ identifier: "BillingProductsSummaryFeature" });
+    case 4:
+      return S.Array(__S(323, __c40, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          name: S.String,
+          description: S.String,
+          subscribed: S.NullOr(S.Boolean),
+          addons: __S(322, __c40, 2),
+          features: __S(324, __c40, 4),
+        }),
+      ).annotate({ identifier: "BillingProductsSummaryProduct" });
+    case 6:
+      return S.Array(__S(325, __c40, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          results: __S(326, __c40, 6),
+        }),
+      ).annotate({ identifier: "BillingProductsSummary" });
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          breakdowns: S.optional(S.String.pipe(T.Query())),
+          end_date: S.optional(S.String.pipe(T.Query())),
+          interval: S.optional(S.String.pipe(T.Query())),
+          start_date: S.optional(S.String.pipe(T.Query())),
+          usage_types: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/billing/spend/timeseries/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetBillingProjectSpendTimeseriesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.Number,
+          next: S.NullOr(S.String),
+          previous: S.NullOr(S.String),
+          results: __S(337, __c42, 1),
+          pricing_reset_dates: S.optional(__S(128, __c16, 0)),
+        }),
+      ).annotate({ identifier: "PaginatedBillingSpendTimeSeriesList" });
+  }
+}
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.Number),
+          label: S.optional(S.String),
+          data: S.optional(__S(344, __c43, 0)),
+          dates: S.optional(__S(128, __c16, 0)),
+          breakdown_type: S.optional(S.NullOr(S.String)),
+          breakdown_value: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "BillingTimeSeriesPoint" });
+    case 1:
+      return S.Array(__S(336, __c42, 0));
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Number);
+  }
+}
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/api/projects/{project_id}/billing/usage/", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetBillingProjectUsageRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          usage_key: S.String,
+          name: S.String,
+          usage: S.Number,
+        }),
+      ).annotate({ identifier: "ProjectUsageItem" });
+    case 2:
+      return S.Array(__S(353, __c44, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          billing_period: S.NullOr(__S(360, __c45, 0)),
+          results: __S(354, __c44, 2),
+        }),
+      ).annotate({ identifier: "ProjectUsageSummary" });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          current_period_start: S.String,
+          current_period_end: S.String,
+          interval: S.String,
+        }),
+      ).annotate({ identifier: "BillingPeriod" });
+  }
+}
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/billing/usage/status/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetBillingProjectUsageStatusRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          key: S.String,
+          usage_key: S.NullOr(S.String),
+          has_exceeded_limit: S.Boolean,
+          approaching_limit: S.Boolean,
+          quota_limited_until: S.NullOr(S.String),
+          quota_limiting_suspended_until: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ProjectUsageStatusItem" });
+    case 2:
+      return S.Array(__S(369, __c46, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          key: S.String,
+          usage_key: S.NullOr(S.String),
+          has_exceeded_limit: S.Boolean,
+          approaching_limit: S.Boolean,
+          quota_limited_until: S.NullOr(S.String),
+          quota_limiting_suspended_until: S.NullOr(S.String),
+          addons: __S(370, __c46, 2),
+        }),
+      ).annotate({ identifier: "ProjectProductUsageStatus" });
+    case 4:
+      return S.Array(__S(371, __c46, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          billing_period: S.NullOr(__S(360, __c45, 0)),
+          usage_reported_through: S.NullOr(S.String),
+          products: __S(372, __c46, 4),
+        }),
+      ).annotate({ identifier: "ProjectBillingUsageStatus" });
+  }
+}
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/api/billing/get_invoices/", code: 200 })),
       ).annotate({ identifier: "BillingGetInvoicesRetrieveRequest" });
   }
 }
-function __c28(j: number): any {
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          link: S.optional(S.NullOr(S.String)),
+          count: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "BillingInvoiceSummaryResponse" });
+  }
+}
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1278,35 +2446,23 @@ function __c28(j: number): any {
         }).pipe(
           T.Http({
             method: "GET",
-            uri: "/api/projects/{project_id}/billing/spend/export/",
+            uri: "/api/projects/{project_id}/billing/usage/timeseries/",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "BillingProjectSpendExportDownloadRequest" });
-  }
-}
-function __c29(j: number): any {
-  switch (j) {
-    case 0:
+      ).annotate({ identifier: "GetBillingProjectUsageTimeseriesRequest" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          breakdowns: S.optional(S.String.pipe(T.Query())),
-          end_date: S.optional(S.String.pipe(T.Query())),
-          interval: S.optional(S.String.pipe(T.Query())),
-          start_date: S.optional(S.String.pipe(T.Query())),
-          usage_types: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/billing/usage/export/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "BillingProjectUsageExportDownloadRequest" });
+          count: S.Number,
+          next: S.NullOr(S.String),
+          previous: S.NullOr(S.String),
+          results: __S(337, __c42, 1),
+        }),
+      ).annotate({ identifier: "PaginatedBillingTimeSeriesPointList" });
   }
 }
-function __c30(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1320,30 +2476,208 @@ function __c30(j: number): any {
           team_ids: S.optional(S.String.pipe(T.Query())),
           top_projects: S.optional(S.Number.pipe(T.Query())),
           usage_types: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/api/billing/spend/export/", code: 200 })),
-      ).annotate({ identifier: "BillingSpendExportRetrieveRequest" });
+        }).pipe(T.Http({ method: "GET", uri: "/api/billing/spend/", code: 200 })),
+      ).annotate({ identifier: "GetBillingSpendRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.optional(S.String),
+          type: S.optional(S.String),
+          customer_id: S.optional(S.Number),
+          results: __S(337, __c42, 1),
+          team_id_options: S.optional(__S(344, __c43, 0)),
+          next: S.optional(S.String),
+          total_count: S.optional(S.Number),
+          pricing_reset_dates: S.optional(__S(128, __c16, 0)),
+        }),
+      ).annotate({ identifier: "BillingSpendTimeSeriesResponse" });
   }
 }
-function __c31(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          plan: S.String,
-          billing_limit: S.Number,
-        }).pipe(T.Http({ method: "POST", uri: "/api/billing/startups/apply/", code: 200 })),
-      ).annotate({ identifier: "BillingStartupsApplyCreateRequest" });
+          after: S.optional(S.String.pipe(T.Query())),
+          breakdowns: S.optional(S.String.pipe(T.Query())),
+          end_date: S.optional(S.String.pipe(T.Query())),
+          interval: S.optional(S.String.pipe(T.Query())),
+          page_size: S.optional(S.Number.pipe(T.Query())),
+          start_date: S.optional(S.String.pipe(T.Query())),
+          team_ids: S.optional(S.String.pipe(T.Query())),
+          top_projects: S.optional(S.Number.pipe(T.Query())),
+          usage_types: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/api/billing/usage/", code: 200 })),
+      ).annotate({ identifier: "GetBillingUsageRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.optional(S.String),
+          type: S.optional(S.String),
+          customer_id: S.optional(S.Number),
+          results: __S(337, __c42, 1),
+          team_id_options: S.optional(__S(344, __c43, 0)),
+          next: S.optional(S.String),
+          total_count: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "BillingTimeSeriesResponse" });
   }
 }
-function __c32(j: number): any {
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({ method: "GET", uri: "/api/billing/usage/team_options/", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetBillingUsageTeamOptionRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          team_id_options: __S(344, __c43, 0),
+        }),
+      ).annotate({ identifier: "BillingTeamOptionsResponse" });
+  }
+}
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          plan: S.String,
-          billing_limit: S.Number,
-        }).pipe(T.Http({ method: "POST", uri: "/api/billing/trials/activate/", code: 200 })),
-      ).annotate({ identifier: "BillingTrialsActivateCreateRequest" });
+          include_forecasting: S.optional(S.Boolean.pipe(T.Query())),
+          organization_id: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/api/billing/", code: 200 })),
+      ).annotate({ identifier: "ListBillingRequest" });
+  }
+}
+function __c54(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+          include_forecasting: S.optional(S.Boolean.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/organizations/{organization_id}/billing/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListBillingOrganizationRequest" });
+  }
+}
+function __c55(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          license: S.optional(S.String),
+        }).pipe(T.Http({ method: "PATCH", uri: "/api/billing/license/", code: 200 })),
+      ).annotate({ identifier: "UpdateBillingLicensePartialRequest" });
+  }
+}
+function __c56(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+          license: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/api/organizations/{organization_id}/billing/license/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateBillingOrganizationLicensePartialRequest" });
+  }
+}
+function __c57(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/organizations/{organization_id}/billing/activate/authorize/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "BillingOrganizationActivateAuthorizeCreateRequest" });
+  }
+}
+function __c58(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+          payment_intent_id: S.optional(S.NullOr(S.String)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/organizations/{organization_id}/billing/activate/authorize/status/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "BillingOrganizationActivateAuthorizeStatusCreateRequest" });
+  }
+}
+function __c59(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+          products: S.optional(S.String),
+          intent_product: S.optional(S.String),
+          custom_limits_usd: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/organizations/{organization_id}/billing/activate/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "BillingOrganizationActivateCreateRequest" });
+  }
+}
+function __c60(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+          products: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/organizations/{organization_id}/billing/deactivate/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "BillingOrganizationDeactivateCreateRequest" });
+  }
+}
+function __c61(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+          status: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/organizations/{organization_id}/billing/get_invoices/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "BillingOrganizationGetInvoicesRetrieveRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

@@ -10,6 +10,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: { "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"] },
     },
   },
+  associateVirtualMachinesToCloudVmCluster: {
+    iam: {
+      actions: ["odb:AssociateVirtualMachinesToCloudVmCluster"],
+      resources: {
+        "odb:AssociateVirtualMachinesToCloudVmCluster": [
+          "arn:${Partition}:odb:${Region}:${Account}:cloud-vm-cluster/${CloudVmClusterId}",
+        ],
+      },
+    },
+  },
   associateVirtualMachinesToExadbVmCluster: {
     iam: {
       actions: ["odb:AssociateVirtualMachinesToExadbVmCluster"],
@@ -28,12 +38,13 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   createAutonomousDatabaseBackup: {
     iam: {
-      actions: ["odb:CreateAutonomousDatabaseBackup"],
+      actions: ["odb:CreateAutonomousDatabaseBackup", "odb:TagResource"],
       resources: {
         "odb:CreateAutonomousDatabaseBackup": [
           "arn:${Partition}:odb:${Region}:${Account}:autonomous-database/${AutonomousDatabaseId}",
         ],
       },
+      conditional: { "odb:TagResource": "tags" },
     },
   },
   createAutonomousDatabaseWallet: {
@@ -204,6 +215,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   disassociateIamRoleFromResource: { iam: { actions: ["odb:DisassociateIamRoleFromResource"] } },
+  disassociateVirtualMachinesFromCloudVmCluster: {
+    iam: {
+      actions: ["odb:DisassociateVirtualMachinesFromCloudVmCluster"],
+      resources: {
+        "odb:DisassociateVirtualMachinesFromCloudVmCluster": [
+          "arn:${Partition}:odb:${Region}:${Account}:cloud-vm-cluster/${CloudVmClusterId}",
+        ],
+      },
+    },
+  },
   disassociateVirtualMachinesFromExadbVmCluster: {
     iam: {
       actions: ["odb:DisassociateVirtualMachinesFromExadbVmCluster"],
@@ -541,12 +562,42 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  updateCloudAutonomousVmCluster: {
+    iam: {
+      actions: ["odb:UpdateCloudAutonomousVmCluster"],
+      resources: {
+        "odb:UpdateCloudAutonomousVmCluster": [
+          "arn:${Partition}:odb:${Region}:${Account}:cloud-autonomous-vm-cluster/${CloudAutonomousVmClusterId}",
+        ],
+      },
+    },
+  },
   updateCloudExadataInfrastructure: {
     iam: {
       actions: ["odb:UpdateCloudExadataInfrastructure"],
       resources: {
         "odb:UpdateCloudExadataInfrastructure": [
           "arn:${Partition}:odb:${Region}:${Account}:cloud-exadata-infrastructure/${CloudExadataInfrastructureId}",
+        ],
+      },
+    },
+  },
+  updateCloudExadataInfrastructureStorageCapacity: {
+    iam: {
+      actions: ["odb:UpdateCloudExadataInfrastructureStorageCapacity"],
+      resources: {
+        "odb:UpdateCloudExadataInfrastructureStorageCapacity": [
+          "arn:${Partition}:odb:${Region}:${Account}:cloud-exadata-infrastructure/${CloudExadataInfrastructureId}",
+        ],
+      },
+    },
+  },
+  updateCloudVmCluster: {
+    iam: {
+      actions: ["odb:UpdateCloudVmCluster"],
+      resources: {
+        "odb:UpdateCloudVmCluster": [
+          "arn:${Partition}:odb:${Region}:${Account}:cloud-vm-cluster/${CloudVmClusterId}",
         ],
       },
     },

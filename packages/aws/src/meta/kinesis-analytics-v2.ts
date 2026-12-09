@@ -51,14 +51,12 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   addApplicationReferenceDataSource: {
     iam: {
-      actions: ["kinesisanalytics:AddApplicationReferenceDataSource", "iam:PassRole"],
+      actions: ["kinesisanalytics:AddApplicationReferenceDataSource"],
       resources: {
         "kinesisanalytics:AddApplicationReferenceDataSource": [
           "arn:${Partition}:kinesisanalytics:${Region}:${Account}:application/${ApplicationName}",
         ],
-        "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
       },
-      conditional: { "iam:PassRole": "a role the request names" },
     },
   },
   addApplicationVpcConfiguration: {
@@ -78,12 +76,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "iam:PassRole",
         "kinesisanalytics:TagResource",
       ],
-      resources: {
-        "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
-        "kinesisanalytics:TagResource": [
-          "arn:${Partition}:kinesisanalytics:${Region}:${Account}:application/${ApplicationName}",
-        ],
-      },
+      resources: { "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"] },
       conditional: { "kinesisanalytics:TagResource": "Tags" },
     },
   },
@@ -105,6 +98,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
           "arn:${Partition}:kinesisanalytics:${Region}:${Account}:application/${ApplicationName}",
         ],
       },
+    },
+  },
+  createSnapshot: {
+    iam: {
+      actions: ["kinesisanalytics:CreateSnapshot", "kinesisanalytics:TagResource"],
+      resources: {
+        "kinesisanalytics:CreateSnapshot": [
+          "arn:${Partition}:kinesisanalytics:${Region}:${Account}:application/${ApplicationName}",
+        ],
+      },
+      conditional: { "kinesisanalytics:TagResource": "Tags" },
     },
   },
   deleteApplication: {
@@ -177,6 +181,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  deleteSnapshot: {
+    iam: {
+      actions: ["kinesisanalytics:DeleteSnapshot"],
+      resources: {
+        "kinesisanalytics:DeleteSnapshot": [
+          "arn:${Partition}:kinesisanalytics:${Region}:${Account}:snapshot/${SnapshotName}",
+        ],
+      },
+    },
+  },
   describeApplication: {
     iam: {
       actions: ["kinesisanalytics:DescribeApplication"],
@@ -217,10 +231,53 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  describeSnapshot: {
+    iam: {
+      actions: ["kinesisanalytics:DescribeSnapshot"],
+      resources: {
+        "kinesisanalytics:DescribeSnapshot": [
+          "arn:${Partition}:kinesisanalytics:${Region}:${Account}:snapshot/${SnapshotName}",
+        ],
+      },
+    },
+  },
+  describeSnapshotOperation: {
+    iam: {
+      actions: ["kinesisanalytics:DescribeSnapshotOperation"],
+      resources: {
+        "kinesisanalytics:DescribeSnapshotOperation": [
+          "arn:${Partition}:kinesisanalytics:${Region}:${Account}:snapshot/${SnapshotName}",
+        ],
+      },
+    },
+  },
   discoverInputSchema: {
     iam: {
       actions: ["kinesisanalytics:DiscoverInputSchema", "iam:PassRole"],
       resources: { "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"] },
+    },
+  },
+  exportSnapshot: {
+    iam: {
+      actions: ["kinesisanalytics:ExportSnapshot", "iam:PassRole"],
+      resources: {
+        "kinesisanalytics:ExportSnapshot": [
+          "arn:${Partition}:kinesisanalytics:${Region}:${Account}:snapshot/${SnapshotName}",
+        ],
+        "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
+      },
+    },
+  },
+  importSnapshot: {
+    iam: {
+      actions: ["kinesisanalytics:ImportSnapshot", "iam:PassRole", "kinesisanalytics:TagResource"],
+      resources: {
+        "kinesisanalytics:ImportSnapshot": [
+          "arn:${Partition}:kinesisanalytics:${Region}:${Account}:snapshot/${SnapshotName}",
+        ],
+        "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
+      },
+      conditional: { "kinesisanalytics:TagResource": "Tags" },
     },
   },
   listApplicationOperations: {
@@ -254,16 +311,18 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   listApplications: { iam: { actions: ["kinesisanalytics:ListApplications"] } },
-  listTagsForResource: {
+  listSnapshotOperations: {
     iam: {
-      actions: ["kinesisanalytics:ListTagsForResource"],
+      actions: ["kinesisanalytics:ListSnapshotOperations"],
       resources: {
-        "kinesisanalytics:ListTagsForResource": [
-          "arn:${Partition}:kinesisanalytics:${Region}:${Account}:application/${ApplicationName}",
+        "kinesisanalytics:ListSnapshotOperations": [
+          "arn:${Partition}:kinesisanalytics:${Region}:${Account}:snapshot/${SnapshotName}",
         ],
       },
     },
   },
+  listSnapshots: { iam: { actions: ["kinesisanalytics:ListSnapshots"] } },
+  listTagsForResource: { iam: { actions: ["kinesisanalytics:ListTagsForResource"] } },
   rollbackApplication: {
     iam: {
       actions: ["kinesisanalytics:RollbackApplication"],
@@ -294,26 +353,8 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
-  tagResource: {
-    iam: {
-      actions: ["kinesisanalytics:TagResource"],
-      resources: {
-        "kinesisanalytics:TagResource": [
-          "arn:${Partition}:kinesisanalytics:${Region}:${Account}:application/${ApplicationName}",
-        ],
-      },
-    },
-  },
-  untagResource: {
-    iam: {
-      actions: ["kinesisanalytics:UntagResource"],
-      resources: {
-        "kinesisanalytics:UntagResource": [
-          "arn:${Partition}:kinesisanalytics:${Region}:${Account}:application/${ApplicationName}",
-        ],
-      },
-    },
-  },
+  tagResource: { iam: { actions: ["kinesisanalytics:TagResource"] } },
+  untagResource: { iam: { actions: ["kinesisanalytics:UntagResource"] } },
   updateApplication: {
     iam: {
       actions: ["iam:PassRole", "kinesisanalytics:UpdateApplication"],

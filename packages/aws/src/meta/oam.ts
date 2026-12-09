@@ -16,7 +16,10 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "oam:TagResource",
       ],
       resources: {
-        "oam:CreateLink": ["arn:${Partition}:oam:${Region}:${Account}:sink/${ResourceId}"],
+        "oam:CreateLink": [
+          "arn:${Partition}:oam:${Region}:${Account}:link/${ResourceId}",
+          "arn:${Partition}:oam:${Region}:${Account}:sink/${ResourceId}",
+        ],
       },
       conditional: { "oam:TagResource": "Tags" },
     },
@@ -100,7 +103,10 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "oam:UpdateLink",
       ],
       resources: {
-        "oam:UpdateLink": ["arn:${Partition}:oam:${Region}:${Account}:link/${ResourceId}"],
+        "oam:UpdateLink": [
+          "arn:${Partition}:oam:${Region}:${Account}:link/${ResourceId}",
+          "arn:${Partition}:oam:${Region}:${Account}:sink/${ResourceId}",
+        ],
       },
     },
   },

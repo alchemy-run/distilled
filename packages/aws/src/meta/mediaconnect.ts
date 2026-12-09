@@ -129,6 +129,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "mediaconnect:ConnectEndpoints": [
           "arn:${Partition}:mediaconnect:${Region}:${Account}:destinationEndpoint:${DestinationEndpointId}",
+          "arn:${Partition}:mediaconnect:${Region}:${Account}:sourceEndpoint:${SourceEndpointId}",
         ],
       },
     },
@@ -508,6 +509,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "mediaconnect:DisconnectEndpoints": [
           "arn:${Partition}:mediaconnect:${Region}:${Account}:destinationEndpoint:${DestinationEndpointId}",
+          "arn:${Partition}:mediaconnect:${Region}:${Account}:sourceEndpoint:${SourceEndpointId}",
         ],
       },
     },
@@ -617,7 +619,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["mediaconnect:PurchaseOffering"],
       resources: {
         "mediaconnect:PurchaseOffering": [
-          "arn:${Partition}:mediaconnect:${Region}:${Account}:reservation:${ReservationId}:${ReservationName}",
+          "arn:${Partition}:mediaconnect:${Region}:offering:${OfferingId}",
         ],
       },
     },
@@ -877,6 +879,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
         "mediaconnect:UpdateFlowEntitlement": [
+          "arn:${Partition}:mediaconnect:${Region}:${Account}:entitlement:${FlowId}:${EntitlementName}",
           "arn:${Partition}:mediaconnect:${Region}:${Account}:flow:${FlowId}:${FlowName}",
         ],
       },

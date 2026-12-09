@@ -17,6 +17,26 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  addCandidate: {
+    iam: {
+      actions: ["sagemaker:AddCandidate"],
+      resources: {
+        "sagemaker:AddCandidate": [
+          "arn:${Partition}:sagemaker:${Region}:${Account}:leaderboard/${LeaderboardName}",
+        ],
+      },
+    },
+  },
+  addInferenceGateway: {
+    iam: {
+      actions: ["sagemaker:AddInferenceGateway"],
+      resources: {
+        "sagemaker:AddInferenceGateway": [
+          "arn:${Partition}:sagemaker:${Region}:${Account}:global-inference-gateway/${GlobalInferenceGatewayId}",
+        ],
+      },
+    },
+  },
   addTags: { iam: { actions: ["sagemaker:AddTags"] } },
   associateTrialComponent: {
     iam: {
@@ -234,6 +254,18 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "iam:PassRole": "ClusterRole", "sagemaker:AddTags": "Tags" },
     },
   },
+  createClusterExtension: {
+    iam: {
+      actions: ["sagemaker:AddTags", "sagemaker:CreateClusterExtension"],
+      resources: {
+        "sagemaker:CreateClusterExtension": [
+          "arn:${Partition}:sagemaker:${Region}:${Account}:cluster/${ClusterId}",
+          "arn:${Partition}:sagemaker:${Region}:${Account}:extension/${ClusterIdentifier}/${ExtensionName}/${ExtensionId}",
+        ],
+      },
+      conditional: { "sagemaker:AddTags": "Tags" },
+    },
+  },
   createClusterSchedulerConfig: {
     iam: {
       actions: ["sagemaker:AddTags", "sagemaker:CreateClusterSchedulerConfig"],
@@ -418,6 +450,18 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "sagemaker:AddTags": "Tags" },
     },
   },
+  createGlobalInferenceGateway: {
+    iam: {
+      actions: ["sagemaker:AddTags", "sagemaker:CreateGlobalInferenceGateway", "iam:PassRole"],
+      resources: {
+        "sagemaker:CreateGlobalInferenceGateway": [
+          "arn:${Partition}:sagemaker:${Region}:${Account}:global-inference-gateway/${GlobalInferenceGatewayId}",
+        ],
+        "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
+      },
+      conditional: { "sagemaker:AddTags": "Tags" },
+    },
+  },
   createHub: {
     iam: {
       actions: ["sagemaker:AddTags", "sagemaker:CreateHub"],
@@ -531,6 +575,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "sagemaker:AddTags": "Tags" },
     },
   },
+  createInferenceRouter: {
+    iam: {
+      actions: ["sagemaker:AddTags", "sagemaker:CreateInferenceRouter"],
+      resources: {
+        "sagemaker:CreateInferenceRouter": [
+          "arn:${Partition}:sagemaker:${Region}:${Account}:inference-router/${InferenceRouterName}",
+        ],
+      },
+      conditional: { "sagemaker:AddTags": "Tags" },
+    },
+  },
   createJob: {
     iam: {
       actions: [
@@ -569,6 +624,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "sagemaker:AddTags": "Tags" },
     },
   },
+  createLeaderboard: {
+    iam: {
+      actions: ["sagemaker:AddTags", "sagemaker:CreateLeaderboard"],
+      resources: {
+        "sagemaker:CreateLeaderboard": [
+          "arn:${Partition}:sagemaker:${Region}:${Account}:leaderboard/${LeaderboardName}",
+        ],
+      },
+      conditional: { "sagemaker:AddTags": "Tags" },
+    },
+  },
   createMlflowApp: {
     iam: {
       actions: ["sagemaker:AddTags", "sagemaker:CreateMlflowApp", "iam:PassRole"],
@@ -595,19 +661,10 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   createModel: {
     iam: {
-      actions: [
-        "sagemaker:AddTags",
-        "sagemaker:CreateModel",
-        "sagemaker:DeployHubModel",
-        "iam:PassRole",
-      ],
+      actions: ["sagemaker:AddTags", "sagemaker:CreateModel", "iam:PassRole"],
       resources: {
         "sagemaker:CreateModel": [
           "arn:${Partition}:sagemaker:${Region}:${Account}:model/${ModelName}",
-        ],
-        "sagemaker:DeployHubModel": [
-          "arn:${Partition}:sagemaker:${Region}:${Account}:hub/${HubName}",
-          "arn:${Partition}:sagemaker:${Region}:${Account}:hub-content/${HubName}/${HubContentType}/${HubContentName}",
         ],
         "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
       },
@@ -1063,12 +1120,33 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  deleteCandidate: {
+    iam: {
+      actions: ["sagemaker:DeleteCandidate"],
+      resources: {
+        "sagemaker:DeleteCandidate": [
+          "arn:${Partition}:sagemaker:${Region}:${Account}:leaderboard/${LeaderboardName}",
+        ],
+      },
+    },
+  },
   deleteCluster: {
     iam: {
       actions: ["sagemaker:DeleteCluster"],
       resources: {
         "sagemaker:DeleteCluster": [
           "arn:${Partition}:sagemaker:${Region}:${Account}:cluster/${ClusterId}",
+        ],
+      },
+    },
+  },
+  deleteClusterExtension: {
+    iam: {
+      actions: ["sagemaker:DeleteClusterExtension"],
+      resources: {
+        "sagemaker:DeleteClusterExtension": [
+          "arn:${Partition}:sagemaker:${Region}:${Account}:cluster/${ClusterId}",
+          "arn:${Partition}:sagemaker:${Region}:${Account}:extension/${ClusterIdentifier}/${ExtensionName}/${ExtensionId}",
         ],
       },
     },
@@ -1193,6 +1271,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  deleteEndpointPolicy: {
+    iam: {
+      actions: ["sagemaker:DeleteEndpointPolicy"],
+      resources: {
+        "sagemaker:DeleteEndpointPolicy": [
+          "arn:${Partition}:sagemaker:${Region}:${Account}:endpoint/${EndpointName}",
+        ],
+      },
+    },
+  },
   deleteExperiment: {
     iam: {
       actions: ["sagemaker:DeleteExperiment"],
@@ -1219,6 +1307,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "sagemaker:DeleteFlowDefinition": [
           "arn:${Partition}:sagemaker:${Region}:${Account}:flow-definition/${FlowDefinitionName}",
+        ],
+      },
+    },
+  },
+  deleteGlobalInferenceGateway: {
+    iam: {
+      actions: ["sagemaker:DeleteGlobalInferenceGateway"],
+      resources: {
+        "sagemaker:DeleteGlobalInferenceGateway": [
+          "arn:${Partition}:sagemaker:${Region}:${Account}:global-inference-gateway/${GlobalInferenceGatewayId}",
         ],
       },
     },
@@ -1313,12 +1411,32 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  deleteInferenceRouter: {
+    iam: {
+      actions: ["sagemaker:DeleteInferenceRouter"],
+      resources: {
+        "sagemaker:DeleteInferenceRouter": [
+          "arn:${Partition}:sagemaker:${Region}:${Account}:inference-router/${InferenceRouterName}",
+        ],
+      },
+    },
+  },
   deleteJob: {
     iam: {
       actions: ["sagemaker:DeleteJob"],
       resources: {
         "sagemaker:DeleteJob": [
           "arn:${Partition}:sagemaker:${Region}:${Account}:job/${JobCategory}/${JobName}",
+        ],
+      },
+    },
+  },
+  deleteLeaderboard: {
+    iam: {
+      actions: ["sagemaker:DeleteLeaderboard"],
+      resources: {
+        "sagemaker:DeleteLeaderboard": [
+          "arn:${Partition}:sagemaker:${Region}:${Account}:leaderboard/${LeaderboardName}",
         ],
       },
     },
@@ -1704,6 +1822,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  describeCapacityReservation: {
+    iam: {
+      actions: ["sagemaker:DescribeCapacityReservation"],
+      resources: {
+        "sagemaker:DescribeCapacityReservation": [
+          "arn:${Partition}:sagemaker:${Region}:${Account}:sm-capacity-reservation/${CapacityReservationId}",
+        ],
+      },
+    },
+  },
   describeCluster: {
     iam: {
       actions: ["sagemaker:DescribeCluster"],
@@ -1720,6 +1848,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "sagemaker:DescribeClusterEvent": [
           "arn:${Partition}:sagemaker:${Region}:${Account}:cluster/${ClusterId}",
+        ],
+      },
+    },
+  },
+  describeClusterExtension: {
+    iam: {
+      actions: ["sagemaker:DescribeClusterExtension"],
+      resources: {
+        "sagemaker:DescribeClusterExtension": [
+          "arn:${Partition}:sagemaker:${Region}:${Account}:cluster/${ClusterId}",
+          "arn:${Partition}:sagemaker:${Region}:${Account}:extension/${ClusterIdentifier}/${ExtensionName}/${ExtensionId}",
         ],
       },
     },
@@ -1904,6 +2043,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  describeGlobalInferenceGateway: {
+    iam: {
+      actions: ["sagemaker:DescribeGlobalInferenceGateway"],
+      resources: {
+        "sagemaker:DescribeGlobalInferenceGateway": [
+          "arn:${Partition}:sagemaker:${Region}:${Account}:global-inference-gateway/${GlobalInferenceGatewayId}",
+        ],
+      },
+    },
+  },
   describeHub: {
     iam: {
       actions: ["sagemaker:DescribeHub"],
@@ -1989,6 +2138,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "sagemaker:DescribeInferenceRecommendationsJob": [
           "arn:${Partition}:sagemaker:${Region}:${Account}:inference-recommendations-job/${InferenceRecommendationsJobName}",
+        ],
+      },
+    },
+  },
+  describeInferenceRouter: {
+    iam: {
+      actions: ["sagemaker:DescribeInferenceRouter"],
+      resources: {
+        "sagemaker:DescribeInferenceRouter": [
+          "arn:${Partition}:sagemaker:${Region}:${Account}:inference-router/${InferenceRouterName}",
         ],
       },
     },
@@ -2225,6 +2384,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  describeResourceAssociations: {
+    iam: {
+      actions: ["sagemaker:DescribeResourceAssociations"],
+      resources: {
+        "sagemaker:DescribeResourceAssociations": [
+          "arn:${Partition}:sagemaker:${Region}:${Account}:sm-capacity-reservation/${CapacityReservationId}",
+        ],
+      },
+    },
+  },
   describeSpace: {
     iam: {
       actions: ["sagemaker:DescribeSpace"],
@@ -2384,12 +2553,52 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     iam: { actions: ["sagemaker:EnableSagemakerServicecatalogPortfolio"] },
   },
   extendTrainingPlan: { iam: { actions: ["sagemaker:ExtendTrainingPlan"] } },
+  getCandidate: {
+    iam: {
+      actions: ["sagemaker:GetCandidate"],
+      resources: {
+        "sagemaker:GetCandidate": [
+          "arn:${Partition}:sagemaker:${Region}:${Account}:leaderboard/${LeaderboardName}",
+        ],
+      },
+    },
+  },
+  getCapacityReservationUsage: {
+    iam: {
+      actions: ["sagemaker:GetCapacityReservationUsage"],
+      resources: {
+        "sagemaker:GetCapacityReservationUsage": [
+          "arn:${Partition}:sagemaker:${Region}:${Account}:sm-capacity-reservation/${CapacityReservationId}",
+        ],
+      },
+    },
+  },
   getDeviceFleetReport: {
     iam: {
       actions: ["sagemaker:GetDeviceFleetReport"],
       resources: {
         "sagemaker:GetDeviceFleetReport": [
           "arn:${Partition}:sagemaker:${Region}:${Account}:device-fleet/${DeviceFleetName}",
+        ],
+      },
+    },
+  },
+  getEndpointPolicy: {
+    iam: {
+      actions: ["sagemaker:GetEndpointPolicy"],
+      resources: {
+        "sagemaker:GetEndpointPolicy": [
+          "arn:${Partition}:sagemaker:${Region}:${Account}:endpoint/${EndpointName}",
+        ],
+      },
+    },
+  },
+  getLeaderboard: {
+    iam: {
+      actions: ["sagemaker:GetLeaderboard"],
+      resources: {
+        "sagemaker:GetLeaderboard": [
+          "arn:${Partition}:sagemaker:${Region}:${Account}:leaderboard/${LeaderboardName}",
         ],
       },
     },
@@ -2453,12 +2662,34 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   listArtifacts: { iam: { actions: ["sagemaker:ListArtifacts"] } },
   listAssociations: { iam: { actions: ["sagemaker:ListAssociations"] } },
   listAutoMLJobs: { iam: { actions: ["sagemaker:ListAutoMLJobs"] } },
+  listCandidates: {
+    iam: {
+      actions: ["sagemaker:ListCandidates"],
+      resources: {
+        "sagemaker:ListCandidates": [
+          "arn:${Partition}:sagemaker:${Region}:${Account}:leaderboard/${LeaderboardName}",
+        ],
+      },
+    },
+  },
   listCandidatesForAutoMLJob: { iam: { actions: ["sagemaker:ListCandidatesForAutoMLJob"] } },
+  listCapacityReservations: { iam: { actions: ["sagemaker:ListCapacityReservations"] } },
   listClusterEvents: {
     iam: {
       actions: ["sagemaker:ListClusterEvents"],
       resources: {
         "sagemaker:ListClusterEvents": [
+          "arn:${Partition}:sagemaker:${Region}:${Account}:cluster/${ClusterId}",
+        ],
+      },
+    },
+  },
+  listClusterExtensionVersions: { iam: { actions: ["sagemaker:ListClusterExtensionVersions"] } },
+  listClusterExtensions: {
+    iam: {
+      actions: ["sagemaker:ListClusterExtensions"],
+      resources: {
+        "sagemaker:ListClusterExtensions": [
           "arn:${Partition}:sagemaker:${Region}:${Account}:cluster/${ClusterId}",
         ],
       },
@@ -2491,6 +2722,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   listExperiments: { iam: { actions: ["sagemaker:ListExperiments"] } },
   listFeatureGroups: { iam: { actions: ["sagemaker:ListFeatureGroups"] } },
   listFlowDefinitions: { iam: { actions: ["sagemaker:ListFlowDefinitions"] } },
+  listGlobalInferenceGateways: { iam: { actions: ["sagemaker:ListGlobalInferenceGateways"] } },
   listHubContentVersions: {
     iam: {
       actions: ["sagemaker:ListHubContentVersions"],
@@ -2528,12 +2760,23 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   listImages: { iam: { actions: ["sagemaker:ListImages"] } },
   listInferenceComponents: { iam: { actions: ["sagemaker:ListInferenceComponents"] } },
   listInferenceExperiments: { iam: { actions: ["sagemaker:ListInferenceExperiments"] } },
+  listInferenceGateways: {
+    iam: {
+      actions: ["sagemaker:ListInferenceGateways"],
+      resources: {
+        "sagemaker:ListInferenceGateways": [
+          "arn:${Partition}:sagemaker:${Region}:${Account}:global-inference-gateway/${GlobalInferenceGatewayId}",
+        ],
+      },
+    },
+  },
   listInferenceRecommendationsJobSteps: {
     iam: { actions: ["sagemaker:ListInferenceRecommendationsJobSteps"] },
   },
   listInferenceRecommendationsJobs: {
     iam: { actions: ["sagemaker:ListInferenceRecommendationsJobs"] },
   },
+  listInferenceRouters: { iam: { actions: ["sagemaker:ListInferenceRouters"] } },
   listJobSchemaVersions: { iam: { actions: ["sagemaker:ListJobSchemaVersions"] } },
   listJobs: { iam: { actions: ["sagemaker:ListJobs"] } },
   listLabelingJobs: { iam: { actions: ["sagemaker:ListLabelingJobs"] } },
@@ -2547,6 +2790,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  listLeaderboards: { iam: { actions: ["sagemaker:ListLeaderboards"] } },
   listLineageGroups: { iam: { actions: ["sagemaker:ListLineageGroups"] } },
   listMlflowApps: { iam: { actions: ["sagemaker:ListMlflowApps"] } },
   listMlflowTrackingServers: { iam: { actions: ["sagemaker:ListMlflowTrackingServers"] } },
@@ -2670,6 +2914,40 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   listUserProfiles: { iam: { actions: ["sagemaker:ListUserProfiles"] } },
   listWorkforces: { iam: { actions: ["sagemaker:ListWorkforces"] } },
   listWorkteams: { iam: { actions: ["sagemaker:ListWorkteams"] } },
+  moveClusterNodes: {
+    iam: {
+      actions: [
+        "sagemaker:BatchAddClusterNodes",
+        "sagemaker:BatchDeleteClusterNodes",
+        "sagemaker:MoveClusterNodesFrom",
+        "sagemaker:MoveClusterNodesTo",
+      ],
+      resources: {
+        "sagemaker:BatchAddClusterNodes": [
+          "arn:${Partition}:sagemaker:${Region}:${Account}:cluster/${ClusterId}",
+        ],
+        "sagemaker:BatchDeleteClusterNodes": [
+          "arn:${Partition}:sagemaker:${Region}:${Account}:cluster/${ClusterId}",
+        ],
+        "sagemaker:MoveClusterNodesFrom": [
+          "arn:${Partition}:sagemaker:${Region}:${Account}:cluster/${ClusterId}",
+        ],
+        "sagemaker:MoveClusterNodesTo": [
+          "arn:${Partition}:sagemaker:${Region}:${Account}:cluster/${ClusterId}",
+        ],
+      },
+    },
+  },
+  putEndpointPolicy: {
+    iam: {
+      actions: ["sagemaker:PutEndpointPolicy"],
+      resources: {
+        "sagemaker:PutEndpointPolicy": [
+          "arn:${Partition}:sagemaker:${Region}:${Account}:endpoint/${EndpointName}",
+        ],
+      },
+    },
+  },
   putModelPackageGroupPolicy: {
     iam: {
       actions: ["sagemaker:PutModelPackageGroupPolicy"],
@@ -2687,6 +2965,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "sagemaker:RegisterDevices": [
           "arn:${Partition}:sagemaker:${Region}:${Account}:device-fleet/${DeviceFleetName}/device/${DeviceName}",
+        ],
+      },
+    },
+  },
+  removeInferenceGateway: {
+    iam: {
+      actions: ["sagemaker:RemoveInferenceGateway"],
+      resources: {
+        "sagemaker:RemoveInferenceGateway": [
+          "arn:${Partition}:sagemaker:${Region}:${Account}:global-inference-gateway/${GlobalInferenceGatewayId}",
         ],
       },
     },
@@ -3063,6 +3351,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "iam:PassRole": "ClusterRole" },
     },
   },
+  updateClusterExtension: {
+    iam: {
+      actions: ["sagemaker:UpdateClusterExtension"],
+      resources: {
+        "sagemaker:UpdateClusterExtension": [
+          "arn:${Partition}:sagemaker:${Region}:${Account}:cluster/${ClusterId}",
+          "arn:${Partition}:sagemaker:${Region}:${Account}:extension/${ClusterIdentifier}/${ExtensionName}/${ExtensionId}",
+        ],
+      },
+    },
+  },
   updateClusterSchedulerConfig: {
     iam: {
       actions: ["sagemaker:UpdateClusterSchedulerConfig"],
@@ -3196,6 +3495,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  updateGlobalInferenceGateway: {
+    iam: {
+      actions: ["sagemaker:UpdateGlobalInferenceGateway"],
+      resources: {
+        "sagemaker:UpdateGlobalInferenceGateway": [
+          "arn:${Partition}:sagemaker:${Region}:${Account}:global-inference-gateway/${GlobalInferenceGatewayId}",
+        ],
+      },
+    },
+  },
   updateHub: {
     iam: {
       actions: ["sagemaker:UpdateHub"],
@@ -3274,6 +3583,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "sagemaker:UpdateInferenceExperiment": [
           "arn:${Partition}:sagemaker:${Region}:${Account}:inference-experiment/${InferenceExperimentName}",
+        ],
+      },
+    },
+  },
+  updateInferenceRouter: {
+    iam: {
+      actions: ["sagemaker:UpdateInferenceRouter"],
+      resources: {
+        "sagemaker:UpdateInferenceRouter": [
+          "arn:${Partition}:sagemaker:${Region}:${Account}:inference-router/${InferenceRouterName}",
         ],
       },
     },

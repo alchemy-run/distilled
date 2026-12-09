@@ -70,6 +70,8 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   createFunction: {
     iam: {
       actions: [
+        "lambda:AssociateRuntimeAlias",
+        "lambda:AssociateRuntimeVersion",
         "lambda:CreateFunction",
         "lambda:GetLayerVersion",
         "lambda:PassCapacityProvider",
@@ -77,6 +79,12 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "lambda:TagResource",
       ],
       resources: {
+        "lambda:AssociateRuntimeAlias": [
+          "arn:${Partition}:lambda:${Region}:${Account}:runtime/${RuntimeName}/alias/${Name}",
+        ],
+        "lambda:AssociateRuntimeVersion": [
+          "arn:${Partition}:lambda:${Region}:${Account}:runtime/${RuntimeName}/version/${Name}",
+        ],
         "lambda:CreateFunction": [
           "arn:${Partition}:lambda:${Region}:${Account}:function:${FunctionName}",
         ],
@@ -127,6 +135,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "lambda:DeleteCodeSigningConfig": [
           "arn:${Partition}:lambda:${Region}:${Account}:code-signing-config:${CodeSigningConfigId}",
+        ],
+      },
+    },
+  },
+  deleteDurableExecution: {
+    iam: {
+      actions: ["lambda:DeleteDurableExecution"],
+      resources: {
+        "lambda:DeleteDurableExecution": [
+          "arn:${Partition}:lambda:${Region}:${Account}:function:${FunctionName}:${Version}/durable-execution/${ExecutionName}/${ExecutionId}",
         ],
       },
     },
@@ -208,10 +226,6 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     iam: {
       actions: ["lambda:DeleteResourcePolicy", "lambda:RemovePermission"],
       resources: {
-        "lambda:DeleteResourcePolicy": [
-          "arn:${Partition}:lambda:${Region}:${Account}:function:${FunctionName}",
-          "arn:${Partition}:lambda:${Region}:${Account}:web-function/${FunctionName}",
-        ],
         "lambda:RemovePermission": [
           "arn:${Partition}:lambda:${Region}:${Account}:function:${FunctionName}",
         ],
@@ -417,10 +431,6 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "lambda:GetPolicy": [
           "arn:${Partition}:lambda:${Region}:${Account}:function:${FunctionName}",
         ],
-        "lambda:GetResourcePolicy": [
-          "arn:${Partition}:lambda:${Region}:${Account}:function:${FunctionName}",
-          "arn:${Partition}:lambda:${Region}:${Account}:web-function/${FunctionName}",
-        ],
       },
     },
   },
@@ -551,6 +561,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  pauseDurableExecution: {
+    iam: {
+      actions: ["lambda:PauseDurableExecution"],
+      resources: {
+        "lambda:PauseDurableExecution": [
+          "arn:${Partition}:lambda:${Region}:${Account}:function:${FunctionName}:${Version}/durable-execution/${ExecutionName}/${ExecutionId}",
+        ],
+      },
+    },
+  },
   publishLayerVersion: {
     iam: {
       actions: ["lambda:PublishLayerVersion"],
@@ -630,10 +650,6 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "lambda:AddPermission": [
           "arn:${Partition}:lambda:${Region}:${Account}:function:${FunctionName}",
         ],
-        "lambda:PutResourcePolicy": [
-          "arn:${Partition}:lambda:${Region}:${Account}:function:${FunctionName}",
-          "arn:${Partition}:lambda:${Region}:${Account}:web-function/${FunctionName}",
-        ],
         "lambda:RemovePermission": [
           "arn:${Partition}:lambda:${Region}:${Account}:function:${FunctionName}",
         ],
@@ -666,6 +682,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "lambda:RemovePermission": [
           "arn:${Partition}:lambda:${Region}:${Account}:function:${FunctionName}",
+        ],
+      },
+    },
+  },
+  resumeDurableExecution: {
+    iam: {
+      actions: ["lambda:ResumeDurableExecution"],
+      resources: {
+        "lambda:ResumeDurableExecution": [
+          "arn:${Partition}:lambda:${Region}:${Account}:function:${FunctionName}:${Version}/durable-execution/${ExecutionName}/${ExecutionId}",
         ],
       },
     },
@@ -765,12 +791,20 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   updateFunctionConfiguration: {
     iam: {
       actions: [
+        "lambda:AssociateRuntimeAlias",
+        "lambda:AssociateRuntimeVersion",
         "lambda:GetLayerVersion",
         "lambda:PassCapacityProvider",
         "iam:PassRole",
         "lambda:UpdateFunctionConfiguration",
       ],
       resources: {
+        "lambda:AssociateRuntimeAlias": [
+          "arn:${Partition}:lambda:${Region}:${Account}:runtime/${RuntimeName}/alias/${Name}",
+        ],
+        "lambda:AssociateRuntimeVersion": [
+          "arn:${Partition}:lambda:${Region}:${Account}:runtime/${RuntimeName}/version/${Name}",
+        ],
         "lambda:GetLayerVersion": [
           "arn:${Partition}:lambda:${Region}:${Account}:layer:${LayerName}:${LayerVersion}",
         ],

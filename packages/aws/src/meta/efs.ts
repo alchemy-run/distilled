@@ -20,6 +20,19 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "elasticfilesystem:TagResource": "Tags" },
     },
   },
+  createMountSession: {
+    iam: {
+      actions: ["elasticfilesystem:ClientMount", "elasticfilesystem:CreateMountSession"],
+      resources: {
+        "elasticfilesystem:ClientMount": [
+          "arn:${Partition}:elasticfilesystem:${Region}:${Account}:file-system/${FileSystemId}",
+        ],
+        "elasticfilesystem:CreateMountSession": [
+          "arn:${Partition}:elasticfilesystem:${Region}:${Account}:file-system/${FileSystemId}",
+        ],
+      },
+    },
+  },
   createMountTarget: {
     iam: {
       actions: ["elasticfilesystem:CreateMountTarget"],

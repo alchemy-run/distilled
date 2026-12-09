@@ -3,6 +3,26 @@ import type { OperationMeta } from "@distilled.cloud/core/api";
 
 /** What each operation needs, as data: no SDK code is loaded with it. */
 export const operations: { readonly [operation: string]: OperationMeta } = {
+  acknowledgeDeadLetterQueueRecords: {
+    iam: {
+      actions: ["kinesis:AcknowledgeDeadLetterQueueRecords"],
+      resources: {
+        "kinesis:AcknowledgeDeadLetterQueueRecords": [
+          "arn:${Partition}:kinesis:${Region}:${Account}:queue/${QueueId}",
+        ],
+      },
+    },
+  },
+  acknowledgeQueueRecords: {
+    iam: {
+      actions: ["kinesis:AcknowledgeQueueRecords"],
+      resources: {
+        "kinesis:AcknowledgeQueueRecords": [
+          "arn:${Partition}:kinesis:${Region}:${Account}:queue/${QueueId}",
+        ],
+      },
+    },
+  },
   addTagsToStream: {
     iam: {
       actions: ["kinesis:AddTagsToStream"],
@@ -33,6 +53,25 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "kinesis:TagResource": [
           "arn:${Partition}:kinesis:${Region}:${Account}:channel/${ChannelId}",
           "arn:${Partition}:kinesis:${Region}:${Account}:${StreamType}/${StreamName}/consumer/${ConsumerName}:${ConsumerCreationTimpstamp}",
+          "arn:${Partition}:kinesis:${Region}:${Account}:queue/${QueueId}",
+          "arn:${Partition}:kinesis:${Region}:${Account}:stream/${StreamName}",
+        ],
+      },
+      conditional: { "kinesis:TagResource": "Tags" },
+    },
+  },
+  createQueue: {
+    iam: {
+      actions: ["kinesis:AssociateStreamsWithQueue", "kinesis:CreateQueue", "kinesis:TagResource"],
+      resources: {
+        "kinesis:AssociateStreamsWithQueue": [
+          "arn:${Partition}:kinesis:${Region}:${Account}:stream/${StreamName}",
+        ],
+        "kinesis:CreateQueue": ["arn:${Partition}:kinesis:${Region}:${Account}:queue/${QueueId}"],
+        "kinesis:TagResource": [
+          "arn:${Partition}:kinesis:${Region}:${Account}:channel/${ChannelId}",
+          "arn:${Partition}:kinesis:${Region}:${Account}:${StreamType}/${StreamName}/consumer/${ConsumerName}:${ConsumerCreationTimpstamp}",
+          "arn:${Partition}:kinesis:${Region}:${Account}:queue/${QueueId}",
           "arn:${Partition}:kinesis:${Region}:${Account}:stream/${StreamName}",
         ],
       },
@@ -73,12 +112,21 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  deleteQueue: {
+    iam: {
+      actions: ["kinesis:DeleteQueue"],
+      resources: {
+        "kinesis:DeleteQueue": ["arn:${Partition}:kinesis:${Region}:${Account}:queue/${QueueId}"],
+      },
+    },
+  },
   deleteResourcePolicy: {
     iam: {
       actions: ["kinesis:DeleteResourcePolicy"],
       resources: {
         "kinesis:DeleteResourcePolicy": [
           "arn:${Partition}:kinesis:${Region}:${Account}:${StreamType}/${StreamName}/consumer/${ConsumerName}:${ConsumerCreationTimpstamp}",
+          "arn:${Partition}:kinesis:${Region}:${Account}:queue/${QueueId}",
           "arn:${Partition}:kinesis:${Region}:${Account}:stream/${StreamName}",
         ],
       },
@@ -116,6 +164,14 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   describeLimits: { iam: { actions: ["kinesis:DescribeLimits"] } },
+  describeQueue: {
+    iam: {
+      actions: ["kinesis:DescribeQueue"],
+      resources: {
+        "kinesis:DescribeQueue": ["arn:${Partition}:kinesis:${Region}:${Account}:queue/${QueueId}"],
+      },
+    },
+  },
   describeStream: {
     iam: {
       actions: ["kinesis:DescribeStream"],
@@ -164,6 +220,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "kinesis:GetResourcePolicy": [
           "arn:${Partition}:kinesis:${Region}:${Account}:${StreamType}/${StreamName}/consumer/${ConsumerName}:${ConsumerCreationTimpstamp}",
+          "arn:${Partition}:kinesis:${Region}:${Account}:queue/${QueueId}",
           "arn:${Partition}:kinesis:${Region}:${Account}:stream/${StreamName}",
         ],
       },
@@ -190,6 +247,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   listChannels: { iam: { actions: ["kinesis:ListChannels"] } },
+  listQueues: { iam: { actions: ["kinesis:ListQueues"] } },
   listShards: {
     iam: {
       actions: ["kinesis:ListShards"],
@@ -218,6 +276,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "kinesis:ListTagsForResource": [
           "arn:${Partition}:kinesis:${Region}:${Account}:channel/${ChannelId}",
           "arn:${Partition}:kinesis:${Region}:${Account}:${StreamType}/${StreamName}/consumer/${ConsumerName}:${ConsumerCreationTimpstamp}",
+          "arn:${Partition}:kinesis:${Region}:${Account}:queue/${QueueId}",
           "arn:${Partition}:kinesis:${Region}:${Account}:stream/${StreamName}",
         ],
       },
@@ -267,7 +326,28 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "kinesis:PutResourcePolicy": [
           "arn:${Partition}:kinesis:${Region}:${Account}:${StreamType}/${StreamName}/consumer/${ConsumerName}:${ConsumerCreationTimpstamp}",
+          "arn:${Partition}:kinesis:${Region}:${Account}:queue/${QueueId}",
           "arn:${Partition}:kinesis:${Region}:${Account}:stream/${StreamName}",
+        ],
+      },
+    },
+  },
+  receiveDeadLetterQueueRecords: {
+    iam: {
+      actions: ["kinesis:ReceiveDeadLetterQueueRecords"],
+      resources: {
+        "kinesis:ReceiveDeadLetterQueueRecords": [
+          "arn:${Partition}:kinesis:${Region}:${Account}:queue/${QueueId}",
+        ],
+      },
+    },
+  },
+  receiveQueueRecords: {
+    iam: {
+      actions: ["kinesis:ReceiveQueueRecords"],
+      resources: {
+        "kinesis:ReceiveQueueRecords": [
+          "arn:${Partition}:kinesis:${Region}:${Account}:queue/${QueueId}",
         ],
       },
     },
@@ -282,6 +362,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "kinesis:TagResource": [
           "arn:${Partition}:kinesis:${Region}:${Account}:channel/${ChannelId}",
           "arn:${Partition}:kinesis:${Region}:${Account}:${StreamType}/${StreamName}/consumer/${ConsumerName}:${ConsumerCreationTimpstamp}",
+          "arn:${Partition}:kinesis:${Region}:${Account}:queue/${QueueId}",
           "arn:${Partition}:kinesis:${Region}:${Account}:stream/${StreamName}",
         ],
       },
@@ -294,6 +375,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "kinesis:RemoveTagsFromStream": [
           "arn:${Partition}:kinesis:${Region}:${Account}:stream/${StreamName}",
+        ],
+      },
+    },
+  },
+  restoreDeadLetterQueueRecords: {
+    iam: {
+      actions: ["kinesis:RestoreDeadLetterQueueRecords"],
+      resources: {
+        "kinesis:RestoreDeadLetterQueueRecords": [
+          "arn:${Partition}:kinesis:${Region}:${Account}:queue/${QueueId}",
         ],
       },
     },
@@ -347,6 +438,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "kinesis:TagResource": [
           "arn:${Partition}:kinesis:${Region}:${Account}:channel/${ChannelId}",
           "arn:${Partition}:kinesis:${Region}:${Account}:${StreamType}/${StreamName}/consumer/${ConsumerName}:${ConsumerCreationTimpstamp}",
+          "arn:${Partition}:kinesis:${Region}:${Account}:queue/${QueueId}",
           "arn:${Partition}:kinesis:${Region}:${Account}:stream/${StreamName}",
         ],
       },
@@ -359,6 +451,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "kinesis:UntagResource": [
           "arn:${Partition}:kinesis:${Region}:${Account}:channel/${ChannelId}",
           "arn:${Partition}:kinesis:${Region}:${Account}:${StreamType}/${StreamName}/consumer/${ConsumerName}:${ConsumerCreationTimpstamp}",
+          "arn:${Partition}:kinesis:${Region}:${Account}:queue/${QueueId}",
           "arn:${Partition}:kinesis:${Region}:${Account}:stream/${StreamName}",
         ],
       },
@@ -375,12 +468,40 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  updateDeadLetterQueueRecordsVisibility: {
+    iam: {
+      actions: ["kinesis:UpdateDeadLetterQueueRecordsVisibility"],
+      resources: {
+        "kinesis:UpdateDeadLetterQueueRecordsVisibility": [
+          "arn:${Partition}:kinesis:${Region}:${Account}:queue/${QueueId}",
+        ],
+      },
+    },
+  },
   updateMaxRecordSize: {
     iam: {
       actions: ["kinesis:UpdateMaxRecordSize"],
       resources: {
         "kinesis:UpdateMaxRecordSize": [
           "arn:${Partition}:kinesis:${Region}:${Account}:stream/${StreamName}",
+        ],
+      },
+    },
+  },
+  updateQueue: {
+    iam: {
+      actions: ["kinesis:UpdateQueue"],
+      resources: {
+        "kinesis:UpdateQueue": ["arn:${Partition}:kinesis:${Region}:${Account}:queue/${QueueId}"],
+      },
+    },
+  },
+  updateQueueRecordsVisibility: {
+    iam: {
+      actions: ["kinesis:UpdateQueueRecordsVisibility"],
+      resources: {
+        "kinesis:UpdateQueueRecordsVisibility": [
+          "arn:${Partition}:kinesis:${Region}:${Account}:queue/${QueueId}",
         ],
       },
     },

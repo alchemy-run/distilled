@@ -544,6 +544,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   putAccountDedicatedIpWarmupAttributes: {
     iam: { actions: ["ses:PutAccountDedicatedIpWarmupAttributes"] },
   },
+  putAccountDeliveryAttributes: { iam: { actions: ["ses:PutAccountDeliveryAttributes"] } },
   putAccountDetails: { iam: { actions: ["ses:PutAccountDetails"] } },
   putAccountPricingAttributes: { iam: { actions: ["ses:PutAccountPricingAttributes"] } },
   putAccountSendingAttributes: { iam: { actions: ["ses:PutAccountSendingAttributes"] } },
@@ -681,7 +682,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
-  sendBulkEmail: { iam: { actions: ["ses:SendBulkEmail"] } },
+  sendBulkEmail: { iam: { actions: ["ses:SendBulkEmail", "ses:SendBulkTemplatedEmail"] } },
   sendCustomVerificationEmail: {
     iam: {
       actions: ["ses:SendCustomVerificationEmail"],

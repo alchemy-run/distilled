@@ -14,6 +14,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  createDataset: {
+    iam: {
+      actions: ["health-agent:CreateDataset"],
+      resources: {
+        "health-agent:CreateDataset": [
+          "arn:${Partition}:health-agent:${Region}:${Account}:domain/${DomainId}/dataset/${DatasetId}",
+          "arn:${Partition}:health-agent:${Region}:${Account}:domain/${DomainId}",
+        ],
+      },
+    },
+  },
   createDomain: {
     iam: {
       actions: ["health-agent:CreateDomain", "iam:PassRole", "health-agent:TagResource"],
@@ -46,11 +57,33 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  deleteDataset: {
+    iam: {
+      actions: ["health-agent:DeleteDataset"],
+      resources: {
+        "health-agent:DeleteDataset": [
+          "arn:${Partition}:health-agent:${Region}:${Account}:domain/${DomainId}/dataset/${DatasetId}",
+          "arn:${Partition}:health-agent:${Region}:${Account}:domain/${DomainId}",
+        ],
+      },
+    },
+  },
   deleteDomain: {
     iam: {
       actions: ["health-agent:DeleteDomain"],
       resources: {
         "health-agent:DeleteDomain": [
+          "arn:${Partition}:health-agent:${Region}:${Account}:domain/${DomainId}",
+        ],
+      },
+    },
+  },
+  getDataset: {
+    iam: {
+      actions: ["health-agent:GetDataset"],
+      resources: {
+        "health-agent:GetDataset": [
+          "arn:${Partition}:health-agent:${Region}:${Account}:domain/${DomainId}/dataset/${DatasetId}",
           "arn:${Partition}:health-agent:${Region}:${Account}:domain/${DomainId}",
         ],
       },
@@ -62,6 +95,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "health-agent:GetDomain": [
           "arn:${Partition}:health-agent:${Region}:${Account}:domain/${DomainId}",
+        ],
+      },
+    },
+  },
+  getMedicalCodingJob: {
+    iam: {
+      actions: ["health-agent:GetMedicalCodingJob"],
+      resources: {
+        "health-agent:GetMedicalCodingJob": [
+          "arn:${Partition}:health-agent:${Region}:${Account}:domain/${DomainId}",
+          "arn:${Partition}:health-agent:${Region}:${Account}:domain/${DomainId}/medical-coding-job/${JobId}",
         ],
       },
     },
@@ -99,6 +143,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  listDatasets: {
+    iam: {
+      actions: ["health-agent:ListDatasets"],
+      resources: {
+        "health-agent:ListDatasets": [
+          "arn:${Partition}:health-agent:${Region}:${Account}:domain/${DomainId}",
+        ],
+      },
+    },
+  },
   listDomains: { iam: { actions: ["health-agent:ListDomains"] } },
   listSubscriptions: {
     iam: {
@@ -111,6 +165,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   listTagsForResource: { iam: { actions: ["health-agent:ListTagsForResource"] } },
+  startMedicalCodingJob: {
+    iam: {
+      actions: ["health-agent:StartMedicalCodingJob"],
+      resources: {
+        "health-agent:StartMedicalCodingJob": [
+          "arn:${Partition}:health-agent:${Region}:${Account}:domain/${DomainId}",
+          "arn:${Partition}:health-agent:${Region}:${Account}:domain/${DomainId}/medical-coding-job/${JobId}",
+        ],
+      },
+    },
+  },
   startMedicalScribeListeningSession: {
     iam: {
       actions: ["health-agent:StartMedicalScribeListeningSession"],
@@ -129,6 +194,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "health-agent:StartPatientInsightsJob": [
           "arn:${Partition}:health-agent:${Region}:${Account}:domain/${DomainId}",
           "arn:${Partition}:health-agent:${Region}:${Account}:domain/${DomainId}/patient-insights-job/${JobId}",
+        ],
+      },
+    },
+  },
+  submitFeedback: {
+    iam: {
+      actions: ["health-agent:SubmitFeedback"],
+      resources: {
+        "health-agent:SubmitFeedback": [
+          "arn:${Partition}:health-agent:${Region}:${Account}:domain/${DomainId}",
         ],
       },
     },

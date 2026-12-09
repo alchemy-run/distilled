@@ -13,12 +13,32 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  cancelChannelContract: {
+    iam: {
+      actions: ["partnercentral:CancelChannelContract"],
+      resources: {
+        "partnercentral:CancelChannelContract": [
+          "arn:${Partition}:partnercentral:${Region}:${Account}:catalog/${Catalog}/channel-contract/${Identifier}",
+        ],
+      },
+    },
+  },
   cancelChannelHandshake: {
     iam: {
       actions: ["partnercentral:CancelChannelHandshake"],
       resources: {
         "partnercentral:CancelChannelHandshake": [
           "arn:${Partition}:partnercentral:${Region}:${Account}:catalog/${Catalog}/channel-handshake/${Identifier}",
+        ],
+      },
+    },
+  },
+  createChannelContract: {
+    iam: {
+      actions: ["partnercentral:CreateChannelContract"],
+      resources: {
+        "partnercentral:CreateChannelContract": [
+          "arn:${Partition}:partnercentral:${Region}:${Account}:catalog/${Catalog}/channel-contract/${Identifier}",
         ],
       },
     },
@@ -80,6 +100,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  getChannelContract: {
+    iam: {
+      actions: ["partnercentral:GetChannelContract"],
+      resources: {
+        "partnercentral:GetChannelContract": [
+          "arn:${Partition}:partnercentral:${Region}:${Account}:catalog/${Catalog}/channel-contract/${Identifier}",
+        ],
+      },
+    },
+  },
   getRelationship: {
     iam: {
       actions: ["partnercentral:GetRelationship"],
@@ -90,6 +120,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  listChannelContracts: { iam: { actions: ["partnercentral:ListChannelContracts"] } },
   listChannelHandshakes: {
     iam: {
       actions: ["partnercentral:ListChannelHandshakes"],

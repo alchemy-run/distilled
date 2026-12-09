@@ -34,6 +34,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   listTagsForResource: { iam: { actions: ["route53profiles:ListTagsForResource"] } },
   tagResource: { iam: { actions: ["route53profiles:TagResource"] } },
   untagResource: { iam: { actions: ["route53profiles:UntagResource"] } },
+  updateProfileAssociation: { iam: { actions: ["route53profiles:UpdateProfileAssociation"] } },
   updateProfileResourceAssociation: {
     iam: { actions: ["route53profiles:UpdateProfileResourceAssociation"] },
   },

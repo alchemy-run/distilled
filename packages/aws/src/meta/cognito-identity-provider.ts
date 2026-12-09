@@ -203,6 +203,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  adminListUserSessions: {
+    iam: {
+      actions: ["cognito-idp:AdminListUserSessions"],
+      resources: {
+        "cognito-idp:AdminListUserSessions": [
+          "arn:${Partition}:cognito-idp:${Region}:${Account}:userpool/${UserPoolId}",
+        ],
+      },
+    },
+  },
   adminRemoveUserFromGroup: {
     iam: {
       actions: ["cognito-idp:AdminRemoveUserFromGroup"],
@@ -228,6 +238,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["cognito-idp:AdminRespondToAuthChallenge"],
       resources: {
         "cognito-idp:AdminRespondToAuthChallenge": [
+          "arn:${Partition}:cognito-idp:${Region}:${Account}:userpool/${UserPoolId}",
+        ],
+      },
+    },
+  },
+  adminRevokeUserSession: {
+    iam: {
+      actions: ["cognito-idp:AdminRevokeUserSession"],
+      resources: {
+        "cognito-idp:AdminRevokeUserSession": [
           "arn:${Partition}:cognito-idp:${Region}:${Account}:userpool/${UserPoolId}",
         ],
       },
@@ -304,10 +324,30 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   associateSoftwareToken: { iam: { actions: ["cognito-idp:AssociateSoftwareToken"] } },
+  cancelPointInTimeRecovery: {
+    iam: {
+      actions: ["cognito-idp:CancelPointInTimeRecovery"],
+      resources: {
+        "cognito-idp:CancelPointInTimeRecovery": [
+          "arn:${Partition}:cognito-idp:${Region}:${Account}:userpool/${UserPoolId}",
+        ],
+      },
+    },
+  },
   changePassword: { iam: { actions: ["cognito-idp:ChangePassword"] } },
   confirmDevice: { iam: { actions: ["cognito-idp:ConfirmDevice"] } },
   confirmForgotPassword: { iam: { actions: ["cognito-idp:ConfirmForgotPassword"] } },
   confirmSignUp: { iam: { actions: ["cognito-idp:ConfirmSignUp"] } },
+  createCIMDPolicy: {
+    iam: {
+      actions: ["cognito-idp:CreateCIMDPolicy"],
+      resources: {
+        "cognito-idp:CreateCIMDPolicy": [
+          "arn:${Partition}:cognito-idp:${Region}:${Account}:userpool/${UserPoolId}",
+        ],
+      },
+    },
+  },
   createGroup: {
     iam: {
       actions: ["cognito-idp:CreateGroup", "iam:PassRole"],
@@ -405,6 +445,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["cognito-idp:CreateUserPoolReplica"],
       resources: {
         "cognito-idp:CreateUserPoolReplica": [
+          "arn:${Partition}:cognito-idp:${Region}:${Account}:userpool/${UserPoolId}",
+        ],
+      },
+    },
+  },
+  deleteCIMDPolicy: {
+    iam: {
+      actions: ["cognito-idp:DeleteCIMDPolicy"],
+      resources: {
+        "cognito-idp:DeleteCIMDPolicy": [
           "arn:${Partition}:cognito-idp:${Region}:${Account}:userpool/${UserPoolId}",
         ],
       },
@@ -512,6 +562,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  describeCIMDPolicy: {
+    iam: {
+      actions: ["cognito-idp:DescribeCIMDPolicy"],
+      resources: {
+        "cognito-idp:DescribeCIMDPolicy": [
+          "arn:${Partition}:cognito-idp:${Region}:${Account}:userpool/${UserPoolId}",
+        ],
+      },
+    },
+  },
   describeIdentityProvider: {
     iam: {
       actions: ["cognito-idp:DescribeIdentityProvider"],
@@ -537,6 +597,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["cognito-idp:DescribeManagedLoginBrandingByClient"],
       resources: {
         "cognito-idp:DescribeManagedLoginBrandingByClient": [
+          "arn:${Partition}:cognito-idp:${Region}:${Account}:userpool/${UserPoolId}",
+        ],
+      },
+    },
+  },
+  describePointInTimeRecovery: {
+    iam: {
+      actions: ["cognito-idp:DescribePointInTimeRecovery"],
+      resources: {
+        "cognito-idp:DescribePointInTimeRecovery": [
           "arn:${Partition}:cognito-idp:${Region}:${Account}:userpool/${UserPoolId}",
         ],
       },
@@ -629,6 +699,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   getClientToken: { iam: { actions: ["cognito-idp:GetClientToken"] } },
+  getDerivedToken: { iam: { actions: ["cognito-idp:GetDerivedToken"] } },
   getDevice: { iam: { actions: ["cognito-idp:GetDevice"] } },
   getGroup: {
     iam: {
@@ -686,6 +757,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   getUserAttributeVerificationCode: {
     iam: { actions: ["cognito-idp:GetUserAttributeVerificationCode"] },
   },
+  getUserPoolClientSessionConfiguration: {
+    iam: {
+      actions: ["cognito-idp:GetUserPoolClientSessionConfiguration"],
+      resources: {
+        "cognito-idp:GetUserPoolClientSessionConfiguration": [
+          "arn:${Partition}:cognito-idp:${Region}:${Account}:userpool/${UserPoolId}",
+        ],
+      },
+    },
+  },
   getUserPoolMfaConfig: {
     iam: {
       actions: ["cognito-idp:GetUserPoolMfaConfig"],
@@ -696,8 +777,48 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  getUserPoolSessionConfiguration: {
+    iam: {
+      actions: ["cognito-idp:GetUserPoolSessionConfiguration"],
+      resources: {
+        "cognito-idp:GetUserPoolSessionConfiguration": [
+          "arn:${Partition}:cognito-idp:${Region}:${Account}:userpool/${UserPoolId}",
+        ],
+      },
+    },
+  },
   globalSignOut: { iam: { actions: ["cognito-idp:GlobalSignOut"] } },
   initiateAuth: { iam: { actions: ["cognito-idp:InitiateAuth"] } },
+  initiatePointInTimeRecovery: {
+    iam: {
+      actions: ["cognito-idp:InitiatePointInTimeRecovery"],
+      resources: {
+        "cognito-idp:InitiatePointInTimeRecovery": [
+          "arn:${Partition}:cognito-idp:${Region}:${Account}:userpool/${UserPoolId}",
+        ],
+      },
+    },
+  },
+  listCIMDPolicies: {
+    iam: {
+      actions: ["cognito-idp:ListCIMDPolicies"],
+      resources: {
+        "cognito-idp:ListCIMDPolicies": [
+          "arn:${Partition}:cognito-idp:${Region}:${Account}:userpool/${UserPoolId}",
+        ],
+      },
+    },
+  },
+  listClientMetadataURLs: {
+    iam: {
+      actions: ["cognito-idp:ListClientMetadataURLs"],
+      resources: {
+        "cognito-idp:ListClientMetadataURLs": [
+          "arn:${Partition}:cognito-idp:${Region}:${Account}:userpool/${UserPoolId}",
+        ],
+      },
+    },
+  },
   listDevices: { iam: { actions: ["cognito-idp:ListDevices"] } },
   listGroups: {
     iam: {
@@ -714,6 +835,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["cognito-idp:ListIdentityProviders"],
       resources: {
         "cognito-idp:ListIdentityProviders": [
+          "arn:${Partition}:cognito-idp:${Region}:${Account}:userpool/${UserPoolId}",
+        ],
+      },
+    },
+  },
+  listPointInTimeRecoveries: {
+    iam: {
+      actions: ["cognito-idp:ListPointInTimeRecoveries"],
+      resources: {
+        "cognito-idp:ListPointInTimeRecoveries": [
           "arn:${Partition}:cognito-idp:${Region}:${Account}:userpool/${UserPoolId}",
         ],
       },
@@ -781,6 +912,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   listUserPools: { iam: { actions: ["cognito-idp:ListUserPools"] } },
+  listUserSessions: { iam: { actions: ["cognito-idp:ListUserSessions"] } },
   listUsers: {
     iam: {
       actions: ["cognito-idp:ListUsers"],
@@ -804,6 +936,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   resendConfirmationCode: { iam: { actions: ["cognito-idp:ResendConfirmationCode"] } },
   respondToAuthChallenge: { iam: { actions: ["cognito-idp:RespondToAuthChallenge"] } },
   revokeToken: { iam: { actions: ["cognito-idp:RevokeToken"] } },
+  revokeUserSession: { iam: { actions: ["cognito-idp:RevokeUserSession"] } },
   setLogDeliveryConfiguration: {
     iam: {
       actions: ["cognito-idp:SetLogDeliveryConfiguration"],
@@ -835,6 +968,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   setUserMFAPreference: { iam: { actions: ["cognito-idp:SetUserMFAPreference"] } },
+  setUserPoolClientSessionConfiguration: {
+    iam: {
+      actions: ["cognito-idp:SetUserPoolClientSessionConfiguration"],
+      resources: {
+        "cognito-idp:SetUserPoolClientSessionConfiguration": [
+          "arn:${Partition}:cognito-idp:${Region}:${Account}:userpool/${UserPoolId}",
+        ],
+      },
+    },
+  },
   setUserPoolMfaConfig: {
     iam: {
       actions: ["iam:PassRole", "cognito-idp:SetUserPoolMfaConfig"],
@@ -847,8 +990,28 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "iam:PassRole": "a role the request names" },
     },
   },
+  setUserPoolSessionConfiguration: {
+    iam: {
+      actions: ["cognito-idp:SetUserPoolSessionConfiguration"],
+      resources: {
+        "cognito-idp:SetUserPoolSessionConfiguration": [
+          "arn:${Partition}:cognito-idp:${Region}:${Account}:userpool/${UserPoolId}",
+        ],
+      },
+    },
+  },
   setUserSettings: { iam: { actions: ["cognito-idp:SetUserSettings"] } },
   signUp: { iam: { actions: ["cognito-idp:SignUp"] } },
+  startPointInTimeRecovery: {
+    iam: {
+      actions: ["cognito-idp:StartPointInTimeRecovery"],
+      resources: {
+        "cognito-idp:StartPointInTimeRecovery": [
+          "arn:${Partition}:cognito-idp:${Region}:${Account}:userpool/${UserPoolId}",
+        ],
+      },
+    },
+  },
   startUserImportJob: {
     iam: {
       actions: ["cognito-idp:StartUserImportJob"],
@@ -876,6 +1039,26 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["cognito-idp:UpdateAuthEventFeedback"],
       resources: {
         "cognito-idp:UpdateAuthEventFeedback": [
+          "arn:${Partition}:cognito-idp:${Region}:${Account}:userpool/${UserPoolId}",
+        ],
+      },
+    },
+  },
+  updateCIMDPolicy: {
+    iam: {
+      actions: ["cognito-idp:UpdateCIMDPolicy"],
+      resources: {
+        "cognito-idp:UpdateCIMDPolicy": [
+          "arn:${Partition}:cognito-idp:${Region}:${Account}:userpool/${UserPoolId}",
+        ],
+      },
+    },
+  },
+  updateClientMetadataURLState: {
+    iam: {
+      actions: ["cognito-idp:UpdateClientMetadataURLState"],
+      resources: {
+        "cognito-idp:UpdateClientMetadataURLState": [
           "arn:${Partition}:cognito-idp:${Region}:${Account}:userpool/${UserPoolId}",
         ],
       },

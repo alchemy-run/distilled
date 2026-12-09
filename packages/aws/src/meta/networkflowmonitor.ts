@@ -14,6 +14,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "networkflowmonitor:TagResource": "tags" },
     },
   },
+  createPerformanceMonitor: {
+    iam: {
+      actions: ["networkflowmonitor:CreatePerformanceMonitor", "networkflowmonitor:TagResource"],
+      resources: {
+        "networkflowmonitor:CreatePerformanceMonitor": [
+          "arn:${Partition}:networkflowmonitor:${Region}:${Account}:performancemonitor/${MonitorName}",
+        ],
+      },
+      conditional: { "networkflowmonitor:TagResource": "tags" },
+    },
+  },
   createScope: {
     iam: {
       actions: ["networkflowmonitor:CreateScope", "networkflowmonitor:TagResource"],
@@ -26,6 +37,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "networkflowmonitor:DeleteMonitor": [
           "arn:${Partition}:networkflowmonitor:${Region}:${Account}:monitor/${MonitorName}",
+        ],
+      },
+    },
+  },
+  deletePerformanceMonitor: {
+    iam: {
+      actions: ["networkflowmonitor:DeletePerformanceMonitor"],
+      resources: {
+        "networkflowmonitor:DeletePerformanceMonitor": [
+          "arn:${Partition}:networkflowmonitor:${Region}:${Account}:performancemonitor/${MonitorName}",
         ],
       },
     },
@@ -50,12 +71,42 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  getMonitorScopeSuggestions: {
+    iam: {
+      actions: ["networkflowmonitor:GetMonitorScopeSuggestions"],
+      resources: {
+        "networkflowmonitor:GetMonitorScopeSuggestions": [
+          "arn:${Partition}:networkflowmonitor:${Region}:${Account}:performancemonitor/${MonitorName}",
+        ],
+      },
+    },
+  },
+  getPerformanceMonitor: {
+    iam: {
+      actions: ["networkflowmonitor:GetPerformanceMonitor"],
+      resources: {
+        "networkflowmonitor:GetPerformanceMonitor": [
+          "arn:${Partition}:networkflowmonitor:${Region}:${Account}:performancemonitor/${MonitorName}",
+        ],
+      },
+    },
+  },
   getQueryResultsMonitorTopContributors: {
     iam: {
       actions: ["networkflowmonitor:GetQueryResultsMonitorTopContributors"],
       resources: {
         "networkflowmonitor:GetQueryResultsMonitorTopContributors": [
           "arn:${Partition}:networkflowmonitor:${Region}:${Account}:monitor/${MonitorName}",
+        ],
+      },
+    },
+  },
+  getQueryResultsPerformanceMonitor: {
+    iam: {
+      actions: ["networkflowmonitor:GetQueryResultsPerformanceMonitor"],
+      resources: {
+        "networkflowmonitor:GetQueryResultsPerformanceMonitor": [
+          "arn:${Partition}:networkflowmonitor:${Region}:${Account}:performancemonitor/${MonitorName}",
         ],
       },
     },
@@ -86,6 +137,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "networkflowmonitor:GetQueryStatusMonitorTopContributors": [
           "arn:${Partition}:networkflowmonitor:${Region}:${Account}:monitor/${MonitorName}",
+        ],
+      },
+    },
+  },
+  getQueryStatusPerformanceMonitor: {
+    iam: {
+      actions: ["networkflowmonitor:GetQueryStatusPerformanceMonitor"],
+      resources: {
+        "networkflowmonitor:GetQueryStatusPerformanceMonitor": [
+          "arn:${Partition}:networkflowmonitor:${Region}:${Account}:performancemonitor/${MonitorName}",
         ],
       },
     },
@@ -121,6 +182,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   listMonitors: { iam: { actions: ["networkflowmonitor:ListMonitors"] } },
+  listPerformanceMonitors: { iam: { actions: ["networkflowmonitor:ListPerformanceMonitors"] } },
   listScopes: { iam: { actions: ["networkflowmonitor:ListScopes"] } },
   listTagsForResource: { iam: { actions: ["networkflowmonitor:ListTagsForResource"] } },
   startQueryMonitorTopContributors: {
@@ -129,6 +191,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "networkflowmonitor:StartQueryMonitorTopContributors": [
           "arn:${Partition}:networkflowmonitor:${Region}:${Account}:monitor/${MonitorName}",
+        ],
+      },
+    },
+  },
+  startQueryPerformanceMonitor: {
+    iam: {
+      actions: ["networkflowmonitor:StartQueryPerformanceMonitor"],
+      resources: {
+        "networkflowmonitor:StartQueryPerformanceMonitor": [
+          "arn:${Partition}:networkflowmonitor:${Region}:${Account}:performancemonitor/${MonitorName}",
         ],
       },
     },
@@ -163,6 +235,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  stopQueryPerformanceMonitor: {
+    iam: {
+      actions: ["networkflowmonitor:StopQueryPerformanceMonitor"],
+      resources: {
+        "networkflowmonitor:StopQueryPerformanceMonitor": [
+          "arn:${Partition}:networkflowmonitor:${Region}:${Account}:performancemonitor/${MonitorName}",
+        ],
+      },
+    },
+  },
   stopQueryWorkloadInsightsTopContributors: {
     iam: {
       actions: ["networkflowmonitor:StopQueryWorkloadInsightsTopContributors"],
@@ -191,6 +273,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "networkflowmonitor:UpdateMonitor": [
           "arn:${Partition}:networkflowmonitor:${Region}:${Account}:monitor/${MonitorName}",
+        ],
+      },
+    },
+  },
+  updatePerformanceMonitor: {
+    iam: {
+      actions: ["networkflowmonitor:UpdatePerformanceMonitor"],
+      resources: {
+        "networkflowmonitor:UpdatePerformanceMonitor": [
+          "arn:${Partition}:networkflowmonitor:${Region}:${Account}:performancemonitor/${MonitorName}",
         ],
       },
     },

@@ -165,6 +165,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   getPreferences: { iam: { actions: ["bcm-pricing-calculator:GetPreferences"] } },
+  getUsageLinesEstimatedCost: {
+    iam: { actions: ["bcm-pricing-calculator:GetUsageLinesEstimatedCost"] },
+  },
   getWorkloadEstimate: {
     iam: {
       actions: ["bcm-pricing-calculator:GetWorkloadEstimate"],

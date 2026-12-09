@@ -3,6 +3,19 @@ import type { OperationMeta } from "@distilled.cloud/core/api";
 
 /** What each operation needs, as data: no SDK code is loaded with it. */
 export const operations: { readonly [operation: string]: OperationMeta } = {
+  createVoice: {
+    iam: {
+      actions: ["polly:CreateVoice", "polly:TagResource"],
+      resources: {
+        "polly:CreateVoice": ["arn:${Partition}:polly:${Region}:${Account}:voice/${VoiceId}"],
+        "polly:TagResource": [
+          "arn:${Partition}:polly:${Region}:${Account}:lexicon/${LexiconName}",
+          "arn:${Partition}:polly:${Region}:${Account}:voice/${VoiceId}",
+        ],
+      },
+      conditional: { "polly:TagResource": "Tags" },
+    },
+  },
   deleteLexicon: {
     iam: {
       actions: ["polly:DeleteLexicon"],
@@ -10,6 +23,14 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "polly:DeleteLexicon": [
           "arn:${Partition}:polly:${Region}:${Account}:lexicon/${LexiconName}",
         ],
+      },
+    },
+  },
+  deleteVoice: {
+    iam: {
+      actions: ["polly:DeleteVoice"],
+      resources: {
+        "polly:DeleteVoice": ["arn:${Partition}:polly:${Region}:${Account}:voice/${VoiceId}"],
       },
     },
   },
@@ -23,6 +44,14 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   getSpeechSynthesisTask: { iam: { actions: ["polly:GetSpeechSynthesisTask"] } },
+  getVoice: {
+    iam: {
+      actions: ["polly:GetVoice"],
+      resources: {
+        "polly:GetVoice": ["arn:${Partition}:polly:${Region}:${Account}:voice/${VoiceId}"],
+      },
+    },
+  },
   listLexicons: { iam: { actions: ["polly:ListLexicons"] } },
   listSpeechSynthesisTasks: { iam: { actions: ["polly:ListSpeechSynthesisTasks"] } },
   listTagsForResource: {
@@ -31,6 +60,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "polly:ListTagsForResource": [
           "arn:${Partition}:polly:${Region}:${Account}:lexicon/${LexiconName}",
+          "arn:${Partition}:polly:${Region}:${Account}:voice/${VoiceId}",
         ],
       },
     },
@@ -40,7 +70,10 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["polly:PutLexicon", "polly:TagResource"],
       resources: {
         "polly:PutLexicon": ["arn:${Partition}:polly:${Region}:${Account}:lexicon/${LexiconName}"],
-        "polly:TagResource": ["arn:${Partition}:polly:${Region}:${Account}:lexicon/${LexiconName}"],
+        "polly:TagResource": [
+          "arn:${Partition}:polly:${Region}:${Account}:lexicon/${LexiconName}",
+          "arn:${Partition}:polly:${Region}:${Account}:voice/${VoiceId}",
+        ],
       },
       conditional: { "polly:TagResource": "Tags" },
     },
@@ -52,7 +85,10 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     iam: {
       actions: ["polly:TagResource"],
       resources: {
-        "polly:TagResource": ["arn:${Partition}:polly:${Region}:${Account}:lexicon/${LexiconName}"],
+        "polly:TagResource": [
+          "arn:${Partition}:polly:${Region}:${Account}:lexicon/${LexiconName}",
+          "arn:${Partition}:polly:${Region}:${Account}:voice/${VoiceId}",
+        ],
       },
     },
   },
@@ -62,6 +98,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "polly:UntagResource": [
           "arn:${Partition}:polly:${Region}:${Account}:lexicon/${LexiconName}",
+          "arn:${Partition}:polly:${Region}:${Account}:voice/${VoiceId}",
         ],
       },
     },

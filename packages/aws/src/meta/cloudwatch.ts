@@ -47,6 +47,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  deleteMetricDataQueryDefinition: {
+    iam: {
+      actions: ["cloudwatch:DeleteMetricDataQueryDefinition"],
+      resources: {
+        "cloudwatch:DeleteMetricDataQueryDefinition": [
+          "arn:${Partition}:cloudwatch:${Region}:${Account}:metric-query-definition/${MetricDataQueryDefinitionId}",
+        ],
+      },
+    },
+  },
   deleteMetricStream: {
     iam: {
       actions: ["cloudwatch:DeleteMetricStream"],
@@ -165,6 +175,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   getMetricData: { iam: { actions: ["cloudwatch:GetMetricData"] } },
+  getMetricDataQueryDefinition: {
+    iam: {
+      actions: ["cloudwatch:GetMetricDataQueryDefinition"],
+      resources: {
+        "cloudwatch:GetMetricDataQueryDefinition": [
+          "arn:${Partition}:cloudwatch:${Region}:${Account}:metric-query-definition/${MetricDataQueryDefinitionId}",
+        ],
+      },
+    },
+  },
   getMetricStatistics: { iam: { actions: ["cloudwatch:GetMetricStatistics"] } },
   getMetricStream: {
     iam: {
@@ -193,40 +213,15 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   listDashboards: { iam: { actions: ["cloudwatch:ListDashboards"] } },
   listManagedInsightRules: { iam: { actions: ["cloudwatch:ListManagedInsightRules"] } },
+  listMetricDataQueryDefinitions: {
+    iam: { actions: ["cloudwatch:ListMetricDataQueryDefinitions"] },
+  },
   listMetricStreams: { iam: { actions: ["cloudwatch:ListMetricStreams"] } },
   listMetrics: { iam: { actions: ["cloudwatch:ListMetrics"] } },
-  listTagsForResource: {
-    iam: {
-      actions: ["cloudwatch:ListTagsForResource"],
-      resources: {
-        "cloudwatch:ListTagsForResource": [
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:alarm:${AlarmName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:alarm-mute-rule:${AlarmMuteRuleName}",
-          "arn:${Partition}:cloudwatch::${Account}:dashboard/${DashboardName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:dataset/${DatasetId}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:insight-rule/${InsightRuleName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:metric-stream/${MetricStreamName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:service/${ServiceName}-${UniqueAttributesHex}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:slo/${SloName}",
-        ],
-      },
-    },
-  },
+  listTagsForResource: { iam: { actions: ["cloudwatch:ListTagsForResource"] } },
   putAlarmMuteRule: {
     iam: {
       actions: ["cloudwatch:PutAlarmMuteRule", "cloudwatch:TagResource"],
-      resources: {
-        "cloudwatch:TagResource": [
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:alarm:${AlarmName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:alarm-mute-rule:${AlarmMuteRuleName}",
-          "arn:${Partition}:cloudwatch::${Account}:dashboard/${DashboardName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:dataset/${DatasetId}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:insight-rule/${InsightRuleName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:metric-stream/${MetricStreamName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:service/${ServiceName}-${UniqueAttributesHex}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:slo/${SloName}",
-        ],
-      },
       conditional: { "cloudwatch:TagResource": "Tags" },
     },
   },
@@ -239,28 +234,8 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "cloudwatch:TagResource",
       ],
       resources: {
-        "cloudwatch:ListTagsForResource": [
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:alarm:${AlarmName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:alarm-mute-rule:${AlarmMuteRuleName}",
-          "arn:${Partition}:cloudwatch::${Account}:dashboard/${DashboardName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:dataset/${DatasetId}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:insight-rule/${InsightRuleName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:metric-stream/${MetricStreamName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:service/${ServiceName}-${UniqueAttributesHex}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:slo/${SloName}",
-        ],
         "cloudwatch:PutCompositeAlarm": [
           "arn:${Partition}:cloudwatch:${Region}:${Account}:alarm:${AlarmName}",
-        ],
-        "cloudwatch:TagResource": [
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:alarm:${AlarmName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:alarm-mute-rule:${AlarmMuteRuleName}",
-          "arn:${Partition}:cloudwatch::${Account}:dashboard/${DashboardName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:dataset/${DatasetId}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:insight-rule/${InsightRuleName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:metric-stream/${MetricStreamName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:service/${ServiceName}-${UniqueAttributesHex}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:slo/${SloName}",
         ],
       },
       conditional: { "cloudwatch:TagResource": "Tags" },
@@ -273,16 +248,6 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "cloudwatch:PutDashboard": [
           "arn:${Partition}:cloudwatch::${Account}:dashboard/${DashboardName}",
         ],
-        "cloudwatch:TagResource": [
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:alarm:${AlarmName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:alarm-mute-rule:${AlarmMuteRuleName}",
-          "arn:${Partition}:cloudwatch::${Account}:dashboard/${DashboardName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:dataset/${DatasetId}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:insight-rule/${InsightRuleName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:metric-stream/${MetricStreamName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:service/${ServiceName}-${UniqueAttributesHex}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:slo/${SloName}",
-        ],
       },
       conditional: { "cloudwatch:TagResource": "Tags" },
     },
@@ -293,16 +258,6 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "cloudwatch:PutInsightRule": [
           "arn:${Partition}:cloudwatch:${Region}:${Account}:insight-rule/${InsightRuleName}",
-        ],
-        "cloudwatch:TagResource": [
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:alarm:${AlarmName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:alarm-mute-rule:${AlarmMuteRuleName}",
-          "arn:${Partition}:cloudwatch::${Account}:dashboard/${DashboardName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:dataset/${DatasetId}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:insight-rule/${InsightRuleName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:metric-stream/${MetricStreamName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:service/${ServiceName}-${UniqueAttributesHex}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:slo/${SloName}",
         ],
       },
       conditional: { "cloudwatch:TagResource": "Tags" },
@@ -317,29 +272,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "cloudwatch:TagResource",
       ],
       resources: {
-        "cloudwatch:ListTagsForResource": [
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:alarm:${AlarmName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:alarm-mute-rule:${AlarmMuteRuleName}",
-          "arn:${Partition}:cloudwatch::${Account}:dashboard/${DashboardName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:dataset/${DatasetId}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:insight-rule/${InsightRuleName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:metric-stream/${MetricStreamName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:service/${ServiceName}-${UniqueAttributesHex}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:slo/${SloName}",
-        ],
         "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
         "cloudwatch:PutLogAlarm": [
           "arn:${Partition}:cloudwatch:${Region}:${Account}:alarm:${AlarmName}",
-        ],
-        "cloudwatch:TagResource": [
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:alarm:${AlarmName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:alarm-mute-rule:${AlarmMuteRuleName}",
-          "arn:${Partition}:cloudwatch::${Account}:dashboard/${DashboardName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:dataset/${DatasetId}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:insight-rule/${InsightRuleName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:metric-stream/${MetricStreamName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:service/${ServiceName}-${UniqueAttributesHex}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:slo/${SloName}",
         ],
       },
       conditional: { "iam:PassRole": "ActionLogLineRoleArn", "cloudwatch:TagResource": "Tags" },
@@ -353,32 +288,21 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "cloudwatch:PutMetricAlarm",
         "cloudwatch:TagResource",
       ],
+      conditional: { "cloudwatch:TagResource": "Tags" },
+    },
+  },
+  putMetricData: { iam: { actions: ["cloudwatch:PutMetricData"] } },
+  putMetricDataQueryDefinition: {
+    iam: {
+      actions: ["cloudwatch:PutMetricDataQueryDefinition", "cloudwatch:TagResource"],
       resources: {
-        "cloudwatch:ListTagsForResource": [
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:alarm:${AlarmName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:alarm-mute-rule:${AlarmMuteRuleName}",
-          "arn:${Partition}:cloudwatch::${Account}:dashboard/${DashboardName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:dataset/${DatasetId}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:insight-rule/${InsightRuleName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:metric-stream/${MetricStreamName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:service/${ServiceName}-${UniqueAttributesHex}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:slo/${SloName}",
-        ],
-        "cloudwatch:TagResource": [
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:alarm:${AlarmName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:alarm-mute-rule:${AlarmMuteRuleName}",
-          "arn:${Partition}:cloudwatch::${Account}:dashboard/${DashboardName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:dataset/${DatasetId}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:insight-rule/${InsightRuleName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:metric-stream/${MetricStreamName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:service/${ServiceName}-${UniqueAttributesHex}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:slo/${SloName}",
+        "cloudwatch:PutMetricDataQueryDefinition": [
+          "arn:${Partition}:cloudwatch:${Region}:${Account}:metric-query-definition/${MetricDataQueryDefinitionId}",
         ],
       },
       conditional: { "cloudwatch:TagResource": "Tags" },
     },
   },
-  putMetricData: { iam: { actions: ["cloudwatch:PutMetricData"] } },
   putMetricStream: {
     iam: {
       actions: ["iam:PassRole", "cloudwatch:PutMetricStream", "cloudwatch:TagResource"],
@@ -386,16 +310,6 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
         "cloudwatch:PutMetricStream": [
           "arn:${Partition}:cloudwatch:${Region}:${Account}:metric-stream/${MetricStreamName}",
-        ],
-        "cloudwatch:TagResource": [
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:alarm:${AlarmName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:alarm-mute-rule:${AlarmMuteRuleName}",
-          "arn:${Partition}:cloudwatch::${Account}:dashboard/${DashboardName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:dataset/${DatasetId}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:insight-rule/${InsightRuleName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:metric-stream/${MetricStreamName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:service/${ServiceName}-${UniqueAttributesHex}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:slo/${SloName}",
         ],
       },
       conditional: { "cloudwatch:TagResource": "Tags" },
@@ -433,40 +347,8 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   stopOTelEnrichment: { iam: { actions: ["cloudwatch:StopOTelEnrichment"] } },
-  tagResource: {
-    iam: {
-      actions: ["cloudwatch:TagResource", "oam:TagResource"],
-      resources: {
-        "cloudwatch:TagResource": [
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:alarm:${AlarmName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:alarm-mute-rule:${AlarmMuteRuleName}",
-          "arn:${Partition}:cloudwatch::${Account}:dashboard/${DashboardName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:dataset/${DatasetId}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:insight-rule/${InsightRuleName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:metric-stream/${MetricStreamName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:service/${ServiceName}-${UniqueAttributesHex}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:slo/${SloName}",
-        ],
-      },
-    },
-  },
-  untagResource: {
-    iam: {
-      actions: ["cloudwatch:UntagResource", "oam:UntagResource"],
-      resources: {
-        "cloudwatch:UntagResource": [
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:alarm:${AlarmName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:alarm-mute-rule:${AlarmMuteRuleName}",
-          "arn:${Partition}:cloudwatch::${Account}:dashboard/${DashboardName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:dataset/${DatasetId}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:insight-rule/${InsightRuleName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:metric-stream/${MetricStreamName}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:service/${ServiceName}-${UniqueAttributesHex}",
-          "arn:${Partition}:cloudwatch:${Region}:${Account}:slo/${SloName}",
-        ],
-      },
-    },
-  },
+  tagResource: { iam: { actions: ["cloudwatch:TagResource", "oam:TagResource"] } },
+  untagResource: { iam: { actions: ["cloudwatch:UntagResource", "oam:UntagResource"] } },
   updateOTelEnrichment: { iam: { actions: ["cloudwatch:UpdateOTelEnrichment"] } },
   updateResourceMetricsConfiguration: {
     iam: { actions: ["cloudwatch:UpdateResourceMetricsConfiguration"] },

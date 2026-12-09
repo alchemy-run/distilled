@@ -25,6 +25,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  deleteOrganizationEnrollmentConfiguration: {
+    iam: { actions: ["aco-automation:DeleteOrganizationEnrollmentConfiguration"] },
+  },
   disassociateAccounts: { iam: { actions: ["aco-automation:DisassociateAccounts"] } },
   getAutomationEvent: { iam: { actions: ["aco-automation:GetAutomationEvent"] } },
   getAutomationRule: {
@@ -51,6 +54,10 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     iam: { actions: ["aco-automation:ListAutomationRulePreviewSummaries"] },
   },
   listAutomationRules: { iam: { actions: ["aco-automation:ListAutomationRules"] } },
+  listOrganizationEnrollmentConfigurations: {
+    iam: { actions: ["aco-automation:ListOrganizationEnrollmentConfigurations"] },
+  },
+  listOrganizationalUnits: { iam: { actions: ["aco-automation:ListOrganizationalUnits"] } },
   listRecommendedActionSummaries: {
     iam: { actions: ["aco-automation:ListRecommendedActionSummaries"] },
   },
@@ -66,6 +73,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         ],
       },
     },
+  },
+  putOrganizationEnrollmentConfiguration: {
+    iam: { actions: ["aco-automation:PutOrganizationEnrollmentConfiguration"] },
   },
   rollbackAutomationEvent: { iam: { actions: ["aco-automation:RollbackAutomationEvent"] } },
   startAutomationEvent: { iam: { actions: ["aco-automation:StartAutomationEvent"] } },

@@ -3,7 +3,7 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
-import { UnknownEntireError } from "../errors.ts";
+import { EntireServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
 import { EntireCellProtocol, type EntireOpError, type EntireOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
@@ -112,12 +112,13 @@ export interface TrailSettingsOutputBody {
 export interface ApiError {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
+  blocking_trail?: number | undefined;
   code?: string | undefined;
   detail?: string | undefined;
   error: string;
 }
 export type DeleteRepoSecretError = RepoNotInRegion | EntireOpError;
-/** Delete a repository secret Deletes a repository secret, removing the stored ciphertext and its key from the live store; a backup taken before the deletion still holds them until it ages out. Idempotent -- deleting a key that is not configured succeeds. Requires repo-admin (manage_settings). */
+/** Delete a repository secret Deletes a repository secret, removing the stored ciphertext and its key from the live store; a backup taken before the deletion still holds them until it ages out. Idempotent -- deleting a key that is not configured succeeds. Requires repo-admin (manage_settings), and on a GitHub mirror a live GitHub admin. */
 export const deleteRepoSecret: API.OperationMethod<
   DeleteRepoSecretRequest,
   DeleteRepoSecretResponse,
@@ -126,7 +127,8 @@ export const deleteRepoSecret: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4, __c1, 0) as any as S.Schema<DeleteRepoSecretRequest>,
   output: __S(8, __c2, 0) as any as S.Schema<DeleteRepoSecretResponse>,
-  errors: [RepoNotInRegion, UnknownEntireError],
+  errors: [RepoNotInRegion],
+  serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -134,7 +136,7 @@ export const deleteRepoSecret: API.OperationMethod<
 }));
 
 export type ListRepoSecretsError = RepoNotInRegion | EntireOpError;
-/** List which repository secrets are configured Which repository secrets are configured and when each was last set or rotated -- metadata only, never the values. There is no endpoint that returns a stored secret value. Requires repo-admin (manage_settings), the same tier as setting one. */
+/** List which repository secrets are configured Which repository secrets are configured and when each was last set or rotated -- metadata only, never the values. There is no endpoint that returns a stored secret value. Requires repo-admin (manage_settings), the same tier as setting one (on a GitHub mirror, a live GitHub admin too). */
 export const listRepoSecrets: API.PaginatedOperationMethod<
   ListRepoSecretsRequest,
   RepoSecretsListOutputBody,
@@ -145,7 +147,8 @@ export const listRepoSecrets: API.PaginatedOperationMethod<
   () => ({
     input: __S(12, __c3, 0) as any as S.Schema<ListRepoSecretsRequest>,
     output: __S(15, __c3, 3) as any as S.Schema<RepoSecretsListOutputBody>,
-    errors: [RepoNotInRegion, UnknownEntireError],
+    errors: [RepoNotInRegion],
+    serviceErrors: EntireServiceErrors,
     protocol: EntireCellProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -161,7 +164,7 @@ export const listRepoSecrets: API.PaginatedOperationMethod<
 ) as any;
 
 export type SetRepoSecretError = RepoNotInRegion | EntireOpError;
-/** Set or rotate a repository secret Stores a repository secret (a customer-supplied model provider API key) encrypted at rest. Write-only: no endpoint ever returns the stored value -- it can only be rotated (by setting it again) or deleted. The runner reads it in the repository's own cell, never over the API. Setting an existing key rotates it. Requires repo-admin (manage_settings): the stored key decides which account pays for the repository's model calls. */
+/** Set or rotate a repository secret Stores a repository secret (a customer-supplied model provider API key) encrypted at rest. Write-only: no endpoint ever returns the stored value -- it can only be rotated (by setting it again) or deleted. The runner reads it in the repository's own cell, never over the API. Setting an existing key rotates it. Requires repo-admin (manage_settings), and on a GitHub mirror a live GitHub admin: the stored key decides which account pays for the repository's model calls. */
 export const setRepoSecret: API.OperationMethod<
   SetRepoSecretRequest,
   SetRepoSecretResponse,
@@ -170,7 +173,8 @@ export const setRepoSecret: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c4, 0) as any as S.Schema<SetRepoSecretRequest>,
   output: __S(8, __c2, 0) as any as S.Schema<SetRepoSecretResponse>,
-  errors: [RepoNotInRegion, UnknownEntireError],
+  errors: [RepoNotInRegion],
+  serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -178,7 +182,7 @@ export const setRepoSecret: API.OperationMethod<
 }));
 
 export type UpdateRepoPublicSharingError = RepoNotInRegion | EntireOpError;
-/** Turn repository-wide public sharing on or off The repository-wide opt-in that lets individual sessions in a private repository be shared publicly. Turning it off retracts that visibility, even for sessions already shared. */
+/** Turn repository-wide public sharing on or off The repository-wide opt-in that lets individual sessions in a private repository be shared publicly. Turning it off retracts that visibility, even for sessions already shared. On a GitHub mirror, changing it also requires a live GitHub admin. */
 export const updateRepoPublicSharing: API.OperationMethod<
   UpdateRepoPublicSharingRequest,
   PublicSharingOutputBody,
@@ -187,7 +191,8 @@ export const updateRepoPublicSharing: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(20, __c5, 0) as any as S.Schema<UpdateRepoPublicSharingRequest>,
   output: __S(21, __c5, 1) as any as S.Schema<PublicSharingOutputBody>,
-  errors: [RepoNotInRegion, UnknownEntireError],
+  errors: [RepoNotInRegion],
+  serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -204,7 +209,8 @@ export const updateRepoRunnerSettings: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(24, __c6, 0) as any as S.Schema<UpdateRepoRunnerSettingsRequest>,
   output: __S(26, __c6, 2) as any as S.Schema<RunnerSettingsOutputBody>,
-  errors: [RepoNotInRegion, UnknownEntireError],
+  errors: [RepoNotInRegion],
+  serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -221,7 +227,8 @@ export const updateRepoTrailSettings: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(28, __c7, 0) as any as S.Schema<UpdateRepoTrailSettingsRequest>,
   output: __S(30, __c7, 2) as any as S.Schema<TrailSettingsOutputBody>,
-  errors: [RepoNotInRegion, UnknownEntireError],
+  errors: [RepoNotInRegion],
+  serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -235,6 +242,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          blocking_trail: S.optional(S.Number),
           code: S.optional(S.String),
           detail: S.optional(S.String),
           error: S.String,

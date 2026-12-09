@@ -1,6 +1,6 @@
 {
   "name": "@distilled.cloud/e2b",
-  "version": "1.0.0-rc.20",
+  "version": "1.0.0-rc.23",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -57,6 +57,13 @@
       "worker": "./src/traits.ts",
       "default": "./lib/traits.js"
     },
+    "./unstable/*": {
+      "types": "./lib/unstable-services/*.d.ts",
+      "bun": "./src/unstable-services/*.ts",
+      "worker": "./src/unstable-services/*.ts",
+      "distilled-lazy": "./lib/unstable-services.lazy/*.js",
+      "default": "./lib/unstable-services/*.js"
+    },
     "./*": {
       "types": "./lib/services/*.d.ts",
       "bun": "./src/services/*.ts",
@@ -87,7 +94,7 @@
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-11-15",
-    "specUpdatedAt": "2026-11-07"
+    "generatedAt": "2026-11-28",
+    "specUpdatedAt": "2026-11-28"
   }
 }

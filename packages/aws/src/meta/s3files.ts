@@ -21,6 +21,19 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "s3files:TagResource": "tags" },
     },
   },
+  createMountSession: {
+    iam: {
+      actions: ["s3files:ClientMount", "s3files:CreateMountSession"],
+      resources: {
+        "s3files:ClientMount": [
+          "arn:${Partition}:s3files:${Region}:${Account}:file-system/${FileSystemId}",
+        ],
+        "s3files:CreateMountSession": [
+          "arn:${Partition}:s3files:${Region}:${Account}:file-system/${FileSystemId}",
+        ],
+      },
+    },
+  },
   createMountTarget: {
     iam: {
       actions: ["s3files:CreateMountTarget"],

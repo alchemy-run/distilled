@@ -58,6 +58,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   createReservation: { iam: { actions: ["redshift-serverless:CreateReservation"] } },
+  createRoleAssociation: {
+    iam: {
+      actions: ["redshift-serverless:CreateRoleAssociation"],
+      resources: {
+        "redshift-serverless:CreateRoleAssociation": [
+          "arn:${Partition}:redshift-serverless:${Region}:${Account}:workgroup/express/express-default",
+        ],
+      },
+    },
+  },
   createScheduledAction: {
     iam: {
       actions: [
@@ -142,6 +152,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   deleteResourcePolicy: { iam: { actions: ["redshift-serverless:DeleteResourcePolicy"] } },
+  deleteRoleAssociation: {
+    iam: {
+      actions: ["redshift-serverless:DeleteRoleAssociation"],
+      resources: {
+        "redshift-serverless:DeleteRoleAssociation": [
+          "arn:${Partition}:redshift-serverless:${Region}:${Account}:workgroup/express/express-default",
+        ],
+      },
+    },
+  },
   deleteScheduledAction: { iam: { actions: ["redshift-serverless:DeleteScheduledAction"] } },
   deleteSnapshot: {
     iam: {
@@ -167,16 +187,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
-  getCredentials: {
-    iam: {
-      actions: ["redshift-serverless:GetCredentials"],
-      resources: {
-        "redshift-serverless:GetCredentials": [
-          "arn:${Partition}:redshift-serverless:${Region}:${Account}:workgroup/${WorkgroupId}",
-        ],
-      },
-    },
-  },
+  getCredentials: { iam: { actions: ["redshift-serverless:GetCredentials"] } },
   getCustomDomainAssociation: {
     iam: {
       actions: ["redshift-serverless:GetCustomDomainAssociation"],
@@ -197,6 +208,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  getExpressConfiguration: { iam: { actions: ["redshift-serverless:GetExpressConfiguration"] } },
   getIdentityCenterAuthToken: {
     iam: {
       actions: ["redshift-serverless:GetIdentityCenterAuthToken"],
@@ -281,6 +293,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   listReservationOfferings: { iam: { actions: ["redshift-serverless:ListReservationOfferings"] } },
   listReservations: { iam: { actions: ["redshift-serverless:ListReservations"] } },
+  listRoleAssociations: {
+    iam: {
+      actions: ["redshift-serverless:ListRoleAssociations"],
+      resources: {
+        "redshift-serverless:ListRoleAssociations": [
+          "arn:${Partition}:redshift-serverless:${Region}:${Account}:workgroup/express/express-default",
+        ],
+      },
+    },
+  },
   listScheduledActions: { iam: { actions: ["redshift-serverless:ListScheduledActions"] } },
   listSnapshotCopyConfigurations: {
     iam: { actions: ["redshift-serverless:ListSnapshotCopyConfigurations"] },
@@ -364,6 +386,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         ],
       },
     },
+  },
+  updateExpressConfiguration: {
+    iam: { actions: ["redshift-serverless:UpdateExpressConfiguration"] },
   },
   updateLakehouseConfiguration: {
     iam: {

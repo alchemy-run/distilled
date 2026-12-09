@@ -322,6 +322,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   listFilters: { iam: { actions: ["guardduty:ListFilters"] } },
   listFindings: { iam: { actions: ["guardduty:ListFindings"] } },
   listIPSets: { iam: { actions: ["guardduty:ListIPSets"] } },
+  listInvestigationRecords: { iam: { actions: ["guardduty:ListInvestigationRecords"] } },
   listInvestigations: { iam: { actions: ["guardduty:ListInvestigations"] } },
   listInvitations: { iam: { actions: ["guardduty:ListInvitations"] } },
   listMalwareProtectionPlans: { iam: { actions: ["guardduty:ListMalwareProtectionPlans"] } },

@@ -29,7 +29,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "ram:AssociateResourceSharePermission": [
           "arn:${Partition}:ram:${Region}:${Account}:permission/${ResourcePath}",
-          "arn:${Partition}:ram::${Account}:permission/${ResourcePath}",
+          "arn:${Partition}:ram::aws:permission/${ResourcePath}",
           "arn:${Partition}:ram:${Region}:${Account}:resource-share/${ResourcePath}",
         ],
       },
@@ -38,6 +38,11 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   createPermission: {
     iam: {
       actions: ["ram:CreatePermission", "ram:TagResource"],
+      resources: {
+        "ram:CreatePermission": [
+          "arn:${Partition}:ram:${Region}:${Account}:permission/${ResourcePath}",
+        ],
+      },
       conditional: { "ram:TagResource": "tags" },
     },
   },
@@ -103,7 +108,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "ram:DisassociateResourceSharePermission": [
           "arn:${Partition}:ram:${Region}:${Account}:permission/${ResourcePath}",
-          "arn:${Partition}:ram::${Account}:permission/${ResourcePath}",
+          "arn:${Partition}:ram::aws:permission/${ResourcePath}",
           "arn:${Partition}:ram:${Region}:${Account}:resource-share/${ResourcePath}",
         ],
       },
@@ -125,18 +130,18 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
-  listPermissionAssociations: {
+  listPermissionAssociations: { iam: { actions: ["ram:ListPermissionAssociations"] } },
+  listPermissionVersions: {
     iam: {
-      actions: ["ram:ListPermissionAssociations"],
+      actions: ["ram:ListPermissionVersions"],
       resources: {
-        "ram:ListPermissionAssociations": [
+        "ram:ListPermissionVersions": [
           "arn:${Partition}:ram:${Region}:${Account}:permission/${ResourcePath}",
-          "arn:${Partition}:ram::${Account}:permission/${ResourcePath}",
+          "arn:${Partition}:ram::aws:permission/${ResourcePath}",
         ],
       },
     },
   },
-  listPermissionVersions: { iam: { actions: ["ram:ListPermissionVersions"] } },
   listPermissions: { iam: { actions: ["ram:ListPermissions"] } },
   listPrincipals: { iam: { actions: ["ram:ListPrincipals"] } },
   listReplacePermissionAssociationsWork: {
@@ -191,7 +196,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "ram:ReplacePermissionAssociations": [
           "arn:${Partition}:ram:${Region}:${Account}:permission/${ResourcePath}",
-          "arn:${Partition}:ram::${Account}:permission/${ResourcePath}",
+          "arn:${Partition}:ram::aws:permission/${ResourcePath}",
         ],
       },
     },
@@ -208,6 +213,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   tagResource: { iam: { actions: ["ram:TagResource"] } },
   untagResource: { iam: { actions: ["ram:UntagResource"] } },
+  updatePermission: {
+    iam: {
+      actions: ["ram:UpdatePermission"],
+      resources: {
+        "ram:UpdatePermission": [
+          "arn:${Partition}:ram:${Region}:${Account}:permission/${ResourcePath}",
+        ],
+      },
+    },
+  },
   updateResourceShare: {
     iam: {
       actions: ["ram:UpdateResourceShare"],

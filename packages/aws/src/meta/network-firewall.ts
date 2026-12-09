@@ -89,7 +89,22 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "network-firewall:TagResource": "Tags" },
     },
   },
-  createFirewallPolicyV2: { iam: { actions: ["network-firewall:CreateFirewallPolicyV2"] } },
+  createFirewallPolicyV2: {
+    iam: {
+      actions: [
+        "network-firewall:CreateFirewallPolicyV2",
+        "network-firewall:ListRuleGroups",
+        "network-firewall:ListTLSInspectionConfigurations",
+        "network-firewall:TagResource",
+      ],
+      resources: {
+        "network-firewall:ListTLSInspectionConfigurations": [
+          "arn:${Partition}:network-firewall:${Region}:${Account}:tls-configuration/${Name}",
+        ],
+      },
+      conditional: { "network-firewall:TagResource": "Tags" },
+    },
+  },
   createRuleGroup: {
     iam: {
       actions: ["network-firewall:CreateRuleGroup", "network-firewall:TagResource"],
@@ -350,6 +365,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   listContainerAssociations: { iam: { actions: ["network-firewall:ListContainerAssociations"] } },
+  listContextStores: { iam: { actions: ["network-firewall:ListContextStores"] } },
   listFirewallPolicies: {
     iam: {
       actions: ["network-firewall:ListFirewallPolicies"],
@@ -399,6 +415,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         ],
       },
     },
+  },
+  listResourcesInContextStore: {
+    iam: { actions: ["network-firewall:ListResourcesInContextStore"] },
   },
   listRuleGroups: { iam: { actions: ["network-firewall:ListRuleGroups"] } },
   listTLSInspectionConfigurations: {
@@ -549,7 +568,20 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
-  updateFirewallPolicyV2: { iam: { actions: ["network-firewall:UpdateFirewallPolicyV2"] } },
+  updateFirewallPolicyV2: {
+    iam: {
+      actions: [
+        "network-firewall:ListRuleGroups",
+        "network-firewall:ListTLSInspectionConfigurations",
+        "network-firewall:UpdateFirewallPolicyV2",
+      ],
+      resources: {
+        "network-firewall:ListTLSInspectionConfigurations": [
+          "arn:${Partition}:network-firewall:${Region}:${Account}:tls-configuration/${Name}",
+        ],
+      },
+    },
+  },
   updateLoggingConfiguration: {
     iam: {
       actions: ["network-firewall:UpdateLoggingConfiguration"],
@@ -560,7 +592,11 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
-  updateRuleGroup: { iam: { actions: ["network-firewall:UpdateRuleGroup"] } },
+  updateRuleGroup: {
+    iam: {
+      actions: ["network-firewall:ListContainerAssociations", "network-firewall:UpdateRuleGroup"],
+    },
+  },
   updateSubnetChangeProtection: {
     iam: {
       actions: ["network-firewall:UpdateSubnetChangeProtection"],

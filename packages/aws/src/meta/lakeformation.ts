@@ -4,6 +4,7 @@ import type { OperationMeta } from "@distilled.cloud/core/api";
 /** What each operation needs, as data: no SDK code is loaded with it. */
 export const operations: { readonly [operation: string]: OperationMeta } = {
   addLFTagsToResource: { iam: { actions: ["lakeformation:AddLFTagsToResource"] } },
+  analyzeAccess: { iam: { actions: ["lakeformation:AnalyzeAccess"] } },
   attachRLSPolicy: { iam: { actions: ["lakeformation:AttachRLSPolicy"] } },
   batchGrantPermissions: { iam: { actions: ["lakeformation:BatchGrantPermissions"] } },
   batchRevokePermissions: { iam: { actions: ["lakeformation:BatchRevokePermissions"] } },
@@ -40,6 +41,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   getEffectivePermissionsForPath: {
     iam: { actions: ["lakeformation:GetEffectivePermissionsForPath"] },
   },
+  getGlueFunctionSessionContext: { iam: { actions: ["lakeformation:GetDataAccess"] } },
   getLFTag: { iam: { actions: ["lakeformation:GetLFTag"] } },
   getLFTagExpression: { iam: { actions: ["lakeformation:GetLFTagExpression"] } },
   getQueryState: { iam: { actions: ["lakeformation:GetQueryState"] } },
@@ -48,6 +50,11 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   getResourceLFTags: { iam: { actions: ["lakeformation:GetResourceLFTags"] } },
   getTableObjects: { iam: { actions: ["lakeformation:GetTableObjects"] } },
   getTemporaryDataLocationCredentials: { iam: { actions: ["lakeformation:GetDataAccess"] } },
+  getTemporaryGlueFunctionCredentials: {
+    iam: {
+      actions: ["lakeformation:GetDataAccess", "lakeformation:GetTemporaryGlueFunctionCredentials"],
+    },
+  },
   getTemporaryGluePartitionCredentials: {
     iam: { actions: ["lakeformation:GetTemporaryGluePartitionCredentials"] },
   },

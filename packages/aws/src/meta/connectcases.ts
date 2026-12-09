@@ -3,6 +3,7 @@ import type { OperationMeta } from "@distilled.cloud/core/api";
 
 /** What each operation needs, as data: no SDK code is loaded with it. */
 export const operations: { readonly [operation: string]: OperationMeta } = {
+  batchCreateRelatedItem: { iam: { actions: ["cases:CreateRelatedItem"] } },
   batchGetCaseRule: {
     iam: {
       actions: ["cases:BatchGetCaseRule"],
@@ -36,6 +37,18 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  batchUpdateCase: {
+    iam: {
+      actions: ["cases:UpdateCase"],
+      resources: {
+        "cases:UpdateCase": [
+          "arn:${Partition}:cases:${Region}:${Account}:domain/${DomainId}/case/${CaseId}",
+          "arn:${Partition}:cases:${Region}:${Account}:domain/${DomainId}",
+          "arn:${Partition}:cases:${Region}:${Account}:domain/${DomainId}/field/${FieldId}",
+        ],
+      },
+    },
+  },
   createCase: {
     iam: {
       actions: ["cases:CreateCase", "cases:TagResource"],
@@ -50,17 +63,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "cases:TagResource": "tags" },
     },
   },
-  createCaseRule: {
-    iam: {
-      actions: ["cases:CreateCaseRule"],
-      resources: {
-        "cases:CreateCaseRule": [
-          "arn:${Partition}:cases:${Region}:${Account}:domain/${DomainId}/case-rule/${CaseRuleId}",
-          "arn:${Partition}:cases:${Region}:${Account}:domain/${DomainId}",
-        ],
-      },
-    },
-  },
+  createCaseRule: { iam: { actions: ["cases:CreateCaseRule"] } },
   createDomain: { iam: { actions: ["cases:CreateDomain"] } },
   createField: {
     iam: {
@@ -73,41 +76,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
-  createLayout: {
-    iam: {
-      actions: ["cases:CreateLayout"],
-      resources: {
-        "cases:CreateLayout": [
-          "arn:${Partition}:cases:${Region}:${Account}:domain/${DomainId}",
-          "arn:${Partition}:cases:${Region}:${Account}:domain/${DomainId}/layout/${LayoutId}",
-        ],
-      },
-    },
-  },
-  createRelatedItem: {
-    iam: {
-      actions: ["cases:CreateRelatedItem"],
-      resources: {
-        "cases:CreateRelatedItem": [
-          "arn:${Partition}:cases:${Region}:${Account}:domain/${DomainId}/case/${CaseId}",
-          "arn:${Partition}:cases:${Region}:${Account}:domain/${DomainId}",
-          "arn:${Partition}:cases:${Region}:${Account}:domain/${DomainId}/case/${CaseId}/related-item/${RelatedItemId}",
-        ],
-      },
-    },
-  },
-  createTemplate: {
-    iam: {
-      actions: ["cases:CreateTemplate"],
-      resources: {
-        "cases:CreateTemplate": [
-          "arn:${Partition}:cases:${Region}:${Account}:domain/${DomainId}",
-          "arn:${Partition}:cases:${Region}:${Account}:domain/${DomainId}/layout/${LayoutId}",
-          "arn:${Partition}:cases:${Region}:${Account}:domain/${DomainId}/template/${TemplateId}",
-        ],
-      },
-    },
-  },
+  createLayout: { iam: { actions: ["cases:CreateLayout"] } },
+  createRelatedItem: { iam: { actions: ["cases:CreateRelatedItem"] } },
+  createTemplate: { iam: { actions: ["cases:CreateTemplate"] } },
   deleteCase: {
     iam: {
       actions: ["cases:DeleteCase"],
@@ -235,6 +206,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  getMergeCasesStatus: {
+    iam: {
+      actions: ["cases:GetMergeCasesStatus"],
+      resources: {
+        "cases:GetMergeCasesStatus": [
+          "arn:${Partition}:cases:${Region}:${Account}:domain/${DomainId}/case/${CaseId}",
+          "arn:${Partition}:cases:${Region}:${Account}:domain/${DomainId}",
+        ],
+      },
+    },
+  },
   getTemplate: {
     iam: {
       actions: ["cases:GetTemplate"],
@@ -301,16 +283,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
-  putCaseEventConfiguration: {
-    iam: {
-      actions: ["cases:PutCaseEventConfiguration"],
-      resources: {
-        "cases:PutCaseEventConfiguration": [
-          "arn:${Partition}:cases:${Region}:${Account}:domain/${DomainId}",
-        ],
-      },
-    },
-  },
+  putCaseEventConfiguration: { iam: { actions: ["cases:PutCaseEventConfiguration"] } },
   searchAllRelatedItems: {
     iam: {
       actions: ["cases:SearchAllRelatedItems"],
@@ -321,14 +294,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
-  searchCases: {
-    iam: {
-      actions: ["cases:SearchCases"],
-      resources: {
-        "cases:SearchCases": ["arn:${Partition}:cases:${Region}:${Account}:domain/${DomainId}"],
-      },
-    },
-  },
+  searchCases: { iam: { actions: ["cases:SearchCases"] } },
   searchRelatedItems: {
     iam: {
       actions: ["cases:SearchRelatedItems"],
@@ -336,6 +302,18 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "cases:SearchRelatedItems": [
           "arn:${Partition}:cases:${Region}:${Account}:domain/${DomainId}/case/${CaseId}",
           "arn:${Partition}:cases:${Region}:${Account}:domain/${DomainId}",
+        ],
+      },
+    },
+  },
+  startMergeCases: {
+    iam: {
+      actions: ["cases:StartMergeCases"],
+      resources: {
+        "cases:StartMergeCases": [
+          "arn:${Partition}:cases:${Region}:${Account}:domain/${DomainId}/case/${CaseId}",
+          "arn:${Partition}:cases:${Region}:${Account}:domain/${DomainId}",
+          "arn:${Partition}:cases:${Region}:${Account}:domain/${DomainId}/case/${CaseId}/related-item/${RelatedItemId}",
         ],
       },
     },
@@ -354,17 +332,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
-  updateCaseRule: {
-    iam: {
-      actions: ["cases:UpdateCaseRule"],
-      resources: {
-        "cases:UpdateCaseRule": [
-          "arn:${Partition}:cases:${Region}:${Account}:domain/${DomainId}/case-rule/${CaseRuleId}",
-          "arn:${Partition}:cases:${Region}:${Account}:domain/${DomainId}",
-        ],
-      },
-    },
-  },
+  updateCaseRule: { iam: { actions: ["cases:UpdateCaseRule"] } },
   updateField: {
     iam: {
       actions: ["cases:UpdateField"],
@@ -376,38 +344,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
-  updateLayout: {
-    iam: {
-      actions: ["cases:UpdateLayout"],
-      resources: {
-        "cases:UpdateLayout": [
-          "arn:${Partition}:cases:${Region}:${Account}:domain/${DomainId}",
-          "arn:${Partition}:cases:${Region}:${Account}:domain/${DomainId}/layout/${LayoutId}",
-        ],
-      },
-    },
-  },
-  updateRelatedItem: {
-    iam: {
-      actions: ["cases:UpdateRelatedItem"],
-      resources: {
-        "cases:UpdateRelatedItem": [
-          "arn:${Partition}:cases:${Region}:${Account}:domain/${DomainId}/case/${CaseId}",
-          "arn:${Partition}:cases:${Region}:${Account}:domain/${DomainId}",
-          "arn:${Partition}:cases:${Region}:${Account}:domain/${DomainId}/case/${CaseId}/related-item/${RelatedItemId}",
-        ],
-      },
-    },
-  },
-  updateTemplate: {
-    iam: {
-      actions: ["cases:UpdateTemplate"],
-      resources: {
-        "cases:UpdateTemplate": [
-          "arn:${Partition}:cases:${Region}:${Account}:domain/${DomainId}",
-          "arn:${Partition}:cases:${Region}:${Account}:domain/${DomainId}/template/${TemplateId}",
-        ],
-      },
-    },
-  },
+  updateLayout: { iam: { actions: ["cases:UpdateLayout"] } },
+  updateRelatedItem: { iam: { actions: ["cases:UpdateRelatedItem"] } },
+  updateTemplate: { iam: { actions: ["cases:UpdateTemplate"] } },
 };

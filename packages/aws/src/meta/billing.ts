@@ -180,6 +180,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   redeemCredits: { iam: { actions: ["aws-portal:ModifyBilling", "billing:RedeemCredits"] } },
+  splitCredit: { iam: { actions: ["billing:SplitCredit"] } },
   tagResource: {
     iam: {
       actions: ["billing:TagResource"],
@@ -188,6 +189,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  transferCredit: { iam: { actions: ["billing:TransferCredit"] } },
   untagResource: {
     iam: {
       actions: ["billing:UntagResource"],

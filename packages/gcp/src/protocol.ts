@@ -1,17 +1,30 @@
-import * as API from "@distilled.cloud/core/api";
-import { ConfigError, HTTP_STATUS_MAP, InternalServerError } from "@distilled.cloud/core/errors";
-import type { DefaultErrors } from "@distilled.cloud/core/errors";
+import { InternalServerError } from "@distilled.cloud/core/errors";
+import type {
+  DecodeArgs,
+  EncodeArgs,
+  ErrorOf,
+  Operation,
+  Protocol,
+  ProtocolOf,
+} from "@distilled.cloud/core/protocol";
 import {
+  encodeLabel,
   getAnn,
   getProps,
   hasPropAnn,
   matchTypedError,
-  responseErrorFields,
   nameOf,
+  responseErrorFields,
 } from "@distilled.cloud/core/protocol-http";
-import { validateResponse } from "@distilled.cloud/core/response-validation";
+import {
+  declaredStatusClass,
+  type RawBody,
+  unwrapRedactedDeep,
+  validateSuccess,
+} from "@distilled.cloud/core/protocol-rest";
 import { parseRetryAfterForStatus } from "@distilled.cloud/core/retry-after";
 import { SdkError } from "@distilled.cloud/core/sdk-error";
+import * as Send from "@distilled.cloud/core/send";
 import {
   bodySymbol,
   headerSymbol,
@@ -29,70 +42,58 @@ import {
  *
  *   request:  credentials -> `Authorization: Bearer <access token>`; the
  *             per-service base URL (rootUrl + servicePath) read from the
- *             extended `T.Http({ ... baseUrl })` trait; RFC 6570
- *             reserved-expansion for `{+param}` path tokens (Google
- *             discovery paths like `v1/{+name}` carry multi-segment
- *             resource names whose `/` must NOT be percent-encoded);
+ *             extended `T.Http({ ... baseUrl })` trait; `{+param}`
+ *             path tokens (Google discovery paths like `v1/{+name}` carry
+ *             multi-segment resource names) keep their `/` and encode
+ *             each segment, with core's `encodeLabel` checks;
  *             query params (arrays as repeated `k=v`); a single
- *             `HttpBody()` member as the whole JSON request body.
+ *             `HttpBody()` member as the whole JSON request body; a
+ *             `Media()` member as a file sent to the method's upload URL
+ *             (`./media-upload.ts`), which `call` finishes for a
+ *             resumable upload.
  *
  *   response: 2xx JSON body returned as-is (GCP wire names are already the
  *             TS-facing names). Failures carry the standard GCP error
  *             envelope `{ error: { code, message, status, details } }` --
  *             dispatch is per-op matcher classes (`matchTypedError`, which
  *             reads their declared `status` and `details` under `error`)
- *             then HTTP status via core's `HTTP_STATUS_MAP`; every error
- *             carries the body and headers. Unmatched statuses ->
- *             `UnknownGCPError`.
+ *             then core's class for the HTTP status, which the service
+ *             declares (`GcpServiceErrors`); every error carries the body
+ *             and headers. Unmatched statuses -> `UnknownGCPError`.
  */
-import type { SourceError } from "effect/ConfigProvider";
+import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
-import type * as HttpClient from "effect/http/HttpClient";
-import type * as HttpClientError from "effect/http/HttpClientError";
+import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import type * as HttpClientResponse from "effect/http/HttpClientResponse";
-import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
-import type * as AST from "effect/SchemaAST";
 import { Credentials, type Config } from "./credentials-service.ts";
 import * as Endpoint from "./endpoint.ts";
-import { type GCPCredentialsError, GCPParseError, UnknownGCPError } from "./errors.ts";
+import { type GcpServiceError, GCPParseError, UnknownGCPError } from "./errors.ts";
+import {
+  CHUNK_SIZE,
+  contentTypeOf,
+  mediaBody,
+  multipartBody,
+  type ResumableUpload,
+  sizeOf,
+  uploadResumable,
+} from "./media-upload.ts";
 import * as Region from "./region.ts";
-import type { GcpHttpTrait } from "./traits.ts";
+import { type GcpHttpTrait, mediaContentTypeSymbol, mediaSymbol } from "./traits.ts";
 
 /**
- * Error channel shared by every generated GCP operation. Generated service
- * files annotate operations with `API.OperationMethod<I, O, <Op>Error,
- * GcpOpContext>` explicitly so the compiler never infers these back out of
- * the schema generics.
+ * What every generated GCP operation fails with besides its own errors: the
+ * service's errors, the protocol's, and what resolving the credentials
+ * fails with. Generated service files annotate operations with
+ * `API.OperationMethod<I, O, <Op>Error, GcpOpContext>` explicitly so the
+ * compiler never infers these back out of the schema generics.
  */
-export type GcpOpError =
-  | DefaultErrors
-  | UnknownGCPError
-  | GCPParseError
-  | GCPCredentialsError
-  | ConfigError
-  | SourceError
-  | HttpClientError.HttpClientError
-  | SdkError;
+export type GcpOpError = GcpServiceError | ErrorOf<typeof GcpProtocol>;
 
 /** Context (requirements) shared by every generated GCP operation. */
 export type GcpOpContext = Credentials | HttpClient.HttpClient;
-
-// Bridge: Protocol.decode is typed as Effect<unknown> (no error channel), but
-// GCP failures are real typed errors that an operation re-surfaces via its
-// `errors: [...]` list. Fail with the instance and erase the error type here;
-// `API.make`'s signature reintroduces it for callers.
-const fail = (e: unknown): Effect.Effect<never> => Effect.fail(e) as Effect.Effect<never>;
-
-/**
- * RFC 6570 §3.2.3 reserved-expansion: encode everything outside the RFC
- * 3986 unreserved (`A-Za-z0-9-._~`) and reserved (`:/?#[]@!$&'()*+,;=`)
- * sets. Used for `{+param}` path tokens (ported from the distilled core).
- */
-const RFC3986_NEEDS_ENCODING = /[^A-Za-z0-9\-._~:/?#[\]@!$&'()*+,;=]/g;
-const encodeReserved = (v: string): string => v.replace(RFC3986_NEEDS_ENCODING, encodeURIComponent);
 
 /** Serialize one query member: arrays as repeated `k=v`, scalars stringified. */
 const appendQuery = (query: URLSearchParams, name: string, value: unknown): void => {
@@ -145,34 +146,64 @@ const extractGCPErrorEnvelope = (
   };
 };
 
-// The protocol layer is memoized per process by `API.make`, so the build
-// must not capture credentials -- `encode` resolves Credentials from the
-// calling fiber's context on every request. The requirement is erased at
-// this boundary (Protocol effects are typed with no requirements) and
-// reintroduced for callers by the generated `GcpOpContext` annotations.
-const encode = ({ input, inputAst }: { readonly input: unknown; readonly inputAst: AST.AST }) =>
-  Effect.gen(function* () {
-    // The Credentials service holds an effect -- resolving it here (per
-    // request) picks up externally-rotated tokens.
-    const resolveCredentials = yield* Credentials;
-    const creds: Config = yield* resolveCredentials;
+/** A call's first request, and what a resumable upload sends after it. */
+interface Built {
+  readonly request: HttpClientRequest.HttpClientRequest;
+  readonly resumable?: ResumableUpload;
+  /** The body is the caller's stream, sent once. */
+  readonly oneShot: boolean;
+}
 
+/**
+ * The headers every request of a call carries: the bearer token, and the
+ * project quota is billed to (user credentials need it for many APIs).
+ * The Credentials service holds an effect -- resolving it on each request
+ * picks up externally-rotated tokens.
+ */
+export const authHeaders = Effect.gen(function* () {
+  const resolveCredentials = yield* Credentials;
+  const creds: Config = yield* resolveCredentials;
+  const headers: Record<string, string> = {
+    Authorization: `Bearer ${Redacted.value(creds.accessToken)}`,
+  };
+  if (creds.quotaProject) headers["X-Goog-User-Project"] = creds.quotaProject;
+  return headers;
+});
+
+/** The file of a resumable session opened without it (`./resumable-upload.ts`). */
+export interface SessionFile {
+  readonly contentType: string;
+  readonly size: number | undefined;
+}
+
+// The protocol is one module-level value shared by every operation, so it
+// must not capture credentials -- `build` resolves Credentials from the
+// calling fiber's context on every request. With `session`, the request is
+// the first of a resumable upload whose file the caller sends itself: the
+// input's `media` is not read.
+export const build = (
+  { input, inputAst }: Pick<EncodeArgs, "input" | "inputAst">,
+  session?: SessionFile,
+) =>
+  Effect.gen(function* () {
+    const headers = yield* authHeaders;
     const http = getAnn(inputAst, httpSymbol) as GcpHttpTrait | undefined;
     if (!http) {
-      return yield* fail(new SdkError({ message: "operation input is missing the Http() trait" }));
+      return yield* Effect.fail(
+        new SdkError({ message: "operation input is missing the Http() trait" }),
+      );
     }
-    const inputObj = (input ?? {}) as Record<string, unknown>;
+    // Sensitive members accept `string | Redacted<string>`; the wire wants the string.
+    const inputObj = unwrapRedactedDeep(input ?? {}) as Record<string, unknown>;
 
-    const headers: Record<string, string> = {
-      Authorization: `Bearer ${Redacted.value(creds.accessToken)}`,
-    };
-    // Bill quota to this project; user credentials need it for many APIs.
-    if (creds.quotaProject) headers["X-Goog-User-Project"] = creds.quotaProject;
     const query = new URLSearchParams();
     let uri = http.uri;
+    let mediaUri = http.media?.path;
     let rawBody: unknown;
     const bodyBag: Record<string, unknown> = {};
     let hasBodyBag = false;
+    let media: RawBody | undefined;
+    let mediaContentType: string | undefined;
 
     for (const prop of getProps(inputAst)) {
       const value = inputObj[String(prop.name)];
@@ -180,11 +211,19 @@ const encode = ({ input, inputAst }: { readonly input: unknown; readonly inputAs
 
       if (hasPropAnn(prop, labelSymbol)) {
         const token = nameOf(prop, labelSymbol);
-        // Discovery paths use RFC 6570 reserved expansion (`{+name}`) for
-        // multi-segment resource names; plain `{name}` is fully encoded.
-        uri = uri.includes(`{+${token}}`)
-          ? uri.replace(`{+${token}}`, encodeReserved(String(value)))
-          : uri.replace(`{${token}}`, encodeURIComponent(String(value)));
+        // `{+name}` is a multi-segment resource name (`projects/p/secrets/s`):
+        // like core's greedy `{name+}`, each segment is encoded and the `/`
+        // kept (google/api/http.proto). Plain `{name}` is fully encoded.
+        const greedy = uri.includes(`{+${token}}`);
+        const label = encodeLabel(String(prop.name), value, greedy);
+        if (typeof label !== "string") return yield* Effect.fail(label);
+        uri = uri.replace(greedy ? `{+${token}}` : `{${token}}`, () => label);
+        // The upload path carries the same tokens.
+        mediaUri = mediaUri?.replace(greedy ? `{+${token}}` : `{${token}}`, () => label);
+      } else if (hasPropAnn(prop, mediaSymbol)) {
+        media = value as RawBody;
+      } else if (hasPropAnn(prop, mediaContentTypeSymbol)) {
+        mediaContentType = String(value);
       } else if (hasPropAnn(prop, querySymbol)) {
         appendQuery(query, nameOf(prop, querySymbol), value);
       } else if (hasPropAnn(prop, headerSymbol)) {
@@ -199,49 +238,102 @@ const encode = ({ input, inputAst }: { readonly input: unknown; readonly inputAs
       }
     }
 
-    const qs = query.toString();
     // Optional overrides, read from the calling fiber like Credentials but
     // never listed in an operation's requirements.
-    const endpointOverride = yield* Effect.serviceOption(Endpoint.Endpoint);
-    const override = Option.isSome(endpointOverride) ? yield* endpointOverride.value : undefined;
-    if (override !== undefined && !URL.canParse(override)) {
-      return yield* new ConfigError({
-        message: `GCP endpoint override must be an absolute URL (e.g. http://localhost:8085), got ${JSON.stringify(override)}`,
-      });
-    }
+    const override = Option.getOrUndefined(
+      Option.flatten(yield* Effect.serviceOption(Endpoint.Endpoint)),
+    );
     const mode = Option.getOrElse(
       yield* Effect.serviceOption(Region.RegionalEndpoints),
       () => "required" as const,
     );
-    const baseUrl =
+    const resolve = (base: string) =>
       override !== undefined
-        ? Endpoint.withEndpoint(http.baseUrl, override)
-        : Region.endpointFor(http.baseUrl, uri, mode);
-    const url = `${baseUrl}${uri}${qs ? `?${qs}` : ""}`;
-
-    let request = HttpClientRequest.make(http.method)(url).pipe(
-      HttpClientRequest.setHeaders(headers),
-    );
+        ? Endpoint.withEndpoint(base, override)
+        : Region.endpointFor(base, uri, mode);
     const body = rawBody !== undefined ? rawBody : hasBodyBag ? bodyBag : undefined;
-    if (body !== undefined && http.method !== "GET" && http.method !== "HEAD") {
-      request = request.pipe(HttpClientRequest.bodyJsonUnsafe(body));
+    // A request to the method's upload URL (see ./media-upload.ts).
+    const toUpload = (root: string, path: string, uploadType: string) => {
+      query.set("uploadType", uploadType);
+      return HttpClientRequest.make(http.method)(
+        `${resolve(root)}${path}?${query.toString()}`,
+      ).pipe(HttpClientRequest.setHeaders(headers));
+    };
+    // A session's first request: the metadata, and what the file will be.
+    const opening = (root: string, path: string, contentType: string, size: number | undefined) =>
+      toUpload(root, path, "resumable").pipe(
+        HttpClientRequest.setHeaders({
+          "x-upload-content-type": contentType,
+          ...(size === undefined ? {} : { "x-upload-content-length": String(size) }),
+        }),
+        body === undefined ? (r) => r : HttpClientRequest.bodyJsonUnsafe(body),
+      );
+
+    if (session !== undefined) {
+      if (http.media === undefined || mediaUri === undefined || !http.media.resumable) {
+        return yield* Effect.fail(new SdkError({ message: "operation takes no resumable upload" }));
+      }
+      return {
+        request: opening(http.media.root, mediaUri, session.contentType, session.size),
+        oneShot: false,
+      } satisfies Built;
     }
-    return request;
+
+    if (media === undefined) {
+      const qs = query.toString();
+      const url = `${resolve(http.baseUrl)}${uri}${qs ? `?${qs}` : ""}`;
+      let request = HttpClientRequest.make(http.method)(url).pipe(
+        HttpClientRequest.setHeaders(headers),
+      );
+      if (body !== undefined && http.method !== "GET" && http.method !== "HEAD") {
+        request = request.pipe(HttpClientRequest.bodyJsonUnsafe(body));
+      }
+      return { request, oneShot: false } satisfies Built;
+    }
+
+    // A file goes to the method's upload URL (see ./media-upload.ts).
+    if (http.media === undefined || mediaUri === undefined) {
+      return yield* Effect.fail(
+        new SdkError({ message: "operation takes no media, but its input has one" }),
+      );
+    }
+    const contentType = contentTypeOf(media, mediaContentType);
+    const size = sizeOf(media);
+    const oneShot = size === undefined;
+    const resumable =
+      http.media.resumable && (body !== undefined || size === undefined || size > CHUNK_SIZE);
+    if (!resumable) {
+      const request = toUpload(
+        http.media.root,
+        mediaUri,
+        body === undefined ? "media" : "multipart",
+      );
+      return {
+        request: request.pipe(
+          HttpClientRequest.setBody(
+            body === undefined
+              ? mediaBody(media, contentType)
+              : multipartBody(body, media, contentType),
+          ),
+        ),
+        oneShot,
+      } satisfies Built;
+    }
+    return {
+      request: opening(http.media.root, mediaUri, contentType, size),
+      resumable: { media, contentType, headers, oneShot },
+      oneShot,
+    } satisfies Built;
   });
 
-const decode = ({
-  response,
-  outputAst,
-  errors,
-}: {
-  readonly response: HttpClientResponse.HttpClientResponse;
-  readonly outputAst: AST.AST;
-  readonly errors: ReadonlyArray<unknown>;
-}) =>
+const encode = (args: EncodeArgs) => Effect.map(build(args), (built) => built.request);
+
+export const decode = ({ response, outputAst, errors }: DecodeArgs) =>
   Effect.gen(function* () {
     // Read as text and parse tolerantly -- some error responses (proxies,
-    // HTML error pages) carry non-JSON bodies.
-    const text = (yield* response.text.pipe(Effect.catch(fail))) ?? "";
+    // HTML error pages) carry non-JSON bodies. A body read that fails (reset
+    // or abort mid-body) fails the call with its `HttpClientError`.
+    const text = (yield* response.text) ?? "";
     let json: unknown;
     let nonJson = false;
     if (text.trim().length > 0) {
@@ -266,26 +358,27 @@ const decode = ({
       // declared `status` and `details` there.
       const failure = { body: nonJson ? text : json, headers, fieldsAt: "/error" };
       const typed = matchTypedError(errors, status, [{ code: envelope.code, message }], failure);
-      if (typed !== undefined) return yield* fail(typed);
+      if (typed !== undefined) return yield* Effect.fail(typed);
 
-      // 2. Status-map dispatch: the constructed instance shares its `_tag`
-      //    with the per-service typed error classes and carries the body
-      //    (the envelope's `status` and `details` are under `body.error`).
-      const ErrorClass = HTTP_STATUS_MAP[status as keyof typeof HTTP_STATUS_MAP];
+      // 2. Status dispatch: core's class for the status, which the service
+      //    declares. The constructed instance shares its `_tag` with the
+      //    per-service typed error classes and carries the body (the
+      //    envelope's `status` and `details` are under `body.error`).
+      const ErrorClass = declaredStatusClass(status, errors);
       if (ErrorClass) {
-        return yield* fail(
+        return yield* Effect.fail(
           new ErrorClass({
             message,
             ...responseErrorFields(undefined, failure),
             retryAfter: parseRetryAfterForStatus(status, headers),
-          } as any),
+          }),
         );
       }
 
-      // 3. Unmapped 5xx -> retryable server error, as in core's REST
+      // 3. Any other 5xx -> retryable server error, as in core's REST
       //    protocol.
       if (status >= 500) {
-        return yield* fail(
+        return yield* Effect.fail(
           new InternalServerError({
             message,
             ...responseErrorFields(undefined, failure),
@@ -294,7 +387,7 @@ const decode = ({
         );
       }
 
-      return yield* fail(
+      return yield* Effect.fail(
         new UnknownGCPError({
           status,
           code: envelope.status,
@@ -309,19 +402,40 @@ const decode = ({
     // already the TS-facing names). Empty bodies (204 / empty 200) decode
     // to an empty object so `<Op>Response {}` outputs stay well-typed.
     // Strict mode (core/response-validation) checks it against the output
-    // schema.
-    return yield* validateResponse(
+    // schema, and sensitive members come back Redacted (core
+    // `validateSuccess`).
+    return yield* validateSuccess(
       outputAst,
-      nonJson ? text : json === undefined ? {} : json,
-      (cause) => new GCPParseError({ body: nonJson ? text : json, cause }),
-    ).pipe(Effect.catch(fail));
+      {
+        value: nonJson ? text : json === undefined ? {} : json,
+        body: nonJson ? text : json,
+        nonJson,
+      },
+      (info) => new GCPParseError(info),
+    );
   });
 
-export const GcpProtocol: Layer.Layer<API.Protocol> = /*@__PURE__*/ Layer.succeed(
-  API.Protocol,
-  /*@__PURE__*/ API.Protocol.of({
-    // Erase encode's Credentials requirement (see comment above).
-    encode: (args) => encode(args) as Effect.Effect<HttpClientRequest.HttpClientRequest>,
-    decode,
-  }),
-);
+// Core's encode -> send -> decode, with the rest of a resumable upload
+// between the session's first answer and the decode.
+const call = (op: Operation, input: unknown) =>
+  Effect.withFiber((fiber) => {
+    const context = fiber.context as Context.Context<any>;
+    const client = Context.get(context, HttpClient.HttpClient);
+    const finish = (response: HttpClientResponse.HttpClientResponse) =>
+      decode({ response, outputAst: op.outputAst, errors: op.errors, config: op.config });
+    return Effect.flatMap(build({ input, inputAst: op.inputAst }), (built) =>
+      Effect.flatMap(Send.send(context, client, built.request, built.oneShot), (response) =>
+        built.resumable === undefined || response.status < 200 || response.status >= 300
+          ? finish(response)
+          : Effect.flatMap(uploadResumable(context, client, built.resumable, response), finish),
+      ),
+    );
+  });
+
+const gcpProtocolMethods = {
+  encode,
+  decode,
+  call,
+} satisfies Protocol<unknown, unknown>;
+
+export const GcpProtocol: ProtocolOf<typeof gcpProtocolMethods> = gcpProtocolMethods;

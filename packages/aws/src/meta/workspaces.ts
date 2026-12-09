@@ -4,6 +4,18 @@ import type { OperationMeta } from "@distilled.cloud/core/api";
 /** What each operation needs, as data: no SDK code is loaded with it. */
 export const operations: { readonly [operation: string]: OperationMeta } = {
   acceptAccountLinkInvitation: { iam: { actions: ["workspaces:AcceptAccountLinkInvitation"] } },
+  associateAccountModels: { iam: { actions: ["workspaces:AssociateAccountModels"] } },
+  associateAgentEnforcedPolicy: {
+    iam: {
+      actions: ["workspaces:AssociateAgentEnforcedPolicy"],
+      resources: {
+        "workspaces:AssociateAgentEnforcedPolicy": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:agent-enforced-policy/${AgentEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace/${WorkspaceId}",
+        ],
+      },
+    },
+  },
   associateConnectionAlias: {
     iam: {
       actions: ["workspaces:AssociateConnectionAlias"],
@@ -26,12 +38,54 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  associateWorkspaceAgenticConnectors: {
+    iam: {
+      actions: ["workspaces:AssociateWorkspaceAgenticConnectors"],
+      resources: {
+        "workspaces:AssociateWorkspaceAgenticConnectors": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace/${WorkspaceId}",
+        ],
+      },
+    },
+  },
+  associateWorkspaceAgenticContexts: {
+    iam: {
+      actions: ["workspaces:AssociateWorkspaceAgenticContexts"],
+      resources: {
+        "workspaces:AssociateWorkspaceAgenticContexts": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticcontext/${AgenticContextId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace/${WorkspaceId}",
+        ],
+      },
+    },
+  },
   associateWorkspaceApplication: {
     iam: {
       actions: ["workspaces:AssociateWorkspaceApplication"],
       resources: {
         "workspaces:AssociateWorkspaceApplication": [
           "arn:${Partition}:workspaces:${Region}:${Account}:workspaceapplication/${WorkSpaceApplicationId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace/${WorkspaceId}",
+        ],
+      },
+    },
+  },
+  associateWorkspaceEnforcedPolicy: {
+    iam: {
+      actions: ["workspaces:AssociateWorkspaceEnforcedPolicy"],
+      resources: {
+        "workspaces:AssociateWorkspaceEnforcedPolicy": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace-enforced-policy/${WorkspaceEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace/${WorkspaceId}",
+        ],
+      },
+    },
+  },
+  associateWorkspaceModels: {
+    iam: {
+      actions: ["workspaces:AssociateWorkspaceModels"],
+      resources: {
+        "workspaces:AssociateWorkspaceModels": [
           "arn:${Partition}:workspaces:${Region}:${Account}:workspace/${WorkspaceId}",
         ],
       },
@@ -50,6 +104,49 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  batchGetAgentEnforcedPolicy: {
+    iam: {
+      actions: ["workspaces:BatchGetAgentEnforcedPolicy"],
+      resources: {
+        "workspaces:BatchGetAgentEnforcedPolicy": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:agent-enforced-policy/${AgentEnforcedPolicyId}",
+        ],
+      },
+    },
+  },
+  batchGetAgentRuntime: { iam: { actions: ["workspaces:BatchGetAgentRuntime"] } },
+  batchGetAgenticConnector: { iam: { actions: ["workspaces:BatchGetAgenticConnector"] } },
+  batchGetAgenticContextMetadata: {
+    iam: {
+      actions: ["workspaces:BatchGetAgenticContextMetadata"],
+      resources: {
+        "workspaces:BatchGetAgenticContextMetadata": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticcontext/${AgenticContextId}",
+        ],
+      },
+    },
+  },
+  batchGetAgenticPersonaConfiguration: {
+    iam: {
+      actions: ["workspaces:BatchGetAgenticPersonaConfiguration"],
+      resources: {
+        "workspaces:BatchGetAgenticPersonaConfiguration": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticpersonaconfiguration/${AgenticPersonaConfigurationId}",
+        ],
+      },
+    },
+  },
+  batchGetModel: { iam: { actions: ["workspaces:BatchGetModel"] } },
+  batchGetWorkspaceEnforcedPolicy: {
+    iam: {
+      actions: ["workspaces:BatchGetWorkspaceEnforcedPolicy"],
+      resources: {
+        "workspaces:BatchGetWorkspaceEnforcedPolicy": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace-enforced-policy/${WorkspaceEnforcedPolicyId}",
+        ],
+      },
+    },
+  },
   copyWorkspaceImage: {
     iam: {
       actions: [
@@ -61,11 +158,93 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "workspaces:CopyWorkspaceImage": [
           "arn:${Partition}:workspaces:${Region}:${Account}:workspaceimage/${ImageId}",
         ],
+        "workspaces:CreateTags": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:agent-enforced-policy/${AgentEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticcontext/${AgenticContextId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticpersonaconfiguration/${AgenticPersonaConfigurationId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:connectionalias/${ConnectionAliasId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:directory/${DirectoryId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacebundle/${BundleId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace-enforced-policy/${WorkspaceEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace/${WorkspaceId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceimage/${ImageId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceipgroup/${GroupId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacespool/${PoolId}",
+        ],
       },
       conditional: { "workspaces:CreateTags": "Tags" },
     },
   },
   createAccountLinkInvitation: { iam: { actions: ["workspaces:CreateAccountLinkInvitation"] } },
+  createAgentEnforcedPolicy: {
+    iam: {
+      actions: ["workspaces:CreateAgentEnforcedPolicy", "workspaces:CreateTags"],
+      resources: {
+        "workspaces:CreateAgentEnforcedPolicy": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:agent-enforced-policy/${AgentEnforcedPolicyId}",
+        ],
+        "workspaces:CreateTags": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:agent-enforced-policy/${AgentEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticcontext/${AgenticContextId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticpersonaconfiguration/${AgenticPersonaConfigurationId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:connectionalias/${ConnectionAliasId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:directory/${DirectoryId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacebundle/${BundleId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace-enforced-policy/${WorkspaceEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace/${WorkspaceId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceimage/${ImageId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceipgroup/${GroupId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacespool/${PoolId}",
+        ],
+      },
+      conditional: { "workspaces:CreateTags": "Tags" },
+    },
+  },
+  createAgenticContext: {
+    iam: {
+      actions: ["workspaces:CreateAgenticContext", "workspaces:CreateTags"],
+      resources: {
+        "workspaces:CreateAgenticContext": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticcontext/${AgenticContextId}",
+        ],
+        "workspaces:CreateTags": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:agent-enforced-policy/${AgentEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticcontext/${AgenticContextId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticpersonaconfiguration/${AgenticPersonaConfigurationId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:connectionalias/${ConnectionAliasId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:directory/${DirectoryId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacebundle/${BundleId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace-enforced-policy/${WorkspaceEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace/${WorkspaceId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceimage/${ImageId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceipgroup/${GroupId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacespool/${PoolId}",
+        ],
+      },
+      conditional: { "workspaces:CreateTags": "Tags" },
+    },
+  },
+  createAgenticPersonaConfiguration: {
+    iam: {
+      actions: ["workspaces:CreateAgenticPersonaConfiguration", "workspaces:CreateTags"],
+      resources: {
+        "workspaces:CreateTags": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:agent-enforced-policy/${AgentEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticcontext/${AgenticContextId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticpersonaconfiguration/${AgenticPersonaConfigurationId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:connectionalias/${ConnectionAliasId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:directory/${DirectoryId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacebundle/${BundleId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace-enforced-policy/${WorkspaceEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace/${WorkspaceId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceimage/${ImageId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceipgroup/${GroupId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacespool/${PoolId}",
+        ],
+      },
+      conditional: { "workspaces:CreateTags": "Tags" },
+    },
+  },
   createConnectClientAddIn: {
     iam: {
       actions: ["workspaces:CreateConnectClientAddIn"],
@@ -79,12 +258,42 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   createConnectionAlias: {
     iam: {
       actions: ["workspaces:CreateConnectionAlias", "workspaces:CreateTags"],
+      resources: {
+        "workspaces:CreateTags": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:agent-enforced-policy/${AgentEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticcontext/${AgenticContextId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticpersonaconfiguration/${AgenticPersonaConfigurationId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:connectionalias/${ConnectionAliasId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:directory/${DirectoryId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacebundle/${BundleId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace-enforced-policy/${WorkspaceEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace/${WorkspaceId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceimage/${ImageId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceipgroup/${GroupId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacespool/${PoolId}",
+        ],
+      },
       conditional: { "workspaces:CreateTags": "Tags" },
     },
   },
   createIpGroup: {
     iam: {
       actions: ["workspaces:CreateIpGroup", "workspaces:CreateTags"],
+      resources: {
+        "workspaces:CreateTags": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:agent-enforced-policy/${AgentEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticcontext/${AgenticContextId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticpersonaconfiguration/${AgenticPersonaConfigurationId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:connectionalias/${ConnectionAliasId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:directory/${DirectoryId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacebundle/${BundleId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace-enforced-policy/${WorkspaceEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace/${WorkspaceId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceimage/${ImageId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceipgroup/${GroupId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacespool/${PoolId}",
+        ],
+      },
       conditional: { "workspaces:CreateTags": "Tags" },
     },
   },
@@ -100,14 +309,59 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
           "arn:${Partition}:workspaces:${Region}:${Account}:directory/${DirectoryId}",
           "arn:${Partition}:workspaces:${Region}:${Account}:workspace/${WorkspaceId}",
         ],
+        "workspaces:CreateTags": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:agent-enforced-policy/${AgentEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticcontext/${AgenticContextId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticpersonaconfiguration/${AgenticPersonaConfigurationId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:connectionalias/${ConnectionAliasId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:directory/${DirectoryId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacebundle/${BundleId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace-enforced-policy/${WorkspaceEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace/${WorkspaceId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceimage/${ImageId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceipgroup/${GroupId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacespool/${PoolId}",
+        ],
       },
     },
   },
-  createTags: { iam: { actions: ["workspaces:CreateTags"] } },
+  createTags: {
+    iam: {
+      actions: ["workspaces:CreateTags"],
+      resources: {
+        "workspaces:CreateTags": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:agent-enforced-policy/${AgentEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticcontext/${AgenticContextId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticpersonaconfiguration/${AgenticPersonaConfigurationId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:connectionalias/${ConnectionAliasId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:directory/${DirectoryId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacebundle/${BundleId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace-enforced-policy/${WorkspaceEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace/${WorkspaceId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceimage/${ImageId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceipgroup/${GroupId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacespool/${PoolId}",
+        ],
+      },
+    },
+  },
   createUpdatedWorkspaceImage: {
     iam: {
       actions: ["workspaces:CreateTags", "workspaces:CreateUpdatedWorkspaceImage"],
       resources: {
+        "workspaces:CreateTags": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:agent-enforced-policy/${AgentEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticcontext/${AgenticContextId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticpersonaconfiguration/${AgenticPersonaConfigurationId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:connectionalias/${ConnectionAliasId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:directory/${DirectoryId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacebundle/${BundleId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace-enforced-policy/${WorkspaceEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace/${WorkspaceId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceimage/${ImageId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceipgroup/${GroupId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacespool/${PoolId}",
+        ],
         "workspaces:CreateUpdatedWorkspaceImage": [
           "arn:${Partition}:workspaces:${Region}:${Account}:workspaceimage/${ImageId}",
         ],
@@ -119,9 +373,46 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     iam: {
       actions: ["workspaces:CreateTags", "workspaces:CreateWorkspaceBundle"],
       resources: {
+        "workspaces:CreateTags": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:agent-enforced-policy/${AgentEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticcontext/${AgenticContextId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticpersonaconfiguration/${AgenticPersonaConfigurationId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:connectionalias/${ConnectionAliasId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:directory/${DirectoryId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacebundle/${BundleId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace-enforced-policy/${WorkspaceEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace/${WorkspaceId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceimage/${ImageId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceipgroup/${GroupId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacespool/${PoolId}",
+        ],
         "workspaces:CreateWorkspaceBundle": [
           "arn:${Partition}:workspaces:${Region}:${Account}:workspacebundle/${BundleId}",
           "arn:${Partition}:workspaces:${Region}:${Account}:workspaceimage/${ImageId}",
+        ],
+      },
+      conditional: { "workspaces:CreateTags": "Tags" },
+    },
+  },
+  createWorkspaceEnforcedPolicy: {
+    iam: {
+      actions: ["workspaces:CreateTags", "workspaces:CreateWorkspaceEnforcedPolicy"],
+      resources: {
+        "workspaces:CreateTags": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:agent-enforced-policy/${AgentEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticcontext/${AgenticContextId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticpersonaconfiguration/${AgenticPersonaConfigurationId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:connectionalias/${ConnectionAliasId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:directory/${DirectoryId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacebundle/${BundleId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace-enforced-policy/${WorkspaceEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace/${WorkspaceId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceimage/${ImageId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceipgroup/${GroupId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacespool/${PoolId}",
+        ],
+        "workspaces:CreateWorkspaceEnforcedPolicy": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace-enforced-policy/${WorkspaceEnforcedPolicyId}",
         ],
       },
       conditional: { "workspaces:CreateTags": "Tags" },
@@ -131,6 +422,19 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     iam: {
       actions: ["workspaces:CreateTags", "workspaces:CreateWorkspaceImage"],
       resources: {
+        "workspaces:CreateTags": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:agent-enforced-policy/${AgentEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticcontext/${AgenticContextId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticpersonaconfiguration/${AgenticPersonaConfigurationId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:connectionalias/${ConnectionAliasId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:directory/${DirectoryId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacebundle/${BundleId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace-enforced-policy/${WorkspaceEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace/${WorkspaceId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceimage/${ImageId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceipgroup/${GroupId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacespool/${PoolId}",
+        ],
         "workspaces:CreateWorkspaceImage": [
           "arn:${Partition}:workspaces:${Region}:${Account}:workspace/${WorkspaceId}",
           "arn:${Partition}:workspaces:${Region}:${Account}:workspaceimage/${ImageId}",
@@ -143,10 +447,18 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     iam: {
       actions: ["workspaces:CreateTags", "workspaces:CreateWorkspaces"],
       resources: {
-        "workspaces:CreateWorkspaces": [
+        "workspaces:CreateTags": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:agent-enforced-policy/${AgentEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticcontext/${AgenticContextId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticpersonaconfiguration/${AgenticPersonaConfigurationId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:connectionalias/${ConnectionAliasId}",
           "arn:${Partition}:workspaces:${Region}:${Account}:directory/${DirectoryId}",
           "arn:${Partition}:workspaces:${Region}:${Account}:workspacebundle/${BundleId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace-enforced-policy/${WorkspaceEnforcedPolicyId}",
           "arn:${Partition}:workspaces:${Region}:${Account}:workspace/${WorkspaceId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceimage/${ImageId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceipgroup/${GroupId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacespool/${PoolId}",
         ],
       },
     },
@@ -155,6 +467,19 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     iam: {
       actions: ["workspaces:CreateTags", "workspaces:CreateWorkspacesPool"],
       resources: {
+        "workspaces:CreateTags": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:agent-enforced-policy/${AgentEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticcontext/${AgenticContextId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticpersonaconfiguration/${AgenticPersonaConfigurationId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:connectionalias/${ConnectionAliasId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:directory/${DirectoryId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacebundle/${BundleId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace-enforced-policy/${WorkspaceEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace/${WorkspaceId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceimage/${ImageId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceipgroup/${GroupId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacespool/${PoolId}",
+        ],
         "workspaces:CreateWorkspacesPool": [
           "arn:${Partition}:workspaces:${Region}:${Account}:directory/${DirectoryId}",
           "arn:${Partition}:workspaces:${Region}:${Account}:workspacebundle/${BundleId}",
@@ -165,6 +490,36 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   deleteAccountLinkInvitation: { iam: { actions: ["workspaces:DeleteAccountLinkInvitation"] } },
+  deleteAgentEnforcedPolicy: {
+    iam: {
+      actions: ["workspaces:DeleteAgentEnforcedPolicy"],
+      resources: {
+        "workspaces:DeleteAgentEnforcedPolicy": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:agent-enforced-policy/${AgentEnforcedPolicyId}",
+        ],
+      },
+    },
+  },
+  deleteAgenticContext: {
+    iam: {
+      actions: ["workspaces:DeleteAgenticContext"],
+      resources: {
+        "workspaces:DeleteAgenticContext": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticcontext/${AgenticContextId}",
+        ],
+      },
+    },
+  },
+  deleteAgenticPersonaConfiguration: {
+    iam: {
+      actions: ["workspaces:DeleteAgenticPersonaConfiguration"],
+      resources: {
+        "workspaces:DeleteAgenticPersonaConfiguration": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticpersonaconfiguration/${AgenticPersonaConfigurationId}",
+        ],
+      },
+    },
+  },
   deleteClientBranding: {
     iam: {
       actions: ["workspaces:DeleteClientBranding"],
@@ -205,13 +560,42 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
-  deleteTags: { iam: { actions: ["workspaces:DeleteTags"] } },
+  deleteTags: {
+    iam: {
+      actions: ["workspaces:DeleteTags"],
+      resources: {
+        "workspaces:DeleteTags": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:agent-enforced-policy/${AgentEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticcontext/${AgenticContextId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticpersonaconfiguration/${AgenticPersonaConfigurationId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:connectionalias/${ConnectionAliasId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:directory/${DirectoryId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacebundle/${BundleId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace-enforced-policy/${WorkspaceEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace/${WorkspaceId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceimage/${ImageId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceipgroup/${GroupId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacespool/${PoolId}",
+        ],
+      },
+    },
+  },
   deleteWorkspaceBundle: {
     iam: {
       actions: ["workspaces:DeleteWorkspaceBundle"],
       resources: {
         "workspaces:DeleteWorkspaceBundle": [
           "arn:${Partition}:workspaces:${Region}:${Account}:workspacebundle/${BundleId}",
+        ],
+      },
+    },
+  },
+  deleteWorkspaceEnforcedPolicy: {
+    iam: {
+      actions: ["workspaces:DeleteWorkspaceEnforcedPolicy"],
+      resources: {
+        "workspaces:DeleteWorkspaceEnforcedPolicy": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace-enforced-policy/${WorkspaceEnforcedPolicyId}",
         ],
       },
     },
@@ -333,7 +717,26 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
-  describeTags: { iam: { actions: ["workspaces:DescribeTags"] } },
+  describeTags: {
+    iam: {
+      actions: ["workspaces:DescribeTags"],
+      resources: {
+        "workspaces:DescribeTags": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:agent-enforced-policy/${AgentEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticcontext/${AgenticContextId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticpersonaconfiguration/${AgenticPersonaConfigurationId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:connectionalias/${ConnectionAliasId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:directory/${DirectoryId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacebundle/${BundleId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace-enforced-policy/${WorkspaceEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace/${WorkspaceId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceimage/${ImageId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceipgroup/${GroupId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacespool/${PoolId}",
+        ],
+      },
+    },
+  },
   describeWorkspaceAssociations: {
     iam: {
       actions: ["workspaces:DescribeWorkspaceAssociations"],
@@ -382,6 +785,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   describeWorkspacesPools: { iam: { actions: ["workspaces:DescribeWorkspacesPools"] } },
+  disassociateAccountModels: { iam: { actions: ["workspaces:DisassociateAccountModels"] } },
   disassociateConnectionAlias: {
     iam: {
       actions: ["workspaces:DisassociateConnectionAlias"],
@@ -403,6 +807,27 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  disassociateWorkspaceAgenticConnectors: {
+    iam: {
+      actions: ["workspaces:DisassociateWorkspaceAgenticConnectors"],
+      resources: {
+        "workspaces:DisassociateWorkspaceAgenticConnectors": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace/${WorkspaceId}",
+        ],
+      },
+    },
+  },
+  disassociateWorkspaceAgenticContexts: {
+    iam: {
+      actions: ["workspaces:DisassociateWorkspaceAgenticContexts"],
+      resources: {
+        "workspaces:DisassociateWorkspaceAgenticContexts": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticcontext/${AgenticContextId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace/${WorkspaceId}",
+        ],
+      },
+    },
+  },
   disassociateWorkspaceApplication: {
     iam: {
       actions: ["workspaces:DisassociateWorkspaceApplication"],
@@ -414,7 +839,38 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  disassociateWorkspaceModels: {
+    iam: {
+      actions: ["workspaces:DisassociateWorkspaceModels"],
+      resources: {
+        "workspaces:DisassociateWorkspaceModels": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace/${WorkspaceId}",
+        ],
+      },
+    },
+  },
   getAccountLink: { iam: { actions: ["workspaces:GetAccountLink"] } },
+  getAgenticAccountSetup: { iam: { actions: ["workspaces:GetAgenticAccountSetup"] } },
+  getAgenticContext: {
+    iam: {
+      actions: ["workspaces:GetAgenticContext"],
+      resources: {
+        "workspaces:GetAgenticContext": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticcontext/${AgenticContextId}",
+        ],
+      },
+    },
+  },
+  getAgenticWorkspaceConfiguration: {
+    iam: {
+      actions: ["workspaces:GetAgenticWorkspaceConfiguration"],
+      resources: {
+        "workspaces:GetAgenticWorkspaceConfiguration": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace/${WorkspaceId}",
+        ],
+      },
+    },
+  },
   importClientBranding: {
     iam: {
       actions: ["workspaces:ImportClientBranding"],
@@ -428,19 +884,58 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   importCustomWorkspaceImage: {
     iam: {
       actions: ["workspaces:CreateTags", "workspaces:ImportCustomWorkspaceImage"],
+      resources: {
+        "workspaces:CreateTags": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:agent-enforced-policy/${AgentEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticcontext/${AgenticContextId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticpersonaconfiguration/${AgenticPersonaConfigurationId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:connectionalias/${ConnectionAliasId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:directory/${DirectoryId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacebundle/${BundleId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace-enforced-policy/${WorkspaceEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace/${WorkspaceId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceimage/${ImageId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceipgroup/${GroupId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacespool/${PoolId}",
+        ],
+      },
       conditional: { "workspaces:CreateTags": "Tags" },
     },
   },
   importWorkspaceImage: {
     iam: {
       actions: ["workspaces:CreateTags", "workspaces:ImportWorkspaceImage"],
+      resources: {
+        "workspaces:CreateTags": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:agent-enforced-policy/${AgentEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticcontext/${AgenticContextId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticpersonaconfiguration/${AgenticPersonaConfigurationId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:connectionalias/${ConnectionAliasId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:directory/${DirectoryId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacebundle/${BundleId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace-enforced-policy/${WorkspaceEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace/${WorkspaceId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceimage/${ImageId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceipgroup/${GroupId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacespool/${PoolId}",
+        ],
+      },
       conditional: { "workspaces:CreateTags": "Tags" },
     },
   },
   listAccountLinks: { iam: { actions: ["workspaces:ListAccountLinks"] } },
+  listAccountModels: { iam: { actions: ["workspaces:ListAccountModels"] } },
+  listAgentEnforcedPolicies: { iam: { actions: ["workspaces:ListAgentEnforcedPolicies"] } },
+  listAgenticConnectors: { iam: { actions: ["workspaces:ListAgenticConnectors"] } },
+  listAgenticContexts: { iam: { actions: ["workspaces:ListAgenticContexts"] } },
+  listAgenticPersonaConfigurations: {
+    iam: { actions: ["workspaces:ListAgenticPersonaConfigurations"] },
+  },
   listAvailableManagementCidrRanges: {
     iam: { actions: ["workspaces:ListAvailableManagementCidrRanges"] },
   },
+  listSupportedModels: { iam: { actions: ["workspaces:ListSupportedModels"] } },
+  listWorkspaceEnforcedPolicies: { iam: { actions: ["workspaces:ListWorkspaceEnforcedPolicies"] } },
   migrateWorkspace: {
     iam: {
       actions: ["workspaces:MigrateWorkspace"],
@@ -579,6 +1074,19 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     iam: {
       actions: ["workspaces:CreateTags", "workspaces:RegisterWorkspaceDirectory"],
       resources: {
+        "workspaces:CreateTags": [
+          "arn:${Partition}:workspaces:${Region}:${Account}:agent-enforced-policy/${AgentEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticcontext/${AgenticContextId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:agenticpersonaconfiguration/${AgenticPersonaConfigurationId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:connectionalias/${ConnectionAliasId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:directory/${DirectoryId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacebundle/${BundleId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace-enforced-policy/${WorkspaceEnforcedPolicyId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspace/${WorkspaceId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceimage/${ImageId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspaceipgroup/${GroupId}",
+          "arn:${Partition}:workspaces:${Region}:${Account}:workspacespool/${PoolId}",
+        ],
         "workspaces:RegisterWorkspaceDirectory": [
           "arn:${Partition}:workspaces:${Region}:${Account}:directory/${DirectoryId}",
         ],
@@ -610,6 +1118,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  startAgenticAccountSetup: { iam: { actions: ["workspaces:StartAgenticAccountSetup"] } },
   startWorkspaces: {
     iam: {
       actions: ["workspaces:StartWorkspaces"],
@@ -672,6 +1181,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   terminateWorkspacesPoolSession: {
     iam: { actions: ["workspaces:TerminateWorkspacesPoolSession"] },
+  },
+  updateAgenticConnectorActivationStatus: {
+    iam: { actions: ["workspaces:UpdateAgenticConnectorActivationStatus"] },
   },
   updateConnectClientAddIn: {
     iam: {

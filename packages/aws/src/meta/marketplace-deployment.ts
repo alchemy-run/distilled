@@ -3,6 +3,36 @@ import type { OperationMeta } from "@distilled.cloud/core/api";
 
 /** What each operation needs, as data: no SDK code is loaded with it. */
 export const operations: { readonly [operation: string]: OperationMeta } = {
+  getDeploymentConfiguration: {
+    iam: {
+      actions: ["aws-marketplace:GetDeploymentConfiguration"],
+      resources: {
+        "aws-marketplace:GetDeploymentConfiguration": [
+          "arn:${Partition}:aws-marketplace:${Region}:${Account}:DeploymentConfiguration:catalogs/${CatalogName}/products/${ProductId}/delivery-options/${DeliveryOptionType}",
+        ],
+      },
+    },
+  },
+  getDeploymentConfigurationJob: {
+    iam: {
+      actions: ["aws-marketplace:GetDeploymentConfigurationJob"],
+      resources: {
+        "aws-marketplace:GetDeploymentConfigurationJob": [
+          "arn:${Partition}:aws-marketplace:${Region}:${Account}:DeploymentConfiguration:catalogs/${CatalogName}/products/${ProductId}/delivery-options/${DeliveryOptionType}",
+        ],
+      },
+    },
+  },
+  listDeploymentConfigurationJobs: {
+    iam: {
+      actions: ["aws-marketplace:ListDeploymentConfigurationJobs"],
+      resources: {
+        "aws-marketplace:ListDeploymentConfigurationJobs": [
+          "arn:${Partition}:aws-marketplace:${Region}:${Account}:DeploymentConfiguration:catalogs/${CatalogName}/products/${ProductId}/delivery-options/${DeliveryOptionType}",
+        ],
+      },
+    },
+  },
   listTagsForResource: { iam: { actions: ["aws-marketplace:ListTagsForResource"] } },
   putDeploymentParameter: {
     iam: {
@@ -13,6 +43,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         ],
       },
       conditional: { "aws-marketplace:TagResource": "tags" },
+    },
+  },
+  startDeploymentConfigurationJob: {
+    iam: {
+      actions: ["aws-marketplace:StartDeploymentConfigurationJob"],
+      resources: {
+        "aws-marketplace:StartDeploymentConfigurationJob": [
+          "arn:${Partition}:aws-marketplace:${Region}:${Account}:DeploymentConfiguration:catalogs/${CatalogName}/products/${ProductId}/delivery-options/${DeliveryOptionType}",
+        ],
+      },
     },
   },
   tagResource: {

@@ -651,7 +651,13 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   putIndexPolicy: { iam: { actions: ["logs:PutIndexPolicy"] } },
-  putIntegration: { iam: { actions: ["logs:PutIntegration"] } },
+  putIntegration: {
+    iam: {
+      actions: ["iam:PassRole", "logs:PutIntegration"],
+      resources: { "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"] },
+      conditional: { "iam:PassRole": "a role the request names" },
+    },
+  },
   putLogEvents: {
     iam: {
       actions: ["logs:PutLogEvents"],
@@ -738,6 +744,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "logs:DescribeLogGroups",
         "logs:DescribeQueryDefinitions",
         "logs:FilterLogEvents",
+        "iam:PassRole",
         "logs:StartQuery",
         "logs:Unmask",
       ],
@@ -745,9 +752,11 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "logs:FilterLogEvents": [
           "arn:${Partition}:logs:${Region}:${Account}:log-group:${LogGroupName}",
         ],
+        "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
         "logs:StartQuery": ["arn:${Partition}:logs:${Region}:${Account}:log-group:${LogGroupName}"],
         "logs:Unmask": ["arn:${Partition}:logs:${Region}:${Account}:log-group:${LogGroupName}"],
       },
+      conditional: { "iam:PassRole": "a role the request names" },
     },
   },
   stopQuery: {

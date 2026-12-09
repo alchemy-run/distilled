@@ -52,8 +52,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   createWebACL: {
     iam: {
-      actions: ["wafv2:CreateWebACL", "wafv2:TagResource"],
-      conditional: { "wafv2:TagResource": "Tags" },
+      actions: ["wafv2:CreateWebACL", "iam:PassRole", "wafv2:TagResource"],
+      resources: { "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"] },
+      conditional: { "iam:PassRole": "a role the request names", "wafv2:TagResource": "Tags" },
     },
   },
   deleteAPIKey: { iam: { actions: ["wafv2:DeleteAPIKey"] } },
@@ -149,6 +150,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   generateMobileSdkReleaseUrl: { iam: { actions: ["wafv2:GenerateMobileSdkReleaseUrl"] } },
   getDecryptedAPIKey: { iam: { actions: ["wafv2:GetDecryptedAPIKey"] } },
+  getEvent: {
+    iam: {
+      actions: ["wafv2:GetEvent"],
+      resources: {
+        "wafv2:GetEvent": [
+          "arn:${Partition}:wafv2:${Region}:${Account}:${Scope}/webacl/${Name}/${Id}",
+        ],
+      },
+    },
+  },
+  getEventActor: { iam: { actions: ["wafv2:GetEventActor"] } },
   getIPSet: {
     iam: {
       actions: ["wafv2:GetIPSet"],
@@ -272,6 +284,18 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     iam: { actions: ["wafv2:ListAvailableManagedRuleGroupVersions"] },
   },
   listAvailableManagedRuleGroups: { iam: { actions: ["wafv2:ListAvailableManagedRuleGroups"] } },
+  listEventActors: { iam: { actions: ["wafv2:ListEventActors"] } },
+  listEvents: { iam: { actions: ["wafv2:ListEvents"] } },
+  listEventsByWebACL: {
+    iam: {
+      actions: ["wafv2:ListEventsByWebACL"],
+      resources: {
+        "wafv2:ListEventsByWebACL": [
+          "arn:${Partition}:wafv2:${Region}:${Account}:${Scope}/webacl/${Name}/${Id}",
+        ],
+      },
+    },
+  },
   listIPSets: { iam: { actions: ["wafv2:ListIPSets"] } },
   listLoggingConfigurations: { iam: { actions: ["wafv2:ListLoggingConfigurations"] } },
   listManagedRuleSets: { iam: { actions: ["wafv2:ListManagedRuleSets"] } },
@@ -354,5 +378,11 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   updateRuleGroup: { iam: { actions: ["wafv2:UpdateRuleGroup"] } },
-  updateWebACL: { iam: { actions: ["wafv2:UpdateWebACL"] } },
+  updateWebACL: {
+    iam: {
+      actions: ["iam:PassRole", "wafv2:UpdateWebACL"],
+      resources: { "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"] },
+      conditional: { "iam:PassRole": "a role the request names" },
+    },
+  },
 };

@@ -63,6 +63,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  listListingAttributes: {
+    iam: {
+      actions: ["aws-marketplace:ListListingAttributes"],
+      resources: {
+        "aws-marketplace:ListListingAttributes": [
+          "arn:${Partition}:aws-marketplace:::catalog/${CatalogName}/listing/${ListingId}",
+        ],
+      },
+    },
+  },
   listPurchaseOptions: {
     iam: {
       actions: ["aws-marketplace:ListPrivateListings", "aws-marketplace:ListPurchaseOptions"],

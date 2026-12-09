@@ -34,6 +34,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "route53:ChangeTagsForResource": [
           "arn:${Partition}:route53:::healthcheck/${Id}",
+          "arn:${Partition}:route53:::healthchecksource/${Id}",
           "arn:${Partition}:route53:::hostedzone/${Id}",
         ],
       },
@@ -41,6 +42,19 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   createCidrCollection: { iam: { actions: ["route53:CreateCidrCollection"] } },
   createHealthCheck: { iam: { actions: ["route53:CreateHealthCheck"] } },
+  createHealthCheckSource: {
+    iam: {
+      actions: ["route53:ChangeTagsForResource", "route53:CreateHealthCheckSource"],
+      resources: {
+        "route53:ChangeTagsForResource": [
+          "arn:${Partition}:route53:::healthcheck/${Id}",
+          "arn:${Partition}:route53:::healthchecksource/${Id}",
+          "arn:${Partition}:route53:::hostedzone/${Id}",
+        ],
+        "route53:CreateHealthCheckSource": ["arn:${Partition}:route53:::healthchecksource/${Id}"],
+      },
+    },
+  },
   createHostedZone: { iam: { actions: ["route53:CreateHostedZone"] } },
   createKeySigningKey: {
     iam: {
@@ -53,6 +67,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["route53:CreateQueryLoggingConfig"],
       resources: {
         "route53:CreateQueryLoggingConfig": ["arn:${Partition}:route53:::hostedzone/${Id}"],
+      },
+    },
+  },
+  createResourceRecordSetProtections: {
+    iam: {
+      actions: ["route53:CreateResourceRecordSetProtections"],
+      resources: {
+        "route53:CreateResourceRecordSetProtections": [
+          "arn:${Partition}:route53:::hostedzone/${Id}",
+        ],
       },
     },
   },
@@ -109,6 +133,14 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: { "route53:DeleteHealthCheck": ["arn:${Partition}:route53:::healthcheck/${Id}"] },
     },
   },
+  deleteHealthCheckSource: {
+    iam: {
+      actions: ["route53:DeleteHealthCheckSource"],
+      resources: {
+        "route53:DeleteHealthCheckSource": ["arn:${Partition}:route53:::healthchecksource/${Id}"],
+      },
+    },
+  },
   deleteHostedZone: {
     iam: {
       actions: ["route53:DeleteHostedZone"],
@@ -126,6 +158,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["route53:DeleteQueryLoggingConfig"],
       resources: {
         "route53:DeleteQueryLoggingConfig": ["arn:${Partition}:route53:::queryloggingconfig/${Id}"],
+      },
+    },
+  },
+  deleteResourceRecordSetProtections: {
+    iam: {
+      actions: ["route53:DeleteResourceRecordSetProtections"],
+      resources: {
+        "route53:DeleteResourceRecordSetProtections": [
+          "arn:${Partition}:route53:::hostedzone/${Id}",
+        ],
       },
     },
   },
@@ -212,6 +254,14 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  getHealthCheckSource: {
+    iam: {
+      actions: ["route53:GetHealthCheckSource"],
+      resources: {
+        "route53:GetHealthCheckSource": ["arn:${Partition}:route53:::healthchecksource/${Id}"],
+      },
+    },
+  },
   getHealthCheckStatus: {
     iam: {
       actions: ["route53:GetHealthCheckStatus"],
@@ -224,6 +274,15 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     iam: {
       actions: ["route53:GetHostedZone"],
       resources: { "route53:GetHostedZone": ["arn:${Partition}:route53:::hostedzone/${Id}"] },
+    },
+  },
+  getHostedZoneChangeBatch: {
+    iam: {
+      actions: ["route53:GetHostedZoneChangeBatch", "route53:ListResourceRecordSets"],
+      resources: {
+        "route53:GetHostedZoneChangeBatch": ["arn:${Partition}:route53:::hostedzone/${Id}"],
+        "route53:ListResourceRecordSets": ["arn:${Partition}:route53:::hostedzone/${Id}"],
+      },
     },
   },
   getHostedZoneCount: { iam: { actions: ["route53:GetHostedZoneCount"] } },
@@ -290,11 +349,45 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   listGeoLocations: { iam: { actions: ["route53:ListGeoLocations"] } },
+  listHealthCheckSources: { iam: { actions: ["route53:ListHealthCheckSources"] } },
   listHealthChecks: { iam: { actions: ["route53:ListHealthChecks"] } },
+  listHealthChecksBySource: {
+    iam: {
+      actions: ["route53:ListHealthChecksBySource"],
+      resources: {
+        "route53:ListHealthChecksBySource": ["arn:${Partition}:route53:::healthchecksource/${Id}"],
+      },
+    },
+  },
+  listHostedZoneChangeBatches: {
+    iam: {
+      actions: ["route53:ListHostedZoneChangeBatches"],
+      resources: {
+        "route53:ListHostedZoneChangeBatches": ["arn:${Partition}:route53:::hostedzone/${Id}"],
+      },
+    },
+  },
   listHostedZones: { iam: { actions: ["route53:ListHostedZones"] } },
   listHostedZonesByName: { iam: { actions: ["route53:ListHostedZonesByName"] } },
   listHostedZonesByVPC: { iam: { actions: ["route53:ListHostedZonesByVPC", "ec2:DescribeVpcs"] } },
   listQueryLoggingConfigs: { iam: { actions: ["route53:ListQueryLoggingConfigs"] } },
+  listResourceRecordSetChanges: {
+    iam: {
+      actions: ["route53:GetHostedZoneChangeBatch", "route53:ListResourceRecordSets"],
+      resources: {
+        "route53:GetHostedZoneChangeBatch": ["arn:${Partition}:route53:::hostedzone/${Id}"],
+        "route53:ListResourceRecordSets": ["arn:${Partition}:route53:::hostedzone/${Id}"],
+      },
+    },
+  },
+  listResourceRecordSetProtections: {
+    iam: {
+      actions: ["route53:ListResourceRecordSetProtections"],
+      resources: {
+        "route53:ListResourceRecordSetProtections": ["arn:${Partition}:route53:::hostedzone/${Id}"],
+      },
+    },
+  },
   listResourceRecordSets: {
     iam: {
       actions: ["route53:ListResourceRecordSets"],
@@ -364,6 +457,14 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["route53:UpdateHostedZoneFeatures"],
       resources: {
         "route53:UpdateHostedZoneFeatures": ["arn:${Partition}:route53:::hostedzone/${Id}"],
+      },
+    },
+  },
+  updateHostedZoneTier: {
+    iam: {
+      actions: ["route53:UpdateHostedZoneTier"],
+      resources: {
+        "route53:UpdateHostedZoneTier": ["arn:${Partition}:route53:::hostedzone/${Id}"],
       },
     },
   },

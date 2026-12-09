@@ -215,13 +215,8 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   importModelVersion: {
     iam: {
-      actions: [
-        "lookoutequipment:ImportModelVersion",
-        "iam:PassRole",
-        "lookoutequipment:TagResource",
-      ],
-      resources: { "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"] },
-      conditional: { "iam:PassRole": "RoleArn", "lookoutequipment:TagResource": "Tags" },
+      actions: ["lookoutequipment:ImportModelVersion", "lookoutequipment:TagResource"],
+      conditional: { "lookoutequipment:TagResource": "Tags" },
     },
   },
   listDataIngestionJobs: {

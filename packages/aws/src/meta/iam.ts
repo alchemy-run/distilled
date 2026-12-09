@@ -260,6 +260,55 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "iam:TagMFADevice": "Tags" },
     },
   },
+  createWorkloadIdentityProvider: {
+    iam: {
+      actions: ["iam:CreateWorkloadIdentityProvider", "iam:TagWorkloadIdentityProvider"],
+      resources: {
+        "iam:CreateWorkloadIdentityProvider": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-provider/${WorkloadIdentityProviderName}",
+        ],
+        "iam:TagWorkloadIdentityProvider": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-provider/${WorkloadIdentityProviderName}",
+        ],
+      },
+      conditional: { "iam:TagWorkloadIdentityProvider": "Tags" },
+    },
+  },
+  createWorkloadIdentityProviderOutboundSigner: {
+    iam: {
+      actions: ["iam:CreateWorkloadIdentityProviderOutboundSigner"],
+      resources: {
+        "iam:CreateWorkloadIdentityProviderOutboundSigner": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-provider/${WorkloadIdentityProviderName}",
+        ],
+      },
+    },
+  },
+  createWorkloadIdentityTemplate: {
+    iam: {
+      actions: [
+        "iam:AssociateWorkloadIdentityTemplate",
+        "iam:CreateWorkloadIdentityTemplate",
+        "iam:PutWorkloadIdentityTemplateAttestationPolicy",
+        "iam:TagWorkloadIdentityTemplate",
+      ],
+      resources: {
+        "iam:AssociateWorkloadIdentityTemplate": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-provider/${WorkloadIdentityProviderName}",
+        ],
+        "iam:CreateWorkloadIdentityTemplate": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-template/${WorkloadIdentityTemplateName}",
+        ],
+        "iam:PutWorkloadIdentityTemplateAttestationPolicy": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-template/${WorkloadIdentityTemplateName}",
+        ],
+        "iam:TagWorkloadIdentityTemplate": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-template/${WorkloadIdentityTemplateName}",
+        ],
+      },
+      conditional: { "iam:TagWorkloadIdentityTemplate": "Tags" },
+    },
+  },
   deactivateMFADevice: {
     iam: {
       actions: ["iam:DeactivateMFADevice"],
@@ -451,6 +500,59 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   deleteVirtualMFADevice: { iam: { actions: ["iam:DeleteVirtualMFADevice"] } },
+  deleteWorkloadIdentityProvider: {
+    iam: {
+      actions: ["iam:DeleteWorkloadIdentityProvider"],
+      resources: {
+        "iam:DeleteWorkloadIdentityProvider": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-provider/${WorkloadIdentityProviderName}",
+        ],
+      },
+    },
+  },
+  deleteWorkloadIdentityProviderOutboundSigner: {
+    iam: {
+      actions: ["iam:DeleteWorkloadIdentityProviderOutboundSigner"],
+      resources: {
+        "iam:DeleteWorkloadIdentityProviderOutboundSigner": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-provider/${WorkloadIdentityProviderName}",
+        ],
+      },
+    },
+  },
+  deleteWorkloadIdentityProviderResourcePolicy: {
+    iam: {
+      actions: ["iam:DeleteWorkloadIdentityProviderResourcePolicy"],
+      resources: {
+        "iam:DeleteWorkloadIdentityProviderResourcePolicy": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-provider/${WorkloadIdentityProviderName}",
+        ],
+      },
+    },
+  },
+  deleteWorkloadIdentityTemplate: {
+    iam: {
+      actions: ["iam:DeleteWorkloadIdentityTemplate", "iam:DisassociateWorkloadIdentityTemplate"],
+      resources: {
+        "iam:DeleteWorkloadIdentityTemplate": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-template/${WorkloadIdentityTemplateName}",
+        ],
+        "iam:DisassociateWorkloadIdentityTemplate": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-provider/${WorkloadIdentityProviderName}",
+        ],
+      },
+    },
+  },
+  deleteWorkloadIdentityTemplateAttestationPolicy: {
+    iam: {
+      actions: ["iam:DeleteWorkloadIdentityTemplateAttestationPolicy"],
+      resources: {
+        "iam:DeleteWorkloadIdentityTemplateAttestationPolicy": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-template/${WorkloadIdentityTemplateName}",
+        ],
+      },
+    },
+  },
   detachGroupPolicy: {
     iam: {
       actions: ["iam:DetachGroupPolicy"],
@@ -475,12 +577,25 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  disableOrganizationLevelResources: {
+    iam: { actions: ["iam:DisableOrganizationLevelResources"] },
+  },
   disableOrganizationsRootCredentialsManagement: {
     iam: { actions: ["iam:DisableOrganizationsRootCredentialsManagement"] },
   },
   disableOrganizationsRootSessions: { iam: { actions: ["iam:DisableOrganizationsRootSessions"] } },
   disableOutboundWebIdentityFederation: {
     iam: { actions: ["iam:DisableOutboundWebIdentityFederation"] },
+  },
+  disableWorkloadIdentityProviderOutboundSigner: {
+    iam: {
+      actions: ["iam:DisableWorkloadIdentityProviderOutboundSigner"],
+      resources: {
+        "iam:DisableWorkloadIdentityProviderOutboundSigner": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-provider/${WorkloadIdentityProviderName}",
+        ],
+      },
+    },
   },
   enableMFADevice: {
     iam: {
@@ -490,12 +605,23 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  enableOrganizationLevelResources: { iam: { actions: ["iam:EnableOrganizationLevelResources"] } },
   enableOrganizationsRootCredentialsManagement: {
     iam: { actions: ["iam:EnableOrganizationsRootCredentialsManagement"] },
   },
   enableOrganizationsRootSessions: { iam: { actions: ["iam:EnableOrganizationsRootSessions"] } },
   enableOutboundWebIdentityFederation: {
     iam: { actions: ["iam:EnableOutboundWebIdentityFederation"] },
+  },
+  enableWorkloadIdentityProviderOutboundSigner: {
+    iam: {
+      actions: ["iam:EnableWorkloadIdentityProviderOutboundSigner"],
+      resources: {
+        "iam:EnableWorkloadIdentityProviderOutboundSigner": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-provider/${WorkloadIdentityProviderName}",
+        ],
+      },
+    },
   },
   generateCredentialReport: { iam: { actions: ["iam:GenerateCredentialReport"] } },
   generateOrganizationsAccessReport: {
@@ -705,6 +831,56 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["iam:GetUserPolicy"],
       resources: {
         "iam:GetUserPolicy": ["arn:${Partition}:iam::${Account}:user/${UserNameWithPath}"],
+      },
+    },
+  },
+  getWorkloadIdentityProvider: {
+    iam: {
+      actions: ["iam:GetWorkloadIdentityProvider"],
+      resources: {
+        "iam:GetWorkloadIdentityProvider": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-provider/${WorkloadIdentityProviderName}",
+        ],
+      },
+    },
+  },
+  getWorkloadIdentityProviderDeletionStatus: {
+    iam: {
+      actions: ["iam:GetWorkloadIdentityProviderDeletionStatus"],
+      resources: {
+        "iam:GetWorkloadIdentityProviderDeletionStatus": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-provider/${WorkloadIdentityProviderName}",
+        ],
+      },
+    },
+  },
+  getWorkloadIdentityProviderResourcePolicy: {
+    iam: {
+      actions: ["iam:GetWorkloadIdentityProviderResourcePolicy"],
+      resources: {
+        "iam:GetWorkloadIdentityProviderResourcePolicy": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-provider/${WorkloadIdentityProviderName}",
+        ],
+      },
+    },
+  },
+  getWorkloadIdentityTemplate: {
+    iam: {
+      actions: ["iam:GetWorkloadIdentityTemplate"],
+      resources: {
+        "iam:GetWorkloadIdentityTemplate": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-template/${WorkloadIdentityTemplateName}",
+        ],
+      },
+    },
+  },
+  getWorkloadIdentityTemplateAttestationPolicy: {
+    iam: {
+      actions: ["iam:GetWorkloadIdentityTemplateAttestationPolicy"],
+      resources: {
+        "iam:GetWorkloadIdentityTemplateAttestationPolicy": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-template/${WorkloadIdentityTemplateName}",
+        ],
       },
     },
   },
@@ -931,6 +1107,47 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   listUsers: { iam: { actions: ["iam:ListUsers"] } },
   listVirtualMFADevices: { iam: { actions: ["iam:ListVirtualMFADevices"] } },
+  listWorkloadIdentityProviderOutboundSigners: {
+    iam: {
+      actions: ["iam:ListWorkloadIdentityProviderOutboundSigners"],
+      resources: {
+        "iam:ListWorkloadIdentityProviderOutboundSigners": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-provider/${WorkloadIdentityProviderName}",
+        ],
+      },
+    },
+  },
+  listWorkloadIdentityProviderTags: {
+    iam: {
+      actions: ["iam:ListWorkloadIdentityProviderTags"],
+      resources: {
+        "iam:ListWorkloadIdentityProviderTags": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-provider/${WorkloadIdentityProviderName}",
+        ],
+      },
+    },
+  },
+  listWorkloadIdentityProviders: { iam: { actions: ["iam:ListWorkloadIdentityProviders"] } },
+  listWorkloadIdentityTemplateTags: {
+    iam: {
+      actions: ["iam:ListWorkloadIdentityTemplateTags"],
+      resources: {
+        "iam:ListWorkloadIdentityTemplateTags": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-template/${WorkloadIdentityTemplateName}",
+        ],
+      },
+    },
+  },
+  listWorkloadIdentityTemplates: {
+    iam: {
+      actions: ["iam:ListWorkloadIdentityTemplates"],
+      resources: {
+        "iam:ListWorkloadIdentityTemplates": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-provider/${WorkloadIdentityProviderName}",
+        ],
+      },
+    },
+  },
   putAccountProperties: {
     iam: {
       actions: ["iam:CreateServiceLinkedRole", "iam:PutAccountProperties"],
@@ -982,6 +1199,26 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["iam:PutUserPolicy"],
       resources: {
         "iam:PutUserPolicy": ["arn:${Partition}:iam::${Account}:user/${UserNameWithPath}"],
+      },
+    },
+  },
+  putWorkloadIdentityProviderResourcePolicy: {
+    iam: {
+      actions: ["iam:PutWorkloadIdentityProviderResourcePolicy"],
+      resources: {
+        "iam:PutWorkloadIdentityProviderResourcePolicy": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-provider/${WorkloadIdentityProviderName}",
+        ],
+      },
+    },
+  },
+  putWorkloadIdentityTemplateAttestationPolicy: {
+    iam: {
+      actions: ["iam:PutWorkloadIdentityTemplateAttestationPolicy"],
+      resources: {
+        "iam:PutWorkloadIdentityTemplateAttestationPolicy": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-template/${WorkloadIdentityTemplateName}",
+        ],
       },
     },
   },
@@ -1134,6 +1371,26 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: { "iam:TagUser": ["arn:${Partition}:iam::${Account}:user/${UserNameWithPath}"] },
     },
   },
+  tagWorkloadIdentityProvider: {
+    iam: {
+      actions: ["iam:TagWorkloadIdentityProvider"],
+      resources: {
+        "iam:TagWorkloadIdentityProvider": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-provider/${WorkloadIdentityProviderName}",
+        ],
+      },
+    },
+  },
+  tagWorkloadIdentityTemplate: {
+    iam: {
+      actions: ["iam:TagWorkloadIdentityTemplate"],
+      resources: {
+        "iam:TagWorkloadIdentityTemplate": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-template/${WorkloadIdentityTemplateName}",
+        ],
+      },
+    },
+  },
   untagInstanceProfile: {
     iam: {
       actions: ["iam:UntagInstanceProfile"],
@@ -1202,6 +1459,26 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: { "iam:UntagUser": ["arn:${Partition}:iam::${Account}:user/${UserNameWithPath}"] },
     },
   },
+  untagWorkloadIdentityProvider: {
+    iam: {
+      actions: ["iam:UntagWorkloadIdentityProvider"],
+      resources: {
+        "iam:UntagWorkloadIdentityProvider": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-provider/${WorkloadIdentityProviderName}",
+        ],
+      },
+    },
+  },
+  untagWorkloadIdentityTemplate: {
+    iam: {
+      actions: ["iam:UntagWorkloadIdentityTemplate"],
+      resources: {
+        "iam:UntagWorkloadIdentityTemplate": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-template/${WorkloadIdentityTemplateName}",
+        ],
+      },
+    },
+  },
   updateAccessKey: {
     iam: {
       actions: ["iam:UpdateAccessKey"],
@@ -1219,6 +1496,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  updateDelegationRequest: {
+    iam: {
+      actions: ["iam:UpdateDelegationRequest"],
+      resources: {
+        "iam:UpdateDelegationRequest": [
+          "arn:${Partition}:iam::${Account}:delegation-request/${DelegationRequestId}",
+        ],
+      },
+    },
+  },
   updateGroup: {
     iam: {
       actions: ["iam:UpdateGroup"],
@@ -1232,6 +1519,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["iam:UpdateLoginProfile"],
       resources: {
         "iam:UpdateLoginProfile": ["arn:${Partition}:iam::${Account}:user/${UserNameWithPath}"],
+      },
+    },
+  },
+  updateOpenIDConnectProvider: {
+    iam: {
+      actions: ["iam:UpdateOpenIDConnectProvider"],
+      resources: {
+        "iam:UpdateOpenIDConnectProvider": [
+          "arn:${Partition}:iam::${Account}:oidc-provider/${OidcProviderName}",
+        ],
       },
     },
   },
@@ -1314,6 +1611,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["iam:UpdateUser"],
       resources: {
         "iam:UpdateUser": ["arn:${Partition}:iam::${Account}:user/${UserNameWithPath}"],
+      },
+    },
+  },
+  updateWorkloadIdentityProviderOutboundSigner: {
+    iam: {
+      actions: ["iam:UpdateWorkloadIdentityProviderOutboundSigner"],
+      resources: {
+        "iam:UpdateWorkloadIdentityProviderOutboundSigner": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-provider/${WorkloadIdentityProviderName}",
+        ],
       },
     },
   },

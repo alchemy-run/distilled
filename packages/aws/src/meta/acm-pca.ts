@@ -3,6 +3,16 @@ import type { OperationMeta } from "@distilled.cloud/core/api";
 
 /** What each operation needs, as data: no SDK code is loaded with it. */
 export const operations: { readonly [operation: string]: OperationMeta } = {
+  batchCreateCertificateAuthorityReplica: {
+    iam: {
+      actions: ["acm-pca:CreateCertificateAuthorityReplica"],
+      resources: {
+        "acm-pca:CreateCertificateAuthorityReplica": [
+          "arn:${Partition}:acm-pca:${Region}:${Account}:certificate-authority/${CertificateAuthorityId}",
+        ],
+      },
+    },
+  },
   createCertificateAuthority: {
     iam: {
       actions: ["acm-pca:CreateCertificateAuthority", "acm-pca:TagCertificateAuthority"],
@@ -14,11 +24,31 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "acm-pca:TagCertificateAuthority": "Tags" },
     },
   },
+  createCertificateAuthorityAssociation: {
+    iam: {
+      actions: ["acm-pca:CreateCertificateAuthorityAssociation"],
+      resources: {
+        "acm-pca:CreateCertificateAuthorityAssociation": [
+          "arn:${Partition}:acm-pca:${Region}:${Account}:certificate-authority/${CertificateAuthorityId}",
+        ],
+      },
+    },
+  },
   createCertificateAuthorityAuditReport: {
     iam: {
       actions: ["acm-pca:CreateCertificateAuthorityAuditReport"],
       resources: {
         "acm-pca:CreateCertificateAuthorityAuditReport": [
+          "arn:${Partition}:acm-pca:${Region}:${Account}:certificate-authority/${CertificateAuthorityId}",
+        ],
+      },
+    },
+  },
+  createCertificateAuthorityReplica: {
+    iam: {
+      actions: ["acm-pca:CreateCertificateAuthorityReplica"],
+      resources: {
+        "acm-pca:CreateCertificateAuthorityReplica": [
           "arn:${Partition}:acm-pca:${Region}:${Account}:certificate-authority/${CertificateAuthorityId}",
         ],
       },
@@ -39,6 +69,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["acm-pca:DeleteCertificateAuthority"],
       resources: {
         "acm-pca:DeleteCertificateAuthority": [
+          "arn:${Partition}:acm-pca:${Region}:${Account}:certificate-authority/${CertificateAuthorityId}",
+        ],
+      },
+    },
+  },
+  deleteCertificateAuthorityAssociation: {
+    iam: {
+      actions: ["acm-pca:DeleteCertificateAuthorityAssociation"],
+      resources: {
+        "acm-pca:DeleteCertificateAuthorityAssociation": [
           "arn:${Partition}:acm-pca:${Region}:${Account}:certificate-authority/${CertificateAuthorityId}",
         ],
       },
@@ -136,8 +176,11 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   issueCertificate: {
     iam: {
-      actions: ["acm-pca:IssueCertificate"],
+      actions: ["acm-pca:GetCertificate", "acm-pca:IssueCertificate"],
       resources: {
+        "acm-pca:GetCertificate": [
+          "arn:${Partition}:acm-pca:${Region}:${Account}:certificate-authority/${CertificateAuthorityId}",
+        ],
         "acm-pca:IssueCertificate": [
           "arn:${Partition}:acm-pca:${Region}:${Account}:certificate-authority/${CertificateAuthorityId}",
         ],
@@ -145,6 +188,26 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   listCertificateAuthorities: { iam: { actions: ["acm-pca:ListCertificateAuthorities"] } },
+  listCertificateAuthorityAssociations: {
+    iam: {
+      actions: ["acm-pca:ListCertificateAuthorityAssociations"],
+      resources: {
+        "acm-pca:ListCertificateAuthorityAssociations": [
+          "arn:${Partition}:acm-pca:${Region}:${Account}:certificate-authority/${CertificateAuthorityId}",
+        ],
+      },
+    },
+  },
+  listCertificateAuthorityReplicas: {
+    iam: {
+      actions: ["acm-pca:ListCertificateAuthorityReplicas"],
+      resources: {
+        "acm-pca:ListCertificateAuthorityReplicas": [
+          "arn:${Partition}:acm-pca:${Region}:${Account}:certificate-authority/${CertificateAuthorityId}",
+        ],
+      },
+    },
+  },
   listPermissions: {
     iam: {
       actions: ["acm-pca:ListPermissions"],

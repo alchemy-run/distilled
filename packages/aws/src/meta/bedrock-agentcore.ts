@@ -3,6 +3,16 @@ import type { OperationMeta } from "@distilled.cloud/core/api";
 
 /** What each operation needs, as data: no SDK code is loaded with it. */
 export const operations: { readonly [operation: string]: OperationMeta } = {
+  authorizePaymentIntent: {
+    iam: {
+      actions: ["bedrock-agentcore:AuthorizePaymentIntent"],
+      resources: {
+        "bedrock-agentcore:AuthorizePaymentIntent": [
+          "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:payment-manager/${PaymentManagerId}",
+        ],
+      },
+    },
+  },
   batchCreateMemoryRecords: {
     iam: {
       actions: [
@@ -45,6 +55,26 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  cancelPaymentIntent: {
+    iam: {
+      actions: ["bedrock-agentcore:CancelPaymentIntent"],
+      resources: {
+        "bedrock-agentcore:CancelPaymentIntent": [
+          "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:payment-manager/${PaymentManagerId}",
+        ],
+      },
+    },
+  },
+  capturePaymentIntent: {
+    iam: {
+      actions: ["bedrock-agentcore:CapturePaymentIntent"],
+      resources: {
+        "bedrock-agentcore:CapturePaymentIntent": [
+          "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:payment-manager/${PaymentManagerId}",
+        ],
+      },
+    },
+  },
   completeResourceTokenAuth: {
     iam: {
       actions: ["bedrock-agentcore:CompleteResourceTokenAuth"],
@@ -64,6 +94,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: { "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"] },
     },
   },
+  createBuyerApprovalUrl: {
+    iam: {
+      actions: ["bedrock-agentcore:CreateBuyerApprovalUrl"],
+      resources: {
+        "bedrock-agentcore:CreateBuyerApprovalUrl": [
+          "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:payment-manager/${PaymentManagerId}",
+        ],
+      },
+    },
+  },
   createEvent: {
     iam: {
       actions: ["bedrock-agentcore:CreateEvent"],
@@ -79,6 +119,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["bedrock-agentcore:CreatePaymentInstrument"],
       resources: {
         "bedrock-agentcore:CreatePaymentInstrument": [
+          "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:payment-manager/${PaymentManagerId}",
+        ],
+      },
+    },
+  },
+  createPaymentIntent: {
+    iam: {
+      actions: ["bedrock-agentcore:CreatePaymentIntent"],
+      resources: {
+        "bedrock-agentcore:CreatePaymentIntent": [
           "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:payment-manager/${PaymentManagerId}",
         ],
       },
@@ -120,6 +170,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "bedrock-agentcore:DeleteCapacityProviderSession": [
           "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:capacity-provider/${CapacityProviderId}",
+        ],
+      },
+    },
+  },
+  deleteDatasetGeneration: {
+    iam: {
+      actions: ["bedrock-agentcore:DeleteDatasetGeneration"],
+      resources: {
+        "bedrock-agentcore:DeleteDatasetGeneration": [
+          "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:dataset/${DatasetId}",
         ],
       },
     },
@@ -205,6 +265,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  getAgentInsight: { iam: { actions: ["bedrock-agentcore:GetAgentInsight"] } },
   getBatchEvaluation: {
     iam: {
       actions: ["bedrock-agentcore:GetBatchEvaluation"],
@@ -233,6 +294,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "bedrock-agentcore:GetCodeInterpreterSession": [
           "arn:${Partition}:bedrock-agentcore:${Region}:aws:code-interpreter/${CodeInterpreterId}",
           "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:code-interpreter-custom/${CodeInterpreterId}",
+        ],
+      },
+    },
+  },
+  getDatasetGeneration: {
+    iam: {
+      actions: ["bedrock-agentcore:GetDatasetGeneration"],
+      resources: {
+        "bedrock-agentcore:GetDatasetGeneration": [
+          "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:dataset/${DatasetId}",
         ],
       },
     },
@@ -272,6 +343,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["bedrock-agentcore:GetPaymentInstrumentBalance"],
       resources: {
         "bedrock-agentcore:GetPaymentInstrumentBalance": [
+          "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:payment-manager/${PaymentManagerId}",
+        ],
+      },
+    },
+  },
+  getPaymentIntent: {
+    iam: {
+      actions: ["bedrock-agentcore:GetPaymentIntent"],
+      resources: {
+        "bedrock-agentcore:GetPaymentIntent": [
           "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:payment-manager/${PaymentManagerId}",
         ],
       },
@@ -379,6 +460,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  initiatePaymentIntent: {
+    iam: {
+      actions: ["bedrock-agentcore:InitiatePaymentIntent"],
+      resources: {
+        "bedrock-agentcore:InitiatePaymentIntent": [
+          "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:payment-manager/${PaymentManagerId}",
+        ],
+      },
+    },
+  },
   invokeAgentRuntime: {
     iam: {
       actions: [
@@ -386,10 +477,6 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "bedrock-agentcore:InvokeAgentRuntimeForUser",
       ],
       resources: {
-        "bedrock-agentcore:InvokeAgentRuntime": [
-          "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:runtime/${RuntimeId}",
-          "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:runtime/${RuntimeId}/runtime-endpoint/${Name}",
-        ],
         "bedrock-agentcore:InvokeAgentRuntimeForUser": [
           "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:runtime/${RuntimeId}",
           "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:runtime/${RuntimeId}/runtime-endpoint/${Name}",
@@ -397,17 +484,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
-  invokeAgentRuntimeCommand: {
-    iam: {
-      actions: ["bedrock-agentcore:InvokeAgentRuntimeCommand"],
-      resources: {
-        "bedrock-agentcore:InvokeAgentRuntimeCommand": [
-          "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:runtime/${RuntimeId}",
-          "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:runtime/${RuntimeId}/runtime-endpoint/${Name}",
-        ],
-      },
-    },
-  },
+  invokeAgentRuntimeCommand: { iam: { actions: ["bedrock-agentcore:InvokeAgentRuntimeCommand"] } },
   invokeCodeInterpreter: {
     iam: {
       actions: [
@@ -430,10 +507,6 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     iam: {
       actions: ["bedrock-agentcore:InvokeAgentRuntime", "bedrock-agentcore:InvokeHarness"],
       resources: {
-        "bedrock-agentcore:InvokeAgentRuntime": [
-          "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:runtime/${RuntimeId}",
-          "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:runtime/${RuntimeId}/runtime-endpoint/${Name}",
-        ],
         "bedrock-agentcore:InvokeHarness": [
           "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:harness/${HarnessId}",
           "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:harness/${HarnessId}/harness-endpoint/${Name}",
@@ -462,6 +535,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  listAgentInsights: { iam: { actions: ["bedrock-agentcore:ListAgentInsights"] } },
   listBatchEvaluations: { iam: { actions: ["bedrock-agentcore:ListBatchEvaluations"] } },
   listBrowserSessions: { iam: { actions: ["bedrock-agentcore:ListBrowserSessions"] } },
   listCodeInterpreterSessions: {
@@ -471,6 +545,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "bedrock-agentcore:ListCodeInterpreterSessions": [
           "arn:${Partition}:bedrock-agentcore:${Region}:aws:code-interpreter/${CodeInterpreterId}",
           "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:code-interpreter-custom/${CodeInterpreterId}",
+        ],
+      },
+    },
+  },
+  listDatasetGenerations: {
+    iam: {
+      actions: ["bedrock-agentcore:ListDatasetGenerations"],
+      resources: {
+        "bedrock-agentcore:ListDatasetGenerations": [
+          "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:dataset/${DatasetId}",
         ],
       },
     },
@@ -591,6 +675,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  startDatasetGeneration: {
+    iam: {
+      actions: ["bedrock-agentcore:StartDatasetGeneration"],
+      resources: {
+        "bedrock-agentcore:StartDatasetGeneration": [
+          "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:dataset/${DatasetId}",
+        ],
+      },
+    },
+  },
   startMemoryExtractionJob: {
     iam: {
       actions: ["bedrock-agentcore:StartMemoryExtractionJob"],
@@ -657,6 +751,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "iam:PassRole": "roleArn" },
     },
   },
+  updateAgentInsight: { iam: { actions: ["bedrock-agentcore:UpdateAgentInsight"] } },
   updateBrowserStream: {
     iam: {
       actions: ["bedrock-agentcore:UpdateBrowserStream"],

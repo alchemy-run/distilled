@@ -138,7 +138,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   createDistribution: {
     iam: {
-      actions: ["lightsail:CreateDistribution", "lightsail:TagResource"],
+      actions: [
+        "lightsail:AttachCertificateToDistribution",
+        "lightsail:CreateDistribution",
+        "lightsail:TagResource",
+      ],
+      resources: {
+        "lightsail:AttachCertificateToDistribution": [
+          "arn:${Partition}:lightsail:${Region}:${Account}:Certificate/${Id}",
+          "arn:${Partition}:lightsail:${Region}:${Account}:Distribution/${Id}",
+        ],
+      },
       conditional: { "lightsail:TagResource": "tags" },
     },
   },
@@ -240,6 +250,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["lightsail:CreateRelationalDatabaseSnapshot", "lightsail:TagResource"],
       conditional: { "lightsail:TagResource": "tags" },
     },
+  },
+  createSubdomain: {
+    iam: { actions: ["lightsail:TagResource"], conditional: { "lightsail:TagResource": "tags" } },
   },
   deleteAlarm: {
     iam: {
@@ -838,6 +851,23 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "lightsail:UpdateRelationalDatabaseParameters": [
           "arn:${Partition}:lightsail:${Region}:${Account}:RelationalDatabase/${Id}",
+        ],
+      },
+    },
+  },
+  updateSubdomainAssociation: {
+    iam: {
+      actions: [
+        "lightsail:AttachCertificateToDistribution",
+        "lightsail:DetachCertificateFromDistribution",
+      ],
+      resources: {
+        "lightsail:AttachCertificateToDistribution": [
+          "arn:${Partition}:lightsail:${Region}:${Account}:Certificate/${Id}",
+          "arn:${Partition}:lightsail:${Region}:${Account}:Distribution/${Id}",
+        ],
+        "lightsail:DetachCertificateFromDistribution": [
+          "arn:${Partition}:lightsail:${Region}:${Account}:Distribution/${Id}",
         ],
       },
     },

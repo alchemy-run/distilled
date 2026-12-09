@@ -3,6 +3,7 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
+import { HuggingFaceServiceErrors } from "../errors.ts";
 import {
   HuggingFaceProtocol,
   type HuggingFaceOpError,
@@ -128,6 +129,8 @@ export interface CreateWebhookRequestJobCase0 {
   flavor: CreateWebhookRequestJobCase0Flavor | (string & {});
   arch?: CreateWebhookRequestJobCase0Arch | (string & {}) | undefined;
   timeoutSeconds?: number | null | undefined;
+  /** Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours). */
+  schedulingTimeoutSeconds?: number | undefined;
   /** Max number of attempts to make. For example, if you set this to 3, the job will be retried up to 2 times if it fails. */
   attempts?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
@@ -226,6 +229,8 @@ export interface CreateWebhookRequestJobCase1 {
   flavor: CreateWebhookRequestJobCase1Flavor | (string & {});
   arch?: CreateWebhookRequestJobCase1Arch | (string & {}) | undefined;
   timeoutSeconds?: number | null | undefined;
+  /** Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours). */
+  schedulingTimeoutSeconds?: number | undefined;
   /** Max number of attempts to make. For example, if you set this to 3, the job will be retried up to 2 times if it fails. */
   attempts?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
@@ -303,6 +308,8 @@ export interface CreateWebhookResponseWebhookJobCase0 {
   command?: CreateWebhookResponseWebhookJobCase0CommandList | undefined;
   flavor: CreateWebhookResponseWebhookJobCase0Flavor;
   timeoutSeconds: number | null;
+  /** Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours). */
+  schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: CreateWebhookResponseWebhookJobCase0LabelsMap | undefined;
   secrets?: CreateWebhookResponseWebhookJobCase0SecretsList | undefined;
@@ -353,6 +360,8 @@ export interface CreateWebhookResponseWebhookJobCase1 {
   command?: CreateWebhookResponseWebhookJobCase1CommandList | undefined;
   flavor: CreateWebhookResponseWebhookJobCase1Flavor;
   timeoutSeconds: number | null;
+  /** Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours). */
+  schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: CreateWebhookResponseWebhookJobCase1LabelsMap | undefined;
   secrets?: CreateWebhookResponseWebhookJobCase1SecretsList | undefined;
@@ -453,6 +462,8 @@ export interface EnableDisableWebhookResponseWebhookJobCase0 {
   command?: EnableDisableWebhookResponseWebhookJobCase0CommandList | undefined;
   flavor: EnableDisableWebhookResponseWebhookJobCase0Flavor;
   timeoutSeconds: number | null;
+  /** Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours). */
+  schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: EnableDisableWebhookResponseWebhookJobCase0LabelsMap | undefined;
   secrets?: EnableDisableWebhookResponseWebhookJobCase0SecretsList | undefined;
@@ -505,6 +516,8 @@ export interface EnableDisableWebhookResponseWebhookJobCase1 {
   command?: EnableDisableWebhookResponseWebhookJobCase1CommandList | undefined;
   flavor: EnableDisableWebhookResponseWebhookJobCase1Flavor;
   timeoutSeconds: number | null;
+  /** Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours). */
+  schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: EnableDisableWebhookResponseWebhookJobCase1LabelsMap | undefined;
   secrets?: EnableDisableWebhookResponseWebhookJobCase1SecretsList | undefined;
@@ -597,6 +610,8 @@ export interface GetWebhookResponseWebhookJobCase0 {
   command?: GetWebhookResponseWebhookJobCase0CommandList | undefined;
   flavor: GetWebhookResponseWebhookJobCase0Flavor;
   timeoutSeconds: number | null;
+  /** Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours). */
+  schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: GetWebhookResponseWebhookJobCase0LabelsMap | undefined;
   secrets?: GetWebhookResponseWebhookJobCase0SecretsList | undefined;
@@ -645,6 +660,8 @@ export interface GetWebhookResponseWebhookJobCase1 {
   command?: GetWebhookResponseWebhookJobCase1CommandList | undefined;
   flavor: GetWebhookResponseWebhookJobCase1Flavor;
   timeoutSeconds: number | null;
+  /** Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours). */
+  schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: GetWebhookResponseWebhookJobCase1LabelsMap | undefined;
   secrets?: GetWebhookResponseWebhookJobCase1SecretsList | undefined;
@@ -735,6 +752,8 @@ export interface ListWebhooksResponseBodyItemJobCase0 {
   command?: ListWebhooksResponseBodyItemJobCase0CommandList | undefined;
   flavor: ListWebhooksResponseBodyItemJobCase0Flavor;
   timeoutSeconds: number | null;
+  /** Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours). */
+  schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: ListWebhooksResponseBodyItemJobCase0LabelsMap | undefined;
   secrets?: ListWebhooksResponseBodyItemJobCase0SecretsList | undefined;
@@ -785,6 +804,8 @@ export interface ListWebhooksResponseBodyItemJobCase1 {
   command?: ListWebhooksResponseBodyItemJobCase1CommandList | undefined;
   flavor: ListWebhooksResponseBodyItemJobCase1Flavor;
   timeoutSeconds: number | null;
+  /** Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours). */
+  schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: ListWebhooksResponseBodyItemJobCase1LabelsMap | undefined;
   secrets?: ListWebhooksResponseBodyItemJobCase1SecretsList | undefined;
@@ -933,6 +954,8 @@ export interface UpdateWebhookRequestJobCase0 {
   flavor: UpdateWebhookRequestJobCase0Flavor | (string & {});
   arch?: UpdateWebhookRequestJobCase0Arch | (string & {}) | undefined;
   timeoutSeconds?: number | null | undefined;
+  /** Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours). */
+  schedulingTimeoutSeconds?: number | undefined;
   /** Max number of attempts to make. For example, if you set this to 3, the job will be retried up to 2 times if it fails. */
   attempts?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
@@ -1031,6 +1054,8 @@ export interface UpdateWebhookRequestJobCase1 {
   flavor: UpdateWebhookRequestJobCase1Flavor | (string & {});
   arch?: UpdateWebhookRequestJobCase1Arch | (string & {}) | undefined;
   timeoutSeconds?: number | null | undefined;
+  /** Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours). */
+  schedulingTimeoutSeconds?: number | undefined;
   /** Max number of attempts to make. For example, if you set this to 3, the job will be retried up to 2 times if it fails. */
   attempts?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
@@ -1109,6 +1134,8 @@ export interface UpdateWebhookResponseWebhookJobCase0 {
   command?: UpdateWebhookResponseWebhookJobCase0CommandList | undefined;
   flavor: UpdateWebhookResponseWebhookJobCase0Flavor;
   timeoutSeconds: number | null;
+  /** Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours). */
+  schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: UpdateWebhookResponseWebhookJobCase0LabelsMap | undefined;
   secrets?: UpdateWebhookResponseWebhookJobCase0SecretsList | undefined;
@@ -1159,6 +1186,8 @@ export interface UpdateWebhookResponseWebhookJobCase1 {
   command?: UpdateWebhookResponseWebhookJobCase1CommandList | undefined;
   flavor: UpdateWebhookResponseWebhookJobCase1Flavor;
   timeoutSeconds: number | null;
+  /** Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours). */
+  schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: UpdateWebhookResponseWebhookJobCase1LabelsMap | undefined;
   secrets?: UpdateWebhookResponseWebhookJobCase1SecretsList | undefined;
@@ -1215,6 +1244,7 @@ export const createWebhook: API.OperationMethod<
   input: __S(0, __c0, 0) as any as S.Schema<CreateWebhookRequest>,
   output: __S(2, __c0, 2) as any as S.Schema<CreateWebhookResponse>,
   errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1232,6 +1262,7 @@ export const deleteWebhook: API.OperationMethod<
   input: __S(12, __c3, 0) as any as S.Schema<DeleteWebhookRequest>,
   output: __S(13, __c3, 1) as any as S.Schema<DeleteWebhookResponse>,
   errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1249,6 +1280,7 @@ export const enableDisableWebhook: API.OperationMethod<
   input: __S(16, __c4, 0) as any as S.Schema<EnableDisableWebhookRequest>,
   output: __S(18, __c4, 2) as any as S.Schema<EnableDisableWebhookResponse>,
   errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1266,6 +1298,7 @@ export const getWebhook: API.OperationMethod<
   input: __S(20, __c5, 0) as any as S.Schema<GetWebhookRequest>,
   output: __S(22, __c5, 2) as any as S.Schema<GetWebhookResponse>,
   errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1283,6 +1316,7 @@ export const listWebhooks: API.OperationMethod<
   input: __S(24, __c6, 0) as any as S.Schema<ListWebhooksRequest>,
   output: __S(27, __c6, 3) as any as S.Schema<ListWebhooksResponse>,
   errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1300,6 +1334,7 @@ export const replayWebhookLog: API.OperationMethod<
   input: __S(28, __c7, 0) as any as S.Schema<ReplayWebhookLogRequest>,
   output: __S(29, __c7, 1) as any as S.Schema<ReplayWebhookLogResponse>,
   errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1317,6 +1352,7 @@ export const updateWebhook: API.OperationMethod<
   input: __S(32, __c8, 0) as any as S.Schema<UpdateWebhookRequest>,
   output: __S(34, __c8, 2) as any as S.Schema<UpdateWebhookResponse>,
   errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,

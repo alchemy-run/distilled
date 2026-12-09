@@ -30,6 +30,28 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "iam:PassRole": "accessRoleArn", "elemental-inference:TagResource": "tags" },
     },
   },
+  createFunction: {
+    iam: {
+      actions: ["elemental-inference:CreateFunction", "elemental-inference:TagResource"],
+      conditional: { "elemental-inference:TagResource": "tags" },
+    },
+  },
+  createQuestionSet: {
+    iam: {
+      actions: ["elemental-inference:CreateQuestionSet", "elemental-inference:TagResource"],
+      conditional: { "elemental-inference:TagResource": "tags" },
+    },
+  },
+  createQuestionSetVersion: {
+    iam: {
+      actions: ["elemental-inference:CreateQuestionSetVersion"],
+      resources: {
+        "elemental-inference:CreateQuestionSetVersion": [
+          "arn:${Partition}:elemental-inference:${Region}:${Account}:question-set/${Id}",
+        ],
+      },
+    },
+  },
   createScheduleAction: {
     iam: {
       actions: ["elemental-inference:CreateScheduleAction"],
@@ -66,6 +88,36 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "elemental-inference:DeleteFeedPolicy": [
           "arn:${Partition}:elemental-inference:${Region}:${Account}:feed/${Id}",
+        ],
+      },
+    },
+  },
+  deleteFunction: {
+    iam: {
+      actions: ["elemental-inference:DeleteFunction"],
+      resources: {
+        "elemental-inference:DeleteFunction": [
+          "arn:${Partition}:elemental-inference:${Region}:${Account}:function/${Id}",
+        ],
+      },
+    },
+  },
+  deleteQuestionSet: {
+    iam: {
+      actions: ["elemental-inference:DeleteQuestionSet"],
+      resources: {
+        "elemental-inference:DeleteQuestionSet": [
+          "arn:${Partition}:elemental-inference:${Region}:${Account}:question-set/${Id}",
+        ],
+      },
+    },
+  },
+  deleteQuestionSetVersion: {
+    iam: {
+      actions: ["elemental-inference:DeleteQuestionSetVersion"],
+      resources: {
+        "elemental-inference:DeleteQuestionSetVersion": [
+          "arn:${Partition}:elemental-inference:${Region}:${Account}:question-set/${Id}",
         ],
       },
     },
@@ -130,8 +182,40 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  getFunction: {
+    iam: {
+      actions: ["elemental-inference:GetFunction"],
+      resources: {
+        "elemental-inference:GetFunction": [
+          "arn:${Partition}:elemental-inference:${Region}:${Account}:function/${Id}",
+        ],
+      },
+    },
+  },
+  getQuestionSet: {
+    iam: {
+      actions: ["elemental-inference:GetQuestionSet"],
+      resources: {
+        "elemental-inference:GetQuestionSet": [
+          "arn:${Partition}:elemental-inference:${Region}:${Account}:question-set/${Id}",
+        ],
+      },
+    },
+  },
   listDictionaries: { iam: { actions: ["elemental-inference:ListDictionaries"] } },
   listFeeds: { iam: { actions: ["elemental-inference:ListFeeds"] } },
+  listFunctions: { iam: { actions: ["elemental-inference:ListFunctions"] } },
+  listQuestionSetVersions: {
+    iam: {
+      actions: ["elemental-inference:ListQuestionSetVersions"],
+      resources: {
+        "elemental-inference:ListQuestionSetVersions": [
+          "arn:${Partition}:elemental-inference:${Region}:${Account}:question-set/${Id}",
+        ],
+      },
+    },
+  },
+  listQuestionSets: { iam: { actions: ["elemental-inference:ListQuestionSets"] } },
   listScheduleActions: {
     iam: {
       actions: ["elemental-inference:ListScheduleActions"],
@@ -175,6 +259,26 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         ],
       },
       conditional: { "iam:PassRole": "accessRoleArn" },
+    },
+  },
+  updateFunction: {
+    iam: {
+      actions: ["elemental-inference:UpdateFunction"],
+      resources: {
+        "elemental-inference:UpdateFunction": [
+          "arn:${Partition}:elemental-inference:${Region}:${Account}:function/${Id}",
+        ],
+      },
+    },
+  },
+  updateQuestionSet: {
+    iam: {
+      actions: ["elemental-inference:UpdateQuestionSet"],
+      resources: {
+        "elemental-inference:UpdateQuestionSet": [
+          "arn:${Partition}:elemental-inference:${Region}:${Account}:question-set/${Id}",
+        ],
+      },
     },
   },
 };

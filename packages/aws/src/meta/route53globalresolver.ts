@@ -29,6 +29,20 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "route53globalresolver:TagResource": "tags" },
     },
   },
+  createCoreNetworkEndpoint: {
+    iam: {
+      actions: [
+        "route53globalresolver:CreateCoreNetworkEndpoint",
+        "route53globalresolver:TagResource",
+      ],
+      resources: {
+        "route53globalresolver:CreateCoreNetworkEndpoint": [
+          "arn:${Partition}:route53globalresolver::${Account}:core-network-endpoint/${Id}",
+        ],
+      },
+      conditional: { "route53globalresolver:TagResource": "tags" },
+    },
+  },
   createDNSView: {
     iam: {
       actions: ["route53globalresolver:CreateDNSView", "route53globalresolver:TagResource"],
@@ -82,6 +96,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "route53globalresolver:DeleteAccessToken": [
           "arn:${Partition}:route53globalresolver::${Account}:access-token/${Id}",
+        ],
+      },
+    },
+  },
+  deleteCoreNetworkEndpoint: {
+    iam: {
+      actions: ["route53globalresolver:DeleteCoreNetworkEndpoint"],
+      resources: {
+        "route53globalresolver:DeleteCoreNetworkEndpoint": [
+          "arn:${Partition}:route53globalresolver::${Account}:core-network-endpoint/${Id}",
         ],
       },
     },
@@ -158,6 +182,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  getCoreNetworkEndpoint: {
+    iam: {
+      actions: ["route53globalresolver:GetCoreNetworkEndpoint"],
+      resources: {
+        "route53globalresolver:GetCoreNetworkEndpoint": [
+          "arn:${Partition}:route53globalresolver::${Account}:core-network-endpoint/${Id}",
+        ],
+      },
+    },
+  },
   getDNSView: {
     iam: {
       actions: ["route53globalresolver:GetDNSView"],
@@ -207,6 +241,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   listAccessSources: { iam: { actions: ["route53globalresolver:ListAccessSources"] } },
   listAccessTokens: { iam: { actions: ["route53globalresolver:ListAccessTokens"] } },
+  listCoreNetworkEndpoints: {
+    iam: { actions: ["route53globalresolver:ListCoreNetworkEndpoints"] },
+  },
   listDNSViews: { iam: { actions: ["route53globalresolver:ListDNSViews"] } },
   listFirewallDomainLists: { iam: { actions: ["route53globalresolver:ListFirewallDomainLists"] } },
   listFirewallDomains: {
@@ -236,6 +273,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   listManagedFirewallDomainLists: {
     iam: { actions: ["route53globalresolver:ListManagedFirewallDomainLists"] },
   },
+  listSharedDNSViews: { iam: { actions: ["route53globalresolver:ListSharedDNSViews"] } },
   listTagsForResource: { iam: { actions: ["route53globalresolver:ListTagsForResource"] } },
   tagResource: { iam: { actions: ["route53globalresolver:TagResource"] } },
   untagResource: { iam: { actions: ["route53globalresolver:UntagResource"] } },
@@ -255,6 +293,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "route53globalresolver:UpdateAccessToken": [
           "arn:${Partition}:route53globalresolver::${Account}:access-token/${Id}",
+        ],
+      },
+    },
+  },
+  updateCoreNetworkEndpoint: {
+    iam: {
+      actions: ["route53globalresolver:UpdateCoreNetworkEndpoint"],
+      resources: {
+        "route53globalresolver:UpdateCoreNetworkEndpoint": [
+          "arn:${Partition}:route53globalresolver::${Account}:core-network-endpoint/${Id}",
         ],
       },
     },

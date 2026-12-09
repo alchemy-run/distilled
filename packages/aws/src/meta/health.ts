@@ -3,6 +3,8 @@ import type { OperationMeta } from "@distilled.cloud/core/api";
 
 /** What each operation needs, as data: no SDK code is loaded with it. */
 export const operations: { readonly [operation: string]: OperationMeta } = {
+  configureTags: { iam: { actions: ["health:ConfigureTags"] } },
+  configureTagsForOrganization: { iam: { actions: ["health:ConfigureTagsForOrganization"] } },
   describeAffectedAccountsForOrganization: {
     iam: {
       actions: ["health:DescribeAffectedAccountsForOrganization", "organizations:ListAccounts"],
@@ -53,6 +55,21 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["health:DescribeHealthServiceStatusForOrganization", "organizations:ListAccounts"],
     },
   },
+  describeServiceLifecycle: { iam: { actions: ["health:DescribeServiceLifecycle"] } },
+  describeTagKeys: { iam: { actions: ["health:DescribeTagKeys"] } },
+  describeTagKeysForOrganization: {
+    iam: { actions: ["health:DescribeTagKeysForOrganization", "organizations:ListAccounts"] },
+  },
+  describeTags: { iam: { actions: ["health:DescribeTags"] } },
+  describeTagsForOrganization: {
+    iam: { actions: ["health:DescribeTagsForOrganization", "organizations:ListAccounts"] },
+  },
+  describeTagsOnboardingStatus: { iam: { actions: ["health:DescribeTagsOnboardingStatus"] } },
+  describeTagsOnboardingStatusForOrganization: {
+    iam: {
+      actions: ["health:DescribeTagsOnboardingStatusForOrganization", "organizations:ListAccounts"],
+    },
+  },
   disableHealthServiceAccessForOrganization: {
     iam: {
       actions: [
@@ -61,6 +78,10 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "organizations:ListAccounts",
       ],
     },
+  },
+  disableTags: { iam: { actions: ["health:DisableTags"] } },
+  disableTagsForOrganization: {
+    iam: { actions: ["health:DisableTagsForOrganization", "organizations:ListAccounts"] },
   },
   enableHealthServiceAccessForOrganization: {
     iam: {
@@ -77,4 +98,6 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  enableTags: { iam: { actions: ["health:EnableTags"] } },
+  enableTagsForOrganization: { iam: { actions: ["health:EnableTagsForOrganization"] } },
 };

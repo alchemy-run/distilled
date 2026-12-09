@@ -17,6 +17,22 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "observabilityadmin:TagResource": "Tags" },
     },
   },
+  createConnector: {
+    iam: {
+      actions: [
+        "observabilityadmin:CreateConnector",
+        "iam:PassRole",
+        "observabilityadmin:TagResource",
+      ],
+      resources: {
+        "observabilityadmin:CreateConnector": [
+          "arn:${Partition}:observabilityadmin:${Region}:${Account}:connector/${ConnectorProvider}/${ConnectorId}",
+        ],
+        "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
+      },
+      conditional: { "observabilityadmin:TagResource": "Tags" },
+    },
+  },
   createDatasetIntegration: {
     iam: {
       actions: [
@@ -103,6 +119,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  deleteConnector: {
+    iam: {
+      actions: ["observabilityadmin:DeleteConnector"],
+      resources: {
+        "observabilityadmin:DeleteConnector": [
+          "arn:${Partition}:observabilityadmin:${Region}:${Account}:connector/${ConnectorProvider}/${ConnectorId}",
+        ],
+      },
+    },
+  },
   deleteDatasetIntegration: {
     iam: {
       actions: ["observabilityadmin:DeleteDatasetIntegration"],
@@ -159,6 +185,36 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "observabilityadmin:GetCentralizationRuleForOrganization": [
           "arn:${Partition}:observabilityadmin:${Region}:${Account}:organization-centralization-rule/${CentralizationRuleName}",
+        ],
+      },
+    },
+  },
+  getConnector: {
+    iam: {
+      actions: ["observabilityadmin:GetConnector"],
+      resources: {
+        "observabilityadmin:GetConnector": [
+          "arn:${Partition}:observabilityadmin:${Region}:${Account}:connector/${ConnectorProvider}/${ConnectorId}",
+        ],
+      },
+    },
+  },
+  getConnectorTelemetryManifest: {
+    iam: {
+      actions: ["observabilityadmin:GetConnectorTelemetryManifest"],
+      resources: {
+        "observabilityadmin:GetConnectorTelemetryManifest": [
+          "arn:${Partition}:observabilityadmin:${Region}:${Account}:connector/${ConnectorProvider}/${ConnectorId}",
+        ],
+      },
+    },
+  },
+  getConnectorTelemetrySetup: {
+    iam: {
+      actions: ["observabilityadmin:GetConnectorTelemetrySetup"],
+      resources: {
+        "observabilityadmin:GetConnectorTelemetrySetup": [
+          "arn:${Partition}:observabilityadmin:${Region}:${Account}:connector/${ConnectorProvider}/${ConnectorId}",
         ],
       },
     },
@@ -222,13 +278,34 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  getThirdPartyTelemetryEnrichment: {
+    iam: {
+      actions: ["observabilityadmin:GetThirdPartyTelemetryEnrichment"],
+      resources: {
+        "observabilityadmin:GetThirdPartyTelemetryEnrichment": [
+          "arn:${Partition}:observabilityadmin:${Region}:${Account}:telemetry-enrichments/${TelemetryEnrichmentId}",
+        ],
+      },
+    },
+  },
   listCentralizationRulesForOrganization: {
     iam: { actions: ["observabilityadmin:ListCentralizationRulesForOrganization"] },
   },
+  listConnectors: { iam: { actions: ["observabilityadmin:ListConnectors"] } },
   listDatasetIntegrations: { iam: { actions: ["observabilityadmin:ListDatasetIntegrations"] } },
   listResourceTelemetry: { iam: { actions: ["observabilityadmin:ListResourceTelemetry"] } },
   listResourceTelemetryForOrganization: {
     iam: { actions: ["observabilityadmin:ListResourceTelemetryForOrganization"] },
+  },
+  listResourcesByConnector: {
+    iam: {
+      actions: ["observabilityadmin:ListResourcesByConnector"],
+      resources: {
+        "observabilityadmin:ListResourcesByConnector": [
+          "arn:${Partition}:observabilityadmin:${Region}:${Account}:connector/${ConnectorProvider}/${ConnectorId}",
+        ],
+      },
+    },
   },
   listS3TableIntegrations: { iam: { actions: ["observabilityadmin:ListS3TableIntegrations"] } },
   listTagsForResource: { iam: { actions: ["observabilityadmin:ListTagsForResource"] } },
@@ -237,15 +314,58 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   listTelemetryRulesForOrganization: {
     iam: { actions: ["observabilityadmin:ListTelemetryRulesForOrganization"] },
   },
+  listThirdPartyTelemetryEnrichments: {
+    iam: { actions: ["observabilityadmin:ListThirdPartyTelemetryEnrichments"] },
+  },
+  putConnectorTelemetryManifest: {
+    iam: {
+      actions: ["observabilityadmin:PutConnectorTelemetryManifest"],
+      resources: {
+        "observabilityadmin:PutConnectorTelemetryManifest": [
+          "arn:${Partition}:observabilityadmin:${Region}:${Account}:connector/${ConnectorProvider}/${ConnectorId}",
+        ],
+      },
+    },
+  },
   startTelemetryEnrichment: { iam: { actions: ["observabilityadmin:StartTelemetryEnrichment"] } },
   startTelemetryEvaluation: { iam: { actions: ["observabilityadmin:StartTelemetryEvaluation"] } },
   startTelemetryEvaluationForOrganization: {
     iam: { actions: ["observabilityadmin:StartTelemetryEvaluationForOrganization"] },
   },
+  startTelemetryPipelineRefresh: {
+    iam: {
+      actions: ["observabilityadmin:StartTelemetryPipelineRefresh"],
+      resources: {
+        "observabilityadmin:StartTelemetryPipelineRefresh": [
+          "arn:${Partition}:observabilityadmin:${Region}:${Account}:telemetry-pipeline/${TelemetryPipelineIdentifier}",
+        ],
+      },
+    },
+  },
+  startThirdPartyTelemetryEnrichment: {
+    iam: {
+      actions: ["observabilityadmin:StartThirdPartyTelemetryEnrichment"],
+      resources: {
+        "observabilityadmin:StartThirdPartyTelemetryEnrichment": [
+          "arn:${Partition}:observabilityadmin:${Region}:${Account}:telemetry-enrichments/${TelemetryEnrichmentId}",
+        ],
+      },
+    },
+  },
   stopTelemetryEnrichment: { iam: { actions: ["observabilityadmin:StopTelemetryEnrichment"] } },
   stopTelemetryEvaluation: { iam: { actions: ["observabilityadmin:StopTelemetryEvaluation"] } },
   stopTelemetryEvaluationForOrganization: {
     iam: { actions: ["observabilityadmin:StopTelemetryEvaluationForOrganization"] },
+  },
+  stopThirdPartyTelemetryEnrichment: {
+    iam: {
+      actions: ["observabilityadmin:StopThirdPartyTelemetryEnrichment"],
+      resources: {
+        "observabilityadmin:StopThirdPartyTelemetryEnrichment": [
+          "arn:${Partition}:observabilityadmin:${Region}:${Account}:telemetry-enrichments/${TelemetryEnrichmentId}",
+        ],
+      },
+    },
   },
   tagResource: { iam: { actions: ["observabilityadmin:TagResource"] } },
   testTelemetryPipeline: { iam: { actions: ["observabilityadmin:TestTelemetryPipeline"] } },

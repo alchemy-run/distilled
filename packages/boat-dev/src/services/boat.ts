@@ -4,7 +4,7 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
-import { UnknownBoatError } from "../errors.ts";
+import { BoatServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
 import { BoatProtocol, type BoatOpError, type BoatOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
@@ -105,7 +105,7 @@ export class Conflict
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.suspend(() => __S(33, __c1, 1)),
-          /*@__PURE__*/ S.suspend(() => __S(2112, __c66, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(2528, __c79, 0)),
           S.String,
         ]),
       ),
@@ -652,6 +652,7 @@ export type AddCredentialAccountRequestCredential =
   | "mistral-api-key"
   | "xai-api-key"
   | "opencode-api-key"
+  | "gemini-api-key"
   | "claude-subscription"
   | "chatgpt-subscription"
   | "kimi-subscription"
@@ -679,6 +680,7 @@ export type CredentialId =
   | "mistral-api-key"
   | "xai-api-key"
   | "opencode-api-key"
+  | "gemini-api-key"
   | "claude-subscription"
   | "chatgpt-subscription"
   | "kimi-subscription"
@@ -767,17 +769,21 @@ export interface CommandHistoryRequest {
   sandboxId: string;
   /** Only these modes, comma-separated: sync, stream, detached, process, or `commands` for the first three. Default: all. */
   mode?: string | undefined;
-  /** Only commands whose command line contains this text, in any case. */
+  /** Only commands whose command line contains this text, in any case. A search can read the whole history. On a busy sandbox, add `startedAfter`. */
   q?: string | undefined;
+  /** `repeatCount`: add `repeatCount` to each record. */
+  include?: string | undefined;
   limit?: number | undefined;
   /** The `nextCursor` of the previous page. */
   cursor?: string | undefined;
+  /** Only records whose `startedAt` is at or after this ISO 8601 time, for example `2026-12-01T10:00:00Z`. Send it again with each `cursor`. */
+  startedAfter?: string | undefined;
 }
 /** sync: the request waited for the result. stream: the output was streamed. detached: started in the background. process: any other process of the sandbox, recorded from what it wrote to its stdout/stderr. */
 export type CommandRecordMode = "sync" | "stream" | "detached" | "process";
 /** failed: the command could not start or its result never arrived. killed: ended by a signal or by DELETE /commands/{processId}. lost: the sandbox stopped or its agent restarted while the command ran. */
 export type CommandRecordStatus = "running" | "exited" | "timed_out" | "failed" | "killed" | "lost";
-/** One command run through the commands endpoint (kept 90 days), or one process of the sandbox with mode `process` (kept 72 hours). Readable while the sandbox is stopped. */
+/** One command run through the commands endpoint (kept 7 days), or one process of the sandbox with mode `process` (kept 72 hours). Readable while the sandbox is stopped. */
 export interface CommandRecord {
   /** Id of the record in the command history. */
   commandId: string;
@@ -799,6 +805,8 @@ export interface CommandRecord {
   stderrBytes: number;
   /** True when part of the output is not kept: the sandbox cut the output of a waiting command at 8 MiB, or the account wrote more than 10 MiB (compressed) of command output, or of process output, in one hour. */
   outputTruncated: boolean;
+  /** Modes `process` and `sync`. How many more times the same command ran in the same hour with the same exit code and output (and, for `sync`, the same working directory). Those runs have no record of their own; the answer of a repeated `sync` command returns this record's `commandId`. Only when the request has `include=repeatCount`. */
+  repeatCount?: number | undefined;
   startedAt: string;
   finishedAt?: string | null | undefined;
 }
@@ -827,6 +835,16 @@ export interface CommandLogsRequest {
 }
 export type CommandLogsResponseStream = "stdout" | "stderr";
 export type CommandLogsResponseEncoding = "utf8" | "base64";
+export interface CommandLogsResponseChunksItem {
+  /** Byte position of the chunk in the stream. */
+  offset: number;
+  /** Bytes of output the chunk holds. */
+  rawBytes: number;
+  /** A `bk1.` sealed value (the output, UTF-8). */
+  data: string;
+}
+/** Only when the request has `include=chunks`. Sandbox owned by your customer key: the output as the sandbox sealed it, whole chunks in order. Each `data` is a `bk1.` value only your key opens. The first chunk may start before `offset`: skip `offset - chunks[0].offset` bytes of it. Without `include=chunks` such a read answers 409 `sealed_output`. */
+export type CommandLogsResponseChunksList = Array<CommandLogsResponseChunksItem>;
 export interface CommandLogsResponse {
   ok: boolean;
   /** Stable success envelope discriminator added by v1. */
@@ -840,20 +858,38 @@ export interface CommandLogsResponse {
   /** Bytes the stream has so far. */
   size: number;
   encoding: CommandLogsResponseEncoding;
+  /** The output. Empty when `chunks` is set: the SDKs (customerKeyFetch, use_customer_key) open the chunks with your key and fill it. */
   data: string;
   /** True when the command ended and this read reached the end of the stream. */
   done: boolean;
+  /** Only when the request has `include=chunks`. Sandbox owned by your customer key: the output as the sandbox sealed it, whole chunks in order. Each `data` is a `bk1.` value only your key opens. The first chunk may start before `offset`: skip `offset - chunks[0].offset` bytes of it. Without `include=chunks` such a read answers 409 `sealed_output`. */
+  chunks?: CommandLogsResponseChunksList | undefined;
 }
+export type ConfigureSshKeyRequestIncludeItem = "caller";
+export type ConfigureSshKeyRequestIncludeList = Array<
+  ConfigureSshKeyRequestIncludeItem | (string & {})
+>;
 export interface ConfigureSshKeyRequest {
   /** Public Sandbox id returned by create/list/get sandbox calls. */
   sandboxId: string;
+  /** Optional fields of the answer. `caller`: on a sandbox with an inbound list, the answer holds `caller.address` and `caller.listed`. Without it, the answer has the fields that it had before. */
+  include?: ConfigureSshKeyRequestIncludeList | undefined;
   /** Public SSH key in OpenSSH format. Private keys are rejected. */
   key: string;
+}
+/** Only when the request has `include=caller` and the sandbox has an inbound list. The caller of this request, as boat sees it. */
+export interface ConfigureSshKeyResponseCaller {
+  /** The public address that the request comes from. Null when boat cannot tell. */
+  address?: string | null | undefined;
+  /** An entry of the inbound list covers `address`. */
+  listed?: boolean | undefined;
 }
 export interface ConfigureSshKeyResponse {
   ok: boolean;
   /** Stable success envelope discriminator added by v1. */
   type: string;
+  /** Only when the request has `include=caller` and the sandbox has an inbound list. The caller of this request, as boat sees it. */
+  caller?: ConfigureSshKeyResponseCaller | undefined;
   success?: boolean | undefined;
   machineIp?: string | null | undefined;
   sshUser?: string | undefined;
@@ -867,6 +903,8 @@ export interface ConnectCiGithubRequest {
   org?: string | undefined;
   /** GitHub organization or user login. Set this to authorize and link an existing installation. Omit it to install the app. */
   account?: string | undefined;
+  /** Install Boat CI for orgs instead. It needs only the organization permission Self-hosted runners, not repository Administration. GitHub organizations only. */
+  orgApp?: boolean | undefined;
 }
 export interface ConnectCiGithubResponse {
   ok: boolean;
@@ -962,6 +1000,27 @@ export interface CreateEnvironmentRequest {
   org?: string | undefined;
   /** Unique environment name. Letters, numbers, dot, dash, underscore; max 64 chars. */
   name: string;
+  /** When true or omitted, the new environment passes nothing of yours into its sandboxes (no GitHub access, no secrets, no credentials). Send false to pass them. */
+  safeForThirdParties?: boolean | undefined;
+}
+/** `open`: no limit, also for a sandbox whose own policy is unset. `deny`: no connection. `allow`: only the entries of `allow`. */
+export type EnvironmentNetworkPolicyMode = "open" | "deny" | "allow";
+/** With mode `allow`, 1 to 100 entries, as in a sandbox policy. Empty or omitted with any other mode. */
+export type EnvironmentNetworkPolicyAllowList = Array<string>;
+/** Who can connect to the sandboxes of this environment. `open`: anyone on the internet. `boat-only`: only boat; code in a sandbox cannot make a port public, and SSH, the desktop and raw ports stop. A caller outside the sandbox can still publish a port. Omitted in a request: the environment keeps what it has. With `boat-only`, the addresses of `inboundAllow` keep SSH and raw ports. */
+export type EnvironmentNetworkPolicyInbound = "open" | "boat-only";
+/** The public addresses that can still connect directly to the sandboxes of this environment when `inbound` is `boat-only`. The same rules as in a sandbox policy apply. In an answer: only when the request has `include=inboundAllow`. It is then always an array. */
+export type EnvironmentNetworkPolicyInboundAllowList = Array<string>;
+/** The outbound network policy that an environment gives its sandboxes. */
+export interface EnvironmentNetworkPolicy {
+  /** `open`: no limit, also for a sandbox whose own policy is unset. `deny`: no connection. `allow`: only the entries of `allow`. */
+  mode?: EnvironmentNetworkPolicyMode | (string & {}) | undefined;
+  /** With mode `allow`, 1 to 100 entries, as in a sandbox policy. Empty or omitted with any other mode. */
+  allow?: EnvironmentNetworkPolicyAllowList | undefined;
+  /** Who can connect to the sandboxes of this environment. `open`: anyone on the internet. `boat-only`: only boat; code in a sandbox cannot make a port public, and SSH, the desktop and raw ports stop. A caller outside the sandbox can still publish a port. Omitted in a request: the environment keeps what it has. With `boat-only`, the addresses of `inboundAllow` keep SSH and raw ports. */
+  inbound?: EnvironmentNetworkPolicyInbound | (string & {}) | undefined;
+  /** The public addresses that can still connect directly to the sandboxes of this environment when `inbound` is `boat-only`. The same rules as in a sandbox policy apply. In an answer: only when the request has `include=inboundAllow`. It is then always an array. */
+  inboundAllow?: EnvironmentNetworkPolicyInboundAllowList | undefined;
 }
 export interface SecretFile {
   path: string;
@@ -1027,6 +1086,8 @@ export interface SandboxEnvironment {
   /** Only with `safeForThirdParties` true. The sandboxes still get AI credentials, as AI credentials proxy placeholders. Real keys never enter them. */
   proxyAiCredentials?: boolean | undefined;
   access?: ResourceAccess | undefined;
+  /** The outbound network policy of the latest version, or null when it sets none. A new sandbox in this environment gets it, unless the request sets a policy of its own. See https://docs.boat.dev/network-policy. */
+  network?: EnvironmentNetworkPolicy | null | undefined;
   /** The latest version's .env-style content. Treat as sensitive. */
   envContents: string;
   secretFiles: SandboxEnvironmentSecretFilesList;
@@ -1063,12 +1124,35 @@ export interface CreateFolderResponse {
   modifiedAt: string;
   success?: boolean | undefined;
 }
-/** Machine size. `small` consumes machine time at half rate and `large` at twice the default rate (see the Billing guide). `xlarge` needs the $100/month plan or higher, or an account access grant from an administrator. Otherwise, create, resume and fork return 403 `machine_class_plan_required`. A fork inherits the source sandbox's type unless the fork request passes its own, and resume and fork can move a sandbox between sizes. */
+/** Machine size. `small` consumes machine time at half rate and `large` at twice the default rate (see the Billing guide). `large` needs the $100/month plan or higher and `xlarge` the $250/month plan or higher, unless an administrator granted access from an administrator. Otherwise, create, resume and fork return 403 `machine_class_plan_required`. A fork inherits the source sandbox's type unless the fork request passes its own, and resume and fork can move a sandbox between sizes. */
 export type CreateSandboxRequestType = "small" | "default" | "large" | "xlarge";
 /** Key-value labels, for example your session id. Filter on them with `GET /sandboxes?label=key=value`. At most 20 labels. Keys match `[A-Za-z0-9][A-Za-z0-9._/-]{0,62}`; values are strings of at most 256 bytes. */
 export type CreateSandboxRequestLabelsMap = { [key: string]: string | undefined };
 /** Per-sandbox environment variables injected into the sandbox's tool environment, on top of the account environment's variables (per-sandbox values win on conflicts). Keys must match `[A-Za-z_][A-Za-z0-9_]{0,127}`; at most 100 variables and 64KB total. Reserved names (`ASCII_TOKEN`, `ASCII_API_URL`, `AGENT_ID`, `PRODUCT_MODE`, `ENVIRONMENT_ID`, `BOAT_ID`, `SERVICE_PREVIEW_TOKEN`, `BOAT_CLI_TOKEN`) are rejected with `invalid_env`. Forked sandboxes inherit the source sandbox's env unless the fork request supplies its own `env`. */
 export type CreateSandboxRequestEnvMap = { [key: string]: string | undefined };
+/** `open`: no limit. `deny`: the sandbox opens no connection. `allow`: it connects only to the entries of `allow`. `environment`: no policy of its own; the sandbox follows the policy of its environment (open when the environment sets none). This is the default on create. In an organization environment that sets a policy, only owners and admins can give a sandbox another policy: members get 403 `network_policy_managed`. */
+export type NetworkPolicyRequestMode = "open" | "deny" | "allow" | "environment";
+/** With mode `allow`, 1 to 100 entries; empty or omitted with any other mode. An empty list with no `mode`, or with mode `open` or `deny`, means no list. Each entry is a domain (`github.com`), a wildcard (`*.github.com`, which covers the domain itself and every subdomain), a public IP address or a public CIDR range. No scheme, port or path. A domain entry allows TCP 443 (matched by TLS SNI) and TCP 80 (matched by HTTP Host). An IP or CIDR entry allows every protocol and port. */
+export type NetworkPolicyRequestAllowList = Array<string>;
+/** Who can connect to the sandbox. `open`: anyone on the internet, on the ports that the sandbox opens. `boat-only`: only boat. The host drops every other connection to the sandbox, so code inside cannot make a port public. SSH, editors, port forwards, the desktop and raw ports stop: their routes answer 403 `inbound_closed`. A caller outside the sandbox (a session, or an API key that does not live in a sandbox) can still publish a port with `POST /sandboxes/{id}/host`. Commands and files through the API keep working. Omitted on PUT: the sandbox keeps what it has. Omitted on create or fork: what the sandbox inherits, else `open`. A change of `inbound` is a change of the policy: the same rules on keys and on organization environments apply. With `boat-only`, the addresses of `inboundAllow` keep SSH and raw ports. */
+export type NetworkPolicyRequestInbound = "open" | "boat-only";
+/** The public addresses that can still connect directly to the sandbox when `inbound` is `boat-only`. Each entry is a public IPv4 or IPv6 address, or a public CIDR range. No domain, port or path. At most 50 entries. Private ranges, reserved ranges and `/0` are refused with 400 `invalid_network_policy`. A listed address reaches SSH and the raw ports of the sandbox. The desktop, the browser stream, signed file URLs and `host <port>` inside the sandbox stay off: they answer 403 `inbound_closed`. A list with entries needs `inbound: boat-only` in the same request. A request that names `inbound` without `inboundAllow` empties the list. An empty list means no list. A request that names neither keeps both. */
+export type NetworkPolicyRequestInboundAllowList = Array<string>;
+/** Only on `PUT /sandboxes/{sandboxId}/network`: not on create, fork or environments. The entries to add to the list that the sandbox has. The entry rules of `inboundAllow` apply. It needs `inbound: boat-only` in the same request. Do not send it together with an `inboundAllow` that has entries. boat adds the entries when the write runs. Two callers that each add an address both keep their address. An address that another caller removed stays removed. An open sandbox becomes `boat-only` with these entries only. A result of more than 50 entries is refused with 400 `invalid_network_policy`. The answer shows the whole list in `network.inboundAllow` when the request has `include=inboundAllow`. */
+export type NetworkPolicyRequestInboundAllowAddList = Array<string>;
+/** What the sandbox may connect to. Send `mode`, `inbound` or both: at least one. The side that the request does not name stays as it is. `inbound` and `inboundAllow` are one side. A sandbox that sets one side has its own policy and no longer follows its environment; `mode: environment` makes it follow again. On create, omitted means the policy of its environment; with `from`, the policy that the saved snapshot's sandbox had. On fork, omitted means what the source sandbox has. An API key without the `network.write` action always gets the policy that the sandbox would have without this field, a tighter one included: any other value is refused with 403 `api_key_action_forbidden`. A bad policy is refused with 400 `invalid_network_policy`. When no host can enforce a policy now, create and fork answer 409 `network_policy_unsupported`. A CI runner is always `open` and follows no environment. */
+export interface NetworkPolicyRequest {
+  /** `open`: no limit. `deny`: the sandbox opens no connection. `allow`: it connects only to the entries of `allow`. `environment`: no policy of its own; the sandbox follows the policy of its environment (open when the environment sets none). This is the default on create. In an organization environment that sets a policy, only owners and admins can give a sandbox another policy: members get 403 `network_policy_managed`. */
+  mode?: NetworkPolicyRequestMode | (string & {}) | undefined;
+  /** With mode `allow`, 1 to 100 entries; empty or omitted with any other mode. An empty list with no `mode`, or with mode `open` or `deny`, means no list. Each entry is a domain (`github.com`), a wildcard (`*.github.com`, which covers the domain itself and every subdomain), a public IP address or a public CIDR range. No scheme, port or path. A domain entry allows TCP 443 (matched by TLS SNI) and TCP 80 (matched by HTTP Host). An IP or CIDR entry allows every protocol and port. */
+  allow?: NetworkPolicyRequestAllowList | undefined;
+  /** Who can connect to the sandbox. `open`: anyone on the internet, on the ports that the sandbox opens. `boat-only`: only boat. The host drops every other connection to the sandbox, so code inside cannot make a port public. SSH, editors, port forwards, the desktop and raw ports stop: their routes answer 403 `inbound_closed`. A caller outside the sandbox (a session, or an API key that does not live in a sandbox) can still publish a port with `POST /sandboxes/{id}/host`. Commands and files through the API keep working. Omitted on PUT: the sandbox keeps what it has. Omitted on create or fork: what the sandbox inherits, else `open`. A change of `inbound` is a change of the policy: the same rules on keys and on organization environments apply. With `boat-only`, the addresses of `inboundAllow` keep SSH and raw ports. */
+  inbound?: NetworkPolicyRequestInbound | (string & {}) | undefined;
+  /** The public addresses that can still connect directly to the sandbox when `inbound` is `boat-only`. Each entry is a public IPv4 or IPv6 address, or a public CIDR range. No domain, port or path. At most 50 entries. Private ranges, reserved ranges and `/0` are refused with 400 `invalid_network_policy`. A listed address reaches SSH and the raw ports of the sandbox. The desktop, the browser stream, signed file URLs and `host <port>` inside the sandbox stay off: they answer 403 `inbound_closed`. A list with entries needs `inbound: boat-only` in the same request. A request that names `inbound` without `inboundAllow` empties the list. An empty list means no list. A request that names neither keeps both. */
+  inboundAllow?: NetworkPolicyRequestInboundAllowList | undefined;
+  /** Only on `PUT /sandboxes/{sandboxId}/network`: not on create, fork or environments. The entries to add to the list that the sandbox has. The entry rules of `inboundAllow` apply. It needs `inbound: boat-only` in the same request. Do not send it together with an `inboundAllow` that has entries. boat adds the entries when the write runs. Two callers that each add an address both keep their address. An address that another caller removed stays removed. An open sandbox becomes `boat-only` with these entries only. A result of more than 50 entries is refused with 400 `invalid_network_policy`. The answer shows the whole list in `network.inboundAllow` when the request has `include=inboundAllow`. */
+  inboundAllowAdd?: NetworkPolicyRequestInboundAllowAddList | undefined;
+}
 /** Who can use a sandbox billed to an organization, with the same rules as the sandbox's `visibility` field. `private`: only you can use it. `shared`: every member can, as long as it holds none of your personal logins (`noEnv`, or an environment that passes nothing). Omitted, the organization's default for new sandboxes applies (`PATCH /orgs/{org}` `newSandboxesPrivate`). It is set before the sandbox gets a machine, so a `private` sandbox is never shared, not even for a moment, and needs no `unshare` call. A personal sandbox is always private: `shared` is refused with 400 `not_org_sandbox`. Change it later with `POST /sandboxes/{id}/share` and `POST /sandboxes/{id}/unshare`. */
 export type CreateSandboxRequestVisibility = "private" | "shared";
 export interface HostPortRequest {
@@ -1099,7 +1183,7 @@ export interface CreateSandboxRequest {
   idempotencyKey?: string | undefined;
   /** Same as the `org` query parameter. Query wins when both are set. */
   xBoatOrg?: string | undefined;
-  /** Machine size. `small` consumes machine time at half rate and `large` at twice the default rate (see the Billing guide). `xlarge` needs the $100/month plan or higher, or an account access grant from an administrator. Otherwise, create, resume and fork return 403 `machine_class_plan_required`. A fork inherits the source sandbox's type unless the fork request passes its own, and resume and fork can move a sandbox between sizes. */
+  /** Machine size. `small` consumes machine time at half rate and `large` at twice the default rate (see the Billing guide). `large` needs the $100/month plan or higher and `xlarge` the $250/month plan or higher, unless an administrator granted access from an administrator. Otherwise, create, resume and fork return 403 `machine_class_plan_required`. A fork inherits the source sandbox's type unless the fork request passes its own, and resume and fork can move a sandbox between sizes. */
   type?: CreateSandboxRequestType | (string & {}) | undefined;
   /** Number of seconds before automatic archival. `null` disables auto-stop. The backend also accepts the string `infinite` for legacy compatibility; new clients should send null. */
   ttlSeconds?: number | null | undefined;
@@ -1109,15 +1193,18 @@ export interface CreateSandboxRequest {
   env?: CreateSandboxRequestEnvMap | undefined;
   /** Name of the sandbox environment to attach to this sandbox. Environments are managed in the Boat dashboard and bundle the repositories, secrets, and credential toggles a sandbox gets. Omit to use your default environment (`base` unless you changed it). Unknown names are rejected with `unknown_environment`. An environment marked "safe for third parties" passes nothing to the sandbox, exactly like `noEnv`. */
   environment?: string | undefined;
-  /** Create a sandbox with none of the secrets attached to your account (no environment variables, secret files, or credentials), confined to itself so it cannot act on your account or other sandboxes. For sandboxes you give to your own users. SSH, SCP, desktop, snapshots, and public URLs still work; pass `env` to give the sandbox a secret of its own. A fork of a no-env sandbox is always no-env. Equivalent to attaching an environment marked "safe for third parties". */
+  /** Create a sandbox with none of the secrets attached to your account (no environment variables, secret files, or credentials), confined to itself so it cannot act on your account or other sandboxes. For sandboxes you give to your own users. SSH, SCP, desktop, snapshots, and public URLs still work; pass `env` to give the sandbox a secret of its own. A fork of a no-env sandbox is always no-env. Equivalent to attaching an environment marked "safe for third parties". With `from`, the sandbox also gets none of the per-sandbox env saved with the snapshot (only `env` of this request), and third-party credential files are removed from its disk (see `keepFiles`). */
   noEnv?: boolean | undefined;
+  /** Only with `from` and `noEnv: true`. Keep the third-party credential files that the saved snapshot holds (for example `~/.aws/credentials`, the tokens in `~/.npmrc`, `~/.netrc`, Docker logins, Google Cloud credentials). Without it, they are removed before the sandbox is reachable. Ignored for a share code of another account: those files are always removed. */
+  keepFiles?: boolean | undefined;
   /** Pass `false` to never snapshot this sandbox. Nothing is captured in the background, so it pays no CPU or memory for it, and stopping it erases its disk the way zero data retention does. It cannot be resumed, forked, or saved as a saved snapshot, and if its machine fails there is no backup to rebuild it from. */
   snapshots?: boolean | undefined;
   /** Pass `false` for monitoring off. Boat keeps no command or process output, process list or CPU/RAM samples for this sandbox, and its history, processes and metrics calls answer 409 `monitoring_off`. Live output of a running command still works. While the account default is on, `true` is refused with 409 `monitoring_off_for_account`. */
   monitoring?: boolean | undefined;
+  network?: NetworkPolicyRequest | undefined;
   /** Pass `true` to get a sandbox only if a machine of this type is ready right now. The call answers within about 1.5 s: either the usual `202` with the sandbox, or `503` `no_ready_machine` with nothing created, billed, or counted against your start limits, so you can retry or fall back at once. Without it, a create waits for a machine to be built when none is ready. Works with `from`; fork and resume take it too. */
   failFast?: boolean | undefined;
-  /** With `from`: create this many sandboxes from the saved snapshot in one request. Boat creates them together, which is faster than separate creates when you need many sandboxes at once. Start limits and the active-sandbox limit count every sandbox of the batch; if the batch does not fit, nothing is created. The answer lists all of them in `sandboxes` (and the first one in `sandbox`). Refused with 400 `count_requires_from` without `from`, and with 400 `count_with_fail_fast` together with `failFast`. */
+  /** With `from`: create this many sandboxes from the saved snapshot in one request. Boat creates them together, which is faster than separate creates when you need many concurrent sandboxes. Start limits and the active-sandbox limit count every sandbox of the batch; if the batch does not fit, nothing is created. The answer lists all of them in `sandboxes` (and the first one in `sandbox`). Refused with 400 `count_requires_from` without `from`, and with 400 `count_with_fail_fast` together with `failFast`. */
   count?: number | undefined;
   /** Shell script that runs on the sandbox after it is ready. Ready means "ready to accept the user", not "setup done": the script starts in the background once provisioning completes and never blocks the sandbox becoming usable. It runs as the sandbox user (`user`, not root; `sudo` needs no password) via `bash`, with the sandbox's environment applied, and its output goes to a log file on the sandbox. Observe the outcome as `setupStatus` (pending/running/done/failed) and `setupError` on the sandbox. Rejected with a 400 `invalid_setup_script` error when it is not a string or exceeds 64KB. When the request also has `files`, the script starts after every file is written. */
   setupScript?: string | undefined;
@@ -1131,7 +1218,7 @@ export interface CreateSandboxRequest {
   files?: CreateSandboxRequestFilesList | undefined;
   /** Legacy alias for `org`. Ignored when `org` is also set. */
   teamId?: string | undefined;
-  /** Create the sandbox from a saved snapshot (saved with `POST /saved-snapshots`, or `boat snapshot <id> <name>` in the CLI). The sandbox starts from that exact frozen state. Omitting `type` inherits the type the snapshot was saved from; env and no-env inherit from the snapshot's source sandbox unless the request passes its own, with the same rules as forking. Also accepts a share code (`bsh_...`) that another account made with `POST /saved-snapshots/{name}/shares`. The new sandbox lives in and is billed to your account. It does not get the owner's per-sandbox env; your own environment applies normally. A wrong or revoked code returns `404 snapshot_not_found`. */
+  /** Create the sandbox from a saved snapshot (saved with `POST /saved-snapshots`, or `boat snapshot <id> <name>` in the CLI). The sandbox starts from that exact frozen state. Omitting `type` inherits the type the snapshot was saved from; env and no-env inherit from the snapshot's source sandbox unless the request passes its own, with the same rules as forking. A request with `noEnv: true` does not inherit the env: the sandbox gets only the `env` of this request. Also accepts a share code (`bsh_...`) that another account made with `POST /saved-snapshots/{name}/shares`. The new sandbox lives in and is billed to your account. It does not get the owner's per-sandbox env; your own environment applies normally. A wrong or revoked code returns `404 snapshot_not_found`. */
   from?: string | undefined;
 }
 /** `ready` only when an idempotent retry finds a sandbox that is already past provisioning. */
@@ -1160,13 +1247,46 @@ export interface SandboxHydration {
   entriesDone: number;
   /** Files, directories and links this restore copies in. Null for the first seconds, until the system files are counted. */
   entriesTotal: number | null;
-  /** entriesDone of entriesTotal, 0-99. Files you change during the restore are yours, not copied, so it can stop short of 99; `hydrated` is the end signal. */
+  /** entriesDone of entriesTotal, 0-99. Files you change during the restore are yours, not copied, so it can stop short of 99. Information only: never wait for it. */
   percent: number | null;
 }
 /** Current machine size: what the sandbox was created with, or the size it was last resumed or forked onto. */
 export type SandboxType = "small" | "default" | "large" | "xlarge";
 /** Always `baremetal`. Every sandbox runs on bare metal. */
 export type SandboxMachineProvider = "baremetal";
+export type SandboxNetworkMode = "open" | "deny" | "allow";
+/** The canonical entries. Empty unless mode is `allow`. */
+export type SandboxNetworkAllowList = Array<string>;
+/** `enforced`: the sandbox's host confirmed this policy. `pending`: saved, and not on the host yet. A running sandbox keeps its previous rules until then; a stopped one gets this policy before its next start. `none`: the mode is `open`. */
+export type SandboxNetworkStatus = "enforced" | "pending" | "none";
+/** Who can connect to the sandbox. `open`: anyone on the internet. `boat-only`: only boat, and the addresses of `inboundAllow`; the host drops every other connection to the sandbox. `status` covers both directions. */
+export type SandboxNetworkInbound = "open" | "boat-only";
+/** The public addresses that can connect directly to the sandbox when `inbound` is `boat-only`: SSH and raw ports. The canonical entries. Only when the request has `include=inboundAllow` on a network policy route. It is then always an array, and empty when there is no list. The sandbox object never holds it. */
+export type SandboxNetworkInboundAllowList = Array<string>;
+/** Only with status `pending`. `host`: the host has not confirmed the policy yet. `transfer`: the host enforces the policy, and a restore or a snapshot still runs. Until it ends, the storage servers of boat stay reachable over TLS. */
+export type SandboxNetworkPendingReason = "host" | "transfer";
+/** Where the policy comes from. `environment`: the policy of its environment version. `sandbox`: a policy set on this sandbox. `default`: neither sets one, so the sandbox is open. */
+export type SandboxNetworkSource = "environment" | "sandbox" | "default";
+/** The sandbox's outbound network policy. */
+export interface SandboxNetwork {
+  mode: SandboxNetworkMode;
+  /** The canonical entries. Empty unless mode is `allow`. */
+  allow: SandboxNetworkAllowList;
+  /** `enforced`: the sandbox's host confirmed this policy. `pending`: saved, and not on the host yet. A running sandbox keeps its previous rules until then; a stopped one gets this policy before its next start. `none`: the mode is `open`. */
+  status: SandboxNetworkStatus;
+  /** Who can connect to the sandbox. `open`: anyone on the internet. `boat-only`: only boat, and the addresses of `inboundAllow`; the host drops every other connection to the sandbox. `status` covers both directions. */
+  inbound?: SandboxNetworkInbound | undefined;
+  /** The public addresses that can connect directly to the sandbox when `inbound` is `boat-only`: SSH and raw ports. The canonical entries. Only when the request has `include=inboundAllow` on a network policy route. It is then always an array, and empty when there is no list. The sandbox object never holds it. */
+  inboundAllow?: SandboxNetworkInboundAllowList | undefined;
+  /** Only with status `pending`. `host`: the host has not confirmed the policy yet. `transfer`: the host enforces the policy, and a restore or a snapshot still runs. Until it ends, the storage servers of boat stay reachable over TLS. */
+  pendingReason?: SandboxNetworkPendingReason | undefined;
+  /** True when this sandbox reaches the boat API only as itself, with the credentials boat put in it. boat refuses every other key, sign-in or session from inside it with 403 `sandbox_bound`. Every sandbox that starts restricted is bound, and boat binds a running sandbox when it gets `deny` or `allow`. False on a running sandbox that boat could not bind while it ran (it started before this feature): its next start binds it. Null while the sandbox has no machine, or while boat prepares one. */
+  apiBound?: boolean | null | undefined;
+  /** Where the policy comes from. `environment`: the policy of its environment version. `sandbox`: a policy set on this sandbox. `default`: neither sets one, so the sandbox is open. */
+  source?: SandboxNetworkSource | undefined;
+  /** When the policy was last set, or null if never. */
+  updatedAt: string | null;
+}
 /** The organization billed for this sandbox, or null when the owner is billed. */
 export interface SandboxTeam {
   id: string;
@@ -1200,22 +1320,22 @@ export interface SandboxLastReboot {
 }
 /** Outcome of the create-time `setupScript`: `pending` (stored, not yet started), `running` (executing on the sandbox in the background), `done` (exit code 0) or `failed` (non-zero exit, or the sandbox lost track of the process). Null when the sandbox was created without a setup script. */
 export type SandboxSetupStatus = "pending" | "running" | "done" | "failed";
-/** `pending`: accepted, the sandbox is archiving. `failing`: the last attempt failed (see `error`); it is retried automatically until the sandbox archives. Running commands or prompts does not cancel it. `completed`: the sandbox is archived. `superseded`: a resume ended it before it completed. */
-export type StopOperationStatus = "pending" | "failing" | "completed" | "superseded";
+/** `pending`: accepted, the sandbox is archiving. `failing`: the last attempt failed (see `error`); it is retried automatically. Running commands or prompts does not cancel it. `completed`: the sandbox is archived. `superseded`: a resume ended it before it completed. `failed`: the stop was still failing 5 minutes after the request (or when the save attempt running then failed), so it ended (see `error`). The sandbox keeps running with all its data. `pending` and `failing` are not final. `completed`, `superseded` and `failed` are final. */
+export type StopOperationStatus = "pending" | "failing" | "completed" | "superseded" | "failed";
 export interface StopOperation {
   /** Stable id of this stop. Calling stop again while it is pending returns the same id. */
   id: string;
-  /** `pending`: accepted, the sandbox is archiving. `failing`: the last attempt failed (see `error`); it is retried automatically until the sandbox archives. Running commands or prompts does not cancel it. `completed`: the sandbox is archived. `superseded`: a resume ended it before it completed. */
+  /** `pending`: accepted, the sandbox is archiving. `failing`: the last attempt failed (see `error`); it is retried automatically. Running commands or prompts does not cancel it. `completed`: the sandbox is archived. `superseded`: a resume ended it before it completed. `failed`: the stop was still failing 5 minutes after the request (or when the save attempt running then failed), so it ended (see `error`). The sandbox keeps running with all its data. `pending` and `failing` are not final. `completed`, `superseded` and `failed` are final. */
   status: StopOperationStatus;
   /** When the stop was accepted. On the sandbox, null once it has ended. Read by id (`GET /sandboxes/{sandboxId}/stops/{stopId}`), it is kept. */
   requestedAt: string | null;
   /** When the last archival attempt ended. */
   lastAttemptAt: string | null;
-  /** Why the last attempt failed, while `status` is `failing`. Otherwise null. */
+  /** Why the last attempt failed, while `status` is `failing` or `failed`. Otherwise null. */
   error: string | null;
-  /** When the stop completed or was superseded. */
+  /** When the stop completed, was superseded or failed. */
   endedAt: string | null;
-  /** True when a force (`--force`) ended this stop. The sandbox kept its last completed snapshot, and changes after it are discarded. */
+  /** True from the moment a force (`--force`) is accepted for this stop. The sandbox keeps its last completed snapshot, and changes after it are discarded. */
   forced?: boolean | undefined;
 }
 export interface Sandbox {
@@ -1237,7 +1357,7 @@ export interface Sandbox {
   healthReason?: string | null | undefined;
   /** When the sandbox became degraded, or null. */
   degradedSince?: string | null | undefined;
-  /** True once every file of the sandbox's snapshot is on its disk. A resumed or forked sandbox is usable before that: its files keep copying in the background, and its docker volumes move onto the real disk near the end. Its docker containers start earlier; at that point their volume mounts move onto the real disk in place, without a restart. The `sandbox.hydrated` webhook fires at the same moment this turns true. A sandbox that restored nothing is hydrated from the start. */
+  /** True once every file of the sandbox's snapshot is on its disk. A resumed or forked sandbox is usable before that: its files keep copying in the background, and its docker volumes move onto the real disk near the end. Its docker containers start earlier; at that point their volume mounts move onto the real disk in place, without a restart. The `sandbox.hydrated` webhook fires at the same moment this turns true. A sandbox that restored nothing is hydrated from the start. Information only: never wait for it. Run commands at `ready`. If your work needs `hydrated`, report it: the problem is on our side. */
   hydrated?: boolean | undefined;
   /** When the last resume or fork finished copying files in, or null. */
   hydratedAt?: string | null | undefined;
@@ -1253,11 +1373,11 @@ export interface Sandbox {
   billingMultiplier?: number | undefined;
   /** Always `baremetal`. Every sandbox runs on bare metal. */
   machineProvider?: SandboxMachineProvider | undefined;
-  /** Machine URL when assigned. */
+  /** Machine URL when assigned. Null when `network.inbound` is `boat-only`. */
   url?: string | null | undefined;
   /** Machine IPv6 or IPv4 address when assigned. */
   ip?: string | null | undefined;
-  /** Public IPv4 `host:port` that forwards to the sandbox SSH server. Set only when the machine has no public IPv4 of its own; null otherwise. Connect with `ssh -p <port> user@<host>`. */
+  /** Public IPv4 `host:port` that forwards to the sandbox SSH server. Set only when the machine has no public IPv4 of its own; null otherwise. Connect with `ssh -p <port> user@<host>`. Null when `network.inbound` is `boat-only` and the sandbox has no inbound list. Set again when the list has an entry. The sandbox object never holds the list: read it from `GET /sandboxes/{sandboxId}/network?include=inboundAllow`. */
   sshEndpoint?: string | null | undefined;
   createdAt?: string | null | undefined;
   updatedAt?: string | null | undefined;
@@ -1272,6 +1392,7 @@ export interface Sandbox {
   snapshots?: boolean | undefined;
   /** False when the sandbox was created with monitoring off. */
   monitoring?: boolean | undefined;
+  network?: SandboxNetwork | undefined;
   snapshotAvailable?: boolean | undefined;
   /** Timestamp of the most recent successfully completed snapshot, or null. */
   snapshotCompletedAt?: string | null | undefined;
@@ -1349,7 +1470,7 @@ export type CreateScopedApiKeyRequestSandboxIdsList = Array<string>;
 export type CreateScopedApiKeyRequestEnvironmentIdsList = Array<string>;
 export interface CreateScopedApiKeyRequest {
   name?: string | undefined;
-  /** Duration such as 90d, 24h, or seconds, up to 365d; or `never` for a key that works until revoked. Default 90d. */
+  /** Duration such as 30d, 24h, or seconds, up to 365d; or `never` for a key that works until revoked. Default 30d. */
   ttl?: string | undefined;
   preset?: CreateScopedApiKeyRequestPreset | (string & {}) | undefined;
   actions?: CreateScopedApiKeyRequestActionsList | undefined;
@@ -1377,11 +1498,15 @@ export type ApiKeyScopeEnvironmentsCase1List = Array<string>;
 export type ApiKeyScopeEnvironments =
   | ApiKeyScopeEnvironmentsCase0
   | ApiKeyScopeEnvironmentsCase1List;
+/** `none`: the key reaches every sandbox and environment of the account. `limited`: only the listed sandboxes and environments. */
+export type ApiKeyScopeRestriction = "none" | "limited";
 export interface ApiKeyScope {
   expiresAt?: string | null | undefined;
   actions?: ApiKeyScopeActionsList | undefined;
   sandboxes?: ApiKeyScopeSandboxes | undefined;
   environments?: ApiKeyScopeEnvironments | undefined;
+  /** `none`: the key reaches every sandbox and environment of the account. `limited`: only the listed sandboxes and environments. */
+  restriction?: ApiKeyScopeRestriction | undefined;
   grandfathered?: boolean | undefined;
 }
 export interface ApiKey {
@@ -1494,6 +1619,16 @@ export interface CreateWebhookResponse {
   /** Signing secret returned only when created or rotated. */
   secret: string | Redacted.Redacted<string>;
 }
+export interface CustomerKeyChallengeRequest {
+  /** age X25519 public key (age1...) */
+  publicKey: string;
+}
+export interface CustomerKeyChallengeResponse {
+  /** base64 age file */
+  challenge: string;
+  token: string | Redacted.Redacted<string>;
+  expiresAt: string;
+}
 /** One AI credential in a credential profile. The `*-api-key` ids are API keys you can set with `PUT /credential-profiles/{profile}/keys/{credential}`. The sign-ins (`*-subscription`) and Bedrock (`*-bedrock`) are connected on the dashboard Agents & Proxying page, with the profile picked at the top; you can remove them here. */
 export type DeleteCredentialAccountRequestCredential =
   | "anthropic-api-key"
@@ -1505,6 +1640,7 @@ export type DeleteCredentialAccountRequestCredential =
   | "mistral-api-key"
   | "xai-api-key"
   | "opencode-api-key"
+  | "gemini-api-key"
   | "claude-subscription"
   | "chatgpt-subscription"
   | "kimi-subscription"
@@ -1565,6 +1701,7 @@ export type DeleteCredentialProfileKeyRequestCredential =
   | "mistral-api-key"
   | "xai-api-key"
   | "opencode-api-key"
+  | "gemini-api-key"
   | "claude-subscription"
   | "chatgpt-subscription"
   | "kimi-subscription"
@@ -1728,18 +1865,177 @@ export interface DeleteWebhookResponse {
   type: string;
   id: string;
 }
+export interface DisableCustomerKeyRequest {}
+export type CustomerKeyStatusScope = "personal" | "organization";
+/** Turning a key on needs the $500/month plan or higher (403 customer_key_plan_required otherwise). Unlock, rotation and turning off work on every plan. */
+export interface CustomerKeyStatusPlan {
+  allowed?: boolean | undefined;
+  requiredPlanDollars?: number | undefined;
+}
+export interface CustomerKeyStatusKey {
+  id?: string | undefined;
+  publicKey?: string | undefined;
+  fingerprint?: string | undefined;
+  createdAt?: string | undefined;
+}
+export interface CustomerKeyStatusRotation {
+  /** Data keys still under the old key. */
+  remaining?: number | undefined;
+}
+export interface CustomerKeyStatusKeysItem {
+  id?: string | undefined;
+  publicKey?: string | undefined;
+  fingerprint?: string | undefined;
+  createdAt?: string | undefined;
+  retiredAt?: string | null | undefined;
+  active?: boolean | undefined;
+  dataKeys?: number | undefined;
+}
+export type CustomerKeyStatusKeysList = Array<CustomerKeyStatusKeysItem>;
+export interface CustomerKeyStatusPasskeysItem {
+  id?: string | undefined;
+  label?: string | undefined;
+  createdAt?: string | undefined;
+  lastUsedAt?: string | null | undefined;
+}
+export type CustomerKeyStatusPasskeysList = Array<CustomerKeyStatusPasskeysItem>;
+/** Customer-held key of the account or organization. Any answer that holds values locked with this key also lists their data keys in `customerKeyWraps`; an operation that needs locked data answers `428 key_required`. See https://docs.boat.dev/security/customer-held-keys */
+export interface CustomerKeyStatus {
+  enabled: boolean;
+  scope?: CustomerKeyStatusScope | undefined;
+  /** Turning a key on needs the $500/month plan or higher (403 customer_key_plan_required otherwise). Unlock, rotation and turning off work on every plan. */
+  plan?: CustomerKeyStatusPlan | undefined;
+  key: CustomerKeyStatusKey | null;
+  rotation: CustomerKeyStatusRotation | null;
+  lockedDataWithoutActiveKey?: number | undefined;
+  keys: CustomerKeyStatusKeysList;
+  passkeys: CustomerKeyStatusPasskeysList;
+}
 export interface DownloadSandboxArtifactRequest {
   /** Public Sandbox id returned by create/list/get sandbox calls. */
   sandboxId: string;
   path: string;
 }
 export interface DownloadSandboxArtifactResponse {}
+export interface EnableCustomerKeyRequestProof {
+  /** From POST /account/key/challenge. */
+  token: string | Redacted.Redacted<string>;
+  /** The decrypted challenge, base64. */
+  answer: string;
+}
+/** Required as `2` on every call. It states that this client opens the setup scripts handed back in `removedSetupScripts` (`bk1.` envelopes with their `wrap`). Without it the call is refused with 426 before anything changes. */
+export type EnableCustomerKeyRequestKeepsSetupScripts = 2;
+/** Optional. The key's owner signing key, for the signed list of sandboxes under this key. The CLI and dashboard send it; omit it if your client does not keep that list. */
+export interface EnableCustomerKeyRequestOwner {
+  /** Ed25519 public key that signs the sandbox list. */
+  signPub?: string | undefined;
+  /** That key bound to `publicKey`, signed by it. */
+  sig?: string | undefined;
+}
+export interface EnableCustomerKeyRequest {
+  /** age X25519 public key (age1...) */
+  publicKey: string;
+  proof: EnableCustomerKeyRequestProof;
+  /** Required as `2` on every call. It states that this client opens the setup scripts handed back in `removedSetupScripts` (`bk1.` envelopes with their `wrap`). Without it the call is refused with 426 before anything changes. */
+  keepsSetupScripts?: EnableCustomerKeyRequestKeepsSetupScripts | (number & {}) | undefined;
+  /** Required as `true` to turn a key on (not for a rotation or for re-sending the current key). It states that this client seals, right after turn-on, the environment variables and secret files boat still holds under its own keys: read the account's environments, seal each value to the new key on your device, and write them back. Without it the request answers `426 client_update_required`, because the account would be "key on" with values boat can still read. */
+  resealsEnvironments?: boolean | undefined;
+  /** Optional. The key's owner signing key, for the signed list of sandboxes under this key. The CLI and dashboard send it; omit it if your client does not keep that list. */
+  owner?: EnableCustomerKeyRequestOwner | undefined;
+}
+export type EventsStreamRequestTools = "full" | "names";
+export interface EventsStreamRequest {
+  /** Public Sandbox id returned by create/list/get sandbox calls. */
+  sandboxId: string;
+  /** Send the events after this cursor first. Use the `cursor` of an `event` or `reconnect` line, or a cursor of `GET /events`. Omit to start now. */
+  cursor?: string | undefined;
+  /** Comma-separated event type filter, for example `prompt,response,steer`. Text deltas are sent only when `response` passes the filter. */
+  type?: string | undefined;
+  /** Only send events and text for this conversation id. Repeat the parameter (or comma-separate) for several. Omit to stream every conversation on the sandbox. */
+  conversation?: string | undefined;
+  /** `names`: each record of `data.tools` holds only `use.id` and `use.name`, with no tool input and no result. Use it when you show no tool input or output: the answer is smaller and faster. */
+  tools?: EventsStreamRequestTools | (string & {}) | undefined;
+  /** Only send the events and text of this prompt. The stream then ends with a `done` line when the prompt ends. */
+  promptId?: string | undefined;
+}
+export type EventStreamFrameType =
+  | "text_delta"
+  | "event"
+  | "heartbeat"
+  | "done"
+  | "reconnect"
+  | "error";
+export type SandboxEventDataMap = { [key: string]: unknown | undefined };
+export interface SandboxEvent {
+  id?: string | undefined;
+  type: string;
+  timestamp?: number | undefined;
+  taskId?: string | null | undefined;
+  /** The conversation this event belongs to. Filter the stream with `?conversation=<id>`. See [Integrated agents](/integrated-agents). */
+  conversationId?: string | null | undefined;
+  data?: SandboxEventDataMap | undefined;
+  [key: string]: unknown;
+}
+export type EventStreamFrameStreamedMessageIds = Array<string>;
+export type PromptRunStatus =
+  | "sending"
+  | "queued"
+  | "running"
+  | "finished"
+  | "failed"
+  | "interrupted";
+/** The speed of the prompt. `null` has the same meaning as for `fast`. */
+export type PromptRunSpeed = "standard" | "fast" | "ultrafast";
+export interface PromptRun {
+  id: string;
+  promptId: string;
+  sandboxId: string;
+  status: PromptRunStatus;
+  done: boolean;
+  createdAt?: string | null | undefined;
+  model?: string | null | undefined;
+  reasoningEffort?: string | null | undefined;
+  /** The prompt runs in fast mode or Ultrafast. `null` means no speed is set yet. The prompt waits without a speed choice, or it ended without running (`done` is true). The speed is set when the prompt starts, for the model that runs. */
+  fast?: boolean | null | undefined;
+  /** The speed of the prompt. `null` has the same meaning as for `fast`. */
+  speed?: PromptRunSpeed | null | undefined;
+  /** The conversation this prompt ran in. A Sandbox runs many conversations in parallel; see [Integrated agents](/integrated-agents). */
+  conversationId?: string | null | undefined;
+}
+/** One line of `GET /sandboxes/{sandboxId}/events/stream` (application/x-ndjson). - `text_delta`: reply text as the model writes it. `conversationId`, `promptId`, `messageId`, `text`, and `offset`: the number of characters of `messageId` sent before this line. A stream that opens in the middle of a reply gets the text so far at `offset` 0. - `event`: one event, the same object that `GET /events` returns. It is sent again when the event changes (a tool result arrives): replace the event with the same `event.id`. `cursor` continues the stream after this event. `streamedMessageIds` names the `text_delta` messages whose text `event.data.content` now records: if you showed those texts, do not show the content again. Without `streamedMessageIds`, the text was not streamed: show the content. - `heartbeat`: sent after 15 s with no other line. - `done`: last line, only with `promptId`, when that prompt ended. `promptRun` is the object of `GET /sandboxes/{sandboxId}/prompts/{promptId}`. - `reconnect`: last line after 10 minutes. Open the stream again with its `cursor`. - `error`: last line on a failure. `error`, `message`. */
+export interface EventStreamFrame {
+  type: EventStreamFrameType;
+  conversationId?: string | undefined;
+  promptId?: string | null | undefined;
+  messageId?: string | undefined;
+  offset?: number | undefined;
+  text?: string | undefined;
+  event?: SandboxEvent | undefined;
+  cursor?: string | null | undefined;
+  streamedMessageIds?: EventStreamFrameStreamedMessageIds | undefined;
+  promptRun?: PromptRun | undefined;
+  error?: string | undefined;
+  message?: string | undefined;
+}
+export type EventStreamFrameList = Array<EventStreamFrame>;
+export interface EventsStreamResponse {
+  /** Every line of the event stream, in order. It ends after a `done`, `reconnect` or `error` frame. */
+  items: EventStreamFrameList;
+}
+/** Variables for this command only. Not saved in the command history. Maximum 32 KB and 1,000 variables. */
+export type ExecuteSandboxCommandRequestEnvMap = { [key: string]: string | undefined };
 export interface ExecuteSandboxCommandRequest {
   /** Public Sandbox id returned by create/list/get sandbox calls. */
   sandboxId: string;
   command: string;
   /** Relative working directory inside the sandbox work directory. */
   cwd?: string | undefined;
+  /** Variables for this command only. Not saved in the command history. Maximum 32 KB and 1,000 variables. */
+  env?: ExecuteSandboxCommandRequestEnvMap | undefined;
+  /** Text that the command reads on its standard input. Not saved in the command history. Maximum 5 MB. */
+  stdin?: string | undefined;
+  /** Linux user that runs the command, for example root. Default: the sandbox user. */
+  user?: string | undefined;
   /** Command timeout in seconds. Values outside 1-600 are rejected with a 400 invalid_timeout error. */
   timeoutSeconds?: number | undefined;
   /** Start the command in the background and return a process id immediately instead of waiting for it to finish. Output goes to a log file on the sandbox; poll the status endpoint for it. */
@@ -1840,9 +2136,9 @@ export interface FindInFilesResponse {
 }
 /** Labels of the fork. The fork never takes the source's labels. Same rules as `CreateSandboxRequest.labels`. */
 export type ForkSandboxRequestLabelsMap = { [key: string]: string | undefined };
-/** Replaces the env the fork would otherwise inherit from the source sandbox. Same validation rules as `CreateSandboxRequest.env`. */
+/** Replaces the env the fork would otherwise inherit from the source sandbox. With `noEnv: true` the fork inherits none, so this is all it gets. Same validation rules as `CreateSandboxRequest.env`. */
 export type ForkSandboxRequestEnvMap = { [key: string]: string | undefined };
-/** Machine size for the fork. Omit to inherit the source sandbox's type. `xlarge` needs the $100/month plan or higher (403 `machine_class_plan_required`). The source sandbox is never modified. Shrinking is rejected with `type_too_small` when the source's data would not fit the smaller disk. */
+/** Machine size for the fork. Omit to inherit the source sandbox's type. `large` needs the $100/month plan or higher and `xlarge` the $250/month plan or higher (403 `machine_class_plan_required`). The source sandbox is never modified. Shrinking is rejected with `type_too_small` when the source's data would not fit the smaller disk. */
 export type ForkSandboxRequestType = "small" | "default" | "large" | "xlarge";
 export interface ForkSandboxRequest {
   /** Public Sandbox id returned by create/list/get sandbox calls. */
@@ -1855,13 +2151,16 @@ export interface ForkSandboxRequest {
   failFast?: boolean | undefined;
   /** `false` creates the fork with monitoring off: Boat keeps no command or process output, process list or CPU/RAM samples for it. Omitted, the fork keeps the source sandbox's setting. `true` turns it on for the fork, unless the account has monitoring off by default (`409` `monitoring_off_for_account`). */
   monitoring?: boolean | undefined;
-  /** Replaces the env the fork would otherwise inherit from the source sandbox. Same validation rules as `CreateSandboxRequest.env`. */
+  network?: NetworkPolicyRequest | undefined;
+  /** Replaces the env the fork would otherwise inherit from the source sandbox. With `noEnv: true` the fork inherits none, so this is all it gets. Same validation rules as `CreateSandboxRequest.env`. */
   env?: ForkSandboxRequestEnvMap | undefined;
   /** Optionally pin the fork to a different named sandbox environment. Omit to inherit the source sandbox's environment. Unknown names are rejected with `unknown_environment`. */
   environment?: string | undefined;
-  /** Make the fork no-env (see `CreateSandboxRequest.noEnv`). A fork of a no-env sandbox is always no-env regardless of this field. */
+  /** Make the fork no-env (see `CreateSandboxRequest.noEnv`). A fork of a no-env sandbox is always no-env regardless of this field. With `true`, the fork does not inherit the per-sandbox env of the source (it gets only `env` of this request), and third-party credential files are removed from its disk (see `keepFiles`). */
   noEnv?: boolean | undefined;
-  /** Machine size for the fork. Omit to inherit the source sandbox's type. `xlarge` needs the $100/month plan or higher (403 `machine_class_plan_required`). The source sandbox is never modified. Shrinking is rejected with `type_too_small` when the source's data would not fit the smaller disk. */
+  /** Only with `noEnv: true`. Keep the third-party credential files that the fork copies from the source (for example `~/.aws/credentials`, the tokens in `~/.npmrc`, `~/.netrc`, Docker logins, Google Cloud credentials). Without it, they are removed before the fork is reachable. */
+  keepFiles?: boolean | undefined;
+  /** Machine size for the fork. Omit to inherit the source sandbox's type. `large` needs the $100/month plan or higher and `xlarge` the $250/month plan or higher (403 `machine_class_plan_required`). The source sandbox is never modified. Shrinking is rejected with `type_too_small` when the source's data would not fit the smaller disk. */
   type?: ForkSandboxRequestType | (string & {}) | undefined;
   /** Auto-stop for the fork, in seconds. Omit for the 1 hour default; the fork does NOT inherit the source sandbox's TTL, so forking a sandbox that has auto-stop disabled still gives you a fork that stops itself. `null` disables auto-stop, which means nothing will ever stop this sandbox for you. */
   ttlSeconds?: number | null | undefined;
@@ -1873,6 +2172,12 @@ export interface ForkSandboxResponse {
   id: string;
   status: string;
   sandbox?: Sandbox | null | undefined;
+  /** On stop, true when this stop discards work written after the last snapshot. */
+  forced?: boolean | undefined;
+  /** On stop, the stop operation (also on a sandbox that is already stopping or stopped). */
+  operation?: StopOperation | null | undefined;
+  /** On stop, the path that reads this stop operation, for example `/api/v1/sandboxes/bx_23456789/stops/stop_0123456789abcdef`. */
+  statusUrl?: string | null | undefined;
   /** Present on resume or fork when a fair-use cap on a gifted account shortened the requested auto-stop time. */
   giftLimitNotice?: string | undefined;
   /** On interrupt, the conversation whose turn was interrupted. */
@@ -1885,9 +2190,9 @@ export interface GetAiProxyRequest {
   xBoatOrg?: string | undefined;
 }
 export interface GetAiProxyResponsePricing {
-  /** Charged to the account for each UTC day the proxy is on. */
+  /** Always 0. The proxy is free. Kept for released clients. */
   dailyDollars: number;
-  /** Charged per 1,000 proxied requests. */
+  /** Always 0. The proxy is free. Kept for released clients. */
   dollarsPer1000Requests: number;
 }
 export interface GetAiProxyResponse {
@@ -1919,7 +2224,7 @@ export interface AiUsageRow {
   /** UTC day. */
   day: string;
   /** The credential used: a `CredentialId`, or `custom:<NAME>` for a custom API. */
-  credential: string;
+  credential: string | Redacted.Redacted<string>;
   /** The model the provider reported, or empty. */
   model: string;
   requests: number;
@@ -1947,7 +2252,7 @@ export interface SandboxAiUsage {
   blocked: boolean;
   usage: SandboxAiUsageUsageList;
   totals: AiUsageTotals;
-  /** Request charge for the period, at the price per 1,000 requests. */
+  /** Always 0. The proxy is free. Kept for released clients. */
   dollars: number;
 }
 export type GetAiUsageResponseSandboxesList = Array<SandboxAiUsage>;
@@ -1984,11 +2289,15 @@ export type GetApiKeyUsageResponseScopeEnvironmentsCase1List = Array<string>;
 export type GetApiKeyUsageResponseScopeEnvironments =
   | GetApiKeyUsageResponseScopeEnvironmentsCase0
   | GetApiKeyUsageResponseScopeEnvironmentsCase1List;
+/** `none`: the key reaches every sandbox and environment of the account. `limited`: only the listed sandboxes and environments. */
+export type GetApiKeyUsageResponseScopeRestriction = "none" | "limited";
 export interface GetApiKeyUsageResponseScope {
   expiresAt?: string | null | undefined;
   actions?: GetApiKeyUsageResponseScopeActionsList | undefined;
   sandboxes?: GetApiKeyUsageResponseScopeSandboxes | undefined;
   environments?: GetApiKeyUsageResponseScopeEnvironments | undefined;
+  /** `none`: the key reaches every sandbox and environment of the account. `limited`: only the listed sandboxes and environments. */
+  restriction?: GetApiKeyUsageResponseScopeRestriction | undefined;
   grandfathered?: boolean | undefined;
 }
 export type ApiKeyCreatedResourceKind = "sandbox" | "agent";
@@ -2021,6 +2330,14 @@ export interface GetApiKeyUsageResponse {
   expiringSoon?: boolean | undefined;
   scope?: GetApiKeyUsageResponseScope | undefined;
   createdResources: GetApiKeyUsageResponseCreatedResourcesList;
+}
+export interface GetCallerAddressRequest {}
+export interface GetCallerAddressResponse {
+  ok: boolean;
+  /** Stable success envelope discriminator added by v1. */
+  type: string;
+  /** The public address that this request comes from, as boat sees it. Null when boat cannot tell. Use it as an entry of `network.inboundAllow`. */
+  address: string | null;
 }
 export interface GetCiJobRequest {
   /** GitHub workflow job id. */
@@ -2304,6 +2621,10 @@ export interface GetCurrentUserResponse {
   type: string;
   user: GetCurrentUserResponseUser;
 }
+export interface GetCustomerKeyRequest {
+  /** Same as the `org` query parameter. Query wins when both are set. */
+  xBoatOrg?: string | undefined;
+}
 export interface GetDataRetentionRequest {}
 export interface GetDataRetentionResponse {
   ok: boolean;
@@ -2415,11 +2736,15 @@ export interface GetLatestSandboxSnapshotResponse {
   type: string;
   snapshot: SnapshotSummary | null;
 }
+export type GetLimitsRequestIncludeItem = "features";
+export type GetLimitsRequestIncludeList = Array<GetLimitsRequestIncludeItem | (string & {})>;
 export interface GetLimitsRequest {
   /** Billing wallet for this request: an organization you belong to, by id (`team_...`) or by name as `GET /orgs` lists it (case-insensitive), or `personal`. Omitted, the account's active wallet applies (`PATCH /orgs/active`; personal until set). Two organizations sharing the name answer `409 ambiguous_org` and need the id. Sandboxes and snapshots stay creator-private. On `/environments` routes, only this query parameter selects the organization's shared environments; the `X-Boat-Org` header and the active wallet do not apply there. Members read them, owners and admins change them. */
   org?: string | undefined;
   /** Legacy alias for `org`. Takes precedence over `org` / `X-Boat-Org` when set. */
   teamId?: string | undefined;
+  /** Optional fields of the answer. `features`: the answer holds `features`, each plan feature and whether this wallet has it. Without it, the answer has the fields that it had before. */
+  include?: GetLimitsRequestIncludeList | undefined;
   /** Same as the `org` query parameter. Query wins when both are set. */
   xBoatOrg?: string | undefined;
 }
@@ -2478,7 +2803,7 @@ export interface GetLimitsResponseOveragePrices {
   /** Extra starts stop at this multiple of the minute limit. */
   startMinuteLimitMultiplier?: number | undefined;
 }
-/** Start ceilings with extra starts: the hour and day limits times `overagePrices.startLimitMultiplier`, and the minute limit times `overagePrices.startMinuteLimitMultiplier`. Starts above `startLimits` and up to these ceilings are paid from the wallet at the `overagePrices.startBrackets` prices. Null when extra starts are not available now (before the first payment, an empty wallet, or an unlimited account). */
+/** Start ceilings with extra starts: the hour and day limits times `overagePrices.startLimitMultiplier`, and the minute limit times `overagePrices.startMinuteLimitMultiplier`. Starts above `startLimits` and up to these ceilings are paid from the wallet at the `overagePrices.startBrackets` prices. Null when extra starts are not available now (before the first payment, an empty wallet, extra starts set to fail, or an unlimited account). */
 export type GetLimitsResponseStartLimitsWithWallet = GetLimitsResponseStartLimits;
 /** One rolling start window. Null when the account is unlimited. */
 export interface StartWindowUsage {
@@ -2517,6 +2842,21 @@ export interface GetLimitsResponseMachineTypesItem {
 }
 /** Each sandbox type, and whether this account can create it now. A blocked type carries the reason. */
 export type GetLimitsResponseMachineTypesList = Array<GetLimitsResponseMachineTypesItem>;
+export interface GetLimitsResponseFeaturesItem {
+  /** The feature, as `perk` names it in a `plan_required` answer. */
+  key: string;
+  label: string;
+  /** The lowest plan price that gives this wallet the feature. Lower than `newAccountMinPlanDollars` for an account from before December 2026. */
+  minPlanDollars: number;
+  /** The lowest plan price for an account made today. */
+  newAccountMinPlanDollars: number;
+  /** The wallet has the feature now. */
+  available: boolean;
+  /** The wallet has the feature only because the account existed before December 2026. */
+  kept: boolean;
+}
+/** Only with `?include=features`: released clients refuse a field they do not know. Each plan feature, cheapest first, and whether this wallet has it. A request that needs a feature it does not have gets `403` with `error: plan_required`. */
+export type GetLimitsResponseFeaturesList = Array<GetLimitsResponseFeaturesItem>;
 /** Fair-use caps on a gifted account, or null when there are none. */
 export interface GetLimitsResponseGiftLimit {
   maxActiveSandboxes?: number | null | undefined;
@@ -2556,7 +2896,7 @@ export interface GetLimitsResponse {
   overagePrices?: GetLimitsResponseOveragePrices | undefined;
   /** What the next start costs now. 0 inside every limit; null when it would be refused. */
   nextStartDollars?: number | null | undefined;
-  /** Start ceilings with extra starts: the hour and day limits times `overagePrices.startLimitMultiplier`, and the minute limit times `overagePrices.startMinuteLimitMultiplier`. Starts above `startLimits` and up to these ceilings are paid from the wallet at the `overagePrices.startBrackets` prices. Null when extra starts are not available now (before the first payment, an empty wallet, or an unlimited account). */
+  /** Start ceilings with extra starts: the hour and day limits times `overagePrices.startLimitMultiplier`, and the minute limit times `overagePrices.startMinuteLimitMultiplier`. Starts above `startLimits` and up to these ceilings are paid from the wallet at the `overagePrices.startBrackets` prices. Null when extra starts are not available now (before the first payment, an empty wallet, extra starts set to fail, or an unlimited account). */
   startLimitsWithWallet?: GetLimitsResponseStartLimits | null | undefined;
   /** Remaining machine starts in the rolling minute, hour and day windows. Null windows mean the account is unlimited. */
   starts?: GetLimitsResponseStarts | undefined;
@@ -2602,6 +2942,8 @@ export interface GetLimitsResponse {
   trialLine?: string | null | undefined;
   /** Each sandbox type, and whether this account can create it now. A blocked type carries the reason. */
   machineTypes?: GetLimitsResponseMachineTypesList | undefined;
+  /** Only with `?include=features`: released clients refuse a field they do not know. Each plan feature, cheapest first, and whether this wallet has it. A request that needs a feature it does not have gets `403` with `error: plan_required`. */
+  features?: GetLimitsResponseFeaturesList | undefined;
   /** Fair-use caps on a gifted account, or null when there are none. */
   giftLimit?: GetLimitsResponseGiftLimit | null | undefined;
   /** Account access state returned by the current backend. Billing endpoints are not part of v1. */
@@ -2618,31 +2960,43 @@ export interface GetLimitsResponse {
   /** Caller's role on that team when `teamId` is present. */
   teamRole?: string | undefined;
 }
+export type GetNetworkPolicyRequestIncludeItem = "inboundAllow" | "access";
+export type GetNetworkPolicyRequestIncludeList = Array<
+  GetNetworkPolicyRequestIncludeItem | (string & {})
+>;
+export interface GetNetworkPolicyRequest {
+  /** Public Sandbox id returned by create/list/get sandbox calls. */
+  sandboxId: string;
+  /** Optional fields of the answer, separated by commas: `?include=inboundAllow,access`. `inboundAllow`: the answer holds `network.inboundAllow`, always an array, and empty when there is no list. `access`: the answer holds `access`. Without a name, the answer does not hold that field. */
+  include?: GetNetworkPolicyRequestIncludeList | undefined;
+}
+/** The sandbox of this policy and its state now. */
+export interface GetNetworkPolicyResponseSandbox {
+  id?: string | undefined;
+  /** The sandbox state, as in the sandbox object. */
+  state?: string | null | undefined;
+}
+/** What the caller may do with this policy. Only when the request has `include=access`. */
+export interface GetNetworkPolicyResponseAccess {
+  /** The caller may change the policy. False answers 403 `owner_only` on PUT. */
+  canChange?: boolean | undefined;
+  /** The organization environment sets the policy. The caller may only make the sandbox follow it (`mode: environment`). Any other policy answers 403 `network_policy_managed`. */
+  managed?: boolean | undefined;
+}
+export interface GetNetworkPolicyResponse {
+  ok: boolean;
+  /** Stable success envelope discriminator added by v1. */
+  type: string;
+  network: SandboxNetwork;
+  /** The sandbox of this policy and its state now. */
+  sandbox?: GetNetworkPolicyResponseSandbox | undefined;
+  /** What the caller may do with this policy. Only when the request has `include=access`. */
+  access?: GetNetworkPolicyResponseAccess | undefined;
+}
 export interface GetPromptRunStatusRequest {
   /** Public Sandbox id returned by create/list/get sandbox calls. */
   sandboxId: string;
   promptId: string;
-}
-export type PromptRunStatus =
-  | "sending"
-  | "queued"
-  | "running"
-  | "finished"
-  | "failed"
-  | "interrupted";
-export interface PromptRun {
-  id: string;
-  promptId: string;
-  sandboxId: string;
-  status: PromptRunStatus;
-  done: boolean;
-  createdAt?: string | null | undefined;
-  model?: string | null | undefined;
-  reasoningEffort?: string | null | undefined;
-  /** The prompt runs in fast mode. `null` means no speed is set yet. The prompt waits without a speed choice, or it ended without running (`done` is true). The speed is set when the prompt starts, for the model that runs. */
-  fast?: boolean | null | undefined;
-  /** The conversation this prompt ran in. A Sandbox runs many conversations in parallel; see [Integrated agents](/integrated-agents). */
-  conversationId?: string | null | undefined;
 }
 export interface GetPromptRunStatusResponse {
   ok: boolean;
@@ -2909,6 +3263,12 @@ export interface InterruptSandboxResponse {
   id: string;
   status: string;
   sandbox?: Sandbox | null | undefined;
+  /** On stop, true when this stop discards work written after the last snapshot. */
+  forced?: boolean | undefined;
+  /** On stop, the stop operation (also on a sandbox that is already stopping or stopped). */
+  operation?: StopOperation | null | undefined;
+  /** On stop, the path that reads this stop operation, for example `/api/v1/sandboxes/bx_23456789/stops/stop_0123456789abcdef`. */
+  statusUrl?: string | null | undefined;
   /** Present on resume or fork when a fair-use cap on a gifted account shortened the requested auto-stop time. */
   giftLimitNotice?: string | undefined;
   /** On interrupt, the conversation whose turn was interrupted. */
@@ -2960,6 +3320,7 @@ export type ListCredentialAccountsRequestCredential =
   | "mistral-api-key"
   | "xai-api-key"
   | "opencode-api-key"
+  | "gemini-api-key"
   | "claude-subscription"
   | "chatgpt-subscription"
   | "kimi-subscription"
@@ -2992,9 +3353,32 @@ export interface ListCredentialProfilesResponse {
   type: string;
   profiles: ListCredentialProfilesResponseProfilesList;
 }
+export interface ListCustomerKeyRewrapsRequest {
+  limit?: number | undefined;
+  after?: string | undefined;
+}
+/** One data key locked (age) with a customer-held key. Open it with the private key. */
+export interface CustomerKeyWrap {
+  /** kw_... */
+  id: string;
+  keyId: string;
+  /** base64 age file; its content is the 32-byte data key */
+  wrapped: string;
+}
+export type ListCustomerKeyRewrapsResponseWrapsList = Array<CustomerKeyWrap>;
+export interface ListCustomerKeyRewrapsResponse {
+  wraps: ListCustomerKeyRewrapsResponseWrapsList;
+  next?: string | null | undefined;
+}
+export type ListEnvironmentsRequestIncludeItem = "inboundAllow";
+export type ListEnvironmentsRequestIncludeList = Array<
+  ListEnvironmentsRequestIncludeItem | (string & {})
+>;
 export interface ListEnvironmentsRequest {
   /** Billing wallet for this request: an organization you belong to, by id (`team_...`) or by name as `GET /orgs` lists it (case-insensitive), or `personal`. Omitted, the account's active wallet applies (`PATCH /orgs/active`; personal until set). Two organizations sharing the name answer `409 ambiguous_org` and need the id. Sandboxes and snapshots stay creator-private. On `/environments` routes, only this query parameter selects the organization's shared environments; the `X-Boat-Org` header and the active wallet do not apply there. Members read them, owners and admins change them. */
   org?: string | undefined;
+  /** Optional fields of the answer. `inboundAllow`: the answer holds `network.inboundAllow`, always an array, and empty when there is no list. Without it, the answer has the fields that it had before the inbound list existed. */
+  include?: ListEnvironmentsRequestIncludeList | undefined;
 }
 export interface ListFilesRequest {
   /** Public Sandbox id returned by create/list/get sandbox calls. */
@@ -3119,7 +3503,7 @@ export interface Conversation {
   prompts: number;
   /** `true` while a turn is queued or running in this conversation. */
   running: boolean;
-  /** Harness the most recent prompt ran on (`claude`, `codex`, `pi`, `opencode`, `prime-agent`, `kimi`, `mistral`). */
+  /** Harness the most recent prompt ran on (`claude`, `codex`, `pi`, `opencode`, `prime-agent`, `kimi`, `mistral`, `antigravity`). */
   lastHarness: string | null;
   /** Model id of the most recent prompt that chose one, or `null` when every prompt used the harness default. */
   lastModel: string | null;
@@ -3150,6 +3534,8 @@ export interface ListSandboxesRequest {
   sort?: ListSandboxesRequestSort | (string & {}) | undefined;
   /** Comma-separated sandbox state filter, for example `ready,idle,running`. */
   state?: string | undefined;
+  /** Keep the sandboxes with exactly this name. */
+  name?: string | undefined;
   /** Keep sandboxes whose name starts with this text, for example `myapp-`. The match is literal. */
   namePrefix?: string | undefined;
   /** Keep stopped sandboxes that stopped before this ISO 8601 time. Every stop counts, auto-stops too. */
@@ -3176,6 +3562,7 @@ export interface ListSandboxesResponse {
   deletedCost?: SandboxCost | undefined;
 }
 export type ListSandboxEventsRequestSort = "asc" | "desc";
+export type ListSandboxEventsRequestTools = "full" | "names";
 export interface ListSandboxEventsRequest {
   /** Public Sandbox id returned by create/list/get sandbox calls. */
   sandboxId: string;
@@ -3189,19 +3576,10 @@ export interface ListSandboxEventsRequest {
   type?: string | undefined;
   /** Only return events for this conversation id. Repeat the parameter (or comma-separate) for several. Omit to stream every conversation on the sandbox. See [Integrated agents](/integrated-agents). */
   conversation?: string | undefined;
+  /** `names`: each record of `data.tools` holds only `use.id` and `use.name`, with no tool input and no result. Use it when you show no tool input or output: the answer is smaller and faster. */
+  tools?: ListSandboxEventsRequestTools | (string & {}) | undefined;
   /** The `ETag` of the last page you read. If the page is unchanged, the answer is `304` with no body. */
   ifNoneMatch?: string | undefined;
-}
-export type SandboxEventDataMap = { [key: string]: unknown | undefined };
-export interface SandboxEvent {
-  id?: string | undefined;
-  type: string;
-  timestamp?: number | undefined;
-  taskId?: string | null | undefined;
-  /** The conversation this event belongs to. Filter the stream with `?conversation=<id>`. See [Integrated agents](/integrated-agents). */
-  conversationId?: string | null | undefined;
-  data?: SandboxEventDataMap | undefined;
-  [key: string]: unknown;
 }
 /** Sandbox work and lifecycle event objects. Event shapes are intentionally extensible; branch on each event `type` when present. */
 export type ListSandboxEventsResponseEventsList = Array<SandboxEvent>;
@@ -3265,9 +3643,18 @@ export interface ListSandboxSnapshotsResponse {
   snapshots: ListSandboxSnapshotsResponseSnapshotsList;
   pageInfo?: PageInfo | undefined;
 }
-export interface ListSavedSnapshotsRequest {}
+export interface ListSavedSnapshotsRequest {
+  /** Billing wallet for this request: an organization you belong to, by id (`team_...`) or by name as `GET /orgs` lists it (case-insensitive), or `personal`. Omitted, the account's active wallet applies (`PATCH /orgs/active`; personal until set). Two organizations sharing the name answer `409 ambiguous_org` and need the id. Sandboxes and snapshots stay creator-private. On `/environments` routes, only this query parameter selects the organization's shared environments; the `X-Boat-Org` header and the active wallet do not apply there. Members read them, owners and admins change them. */
+  org?: string | undefined;
+  /** Keep the saved snapshot with exactly this name. */
+  name?: string | undefined;
+  /** Keep saved snapshots whose name starts with this text, for example `ci-`. The match is literal. */
+  namePrefix?: string | undefined;
+  /** Same as the `org` query parameter. Query wins when both are set. */
+  xBoatOrg?: string | undefined;
+}
 export type ListSavedSnapshotsResponseSnapshotsList = Array<SavedSnapshot>;
-/** What the request's wallet (your active organization, `?org=`, or personal) pays for saved snapshots. The plan includes some; each one above costs $0.056 a day from the wallet. An organization's count includes every member's names billed to it. */
+/** What the request's wallet (your active organization, `?org=`, or personal) pays for saved snapshots. The plan includes some; each one above costs $0.0448 a day from the wallet. An organization's count includes every member's names billed to it. */
 export interface SavedSnapshotAllowance {
   /** Organization the numbers are for. null = personal. */
   org?: string | null | undefined;
@@ -3285,9 +3672,9 @@ export interface SavedSnapshotAllowance {
   extraMonthlyDollars?: number | undefined;
   /** What the wallet pays per day for the extra ones, in dollars. */
   extraDailyDollars?: number | undefined;
-  /** Price of one extra saved snapshot for 30 days (1.68). */
+  /** Price of one extra saved snapshot for 30 days (1.34). */
   pricePerExtraMonthlyDollars?: number | undefined;
-  /** Daily price of one extra saved snapshot (0.056). */
+  /** Daily price of one extra saved snapshot (0.0448). */
   pricePerExtraDailyDollars?: number | undefined;
 }
 export interface ListSavedSnapshotsResponse {
@@ -3360,17 +3747,23 @@ export type PromptSandboxRequestProvider =
   | "prime"
   | "kimi"
   | "kimi-code"
-  | "mistral";
+  | "mistral"
+  | "antigravity"
+  | "agy";
+/** Optional. Same as `fast`, plus `ultrafast`, the fastest Codex tier, billed above fast. Only models with `ultrafastMode` set to `true` in `GET /provider-models` accept `ultrafast`. Other models return 400 `ultrafast_not_supported`. Ultrafast needs ChatGPT Pro, an Enterprise or Edu workspace with Ultrafast turned on, or an API organization with Ultrafast access. Without it, the prompt fails and says so. When you send both `speed` and `fast`, they must agree, or the request returns 400 `invalid_speed`. */
+export type PromptSandboxRequestSpeed = "standard" | "fast" | "ultrafast";
 export interface PromptSandboxRequest {
   /** Public Sandbox id returned by create/list/get sandbox calls. */
   sandboxId: string;
-  provider: PromptSandboxRequestProvider | (string & {});
+  provider?: PromptSandboxRequestProvider | (string & {}) | undefined;
   /** Optional provider model id from `GET /provider-models`. Omit to use the model selected for that harness on the Agents dashboard. Unknown explicit ids are currently forwarded rather than rejected by request validation. */
   model?: string | null | undefined;
   /** Optional reasoning/thinking level (e.g. `none`, `low`, `medium`, `high`, `xhigh`, `max`). Which levels a given model accepts is listed per model in `GET /provider-models`; some models accept none. */
   reasoningEffort?: string | null | undefined;
   /** Optional. `true` runs this prompt in fast mode. The model stays the same and gives output faster. The provider bills fast mode at its higher fast rate. Omit to use the choice saved on the Agents dashboard for that model. `false` forces standard speed. Only models with `fastMode` set to `true` in `GET /provider-models` accept `true`. Other models return 400 `fast_mode_not_supported`. */
   fast?: boolean | null | undefined;
+  /** Optional. Same as `fast`, plus `ultrafast`, the fastest Codex tier, billed above fast. Only models with `ultrafastMode` set to `true` in `GET /provider-models` accept `ultrafast`. Other models return 400 `ultrafast_not_supported`. Ultrafast needs ChatGPT Pro, an Enterprise or Edu workspace with Ultrafast turned on, or an API organization with Ultrafast access. Without it, the prompt fails and says so. When you send both `speed` and `fast`, they must agree, or the request returns 400 `invalid_speed`. */
+  speed?: PromptSandboxRequestSpeed | (string & {}) | null | undefined;
   /** Start a NEW conversation on the sandbox (runs in parallel with any existing ones) instead of continuing the most-recently-active one. Mutually exclusive with `conversationId`. */
   new?: boolean | undefined;
   /** Continue a specific conversation by id (as returned by a previous prompt). Omit (and omit `new`) to continue the sandbox's most-recently-active conversation. */
@@ -3379,6 +3772,7 @@ export interface PromptSandboxRequest {
   prompt: string;
 }
 export type PromptSandboxResponseStatus = "queued";
+export type PromptSandboxResponseSpeed = "standard" | "fast" | "ultrafast";
 export interface PromptSandboxResponse {
   ok: boolean;
   /** Stable success envelope discriminator added by v1. */
@@ -3393,8 +3787,9 @@ export interface PromptSandboxResponse {
   provider: string;
   model?: string | null | undefined;
   reasoningEffort?: string | null | undefined;
-  /** The prompt runs in fast mode. */
+  /** The prompt runs in fast mode or Ultrafast. */
   fast?: boolean | undefined;
+  speed?: PromptSandboxResponseSpeed | undefined;
 }
 export type ReadSandboxFileRequestEncoding = "utf8" | "base64";
 export interface ReadSandboxFileRequest {
@@ -3453,7 +3848,7 @@ export interface ReplaceInFilesResponse {
   /** One result per file. A file that fails does not stop the others. */
   results: ReplaceInFilesResponseResultsList;
 }
-/** Resume onto a different machine size. Omit to keep the sandbox's current type. `xlarge` needs the $100/month plan or higher, or an account access grant from an administrator (403 `machine_class_plan_required` otherwise). A resume already restores onto a fresh machine, so changing size costs nothing extra. Shrinking is rejected with `type_too_small` when the sandbox's data would not fit the smaller disk. */
+/** Resume onto a different machine size. Omit to keep the sandbox's current type. `large` needs the $100/month plan or higher and `xlarge` the $250/month plan or higher, unless an administrator granted access (403 `machine_class_plan_required` otherwise). A resume already restores onto a fresh machine, so changing size costs nothing extra. Shrinking is rejected with `type_too_small` when the sandbox's data would not fit the smaller disk. */
 export type ResumeSandboxRequestType = "small" | "default" | "large" | "xlarge";
 /** Replaces the sandbox's per-sandbox environment variables. Omit to keep the sandbox's current env. Same validation rules as `CreateSandboxRequest.env`. */
 export type ResumeSandboxRequestEnvMap = { [key: string]: string | undefined };
@@ -3462,14 +3857,16 @@ export interface ResumeSandboxRequest {
   sandboxId: string;
   /** Pass `true` to resume only if a machine is ready right now. Within about 1.5 s you get the usual `202`, or `503` `no_ready_machine` with the sandbox left stopped and nothing counted against your start limits. */
   failFast?: boolean | undefined;
-  /** Resume onto a different machine size. Omit to keep the sandbox's current type. `xlarge` needs the $100/month plan or higher, or an account access grant from an administrator (403 `machine_class_plan_required` otherwise). A resume already restores onto a fresh machine, so changing size costs nothing extra. Shrinking is rejected with `type_too_small` when the sandbox's data would not fit the smaller disk. */
+  /** Resume onto a different machine size. Omit to keep the sandbox's current type. `large` needs the $100/month plan or higher and `xlarge` the $250/month plan or higher, unless an administrator granted access (403 `machine_class_plan_required` otherwise). A resume already restores onto a fresh machine, so changing size costs nothing extra. Shrinking is rejected with `type_too_small` when the sandbox's data would not fit the smaller disk. */
   type?: ResumeSandboxRequestType | (string & {}) | undefined;
   /** Replaces the sandbox's per-sandbox environment variables. Omit to keep the sandbox's current env. Same validation rules as `CreateSandboxRequest.env`. */
   env?: ResumeSandboxRequestEnvMap | undefined;
   /** Optionally re-pin the sandbox to a different named sandbox environment on resume. Omit to keep the sandbox's current environment. Unknown names are rejected with `unknown_environment`. */
   environment?: string | undefined;
-  /** Resume into a no-env sandbox: withhold account secrets and scrub inherited owner secrets from the restored snapshot before the sandbox is exposed. One-way; once a sandbox is resumed as no-env it stays no-env on later resumes. */
+  /** Resume into a no-env sandbox: withhold account secrets and scrub inherited owner secrets from the restored snapshot before the sandbox is exposed. One-way; once a sandbox is resumed as no-env it stays no-env on later resumes. The resume that makes the sandbox no-env also drops its per-sandbox env (only `env` of this request is kept) and removes third-party credential files from its disk (see `keepFiles`). On a sandbox that is already no-env, it changes nothing. */
   noEnv?: boolean | undefined;
+  /** Only with `noEnv: true`. Keep the third-party credential files on the disk (for example `~/.aws/credentials`, the tokens in `~/.npmrc`, `~/.netrc`, Docker logins, Google Cloud credentials). Without it, the resume that makes the sandbox no-env removes them before the sandbox is reachable. */
+  keepFiles?: boolean | undefined;
   /** Auto-stop for the resumed sandbox, in seconds, stored on the sandbox. Omit to keep the TTL the sandbox already had. `null` disables auto-stop, which means nothing will ever stop this sandbox for you. */
   ttlSeconds?: number | null | undefined;
 }
@@ -3480,6 +3877,12 @@ export interface ResumeSandboxResponse {
   id: string;
   status: string;
   sandbox?: Sandbox | null | undefined;
+  /** On stop, true when this stop discards work written after the last snapshot. */
+  forced?: boolean | undefined;
+  /** On stop, the stop operation (also on a sandbox that is already stopping or stopped). */
+  operation?: StopOperation | null | undefined;
+  /** On stop, the path that reads this stop operation, for example `/api/v1/sandboxes/bx_23456789/stops/stop_0123456789abcdef`. */
+  statusUrl?: string | null | undefined;
   /** Present on resume or fork when a fair-use cap on a gifted account shortened the requested auto-stop time. */
   giftLimitNotice?: string | undefined;
   /** On interrupt, the conversation whose turn was interrupted. */
@@ -3654,6 +4057,7 @@ export type SetCredentialProfileKeyRequestCredential =
   | "mistral-api-key"
   | "xai-api-key"
   | "opencode-api-key"
+  | "gemini-api-key"
   | "claude-subscription"
   | "chatgpt-subscription"
   | "kimi-subscription"
@@ -3715,6 +4119,50 @@ export interface SetFilePermissionsResponse {
   modifiedAt: string;
   success?: boolean | undefined;
 }
+export type SetNetworkPolicyRequestIncludeItem = "inboundAllow" | "access";
+export type SetNetworkPolicyRequestIncludeList = Array<
+  SetNetworkPolicyRequestIncludeItem | (string & {})
+>;
+/** `open`: no limit. `deny`: the sandbox opens no connection. `allow`: it connects only to the entries of `allow`. `environment`: no policy of its own; the sandbox follows the policy of its environment (open when the environment sets none). This is the default on create. In an organization environment that sets a policy, only owners and admins can give a sandbox another policy: members get 403 `network_policy_managed`. */
+export type SetNetworkPolicyRequestMode = "open" | "deny" | "allow" | "environment";
+/** With mode `allow`, 1 to 100 entries; empty or omitted with any other mode. An empty list with no `mode`, or with mode `open` or `deny`, means no list. Each entry is a domain (`github.com`), a wildcard (`*.github.com`, which covers the domain itself and every subdomain), a public IP address or a public CIDR range. No scheme, port or path. A domain entry allows TCP 443 (matched by TLS SNI) and TCP 80 (matched by HTTP Host). An IP or CIDR entry allows every protocol and port. */
+export type SetNetworkPolicyRequestAllowList = Array<string>;
+/** Who can connect to the sandbox. `open`: anyone on the internet, on the ports that the sandbox opens. `boat-only`: only boat. The host drops every other connection to the sandbox, so code inside cannot make a port public. SSH, editors, port forwards, the desktop and raw ports stop: their routes answer 403 `inbound_closed`. A caller outside the sandbox (a session, or an API key that does not live in a sandbox) can still publish a port with `POST /sandboxes/{id}/host`. Commands and files through the API keep working. Omitted on PUT: the sandbox keeps what it has. Omitted on create or fork: what the sandbox inherits, else `open`. A change of `inbound` is a change of the policy: the same rules on keys and on organization environments apply. With `boat-only`, the addresses of `inboundAllow` keep SSH and raw ports. */
+export type SetNetworkPolicyRequestInbound = "open" | "boat-only";
+/** The public addresses that can still connect directly to the sandbox when `inbound` is `boat-only`. Each entry is a public IPv4 or IPv6 address, or a public CIDR range. No domain, port or path. At most 50 entries. Private ranges, reserved ranges and `/0` are refused with 400 `invalid_network_policy`. A listed address reaches SSH and the raw ports of the sandbox. The desktop, the browser stream, signed file URLs and `host <port>` inside the sandbox stay off: they answer 403 `inbound_closed`. A list with entries needs `inbound: boat-only` in the same request. A request that names `inbound` without `inboundAllow` empties the list. An empty list means no list. A request that names neither keeps both. */
+export type SetNetworkPolicyRequestInboundAllowList = Array<string>;
+/** Only on `PUT /sandboxes/{sandboxId}/network`: not on create, fork or environments. The entries to add to the list that the sandbox has. The entry rules of `inboundAllow` apply. It needs `inbound: boat-only` in the same request. Do not send it together with an `inboundAllow` that has entries. boat adds the entries when the write runs. Two callers that each add an address both keep their address. An address that another caller removed stays removed. An open sandbox becomes `boat-only` with these entries only. A result of more than 50 entries is refused with 400 `invalid_network_policy`. The answer shows the whole list in `network.inboundAllow` when the request has `include=inboundAllow`. */
+export type SetNetworkPolicyRequestInboundAllowAddList = Array<string>;
+export interface SetNetworkPolicyRequest {
+  /** Public Sandbox id returned by create/list/get sandbox calls. */
+  sandboxId: string;
+  /** Optional fields of the answer, separated by commas: `?include=inboundAllow,access`. `inboundAllow`: the answer holds `network.inboundAllow`, always an array, and empty when there is no list. `access`: the answer holds `access`. Without a name, the answer does not hold that field. */
+  include?: SetNetworkPolicyRequestIncludeList | undefined;
+  /** `open`: no limit. `deny`: the sandbox opens no connection. `allow`: it connects only to the entries of `allow`. `environment`: no policy of its own; the sandbox follows the policy of its environment (open when the environment sets none). This is the default on create. In an organization environment that sets a policy, only owners and admins can give a sandbox another policy: members get 403 `network_policy_managed`. */
+  mode?: SetNetworkPolicyRequestMode | (string & {}) | undefined;
+  /** With mode `allow`, 1 to 100 entries; empty or omitted with any other mode. An empty list with no `mode`, or with mode `open` or `deny`, means no list. Each entry is a domain (`github.com`), a wildcard (`*.github.com`, which covers the domain itself and every subdomain), a public IP address or a public CIDR range. No scheme, port or path. A domain entry allows TCP 443 (matched by TLS SNI) and TCP 80 (matched by HTTP Host). An IP or CIDR entry allows every protocol and port. */
+  allow?: SetNetworkPolicyRequestAllowList | undefined;
+  /** Who can connect to the sandbox. `open`: anyone on the internet, on the ports that the sandbox opens. `boat-only`: only boat. The host drops every other connection to the sandbox, so code inside cannot make a port public. SSH, editors, port forwards, the desktop and raw ports stop: their routes answer 403 `inbound_closed`. A caller outside the sandbox (a session, or an API key that does not live in a sandbox) can still publish a port with `POST /sandboxes/{id}/host`. Commands and files through the API keep working. Omitted on PUT: the sandbox keeps what it has. Omitted on create or fork: what the sandbox inherits, else `open`. A change of `inbound` is a change of the policy: the same rules on keys and on organization environments apply. With `boat-only`, the addresses of `inboundAllow` keep SSH and raw ports. */
+  inbound?: SetNetworkPolicyRequestInbound | (string & {}) | undefined;
+  /** The public addresses that can still connect directly to the sandbox when `inbound` is `boat-only`. Each entry is a public IPv4 or IPv6 address, or a public CIDR range. No domain, port or path. At most 50 entries. Private ranges, reserved ranges and `/0` are refused with 400 `invalid_network_policy`. A listed address reaches SSH and the raw ports of the sandbox. The desktop, the browser stream, signed file URLs and `host <port>` inside the sandbox stay off: they answer 403 `inbound_closed`. A list with entries needs `inbound: boat-only` in the same request. A request that names `inbound` without `inboundAllow` empties the list. An empty list means no list. A request that names neither keeps both. */
+  inboundAllow?: SetNetworkPolicyRequestInboundAllowList | undefined;
+  /** Only on `PUT /sandboxes/{sandboxId}/network`: not on create, fork or environments. The entries to add to the list that the sandbox has. The entry rules of `inboundAllow` apply. It needs `inbound: boat-only` in the same request. Do not send it together with an `inboundAllow` that has entries. boat adds the entries when the write runs. Two callers that each add an address both keep their address. An address that another caller removed stays removed. An open sandbox becomes `boat-only` with these entries only. A result of more than 50 entries is refused with 400 `invalid_network_policy`. The answer shows the whole list in `network.inboundAllow` when the request has `include=inboundAllow`. */
+  inboundAllowAdd?: SetNetworkPolicyRequestInboundAllowAddList | undefined;
+}
+/** The sandbox of this policy and its state now. */
+export type SetNetworkPolicyResponseSandbox = GetNetworkPolicyResponseSandbox;
+/** What the caller may do with this policy. Only when the request has `include=access`. */
+export type SetNetworkPolicyResponseAccess = GetNetworkPolicyResponseAccess;
+export interface SetNetworkPolicyResponse {
+  ok: boolean;
+  /** Stable success envelope discriminator added by v1. */
+  type: string;
+  network: SandboxNetwork;
+  /** The sandbox of this policy and its state now. */
+  sandbox?: GetNetworkPolicyResponseSandbox | undefined;
+  /** What the caller may do with this policy. Only when the request has `include=access`. */
+  access?: GetNetworkPolicyResponseAccess | undefined;
+}
 export interface SetSandboxAiAccessRequest {
   /** Public Sandbox id returned by create/list/get sandbox calls. */
   sandboxId: string;
@@ -3759,6 +4207,22 @@ export interface ShareSandboxResponse {
   /** True when the sandbox was running: what runs on it still holds your logins in memory, so it stays `view` for the organization until you stop and resume it. */
   restartRequired?: boolean | undefined;
   message?: string | undefined;
+}
+export type StartCustomerKeyRotationRequestProof = EnableCustomerKeyRequestProof;
+/** Required as `2` on every call. It states that this client opens the setup scripts handed back in `removedSetupScripts` (`bk1.` envelopes with their `wrap`). Without it the call is refused with 426 before anything changes. */
+export type StartCustomerKeyRotationRequestKeepsSetupScripts = 2;
+/** Optional. The key's owner signing key, for the signed list of sandboxes under this key. The CLI and dashboard send it; omit it if your client does not keep that list. */
+export type StartCustomerKeyRotationRequestOwner = EnableCustomerKeyRequestOwner;
+export interface StartCustomerKeyRotationRequest {
+  /** age X25519 public key (age1...) */
+  publicKey: string;
+  proof: EnableCustomerKeyRequestProof;
+  /** Required as `2` on every call. It states that this client opens the setup scripts handed back in `removedSetupScripts` (`bk1.` envelopes with their `wrap`). Without it the call is refused with 426 before anything changes. */
+  keepsSetupScripts?: StartCustomerKeyRotationRequestKeepsSetupScripts | (number & {}) | undefined;
+  /** Required as `true` to turn a key on (not for a rotation or for re-sending the current key). It states that this client seals, right after turn-on, the environment variables and secret files boat still holds under its own keys: read the account's environments, seal each value to the new key on your device, and write them back. Without it the request answers `426 client_update_required`, because the account would be "key on" with values boat can still read. */
+  resealsEnvironments?: boolean | undefined;
+  /** Optional. The key's owner signing key, for the signed list of sandboxes under this key. The CLI and dashboard send it; omit it if your client does not keep that list. */
+  owner?: EnableCustomerKeyRequestOwner | undefined;
 }
 export interface SteerSandboxRequest {
   /** Public Sandbox id returned by create/list/get sandbox calls. */
@@ -3818,10 +4282,31 @@ export interface StopSandboxResponse {
   id: string;
   status: string;
   sandbox?: Sandbox | null | undefined;
+  /** On stop, true when this stop discards work written after the last snapshot. */
+  forced?: boolean | undefined;
+  /** On stop, the stop operation (also on a sandbox that is already stopping or stopped). */
+  operation?: StopOperation | null | undefined;
+  /** On stop, the path that reads this stop operation, for example `/api/v1/sandboxes/bx_23456789/stops/stop_0123456789abcdef`. */
+  statusUrl?: string | null | undefined;
   /** Present on resume or fork when a fair-use cap on a gifted account shortened the requested auto-stop time. */
   giftLimitNotice?: string | undefined;
   /** On interrupt, the conversation whose turn was interrupted. */
   conversationId?: string | undefined;
+}
+export interface StoreCustomerKeyRewrapsRequestItemsItem {
+  id: string;
+  /** base64 age file */
+  wrapped: string;
+  keyCheck: string;
+}
+export type StoreCustomerKeyRewrapsRequestItemsList =
+  Array<StoreCustomerKeyRewrapsRequestItemsItem>;
+export interface StoreCustomerKeyRewrapsRequest {
+  items: StoreCustomerKeyRewrapsRequestItemsList;
+}
+export interface StoreCustomerKeyRewrapsResponse {
+  updated: number;
+  remaining: number;
 }
 /** One AI credential in a credential profile. The `*-api-key` ids are API keys you can set with `PUT /credential-profiles/{profile}/keys/{credential}`. The sign-ins (`*-subscription`) and Bedrock (`*-bedrock`) are connected on the dashboard Agents & Proxying page, with the profile picked at the top; you can remove them here. */
 export type SwitchCredentialAccountRequestCredential =
@@ -3834,6 +4319,7 @@ export type SwitchCredentialAccountRequestCredential =
   | "mistral-api-key"
   | "xai-api-key"
   | "opencode-api-key"
+  | "gemini-api-key"
   | "claude-subscription"
   | "chatgpt-subscription"
   | "kimi-subscription"
@@ -3943,6 +4429,10 @@ export interface UpdateDataRetentionResponse {
   monitoringOff?: boolean | undefined;
   monitoringOffAt?: string | null | undefined;
 }
+export type UpdateEnvironmentRequestIncludeItem = "inboundAllow";
+export type UpdateEnvironmentRequestIncludeList = Array<
+  UpdateEnvironmentRequestIncludeItem | (string & {})
+>;
 export type UpdateEnvironmentRequestSecretFilesList = Array<SecretFile>;
 export interface UpdateEnvironmentRequestRepositoriesItem {
   /** Internal repository databaseId. */
@@ -3959,6 +4449,8 @@ export interface UpdateEnvironmentRequest {
   environmentId: string;
   /** Billing wallet for this request: an organization you belong to, by id (`team_...`) or by name as `GET /orgs` lists it (case-insensitive), or `personal`. Omitted, the account's active wallet applies (`PATCH /orgs/active`; personal until set). Two organizations sharing the name answer `409 ambiguous_org` and need the id. Sandboxes and snapshots stay creator-private. On `/environments` routes, only this query parameter selects the organization's shared environments; the `X-Boat-Org` header and the active wallet do not apply there. Members read them, owners and admins change them. */
   org?: string | undefined;
+  /** Optional fields of the answer. `inboundAllow`: the answer holds `network.inboundAllow`, always an array, and empty when there is no list. Without it, the answer has the fields that it had before the inbound list existed. */
+  include?: UpdateEnvironmentRequestIncludeList | undefined;
   /** New environment name. */
   name?: string | undefined;
   /** Set to true to make this the default environment (clears the flag on the previous default). */
@@ -3973,6 +4465,8 @@ export interface UpdateEnvironmentRequest {
   /** With `safeForThirdParties` true, pass AI credentials as proxy placeholders. Setting true needs the AI credentials proxy on for the profile owner, else `400 ai_proxy_off`. */
   proxyAiCredentials?: boolean | undefined;
   access?: ResourceAccessUpdate | undefined;
+  /** Replaces the outbound network policy of the environment. An object sets it, null clears it, and an absent field keeps it. It makes a new version, like every other setting: a running sandbox changes only at an upgrade. Needs the `network.write` action as well as `environment.write`. A bad policy is refused with 400 `invalid_network_policy` before anything else of the request is saved. */
+  network?: EnvironmentNetworkPolicy | null | undefined;
   /** Full .env-style content for the new version. */
   envContents?: string | undefined;
   secretFiles?: UpdateEnvironmentRequestSecretFilesList | undefined;
@@ -3994,13 +4488,18 @@ export interface UpdateOrganizationResponse {
   name?: string | undefined;
   newSandboxesPrivate?: boolean | undefined;
 }
+export type UpdateSandboxRequestLabelsMap = { [key: string]: string | undefined };
 export interface UpdateSandboxRequest {
   /** Public Sandbox id returned by create/list/get sandbox calls. */
   sandboxId: string;
   /** New display name. Empty strings are rejected; longer names are truncated to 120 chars by the backend. */
   name?: string | undefined;
+  /** Replaces all labels of the sandbox. `{}` or `null` removes them. Same rules as `CreateSandboxRequest.labels`. */
+  labels?: UpdateSandboxRequestLabelsMap | null | undefined;
   /** New auto-stop TTL. The deadline becomes now + `ttlSeconds`, so calling this again extends a running sandbox's life. `null` disables auto-stop. */
   ttlSeconds?: number | null | undefined;
+  /** With `ttlSeconds`: the auto-stop only moves later, never earlier. A sandbox whose auto-stop is already later, or that has none, keeps it. Several scripts that keep one sandbox alive for their own work can each call this safely. */
+  extendOnly?: boolean | undefined;
   /** Rename the sandbox's stable subdomain (the `<subdomain>.on.boat.dev` label). Lowercase letters, digits and hyphens; no leading/trailing/double hyphens; cannot end in `-desktop` or `-<number>` (reserved for the desktop and hosted-port URLs). Must be globally unique. The base URL, desktop URL and every live `host <port>` URL are re-pointed to the new name with no downtime and their access tokens preserved; the old URLs stop resolving. On a transient routing error the rename is saved but returns 502 `gateway_error` - retry with the same value to finish activating routes. */
   subdomain?: string | undefined;
 }
@@ -4058,6 +4557,21 @@ export interface UpgradeEnvironmentRequest {
   /** Restrict the upgrade to these sandbox (agent) ids. Omit to upgrade all of the caller's active sandboxes that are on an older version of this environment. */
   agentIds?: UpgradeEnvironmentRequestAgentIdsList | undefined;
 }
+/** `network_policy_unsupported`: its host cannot enforce a policy yet. `network_policy_agent_outdated`: its agent is from before network policies. For both, stop the sandbox, then upgrade again. `network_policy_pending`: its host did not confirm the policy in time. `upgrade_failed`: another failure. */
+export type UpgradeSandboxEnvironmentResponseFailuresItemError =
+  | "network_policy_unsupported"
+  | "network_policy_agent_outdated"
+  | "network_policy_pending"
+  | "upgrade_failed";
+export interface UpgradeSandboxEnvironmentResponseFailuresItem {
+  sandboxId?: string | null | undefined;
+  /** `network_policy_unsupported`: its host cannot enforce a policy yet. `network_policy_agent_outdated`: its agent is from before network policies. For both, stop the sandbox, then upgrade again. `network_policy_pending`: its host did not confirm the policy in time. `upgrade_failed`: another failure. */
+  error?: UpgradeSandboxEnvironmentResponseFailuresItemError | undefined;
+  message?: string | undefined;
+}
+/** One entry for each sandbox that the upgrade did not move. It stays on its version, with its policy. */
+export type UpgradeSandboxEnvironmentResponseFailuresList =
+  Array<UpgradeSandboxEnvironmentResponseFailuresItem>;
 export interface UpgradeSandboxEnvironmentResponse {
   success: boolean;
   upgraded: number;
@@ -4066,6 +4580,8 @@ export interface UpgradeSandboxEnvironmentResponse {
   /** Stopped sandboxes moved to the latest version; they pick it up when they next resume. */
   upgradedStopped?: number | undefined;
   failed: number;
+  /** One entry for each sandbox that the upgrade did not move. It stays on its version, with its policy. */
+  failures?: UpgradeSandboxEnvironmentResponseFailuresList | undefined;
   /** Id of the version the sandboxes were moved to. */
   latestVersionId?: string | undefined;
 }
@@ -4117,9 +4633,10 @@ export const addCredentialAccount: API.OperationMethod<
   AddCredentialAccountError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<AddCredentialAccountRequest>,
-  output: __S(2080, __c65, 0) as any as S.Schema<AddCredentialAccountResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownBoatError],
+  input: __S(2432, __c76, 0) as any as S.Schema<AddCredentialAccountRequest>,
+  output: __S(2496, __c78, 0) as any as S.Schema<AddCredentialAccountResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4134,9 +4651,10 @@ export const addEnvironmentRepo: API.OperationMethod<
   AddEnvironmentRepoError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<AddEnvironmentRepoRequest>,
-  output: __S(2176, __c68, 0) as any as S.Schema<EnvironmentItemChangeResponse>,
-  errors: [BadRequest, NotFound, AmbiguousOrg, UnknownBoatError],
+  input: __S(2560, __c80, 0) as any as S.Schema<AddEnvironmentRepoRequest>,
+  output: __S(2592, __c81, 0) as any as S.Schema<EnvironmentItemChangeResponse>,
+  errors: [BadRequest, NotFound, AmbiguousOrg],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4151,9 +4669,10 @@ export const attachCommand: API.StreamingOperationMethod<
   AttachCommandError,
   BoatOpContext
 > = /*@__PURE__*/ API.makeStreaming(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<AttachCommandRequest>,
-  output: __S(2211, __c69, 3) as any as S.Schema<AttachCommandResponse>,
-  errors: [BadRequest, NotFound, Conflict, SandboxNotRunning, UnknownBoatError],
+  input: __S(2624, __c82, 0) as any as S.Schema<AttachCommandRequest>,
+  output: __S(2627, __c82, 3) as any as S.Schema<AttachCommandResponse>,
+  errors: [BadRequest, NotFound, Conflict, SandboxNotRunning],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   framing: T.ndjson,
@@ -4162,16 +4681,17 @@ export const attachCommand: API.StreamingOperationMethod<
 }));
 
 export type CommandHistoryError = BadRequest | NotFound | BoatOpError;
-/** List the command and process history Every command run through `POST /sandboxes/{sandboxId}/commands` in the last 90 days, and every other process that wrote to its stdout/stderr in the last 72 hours (mode `process`), newest first. Works while the sandbox is stopped. */
+/** List the command and process history Every command run through `POST /sandboxes/{sandboxId}/commands` in the last 7 days, and every other process that wrote to its stdout/stderr in the last 72 hours (mode `process`). Newest first, by `startedAt`. Works while the sandbox is stopped. */
 export const commandHistory: API.OperationMethod<
   CommandHistoryRequest,
   CommandHistoryResponse,
   CommandHistoryError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<CommandHistoryRequest>,
-  output: __S(2242, __c70, 2) as any as S.Schema<CommandHistoryResponse>,
-  errors: [BadRequest, NotFound, UnknownBoatError],
+  input: __S(2656, __c83, 0) as any as S.Schema<CommandHistoryRequest>,
+  output: __S(2658, __c83, 2) as any as S.Schema<CommandHistoryResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4186,26 +4706,28 @@ export const commandLogs: API.OperationMethod<
   CommandLogsError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<CommandLogsRequest>,
-  output: __S(2305, __c72, 1) as any as S.Schema<CommandLogsResponse>,
-  errors: [BadRequest, NotFound, UnknownBoatError],
+  input: __S(2720, __c85, 0) as any as S.Schema<CommandLogsRequest>,
+  output: __S(2723, __c85, 3) as any as S.Schema<CommandLogsResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CommandLogs",
 }));
 
-export type ConfigureSshKeyError = BadRequest | NotFound | BoatOpError;
-/** Configure sandbox SSH key Adds an OpenSSH public key to the running sandbox so the caller can SSH as user `user`. The response carries `machineIp`, which is the host to connect to on port 22. This is also how you reach your own machine from inside a sandbox without the CLI: authorize the key, then open a reverse tunnel with stock OpenSSH, and a port on your machine answers at `127.0.0.1:<port>` inside the sandbox for as long as the ssh process runs. ```bash ssh -o ExitOnForwardFailure=yes -i ~/.ssh/id_ed25519 -N -R 7777:127.0.0.1:7777 user@<machineIp> ``` `boat forward <id> --reverse --local 7777` is the same tunnel with the key handling and redial done for you. */
+export type ConfigureSshKeyError = BadRequest | Forbidden | NotFound | BoatOpError;
+/** Configure sandbox SSH key Adds an OpenSSH public key to the running sandbox so the caller can SSH as user `user`. The response carries `machineIp`, which is the host to connect to on port 22. This is also how you reach your own machine from inside a sandbox without the CLI: authorize the key, then open a reverse tunnel with stock OpenSSH, and a port on your machine answers at `127.0.0.1:<port>` inside the sandbox for as long as the ssh process runs. ```bash ssh -o ExitOnForwardFailure=yes -i ~/.ssh/id_ed25519 -N -R 7777:127.0.0.1:7777 user@<machineIp> ``` `boat forward <id> --reverse --local 7777` is the same tunnel with the key handling and redial done for you. On a sandbox with `network.inbound` `boat-only`, the route answers 403 `inbound_closed` when the sandbox has no inbound list. A sandbox takes SSH over IPv4 and over IPv6, and boat sees only the address of this API request. When the list has entries, the route answers 403 `inbound_not_allowed`, with the address in `error.details.address`, only when the list does not cover the caller's address and holds no entry of the other IP version. In every other case the route answers normally, and the host accepts or drops the SSH connection by its real source address. With `?include=caller`, the answer then holds `caller.address` and `caller.listed`. */
 export const configureSshKey: API.OperationMethod<
   ConfigureSshKeyRequest,
   ConfigureSshKeyResponse,
   ConfigureSshKeyError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<ConfigureSshKeyRequest>,
-  output: __S(2337, __c73, 1) as any as S.Schema<ConfigureSshKeyResponse>,
-  errors: [BadRequest, NotFound, UnknownBoatError],
+  input: __S(2752, __c86, 0) as any as S.Schema<ConfigureSshKeyRequest>,
+  output: __S(2754, __c86, 2) as any as S.Schema<ConfigureSshKeyResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4220,9 +4742,10 @@ export const connectCiGithub: API.OperationMethod<
   ConnectCiGithubError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<ConnectCiGithubRequest>,
-  output: __S(2369, __c74, 1) as any as S.Schema<ConnectCiGithubResponse>,
-  errors: [UnknownBoatError],
+  input: __S(2816, __c88, 0) as any as S.Schema<ConnectCiGithubRequest>,
+  output: __S(2817, __c88, 1) as any as S.Schema<ConnectCiGithubResponse>,
+  errors: [],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4237,9 +4760,10 @@ export const createCredentialProfile: API.OperationMethod<
   CreateCredentialProfileError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<CreateCredentialProfileRequest>,
-  output: __S(2560, __c80, 0) as any as S.Schema<CreateCredentialProfileResponse>,
-  errors: [BadRequest, Forbidden, Conflict, UnknownBoatError],
+  input: __S(2848, __c89, 0) as any as S.Schema<CreateCredentialProfileRequest>,
+  output: __S(2976, __c93, 0) as any as S.Schema<CreateCredentialProfileResponse>,
+  errors: [BadRequest, Forbidden, Conflict],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4259,9 +4783,10 @@ export const createDownloadUrl: API.OperationMethod<
   CreateDownloadUrlError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<CreateDownloadUrlRequest>,
-  output: __S(2624, __c82, 0) as any as S.Schema<CreateDownloadUrlResponse>,
-  errors: [BadRequest, NotFound, Conflict, SandboxNotRunning, UnknownBoatError],
+  input: __S(3008, __c94, 0) as any as S.Schema<CreateDownloadUrlRequest>,
+  output: __S(3040, __c95, 0) as any as S.Schema<CreateDownloadUrlResponse>,
+  errors: [BadRequest, NotFound, Conflict, SandboxNotRunning],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4269,16 +4794,17 @@ export const createDownloadUrl: API.OperationMethod<
 }));
 
 export type CreateEnvironmentError = BadRequest | Conflict | AmbiguousOrg | BoatOpError;
-/** Create a sandbox environment Create a new named environment. It starts on version 1 with all fine-grained flags on and `safeForThirdParties` off. */
+/** Create a sandbox environment Create a new named environment. It starts on version 1 with `safeForThirdParties` on, so nothing of yours goes into its sandboxes. Send `safeForThirdParties` false to pass your GitHub access, secrets and credentials. */
 export const createEnvironment: API.OperationMethod<
   CreateEnvironmentRequest,
   SandboxEnvironmentListResponse,
   CreateEnvironmentError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<CreateEnvironmentRequest>,
-  output: __S(2689, __c84, 1) as any as S.Schema<SandboxEnvironmentListResponse>,
-  errors: [BadRequest, Conflict, AmbiguousOrg, UnknownBoatError],
+  input: __S(3072, __c96, 0) as any as S.Schema<CreateEnvironmentRequest>,
+  output: __S(3105, __c97, 1) as any as S.Schema<SandboxEnvironmentListResponse>,
+  errors: [BadRequest, Conflict, AmbiguousOrg],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4293,9 +4819,10 @@ export const createFolder: API.OperationMethod<
   CreateFolderError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<CreateFolderRequest>,
-  output: __S(2848, __c89, 0) as any as S.Schema<CreateFolderResponse>,
-  errors: [BadRequest, FileNotFound, SandboxNotRunning, UnknownBoatError],
+  input: __S(3232, __c101, 0) as any as S.Schema<CreateFolderRequest>,
+  output: __S(3264, __c102, 0) as any as S.Schema<CreateFolderResponse>,
+  errors: [BadRequest, FileNotFound, SandboxNotRunning],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4332,8 +4859,8 @@ export const createSandbox: API.OperationMethod<
   CreateSandboxError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2884, __c90, 4) as any as S.Schema<CreateSandboxRequest>,
-  output: __S(2887, __c90, 7) as any as S.Schema<CreateSandboxResponse>,
+  input: __S(3300, __c103, 4) as any as S.Schema<CreateSandboxRequest>,
+  output: __S(3303, __c103, 7) as any as S.Schema<CreateSandboxResponse>,
   errors: [
     Forbidden,
     Conflict,
@@ -4356,8 +4883,8 @@ export const createSandbox: API.OperationMethod<
     MemberSandboxLimitReached,
     SandboxStartLimitExceeded,
     SnapshotsOffForAccount,
-    UnknownBoatError,
   ],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4365,16 +4892,17 @@ export const createSandbox: API.OperationMethod<
 }));
 
 export type CreateScopedApiKeyError = BadRequest | Forbidden | ApiKeyOutlivesSigner | BoatOpError;
-/** Create a scoped API key Creates a scoped, expiring API key. Requires a dashboard/CLI session or an admin-scoped token. The secret is returned once. An unknown field is a 400, so a misspelled scope never creates a full-access key. environmentIds takes your own environments and the org environments you can use. This dedicated path returns a typed 503 until scoped credential creation is activated. */
+/** Create a scoped API key Creates a scoped, expiring API key. Requires a dashboard/CLI session or an admin-scoped token. The secret is returned once. One of preset or actions is required, also when sandboxIds or environmentIds limits the key. A limit says where the key works, not what it can do. Without one, the answer is a 400. Full account access requires an explicit admin preset. Without ttl, the key expires after 30 days. An unknown field is a 400, so a misspelled scope never creates a full-access key. An empty sandboxIds or environmentIds list is a 400 for the same reason. environmentIds takes your own environments and the org environments you can use. This dedicated path returns a typed 503 until scoped credential creation is activated. */
 export const createScopedApiKey: API.OperationMethod<
   CreateScopedApiKeyRequest,
   CreateScopedApiKeyResponse,
   CreateScopedApiKeyError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<CreateScopedApiKeyRequest>,
-  output: __S(3104, __c97, 0) as any as S.Schema<CreateScopedApiKeyResponse>,
-  errors: [BadRequest, Forbidden, ApiKeyOutlivesSigner, UnknownBoatError],
+  input: __S(3520, __c110, 0) as any as S.Schema<CreateScopedApiKeyRequest>,
+  output: __S(3584, __c112, 0) as any as S.Schema<CreateScopedApiKeyResponse>,
+  errors: [BadRequest, Forbidden, ApiKeyOutlivesSigner],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4389,9 +4917,10 @@ export const createSnapshotShare: API.OperationMethod<
   CreateSnapshotShareError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c99, 0) as any as S.Schema<CreateSnapshotShareRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<CreateSnapshotShareResponse>,
-  errors: [NotFound, UnknownBoatError],
+  input: __S(3648, __c114, 0) as any as S.Schema<CreateSnapshotShareRequest>,
+  output: __S(3649, __c114, 1) as any as S.Schema<CreateSnapshotShareResponse>,
+  errors: [NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4411,9 +4940,10 @@ export const createUploadUrl: API.OperationMethod<
   CreateUploadUrlError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c101, 0) as any as S.Schema<CreateUploadUrlRequest>,
-  output: __S(2624, __c82, 0) as any as S.Schema<CreateUploadUrlResponse>,
-  errors: [BadRequest, NotFound, Conflict, SandboxNotRunning, UnknownBoatError],
+  input: __S(3712, __c116, 0) as any as S.Schema<CreateUploadUrlRequest>,
+  output: __S(3040, __c95, 0) as any as S.Schema<CreateUploadUrlResponse>,
+  errors: [BadRequest, NotFound, Conflict, SandboxNotRunning],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4428,13 +4958,32 @@ export const createWebhook: API.OperationMethod<
   CreateWebhookError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c102, 0) as any as S.Schema<CreateWebhookRequest>,
-  output: __S(3328, __c104, 0) as any as S.Schema<CreateWebhookResponse>,
-  errors: [BadRequest, Conflict, UnknownBoatError],
+  input: __S(3744, __c117, 0) as any as S.Schema<CreateWebhookRequest>,
+  output: __S(3808, __c119, 0) as any as S.Schema<CreateWebhookResponse>,
+  errors: [BadRequest, Conflict],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateWebhook",
+}));
+
+export type CustomerKeyChallengeError = BadRequest | BoatOpError;
+/** Get a proof-of-possession challenge 32 random bytes encrypted (age) to `publicKey`. Decrypt them with the private key and send them back, base64, as `proof.answer` with `proof.token`. Valid for 10 minutes. */
+export const customerKeyChallenge: API.OperationMethod<
+  CustomerKeyChallengeRequest,
+  CustomerKeyChallengeResponse,
+  CustomerKeyChallengeError,
+  BoatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3840, __c120, 0) as any as S.Schema<CustomerKeyChallengeRequest>,
+  output: __S(3841, __c120, 1) as any as S.Schema<CustomerKeyChallengeResponse>,
+  errors: [BadRequest],
+  serviceErrors: BoatServiceErrors,
+  protocol: BoatProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CustomerKeyChallenge",
 }));
 
 export type DeleteCredentialAccountError = BadRequest | Forbidden | NotFound | BoatOpError;
@@ -4445,9 +4994,10 @@ export const deleteCredentialAccount: API.OperationMethod<
   DeleteCredentialAccountError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c105, 0) as any as S.Schema<DeleteCredentialAccountRequest>,
-  output: __S(2080, __c65, 0) as any as S.Schema<DeleteCredentialAccountResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownBoatError],
+  input: __S(3872, __c121, 0) as any as S.Schema<DeleteCredentialAccountRequest>,
+  output: __S(2496, __c78, 0) as any as S.Schema<DeleteCredentialAccountResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4462,9 +5012,10 @@ export const deleteCredentialProfile: API.OperationMethod<
   DeleteCredentialProfileError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<DeleteCredentialProfileRequest>,
-  output: __S(3393, __c106, 1) as any as S.Schema<DeleteCredentialProfileResponse>,
-  errors: [Forbidden, NotFound, Conflict, UnknownBoatError],
+  input: __S(3904, __c122, 0) as any as S.Schema<DeleteCredentialProfileRequest>,
+  output: __S(3905, __c122, 1) as any as S.Schema<DeleteCredentialProfileResponse>,
+  errors: [Forbidden, NotFound, Conflict],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4479,9 +5030,10 @@ export const deleteCredentialProfileCustomApi: API.OperationMethod<
   DeleteCredentialProfileCustomApiError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<DeleteCredentialProfileCustomApiRequest>,
-  output: __S(2560, __c80, 0) as any as S.Schema<DeleteCredentialProfileCustomApiResponse>,
-  errors: [Forbidden, NotFound, UnknownBoatError],
+  input: __S(3936, __c123, 0) as any as S.Schema<DeleteCredentialProfileCustomApiRequest>,
+  output: __S(2976, __c93, 0) as any as S.Schema<DeleteCredentialProfileCustomApiResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4496,9 +5048,10 @@ export const deleteCredentialProfileKey: API.OperationMethod<
   DeleteCredentialProfileKeyError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c108, 0) as any as S.Schema<DeleteCredentialProfileKeyRequest>,
-  output: __S(2560, __c80, 0) as any as S.Schema<DeleteCredentialProfileKeyResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownBoatError],
+  input: __S(3968, __c124, 0) as any as S.Schema<DeleteCredentialProfileKeyRequest>,
+  output: __S(2976, __c93, 0) as any as S.Schema<DeleteCredentialProfileKeyResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4513,9 +5066,10 @@ export const deleteEnvironment: API.OperationMethod<
   DeleteEnvironmentError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<DeleteEnvironmentRequest>,
-  output: __S(3520, __c110, 0) as any as S.Schema<SandboxEnvironmentResponse>,
-  errors: [NotFound, Conflict, AmbiguousOrg, UnknownBoatError],
+  input: __S(4000, __c125, 0) as any as S.Schema<DeleteEnvironmentRequest>,
+  output: __S(4032, __c126, 0) as any as S.Schema<SandboxEnvironmentResponse>,
+  errors: [NotFound, Conflict, AmbiguousOrg],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4530,9 +5084,10 @@ export const deleteEnvironmentRepo: API.OperationMethod<
   DeleteEnvironmentRepoError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<DeleteEnvironmentRepoRequest>,
-  output: __S(2176, __c68, 0) as any as S.Schema<EnvironmentItemChangeResponse>,
-  errors: [NotFound, AmbiguousOrg, UnknownBoatError],
+  input: __S(4064, __c127, 0) as any as S.Schema<DeleteEnvironmentRepoRequest>,
+  output: __S(2592, __c81, 0) as any as S.Schema<EnvironmentItemChangeResponse>,
+  errors: [NotFound, AmbiguousOrg],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4547,9 +5102,10 @@ export const deleteEnvironmentSecretFile: API.OperationMethod<
   DeleteEnvironmentSecretFileError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<DeleteEnvironmentSecretFileRequest>,
-  output: __S(2176, __c68, 0) as any as S.Schema<EnvironmentItemChangeResponse>,
-  errors: [NotFound, AmbiguousOrg, UnknownBoatError],
+  input: __S(4096, __c128, 0) as any as S.Schema<DeleteEnvironmentSecretFileRequest>,
+  output: __S(2592, __c81, 0) as any as S.Schema<EnvironmentItemChangeResponse>,
+  errors: [NotFound, AmbiguousOrg],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4564,9 +5120,10 @@ export const deleteEnvironmentVar: API.OperationMethod<
   DeleteEnvironmentVarError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<DeleteEnvironmentVarRequest>,
-  output: __S(2176, __c68, 0) as any as S.Schema<EnvironmentItemChangeResponse>,
-  errors: [NotFound, AmbiguousOrg, UnknownBoatError],
+  input: __S(4128, __c129, 0) as any as S.Schema<DeleteEnvironmentVarRequest>,
+  output: __S(2592, __c81, 0) as any as S.Schema<EnvironmentItemChangeResponse>,
+  errors: [NotFound, AmbiguousOrg],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4581,9 +5138,10 @@ export const deleteFile: API.OperationMethod<
   DeleteFileError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c114, 0) as any as S.Schema<DeleteFileRequest>,
-  output: __S(3649, __c114, 1) as any as S.Schema<DeleteFileResponse>,
-  errors: [BadRequest, FileNotFound, SandboxNotRunning, UnknownBoatError],
+  input: __S(4160, __c130, 0) as any as S.Schema<DeleteFileRequest>,
+  output: __S(4161, __c130, 1) as any as S.Schema<DeleteFileResponse>,
+  errors: [BadRequest, FileNotFound, SandboxNotRunning],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4598,9 +5156,10 @@ export const deleteSandbox: API.OperationMethod<
   DeleteSandboxError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<DeleteSandboxRequest>,
-  output: __S(3744, __c117, 0) as any as S.Schema<DeleteSandboxResponse>,
-  errors: [Forbidden, NotFound, Conflict, UnknownBoatError],
+  input: __S(4192, __c131, 0) as any as S.Schema<DeleteSandboxRequest>,
+  output: __S(4256, __c133, 0) as any as S.Schema<DeleteSandboxResponse>,
+  errors: [Forbidden, NotFound, Conflict],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4615,9 +5174,10 @@ export const deleteSandboxSnapshots: API.OperationMethod<
   DeleteSandboxSnapshotsError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<DeleteSandboxSnapshotsRequest>,
-  output: __S(3778, __c118, 2) as any as S.Schema<DeleteSandboxSnapshotsResponse>,
-  errors: [Forbidden, NotFound, Conflict, UnknownBoatError],
+  input: __S(4288, __c134, 0) as any as S.Schema<DeleteSandboxSnapshotsRequest>,
+  output: __S(4290, __c134, 2) as any as S.Schema<DeleteSandboxSnapshotsResponse>,
+  errors: [Forbidden, NotFound, Conflict],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4632,9 +5192,10 @@ export const deleteSavedSnapshot: API.OperationMethod<
   DeleteSavedSnapshotError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<DeleteSavedSnapshotRequest>,
-  output: __S(3809, __c119, 1) as any as S.Schema<DeleteSavedSnapshotResponse>,
-  errors: [NotFound, Conflict, SaveInProgress, UnknownBoatError],
+  input: __S(4320, __c135, 0) as any as S.Schema<DeleteSavedSnapshotRequest>,
+  output: __S(4321, __c135, 1) as any as S.Schema<DeleteSavedSnapshotResponse>,
+  errors: [NotFound, Conflict, SaveInProgress],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4649,9 +5210,10 @@ export const deleteSnapshot: API.OperationMethod<
   DeleteSnapshotError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<DeleteSnapshotRequest>,
-  output: __S(3744, __c117, 0) as any as S.Schema<DeleteSnapshotResponse>,
-  errors: [Forbidden, NotFound, Conflict, UnknownBoatError],
+  input: __S(4352, __c136, 0) as any as S.Schema<DeleteSnapshotRequest>,
+  output: __S(4256, __c133, 0) as any as S.Schema<DeleteSnapshotResponse>,
+  errors: [Forbidden, NotFound, Conflict],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4666,9 +5228,10 @@ export const deleteTelemetry: API.OperationMethod<
   DeleteTelemetryError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<DeleteTelemetryRequest>,
-  output: __S(3904, __c122, 0) as any as S.Schema<DeleteTelemetryResponse>,
-  errors: [NotFound, UnknownBoatError],
+  input: __S(4384, __c137, 0) as any as S.Schema<DeleteTelemetryRequest>,
+  output: __S(4416, __c138, 0) as any as S.Schema<DeleteTelemetryResponse>,
+  errors: [NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4683,13 +5246,32 @@ export const deleteWebhook: API.OperationMethod<
   DeleteWebhookError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c124, 0) as any as S.Schema<DeleteWebhookRequest>,
-  output: __S(3969, __c124, 1) as any as S.Schema<DeleteWebhookResponse>,
-  errors: [NotFound, UnknownBoatError],
+  input: __S(4480, __c140, 0) as any as S.Schema<DeleteWebhookRequest>,
+  output: __S(4481, __c140, 1) as any as S.Schema<DeleteWebhookResponse>,
+  errors: [NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteWebhook",
+}));
+
+export type DisableCustomerKeyError = Forbidden | Conflict | BoatOpError;
+/** Stop locking new data New data goes back to boat's own encryption. Data already locked keeps needing the key. */
+export const disableCustomerKey: API.OperationMethod<
+  DisableCustomerKeyRequest,
+  CustomerKeyStatus,
+  DisableCustomerKeyError,
+  BoatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4512, __c141, 0) as any as S.Schema<DisableCustomerKeyRequest>,
+  output: __S(4551, __c142, 7) as any as S.Schema<CustomerKeyStatus>,
+  errors: [Forbidden, Conflict],
+  serviceErrors: BoatServiceErrors,
+  protocol: BoatProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DisableCustomerKey",
 }));
 
 export type DownloadSandboxArtifactError = BoatOpError;
@@ -4700,13 +5282,51 @@ export const downloadSandboxArtifact: API.OperationMethod<
   DownloadSandboxArtifactError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c125, 0) as any as S.Schema<DownloadSandboxArtifactRequest>,
-  output: __S(4032, __c126, 0) as any as S.Schema<DownloadSandboxArtifactResponse>,
-  errors: [UnknownBoatError],
+  input: __S(4576, __c143, 0) as any as S.Schema<DownloadSandboxArtifactRequest>,
+  output: __S(4608, __c144, 0) as any as S.Schema<DownloadSandboxArtifactResponse>,
+  errors: [],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DownloadSandboxArtifact",
+}));
+
+export type EnableCustomerKeyError = BadRequest | Forbidden | Conflict | BoatOpError;
+/** Turn on a customer-held key Register an age X25519 public key and lock every new piece of data with it. Send the proof from `POST /account/key/challenge`: the challenge decrypted with the private key. Needs your own sign-in or an unrestricted API key; an organization key needs an owner or admin. Needs the $500/month plan or higher (of the organization, for its key): `403 customer_key_plan_required` otherwise. Send `resealsEnvironments: true` and then seal the account's stored environment values on your device (see the field): `426 client_update_required` otherwise. */
+export const enableCustomerKey: API.OperationMethod<
+  EnableCustomerKeyRequest,
+  CustomerKeyStatus,
+  EnableCustomerKeyError,
+  BoatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4640, __c145, 0) as any as S.Schema<EnableCustomerKeyRequest>,
+  output: __S(4551, __c142, 7) as any as S.Schema<CustomerKeyStatus>,
+  errors: [BadRequest, Forbidden, Conflict],
+  serviceErrors: BoatServiceErrors,
+  protocol: BoatProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EnableCustomerKey",
+}));
+
+export type EventsStreamError = BadRequest | NotFound | BoatOpError;
+/** Stream sandbox events The work of the agent as it happens, one JSON object per line: the reply text as the model writes it (`text_delta`) and each event of `GET /sandboxes/{sandboxId}/events` when it is stored or changes (`event`). Without `cursor` the stream starts now and does not replay history. After 10 minutes the stream ends with a `reconnect` line: open it again with its `cursor` to continue. One open stream replaces polling. An error before the stream starts is a normal JSON error response. */
+export const eventsStream: API.StreamingOperationMethod<
+  EventsStreamRequest,
+  EventsStreamResponse,
+  EventsStreamError,
+  BoatOpContext
+> = /*@__PURE__*/ API.makeStreaming(() => ({
+  input: __S(4704, __c147, 0) as any as S.Schema<EventsStreamRequest>,
+  output: __S(4707, __c147, 3) as any as S.Schema<EventsStreamResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: BoatServiceErrors,
+  protocol: BoatProtocol,
+  retry: Retry.Retry,
+  framing: T.ndjson,
+  telemetry: TELEMETRY,
+  span: "EventsStream",
 }));
 
 export type ExecuteSandboxCommandError =
@@ -4715,7 +5335,7 @@ export type ExecuteSandboxCommandError =
   | Conflict
   | SandboxNotRunning
   | BoatOpError;
-/** Execute a command in a sandbox Runs the command synchronously by default (timeout configurable via `timeoutSeconds`, 600s cap). With `detached: true` the command starts in the background and a process id is returned immediately; poll `/sandboxes/{sandboxId}/commands/{processId}` for status and logs. With `stream: true` the output arrives as the command writes it, as newline-delimited JSON (`application/x-ndjson`): `{"type":"started"}`, then `{"type":"stdout"|"stderr","data":"..."}` per chunk, and last `{"type":"exit",...}` (the synchronous result without stdout/stderr) or `{"type":"error","error":"...","message":"..."}`. Returns 400 invalid_timeout when `timeoutSeconds` is not an integer in 1-600. A command sent while the sandbox is still starting (right after a resume) waits up to 60s for it to be ready instead of failing; 409 boat_starting (retryable) is returned only if it is still not ready by then. A sandbox that is not starting (`error`, `stopped`) returns 409 sandbox_not_ready with `retryable: false` and its `state` at once: resume or recover it first. Command execution is never retried automatically: a 502 boat_direct_failed means the command may already be running on the sandbox. Every command and its output are kept 90 days in the command history (`/sandboxes/{sandboxId}/command-history`), readable while the sandbox is stopped. */
+/** Execute a command in a sandbox Runs the command synchronously by default (timeout configurable via `timeoutSeconds`, 600s cap). With `detached: true` the command starts in the background and a process id is returned immediately; poll `/sandboxes/{sandboxId}/commands/{processId}` for status and logs. With `stream: true` the output arrives as the command writes it, as newline-delimited JSON (`application/x-ndjson`): `{"type":"started"}`, then `{"type":"stdout"|"stderr","data":"..."}` per chunk, and last `{"type":"exit",...}` (the synchronous result without stdout/stderr) or `{"type":"error","error":"...","message":"..."}`. Returns 400 invalid_timeout when `timeoutSeconds` is not an integer in 1-600. A command sent while the sandbox is still starting (right after a resume) waits up to 60s for it to be ready instead of failing; 409 boat_starting (retryable) is returned only if it is still not ready by then. A sandbox that is not starting (`error`, `stopped`) returns 409 sandbox_not_ready with `retryable: false` and its `state` at once: resume or recover it first. Command execution is never retried automatically: a 502 boat_direct_failed means the command may already be running on the sandbox. Every command and its output are kept 7 days in the command history (`/sandboxes/{sandboxId}/command-history`), readable while the sandbox is stopped. */
 export const executeSandboxCommand: API.StreamingOperationMethod<
   ExecuteSandboxCommandRequest,
   ExecuteSandboxCommandResponse,
@@ -4723,13 +5343,14 @@ export const executeSandboxCommand: API.StreamingOperationMethod<
   BoatOpContext,
   CommandStreamFrame
 > = /*@__PURE__*/ API.makeStreaming(() => ({
-  input: __S(4064, __c127, 0) as any as S.Schema<ExecuteSandboxCommandRequest>,
-  output: __S(4065, __c127, 1) as any as S.Schema<ExecuteSandboxCommandResponse>,
-  errors: [BadRequest, NotFound, Conflict, SandboxNotRunning, UnknownBoatError],
+  input: __S(4800, __c150, 0) as any as S.Schema<ExecuteSandboxCommandRequest>,
+  output: __S(4801, __c150, 1) as any as S.Schema<ExecuteSandboxCommandResponse>,
+  errors: [BadRequest, NotFound, Conflict, SandboxNotRunning],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   framing: T.ndjson,
-  items: __S(4066, __c127, 2),
+  items: __S(4802, __c150, 2),
   streamInput: { stream: true },
   telemetry: TELEMETRY,
   span: "ExecuteSandboxCommand",
@@ -4743,9 +5364,10 @@ export const findInFiles: API.OperationMethod<
   FindInFilesError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4096, __c128, 0) as any as S.Schema<FindInFilesRequest>,
-  output: __S(4099, __c128, 3) as any as S.Schema<FindInFilesResponse>,
-  errors: [BadRequest, FileNotFound, SandboxNotRunning, UnknownBoatError],
+  input: __S(4832, __c151, 0) as any as S.Schema<FindInFilesRequest>,
+  output: __S(4835, __c151, 3) as any as S.Schema<FindInFilesResponse>,
+  errors: [BadRequest, FileNotFound, SandboxNotRunning],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4775,8 +5397,8 @@ export const forkSandbox: API.OperationMethod<
   ForkSandboxError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4128, __c129, 0) as any as S.Schema<ForkSandboxRequest>,
-  output: __S(4160, __c130, 0) as any as S.Schema<ForkSandboxResponse>,
+  input: __S(4864, __c152, 0) as any as S.Schema<ForkSandboxRequest>,
+  output: __S(4896, __c153, 0) as any as S.Schema<ForkSandboxResponse>,
   errors: [
     Forbidden,
     NotFound,
@@ -4792,8 +5414,8 @@ export const forkSandbox: API.OperationMethod<
     MemberSandboxLimitReached,
     SandboxStartLimitExceeded,
     SnapshotsOffForAccount,
-    UnknownBoatError,
   ],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4808,9 +5430,10 @@ export const getAiProxy: API.OperationMethod<
   GetAiProxyError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4192, __c131, 0) as any as S.Schema<GetAiProxyRequest>,
-  output: __S(4225, __c132, 1) as any as S.Schema<GetAiProxyResponse>,
-  errors: [AmbiguousOrg, UnknownBoatError],
+  input: __S(4928, __c154, 0) as any as S.Schema<GetAiProxyRequest>,
+  output: __S(4961, __c155, 1) as any as S.Schema<GetAiProxyResponse>,
+  errors: [AmbiguousOrg],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4825,9 +5448,10 @@ export const getAiUsage: API.OperationMethod<
   GetAiUsageError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4256, __c133, 0) as any as S.Schema<GetAiUsageRequest>,
-  output: __S(4259, __c133, 3) as any as S.Schema<GetAiUsageResponse>,
-  errors: [AmbiguousOrg, UnknownBoatError],
+  input: __S(4992, __c156, 0) as any as S.Schema<GetAiUsageRequest>,
+  output: __S(4995, __c156, 3) as any as S.Schema<GetAiUsageResponse>,
+  errors: [AmbiguousOrg],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4842,13 +5466,32 @@ export const getApiKeyUsage: API.OperationMethod<
   GetApiKeyUsageError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<GetApiKeyUsageRequest>,
-  output: __S(4324, __c135, 4) as any as S.Schema<GetApiKeyUsageResponse>,
-  errors: [NotFound, UnknownBoatError],
+  input: __S(5056, __c158, 0) as any as S.Schema<GetApiKeyUsageRequest>,
+  output: __S(5060, __c158, 4) as any as S.Schema<GetApiKeyUsageResponse>,
+  errors: [NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetApiKeyUsage",
+}));
+
+export type GetCallerAddressError = BoatOpError;
+/** Get the caller's address The public address that this request comes from, as boat sees it. Use it as an entry of `network.inboundAllow`. Your network can use another address for the other IP version (IPv4 or IPv6): add both. Any key or session can call this route. */
+export const getCallerAddress: API.OperationMethod<
+  GetCallerAddressRequest,
+  GetCallerAddressResponse,
+  GetCallerAddressError,
+  BoatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5088, __c159, 0) as any as S.Schema<GetCallerAddressRequest>,
+  output: __S(5089, __c159, 1) as any as S.Schema<GetCallerAddressResponse>,
+  errors: [],
+  serviceErrors: BoatServiceErrors,
+  protocol: BoatProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetCallerAddress",
 }));
 
 export type GetCiJobError = NotFound | BoatOpError;
@@ -4859,9 +5502,10 @@ export const getCiJob: API.OperationMethod<
   GetCiJobError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<GetCiJobRequest>,
-  output: __S(4353, __c136, 1) as any as S.Schema<GetCiJobResponse>,
-  errors: [NotFound, UnknownBoatError],
+  input: __S(5120, __c160, 0) as any as S.Schema<GetCiJobRequest>,
+  output: __S(5121, __c160, 1) as any as S.Schema<GetCiJobResponse>,
+  errors: [NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4876,9 +5520,10 @@ export const getCiJobLog: API.OperationMethod<
   GetCiJobLogError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c138, 0) as any as S.Schema<GetCiJobLogRequest>,
-  output: __S(4417, __c138, 1) as any as S.Schema<GetCiJobLogResponse>,
-  errors: [NotFound, UnknownBoatError],
+  input: __S(5184, __c162, 0) as any as S.Schema<GetCiJobLogRequest>,
+  output: __S(5185, __c162, 1) as any as S.Schema<GetCiJobLogResponse>,
+  errors: [NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4893,9 +5538,10 @@ export const getCiOverview: API.OperationMethod<
   GetCiOverviewError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4448, __c139, 0) as any as S.Schema<GetCiOverviewRequest>,
-  output: __S(4464, __c139, 16) as any as S.Schema<GetCiOverviewResponse>,
-  errors: [BadRequest, UnknownBoatError],
+  input: __S(5216, __c163, 0) as any as S.Schema<GetCiOverviewRequest>,
+  output: __S(5232, __c163, 16) as any as S.Schema<GetCiOverviewResponse>,
+  errors: [BadRequest],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4910,9 +5556,10 @@ export const getCommand: API.OperationMethod<
   GetCommandError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4480, __c140, 0) as any as S.Schema<GetCommandRequest>,
-  output: __S(4481, __c140, 1) as any as S.Schema<GetCommandResponse>,
-  errors: [NotFound, UnknownBoatError],
+  input: __S(5248, __c164, 0) as any as S.Schema<GetCommandRequest>,
+  output: __S(5249, __c164, 1) as any as S.Schema<GetCommandResponse>,
+  errors: [NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4933,9 +5580,10 @@ export const getCommandStatus: API.OperationMethod<
   GetCommandStatusError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4512, __c141, 0) as any as S.Schema<GetCommandStatusRequest>,
-  output: __S(4513, __c141, 1) as any as S.Schema<GetCommandStatusResponse>,
-  errors: [BadRequest, NotFound, Conflict, AgentOutdated, SandboxNotRunning, UnknownBoatError],
+  input: __S(5280, __c165, 0) as any as S.Schema<GetCommandStatusRequest>,
+  output: __S(5281, __c165, 1) as any as S.Schema<GetCommandStatusResponse>,
+  errors: [BadRequest, NotFound, Conflict, AgentOutdated, SandboxNotRunning],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4950,13 +5598,32 @@ export const getCurrentUser: API.OperationMethod<
   GetCurrentUserError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4544, __c142, 0) as any as S.Schema<GetCurrentUserRequest>,
-  output: __S(4546, __c142, 2) as any as S.Schema<GetCurrentUserResponse>,
-  errors: [UnknownBoatError],
+  input: __S(5312, __c166, 0) as any as S.Schema<GetCurrentUserRequest>,
+  output: __S(5314, __c166, 2) as any as S.Schema<GetCurrentUserResponse>,
+  errors: [],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetCurrentUser",
+}));
+
+export type GetCustomerKeyError = BoatOpError;
+/** Get the customer-held key status Whether new data of the account (or of the organization named by `org` / `X-Boat-Org`) is locked with a customer-held key, its public key and fingerprint, an unfinished rotation, and the passkey copies. boat holds only the public key. See https://docs.boat.dev/security/customer-held-keys */
+export const getCustomerKey: API.OperationMethod<
+  GetCustomerKeyRequest,
+  CustomerKeyStatus,
+  GetCustomerKeyError,
+  BoatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5344, __c167, 0) as any as S.Schema<GetCustomerKeyRequest>,
+  output: __S(4551, __c142, 7) as any as S.Schema<CustomerKeyStatus>,
+  errors: [],
+  serviceErrors: BoatServiceErrors,
+  protocol: BoatProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetCustomerKey",
 }));
 
 export type GetDataRetentionError = Forbidden | BoatOpError;
@@ -4967,9 +5634,10 @@ export const getDataRetention: API.OperationMethod<
   GetDataRetentionError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4576, __c143, 0) as any as S.Schema<GetDataRetentionRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<GetDataRetentionResponse>,
-  errors: [Forbidden, UnknownBoatError],
+  input: __S(5376, __c168, 0) as any as S.Schema<GetDataRetentionRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<GetDataRetentionResponse>,
+  errors: [Forbidden],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4984,9 +5652,10 @@ export const getDeletionOperation: API.OperationMethod<
   GetDeletionOperationError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4640, __c145, 0) as any as S.Schema<GetDeletionOperationRequest>,
-  output: __S(3744, __c117, 0) as any as S.Schema<GetDeletionOperationResponse>,
-  errors: [NotFound, UnknownBoatError],
+  input: __S(5440, __c170, 0) as any as S.Schema<GetDeletionOperationRequest>,
+  output: __S(4256, __c133, 0) as any as S.Schema<GetDeletionOperationResponse>,
+  errors: [NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5001,9 +5670,10 @@ export const getDesktopStreamingUrl: API.OperationMethod<
   GetDesktopStreamingUrlError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4672, __c146, 0) as any as S.Schema<GetDesktopStreamingUrlRequest>,
-  output: __S(4673, __c146, 1) as any as S.Schema<GetDesktopStreamingUrlResponse>,
-  errors: [BadRequest, NotFound, UnknownBoatError],
+  input: __S(5472, __c171, 0) as any as S.Schema<GetDesktopStreamingUrlRequest>,
+  output: __S(5473, __c171, 1) as any as S.Schema<GetDesktopStreamingUrlResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5018,9 +5688,10 @@ export const getFileInfo: API.OperationMethod<
   GetFileInfoError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4704, __c147, 0) as any as S.Schema<GetFileInfoRequest>,
-  output: __S(2848, __c89, 0) as any as S.Schema<GetFileInfoResponse>,
-  errors: [BadRequest, FileNotFound, SandboxNotRunning, UnknownBoatError],
+  input: __S(5504, __c172, 0) as any as S.Schema<GetFileInfoRequest>,
+  output: __S(3264, __c102, 0) as any as S.Schema<GetFileInfoResponse>,
+  errors: [BadRequest, FileNotFound, SandboxNotRunning],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5035,9 +5706,10 @@ export const getLatestSandboxSnapshot: API.OperationMethod<
   GetLatestSandboxSnapshotError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4736, __c148, 0) as any as S.Schema<GetLatestSandboxSnapshotRequest>,
-  output: __S(4737, __c148, 1) as any as S.Schema<GetLatestSandboxSnapshotResponse>,
-  errors: [NotFound, UnknownBoatError],
+  input: __S(5536, __c173, 0) as any as S.Schema<GetLatestSandboxSnapshotRequest>,
+  output: __S(5537, __c173, 1) as any as S.Schema<GetLatestSandboxSnapshotResponse>,
+  errors: [NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5052,13 +5724,32 @@ export const getLimits: API.OperationMethod<
   GetLimitsError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4800, __c150, 0) as any as S.Schema<GetLimitsRequest>,
-  output: __S(4815, __c150, 15) as any as S.Schema<GetLimitsResponse>,
-  errors: [AmbiguousOrg, UnknownBoatError],
+  input: __S(5600, __c175, 0) as any as S.Schema<GetLimitsRequest>,
+  output: __S(5617, __c175, 17) as any as S.Schema<GetLimitsResponse>,
+  errors: [AmbiguousOrg],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetLimits",
+}));
+
+export type GetNetworkPolicyError = Forbidden | NotFound | BoatOpError;
+/** Get a sandbox's network policy The network policy (outbound and inbound), and whether the sandbox's host enforces it. To read the inbound list, add `?include=inboundAllow`. Needs `sandbox.read`. */
+export const getNetworkPolicy: API.OperationMethod<
+  GetNetworkPolicyRequest,
+  GetNetworkPolicyResponse,
+  GetNetworkPolicyError,
+  BoatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5632, __c176, 0) as any as S.Schema<GetNetworkPolicyRequest>,
+  output: __S(5666, __c177, 2) as any as S.Schema<GetNetworkPolicyResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: BoatServiceErrors,
+  protocol: BoatProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetNetworkPolicy",
 }));
 
 export type GetPromptRunStatusError = NotFound | BoatOpError;
@@ -5069,9 +5760,10 @@ export const getPromptRunStatus: API.OperationMethod<
   GetPromptRunStatusError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4832, __c151, 0) as any as S.Schema<GetPromptRunStatusRequest>,
-  output: __S(4833, __c151, 1) as any as S.Schema<GetPromptRunStatusResponse>,
-  errors: [NotFound, UnknownBoatError],
+  input: __S(5696, __c178, 0) as any as S.Schema<GetPromptRunStatusRequest>,
+  output: __S(5697, __c178, 1) as any as S.Schema<GetPromptRunStatusResponse>,
+  errors: [NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5086,9 +5778,10 @@ export const getSandbox: API.OperationMethod<
   GetSandboxError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4896, __c153, 0) as any as S.Schema<GetSandboxRequest>,
-  output: __S(4928, __c154, 0) as any as S.Schema<GetSandboxResponse>,
-  errors: [NotFound, UnknownBoatError],
+  input: __S(5728, __c179, 0) as any as S.Schema<GetSandboxRequest>,
+  output: __S(5760, __c180, 0) as any as S.Schema<GetSandboxResponse>,
+  errors: [NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5103,9 +5796,10 @@ export const getSandboxAiUsage: API.OperationMethod<
   GetSandboxAiUsageError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4960, __c155, 0) as any as S.Schema<GetSandboxAiUsageRequest>,
-  output: __S(4961, __c155, 1) as any as S.Schema<GetSandboxAiUsageResponse>,
-  errors: [NotFound, UnknownBoatError],
+  input: __S(5792, __c181, 0) as any as S.Schema<GetSandboxAiUsageRequest>,
+  output: __S(5793, __c181, 1) as any as S.Schema<GetSandboxAiUsageResponse>,
+  errors: [NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5120,9 +5814,10 @@ export const getSandboxUsage: API.OperationMethod<
   GetSandboxUsageError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4992, __c156, 0) as any as S.Schema<GetSandboxUsageRequest>,
-  output: __S(4993, __c156, 1) as any as S.Schema<GetSandboxUsageResponse>,
-  errors: [BadRequest, NotFound, UnknownBoatError],
+  input: __S(5824, __c182, 0) as any as S.Schema<GetSandboxUsageRequest>,
+  output: __S(5825, __c182, 1) as any as S.Schema<GetSandboxUsageResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5137,9 +5832,10 @@ export const getSavedSnapshot: API.OperationMethod<
   GetSavedSnapshotError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5024, __c157, 0) as any as S.Schema<GetSavedSnapshotRequest>,
-  output: __S(5025, __c157, 1) as any as S.Schema<GetSavedSnapshotResponse>,
-  errors: [NotFound, UnknownBoatError],
+  input: __S(64, __c2, 0) as any as S.Schema<GetSavedSnapshotRequest>,
+  output: __S(65, __c2, 1) as any as S.Schema<GetSavedSnapshotResponse>,
+  errors: [NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5154,9 +5850,10 @@ export const getSecrets: API.OperationMethod<
   GetSecretsError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5088, __c159, 0) as any as S.Schema<GetSecretsRequest>,
-  output: __S(5120, __c160, 0) as any as S.Schema<GetSecretsResponse>,
-  errors: [UnknownBoatError],
+  input: __S(128, __c4, 0) as any as S.Schema<GetSecretsRequest>,
+  output: __S(160, __c5, 0) as any as S.Schema<GetSecretsResponse>,
+  errors: [],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5171,9 +5868,10 @@ export const getSnapshotDownload: API.OperationMethod<
   GetSnapshotDownloadError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5152, __c161, 0) as any as S.Schema<GetSnapshotDownloadRequest>,
-  output: __S(5156, __c161, 4) as any as S.Schema<GetSnapshotDownloadResponse>,
-  errors: [NotFound, SnapshotCompacted, UnknownBoatError],
+  input: __S(192, __c6, 0) as any as S.Schema<GetSnapshotDownloadRequest>,
+  output: __S(196, __c6, 4) as any as S.Schema<GetSnapshotDownloadResponse>,
+  errors: [NotFound, SnapshotCompacted],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5188,9 +5886,10 @@ export const getSnapshotFile: API.OperationMethod<
   GetSnapshotFileError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5184, __c162, 0) as any as S.Schema<GetSnapshotFileRequest>,
-  output: __S(4032, __c126, 0) as any as S.Schema<GetSnapshotFileResponse>,
-  errors: [NotFound, Conflict, UnknownBoatError],
+  input: __S(224, __c7, 0) as any as S.Schema<GetSnapshotFileRequest>,
+  output: __S(4608, __c144, 0) as any as S.Schema<GetSnapshotFileResponse>,
+  errors: [NotFound, Conflict],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5205,9 +5904,10 @@ export const getSnapshotTree: API.OperationMethod<
   GetSnapshotTreeError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5216, __c163, 0) as any as S.Schema<GetSnapshotTreeRequest>,
-  output: __S(5219, __c163, 3) as any as S.Schema<GetSnapshotTreeResponse>,
-  errors: [NotFound, UnknownBoatError],
+  input: __S(256, __c8, 0) as any as S.Schema<GetSnapshotTreeRequest>,
+  output: __S(259, __c8, 3) as any as S.Schema<GetSnapshotTreeResponse>,
+  errors: [NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5222,9 +5922,10 @@ export const getStop: API.OperationMethod<
   GetStopError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5248, __c164, 0) as any as S.Schema<GetStopRequest>,
-  output: __S(5249, __c164, 1) as any as S.Schema<GetStopResponse>,
-  errors: [NotFound, UnknownBoatError],
+  input: __S(288, __c9, 0) as any as S.Schema<GetStopRequest>,
+  output: __S(289, __c9, 1) as any as S.Schema<GetStopResponse>,
+  errors: [NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5239,9 +5940,10 @@ export const getTelemetry: API.OperationMethod<
   GetTelemetryError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5280, __c165, 0) as any as S.Schema<GetTelemetryRequest>,
-  output: __S(3904, __c122, 0) as any as S.Schema<GetTelemetryResponse>,
-  errors: [UnknownBoatError],
+  input: __S(320, __c10, 0) as any as S.Schema<GetTelemetryRequest>,
+  output: __S(4416, __c138, 0) as any as S.Schema<GetTelemetryResponse>,
+  errors: [],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5256,26 +5958,28 @@ export const getWebhook: API.OperationMethod<
   GetWebhookError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<GetWebhookRequest>,
-  output: __S(96, __c3, 0) as any as S.Schema<GetWebhookResponse>,
-  errors: [NotFound, UnknownBoatError],
+  input: __S(352, __c11, 0) as any as S.Schema<GetWebhookRequest>,
+  output: __S(384, __c12, 0) as any as S.Schema<GetWebhookResponse>,
+  errors: [NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetWebhook",
 }));
 
-export type HostPortError = BadRequest | NotFound | SandboxNotRunning | BoatOpError;
-/** Expose a sandbox port on a public HTTPS URL Registers a stable `https://<sandbox-subdomain>-<port>.on.boat.dev` route for a port inside the sandbox and opens the sandbox firewall for it. Idempotent: calling it again for the same sandbox and port returns the same URL and token. */
+export type HostPortError = BadRequest | Forbidden | NotFound | SandboxNotRunning | BoatOpError;
+/** Expose a sandbox port on a public HTTPS URL Registers a stable `https://<sandbox-subdomain>-<port>.on.boat.dev` route for a port inside the sandbox and opens the sandbox firewall for it. Idempotent: calling it again for the same sandbox and port returns the same URL and token. On a sandbox with `network.inbound` `boat-only`, only a caller outside the sandbox can publish: a session, or an API key that does not live in a sandbox. The key that lives in the sandbox, and any request that a sandbox with a network policy sends, get 403 `inbound_closed`. With `public: true` the URL carries no token; the raw port stays closed. */
 export const hostPort: API.OperationMethod<
   HostPortRequest2,
   HostPortResponse,
   HostPortError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<HostPortRequest2>,
-  output: __S(129, __c4, 1) as any as S.Schema<HostPortResponse>,
-  errors: [BadRequest, NotFound, SandboxNotRunning, UnknownBoatError],
+  input: __S(416, __c13, 0) as any as S.Schema<HostPortRequest2>,
+  output: __S(417, __c13, 1) as any as S.Schema<HostPortResponse>,
+  errors: [BadRequest, Forbidden, NotFound, SandboxNotRunning],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5290,9 +5994,10 @@ export const interruptSandbox: API.OperationMethod<
   InterruptSandboxError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<InterruptSandboxRequest>,
-  output: __S(4160, __c130, 0) as any as S.Schema<InterruptSandboxResponse>,
-  errors: [NotFound, Conflict, UnknownBoatError],
+  input: __S(448, __c14, 0) as any as S.Schema<InterruptSandboxRequest>,
+  output: __S(4896, __c153, 0) as any as S.Schema<InterruptSandboxResponse>,
+  errors: [NotFound, Conflict],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5307,9 +6012,10 @@ export const listApiKeys: API.OperationMethod<
   ListApiKeysError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<ListApiKeysRequest>,
-  output: __S(198, __c6, 6) as any as S.Schema<ListApiKeysResponse>,
-  errors: [Forbidden, UnknownBoatError],
+  input: __S(480, __c15, 0) as any as S.Schema<ListApiKeysRequest>,
+  output: __S(486, __c15, 6) as any as S.Schema<ListApiKeysResponse>,
+  errors: [Forbidden],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5324,9 +6030,10 @@ export const listCredentialAccounts: API.OperationMethod<
   ListCredentialAccountsError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<ListCredentialAccountsRequest>,
-  output: __S(2080, __c65, 0) as any as S.Schema<ListCredentialAccountsResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownBoatError],
+  input: __S(512, __c16, 0) as any as S.Schema<ListCredentialAccountsRequest>,
+  output: __S(2496, __c78, 0) as any as S.Schema<ListCredentialAccountsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5341,13 +6048,32 @@ export const listCredentialProfiles: API.OperationMethod<
   ListCredentialProfilesError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<ListCredentialProfilesRequest>,
-  output: __S(258, __c8, 2) as any as S.Schema<ListCredentialProfilesResponse>,
-  errors: [UnknownBoatError],
+  input: __S(544, __c17, 0) as any as S.Schema<ListCredentialProfilesRequest>,
+  output: __S(546, __c17, 2) as any as S.Schema<ListCredentialProfilesResponse>,
+  errors: [],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCredentialProfiles",
+}));
+
+export type ListCustomerKeyRewrapsError = BoatOpError;
+/** List data keys still under an old key */
+export const listCustomerKeyRewraps: API.OperationMethod<
+  ListCustomerKeyRewrapsRequest,
+  ListCustomerKeyRewrapsResponse,
+  ListCustomerKeyRewrapsError,
+  BoatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(576, __c18, 0) as any as S.Schema<ListCustomerKeyRewrapsRequest>,
+  output: __S(579, __c18, 3) as any as S.Schema<ListCustomerKeyRewrapsResponse>,
+  errors: [],
+  serviceErrors: BoatServiceErrors,
+  protocol: BoatProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListCustomerKeyRewraps",
 }));
 
 export type ListEnvironmentsError = AmbiguousOrg | BoatOpError;
@@ -5358,9 +6084,10 @@ export const listEnvironments: API.OperationMethod<
   ListEnvironmentsError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<ListEnvironmentsRequest>,
-  output: __S(2689, __c84, 1) as any as S.Schema<SandboxEnvironmentListResponse>,
-  errors: [AmbiguousOrg, UnknownBoatError],
+  input: __S(608, __c19, 0) as any as S.Schema<ListEnvironmentsRequest>,
+  output: __S(3105, __c97, 1) as any as S.Schema<SandboxEnvironmentListResponse>,
+  errors: [AmbiguousOrg],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5375,9 +6102,10 @@ export const listFiles: API.OperationMethod<
   ListFilesError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<ListFilesRequest>,
-  output: __S(323, __c10, 3) as any as S.Schema<ListFilesResponse>,
-  errors: [BadRequest, FileNotFound, SandboxNotRunning, UnknownBoatError],
+  input: __S(640, __c20, 0) as any as S.Schema<ListFilesRequest>,
+  output: __S(643, __c20, 3) as any as S.Schema<ListFilesResponse>,
+  errors: [BadRequest, FileNotFound, SandboxNotRunning],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5392,9 +6120,10 @@ export const listOrganizations: API.OperationMethod<
   ListOrganizationsError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<ListOrganizationsRequest>,
-  output: __S(355, __c11, 3) as any as S.Schema<ListOrganizationsResponse>,
-  errors: [UnknownBoatError],
+  input: __S(672, __c21, 0) as any as S.Schema<ListOrganizationsRequest>,
+  output: __S(675, __c21, 3) as any as S.Schema<ListOrganizationsResponse>,
+  errors: [],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5411,9 +6140,10 @@ export const listRepos: API.PaginatedOperationMethod<
   RepositoryInstallation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(384, __c12, 0) as any as S.Schema<ListReposRequest>,
-    output: __S(389, __c12, 5) as any as S.Schema<ListReposResponse>,
-    errors: [Conflict, UnknownBoatError],
+    input: __S(704, __c22, 0) as any as S.Schema<ListReposRequest>,
+    output: __S(709, __c22, 5) as any as S.Schema<ListReposResponse>,
+    errors: [Conflict],
+    serviceErrors: BoatServiceErrors,
     protocol: BoatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -5438,9 +6168,10 @@ export const listSandboxConversations: API.OperationMethod<
   ListSandboxConversationsError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<ListSandboxConversationsRequest>,
-  output: __S(451, __c14, 3) as any as S.Schema<ListSandboxConversationsResponse>,
-  errors: [NotFound, UnknownBoatError],
+  input: __S(768, __c24, 0) as any as S.Schema<ListSandboxConversationsRequest>,
+  output: __S(771, __c24, 3) as any as S.Schema<ListSandboxConversationsResponse>,
+  errors: [NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5448,7 +6179,7 @@ export const listSandboxConversations: API.OperationMethod<
 }));
 
 export type ListSandboxesError = AmbiguousOrg | BoatOpError;
-/** List sandboxes Your sandboxes. In an organization's scope (the active wallet, `org`, or `X-Boat-Org`) the list also holds every sandbox that organization pays for, whoever created it; `createdBy` and `access` say whose it is and what you may do with it. */
+/** List sandboxes Your sandboxes. In an organization's scope (the active wallet, `org`, or `X-Boat-Org`) the list also holds every sandbox that organization pays for, whoever created it; `createdBy` and `access` say whose it is and what you may do with it. An unknown query parameter is refused with `400 invalid_query`, which names it. */
 export const listSandboxes: API.PaginatedOperationMethod<
   ListSandboxesRequest,
   ListSandboxesResponse,
@@ -5457,9 +6188,10 @@ export const listSandboxes: API.PaginatedOperationMethod<
   Sandbox
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(480, __c15, 0) as any as S.Schema<ListSandboxesRequest>,
-    output: __S(481, __c15, 1) as any as S.Schema<ListSandboxesResponse>,
-    errors: [AmbiguousOrg, UnknownBoatError],
+    input: __S(800, __c25, 0) as any as S.Schema<ListSandboxesRequest>,
+    output: __S(801, __c25, 1) as any as S.Schema<ListSandboxesResponse>,
+    errors: [AmbiguousOrg],
+    serviceErrors: BoatServiceErrors,
     protocol: BoatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -5477,7 +6209,7 @@ export const listSandboxes: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListSandboxEventsError = NotFound | BoatOpError;
-/** List boat events Return Sandbox work, lifecycle, and progress events so product UIs can show what the sandbox is doing. A Sandbox runs many conversations in parallel; this streams **all** of them by default and every event carries a `conversationId`. Filter to one or more with `conversation`. Event payloads are extensible. Clients can long-poll this endpoint with `sort=asc` and a cursor to stream responses. Response events expose agent text, streaming partials via `data.is_streaming`, and tool calls/results via `data.tools`. When you poll, send the last `ETag` back in `If-None-Match`. An unchanged page answers `304 Not Modified` with no body. */
+/** List boat events Return Sandbox work, lifecycle, and progress events so product UIs can show what the sandbox is doing. A Sandbox runs many conversations in parallel; this streams **all** of them by default and every event carries a `conversationId`. Filter to one or more with `conversation`. Event payloads are extensible. To get the reply text as the model writes it, use `GET /sandboxes/{sandboxId}/events/stream`. To poll instead, read with `sort=asc` and a cursor. Response events hold the agent text in `data.content` and tool calls/results in `data.tools`; `data.is_streaming` is true on a message that the agent still writes. When you poll, send the last `ETag` back in `If-None-Match`. An unchanged page answers `304 Not Modified` with no body. */
 export const listSandboxEvents: API.PaginatedOperationMethod<
   ListSandboxEventsRequest,
   ListSandboxEventsResponse,
@@ -5486,9 +6218,10 @@ export const listSandboxEvents: API.PaginatedOperationMethod<
   SandboxEvent
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(512, __c16, 0) as any as S.Schema<ListSandboxEventsRequest>,
-    output: __S(515, __c16, 3) as any as S.Schema<ListSandboxEventsResponse>,
-    errors: [NotFound, UnknownBoatError],
+    input: __S(832, __c26, 0) as any as S.Schema<ListSandboxEventsRequest>,
+    output: __S(834, __c26, 2) as any as S.Schema<ListSandboxEventsResponse>,
+    errors: [NotFound],
+    serviceErrors: BoatServiceErrors,
     protocol: BoatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -5513,9 +6246,10 @@ export const listSandboxProcesses: API.OperationMethod<
   ListSandboxProcessesError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<ListSandboxProcessesRequest>,
-  output: __S(547, __c17, 3) as any as S.Schema<ListSandboxProcessesResponse>,
-  errors: [NotFound, UnknownBoatError],
+  input: __S(864, __c27, 0) as any as S.Schema<ListSandboxProcessesRequest>,
+  output: __S(867, __c27, 3) as any as S.Schema<ListSandboxProcessesResponse>,
+  errors: [NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5532,9 +6266,10 @@ export const listSandboxSnapshots: API.PaginatedOperationMethod<
   SnapshotSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(576, __c18, 0) as any as S.Schema<ListSandboxSnapshotsRequest>,
-    output: __S(609, __c19, 1) as any as S.Schema<ListSandboxSnapshotsResponse>,
-    errors: [BadRequest, NotFound, UnknownBoatError],
+    input: __S(896, __c28, 0) as any as S.Schema<ListSandboxSnapshotsRequest>,
+    output: __S(929, __c29, 1) as any as S.Schema<ListSandboxSnapshotsResponse>,
+    errors: [BadRequest, NotFound],
+    serviceErrors: BoatServiceErrors,
     protocol: BoatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -5551,17 +6286,18 @@ export const listSandboxSnapshots: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
-export type ListSavedSnapshotsError = BoatOpError;
-/** List saved snapshots List your saved snapshots, newest first. */
+export type ListSavedSnapshotsError = BadRequest | BoatOpError;
+/** List saved snapshots List your saved snapshots, newest first. An unknown query parameter is refused with `400 invalid_query`, which names it. */
 export const listSavedSnapshots: API.OperationMethod<
   ListSavedSnapshotsRequest,
   ListSavedSnapshotsResponse,
   ListSavedSnapshotsError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<ListSavedSnapshotsRequest>,
-  output: __S(643, __c20, 3) as any as S.Schema<ListSavedSnapshotsResponse>,
-  errors: [UnknownBoatError],
+  input: __S(960, __c30, 0) as any as S.Schema<ListSavedSnapshotsRequest>,
+  output: __S(963, __c30, 3) as any as S.Schema<ListSavedSnapshotsResponse>,
+  errors: [BadRequest],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5569,7 +6305,7 @@ export const listSavedSnapshots: API.OperationMethod<
 }));
 
 export type ListSnapshotsError = BadRequest | BoatOpError;
-/** List snapshots List visible completed snapshots across all of your sandboxes using immutable ownership attribution. Pinned, deletion-scheduled, and privacy-fenced sandbox snapshots are omitted. Follow `nextCursor` through the complete history; there is no hidden 500-snapshot cap. */
+/** List snapshots List visible completed snapshots across all of your sandboxes using immutable ownership attribution. Pinned, deletion-scheduled, and privacy-fenced sandbox snapshots are omitted. Follow `nextCursor` through the complete history; there is no hidden 500-snapshot cap. An unknown query parameter is refused with `400 invalid_query`, which names it. */
 export const listSnapshots: API.PaginatedOperationMethod<
   ListSnapshotsRequest,
   ListSnapshotsResponse,
@@ -5578,9 +6314,10 @@ export const listSnapshots: API.PaginatedOperationMethod<
   SnapshotSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(672, __c21, 0) as any as S.Schema<ListSnapshotsRequest>,
-    output: __S(609, __c19, 1) as any as S.Schema<ListSnapshotsResponse>,
-    errors: [BadRequest, UnknownBoatError],
+    input: __S(992, __c31, 0) as any as S.Schema<ListSnapshotsRequest>,
+    output: __S(929, __c29, 1) as any as S.Schema<ListSnapshotsResponse>,
+    errors: [BadRequest],
+    serviceErrors: BoatServiceErrors,
     protocol: BoatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -5605,9 +6342,10 @@ export const listSnapshotShares: API.OperationMethod<
   ListSnapshotSharesError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<ListSnapshotSharesRequest>,
-  output: __S(706, __c22, 2) as any as S.Schema<ListSnapshotSharesResponse>,
-  errors: [NotFound, UnknownBoatError],
+  input: __S(1024, __c32, 0) as any as S.Schema<ListSnapshotSharesRequest>,
+  output: __S(1026, __c32, 2) as any as S.Schema<ListSnapshotSharesResponse>,
+  errors: [NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5622,9 +6360,10 @@ export const listWebhooks: API.OperationMethod<
   ListWebhooksError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<ListWebhooksRequest>,
-  output: __S(738, __c23, 2) as any as S.Schema<ListWebhooksResponse>,
-  errors: [UnknownBoatError],
+  input: __S(1056, __c33, 0) as any as S.Schema<ListWebhooksRequest>,
+  output: __S(1058, __c33, 2) as any as S.Schema<ListWebhooksResponse>,
+  errors: [],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5639,9 +6378,10 @@ export const moveFile: API.OperationMethod<
   MoveFileError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<MoveFileRequest>,
-  output: __S(769, __c24, 1) as any as S.Schema<MoveFileResponse>,
-  errors: [BadRequest, FileNotFound, SandboxNotRunning, UnknownBoatError],
+  input: __S(1088, __c34, 0) as any as S.Schema<MoveFileRequest>,
+  output: __S(1089, __c34, 1) as any as S.Schema<MoveFileResponse>,
+  errors: [BadRequest, FileNotFound, SandboxNotRunning],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5661,9 +6401,10 @@ export const promptSandbox: API.OperationMethod<
   PromptSandboxError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<PromptSandboxRequest>,
-  output: __S(801, __c25, 1) as any as S.Schema<PromptSandboxResponse>,
-  errors: [BadRequest, NotFound, Conflict, FastModeNotSupported, UnknownBoatError],
+  input: __S(1120, __c35, 0) as any as S.Schema<PromptSandboxRequest>,
+  output: __S(1121, __c35, 1) as any as S.Schema<PromptSandboxResponse>,
+  errors: [BadRequest, NotFound, Conflict, FastModeNotSupported],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5678,9 +6419,10 @@ export const readSandboxFile: API.OperationMethod<
   ReadSandboxFileError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<ReadSandboxFileRequest>,
-  output: __S(833, __c26, 1) as any as S.Schema<ReadSandboxFileResponse>,
-  errors: [BadRequest, FileNotFound, SandboxNotRunning, UnknownBoatError],
+  input: __S(1152, __c36, 0) as any as S.Schema<ReadSandboxFileRequest>,
+  output: __S(1153, __c36, 1) as any as S.Schema<ReadSandboxFileResponse>,
+  errors: [BadRequest, FileNotFound, SandboxNotRunning],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5696,15 +6438,15 @@ export type RecoverSandboxError =
   | RecoverUnsupported
   | RecoverResetFailed
   | BoatOpError;
-/** Recover a sandbox that stopped responding Power-cycle the machine of a sandbox that stopped answering. The disk is not touched. The sandbox usually answers again within 1-2 minutes and then saves your work by itself; `sandbox.recovered` fires when it does. Refused with `409`: - `sandbox_is_reachable`: the sandbox answers normally. - `too_soon`: a recover started less than 10 minutes ago. - `no_machine`: the sandbox has no machine. Resume it instead. - `recover_unsupported`: its machine cannot be power-cycled. Wait for it to answer, or stop it with `{"force": true}` and resume it from its last good snapshot. With no snapshot, a forced stop loses everything. - `reset_failed`: the power-cycle failed. Reply to the incident email. */
+/** Recover a sandbox that stopped responding Bring back a sandbox that stopped answering. The call answers at once; the work runs in the background. `sandbox.recovered` fires when it answers again. - Its machine runs: boat restarts the boat agent, then the machine if the sandbox still does not answer after 2 minutes. The disk is kept. - Its machine is gone: boat moves the sandbox to a new machine from its last snapshot. Anything written after that snapshot is lost. `message` gives its time. Refused with `409`: - `sandbox_is_reachable`: the sandbox answers normally. - `too_soon`: a recover started less than 10 minutes ago. - `node_unreachable`: the server that holds its disk does not answer, so the disk can come back. Wait, or stop it with `{"force": true}` and resume it from its last snapshot. - `no_snapshot`: its machine is gone and it never completed a snapshot. Contact support. - `no_machine`, `sandbox_stopped`: the sandbox is stopped or stopping. Resume it. - `sandbox_asleep`: the sandbox sleeps. Resume it. */
 export const recoverSandbox: API.OperationMethod<
   RecoverSandboxRequest,
   RecoverSandboxResponse,
   RecoverSandboxError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<RecoverSandboxRequest>,
-  output: __S(865, __c27, 1) as any as S.Schema<RecoverSandboxResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<RecoverSandboxRequest>,
+  output: __S(1185, __c37, 1) as any as S.Schema<RecoverSandboxResponse>,
   errors: [
     NotFound,
     Conflict,
@@ -5713,8 +6455,8 @@ export const recoverSandbox: API.OperationMethod<
     SandboxHasNoMachine,
     RecoverUnsupported,
     RecoverResetFailed,
-    UnknownBoatError,
   ],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5729,9 +6471,10 @@ export const replaceInFiles: API.OperationMethod<
   ReplaceInFilesError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<ReplaceInFilesRequest>,
-  output: __S(899, __c28, 3) as any as S.Schema<ReplaceInFilesResponse>,
-  errors: [BadRequest, FileNotFound, SandboxNotRunning, UnknownBoatError],
+  input: __S(1216, __c38, 0) as any as S.Schema<ReplaceInFilesRequest>,
+  output: __S(1219, __c38, 3) as any as S.Schema<ReplaceInFilesResponse>,
+  errors: [BadRequest, FileNotFound, SandboxNotRunning],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5755,8 +6498,8 @@ export const resumeSandbox: API.OperationMethod<
   ResumeSandboxError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<ResumeSandboxRequest>,
-  output: __S(4160, __c130, 0) as any as S.Schema<ResumeSandboxResponse>,
+  input: __S(1248, __c39, 0) as any as S.Schema<ResumeSandboxRequest>,
+  output: __S(4896, __c153, 0) as any as S.Schema<ResumeSandboxResponse>,
   errors: [
     Forbidden,
     NotFound,
@@ -5766,8 +6509,8 @@ export const resumeSandbox: API.OperationMethod<
     SandboxLimitReached,
     MemberSandboxLimitReached,
     SandboxStartLimitExceeded,
-    UnknownBoatError,
   ],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5775,16 +6518,17 @@ export const resumeSandbox: API.OperationMethod<
 }));
 
 export type RevokeApiKeyError = Forbidden | NotFound | BoatOpError;
-/** Revoke an API key Revokes the key immediately. Requires a dashboard or CLI session, or an admin-scoped key. A key revokes itself or a key it could create (same or fewer actions, sandboxes and environments, no later expiry). */
+/** Revoke an API key Revokes the key immediately. Command streams opened with it end within 15 seconds. It does not remove SSH keys that were added to a sandbox, stop running commands, or rotate hosted port tokens. Requires a dashboard or CLI session, or an admin-scoped key. A key revokes itself or a key it could create (same or fewer actions, sandboxes and environments, no later expiry). */
 export const revokeApiKey: API.OperationMethod<
   RevokeApiKeyRequest,
   RevokeApiKeyResponse,
   RevokeApiKeyError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<RevokeApiKeyRequest>,
-  output: __S(961, __c30, 1) as any as S.Schema<RevokeApiKeyResponse>,
-  errors: [Forbidden, NotFound, UnknownBoatError],
+  input: __S(1280, __c40, 0) as any as S.Schema<RevokeApiKeyRequest>,
+  output: __S(1281, __c40, 1) as any as S.Schema<RevokeApiKeyResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5799,9 +6543,10 @@ export const revokeSnapshotShare: API.OperationMethod<
   RevokeSnapshotShareError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<RevokeSnapshotShareRequest>,
-  output: __S(993, __c31, 1) as any as S.Schema<RevokeSnapshotShareResponse>,
-  errors: [NotFound, UnknownBoatError],
+  input: __S(1312, __c41, 0) as any as S.Schema<RevokeSnapshotShareRequest>,
+  output: __S(1313, __c41, 1) as any as S.Schema<RevokeSnapshotShareResponse>,
+  errors: [NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5816,9 +6561,10 @@ export const rotateApiKey: API.OperationMethod<
   RotateApiKeyError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<RotateApiKeyRequest>,
-  output: __S(3104, __c97, 0) as any as S.Schema<RotateApiKeyResponse>,
-  errors: [Forbidden, NotFound, Conflict, UnknownBoatError],
+  input: __S(1344, __c42, 0) as any as S.Schema<RotateApiKeyRequest>,
+  output: __S(3584, __c112, 0) as any as S.Schema<RotateApiKeyResponse>,
+  errors: [Forbidden, NotFound, Conflict],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5833,9 +6579,10 @@ export const rotateWebhookSigningSecret: API.OperationMethod<
   RotateWebhookSigningSecretError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<RotateWebhookSigningSecretRequest>,
-  output: __S(3328, __c104, 0) as any as S.Schema<RotateWebhookSigningSecretResponse>,
-  errors: [NotFound, UnknownBoatError],
+  input: __S(1376, __c43, 0) as any as S.Schema<RotateWebhookSigningSecretRequest>,
+  output: __S(3808, __c119, 0) as any as S.Schema<RotateWebhookSigningSecretResponse>,
+  errors: [NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5855,9 +6602,10 @@ export const saveSavedSnapshot: API.OperationMethod<
   SaveSavedSnapshotError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<SaveSavedSnapshotRequest>,
-  output: __S(1089, __c34, 1) as any as S.Schema<SaveSavedSnapshotResponse>,
-  errors: [BadRequest, NotFound, Conflict, SaveInProgress, UnknownBoatError],
+  input: __S(1408, __c44, 0) as any as S.Schema<SaveSavedSnapshotRequest>,
+  output: __S(1409, __c44, 1) as any as S.Schema<SaveSavedSnapshotResponse>,
+  errors: [BadRequest, NotFound, Conflict, SaveInProgress],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5872,9 +6620,10 @@ export const searchFiles: API.OperationMethod<
   SearchFilesError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<SearchFilesRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<SearchFilesResponse>,
-  errors: [BadRequest, FileNotFound, SandboxNotRunning, UnknownBoatError],
+  input: __S(1440, __c45, 0) as any as S.Schema<SearchFilesRequest>,
+  output: __S(1441, __c45, 1) as any as S.Schema<SearchFilesResponse>,
+  errors: [BadRequest, FileNotFound, SandboxNotRunning],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5889,9 +6638,10 @@ export const selectRepo: API.OperationMethod<
   SelectRepoError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<SelectRepoRequest>,
-  output: __S(1153, __c36, 1) as any as S.Schema<SelectRepoResponse>,
-  errors: [BadRequest, Conflict, UnknownBoatError],
+  input: __S(1472, __c46, 0) as any as S.Schema<SelectRepoRequest>,
+  output: __S(1473, __c46, 1) as any as S.Schema<SelectRepoResponse>,
+  errors: [BadRequest, Conflict],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5911,9 +6661,10 @@ export const setActiveOrganization: API.OperationMethod<
   SetActiveOrganizationError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<SetActiveOrganizationRequest>,
-  output: __S(1186, __c37, 2) as any as S.Schema<SetActiveOrganizationResponse>,
-  errors: [BadRequest, Forbidden, Conflict, AmbiguousOrg, UnknownBoatError],
+  input: __S(1504, __c47, 0) as any as S.Schema<SetActiveOrganizationRequest>,
+  output: __S(1506, __c47, 2) as any as S.Schema<SetActiveOrganizationResponse>,
+  errors: [BadRequest, Forbidden, Conflict, AmbiguousOrg],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5928,9 +6679,10 @@ export const setCiPublicRepos: API.OperationMethod<
   SetCiPublicReposError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<SetCiPublicReposRequest>,
-  output: __S(1219, __c38, 3) as any as S.Schema<SetCiPublicReposResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownBoatError],
+  input: __S(1536, __c48, 0) as any as S.Schema<SetCiPublicReposRequest>,
+  output: __S(1539, __c48, 3) as any as S.Schema<SetCiPublicReposResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5945,9 +6697,10 @@ export const setCredentialProfileCustomApi: API.OperationMethod<
   SetCredentialProfileCustomApiError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<SetCredentialProfileCustomApiRequest>,
-  output: __S(2560, __c80, 0) as any as S.Schema<SetCredentialProfileCustomApiResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownBoatError],
+  input: __S(1568, __c49, 0) as any as S.Schema<SetCredentialProfileCustomApiRequest>,
+  output: __S(2976, __c93, 0) as any as S.Schema<SetCredentialProfileCustomApiResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5962,9 +6715,10 @@ export const setCredentialProfileKey: API.OperationMethod<
   SetCredentialProfileKeyError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<SetCredentialProfileKeyRequest>,
-  output: __S(2560, __c80, 0) as any as S.Schema<SetCredentialProfileKeyResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownBoatError],
+  input: __S(1600, __c50, 0) as any as S.Schema<SetCredentialProfileKeyRequest>,
+  output: __S(2976, __c93, 0) as any as S.Schema<SetCredentialProfileKeyResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5979,9 +6733,10 @@ export const setEnvironmentSecretFile: API.OperationMethod<
   SetEnvironmentSecretFileError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<SetEnvironmentSecretFileRequest>,
-  output: __S(2176, __c68, 0) as any as S.Schema<EnvironmentItemChangeResponse>,
-  errors: [BadRequest, NotFound, AmbiguousOrg, UnknownBoatError],
+  input: __S(1632, __c51, 0) as any as S.Schema<SetEnvironmentSecretFileRequest>,
+  output: __S(2592, __c81, 0) as any as S.Schema<EnvironmentItemChangeResponse>,
+  errors: [BadRequest, NotFound, AmbiguousOrg],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5996,9 +6751,10 @@ export const setEnvironmentVar: API.OperationMethod<
   SetEnvironmentVarError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<SetEnvironmentVarRequest>,
-  output: __S(2176, __c68, 0) as any as S.Schema<EnvironmentItemChangeResponse>,
-  errors: [BadRequest, NotFound, AmbiguousOrg, UnknownBoatError],
+  input: __S(1664, __c52, 0) as any as S.Schema<SetEnvironmentVarRequest>,
+  output: __S(2592, __c81, 0) as any as S.Schema<EnvironmentItemChangeResponse>,
+  errors: [BadRequest, NotFound, AmbiguousOrg],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6013,13 +6769,32 @@ export const setFilePermissions: API.OperationMethod<
   SetFilePermissionsError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<SetFilePermissionsRequest>,
-  output: __S(2848, __c89, 0) as any as S.Schema<SetFilePermissionsResponse>,
-  errors: [BadRequest, FileNotFound, SandboxNotRunning, UnknownBoatError],
+  input: __S(1696, __c53, 0) as any as S.Schema<SetFilePermissionsRequest>,
+  output: __S(3264, __c102, 0) as any as S.Schema<SetFilePermissionsResponse>,
+  errors: [BadRequest, FileNotFound, SandboxNotRunning],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SetFilePermissions",
+}));
+
+export type SetNetworkPolicyError = BadRequest | Forbidden | NotFound | Conflict | BoatOpError;
+/** Replace a sandbox's network policy Sets the policy, on a running or a stopped sandbox. The side that the request does not name (`mode` and `allow`, or `inbound` and `inboundAllow`) stays as it is. To add one address to the inbound list, send `inboundAllowAdd`. A change also ends open connections that the new policy does not allow. Commands and files keep working. SSH keeps working unless `inbound` is `boat-only` and `inboundAllow` does not cover the caller's address. Hosted ports and the desktop work in every outbound mode. Needs `network.write`, which only the `admin` preset holds. The key inside a sandbox is always refused. */
+export const setNetworkPolicy: API.OperationMethod<
+  SetNetworkPolicyRequest,
+  SetNetworkPolicyResponse,
+  SetNetworkPolicyError,
+  BoatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1728, __c54, 0) as any as S.Schema<SetNetworkPolicyRequest>,
+  output: __S(5666, __c177, 2) as any as S.Schema<SetNetworkPolicyResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: BoatServiceErrors,
+  protocol: BoatProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SetNetworkPolicy",
 }));
 
 export type SetSandboxAiAccessError = BadRequest | Forbidden | NotFound | BoatOpError;
@@ -6030,9 +6805,10 @@ export const setSandboxAiAccess: API.OperationMethod<
   SetSandboxAiAccessError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<SetSandboxAiAccessRequest>,
-  output: __S(1409, __c44, 1) as any as S.Schema<SetSandboxAiAccessResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownBoatError],
+  input: __S(1760, __c55, 0) as any as S.Schema<SetSandboxAiAccessRequest>,
+  output: __S(1761, __c55, 1) as any as S.Schema<SetSandboxAiAccessResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6047,9 +6823,10 @@ export const setTelemetry: API.OperationMethod<
   SetTelemetryError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<SetTelemetryRequest>,
-  output: __S(1442, __c45, 2) as any as S.Schema<SetTelemetryResponse>,
-  errors: [BadRequest, UnknownBoatError],
+  input: __S(1792, __c56, 0) as any as S.Schema<SetTelemetryRequest>,
+  output: __S(1794, __c56, 2) as any as S.Schema<SetTelemetryResponse>,
+  errors: [BadRequest],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6057,20 +6834,39 @@ export const setTelemetry: API.OperationMethod<
 }));
 
 export type ShareSandboxError = BadRequest | Forbidden | NotFound | BoatOpError;
-/** Share sandbox with the organization Let every member of the organization that pays for this sandbox use it. A sandbox that holds none of your personal logins is shared at once. A sandbox that holds them: your personal logins (GitHub token, Claude and Codex logins, environment secrets, the sandbox's own CLI key) are never pushed to it again and are wiped off its disk at its next start, so a teammate never acts as you. Files you wrote stay. The wipe is one-way: the sandbox stays like a `noEnv` sandbox from then on. A running sandbox stays `view` for the organization until you stop and resume it (`restartRequired`): its running programs hold your logins in memory. Teammates never read history recorded before the share. Only the person who created the sandbox can share it, and only a sandbox billed to an organization. Sharing an already shared sandbox is a no-op. Undo with `POST /sandboxes/{sandboxId}/unshare`. */
+/** Share sandbox with the organization Let every member of the organization that pays for this sandbox use it. A sandbox that holds none of your personal logins is shared at once. A sandbox that holds them: your personal logins (GitHub token, Claude and Codex logins, environment secrets, the sandbox's own CLI key) are never pushed to it again and are wiped off its disk at its next start, so a teammate never acts as you. The same start drops its per-sandbox variables and removes third-party credentials from its home (for example `~/.aws/credentials`, the tokens in `~/.npmrc`, `~/.netrc`, Docker logins, Google Cloud credentials). Other files you wrote stay. The wipe is one-way: the sandbox stays like a `noEnv` sandbox from then on. A running sandbox stays `view` for the organization until you stop and resume it (`restartRequired`): its running programs hold your logins in memory. Teammates never read history recorded before the share. Only the person who created the sandbox can share it, and only a sandbox billed to an organization. Sharing an already shared sandbox is a no-op. Undo with `POST /sandboxes/{sandboxId}/unshare`. */
 export const shareSandbox: API.OperationMethod<
   ShareSandboxRequest,
   ShareSandboxResponse,
   ShareSandboxError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<ShareSandboxRequest>,
-  output: __S(1473, __c46, 1) as any as S.Schema<ShareSandboxResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownBoatError],
+  input: __S(1824, __c57, 0) as any as S.Schema<ShareSandboxRequest>,
+  output: __S(1825, __c57, 1) as any as S.Schema<ShareSandboxResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ShareSandbox",
+}));
+
+export type StartCustomerKeyRotationError = BadRequest | Conflict | BoatOpError;
+/** Start a key rotation Register a new public key (with its proof) and make it the key new data locks with. Then re-wrap every data key of the old key: `GET` and `POST /account/key/rotation/wraps`. */
+export const startCustomerKeyRotation: API.OperationMethod<
+  StartCustomerKeyRotationRequest,
+  CustomerKeyStatus,
+  StartCustomerKeyRotationError,
+  BoatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1856, __c58, 0) as any as S.Schema<StartCustomerKeyRotationRequest>,
+  output: __S(4551, __c142, 7) as any as S.Schema<CustomerKeyStatus>,
+  errors: [BadRequest, Conflict],
+  serviceErrors: BoatServiceErrors,
+  protocol: BoatProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "StartCustomerKeyRotation",
 }));
 
 export type SteerSandboxError = BadRequest | NotFound | Conflict | NoRunningTurn | BoatOpError;
@@ -6081,9 +6877,10 @@ export const steerSandbox: API.OperationMethod<
   SteerSandboxError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<SteerSandboxRequest>,
-  output: __S(1505, __c47, 1) as any as S.Schema<SteerSandboxResponse>,
-  errors: [BadRequest, NotFound, Conflict, NoRunningTurn, UnknownBoatError],
+  input: __S(1888, __c59, 0) as any as S.Schema<SteerSandboxRequest>,
+  output: __S(1889, __c59, 1) as any as S.Schema<SteerSandboxResponse>,
+  errors: [BadRequest, NotFound, Conflict, NoRunningTurn],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6098,9 +6895,10 @@ export const stopCommand: API.OperationMethod<
   StopCommandError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<StopCommandRequest>,
-  output: __S(1537, __c48, 1) as any as S.Schema<StopCommandResponse>,
-  errors: [BadRequest, NotFound, Conflict, SandboxNotRunning, UnknownBoatError],
+  input: __S(1920, __c60, 0) as any as S.Schema<StopCommandRequest>,
+  output: __S(1921, __c60, 1) as any as S.Schema<StopCommandResponse>,
+  errors: [BadRequest, NotFound, Conflict, SandboxNotRunning],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6108,20 +6906,39 @@ export const stopCommand: API.OperationMethod<
 }));
 
 export type StopSandboxError = BadRequest | NotFound | SandboxAlreadyStopped | BoatOpError;
-/** Stop and archive sandbox Stop active work and archive/snapshot the sandbox for later resume or fork. A stop always saves the sandbox's disk first. If that save is failing, the stop is refused and the sandbox keeps running so your work is not discarded, we retry automatically and email you. You are not billed for time spent in that state. The stop is an operation: the response and the sandbox carry it as `stop`, with an `id` and a `status`. Poll `GET /sandboxes/{sandboxId}` until `stop.status` is `completed`. A failed attempt shows `failing` with its `error` and is retried until the sandbox archives; commands and prompts you send meanwhile do not cancel it. Only a resume ends it early (`superseded`). Calling stop again while one is pending returns the same `id`. Set `force: true` to stop anyway, keeping the last successful snapshot and losing everything written since then. This is irreversible; only reach for it after a stop has already failed. A force on a stop that is already pending escalates that stop. */
+/** Stop and archive sandbox Stop active work and archive/snapshot the sandbox for later resume or fork. A stop always saves the sandbox's disk first. If that save is failing, the stop is refused and the sandbox keeps running so your work is not discarded, we retry automatically and email you. You are not billed for time spent in that state. The stop is an operation: the response and the sandbox carry it as `stop`, with an `id` and a `status`. Poll `GET /sandboxes/{sandboxId}` until `stop.status` is `completed`, `superseded` or `failed`. A failed attempt shows `failing` with its `error` and is retried; commands and prompts you send meanwhile do not cancel it. A resume ends it early (`superseded`). Calling stop again while one is pending returns the same `id`. A stop that still fails 5 minutes after the request ends `failed`, with the reason in `error`. If a save attempt runs at that moment, the stop ends when that attempt fails. The sandbox keeps running with all its data. You are not billed until you use or resume the sandbox. Until then, boat keeps trying to save and stop it. Call stop again to start a new stop, or use `force: true`. Set `force: true` to stop anyway, keeping the last successful snapshot and losing everything written since then. This is irreversible; only reach for it after a stop has already failed. A force on a stop that is already pending escalates that stop: the response carries it with `forced: true`. When the sandbox's saves are failing, the force tries one last save for at most 30 seconds, then stops the sandbox. A stop never fails because the sandbox is already stopping or stopped: you get `202` with the stop in progress, or `200` with the last stop once the sandbox is stopped. `statusUrl` is the path that reads the stop. */
 export const stopSandbox: API.OperationMethod<
   StopSandboxRequest,
   StopSandboxResponse,
   StopSandboxError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<StopSandboxRequest>,
-  output: __S(4160, __c130, 0) as any as S.Schema<StopSandboxResponse>,
-  errors: [BadRequest, NotFound, SandboxAlreadyStopped, UnknownBoatError],
+  input: __S(1952, __c61, 0) as any as S.Schema<StopSandboxRequest>,
+  output: __S(4896, __c153, 0) as any as S.Schema<StopSandboxResponse>,
+  errors: [BadRequest, NotFound, SandboxAlreadyStopped],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "StopSandbox",
+}));
+
+export type StoreCustomerKeyRewrapsError = BadRequest | BoatOpError;
+/** Store re-wrapped data keys Each item wraps the SAME data key to the new public key. `keyCheck` must equal the stored one (hex of HMAC-SHA256(dataKey, "boat-key-check:<id>"), first 16 bytes). When no data key is left under the old key, boat retires it. */
+export const storeCustomerKeyRewraps: API.OperationMethod<
+  StoreCustomerKeyRewrapsRequest,
+  StoreCustomerKeyRewrapsResponse,
+  StoreCustomerKeyRewrapsError,
+  BoatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1986, __c62, 2) as any as S.Schema<StoreCustomerKeyRewrapsRequest>,
+  output: __S(1987, __c62, 3) as any as S.Schema<StoreCustomerKeyRewrapsResponse>,
+  errors: [BadRequest],
+  serviceErrors: BoatServiceErrors,
+  protocol: BoatProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "StoreCustomerKeyRewraps",
 }));
 
 export type SwitchCredentialAccountError = BadRequest | Forbidden | NotFound | BoatOpError;
@@ -6132,9 +6949,10 @@ export const switchCredentialAccount: API.OperationMethod<
   SwitchCredentialAccountError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<SwitchCredentialAccountRequest>,
-  output: __S(2080, __c65, 0) as any as S.Schema<SwitchCredentialAccountResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownBoatError],
+  input: __S(2016, __c63, 0) as any as S.Schema<SwitchCredentialAccountRequest>,
+  output: __S(2496, __c78, 0) as any as S.Schema<SwitchCredentialAccountResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6149,9 +6967,10 @@ export const unshareSandbox: API.OperationMethod<
   UnshareSandboxError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<UnshareSandboxRequest>,
-  output: __S(1633, __c51, 1) as any as S.Schema<UnshareSandboxResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownBoatError],
+  input: __S(2048, __c64, 0) as any as S.Schema<UnshareSandboxRequest>,
+  output: __S(2049, __c64, 1) as any as S.Schema<UnshareSandboxResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6159,16 +6978,17 @@ export const unshareSandbox: API.OperationMethod<
 }));
 
 export type UpdateAiProxyError = BadRequest | Forbidden | AmbiguousOrg | BoatOpError;
-/** Turn the AI credentials proxy on or off With the proxy on, sandboxes get placeholder keys and base URLs that point at Boat. Boat swaps in the real key on each request. Real keys never enter the sandbox. Running sandboxes switch at their next start. While on, the wallet of the account pays $1 for each UTC day, plus $1 per 1,000 proxied requests, charged to the wallet each sandbox bills. For an organization, only its owner can change the switch. Needs an API key with `account.admin`. */
+/** Turn the AI credentials proxy on or off With the proxy on, sandboxes get placeholder keys and base URLs that point at Boat. Boat swaps in the real key on each request. Real keys never enter the sandbox. Running sandboxes switch at their next start. The proxy is free. Turning it on needs the $500 plan or higher (accounts from before December 2026 keep it on any plan); below it, `403` with `error: plan_required`, `requiredPlanDollars` and `billingUrl`. Turning it off never needs a plan. For an organization, only its owner can change the switch. Needs an API key with `account.admin`. */
 export const updateAiProxy: API.OperationMethod<
   UpdateAiProxyRequest,
   UpdateAiProxyResponse,
   UpdateAiProxyError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<UpdateAiProxyRequest>,
-  output: __S(4225, __c132, 1) as any as S.Schema<UpdateAiProxyResponse>,
-  errors: [BadRequest, Forbidden, AmbiguousOrg, UnknownBoatError],
+  input: __S(2080, __c65, 0) as any as S.Schema<UpdateAiProxyRequest>,
+  output: __S(4961, __c155, 1) as any as S.Schema<UpdateAiProxyResponse>,
+  errors: [BadRequest, Forbidden, AmbiguousOrg],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6188,9 +7008,10 @@ export const updateCredentialProfile: API.OperationMethod<
   UpdateCredentialProfileError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<UpdateCredentialProfileRequest>,
-  output: __S(2560, __c80, 0) as any as S.Schema<UpdateCredentialProfileResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownBoatError],
+  input: __S(2112, __c66, 0) as any as S.Schema<UpdateCredentialProfileRequest>,
+  output: __S(2976, __c93, 0) as any as S.Schema<UpdateCredentialProfileResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6205,9 +7026,10 @@ export const updateDataRetention: API.OperationMethod<
   UpdateDataRetentionError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<UpdateDataRetentionRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<UpdateDataRetentionResponse>,
-  errors: [BadRequest, Forbidden, Conflict, UnknownBoatError],
+  input: __S(2176, __c68, 0) as any as S.Schema<UpdateDataRetentionRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<UpdateDataRetentionResponse>,
+  errors: [BadRequest, Forbidden, Conflict],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6222,9 +7044,10 @@ export const updateEnvironment: API.OperationMethod<
   UpdateEnvironmentError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1794, __c56, 2) as any as S.Schema<UpdateEnvironmentRequest>,
-  output: __S(3520, __c110, 0) as any as S.Schema<SandboxEnvironmentResponse>,
-  errors: [BadRequest, NotFound, AmbiguousOrg, UnknownBoatError],
+  input: __S(2210, __c69, 2) as any as S.Schema<UpdateEnvironmentRequest>,
+  output: __S(4032, __c126, 0) as any as S.Schema<SandboxEnvironmentResponse>,
+  errors: [BadRequest, NotFound, AmbiguousOrg],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6239,9 +7062,10 @@ export const updateOrganization: API.OperationMethod<
   UpdateOrganizationError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<UpdateOrganizationRequest>,
-  output: __S(1825, __c57, 1) as any as S.Schema<UpdateOrganizationResponse>,
-  errors: [BadRequest, Forbidden, UnknownBoatError],
+  input: __S(2240, __c70, 0) as any as S.Schema<UpdateOrganizationRequest>,
+  output: __S(2241, __c70, 1) as any as S.Schema<UpdateOrganizationResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6256,9 +7080,10 @@ export const updateSandbox: API.OperationMethod<
   UpdateSandboxError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<UpdateSandboxRequest>,
-  output: __S(4928, __c154, 0) as any as S.Schema<UpdateSandboxResponse>,
-  errors: [BadRequest, NotFound, GatewayError, UnknownBoatError],
+  input: __S(2272, __c71, 0) as any as S.Schema<UpdateSandboxRequest>,
+  output: __S(5760, __c180, 0) as any as S.Schema<UpdateSandboxResponse>,
+  errors: [BadRequest, NotFound, GatewayError],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6273,9 +7098,10 @@ export const updateSecrets: API.OperationMethod<
   UpdateSecretsError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<UpdateSecretsRequest>,
-  output: __S(5120, __c160, 0) as any as S.Schema<UpdateSecretsResponse>,
-  errors: [UnknownBoatError],
+  input: __S(2304, __c72, 0) as any as S.Schema<UpdateSecretsRequest>,
+  output: __S(160, __c5, 0) as any as S.Schema<UpdateSecretsResponse>,
+  errors: [],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6290,9 +7116,10 @@ export const updateWebhook: API.OperationMethod<
   UpdateWebhookError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<UpdateWebhookRequest>,
-  output: __S(96, __c3, 0) as any as S.Schema<UpdateWebhookResponse>,
-  errors: [BadRequest, NotFound, Conflict, UnknownBoatError],
+  input: __S(2336, __c73, 0) as any as S.Schema<UpdateWebhookRequest>,
+  output: __S(384, __c12, 0) as any as S.Schema<UpdateWebhookResponse>,
+  errors: [BadRequest, NotFound, Conflict],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6307,9 +7134,10 @@ export const upgradeEnvironment: API.OperationMethod<
   UpgradeEnvironmentError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<UpgradeEnvironmentRequest>,
-  output: __S(1953, __c61, 1) as any as S.Schema<UpgradeSandboxEnvironmentResponse>,
-  errors: [NotFound, AmbiguousOrg, UnknownBoatError],
+  input: __S(2368, __c74, 0) as any as S.Schema<UpgradeEnvironmentRequest>,
+  output: __S(2371, __c74, 3) as any as S.Schema<UpgradeSandboxEnvironmentResponse>,
+  errors: [NotFound, AmbiguousOrg],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6324,9 +7152,10 @@ export const writeSandboxFile: API.OperationMethod<
   WriteSandboxFileError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<WriteSandboxFileRequest>,
-  output: __S(1985, __c62, 1) as any as S.Schema<WriteSandboxFileResponse>,
-  errors: [BadRequest, FileNotFound, SandboxNotRunning, UnknownBoatError],
+  input: __S(2400, __c75, 0) as any as S.Schema<WriteSandboxFileRequest>,
+  output: __S(2401, __c75, 1) as any as S.Schema<WriteSandboxFileResponse>,
+  errors: [BadRequest, FileNotFound, SandboxNotRunning],
+  serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6370,9 +7199,17 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          webhookId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/webhooks/{webhookId}", code: 200 })),
-      ).annotate({ identifier: "GetWebhookRequest" });
+          name: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/saved-snapshots/{name}", code: 200 })),
+      ).annotate({ identifier: "GetSavedSnapshotRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          type: S.String,
+          snapshot: __S(96, __c3, 0),
+        }),
+      ).annotate({ identifier: "GetSavedSnapshotResponse" });
   }
 }
 function __c3(j: number): any {
@@ -6380,14 +7217,187 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.String,
+          status: S.String,
+          error: S.optional(S.String),
+          sourceSandboxId: S.String,
+          snapshotId: S.optional(S.String),
+          type: S.optional(S.String),
+          sizeBytes: S.optional(S.Number),
+          createdAt: S.String,
+        }),
+      ).annotate({ identifier: "SavedSnapshot" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/secrets", code: 200 })),
+      ).annotate({ identifier: "GetSecretsRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           ok: S.Boolean,
           type: S.String,
-          webhook: __S(3296, __c103, 0),
+          success: S.optional(S.Boolean),
+          environmentId: S.String,
+          subenvironmentId: S.optional(S.String),
+          envContents: S.String,
+          secretFiles: __S(3137, __c98, 1),
+          pushed: S.optional(__S(0, __c0, 0)),
+        }),
+      ).annotate({ identifier: "GetSecretsResponse" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          snapshotId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/snapshots/{snapshotId}/download", code: 200 })),
+      ).annotate({ identifier: "GetSnapshotDownloadRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          r2Key: S.String,
+          signedUrl: S.String,
+        }),
+      ).annotate({ identifier: "GetSnapshotDownloadResponseInventory" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          snapshotId: S.String,
+          generation: S.Number,
+          chunkIndex: S.Number,
+          r2Key: S.String,
+          sizeBytes: S.NullOr(S.Number),
+          sha256: S.NullOr(S.String),
+          signedUrl: S.String,
+        }),
+      ).annotate({ identifier: "SnapshotChunk" });
+    case 3:
+      return S.Array(__S(194, __c6, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          type: S.String,
+          snapshotId: S.String,
+          sandboxId: S.String,
+          kind: S.String,
+          generation: S.Number,
+          expiresInSeconds: S.Number,
+          reconstruct: S.String,
+          inventory: S.optional(S.NullOr(__S(193, __c6, 1))),
+          chunks: __S(195, __c6, 3),
+        }),
+      ).annotate({ identifier: "GetSnapshotDownloadResponse" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          snapshotId: S.String.pipe(T.Label()),
+          path: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/snapshots/{snapshotId}/files", code: 200 })),
+      ).annotate({ identifier: "GetSnapshotFileRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          snapshotId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/snapshots/{snapshotId}/tree", code: 200 })),
+      ).annotate({ identifier: "GetSnapshotTreeRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          path: S.String,
+          kind: S.String,
+          size: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "SnapshotTreeEntry" });
+    case 2:
+      return S.Array(__S(257, __c8, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          type: S.String,
+          snapshotId: S.String,
+          sandboxId: S.String,
+          generation: S.Number,
+          treeAvailable: S.Boolean,
+          truncated: S.Boolean,
+          fileCount: S.Number,
+          totalSizeBytes: S.Number,
+          entries: __S(258, __c8, 2),
+          reason: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetSnapshotTreeResponse" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandboxId: S.String.pipe(T.Label()),
+          stopId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/sandboxes/{sandboxId}/stops/{stopId}", code: 200 })),
+      ).annotate({ identifier: "GetStopRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          type: S.String,
+          id: S.String,
+          stop: __S(3456, __c108, 0),
+        }),
+      ).annotate({ identifier: "GetStopResponse" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/telemetry", code: 200 })),
+      ).annotate({ identifier: "GetTelemetryRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          webhookId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/webhooks/{webhookId}", code: 200 })),
+      ).annotate({ identifier: "GetWebhookRequest" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          type: S.String,
+          webhook: __S(3776, __c118, 0),
         }),
       ).annotate({ identifier: "GetWebhookResponse" });
   }
 }
-function __c4(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6414,7 +7424,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "HostPortResponse" });
   }
 }
-function __c5(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6425,14 +7435,14 @@ function __c5(j: number): any {
       ).annotate({ identifier: "InterruptSandboxRequest" });
   }
 }
-function __c6(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/api-keys", code: 200 })),
       ).annotate({ identifier: "ListApiKeysRequest" });
     case 1:
-      return S.Record(S.String, __S(2432, __c76, 0));
+      return S.Record(S.String, __S(2880, __c90, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -6443,23 +7453,23 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "ApiKeyScopeResource" });
     case 3:
-      return S.Array(__S(194, __c6, 2));
+      return S.Array(__S(482, __c15, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          sandboxes: __S(195, __c6, 3),
-          environments: __S(195, __c6, 3),
+          sandboxes: __S(483, __c15, 3),
+          environments: __S(483, __c15, 3),
         }),
       ).annotate({ identifier: "ApiKeyCatalogScopeResources" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          actions: __S(2432, __c76, 0),
-          presets: __S(193, __c6, 1),
+          actions: __S(2880, __c90, 0),
+          presets: __S(481, __c15, 1),
           defaultTtl: S.String,
           maxTtl: S.String,
           scopedCreationEnabled: S.Boolean,
-          scopeResources: S.optional(__S(196, __c6, 4)),
+          scopeResources: S.optional(__S(484, __c15, 4)),
         }),
       ).annotate({ identifier: "ApiKeyCatalog" });
     case 6:
@@ -6467,13 +7477,13 @@ function __c6(j: number): any {
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          apiKeys: __S(3074, __c96, 2),
-          catalog: __S(197, __c6, 5),
+          apiKeys: __S(3554, __c111, 2),
+          catalog: __S(485, __c15, 5),
         }),
       ).annotate({ identifier: "ListApiKeysResponse" });
   }
 }
-function __c7(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6490,35 +7500,64 @@ function __c7(j: number): any {
       ).annotate({ identifier: "ListCredentialAccountsRequest" });
   }
 }
-function __c8(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/credential-profiles", code: 200 })),
       ).annotate({ identifier: "ListCredentialProfilesRequest" });
     case 1:
-      return S.Array(__S(2530, __c79, 2));
+      return S.Array(__S(2946, __c92, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          profiles: __S(257, __c8, 1),
+          profiles: __S(545, __c17, 1),
         }),
       ).annotate({ identifier: "ListCredentialProfilesResponse" });
   }
 }
-function __c9(j: number): any {
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.optional(S.Number.pipe(T.Query())),
+          after: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/account/key/rotation/wraps", code: 200 })),
+      ).annotate({ identifier: "ListCustomerKeyRewrapsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          keyId: S.String,
+          wrapped: S.String,
+        }),
+      ).annotate({ identifier: "CustomerKeyWrap" });
+    case 2:
+      return S.Array(__S(577, __c18, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          wraps: __S(578, __c18, 2),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ListCustomerKeyRewrapsResponse" });
+  }
+}
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           org: S.optional(S.String.pipe(T.Query())),
+          include: S.optional(__S(2784, __c87, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/environments", code: 200 })),
       ).annotate({ identifier: "ListEnvironmentsRequest" });
   }
 }
-function __c10(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6540,7 +7579,7 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "FileEntry" });
     case 2:
-      return S.Array(__S(321, __c10, 1));
+      return S.Array(__S(641, __c20, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -6548,13 +7587,13 @@ function __c10(j: number): any {
           type: S.String,
           success: S.optional(S.Boolean),
           path: S.String,
-          files: __S(322, __c10, 2),
+          files: __S(642, __c20, 2),
           truncated: S.Boolean,
         }),
       ).annotate({ identifier: "ListFilesResponse" });
   }
 }
-function __c11(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6573,19 +7612,19 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "Org" });
     case 2:
-      return S.Array(__S(353, __c11, 1));
+      return S.Array(__S(673, __c21, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
           activeWalletChosen: S.Boolean,
-          orgs: __S(354, __c11, 2),
+          orgs: __S(674, __c21, 2),
         }),
       ).annotate({ identifier: "ListOrganizationsResponse" });
   }
 }
-function __c12(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6617,33 +7656,33 @@ function __c12(j: number): any {
         ),
       ).annotate({ identifier: "Repository" });
     case 2:
-      return S.Array(__S(385, __c12, 1));
+      return S.Array(__S(705, __c22, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
           accountLogin: S.optional(S.String),
           accountAvatarUrl: S.optional(S.NullOr(S.String)),
-          repositories: S.optional(__S(386, __c12, 2)),
+          repositories: S.optional(__S(706, __c22, 2)),
         }),
       ).annotate({ identifier: "RepositoryInstallation" });
     case 4:
-      return S.Array(__S(387, __c12, 3));
+      return S.Array(__S(707, __c22, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          installations: __S(388, __c12, 4),
+          installations: __S(708, __c22, 4),
           environmentId: S.String,
           subenvironmentId: S.optional(S.NullOr(S.String)),
-          selectedRepositories: __S(2721, __c85, 1),
-          pageInfo: S.optional(__S(416, __c13, 0)),
+          selectedRepositories: __S(3169, __c99, 1),
+          pageInfo: S.optional(__S(736, __c23, 0)),
         }),
       ).annotate({ identifier: "ListReposResponse" });
   }
 }
-function __c13(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6655,7 +7694,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "PageInfo" });
   }
 }
-function __c14(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6678,19 +7717,19 @@ function __c14(j: number): any {
         }),
       ).annotate({ identifier: "Conversation" });
     case 2:
-      return S.Array(__S(449, __c14, 1));
+      return S.Array(__S(769, __c24, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
           id: S.String,
-          conversations: __S(450, __c14, 2),
+          conversations: __S(770, __c24, 2),
         }),
       ).annotate({ identifier: "ListSandboxConversationsResponse" });
   }
 }
-function __c15(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6700,10 +7739,11 @@ function __c15(j: number): any {
           cursor: S.optional(S.String.pipe(T.Query())),
           sort: S.optional(S.String.pipe(T.Query())),
           state: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(S.String.pipe(T.Query())),
           namePrefix: S.optional(S.String.pipe(T.Query())),
           stoppedBefore: S.optional(S.String.pipe(T.Query())),
           dataExpired: S.optional(S.Boolean.pipe(T.Query())),
-          label: S.optional(__S(2432, __c76, 0).pipe(T.Query())),
+          label: S.optional(__S(2880, __c90, 0).pipe(T.Query())),
           include: S.optional(S.String.pipe(T.Query())),
           xBoatOrg: S.optional(S.String.pipe(T.Header("X-Boat-Org"))),
         }).pipe(T.Http({ method: "GET", uri: "/sandboxes", code: 200 })),
@@ -6713,14 +7753,14 @@ function __c15(j: number): any {
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          sandboxes: __S(2912, __c91, 0),
-          pageInfo: S.optional(__S(416, __c13, 0)),
-          deletedCost: S.optional(__S(2978, __c93, 2)),
+          sandboxes: __S(3328, __c104, 0),
+          pageInfo: S.optional(__S(736, __c23, 0)),
+          deletedCost: S.optional(__S(3490, __c109, 2)),
         }),
       ).annotate({ identifier: "ListSandboxesResponse" });
   }
 }
-function __c16(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6731,38 +7771,25 @@ function __c16(j: number): any {
           sort: S.optional(S.String.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
           conversation: S.optional(S.String.pipe(T.Query())),
+          tools: S.optional(S.String.pipe(T.Query())),
           ifNoneMatch: S.optional(S.String.pipe(T.Header("If-None-Match"))),
         }).pipe(T.Http({ method: "GET", uri: "/sandboxes/{sandboxId}/events", code: 200 })),
       ).annotate({ identifier: "ListSandboxEventsRequest" });
     case 1:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            id: S.optional(S.String),
-            type: S.String,
-            timestamp: S.optional(S.Number),
-            taskId: S.optional(S.NullOr(S.String)),
-            conversationId: S.optional(S.NullOr(S.String)),
-            data: S.optional(__S(0, __c0, 0)),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "SandboxEvent" });
+      return S.Array(__S(4736, __c148, 0));
     case 2:
-      return S.Array(__S(513, __c16, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
           id: S.String,
-          events: __S(514, __c16, 2),
-          pageInfo: S.optional(__S(416, __c13, 0)),
+          events: __S(833, __c26, 1),
+          pageInfo: S.optional(__S(736, __c23, 0)),
         }),
       ).annotate({ identifier: "ListSandboxEventsResponse" });
   }
 }
-function __c17(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6784,7 +7811,7 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "SandboxProcess" });
     case 2:
-      return S.Array(__S(545, __c17, 1));
+      return S.Array(__S(865, __c27, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -6793,12 +7820,12 @@ function __c17(j: number): any {
           live: S.Boolean,
           sampledAt: S.NullOr(S.String),
           total: S.Number,
-          processes: __S(546, __c17, 2),
+          processes: __S(866, __c27, 2),
         }),
       ).annotate({ identifier: "ListSandboxProcessesResponse" });
   }
 }
-function __c18(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6811,29 +7838,34 @@ function __c18(j: number): any {
       ).annotate({ identifier: "ListSandboxSnapshotsRequest" });
   }
 }
-function __c19(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(4768, __c149, 0));
+      return S.Array(__S(5568, __c174, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          snapshots: __S(608, __c19, 0),
-          pageInfo: S.optional(__S(416, __c13, 0)),
+          snapshots: __S(928, __c29, 0),
+          pageInfo: S.optional(__S(736, __c23, 0)),
         }),
       ).annotate({ identifier: "ListSandboxSnapshotsResponse" });
   }
 }
-function __c20(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/saved-snapshots", code: 200 })),
+        S.Struct({
+          org: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(S.String.pipe(T.Query())),
+          namePrefix: S.optional(S.String.pipe(T.Query())),
+          xBoatOrg: S.optional(S.String.pipe(T.Header("X-Boat-Org"))),
+        }).pipe(T.Http({ method: "GET", uri: "/saved-snapshots", code: 200 })),
       ).annotate({ identifier: "ListSavedSnapshotsRequest" });
     case 1:
-      return S.Array(__S(5056, __c158, 0));
+      return S.Array(__S(96, __c3, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -6854,13 +7886,13 @@ function __c20(j: number): any {
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          snapshots: __S(641, __c20, 1),
-          allowance: S.optional(__S(642, __c20, 2)),
+          snapshots: __S(961, __c30, 1),
+          allowance: S.optional(__S(962, __c30, 2)),
         }),
       ).annotate({ identifier: "ListSavedSnapshotsResponse" });
   }
 }
-function __c21(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6872,7 +7904,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "ListSnapshotsRequest" });
   }
 }
-function __c22(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6881,37 +7913,37 @@ function __c22(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/saved-snapshots/{name}/shares", code: 200 })),
       ).annotate({ identifier: "ListSnapshotSharesRequest" });
     case 1:
-      return S.Array(__S(3200, __c100, 0));
+      return S.Array(__S(3680, __c115, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
           name: S.String,
-          shares: __S(705, __c22, 1),
+          shares: __S(1025, __c32, 1),
         }),
       ).annotate({ identifier: "ListSnapshotSharesResponse" });
   }
 }
-function __c23(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/webhooks", code: 200 })),
       ).annotate({ identifier: "ListWebhooksRequest" });
     case 1:
-      return S.Array(__S(3296, __c103, 0));
+      return S.Array(__S(3776, __c118, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          webhooks: __S(737, __c23, 1),
+          webhooks: __S(1057, __c33, 1),
         }),
       ).annotate({ identifier: "ListWebhooksResponse" });
   }
 }
-function __c24(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6934,16 +7966,17 @@ function __c24(j: number): any {
       ).annotate({ identifier: "MoveFileResponse" });
   }
 }
-function __c25(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           sandboxId: S.String.pipe(T.Label()),
-          provider: S.String,
+          provider: S.optional(S.String),
           model: S.optional(S.NullOr(S.String)),
           reasoningEffort: S.optional(S.NullOr(S.String)),
           fast: S.optional(S.NullOr(S.Boolean)),
+          speed: S.optional(S.NullOr(S.String)),
           new: S.optional(S.Boolean),
           conversationId: S.optional(S.NullOr(S.String)),
           prompt: S.String,
@@ -6957,17 +7990,18 @@ function __c25(j: number): any {
           id: S.String,
           promptId: S.String,
           conversationId: S.optional(S.NullOr(S.String)),
-          promptRun: __S(4864, __c152, 0),
+          promptRun: __S(4768, __c149, 0),
           status: S.String,
           provider: S.String,
           model: S.optional(S.NullOr(S.String)),
           reasoningEffort: S.optional(S.NullOr(S.String)),
           fast: S.optional(S.Boolean),
+          speed: S.optional(S.String),
         }),
       ).annotate({ identifier: "PromptSandboxResponse" });
   }
 }
-function __c26(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6991,7 +8025,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "ReadSandboxFileResponse" });
   }
 }
-function __c27(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7010,13 +8044,13 @@ function __c27(j: number): any {
       ).annotate({ identifier: "RecoverSandboxResponse" });
   }
 }
-function __c28(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           sandboxId: S.String.pipe(T.Label()),
-          paths: __S(2432, __c76, 0),
+          paths: __S(2880, __c90, 0),
           pattern: S.String,
           newValue: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/sandboxes/{sandboxId}/files/replace", code: 200 })),
@@ -7031,19 +8065,19 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "ReplaceInFilesResponseResultsItem" });
     case 2:
-      return S.Array(__S(897, __c28, 1));
+      return S.Array(__S(1217, __c38, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
           success: S.optional(S.Boolean),
-          results: __S(898, __c28, 2),
+          results: __S(1218, __c38, 2),
         }),
       ).annotate({ identifier: "ReplaceInFilesResponse" });
   }
 }
-function __c29(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7051,15 +8085,16 @@ function __c29(j: number): any {
           sandboxId: S.String.pipe(T.Label()),
           failFast: S.optional(S.Boolean),
           type: S.optional(S.String),
-          env: S.optional(__S(2944, __c92, 0)),
+          env: S.optional(__S(3360, __c105, 0)),
           environment: S.optional(S.String),
           noEnv: S.optional(S.Boolean),
+          keepFiles: S.optional(S.Boolean),
           ttlSeconds: S.optional(S.NullOr(S.Number)),
         }).pipe(T.Http({ method: "POST", uri: "/sandboxes/{sandboxId}/resume", code: 200 })),
       ).annotate({ identifier: "ResumeSandboxRequest" });
   }
 }
-function __c30(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7072,12 +8107,12 @@ function __c30(j: number): any {
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          apiKeys: __S(3074, __c96, 2),
+          apiKeys: __S(3554, __c111, 2),
         }),
       ).annotate({ identifier: "RevokeApiKeyResponse" });
   }
 }
-function __c31(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7094,12 +8129,12 @@ function __c31(j: number): any {
           ok: S.Boolean,
           type: S.String,
           name: S.String,
-          share: __S(3200, __c100, 0),
+          share: __S(3680, __c115, 0),
         }),
       ).annotate({ identifier: "RevokeSnapshotShareResponse" });
   }
 }
-function __c32(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7109,7 +8144,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "RotateApiKeyRequest" });
   }
 }
-function __c33(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7119,7 +8154,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "RotateWebhookSigningSecretRequest" });
   }
 }
-function __c34(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7134,12 +8169,12 @@ function __c34(j: number): any {
           ok: S.Boolean,
           type: S.String,
           status: S.String,
-          snapshot: __S(5056, __c158, 0),
+          snapshot: __S(96, __c3, 0),
         }),
       ).annotate({ identifier: "SaveSavedSnapshotResponse" });
   }
 }
-function __c35(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7155,14 +8190,14 @@ function __c35(j: number): any {
           ok: S.Boolean,
           type: S.String,
           success: S.optional(S.Boolean),
-          files: __S(2432, __c76, 0),
+          files: __S(2880, __c90, 0),
           truncated: S.Boolean,
-          errors: S.optional(__S(2432, __c76, 0)),
+          errors: S.optional(__S(2880, __c90, 0)),
         }),
       ).annotate({ identifier: "SearchFilesResponse" });
   }
 }
-function __c36(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7179,12 +8214,12 @@ function __c36(j: number): any {
           success: S.Boolean,
           environmentId: S.String,
           subenvironmentId: S.optional(S.NullOr(S.String)),
-          selectedRepositories: __S(2721, __c85, 1),
+          selectedRepositories: __S(3169, __c99, 1),
         }),
       ).annotate({ identifier: "SelectRepoResponse" });
   }
 }
-function __c37(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7205,12 +8240,12 @@ function __c37(j: number): any {
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          active: __S(1185, __c37, 1),
+          active: __S(1505, __c47, 1),
         }),
       ).annotate({ identifier: "SetActiveOrganizationResponse" });
   }
 }
-function __c38(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7230,19 +8265,19 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "SetCiPublicReposResponsePublicRepoUsersItem" });
     case 2:
-      return S.Array(__S(1217, __c38, 1));
+      return S.Array(__S(1537, __c48, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
           allowPublicRepos: S.Boolean,
-          publicRepoUsers: __S(1218, __c38, 2),
+          publicRepoUsers: __S(1538, __c48, 2),
         }),
       ).annotate({ identifier: "SetCiPublicReposResponse" });
   }
 }
-function __c39(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7261,7 +8296,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "SetCredentialProfileCustomApiRequest" });
   }
 }
-function __c40(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7280,7 +8315,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "SetCredentialProfileKeyRequest" });
   }
 }
-function __c41(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7295,7 +8330,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "SetEnvironmentSecretFileRequest" });
   }
 }
-function __c42(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7310,7 +8345,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "SetEnvironmentVarRequest" });
   }
 }
-function __c43(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7324,7 +8359,23 @@ function __c43(j: number): any {
       ).annotate({ identifier: "SetFilePermissionsRequest" });
   }
 }
-function __c44(j: number): any {
+function __c54(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandboxId: S.String.pipe(T.Label()),
+          include: S.optional(__S(2784, __c87, 0).pipe(T.Query())),
+          mode: S.optional(S.String),
+          allow: S.optional(__S(2880, __c90, 0)),
+          inbound: S.optional(S.String),
+          inboundAllow: S.optional(__S(2880, __c90, 0)),
+          inboundAllowAdd: S.optional(__S(2880, __c90, 0)),
+        }).pipe(T.Http({ method: "PUT", uri: "/sandboxes/{sandboxId}/network", code: 200 })),
+      ).annotate({ identifier: "SetNetworkPolicyRequest" });
+  }
+}
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7345,13 +8396,13 @@ function __c44(j: number): any {
       ).annotate({ identifier: "SetSandboxAiAccessResponse" });
   }
 }
-function __c45(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           endpoint: S.String,
-          headers: S.optional(__S(2944, __c92, 0)),
+          headers: S.optional(__S(3360, __c105, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/telemetry", code: 200 })),
       ).annotate({ identifier: "SetTelemetryRequest" });
     case 1:
@@ -7367,13 +8418,13 @@ function __c45(j: number): any {
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          telemetry: S.NullOr(__S(3937, __c123, 1)),
-          test: __S(1441, __c45, 1),
+          telemetry: S.NullOr(__S(4449, __c139, 1)),
+          test: __S(1793, __c56, 1),
         }),
       ).annotate({ identifier: "SetTelemetryResponse" });
   }
 }
-function __c46(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7384,14 +8435,28 @@ function __c46(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sandbox: S.optional(__S(2980, __c93, 4)),
+          sandbox: S.optional(__S(3492, __c109, 4)),
           restartRequired: S.optional(S.Boolean),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "ShareSandboxResponse" });
   }
 }
-function __c47(j: number): any {
+function __c58(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          publicKey: S.String,
+          proof: __S(4672, __c146, 0),
+          keepsSetupScripts: S.optional(S.Number),
+          resealsEnvironments: S.optional(S.Boolean),
+          owner: S.optional(__S(4673, __c146, 1)),
+        }).pipe(T.Http({ method: "POST", uri: "/account/key/rotation", code: 200 })),
+      ).annotate({ identifier: "StartCustomerKeyRotationRequest" });
+  }
+}
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7416,7 +8481,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "SteerSandboxResponse" });
   }
 }
-function __c48(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7439,12 +8504,12 @@ function __c48(j: number): any {
           processId: S.Number,
           running: S.Boolean,
           signaled: S.Boolean,
-          command: S.NullOr(__S(2272, __c71, 0)),
+          command: S.NullOr(__S(2688, __c84, 0)),
         }),
       ).annotate({ identifier: "StopCommandResponse" });
   }
 }
-function __c49(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7455,7 +8520,34 @@ function __c49(j: number): any {
       ).annotate({ identifier: "StopSandboxRequest" });
   }
 }
-function __c50(j: number): any {
+function __c62(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          wrapped: S.String,
+          keyCheck: S.String,
+        }),
+      ).annotate({ identifier: "StoreCustomerKeyRewrapsRequestItemsItem" });
+    case 1:
+      return S.Array(__S(1984, __c62, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(1985, __c62, 1),
+        }).pipe(T.Http({ method: "POST", uri: "/account/key/rotation/wraps", code: 200 })),
+      ).annotate({ identifier: "StoreCustomerKeyRewrapsRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          updated: S.Number,
+          remaining: S.Number,
+        }),
+      ).annotate({ identifier: "StoreCustomerKeyRewrapsResponse" });
+  }
+}
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7473,7 +8565,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "SwitchCredentialAccountRequest" });
   }
 }
-function __c51(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7484,13 +8576,13 @@ function __c51(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sandbox: S.optional(__S(2980, __c93, 4)),
+          sandbox: S.optional(__S(3492, __c109, 4)),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "UnshareSandboxResponse" });
   }
 }
-function __c52(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7502,7 +8594,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "UpdateAiProxyRequest" });
   }
 }
-function __c53(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7510,23 +8602,23 @@ function __c53(j: number): any {
           profile: S.String.pipe(T.Label()),
           name: S.optional(S.String),
           isDefault: S.optional(S.Boolean),
-          access: S.optional(__S(1728, __c54, 0)),
+          access: S.optional(__S(2144, __c67, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/credential-profiles/{profile}", code: 200 })),
       ).annotate({ identifier: "UpdateCredentialProfileRequest" });
   }
 }
-function __c54(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           restricted: S.Boolean,
-          members: S.optional(__S(2432, __c76, 0)),
+          members: S.optional(__S(2880, __c90, 0)),
         }),
       ).annotate({ identifier: "ResourceAccessUpdate" });
   }
 }
-function __c55(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7539,7 +8631,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "UpdateDataRetentionRequest" });
   }
 }
-function __c56(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7551,12 +8643,13 @@ function __c56(j: number): any {
         }),
       ).annotate({ identifier: "UpdateEnvironmentRequestRepositoriesItem" });
     case 1:
-      return S.Array(__S(1792, __c56, 0));
+      return S.Array(__S(2208, __c69, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           environmentId: S.String.pipe(T.Label()),
           org: S.optional(S.String.pipe(T.Query())),
+          include: S.optional(__S(2784, __c87, 0).pipe(T.Query())),
           name: S.optional(S.String),
           isDefault: S.optional(S.Boolean),
           safeForThirdParties: S.optional(S.Boolean),
@@ -7566,15 +8659,16 @@ function __c56(j: number): any {
           passAgentsCredentials: S.optional(S.Boolean),
           credentialProfileId: S.optional(S.NullOr(S.String)),
           proxyAiCredentials: S.optional(S.Boolean),
-          access: S.optional(__S(1728, __c54, 0)),
+          access: S.optional(__S(2144, __c67, 0)),
+          network: S.optional(S.NullOr(__S(3200, __c100, 0))),
           envContents: S.optional(S.String),
-          secretFiles: S.optional(__S(2785, __c87, 1)),
-          repositories: S.optional(__S(1793, __c56, 1)),
+          secretFiles: S.optional(__S(3137, __c98, 1)),
+          repositories: S.optional(__S(2209, __c69, 1)),
         }).pipe(T.Http({ method: "PUT", uri: "/environments/{environmentId}", code: 200 })),
       ).annotate({ identifier: "UpdateEnvironmentRequest" });
   }
 }
-function __c57(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7596,31 +8690,33 @@ function __c57(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationResponse" });
   }
 }
-function __c58(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           sandboxId: S.String.pipe(T.Label()),
           name: S.optional(S.String),
+          labels: S.optional(S.NullOr(__S(3360, __c105, 0))),
           ttlSeconds: S.optional(S.NullOr(S.Number)),
+          extendOnly: S.optional(S.Boolean),
           subdomain: S.optional(S.String),
         }).pipe(T.Http({ method: "PATCH", uri: "/sandboxes/{sandboxId}", code: 200 })),
       ).annotate({ identifier: "UpdateSandboxRequest" });
   }
 }
-function __c59(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           envContents: S.optional(S.String),
-          secretFiles: S.optional(__S(2785, __c87, 1)),
+          secretFiles: S.optional(__S(3137, __c98, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/secrets", code: 200 })),
       ).annotate({ identifier: "UpdateSecretsRequest" });
   }
 }
-function __c60(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7628,19 +8724,19 @@ function __c60(j: number): any {
           webhookId: S.String.pipe(T.Label()),
           name: S.optional(S.NullOr(S.String)),
           url: S.optional(S.String),
-          events: S.optional(__S(2496, __c78, 0)),
+          events: S.optional(__S(2784, __c87, 0)),
         }).pipe(T.Http({ method: "PATCH", uri: "/webhooks/{webhookId}", code: 200 })),
       ).annotate({ identifier: "UpdateWebhookRequest" });
   }
 }
-function __c61(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           environmentId: S.String.pipe(T.Label()),
           org: S.optional(S.String.pipe(T.Query())),
-          agentIds: S.optional(__S(2432, __c76, 0)),
+          agentIds: S.optional(__S(2880, __c90, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/environments/{environmentId}/upgrade", code: 200 }),
         ),
@@ -7648,17 +8744,28 @@ function __c61(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          sandboxId: S.optional(S.NullOr(S.String)),
+          error: S.optional(S.String),
+          message: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UpgradeSandboxEnvironmentResponseFailuresItem" });
+    case 2:
+      return S.Array(__S(2369, __c74, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           success: S.Boolean,
           upgraded: S.Number,
           upgradedLive: S.optional(S.Number),
           upgradedStopped: S.optional(S.Number),
           failed: S.Number,
+          failures: S.optional(__S(2370, __c74, 2)),
           latestVersionId: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpgradeSandboxEnvironmentResponse" });
   }
 }
-function __c62(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7682,7 +8789,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "WriteSandboxFileResponse" });
   }
 }
-function __c63(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7701,7 +8808,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "AddCredentialAccountRequest" });
   }
 }
-function __c64(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7713,10 +8820,10 @@ function __c64(j: number): any {
         }),
       ).annotate({ identifier: "CredentialAccount" });
     case 1:
-      return S.Array(__S(2048, __c64, 0));
+      return S.Array(__S(2464, __c77, 0));
   }
 }
-function __c65(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7726,12 +8833,12 @@ function __c65(j: number): any {
           success: S.Boolean,
           profileId: S.String,
           credential: S.String,
-          accounts: __S(2049, __c64, 1),
+          accounts: __S(2465, __c77, 1),
         }),
       ).annotate({ identifier: "AddCredentialAccountResponse" });
   }
 }
-function __c66(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7742,7 +8849,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "Error409Body" });
   }
 }
-function __c67(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7755,7 +8862,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "AddEnvironmentRepoRequest" });
   }
 }
-function __c68(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7767,7 +8874,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "EnvironmentItemChangeResponse" });
   }
 }
-function __c69(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7801,16 +8908,16 @@ function __c69(j: number): any {
         }),
       ).annotate({ identifier: "CommandAttachFrame" });
     case 2:
-      return S.Array(__S(2209, __c69, 1));
+      return S.Array(__S(2625, __c82, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(2210, __c69, 2),
+          items: __S(2626, __c82, 2),
         }),
       ).annotate({ identifier: "AttachCommandResponse" });
   }
 }
-function __c70(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7818,26 +8925,28 @@ function __c70(j: number): any {
           sandboxId: S.String.pipe(T.Label()),
           mode: S.optional(S.String.pipe(T.Query())),
           q: S.optional(S.String.pipe(T.Query())),
+          include: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
+          startedAfter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/sandboxes/{sandboxId}/command-history", code: 200 }),
         ),
       ).annotate({ identifier: "CommandHistoryRequest" });
     case 1:
-      return S.Array(__S(2272, __c71, 0));
+      return S.Array(__S(2688, __c84, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          commands: __S(2241, __c70, 1),
+          commands: __S(2657, __c83, 1),
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "CommandHistoryResponse" });
   }
 }
-function __c71(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7854,13 +8963,14 @@ function __c71(j: number): any {
           stdoutBytes: S.Number,
           stderrBytes: S.Number,
           outputTruncated: S.Boolean,
+          repeatCount: S.optional(S.Number),
           startedAt: S.String,
           finishedAt: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CommandRecord" });
   }
 }
-function __c72(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7882,6 +8992,16 @@ function __c72(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          offset: S.Number,
+          rawBytes: S.Number,
+          data: S.String,
+        }),
+      ).annotate({ identifier: "CommandLogsResponseChunksItem" });
+    case 2:
+      return S.Array(__S(2721, __c85, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           ok: S.Boolean,
           type: S.String,
           commandId: S.String,
@@ -7892,24 +9012,34 @@ function __c72(j: number): any {
           encoding: S.String,
           data: S.String,
           done: S.Boolean,
+          chunks: S.optional(__S(2722, __c85, 2)),
         }),
       ).annotate({ identifier: "CommandLogsResponse" });
   }
 }
-function __c73(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           sandboxId: S.String.pipe(T.Label()),
+          include: S.optional(__S(2784, __c87, 0).pipe(T.Query())),
           key: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/sandboxes/{sandboxId}/sshkey", code: 200 })),
       ).annotate({ identifier: "ConfigureSshKeyRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          address: S.optional(S.NullOr(S.String)),
+          listed: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ConfigureSshKeyResponseCaller" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           ok: S.Boolean,
           type: S.String,
+          caller: S.optional(__S(2753, __c86, 1)),
           success: S.optional(S.Boolean),
           machineIp: S.optional(S.NullOr(S.String)),
           sshUser: S.optional(S.String),
@@ -7919,13 +9049,20 @@ function __c73(j: number): any {
       ).annotate({ identifier: "ConfigureSshKeyResponse" });
   }
 }
-function __c74(j: number): any {
+function __c87(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           org: S.optional(S.String),
           account: S.optional(S.String),
+          orgApp: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/ci/connect", code: 200 })),
       ).annotate({ identifier: "ConnectCiGithubRequest" });
     case 1:
@@ -7938,7 +9075,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "ConnectCiGithubResponse" });
   }
 }
-function __c75(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7950,30 +9087,24 @@ function __c75(j: number): any {
       ).annotate({ identifier: "CreateCredentialProfileRequest" });
   }
 }
-function __c76(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c77(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           restricted: S.Boolean,
-          members: __S(2432, __c76, 0),
+          members: __S(2880, __c90, 0),
         }),
       ).annotate({ identifier: "ResourceAccess" });
   }
 }
-function __c78(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c79(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7985,26 +9116,26 @@ function __c79(j: number): any {
         }),
       ).annotate({ identifier: "CredentialProfileOwner" });
     case 1:
-      return S.Record(S.String, __S(2049, __c64, 1));
+      return S.Record(S.String, __S(2465, __c77, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           name: S.String,
           isDefault: S.Boolean,
-          owner: __S(2528, __c79, 0),
+          owner: __S(2944, __c92, 0),
           canManage: S.Boolean,
-          connected: __S(2496, __c78, 0),
-          accounts: S.optional(__S(2529, __c79, 1)),
-          customApis: __S(2432, __c76, 0),
+          connected: __S(2784, __c87, 0),
+          accounts: S.optional(__S(2945, __c92, 1)),
+          customApis: __S(2880, __c90, 0),
           createdAt: S.String,
           updatedAt: S.String,
-          access: S.optional(__S(2464, __c77, 0)),
+          access: S.optional(__S(2912, __c91, 0)),
         }),
       ).annotate({ identifier: "CredentialProfile" });
   }
 }
-function __c80(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8012,12 +9143,12 @@ function __c80(j: number): any {
           ok: S.Boolean,
           type: S.String,
           success: S.Boolean,
-          profile: __S(2530, __c79, 2),
+          profile: __S(2946, __c92, 2),
         }),
       ).annotate({ identifier: "CreateCredentialProfileResponse" });
   }
 }
-function __c81(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8031,7 +9162,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "CreateDownloadUrlRequest" });
   }
 }
-function __c82(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8046,32 +9177,46 @@ function __c82(j: number): any {
       ).annotate({ identifier: "CreateDownloadUrlResponse" });
   }
 }
-function __c83(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           org: S.optional(S.String.pipe(T.Query())),
           name: S.String,
+          safeForThirdParties: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/environments", code: 200 })),
       ).annotate({ identifier: "CreateEnvironmentRequest" });
   }
 }
-function __c84(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2754, __c86, 2));
+      return S.Array(__S(3203, __c100, 3));
     case 1:
       return S.suspend(() =>
         S.Struct({
           ok: S.optional(S.Boolean),
           type: S.optional(S.String),
-          environments: __S(2688, __c84, 0),
+          environments: __S(3104, __c97, 0),
         }),
       ).annotate({ identifier: "SandboxEnvironmentListResponse" });
   }
 }
-function __c85(j: number): any {
+function __c98(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          path: S.String,
+          contents: S.String,
+        }),
+      ).annotate({ identifier: "SecretFile" });
+    case 1:
+      return S.Array(__S(3136, __c98, 0));
+  }
+}
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8096,12 +9241,21 @@ function __c85(j: number): any {
         ),
       ).annotate({ identifier: "SelectedRepository" });
     case 1:
-      return S.Array(__S(2720, __c85, 0));
+      return S.Array(__S(3168, __c99, 0));
   }
 }
-function __c86(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.optional(S.String),
+          allow: S.optional(__S(2880, __c90, 0)),
+          inbound: S.optional(S.String),
+          inboundAllow: S.optional(__S(2880, __c90, 0)),
+        }),
+      ).annotate({ identifier: "EnvironmentNetworkPolicy" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -8110,9 +9264,9 @@ function __c86(j: number): any {
           createdAt: S.String,
         }),
       ).annotate({ identifier: "SandboxEnvironmentVersionSummary" });
-    case 1:
-      return S.Array(__S(2752, __c86, 0));
     case 2:
+      return S.Array(__S(3201, __c100, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -8128,29 +9282,17 @@ function __c86(j: number): any {
           passAgentsCredentials: S.Boolean,
           credentialProfileId: S.optional(S.NullOr(S.String)),
           proxyAiCredentials: S.optional(S.Boolean),
-          access: S.optional(__S(2464, __c77, 0)),
+          access: S.optional(__S(2912, __c91, 0)),
+          network: S.optional(S.NullOr(__S(3200, __c100, 0))),
           envContents: S.String,
-          secretFiles: __S(2785, __c87, 1),
-          selectedRepositories: S.optional(__S(2721, __c85, 1)),
-          versions: __S(2753, __c86, 1),
+          secretFiles: __S(3137, __c98, 1),
+          selectedRepositories: S.optional(__S(3169, __c99, 1)),
+          versions: __S(3202, __c100, 2),
         }),
       ).annotate({ identifier: "SandboxEnvironment" });
   }
 }
-function __c87(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          path: S.String,
-          contents: S.String,
-        }),
-      ).annotate({ identifier: "SecretFile" });
-    case 1:
-      return S.Array(__S(2784, __c87, 0));
-  }
-}
-function __c88(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8162,7 +9304,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "CreateFolderRequest" });
   }
 }
-function __c89(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8181,7 +9323,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "CreateFolderResponse" });
   }
 }
-function __c90(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8193,7 +9335,7 @@ function __c90(j: number): any {
         }),
       ).annotate({ identifier: "HostPortRequest" });
     case 1:
-      return S.Array(__S(2880, __c90, 0));
+      return S.Array(__S(3296, __c103, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -8203,28 +9345,32 @@ function __c90(j: number): any {
         }),
       ).annotate({ identifier: "CreateSandboxRequestFilesItem" });
     case 3:
-      return S.Array(__S(2882, __c90, 2));
+      return S.Array(__S(3298, __c103, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           org: S.optional(S.String.pipe(T.Query())),
-          idempotencyKey: S.optional(S.String.pipe(T.Header("Idempotency-Key"))),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           xBoatOrg: S.optional(S.String.pipe(T.Header("X-Boat-Org"))),
           type: S.optional(S.String),
           ttlSeconds: S.optional(S.NullOr(S.Number)),
-          labels: S.optional(__S(2944, __c92, 0)),
-          env: S.optional(__S(2944, __c92, 0)),
+          labels: S.optional(__S(3360, __c105, 0)),
+          env: S.optional(__S(3360, __c105, 0)),
           environment: S.optional(S.String),
           noEnv: S.optional(S.Boolean),
+          keepFiles: S.optional(S.Boolean),
           snapshots: S.optional(S.Boolean),
           monitoring: S.optional(S.Boolean),
+          network: S.optional(__S(3392, __c106, 0)),
           failFast: S.optional(S.Boolean),
           count: S.optional(S.Number),
           setupScript: S.optional(S.String),
           name: S.optional(S.String),
           visibility: S.optional(S.String),
-          hostedPorts: S.optional(__S(2881, __c90, 1)),
-          files: S.optional(__S(2883, __c90, 3)),
+          hostedPorts: S.optional(__S(3297, __c103, 1)),
+          files: S.optional(__S(3299, __c103, 3)),
           teamId: S.optional(S.String),
           from: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/sandboxes", code: 200 })),
@@ -8245,7 +9391,7 @@ function __c90(j: number): any {
         ),
       ).annotate({ identifier: "CreateSandboxResponseHostedPortsItem" });
     case 6:
-      return S.Array(__S(2885, __c90, 5));
+      return S.Array(__S(3301, __c103, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -8253,27 +9399,75 @@ function __c90(j: number): any {
           type: S.String,
           status: S.String,
           ttlSeconds: S.NullOr(S.Number),
-          sandbox: __S(2980, __c93, 4),
-          sandboxes: S.optional(__S(2912, __c91, 0)),
-          hostedPorts: S.optional(__S(2886, __c90, 6)),
+          sandbox: __S(3492, __c109, 4),
+          sandboxes: S.optional(__S(3328, __c104, 0)),
+          hostedPorts: S.optional(__S(3302, __c103, 6)),
           giftLimitNotice: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateSandboxResponse" });
   }
 }
-function __c91(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2980, __c93, 4));
+      return S.Array(__S(3492, __c109, 4));
   }
 }
-function __c92(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c93(j: number): any {
+function __c106(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.optional(S.String),
+          allow: S.optional(__S(2880, __c90, 0)),
+          inbound: S.optional(S.String),
+          inboundAllow: S.optional(__S(2880, __c90, 0)),
+          inboundAllowAdd: S.optional(__S(2880, __c90, 0)),
+        }),
+      ).annotate({ identifier: "NetworkPolicyRequest" });
+  }
+}
+function __c107(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.String,
+          allow: __S(2880, __c90, 0),
+          status: S.String,
+          inbound: S.optional(S.String),
+          inboundAllow: S.optional(__S(2880, __c90, 0)),
+          pendingReason: S.optional(S.String),
+          apiBound: S.optional(S.NullOr(S.Boolean)),
+          source: S.optional(S.String),
+          updatedAt: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "SandboxNetwork" });
+  }
+}
+function __c108(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          status: S.String,
+          requestedAt: S.NullOr(S.String),
+          lastAttemptAt: S.NullOr(S.String),
+          error: S.NullOr(S.String),
+          endedAt: S.NullOr(S.String),
+          forced: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "StopOperation" });
+  }
+}
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8315,13 +9509,13 @@ function __c93(j: number): any {
           error: S.optional(S.NullOr(S.String)),
           dataExpiredAt: S.optional(S.NullOr(S.String)),
           stoppedAt: S.optional(S.NullOr(S.String)),
-          labels: S.optional(__S(2944, __c92, 0)),
+          labels: S.optional(__S(3360, __c105, 0)),
           health: S.optional(S.String),
           healthReason: S.optional(S.NullOr(S.String)),
           degradedSince: S.optional(S.NullOr(S.String)),
           hydrated: S.optional(S.Boolean),
           hydratedAt: S.optional(S.NullOr(S.String)),
-          hydration: S.optional(S.NullOr(__S(2976, __c93, 0))),
+          hydration: S.optional(S.NullOr(__S(3488, __c109, 0))),
           type: S.optional(S.String),
           vcpu: S.optional(S.Number),
           memoryGB: S.optional(S.Number),
@@ -8338,47 +9532,32 @@ function __c93(j: number): any {
           desktopUrl: S.optional(S.NullOr(S.String)),
           snapshots: S.optional(S.Boolean),
           monitoring: S.optional(S.Boolean),
+          network: S.optional(__S(3424, __c107, 0)),
           snapshotAvailable: S.optional(S.Boolean),
           snapshotCompletedAt: S.optional(S.NullOr(S.String)),
           snapshotVerifiedAt: S.optional(S.NullOr(S.String)),
-          team: S.optional(S.NullOr(__S(2977, __c93, 1))),
+          team: S.optional(S.NullOr(__S(3489, __c109, 1))),
           createdBy: S.optional(S.NullOr(S.String)),
           createdById: S.optional(S.NullOr(S.String)),
           access: S.optional(S.String),
           holdsCreatorLogins: S.optional(S.Boolean),
           visibility: S.optional(S.NullOr(S.String)),
-          cost: S.optional(__S(2978, __c93, 2)),
+          cost: S.optional(__S(3490, __c109, 2)),
           wipePendingUntilRestart: S.optional(S.Boolean),
           subdomain: S.optional(S.NullOr(S.String)),
           lastSnapshotAttemptAt: S.optional(S.NullOr(S.String)),
           lastSnapshotStatus: S.optional(S.NullOr(S.String)),
-          lastReboot: S.optional(S.NullOr(__S(2979, __c93, 3))),
+          lastReboot: S.optional(S.NullOr(__S(3491, __c109, 3))),
           setupStatus: S.optional(S.NullOr(S.String)),
           setupError: S.optional(S.NullOr(S.String)),
           environment: S.optional(S.NullOr(S.String)),
           environmentVersion: S.optional(S.NullOr(S.Number)),
-          stop: S.optional(S.NullOr(__S(3008, __c94, 0))),
+          stop: S.optional(S.NullOr(__S(3456, __c108, 0))),
         }),
       ).annotate({ identifier: "Sandbox" });
   }
 }
-function __c94(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          status: S.String,
-          requestedAt: S.NullOr(S.String),
-          lastAttemptAt: S.NullOr(S.String),
-          error: S.NullOr(S.String),
-          endedAt: S.NullOr(S.String),
-          forced: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "StopOperation" });
-  }
-}
-function __c95(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8386,22 +9565,23 @@ function __c95(j: number): any {
           name: S.optional(S.String),
           ttl: S.optional(S.String),
           preset: S.optional(S.String),
-          actions: S.optional(__S(2432, __c76, 0)),
-          sandboxIds: S.optional(__S(2432, __c76, 0)),
-          environmentIds: S.optional(__S(2432, __c76, 0)),
+          actions: S.optional(__S(2880, __c90, 0)),
+          sandboxIds: S.optional(__S(2880, __c90, 0)),
+          environmentIds: S.optional(__S(2880, __c90, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/api-keys/scoped", code: 200 })),
       ).annotate({ identifier: "CreateScopedApiKeyRequest" });
   }
 }
-function __c96(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           expiresAt: S.optional(S.NullOr(S.String)),
-          actions: S.optional(__S(2432, __c76, 0)),
+          actions: S.optional(__S(2880, __c90, 0)),
           sandboxes: S.optional(S.Unknown),
           environments: S.optional(S.Unknown),
+          restriction: S.optional(S.String),
           grandfathered: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ApiKeyScope" });
@@ -8416,33 +9596,33 @@ function __c96(j: number): any {
           sandboxId: S.NullOr(S.String),
           createdAt: S.String,
           lastUsedAt: S.NullOr(S.String),
-          usage: __S(3136, __c98, 0),
-          resources: __S(3137, __c98, 1),
+          usage: __S(3616, __c113, 0),
+          resources: __S(3617, __c113, 1),
           expiresAt: S.optional(S.NullOr(S.String)),
           expired: S.optional(S.Boolean),
           expiringSoon: S.optional(S.Boolean),
-          scope: S.optional(__S(3072, __c96, 0)),
+          scope: S.optional(__S(3552, __c111, 0)),
         }),
       ).annotate({ identifier: "ApiKey" });
     case 2:
-      return S.Array(__S(3073, __c96, 1));
+      return S.Array(__S(3553, __c111, 1));
   }
 }
-function __c97(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          apiKey: __S(3073, __c96, 1),
+          apiKey: __S(3553, __c111, 1),
           secret: S.String.pipe(T.SensitiveValue({})),
-          apiKeys: __S(3074, __c96, 2),
+          apiKeys: __S(3554, __c111, 2),
         }),
       ).annotate({ identifier: "CreateScopedApiKeyResponse" });
   }
 }
-function __c98(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8461,7 +9641,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "ApiKeyResourceTotals" });
   }
 }
-function __c99(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8476,12 +9656,12 @@ function __c99(j: number): any {
           type: S.String,
           name: S.String,
           shareCode: S.String,
-          share: __S(3200, __c100, 0),
+          share: __S(3680, __c115, 0),
         }),
       ).annotate({ identifier: "CreateSnapshotShareResponse" });
   }
 }
-function __c100(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8497,7 +9677,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "NamedSnapshotShare" });
   }
 }
-function __c101(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8511,19 +9691,19 @@ function __c101(j: number): any {
       ).annotate({ identifier: "CreateUploadUrlRequest" });
   }
 }
-function __c102(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.NullOr(S.String)),
           url: S.String,
-          events: __S(2496, __c78, 0),
+          events: __S(2784, __c87, 0),
         }).pipe(T.Http({ method: "POST", uri: "/webhooks", code: 200 })),
       ).annotate({ identifier: "CreateWebhookRequest" });
   }
 }
-function __c103(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8531,27 +9711,45 @@ function __c103(j: number): any {
           id: S.String,
           name: S.NullOr(S.String),
           url: S.String,
-          events: __S(2496, __c78, 0),
+          events: __S(2784, __c87, 0),
           createdAt: S.String,
           updatedAt: S.String,
         }),
       ).annotate({ identifier: "Webhook" });
   }
 }
-function __c104(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          webhook: __S(3296, __c103, 0),
+          webhook: __S(3776, __c118, 0),
           secret: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "CreateWebhookResponse" });
   }
 }
-function __c105(j: number): any {
+function __c120(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          publicKey: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/account/key/challenge", code: 200 })),
+      ).annotate({ identifier: "CustomerKeyChallengeRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          challenge: S.String,
+          token: S.String.pipe(T.SensitiveValue({})),
+          expiresAt: S.String,
+        }),
+      ).annotate({ identifier: "CustomerKeyChallengeResponse" });
+  }
+}
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8569,7 +9767,7 @@ function __c105(j: number): any {
       ).annotate({ identifier: "DeleteCredentialAccountRequest" });
   }
 }
-function __c106(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8587,7 +9785,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "DeleteCredentialProfileResponse" });
   }
 }
-function __c107(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8604,7 +9802,7 @@ function __c107(j: number): any {
       ).annotate({ identifier: "DeleteCredentialProfileCustomApiRequest" });
   }
 }
-function __c108(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8621,7 +9819,7 @@ function __c108(j: number): any {
       ).annotate({ identifier: "DeleteCredentialProfileKeyRequest" });
   }
 }
-function __c109(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8632,18 +9830,18 @@ function __c109(j: number): any {
       ).annotate({ identifier: "DeleteEnvironmentRequest" });
   }
 }
-function __c110(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          environment: S.optional(S.NullOr(__S(2754, __c86, 2))),
+          environment: S.optional(S.NullOr(__S(3203, __c100, 3))),
         }),
       ).annotate({ identifier: "SandboxEnvironmentResponse" });
   }
 }
-function __c111(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8661,7 +9859,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "DeleteEnvironmentRepoRequest" });
   }
 }
-function __c112(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8679,7 +9877,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "DeleteEnvironmentSecretFileRequest" });
   }
 }
-function __c113(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8693,7 +9891,7 @@ function __c113(j: number): any {
       ).annotate({ identifier: "DeleteEnvironmentVarRequest" });
   }
 }
-function __c114(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8714,7 +9912,7 @@ function __c114(j: number): any {
       ).annotate({ identifier: "DeleteFileResponse" });
   }
 }
-function __c115(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8725,7 +9923,7 @@ function __c115(j: number): any {
       ).annotate({ identifier: "DeleteSandboxRequest" });
   }
 }
-function __c116(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8744,19 +9942,19 @@ function __c116(j: number): any {
       ).annotate({ identifier: "DeletionOperation" });
   }
 }
-function __c117(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          operation: __S(3712, __c116, 0),
+          operation: __S(4224, __c132, 0),
         }),
       ).annotate({ identifier: "DeleteSandboxResponse" });
   }
 }
-function __c118(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8766,18 +9964,18 @@ function __c118(j: number): any {
         }).pipe(T.Http({ method: "DELETE", uri: "/sandboxes/{sandboxId}/snapshots", code: 200 })),
       ).annotate({ identifier: "DeleteSandboxSnapshotsRequest" });
     case 1:
-      return S.Array(__S(3712, __c116, 0));
+      return S.Array(__S(4224, __c132, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          operations: __S(3777, __c118, 1),
+          operations: __S(4289, __c134, 1),
         }),
       ).annotate({ identifier: "DeleteSandboxSnapshotsResponse" });
   }
 }
-function __c119(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8796,7 +9994,7 @@ function __c119(j: number): any {
       ).annotate({ identifier: "DeleteSavedSnapshotResponse" });
   }
 }
-function __c120(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8807,7 +10005,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "DeleteSnapshotRequest" });
   }
 }
-function __c121(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8815,19 +10013,19 @@ function __c121(j: number): any {
       ).annotate({ identifier: "DeleteTelemetryRequest" });
   }
 }
-function __c122(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          telemetry: S.NullOr(__S(3937, __c123, 1)),
+          telemetry: S.NullOr(__S(4449, __c139, 1)),
         }),
       ).annotate({ identifier: "DeleteTelemetryResponse" });
   }
 }
-function __c123(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8841,15 +10039,15 @@ function __c123(j: number): any {
       return S.suspend(() =>
         S.Struct({
           endpoint: S.String,
-          headers: __S(2432, __c76, 0),
+          headers: __S(2880, __c90, 0),
           lastExportAt: S.NullOr(S.String),
-          lastError: S.NullOr(__S(3936, __c123, 0)),
+          lastError: S.NullOr(__S(4448, __c139, 0)),
           createdAt: S.String,
         }),
       ).annotate({ identifier: "TelemetryConfig" });
   }
 }
-function __c124(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8867,7 +10065,79 @@ function __c124(j: number): any {
       ).annotate({ identifier: "DeleteWebhookResponse" });
   }
 }
-function __c125(j: number): any {
+function __c141(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "DELETE", uri: "/account/key", code: 200 })),
+      ).annotate({ identifier: "DisableCustomerKeyRequest" });
+  }
+}
+function __c142(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          allowed: S.optional(S.Boolean),
+          requiredPlanDollars: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CustomerKeyStatusPlan" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          publicKey: S.optional(S.String),
+          fingerprint: S.optional(S.String),
+          createdAt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CustomerKeyStatusKey" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          remaining: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CustomerKeyStatusRotation" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          publicKey: S.optional(S.String),
+          fingerprint: S.optional(S.String),
+          createdAt: S.optional(S.String),
+          retiredAt: S.optional(S.NullOr(S.String)),
+          active: S.optional(S.Boolean),
+          dataKeys: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CustomerKeyStatusKeysItem" });
+    case 4:
+      return S.Array(__S(4547, __c142, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          label: S.optional(S.String),
+          createdAt: S.optional(S.String),
+          lastUsedAt: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CustomerKeyStatusPasskeysItem" });
+    case 6:
+      return S.Array(__S(4549, __c142, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          scope: S.optional(S.String),
+          plan: S.optional(__S(4544, __c142, 0)),
+          key: S.NullOr(__S(4545, __c142, 1)),
+          rotation: S.NullOr(__S(4546, __c142, 2)),
+          lockedDataWithoutActiveKey: S.optional(S.Number),
+          keys: __S(4548, __c142, 4),
+          passkeys: __S(4550, __c142, 6),
+        }),
+      ).annotate({ identifier: "CustomerKeyStatus" });
+  }
+}
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8878,7 +10148,7 @@ function __c125(j: number): any {
       ).annotate({ identifier: "DownloadSandboxArtifactRequest" });
   }
 }
-function __c126(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -8886,7 +10156,117 @@ function __c126(j: number): any {
       });
   }
 }
-function __c127(j: number): any {
+function __c145(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          publicKey: S.String,
+          proof: __S(4672, __c146, 0),
+          keepsSetupScripts: S.optional(S.Number),
+          resealsEnvironments: S.optional(S.Boolean),
+          owner: S.optional(__S(4673, __c146, 1)),
+        }).pipe(T.Http({ method: "POST", uri: "/account/key", code: 200 })),
+      ).annotate({ identifier: "EnableCustomerKeyRequest" });
+  }
+}
+function __c146(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          token: S.String.pipe(T.SensitiveValue({})),
+          answer: S.String,
+        }),
+      ).annotate({ identifier: "EnableCustomerKeyRequestProof" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          signPub: S.optional(S.String),
+          sig: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EnableCustomerKeyRequestOwner" });
+  }
+}
+function __c147(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandboxId: S.String.pipe(T.Label()),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          type: S.optional(S.String.pipe(T.Query())),
+          conversation: S.optional(S.String.pipe(T.Query())),
+          tools: S.optional(S.String.pipe(T.Query())),
+          promptId: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/sandboxes/{sandboxId}/events/stream", code: 200 })),
+      ).annotate({ identifier: "EventsStreamRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          conversationId: S.optional(S.String),
+          promptId: S.optional(S.NullOr(S.String)),
+          messageId: S.optional(S.String),
+          offset: S.optional(S.Number),
+          text: S.optional(S.String),
+          event: S.optional(__S(4736, __c148, 0)),
+          cursor: S.optional(S.NullOr(S.String)),
+          streamedMessageIds: S.optional(__S(2880, __c90, 0)),
+          promptRun: S.optional(__S(4768, __c149, 0)),
+          error: S.optional(S.String),
+          message: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EventStreamFrame" });
+    case 2:
+      return S.Array(__S(4705, __c147, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(4706, __c147, 2),
+        }),
+      ).annotate({ identifier: "EventsStreamResponse" });
+  }
+}
+function __c148(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            id: S.optional(S.String),
+            type: S.String,
+            timestamp: S.optional(S.Number),
+            taskId: S.optional(S.NullOr(S.String)),
+            conversationId: S.optional(S.NullOr(S.String)),
+            data: S.optional(__S(0, __c0, 0)),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "SandboxEvent" });
+  }
+}
+function __c149(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          promptId: S.String,
+          sandboxId: S.String,
+          status: S.String,
+          done: S.Boolean,
+          createdAt: S.optional(S.NullOr(S.String)),
+          model: S.optional(S.NullOr(S.String)),
+          reasoningEffort: S.optional(S.NullOr(S.String)),
+          fast: S.optional(S.NullOr(S.Boolean)),
+          speed: S.optional(S.NullOr(S.String)),
+          conversationId: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PromptRun" });
+  }
+}
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8894,6 +10274,9 @@ function __c127(j: number): any {
           sandboxId: S.String.pipe(T.Label()),
           command: S.String,
           cwd: S.optional(S.String),
+          env: S.optional(__S(3360, __c105, 0)),
+          stdin: S.optional(S.String),
+          user: S.optional(S.String),
           timeoutSeconds: S.optional(S.Number),
           detached: S.optional(S.Boolean),
           stream: S.optional(S.Boolean),
@@ -8926,7 +10309,7 @@ function __c127(j: number): any {
       ).annotate({ identifier: "CommandStreamFrame" });
   }
 }
-function __c128(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8946,40 +10329,44 @@ function __c128(j: number): any {
         }),
       ).annotate({ identifier: "FindInFilesResponseMatchesItem" });
     case 2:
-      return S.Array(__S(4097, __c128, 1));
+      return S.Array(__S(4833, __c151, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
           success: S.optional(S.Boolean),
-          matches: __S(4098, __c128, 2),
+          matches: __S(4834, __c151, 2),
           truncated: S.Boolean,
-          errors: S.optional(__S(2432, __c76, 0)),
+          errors: S.optional(__S(2880, __c90, 0)),
         }),
       ).annotate({ identifier: "FindInFilesResponse" });
   }
 }
-function __c129(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           sandboxId: S.String.pipe(T.Label()),
-          idempotencyKey: S.optional(S.String.pipe(T.Header("Idempotency-Key"))),
-          labels: S.optional(__S(2944, __c92, 0)),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+          labels: S.optional(__S(3360, __c105, 0)),
           failFast: S.optional(S.Boolean),
           monitoring: S.optional(S.Boolean),
-          env: S.optional(__S(2944, __c92, 0)),
+          network: S.optional(__S(3392, __c106, 0)),
+          env: S.optional(__S(3360, __c105, 0)),
           environment: S.optional(S.String),
           noEnv: S.optional(S.Boolean),
+          keepFiles: S.optional(S.Boolean),
           type: S.optional(S.String),
           ttlSeconds: S.optional(S.NullOr(S.Number)),
         }).pipe(T.Http({ method: "POST", uri: "/sandboxes/{sandboxId}/fork", code: 200 })),
       ).annotate({ identifier: "ForkSandboxRequest" });
   }
 }
-function __c130(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8988,14 +10375,17 @@ function __c130(j: number): any {
           type: S.String,
           id: S.String,
           status: S.String,
-          sandbox: S.optional(S.NullOr(__S(2980, __c93, 4))),
+          sandbox: S.optional(S.NullOr(__S(3492, __c109, 4))),
+          forced: S.optional(S.Boolean),
+          operation: S.optional(S.NullOr(__S(3456, __c108, 0))),
+          statusUrl: S.optional(S.NullOr(S.String)),
           giftLimitNotice: S.optional(S.String),
           conversationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ForkSandboxResponse" });
   }
 }
-function __c131(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9006,7 +10396,7 @@ function __c131(j: number): any {
       ).annotate({ identifier: "GetAiProxyRequest" });
   }
 }
-function __c132(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9025,13 +10415,13 @@ function __c132(j: number): any {
           org: S.Boolean,
           enabled: S.Boolean,
           enabledAt: S.NullOr(S.String),
-          pricing: __S(4224, __c132, 0),
+          pricing: __S(4960, __c155, 0),
           proxyUrl: S.String,
         }),
       ).annotate({ identifier: "GetAiProxyResponse" });
   }
 }
-function __c133(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9048,13 +10438,13 @@ function __c133(j: number): any {
           sandboxId: S.NullOr(S.String),
           name: S.NullOr(S.String),
           blocked: S.Boolean,
-          usage: __S(4289, __c134, 1),
-          totals: __S(4290, __c134, 2),
+          usage: __S(5025, __c157, 1),
+          totals: __S(5026, __c157, 2),
           dollars: S.Number,
         }),
       ).annotate({ identifier: "SandboxAiUsage" });
     case 2:
-      return S.Array(__S(4257, __c133, 1));
+      return S.Array(__S(4993, __c156, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -9063,21 +10453,21 @@ function __c133(j: number): any {
           accountId: S.NullOr(S.String),
           profileId: S.NullOr(S.String),
           since: S.String,
-          sandboxes: __S(4258, __c133, 2),
-          usage: __S(4289, __c134, 1),
-          totals: __S(4290, __c134, 2),
+          sandboxes: __S(4994, __c156, 2),
+          usage: __S(5025, __c157, 1),
+          totals: __S(5026, __c157, 2),
           dollars: S.Number,
         }),
       ).annotate({ identifier: "GetAiUsageResponse" });
   }
 }
-function __c134(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           day: S.String,
-          credential: S.String,
+          credential: S.String.pipe(T.SensitiveValue({})),
           model: S.String,
           requests: S.Number,
           errors: S.Number,
@@ -9088,7 +10478,7 @@ function __c134(j: number): any {
         }),
       ).annotate({ identifier: "AiUsageRow" });
     case 1:
-      return S.Array(__S(4288, __c134, 0));
+      return S.Array(__S(5024, __c157, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -9102,7 +10492,7 @@ function __c134(j: number): any {
       ).annotate({ identifier: "AiUsageTotals" });
   }
 }
-function __c135(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9114,9 +10504,10 @@ function __c135(j: number): any {
       return S.suspend(() =>
         S.Struct({
           expiresAt: S.optional(S.NullOr(S.String)),
-          actions: S.optional(__S(2432, __c76, 0)),
+          actions: S.optional(__S(2880, __c90, 0)),
           sandboxes: S.optional(S.Unknown),
           environments: S.optional(S.Unknown),
+          restriction: S.optional(S.String),
           grandfathered: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GetApiKeyUsageResponseScope" });
@@ -9131,7 +10522,7 @@ function __c135(j: number): any {
         }),
       ).annotate({ identifier: "ApiKeyCreatedResource" });
     case 3:
-      return S.Array(__S(4322, __c135, 2));
+      return S.Array(__S(5058, __c158, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -9145,18 +10536,34 @@ function __c135(j: number): any {
           sandboxId: S.NullOr(S.String),
           createdAt: S.String,
           lastUsedAt: S.NullOr(S.String),
-          usage: __S(3136, __c98, 0),
-          resources: __S(3137, __c98, 1),
+          usage: __S(3616, __c113, 0),
+          resources: __S(3617, __c113, 1),
           expiresAt: S.optional(S.NullOr(S.String)),
           expired: S.optional(S.Boolean),
           expiringSoon: S.optional(S.Boolean),
-          scope: S.optional(__S(4321, __c135, 1)),
-          createdResources: __S(4323, __c135, 3),
+          scope: S.optional(__S(5057, __c158, 1)),
+          createdResources: __S(5059, __c158, 3),
         }),
       ).annotate({ identifier: "GetApiKeyUsageResponse" });
   }
 }
-function __c136(j: number): any {
+function __c159(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/caller-address", code: 200 })),
+      ).annotate({ identifier: "GetCallerAddressRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          type: S.String,
+          address: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "GetCallerAddressResponse" });
+  }
+}
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9169,12 +10576,12 @@ function __c136(j: number): any {
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          job: __S(4384, __c137, 0),
+          job: __S(5152, __c161, 0),
         }),
       ).annotate({ identifier: "GetCiJobResponse" });
   }
 }
-function __c137(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9203,7 +10610,7 @@ function __c137(j: number): any {
       ).annotate({ identifier: "CiJob" });
   }
 }
-function __c138(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9221,7 +10628,7 @@ function __c138(j: number): any {
       ).annotate({ identifier: "GetCiJobLogResponse" });
   }
 }
-function __c139(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9242,7 +10649,7 @@ function __c139(j: number): any {
         }),
       ).annotate({ identifier: "GetCiOverviewResponseSetupStepsItem" });
     case 2:
-      return S.Array(__S(4449, __c139, 1));
+      return S.Array(__S(5217, __c163, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -9254,14 +10661,14 @@ function __c139(j: number): any {
         }),
       ).annotate({ identifier: "GetCiOverviewResponseSetupProblemsItem" });
     case 4:
-      return S.Array(__S(4451, __c139, 3));
+      return S.Array(__S(5219, __c163, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           complete: S.optional(S.Boolean),
           next: S.optional(S.NullOr(S.String)),
-          steps: S.optional(__S(4450, __c139, 2)),
-          problems: S.optional(__S(4452, __c139, 4)),
+          steps: S.optional(__S(5218, __c163, 2)),
+          problems: S.optional(__S(5220, __c163, 4)),
         }),
       ).annotate({ identifier: "GetCiOverviewResponseSetup" });
     case 6:
@@ -9278,7 +10685,7 @@ function __c139(j: number): any {
         }),
       ).annotate({ identifier: "CiRepository" });
     case 7:
-      return S.Array(__S(4454, __c139, 6));
+      return S.Array(__S(5222, __c163, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -9287,13 +10694,13 @@ function __c139(j: number): any {
           accountType: S.String,
           teamId: S.optional(S.NullOr(S.String)),
           allowPublicRepos: S.optional(S.Boolean),
-          publicRepoUsers: S.optional(__S(2432, __c76, 0)),
+          publicRepoUsers: S.optional(__S(2880, __c90, 0)),
           manageUrl: S.String,
-          repositories: __S(4455, __c139, 7),
+          repositories: __S(5223, __c163, 7),
         }),
       ).annotate({ identifier: "CiInstallation" });
     case 9:
-      return S.Array(__S(4456, __c139, 8));
+      return S.Array(__S(5224, __c163, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -9320,7 +10727,7 @@ function __c139(j: number): any {
         }),
       ).annotate({ identifier: "GetCiOverviewResponseStatsPerDayItem" });
     case 13:
-      return S.Array(__S(4460, __c139, 12));
+      return S.Array(__S(5228, __c163, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
@@ -9330,27 +10737,27 @@ function __c139(j: number): any {
           medianWaitSeconds: S.optional(S.NullOr(S.Number)),
           medianRunSeconds: S.optional(S.NullOr(S.Number)),
           costDollars: S.optional(S.Number),
-          perDay: S.optional(__S(4461, __c139, 13)),
+          perDay: S.optional(__S(5229, __c163, 13)),
         }),
       ).annotate({ identifier: "GetCiOverviewResponseStats" });
     case 15:
-      return S.Array(__S(4384, __c137, 0));
+      return S.Array(__S(5152, __c161, 0));
     case 16:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          setup: __S(4453, __c139, 5),
-          installations: __S(4457, __c139, 9),
-          filter: S.optional(__S(4458, __c139, 10)),
-          counts: __S(4459, __c139, 11),
-          stats: __S(4462, __c139, 14),
-          jobs: __S(4463, __c139, 15),
+          setup: __S(5221, __c163, 5),
+          installations: __S(5225, __c163, 9),
+          filter: S.optional(__S(5226, __c163, 10)),
+          counts: __S(5227, __c163, 11),
+          stats: __S(5230, __c163, 14),
+          jobs: __S(5231, __c163, 15),
         }),
       ).annotate({ identifier: "GetCiOverviewResponse" });
   }
 }
-function __c140(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9370,12 +10777,12 @@ function __c140(j: number): any {
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          command: __S(2272, __c71, 0),
+          command: __S(2688, __c84, 0),
         }),
       ).annotate({ identifier: "GetCommandResponse" });
   }
 }
-function __c141(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9422,7 +10829,7 @@ function __c141(j: number): any {
       ).annotate({ identifier: "GetCommandStatusResponse" });
   }
 }
-function __c142(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9436,7 +10843,7 @@ function __c142(j: number): any {
           email: S.optional(S.NullOr(S.String)),
           displayName: S.optional(S.String),
           connectionMethod: S.optional(S.String),
-          connectionMethods: S.optional(__S(2432, __c76, 0)),
+          connectionMethods: S.optional(__S(2880, __c90, 0)),
           accountPlan: S.optional(S.String),
           serviceAccount: S.optional(S.Boolean),
           accountStatus: S.optional(S.String),
@@ -9457,12 +10864,22 @@ function __c142(j: number): any {
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          user: __S(4545, __c142, 1),
+          user: __S(5313, __c166, 1),
         }),
       ).annotate({ identifier: "GetCurrentUserResponse" });
   }
 }
-function __c143(j: number): any {
+function __c167(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          xBoatOrg: S.optional(S.String.pipe(T.Header("X-Boat-Org"))),
+        }).pipe(T.Http({ method: "GET", uri: "/account/key", code: 200 })),
+      ).annotate({ identifier: "GetCustomerKeyRequest" });
+  }
+}
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9470,7 +10887,7 @@ function __c143(j: number): any {
       ).annotate({ identifier: "GetDataRetentionRequest" });
   }
 }
-function __c144(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9489,7 +10906,7 @@ function __c144(j: number): any {
       ).annotate({ identifier: "GetDataRetentionResponse" });
   }
 }
-function __c145(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9499,7 +10916,7 @@ function __c145(j: number): any {
       ).annotate({ identifier: "GetDeletionOperationRequest" });
   }
 }
-function __c146(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9525,7 +10942,7 @@ function __c146(j: number): any {
       ).annotate({ identifier: "GetDesktopStreamingUrlResponse" });
   }
 }
-function __c147(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9536,7 +10953,7 @@ function __c147(j: number): any {
       ).annotate({ identifier: "GetFileInfoRequest" });
   }
 }
-function __c148(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9551,12 +10968,12 @@ function __c148(j: number): any {
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          snapshot: S.NullOr(__S(4768, __c149, 0)),
+          snapshot: S.NullOr(__S(5568, __c174, 0)),
         }),
       ).annotate({ identifier: "GetLatestSandboxSnapshotResponse" });
   }
 }
-function __c149(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9578,13 +10995,14 @@ function __c149(j: number): any {
       ).annotate({ identifier: "SnapshotSummary" });
   }
 }
-function __c150(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           org: S.optional(S.String.pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
+          include: S.optional(__S(2784, __c87, 0).pipe(T.Query())),
           xBoatOrg: S.optional(S.String.pipe(T.Header("X-Boat-Org"))),
         }).pipe(T.Http({ method: "GET", uri: "/limits", code: 200 })),
       ).annotate({ identifier: "GetLimitsRequest" });
@@ -9631,13 +11049,13 @@ function __c150(j: number): any {
         }),
       ).annotate({ identifier: "GetLimitsResponseOveragePricesStartBracketsItem" });
     case 6:
-      return S.Array(__S(4805, __c150, 5));
+      return S.Array(__S(5605, __c175, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           vmHourDollars: S.optional(S.Number),
           savedSnapshotDayDollars: S.optional(S.Number),
-          startBrackets: S.optional(__S(4806, __c150, 6)),
+          startBrackets: S.optional(__S(5606, __c175, 6)),
           startLimitMultiplier: S.optional(S.Number),
           startMinuteLimitMultiplier: S.optional(S.Number),
         }),
@@ -9654,9 +11072,9 @@ function __c150(j: number): any {
       return S.suspend(() =>
         S.Struct({
           unlimited: S.optional(S.Boolean),
-          minute: S.optional(S.NullOr(__S(4808, __c150, 8))),
-          hour: S.optional(S.NullOr(__S(4808, __c150, 8))),
-          day: S.optional(S.NullOr(__S(4808, __c150, 8))),
+          minute: S.optional(S.NullOr(__S(5608, __c175, 8))),
+          hour: S.optional(S.NullOr(__S(5608, __c175, 8))),
+          day: S.optional(S.NullOr(__S(5608, __c175, 8))),
         }),
       ).annotate({ identifier: "GetLimitsResponseStarts" });
     case 10:
@@ -9674,7 +11092,7 @@ function __c150(j: number): any {
         }),
       ).annotate({ identifier: "GetLimitsResponseSandboxPlanTiersItem" });
     case 11:
-      return S.Array(__S(4810, __c150, 10));
+      return S.Array(__S(5610, __c175, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -9684,8 +11102,21 @@ function __c150(j: number): any {
         }),
       ).annotate({ identifier: "GetLimitsResponseMachineTypesItem" });
     case 13:
-      return S.Array(__S(4812, __c150, 12));
+      return S.Array(__S(5612, __c175, 12));
     case 14:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          label: S.String,
+          minPlanDollars: S.Number,
+          newAccountMinPlanDollars: S.Number,
+          available: S.Boolean,
+          kept: S.Boolean,
+        }),
+      ).annotate({ identifier: "GetLimitsResponseFeaturesItem" });
+    case 15:
+      return S.Array(__S(5614, __c175, 14));
+    case 16:
       return S.suspend(() =>
         S.Struct({
           maxActiveSandboxes: S.optional(S.NullOr(S.Number)),
@@ -9694,33 +11125,33 @@ function __c150(j: number): any {
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetLimitsResponseGiftLimit" });
-    case 15:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
           accessTier: S.optional(S.String),
           blockedReason: S.optional(S.NullOr(S.String)),
-          currentLimits: S.optional(__S(4801, __c150, 1)),
-          standardLimits: S.optional(__S(4801, __c150, 1)),
-          trialLimits: S.optional(__S(4801, __c150, 1)),
+          currentLimits: S.optional(__S(5601, __c175, 1)),
+          standardLimits: S.optional(__S(5601, __c175, 1)),
+          trialLimits: S.optional(__S(5601, __c175, 1)),
           upgradeEffects: S.optional(__S(0, __c0, 0)),
           canStart: S.Boolean,
           checkoutRequired: S.optional(S.Boolean),
           startBlockedReason: S.optional(S.NullOr(S.String)),
           contactMessage: S.optional(S.NullOr(S.String)),
           activeSandboxes: S.Number,
-          activeStates: S.optional(__S(2432, __c76, 0)),
+          activeStates: S.optional(__S(2880, __c90, 0)),
           maxActiveSandboxes: S.Number,
           maxCreationRequestsPerMinute: S.optional(S.Number),
           maxCreationRequestsPerDay: S.optional(S.NullOr(S.Number)),
-          startLimits: S.optional(S.NullOr(__S(4802, __c150, 2))),
-          wallet: S.optional(S.NullOr(__S(4803, __c150, 3))),
-          planIncluded: S.optional(S.NullOr(__S(4804, __c150, 4))),
-          overagePrices: S.optional(__S(4807, __c150, 7)),
+          startLimits: S.optional(S.NullOr(__S(5602, __c175, 2))),
+          wallet: S.optional(S.NullOr(__S(5603, __c175, 3))),
+          planIncluded: S.optional(S.NullOr(__S(5604, __c175, 4))),
+          overagePrices: S.optional(__S(5607, __c175, 7)),
           nextStartDollars: S.optional(S.NullOr(S.Number)),
-          startLimitsWithWallet: S.optional(S.NullOr(__S(4802, __c150, 2))),
-          starts: S.optional(__S(4809, __c150, 9)),
+          startLimitsWithWallet: S.optional(S.NullOr(__S(5602, __c175, 2))),
+          starts: S.optional(__S(5609, __c175, 9)),
           creditBalanceHours: S.optional(S.NullOr(S.Number)),
           packBalanceHours: S.optional(S.Number),
           packBalanceDollars: S.optional(S.Number),
@@ -9734,7 +11165,7 @@ function __c150(j: number): any {
           creditSecondsPerDollar: S.optional(S.Number),
           sandboxPlanKey: S.optional(S.String),
           sandboxPlanDollars: S.optional(S.Number),
-          sandboxPlanTiers: S.optional(__S(4811, __c150, 11)),
+          sandboxPlanTiers: S.optional(__S(5611, __c175, 11)),
           accountPlan: S.optional(S.String),
           plan: S.optional(S.NullOr(S.String)),
           planName: S.optional(S.NullOr(S.String)),
@@ -9745,8 +11176,9 @@ function __c150(j: number): any {
           trialComputeCapSeconds: S.optional(S.NullOr(S.Number)),
           trialComputeUsedSeconds: S.optional(S.NullOr(S.Number)),
           trialLine: S.optional(S.NullOr(S.String)),
-          machineTypes: S.optional(__S(4813, __c150, 13)),
-          giftLimit: S.optional(S.NullOr(__S(4814, __c150, 14))),
+          machineTypes: S.optional(__S(5613, __c175, 13)),
+          features: S.optional(__S(5615, __c175, 15)),
+          giftLimit: S.optional(S.NullOr(__S(5616, __c175, 16))),
           billingStatus: S.String,
           subscriptionStatus: S.optional(S.NullOr(S.String)),
           subscriptionCancelAtPeriodEnd: S.optional(S.Boolean),
@@ -9760,7 +11192,46 @@ function __c150(j: number): any {
       ).annotate({ identifier: "GetLimitsResponse" });
   }
 }
-function __c151(j: number): any {
+function __c176(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandboxId: S.String.pipe(T.Label()),
+          include: S.optional(__S(2784, __c87, 0).pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/sandboxes/{sandboxId}/network", code: 200 })),
+      ).annotate({ identifier: "GetNetworkPolicyRequest" });
+  }
+}
+function __c177(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          state: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetNetworkPolicyResponseSandbox" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          canChange: S.optional(S.Boolean),
+          managed: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GetNetworkPolicyResponseAccess" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          type: S.String,
+          network: __S(3424, __c107, 0),
+          sandbox: S.optional(__S(5664, __c177, 0)),
+          access: S.optional(__S(5665, __c177, 1)),
+        }),
+      ).annotate({ identifier: "GetNetworkPolicyResponse" });
+  }
+}
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9777,31 +11248,12 @@ function __c151(j: number): any {
           ok: S.Boolean,
           type: S.String,
           id: S.String,
-          promptRun: __S(4864, __c152, 0),
+          promptRun: __S(4768, __c149, 0),
         }),
       ).annotate({ identifier: "GetPromptRunStatusResponse" });
   }
 }
-function __c152(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          promptId: S.String,
-          sandboxId: S.String,
-          status: S.String,
-          done: S.Boolean,
-          createdAt: S.optional(S.NullOr(S.String)),
-          model: S.optional(S.NullOr(S.String)),
-          reasoningEffort: S.optional(S.NullOr(S.String)),
-          fast: S.optional(S.NullOr(S.Boolean)),
-          conversationId: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PromptRun" });
-  }
-}
-function __c153(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9811,20 +11263,20 @@ function __c153(j: number): any {
       ).annotate({ identifier: "GetSandboxRequest" });
   }
 }
-function __c154(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          sandbox: __S(2980, __c93, 4),
+          sandbox: __S(3492, __c109, 4),
           giftLimitNotice: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetSandboxResponse" });
   }
 }
-function __c155(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9843,14 +11295,14 @@ function __c155(j: number): any {
           proxied: S.Boolean,
           credentialProfileId: S.NullOr(S.String),
           since: S.String,
-          usage: __S(4289, __c134, 1),
-          totals: __S(4290, __c134, 2),
+          usage: __S(5025, __c157, 1),
+          totals: __S(5026, __c157, 2),
           dollars: S.Number,
         }),
       ).annotate({ identifier: "GetSandboxAiUsageResponse" });
   }
 }
-function __c156(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9876,187 +11328,6 @@ function __c156(j: number): any {
           running: S.Boolean,
         }),
       ).annotate({ identifier: "GetSandboxUsageResponse" });
-  }
-}
-function __c157(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/saved-snapshots/{name}", code: 200 })),
-      ).annotate({ identifier: "GetSavedSnapshotRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ok: S.Boolean,
-          type: S.String,
-          snapshot: __S(5056, __c158, 0),
-        }),
-      ).annotate({ identifier: "GetSavedSnapshotResponse" });
-  }
-}
-function __c158(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          status: S.String,
-          error: S.optional(S.String),
-          sourceSandboxId: S.String,
-          snapshotId: S.optional(S.String),
-          type: S.optional(S.String),
-          sizeBytes: S.optional(S.Number),
-          createdAt: S.String,
-        }),
-      ).annotate({ identifier: "SavedSnapshot" });
-  }
-}
-function __c159(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/secrets", code: 200 })),
-      ).annotate({ identifier: "GetSecretsRequest" });
-  }
-}
-function __c160(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ok: S.Boolean,
-          type: S.String,
-          success: S.optional(S.Boolean),
-          environmentId: S.String,
-          subenvironmentId: S.optional(S.String),
-          envContents: S.String,
-          secretFiles: __S(2785, __c87, 1),
-          pushed: S.optional(__S(0, __c0, 0)),
-        }),
-      ).annotate({ identifier: "GetSecretsResponse" });
-  }
-}
-function __c161(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          snapshotId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/snapshots/{snapshotId}/download", code: 200 })),
-      ).annotate({ identifier: "GetSnapshotDownloadRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          r2Key: S.String,
-          signedUrl: S.String,
-        }),
-      ).annotate({ identifier: "GetSnapshotDownloadResponseInventory" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          snapshotId: S.String,
-          generation: S.Number,
-          chunkIndex: S.Number,
-          r2Key: S.String,
-          sizeBytes: S.NullOr(S.Number),
-          sha256: S.NullOr(S.String),
-          signedUrl: S.String,
-        }),
-      ).annotate({ identifier: "SnapshotChunk" });
-    case 3:
-      return S.Array(__S(5154, __c161, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          ok: S.Boolean,
-          type: S.String,
-          snapshotId: S.String,
-          sandboxId: S.String,
-          kind: S.String,
-          generation: S.Number,
-          expiresInSeconds: S.Number,
-          reconstruct: S.String,
-          inventory: S.optional(S.NullOr(__S(5153, __c161, 1))),
-          chunks: __S(5155, __c161, 3),
-        }),
-      ).annotate({ identifier: "GetSnapshotDownloadResponse" });
-  }
-}
-function __c162(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          snapshotId: S.String.pipe(T.Label()),
-          path: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/snapshots/{snapshotId}/files", code: 200 })),
-      ).annotate({ identifier: "GetSnapshotFileRequest" });
-  }
-}
-function __c163(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          snapshotId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/snapshots/{snapshotId}/tree", code: 200 })),
-      ).annotate({ identifier: "GetSnapshotTreeRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          path: S.String,
-          kind: S.String,
-          size: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "SnapshotTreeEntry" });
-    case 2:
-      return S.Array(__S(5217, __c163, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          ok: S.Boolean,
-          type: S.String,
-          snapshotId: S.String,
-          sandboxId: S.String,
-          generation: S.Number,
-          treeAvailable: S.Boolean,
-          truncated: S.Boolean,
-          fileCount: S.Number,
-          totalSizeBytes: S.Number,
-          entries: __S(5218, __c163, 2),
-          reason: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetSnapshotTreeResponse" });
-  }
-}
-function __c164(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          sandboxId: S.String.pipe(T.Label()),
-          stopId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/sandboxes/{sandboxId}/stops/{stopId}", code: 200 })),
-      ).annotate({ identifier: "GetStopRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ok: S.Boolean,
-          type: S.String,
-          id: S.String,
-          stop: __S(3008, __c94, 0),
-        }),
-      ).annotate({ identifier: "GetStopResponse" });
-  }
-}
-function __c165(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/telemetry", code: 200 })),
-      ).annotate({ identifier: "GetTelemetryRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

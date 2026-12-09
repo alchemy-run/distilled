@@ -4,7 +4,7 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
-import { UnknownDokployError } from "../errors.ts";
+import { DokployServiceErrors } from "../errors.ts";
 import { DokployProtocol, type DokployOpError, type DokployOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
@@ -241,6 +241,11 @@ export interface UpdateMysqlRequestEndpointSpecSwarm {
   Mode?: string | undefined;
   Ports?: UpdateMysqlRequestEndpointSpecSwarmPortsList | undefined;
 }
+export type UpdateMysqlRequestLogDriverSwarmOptionsMap = { [key: string]: string | undefined };
+export interface UpdateMysqlRequestLogDriverSwarm {
+  Name?: string | undefined;
+  Options?: UpdateMysqlRequestLogDriverSwarmOptionsMap | undefined;
+}
 export interface UpdateMysqlRequestUlimitsSwarmItem {
   Name: string;
   Soft: number;
@@ -265,6 +270,7 @@ export interface UpdateMysqlRequest {
   memoryLimit?: string | null | undefined;
   cpuReservation?: string | null | undefined;
   cpuLimit?: string | null | undefined;
+  shmSize?: string | null | undefined;
   externalPort?: number | null | undefined;
   applicationStatus?: UpdateMysqlRequestApplicationStatus | (string & {}) | undefined;
   healthCheckSwarm?: UpdateMysqlRequestHealthCheckSwarm | null | undefined;
@@ -277,6 +283,7 @@ export interface UpdateMysqlRequest {
   networkSwarm?: UpdateMysqlRequestNetworkSwarmList | null | undefined;
   stopGracePeriodSwarm?: number | null | undefined;
   endpointSpecSwarm?: UpdateMysqlRequestEndpointSpecSwarm | null | undefined;
+  logDriverSwarm?: UpdateMysqlRequestLogDriverSwarm | null | undefined;
   ulimitsSwarm?: UpdateMysqlRequestUlimitsSwarmList | null | undefined;
   replicas?: number | undefined;
   createdAt?: string | undefined;
@@ -331,7 +338,8 @@ export const changeMysqlPassword: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<ChangeMysqlPasswordRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<ChangeMysqlPasswordResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -347,7 +355,8 @@ export const changeMysqlStatus: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<ChangeMysqlStatusRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<ChangeMysqlStatusResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -363,7 +372,8 @@ export const createMysql: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<CreateMysqlRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<CreateMysqlResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -379,7 +389,8 @@ export const deleteMysql: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<DeleteMysqlRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<DeleteMysqlResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -395,7 +406,8 @@ export const deployMysql: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<DeployMysqlRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<DeployMysqlResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -411,7 +423,8 @@ export const getMysql: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<GetMysqlRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<GetMysqlResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownDokployError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -427,7 +440,8 @@ export const moveMysql: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<MoveMysqlRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<MoveMysqlResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -443,7 +457,8 @@ export const readMysqlLogs: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c1, 0) as any as S.Schema<ReadMysqlLogsRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<ReadMysqlLogsResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownDokployError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -459,7 +474,8 @@ export const rebuildMysql: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<RebuildMysqlRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<RebuildMysqlResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -475,7 +491,8 @@ export const reloadMysql: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c3, 0) as any as S.Schema<ReloadMysqlRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<ReloadMysqlResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -491,7 +508,8 @@ export const saveMysqlEnvironment: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<SaveMysqlEnvironmentRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<SaveMysqlEnvironmentResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -507,7 +525,8 @@ export const saveMysqlExternalPort: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<SaveMysqlExternalPortRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<SaveMysqlExternalPortResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -523,7 +542,8 @@ export const searchMysql: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<SearchMysqlRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<SearchMysqlResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownDokployError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -539,7 +559,8 @@ export const startMysql: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<StartMysqlRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<StartMysqlResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -555,7 +576,8 @@ export const stopMysql: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<StopMysqlRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<StopMysqlResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -569,9 +591,10 @@ export const updateMysql: API.OperationMethod<
   UpdateMysqlError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(309, __c9, 21) as any as S.Schema<UpdateMysqlRequest>,
+  input: __S(310, __c9, 22) as any as S.Schema<UpdateMysqlRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<UpdateMysqlResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -813,14 +836,21 @@ function __c9(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
+          Name: S.optional(S.String),
+          Options: S.optional(__S(301, __c9, 13)),
+        }),
+      ).annotate({ identifier: "UpdateMysqlRequestLogDriverSwarm" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
           Name: S.String,
           Soft: S.Number,
           Hard: S.Number,
         }),
       ).annotate({ identifier: "UpdateMysqlRequestUlimitsSwarmItem" });
-    case 20:
-      return S.Array(__S(307, __c9, 19));
     case 21:
+      return S.Array(__S(308, __c9, 20));
+    case 22:
       return S.suspend(() =>
         S.Struct({
           mysqlId: S.String,
@@ -839,6 +869,7 @@ function __c9(j: number): any {
           memoryLimit: S.optional(S.NullOr(S.String)),
           cpuReservation: S.optional(S.NullOr(S.String)),
           cpuLimit: S.optional(S.NullOr(S.String)),
+          shmSize: S.optional(S.NullOr(S.String)),
           externalPort: S.optional(S.NullOr(S.Number)),
           applicationStatus: S.optional(S.String),
           healthCheckSwarm: S.optional(S.NullOr(__S(289, __c9, 1))),
@@ -851,7 +882,8 @@ function __c9(j: number): any {
           networkSwarm: S.optional(S.NullOr(__S(303, __c9, 15))),
           stopGracePeriodSwarm: S.optional(S.NullOr(S.Number)),
           endpointSpecSwarm: S.optional(S.NullOr(__S(306, __c9, 18))),
-          ulimitsSwarm: S.optional(S.NullOr(__S(308, __c9, 20))),
+          logDriverSwarm: S.optional(S.NullOr(__S(307, __c9, 19))),
+          ulimitsSwarm: S.optional(S.NullOr(__S(309, __c9, 21))),
           replicas: S.optional(S.Number),
           createdAt: S.optional(S.String),
           networkIds: S.optional(S.NullOr(__S(288, __c9, 0))),

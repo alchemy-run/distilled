@@ -23,6 +23,33 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "textract:TagResource": "Tags" },
     },
   },
+  createBlueprint: {
+    iam: {
+      actions: ["textract:CreateBlueprint", "textract:TagResource"],
+      resources: {
+        "textract:CreateBlueprint": [
+          "arn:${Partition}:textract:${Region}:${Account}:blueprint/${BlueprintId}",
+        ],
+      },
+      conditional: { "textract:TagResource": "Tags" },
+    },
+  },
+  createBlueprintVersion: {
+    iam: {
+      actions: ["textract:CreateBlueprintVersion"],
+      resources: {
+        "textract:CreateBlueprintVersion": [
+          "arn:${Partition}:textract:${Region}:${Account}:blueprint/${BlueprintId}",
+        ],
+      },
+    },
+  },
+  createProject: {
+    iam: {
+      actions: ["textract:CreateProject", "textract:TagResource"],
+      conditional: { "textract:TagResource": "Tags" },
+    },
+  },
   deleteAdapter: {
     iam: {
       actions: ["textract:DeleteAdapter"],
@@ -39,6 +66,26 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "textract:DeleteAdapterVersion": [
           "arn:${Partition}:textract:${Region}:${Account}:/adapters/${AdapterId}/versions/${AdapterVersion}",
+        ],
+      },
+    },
+  },
+  deleteBlueprint: {
+    iam: {
+      actions: ["textract:DeleteBlueprint"],
+      resources: {
+        "textract:DeleteBlueprint": [
+          "arn:${Partition}:textract:${Region}:${Account}:blueprint/${BlueprintId}",
+        ],
+      },
+    },
+  },
+  deleteProject: {
+    iam: {
+      actions: ["textract:DeleteProject"],
+      resources: {
+        "textract:DeleteProject": [
+          "arn:${Partition}:textract:${Region}:${Account}:project/${ProjectId}",
         ],
       },
     },
@@ -64,19 +111,57 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  getBlueprint: {
+    iam: {
+      actions: ["textract:GetBlueprint"],
+      resources: {
+        "textract:GetBlueprint": [
+          "arn:${Partition}:textract:${Region}:${Account}:blueprint/${BlueprintId}",
+        ],
+      },
+    },
+  },
   getDocumentAnalysis: { iam: { actions: ["textract:GetDocumentAnalysis"] } },
+  getDocumentInsights: {
+    iam: {
+      actions: ["textract:GetDocumentInsights"],
+      resources: {
+        "textract:GetDocumentInsights": [
+          "arn:${Partition}:textract:${Region}:${Account}:job/${JobId}",
+        ],
+      },
+    },
+  },
   getDocumentTextDetection: { iam: { actions: ["textract:GetDocumentTextDetection"] } },
   getExpenseAnalysis: { iam: { actions: ["textract:GetExpenseAnalysis"] } },
   getLendingAnalysis: { iam: { actions: ["textract:GetLendingAnalysis"] } },
   getLendingAnalysisSummary: { iam: { actions: ["textract:GetLendingAnalysisSummary"] } },
+  getProject: {
+    iam: {
+      actions: ["textract:GetProject"],
+      resources: {
+        "textract:GetProject": [
+          "arn:${Partition}:textract:${Region}:${Account}:project/${ProjectId}",
+        ],
+      },
+    },
+  },
   listAdapterVersions: { iam: { actions: ["textract:ListAdapterVersions"] } },
   listAdapters: { iam: { actions: ["textract:ListAdapters"] } },
+  listBlueprints: { iam: { actions: ["textract:ListBlueprints"] } },
+  listProjects: { iam: { actions: ["textract:ListProjects"] } },
   listTagsForResource: { iam: { actions: ["textract:ListTagsForResource"] } },
   startDocumentAnalysis: {
     iam: {
       actions: ["iam:PassRole", "textract:StartDocumentAnalysis"],
       resources: { "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"] },
       conditional: { "iam:PassRole": "NotificationChannel.RoleArn" },
+    },
+  },
+  startDocumentInsights: {
+    iam: {
+      actions: ["textract:StartDocumentInsights", "textract:TagResource"],
+      conditional: { "textract:TagResource": "Tags" },
     },
   },
   startDocumentTextDetection: {
@@ -112,4 +197,15 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  updateBlueprint: {
+    iam: {
+      actions: ["textract:UpdateBlueprint"],
+      resources: {
+        "textract:UpdateBlueprint": [
+          "arn:${Partition}:textract:${Region}:${Account}:blueprint/${BlueprintId}",
+        ],
+      },
+    },
+  },
+  updateProject: { iam: { actions: ["textract:UpdateProject"] } },
 };

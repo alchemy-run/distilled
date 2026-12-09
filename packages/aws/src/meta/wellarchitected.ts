@@ -23,6 +23,12 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  createAgentBasicProfile: {
+    iam: {
+      actions: ["wellarchitected:CreateAgentBasicProfile", "wellarchitected:TagResource"],
+      conditional: { "wellarchitected:TagResource": "tags" },
+    },
+  },
   createAgentContext: {
     iam: {
       actions: ["wellarchitected:CreateAgentContext"],
@@ -42,6 +48,15 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         ],
       },
     },
+  },
+  createAgentOrganizationalProfile: {
+    iam: {
+      actions: ["wellarchitected:CreateAgentOrganizationalProfile", "wellarchitected:TagResource"],
+      conditional: { "wellarchitected:TagResource": "tags" },
+    },
+  },
+  createAgentOrganizationalReport: {
+    iam: { actions: ["wellarchitected:CreateAgentOrganizationalReport"] },
   },
   createAgentProfile: {
     iam: {
@@ -173,12 +188,35 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  deleteAgentOrganizationalReport: {
+    iam: { actions: ["wellarchitected:DeleteAgentOrganizationalReport"] },
+  },
   deleteAgentProfile: {
     iam: {
       actions: ["wellarchitected:DeleteAgentProfile"],
       resources: {
         "wellarchitected:DeleteAgentProfile": [
           "arn:${Partition}:wellarchitected:${Region}:${Account}:agent-profile/${ProfileName}",
+        ],
+      },
+    },
+  },
+  deleteAgentProfilePolicy: {
+    iam: {
+      actions: ["wellarchitected:DeleteAgentProfilePolicy"],
+      resources: {
+        "wellarchitected:DeleteAgentProfilePolicy": [
+          "arn:${Partition}:wellarchitected:${Region}:${Account}:agent-profile/${ProfileName}",
+        ],
+      },
+    },
+  },
+  deleteAgentRecommendationPolicy: {
+    iam: {
+      actions: ["wellarchitected:DeleteAgentRecommendationPolicy"],
+      resources: {
+        "wellarchitected:DeleteAgentRecommendationPolicy": [
+          "arn:${Partition}:wellarchitected:${Region}:${Account}:agent-recommendation/${ResourceId}",
         ],
       },
     },
@@ -313,11 +351,28 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  getAgentOrganizationalReport: {
+    iam: { actions: ["wellarchitected:GetAgentOrganizationalReport"] },
+  },
+  getAgentOrganizationalReportData: {
+    iam: { actions: ["wellarchitected:GetAgentOrganizationalReportData"] },
+  },
+  getAgentPreferences: { iam: { actions: ["wellarchitected:GetAgentPreferences"] } },
   getAgentProfile: {
     iam: {
       actions: ["wellarchitected:GetAgentProfile"],
       resources: {
         "wellarchitected:GetAgentProfile": [
+          "arn:${Partition}:wellarchitected:${Region}:${Account}:agent-profile/${ProfileName}",
+        ],
+      },
+    },
+  },
+  getAgentProfilePolicy: {
+    iam: {
+      actions: ["wellarchitected:GetAgentProfilePolicy"],
+      resources: {
+        "wellarchitected:GetAgentProfilePolicy": [
           "arn:${Partition}:wellarchitected:${Region}:${Account}:agent-profile/${ProfileName}",
         ],
       },
@@ -339,6 +394,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "wellarchitected:GetAgentRecommendationGeneration": [
           "arn:${Partition}:wellarchitected:${Region}:${Account}:agent-profile/${ProfileName}",
+        ],
+      },
+    },
+  },
+  getAgentRecommendationPolicy: {
+    iam: {
+      actions: ["wellarchitected:GetAgentRecommendationPolicy"],
+      resources: {
+        "wellarchitected:GetAgentRecommendationPolicy": [
+          "arn:${Partition}:wellarchitected:${Region}:${Account}:agent-recommendation/${ResourceId}",
         ],
       },
     },
@@ -481,6 +546,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         ],
       },
     },
+  },
+  listAgentOrganizationalReports: {
+    iam: { actions: ["wellarchitected:ListAgentOrganizationalReports"] },
   },
   listAgentProfiles: { iam: { actions: ["wellarchitected:ListAgentProfiles"] } },
   listAgentRecommendationGenerations: {
@@ -631,6 +699,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   listWorkloads: { iam: { actions: ["wellarchitected:ListWorkloads"] } },
+  putAgentPreferences: { iam: { actions: ["wellarchitected:PutAgentPreferences"] } },
+  putAgentProfilePolicy: {
+    iam: {
+      actions: ["wellarchitected:PutAgentProfilePolicy"],
+      resources: {
+        "wellarchitected:PutAgentProfilePolicy": [
+          "arn:${Partition}:wellarchitected:${Region}:${Account}:agent-profile/${ProfileName}",
+        ],
+      },
+    },
+  },
   putAgentRecommendationFeedback: {
     iam: {
       actions: ["wellarchitected:PutAgentRecommendationFeedback"],
@@ -640,6 +719,19 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         ],
       },
     },
+  },
+  putAgentRecommendationPolicy: {
+    iam: {
+      actions: ["wellarchitected:PutAgentRecommendationPolicy"],
+      resources: {
+        "wellarchitected:PutAgentRecommendationPolicy": [
+          "arn:${Partition}:wellarchitected:${Region}:${Account}:agent-recommendation/${ResourceId}",
+        ],
+      },
+    },
+  },
+  sendAgentOrganizationalReportDataToS3: {
+    iam: { actions: ["wellarchitected:SendAgentOrganizationalReportDataToS3"] },
   },
   startAgentRecommendationGeneration: {
     iam: {
@@ -668,6 +760,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["wellarchitected:UpdateAgentGoal"],
       resources: {
         "wellarchitected:UpdateAgentGoal": [
+          "arn:${Partition}:wellarchitected:${Region}:${Account}:agent-profile/${ProfileName}",
+        ],
+      },
+    },
+  },
+  updateAgentOrganizationalProfile: {
+    iam: {
+      actions: ["wellarchitected:UpdateAgentOrganizationalProfile"],
+      resources: {
+        "wellarchitected:UpdateAgentOrganizationalProfile": [
           "arn:${Partition}:wellarchitected:${Region}:${Account}:agent-profile/${ProfileName}",
         ],
       },

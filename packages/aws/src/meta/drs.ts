@@ -357,12 +357,13 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   startFailbackLaunch: {
     iam: {
-      actions: ["drs:StartFailbackLaunch"],
+      actions: ["drs:StartFailbackLaunch", "drs:TagResource"],
       resources: {
         "drs:StartFailbackLaunch": [
           "arn:${Partition}:drs:${Region}:${Account}:recovery-instance/${RecoveryInstanceID}",
         ],
       },
+      conditional: { "drs:TagResource": "tags" },
     },
   },
   startRecovery: {

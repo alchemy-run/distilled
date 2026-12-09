@@ -3,6 +3,26 @@ import type { OperationMeta } from "@distilled.cloud/core/api";
 
 /** What each operation needs, as data: no SDK code is loaded with it. */
 export const operations: { readonly [operation: string]: OperationMeta } = {
+  createDataSubscription: {
+    iam: {
+      actions: ["aws-marketplace:CreateDataSubscription"],
+      resources: {
+        "aws-marketplace:CreateDataSubscription": [
+          "arn:${Partition}:aws-marketplace::${Account}:${Catalog}/ReportingData/${FactTable}/DataSubscription/${DataSubscriptionId}",
+        ],
+      },
+    },
+  },
+  deleteDataSubscription: {
+    iam: {
+      actions: ["aws-marketplace:DeleteDataSubscription"],
+      resources: {
+        "aws-marketplace:DeleteDataSubscription": [
+          "arn:${Partition}:aws-marketplace::${Account}:${Catalog}/ReportingData/${FactTable}/DataSubscription/${DataSubscriptionId}",
+        ],
+      },
+    },
+  },
   getBuyerDashboard: {
     iam: {
       actions: ["aws-marketplace:GetBuyerDashboard"],
@@ -13,4 +33,21 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  getDataSubscription: {
+    iam: {
+      actions: ["aws-marketplace:GetDataSubscription", "aws-marketplace:GetSellerReportingData"],
+      resources: {
+        "aws-marketplace:GetDataSubscription": [
+          "arn:${Partition}:aws-marketplace::${Account}:${Catalog}/ReportingData/${FactTable}/DataSubscription/${DataSubscriptionId}",
+        ],
+        "aws-marketplace:GetSellerReportingData": [
+          "arn:${Partition}:aws-marketplace::${Account}:${Catalog}/ReportingData/${FactTable}/Dataset/${DatasetName}",
+        ],
+      },
+    },
+  },
+  listDataSubscriptions: { iam: { actions: ["aws-marketplace:ListDataSubscriptions"] } },
+  listTagsForResource: { iam: { actions: ["aws-marketplace:ListTagsForResource"] } },
+  tagResource: { iam: { actions: ["aws-marketplace:TagResource"] } },
+  untagResource: { iam: { actions: ["aws-marketplace:UntagResource"] } },
 };

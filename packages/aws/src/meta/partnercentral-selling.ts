@@ -33,6 +33,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  createCustomerAccount: {
+    iam: {
+      actions: ["partnercentral:CreateCustomerAccount"],
+      resources: {
+        "partnercentral:CreateCustomerAccount": [
+          "arn:${Partition}:partnercentral:${Region}:${Account}:catalog/${Catalog}/customer-account/${Identifier}",
+        ],
+      },
+    },
+  },
   createEngagement: {
     iam: {
       actions: ["partnercentral:CreateEngagement"],
@@ -122,6 +132,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "partnercentral:TagResource": "Tags" },
     },
   },
+  deleteCustomerAccount: {
+    iam: {
+      actions: ["partnercentral:DeleteCustomerAccount"],
+      resources: {
+        "partnercentral:DeleteCustomerAccount": [
+          "arn:${Partition}:partnercentral:${Region}:${Account}:catalog/${Catalog}/customer-account/${Identifier}",
+        ],
+      },
+    },
+  },
   deleteResourceSnapshotJob: {
     iam: {
       actions: ["partnercentral:DeleteResourceSnapshotJob"],
@@ -152,6 +172,39 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  getCustomerAccount: {
+    iam: {
+      actions: ["partnercentral:GetCustomerAccount"],
+      resources: {
+        "partnercentral:GetCustomerAccount": [
+          "arn:${Partition}:partnercentral:${Region}:${Account}:catalog/${Catalog}/customer-account/${Identifier}",
+        ],
+      },
+    },
+  },
+  getCustomerAccountBulkJob: {
+    iam: {
+      actions: ["partnercentral:GetCustomerAccountBulkJob"],
+      resources: {
+        "partnercentral:GetCustomerAccountBulkJob": [
+          "arn:${Partition}:partnercentral:${Region}:${Account}:catalog/${Catalog}/customer-account-bulk-job/${Identifier}",
+        ],
+      },
+    },
+  },
+  getCustomerAccountBulkJobReportUrl: {
+    iam: {
+      actions: ["partnercentral:GetCustomerAccountBulkJobReportUrl"],
+      resources: {
+        "partnercentral:GetCustomerAccountBulkJobReportUrl": [
+          "arn:${Partition}:partnercentral:${Region}:${Account}:catalog/${Catalog}/customer-account-bulk-job/${Identifier}",
+        ],
+      },
+    },
+  },
+  getCustomerAccountStatistics: {
+    iam: { actions: ["partnercentral:GetCustomerAccountStatistics"] },
+  },
   getEngagement: {
     iam: {
       actions: ["partnercentral:GetEngagement"],
@@ -178,6 +231,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "partnercentral:GetOpportunity": [
           "arn:${Partition}:partnercentral:${Region}:${Account}:catalog/${Catalog}/opportunity/${Identifier}",
+        ],
+      },
+    },
+  },
+  getOpportunityBulkJobReportUrl: {
+    iam: {
+      actions: ["partnercentral:GetOpportunityBulkJobReportUrl"],
+      resources: {
+        "partnercentral:GetOpportunityBulkJobReportUrl": [
+          "arn:${Partition}:partnercentral:${Region}:${Account}:catalog/${Catalog}/opportunity-bulk-job/${Identifier}",
         ],
       },
     },
@@ -213,12 +276,24 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   getSellingSystemSettings: { iam: { actions: ["partnercentral:GetSellingSystemSettings"] } },
+  listCustomerAccountBulkJobResults: {
+    iam: {
+      actions: ["partnercentral:ListCustomerAccountBulkJobResults"],
+      resources: {
+        "partnercentral:ListCustomerAccountBulkJobResults": [
+          "arn:${Partition}:partnercentral:${Region}:${Account}:catalog/${Catalog}/customer-account-bulk-job/${Identifier}",
+        ],
+      },
+    },
+  },
+  listCustomerAccountBulkJobs: { iam: { actions: ["partnercentral:ListCustomerAccountBulkJobs"] } },
   listEngagementByAcceptingInvitationTasks: {
     iam: { actions: ["partnercentral:ListEngagementByAcceptingInvitationTasks"] },
   },
   listEngagementFromOpportunityTasks: {
     iam: { actions: ["partnercentral:ListEngagementFromOpportunityTasks"] },
   },
+  listEngagementGroups: { iam: { actions: ["partnercentral:ListEngagementGroups"] } },
   listEngagementInvitations: { iam: { actions: ["partnercentral:ListEngagementInvitations"] } },
   listEngagementMembers: {
     iam: {
@@ -242,6 +317,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   listEngagements: { iam: { actions: ["partnercentral:ListEngagements"] } },
   listOpportunities: { iam: { actions: ["partnercentral:ListOpportunities"] } },
+  listOpportunityBulkJobResults: {
+    iam: {
+      actions: ["partnercentral:ListOpportunityBulkJobResults"],
+      resources: {
+        "partnercentral:ListOpportunityBulkJobResults": [
+          "arn:${Partition}:partnercentral:${Region}:${Account}:catalog/${Catalog}/opportunity-bulk-job/${Identifier}",
+        ],
+      },
+    },
+  },
+  listOpportunityBulkJobs: { iam: { actions: ["partnercentral:ListOpportunityBulkJobs"] } },
   listOpportunityFromEngagementTasks: {
     iam: { actions: ["partnercentral:ListOpportunityFromEngagementTasks"] },
   },
@@ -278,6 +364,10 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  searchCustomerAccounts: { iam: { actions: ["partnercentral:SearchCustomerAccounts"] } },
+  searchEngagements: { iam: { actions: ["partnercentral:SearchEngagements"] } },
+  searchOpportunities: { iam: { actions: ["partnercentral:SearchOpportunities"] } },
+  startCustomerAccountBulkJob: { iam: { actions: ["partnercentral:StartCustomerAccountBulkJob"] } },
   startEngagementByAcceptingInvitationTask: {
     iam: {
       actions: [
@@ -362,9 +452,11 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "partnercentral:TagResource": "Tags" },
     },
   },
+  startOpportunityBulkJob: { iam: { actions: ["partnercentral:StartOpportunityBulkJob"] } },
   startOpportunityFromEngagementTask: {
     iam: {
       actions: [
+        "partnercentral:CreateEngagementContext",
         "partnercentral:CreateOpportunity",
         "partnercentral:CreateResourceSnapshot",
         "partnercentral:CreateResourceSnapshotJob",
@@ -375,6 +467,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "partnercentral:TagResource",
       ],
       resources: {
+        "partnercentral:CreateEngagementContext": [
+          "arn:${Partition}:partnercentral:${Region}::catalog/${Catalog}/engagement/${Identifier}",
+        ],
         "partnercentral:CreateOpportunity": [
           "arn:${Partition}:partnercentral:${Region}:${Account}:catalog/${Catalog}/opportunity/${Identifier}",
         ],
@@ -442,6 +537,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   tagResource: { iam: { actions: ["partnercentral:TagResource"] } },
   untagResource: { iam: { actions: ["partnercentral:UntagResource"] } },
+  updateCustomerAccount: {
+    iam: {
+      actions: ["partnercentral:UpdateCustomerAccount"],
+      resources: {
+        "partnercentral:UpdateCustomerAccount": [
+          "arn:${Partition}:partnercentral:${Region}:${Account}:catalog/${Catalog}/customer-account/${Identifier}",
+        ],
+      },
+    },
+  },
   updateEngagementContext: {
     iam: {
       actions: ["partnercentral:GetEngagement", "partnercentral:UpdateEngagementContext"],

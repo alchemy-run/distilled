@@ -33,6 +33,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  batchGetIntentForProfile: {
+    iam: {
+      actions: ["profile:BatchGetIntentForProfile"],
+      resources: {
+        "profile:BatchGetIntentForProfile": [
+          "arn:${Partition}:profile:${Region}:${Account}:domains/${DomainName}/intents/${IntentDomain}",
+        ],
+      },
+    },
+  },
   batchGetProfile: {
     iam: {
       actions: ["profile:BatchGetProfile"],
@@ -74,6 +84,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         ],
       },
       conditional: { "profile:TagResource": "Tags" },
+    },
+  },
+  createDomainReplicaDefinition: {
+    iam: {
+      actions: ["profile:CreateDomainReplicaDefinition"],
+      resources: {
+        "profile:CreateDomainReplicaDefinition": [
+          "arn:${Partition}:profile:${Region}:${Account}:domains/${DomainName}",
+        ],
+      },
     },
   },
   createEventStream: {
@@ -266,6 +286,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  deleteIntentDefinition: {
+    iam: {
+      actions: ["profile:DeleteIntentDefinition"],
+      resources: {
+        "profile:DeleteIntentDefinition": [
+          "arn:${Partition}:profile:${Region}:${Account}:domains/${DomainName}/intents/${IntentDomain}",
+        ],
+      },
+    },
+  },
   deleteProfile: {
     iam: {
       actions: ["profile:DeleteProfile"],
@@ -447,6 +477,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  getDomainReplicaDefinition: {
+    iam: {
+      actions: ["profile:GetDomainReplicaDefinition"],
+      resources: {
+        "profile:GetDomainReplicaDefinition": [
+          "arn:${Partition}:profile:${Region}:${Account}:domains/${DomainName}",
+        ],
+      },
+    },
+  },
   getEventStream: {
     iam: {
       actions: ["profile:GetEventStream"],
@@ -483,6 +523,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "profile:GetIntegration": [
           "arn:${Partition}:profile:${Region}:${Account}:domains/${DomainName}/integrations/${Uri}",
+        ],
+      },
+    },
+  },
+  getIntentDefinition: {
+    iam: {
+      actions: ["profile:GetIntentDefinition"],
+      resources: {
+        "profile:GetIntentDefinition": [
+          "arn:${Partition}:profile:${Region}:${Account}:domains/${DomainName}/intents/${IntentDomain}",
         ],
       },
     },
@@ -721,6 +771,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  listDomainReplicaDefinitions: {
+    iam: {
+      actions: ["profile:ListDomainReplicaDefinitions"],
+      resources: {
+        "profile:ListDomainReplicaDefinitions": [
+          "arn:${Partition}:profile:${Region}:${Account}:domains/${DomainName}",
+        ],
+      },
+    },
+  },
   listDomains: { iam: { actions: ["profile:ListDomains"] } },
   listEventStreams: {
     iam: {
@@ -762,6 +822,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  listIntentTypes: { iam: { actions: ["profile:ListIntentTypes"] } },
   listObjectTypeAttributeValues: {
     iam: {
       actions: ["profile:ListObjectTypeAttributeValues"],
@@ -938,6 +999,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "profile:TagResource": "Tags" },
     },
   },
+  putIntentDefinition: {
+    iam: {
+      actions: ["profile:PutIntentDefinition", "profile:TagResource"],
+      resources: {
+        "profile:PutIntentDefinition": [
+          "arn:${Partition}:profile:${Region}:${Account}:domains/${DomainName}/intents/${IntentDomain}",
+        ],
+      },
+      conditional: { "profile:TagResource": "Tags" },
+    },
+  },
   putProfileObject: {
     iam: {
       actions: ["profile:PutProfileObject"],
@@ -1048,6 +1120,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "profile:UpdateDomainLayout": [
           "arn:${Partition}:profile:${Region}:${Account}:domains/${DomainName}/layouts/${LayoutDefinitionName}",
+        ],
+      },
+    },
+  },
+  updateDomainReplicaDefinition: {
+    iam: {
+      actions: ["profile:UpdateDomainReplicaDefinition"],
+      resources: {
+        "profile:UpdateDomainReplicaDefinition": [
+          "arn:${Partition}:profile:${Region}:${Account}:domains/${DomainName}",
         ],
       },
     },

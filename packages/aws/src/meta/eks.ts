@@ -135,12 +135,20 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   createPodIdentityAssociation: {
     iam: {
-      actions: ["eks:CreatePodIdentityAssociation", "iam:PassRole", "eks:TagResource"],
+      actions: [
+        "eks:CreatePodIdentityAssociation",
+        "iam:PassRole",
+        "iam:PassWorkloadIdentityTemplate",
+        "eks:TagResource",
+      ],
       resources: {
         "eks:CreatePodIdentityAssociation": [
           "arn:${Partition}:eks:${Region}:${Account}:cluster/${ClusterName}",
         ],
         "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
+        "iam:PassWorkloadIdentityTemplate": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-template/${WorkloadIdentityTemplateName}",
+        ],
       },
       conditional: { "eks:TagResource": "tags" },
     },
@@ -578,9 +586,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   updatePodIdentityAssociation: {
     iam: {
-      actions: ["iam:PassRole", "eks:UpdatePodIdentityAssociation"],
+      actions: [
+        "iam:PassRole",
+        "iam:PassWorkloadIdentityTemplate",
+        "eks:UpdatePodIdentityAssociation",
+      ],
       resources: {
         "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
+        "iam:PassWorkloadIdentityTemplate": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-template/${WorkloadIdentityTemplateName}",
+        ],
         "eks:UpdatePodIdentityAssociation": [
           "arn:${Partition}:eks:${Region}:${Account}:podidentityassociation/${ClusterName}/${UUID}",
         ],

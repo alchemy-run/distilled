@@ -50,14 +50,12 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   addApplicationReferenceDataSource: {
     iam: {
-      actions: ["kinesisanalytics:AddApplicationReferenceDataSource", "iam:PassRole"],
+      actions: ["kinesisanalytics:AddApplicationReferenceDataSource"],
       resources: {
         "kinesisanalytics:AddApplicationReferenceDataSource": [
           "arn:${Partition}:kinesisanalytics:${Region}:${Account}:application/${ApplicationName}",
         ],
-        "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
       },
-      conditional: { "iam:PassRole": "a role the request names" },
     },
   },
   createApplication: {
@@ -67,12 +65,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "iam:PassRole",
         "kinesisanalytics:TagResource",
       ],
-      resources: {
-        "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
-        "kinesisanalytics:TagResource": [
-          "arn:${Partition}:kinesisanalytics:${Region}:${Account}:application/${ApplicationName}",
-        ],
-      },
+      resources: { "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"] },
       conditional: {
         "iam:PassRole": "a role the request names",
         "kinesisanalytics:TagResource": "Tags",
@@ -147,16 +140,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   listApplications: { iam: { actions: ["kinesisanalytics:ListApplications"] } },
-  listTagsForResource: {
-    iam: {
-      actions: ["kinesisanalytics:ListTagsForResource"],
-      resources: {
-        "kinesisanalytics:ListTagsForResource": [
-          "arn:${Partition}:kinesisanalytics:${Region}:${Account}:application/${ApplicationName}",
-        ],
-      },
-    },
-  },
+  listTagsForResource: { iam: { actions: ["kinesisanalytics:ListTagsForResource"] } },
   startApplication: {
     iam: {
       actions: ["kinesisanalytics:StartApplication"],
@@ -177,26 +161,8 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
-  tagResource: {
-    iam: {
-      actions: ["kinesisanalytics:TagResource"],
-      resources: {
-        "kinesisanalytics:TagResource": [
-          "arn:${Partition}:kinesisanalytics:${Region}:${Account}:application/${ApplicationName}",
-        ],
-      },
-    },
-  },
-  untagResource: {
-    iam: {
-      actions: ["kinesisanalytics:UntagResource"],
-      resources: {
-        "kinesisanalytics:UntagResource": [
-          "arn:${Partition}:kinesisanalytics:${Region}:${Account}:application/${ApplicationName}",
-        ],
-      },
-    },
-  },
+  tagResource: { iam: { actions: ["kinesisanalytics:TagResource"] } },
+  untagResource: { iam: { actions: ["kinesisanalytics:UntagResource"] } },
   updateApplication: {
     iam: {
       actions: ["iam:PassRole", "kinesisanalytics:UpdateApplication"],

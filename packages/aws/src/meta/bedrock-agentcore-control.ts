@@ -30,6 +30,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "bedrock-agentcore:CreateAgentRuntimeEndpoint",
         "bedrock-agentcore:PassCapacityProvider",
         "iam:PassRole",
+        "iam:PassWorkloadIdentityTemplate",
         "bedrock-agentcore:TagResource",
       ],
       resources: {
@@ -40,6 +41,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
           "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:capacity-provider/${CapacityProviderId}",
         ],
         "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
+        "iam:PassWorkloadIdentityTemplate": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-template/${WorkloadIdentityTemplateName}",
+        ],
       },
       conditional: { "bedrock-agentcore:TagResource": "tags" },
     },
@@ -154,11 +158,15 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: [
         "bedrock-agentcore:CreateGateway",
         "iam:PassRole",
+        "iam:PassWorkloadIdentityTemplate",
         "bedrock-agentcore:SynchronizeGatewayTargets",
         "bedrock-agentcore:TagResource",
       ],
       resources: {
         "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
+        "iam:PassWorkloadIdentityTemplate": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-template/${WorkloadIdentityTemplateName}",
+        ],
         "bedrock-agentcore:SynchronizeGatewayTargets": [
           "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:gateway/${GatewayId}",
         ],
@@ -206,6 +214,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     iam: {
       actions: [
         "bedrock-agentcore:CreateAgentRuntime",
+        "bedrock-agentcore:CreateAgentRuntimeEndpoint",
         "bedrock-agentcore:CreateHarness",
         "bedrock-agentcore:CreateMemory",
         "bedrock-agentcore:GetMemory",
@@ -213,6 +222,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "bedrock-agentcore:TagResource",
       ],
       resources: {
+        "bedrock-agentcore:CreateAgentRuntimeEndpoint": [
+          "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:runtime/${RuntimeId}",
+        ],
         "bedrock-agentcore:GetMemory": [
           "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:memory/${MemoryId}",
         ],
@@ -676,6 +688,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  getAgentInsightStore: {
+    iam: {
+      actions: ["bedrock-agentcore:GetAgentInsightStore"],
+      resources: {
+        "bedrock-agentcore:GetAgentInsightStore": [
+          "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:agent-insight-store/${AgentInsightStoreId}",
+        ],
+      },
+    },
+  },
   getAgentRuntime: {
     iam: {
       actions: ["bedrock-agentcore:GetAgentRuntime"],
@@ -1027,6 +1049,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  listAgentInsightStores: { iam: { actions: ["bedrock-agentcore:ListAgentInsightStores"] } },
   listAgentRuntimeEndpoints: { iam: { actions: ["bedrock-agentcore:ListAgentRuntimeEndpoints"] } },
   listAgentRuntimeVersions: { iam: { actions: ["bedrock-agentcore:ListAgentRuntimeVersions"] } },
   listAgentRuntimeVersionsByCapacityProvider: {
@@ -1240,6 +1263,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  rotatePaymentConnectorCredentials: {
+    iam: {
+      actions: ["bedrock-agentcore:RotatePaymentConnectorCredentials"],
+      resources: {
+        "bedrock-agentcore:RotatePaymentConnectorCredentials": [
+          "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:payment-manager/${PaymentManagerId}",
+        ],
+      },
+    },
+  },
   setTokenVaultCMK: {
     iam: {
       actions: ["bedrock-agentcore:SetTokenVaultCMK"],
@@ -1282,11 +1315,22 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   tagResource: { iam: { actions: ["bedrock-agentcore:TagResource"] } },
   untagResource: { iam: { actions: ["bedrock-agentcore:UntagResource"] } },
+  updateAgentInsightStore: {
+    iam: {
+      actions: ["bedrock-agentcore:UpdateAgentInsightStore"],
+      resources: {
+        "bedrock-agentcore:UpdateAgentInsightStore": [
+          "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:agent-insight-store/${AgentInsightStoreId}",
+        ],
+      },
+    },
+  },
   updateAgentRuntime: {
     iam: {
       actions: [
         "bedrock-agentcore:PassCapacityProvider",
         "iam:PassRole",
+        "iam:PassWorkloadIdentityTemplate",
         "bedrock-agentcore:UpdateAgentRuntime",
       ],
       resources: {
@@ -1294,6 +1338,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
           "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:capacity-provider/${CapacityProviderId}",
         ],
         "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
+        "iam:PassWorkloadIdentityTemplate": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-template/${WorkloadIdentityTemplateName}",
+        ],
         "bedrock-agentcore:UpdateAgentRuntime": [
           "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:runtime/${RuntimeId}",
         ],
@@ -1384,9 +1431,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   updateGateway: {
     iam: {
-      actions: ["iam:PassRole", "bedrock-agentcore:UpdateGateway"],
+      actions: [
+        "bedrock-agentcore:CreateGateway",
+        "iam:PassRole",
+        "iam:PassWorkloadIdentityTemplate",
+        "bedrock-agentcore:UpdateGateway",
+      ],
       resources: {
         "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
+        "iam:PassWorkloadIdentityTemplate": [
+          "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-template/${WorkloadIdentityTemplateName}",
+        ],
         "bedrock-agentcore:UpdateGateway": [
           "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:gateway/${GatewayId}",
         ],
@@ -1433,6 +1488,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     iam: {
       actions: [
         "bedrock-agentcore:CreateAgentRuntime",
+        "bedrock-agentcore:CreateAgentRuntimeEndpoint",
         "bedrock-agentcore:GetMemory",
         "iam:PassRole",
         "bedrock-agentcore:UpdateAgentRuntime",
@@ -1440,6 +1496,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "bedrock-agentcore:UpdateMemory",
       ],
       resources: {
+        "bedrock-agentcore:CreateAgentRuntimeEndpoint": [
+          "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:runtime/${RuntimeId}",
+        ],
         "bedrock-agentcore:GetMemory": [
           "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:memory/${MemoryId}",
         ],

@@ -3,6 +3,17 @@ import type { OperationMeta } from "@distilled.cloud/core/api";
 
 /** What each operation needs, as data: no SDK code is loaded with it. */
 export const operations: { readonly [operation: string]: OperationMeta } = {
+  addDBClusterToDBClusterGroup: {
+    iam: {
+      actions: ["rds:AddDBClusterToDBClusterGroup"],
+      resources: {
+        "rds:AddDBClusterToDBClusterGroup": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
+          "arn:${Partition}:rds:${Region}:${Account}:cluster-group:${DbClusterGroupResourceId}",
+        ],
+      },
+    },
+  },
   addRoleToDBCluster: {
     iam: {
       actions: ["rds:AddRoleToDBCluster", "iam:PassRole"],
@@ -147,6 +158,18 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "iam:PassRole": "a role the request names", "rds:AddTagsToResource": "Tags" },
     },
   },
+  createBranch: {
+    iam: {
+      actions: ["rds:AddTagsToResource", "rds:CreateBranch"],
+      resources: {
+        "rds:CreateBranch": [
+          "arn:${Partition}:rds:${Region}:${Account}:branch:${DbClusterResourceId}/${BranchResourceId}",
+          "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
+        ],
+      },
+      conditional: { "rds:AddTagsToResource": "Tags" },
+    },
+  },
   createCustomDBEngineVersion: {
     iam: {
       actions: ["rds:AddTagsToResource", "rds:CreateCustomDBEngineVersion"],
@@ -176,10 +199,18 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "rds:AddTagsToResource",
         "rds:CreateDBCluster",
         "rds:CreateDBInstance",
+        "rds:DisableVpcNetworking",
+        "rds:EnableInternetAccessGateway",
         "iam:PassRole",
       ],
       resources: {
         "rds:AddRoleToDBCluster": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
+        ],
+        "rds:DisableVpcNetworking": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
+        ],
+        "rds:EnableInternetAccessGateway": [
           "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
         ],
         "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
@@ -194,6 +225,36 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "rds:CreateDBClusterEndpoint": [
           "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
           "arn:${Partition}:rds:${Region}:${Account}:cluster-endpoint:${DbClusterEndpoint}",
+        ],
+      },
+      conditional: { "rds:AddTagsToResource": "Tags" },
+    },
+  },
+  createDBClusterGroup: {
+    iam: {
+      actions: [
+        "rds:AddTagsToResource",
+        "rds:CreateDBClusterGroup",
+        "rds:CreateDBClusterGroupAutomatedBackup",
+      ],
+      resources: {
+        "rds:CreateDBClusterGroup": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster-group:${DbClusterGroupResourceId}",
+        ],
+        "rds:CreateDBClusterGroupAutomatedBackup": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster-group-auto-backup:${DbClusterGroupAutomatedBackupId}",
+        ],
+      },
+      conditional: { "rds:AddTagsToResource": "Tags" },
+    },
+  },
+  createDBClusterGroupSnapshot: {
+    iam: {
+      actions: ["rds:AddTagsToResource", "rds:CreateDBClusterGroupSnapshot"],
+      resources: {
+        "rds:CreateDBClusterGroupSnapshot": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster-group:${DbClusterGroupResourceId}",
+          "arn:${Partition}:rds:${Region}:${Account}:cluster-group-snapshot:${DbClusterGroupSnapshotResourceId}",
         ],
       },
       conditional: { "rds:AddTagsToResource": "Tags" },
@@ -334,6 +395,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "rds:AddTagsToResource": "Tags" },
     },
   },
+  createDataGroup: {
+    iam: {
+      actions: ["rds:AddTagsToDataGroup", "rds:AddTagsToResource", "rds:CreateDataGroup"],
+      resources: {
+        "rds:CreateDataGroup": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
+        ],
+      },
+      conditional: { "rds:AddTagsToDataGroup": "Tags", "rds:AddTagsToResource": "Tags" },
+    },
+  },
   createEventSubscription: {
     iam: {
       actions: ["rds:AddTagsToResource", "rds:CreateEventSubscription"],
@@ -426,6 +498,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  deleteBranch: {
+    iam: {
+      actions: ["rds:DeleteBranch"],
+      resources: {
+        "rds:DeleteBranch": [
+          "arn:${Partition}:rds:${Region}:${Account}:branch:${DbClusterResourceId}/${BranchResourceId}",
+          "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
+        ],
+      },
+    },
+  },
   deleteCustomDBEngineVersion: {
     iam: {
       actions: ["rds:DeleteCustomDBEngineVersion"],
@@ -473,6 +556,39 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "rds:DeleteDBClusterEndpoint": [
           "arn:${Partition}:rds:${Region}:${Account}:cluster-endpoint:${DbClusterEndpoint}",
+        ],
+      },
+    },
+  },
+  deleteDBClusterGroup: {
+    iam: {
+      actions: ["rds:DeleteDBClusterGroup", "rds:DeleteDBClusterGroupAutomatedBackup"],
+      resources: {
+        "rds:DeleteDBClusterGroup": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster-group:${DbClusterGroupResourceId}",
+        ],
+        "rds:DeleteDBClusterGroupAutomatedBackup": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster-group-auto-backup:${DbClusterGroupAutomatedBackupId}",
+        ],
+      },
+    },
+  },
+  deleteDBClusterGroupAutomatedBackup: {
+    iam: {
+      actions: ["rds:DeleteDBClusterGroupAutomatedBackup"],
+      resources: {
+        "rds:DeleteDBClusterGroupAutomatedBackup": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster-group-auto-backup:${DbClusterGroupAutomatedBackupId}",
+        ],
+      },
+    },
+  },
+  deleteDBClusterGroupSnapshot: {
+    iam: {
+      actions: ["rds:DeleteDBClusterGroupSnapshot"],
+      resources: {
+        "rds:DeleteDBClusterGroupSnapshot": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster-group-snapshot:${DbClusterGroupSnapshotResourceId}",
         ],
       },
     },
@@ -596,6 +712,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  deleteDataGroup: {
+    iam: {
+      actions: ["rds:DeleteDataGroup"],
+      resources: {
+        "rds:DeleteDataGroup": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
+        ],
+      },
+    },
+  },
   deleteEventSubscription: {
     iam: {
       actions: ["rds:DeleteEventSubscription"],
@@ -666,6 +792,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   describeAccountAttributes: { iam: { actions: ["rds:DescribeAccountAttributes"] } },
   describeBlueGreenDeployments: { iam: { actions: ["rds:DescribeBlueGreenDeployments"] } },
+  describeBranches: { iam: { actions: ["rds:DescribeBranches"] } },
   describeCertificates: { iam: { actions: ["rds:DescribeCertificates"] } },
   describeDBCapacityReservations: { iam: { actions: ["rds:DescribeDBCapacityReservations"] } },
   describeDBClusterAutomatedBackups: {
@@ -682,6 +809,14 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   describeDBClusterEndpoints: { iam: { actions: ["rds:DescribeDBClusterEndpoints"] } },
+  describeDBClusterGroupAutomatedBackupMembers: {
+    iam: { actions: ["rds:DescribeDBClusterGroupAutomatedBackupMembers"] },
+  },
+  describeDBClusterGroupAutomatedBackups: {
+    iam: { actions: ["rds:DescribeDBClusterGroupAutomatedBackups"] },
+  },
+  describeDBClusterGroupSnapshots: { iam: { actions: ["rds:DescribeDBClusterGroupSnapshots"] } },
+  describeDBClusterGroups: { iam: { actions: ["rds:DescribeDBClusterGroups"] } },
   describeDBClusterParameterGroups: { iam: { actions: ["rds:DescribeDBClusterParameterGroups"] } },
   describeDBClusterParameters: {
     iam: {
@@ -698,6 +833,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["rds:DescribeDBClusterSnapshotAttributes"],
       resources: {
         "rds:DescribeDBClusterSnapshotAttributes": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster-snapshot:${ClusterSnapshotName}",
+        ],
+      },
+    },
+  },
+  describeDBClusterSnapshotDataGroups: {
+    iam: {
+      actions: ["rds:DescribeDBClusterSnapshotDataGroups"],
+      resources: {
+        "rds:DescribeDBClusterSnapshotDataGroups": [
           "arn:${Partition}:rds:${Region}:${Account}:cluster-snapshot:${ClusterSnapshotName}",
         ],
       },
@@ -773,6 +918,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   describeDBSnapshots: { iam: { actions: ["rds:DescribeDBSnapshots"] } },
   describeDBSubnetGroups: { iam: { actions: ["rds:DescribeDBSubnetGroups"] } },
+  describeDataGroupRestoreWindows: { iam: { actions: ["rds:DescribeDataGroupRestoreWindows"] } },
+  describeDataGroups: {
+    iam: {
+      actions: ["rds:DescribeDataGroups"],
+      resources: {
+        "rds:DescribeDataGroups": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
+        ],
+      },
+    },
+  },
   describeEngineDefaultClusterParameters: {
     iam: { actions: ["rds:DescribeEngineDefaultClusterParameters"] },
   },
@@ -893,8 +1049,22 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   modifyDBCluster: {
     iam: {
-      actions: ["rds:ModifyDBCluster", "rds:ModifyDBInstance", "iam:PassRole"],
-      resources: { "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"] },
+      actions: [
+        "rds:DisableInternetAccessGateway",
+        "rds:EnableVpcNetworking",
+        "rds:ModifyDBCluster",
+        "rds:ModifyDBInstance",
+        "iam:PassRole",
+      ],
+      resources: {
+        "rds:DisableInternetAccessGateway": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
+        ],
+        "rds:EnableVpcNetworking": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
+        ],
+        "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
+      },
       conditional: { "iam:PassRole": "DomainIAMRoleName" },
     },
   },
@@ -904,6 +1074,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "rds:ModifyDBClusterEndpoint": [
           "arn:${Partition}:rds:${Region}:${Account}:cluster-endpoint:${DbClusterEndpoint}",
+        ],
+      },
+    },
+  },
+  modifyDBClusterGroup: {
+    iam: {
+      actions: ["rds:ModifyDBClusterGroup"],
+      resources: {
+        "rds:ModifyDBClusterGroup": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster-group:${DbClusterGroupResourceId}",
         ],
       },
     },
@@ -930,8 +1110,19 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   modifyDBInstance: {
     iam: {
-      actions: ["rds:AddTagsToResource", "rds:ModifyDBInstance", "iam:PassRole"],
-      resources: { "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"] },
+      actions: [
+        "rds:AddTagsToResource",
+        "rds:CreateTenantDatabase",
+        "rds:ModifyDBInstance",
+        "iam:PassRole",
+      ],
+      resources: {
+        "rds:CreateTenantDatabase": [
+          "arn:${Partition}:rds:${Region}:${Account}:db:${DbInstanceName}",
+          "arn:${Partition}:rds:${Region}:${Account}:tenant-database:${TenantResourceId}",
+        ],
+        "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
+      },
       conditional: {
         "iam:PassRole": "MonitoringRoleArn",
         "rds:AddTagsToResource": "TagSpecifications",
@@ -1010,6 +1201,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  modifyDataGroup: {
+    iam: {
+      actions: ["rds:ModifyDataGroup"],
+      resources: {
+        "rds:ModifyDataGroup": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
+        ],
+      },
+    },
+  },
   modifyEventSubscription: {
     iam: {
       actions: ["rds:ModifyEventSubscription"],
@@ -1059,6 +1260,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "rds:ModifyTenantDatabase": [
           "arn:${Partition}:rds:${Region}:${Account}:db:${DbInstanceName}",
           "arn:${Partition}:rds:${Region}:${Account}:tenant-database:${TenantResourceId}",
+        ],
+      },
+    },
+  },
+  moveDataGroup: {
+    iam: {
+      actions: ["rds:MoveDataGroup"],
+      resources: {
+        "rds:MoveDataGroup": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
         ],
       },
     },
@@ -1125,6 +1336,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   registerDBProxyTargets: { iam: { actions: ["rds:RegisterDBProxyTargets"] } },
+  removeDBClusterFromDBClusterGroup: {
+    iam: {
+      actions: ["rds:RemoveDBClusterFromDBClusterGroup"],
+      resources: {
+        "rds:RemoveDBClusterFromDBClusterGroup": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
+          "arn:${Partition}:rds:${Region}:${Account}:cluster-group:${DbClusterGroupResourceId}",
+        ],
+      },
+    },
+  },
   removeFromGlobalCluster: {
     iam: {
       actions: ["rds:RemoveFromGlobalCluster"],
@@ -1218,6 +1440,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "rds:AddRoleToDBCluster",
         "rds:AddTagsToResource",
         "rds:CreateDBInstance",
+        "rds:DisableVpcNetworking",
+        "rds:EnableInternetAccessGateway",
+        "rds:EnableVpcNetworking",
         "iam:PassRole",
         "rds:RestoreDBClusterFromSnapshot",
       ],
@@ -1225,9 +1450,49 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "rds:AddRoleToDBCluster": [
           "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
         ],
+        "rds:DisableVpcNetworking": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
+        ],
+        "rds:EnableInternetAccessGateway": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
+        ],
+        "rds:EnableVpcNetworking": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
+        ],
         "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
       },
       conditional: { "iam:PassRole": "DomainIAMRoleName", "rds:AddTagsToResource": "Tags" },
+    },
+  },
+  restoreDBClusterGroupFromSnapshot: {
+    iam: {
+      actions: ["rds:RestoreDBClusterGroupFromSnapshot"],
+      resources: {
+        "rds:RestoreDBClusterGroupFromSnapshot": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster-group:${DbClusterGroupResourceId}",
+          "arn:${Partition}:rds:${Region}:${Account}:cluster-group-snapshot:${DbClusterGroupSnapshotResourceId}",
+        ],
+      },
+    },
+  },
+  restoreDBClusterGroupToPointInTime: {
+    iam: {
+      actions: [
+        "rds:AddTagsToResource",
+        "rds:CreateDBClusterGroupAutomatedBackup",
+        "rds:RestoreDBClusterGroupToPointInTime",
+        "rds:RestoreDBClusterToPointInTime",
+      ],
+      resources: {
+        "rds:CreateDBClusterGroupAutomatedBackup": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster-group-auto-backup:${DbClusterGroupAutomatedBackupId}",
+        ],
+        "rds:RestoreDBClusterGroupToPointInTime": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster-group:${DbClusterGroupResourceId}",
+          "arn:${Partition}:rds:${Region}:${Account}:cluster-group-auto-backup:${DbClusterGroupAutomatedBackupId}",
+        ],
+      },
+      conditional: { "rds:AddTagsToResource": "Tags" },
     },
   },
   restoreDBClusterToPointInTime: {
@@ -1236,11 +1501,23 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "rds:AddRoleToDBCluster",
         "rds:AddTagsToResource",
         "rds:CreateDBInstance",
+        "rds:DisableVpcNetworking",
+        "rds:EnableInternetAccessGateway",
+        "rds:EnableVpcNetworking",
         "iam:PassRole",
         "rds:RestoreDBClusterToPointInTime",
       ],
       resources: {
         "rds:AddRoleToDBCluster": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
+        ],
+        "rds:DisableVpcNetworking": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
+        ],
+        "rds:EnableInternetAccessGateway": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
+        ],
+        "rds:EnableVpcNetworking": [
           "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
         ],
         "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
@@ -1289,6 +1566,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
       },
       conditional: { "iam:PassRole": "DomainIAMRoleName", "rds:AddTagsToResource": "Tags" },
+    },
+  },
+  resyncIntegration: {
+    iam: {
+      actions: ["rds:ResyncIntegration"],
+      resources: {
+        "rds:ResyncIntegration": [
+          "arn:${Partition}:rds:${Region}:${Account}:integration:${IntegrationIdentifier}",
+        ],
+      },
     },
   },
   revokeDBSecurityGroupIngress: {

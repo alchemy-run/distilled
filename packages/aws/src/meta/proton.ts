@@ -105,11 +105,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   createRepository: {
     iam: {
-      actions: [
-        "proton:CreateRepository",
-        "codestar-connections:PassConnection",
-        "proton:TagResource",
-      ],
+      actions: ["proton:CreateRepository", "codestar-connections:PassConnection"],
       resources: {
         "proton:CreateRepository": [
           "arn:${Partition}:proton:${Region}:${Account}:repository/${Provider}:${Name}",
@@ -118,7 +114,6 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
           "arn:${Partition}:codestar-connections:${Region}:${Account}:connection/${ConnectionId}",
         ],
       },
-      conditional: { "proton:TagResource": "tags" },
     },
   },
   createService: {
@@ -162,13 +157,12 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   createServiceTemplateVersion: {
     iam: {
-      actions: ["proton:CreateServiceTemplateVersion", "proton:TagResource"],
+      actions: ["proton:CreateServiceTemplateVersion"],
       resources: {
         "proton:CreateServiceTemplateVersion": [
           "arn:${Partition}:proton:${Region}:${Account}:service-template/${Name}",
         ],
       },
-      conditional: { "proton:TagResource": "tags" },
     },
   },
   createTemplateSyncConfig: { iam: { actions: ["proton:CreateTemplateSyncConfig"] } },

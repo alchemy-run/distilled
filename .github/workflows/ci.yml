@@ -117,7 +117,7 @@ jobs:
           install: true
           require-lockfile: true
 
-      # Builds and packs core, aws4signer, s3, aws, cloudflare and prisma, then
+      # Builds and packs core, aws4signer, upload, s3, aws, cloudflare and prisma, then
       # bundles a program that triggers every lazy import() of the published
       # SDKs with esbuild, rolldown, Vite, webpack and wrangler's settings, and
       # runs each bundle (benches/bundlers). No network.
@@ -145,13 +145,29 @@ jobs:
       - name: Run oxlint
         run: pnpm lint
 
+      # In the merge queue only: regenerates every SDK the queued change
+      # touches, from its pinned spec mirror, and fails if the committed code
+      # differs. A hand edit under src/services or a patch without its
+      # regeneration regenerates that one SDK; a change to the shared
+      # generator (packages/dev/src/codegen) regenerates all of them
+      # (scripts/check-generated.ts). On a PR the step is skipped and the job
+      # still reports, as the queue requires.
+      - name: Check generated code matches the generator
+        if: github.event_name == 'merge_group'
+        run: node scripts/check-generated.ts "$BASE_SHA"
+        env:
+          BASE_SHA: ${{ github.event.merge_group.base_sha }}
+
   # The effect peer range's floor, Node 22.19.0 / 22 / 26, Bun and workerd.
   # The newest effect runs nightly (compat.yml) and before a release.
+  # The tests run only in the merge queue. Elsewhere the jobs still report and
+  # pass at once: the queue requires them on the PR too, before it enqueues.
   compat:
     name: Compatibility
     uses: ./.github/workflows/compat-tests.yml
     with:
       effect-latest: false
+      skip: ${{ github.event_name != 'merge_group' }}
 
   typecheck-stacks:
     name: Typecheck (deployment stacks)
@@ -181,6 +197,18 @@ jobs:
       # for local iteration only.
       - name: Check spec mirrors
         run: pnpm specs:check
+
+      # A full generate rewrites each services barrel from exactly the models
+      # it generated; a module the spec dropped falls out of the barrel. This
+      # fails on such a file, so a dead service can't ship frozen.
+      - name: Check generated service modules
+        run: pnpm services:check
+
+      # AGENTS.md rule 18: ConfigError is a setup error. This asks the
+      # compiler whether an SDK's operations can fail with it, and fails for
+      # an SDK that is not on the script's lists.
+      - name: Check that no operation fails with ConfigError for its setup
+        run: pnpm config-errors:check
 
   website:
     name: Website (typecheck & static build)

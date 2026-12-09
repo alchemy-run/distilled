@@ -1,6 +1,6 @@
 {
   "name": "@distilled.cloud/cloudflare",
-  "version": "1.0.0-rc.20",
+  "version": "1.0.0-rc.23",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -560,6 +560,14 @@
       "distilled-lazy": "./lib/services.lazy/zero_trust.js",
       "default": "./lib/services/zero_trust.js"
     },
+    "./unstable/*": {
+      "types": "./lib/unstable-services/*.d.ts",
+      "bun": "./src/unstable-services/*.ts",
+      "worker": "./src/unstable-services/*.ts",
+      "workerd": "./src/unstable-services/*.ts",
+      "distilled-lazy": "./lib/unstable-services.lazy/*.js",
+      "default": "./lib/unstable-services/*.js"
+    },
     ".": {
       "types": "./lib/index.d.ts",
       "bun": "./src/index.ts",
@@ -606,7 +614,7 @@
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-11-16",
-    "specUpdatedAt": "2026-11-07"
+    "generatedAt": "2026-12-09",
+    "specUpdatedAt": "2026-12-05"
   }
 }

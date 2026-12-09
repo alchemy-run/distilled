@@ -66,10 +66,18 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "rds:AddTagsToResource",
         "rds:CreateDBCluster",
         "rds:CreateDBInstance",
+        "rds:DisableVpcNetworking",
+        "rds:EnableInternetAccessGateway",
         "iam:PassRole",
       ],
       resources: {
         "rds:AddRoleToDBCluster": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
+        ],
+        "rds:DisableVpcNetworking": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
+        ],
+        "rds:EnableInternetAccessGateway": [
           "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
         ],
         "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
@@ -364,8 +372,22 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   listTagsForResource: { iam: { actions: ["rds:ListTagsForResource"] } },
   modifyDBCluster: {
     iam: {
-      actions: ["rds:ModifyDBCluster", "rds:ModifyDBInstance", "iam:PassRole"],
-      resources: { "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"] },
+      actions: [
+        "rds:DisableInternetAccessGateway",
+        "rds:EnableVpcNetworking",
+        "rds:ModifyDBCluster",
+        "rds:ModifyDBInstance",
+        "iam:PassRole",
+      ],
+      resources: {
+        "rds:DisableInternetAccessGateway": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
+        ],
+        "rds:EnableVpcNetworking": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
+        ],
+        "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
+      },
       conditional: { "iam:PassRole": "a role the request names" },
     },
   },
@@ -401,8 +423,19 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   modifyDBInstance: {
     iam: {
-      actions: ["rds:AddTagsToResource", "rds:ModifyDBInstance", "iam:PassRole"],
-      resources: { "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"] },
+      actions: [
+        "rds:AddTagsToResource",
+        "rds:CreateTenantDatabase",
+        "rds:ModifyDBInstance",
+        "iam:PassRole",
+      ],
+      resources: {
+        "rds:CreateTenantDatabase": [
+          "arn:${Partition}:rds:${Region}:${Account}:db:${DbInstanceName}",
+          "arn:${Partition}:rds:${Region}:${Account}:tenant-database:${TenantResourceId}",
+        ],
+        "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
+      },
       conditional: { "iam:PassRole": "MonitoringRoleArn" },
     },
   },
@@ -523,11 +556,23 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "rds:AddRoleToDBCluster",
         "rds:AddTagsToResource",
         "rds:CreateDBInstance",
+        "rds:DisableVpcNetworking",
+        "rds:EnableInternetAccessGateway",
+        "rds:EnableVpcNetworking",
         "iam:PassRole",
         "rds:RestoreDBClusterFromSnapshot",
       ],
       resources: {
         "rds:AddRoleToDBCluster": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
+        ],
+        "rds:DisableVpcNetworking": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
+        ],
+        "rds:EnableInternetAccessGateway": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
+        ],
+        "rds:EnableVpcNetworking": [
           "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
         ],
         "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
@@ -541,11 +586,23 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "rds:AddRoleToDBCluster",
         "rds:AddTagsToResource",
         "rds:CreateDBInstance",
+        "rds:DisableVpcNetworking",
+        "rds:EnableInternetAccessGateway",
+        "rds:EnableVpcNetworking",
         "iam:PassRole",
         "rds:RestoreDBClusterToPointInTime",
       ],
       resources: {
         "rds:AddRoleToDBCluster": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
+        ],
+        "rds:DisableVpcNetworking": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
+        ],
+        "rds:EnableInternetAccessGateway": [
+          "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
+        ],
+        "rds:EnableVpcNetworking": [
           "arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}",
         ],
         "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],

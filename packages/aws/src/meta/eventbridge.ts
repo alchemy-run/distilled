@@ -34,7 +34,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
-  createArchive: { iam: { actions: ["events:CreateArchive"] } },
+  createArchive: { iam: { actions: ["events:CreateArchive", "events:TagResource"] } },
   createConnection: {
     iam: {
       actions: ["events:CreateConnection"],
@@ -254,7 +254,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   removeTargets: { iam: { actions: ["events:RemoveTargets"] } },
   startReplay: {
     iam: {
-      actions: ["events:StartReplay"],
+      actions: ["events:StartReplay", "events:TagResource"],
       resources: {
         "events:StartReplay": [
           "arn:${Partition}:events:${Region}:${Account}:archive/${ArchiveName}",

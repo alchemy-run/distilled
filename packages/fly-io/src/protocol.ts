@@ -1,25 +1,20 @@
-import * as API from "@distilled.cloud/core/api";
+import { InternalServerError } from "@distilled.cloud/core/errors";
+import type {
+  DecodeArgs,
+  EncodeArgs,
+  ErrorOf,
+  Protocol,
+  ProtocolOf,
+} from "@distilled.cloud/core/protocol";
+import { buildRequest, mapKeys, matchTypedError } from "@distilled.cloud/core/protocol-http";
 import {
-  HTTP_STATUS_MAP,
-  InternalServerError,
-  type ConfigError,
-  type InvalidInput,
-  type UnknownErrorProps,
-} from "@distilled.cloud/core/errors";
-import {
-  buildRequest,
-  getAnn,
-  mapKeys,
-  matchTypedError,
-} from "@distilled.cloud/core/protocol-http";
-import {
-  makeRestProtocol,
+  declaredStatusClass,
+  restProtocol,
   unwrapRedactedDeep,
   validateSuccess,
   unknownErrorProps,
 } from "@distilled.cloud/core/protocol-rest";
 import { parseRetryAfterForStatus } from "@distilled.cloud/core/retry-after";
-import { SdkError } from "@distilled.cloud/core/sdk-error";
 /**
  * Fly.io protocols -- Machines REST, UI-EX REST (MPG), and Sprites REST. The
  * GraphQL API is a Query SDK (`./GraphQL`, src/graphql-transport.ts).
@@ -28,67 +23,50 @@ import { SdkError } from "@distilled.cloud/core/sdk-error";
  * `api.machines.dev` (routes carry the `/v1` prefix). MPG (`FlyApiProtocol`) is the same token against
  * `https://api.fly.io`.
  *
- * Sprites (`SpritesProtocol`) also resolve `FLY_API_TOKEN` (same
- * {@link Credentials} as Machines). Sprite CRUD rejects a Fly macaroon as
- * Bearer, so the protocol mints a Sprites bearer once:
- *
- *   POST https://api.sprites.dev/v1/organizations/{org}/tokens
- *   Authorization: FlyV1 {FLY_API_TOKEN}
- *
- * Org slug comes from Machines `GET /tokens/current` (GraphQL fallback).
- * The minted token is cached process-wide, then sent as
- * `Authorization: Bearer` on sprite ops. There is no `SPRITES_TOKEN`.
+ * Sprites (`SpritesProtocol`) sends the {@link SpritesCredentials} token as
+ * `Authorization: Bearer` at `https://api.sprites.dev/v1`. The Sprites API
+ * rejects a Fly token, and the protocol never mints a Sprites token.
  */
 import * as Context from "effect/Context";
-import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
-import * as Exit from "effect/Exit";
 import * as HttpClient from "effect/http/HttpClient";
-import type * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
-import type * as HttpClientResponse from "effect/http/HttpClientResponse";
-import * as Layer from "effect/Layer";
-import * as MutableHashMap from "effect/MutableHashMap";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
-import type * as AST from "effect/SchemaAST";
 import {
   Credentials,
   DEFAULT_FLY_API_BASE_URL,
   DEFAULT_SPRITES_API_BASE_URL,
-  type Config,
+  SpritesCredentials,
 } from "./credentials.ts";
 import {
-  ConfigError as FlyConfigError,
   FlyIoParseError,
   SpritesNotEnabled,
   UnknownFlyIoError,
-  type DefaultErrors,
+  type FlyIoServiceError,
 } from "./errors.ts";
-import { httpSymbol, type HttpTrait } from "./traits.ts";
 
 /**
- * Error channel shared by every generated Fly.io operation. Generated
- * service files annotate operations with `API.OperationMethod<I, O,
- * FlyIoOpError, FlyIoOpContext>` explicitly so the compiler never infers
- * these back out of the schema generics.
+ * What every generated Machines and MPG operation fails with besides its
+ * own errors: the service's errors, the protocol's, and what resolving the
+ * credentials fails with. Generated service files annotate operations with
+ * `API.OperationMethod<I, O, FlyIoOpError, FlyIoOpContext>` explicitly so
+ * the compiler never infers these back out of the schema generics.
  */
 export type FlyIoOpError =
-  | DefaultErrors
-  | ConfigError
-  | HttpClientError.HttpClientError
-  | InvalidInput
-  | SdkError;
+  | FlyIoServiceError
+  | ErrorOf<typeof FlyIoProtocol | typeof FlyApiProtocol>;
 
 /** Context (requirements) shared by Machines / MPG operations. */
 export type FlyIoOpContext = Credentials | HttpClient.HttpClient;
 
 /**
- * Sprites operations resolve {@link Credentials} (`FLY_API_TOKEN`) and mint
- * a Sprites bearer. {@link SpritesNotEnabled} surfaces from that mint.
+ * What every generated Sprites operation fails with besides its own errors:
+ * the service's errors, the protocol's, and what resolving the credentials
+ * fails with.
  */
-export type SpritesOpError = FlyIoOpError | SpritesNotEnabled;
-export type SpritesOpContext = FlyIoOpContext;
+export type SpritesOpError = FlyIoServiceError | ErrorOf<typeof SpritesProtocol>;
+export type SpritesOpContext = SpritesCredentials | HttpClient.HttpClient;
 
 const flyErrorEnvelope = (body: unknown) => {
   if (body === null || typeof body !== "object") return undefined;
@@ -125,7 +103,7 @@ const resolveFlyCreds = /*@__PURE__*/ Effect.gen(function* () {
 export class MachineIdentity
   extends /*@__PURE__*/ Context.Service<MachineIdentity, true>()("FlyIoMachineIdentity") {}
 
-const FlyIoProtocolRest: Layer.Layer<API.Protocol> = /*@__PURE__*/ makeRestProtocol<Config>({
+const FlyIoProtocolRest = /*@__PURE__*/ restProtocol({
   credentials: resolveFlyCreds,
   baseUrl: (creds) => creds.apiBaseUrl,
   headers: (creds) => ({
@@ -136,28 +114,25 @@ const FlyIoProtocolRest: Layer.Layer<API.Protocol> = /*@__PURE__*/ makeRestProto
   parseError: ({ body, cause }) => new FlyIoParseError({ body, cause }),
 });
 
-export const FlyIoProtocol: Layer.Layer<API.Protocol> = /*@__PURE__*/ Layer.effect(
-  API.Protocol,
-  /*@__PURE__*/ Effect.gen(function* () {
-    const rest = yield* API.Protocol;
-    return API.Protocol.of({
-      encode: (args) =>
-        Effect.gen(function* () {
-          const request = yield* rest.encode(args);
-          const machine = yield* Effect.serviceOption(MachineIdentity);
-          if (Option.isNone(machine)) return request;
-          return request.pipe(
-            HttpClientRequest.removeHeader("authorization"),
-            HttpClientRequest.setHeader("connection", "close"),
-          );
-        }),
-      decode: rest.decode,
-    });
-  }),
-).pipe(/*@__PURE__*/ Layer.provide(FlyIoProtocolRest));
+const flyIoProtocolMethods = {
+  encode: (args) =>
+    Effect.gen(function* () {
+      const request = yield* FlyIoProtocolRest.encode(args);
+      const machine = yield* Effect.serviceOption(MachineIdentity);
+      if (Option.isNone(machine)) return request;
+      return request.pipe(
+        HttpClientRequest.removeHeader("authorization"),
+        HttpClientRequest.setHeader("connection", "close"),
+      );
+    }),
+  // Read on each call, so a bundle without Machines operations drops both.
+  decode: (args) => FlyIoProtocolRest.decode(args),
+} satisfies Protocol<unknown, unknown>;
+
+export const FlyIoProtocol: ProtocolOf<typeof flyIoProtocolMethods> = flyIoProtocolMethods;
 
 /** MPG UI-EX REST at `https://api.fly.io` with the Machines bearer token. */
-export const FlyApiProtocol: Layer.Layer<API.Protocol> = /*@__PURE__*/ makeRestProtocol<Config>({
+export const FlyApiProtocol = /*@__PURE__*/ restProtocol({
   credentials: resolveFlyCreds,
   baseUrl: () => DEFAULT_FLY_API_BASE_URL,
   headers: (creds) => ({
@@ -212,40 +187,7 @@ const parseSpritesExecFrames = (
   return { stdout, stderr, exit_code };
 };
 
-const fail = (e: unknown): Effect.Effect<never> => Effect.fail(e) as Effect.Effect<never>;
-
-/** Strip a leading `FlyV1` / `Bearer` scheme so we can re-prefix `FlyV1`. */
-const stripFlyAuthScheme = (token: string): string => {
-  const trimmed = token.trim();
-  const space = trimmed.indexOf(" ");
-  if (space === -1) return trimmed;
-  const scheme = trimmed.slice(0, space).toLowerCase();
-  if (scheme === "flyv1" || scheme === "bearer") {
-    return trimmed.slice(space + 1).trim();
-  }
-  return trimmed;
-};
-
-const isMintOp = (http: HttpTrait | undefined): boolean =>
-  http !== undefined &&
-  http.method === "POST" &&
-  /\/organizations\/\{[^}]+}\/tokens$/.test(http.uri);
-
 const SPRITES_NOT_ENABLED = /sprites not enabled/i;
-
-const readResponseText = (
-  response: HttpClientResponse.HttpClientResponse,
-): Effect.Effect<string, HttpClientError.HttpClientError> =>
-  response.text.pipe(Effect.map((text) => text ?? ""));
-
-const parseJson = (text: string): unknown => {
-  if (text.trim().length === 0) return undefined;
-  try {
-    return JSON.parse(text);
-  } catch {
-    return undefined;
-  }
-};
 
 const haystackOf = (body: unknown, text: string): string => {
   const parts: string[] = [text];
@@ -257,249 +199,25 @@ const haystackOf = (body: unknown, text: string): string => {
   return parts.join(" ");
 };
 
-/**
- * The fallback for a failure nothing matched: an unmapped 5xx is a server
- * fault worth a retry (as in core's REST protocol), anything else is
- * {@link UnknownFlyIoError}.
- */
-const unknownError = (
-  props: UnknownErrorProps,
-  headers: Record<string, string | undefined> | undefined,
-) =>
-  props.status >= 500
-    ? new InternalServerError({
-        message: props.message ?? `HTTP ${props.status}`,
-        retryAfter: parseRetryAfterForStatus(props.status, headers),
-      })
-    : new UnknownFlyIoError(props);
-
 const errorEnv = (body: unknown): { message?: string; code?: string } =>
   spritesErrorEnvelope(body) ?? flyErrorEnvelope(body) ?? {};
 
-const failHttp = (
-  status: number,
-  body: unknown,
-  text: string,
-  headers: Record<string, string | undefined>,
-): Effect.Effect<never> => {
-  const env = errorEnv(body);
-  const message = env.message ?? (text.trim().length > 0 ? text.trim() : `HTTP ${status}`);
-  if (status === 401 && SPRITES_NOT_ENABLED.test(haystackOf(body, message))) {
-    return fail(new SpritesNotEnabled({ message }));
-  }
-  const StatusClass = (HTTP_STATUS_MAP as Record<number, unknown>)[status] as
-    | (new (args: {
-        message: string;
-        retryAfter?: ReturnType<typeof parseRetryAfterForStatus>;
-      }) => unknown)
-    | undefined;
-  if (StatusClass && status >= 400) {
-    return fail(
-      new StatusClass({
-        message,
-        retryAfter: parseRetryAfterForStatus(status, headers),
-      }),
-    );
-  }
-  return fail(unknownError({ status, code: env.code, message, body: body ?? text }, headers));
-};
-
-const orgFromTokensCurrent = (body: unknown): string | undefined => {
-  if (body === null || typeof body !== "object") return undefined;
-  const tokens = (body as { tokens?: unknown }).tokens;
-  if (!Array.isArray(tokens) || tokens.length === 0) return undefined;
-  const first = tokens[0] as { org_slug?: unknown; organization?: unknown };
-  if (typeof first.org_slug === "string" && first.org_slug.length > 0) {
-    return first.org_slug;
-  }
-  if (typeof first.organization === "string" && first.organization.length > 0) {
-    return first.organization;
-  }
-  return undefined;
-};
-
-const orgFromGraphql = (body: unknown): string | undefined => {
-  if (body === null || typeof body !== "object") return undefined;
-  const data = (body as { data?: unknown }).data;
-  if (data === null || typeof data !== "object") return undefined;
-  const viewer = (data as { viewer?: unknown }).viewer;
-  const root = viewer !== null && typeof viewer === "object" ? viewer : data;
-  const personal = (root as { personalOrganization?: { slug?: unknown } }).personalOrganization;
-  if (typeof personal?.slug === "string" && personal.slug.length > 0) {
-    return personal.slug;
-  }
-  const nodes = (root as { organizations?: { nodes?: unknown } }).organizations?.nodes;
-  if (Array.isArray(nodes)) {
-    for (const node of nodes) {
-      if (
-        node !== null &&
-        typeof node === "object" &&
-        typeof (node as { slug?: unknown }).slug === "string" &&
-        (node as { slug: string }).slug.length > 0
-      ) {
-        return (node as { slug: string }).slug;
-      }
-    }
-  }
-  return undefined;
-};
-
-const discoverOrgSlug = (fly: Config) =>
+const encodeSpritesRequest = ({ input, inputAst }: EncodeArgs) =>
   Effect.gen(function* () {
-    const http = yield* HttpClient.HttpClient;
-    const machinesRoot = fly.apiBaseUrl.replace(/\/+$/, "");
-    const currentReq = HttpClientRequest.make("GET")(`${machinesRoot}/v1/tokens/current`).pipe(
-      HttpClientRequest.setHeaders({
-        Authorization: `Bearer ${Redacted.value(fly.apiKey)}`,
-        Accept: "application/json",
-      }),
-    );
-    const currentRes = yield* http.execute(currentReq);
-    const currentText = yield* readResponseText(currentRes);
-    const currentJson = parseJson(currentText);
-    if (currentRes.status < 400) {
-      const slug = orgFromTokensCurrent(currentJson);
-      if (slug !== undefined) return slug;
-    }
-
-    const gqlReq = HttpClientRequest.make("POST")(`${DEFAULT_FLY_API_BASE_URL}/graphql`).pipe(
-      HttpClientRequest.setHeaders({
-        Authorization: `Bearer ${Redacted.value(fly.apiKey)}`,
-        Accept: "application/json",
-      }),
-      HttpClientRequest.bodyJsonUnsafe({
-        query: "{ viewer { personalOrganization { slug } organizations { nodes { slug } } } }",
-      }),
-    );
-    const gqlRes = yield* http.execute(gqlReq);
-    const gqlText = yield* readResponseText(gqlRes);
-    const gqlJson = parseJson(gqlText);
-    if (gqlRes.status < 400) {
-      const slug = orgFromGraphql(gqlJson);
-      if (slug !== undefined) return slug;
-    }
-
-    return yield* new FlyConfigError({
-      message: "Could not discover a Fly organization slug from /tokens/current or GraphQL",
-    });
-  });
-
-const mintOnce = (fly: Config) =>
-  Effect.gen(function* () {
-    const http = yield* HttpClient.HttpClient;
-    const orgSlug = yield* discoverOrgSlug(fly);
-    const macaroon = stripFlyAuthScheme(Redacted.value(fly.apiKey));
-    const request = HttpClientRequest.make("POST")(
-      `${DEFAULT_SPRITES_API_BASE_URL}/organizations/${encodeURIComponent(orgSlug)}/tokens`,
-    ).pipe(
-      HttpClientRequest.setHeaders({
-        Authorization: `FlyV1 ${macaroon}`,
-        Accept: "application/json",
-        "Content-Type": "application/json",
-      }),
-      HttpClientRequest.bodyJsonUnsafe({
-        description: "Alchemy Sprites token",
-      }),
-    );
-    const response = yield* http.execute(request);
-    const text = yield* readResponseText(response);
-    const json = parseJson(text);
-    const headers = response.headers as Record<string, string | undefined>;
-    if (response.status >= 400) {
-      return yield* failHttp(response.status, json, text, headers);
-    }
-    const token =
-      json !== null && typeof json === "object" ? (json as { token?: unknown }).token : undefined;
-    if (typeof token !== "string" || token.length === 0) {
-      return yield* fail(
-        new FlyIoParseError({
-          body: "[REDACTED]",
-          cause: "mint response missing token",
-        }),
-      );
-    }
-    return Redacted.make(token);
-  });
-
-// Keyed by the Fly token itself: `Redacted` hashes and compares by value.
-const mintedTokens = /*@__PURE__*/ MutableHashMap.empty<
-  Redacted.Redacted<string>,
-  Redacted.Redacted<string>
->();
-const mintInFlight = /*@__PURE__*/ MutableHashMap.empty<
-  Redacted.Redacted<string>,
-  Deferred.Deferred<Redacted.Redacted<string>, Effect.Error<ReturnType<typeof mintOnce>>>
->();
-
-/** Mint (and process-wide cache) a Sprites bearer from `FLY_API_TOKEN`. */
-const mintSpritesToken = (fly: Config) =>
-  Effect.uninterruptibleMask((restore) =>
-    Effect.suspend(() => {
-      const key = fly.apiKey;
-      const hit = MutableHashMap.get(mintedTokens, key);
-      if (Option.isSome(hit)) return Effect.succeed(hit.value);
-      const pending = MutableHashMap.get(mintInFlight, key);
-      if (Option.isSome(pending)) {
-        return restore(Deferred.await(pending.value));
-      }
-      const result = Deferred.makeUnsafe<
-        Redacted.Redacted<string>,
-        Effect.Error<ReturnType<typeof mintOnce>>
-      >();
-      MutableHashMap.set(mintInFlight, key, result);
-      return restore(mintOnce(fly)).pipe(
-        Effect.onExit((exit) =>
-          Effect.gen(function* () {
-            if (Exit.isSuccess(exit)) {
-              MutableHashMap.set(mintedTokens, key, exit.value);
-            }
-            // Release all waiters, including on defects and owner interruption.
-            MutableHashMap.remove(mintInFlight, key);
-            yield* Deferred.done(result, exit);
-          }),
-        ),
-      );
-    }),
-  );
-
-const encodeSpritesRequest = ({
-  input,
-  inputAst,
-}: {
-  readonly input: unknown;
-  readonly inputAst: AST.AST;
-}) =>
-  Effect.gen(function* () {
-    const fly = yield* resolveFlyCreds;
-    const http = getAnn(inputAst, httpSymbol) as HttpTrait | undefined;
-    const mint = isMintOp(http);
-    let authorization: string;
-    if (mint) {
-      authorization = `FlyV1 ${stripFlyAuthScheme(Redacted.value(fly.apiKey))}`;
-    } else {
-      const token = yield* mintSpritesToken(fly);
-      authorization = `Bearer ${Redacted.value(token)}`;
-    }
+    const resolve = yield* SpritesCredentials;
+    const { token } = yield* resolve;
     return yield* buildRequest({
       input: unwrapRedactedDeep(input),
       inputAst,
       baseUrl: DEFAULT_SPRITES_API_BASE_URL,
       headers: {
-        Authorization: authorization,
+        Authorization: `Bearer ${Redacted.value(token)}`,
         Accept: "application/json",
       },
     });
   });
 
-const decodeSpritesResponse = ({
-  response,
-  outputAst,
-  errors: errorClasses,
-}: {
-  readonly response: HttpClientResponse.HttpClientResponse;
-  readonly outputAst: AST.AST;
-  readonly errors: ReadonlyArray<unknown>;
-}) =>
+const decodeSpritesResponse = ({ response, outputAst, errors: errorClasses }: DecodeArgs) =>
   Effect.gen(function* () {
     const buffer = yield* response.arrayBuffer.pipe(Effect.map((bytes) => new Uint8Array(bytes)));
     const text = new TextDecoder().decode(buffer);
@@ -520,7 +238,7 @@ const decodeSpritesResponse = ({
       const env = nonJson ? {} : errorEnv(json);
       const message = env.message ?? (nonJson && text.trim() ? text.trim() : `HTTP ${status}`);
       if (SPRITES_NOT_ENABLED.test(haystackOf(nonJson ? text : json, message))) {
-        return yield* fail(new SpritesNotEnabled({ message }));
+        return yield* Effect.fail(new SpritesNotEnabled({ message }));
       }
       const typed = matchTypedError(
         errorClasses,
@@ -533,16 +251,13 @@ const decodeSpritesResponse = ({
         ],
         { body: nonJson ? text : json, headers },
       );
-      if (typed !== undefined) return yield* fail(typed);
+      if (typed !== undefined) return yield* Effect.fail(typed);
 
-      const StatusErrorClass = (HTTP_STATUS_MAP as Record<number, unknown>)[status] as
-        | (new (args: {
-            message: string;
-            retryAfter?: ReturnType<typeof parseRetryAfterForStatus>;
-          }) => unknown)
-        | undefined;
+      // Core's class for the status, which the service declares
+      // (`FlyIoServiceErrors`).
+      const StatusErrorClass = declaredStatusClass(status, errorClasses);
       if (StatusErrorClass) {
-        return yield* fail(
+        return yield* Effect.fail(
           new StatusErrorClass({
             message,
             retryAfter: parseRetryAfterForStatus(status, headers),
@@ -550,14 +265,16 @@ const decodeSpritesResponse = ({
         );
       }
       if (status >= 500) {
-        return yield* fail(
+        return yield* Effect.fail(
           new InternalServerError({
             message,
             retryAfter: parseRetryAfterForStatus(status, headers),
           }),
         );
       }
-      return yield* fail(new UnknownFlyIoError({ status, message, body: nonJson ? text : json }));
+      return yield* Effect.fail(
+        new UnknownFlyIoError({ status, message, body: nonJson ? text : json }),
+      );
     }
 
     // Strict mode checks the mapped body (or parsed exec frames) against the
@@ -573,15 +290,13 @@ const decodeSpritesResponse = ({
         nonJson,
       },
       (info) => new FlyIoParseError(info),
-    ).pipe(Effect.catch(fail));
+    );
   });
 
-/** Sprites REST at `https://api.sprites.dev/v1`, minted from `FLY_API_TOKEN`. */
-export const SpritesProtocol: Layer.Layer<API.Protocol> = /*@__PURE__*/ Layer.succeed(
-  API.Protocol,
-  /*@__PURE__*/ API.Protocol.of({
-    encode: (args) =>
-      encodeSpritesRequest(args) as Effect.Effect<HttpClientRequest.HttpClientRequest>,
-    decode: (args) => decodeSpritesResponse(args) as Effect.Effect<unknown>,
-  }),
-);
+const spritesProtocolMethods = {
+  encode: encodeSpritesRequest,
+  decode: decodeSpritesResponse,
+} satisfies Protocol<unknown, unknown>;
+
+/** Sprites REST at `https://api.sprites.dev/v1`, with the {@link SpritesCredentials} token. */
+export const SpritesProtocol: ProtocolOf<typeof spritesProtocolMethods> = spritesProtocolMethods;

@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -713,6 +714,7 @@ export type Url = string;
 export type UpstreamRegistry =
   | "ecr"
   | "ecr-public"
+  | "ecr-public-premium"
   | "quay"
   | "k8s"
   | "docker-hub"
@@ -730,6 +732,7 @@ export interface CreatePullThroughCacheRuleRequest {
   upstreamRegistry?: UpstreamRegistry | undefined;
   credentialArn?: string | undefined;
   customRoleArn?: string | undefined;
+  upstreamRoleArn?: string | undefined;
   upstreamRepositoryPrefix?: string | undefined;
 }
 export type CreationTimestamp = Date;
@@ -741,6 +744,7 @@ export interface CreatePullThroughCacheRuleResponse {
   upstreamRegistry?: UpstreamRegistry | undefined;
   credentialArn?: string | undefined;
   customRoleArn?: string | undefined;
+  upstreamRoleArn?: string | undefined;
   upstreamRepositoryPrefix?: string | undefined;
 }
 export type TagKey = string;
@@ -859,6 +863,7 @@ export interface DeletePullThroughCacheRuleResponse {
   registryId?: string | undefined;
   credentialArn?: string | undefined;
   customRoleArn?: string | undefined;
+  upstreamRoleArn?: string | undefined;
   upstreamRepositoryPrefix?: string | undefined;
 }
 export interface DeleteRegistryPolicyRequest {}
@@ -970,6 +975,7 @@ export type ScanStatus =
   | "FINDINGS_UNAVAILABLE"
   | "LIMIT_EXCEEDED"
   | "IMAGE_ARCHIVED"
+  | "IMAGE_SIZE_EXCEEDED"
   | (string & {});
 export type ScanStatusDescription = string;
 export interface ImageScanStatus {
@@ -1222,6 +1228,7 @@ export interface PullThroughCacheRule {
   registryId?: string | undefined;
   credentialArn?: string | undefined;
   customRoleArn?: string | undefined;
+  upstreamRoleArn?: string | undefined;
   upstreamRepositoryPrefix?: string | undefined;
   upstreamRegistry?: UpstreamRegistry | undefined;
   updatedAt?: Date | undefined;
@@ -1244,9 +1251,14 @@ export interface RepositoryFilter {
   filterType: RepositoryFilterType;
 }
 export type RepositoryFilterList = RepositoryFilter[];
+export type DeleteReplicationFlag = boolean;
+export interface DeleteReplication {
+  enabled: boolean;
+}
 export interface ReplicationRule {
   destinations: ReplicationDestination[];
   repositoryFilters?: RepositoryFilter[] | undefined;
+  deleteReplication?: DeleteReplication | undefined;
 }
 export type ReplicationRuleList = ReplicationRule[];
 export interface ReplicationConfiguration {
@@ -1719,6 +1731,7 @@ export interface UpdatePullThroughCacheRuleRequest {
   ecrRepositoryPrefix: string;
   credentialArn?: string | undefined;
   customRoleArn?: string | undefined;
+  upstreamRoleArn?: string | undefined;
 }
 export interface UpdatePullThroughCacheRuleResponse {
   ecrRepositoryPrefix?: string | undefined;
@@ -1726,6 +1739,7 @@ export interface UpdatePullThroughCacheRuleResponse {
   updatedAt?: Date | undefined;
   credentialArn?: string | undefined;
   customRoleArn?: string | undefined;
+  upstreamRoleArn?: string | undefined;
   upstreamRepositoryPrefix?: string | undefined;
 }
 export interface UpdateRepositoryCreationTemplateRequest {
@@ -1771,6 +1785,7 @@ export interface ValidatePullThroughCacheRuleResponse {
   upstreamRegistryUrl?: string | undefined;
   credentialArn?: string | undefined;
   customRoleArn?: string | undefined;
+  upstreamRoleArn?: string | undefined;
   upstreamRepositoryPrefix?: string | undefined;
   isValid?: boolean | undefined;
   failure?: string | undefined;
@@ -1801,6 +1816,7 @@ export const batchCheckLayerAvailability: API.OperationMethod<
   input: __S(416, __c13, 0) as any as S.Schema<BatchCheckLayerAvailabilityRequest>,
   output: __S(421, __c13, 5) as any as S.Schema<BatchCheckLayerAvailabilityResponse>,
   errors: [InvalidParameterException, RepositoryNotFoundException, ServerException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchCheckLayerAvailability",
@@ -1832,6 +1848,7 @@ export const batchDeleteImage: API.OperationMethod<
   input: __S(480, __c15, 0) as any as S.Schema<BatchDeleteImageRequest>,
   output: __S(481, __c15, 1) as any as S.Schema<BatchDeleteImageResponse>,
   errors: [InvalidParameterException, RepositoryNotFoundException, ServerException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchDeleteImage",
@@ -1868,6 +1885,7 @@ export const batchGetImage: API.OperationMethod<
     ServerException,
     UnableToGetUpstreamImageException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchGetImage",
@@ -1898,6 +1916,7 @@ export const batchGetRepositoryScanningConfiguration: API.OperationMethod<
     ServerException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchGetRepositoryScanningConfiguration",
@@ -1946,6 +1965,7 @@ export const completeLayerUpload: API.OperationMethod<
     ServerException,
     UploadNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CompleteLayerUpload",
@@ -1989,6 +2009,7 @@ export const createPullThroughCacheRule: API.OperationMethod<
     UnsupportedUpstreamRegistryException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreatePullThroughCacheRule",
@@ -2026,6 +2047,7 @@ export const createRepository: API.OperationMethod<
     ServerException,
     TooManyTagsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateRepository",
@@ -2062,6 +2084,7 @@ export const createRepositoryCreationTemplate: API.OperationMethod<
     TemplateAlreadyExistsException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateRepositoryCreationTemplate",
@@ -2094,6 +2117,7 @@ export const deleteLifecyclePolicy: API.OperationMethod<
     ServerException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteLifecyclePolicy",
@@ -2124,6 +2148,7 @@ export const deletePullThroughCacheRule: API.OperationMethod<
     ServerException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeletePullThroughCacheRule",
@@ -2154,6 +2179,7 @@ export const deleteRegistryPolicy: API.OperationMethod<
     ServerException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteRegistryPolicy",
@@ -2188,6 +2214,7 @@ export const deleteRepository: API.OperationMethod<
     RepositoryNotFoundException,
     ServerException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteRepository",
@@ -2218,6 +2245,7 @@ export const deleteRepositoryCreationTemplate: API.OperationMethod<
     TemplateNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteRepositoryCreationTemplate",
@@ -2248,6 +2276,7 @@ export const deleteRepositoryPolicy: API.OperationMethod<
     RepositoryPolicyNotFoundException,
     ServerException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteRepositoryPolicy",
@@ -2278,6 +2307,7 @@ export const deleteSigningConfiguration: API.OperationMethod<
   input: __S(1408, __c44, 0) as any as S.Schema<DeleteSigningConfigurationRequest>,
   output: __S(1440, __c45, 0) as any as S.Schema<DeleteSigningConfigurationResponse>,
   errors: [ServerException, SigningConfigurationNotFoundException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteSigningConfiguration",
@@ -2310,6 +2340,7 @@ export const deregisterPullTimeUpdateExclusion: API.OperationMethod<
     ServerException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeregisterPullTimeUpdateExclusion",
@@ -2342,6 +2373,7 @@ export const describeImageReplicationStatus: API.OperationMethod<
     ServerException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeImageReplicationStatus",
@@ -2384,6 +2416,7 @@ export const describeImages: API.PaginatedOperationMethod<
     RepositoryNotFoundException,
     ServerException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeImages",
@@ -2425,6 +2458,7 @@ export const describeImageScanFindings: API.PaginatedOperationMethod<
     ServerException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeImageScanFindings",
@@ -2467,6 +2501,7 @@ export const describeImageSigningStatus: API.OperationMethod<
     ServerException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeImageSigningStatus",
@@ -2498,6 +2533,7 @@ export const describePullThroughCacheRules: API.PaginatedOperationMethod<
     ServerException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribePullThroughCacheRules",
@@ -2530,6 +2566,7 @@ export const describeRegistry: API.OperationMethod<
   input: __S(1824, __c57, 0) as any as S.Schema<DescribeRegistryRequest>,
   output: __S(1825, __c57, 1) as any as S.Schema<DescribeRegistryResponse>,
   errors: [InvalidParameterException, ServerException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeRegistry",
@@ -2566,6 +2603,7 @@ export const describeReplicationBackfillResults: API.PaginatedOperationMethod<
     ServerException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeReplicationBackfillResults",
@@ -2597,6 +2635,7 @@ export const describeRepositories: API.PaginatedOperationMethod<
   input: __S(1984, __c62, 0) as any as S.Schema<DescribeRepositoriesRequest>,
   output: __S(1986, __c62, 2) as any as S.Schema<DescribeRepositoriesResponse>,
   errors: [InvalidParameterException, RepositoryNotFoundException, ServerException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeRepositories",
@@ -2630,6 +2669,7 @@ export const describeRepositoryCreationTemplates: API.PaginatedOperationMethod<
   input: __S(2016, __c63, 0) as any as S.Schema<DescribeRepositoryCreationTemplatesRequest>,
   output: __S(2018, __c63, 2) as any as S.Schema<DescribeRepositoryCreationTemplatesResponse>,
   errors: [InvalidParameterException, ServerException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeRepositoryCreationTemplates",
@@ -2660,6 +2700,7 @@ export const getAccountSetting: API.OperationMethod<
   input: __S(2048, __c64, 0) as any as S.Schema<GetAccountSettingRequest>,
   output: __S(2080, __c65, 0) as any as S.Schema<GetAccountSettingResponse>,
   errors: [InvalidParameterException, ServerException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAccountSetting",
@@ -2688,6 +2729,7 @@ export const getAuthorizationToken: API.OperationMethod<
   input: __S(2112, __c66, 0) as any as S.Schema<GetAuthorizationTokenRequest>,
   output: __S(2115, __c66, 3) as any as S.Schema<GetAuthorizationTokenResponse>,
   errors: [InvalidParameterException, ServerException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAuthorizationToken",
@@ -2729,6 +2771,7 @@ export const getDownloadUrlForLayer: API.OperationMethod<
     ServerException,
     UnableToGetUpstreamLayerException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetDownloadUrlForLayer",
@@ -2761,6 +2804,7 @@ export const getLifecyclePolicy: API.OperationMethod<
     ServerException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetLifecyclePolicy",
@@ -2795,6 +2839,7 @@ export const getLifecyclePolicyPreview: API.PaginatedOperationMethod<
     ServerException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetLifecyclePolicyPreview",
@@ -2831,6 +2876,7 @@ export const getRegistryPolicy: API.OperationMethod<
     ServerException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetRegistryPolicy",
@@ -2855,6 +2901,7 @@ export const getRegistryScanningConfiguration: API.OperationMethod<
   input: __S(2272, __c71, 0) as any as S.Schema<GetRegistryScanningConfigurationRequest>,
   output: __S(2273, __c71, 1) as any as S.Schema<GetRegistryScanningConfigurationResponse>,
   errors: [InvalidParameterException, ServerException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetRegistryScanningConfiguration",
@@ -2885,6 +2932,7 @@ export const getRepositoryPolicy: API.OperationMethod<
     RepositoryPolicyNotFoundException,
     ServerException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetRepositoryPolicy",
@@ -2919,6 +2967,7 @@ export const getSigningConfiguration: API.OperationMethod<
     SigningConfigurationNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetSigningConfiguration",
@@ -2951,6 +3000,7 @@ export const initiateLayerUpload: API.OperationMethod<
   input: __S(2400, __c75, 0) as any as S.Schema<InitiateLayerUploadRequest>,
   output: __S(2401, __c75, 1) as any as S.Schema<InitiateLayerUploadResponse>,
   errors: [InvalidParameterException, KmsException, RepositoryNotFoundException, ServerException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "InitiateLayerUpload",
@@ -2985,6 +3035,7 @@ export const listImageReferrers: API.OperationMethod<
     UnableToListUpstreamImageReferrersException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListImageReferrers",
@@ -3017,6 +3068,7 @@ export const listImages: API.PaginatedOperationMethod<
   input: __S(2464, __c77, 0) as any as S.Schema<ListImagesRequest>,
   output: __S(2465, __c77, 1) as any as S.Schema<ListImagesResponse>,
   errors: [InvalidParameterException, RepositoryNotFoundException, ServerException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListImages",
@@ -3048,6 +3100,7 @@ export const listPullTimeUpdateExclusions: API.OperationMethod<
   input: __S(2496, __c78, 0) as any as S.Schema<ListPullTimeUpdateExclusionsRequest>,
   output: __S(2497, __c78, 1) as any as S.Schema<ListPullTimeUpdateExclusionsResponse>,
   errors: [InvalidParameterException, LimitExceededException, ServerException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListPullTimeUpdateExclusions",
@@ -3077,6 +3130,7 @@ export const listReplicationBackfills: API.PaginatedOperationMethod<
   input: __S(2528, __c79, 0) as any as S.Schema<ListReplicationBackfillsRequest>,
   output: __S(2531, __c79, 3) as any as S.Schema<ListReplicationBackfillsResponse>,
   errors: [InvalidParameterException, ServerException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListReplicationBackfills",
@@ -3107,6 +3161,7 @@ export const listTagsForResource: API.OperationMethod<
   input: __S(2560, __c80, 0) as any as S.Schema<ListTagsForResourceRequest>,
   output: __S(2561, __c80, 1) as any as S.Schema<ListTagsForResourceResponse>,
   errors: [InvalidParameterException, RepositoryNotFoundException, ServerException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -3132,6 +3187,7 @@ export const putAccountSetting: API.OperationMethod<
   input: __S(2592, __c81, 0) as any as S.Schema<PutAccountSettingRequest>,
   output: __S(2080, __c65, 0) as any as S.Schema<PutAccountSettingResponse>,
   errors: [InvalidParameterException, LimitExceededException, ServerException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutAccountSetting",
@@ -3181,6 +3237,7 @@ export const putImage: API.OperationMethod<
     RepositoryNotFoundException,
     ServerException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutImage",
@@ -3215,6 +3272,7 @@ export const putImageScanningConfiguration: API.OperationMethod<
     ServerException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutImageScanningConfiguration",
@@ -3241,6 +3299,7 @@ export const putImageTagMutability: API.OperationMethod<
   input: __S(2688, __c84, 0) as any as S.Schema<PutImageTagMutabilityRequest>,
   output: __S(2689, __c84, 1) as any as S.Schema<PutImageTagMutabilityResponse>,
   errors: [InvalidParameterException, RepositoryNotFoundException, ServerException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutImageTagMutability",
@@ -3273,6 +3332,7 @@ export const putLifecyclePolicy: API.OperationMethod<
     ServerException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutLifecyclePolicy",
@@ -3300,6 +3360,7 @@ export const putRegistryPolicy: API.OperationMethod<
   input: __S(2752, __c86, 0) as any as S.Schema<PutRegistryPolicyRequest>,
   output: __S(1248, __c39, 0) as any as S.Schema<PutRegistryPolicyResponse>,
   errors: [InvalidParameterException, ServerException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutRegistryPolicy",
@@ -3330,6 +3391,7 @@ export const putRegistryScanningConfiguration: API.OperationMethod<
     ServerException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutRegistryScanningConfiguration",
@@ -3363,6 +3425,7 @@ export const putReplicationConfiguration: API.OperationMethod<
   input: __S(2816, __c88, 0) as any as S.Schema<PutReplicationConfigurationRequest>,
   output: __S(2817, __c88, 1) as any as S.Schema<PutReplicationConfigurationResponse>,
   errors: [InvalidParameterException, ServerException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutReplicationConfiguration",
@@ -3395,6 +3458,7 @@ export const putSigningConfiguration: API.OperationMethod<
   input: __S(2848, __c89, 0) as any as S.Schema<PutSigningConfigurationRequest>,
   output: __S(2849, __c89, 1) as any as S.Schema<PutSigningConfigurationResponse>,
   errors: [InvalidParameterException, ServerException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutSigningConfiguration",
@@ -3427,6 +3491,7 @@ export const registerPullTimeUpdateExclusion: API.OperationMethod<
     ServerException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RegisterPullTimeUpdateExclusion",
@@ -3453,6 +3518,7 @@ export const setRepositoryPolicy: API.OperationMethod<
   input: __S(0, __c0, 0) as any as S.Schema<SetRepositoryPolicyRequest>,
   output: __S(1376, __c43, 0) as any as S.Schema<SetRepositoryPolicyResponse>,
   errors: [InvalidParameterException, RepositoryNotFoundException, ServerException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SetRepositoryPolicy",
@@ -3496,6 +3562,7 @@ export const startImageScan: API.OperationMethod<
     UnsupportedImageTypeException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartImageScan",
@@ -3531,6 +3598,7 @@ export const startLifecyclePolicyPreview: API.OperationMethod<
     ServerException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartLifecyclePolicyPreview",
@@ -3577,6 +3645,7 @@ export const startReplicationBackfill: API.OperationMethod<
     ServerException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartReplicationBackfill",
@@ -3613,6 +3682,7 @@ export const stopReplicationBackfill: API.OperationMethod<
     ServerException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StopReplicationBackfill",
@@ -3646,6 +3716,7 @@ export const tagResource: API.OperationMethod<
     ServerException,
     TooManyTagsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -3678,6 +3749,7 @@ export const untagResource: API.OperationMethod<
     ServerException,
     TooManyTagsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -3712,6 +3784,7 @@ export const updateImageStorageClass: API.OperationMethod<
     ServerException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateImageStorageClass",
@@ -3748,6 +3821,7 @@ export const updatePullThroughCacheRule: API.OperationMethod<
     UnableToDecryptSecretValueException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdatePullThroughCacheRule",
@@ -3778,6 +3852,7 @@ export const updateRepositoryCreationTemplate: API.OperationMethod<
     TemplateNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateRepositoryCreationTemplate",
@@ -3821,6 +3896,7 @@ export const uploadLayerPart: API.OperationMethod<
     ServerException,
     UploadNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UploadLayerPart",
@@ -3854,6 +3930,7 @@ export const validatePullThroughCacheRule: API.OperationMethod<
     ServerException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ValidatePullThroughCacheRule",
@@ -4014,6 +4091,7 @@ function __c9(j: number): any {
           ecrRepositoryPrefix: S.String,
           credentialArn: S.optional(S.String),
           customRoleArn: S.optional(S.String),
+          upstreamRoleArn: S.optional(S.String),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdatePullThroughCacheRuleRequest" });
     case 1:
@@ -4024,6 +4102,7 @@ function __c9(j: number): any {
           updatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           credentialArn: S.optional(S.String),
           customRoleArn: S.optional(S.String),
+          upstreamRoleArn: S.optional(S.String),
           upstreamRepositoryPrefix: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "UpdatePullThroughCacheRuleResponse" });
@@ -4088,6 +4167,7 @@ function __c12(j: number): any {
           upstreamRegistryUrl: S.optional(S.String),
           credentialArn: S.optional(S.String),
           customRoleArn: S.optional(S.String),
+          upstreamRoleArn: S.optional(S.String),
           upstreamRepositoryPrefix: S.optional(S.String),
           isValid: S.optional(S.Boolean),
           failure: S.optional(S.String),
@@ -4306,6 +4386,7 @@ function __c24(j: number): any {
           upstreamRegistry: S.optional(S.String),
           credentialArn: S.optional(S.String),
           customRoleArn: S.optional(S.String),
+          upstreamRoleArn: S.optional(S.String),
           upstreamRepositoryPrefix: S.optional(S.String),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreatePullThroughCacheRuleRequest" });
@@ -4319,6 +4400,7 @@ function __c24(j: number): any {
           upstreamRegistry: S.optional(S.String),
           credentialArn: S.optional(S.String),
           customRoleArn: S.optional(S.String),
+          upstreamRoleArn: S.optional(S.String),
           upstreamRepositoryPrefix: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "CreatePullThroughCacheRuleResponse" });
@@ -4495,6 +4577,7 @@ function __c37(j: number): any {
           registryId: S.optional(S.String),
           credentialArn: S.optional(S.String),
           customRoleArn: S.optional(S.String),
+          upstreamRoleArn: S.optional(S.String),
           upstreamRepositoryPrefix: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "DeletePullThroughCacheRuleResponse" });
@@ -4954,6 +5037,7 @@ function __c56(j: number): any {
           registryId: S.optional(S.String),
           credentialArn: S.optional(S.String),
           customRoleArn: S.optional(S.String),
+          upstreamRoleArn: S.optional(S.String),
           upstreamRepositoryPrefix: S.optional(S.String),
           upstreamRegistry: S.optional(S.String),
           updatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -4982,7 +5066,7 @@ function __c57(j: number): any {
       return S.suspend(() =>
         S.Struct({
           registryId: S.optional(S.String),
-          replicationConfiguration: S.optional(__S(1891, __c59, 3)),
+          replicationConfiguration: S.optional(__S(1892, __c59, 4)),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeRegistryResponse" });
   }
@@ -5000,16 +5084,21 @@ function __c59(j: number): any {
     case 0:
       return S.Array(__S(1856, __c58, 0));
     case 1:
+      return S.suspend(() => S.Struct({ enabled: S.Boolean })).annotate({
+        identifier: "DeleteReplication",
+      });
+    case 2:
       return S.suspend(() =>
         S.Struct({
           destinations: __S(1888, __c59, 0),
           repositoryFilters: S.optional(__S(705, __c22, 1)),
+          deleteReplication: S.optional(__S(1889, __c59, 1)),
         }),
       ).annotate({ identifier: "ReplicationRule" });
-    case 2:
-      return S.Array(__S(1889, __c59, 1));
     case 3:
-      return S.suspend(() => S.Struct({ rules: __S(1890, __c59, 2) })).annotate({
+      return S.Array(__S(1890, __c59, 2));
+    case 4:
+      return S.suspend(() => S.Struct({ rules: __S(1891, __c59, 3) })).annotate({
         identifier: "ReplicationConfiguration",
       });
   }
@@ -5570,13 +5659,13 @@ function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ replicationConfiguration: __S(1891, __c59, 3) }).pipe(
+        S.Struct({ replicationConfiguration: __S(1892, __c59, 4) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "PutReplicationConfigurationRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ replicationConfiguration: S.optional(__S(1891, __c59, 3)) }).pipe(ns),
+        S.Struct({ replicationConfiguration: S.optional(__S(1892, __c59, 4)) }).pipe(ns),
       ).annotate({ identifier: "PutReplicationConfigurationResponse" });
   }
 }

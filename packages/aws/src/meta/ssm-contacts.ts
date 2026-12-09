@@ -18,7 +18,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["ssm-contacts:ActivateContactChannel"],
       resources: {
         "ssm-contacts:ActivateContactChannel": [
-          "arn:${Partition}:ssm-contacts:${Region}:${Account}:contactchannel/${ContactAlias}/${ContactChannelId}",
+          "arn:${Partition}:ssm-contacts:${Region}:${Account}:contact-channel/${ContactAlias}/${ContactChannelId}",
         ],
       },
     },
@@ -77,7 +77,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["ssm-contacts:DeactivateContactChannel"],
       resources: {
         "ssm-contacts:DeactivateContactChannel": [
-          "arn:${Partition}:ssm-contacts:${Region}:${Account}:contactchannel/${ContactAlias}/${ContactChannelId}",
+          "arn:${Partition}:ssm-contacts:${Region}:${Account}:contact-channel/${ContactAlias}/${ContactChannelId}",
         ],
       },
     },
@@ -97,7 +97,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["ssm-contacts:DeleteContactChannel"],
       resources: {
         "ssm-contacts:DeleteContactChannel": [
-          "arn:${Partition}:ssm-contacts:${Region}:${Account}:contactchannel/${ContactAlias}/${ContactChannelId}",
+          "arn:${Partition}:ssm-contacts:${Region}:${Account}:contact-channel/${ContactAlias}/${ContactChannelId}",
         ],
       },
     },
@@ -157,7 +157,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["ssm-contacts:GetContactChannel"],
       resources: {
         "ssm-contacts:GetContactChannel": [
-          "arn:${Partition}:ssm-contacts:${Region}:${Account}:contactchannel/${ContactAlias}/${ContactChannelId}",
+          "arn:${Partition}:ssm-contacts:${Region}:${Account}:contact-channel/${ContactAlias}/${ContactChannelId}",
         ],
       },
     },
@@ -282,7 +282,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["ssm-contacts:SendActivationCode"],
       resources: {
         "ssm-contacts:SendActivationCode": [
-          "arn:${Partition}:ssm-contacts:${Region}:${Account}:contactchannel/${ContactAlias}/${ContactChannelId}",
+          "arn:${Partition}:ssm-contacts:${Region}:${Account}:contact-channel/${ContactAlias}/${ContactChannelId}",
         ],
       },
     },
@@ -327,7 +327,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["ssm-contacts:UpdateContactChannel"],
       resources: {
         "ssm-contacts:UpdateContactChannel": [
-          "arn:${Partition}:ssm-contacts:${Region}:${Account}:contactchannel/${ContactAlias}/${ContactChannelId}",
+          "arn:${Partition}:ssm-contacts:${Region}:${Account}:contact-channel/${ContactAlias}/${ContactChannelId}",
         ],
       },
     },

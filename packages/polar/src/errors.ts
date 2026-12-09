@@ -28,7 +28,7 @@ export {
 export type { DefaultErrors } from "@distilled.cloud/core/errors";
 
 import * as Category from "@distilled.cloud/core/category";
-import { UnknownErrorFields } from "@distilled.cloud/core/errors";
+import { API_ERRORS, UnknownErrorFields } from "@distilled.cloud/core/errors";
 import * as Schema from "@distilled.cloud/core/schema-lite-typed";
 
 /** Unknown Polar error -- returned when nothing else matches the failure. */
@@ -44,3 +44,25 @@ export class PolarParseError
     body: Schema.Unknown,
     cause: Schema.Unknown,
   }).pipe(Category.withParseError) {}
+
+/**
+ * The errors declared on the Polar service: any operation can return them, and
+ * every generated operation lists them as its `serviceErrors`. Today that is
+ * each of core's status classes (401, 403, 404, 429, the 5xx ...).
+ */
+export const PolarServiceErrors = API_ERRORS;
+export type PolarServiceError = InstanceType<(typeof PolarServiceErrors)[number]>;
+
+/** A webhook delivery whose `webhook-signature` doesn't match the payload, or is too old. */
+export class PolarWebhookSignatureError
+  extends /*@__PURE__*/ Schema.TaggedError<PolarWebhookSignatureError>()(
+    "PolarWebhookSignatureError",
+    { message: Schema.String },
+  ) {}
+
+/** A signed webhook delivery whose body isn't a JSON event. */
+export class PolarWebhookPayloadParseError
+  extends /*@__PURE__*/ Schema.TaggedError<PolarWebhookPayloadParseError>()(
+    "PolarWebhookPayloadParseError",
+    { message: Schema.String },
+  ) {}

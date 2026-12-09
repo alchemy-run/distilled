@@ -54,6 +54,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
           "arn:${Partition}:athena:${Region}:${Account}:capacity-reservation/${CapacityReservationName}",
           "arn:${Partition}:athena:${Region}:${Account}:datacatalog/${DataCatalogName}",
           "arn:${Partition}:athena:${Region}:${Account}:workgroup/${WorkGroupName}/session/${SessionId}",
+          "arn:${Partition}:athena:${Region}:${Account}:system-table/${TableName}",
           "arn:${Partition}:athena:${Region}:${Account}:workgroup/${WorkGroupName}",
         ],
       },
@@ -71,6 +72,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
           "arn:${Partition}:athena:${Region}:${Account}:capacity-reservation/${CapacityReservationName}",
           "arn:${Partition}:athena:${Region}:${Account}:datacatalog/${DataCatalogName}",
           "arn:${Partition}:athena:${Region}:${Account}:workgroup/${WorkGroupName}/session/${SessionId}",
+          "arn:${Partition}:athena:${Region}:${Account}:system-table/${TableName}",
           "arn:${Partition}:athena:${Region}:${Account}:workgroup/${WorkGroupName}",
         ],
       },
@@ -117,6 +119,24 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  createSystemTableConfiguration: {
+    iam: {
+      actions: ["athena:CreateSystemTableConfiguration", "athena:TagResource"],
+      resources: {
+        "athena:CreateSystemTableConfiguration": [
+          "arn:${Partition}:athena:${Region}:${Account}:system-table/${TableName}",
+        ],
+        "athena:TagResource": [
+          "arn:${Partition}:athena:${Region}:${Account}:capacity-reservation/${CapacityReservationName}",
+          "arn:${Partition}:athena:${Region}:${Account}:datacatalog/${DataCatalogName}",
+          "arn:${Partition}:athena:${Region}:${Account}:workgroup/${WorkGroupName}/session/${SessionId}",
+          "arn:${Partition}:athena:${Region}:${Account}:system-table/${TableName}",
+          "arn:${Partition}:athena:${Region}:${Account}:workgroup/${WorkGroupName}",
+        ],
+      },
+      conditional: { "athena:TagResource": "Tags" },
+    },
+  },
   createWorkGroup: {
     iam: {
       actions: ["athena:CreateWorkGroup", "iam:PassRole", "athena:TagResource"],
@@ -129,6 +149,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
           "arn:${Partition}:athena:${Region}:${Account}:capacity-reservation/${CapacityReservationName}",
           "arn:${Partition}:athena:${Region}:${Account}:datacatalog/${DataCatalogName}",
           "arn:${Partition}:athena:${Region}:${Account}:workgroup/${WorkGroupName}/session/${SessionId}",
+          "arn:${Partition}:athena:${Region}:${Account}:system-table/${TableName}",
           "arn:${Partition}:athena:${Region}:${Account}:workgroup/${WorkGroupName}",
         ],
       },
@@ -181,6 +202,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "athena:DeletePreparedStatement": [
           "arn:${Partition}:athena:${Region}:${Account}:workgroup/${WorkGroupName}",
+        ],
+      },
+    },
+  },
+  deleteSystemTableConfiguration: {
+    iam: {
+      actions: ["athena:DeleteSystemTableConfiguration"],
+      resources: {
+        "athena:DeleteSystemTableConfiguration": [
+          "arn:${Partition}:athena:${Region}:${Account}:system-table/${TableName}",
         ],
       },
     },
@@ -315,6 +346,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  getQueryResultStream: {
+    iam: {
+      actions: ["athena:GetQueryResultStream"],
+      resources: {
+        "athena:GetQueryResultStream": [
+          "arn:${Partition}:athena:${Region}:${Account}:workgroup/${WorkGroupName}",
+        ],
+      },
+    },
+  },
   getQueryResults: {
     iam: {
       actions: ["athena:GetQueryResults"],
@@ -339,6 +380,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   getSession: { iam: { actions: ["athena:GetSession"] } },
   getSessionEndpoint: { iam: { actions: ["athena:GetSessionEndpoint"] } },
   getSessionStatus: { iam: { actions: ["athena:GetSessionStatus"] } },
+  getSystemTableConfiguration: {
+    iam: {
+      actions: ["athena:GetSystemTableConfiguration"],
+      resources: {
+        "athena:GetSystemTableConfiguration": [
+          "arn:${Partition}:athena:${Region}:${Account}:system-table/${TableName}",
+        ],
+      },
+    },
+  },
   getTableMetadata: {
     iam: {
       actions: ["athena:GetTableMetadata"],
@@ -454,6 +505,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  listSystemTableStatuses: { iam: { actions: ["athena:ListSystemTableStatuses"] } },
   listTableMetadata: {
     iam: {
       actions: ["athena:ListTableMetadata"],
@@ -472,6 +524,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
           "arn:${Partition}:athena:${Region}:${Account}:capacity-reservation/${CapacityReservationName}",
           "arn:${Partition}:athena:${Region}:${Account}:datacatalog/${DataCatalogName}",
           "arn:${Partition}:athena:${Region}:${Account}:workgroup/${WorkGroupName}/session/${SessionId}",
+          "arn:${Partition}:athena:${Region}:${Account}:system-table/${TableName}",
           "arn:${Partition}:athena:${Region}:${Account}:workgroup/${WorkGroupName}",
         ],
       },
@@ -522,6 +575,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
           "arn:${Partition}:athena:${Region}:${Account}:capacity-reservation/${CapacityReservationName}",
           "arn:${Partition}:athena:${Region}:${Account}:datacatalog/${DataCatalogName}",
           "arn:${Partition}:athena:${Region}:${Account}:workgroup/${WorkGroupName}/session/${SessionId}",
+          "arn:${Partition}:athena:${Region}:${Account}:system-table/${TableName}",
           "arn:${Partition}:athena:${Region}:${Account}:workgroup/${WorkGroupName}",
         ],
         "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
@@ -529,6 +583,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
           "arn:${Partition}:athena:${Region}:${Account}:capacity-reservation/${CapacityReservationName}",
           "arn:${Partition}:athena:${Region}:${Account}:datacatalog/${DataCatalogName}",
           "arn:${Partition}:athena:${Region}:${Account}:workgroup/${WorkGroupName}/session/${SessionId}",
+          "arn:${Partition}:athena:${Region}:${Account}:system-table/${TableName}",
           "arn:${Partition}:athena:${Region}:${Account}:workgroup/${WorkGroupName}",
         ],
       },
@@ -563,6 +618,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
           "arn:${Partition}:athena:${Region}:${Account}:capacity-reservation/${CapacityReservationName}",
           "arn:${Partition}:athena:${Region}:${Account}:datacatalog/${DataCatalogName}",
           "arn:${Partition}:athena:${Region}:${Account}:workgroup/${WorkGroupName}/session/${SessionId}",
+          "arn:${Partition}:athena:${Region}:${Account}:system-table/${TableName}",
           "arn:${Partition}:athena:${Region}:${Account}:workgroup/${WorkGroupName}",
         ],
       },
@@ -577,6 +633,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
           "arn:${Partition}:athena:${Region}:${Account}:capacity-reservation/${CapacityReservationName}",
           "arn:${Partition}:athena:${Region}:${Account}:datacatalog/${DataCatalogName}",
           "arn:${Partition}:athena:${Region}:${Account}:workgroup/${WorkGroupName}/session/${SessionId}",
+          "arn:${Partition}:athena:${Region}:${Account}:system-table/${TableName}",
           "arn:${Partition}:athena:${Region}:${Account}:workgroup/${WorkGroupName}",
         ],
       },
@@ -638,6 +695,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "athena:UpdatePreparedStatement": [
           "arn:${Partition}:athena:${Region}:${Account}:workgroup/${WorkGroupName}",
+        ],
+      },
+    },
+  },
+  updateSystemTableConfiguration: {
+    iam: {
+      actions: ["athena:UpdateSystemTableConfiguration"],
+      resources: {
+        "athena:UpdateSystemTableConfiguration": [
+          "arn:${Partition}:athena:${Region}:${Account}:system-table/${TableName}",
         ],
       },
     },

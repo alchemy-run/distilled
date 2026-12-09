@@ -24,6 +24,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  associateContextStore: {
+    iam: {
+      actions: ["networkmanager:AssociateContextStore"],
+      resources: {
+        "networkmanager:AssociateContextStore": [
+          "arn:${Partition}:networkmanager::${Account}:context-store/${ResourceId}",
+        ],
+      },
+    },
+  },
   associateCustomerGateway: { iam: { actions: ["networkmanager:AssociateCustomerGateway"] } },
   associateLink: {
     iam: {
@@ -33,6 +43,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
           "arn:${Partition}:networkmanager::${Account}:device/${GlobalNetworkId}/${ResourceId}",
           "arn:${Partition}:networkmanager::${Account}:global-network/${ResourceId}",
           "arn:${Partition}:networkmanager::${Account}:link/${GlobalNetworkId}/${ResourceId}",
+        ],
+      },
+    },
+  },
+  associateNetworkScopePrincipal: {
+    iam: {
+      actions: ["networkmanager:AssociateNetworkScopePrincipal"],
+      resources: {
+        "networkmanager:AssociateNetworkScopePrincipal": [
+          "arn:${Partition}:networkmanager:${Region}:${Account}:network-scope/${ResourceId}",
         ],
       },
     },
@@ -80,6 +100,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["networkmanager:CreateConnection", "networkmanager:TagResource"],
       resources: {
         "networkmanager:CreateConnection": [
+          "arn:${Partition}:networkmanager::${Account}:global-network/${ResourceId}",
+        ],
+      },
+      conditional: { "networkmanager:TagResource": "Tags" },
+    },
+  },
+  createContextStore: {
+    iam: {
+      actions: ["networkmanager:CreateContextStore", "networkmanager:TagResource"],
+      resources: {
+        "networkmanager:CreateContextStore": [
           "arn:${Partition}:networkmanager::${Account}:global-network/${ResourceId}",
         ],
       },
@@ -153,6 +184,12 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "networkmanager:TagResource": "Tags" },
     },
   },
+  createNetworkScope: {
+    iam: {
+      actions: ["networkmanager:CreateNetworkScope", "networkmanager:TagResource"],
+      conditional: { "networkmanager:TagResource": "Tags" },
+    },
+  },
   createSite: {
     iam: {
       actions: ["networkmanager:CreateSite", "networkmanager:TagResource"],
@@ -182,6 +219,37 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         ],
         "networkmanager:UpdateAttachmentNatConfiguration": [
           "arn:${Partition}:networkmanager::${Account}:attachment/${ResourceId}",
+        ],
+      },
+      conditional: { "networkmanager:TagResource": "Tags" },
+    },
+  },
+  createSseConnect: {
+    iam: {
+      actions: ["networkmanager:CreateSseConnect", "networkmanager:TagResource"],
+      conditional: { "networkmanager:TagResource": "Tags" },
+    },
+  },
+  createSseConnectAttachment: {
+    iam: {
+      actions: ["networkmanager:CreateSseConnectAttachment"],
+      resources: {
+        "networkmanager:CreateSseConnectAttachment": [
+          "arn:${Partition}:networkmanager::${Account}:core-network/${ResourceId}",
+          "arn:${Partition}:networkmanager::${Account}:sse-connect/${ResourceId}",
+        ],
+      },
+    },
+  },
+  createSseConnectTransitGatewayAttachment: {
+    iam: {
+      actions: [
+        "networkmanager:CreateSseConnectTransitGatewayAttachment",
+        "networkmanager:TagResource",
+      ],
+      resources: {
+        "networkmanager:CreateSseConnectTransitGatewayAttachment": [
+          "arn:${Partition}:networkmanager::${Account}:sse-connect/${ResourceId}",
         ],
       },
       conditional: { "networkmanager:TagResource": "Tags" },
@@ -271,6 +339,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  deleteContextStore: {
+    iam: {
+      actions: ["networkmanager:DeleteContextStore"],
+      resources: {
+        "networkmanager:DeleteContextStore": [
+          "arn:${Partition}:networkmanager::${Account}:context-store/${ResourceId}",
+        ],
+      },
+    },
+  },
   deleteCoreNetwork: {
     iam: {
       actions: ["networkmanager:DeleteCoreNetwork"],
@@ -333,6 +411,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  deleteNetworkScope: {
+    iam: {
+      actions: ["networkmanager:DeleteNetworkScope"],
+      resources: {
+        "networkmanager:DeleteNetworkScope": [
+          "arn:${Partition}:networkmanager:${Region}:${Account}:network-scope/${ResourceId}",
+        ],
+      },
+    },
+  },
   deletePeering: {
     iam: {
       actions: ["networkmanager:DeletePeering"],
@@ -364,6 +452,26 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  deleteSseConnect: {
+    iam: {
+      actions: ["networkmanager:DeleteSseConnect"],
+      resources: {
+        "networkmanager:DeleteSseConnect": [
+          "arn:${Partition}:networkmanager::${Account}:sse-connect/${ResourceId}",
+        ],
+      },
+    },
+  },
+  deleteSseConnectTransitGatewayAttachment: {
+    iam: {
+      actions: ["networkmanager:DeleteSseConnectTransitGatewayAttachment"],
+      resources: {
+        "networkmanager:DeleteSseConnectTransitGatewayAttachment": [
+          "arn:${Partition}:networkmanager::${Account}:sse-connect-tgw-attachment/${ResourceId}",
+        ],
+      },
+    },
+  },
   deregisterTransitGateway: {
     iam: {
       actions: ["networkmanager:DeregisterTransitGateway"],
@@ -381,6 +489,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "networkmanager:DisassociateConnectPeer": [
           "arn:${Partition}:networkmanager::${Account}:global-network/${ResourceId}",
+        ],
+      },
+    },
+  },
+  disassociateContextStore: {
+    iam: {
+      actions: ["networkmanager:DisassociateContextStore"],
+      resources: {
+        "networkmanager:DisassociateContextStore": [
+          "arn:${Partition}:networkmanager::${Account}:context-store/${ResourceId}",
         ],
       },
     },
@@ -403,6 +521,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
           "arn:${Partition}:networkmanager::${Account}:device/${GlobalNetworkId}/${ResourceId}",
           "arn:${Partition}:networkmanager::${Account}:global-network/${ResourceId}",
           "arn:${Partition}:networkmanager::${Account}:link/${GlobalNetworkId}/${ResourceId}",
+        ],
+      },
+    },
+  },
+  disassociateNetworkScopePrincipal: {
+    iam: {
+      actions: ["networkmanager:DisassociateNetworkScopePrincipal"],
+      resources: {
+        "networkmanager:DisassociateNetworkScopePrincipal": [
+          "arn:${Partition}:networkmanager:${Region}:${Account}:network-scope/${ResourceId}",
         ],
       },
     },
@@ -458,6 +586,36 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   getConnections: { iam: { actions: ["networkmanager:GetConnections"] } },
+  getContextStore: {
+    iam: {
+      actions: ["networkmanager:GetContextStore"],
+      resources: {
+        "networkmanager:GetContextStore": [
+          "arn:${Partition}:networkmanager::${Account}:context-store/${ResourceId}",
+        ],
+      },
+    },
+  },
+  getContextStoreAssociation: {
+    iam: {
+      actions: ["networkmanager:GetContextStoreAssociation"],
+      resources: {
+        "networkmanager:GetContextStoreAssociation": [
+          "arn:${Partition}:networkmanager::${Account}:context-store/${ResourceId}",
+        ],
+      },
+    },
+  },
+  getContextVersion: {
+    iam: {
+      actions: ["networkmanager:GetContextVersion"],
+      resources: {
+        "networkmanager:GetContextVersion": [
+          "arn:${Partition}:networkmanager::${Account}:context-store/${ResourceId}",
+        ],
+      },
+    },
+  },
   getCoreNetwork: {
     iam: {
       actions: ["networkmanager:GetCoreNetwork"],
@@ -561,6 +719,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  getNetworkScope: {
+    iam: {
+      actions: ["networkmanager:GetNetworkScope"],
+      resources: {
+        "networkmanager:GetNetworkScope": [
+          "arn:${Partition}:networkmanager:${Region}:${Account}:network-scope/${ResourceId}",
+        ],
+      },
+    },
+  },
   getNetworkTelemetry: {
     iam: {
       actions: ["networkmanager:GetNetworkTelemetry"],
@@ -602,6 +770,49 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   getSites: { iam: { actions: ["networkmanager:GetSites"] } },
+  getSseConnect: {
+    iam: {
+      actions: ["networkmanager:GetSseConnect", "networkmanager:ListTagsForResource"],
+      resources: {
+        "networkmanager:GetSseConnect": [
+          "arn:${Partition}:networkmanager::${Account}:sse-connect/${ResourceId}",
+        ],
+      },
+    },
+  },
+  getSseConnectAttachment: {
+    iam: {
+      actions: ["networkmanager:GetSseConnectAttachment"],
+      resources: {
+        "networkmanager:GetSseConnectAttachment": [
+          "arn:${Partition}:networkmanager::${Account}:attachment/${ResourceId}",
+        ],
+      },
+    },
+  },
+  getSseConnectRoutes: {
+    iam: {
+      actions: ["networkmanager:GetSseConnectRoutes"],
+      resources: {
+        "networkmanager:GetSseConnectRoutes": [
+          "arn:${Partition}:networkmanager::${Account}:sse-connect/${ResourceId}",
+        ],
+      },
+    },
+  },
+  getSseConnectTransitGatewayAttachment: {
+    iam: {
+      actions: [
+        "networkmanager:GetSseConnectTransitGatewayAttachment",
+        "networkmanager:ListTagsForResource",
+      ],
+      resources: {
+        "networkmanager:GetSseConnectTransitGatewayAttachment": [
+          "arn:${Partition}:networkmanager::${Account}:sse-connect-tgw-attachment/${ResourceId}",
+        ],
+      },
+    },
+  },
   getTransitGatewayConnectPeerAssociations: {
     iam: {
       actions: ["networkmanager:GetTransitGatewayConnectPeerAssociations"],
@@ -692,6 +903,38 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  listContextChanges: {
+    iam: {
+      actions: ["networkmanager:ListContextChanges"],
+      resources: {
+        "networkmanager:ListContextChanges": [
+          "arn:${Partition}:networkmanager::${Account}:context-store/${ResourceId}",
+        ],
+      },
+    },
+  },
+  listContextStoreAssociations: {
+    iam: {
+      actions: ["networkmanager:ListContextStoreAssociations"],
+      resources: {
+        "networkmanager:ListContextStoreAssociations": [
+          "arn:${Partition}:networkmanager::${Account}:context-store/${ResourceId}",
+        ],
+      },
+    },
+  },
+  listContextStores: { iam: { actions: ["networkmanager:ListContextStores"] } },
+  listContexts: {
+    iam: {
+      actions: ["networkmanager:ListContexts"],
+      resources: {
+        "networkmanager:ListContexts": [
+          "arn:${Partition}:networkmanager::${Account}:context-store/${ResourceId}",
+        ],
+      },
+    },
+  },
+  listCoreNetworkDryRunRoutes: { iam: { actions: ["networkmanager:ListCoreNetworkDryRunRoutes"] } },
   listCoreNetworkPolicyVersions: {
     iam: {
       actions: ["networkmanager:ListCoreNetworkPolicyVersions"],
@@ -723,10 +966,42 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   listCoreNetworks: { iam: { actions: ["networkmanager:ListCoreNetworks"] } },
+  listNetworkScopePrincipals: {
+    iam: {
+      actions: ["networkmanager:ListNetworkScopePrincipals"],
+      resources: {
+        "networkmanager:ListNetworkScopePrincipals": [
+          "arn:${Partition}:networkmanager:${Region}:${Account}:network-scope/${ResourceId}",
+        ],
+      },
+    },
+  },
+  listNetworkScopes: {
+    iam: {
+      actions: ["networkmanager:ListNetworkScopes"],
+      resources: {
+        "networkmanager:ListNetworkScopes": [
+          "arn:${Partition}:networkmanager:${Region}:${Account}:network-scope/${ResourceId}",
+        ],
+      },
+    },
+  },
   listOrganizationServiceAccessStatus: {
     iam: { actions: ["networkmanager:ListOrganizationServiceAccessStatus"] },
   },
   listPeerings: { iam: { actions: ["networkmanager:ListPeerings"] } },
+  listSSERegions: { iam: { actions: ["networkmanager:ListSSERegions"] } },
+  listSseConnectTransitGatewayAttachments: {
+    iam: {
+      actions: [
+        "networkmanager:ListSseConnectTransitGatewayAttachments",
+        "networkmanager:ListTagsForResource",
+      ],
+    },
+  },
+  listSseConnects: {
+    iam: { actions: ["networkmanager:ListSseConnects", "networkmanager:ListTagsForResource"] },
+  },
   listTagsForResource: { iam: { actions: ["networkmanager:ListTagsForResource"] } },
   putAttachmentRoutingPolicyLabel: {
     iam: {
@@ -800,6 +1075,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  startCoreNetworkPolicyDryRun: {
+    iam: {
+      actions: ["networkmanager:StartCoreNetworkPolicyDryRun"],
+      resources: {
+        "networkmanager:StartCoreNetworkPolicyDryRun": [
+          "arn:${Partition}:networkmanager::${Account}:core-network/${ResourceId}",
+        ],
+      },
+    },
+  },
   startOrganizationServiceAccessUpdate: {
     iam: { actions: ["networkmanager:StartOrganizationServiceAccessUpdate"] },
   },
@@ -832,6 +1117,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "networkmanager:UpdateConnection": [
           "arn:${Partition}:networkmanager::${Account}:connection/${GlobalNetworkId}/${ResourceId}",
           "arn:${Partition}:networkmanager::${Account}:global-network/${ResourceId}",
+        ],
+      },
+    },
+  },
+  updateContextStore: {
+    iam: {
+      actions: ["networkmanager:UpdateContextStore"],
+      resources: {
+        "networkmanager:UpdateContextStore": [
+          "arn:${Partition}:networkmanager::${Account}:context-store/${ResourceId}",
         ],
       },
     },
@@ -898,6 +1193,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  updateNetworkScope: {
+    iam: {
+      actions: ["networkmanager:UpdateNetworkScope"],
+      resources: {
+        "networkmanager:UpdateNetworkScope": [
+          "arn:${Partition}:networkmanager:${Region}:${Account}:network-scope/${ResourceId}",
+        ],
+      },
+    },
+  },
   updateSite: {
     iam: {
       actions: ["networkmanager:UpdateSite"],
@@ -905,6 +1210,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "networkmanager:UpdateSite": [
           "arn:${Partition}:networkmanager::${Account}:global-network/${ResourceId}",
           "arn:${Partition}:networkmanager::${Account}:site/${GlobalNetworkId}/${ResourceId}",
+        ],
+      },
+    },
+  },
+  updateSseConnect: {
+    iam: {
+      actions: ["networkmanager:ListTagsForResource", "networkmanager:UpdateSseConnect"],
+      resources: {
+        "networkmanager:UpdateSseConnect": [
+          "arn:${Partition}:networkmanager::${Account}:sse-connect/${ResourceId}",
         ],
       },
     },

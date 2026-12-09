@@ -87,6 +87,24 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  startAssessment: {
+    iam: {
+      actions: [
+        "aws-marketplace:DescribeEntity",
+        "aws-marketplace:StartAssessment",
+        "aws-marketplace:TagResource",
+      ],
+      resources: {
+        "aws-marketplace:DescribeEntity": [
+          "arn:${Partition}:aws-marketplace:${Region}:${Account}:${Catalog}/${EntityType}/${ResourceId}",
+        ],
+        "aws-marketplace:StartAssessment": [
+          "arn:${Partition}:aws-marketplace:${Region}:${Account}:${Catalog}/${EntityType}/${ResourceId}",
+        ],
+      },
+      conditional: { "aws-marketplace:TagResource": "Tags" },
+    },
+  },
   startChangeSet: {
     iam: {
       actions: [

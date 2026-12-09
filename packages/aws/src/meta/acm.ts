@@ -74,6 +74,8 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  deleteMemberCertificate: { iam: { actions: ["acm:DeleteMemberCertificate"] } },
+  deleteMemberCertificateAuthority: { iam: { actions: ["acm:DeleteMemberCertificateAuthority"] } },
   describeAcmeAccount: {
     iam: {
       actions: ["acm:DescribeAcmeAccount"],
@@ -155,6 +157,8 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  getInventoryConfiguration: { iam: { actions: ["acm:GetInventoryConfiguration"] } },
+  getInventoryInsights: { iam: { actions: ["acm:GetInventoryInsights"] } },
   importCertificate: {
     iam: {
       actions: ["acm:AddTagsToCertificate", "acm:ImportCertificate"],
@@ -211,6 +215,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   listCertificates: { iam: { actions: ["acm:ListCertificates"] } },
+  listInventoryFindings: { iam: { actions: ["acm:ListInventoryFindings"] } },
+  listInventoryRelatedResources: { iam: { actions: ["acm:ListInventoryRelatedResources"] } },
+  listInventoryUsages: { iam: { actions: ["acm:ListInventoryUsages"] } },
   listTagsForCertificate: {
     iam: {
       actions: ["acm:ListTagsForCertificate"],
@@ -223,6 +230,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   listTagsForResource: { iam: { actions: ["acm:ListTagsForResource"] } },
   putAccountConfiguration: { iam: { actions: ["acm:PutAccountConfiguration"] } },
+  putInventoryConfiguration: { iam: { actions: ["acm:PutInventoryConfiguration"] } },
   removeTagsFromCertificate: {
     iam: {
       actions: ["acm:RemoveTagsFromCertificate"],
@@ -243,6 +251,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  renewMemberCertificate: { iam: { actions: ["acm:RenewMemberCertificate"] } },
   requestCertificate: {
     iam: {
       actions: ["acm:AddTagsToCertificate", "acm:RequestCertificate"],
@@ -263,6 +272,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         ],
       },
     },
+  },
+  restoreMemberCertificateAuthority: {
+    iam: { actions: ["acm:RestoreMemberCertificateAuthority"] },
   },
   revokeAcmeAccount: {
     iam: {
@@ -294,7 +306,10 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  revokeMemberCertificate: { iam: { actions: ["acm:RevokeMemberCertificate"] } },
+  revokeMemberIssuedCertificate: { iam: { actions: ["acm:RevokeMemberIssuedCertificate"] } },
   searchCertificates: { iam: { actions: ["acm:SearchCertificates"] } },
+  searchInventory: { iam: { actions: ["acm:SearchInventory"] } },
   tagResource: { iam: { actions: ["acm:TagResource"] } },
   untagResource: { iam: { actions: ["acm:UntagResource"] } },
   updateAcmeDomainValidation: {
@@ -327,4 +342,6 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  updateMemberCertificateAuthority: { iam: { actions: ["acm:UpdateMemberCertificateAuthority"] } },
+  updateMemberCertificateOptions: { iam: { actions: ["acm:UpdateMemberCertificateOptions"] } },
 };

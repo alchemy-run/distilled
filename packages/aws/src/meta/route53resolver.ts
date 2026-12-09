@@ -418,6 +418,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  listFirewallRuleDomains: {
+    iam: {
+      actions: ["route53resolver:ListFirewallRuleDomains"],
+      resources: {
+        "route53resolver:ListFirewallRuleDomains": [
+          "arn:${Partition}:route53resolver:${Region}:${Account}:firewall-rule-group/${ResourceId}",
+        ],
+      },
+    },
+  },
   listFirewallRuleGroupAssociations: {
     iam: { actions: ["route53resolver:ListFirewallRuleGroupAssociations"] },
   },

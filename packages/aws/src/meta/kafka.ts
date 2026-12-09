@@ -23,6 +23,18 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  createAssessment: {
+    iam: {
+      actions: ["kafka:CreateAssessment", "kafka:TagResource"],
+      resources: {
+        "kafka:CreateAssessment": [
+          "arn:${Partition}:kafka:${Region}:${Account}:assessment/${ClusterUuid}/${Uuid}",
+          "arn:${Partition}:kafka:${Region}:${Account}:cluster/${ClusterName}/${Uuid}",
+        ],
+      },
+      conditional: { "kafka:TagResource": "Tags" },
+    },
+  },
   createChannel: {
     iam: {
       actions: ["kafka:CreateChannel", "iam:PassRole", "kafka:TagResource"],
@@ -107,6 +119,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         ],
       },
       conditional: { "kafka:TagResource": "Tags" },
+    },
+  },
+  deleteAssessment: {
+    iam: {
+      actions: ["kafka:DeleteAssessment"],
+      resources: {
+        "kafka:DeleteAssessment": [
+          "arn:${Partition}:kafka:${Region}:${Account}:assessment/${ClusterUuid}/${Uuid}",
+        ],
+      },
     },
   },
   deleteChannel: {
@@ -194,6 +216,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  describeAssessment: {
+    iam: {
+      actions: ["kafka:DescribeAssessment"],
+      resources: {
+        "kafka:DescribeAssessment": [
+          "arn:${Partition}:kafka:${Region}:${Account}:assessment/${ClusterUuid}/${Uuid}",
+        ],
+      },
+    },
+  },
   describeChannel: {
     iam: {
       actions: ["kafka:DescribeChannel"],
@@ -254,9 +286,6 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "kafka:DescribeReplicator": [
           "arn:${Partition}:kafka:${Region}:${Account}:replicator/${ReplicatorName}/${Uuid}",
         ],
-        "kafka:ListTagsForResource": [
-          "arn:${Partition}:kafka:${Region}:${Account}:cluster/${ClusterName}/${Uuid}",
-        ],
       },
     },
   },
@@ -308,6 +337,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  describeTopicReassignment: {
+    iam: {
+      actions: ["kafka:DescribeTopicReassignment"],
+      resources: {
+        "kafka:DescribeTopicReassignment": [
+          "arn:${Partition}:kafka:${Region}:${Account}:cluster/${ClusterName}/${Uuid}",
+          "arn:${Partition}:kafka:${Region}:${Account}:topic-reassignment/${ClusterName}/${ClusterUuid}/${Uuid}",
+        ],
+      },
+    },
+  },
   describeVpcConnection: {
     iam: {
       actions: ["kafka:DescribeVpcConnection"],
@@ -330,6 +370,26 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   getCompatibleKafkaVersions: { iam: { actions: ["kafka:GetCompatibleKafkaVersions"] } },
+  listAssessmentFindings: {
+    iam: {
+      actions: ["kafka:ListAssessmentFindings"],
+      resources: {
+        "kafka:ListAssessmentFindings": [
+          "arn:${Partition}:kafka:${Region}:${Account}:assessment/${ClusterUuid}/${Uuid}",
+        ],
+      },
+    },
+  },
+  listAssessments: {
+    iam: {
+      actions: ["kafka:ListAssessments"],
+      resources: {
+        "kafka:ListAssessments": [
+          "arn:${Partition}:kafka:${Region}:${Account}:cluster/${ClusterName}/${Uuid}",
+        ],
+      },
+    },
+  },
   listChannels: {
     iam: {
       actions: ["kafka:ListChannels"],
@@ -405,11 +465,12 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
-  listTagsForResource: {
+  listTagsForResource: { iam: { actions: ["kafka:ListTagsForResource"] } },
+  listTopicReassignments: {
     iam: {
-      actions: ["kafka:ListTagsForResource"],
+      actions: ["kafka:ListTopicReassignments"],
       resources: {
-        "kafka:ListTagsForResource": [
+        "kafka:ListTopicReassignments": [
           "arn:${Partition}:kafka:${Region}:${Account}:cluster/${ClusterName}/${Uuid}",
         ],
       },
@@ -459,6 +520,28 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "kafka:RejectClientVpcConnection": [
           "arn:${Partition}:kafka:${Region}:${Account}:cluster/${ClusterName}/${Uuid}",
           "arn:${Partition}:kafka:${Region}:${VpcOwnerAccount}:vpc-connection/${ClusterOwnerAccount}/${ClusterName}/${Uuid}",
+        ],
+      },
+    },
+  },
+  startTopicReassignment: {
+    iam: {
+      actions: ["kafka:StartTopicReassignment"],
+      resources: {
+        "kafka:StartTopicReassignment": [
+          "arn:${Partition}:kafka:${Region}:${Account}:cluster/${ClusterName}/${Uuid}",
+          "arn:${Partition}:kafka:${Region}:${Account}:topic-reassignment/${ClusterName}/${ClusterUuid}/${Uuid}",
+        ],
+      },
+    },
+  },
+  stopTopicReassignment: {
+    iam: {
+      actions: ["kafka:StopTopicReassignment"],
+      resources: {
+        "kafka:StopTopicReassignment": [
+          "arn:${Partition}:kafka:${Region}:${Account}:cluster/${ClusterName}/${Uuid}",
+          "arn:${Partition}:kafka:${Region}:${Account}:topic-reassignment/${ClusterName}/${ClusterUuid}/${Uuid}",
         ],
       },
     },

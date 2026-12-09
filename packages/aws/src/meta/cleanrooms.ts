@@ -52,14 +52,13 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   createConfiguredAudienceModelAssociation: {
     iam: {
-      actions: ["cleanrooms:CreateConfiguredAudienceModelAssociation", "cleanrooms:TagResource"],
+      actions: ["cleanrooms:CreateConfiguredAudienceModelAssociation"],
       resources: {
         "cleanrooms:CreateConfiguredAudienceModelAssociation": [
           "arn:${Partition}:cleanrooms:${Region}:${Account}:membership/${MembershipId}/configuredaudiencemodelassociation/${ConfiguredAudienceModelAssociationId}",
           "arn:${Partition}:cleanrooms:${Region}:${Account}:membership/${MembershipId}",
         ],
       },
-      conditional: { "cleanrooms:TagResource": "tags" },
     },
   },
   createConfiguredTable: {

@@ -345,7 +345,6 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "omics:GetReadSet": [
           "arn:${Partition}:omics:${Region}:${Account}:sequenceStore/${SequenceStoreId}/readSet/${ReadSetId}",
-          "arn:${Partition}:omics:${Region}:${Account}:sequenceStore/${SequenceStoreId}",
         ],
       },
     },
@@ -386,7 +385,6 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "omics:GetReadSetMetadata": [
           "arn:${Partition}:omics:${Region}:${Account}:sequenceStore/${SequenceStoreId}/readSet/${ReadSetId}",
-          "arn:${Partition}:omics:${Region}:${Account}:sequenceStore/${SequenceStoreId}",
         ],
       },
     },
@@ -397,7 +395,6 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "omics:GetReference": [
           "arn:${Partition}:omics:${Region}:${Account}:referenceStore/${ReferenceStoreId}/reference/${ReferenceId}",
-          "arn:${Partition}:omics:${Region}:${Account}:referenceStore/${ReferenceStoreId}",
         ],
       },
     },
@@ -418,7 +415,6 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "omics:GetReferenceMetadata": [
           "arn:${Partition}:omics:${Region}:${Account}:referenceStore/${ReferenceStoreId}/reference/${ReferenceId}",
-          "arn:${Partition}:omics:${Region}:${Account}:referenceStore/${ReferenceStoreId}",
         ],
       },
     },

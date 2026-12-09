@@ -86,15 +86,22 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
-  createAppBlock: { iam: { actions: ["appstream:CreateAppBlock"] } },
+  createAppBlock: {
+    iam: {
+      actions: ["appstream:CreateAppBlock", "appstream:TagResource"],
+      conditional: { "appstream:TagResource": "Tags" },
+    },
+  },
   createAppBlockBuilder: {
     iam: {
-      actions: ["appstream:CreateAppBlockBuilder"],
+      actions: ["appstream:CreateAppBlockBuilder", "iam:PassRole", "appstream:TagResource"],
       resources: {
         "appstream:CreateAppBlockBuilder": [
           "arn:${Partition}:appstream:${Region}:${Account}:app-block-builder/${AppBlockBuilderName}",
         ],
+        "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
       },
+      conditional: { "iam:PassRole": "IamRoleArn", "appstream:TagResource": "Tags" },
     },
   },
   createAppBlockBuilderStreamingURL: {
@@ -109,12 +116,13 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   createApplication: {
     iam: {
-      actions: ["appstream:CreateApplication"],
+      actions: ["appstream:CreateApplication", "appstream:TagResource"],
       resources: {
         "appstream:CreateApplication": [
           "arn:${Partition}:appstream:${Region}:${Account}:app-block/${AppBlockName}",
         ],
       },
+      conditional: { "appstream:TagResource": "Tags" },
     },
   },
   createDirectoryConfig: { iam: { actions: ["appstream:CreateDirectoryConfig"] } },
@@ -128,7 +136,12 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
-  createExportImageTask: { iam: { actions: ["appstream:CreateExportImageTask"] } },
+  createExportImageTask: {
+    iam: {
+      actions: ["appstream:CreateExportImageTask", "iam:PassRole"],
+      resources: { "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"] },
+    },
+  },
   createFleet: {
     iam: {
       actions: ["appstream:CreateFleet", "iam:PassRole", "appstream:TagResource"],
@@ -159,7 +172,13 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
-  createImportedImage: { iam: { actions: ["appstream:CreateImportedImage"] } },
+  createImportedImage: {
+    iam: {
+      actions: ["appstream:CreateImportedImage", "iam:PassRole", "appstream:TagResource"],
+      resources: { "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"] },
+      conditional: { "iam:PassRole": "IamRoleArn", "appstream:TagResource": "Tags" },
+    },
+  },
   createStack: {
     iam: {
       actions: ["appstream:CreateStack", "appstream:TagResource"],
@@ -557,6 +576,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["iam:PassRole", "appstream:UpdateFleet"],
       resources: { "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"] },
       conditional: { "iam:PassRole": "IamRoleArn" },
+    },
+  },
+  updateImageBuilder: {
+    iam: {
+      actions: ["appstream:UpdateImageBuilder"],
+      resources: {
+        "appstream:UpdateImageBuilder": [
+          "arn:${Partition}:appstream:${Region}:${Account}:image-builder/${ImageBuilderName}",
+        ],
+      },
     },
   },
   updateImagePermissions: {

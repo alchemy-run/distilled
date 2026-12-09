@@ -86,6 +86,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  associateHoursOfOperations: {
+    iam: {
+      actions: ["connect:AssociateHoursOfOperations"],
+      resources: {
+        "connect:AssociateHoursOfOperations": [
+          "arn:${Partition}:connect:${Region}:${Account}:instance/${InstanceId}/operating-hours/${HoursOfOperationId}",
+          "arn:${Partition}:connect:${Region}:${Account}:instance/${InstanceId}",
+        ],
+      },
+    },
+  },
   associateInstanceStorageConfig: {
     iam: {
       actions: ["connect:AssociateInstanceStorageConfig"],
@@ -1460,6 +1471,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  disassociateHoursOfOperations: {
+    iam: {
+      actions: ["connect:DisassociateHoursOfOperations"],
+      resources: {
+        "connect:DisassociateHoursOfOperations": [
+          "arn:${Partition}:connect:${Region}:${Account}:instance/${InstanceId}/operating-hours/${HoursOfOperationId}",
+          "arn:${Partition}:connect:${Region}:${Account}:instance/${InstanceId}",
+        ],
+      },
+    },
+  },
   disassociateInstanceStorageConfig: {
     iam: {
       actions: ["connect:DisassociateInstanceStorageConfig"],
@@ -1851,6 +1873,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["connect:ListBots"],
       resources: {
         "connect:ListBots": [
+          "arn:${Partition}:connect:${Region}:${Account}:instance/${InstanceId}",
+        ],
+      },
+    },
+  },
+  listChildHoursOfOperations: {
+    iam: {
+      actions: ["connect:ListChildHoursOfOperations"],
+      resources: {
+        "connect:ListChildHoursOfOperations": [
+          "arn:${Partition}:connect:${Region}:${Account}:instance/${InstanceId}/operating-hours/${HoursOfOperationId}",
           "arn:${Partition}:connect:${Region}:${Account}:instance/${InstanceId}",
         ],
       },
@@ -2840,7 +2873,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["connect:SearchWorkspaceAssociations"],
       resources: {
         "connect:SearchWorkspaceAssociations": [
-          "arn:${Partition}:connect:${Region}:${Account}:instance/${InstanceId}/workspace/${WorkspaceId}",
+          "arn:${Partition}:connect:${Region}:${Account}:instance/${InstanceId}",
         ],
       },
     },
@@ -2859,16 +2892,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   sendChatIntegrationEvent: { iam: { actions: ["connect:SendChatIntegrationEvent"] } },
-  sendOutboundEmail: {
-    iam: {
-      actions: ["connect:SendOutboundEmail"],
-      resources: {
-        "connect:SendOutboundEmail": [
-          "arn:${Partition}:connect:${Region}:${Account}:instance/${InstanceId}",
-        ],
-      },
-    },
-  },
+  sendOutboundEmail: { iam: { actions: ["connect:SendOutboundEmail"] } },
   sendOutboundWebNotification: {
     iam: {
       actions: ["connect:SendOutboundWebNotification"],
@@ -3355,6 +3379,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "connect:UpdateNotificationContent": [
           "arn:${Partition}:connect:${Region}:${Account}:instance/${InstanceId}/notification/${NotificationId}",
+        ],
+      },
+    },
+  },
+  updateOutboundEmailContactMessage: {
+    iam: {
+      actions: ["connect:UpdateOutboundEmailContactMessage"],
+      resources: {
+        "connect:UpdateOutboundEmailContactMessage": [
+          "arn:${Partition}:connect:${Region}:${Account}:instance/${InstanceId}/contact/${ContactId}",
         ],
       },
     },

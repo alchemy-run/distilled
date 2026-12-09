@@ -98,6 +98,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "wickr:CreateNetwork": ["arn:${Partition}:wickr:${Region}:${Account}:network/${NetworkId}"],
         "wickr:TagResource": ["arn:${Partition}:wickr:${Region}:${Account}:network/${NetworkId}"],
       },
+      conditional: { "wickr:TagResource": "tags" },
     },
   },
   createSecurityGroup: {
@@ -303,6 +304,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  listTagsForResource: {
+    iam: {
+      actions: ["wickr:ListTagsForResource"],
+      resources: {
+        "wickr:ListTagsForResource": [
+          "arn:${Partition}:wickr:${Region}:${Account}:network/${NetworkId}",
+        ],
+      },
+    },
+  },
   listUsers: {
     iam: {
       actions: ["wickr:ListUsers"],
@@ -338,6 +349,22 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         "wickr:RegisterOpentdfConfig": [
           "arn:${Partition}:wickr:${Region}:${Account}:network/${NetworkId}",
         ],
+      },
+    },
+  },
+  tagResource: {
+    iam: {
+      actions: ["wickr:TagResource"],
+      resources: {
+        "wickr:TagResource": ["arn:${Partition}:wickr:${Region}:${Account}:network/${NetworkId}"],
+      },
+    },
+  },
+  untagResource: {
+    iam: {
+      actions: ["wickr:UntagResource"],
+      resources: {
+        "wickr:UntagResource": ["arn:${Partition}:wickr:${Region}:${Account}:network/${NetworkId}"],
       },
     },
   },

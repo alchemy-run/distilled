@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -1105,9 +1106,17 @@ export interface EmbeddedCaptionPositionSettings {
   YPositionLine?: number | undefined;
 }
 export type EmbeddedDestinationStyleControl = "MANUAL" | "PASSTHROUGH" | (string & {});
+export type __integerMin1Max63 = number;
+export type EmbeddedModeType =
+  | "EMBEDDED_608_AND_708"
+  | "EMBEDDED_608_ONLY"
+  | "EMBEDDED_708_ONLY"
+  | (string & {});
 export interface EmbeddedDestinationSettings {
   Position?: EmbeddedCaptionPositionSettings | undefined;
   StyleControl?: EmbeddedDestinationStyleControl | undefined;
+  CaptionServiceChannel?: number | undefined;
+  EmbeddedMode?: EmbeddedModeType | undefined;
 }
 export interface EmbeddedPlusScte20DestinationSettings {}
 export interface RtmpCaptionInfoDestinationSettings {}
@@ -1442,10 +1451,19 @@ export type __listOfOutputLocationRef = OutputLocationRef[];
 const __listOfOutputLocationRef = /*@__PURE__*/ __L.at(__c51, 24);
 export type __doubleMinNegative1Max5 = number;
 export type __doubleMin32Max46 = number;
+export type AbWatermarkingFrequencyMode =
+  | "FRAMES"
+  | "MILLISECONDS"
+  | "NONE"
+  | "PERIODICAL"
+  | (string & {});
+export type __integerMinNegative1 = number;
 export interface AbWatermarkingCustomProfile {
   EmbeddingFrequency?: number | undefined;
   SceneCut?: number | undefined;
   TargetPsnr?: number | undefined;
+  FrequencyMode?: AbWatermarkingFrequencyMode | undefined;
+  InitialOffset?: number | undefined;
 }
 export type __integerMin1Max511 = number;
 export type __integerMin1Max1000 = number;
@@ -1456,8 +1474,23 @@ export type AbWatermarkingProfile =
   | "HQ"
   | "MEZZANINE"
   | "ROBUST"
+  | "VMASK"
   | (string & {});
 export type AbWatermarkerIdLength = "ID_2048" | "ID_512" | (string & {});
+export type AbWatermarkingVmaskPreset = "CUSTOM" | "LIGHT" | "MEDIUM" | "STRONG" | (string & {});
+export type __doubleMin34Max40 = number;
+export type __doubleMin40Max48 = number;
+export type __doubleMin1Max10 = number;
+export interface AbWatermarkingVmaskProfile {
+  EmbeddingFrequency?: number | undefined;
+  FrequencyMode?: AbWatermarkingFrequencyMode | undefined;
+  InitialOffset?: number | undefined;
+  Preset?: AbWatermarkingVmaskPreset | undefined;
+  PsnrHf?: number | undefined;
+  PsnrLf?: number | undefined;
+  SceneCut?: number | undefined;
+  Strength?: number | undefined;
+}
 export interface MediaPackageV2AbWatermarkerIrdetoSettings {
   AdditionalDestinationsAlternateDestinations?: OutputLocationRef[] | undefined;
   AlternateDestination?: OutputLocationRef | undefined;
@@ -1467,6 +1500,7 @@ export interface MediaPackageV2AbWatermarkerIrdetoSettings {
   PolyPeriod?: number | undefined;
   Profile?: AbWatermarkingProfile | undefined;
   WatermarkIdLength?: AbWatermarkerIdLength | undefined;
+  VmaskProfile?: AbWatermarkingVmaskProfile | undefined;
 }
 export interface MediaPackageV2WatermarkingSettings {
   MediaPackageV2AbWatermarkerIrdetoSettings?: MediaPackageV2AbWatermarkerIrdetoSettings | undefined;
@@ -1572,7 +1606,7 @@ export interface CmafIngestCaptionLanguageMapping {
   LanguageCode?: string | undefined;
 }
 export type __listOfCmafIngestCaptionLanguageMapping = CmafIngestCaptionLanguageMapping[];
-const __listOfCmafIngestCaptionLanguageMapping = /*@__PURE__*/ __L.at(__c52, 2);
+const __listOfCmafIngestCaptionLanguageMapping = /*@__PURE__*/ __L.at(__c52, 3);
 export interface AdditionalDestinations {
   Destination?: OutputLocationRef | undefined;
 }
@@ -1588,6 +1622,7 @@ export interface CmafIngestAbWatermarkerIrdetoSettings {
   PolyPeriod?: number | undefined;
   Profile?: AbWatermarkingProfile | undefined;
   WatermarkIdLength?: AbWatermarkerIdLength | undefined;
+  VmaskProfile?: AbWatermarkingVmaskProfile | undefined;
 }
 export interface CmafIngestWatermarkingSettings {
   CmafIngestAbWatermarkerIrdetoSettings?: CmafIngestAbWatermarkerIrdetoSettings | undefined;
@@ -1932,14 +1967,14 @@ export interface Output {
   VideoDescriptionName?: string | undefined;
 }
 export type __listOfOutput = Output[];
-const __listOfOutput = /*@__PURE__*/ __L.at(__c53, 4);
+const __listOfOutput = /*@__PURE__*/ __L.at(__c53, 5);
 export interface OutputGroup {
   Name?: string | undefined;
   OutputGroupSettings?: OutputGroupSettings | undefined;
   Outputs?: Output[] | undefined;
 }
 export type __listOfOutputGroup = OutputGroup[];
-const __listOfOutputGroup = /*@__PURE__*/ __L.at(__c53, 6);
+const __listOfOutputGroup = /*@__PURE__*/ __L.at(__c53, 7);
 export type TimecodeConfigSource = "EMBEDDED" | "SYSTEMCLOCK" | "ZEROBASED" | (string & {});
 export type __integerMin1Max1000000 = number;
 export interface TimecodeConfig {
@@ -2180,6 +2215,7 @@ export interface Hdr10Settings {
   MaxFall?: number | undefined;
 }
 export interface Hlg2020Settings {}
+export interface DolbyVision84Settings {}
 export interface H265ColorSpaceSettings {
   ColorSpacePassthroughSettings?: ColorSpacePassthroughSettings | undefined;
   DolbyVision81Settings?: DolbyVision81Settings | undefined;
@@ -2187,6 +2223,7 @@ export interface H265ColorSpaceSettings {
   Rec601Settings?: Rec601Settings | undefined;
   Rec709Settings?: Rec709Settings | undefined;
   Hlg2020Settings?: Hlg2020Settings | undefined;
+  DolbyVision84Settings?: DolbyVision84Settings | undefined;
 }
 export interface H265FilterSettings {
   TemporalFilterSettings?: TemporalFilterSettings | undefined;
@@ -2407,7 +2444,7 @@ export interface VideoDescription {
   Border?: number | undefined;
 }
 export type __listOfVideoDescription = VideoDescription[];
-const __listOfVideoDescription = /*@__PURE__*/ __L.at(__c53, 25);
+const __listOfVideoDescription = /*@__PURE__*/ __L.at(__c53, 26);
 export type ThumbnailState = "AUTO" | "DISABLED" | (string & {});
 export interface ThumbnailConfiguration {
   State?: ThumbnailState | undefined;
@@ -2419,7 +2456,7 @@ export interface ColorCorrection {
   Uri?: string | undefined;
 }
 export type __listOfColorCorrection = ColorCorrection[];
-const __listOfColorCorrection = /*@__PURE__*/ __L.at(__c53, 28);
+const __listOfColorCorrection = /*@__PURE__*/ __L.at(__c53, 29);
 export interface ColorCorrectionSettings {
   GlobalColorCorrections?: ColorCorrection[] | undefined;
 }
@@ -2580,6 +2617,10 @@ export interface SmartSubtitleSourceSettings {
   CaptionSynchronizationMode?: CaptionSynchronizationMode | undefined;
   InferenceFeedOutput?: string | undefined;
 }
+export interface WebvttSourceSettings {
+  GroupId?: string | undefined;
+  Name?: string | undefined;
+}
 export interface CaptionSelectorSettings {
   AncillarySourceSettings?: AncillarySourceSettings | undefined;
   AribSourceSettings?: AribSourceSettings | undefined;
@@ -2589,6 +2630,7 @@ export interface CaptionSelectorSettings {
   Scte27SourceSettings?: Scte27SourceSettings | undefined;
   TeletextSourceSettings?: TeletextSourceSettings | undefined;
   SmartSubtitleSourceSettings?: SmartSubtitleSourceSettings | undefined;
+  WebvttSourceSettings?: WebvttSourceSettings | undefined;
 }
 export interface CaptionSelector {
   LanguageCode?: string | undefined;
@@ -2672,7 +2714,7 @@ export interface InputAttachment {
 }
 export type __listOfInputAttachment = InputAttachment[];
 const __listOfInputAttachment = /*@__PURE__*/ __L.at(__c57, 28);
-export type InputCodec = "MPEG2" | "AVC" | "HEVC" | (string & {});
+export type InputCodec = "MPEG2" | "AVC" | "HEVC" | "JPEGXS" | (string & {});
 export type InputMaximumBitrate = "MAX_10_MBPS" | "MAX_20_MBPS" | "MAX_50_MBPS" | (string & {});
 export type InputResolution = "SD" | "HD" | "UHD" | (string & {});
 export interface InputSpecification {
@@ -2734,6 +2776,13 @@ export interface InferenceSettings {
   AudioFeedInputs?: AudioFeedInput[] | undefined;
   EnrichmentMethods?: EnrichmentMethod[] | undefined;
 }
+export type JpegXsInputMaximumBitrate = "MAX_500_MBPS" | (string & {});
+export type JpegXsInputResolution = "HD" | (string & {});
+export interface JpegXsInputSpecification {
+  Codec?: InputCodec | undefined;
+  MaximumBitrate?: JpegXsInputMaximumBitrate | undefined;
+  Resolution?: JpegXsInputResolution | undefined;
+}
 export interface CreateChannelRequest {
   CdiInputSpecification?: CdiInputSpecification | undefined;
   ChannelClass?: ChannelClass | undefined;
@@ -2755,6 +2804,7 @@ export interface CreateChannelRequest {
   LinkedChannelSettings?: LinkedChannelSettings | undefined;
   ChannelSecurityGroups?: string[] | undefined;
   InferenceSettings?: InferenceSettings | undefined;
+  JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
 }
 export interface ChannelEgressEndpoint {
   SourceIp?: string | undefined;
@@ -2790,7 +2840,7 @@ export interface PipelineDetail {
     | undefined;
 }
 export type __listOfPipelineDetail = PipelineDetail[];
-const __listOfPipelineDetail = /*@__PURE__*/ __L.at(__c54, 2);
+const __listOfPipelineDetail = /*@__PURE__*/ __L.at(__c54, 3);
 export type ChannelState =
   | "CREATING"
   | "CREATE_FAILED"
@@ -2855,6 +2905,7 @@ export interface Channel {
   LinkedChannelSettings?: DescribeLinkedChannelSettings | undefined;
   ChannelSecurityGroups?: string[] | undefined;
   InferenceSettings?: DescribeInferenceSettings | undefined;
+  JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
 }
 export interface CreateChannelResponse {
   Channel?:
@@ -2931,6 +2982,11 @@ export interface CreateChannelResponse {
                         SceneCut: __doubleMinNegative1Max5;
                         TargetPsnr: __doubleMin32Max46;
                       };
+                      VmaskProfile: AbWatermarkingVmaskProfile & {
+                        EmbeddingFrequency: number;
+                        Preset: AbWatermarkingVmaskPreset;
+                        SceneCut: __doubleMinNegative1Max5;
+                      };
                     };
                   };
                 };
@@ -2954,6 +3010,11 @@ export interface CreateChannelResponse {
                       EmbeddingFrequency: number;
                       SceneCut: __doubleMinNegative1Max5;
                       TargetPsnr: __doubleMin32Max46;
+                    };
+                    VmaskProfile: AbWatermarkingVmaskProfile & {
+                      EmbeddingFrequency: number;
+                      Preset: AbWatermarkingVmaskPreset;
+                      SceneCut: __doubleMinNegative1Max5;
                     };
                   };
                 };
@@ -4216,6 +4277,11 @@ export interface DeleteChannelResponse {
                       SceneCut: __doubleMinNegative1Max5;
                       TargetPsnr: __doubleMin32Max46;
                     };
+                    VmaskProfile: AbWatermarkingVmaskProfile & {
+                      EmbeddingFrequency: number;
+                      Preset: AbWatermarkingVmaskPreset;
+                      SceneCut: __doubleMinNegative1Max5;
+                    };
                   };
                 };
               };
@@ -4239,6 +4305,11 @@ export interface DeleteChannelResponse {
                     EmbeddingFrequency: number;
                     SceneCut: __doubleMinNegative1Max5;
                     TargetPsnr: __doubleMin32Max46;
+                  };
+                  VmaskProfile: AbWatermarkingVmaskProfile & {
+                    EmbeddingFrequency: number;
+                    Preset: AbWatermarkingVmaskPreset;
+                    SceneCut: __doubleMinNegative1Max5;
                   };
                 };
               };
@@ -4501,6 +4572,7 @@ export interface DeleteChannelResponse {
   LinkedChannelSettings?: DescribeLinkedChannelSettings | undefined;
   ChannelSecurityGroups?: string[] | undefined;
   InferenceSettings?: DescribeInferenceSettings | undefined;
+  JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
 }
 export interface DeleteChannelPlacementGroupRequest {
   ChannelPlacementGroupId: string;
@@ -4630,11 +4702,20 @@ export interface RenewalSettings {
   AutomaticRenewal?: ReservationAutomaticRenewal | undefined;
   RenewalCount?: number | undefined;
 }
-export type ReservationCodec = "MPEG2" | "AVC" | "HEVC" | "AUDIO" | "LINK" | "AV1" | (string & {});
+export type ReservationCodec =
+  | "MPEG2"
+  | "AVC"
+  | "HEVC"
+  | "AUDIO"
+  | "LINK"
+  | "AV1"
+  | "JPEGXS"
+  | (string & {});
 export type ReservationMaximumBitrate =
   | "MAX_10_MBPS"
   | "MAX_20_MBPS"
   | "MAX_50_MBPS"
+  | "MAX_500_MBPS"
   | (string & {});
 export type ReservationMaximumFramerate = "MAX_30_FPS" | "MAX_60_FPS" | (string & {});
 export type ReservationResolution = "SD" | "HD" | "FHD" | "UHD" | (string & {});
@@ -4786,6 +4867,11 @@ export interface DescribeChannelResponse {
                       SceneCut: __doubleMinNegative1Max5;
                       TargetPsnr: __doubleMin32Max46;
                     };
+                    VmaskProfile: AbWatermarkingVmaskProfile & {
+                      EmbeddingFrequency: number;
+                      Preset: AbWatermarkingVmaskPreset;
+                      SceneCut: __doubleMinNegative1Max5;
+                    };
                   };
                 };
               };
@@ -4809,6 +4895,11 @@ export interface DescribeChannelResponse {
                     EmbeddingFrequency: number;
                     SceneCut: __doubleMinNegative1Max5;
                     TargetPsnr: __doubleMin32Max46;
+                  };
+                  VmaskProfile: AbWatermarkingVmaskProfile & {
+                    EmbeddingFrequency: number;
+                    Preset: AbWatermarkingVmaskPreset;
+                    SceneCut: __doubleMinNegative1Max5;
                   };
                 };
               };
@@ -5071,6 +5162,7 @@ export interface DescribeChannelResponse {
   LinkedChannelSettings?: DescribeLinkedChannelSettings | undefined;
   ChannelSecurityGroups?: string[] | undefined;
   InferenceSettings?: DescribeInferenceSettings | undefined;
+  JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
 }
 export interface DescribeChannelPlacementGroupRequest {
   ChannelPlacementGroupId: string;
@@ -5643,6 +5735,7 @@ export interface ChannelSummary {
   LinkedChannelSettings?: DescribeLinkedChannelSettings | undefined;
   ChannelSecurityGroups?: string[] | undefined;
   InferenceSettings?: DescribeInferenceSettings | undefined;
+  JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
 }
 export type __listOfChannelSummary = ChannelSummary[];
 const __listOfChannelSummary = /*@__PURE__*/ __L.at(__c151, 2);
@@ -6333,6 +6426,11 @@ export interface RestartChannelPipelinesResponse {
                       SceneCut: __doubleMinNegative1Max5;
                       TargetPsnr: __doubleMin32Max46;
                     };
+                    VmaskProfile: AbWatermarkingVmaskProfile & {
+                      EmbeddingFrequency: number;
+                      Preset: AbWatermarkingVmaskPreset;
+                      SceneCut: __doubleMinNegative1Max5;
+                    };
                   };
                 };
               };
@@ -6356,6 +6454,11 @@ export interface RestartChannelPipelinesResponse {
                     EmbeddingFrequency: number;
                     SceneCut: __doubleMinNegative1Max5;
                     TargetPsnr: __doubleMin32Max46;
+                  };
+                  VmaskProfile: AbWatermarkingVmaskProfile & {
+                    EmbeddingFrequency: number;
+                    Preset: AbWatermarkingVmaskPreset;
+                    SceneCut: __doubleMinNegative1Max5;
                   };
                 };
               };
@@ -6619,6 +6722,7 @@ export interface RestartChannelPipelinesResponse {
   LinkedChannelSettings?: DescribeLinkedChannelSettings | undefined;
   ChannelSecurityGroups?: string[] | undefined;
   InferenceSettings?: DescribeInferenceSettings | undefined;
+  JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
 }
 export interface StartChannelRequest {
   ChannelId: string;
@@ -6702,6 +6806,11 @@ export interface StartChannelResponse {
                       SceneCut: __doubleMinNegative1Max5;
                       TargetPsnr: __doubleMin32Max46;
                     };
+                    VmaskProfile: AbWatermarkingVmaskProfile & {
+                      EmbeddingFrequency: number;
+                      Preset: AbWatermarkingVmaskPreset;
+                      SceneCut: __doubleMinNegative1Max5;
+                    };
                   };
                 };
               };
@@ -6725,6 +6834,11 @@ export interface StartChannelResponse {
                     EmbeddingFrequency: number;
                     SceneCut: __doubleMinNegative1Max5;
                     TargetPsnr: __doubleMin32Max46;
+                  };
+                  VmaskProfile: AbWatermarkingVmaskProfile & {
+                    EmbeddingFrequency: number;
+                    Preset: AbWatermarkingVmaskPreset;
+                    SceneCut: __doubleMinNegative1Max5;
                   };
                 };
               };
@@ -6987,6 +7101,7 @@ export interface StartChannelResponse {
   LinkedChannelSettings?: DescribeLinkedChannelSettings | undefined;
   ChannelSecurityGroups?: string[] | undefined;
   InferenceSettings?: DescribeInferenceSettings | undefined;
+  JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
 }
 export interface StartDeleteMonitorDeploymentRequest {
   Identifier: string;
@@ -7249,6 +7364,11 @@ export interface StopChannelResponse {
                       SceneCut: __doubleMinNegative1Max5;
                       TargetPsnr: __doubleMin32Max46;
                     };
+                    VmaskProfile: AbWatermarkingVmaskProfile & {
+                      EmbeddingFrequency: number;
+                      Preset: AbWatermarkingVmaskPreset;
+                      SceneCut: __doubleMinNegative1Max5;
+                    };
                   };
                 };
               };
@@ -7272,6 +7392,11 @@ export interface StopChannelResponse {
                     EmbeddingFrequency: number;
                     SceneCut: __doubleMinNegative1Max5;
                     TargetPsnr: __doubleMin32Max46;
+                  };
+                  VmaskProfile: AbWatermarkingVmaskProfile & {
+                    EmbeddingFrequency: number;
+                    Preset: AbWatermarkingVmaskPreset;
+                    SceneCut: __doubleMinNegative1Max5;
                   };
                 };
               };
@@ -7534,6 +7659,7 @@ export interface StopChannelResponse {
   LinkedChannelSettings?: DescribeLinkedChannelSettings | undefined;
   ChannelSecurityGroups?: string[] | undefined;
   InferenceSettings?: DescribeInferenceSettings | undefined;
+  JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
 }
 export interface StopInputDeviceRequest {
   InputDeviceId: string;
@@ -7598,6 +7724,7 @@ export interface UpdateChannelRequest {
   ChannelSecurityGroups?: string[] | undefined;
   InferenceSettings?: InferenceSettings | undefined;
   SpecialRouterSettings?: SpecialRouterSettings | undefined;
+  JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
 }
 export interface UpdateChannelResponse {
   Channel?:
@@ -7674,6 +7801,11 @@ export interface UpdateChannelResponse {
                         SceneCut: __doubleMinNegative1Max5;
                         TargetPsnr: __doubleMin32Max46;
                       };
+                      VmaskProfile: AbWatermarkingVmaskProfile & {
+                        EmbeddingFrequency: number;
+                        Preset: AbWatermarkingVmaskPreset;
+                        SceneCut: __doubleMinNegative1Max5;
+                      };
                     };
                   };
                 };
@@ -7697,6 +7829,11 @@ export interface UpdateChannelResponse {
                       EmbeddingFrequency: number;
                       SceneCut: __doubleMinNegative1Max5;
                       TargetPsnr: __doubleMin32Max46;
+                    };
+                    VmaskProfile: AbWatermarkingVmaskProfile & {
+                      EmbeddingFrequency: number;
+                      Preset: AbWatermarkingVmaskPreset;
+                      SceneCut: __doubleMinNegative1Max5;
                     };
                   };
                 };
@@ -8025,6 +8162,11 @@ export interface UpdateChannelClassResponse {
                         SceneCut: __doubleMinNegative1Max5;
                         TargetPsnr: __doubleMin32Max46;
                       };
+                      VmaskProfile: AbWatermarkingVmaskProfile & {
+                        EmbeddingFrequency: number;
+                        Preset: AbWatermarkingVmaskPreset;
+                        SceneCut: __doubleMinNegative1Max5;
+                      };
                     };
                   };
                 };
@@ -8048,6 +8190,11 @@ export interface UpdateChannelClassResponse {
                       EmbeddingFrequency: number;
                       SceneCut: __doubleMinNegative1Max5;
                       TargetPsnr: __doubleMin32Max46;
+                    };
+                    VmaskProfile: AbWatermarkingVmaskProfile & {
+                      EmbeddingFrequency: number;
+                      Preset: AbWatermarkingVmaskPreset;
+                      SceneCut: __doubleMinNegative1Max5;
                     };
                   };
                 };
@@ -8696,6 +8843,7 @@ export const acceptInputDeviceTransfer: API.OperationMethod<
     TooManyRequestsException,
     UnprocessableEntityException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AcceptInputDeviceTransfer",
@@ -8734,6 +8882,7 @@ export const batchDelete: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchDelete",
@@ -8772,6 +8921,7 @@ export const batchStart: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchStart",
@@ -8810,6 +8960,7 @@ export const batchStop: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchStop",
@@ -8848,6 +8999,7 @@ export const batchUpdateSchedule: API.OperationMethod<
     TooManyRequestsException,
     UnprocessableEntityException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchUpdateSchedule",
@@ -8888,6 +9040,7 @@ export const cancelInputDeviceTransfer: API.OperationMethod<
     TooManyRequestsException,
     UnprocessableEntityException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CancelInputDeviceTransfer",
@@ -8926,6 +9079,7 @@ export const claimDevice: API.OperationMethod<
     TooManyRequestsException,
     UnprocessableEntityException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ClaimDevice",
@@ -8966,6 +9120,7 @@ export const createChannel: API.OperationMethod<
     UnprocessableEntityException,
     MediaLiveRoleNotYetTrusted,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateChannel",
@@ -9002,6 +9157,7 @@ export const createChannelPlacementGroup: API.OperationMethod<
     TooManyRequestsException,
     UnprocessableEntityException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateChannelPlacementGroup",
@@ -9036,6 +9192,7 @@ export const createCloudWatchAlarmTemplate: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateCloudWatchAlarmTemplate",
@@ -9070,6 +9227,7 @@ export const createCloudWatchAlarmTemplateGroup: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateCloudWatchAlarmTemplateGroup",
@@ -9106,6 +9264,7 @@ export const createCluster: API.OperationMethod<
     InternalServerErrorException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateCluster",
@@ -9140,6 +9299,7 @@ export const createEventBridgeRuleTemplate: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateEventBridgeRuleTemplate",
@@ -9174,6 +9334,7 @@ export const createEventBridgeRuleTemplateGroup: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateEventBridgeRuleTemplateGroup",
@@ -9208,6 +9369,7 @@ export const createInput: API.OperationMethod<
     InternalServerErrorException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateInput",
@@ -9242,6 +9404,7 @@ export const createInputSecurityGroup: API.OperationMethod<
     InternalServerErrorException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateInputSecurityGroup",
@@ -9280,6 +9443,7 @@ export const createMultiplex: API.OperationMethod<
     TooManyRequestsException,
     UnprocessableEntityException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateMultiplex",
@@ -9318,6 +9482,7 @@ export const createMultiplexProgram: API.OperationMethod<
     TooManyRequestsException,
     UnprocessableEntityException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateMultiplexProgram",
@@ -9354,6 +9519,7 @@ export const createNetwork: API.OperationMethod<
     InternalServerErrorException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateNetwork",
@@ -9390,6 +9556,7 @@ export const createNode: API.OperationMethod<
     TooManyRequestsException,
     UnprocessableEntityException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateNode",
@@ -9426,6 +9593,7 @@ export const createNodeRegistrationScript: API.OperationMethod<
     InternalServerErrorException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateNodeRegistrationScript",
@@ -9460,6 +9628,7 @@ export const createPartnerInput: API.OperationMethod<
     InternalServerErrorException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreatePartnerInput",
@@ -9496,6 +9665,7 @@ export const createSdiSource: API.OperationMethod<
     InternalServerErrorException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateSdiSource",
@@ -9530,6 +9700,7 @@ export const createSignalMap: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateSignalMap",
@@ -9560,6 +9731,7 @@ export const createTags: API.OperationMethod<
     InternalServerErrorException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateTags",
@@ -9598,6 +9770,7 @@ export const deleteChannel: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteChannel",
@@ -9636,6 +9809,7 @@ export const deleteChannelPlacementGroup: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteChannelPlacementGroup",
@@ -9670,6 +9844,7 @@ export const deleteCloudWatchAlarmTemplate: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteCloudWatchAlarmTemplate",
@@ -9704,6 +9879,7 @@ export const deleteCloudWatchAlarmTemplateGroup: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteCloudWatchAlarmTemplateGroup",
@@ -9742,6 +9918,7 @@ export const deleteCluster: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteCluster",
@@ -9776,6 +9953,7 @@ export const deleteEventBridgeRuleTemplate: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteEventBridgeRuleTemplate",
@@ -9810,6 +9988,7 @@ export const deleteEventBridgeRuleTemplateGroup: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteEventBridgeRuleTemplateGroup",
@@ -9848,6 +10027,7 @@ export const deleteInput: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteInput",
@@ -9884,6 +10064,7 @@ export const deleteInputSecurityGroup: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteInputSecurityGroup",
@@ -9922,6 +10103,7 @@ export const deleteMultiplex: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteMultiplex",
@@ -9960,6 +10142,7 @@ export const deleteMultiplexProgram: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteMultiplexProgram",
@@ -9998,6 +10181,7 @@ export const deleteNetwork: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteNetwork",
@@ -10036,6 +10220,7 @@ export const deleteNode: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteNode",
@@ -10074,6 +10259,7 @@ export const deleteReservation: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteReservation",
@@ -10110,6 +10296,7 @@ export const deleteSchedule: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteSchedule",
@@ -10148,6 +10335,7 @@ export const deleteSdiSource: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteSdiSource",
@@ -10182,6 +10370,7 @@ export const deleteSignalMap: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteSignalMap",
@@ -10212,6 +10401,7 @@ export const deleteTags: API.OperationMethod<
     InternalServerErrorException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteTags",
@@ -10246,6 +10436,7 @@ export const describeAccountConfiguration: API.OperationMethod<
     InternalServerErrorException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeAccountConfiguration",
@@ -10282,6 +10473,7 @@ export const describeChannel: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeChannel",
@@ -10318,6 +10510,7 @@ export const describeChannelPlacementGroup: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeChannelPlacementGroup",
@@ -10354,6 +10547,7 @@ export const describeCluster: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeCluster",
@@ -10390,6 +10584,7 @@ export const describeInput: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeInput",
@@ -10426,6 +10621,7 @@ export const describeInputDevice: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeInputDevice",
@@ -10462,6 +10658,7 @@ export const describeInputDeviceThumbnail: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeInputDeviceThumbnail",
@@ -10498,6 +10695,7 @@ export const describeInputSecurityGroup: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeInputSecurityGroup",
@@ -10534,6 +10732,7 @@ export const describeMultiplex: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeMultiplex",
@@ -10570,6 +10769,7 @@ export const describeMultiplexProgram: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeMultiplexProgram",
@@ -10606,6 +10806,7 @@ export const describeNetwork: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeNetwork",
@@ -10642,6 +10843,7 @@ export const describeNode: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeNode",
@@ -10678,6 +10880,7 @@ export const describeOffering: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeOffering",
@@ -10714,6 +10917,7 @@ export const describeReservation: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeReservation",
@@ -10751,6 +10955,7 @@ export const describeSchedule: API.PaginatedOperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeSchedule",
@@ -10793,6 +10998,7 @@ export const describeSdiSource: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeSdiSource",
@@ -10831,6 +11037,7 @@ export const describeThumbnails: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeThumbnails",
@@ -10863,6 +11070,7 @@ export const getCloudWatchAlarmTemplate: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetCloudWatchAlarmTemplate",
@@ -10895,6 +11103,7 @@ export const getCloudWatchAlarmTemplateGroup: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetCloudWatchAlarmTemplateGroup",
@@ -10927,6 +11136,7 @@ export const getEventBridgeRuleTemplate: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetEventBridgeRuleTemplate",
@@ -10959,6 +11169,7 @@ export const getEventBridgeRuleTemplateGroup: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetEventBridgeRuleTemplateGroup",
@@ -10991,6 +11202,7 @@ export const getSignalMap: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetSignalMap",
@@ -11028,6 +11240,7 @@ export const listAlerts: API.PaginatedOperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAlerts",
@@ -11069,6 +11282,7 @@ export const listChannelPlacementGroups: API.PaginatedOperationMethod<
     InternalServerErrorException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListChannelPlacementGroups",
@@ -11110,6 +11324,7 @@ export const listChannels: API.PaginatedOperationMethod<
     InternalServerErrorException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListChannels",
@@ -11149,6 +11364,7 @@ export const listCloudWatchAlarmTemplateGroups: API.PaginatedOperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListCloudWatchAlarmTemplateGroups",
@@ -11188,6 +11404,7 @@ export const listCloudWatchAlarmTemplates: API.PaginatedOperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListCloudWatchAlarmTemplates",
@@ -11231,6 +11448,7 @@ export const listClusterAlerts: API.PaginatedOperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListClusterAlerts",
@@ -11272,6 +11490,7 @@ export const listClusters: API.PaginatedOperationMethod<
     InternalServerErrorException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListClusters",
@@ -11311,6 +11530,7 @@ export const listEventBridgeRuleTemplateGroups: API.PaginatedOperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListEventBridgeRuleTemplateGroups",
@@ -11350,6 +11570,7 @@ export const listEventBridgeRuleTemplates: API.PaginatedOperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListEventBridgeRuleTemplates",
@@ -11391,6 +11612,7 @@ export const listInputDevices: API.PaginatedOperationMethod<
     InternalServerErrorException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListInputDevices",
@@ -11434,6 +11656,7 @@ export const listInputDeviceTransfers: API.PaginatedOperationMethod<
     TooManyRequestsException,
     UnprocessableEntityException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListInputDeviceTransfers",
@@ -11475,6 +11698,7 @@ export const listInputs: API.PaginatedOperationMethod<
     InternalServerErrorException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListInputs",
@@ -11516,6 +11740,7 @@ export const listInputSecurityGroups: API.PaginatedOperationMethod<
     InternalServerErrorException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListInputSecurityGroups",
@@ -11559,6 +11784,7 @@ export const listMultiplexAlerts: API.PaginatedOperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListMultiplexAlerts",
@@ -11600,6 +11826,7 @@ export const listMultiplexes: API.PaginatedOperationMethod<
     InternalServerErrorException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListMultiplexes",
@@ -11643,6 +11870,7 @@ export const listMultiplexPrograms: API.PaginatedOperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListMultiplexPrograms",
@@ -11684,6 +11912,7 @@ export const listNetworks: API.PaginatedOperationMethod<
     InternalServerErrorException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListNetworks",
@@ -11725,6 +11954,7 @@ export const listNodes: API.PaginatedOperationMethod<
     InternalServerErrorException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListNodes",
@@ -11766,6 +11996,7 @@ export const listOfferings: API.PaginatedOperationMethod<
     InternalServerErrorException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListOfferings",
@@ -11807,6 +12038,7 @@ export const listReservations: API.PaginatedOperationMethod<
     InternalServerErrorException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListReservations",
@@ -11848,6 +12080,7 @@ export const listSdiSources: API.PaginatedOperationMethod<
     InternalServerErrorException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListSdiSources",
@@ -11887,6 +12120,7 @@ export const listSignalMaps: API.PaginatedOperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListSignalMaps",
@@ -11923,6 +12157,7 @@ export const listTagsForResource: API.OperationMethod<
     InternalServerErrorException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -11961,6 +12196,7 @@ export const listVersions: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListVersions",
@@ -11999,6 +12235,7 @@ export const purchaseOffering: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PurchaseOffering",
@@ -12037,6 +12274,7 @@ export const rebootInputDevice: API.OperationMethod<
     TooManyRequestsException,
     UnprocessableEntityException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RebootInputDevice",
@@ -12077,6 +12315,7 @@ export const rejectInputDeviceTransfer: API.OperationMethod<
     TooManyRequestsException,
     UnprocessableEntityException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RejectInputDeviceTransfer",
@@ -12115,6 +12354,7 @@ export const restartChannelPipelines: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RestartChannelPipelines",
@@ -12153,6 +12393,7 @@ export const startChannel: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartChannel",
@@ -12187,6 +12428,7 @@ export const startDeleteMonitorDeployment: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartDeleteMonitorDeployment",
@@ -12225,6 +12467,7 @@ export const startInputDevice: API.OperationMethod<
     TooManyRequestsException,
     UnprocessableEntityException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartInputDevice",
@@ -12263,6 +12506,7 @@ export const startInputDeviceMaintenanceWindow: API.OperationMethod<
     TooManyRequestsException,
     UnprocessableEntityException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartInputDeviceMaintenanceWindow",
@@ -12297,6 +12541,7 @@ export const startMonitorDeployment: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartMonitorDeployment",
@@ -12335,6 +12580,7 @@ export const startMultiplex: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartMultiplex",
@@ -12369,6 +12615,7 @@ export const startUpdateSignalMap: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartUpdateSignalMap",
@@ -12407,6 +12654,7 @@ export const stopChannel: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StopChannel",
@@ -12445,6 +12693,7 @@ export const stopInputDevice: API.OperationMethod<
     TooManyRequestsException,
     UnprocessableEntityException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StopInputDevice",
@@ -12483,6 +12732,7 @@ export const stopMultiplex: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StopMultiplex",
@@ -12523,6 +12773,7 @@ export const transferInputDevice: API.OperationMethod<
     TooManyRequestsException,
     UnprocessableEntityException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TransferInputDevice",
@@ -12559,6 +12810,7 @@ export const updateAccountConfiguration: API.OperationMethod<
     TooManyRequestsException,
     UnprocessableEntityException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAccountConfiguration",
@@ -12595,6 +12847,7 @@ export const updateChannel: API.OperationMethod<
     InternalServerErrorException,
     UnprocessableEntityException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateChannel",
@@ -12635,6 +12888,7 @@ export const updateChannelClass: API.OperationMethod<
     TooManyRequestsException,
     UnprocessableEntityException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateChannelClass",
@@ -12673,6 +12927,7 @@ export const updateChannelPlacementGroup: API.OperationMethod<
     TooManyRequestsException,
     UnprocessableEntityException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateChannelPlacementGroup",
@@ -12707,6 +12962,7 @@ export const updateCloudWatchAlarmTemplate: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateCloudWatchAlarmTemplate",
@@ -12741,6 +12997,7 @@ export const updateCloudWatchAlarmTemplateGroup: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateCloudWatchAlarmTemplateGroup",
@@ -12777,6 +13034,7 @@ export const updateCluster: API.OperationMethod<
     InternalServerErrorException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateCluster",
@@ -12811,6 +13069,7 @@ export const updateEventBridgeRuleTemplate: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateEventBridgeRuleTemplate",
@@ -12845,6 +13104,7 @@ export const updateEventBridgeRuleTemplateGroup: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateEventBridgeRuleTemplateGroup",
@@ -12881,6 +13141,7 @@ export const updateInput: API.OperationMethod<
     InternalServerErrorException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateInput",
@@ -12919,6 +13180,7 @@ export const updateInputDevice: API.OperationMethod<
     TooManyRequestsException,
     UnprocessableEntityException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateInputDevice",
@@ -12955,6 +13217,7 @@ export const updateInputSecurityGroup: API.OperationMethod<
     InternalServerErrorException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateInputSecurityGroup",
@@ -12993,6 +13256,7 @@ export const updateMultiplex: API.OperationMethod<
     NotFoundException,
     UnprocessableEntityException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateMultiplex",
@@ -13031,6 +13295,7 @@ export const updateMultiplexProgram: API.OperationMethod<
     NotFoundException,
     UnprocessableEntityException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateMultiplexProgram",
@@ -13067,6 +13332,7 @@ export const updateNetwork: API.OperationMethod<
     InternalServerErrorException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateNetwork",
@@ -13103,6 +13369,7 @@ export const updateNode: API.OperationMethod<
     InternalServerErrorException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateNode",
@@ -13141,6 +13408,7 @@ export const updateNodeState: API.OperationMethod<
     TooManyRequestsException,
     UnprocessableEntityException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateNodeState",
@@ -13179,6 +13447,7 @@ export const updateReservation: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateReservation",
@@ -13215,6 +13484,7 @@ export const updateSdiSource: API.OperationMethod<
     InternalServerErrorException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateSdiSource",
@@ -13315,7 +13585,7 @@ function __c4(j: number): any {
           ChannelClass: S.optional(S.String),
           Destinations: S.optional(__listOfOutputDestination),
           EgressEndpoints: S.optional(__listOfChannelEgressEndpoint),
-          EncoderSettings: S.optional(__S(1726, __c53, 30)),
+          EncoderSettings: S.optional(__S(1727, __c53, 31)),
           Id: S.optional(S.String),
           InputAttachments: S.optional(__listOfInputAttachment),
           InputSpecification: S.optional(__S(1853, __c57, 29)),
@@ -13334,6 +13604,7 @@ function __c4(j: number): any {
           LinkedChannelSettings: S.optional(__S(1864, __c58, 8)),
           ChannelSecurityGroups: S.optional(__listOf__string),
           InferenceSettings: S.optional(__S(1858, __c58, 2)),
+          JpegXsInputSpecification: S.optional(__S(1853, __c57, 29)),
         }).pipe(
           S.encodeKeys({
             Arn: "arn",
@@ -13360,6 +13631,7 @@ function __c4(j: number): any {
             LinkedChannelSettings: "linkedChannelSettings",
             ChannelSecurityGroups: "channelSecurityGroups",
             InferenceSettings: "inferenceSettings",
+            JpegXsInputSpecification: "jpegXsInputSpecification",
           }),
         ),
       ).annotate({ identifier: "RestartChannelPipelinesResponse" });
@@ -13702,7 +13974,7 @@ function __c20(j: number): any {
           CdiInputSpecification: S.optional(__S(1792, __c56, 0)),
           ChannelId: S.String.pipe(T.HttpLabel("ChannelId")),
           Destinations: S.optional(__listOfOutputDestination),
-          EncoderSettings: S.optional(__S(1726, __c53, 30)),
+          EncoderSettings: S.optional(__S(1727, __c53, 31)),
           InputAttachments: S.optional(__listOfInputAttachment),
           InputSpecification: S.optional(__S(1853, __c57, 29)),
           LogLevel: S.optional(S.String),
@@ -13716,6 +13988,7 @@ function __c20(j: number): any {
           ChannelSecurityGroups: S.optional(__listOf__string),
           InferenceSettings: S.optional(__S(1858, __c58, 2)),
           SpecialRouterSettings: S.optional(__S(672, __c21, 0)),
+          JpegXsInputSpecification: S.optional(__S(1853, __c57, 29)),
         })
           .pipe(
             S.encodeKeys({
@@ -13735,6 +14008,7 @@ function __c20(j: number): any {
               ChannelSecurityGroups: "channelSecurityGroups",
               InferenceSettings: "inferenceSettings",
               SpecialRouterSettings: "specialRouterSettings",
+              JpegXsInputSpecification: "jpegXsInputSpecification",
             }),
           )
           .pipe(
@@ -14805,7 +15079,7 @@ function __c46(j: number): any {
           CdiInputSpecification: S.optional(__S(1792, __c56, 0)),
           ChannelClass: S.optional(S.String),
           Destinations: S.optional(__listOfOutputDestination),
-          EncoderSettings: S.optional(__S(1726, __c53, 30)),
+          EncoderSettings: S.optional(__S(1727, __c53, 31)),
           InputAttachments: S.optional(__listOfInputAttachment),
           InputSpecification: S.optional(__S(1853, __c57, 29)),
           LogLevel: S.optional(S.String),
@@ -14822,6 +15096,7 @@ function __c46(j: number): any {
           LinkedChannelSettings: S.optional(__S(1506, __c47, 2)),
           ChannelSecurityGroups: S.optional(__listOf__string),
           InferenceSettings: S.optional(__S(1858, __c58, 2)),
+          JpegXsInputSpecification: S.optional(__S(1853, __c57, 29)),
         })
           .pipe(
             S.encodeKeys({
@@ -14845,6 +15120,7 @@ function __c46(j: number): any {
               LinkedChannelSettings: "linkedChannelSettings",
               ChannelSecurityGroups: "channelSecurityGroups",
               InferenceSettings: "inferenceSettings",
+              JpegXsInputSpecification: "jpegXsInputSpecification",
             }),
           )
           .pipe(
@@ -15305,7 +15581,16 @@ function __c50(j: number): any {
         S.Struct({
           Position: S.optional(__S(1621, __c50, 21)),
           StyleControl: S.optional(S.String),
-        }).pipe(S.encodeKeys({ Position: "position", StyleControl: "styleControl" })),
+          CaptionServiceChannel: S.optional(S.Number),
+          EmbeddedMode: S.optional(S.String),
+        }).pipe(
+          S.encodeKeys({
+            Position: "position",
+            StyleControl: "styleControl",
+            CaptionServiceChannel: "captionServiceChannel",
+            EmbeddedMode: "embeddedMode",
+          }),
+        ),
       ).annotate({ identifier: "EmbeddedDestinationSettings" });
     case 23:
       return S.suspend(() =>
@@ -15790,15 +16075,43 @@ function __c51(j: number): any {
           EmbeddingFrequency: S.optional(S.Number),
           SceneCut: S.optional(S.Number),
           TargetPsnr: S.optional(S.Number),
+          FrequencyMode: S.optional(S.String),
+          InitialOffset: S.optional(S.Number),
         }).pipe(
           S.encodeKeys({
             EmbeddingFrequency: "embeddingFrequency",
             SceneCut: "sceneCut",
             TargetPsnr: "targetPsnr",
+            FrequencyMode: "frequencyMode",
+            InitialOffset: "initialOffset",
           }),
         ),
       ).annotate({ identifier: "AbWatermarkingCustomProfile" });
     case 26:
+      return S.suspend(() =>
+        S.Struct({
+          EmbeddingFrequency: S.optional(S.Number),
+          FrequencyMode: S.optional(S.String),
+          InitialOffset: S.optional(S.Number),
+          Preset: S.optional(S.String),
+          PsnrHf: S.optional(S.Number),
+          PsnrLf: S.optional(S.Number),
+          SceneCut: S.optional(S.Number),
+          Strength: S.optional(S.Number),
+        }).pipe(
+          S.encodeKeys({
+            EmbeddingFrequency: "embeddingFrequency",
+            FrequencyMode: "frequencyMode",
+            InitialOffset: "initialOffset",
+            Preset: "preset",
+            PsnrHf: "psnrHf",
+            PsnrLf: "psnrLf",
+            SceneCut: "sceneCut",
+            Strength: "strength",
+          }),
+        ),
+      ).annotate({ identifier: "AbWatermarkingVmaskProfile" });
+    case 27:
       return S.suspend(() =>
         S.Struct({
           AdditionalDestinationsAlternateDestinations: S.optional(__listOfOutputLocationRef),
@@ -15809,6 +16122,7 @@ function __c51(j: number): any {
           PolyPeriod: S.optional(S.Number),
           Profile: S.optional(S.String),
           WatermarkIdLength: S.optional(S.String),
+          VmaskProfile: S.optional(__S(1658, __c51, 26)),
         }).pipe(
           S.encodeKeys({
             AdditionalDestinationsAlternateDestinations:
@@ -15820,20 +16134,21 @@ function __c51(j: number): any {
             PolyPeriod: "polyPeriod",
             Profile: "profile",
             WatermarkIdLength: "watermarkIdLength",
+            VmaskProfile: "vmaskProfile",
           }),
         ),
       ).annotate({ identifier: "MediaPackageV2AbWatermarkerIrdetoSettings" });
-    case 27:
+    case 28:
       return S.suspend(() =>
         S.Struct({
-          MediaPackageV2AbWatermarkerIrdetoSettings: S.optional(__S(1658, __c51, 26)),
+          MediaPackageV2AbWatermarkerIrdetoSettings: S.optional(__S(1659, __c51, 27)),
         }).pipe(
           S.encodeKeys({
             MediaPackageV2AbWatermarkerIrdetoSettings: "mediaPackageV2AbWatermarkerIrdetoSettings",
           }),
         ),
       ).annotate({ identifier: "MediaPackageV2WatermarkingSettings" });
-    case 28:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           CaptionLanguageMappings: S.optional(__listOfCaptionLanguageMapping),
@@ -15847,7 +16162,7 @@ function __c51(j: number): any {
           TimedMetadataId3Period: S.optional(S.Number),
           TimedMetadataPassthrough: S.optional(S.String),
           AdditionalDestinations: S.optional(__listOfMediaPackageAdditionalDestinations),
-          WatermarkingSettings: S.optional(__S(1659, __c51, 27)),
+          WatermarkingSettings: S.optional(__S(1660, __c51, 28)),
           CaptionLanguageSetting: S.optional(S.String),
         }).pipe(
           S.encodeKeys({
@@ -15867,11 +16182,11 @@ function __c51(j: number): any {
           }),
         ),
       ).annotate({ identifier: "MediaPackageV2GroupSettings" });
-    case 29:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           Destination: S.optional(__S(1640, __c51, 8)),
-          MediapackageV2GroupSettings: S.optional(__S(1660, __c51, 28)),
+          MediapackageV2GroupSettings: S.optional(__S(1661, __c51, 29)),
         }).pipe(
           S.encodeKeys({
             Destination: "destination",
@@ -15879,7 +16194,7 @@ function __c51(j: number): any {
           }),
         ),
       ).annotate({ identifier: "MediaPackageGroupSettings" });
-    case 30:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           AcquisitionPointId: S.optional(S.String),
@@ -15925,7 +16240,11 @@ function __c51(j: number): any {
           }),
         ),
       ).annotate({ identifier: "MsSmoothGroupSettings" });
-    case 31:
+  }
+}
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           AdMarkers: S.optional(__listOfRtmpAdMarkers),
@@ -15949,11 +16268,7 @@ function __c51(j: number): any {
           }),
         ),
       ).annotate({ identifier: "RtmpGroupSettings" });
-  }
-}
-function __c52(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           InputLossAction: S.optional(S.String),
@@ -15967,23 +16282,23 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UdpGroupSettings" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({ CaptionChannel: S.optional(S.Number), LanguageCode: S.optional(S.String) }).pipe(
           S.encodeKeys({ CaptionChannel: "captionChannel", LanguageCode: "languageCode" }),
         ),
       ).annotate({ identifier: "CmafIngestCaptionLanguageMapping" });
-    case 2:
-      return S.Array(__S(1665, __c52, 1));
     case 3:
+      return S.Array(__S(1666, __c52, 2));
+    case 4:
       return S.suspend(() =>
-        S.Struct({ CmafIngestAbWatermarkerIrdetoSettings: S.optional(__S(1658, __c51, 26)) }).pipe(
+        S.Struct({ CmafIngestAbWatermarkerIrdetoSettings: S.optional(__S(1659, __c51, 27)) }).pipe(
           S.encodeKeys({
             CmafIngestAbWatermarkerIrdetoSettings: "cmafIngestAbWatermarkerIrdetoSettings",
           }),
         ),
       ).annotate({ identifier: "CmafIngestWatermarkingSettings" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           Destination: S.optional(__S(1640, __c51, 8)),
@@ -16003,7 +16318,7 @@ function __c52(j: number): any {
           TimedMetadataId3Period: S.optional(S.Number),
           TimedMetadataPassthrough: S.optional(S.String),
           AdditionalDestinations: S.optional(__listOfAdditionalDestinations),
-          WatermarkingSettings: S.optional(__S(1667, __c52, 3)),
+          WatermarkingSettings: S.optional(__S(1668, __c52, 4)),
         }).pipe(
           S.encodeKeys({
             Destination: "destination",
@@ -16027,32 +16342,32 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "CmafIngestGroupSettings" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({ InputLossAction: S.optional(S.String) }).pipe(
           S.encodeKeys({ InputLossAction: "inputLossAction" }),
         ),
       ).annotate({ identifier: "SrtGroupSettings" });
-    case 6:
+    case 7:
       return S.suspend(() =>
         S.Struct({ AvailabilityZones: S.optional(__listOf__string) }).pipe(
           S.encodeKeys({ AvailabilityZones: "availabilityZones" }),
         ),
       ).annotate({ identifier: "MediaConnectRouterGroupSettings" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           ArchiveGroupSettings: S.optional(__S(1641, __c51, 9)),
           FrameCaptureGroupSettings: S.optional(__S(1643, __c51, 11)),
           HlsGroupSettings: S.optional(__S(1653, __c51, 21)),
-          MediaPackageGroupSettings: S.optional(__S(1661, __c51, 29)),
-          MsSmoothGroupSettings: S.optional(__S(1662, __c51, 30)),
+          MediaPackageGroupSettings: S.optional(__S(1662, __c51, 30)),
+          MsSmoothGroupSettings: S.optional(__S(1663, __c51, 31)),
           MultiplexGroupSettings: S.optional(__S(32, __c1, 0)),
-          RtmpGroupSettings: S.optional(__S(1663, __c51, 31)),
-          UdpGroupSettings: S.optional(__S(1664, __c52, 0)),
-          CmafIngestGroupSettings: S.optional(__S(1668, __c52, 4)),
-          SrtGroupSettings: S.optional(__S(1669, __c52, 5)),
-          MediaConnectRouterGroupSettings: S.optional(__S(1670, __c52, 6)),
+          RtmpGroupSettings: S.optional(__S(1664, __c52, 0)),
+          UdpGroupSettings: S.optional(__S(1665, __c52, 1)),
+          CmafIngestGroupSettings: S.optional(__S(1669, __c52, 5)),
+          SrtGroupSettings: S.optional(__S(1670, __c52, 6)),
+          MediaConnectRouterGroupSettings: S.optional(__S(1671, __c52, 7)),
         }).pipe(
           S.encodeKeys({
             ArchiveGroupSettings: "archiveGroupSettings",
@@ -16069,7 +16384,7 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "OutputGroupSettings" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           NetworkId: S.optional(S.Number),
@@ -16083,7 +16398,7 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "DvbNitSettings" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           OutputSdt: S.optional(S.String),
@@ -16099,13 +16414,13 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "DvbSdtSettings" });
-    case 10:
+    case 11:
       return S.suspend(() =>
         S.Struct({ RepInterval: S.optional(S.Number) }).pipe(
           S.encodeKeys({ RepInterval: "repInterval" }),
         ),
       ).annotate({ identifier: "DvbTdtSettings" });
-    case 11:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           AbsentInputAudioBehavior: S.optional(S.String),
@@ -16119,10 +16434,10 @@ function __c52(j: number): any {
           Bitrate: S.optional(S.Number),
           BufferModel: S.optional(S.String),
           CcDescriptor: S.optional(S.String),
-          DvbNitSettings: S.optional(__S(1672, __c52, 8)),
-          DvbSdtSettings: S.optional(__S(1673, __c52, 9)),
+          DvbNitSettings: S.optional(__S(1673, __c52, 9)),
+          DvbSdtSettings: S.optional(__S(1674, __c52, 10)),
           DvbSubPids: S.optional(S.String),
-          DvbTdtSettings: S.optional(__S(1674, __c52, 10)),
+          DvbTdtSettings: S.optional(__S(1675, __c52, 11)),
           DvbTeletextPid: S.optional(S.String),
           Ebif: S.optional(S.String),
           EbpAudioInterval: S.optional(S.String),
@@ -16209,17 +16524,17 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "M2tsSettings" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          M2tsSettings: S.optional(__S(1675, __c52, 11)),
-          RawSettings: S.optional(__S(32, __c1, 0)),
-        }).pipe(S.encodeKeys({ M2tsSettings: "m2tsSettings", RawSettings: "rawSettings" })),
-      ).annotate({ identifier: "ArchiveContainerSettings" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          ContainerSettings: S.optional(__S(1676, __c52, 12)),
+          M2tsSettings: S.optional(__S(1676, __c52, 12)),
+          RawSettings: S.optional(__S(32, __c1, 0)),
+        }).pipe(S.encodeKeys({ M2tsSettings: "m2tsSettings", RawSettings: "rawSettings" })),
+      ).annotate({ identifier: "ArchiveContainerSettings" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          ContainerSettings: S.optional(__S(1677, __c52, 13)),
           Extension: S.optional(S.String),
           NameModifier: S.optional(S.String),
         }).pipe(
@@ -16230,13 +16545,13 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ArchiveOutputSettings" });
-    case 14:
+    case 15:
       return S.suspend(() =>
         S.Struct({ NameModifier: S.optional(S.String) }).pipe(
           S.encodeKeys({ NameModifier: "nameModifier" }),
         ),
       ).annotate({ identifier: "FrameCaptureOutputSettings" });
-    case 15:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           AudioGroupId: S.optional(S.String),
@@ -16252,7 +16567,7 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "AudioOnlyHlsSettings" });
-    case 16:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           AudioRenditionSets: S.optional(S.String),
@@ -16266,7 +16581,7 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "Fmp4HlsSettings" });
-    case 17:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           AudioFramesPerPes: S.optional(S.Number),
@@ -16312,22 +16627,22 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "M3u8Settings" });
-    case 18:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           AudioRenditionSets: S.optional(S.String),
-          M3u8Settings: S.optional(__S(1681, __c52, 17)),
+          M3u8Settings: S.optional(__S(1682, __c52, 18)),
         }).pipe(
           S.encodeKeys({ AudioRenditionSets: "audioRenditionSets", M3u8Settings: "m3u8Settings" }),
         ),
       ).annotate({ identifier: "StandardHlsSettings" });
-    case 19:
+    case 20:
       return S.suspend(() =>
         S.Struct({
-          AudioOnlyHlsSettings: S.optional(__S(1679, __c52, 15)),
-          Fmp4HlsSettings: S.optional(__S(1680, __c52, 16)),
+          AudioOnlyHlsSettings: S.optional(__S(1680, __c52, 16)),
+          Fmp4HlsSettings: S.optional(__S(1681, __c52, 17)),
           FrameCaptureHlsSettings: S.optional(__S(32, __c1, 0)),
-          StandardHlsSettings: S.optional(__S(1682, __c52, 18)),
+          StandardHlsSettings: S.optional(__S(1683, __c52, 19)),
         }).pipe(
           S.encodeKeys({
             AudioOnlyHlsSettings: "audioOnlyHlsSettings",
@@ -16337,11 +16652,11 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "HlsSettings" });
-    case 20:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           H265PackagingType: S.optional(S.String),
-          HlsSettings: S.optional(__S(1683, __c52, 19)),
+          HlsSettings: S.optional(__S(1684, __c52, 20)),
           NameModifier: S.optional(S.String),
           SegmentModifier: S.optional(S.String),
         }).pipe(
@@ -16353,7 +16668,7 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "HlsOutputSettings" });
-    case 21:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           AudioGroupId: S.optional(S.String),
@@ -16371,13 +16686,13 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "MediaPackageV2DestinationSettings" });
-    case 22:
+    case 23:
       return S.suspend(() =>
-        S.Struct({ MediaPackageV2DestinationSettings: S.optional(__S(1685, __c52, 21)) }).pipe(
+        S.Struct({ MediaPackageV2DestinationSettings: S.optional(__S(1686, __c52, 22)) }).pipe(
           S.encodeKeys({ MediaPackageV2DestinationSettings: "mediaPackageV2DestinationSettings" }),
         ),
       ).annotate({ identifier: "MediaPackageOutputSettings" });
-    case 23:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           H265PackagingType: S.optional(S.String),
@@ -16386,7 +16701,7 @@ function __c52(j: number): any {
           S.encodeKeys({ H265PackagingType: "h265PackagingType", NameModifier: "nameModifier" }),
         ),
       ).annotate({ identifier: "MsSmoothOutputSettings" });
-    case 24:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           AbsentInputAudioBehavior: S.optional(S.String),
@@ -16422,22 +16737,22 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "MultiplexM2tsSettings" });
-    case 25:
+    case 26:
       return S.suspend(() =>
-        S.Struct({ MultiplexM2tsSettings: S.optional(__S(1688, __c52, 24)) }).pipe(
+        S.Struct({ MultiplexM2tsSettings: S.optional(__S(1689, __c52, 25)) }).pipe(
           S.encodeKeys({ MultiplexM2tsSettings: "multiplexM2tsSettings" }),
         ),
       ).annotate({ identifier: "MultiplexContainerSettings" });
-    case 26:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           Destination: S.optional(__S(1640, __c51, 8)),
-          ContainerSettings: S.optional(__S(1689, __c52, 25)),
+          ContainerSettings: S.optional(__S(1690, __c52, 26)),
         }).pipe(
           S.encodeKeys({ Destination: "destination", ContainerSettings: "containerSettings" }),
         ),
       ).annotate({ identifier: "MultiplexOutputSettings" });
-    case 27:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           CertificateMode: S.optional(S.String),
@@ -16453,13 +16768,13 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "RtmpOutputSettings" });
-    case 28:
+    case 29:
       return S.suspend(() =>
-        S.Struct({ M2tsSettings: S.optional(__S(1675, __c52, 11)) }).pipe(
+        S.Struct({ M2tsSettings: S.optional(__S(1676, __c52, 12)) }).pipe(
           S.encodeKeys({ M2tsSettings: "m2tsSettings" }),
         ),
       ).annotate({ identifier: "UdpContainerSettings" });
-    case 29:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           ColumnDepth: S.optional(S.Number),
@@ -16473,13 +16788,13 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "FecOutputSettings" });
-    case 30:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           BufferMsec: S.optional(S.Number),
-          ContainerSettings: S.optional(__S(1692, __c52, 28)),
+          ContainerSettings: S.optional(__S(1693, __c52, 29)),
           Destination: S.optional(__S(1640, __c51, 8)),
-          FecOutputSettings: S.optional(__S(1693, __c52, 29)),
+          FecOutputSettings: S.optional(__S(1694, __c52, 30)),
         }).pipe(
           S.encodeKeys({
             BufferMsec: "bufferMsec",
@@ -16489,11 +16804,15 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UdpOutputSettings" });
-    case 31:
+  }
+}
+function __c53(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           BufferMsec: S.optional(S.Number),
-          ContainerSettings: S.optional(__S(1692, __c52, 28)),
+          ContainerSettings: S.optional(__S(1693, __c52, 29)),
           Destination: S.optional(__S(1640, __c51, 8)),
           EncryptionType: S.optional(S.String),
           Latency: S.optional(S.Number),
@@ -16507,21 +16826,17 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "SrtOutputSettings" });
-  }
-}
-function __c53(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
       return S.suspend(() =>
         S.Struct({ Pipeline0: S.optional(S.String), Pipeline1: S.optional(S.String) }).pipe(
           S.encodeKeys({ Pipeline0: "pipeline0", Pipeline1: "pipeline1" }),
         ),
       ).annotate({ identifier: "MediaConnectRouterOutputConnectionMap" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          ConnectedRouterInputs: S.optional(__S(1696, __c53, 0)),
-          ContainerSettings: S.optional(__S(1692, __c52, 28)),
+          ConnectedRouterInputs: S.optional(__S(1697, __c53, 1)),
+          ContainerSettings: S.optional(__S(1693, __c52, 29)),
           Destination: S.optional(__S(1640, __c51, 8)),
         }).pipe(
           S.encodeKeys({
@@ -16531,20 +16846,20 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "MediaConnectRouterOutputSettings" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          ArchiveOutputSettings: S.optional(__S(1677, __c52, 13)),
-          FrameCaptureOutputSettings: S.optional(__S(1678, __c52, 14)),
-          HlsOutputSettings: S.optional(__S(1684, __c52, 20)),
-          MediaPackageOutputSettings: S.optional(__S(1686, __c52, 22)),
-          MsSmoothOutputSettings: S.optional(__S(1687, __c52, 23)),
-          MultiplexOutputSettings: S.optional(__S(1690, __c52, 26)),
-          RtmpOutputSettings: S.optional(__S(1691, __c52, 27)),
-          UdpOutputSettings: S.optional(__S(1694, __c52, 30)),
-          CmafIngestOutputSettings: S.optional(__S(1678, __c52, 14)),
-          SrtOutputSettings: S.optional(__S(1695, __c52, 31)),
-          MediaConnectRouterOutputSettings: S.optional(__S(1697, __c53, 1)),
+          ArchiveOutputSettings: S.optional(__S(1678, __c52, 14)),
+          FrameCaptureOutputSettings: S.optional(__S(1679, __c52, 15)),
+          HlsOutputSettings: S.optional(__S(1685, __c52, 21)),
+          MediaPackageOutputSettings: S.optional(__S(1687, __c52, 23)),
+          MsSmoothOutputSettings: S.optional(__S(1688, __c52, 24)),
+          MultiplexOutputSettings: S.optional(__S(1691, __c52, 27)),
+          RtmpOutputSettings: S.optional(__S(1692, __c52, 28)),
+          UdpOutputSettings: S.optional(__S(1695, __c52, 31)),
+          CmafIngestOutputSettings: S.optional(__S(1679, __c52, 15)),
+          SrtOutputSettings: S.optional(__S(1696, __c53, 0)),
+          MediaConnectRouterOutputSettings: S.optional(__S(1698, __c53, 2)),
         }).pipe(
           S.encodeKeys({
             ArchiveOutputSettings: "archiveOutputSettings",
@@ -16561,13 +16876,13 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "OutputSettings" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           AudioDescriptionNames: S.optional(__listOf__string),
           CaptionDescriptionNames: S.optional(__listOf__string),
           OutputName: S.optional(S.String),
-          OutputSettings: S.optional(__S(1698, __c53, 2)),
+          OutputSettings: S.optional(__S(1699, __c53, 3)),
           VideoDescriptionName: S.optional(S.String),
         }).pipe(
           S.encodeKeys({
@@ -16579,13 +16894,13 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "Output" });
-    case 4:
-      return S.Array(__S(1699, __c53, 3));
     case 5:
+      return S.Array(__S(1700, __c53, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
-          OutputGroupSettings: S.optional(__S(1671, __c52, 7)),
+          OutputGroupSettings: S.optional(__S(1672, __c52, 8)),
           Outputs: S.optional(__listOfOutput),
         }).pipe(
           S.encodeKeys({
@@ -16595,15 +16910,15 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "OutputGroup" });
-    case 6:
-      return S.Array(__S(1701, __c53, 5));
     case 7:
+      return S.Array(__S(1702, __c53, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({ Source: S.optional(S.String), SyncThreshold: S.optional(S.Number) }).pipe(
           S.encodeKeys({ Source: "source", SyncThreshold: "syncThreshold" }),
         ),
       ).annotate({ identifier: "TimecodeConfig" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           FontSize: S.optional(S.String),
@@ -16611,12 +16926,12 @@ function __c53(j: number): any {
           Prefix: S.optional(S.String),
         }).pipe(S.encodeKeys({ FontSize: "fontSize", Position: "position", Prefix: "prefix" })),
       ).annotate({ identifier: "TimecodeBurninSettings" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           CaptureInterval: S.optional(S.Number),
           CaptureIntervalUnits: S.optional(S.String),
-          TimecodeBurninSettings: S.optional(__S(1704, __c53, 8)),
+          TimecodeBurninSettings: S.optional(__S(1705, __c53, 9)),
         }).pipe(
           S.encodeKeys({
             CaptureInterval: "captureInterval",
@@ -16625,7 +16940,7 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "FrameCaptureSettings" });
-    case 10:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           ColorSpacePassthroughSettings: S.optional(__S(32, __c1, 0)),
@@ -16639,7 +16954,7 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "H264ColorSpaceSettings" });
-    case 11:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           PostFilterSharpening: S.optional(S.String),
@@ -16648,18 +16963,18 @@ function __c53(j: number): any {
           S.encodeKeys({ PostFilterSharpening: "postFilterSharpening", Strength: "strength" }),
         ),
       ).annotate({ identifier: "TemporalFilterSettings" });
-    case 12:
+    case 13:
       return S.suspend(() =>
         S.Struct({ Strength: S.optional(S.String) }).pipe(S.encodeKeys({ Strength: "strength" })),
       ).annotate({ identifier: "PerceptualFilterSettings" });
-    case 13:
+    case 14:
       return S.suspend(() =>
         S.Struct({
-          TemporalFilterSettings: S.optional(__S(1707, __c53, 11)),
-          BandwidthReductionFilterSettings: S.optional(__S(1707, __c53, 11)),
+          TemporalFilterSettings: S.optional(__S(1708, __c53, 12)),
+          BandwidthReductionFilterSettings: S.optional(__S(1708, __c53, 12)),
           AutoFilterSettings: S.optional(__S(32, __c1, 0)),
           NoneFilterSettings: S.optional(__S(32, __c1, 0)),
-          PerceptualFilterSettings: S.optional(__S(1708, __c53, 12)),
+          PerceptualFilterSettings: S.optional(__S(1709, __c53, 13)),
         }).pipe(
           S.encodeKeys({
             TemporalFilterSettings: "temporalFilterSettings",
@@ -16670,7 +16985,7 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "H264FilterSettings" });
-    case 14:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           AdaptiveQuantization: S.optional(S.String),
@@ -16679,9 +16994,9 @@ function __c53(j: number): any {
           BufFillPct: S.optional(S.Number),
           BufSize: S.optional(S.Number),
           ColorMetadata: S.optional(S.String),
-          ColorSpaceSettings: S.optional(__S(1706, __c53, 10)),
+          ColorSpaceSettings: S.optional(__S(1707, __c53, 11)),
           EntropyEncoding: S.optional(S.String),
-          FilterSettings: S.optional(__S(1709, __c53, 13)),
+          FilterSettings: S.optional(__S(1710, __c53, 14)),
           FixedAfd: S.optional(S.String),
           FlickerAq: S.optional(S.String),
           ForceFieldPictures: S.optional(S.String),
@@ -16714,7 +17029,7 @@ function __c53(j: number): any {
           Syntax: S.optional(S.String),
           TemporalAq: S.optional(S.String),
           TimecodeInsertion: S.optional(S.String),
-          TimecodeBurninSettings: S.optional(__S(1704, __c53, 8)),
+          TimecodeBurninSettings: S.optional(__S(1705, __c53, 9)),
           MinQp: S.optional(S.Number),
           MinBitrate: S.optional(S.Number),
           AllowExplicitWeightedPrediction: S.optional(S.String),
@@ -16768,7 +17083,7 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "H264Settings" });
-    case 15:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           ColorSpacePassthroughSettings: S.optional(__S(32, __c1, 0)),
@@ -16777,6 +17092,7 @@ function __c53(j: number): any {
           Rec601Settings: S.optional(__S(32, __c1, 0)),
           Rec709Settings: S.optional(__S(32, __c1, 0)),
           Hlg2020Settings: S.optional(__S(32, __c1, 0)),
+          DolbyVision84Settings: S.optional(__S(32, __c1, 0)),
         }).pipe(
           S.encodeKeys({
             ColorSpacePassthroughSettings: "colorSpacePassthroughSettings",
@@ -16785,10 +17101,11 @@ function __c53(j: number): any {
             Rec601Settings: "rec601Settings",
             Rec709Settings: "rec709Settings",
             Hlg2020Settings: "hlg2020Settings",
+            DolbyVision84Settings: "dolbyVision84Settings",
           }),
         ),
       ).annotate({ identifier: "H265ColorSpaceSettings" });
-    case 16:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           AdaptiveQuantization: S.optional(S.String),
@@ -16797,8 +17114,8 @@ function __c53(j: number): any {
           Bitrate: S.optional(S.Number),
           BufSize: S.optional(S.Number),
           ColorMetadata: S.optional(S.String),
-          ColorSpaceSettings: S.optional(__S(1711, __c53, 15)),
-          FilterSettings: S.optional(__S(1709, __c53, 13)),
+          ColorSpaceSettings: S.optional(__S(1712, __c53, 16)),
+          FilterSettings: S.optional(__S(1710, __c53, 14)),
           FixedAfd: S.optional(S.String),
           FlickerAq: S.optional(S.String),
           FramerateDenominator: S.optional(S.Number),
@@ -16820,7 +17137,7 @@ function __c53(j: number): any {
           Slices: S.optional(S.Number),
           Tier: S.optional(S.String),
           TimecodeInsertion: S.optional(S.String),
-          TimecodeBurninSettings: S.optional(__S(1704, __c53, 8)),
+          TimecodeBurninSettings: S.optional(__S(1705, __c53, 9)),
           MvOverPictureBoundaries: S.optional(S.String),
           MvTemporalPredictor: S.optional(S.String),
           TileHeight: S.optional(S.Number),
@@ -16880,13 +17197,13 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "H265Settings" });
-    case 17:
+    case 18:
       return S.suspend(() =>
-        S.Struct({ TemporalFilterSettings: S.optional(__S(1707, __c53, 11)) }).pipe(
+        S.Struct({ TemporalFilterSettings: S.optional(__S(1708, __c53, 12)) }).pipe(
           S.encodeKeys({ TemporalFilterSettings: "temporalFilterSettings" }),
         ),
       ).annotate({ identifier: "Mpeg2FilterSettings" });
-    case 18:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           AdaptiveQuantization: S.optional(S.String),
@@ -16894,7 +17211,7 @@ function __c53(j: number): any {
           ColorMetadata: S.optional(S.String),
           ColorSpace: S.optional(S.String),
           DisplayAspectRatio: S.optional(S.String),
-          FilterSettings: S.optional(__S(1713, __c53, 17)),
+          FilterSettings: S.optional(__S(1714, __c53, 18)),
           FixedAfd: S.optional(S.String),
           FramerateDenominator: S.optional(S.Number),
           FramerateNumerator: S.optional(S.Number),
@@ -16905,7 +17222,7 @@ function __c53(j: number): any {
           ScanType: S.optional(S.String),
           SubgopLength: S.optional(S.String),
           TimecodeInsertion: S.optional(S.String),
-          TimecodeBurninSettings: S.optional(__S(1704, __c53, 8)),
+          TimecodeBurninSettings: S.optional(__S(1705, __c53, 9)),
         }).pipe(
           S.encodeKeys({
             AdaptiveQuantization: "adaptiveQuantization",
@@ -16928,7 +17245,7 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "Mpeg2Settings" });
-    case 19:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           ColorSpacePassthroughSettings: S.optional(__S(32, __c1, 0)),
@@ -16946,12 +17263,12 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "Av1ColorSpaceSettings" });
-    case 20:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           AutoFilterSettings: S.optional(__S(32, __c1, 0)),
           NoneFilterSettings: S.optional(__S(32, __c1, 0)),
-          PerceptualFilterSettings: S.optional(__S(1708, __c53, 12)),
+          PerceptualFilterSettings: S.optional(__S(1709, __c53, 13)),
         }).pipe(
           S.encodeKeys({
             AutoFilterSettings: "autoFilterSettings",
@@ -16960,12 +17277,12 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "Av1FilterSettings" });
-    case 21:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           AfdSignaling: S.optional(S.String),
           BufSize: S.optional(S.Number),
-          ColorSpaceSettings: S.optional(__S(1715, __c53, 19)),
+          ColorSpaceSettings: S.optional(__S(1716, __c53, 20)),
           FixedAfd: S.optional(S.String),
           FramerateDenominator: S.optional(S.Number),
           FramerateNumerator: S.optional(S.Number),
@@ -16979,7 +17296,7 @@ function __c53(j: number): any {
           ParNumerator: S.optional(S.Number),
           QvbrQualityLevel: S.optional(S.Number),
           SceneChangeDetect: S.optional(S.String),
-          TimecodeBurninSettings: S.optional(__S(1704, __c53, 8)),
+          TimecodeBurninSettings: S.optional(__S(1705, __c53, 9)),
           Bitrate: S.optional(S.Number),
           RateControlMode: S.optional(S.String),
           MinBitrate: S.optional(S.Number),
@@ -16987,7 +17304,7 @@ function __c53(j: number): any {
           TemporalAq: S.optional(S.String),
           TimecodeInsertion: S.optional(S.String),
           BitDepth: S.optional(S.String),
-          FilterSettings: S.optional(__S(1716, __c53, 20)),
+          FilterSettings: S.optional(__S(1717, __c53, 21)),
         }).pipe(
           S.encodeKeys({
             AfdSignaling: "afdSignaling",
@@ -17018,14 +17335,14 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "Av1Settings" });
-    case 22:
+    case 23:
       return S.suspend(() =>
         S.Struct({
-          FrameCaptureSettings: S.optional(__S(1705, __c53, 9)),
-          H264Settings: S.optional(__S(1710, __c53, 14)),
-          H265Settings: S.optional(__S(1712, __c53, 16)),
-          Mpeg2Settings: S.optional(__S(1714, __c53, 18)),
-          Av1Settings: S.optional(__S(1717, __c53, 21)),
+          FrameCaptureSettings: S.optional(__S(1706, __c53, 10)),
+          H264Settings: S.optional(__S(1711, __c53, 15)),
+          H265Settings: S.optional(__S(1713, __c53, 17)),
+          Mpeg2Settings: S.optional(__S(1715, __c53, 19)),
+          Av1Settings: S.optional(__S(1718, __c53, 22)),
         }).pipe(
           S.encodeKeys({
             FrameCaptureSettings: "frameCaptureSettings",
@@ -17036,7 +17353,7 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "VideoCodecSettings" });
-    case 23:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           Height: S.optional(S.Number),
@@ -17045,18 +17362,18 @@ function __c53(j: number): any {
           Y: S.optional(S.Number),
         }).pipe(S.encodeKeys({ Height: "height", Width: "width", X: "x", Y: "y" })),
       ).annotate({ identifier: "VideoPositionRectangle" });
-    case 24:
+    case 25:
       return S.suspend(() =>
         S.Struct({
-          CodecSettings: S.optional(__S(1718, __c53, 22)),
+          CodecSettings: S.optional(__S(1719, __c53, 23)),
           Height: S.optional(S.Number),
           Name: S.optional(S.String),
           RespondToAfd: S.optional(S.String),
           ScalingBehavior: S.optional(S.String),
           Sharpness: S.optional(S.Number),
           Width: S.optional(S.Number),
-          CropRectangle: S.optional(__S(1719, __c53, 23)),
-          OutputPositionRectangle: S.optional(__S(1719, __c53, 23)),
+          CropRectangle: S.optional(__S(1720, __c53, 24)),
+          OutputPositionRectangle: S.optional(__S(1720, __c53, 24)),
           Border: S.optional(S.Number),
         }).pipe(
           S.encodeKeys({
@@ -17073,13 +17390,13 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "VideoDescription" });
-    case 25:
-      return S.Array(__S(1720, __c53, 24));
     case 26:
+      return S.Array(__S(1721, __c53, 25));
+    case 27:
       return S.suspend(() =>
         S.Struct({ State: S.optional(S.String) }).pipe(S.encodeKeys({ State: "state" })),
       ).annotate({ identifier: "ThumbnailConfiguration" });
-    case 27:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           InputColorSpace: S.optional(S.String),
@@ -17093,15 +17410,15 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ColorCorrection" });
-    case 28:
-      return S.Array(__S(1723, __c53, 27));
     case 29:
+      return S.Array(__S(1724, __c53, 28));
+    case 30:
       return S.suspend(() =>
         S.Struct({ GlobalColorCorrections: S.optional(__listOfColorCorrection) }).pipe(
           S.encodeKeys({ GlobalColorCorrections: "globalColorCorrections" }),
         ),
       ).annotate({ identifier: "ColorCorrectionSettings" });
-    case 30:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           AudioDescriptions: S.optional(__listOfAudioDescription),
@@ -17114,10 +17431,10 @@ function __c53(j: number): any {
           MotionGraphicsConfiguration: S.optional(__S(1636, __c51, 4)),
           NielsenConfiguration: S.optional(__S(1637, __c51, 5)),
           OutputGroups: S.optional(__listOfOutputGroup),
-          TimecodeConfig: S.optional(__S(1703, __c53, 7)),
+          TimecodeConfig: S.optional(__S(1704, __c53, 8)),
           VideoDescriptions: S.optional(__listOfVideoDescription),
-          ThumbnailConfiguration: S.optional(__S(1722, __c53, 26)),
-          ColorCorrectionSettings: S.optional(__S(1725, __c53, 29)),
+          ThumbnailConfiguration: S.optional(__S(1723, __c53, 27)),
+          ColorCorrectionSettings: S.optional(__S(1726, __c53, 30)),
         }).pipe(
           S.encodeKeys({
             AudioDescriptions: "audioDescriptions",
@@ -17137,19 +17454,19 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "EncoderSettings" });
-    case 31:
-      return S.suspend(() =>
-        S.Struct({ RouterInputArn: S.optional(S.String) }).pipe(
-          S.encodeKeys({ RouterInputArn: "routerInputArn" }),
-        ),
-      ).annotate({ identifier: "MediaConnectRouterOutputConnection" });
   }
 }
 function __c54(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, /*@__PURE__*/ __S(1727, __c53, 31).pipe(S.optional));
+      return S.suspend(() =>
+        S.Struct({ RouterInputArn: S.optional(S.String) }).pipe(
+          S.encodeKeys({ RouterInputArn: "routerInputArn" }),
+        ),
+      ).annotate({ identifier: "MediaConnectRouterOutputConnection" });
     case 1:
+      return S.Record(S.String, /*@__PURE__*/ __S(1728, __c54, 0).pipe(S.optional));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           ActiveInputAttachmentName: S.optional(S.String),
@@ -17158,7 +17475,7 @@ function __c54(j: number): any {
           ActiveMotionGraphicsUri: S.optional(S.String),
           PipelineId: S.optional(S.String),
           ChannelEngineVersion: S.optional(__S(1888, __c59, 0)),
-          MediaConnectRouterOutputConnectionMap: S.optional(__S(1728, __c54, 0)),
+          MediaConnectRouterOutputConnectionMap: S.optional(__S(1729, __c54, 1)),
         }).pipe(
           S.encodeKeys({
             ActiveInputAttachmentName: "activeInputAttachmentName",
@@ -17171,8 +17488,8 @@ function __c54(j: number): any {
           }),
         ),
       ).annotate({ identifier: "PipelineDetail" });
-    case 2:
-      return S.Array(__S(1729, __c54, 1));
+    case 3:
+      return S.Array(__S(1730, __c54, 2));
   }
 }
 function __c55(j: number): any {
@@ -17185,7 +17502,7 @@ function __c55(j: number): any {
           ChannelClass: S.optional(S.String),
           Destinations: S.optional(__listOfOutputDestination),
           EgressEndpoints: S.optional(__listOfChannelEgressEndpoint),
-          EncoderSettings: S.optional(__S(1726, __c53, 30)),
+          EncoderSettings: S.optional(__S(1727, __c53, 31)),
           Id: S.optional(S.String),
           InputAttachments: S.optional(__listOfInputAttachment),
           InputSpecification: S.optional(__S(1853, __c57, 29)),
@@ -17203,6 +17520,7 @@ function __c55(j: number): any {
           LinkedChannelSettings: S.optional(__S(1864, __c58, 8)),
           ChannelSecurityGroups: S.optional(__listOf__string),
           InferenceSettings: S.optional(__S(1858, __c58, 2)),
+          JpegXsInputSpecification: S.optional(__S(1853, __c57, 29)),
         }).pipe(
           S.encodeKeys({
             Arn: "arn",
@@ -17228,6 +17546,7 @@ function __c55(j: number): any {
             LinkedChannelSettings: "linkedChannelSettings",
             ChannelSecurityGroups: "channelSecurityGroups",
             InferenceSettings: "inferenceSettings",
+            JpegXsInputSpecification: "jpegXsInputSpecification",
           }),
         ),
       ).annotate({ identifier: "Channel" });
@@ -17664,6 +17983,7 @@ function __c57(j: number): any {
           Scte27SourceSettings: S.optional(__S(1833, __c57, 9)),
           TeletextSourceSettings: S.optional(__S(1837, __c57, 13)),
           SmartSubtitleSourceSettings: S.optional(__S(1838, __c57, 14)),
+          WebvttSourceSettings: S.optional(__S(1819, __c56, 27)),
         }).pipe(
           S.encodeKeys({
             AncillarySourceSettings: "ancillarySourceSettings",
@@ -17674,6 +17994,7 @@ function __c57(j: number): any {
             Scte27SourceSettings: "scte27SourceSettings",
             TeletextSourceSettings: "teletextSourceSettings",
             SmartSubtitleSourceSettings: "smartSubtitleSourceSettings",
+            WebvttSourceSettings: "webvttSourceSettings",
           }),
         ),
       ).annotate({ identifier: "CaptionSelectorSettings" });
@@ -20735,6 +21056,7 @@ function __c151(j: number): any {
           LinkedChannelSettings: S.optional(__S(1864, __c58, 8)),
           ChannelSecurityGroups: S.optional(__listOf__string),
           InferenceSettings: S.optional(__S(1858, __c58, 2)),
+          JpegXsInputSpecification: S.optional(__S(1853, __c57, 29)),
         }).pipe(
           S.encodeKeys({
             Arn: "arn",
@@ -20759,6 +21081,7 @@ function __c151(j: number): any {
             LinkedChannelSettings: "linkedChannelSettings",
             ChannelSecurityGroups: "channelSecurityGroups",
             InferenceSettings: "inferenceSettings",
+            JpegXsInputSpecification: "jpegXsInputSpecification",
           }),
         ),
       ).annotate({ identifier: "ChannelSummary" });

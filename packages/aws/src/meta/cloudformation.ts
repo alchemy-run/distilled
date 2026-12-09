@@ -472,6 +472,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "iam:PassRole": "ExecutionRoleArn" },
     },
   },
+  removeAlias: {
+    iam: {
+      actions: ["cloudformation:RemoveAlias"],
+      resources: {
+        "cloudformation:RemoveAlias": [
+          "arn:${Partition}:cloudformation:${Region}:${Account}:stack/${StackName}/${Id}",
+        ],
+      },
+    },
+  },
   rollbackStack: {
     iam: {
       actions: ["iam:PassRole", "cloudformation:RollbackStack"],
@@ -482,6 +492,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         ],
       },
       conditional: { "iam:PassRole": "RoleARN" },
+    },
+  },
+  setAlias: {
+    iam: {
+      actions: ["cloudformation:SetAlias"],
+      resources: {
+        "cloudformation:SetAlias": [
+          "arn:${Partition}:cloudformation:${Region}:${Account}:stack/${StackName}/${Id}",
+        ],
+      },
     },
   },
   setStackPolicy: {

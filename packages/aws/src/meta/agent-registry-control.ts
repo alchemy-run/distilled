@@ -3,9 +3,40 @@ import type { OperationMeta } from "@distilled.cloud/core/api";
 
 /** What each operation needs, as data: no SDK code is loaded with it. */
 export const operations: { readonly [operation: string]: OperationMeta } = {
+  associatePublisher: {
+    iam: {
+      actions: ["agent-registry:AssociatePublisher"],
+      resources: {
+        "agent-registry:AssociatePublisher": [
+          "arn:${Partition}:agent-registry::${Account}:publisher/${PublisherType}/${PublisherValue}/${PublisherId}",
+          "arn:${Partition}:agent-registry:${Region}:${Account}:registry/${RegistryId}/record/${RecordId}",
+        ],
+      },
+    },
+  },
+  createPublisher: {
+    iam: {
+      actions: ["agent-registry:CreatePublisher", "agent-registry:TagResource"],
+      resources: {
+        "agent-registry:CreatePublisher": [
+          "arn:${Partition}:agent-registry::${Account}:publisher/${PublisherType}/${PublisherValue}/${PublisherId}",
+        ],
+      },
+      conditional: { "agent-registry:TagResource": "tags" },
+    },
+  },
   createRegistry: {
     iam: {
-      actions: ["agent-registry:CreateRegistry", "agent-registry:TagResource"],
+      actions: [
+        "agent-registry:CreateRegistry",
+        "agent-registry:PutRecordVisibilityConfiguration",
+        "agent-registry:TagResource",
+      ],
+      resources: {
+        "agent-registry:PutRecordVisibilityConfiguration": [
+          "arn:${Partition}:agent-registry:${Region}:${Account}:registry/${RegistryId}",
+        ],
+      },
       conditional: { "agent-registry:TagResource": "tags" },
     },
   },
@@ -40,6 +71,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  deletePublisher: {
+    iam: {
+      actions: ["agent-registry:DeletePublisher"],
+      resources: {
+        "agent-registry:DeletePublisher": [
+          "arn:${Partition}:agent-registry::${Account}:publisher/${PublisherType}/${PublisherValue}/${PublisherId}",
+        ],
+      },
+    },
+  },
   deleteRegistry: {
     iam: {
       actions: ["agent-registry:DeleteRegistry"],
@@ -56,6 +97,26 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "agent-registry:DeleteRegistryRecord": [
           "arn:${Partition}:agent-registry:${Region}:${Account}:registry/${RegistryId}/record/${RecordId}",
+        ],
+      },
+    },
+  },
+  disassociatePublisher: {
+    iam: {
+      actions: ["agent-registry:DisassociatePublisher"],
+      resources: {
+        "agent-registry:DisassociatePublisher": [
+          "arn:${Partition}:agent-registry:${Region}:${Account}:registry/${RegistryId}/record/${RecordId}",
+        ],
+      },
+    },
+  },
+  getPublisher: {
+    iam: {
+      actions: ["agent-registry:GetPublisher"],
+      resources: {
+        "agent-registry:GetPublisher": [
+          "arn:${Partition}:agent-registry::${Account}:publisher/${PublisherType}/${PublisherValue}/${PublisherId}",
         ],
       },
     },
@@ -80,6 +141,17 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  listPublisherAssociations: {
+    iam: {
+      actions: ["agent-registry:ListPublisherAssociations"],
+      resources: {
+        "agent-registry:ListPublisherAssociations": [
+          "arn:${Partition}:agent-registry::${Account}:publisher/${PublisherType}/${PublisherValue}/${PublisherId}",
+        ],
+      },
+    },
+  },
+  listPublishers: { iam: { actions: ["agent-registry:ListPublishers"] } },
   listRegistries: { iam: { actions: ["agent-registry:ListRegistries"] } },
   listRegistryRecords: {
     iam: {
@@ -92,6 +164,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   listTagsForResource: { iam: { actions: ["agent-registry:ListTagsForResource"] } },
+  quarantineRegisteredWorkload: {
+    iam: {
+      actions: ["agent-registry:QuarantineRegisteredWorkload"],
+      resources: {
+        "agent-registry:QuarantineRegisteredWorkload": [
+          "arn:${Partition}:agent-registry:${Region}:${Account}:registry/${RegistryId}/record/${RecordId}",
+        ],
+      },
+    },
+  },
   submitRegistryRecordForApproval: {
     iam: {
       actions: ["agent-registry:SubmitRegistryRecordForApproval"],
@@ -103,11 +185,34 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   tagResource: { iam: { actions: ["agent-registry:TagResource"] } },
+  unquarantineRegisteredWorkload: {
+    iam: {
+      actions: ["agent-registry:UnquarantineRegisteredWorkload"],
+      resources: {
+        "agent-registry:UnquarantineRegisteredWorkload": [
+          "arn:${Partition}:agent-registry:${Region}:${Account}:registry/${RegistryId}/record/${RecordId}",
+        ],
+      },
+    },
+  },
   untagResource: { iam: { actions: ["agent-registry:UntagResource"] } },
+  updatePublisherAssociationApprovalStatus: {
+    iam: {
+      actions: ["agent-registry:UpdatePublisherAssociationApprovalStatus"],
+      resources: {
+        "agent-registry:UpdatePublisherAssociationApprovalStatus": [
+          "arn:${Partition}:agent-registry:${Region}:${Account}:registry/${RegistryId}/record/${RecordId}",
+        ],
+      },
+    },
+  },
   updateRegistry: {
     iam: {
-      actions: ["agent-registry:UpdateRegistry"],
+      actions: ["agent-registry:PutRecordVisibilityConfiguration", "agent-registry:UpdateRegistry"],
       resources: {
+        "agent-registry:PutRecordVisibilityConfiguration": [
+          "arn:${Partition}:agent-registry:${Region}:${Account}:registry/${RegistryId}",
+        ],
         "agent-registry:UpdateRegistry": [
           "arn:${Partition}:agent-registry:${Region}:${Account}:registry/${RegistryId}",
         ],
@@ -147,6 +252,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       resources: {
         "agent-registry:UpdateRegistryRecordStatus": [
           "arn:${Partition}:agent-registry:${Region}:${Account}:registry/${RegistryId}/record/${RecordId}",
+        ],
+      },
+    },
+  },
+  validatePublisher: {
+    iam: {
+      actions: ["agent-registry:ValidatePublisher"],
+      resources: {
+        "agent-registry:ValidatePublisher": [
+          "arn:${Partition}:agent-registry::${Account}:publisher/${PublisherType}/${PublisherValue}/${PublisherId}",
         ],
       },
     },

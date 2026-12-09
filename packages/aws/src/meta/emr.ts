@@ -252,6 +252,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  getSystemTablesConfiguration: {
+    iam: { actions: ["elasticmapreduce:GetSystemTablesConfiguration"] },
+  },
   listBootstrapActions: {
     iam: {
       actions: ["elasticmapreduce:ListBootstrapActions"],
@@ -372,6 +375,9 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
         ],
       },
     },
+  },
+  putSystemTablesConfiguration: {
+    iam: { actions: ["elasticmapreduce:PutSystemTablesConfiguration"] },
   },
   removeAutoScalingPolicy: {
     iam: {

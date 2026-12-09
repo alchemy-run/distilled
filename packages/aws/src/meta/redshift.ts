@@ -613,6 +613,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   listRecommendations: {
     iam: { actions: ["redshift:ListRecommendations", "redshift:ViewQueriesInConsole"] },
   },
+  modifyAccountAttributes: { iam: { actions: ["redshift:ModifyAccountAttributes"] } },
   modifyAquaConfiguration: {
     iam: {
       actions: ["redshift:ModifyAquaConfiguration"],

@@ -5,22 +5,12 @@ import type { OperationMeta } from "@distilled.cloud/core/api";
 export const operations: { readonly [operation: string]: OperationMeta } = {
   associateUser: {
     iam: {
-      actions: [
-        "license-manager-user-subscriptions:AssociateUser",
-        "license-manager-user-subscriptions:TagResource",
-      ],
+      actions: ["license-manager-user-subscriptions:AssociateUser"],
       resources: {
         "license-manager-user-subscriptions:AssociateUser": [
           "arn:${Partition}:license-manager-user-subscriptions:${Region}:${Account}:identity-provider/${IdentityProviderId}",
         ],
-        "license-manager-user-subscriptions:TagResource": [
-          "arn:${Partition}:license-manager-user-subscriptions:${Region}:${Account}:identity-provider/${IdentityProviderId}",
-          "arn:${Partition}:license-manager-user-subscriptions:${Region}:${Account}:instance-user/${InstanceUserId}",
-          "arn:${Partition}:license-manager-user-subscriptions:${Region}:${Account}:license-server-endpoint/${LicenseServerEndpointId}",
-          "arn:${Partition}:license-manager-user-subscriptions:${Region}:${Account}:product-subscription/${ProductSubscriptionId}",
-        ],
       },
-      conditional: { "license-manager-user-subscriptions:TagResource": "Tags" },
     },
   },
   createLicenseServerEndpoint: {

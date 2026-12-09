@@ -4,7 +4,12 @@ import type { OperationMeta } from "@distilled.cloud/core/api";
 /** What each operation needs, as data: no SDK code is loaded with it. */
 export const operations: { readonly [operation: string]: OperationMeta } = {
   addWorkload: { iam: { actions: ["applicationinsights:AddWorkload"] } },
-  createApplication: { iam: { actions: ["applicationinsights:CreateApplication"] } },
+  createApplication: {
+    iam: {
+      actions: ["applicationinsights:CreateApplication", "applicationinsights:TagResource"],
+      conditional: { "applicationinsights:TagResource": "Tags" },
+    },
+  },
   createComponent: { iam: { actions: ["applicationinsights:CreateComponent"] } },
   createLogPattern: { iam: { actions: ["applicationinsights:CreateLogPattern"] } },
   deleteApplication: { iam: { actions: ["applicationinsights:DeleteApplication"] } },

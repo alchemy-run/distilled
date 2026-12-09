@@ -207,7 +207,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   listSecurityPolicies: { iam: { actions: ["aoss:ListSecurityPolicies"] } },
   listTagsForResource: {
     iam: {
-      actions: ["aoss:ListTagsForResource"],
+      actions: ["aoss:ListTagsForResource", "osm:ListTagsForResource"],
       resources: {
         "aoss:ListTagsForResource": [
           "arn:${Partition}:aoss:${Region}:${Account}:collection/${CollectionId}",
@@ -215,13 +215,14 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
           "arn:${Partition}:aoss:${Region}:${Account}:collection/${CollectionId}/ingestion-job/${IngestionJobId}",
           "arn:${Partition}:aoss:${Region}:${Account}:collection/${CollectionId}/ingestion-stream/${IngestionStreamId}",
         ],
+        "osm:ListTagsForResource": ["arn:${Partition}:osm:${Region}:${Account}:space/${SpaceId}"],
       },
     },
   },
   listVpcEndpoints: { iam: { actions: ["aoss:ListVpcEndpoints"] } },
   tagResource: {
     iam: {
-      actions: ["aoss:TagResource"],
+      actions: ["aoss:TagResource", "osm:TagResource"],
       resources: {
         "aoss:TagResource": [
           "arn:${Partition}:aoss:${Region}:${Account}:collection/${CollectionId}",
@@ -229,12 +230,13 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
           "arn:${Partition}:aoss:${Region}:${Account}:collection/${CollectionId}/ingestion-job/${IngestionJobId}",
           "arn:${Partition}:aoss:${Region}:${Account}:collection/${CollectionId}/ingestion-stream/${IngestionStreamId}",
         ],
+        "osm:TagResource": ["arn:${Partition}:osm:${Region}:${Account}:space/${SpaceId}"],
       },
     },
   },
   untagResource: {
     iam: {
-      actions: ["aoss:UntagResource"],
+      actions: ["aoss:UntagResource", "osm:UntagResource"],
       resources: {
         "aoss:UntagResource": [
           "arn:${Partition}:aoss:${Region}:${Account}:collection/${CollectionId}",
@@ -242,6 +244,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
           "arn:${Partition}:aoss:${Region}:${Account}:collection/${CollectionId}/ingestion-job/${IngestionJobId}",
           "arn:${Partition}:aoss:${Region}:${Account}:collection/${CollectionId}/ingestion-stream/${IngestionStreamId}",
         ],
+        "osm:UntagResource": ["arn:${Partition}:osm:${Region}:${Account}:space/${SpaceId}"],
       },
     },
   },

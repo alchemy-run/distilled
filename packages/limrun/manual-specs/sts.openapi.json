@@ -1,0 +1,90 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Limrun token service: workload identity federation",
+    "version": "1.0.0",
+    "description": "The RFC 8693 token exchange on Limrun's token service (https://sts.limrun.com), which trades an external OIDC JWT for a short-lived Limrun access token. It shares `POST /v1/access_tokens` with the JSON access-token request in the control-plane spec, so it is described here, from docs.limrun.com/access/workload-identity-federation (\"Exchange a token with REST\") and the official TypeScript SDK (limrun-inc/typescript-sdk@1b7fd5d src/lib/workload-credentials.ts), and the live service, probed 2026-12-04."
+  },
+  "paths": {
+    "/v1/access_tokens": {
+      "post": {
+        "operationId": "exchangeToken",
+        "description": "Exchange an external OIDC JWT for a Limrun access token. The request needs no Limrun credential: `audience` names the federation binding, and the binding's conditions decide which permissions the token gets. No refresh token is issued; exchange the current JWT again to renew.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/TokenExchangeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The exchanged token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenExchangeResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "TokenExchangeRequest": {
+        "type": "object",
+        "required": ["grant_type", "subject_token_type", "subject_token", "audience"],
+        "properties": {
+          "grant_type": {
+            "type": "string",
+            "enum": ["urn:ietf:params:oauth:grant-type:token-exchange"],
+            "description": "Always `urn:ietf:params:oauth:grant-type:token-exchange`."
+          },
+          "subject_token_type": {
+            "type": "string",
+            "enum": ["urn:ietf:params:oauth:token-type:jwt"],
+            "description": "Always `urn:ietf:params:oauth:token-type:jwt`."
+          },
+          "subject_token": {
+            "type": "string",
+            "x-sensitive": true,
+            "description": "The external OIDC JWT, without a `Bearer` prefix."
+          },
+          "audience": {
+            "type": "string",
+            "description": "The federation binding ID (`binding_...`). It is a configuration identifier, not a secret, and differs from the `aud` claim inside the JWT."
+          }
+        }
+      },
+      "TokenExchangeResponse": {
+        "type": "object",
+        "required": ["access_token", "token_type", "issued_token_type", "expires_in"],
+        "properties": {
+          "access_token": {
+            "type": "string",
+            "x-sensitive": true,
+            "description": "The Limrun access token, sent as `Authorization: Bearer` on Limrun API requests."
+          },
+          "token_type": {
+            "type": "string",
+            "description": "Always `Bearer`."
+          },
+          "issued_token_type": {
+            "type": "string",
+            "description": "The type of `access_token`."
+          },
+          "expires_in": {
+            "type": "integer",
+            "description": "Seconds until `access_token` expires, from 1 to 14400. The binding's maximum session duration sets it (900 by default)."
+          }
+        }
+      }
+    }
+  }
+}

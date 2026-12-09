@@ -3,6 +3,25 @@ import type { OperationMeta } from "@distilled.cloud/core/api";
 
 /** What each operation needs, as data: no SDK code is loaded with it. */
 export const operations: { readonly [operation: string]: OperationMeta } = {
+  associateCrossAccountReplica: {
+    iam: {
+      actions: [
+        "secretsmanager:AssociateCrossAccountReplica",
+        "secretsmanager:GetSecretValue",
+        "iam:PassRole",
+      ],
+      resources: {
+        "secretsmanager:AssociateCrossAccountReplica": [
+          "arn:${Partition}:secretsmanager:${Region}:${Account}:secret:${SecretId}",
+        ],
+        "secretsmanager:GetSecretValue": [
+          "arn:${Partition}:secretsmanager:${Region}:${Account}:secret:${SecretId}",
+        ],
+        "iam:PassRole": ["arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}"],
+      },
+      conditional: { "iam:PassRole": "ReplicationRoleARN" },
+    },
+  },
   batchGetSecretValue: {
     iam: {
       actions: [
@@ -31,11 +50,15 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     iam: {
       actions: [
         "secretsmanager:CreateSecret",
+        "secretsmanager:PutResourcePolicy",
         "secretsmanager:ReplicateSecretToRegions",
         "secretsmanager:TagResource",
       ],
       resources: {
         "secretsmanager:CreateSecret": [
+          "arn:${Partition}:secretsmanager:${Region}:${Account}:secret:${SecretId}",
+        ],
+        "secretsmanager:PutResourcePolicy": [
           "arn:${Partition}:secretsmanager:${Region}:${Account}:secret:${SecretId}",
         ],
         "secretsmanager:ReplicateSecretToRegions": [
@@ -78,6 +101,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  disassociateCrossAccountReplica: {
+    iam: {
+      actions: ["secretsmanager:DisassociateCrossAccountReplica"],
+      resources: {
+        "secretsmanager:DisassociateCrossAccountReplica": [
+          "arn:${Partition}:secretsmanager:${Region}:${Account}:secret:${SecretId}",
+        ],
+      },
+    },
+  },
   getRandomPassword: { iam: { actions: ["secretsmanager:GetRandomPassword"] } },
   getResourcePolicy: {
     iam: {
@@ -94,6 +127,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["secretsmanager:GetSecretValue"],
       resources: {
         "secretsmanager:GetSecretValue": [
+          "arn:${Partition}:secretsmanager:${Region}:${Account}:secret:${SecretId}",
+        ],
+      },
+    },
+  },
+  listResourcePolicies: {
+    iam: {
+      actions: ["secretsmanager:ListResourcePolicies"],
+      resources: {
+        "secretsmanager:ListResourcePolicies": [
           "arn:${Partition}:secretsmanager:${Region}:${Account}:secret:${SecretId}",
         ],
       },
@@ -174,8 +217,11 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   },
   stopReplicationToReplica: {
     iam: {
-      actions: ["secretsmanager:StopReplicationToReplica"],
+      actions: ["secretsmanager:DeleteResourcePolicy", "secretsmanager:StopReplicationToReplica"],
       resources: {
+        "secretsmanager:DeleteResourcePolicy": [
+          "arn:${Partition}:secretsmanager:${Region}:${Account}:secret:${SecretId}",
+        ],
         "secretsmanager:StopReplicationToReplica": [
           "arn:${Partition}:secretsmanager:${Region}:${Account}:secret:${SecretId}",
         ],

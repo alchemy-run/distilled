@@ -29,26 +29,7 @@ export interface Config {
 }
 
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, ConfigError>>()(
-    "RivetCredentials",
-  ) {}
-
-/**
- * Split an endpoint URL into its base URL and the token in its userinfo
- * password, if any (`https://<namespace>:<token>@host`).
- */
-const parseEndpoint = (
-  raw: string,
-): { readonly endpoint: string; readonly token: Option.Option<Redacted.Redacted<string>> } => {
-  const url = new URL(raw);
-  const token =
-    url.password === ""
-      ? Option.none()
-      : Option.some(Redacted.make(decodeURIComponent(url.password)));
-  url.username = "";
-  url.password = "";
-  return { endpoint: url.toString().replace(/\/+$/, ""), token };
-};
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()("RivetCredentials") {}
 
 const envConfig = /*@__PURE__*/ EffectConfig.all({
   token: /*@__PURE__*/ EffectConfig.Redacted("RIVET_TOKEN").pipe(EffectConfig.option),
@@ -57,31 +38,48 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
   ),
 });
 
-export const CredentialsFromEnv = /*@__PURE__*/ Layer.succeed(
-  Credentials,
-  /*@__PURE__*/ envConfig.pipe(
-    /*@__PURE__*/ Effect.mapError(
-      () => new ConfigError({ message: "RIVET_ENDPOINT must be a valid URL" }),
-    ),
-    /*@__PURE__*/ Effect.flatMap(({ token, endpoint }) =>
-      Effect.try({
-        try: () => parseEndpoint(endpoint),
-        catch: () => new ConfigError({ message: "RIVET_ENDPOINT must be a valid URL" }),
-      }).pipe(
-        Effect.flatMap((parsed) => {
-          const resolved = Option.orElse(token, () => parsed.token);
-          return Option.isSome(resolved)
-            ? Effect.succeed({ token: resolved.value, endpoint: parsed.endpoint })
-            : Effect.fail(
-                new ConfigError({
-                  message:
-                    "RIVET_TOKEN is required (or put the token in RIVET_ENDPOINT's userinfo)",
-                }),
-              );
-        }),
-      ),
+const fromEnvironment: Effect.Effect<Config, ConfigError> = /*@__PURE__*/ envConfig.pipe(
+  /*@__PURE__*/ Effect.mapError(
+    () => new ConfigError({ message: "RIVET_ENDPOINT must be a valid URL" }),
+  ),
+  /*@__PURE__*/ Effect.flatMap(({ token, endpoint }) =>
+    Effect.try({
+      // The base URL, and the token in its userinfo password, if any
+      // (`https://<namespace>:<token>@host`).
+      try: () => {
+        const url = new URL(endpoint);
+        const fromUrl: Option.Option<Redacted.Redacted<string>> =
+          url.password === ""
+            ? Option.none()
+            : Option.some(Redacted.make(decodeURIComponent(url.password)));
+        url.username = "";
+        url.password = "";
+        return { endpoint: url.toString().replace(/\/+$/, ""), token: fromUrl };
+      },
+      catch: () => new ConfigError({ message: "RIVET_ENDPOINT must be a valid URL" }),
+    }).pipe(
+      Effect.flatMap((parsed) => {
+        const resolved = Option.orElse(token, () => parsed.token);
+        return Option.isSome(resolved)
+          ? Effect.succeed({ token: resolved.value, endpoint: parsed.endpoint })
+          : Effect.fail(
+              new ConfigError({
+                message: "RIVET_TOKEN is required (or put the token in RIVET_ENDPOINT's userinfo)",
+              }),
+            );
+      }),
     ),
   ),
+);
+
+/**
+ * Credentials from `RIVET_TOKEN` and `RIVET_ENDPOINT`. The environment is
+ * read, and the values checked, once: when the layer is built. A missing
+ * token or an endpoint that is not a URL fails the layer with `ConfigError`.
+ */
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
+  Credentials,
+  /*@__PURE__*/ Effect.map(fromEnvironment, (config) => Effect.succeed(config)),
 );
 
 /** Credentials for a known control plane. */

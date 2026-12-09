@@ -656,6 +656,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  resumePentestJob: {
+    iam: {
+      actions: ["securityagent:ResumePentestJob"],
+      resources: {
+        "securityagent:ResumePentestJob": [
+          "arn:${Partition}:securityagent:${Region}:${Account}:agent-space/${AgentId}",
+        ],
+      },
+    },
+  },
   startCodeRemediation: {
     iam: {
       actions: ["securityagent:StartCodeRemediation"],

@@ -292,6 +292,12 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   getBucketCors: { iam: { actions: ["s3:GetBucketCORS"] } },
+  getBucketDefaultStorageClass: {
+    iam: {
+      actions: ["s3:GetBucketDefaultStorageClass"],
+      resources: { "s3:GetBucketDefaultStorageClass": ["arn:${Partition}:s3:::${BucketName}"] },
+    },
+  },
   getBucketEncryption: {
     iam: {
       actions: ["s3:GetEncryptionConfiguration"],
@@ -586,6 +592,12 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     iam: {
       actions: ["s3:PutBucketCORS"],
       resources: { "s3:PutBucketCORS": ["arn:${Partition}:s3:::${BucketName}"] },
+    },
+  },
+  putBucketDefaultStorageClass: {
+    iam: {
+      actions: ["s3:PutBucketDefaultStorageClass"],
+      resources: { "s3:PutBucketDefaultStorageClass": ["arn:${Partition}:s3:::${BucketName}"] },
     },
   },
   putBucketEncryption: {

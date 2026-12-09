@@ -39,6 +39,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   decodeAuthorizationMessage: { iam: { actions: ["sts:DecodeAuthorizationMessage"] } },
   getAccessKeyInfo: { iam: { actions: ["sts:GetAccessKeyInfo"] } },
   getCallerIdentity: { iam: { actions: ["sts:GetCallerIdentity"] } },
+  getCertificate: { iam: { actions: ["sts:GetCertificate"] } },
   getDelegatedAccessToken: { iam: { actions: ["sts:GetDelegatedAccessToken"] } },
   getFederationToken: {
     iam: {
@@ -46,11 +47,18 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       conditional: { "sts:TagSession": "Tags" },
     },
   },
+  getScopedCredentials: { iam: { actions: ["sts:GetScopedCredentials"] } },
   getSessionToken: { iam: { actions: ["sts:GetSessionToken"] } },
+  getTrustBundles: { iam: { actions: ["sts:GetTrustBundles"] } },
   getWebIdentityToken: {
     iam: {
-      actions: ["sts:GetWebIdentityToken", "sts:TagGetWebIdentityToken"],
+      actions: [
+        "sts:GetWebIdentityToken",
+        "sts:SetWebIdentityTokenScope",
+        "sts:TagGetWebIdentityToken",
+      ],
       conditional: { "sts:TagGetWebIdentityToken": "Tags" },
     },
   },
+  issueWorkloadIdentityContext: { iam: { actions: ["sts:IssueWorkloadIdentityContext"] } },
 };

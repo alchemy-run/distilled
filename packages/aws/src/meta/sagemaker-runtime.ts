@@ -3,7 +3,9 @@ import type { OperationMeta } from "@distilled.cloud/core/api";
 
 /** What each operation needs, as data: no SDK code is loaded with it. */
 export const operations: { readonly [operation: string]: OperationMeta } = {
-  invokeEndpoint: { iam: { actions: ["sagemaker:InvokeEndpoint"] } },
+  invokeEndpoint: {
+    iam: { actions: ["sagemaker:CallWithBearerToken", "sagemaker:InvokeEndpoint"] },
+  },
   invokeEndpointAsync: {
     iam: {
       actions: ["sagemaker:InvokeEndpointAsync"],

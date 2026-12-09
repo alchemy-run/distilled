@@ -3,6 +3,17 @@ import type { OperationMeta } from "@distilled.cloud/core/api";
 
 /** What each operation needs, as data: no SDK code is loaded with it. */
 export const operations: { readonly [operation: string]: OperationMeta } = {
+  batchRevokeSessions: { iam: { actions: ["signin:BatchRevokeSessions"] } },
+  createBearerToken: {
+    iam: {
+      actions: ["signin:CreateBearerToken"],
+      resources: {
+        "signin:CreateBearerToken": [
+          "arn:${Partition}:signin:${Region}:${Account}:service-principal/${ServicePrincipalName}",
+        ],
+      },
+    },
+  },
   createOAuth2Token: {
     iam: {
       actions: ["signin:CreateOAuth2Token"],
@@ -39,6 +50,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     iam: { actions: ["signin:GetConsoleAuthorizationConfiguration"] },
   },
   getResourcePolicy: { iam: { actions: ["signin:GetResourcePolicy"] } },
+  getSession: { iam: { actions: ["signin:GetSession"] } },
   introspectOAuth2TokenWithIAM: {
     iam: {
       actions: ["signin:IntrospectOAuth2Token"],
@@ -54,6 +66,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
   listResourcePermissionStatements: {
     iam: { actions: ["signin:ListResourcePermissionStatements"] },
   },
+  listSessions: { iam: { actions: ["signin:ListSessions"] } },
   putConsoleAuthorizationConfiguration: {
     iam: { actions: ["signin:PutConsoleAuthorizationConfiguration"] },
   },

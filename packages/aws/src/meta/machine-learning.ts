@@ -161,7 +161,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["machinelearning:GetEvaluation"],
       resources: {
         "machinelearning:GetEvaluation": [
-          "arn:${Partition}:machinelearning:${Region}:${Account}:datasource/${DatasourceId}",
+          "arn:${Partition}:machinelearning:${Region}:${Account}:evaluation/${EvaluationId}",
         ],
       },
     },

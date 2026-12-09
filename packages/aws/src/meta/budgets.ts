@@ -136,6 +136,15 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  describeBudgetSpend: { iam: { actions: [] } },
+  describeBudgetSpendForPrincipal: {
+    iam: {
+      actions: ["budgets:ViewBudget"],
+      resources: {
+        "budgets:ViewBudget": ["arn:${Partition}:budgets::${Account}:budget/${BudgetName}"],
+      },
+    },
+  },
   describeBudgets: {
     iam: {
       actions: ["budgets:ViewBudget"],

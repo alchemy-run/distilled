@@ -4,6 +4,7 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
+import { PosthogServiceErrors } from "../errors.ts";
 import { PosthogProtocol, type PosthogOpError, type PosthogOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
@@ -47,19 +48,29 @@ export class Conflict
     [{ status: 409 }],
   ) {}
 
-/** * `customerio` - Customer.io */
-export type ImportProviderKeyEnum = "customerio";
+/** * `customerio` - Customer.io * `resend` - Resend * `postmark` - Postmark * `sendgrid` - SendGrid * `mailgun` - Mailgun * `mailchimp` - Mailchimp */
+export type ImportProviderKeyEnum =
+  | "customerio"
+  | "resend"
+  | "postmark"
+  | "sendgrid"
+  | "mailgun"
+  | "mailchimp";
 /** Keys of the steps to run, from the `providers` endpoint. They run in the provider's order, whatever order you send. */
 export type CreateMessagingProviderImportRequestStepsList = Array<string>;
+/** Values for the provider's `settings`, by setting key, from the `providers` endpoint. A setting with a null `default` is required, such as Mailgun's `region`. */
+export type CreateMessagingProviderImportRequestSettingsMap = { [key: string]: string | undefined };
 export interface CreateMessagingProviderImportRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
-  /** The provider to import from. * `customerio` - Customer.io */
+  /** The provider to import from. * `customerio` - Customer.io * `resend` - Resend * `postmark` - Postmark * `sendgrid` - SendGrid * `mailgun` - Mailgun * `mailchimp` - Mailchimp */
   provider: ImportProviderKeyEnum | (string & {});
   /** Keys of the steps to run, from the `providers` endpoint. They run in the provider's order, whatever order you send. */
   steps: CreateMessagingProviderImportRequestStepsList;
-  /** The provider's API key. For Customer.io, an App API key. Leave it out to reuse the stored key. */
+  /** The provider's API key. For Customer.io, an App API key: leave it out to reuse the stored key. For Resend, a full access key. For Postmark, a server token or the account token. For SendGrid, a key with read access to the selected steps. For Mailgun, an account key that can read suppressions. For Mailchimp, a Marketing API key ending in its data center, such as -us21. PostHog deletes a Resend, Postmark, SendGrid, Mailgun or Mailchimp key when the run ends, so send it every time. */
   api_key?: string | Redacted.Redacted<string> | undefined;
+  /** Values for the provider's `settings`, by setting key, from the `providers` endpoint. A setting with a null `default` is required, such as Mailgun's `region`. */
+  settings?: CreateMessagingProviderImportRequestSettingsMap | undefined;
 }
 /** * `queued` - Waiting to start * `running` - Importing * `completed` - Imported * `failed` - Failed */
 export type ProviderImportStatusEnum = "queued" | "running" | "completed" | "failed";
@@ -67,6 +78,32 @@ export type ProviderImportStatusEnum = "queued" | "running" | "completed" | "fai
 export type ImportStepStatusEnum = "pending" | "running" | "completed" | "failed";
 /** Problems with single records that did not fail the step. */
 export type ImportStepProgressWarningsList = Array<string>;
+export interface ImportStepCount {
+  /** What the step counted, for example `complained`. */
+  key: string;
+  /** Display text for the count, including what it means for sends. */
+  label: string;
+  /** The count so far. */
+  value: number;
+}
+/** A breakdown of what the step did. Only counts above zero appear. */
+export type ImportStepProgressCountsList = Array<ImportStepCount>;
+/** * `created` - Created * `skipped` - Left as it is * `failed` - Failed * `listed` - Listed */
+export type ImportItemStatusEnum = "created" | "skipped" | "failed" | "listed";
+/** What to review, or what did not carry over exactly. */
+export type ImportStepItemNotesList = Array<string>;
+export interface ImportStepItem {
+  /** The object's name, for example a template name or a domain. */
+  label: string;
+  /** `created` when the step made it, `skipped` when it already existed and stayed as it was, `failed` when it could not be made, `listed` when the step only reports it. * `created` - Created * `skipped` - Left as it is * `failed` - Failed * `listed` - Listed */
+  status: ImportItemStatusEnum;
+  /** Where to open the object in PostHog, as an app path. */
+  url: string | null;
+  /** What to review, or what did not carry over exactly. */
+  notes: ImportStepItemNotesList;
+}
+/** The objects the step handled, with anything to review. Always empty in the list of runs; get the run for them. */
+export type ImportStepProgressItemsList = Array<ImportStepItem>;
 export interface ImportStepProgress {
   /** Step key, for example `suppressions`. */
   key: string;
@@ -82,13 +119,29 @@ export interface ImportStepProgress {
   warnings: ImportStepProgressWarningsList;
   /** The error from the step's most recent failed attempt. A running step retries after an error; a failed step stopped. */
   last_error: string | null;
+  /** A breakdown of what the step did. Only counts above zero appear. */
+  counts: ImportStepProgressCountsList;
+  /** The objects the step handled, with anything to review. Always empty in the list of runs; get the run for them. */
+  items: ImportStepProgressItemsList;
+  /** How many more warnings there were than `warnings` holds. */
+  warnings_omitted: number;
+  /** How many more objects there were than `items` holds. In the list of runs, this counts every object. */
+  items_omitted: number;
+  /** While the step runs, about how many records it reads in all, when an earlier step of the run read the same records. Null otherwise. */
+  total: number | null;
+  /** While the step runs, an estimate of the seconds it needs to read the rest of `total`, from its pace so far. Null until the step has a pace and a total. */
+  seconds_left: number | null;
+  /** True when the step completed without reading anything, because the key can't read it. `warnings` says why. */
+  skipped: boolean;
 }
 /** Progress of each selected step, in run order. */
 export type ProviderImportRunStepsList = Array<ImportStepProgress>;
+/** The settings the run started with, by setting key. */
+export type ProviderImportRunSettingsMap = { [key: string]: string | undefined };
 export interface ProviderImportRun {
   /** Import run ID. */
   id: string;
-  /** The provider the run imports from. * `customerio` - Customer.io */
+  /** The provider the run imports from. * `customerio` - Customer.io * `resend` - Resend * `postmark` - Postmark * `sendgrid` - SendGrid * `mailgun` - Mailgun * `mailchimp` - Mailchimp */
   provider: ImportProviderKeyEnum;
   /** `queued` until the first step starts, `running`, then `completed` when every step completed or `failed` when any step failed. * `queued` - Waiting to start * `running` - Importing * `completed` - Imported * `failed` - Failed */
   status: ProviderImportStatusEnum;
@@ -100,6 +153,38 @@ export interface ProviderImportRun {
   started_at: string | null;
   /** When the last step ended. */
   finished_at: string | null;
+  /** The settings the run started with, by setting key. */
+  settings: ProviderImportRunSettingsMap;
+}
+/** The same `settings` you'd start the import with, such as Mailgun's `region`. */
+export type CreateMessagingProviderImportsDomainSetupCheckRequestSettingsMap = {
+  [key: string]: string | undefined;
+};
+export interface CreateMessagingProviderImportsDomainSetupCheckRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** The provider to import from. * `customerio` - Customer.io * `resend` - Resend * `postmark` - Postmark * `sendgrid` - SendGrid * `mailgun` - Mailgun * `mailchimp` - Mailchimp */
+  provider: ImportProviderKeyEnum | (string & {});
+  /** The provider's API key, the same one you'd start the import with. It isn't stored. */
+  api_key: string | Redacted.Redacted<string>;
+  /** The same `settings` you'd start the import with, such as Mailgun's `region`. */
+  settings?: CreateMessagingProviderImportsDomainSetupCheckRequestSettingsMap | undefined;
+}
+/** Domains the Add sending domains step would add, in the order it adds them. */
+export type DomainSetupCheckFitsList = Array<string>;
+/** Domains the step would leave out, because the organization reached its limit of domains waiting for verification. Add them once a domain verifies. */
+export type DomainSetupCheckWontFitList = Array<string>;
+export interface DomainSetupCheck {
+  /** Domains the Add sending domains step would add, in the order it adds them. */
+  fits: DomainSetupCheckFitsList;
+  /** Domains the step would leave out, because the organization reached its limit of domains waiting for verification. Add them once a domain verifies. */
+  wont_fit: DomainSetupCheckWontFitList;
+  /** How many more domains the organization can add before its domains waiting for verification reach the limit. */
+  unverified_slots_left: number;
+  /** How many domains an organization can have waiting for verification at a time. */
+  unverified_limit: number;
+  /** False when the check ran out of time before it read every domain from the provider, so the lists may be missing some. The import still checks each one. */
+  checked_all: boolean;
 }
 export interface GetMessagingProviderImportRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -116,6 +201,8 @@ export interface ListMessagingProviderImportsProvidersRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
 }
+/** Keys of the steps that must be selected too for this one to run, such as `contacts`. Often empty. */
+export type ImportStepOptionNeedsList = Array<string>;
 export interface ImportStepOption {
   /** Step key to send in `steps` when starting an import, for example `suppressions`. */
   key: string;
@@ -123,22 +210,66 @@ export interface ImportStepOption {
   label: string;
   /** What the step imports and where it lands in PostHog. */
   description: string;
+  /** Whether the step changes more than imported data, such as adding sending domains. Leave it out unless the person asks for it. */
+  opt_in: boolean;
+  /** Keys of the steps that must be selected too for this one to run, such as `contacts`. Often empty. */
+  needs: ImportStepOptionNeedsList;
+  /** Whether the step creates or updates people. Each of those counts as one event on the bill. */
+  counts_as_events: boolean;
 }
 /** What the provider can import, in the order the steps run. */
 export type ImportProviderOptionStepsList = Array<ImportStepOption>;
+/** What the person does once the import has finished, in order. */
+export type ImportProviderOptionNextStepsList = Array<string>;
+export interface ImportSettingChoice {
+  /** Value to send for this setting when starting an import. */
+  value: string;
+  /** Display name of the choice. */
+  label: string;
+}
+/** The values the setting accepts. */
+export type ImportSettingOptionChoicesList = Array<ImportSettingChoice>;
+export interface ImportSettingOption {
+  /** Setting key to use in `settings` when starting an import, such as `region`. */
+  key: string;
+  /** Display name of the setting. */
+  label: string;
+  /** What the setting changes, and how to choose. */
+  help: string;
+  /** The values the setting accepts. */
+  choices: ImportSettingOptionChoicesList;
+  /** The value used when the request leaves this setting out. Null means it's required. */
+  default: string | null;
+}
+/** Choices to make before starting an import, such as Mailgun's region. Often empty. */
+export type ImportProviderOptionSettingsList = Array<ImportSettingOption>;
 export interface ImportProviderOption {
-  /** Provider key to send when starting an import. * `customerio` - Customer.io */
+  /** Provider key to send when starting an import. * `customerio` - Customer.io * `resend` - Resend * `postmark` - Postmark * `sendgrid` - SendGrid * `mailgun` - Mailgun * `mailchimp` - Mailchimp */
   key: ImportProviderKeyEnum;
   /** Display name of the provider. */
   label: string;
   /** What the provider can import, in the order the steps run. */
   steps: ImportProviderOptionStepsList;
+  /** Whether PostHog stores the API key for later imports. When false, PostHog deletes the key when the run ends, so each import needs it again. */
+  retains_credentials: boolean;
+  /** Display name of the API key this provider asks for. */
+  api_key_label: string;
+  /** What kind of key to create, and how PostHog handles it. */
+  api_key_help: string;
+  /** The page in the provider's app where the person can create the key. */
+  api_key_url: string | null;
+  /** What the import can't bring over. Empty when there is nothing to say. */
+  not_imported: string;
+  /** What the person does once the import has finished, in order. */
+  next_steps: ImportProviderOptionNextStepsList;
+  /** Choices to make before starting an import, such as Mailgun's region. Often empty. */
+  settings: ImportProviderOptionSettingsList;
 }
 export type ListMessagingProviderImportsProvidersResponseBodyList = Array<ImportProviderOption>;
 export type ListMessagingProviderImportsProvidersResponse =
   ListMessagingProviderImportsProvidersResponseBodyList;
 export type CreateMessagingProviderImportError = BadRequest | Conflict | PosthogOpError;
-/** Start a background import from another messaging tool Background imports from other messaging tools, such as Customer.io suppressions and global unsubscribes. A run executes outside the request, so a long provider list does not time out. Poll a run to show its progress. */
+/** Start a background import from another messaging tool Background imports from other messaging tools, such as Customer.io, Resend, SendGrid, Mailgun and Mailchimp suppressions and unsubscribes. A run executes outside the request, so a long provider list does not time out. Poll a run to show its progress. */
 export const createMessagingProviderImport: API.OperationMethod<
   CreateMessagingProviderImportRequest,
   ProviderImportRun,
@@ -146,25 +277,45 @@ export const createMessagingProviderImport: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateMessagingProviderImportRequest>,
-  output: __S(11, __c1, 3) as any as S.Schema<ProviderImportRun>,
+  output: __S(54, __c3, 6) as any as S.Schema<ProviderImportRun>,
   errors: [BadRequest, Conflict],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateMessagingProviderImport",
 }));
 
+export type CreateMessagingProviderImportsDomainSetupCheckError = BadRequest | PosthogOpError;
+/** Check which sending domains an import would add Background imports from other messaging tools, such as Customer.io, Resend, SendGrid, Mailgun and Mailchimp suppressions and unsubscribes. A run executes outside the request, so a long provider list does not time out. Poll a run to show its progress. */
+export const createMessagingProviderImportsDomainSetupCheck: API.OperationMethod<
+  CreateMessagingProviderImportsDomainSetupCheckRequest,
+  DomainSetupCheck,
+  CreateMessagingProviderImportsDomainSetupCheckError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(64, __c4, 0) as any as S.Schema<CreateMessagingProviderImportsDomainSetupCheckRequest>,
+  output: __S(65, __c4, 1) as any as S.Schema<DomainSetupCheck>,
+  errors: [BadRequest],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateMessagingProviderImportsDomainSetupCheck",
+}));
+
 export type GetMessagingProviderImportError = PosthogOpError;
-/** Get a provider import and its progress Background imports from other messaging tools, such as Customer.io suppressions and global unsubscribes. A run executes outside the request, so a long provider list does not time out. Poll a run to show its progress. */
+/** Get a provider import and its progress Background imports from other messaging tools, such as Customer.io, Resend, SendGrid, Mailgun and Mailchimp suppressions and unsubscribes. A run executes outside the request, so a long provider list does not time out. Poll a run to show its progress. */
 export const getMessagingProviderImport: API.OperationMethod<
   GetMessagingProviderImportRequest,
   ProviderImportRun,
   GetMessagingProviderImportError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<GetMessagingProviderImportRequest>,
-  output: __S(11, __c1, 3) as any as S.Schema<ProviderImportRun>,
+  input: __S(80, __c5, 0) as any as S.Schema<GetMessagingProviderImportRequest>,
+  output: __S(54, __c3, 6) as any as S.Schema<ProviderImportRun>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -172,16 +323,17 @@ export const getMessagingProviderImport: API.OperationMethod<
 }));
 
 export type ListMessagingProviderImportsError = PosthogOpError;
-/** List the most recent provider imports Background imports from other messaging tools, such as Customer.io suppressions and global unsubscribes. A run executes outside the request, so a long provider list does not time out. Poll a run to show its progress. */
+/** List the most recent provider imports Background imports from other messaging tools, such as Customer.io, Resend, SendGrid, Mailgun and Mailchimp suppressions and unsubscribes. A run executes outside the request, so a long provider list does not time out. Poll a run to show its progress. */
 export const listMessagingProviderImports: API.OperationMethod<
   ListMessagingProviderImportsRequest,
   ListMessagingProviderImportsResponse,
   ListMessagingProviderImportsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<ListMessagingProviderImportsRequest>,
-  output: __S(26, __c3, 2) as any as S.Schema<ListMessagingProviderImportsResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<ListMessagingProviderImportsRequest>,
+  output: __S(98, __c6, 2) as any as S.Schema<ListMessagingProviderImportsResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -189,16 +341,17 @@ export const listMessagingProviderImports: API.OperationMethod<
 }));
 
 export type ListMessagingProviderImportsProvidersError = PosthogOpError;
-/** List the providers and what each can import Background imports from other messaging tools, such as Customer.io suppressions and global unsubscribes. A run executes outside the request, so a long provider list does not time out. Poll a run to show its progress. */
+/** List the providers and what each can import Background imports from other messaging tools, such as Customer.io, Resend, SendGrid, Mailgun and Mailchimp suppressions and unsubscribes. A run executes outside the request, so a long provider list does not time out. Poll a run to show its progress. */
 export const listMessagingProviderImportsProviders: API.OperationMethod<
   ListMessagingProviderImportsProvidersRequest,
   ListMessagingProviderImportsProvidersResponse,
   ListMessagingProviderImportsProvidersError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<ListMessagingProviderImportsProvidersRequest>,
-  output: __S(37, __c4, 5) as any as S.Schema<ListMessagingProviderImportsProvidersResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<ListMessagingProviderImportsProvidersRequest>,
+  output: __S(121, __c7, 9) as any as S.Schema<ListMessagingProviderImportsProvidersResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -213,8 +366,9 @@ function __c0(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           provider: S.String,
-          steps: __S(8, __c1, 0),
+          steps: __S(32, __c2, 0),
           api_key: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          settings: S.optional(__S(16, __c1, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -228,8 +382,39 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, S.String);
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
       return S.Array(S.String);
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          label: S.String,
+          value: S.Number,
+        }),
+      ).annotate({ identifier: "ImportStepCount" });
     case 1:
+      return S.Array(__S(48, __c3, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          label: S.String,
+          status: S.String,
+          url: S.NullOr(S.String),
+          notes: __S(32, __c2, 0),
+        }),
+      ).annotate({ identifier: "ImportStepItem" });
+    case 3:
+      return S.Array(__S(50, __c3, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
@@ -237,27 +422,64 @@ function __c1(j: number): any {
           status: S.String,
           processed: S.Number,
           imported: S.Number,
-          warnings: __S(8, __c1, 0),
+          warnings: __S(32, __c2, 0),
           last_error: S.NullOr(S.String),
+          counts: __S(49, __c3, 1),
+          items: __S(51, __c3, 3),
+          warnings_omitted: S.Number,
+          items_omitted: S.Number,
+          total: S.NullOr(S.Number),
+          seconds_left: S.NullOr(S.Number),
+          skipped: S.Boolean,
         }),
       ).annotate({ identifier: "ImportStepProgress" });
-    case 2:
-      return S.Array(__S(9, __c1, 1));
-    case 3:
+    case 5:
+      return S.Array(__S(52, __c3, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           provider: S.String,
           status: S.String,
-          steps: __S(10, __c1, 2),
+          steps: __S(53, __c3, 5),
           created_at: S.String,
           started_at: S.NullOr(S.String),
           finished_at: S.NullOr(S.String),
+          settings: __S(16, __c1, 0),
         }),
       ).annotate({ identifier: "ProviderImportRun" });
   }
 }
-function __c2(j: number): any {
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          provider: S.String,
+          api_key: S.String.pipe(T.SensitiveValue({})),
+          settings: S.optional(__S(16, __c1, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/messaging_provider_imports/domain_setup_check/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateMessagingProviderImportsDomainSetupCheckRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          fits: __S(32, __c2, 0),
+          wont_fit: __S(32, __c2, 0),
+          unverified_slots_left: S.Number,
+          unverified_limit: S.Number,
+          checked_all: S.Boolean,
+        }),
+      ).annotate({ identifier: "DomainSetupCheck" });
+  }
+}
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -274,7 +496,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "GetMessagingProviderImportRequest" });
   }
 }
-function __c3(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -289,14 +511,14 @@ function __c3(j: number): any {
         ),
       ).annotate({ identifier: "ListMessagingProviderImportsRequest" });
     case 1:
-      return S.Array(__S(11, __c1, 3));
+      return S.Array(__S(54, __c3, 6));
     case 2:
-      return S.suspend(() => __S(25, __c3, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(97, __c6, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListMessagingProviderImportsResponse",
       });
   }
 }
-function __c4(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -316,22 +538,53 @@ function __c4(j: number): any {
           key: S.String,
           label: S.String,
           description: S.String,
+          opt_in: S.Boolean,
+          needs: __S(32, __c2, 0),
+          counts_as_events: S.Boolean,
         }),
       ).annotate({ identifier: "ImportStepOption" });
     case 2:
-      return S.Array(__S(33, __c4, 1));
+      return S.Array(__S(113, __c7, 1));
     case 3:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.String,
+          label: S.String,
+        }),
+      ).annotate({ identifier: "ImportSettingChoice" });
+    case 4:
+      return S.Array(__S(115, __c7, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
           label: S.String,
-          steps: __S(34, __c4, 2),
+          help: S.String,
+          choices: __S(116, __c7, 4),
+          default: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ImportSettingOption" });
+    case 6:
+      return S.Array(__S(117, __c7, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          label: S.String,
+          steps: __S(114, __c7, 2),
+          retains_credentials: S.Boolean,
+          api_key_label: S.String,
+          api_key_help: S.String,
+          api_key_url: S.NullOr(S.String),
+          not_imported: S.String,
+          next_steps: __S(32, __c2, 0),
+          settings: __S(118, __c7, 6),
         }),
       ).annotate({ identifier: "ImportProviderOption" });
-    case 4:
-      return S.Array(__S(35, __c4, 3));
-    case 5:
-      return S.suspend(() => __S(36, __c4, 4).pipe(T.RawResponseRoot())).annotate({
+    case 8:
+      return S.Array(__S(119, __c7, 7));
+    case 9:
+      return S.suspend(() => __S(120, __c7, 8).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListMessagingProviderImportsProvidersResponse",
       });
   }

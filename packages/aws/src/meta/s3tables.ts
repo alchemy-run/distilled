@@ -81,6 +81,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  deleteStorageLensConfiguration: {
+    iam: {
+      actions: ["s3tables:DeleteStorageLensConfiguration"],
+      resources: {
+        "s3tables:DeleteStorageLensConfiguration": [
+          "arn:${Partition}:s3tables:${Region}:${Account}:storage-lens/${StorageLensId}",
+        ],
+      },
+    },
+  },
   deleteTable: {
     iam: {
       actions: ["s3tables:DeleteTable"],
@@ -161,12 +171,42 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  disassociateTableReplication: {
+    iam: {
+      actions: ["s3tables:DisassociateTableReplication"],
+      resources: {
+        "s3tables:DisassociateTableReplication": [
+          "arn:${Partition}:s3tables:${Region}:${Account}:bucket/${TableBucketName}/table/${TableID}",
+        ],
+      },
+    },
+  },
+  getChannel: {
+    iam: {
+      actions: ["s3tables:GetChannel"],
+      resources: {
+        "s3tables:GetChannel": [
+          "arn:${Partition}:s3tables:${Region}:${Account}:bucket/${TableBucketName}/table/${TableID}",
+        ],
+      },
+    },
+  },
   getNamespace: {
     iam: {
       actions: ["s3tables:GetNamespace"],
       resources: {
         "s3tables:GetNamespace": [
           "arn:${Partition}:s3tables:${Region}:${Account}:bucket/${TableBucketName}",
+        ],
+      },
+    },
+  },
+  getStorageLensConfiguration: {
+    iam: {
+      actions: ["s3tables:GetStorageLensConfiguration"],
+      resources: {
+        "s3tables:GetStorageLensConfiguration": [
+          "arn:${Partition}:s3tables:${Region}:${Account}:storage-lens/${StorageLensId}",
         ],
       },
     },
@@ -196,6 +236,16 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       actions: ["s3tables:GetTableBucketEncryption"],
       resources: {
         "s3tables:GetTableBucketEncryption": [
+          "arn:${Partition}:s3tables:${Region}:${Account}:bucket/${TableBucketName}",
+        ],
+      },
+    },
+  },
+  getTableBucketLogging: {
+    iam: {
+      actions: ["s3tables:GetTableBucketLogging"],
+      resources: {
+        "s3tables:GetTableBucketLogging": [
           "arn:${Partition}:s3tables:${Region}:${Account}:bucket/${TableBucketName}",
         ],
       },
@@ -371,6 +421,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
       },
     },
   },
+  listStorageLensConfigurations: { iam: { actions: ["s3tables:ListStorageLensConfigurations"] } },
   listTableBuckets: { iam: { actions: ["s3tables:ListTableBuckets"] } },
   listTableMigrations: { iam: { actions: ["s3tables:ListTableMigrations"] } },
   listTables: {
@@ -384,11 +435,36 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   listTagsForResource: { iam: { actions: ["s3tables:ListTagsForResource"] } },
+  putStorageLensConfiguration: {
+    iam: {
+      actions: [
+        "s3tables:PutStorageLensConfiguration",
+        "s3tables:TagResource",
+        "s3tables:UntagResource",
+      ],
+      resources: {
+        "s3tables:PutStorageLensConfiguration": [
+          "arn:${Partition}:s3tables:${Region}:${Account}:storage-lens/${StorageLensId}",
+        ],
+      },
+      conditional: { "s3tables:TagResource": "tags", "s3tables:UntagResource": "tags" },
+    },
+  },
   putTableBucketEncryption: {
     iam: {
       actions: ["s3tables:PutTableBucketEncryption"],
       resources: {
         "s3tables:PutTableBucketEncryption": [
+          "arn:${Partition}:s3tables:${Region}:${Account}:bucket/${TableBucketName}",
+        ],
+      },
+    },
+  },
+  putTableBucketLogging: {
+    iam: {
+      actions: ["s3tables:PutTableBucketLogging"],
+      resources: {
+        "s3tables:PutTableBucketLogging": [
           "arn:${Partition}:s3tables:${Region}:${Account}:bucket/${TableBucketName}",
         ],
       },

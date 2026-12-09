@@ -257,6 +257,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   tagResource: { iam: { actions: ["transcribe:TagResource"] } },
+  transcribeAudio: { iam: { actions: ["transcribe:TranscribeAudio"] } },
   untagResource: { iam: { actions: ["transcribe:UntagResource"] } },
   updateCallAnalyticsCategory: {
     iam: {

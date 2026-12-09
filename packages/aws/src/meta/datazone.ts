@@ -274,6 +274,7 @@ export const operations: { readonly [operation: string]: OperationMeta } = {
     },
   },
   updateAssetFilter: { iam: { actions: ["datazone:UpdateAssetFilter"] } },
+  updateAssetOwner: { iam: { actions: ["datazone:UpdateAssetOwner"] } },
   updateConnection: {
     iam: {
       actions: ["iam:PassRole", "datazone:UpdateConnection"],
