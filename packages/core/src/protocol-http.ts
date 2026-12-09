@@ -766,9 +766,9 @@ export const unsendable = (cause: unknown): InvalidInput =>
  * A label the schema marks optional is one the API documents as possibly
  * empty (Azure Key Vault's `{secret-version}`), so it may be `""`.
  *
- * Also refuses a value with a lone UTF-16 surrogate (`"\ud800"`):
- * `encodeURIComponent` throws `URIError` on it, and no encoding keeps the
- * name as written.
+ * Also refuses a value that holds half of a character such as an emoji (a
+ * lone UTF-16 surrogate, `"\ud800"`): `encodeURIComponent` throws `URIError`
+ * on it, and no encoding keeps the name as written.
  */
 export const invalidLabel = (
   member: string,
@@ -780,7 +780,7 @@ export const invalidLabel = (
   if (!text.isWellFormed()) {
     return new InvalidInput({
       member,
-      message: `Input member ${member} cannot be ${JSON.stringify(String(value))}: it has a lone UTF-16 surrogate, which a URL cannot carry`,
+      message: `Input member ${member} cannot be ${JSON.stringify(String(value))}: a URL cannot carry half of a character such as an emoji`,
     });
   }
   return (text === "" && !optional) ||
@@ -906,10 +906,11 @@ export const originFromConfig = (
  *
  * Fails with {@link InvalidInput}, before anything is sent, when a label is
  * `.` or `..` (for a greedy `{name+}` label, when any of its segments is),
- * is `""` and the schema marks it required, or has a lone UTF-16 surrogate,
- * and when building the request throws ({@link unsendable}): a JSON body or
- * a multipart part holds a value JSON cannot carry (a `BigInt`, an object
- * that contains itself), or `unwrap` throws on the input.
+ * is `""` and the schema marks it required, or holds half of a character (a
+ * lone UTF-16 surrogate), and when building the request throws
+ * ({@link unsendable}): a JSON body or a multipart part holds a value JSON
+ * cannot carry (a `BigInt`, an object that contains itself), or `unwrap`
+ * throws on the input.
  * Fails with {@link SdkError} when the input schema is missing the `Http()`
  * trait (a codegen bug the generator refuses).
  */
