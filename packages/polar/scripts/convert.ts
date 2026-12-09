@@ -13,9 +13,12 @@ import * as fs from "node:fs";
  */
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
-import { API_VERSION } from "../src/protocol.ts";
 
 const specPath = "specs/spec-mirror-polar/specs/openapi.json";
+// Read the pin as text: scripts compile apart from src (tsconfig.scripts.json).
+const API_VERSION = /export const API_VERSION = "([^"]+)"/.exec(
+  fs.readFileSync(path.resolve(import.meta.dirname, "..", "src/protocol.ts"), "utf8"),
+)?.[1];
 // Requests pin `Polar-Version: API_VERSION`; the generated shapes must be
 // that version's, or every response decodes against the wrong schema.
 const specVersion = JSON.parse(

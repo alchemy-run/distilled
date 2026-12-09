@@ -6,7 +6,7 @@
  * `webhook-signature` as `v1,<signature>` (space-separated when there are
  * several). The key depends on when the endpoint's secret was made: a
  * Standard Webhooks secret is `whsec_<base64 key>`, while a legacy secret
- * signs with the UTF-8 bytes of the whole `whsec_…` string. Like Polar's own
+ * signs with the UTF-8 bytes of the whole `whsec_...` string. Like Polar's own
  * SDKs, `verifyEvent` accepts a signature made with either key.
  *
  * @see https://polar.sh/docs/integrate/webhooks/delivery
@@ -44,7 +44,7 @@ export interface VerifyEventOptions {
   /** The raw request body, exactly as Polar sent it. */
   readonly payload: WebhookPayload;
   readonly headers: WebhookHeaders;
-  /** The endpoint's `whsec_…` secret. */
+  /** The endpoint's `whsec_...` secret. */
   readonly secret: WebhookSecret;
   /**
    * Maximum age of a delivery, in seconds. `0` skips the check (replaying
