@@ -1,5 +1,5 @@
 {
-  "description": "Typed errors POST /v1/orders/ and POST /v1/refunds/ returned against sandbox-api.polar.sh (2026-12-09). Creating an order for an organization without off-session charges is 403 `Off-session charges are not enabled for this organization (<id>). Contact Polar support to opt in.`; a refund for an order that doesn't exist is 422 `body.order_id: Order not found`, not a 404.",
+  "description": "Typed errors POST /v1/orders/ and POST /v1/refunds/ returned against sandbox-api.polar.sh (2026-12-09). Creating an order for an organization without off-session charges is 403 `{\"error\":\"OffSessionChargesNotEnabled\",\"detail\":\"Off-session charges are not enabled for this organization (<id>). Contact Polar support to opt in.\"}`; a refund for an order that doesn't exist is 422 `PolarRequestValidationError` with `body.order_id: Order not found`, not a 404, so it is matched on that text.",
   "patches": [
     {
       "op": "add",
@@ -12,7 +12,7 @@
           "smithy.api#httpError": 403,
           "smithy.api#documentation": "The organization can't charge customers off-session (create orders by API) until Polar support enables it.",
           "com.distilled.openapi#errorMatchers": [
-            { "status": 403, "message": { "includes": "Off-session charges are not enabled" } }
+            { "status": 403, "body": { "/error": "OffSessionChargesNotEnabled" } }
           ]
         }
       }
