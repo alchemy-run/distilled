@@ -84,6 +84,17 @@ export class SigningKeyNotFound
     [{ code: 10003 }],
   ) {}
 
+export class StreamVideoNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<StreamVideoNotFound>()("StreamVideoNotFound", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ status: 404 }],
+  ) {}
+
 export class WatermarkImageInvalid
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<WatermarkImageInvalid>()("WatermarkImageInvalid", {
@@ -1742,8 +1753,8 @@ export const copyAudioTrack: API.OperationMethod<
   CopyAudioTrackError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c48, 0) as any as S.Schema<CopyAudioTrackRequest>,
-  output: __S(392, __c49, 0) as any as S.Schema<CopyAudioTrackResponse>,
+  input: __S(432, __c54, 0) as any as S.Schema<CopyAudioTrackRequest>,
+  output: __S(440, __c55, 0) as any as S.Schema<CopyAudioTrackResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1760,8 +1771,8 @@ export const createCaptionLanguage: API.OperationMethod<
   CreateCaptionLanguageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c50, 0) as any as S.Schema<CreateCaptionLanguageRequest>,
-  output: __S(408, __c51, 0) as any as S.Schema<CreateCaptionLanguageResponse>,
+  input: __S(448, __c56, 0) as any as S.Schema<CreateCaptionLanguageRequest>,
+  output: __S(456, __c57, 0) as any as S.Schema<CreateCaptionLanguageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1778,8 +1789,8 @@ export const createClip: API.OperationMethod<
   CreateClipError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c52, 0) as any as S.Schema<CreateClipRequest>,
-  output: __S(448, __c56, 0) as any as S.Schema<CreateClipResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<CreateClipRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<CreateClipResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1796,8 +1807,8 @@ export const createCopy: API.OperationMethod<
   CreateCopyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CreateCopyRequest>,
-  output: __S(448, __c56, 0) as any as S.Schema<CreateCopyResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<CreateCopyRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<CreateCopyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1814,8 +1825,8 @@ export const createDirectUpload: API.OperationMethod<
   CreateDirectUploadError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<CreateDirectUploadRequest>,
-  output: __S(9, __c1, 1) as any as S.Schema<CreateDirectUploadResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<CreateDirectUploadRequest>,
+  output: __S(57, __c7, 1) as any as S.Schema<CreateDirectUploadResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1832,8 +1843,8 @@ export const createDownload: API.OperationMethod<
   CreateDownloadError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<CreateDownloadRequest>,
-  output: __S(25, __c3, 1) as any as S.Schema<CreateDownloadResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<CreateDownloadRequest>,
+  output: __S(73, __c9, 1) as any as S.Schema<CreateDownloadResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1850,8 +1861,8 @@ export const createKey: API.OperationMethod<
   CreateKeyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<CreateKeyRequest>,
-  output: __S(33, __c4, 1) as any as S.Schema<CreateKeyResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<CreateKeyRequest>,
+  output: __S(81, __c10, 1) as any as S.Schema<CreateKeyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1868,8 +1879,8 @@ export const createLiveInput: API.OperationMethod<
   CreateLiveInputError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<CreateLiveInputRequest>,
-  output: __S(53, __c6, 5) as any as S.Schema<CreateLiveInputResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<CreateLiveInputRequest>,
+  output: __S(101, __c12, 5) as any as S.Schema<CreateLiveInputResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1886,8 +1897,8 @@ export const createLiveInputOutput: API.OperationMethod<
   CreateLiveInputOutputError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<CreateLiveInputOutputRequest>,
-  output: __S(72, __c9, 0) as any as S.Schema<CreateLiveInputOutputResponse>,
+  input: __S(112, __c14, 0) as any as S.Schema<CreateLiveInputOutputRequest>,
+  output: __S(120, __c15, 0) as any as S.Schema<CreateLiveInputOutputResponse>,
   errors: [LiveInputNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1904,8 +1915,8 @@ export const createStream: API.OperationMethod<
   CreateStreamError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<CreateStreamRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<CreateStreamResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<CreateStreamRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<CreateStreamResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1922,8 +1933,8 @@ export const createToken: API.OperationMethod<
   CreateTokenError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(99, __c12, 3) as any as S.Schema<CreateTokenRequest>,
-  output: __S(100, __c12, 4) as any as S.Schema<CreateTokenResponse>,
+  input: __S(147, __c18, 3) as any as S.Schema<CreateTokenRequest>,
+  output: __S(148, __c18, 4) as any as S.Schema<CreateTokenResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1940,8 +1951,8 @@ export const createWatermark: API.OperationMethod<
   CreateWatermarkError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<CreateWatermarkRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<CreateWatermarkResponse>,
+  input: __S(152, __c19, 0) as any as S.Schema<CreateWatermarkRequest>,
+  output: __S(160, __c20, 0) as any as S.Schema<CreateWatermarkResponse>,
   errors: [WatermarkImageInvalid, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1958,8 +1969,8 @@ export const deleteAudioTrack: API.OperationMethod<
   DeleteAudioTrackError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<DeleteAudioTrackRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteAudioTrackResponse>,
+  input: __S(168, __c21, 0) as any as S.Schema<DeleteAudioTrackRequest>,
+  output: __S(176, __c22, 0) as any as S.Schema<DeleteAudioTrackResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1976,8 +1987,8 @@ export const deleteCaptionLanguage: API.OperationMethod<
   DeleteCaptionLanguageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<DeleteCaptionLanguageRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteCaptionLanguageResponse>,
+  input: __S(184, __c23, 0) as any as S.Schema<DeleteCaptionLanguageRequest>,
+  output: __S(176, __c22, 0) as any as S.Schema<DeleteCaptionLanguageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1994,8 +2005,8 @@ export const deleteDownload: API.OperationMethod<
   DeleteDownloadError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<DeleteDownloadRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteDownloadResponse>,
+  input: __S(192, __c24, 0) as any as S.Schema<DeleteDownloadRequest>,
+  output: __S(176, __c22, 0) as any as S.Schema<DeleteDownloadResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2012,8 +2023,8 @@ export const deleteKey: API.OperationMethod<
   DeleteKeyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<DeleteKeyRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteKeyResponse>,
+  input: __S(200, __c25, 0) as any as S.Schema<DeleteKeyRequest>,
+  output: __S(176, __c22, 0) as any as S.Schema<DeleteKeyResponse>,
   errors: [SigningKeyNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2030,8 +2041,8 @@ export const deleteLiveInput: API.OperationMethod<
   DeleteLiveInputError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<DeleteLiveInputRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<DeleteLiveInputResponse>,
+  input: __S(208, __c26, 0) as any as S.Schema<DeleteLiveInputRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<DeleteLiveInputResponse>,
   errors: [LiveInputNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2048,8 +2059,8 @@ export const deleteLiveInputOutput: API.OperationMethod<
   DeleteLiveInputOutputError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<DeleteLiveInputOutputRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<DeleteLiveInputOutputResponse>,
+  input: __S(216, __c27, 0) as any as S.Schema<DeleteLiveInputOutputRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<DeleteLiveInputOutputResponse>,
   errors: [OutputNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2058,7 +2069,7 @@ export const deleteLiveInputOutput: API.OperationMethod<
   span: "DeleteLiveInputOutput",
 }));
 
-export type DeleteStreamError = CloudflareOpError;
+export type DeleteStreamError = StreamVideoNotFound | CloudflareOpError;
 /** Deletes a video and its copies from Cloudflare Stream. */
 export const deleteStream: API.OperationMethod<
   DeleteStreamRequest,
@@ -2066,9 +2077,9 @@ export const deleteStream: API.OperationMethod<
   DeleteStreamError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<DeleteStreamRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<DeleteStreamResponse>,
-  errors: [],
+  input: __S(224, __c28, 0) as any as S.Schema<DeleteStreamRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<DeleteStreamResponse>,
+  errors: [StreamVideoNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -2084,8 +2095,8 @@ export const deleteWatermark: API.OperationMethod<
   DeleteWatermarkError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<DeleteWatermarkRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteWatermarkResponse>,
+  input: __S(232, __c29, 0) as any as S.Schema<DeleteWatermarkRequest>,
+  output: __S(176, __c22, 0) as any as S.Schema<DeleteWatermarkResponse>,
   errors: [WatermarkNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2102,8 +2113,8 @@ export const deleteWebhook: API.OperationMethod<
   DeleteWebhookError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<DeleteWebhookRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteWebhookResponse>,
+  input: __S(240, __c30, 0) as any as S.Schema<DeleteWebhookRequest>,
+  output: __S(176, __c22, 0) as any as S.Schema<DeleteWebhookResponse>,
   errors: [WebhookNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2120,8 +2131,8 @@ export const editStream: API.OperationMethod<
   EditStreamError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(201, __c25, 1) as any as S.Schema<EditStreamRequest>,
-  output: __S(448, __c56, 0) as any as S.Schema<EditStreamResponse>,
+  input: __S(249, __c31, 1) as any as S.Schema<EditStreamRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<EditStreamResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2138,8 +2149,8 @@ export const getAudioTrack: API.OperationMethod<
   GetAudioTrackError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<GetAudioTrackRequest>,
-  output: __S(211, __c26, 3) as any as S.Schema<GetAudioTrackResponse>,
+  input: __S(256, __c32, 0) as any as S.Schema<GetAudioTrackRequest>,
+  output: __S(259, __c32, 3) as any as S.Schema<GetAudioTrackResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2158,8 +2169,8 @@ export const getCaption: API.PaginatedOperationMethod<
   CaptionsGetResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(216, __c27, 0) as any as S.Schema<GetCaptionRequest>,
-    output: __S(219, __c27, 3) as any as S.Schema<GetCaptionResponse>,
+    input: __S(264, __c33, 0) as any as S.Schema<GetCaptionRequest>,
+    output: __S(267, __c33, 3) as any as S.Schema<GetCaptionResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2179,8 +2190,8 @@ export const getCaptionLanguage: API.OperationMethod<
   GetCaptionLanguageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<GetCaptionLanguageRequest>,
-  output: __S(408, __c51, 0) as any as S.Schema<GetCaptionLanguageResponse>,
+  input: __S(272, __c34, 0) as any as S.Schema<GetCaptionLanguageRequest>,
+  output: __S(456, __c57, 0) as any as S.Schema<GetCaptionLanguageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2197,8 +2208,8 @@ export const getCaptionLanguageVtt: API.OperationMethod<
   GetCaptionLanguageVttError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<GetCaptionLanguageVttRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<GetCaptionLanguageVttResponse>,
+  input: __S(280, __c35, 0) as any as S.Schema<GetCaptionLanguageVttRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<GetCaptionLanguageVttResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2215,8 +2226,8 @@ export const getDownload: API.OperationMethod<
   GetDownloadError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<GetDownloadRequest>,
-  output: __S(25, __c3, 1) as any as S.Schema<GetDownloadResponse>,
+  input: __S(288, __c36, 0) as any as S.Schema<GetDownloadRequest>,
+  output: __S(73, __c9, 1) as any as S.Schema<GetDownloadResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2233,8 +2244,8 @@ export const getEmbed: API.OperationMethod<
   GetEmbedError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<GetEmbedRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<GetEmbedResponse>,
+  input: __S(296, __c37, 0) as any as S.Schema<GetEmbedRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<GetEmbedResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2253,8 +2264,8 @@ export const getKey: API.PaginatedOperationMethod<
   KeysGetResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(256, __c32, 0) as any as S.Schema<GetKeyRequest>,
-    output: __S(259, __c32, 3) as any as S.Schema<GetKeyResponse>,
+    input: __S(304, __c38, 0) as any as S.Schema<GetKeyRequest>,
+    output: __S(307, __c38, 3) as any as S.Schema<GetKeyResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2274,8 +2285,8 @@ export const getLiveInput: API.OperationMethod<
   GetLiveInputError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<GetLiveInputRequest>,
-  output: __S(53, __c6, 5) as any as S.Schema<GetLiveInputResponse>,
+  input: __S(312, __c39, 0) as any as S.Schema<GetLiveInputRequest>,
+  output: __S(101, __c12, 5) as any as S.Schema<GetLiveInputResponse>,
   errors: [LiveInputNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2284,7 +2295,7 @@ export const getLiveInput: API.OperationMethod<
   span: "GetLiveInput",
 }));
 
-export type GetStreamError = CloudflareOpError;
+export type GetStreamError = StreamVideoNotFound | CloudflareOpError;
 /** Fetches details for a single video. */
 export const getStream: API.OperationMethod<
   GetStreamRequest,
@@ -2292,9 +2303,9 @@ export const getStream: API.OperationMethod<
   GetStreamError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<GetStreamRequest>,
-  output: __S(448, __c56, 0) as any as S.Schema<GetStreamResponse>,
-  errors: [],
+  input: __S(320, __c40, 0) as any as S.Schema<GetStreamRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<GetStreamResponse>,
+  errors: [StreamVideoNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -2310,8 +2321,8 @@ export const getWatermark: API.OperationMethod<
   GetWatermarkError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<GetWatermarkRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<GetWatermarkResponse>,
+  input: __S(328, __c41, 0) as any as S.Schema<GetWatermarkRequest>,
+  output: __S(160, __c20, 0) as any as S.Schema<GetWatermarkResponse>,
   errors: [WatermarkNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2328,8 +2339,8 @@ export const getWebhook: API.OperationMethod<
   GetWebhookError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<GetWebhookRequest>,
-  output: __S(296, __c37, 0) as any as S.Schema<GetWebhookResponse>,
+  input: __S(336, __c42, 0) as any as S.Schema<GetWebhookRequest>,
+  output: __S(344, __c43, 0) as any as S.Schema<GetWebhookResponse>,
   errors: [WebhookNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2348,8 +2359,8 @@ export const listLiveInputOutputs: API.PaginatedOperationMethod<
   LiveInputsOutputsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(304, __c38, 0) as any as S.Schema<ListLiveInputOutputsRequest>,
-    output: __S(307, __c38, 3) as any as S.Schema<ListLiveInputOutputsResponse>,
+    input: __S(352, __c44, 0) as any as S.Schema<ListLiveInputOutputsRequest>,
+    output: __S(355, __c44, 3) as any as S.Schema<ListLiveInputOutputsResponse>,
     errors: [LiveInputNotFound, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2369,8 +2380,8 @@ export const listLiveInputs: API.OperationMethod<
   ListLiveInputsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<ListLiveInputsRequest>,
-  output: __S(315, __c39, 3) as any as S.Schema<ListLiveInputsResponse>,
+  input: __S(360, __c45, 0) as any as S.Schema<ListLiveInputsRequest>,
+  output: __S(363, __c45, 3) as any as S.Schema<ListLiveInputsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2389,8 +2400,8 @@ export const listStreams: API.PaginatedOperationMethod<
   ListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(320, __c40, 0) as any as S.Schema<ListStreamsRequest>,
-    output: __S(323, __c40, 3) as any as S.Schema<ListStreamsResponse>,
+    input: __S(368, __c46, 0) as any as S.Schema<ListStreamsRequest>,
+    output: __S(371, __c46, 3) as any as S.Schema<ListStreamsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2412,8 +2423,8 @@ export const listWatermarks: API.PaginatedOperationMethod<
   ClipCreateResponseWatermark
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(328, __c41, 0) as any as S.Schema<ListWatermarksRequest>,
-    output: __S(330, __c41, 2) as any as S.Schema<ListWatermarksResponse>,
+    input: __S(376, __c47, 0) as any as S.Schema<ListWatermarksRequest>,
+    output: __S(378, __c47, 2) as any as S.Schema<ListWatermarksResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2433,8 +2444,8 @@ export const patchAudioTrack: API.OperationMethod<
   PatchAudioTrackError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c42, 0) as any as S.Schema<PatchAudioTrackRequest>,
-  output: __S(392, __c49, 0) as any as S.Schema<PatchAudioTrackResponse>,
+  input: __S(384, __c48, 0) as any as S.Schema<PatchAudioTrackRequest>,
+  output: __S(440, __c55, 0) as any as S.Schema<PatchAudioTrackResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2451,8 +2462,8 @@ export const putWebhook: API.OperationMethod<
   PutWebhookError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(344, __c43, 0) as any as S.Schema<PutWebhookRequest>,
-  output: __S(296, __c37, 0) as any as S.Schema<PutWebhookResponse>,
+  input: __S(392, __c49, 0) as any as S.Schema<PutWebhookRequest>,
+  output: __S(344, __c43, 0) as any as S.Schema<PutWebhookResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2469,8 +2480,8 @@ export const storageUsageVideo: API.OperationMethod<
   StorageUsageVideoError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c44, 0) as any as S.Schema<StorageUsageVideoRequest>,
-  output: __S(353, __c44, 1) as any as S.Schema<StorageUsageVideoResponse>,
+  input: __S(400, __c50, 0) as any as S.Schema<StorageUsageVideoRequest>,
+  output: __S(401, __c50, 1) as any as S.Schema<StorageUsageVideoResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2487,8 +2498,8 @@ export const updateCaptionLanguage: API.OperationMethod<
   UpdateCaptionLanguageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(360, __c45, 0) as any as S.Schema<UpdateCaptionLanguageRequest>,
-  output: __S(408, __c51, 0) as any as S.Schema<UpdateCaptionLanguageResponse>,
+  input: __S(408, __c51, 0) as any as S.Schema<UpdateCaptionLanguageRequest>,
+  output: __S(456, __c57, 0) as any as S.Schema<UpdateCaptionLanguageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2505,8 +2516,8 @@ export const updateLiveInput: API.OperationMethod<
   UpdateLiveInputError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c46, 0) as any as S.Schema<UpdateLiveInputRequest>,
-  output: __S(53, __c6, 5) as any as S.Schema<UpdateLiveInputResponse>,
+  input: __S(416, __c52, 0) as any as S.Schema<UpdateLiveInputRequest>,
+  output: __S(101, __c12, 5) as any as S.Schema<UpdateLiveInputResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2523,8 +2534,8 @@ export const updateLiveInputOutput: API.OperationMethod<
   UpdateLiveInputOutputError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(376, __c47, 0) as any as S.Schema<UpdateLiveInputOutputRequest>,
-  output: __S(72, __c9, 0) as any as S.Schema<UpdateLiveInputOutputResponse>,
+  input: __S(424, __c53, 0) as any as S.Schema<UpdateLiveInputOutputRequest>,
+  output: __S(120, __c15, 0) as any as S.Schema<UpdateLiveInputOutputResponse>,
   errors: [OutputNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2540,7 +2551,143 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          allowedOrigins: S.optional(__S(432, __c54, 0)),
+          clippedFromVideoUID: S.String,
+          endTimeSeconds: S.Number,
+          startTimeSeconds: S.Number,
+          allowedOrigins: S.optional(__S(16, __c2, 0)),
+          creator: S.optional(S.String),
+          input: S.optional(S.String),
+          meta: S.optional(S.Unknown),
+          name: S.optional(S.String),
+          requireSignedURLs: S.optional(S.Boolean),
+          scheduledDeletion: S.optional(S.String),
+          thumbnailTimestampPct: S.optional(S.Number),
+          url: S.optional(S.String),
+          watermark: S.optional(__S(8, __c1, 0)),
+        })
+          .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/stream/clip", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateClipRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uid: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClipCreateRequestWatermark" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          created: S.optional(S.NullOr(S.String)),
+          downloadedFrom: S.optional(S.NullOr(S.String)),
+          height: S.optional(S.NullOr(S.Number)),
+          name: S.optional(S.NullOr(S.String)),
+          opacity: S.optional(S.NullOr(S.Number)),
+          padding: S.optional(S.NullOr(S.Number)),
+          position: S.optional(S.NullOr(S.String)),
+          scale: S.optional(S.NullOr(S.Number)),
+          size: S.optional(S.NullOr(S.Number)),
+          uid: S.optional(S.NullOr(S.String)),
+          width: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "ClipCreateResponseWatermark" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          allowedOrigins: S.optional(S.NullOr(__S(16, __c2, 0))),
+          clippedFrom: S.optional(S.NullOr(S.String)),
+          created: S.optional(S.NullOr(S.String)),
+          creator: S.optional(S.NullOr(S.String)),
+          customerCode: S.optional(S.NullOr(S.String)),
+          duration: S.optional(S.NullOr(S.Number)),
+          encodingMode: S.optional(S.NullOr(S.String)),
+          input: S.optional(S.NullOr(__S(40, __c5, 0))),
+          liveInput: S.optional(S.NullOr(S.String)),
+          maxDurationSeconds: S.optional(S.NullOr(S.Number)),
+          maxSizeBytes: S.optional(S.NullOr(S.Number)),
+          meta: S.optional(S.NullOr(S.Unknown)),
+          modified: S.optional(S.NullOr(S.String)),
+          playback: S.optional(S.NullOr(__S(41, __c5, 1))),
+          preview: S.optional(S.NullOr(S.String)),
+          previewStatus: S.optional(S.NullOr(S.String)),
+          publicDetails: S.optional(S.NullOr(__S(42, __c5, 2))),
+          readyToStream: S.optional(S.NullOr(S.Boolean)),
+          readyToStreamAt: S.optional(S.NullOr(S.String)),
+          requireSignedURLs: S.optional(S.NullOr(S.Boolean)),
+          scheduledDeletion: S.optional(S.NullOr(S.String)),
+          size: S.optional(S.NullOr(S.Number)),
+          status: S.optional(S.NullOr(__S(43, __c5, 3))),
+          thumbnail: S.optional(S.NullOr(S.String)),
+          thumbnailTimestampPct: S.optional(S.NullOr(S.Number)),
+          uid: S.optional(S.NullOr(S.String)),
+          uploaded: S.optional(S.NullOr(S.String)),
+          uploadExpiry: S.optional(S.NullOr(S.String)),
+          watermark: S.optional(S.NullOr(__S(24, __c3, 0))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateClipResponse" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          height: S.optional(S.NullOr(S.Number)),
+          width: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "ClipCreateResponseInput" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          dash: S.optional(S.NullOr(S.String)),
+          hls: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ClipCreateResponsePlayback" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          channelLink: S.optional(S.NullOr(S.String).pipe(T.Body("channel_link"))),
+          logo: S.optional(S.NullOr(S.String)),
+          mediaId: S.optional(S.NullOr(S.Number).pipe(T.Body("media_id"))),
+          shareLink: S.optional(S.NullOr(S.String).pipe(T.Body("share_link"))),
+          title: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ClipCreateResponsePublicDetails" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          errorReasonCode: S.optional(S.NullOr(S.String)),
+          errorReasonText: S.optional(S.NullOr(S.String)),
+          pctComplete: S.optional(S.NullOr(S.String)),
+          state: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ClipCreateResponseStatus" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          allowedOrigins: S.optional(__S(16, __c2, 0)),
           creator: S.optional(S.String),
           encodingMode: S.optional(S.String),
           input: S.optional(S.String),
@@ -2550,7 +2697,7 @@ function __c0(j: number): any {
           scheduledDeletion: S.optional(S.String),
           thumbnailTimestampPct: S.optional(S.Number),
           url: S.optional(S.String),
-          watermark: S.optional(__S(424, __c53, 0)),
+          watermark: S.optional(__S(8, __c1, 0)),
           uploadCreator: S.optional(S.String.pipe(T.Header("Upload-Creator"))),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/stream/copy", code: 200 }))
@@ -2558,14 +2705,14 @@ function __c0(j: number): any {
       ).annotate({ identifier: "CreateCopyRequest" });
   }
 }
-function __c1(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           maxDurationSeconds: S.Number,
-          allowedOrigins: S.optional(__S(432, __c54, 0)),
+          allowedOrigins: S.optional(__S(16, __c2, 0)),
           creator: S.optional(S.String),
           encodingMode: S.optional(S.String),
           expiry: S.optional(S.String),
@@ -2573,7 +2720,7 @@ function __c1(j: number): any {
           requireSignedURLs: S.optional(S.Boolean),
           scheduledDeletion: S.optional(S.String),
           thumbnailTimestampPct: S.optional(S.Number),
-          watermark: S.optional(__S(424, __c53, 0)),
+          watermark: S.optional(__S(8, __c1, 0)),
           uploadCreator: S.optional(S.String.pipe(T.Header("Upload-Creator"))),
         })
           .pipe(
@@ -2591,12 +2738,12 @@ function __c1(j: number): any {
           scheduledDeletion: S.optional(S.NullOr(S.String)),
           uid: S.optional(S.NullOr(S.String)),
           uploadURL: S.optional(S.NullOr(S.String)),
-          watermark: S.optional(S.NullOr(__S(440, __c55, 0))),
+          watermark: S.optional(S.NullOr(__S(24, __c3, 0))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateDirectUploadResponse" });
   }
 }
-function __c2(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2615,7 +2762,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "CreateDownloadRequest" });
   }
 }
-function __c3(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2628,13 +2775,13 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          audio: S.optional(S.NullOr(__S(24, __c3, 0))),
-          default: S.optional(S.NullOr(__S(24, __c3, 0))),
+          audio: S.optional(S.NullOr(__S(72, __c9, 0))),
+          default: S.optional(S.NullOr(__S(72, __c9, 0))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateDownloadResponse" });
   }
 }
-function __c4(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2655,7 +2802,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "CreateKeyResponse" });
   }
 }
-function __c5(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2669,7 +2816,7 @@ function __c5(j: number): any {
           enabled: S.optional(S.Boolean),
           meta: S.optional(S.Unknown),
           preferLowLatency: S.optional(S.Boolean),
-          recording: S.optional(__S(56, __c7, 0)),
+          recording: S.optional(__S(104, __c13, 0)),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/accounts/{account_id}/stream/live_inputs", code: 200 }),
@@ -2678,7 +2825,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "CreateLiveInputRequest" });
   }
 }
-function __c6(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2690,7 +2837,7 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          allowedOrigins: S.optional(S.NullOr(__S(432, __c54, 0))),
+          allowedOrigins: S.optional(S.NullOr(__S(16, __c2, 0))),
           hideLiveViewerCount: S.optional(S.NullOr(S.Boolean)),
           mode: S.optional(S.NullOr(S.String)),
           requireSignedURLs: S.optional(S.NullOr(S.Boolean)),
@@ -2727,27 +2874,27 @@ function __c6(j: number): any {
           keysRotatedAt: S.optional(S.NullOr(S.String)),
           meta: S.optional(S.NullOr(S.Unknown)),
           modified: S.optional(S.NullOr(S.String)),
-          playback: S.optional(S.NullOr(__S(48, __c6, 0))),
+          playback: S.optional(S.NullOr(__S(96, __c12, 0))),
           preferLowLatency: S.optional(S.NullOr(S.Boolean)),
-          recording: S.optional(S.NullOr(__S(49, __c6, 1))),
-          rtmps: S.optional(S.NullOr(__S(50, __c6, 2))),
-          rtmpsPlayback: S.optional(S.NullOr(__S(50, __c6, 2))),
-          srt: S.optional(S.NullOr(__S(51, __c6, 3))),
-          srtPlayback: S.optional(S.NullOr(__S(51, __c6, 3))),
+          recording: S.optional(S.NullOr(__S(97, __c12, 1))),
+          rtmps: S.optional(S.NullOr(__S(98, __c12, 2))),
+          rtmpsPlayback: S.optional(S.NullOr(__S(98, __c12, 2))),
+          srt: S.optional(S.NullOr(__S(99, __c12, 3))),
+          srtPlayback: S.optional(S.NullOr(__S(99, __c12, 3))),
           status: S.optional(S.NullOr(S.String)),
           uid: S.optional(S.NullOr(S.String)),
-          webRTC: S.optional(S.NullOr(__S(52, __c6, 4))),
-          webRTCPlayback: S.optional(S.NullOr(__S(52, __c6, 4))),
+          webRTC: S.optional(S.NullOr(__S(100, __c12, 4))),
+          webRTCPlayback: S.optional(S.NullOr(__S(100, __c12, 4))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateLiveInputResponse" });
   }
 }
-function __c7(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          allowedOrigins: S.optional(__S(432, __c54, 0)),
+          allowedOrigins: S.optional(__S(16, __c2, 0)),
           hideLiveViewerCount: S.optional(S.Boolean),
           mode: S.optional(S.String),
           requireSignedURLs: S.optional(S.Boolean),
@@ -2756,7 +2903,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "LiveInputsCreateRequestRecording" });
   }
 }
-function __c8(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2778,7 +2925,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "CreateLiveInputOutputRequest" });
   }
 }
-function __c9(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2791,7 +2938,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "CreateLiveInputOutputResponse" });
   }
 }
-function __c10(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2808,7 +2955,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "CreateStreamRequest" });
   }
 }
-function __c11(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
@@ -2816,19 +2963,19 @@ function __c11(j: number): any {
       });
   }
 }
-function __c12(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          country: S.optional(__S(432, __c54, 0)),
-          ip: S.optional(__S(432, __c54, 0)),
+          country: S.optional(__S(16, __c2, 0)),
+          ip: S.optional(__S(16, __c2, 0)),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "TokenCreateRequestAccessRulesItem" });
     case 1:
-      return S.Array(__S(96, __c12, 0));
+      return S.Array(__S(144, __c18, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2841,10 +2988,10 @@ function __c12(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           identifier: S.String.pipe(T.Label()),
           id: S.optional(S.String),
-          accessRules: S.optional(__S(97, __c12, 1)),
+          accessRules: S.optional(__S(145, __c18, 1)),
           downloadable: S.optional(S.Boolean),
           exp: S.optional(S.Number),
-          flags: S.optional(__S(98, __c12, 2)),
+          flags: S.optional(__S(146, __c18, 2)),
           nbf: S.optional(S.Number),
           pem: S.optional(S.String),
         })
@@ -2865,7 +3012,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "CreateTokenResponse" });
   }
 }
-function __c13(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2885,7 +3032,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "CreateWatermarkRequest" });
   }
 }
-function __c14(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2905,7 +3052,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "CreateWatermarkResponse" });
   }
 }
-function __c15(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2925,7 +3072,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "DeleteAudioTrackRequest" });
   }
 }
-function __c16(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2933,7 +3080,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "DeleteAudioTrackResponse" });
   }
 }
-function __c17(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2953,7 +3100,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "DeleteCaptionLanguageRequest" });
   }
 }
-function __c18(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2972,7 +3119,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "DeleteDownloadRequest" });
   }
 }
-function __c19(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2991,7 +3138,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "DeleteKeyRequest" });
   }
 }
-function __c20(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3010,7 +3157,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "DeleteLiveInputRequest" });
   }
 }
-function __c21(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3030,7 +3177,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "DeleteLiveInputOutputRequest" });
   }
 }
-function __c22(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3049,7 +3196,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "DeleteStreamRequest" });
   }
 }
-function __c23(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3068,7 +3215,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "DeleteWatermarkRequest" });
   }
 }
-function __c24(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3082,7 +3229,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "DeleteWebhookRequest" });
   }
 }
-function __c25(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3098,11 +3245,11 @@ function __c25(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           identifier: S.String.pipe(T.Label()),
-          allowedOrigins: S.optional(__S(432, __c54, 0)),
+          allowedOrigins: S.optional(__S(16, __c2, 0)),
           creator: S.optional(S.String),
           maxDurationSeconds: S.optional(S.Number),
           meta: S.optional(S.Unknown),
-          publicDetails: S.optional(__S(200, __c25, 0)),
+          publicDetails: S.optional(__S(248, __c31, 0)),
           requireSignedURLs: S.optional(S.Boolean),
           scheduledDeletion: S.optional(S.String),
           thumbnailTimestampPct: S.optional(S.Number),
@@ -3120,7 +3267,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "EditStreamRequest" });
   }
 }
-function __c26(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3147,16 +3294,16 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "AudioTracksGetResponseAudioItem" });
     case 2:
-      return S.Array(__S(209, __c26, 1));
+      return S.Array(__S(257, __c32, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          audio: S.optional(S.NullOr(__S(210, __c26, 2))),
+          audio: S.optional(S.NullOr(__S(258, __c32, 2))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAudioTrackResponse" });
   }
 }
-function __c27(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3183,17 +3330,17 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "CaptionsGetResultItem" });
     case 2:
-      return S.Array(__S(217, __c27, 1));
+      return S.Array(__S(265, __c33, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(218, __c27, 2).pipe(T.EnvelopePayload()),
+          result: __S(266, __c33, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetCaptionResponse" });
   }
 }
-function __c28(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3213,7 +3360,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetCaptionLanguageRequest" });
   }
 }
-function __c29(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3233,7 +3380,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GetCaptionLanguageVttRequest" });
   }
 }
-function __c30(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3252,7 +3399,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "GetDownloadRequest" });
   }
 }
-function __c31(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3271,7 +3418,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "GetEmbedRequest" });
   }
 }
-function __c32(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3290,17 +3437,17 @@ function __c32(j: number): any {
         }),
       ).annotate({ identifier: "KeysGetResultItem" });
     case 2:
-      return S.Array(__S(257, __c32, 1));
+      return S.Array(__S(305, __c38, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(258, __c32, 2).pipe(T.EnvelopePayload()),
+          result: __S(306, __c38, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetKeyResponse" });
   }
 }
-function __c33(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3319,7 +3466,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "GetLiveInputRequest" });
   }
 }
-function __c34(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3334,7 +3481,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "GetStreamRequest" });
   }
 }
-function __c35(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3353,7 +3500,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "GetWatermarkRequest" });
   }
 }
-function __c36(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3365,7 +3512,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "GetWebhookRequest" });
   }
 }
-function __c37(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3377,7 +3524,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "GetWebhookResponse" });
   }
 }
-function __c38(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3404,17 +3551,17 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "LiveInputsOutputsListResultItem" });
     case 2:
-      return S.Array(__S(305, __c38, 1));
+      return S.Array(__S(353, __c44, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(306, __c38, 2).pipe(T.EnvelopePayload()),
+          result: __S(354, __c44, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListLiveInputOutputsResponse" });
   }
 }
-function __c39(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3439,14 +3586,14 @@ function __c39(j: number): any {
         }),
       ).annotate({ identifier: "LiveInputsListResponseLiveInputsItem" });
     case 2:
-      return S.Array(__S(313, __c39, 1));
+      return S.Array(__S(361, __c45, 1));
     case 3:
       return S.suspend(() =>
-        __S(314, __c39, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(362, __c45, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListLiveInputsResponse" });
   }
 }
-function __c40(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3474,49 +3621,49 @@ function __c40(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          allowedOrigins: S.optional(S.NullOr(__S(432, __c54, 0))),
+          allowedOrigins: S.optional(S.NullOr(__S(16, __c2, 0))),
           clippedFrom: S.optional(S.NullOr(S.String)),
           created: S.optional(S.NullOr(S.String)),
           creator: S.optional(S.NullOr(S.String)),
           customerCode: S.optional(S.NullOr(S.String)),
           duration: S.optional(S.NullOr(S.Number)),
           encodingMode: S.optional(S.NullOr(S.String)),
-          input: S.optional(S.NullOr(__S(456, __c57, 0))),
+          input: S.optional(S.NullOr(__S(40, __c5, 0))),
           liveInput: S.optional(S.NullOr(S.String)),
           maxDurationSeconds: S.optional(S.NullOr(S.Number)),
           maxSizeBytes: S.optional(S.NullOr(S.Number)),
           meta: S.optional(S.NullOr(S.Unknown)),
           modified: S.optional(S.NullOr(S.String)),
-          playback: S.optional(S.NullOr(__S(457, __c57, 1))),
+          playback: S.optional(S.NullOr(__S(41, __c5, 1))),
           preview: S.optional(S.NullOr(S.String)),
           previewStatus: S.optional(S.NullOr(S.String)),
-          publicDetails: S.optional(S.NullOr(__S(458, __c57, 2))),
+          publicDetails: S.optional(S.NullOr(__S(42, __c5, 2))),
           readyToStream: S.optional(S.NullOr(S.Boolean)),
           readyToStreamAt: S.optional(S.NullOr(S.String)),
           requireSignedURLs: S.optional(S.NullOr(S.Boolean)),
           scheduledDeletion: S.optional(S.NullOr(S.String)),
           size: S.optional(S.NullOr(S.Number)),
-          status: S.optional(S.NullOr(__S(459, __c57, 3))),
+          status: S.optional(S.NullOr(__S(43, __c5, 3))),
           thumbnail: S.optional(S.NullOr(S.String)),
           thumbnailTimestampPct: S.optional(S.NullOr(S.Number)),
           uid: S.optional(S.NullOr(S.String)),
           uploaded: S.optional(S.NullOr(S.String)),
           uploadExpiry: S.optional(S.NullOr(S.String)),
-          watermark: S.optional(S.NullOr(__S(440, __c55, 0))),
+          watermark: S.optional(S.NullOr(__S(24, __c3, 0))),
         }),
       ).annotate({ identifier: "ListResultItem" });
     case 2:
-      return S.Array(__S(321, __c40, 1));
+      return S.Array(__S(369, __c46, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(322, __c40, 2).pipe(T.EnvelopePayload()),
+          result: __S(370, __c46, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListStreamsResponse" });
   }
 }
-function __c41(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3529,17 +3676,17 @@ function __c41(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListWatermarksRequest" });
     case 1:
-      return S.Array(__S(440, __c55, 0));
+      return S.Array(__S(24, __c3, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(329, __c41, 1).pipe(T.EnvelopePayload()),
+          result: __S(377, __c47, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListWatermarksResponse" });
   }
 }
-function __c42(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3561,7 +3708,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "PatchAudioTrackRequest" });
   }
 }
-function __c43(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3574,7 +3721,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "PutWebhookRequest" });
   }
 }
-function __c44(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3602,7 +3749,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "StorageUsageVideoResponse" });
   }
 }
-function __c45(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3623,7 +3770,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "UpdateCaptionLanguageRequest" });
   }
 }
-function __c46(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3635,7 +3782,7 @@ function __c46(j: number): any {
           enabled: S.optional(S.Boolean),
           meta: S.optional(S.Unknown),
           preferLowLatency: S.optional(S.Boolean),
-          recording: S.optional(__S(56, __c7, 0)),
+          recording: S.optional(__S(104, __c13, 0)),
         })
           .pipe(
             T.Http({
@@ -3648,7 +3795,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "UpdateLiveInputRequest" });
   }
 }
-function __c47(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3669,7 +3816,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "UpdateLiveInputOutputRequest" });
   }
 }
-function __c48(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3690,7 +3837,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "CopyAudioTrackRequest" });
   }
 }
-function __c49(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3703,7 +3850,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "CopyAudioTrackResponse" });
   }
 }
-function __c50(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3723,7 +3870,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "CreateCaptionLanguageRequest" });
   }
 }
-function __c51(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3734,142 +3881,6 @@ function __c51(j: number): any {
           status: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateCaptionLanguageResponse" });
-  }
-}
-function __c52(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          clippedFromVideoUID: S.String,
-          endTimeSeconds: S.Number,
-          startTimeSeconds: S.Number,
-          allowedOrigins: S.optional(__S(432, __c54, 0)),
-          creator: S.optional(S.String),
-          input: S.optional(S.String),
-          meta: S.optional(S.Unknown),
-          name: S.optional(S.String),
-          requireSignedURLs: S.optional(S.Boolean),
-          scheduledDeletion: S.optional(S.String),
-          thumbnailTimestampPct: S.optional(S.Number),
-          url: S.optional(S.String),
-          watermark: S.optional(__S(424, __c53, 0)),
-        })
-          .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/stream/clip", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateClipRequest" });
-  }
-}
-function __c53(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          uid: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClipCreateRequestWatermark" });
-  }
-}
-function __c54(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c55(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          created: S.optional(S.NullOr(S.String)),
-          downloadedFrom: S.optional(S.NullOr(S.String)),
-          height: S.optional(S.NullOr(S.Number)),
-          name: S.optional(S.NullOr(S.String)),
-          opacity: S.optional(S.NullOr(S.Number)),
-          padding: S.optional(S.NullOr(S.Number)),
-          position: S.optional(S.NullOr(S.String)),
-          scale: S.optional(S.NullOr(S.Number)),
-          size: S.optional(S.NullOr(S.Number)),
-          uid: S.optional(S.NullOr(S.String)),
-          width: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "ClipCreateResponseWatermark" });
-  }
-}
-function __c56(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          allowedOrigins: S.optional(S.NullOr(__S(432, __c54, 0))),
-          clippedFrom: S.optional(S.NullOr(S.String)),
-          created: S.optional(S.NullOr(S.String)),
-          creator: S.optional(S.NullOr(S.String)),
-          customerCode: S.optional(S.NullOr(S.String)),
-          duration: S.optional(S.NullOr(S.Number)),
-          encodingMode: S.optional(S.NullOr(S.String)),
-          input: S.optional(S.NullOr(__S(456, __c57, 0))),
-          liveInput: S.optional(S.NullOr(S.String)),
-          maxDurationSeconds: S.optional(S.NullOr(S.Number)),
-          maxSizeBytes: S.optional(S.NullOr(S.Number)),
-          meta: S.optional(S.NullOr(S.Unknown)),
-          modified: S.optional(S.NullOr(S.String)),
-          playback: S.optional(S.NullOr(__S(457, __c57, 1))),
-          preview: S.optional(S.NullOr(S.String)),
-          previewStatus: S.optional(S.NullOr(S.String)),
-          publicDetails: S.optional(S.NullOr(__S(458, __c57, 2))),
-          readyToStream: S.optional(S.NullOr(S.Boolean)),
-          readyToStreamAt: S.optional(S.NullOr(S.String)),
-          requireSignedURLs: S.optional(S.NullOr(S.Boolean)),
-          scheduledDeletion: S.optional(S.NullOr(S.String)),
-          size: S.optional(S.NullOr(S.Number)),
-          status: S.optional(S.NullOr(__S(459, __c57, 3))),
-          thumbnail: S.optional(S.NullOr(S.String)),
-          thumbnailTimestampPct: S.optional(S.NullOr(S.Number)),
-          uid: S.optional(S.NullOr(S.String)),
-          uploaded: S.optional(S.NullOr(S.String)),
-          uploadExpiry: S.optional(S.NullOr(S.String)),
-          watermark: S.optional(S.NullOr(__S(440, __c55, 0))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateClipResponse" });
-  }
-}
-function __c57(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          height: S.optional(S.NullOr(S.Number)),
-          width: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "ClipCreateResponseInput" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          dash: S.optional(S.NullOr(S.String)),
-          hls: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "ClipCreateResponsePlayback" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          channelLink: S.optional(S.NullOr(S.String).pipe(T.Body("channel_link"))),
-          logo: S.optional(S.NullOr(S.String)),
-          mediaId: S.optional(S.NullOr(S.Number).pipe(T.Body("media_id"))),
-          shareLink: S.optional(S.NullOr(S.String).pipe(T.Body("share_link"))),
-          title: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "ClipCreateResponsePublicDetails" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          errorReasonCode: S.optional(S.NullOr(S.String)),
-          errorReasonText: S.optional(S.NullOr(S.String)),
-          pctComplete: S.optional(S.NullOr(S.String)),
-          state: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "ClipCreateResponseStatus" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
