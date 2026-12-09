@@ -3039,6 +3039,9 @@ importers:
       '@distilled.cloud/core':
         specifier: workspace:*
         version: link:../core
+      '@distilled.cloud/oauth':
+        specifier: workspace:*
+        version: link:../oauth
       effect:
         specifier: 'catalog:'
         version: 4.2.0
