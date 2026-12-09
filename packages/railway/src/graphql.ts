@@ -143,6 +143,7 @@ const RailwayRateLimitedSpec: ErrorSpec<RailwayRateLimited> = errorSpec(
     { code: "TOO_MANY_REQUESTS" },
     { code: "INTERNAL_SERVER_ERROR", messageIncludes: "creating projects too quickly" },
     { code: "INTERNAL_SERVER_ERROR", messageIncludes: "creating volumes too quickly" },
+    { code: "BAD_USER_INPUT", messageIncludes: "creating volumes too quickly" },
     { code: "INTERNAL_SERVER_ERROR", messageIncludes: "creating environments too quickly" },
     {
       code: "INTERNAL_SERVER_ERROR",
