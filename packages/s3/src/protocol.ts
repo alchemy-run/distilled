@@ -360,15 +360,16 @@ const toHttpRequest = (
     }
   }
 
-  // A query name or value with a lone UTF-16 surrogate (`"\ud800"`) can't be
-  // percent-encoded: `encodeURIComponent` throws `URIError` on it. The `=`
-  // keeps a surrogate at the end of the name from pairing with the value's.
+  // A query name or value that holds half of a character such as an emoji (a
+  // lone UTF-16 surrogate, `"\ud800"`) can't be percent-encoded:
+  // `encodeURIComponent` throws `URIError` on it. The `=` keeps a half at the
+  // end of the name from pairing with one at the start of the value.
   for (const [name, value] of Object.entries(resolvedRequest.query)) {
     if (!`${name}=${value}`.isWellFormed()) {
       return Effect.fail(
         new InvalidInput({
           member: name,
-          message: `Query parameter ${name} has a lone UTF-16 surrogate, which a URL cannot carry`,
+          message: `Query parameter ${name}: a URL cannot carry half of a character such as an emoji`,
         }),
       );
     }
