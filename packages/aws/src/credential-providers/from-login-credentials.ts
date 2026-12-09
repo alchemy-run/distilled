@@ -355,7 +355,6 @@ const refresh = (
             expiresAt(token) > Date.now()
             ? Effect.succeed(undefined)
             : Effect.fail(
-                // The malformed-response failure above is final as it is.
                 cause._tag === "AWS::CredentialSourceError"
                   ? cause
                   : invalidToken(
