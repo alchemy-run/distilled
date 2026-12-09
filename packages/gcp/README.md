@@ -82,6 +82,57 @@ Each source is also available on its own: `fromAuthorizedUser`
 (client id, secret and refresh token), `fromServiceAccountKey` (email and
 PEM private key), and `fromMetadataServer`.
 
+### OAuth 2.0 (Web, Native, Device)
+
+`@distilled.cloud/gcp/OAuth` wraps Google's published OAuth 2.0 endpoints
+(`https://accounts.google.com/.well-known/openid-configuration`) on top of
+`@distilled.cloud/oauth`: `login()` / `callback()` (via `OAuthTransactionStore`,
+enforcing Google's RFC 9207 `iss` parameter), auto-refreshing `GCP.Credentials`
+(`GCPOAuth.credentials`), PKCE (`S256`), code exchange, token refresh,
+revocation, device authorization, JWT bearer grant, and discovery.
+
+```ts
+import * as Effect from "effect/Effect";
+import * as Layer from "effect/Layer";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as OAuth from "@distilled.cloud/oauth";
+import * as GCPOAuth from "@distilled.cloud/gcp/OAuth";
+import * as Storage from "@distilled.cloud/gcp/storage_v1";
+
+// 1. Start login: store `state` in an HttpOnly cookie and redirect to `url`
+const startLogin = GCPOAuth.login({
+  scopes: ["openid", "email", "https://www.googleapis.com/auth/cloud-platform"],
+  prompt: "consent",
+  extraParams: { access_type: "offline" },
+});
+
+// 2. Callback: verify `expectedState` + RFC 9207 `iss`, exchange the code, and call GCP
+const finishLogin = (callbackUrl: string, stateCookie: string) =>
+  Effect.gen(function* () {
+    const token = yield* GCPOAuth.callback(callbackUrl, {
+      expectedState: stateCookie,
+    });
+
+    const buckets = yield* Storage.listBuckets({ project: "my-project" }).pipe(
+      Effect.provide(
+        GCPOAuth.credentials({
+          token,
+          project: "my-project",
+          onRefresh: (next) => Effect.log(`Refreshed GCP token: ${next.scope ?? ""}`),
+        }),
+      ),
+    );
+    return buckets;
+  });
+
+// Reads GOOGLE_CLIENT_ID, optional GOOGLE_CLIENT_SECRET, and optional GOOGLE_REDIRECT_URI.
+const Live = Layer.mergeAll(
+  FetchHttpClient.layer,
+  GCPOAuth.OAuthClientFromEnv,
+  OAuth.memoryTransactionStore(), // swap for KV / Redis / cookie store in prod
+);
+```
+
 ### Workload identity federation
 
 `fromWorkloadIdentity` authenticates a workload that runs outside Google

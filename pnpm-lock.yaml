@@ -1272,6 +1272,9 @@ importers:
       '@distilled.cloud/core':
         specifier: workspace:*
         version: link:../core
+      '@distilled.cloud/oauth':
+        specifier: workspace:*
+        version: link:../oauth
       '@distilled.cloud/upload':
         specifier: workspace:*
         version: link:../upload

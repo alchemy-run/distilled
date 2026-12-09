@@ -67,6 +67,12 @@
       "worker": "./src/resumable-upload.ts",
       "default": "./lib/resumable-upload.js"
     },
+    "./OAuth": {
+      "types": "./lib/oauth.d.ts",
+      "bun": "./src/oauth.ts",
+      "worker": "./src/oauth.ts",
+      "default": "./lib/oauth.js"
+    },
     "./unstable/*": {
       "types": "./lib/unstable-services/*.d.ts",
       "bun": "./src/unstable-services/*.ts",
@@ -100,6 +106,7 @@
   },
   "dependencies": {
     "@distilled.cloud/core": "workspace:*",
+    "@distilled.cloud/oauth": "workspace:*",
     "@distilled.cloud/upload": "workspace:*"
   },
   "devDependencies": {
