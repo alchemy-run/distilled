@@ -14,10 +14,12 @@ import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";
 import { describe, expect, test } from "vitest";
+import { getProps } from "../src/annotations.ts";
 import * as API from "../src/api.ts";
 import { ServiceUnavailable } from "../src/errors.ts";
 import type { Protocol } from "../src/protocol.ts";
 import * as Retry from "../src/retry.ts";
+import * as L from "../src/schema-lite.ts";
 import * as S from "../src/schema.ts";
 import * as T from "../src/trait.ts";
 
@@ -139,5 +141,112 @@ describe("the defect boundary", () => {
       }).pipe(Effect.provide(client)),
     );
     expect(Exit.isFailure(exit) && Cause.hasInterruptsOnly(exit.cause)).toBe(true);
+  });
+});
+
+/**
+ * A data operation (`API.op`), the form the published packages ship: the
+ * operation is described by text that the runtime reads on first use (see
+ * `API.D` in core/api). Entry 0 is the config, the others are schemas. The
+ * text is the SDK's own, so an entry that does not parse is an SDK bug. It
+ * still fails the call with `SdkError`.
+ */
+const ENTRIES: ReadonlyArray<string> = [
+  '{input:#1,output:#2,operationName:"ListThings",protocol:$3,retry:$4}',
+  "$1({id:$2})",
+  // `items` is built on first use: `>3` is a thunk of entry 3.
+  "$1({items:$5(>3)})",
+  "$1({name:$2})",
+];
+
+/** Reads the output schema down to the members of its members, as a decoder does. */
+const reading: Protocol<ServiceUnavailable> = {
+  ...working,
+  decode: ({ outputAst }) => {
+    for (const member of getProps(outputAst)) getProps(member.type);
+    return Effect.succeed({ items: [] });
+  },
+};
+
+/** `ENTRIES` with entry `index` replaced by `text`, as a data operation. */
+const dataOperation = (index?: number, text?: string, make: "op" | "opPaginated" = "op"): any => {
+  const data = ENTRIES.map((entry, i) => (i === index ? text : entry)).join(";");
+  const refs = [L.at, L.Struct, L.String, reading, TestRetry, L.suspend];
+  const listThings: any = API[make]((i: unknown) =>
+    i === API.D ? [data, refs] : API.call(listThings, i),
+  );
+  return listThings;
+};
+
+const INPUT = { id: "a" };
+const CUT_OFF = '{input:#1,output:#2,operationName:"ListThi';
+
+const calling =
+  (operation: any): Run =>
+  () =>
+    operation(INPUT);
+
+/** A case, and how the message of its `SdkError` starts. */
+const malformed: ReadonlyArray<readonly [string, Run, string]> = [
+  [
+    "the config entry is cut off",
+    calling(dataOperation(0, CUT_OFF)),
+    "the operation could not be loaded: ",
+  ],
+  [
+    "the config entry holds a literal that is no JSON",
+    calling(dataOperation(0, ENTRIES[0]!.replace('"ListThings"', "tru"))),
+    "the operation could not be loaded: ",
+  ],
+  [
+    "the input schema entry is cut off",
+    calling(dataOperation(1, '$1({"id')),
+    "the operation could not be loaded: ",
+  ],
+  [
+    "the output schema entry calls a value that is no function",
+    calling(dataOperation(2, "$2({})")),
+    "the operation could not be loaded: ",
+  ],
+  [
+    "encodeRequest: the config entry is cut off",
+    (
+      (operation) => () =>
+        API.encodeRequest(operation, INPUT)
+    )(dataOperation(0, CUT_OFF)),
+    "the operation could not be loaded: ",
+  ],
+  [
+    "pages: the config entry is cut off",
+    (
+      (operation) => () =>
+        Stream.runCollect(operation.pages(INPUT))
+    )(dataOperation(0, CUT_OFF, "opPaginated")),
+    "the operation could not be loaded: ",
+  ],
+  // The operation loads: this entry is read later, while the call runs.
+  [
+    "a schema entry that is built on first use holds an identifier that is no JSON",
+    calling(dataOperation(3, "$1({name:$2})@nope")),
+    "ListThings threw: SyntaxError: ",
+  ],
+];
+
+describe("a malformed generated entry", () => {
+  test("the entries as generated: the call succeeds", async () => {
+    const exit = await Effect.runPromiseExit(Effect.provide(calling(dataOperation())(), client));
+    expect(exit).toEqual(Exit.succeed({ items: [] }));
+  });
+
+  test.each(malformed)("%s: the failure is an SdkError", async (_name, run, message) => {
+    // Nothing of a failed load is kept: the second call fails the same way.
+    for (const _ of [1, 2]) {
+      const exit = await Effect.runPromiseExit(Effect.provide(run(), client));
+      if (!Exit.isFailure(exit)) throw new Error("expected a failure");
+      expect(Cause.hasDies(exit.cause)).toBe(false);
+      const error = Cause.squash(exit.cause) as { _tag?: string; message?: string };
+      expect(error._tag).toBe("SdkError");
+      expect(error.message?.startsWith(message), error.message).toBe(true);
+    }
   });
 });
