@@ -67,6 +67,8 @@ export interface CachedSsoRoleCredentials {
 
 const sha1 = (input: string) => createHash("sha1").update(input).digest("hex");
 
+const isText = (value: unknown): value is string => typeof value === "string" && value !== "";
+
 /**
  * Cache file name (without extension) of the SSO access token: sha1 of the
  * `sso_session` name (modern) or the `sso_start_url` (legacy inline format).
@@ -496,10 +498,10 @@ export const makeAuthService = () =>
         // A body that is not a JSON object carries no credentials.
         const body = (typeof json === "object" && json !== null ? json : {}) as {
           roleCredentials?: {
-            accessKeyId: string;
-            secretAccessKey: string;
-            sessionToken: string;
-            expiration: number;
+            accessKeyId?: unknown;
+            secretAccessKey?: unknown;
+            sessionToken?: unknown;
+            expiration?: unknown;
           };
           message?: string;
           __type?: string;
@@ -518,38 +520,50 @@ export const makeAuthService = () =>
             status: response.status,
           });
         }
-        const credentials = body.roleCredentials;
+        // Role credentials are three non-empty strings and a time. A
+        // response that holds anything else (a corrupted body, a proxy's
+        // answer) is no credential: it is neither cached nor used to sign.
+        // The AWS SDK for JavaScript refuses it too ("SSO returns an invalid
+        // temporary credential").
+        const { accessKeyId, secretAccessKey, sessionToken, expiration } = body.roleCredentials;
+        const malformed = () =>
+          new SsoPortalError({
+            message: `AWS SSO portal returned malformed roleCredentials for profile=${profileName} (account=${sso_account_id} role=${sso_role_name}, status=${response.status}).`,
+            profile: profileName,
+            account_id: sso_account_id,
+            role_name: sso_role_name,
+            status: response.status,
+          });
+        if (
+          !isText(accessKeyId) ||
+          !isText(secretAccessKey) ||
+          !isText(sessionToken) ||
+          typeof expiration !== "number" ||
+          !Number.isFinite(expiration)
+        ) {
+          return yield* malformed();
+        }
 
-        // The response's fields are not checked. A corrupted one can hold a
-        // value JSON cannot write (one nested too deep), which is no
-        // credential either.
         const cached = yield* Effect.try({
           try: () =>
             JSON.stringify({
-              accessKeyId: credentials.accessKeyId,
-              secretAccessKey: credentials.secretAccessKey,
-              sessionToken: credentials.sessionToken,
-              expiry: credentials.expiration,
+              accessKeyId,
+              secretAccessKey,
+              sessionToken,
+              expiry: expiration,
               sso_account_id,
               sso_role_name,
             } satisfies CachedSsoRoleCredentials),
-          catch: () =>
-            new SsoPortalError({
-              message: `AWS SSO portal returned malformed roleCredentials for profile=${profileName} (account=${sso_account_id} role=${sso_role_name}, status=${response.status}).`,
-              profile: profileName,
-              account_id: sso_account_id,
-              role_name: sso_role_name,
-              status: response.status,
-            }),
+          catch: malformed,
         });
         yield* writePrivateFile(cachedCredsFilePath, cached);
 
         return {
-          accessKeyId: Redacted.make(credentials.accessKeyId),
-          secretAccessKey: Redacted.make(credentials.secretAccessKey),
-          sessionToken: Redacted.make(credentials.sessionToken),
+          accessKeyId: Redacted.make(accessKeyId),
+          secretAccessKey: Redacted.make(secretAccessKey),
+          sessionToken: Redacted.make(sessionToken),
           region,
-          expiration: credentials.expiration,
+          expiration,
         } satisfies ResolvedCredentials;
       }
 
