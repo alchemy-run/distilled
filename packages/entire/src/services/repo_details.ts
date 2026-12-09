@@ -34,7 +34,12 @@ export class RepoNotInRegion
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 404, message: { includes: "not in this region" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Repo IDs to look up. */
 export type BatchReposRequestIdsList = Array<string>;

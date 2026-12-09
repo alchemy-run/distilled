@@ -40,7 +40,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -56,7 +59,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -72,7 +78,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -88,7 +97,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Arbitrary key/value metadata to store on the account. When `external_id` is not sent, an `external_id` key here sets `external_id` and follows its rules. It must be unique among your subaccounts unless `reassign_external_id` is `true`. It stays in `metadata` as sent. Changing it later does not change `external_id`. */

@@ -38,7 +38,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -54,7 +57,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -70,7 +76,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Canonical http(s) origins, besides `origin`, this credential may be filled on, such as its login host or identity provider (e.g. `https://login.example.com`). Only the credential's origin and these ever match a page, exactly; at most 20. */

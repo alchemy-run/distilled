@@ -59,7 +59,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class HealthcheckAlreadyExists
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -70,7 +76,13 @@ export class HealthcheckAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ message: { includes: "already exists" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class HealthcheckNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -81,7 +93,13 @@ export class HealthcheckNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type CreateRequestCheckRegionsItem =
   | "WNAM"

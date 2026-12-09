@@ -51,7 +51,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class SnippetInUse
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -65,7 +71,13 @@ export class SnippetInUse
       { status: 400, message: { includes: "still used" } },
       { status: 409, message: { includes: "still used" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class SnippetNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -76,7 +88,13 @@ export class SnippetNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 400, message: { includes: "snippet not found" } }, { status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class SnippetRulesNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -87,7 +105,13 @@ export class SnippetRulesNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class SnippetZoneNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -98,7 +122,13 @@ export class SnippetZoneNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 400, message: "requested zone not found" }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface DeleteRuleRequest {
   /** Use this field to specify the unique ID of the zone. */

@@ -42,7 +42,13 @@ export class SchemaNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The caller's Entra principal has no Schema Registry role that allows the action on this schema group or namespace (HTTP 401 `Authorization failed for specified action`, or 403). A new role assignment can take a few minutes to apply. */
 export class SchemaRegistryAccessDenied
@@ -54,7 +60,13 @@ export class SchemaRegistryAccessDenied
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 401 }, { status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface GetSchemaByIdRequest {
   /** The Schema Registry service endpoint, for example 'my-namespace.servicebus.windows.net'. */

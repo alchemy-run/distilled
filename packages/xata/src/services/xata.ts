@@ -45,7 +45,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error400Body | VercelError | ResourceError | ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -68,6 +71,8 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | AuthErrorResponse
     | Error400Body
@@ -75,6 +80,7 @@ export class Conflict
     | ResourceError
     | ErrorResponse
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -98,6 +104,8 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | AuthErrorResponse
     | Error401Body
@@ -106,6 +114,7 @@ export class Forbidden
     | Error401Body2
     | ErrorResponse
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -128,6 +137,8 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | Error400Body
     | ResourceError
@@ -135,6 +146,7 @@ export class NotFound
     | ErrorResponse
     | AuthErrorResponse
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Log attribute to filter on. */

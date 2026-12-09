@@ -48,6 +48,8 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | ErrorCollection
     | FieldSchemeToProjectsResponse
@@ -57,6 +59,7 @@ export class BadRequest
     | UpdateFieldSchemeParametersResponse
     | FieldSchemeToFieldsResponse
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -77,7 +80,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorCollection | BulkPolicyOperationResponse | Error409BodyList | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -98,7 +104,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorCollection | ErrorResponse | Error400BodyList | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -119,7 +128,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorCollection | ErrorResponse | Error400BodyList | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -135,7 +147,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: LimitExceededResponseBean | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The planning style for the Atlassian team. This must be "Scrum" or "Kanban". */

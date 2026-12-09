@@ -33,7 +33,12 @@ export class EvictionCancelled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 409, message: { matches: "^cancelled: " } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Eviction completion could not be established. The message preserves failed: <reason>; this does not authorize automatic replay. */
 export class EvictionFailed
@@ -47,7 +52,12 @@ export class EvictionFailed
       { status: 500, message: { matches: "^failed: " } },
       { status: 503, message: { matches: "^failed: " } },
     ],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Eviction was refused before admission. The message preserves refused: <reason> from the node error envelope. */
 export class EvictionRefused
@@ -61,7 +71,12 @@ export class EvictionRefused
       { status: 409, message: { matches: "^refused: " } },
       { status: 503, message: { matches: "^refused: " } },
     ],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class MalformedScope
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -71,7 +86,12 @@ export class MalformedScope
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NodeHasNoLease
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -81,7 +101,12 @@ export class NodeHasNoLease
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 409, message: "this node publishes no lease" }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NodeUnavailable
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -91,7 +116,12 @@ export class NodeUnavailable
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 503 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class ReloadFailed
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -101,7 +131,12 @@ export class ReloadFailed
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 422 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface EvictCellRequest {
   scope: string;

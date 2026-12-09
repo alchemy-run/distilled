@@ -32,7 +32,12 @@ export class BadDeployKey
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ body: { "/code": "BadDeployKey" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class MalformedAccessToken
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -42,7 +47,12 @@ export class MalformedAccessToken
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ body: { "/code": "MalformedAccessToken" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class OperationNotPermitted
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -52,7 +62,12 @@ export class OperationNotPermitted
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ body: { "/code": "OperationNotPermitted" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface GetCurrentUsageRequest {}
 /** The user-facing unit a metric's limits and usage are expressed in. */

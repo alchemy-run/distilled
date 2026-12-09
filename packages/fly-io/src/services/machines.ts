@@ -42,7 +42,12 @@ export class InsufficientHostResources
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ message: { includes: "insufficient resources to create new machine" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class MachineReplacing
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -52,7 +57,12 @@ export class MachineReplacing
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 412, message: "failed_precondition: machine getting replaced, refusing to start" }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class MachineStartFromCreatedState
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -62,7 +72,12 @@ export class MachineStartFromCreatedState
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ message: "failed_precondition: unable to start machine from current state: 'created'" }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class MachineWaitTimeout
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -79,7 +94,12 @@ export class MachineWaitTimeout
         },
       },
     ],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NetworkNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -93,7 +113,9 @@ export class NetworkNotFound
     [{ status: 400, message: { includes: "network not found" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class StorageHostCapacity
@@ -104,7 +126,12 @@ export class StorageHostCapacity
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ message: { includes: "(command_capacity)" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class VolumeAttached
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -114,7 +141,12 @@ export class VolumeAttached
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ message: { includes: "failed_precondition: volume is currently bound to machine:" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface AuthenticateTokenRequest {
   /** Value of the Authorization header to verify, e.g. `FlyV1 fm2_...`. */

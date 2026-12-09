@@ -42,7 +42,13 @@ export class PhoneNumberNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/error/target": "phonenumber" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The communication service does not own the phone number (HTTP 403 `InsufficientPermissions`). */
 export class PhoneNumberNotOwned
@@ -54,7 +60,13 @@ export class PhoneNumberNotOwned
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403, body: { "/error/code": "InsufficientPermissions" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The phone number operation does not exist or was cancelled (HTTP 404, an ARM `NotFound` or a problem+json body). */
 export class PhoneNumberOperationNotFound
@@ -66,7 +78,13 @@ export class PhoneNumberOperationNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The reservation is not active (expired, purchased, or being purchased) (HTTP 409 `Conflict`). */
 export class PhoneNumberReservationNotActive
@@ -81,7 +99,13 @@ export class PhoneNumberReservationNotActive
       },
     ).pipe(C.withConflictError),
     [{ status: 409, body: { "/error/code": "Conflict" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The reservation does not exist (HTTP 404 `ReservationNotFound`). */
 export class PhoneNumberReservationNotFound
@@ -96,7 +120,13 @@ export class PhoneNumberReservationNotFound
       },
     ).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/error/code": "ReservationNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The search does not exist or expired (HTTP 404 `NotFound`, target `searchid`). */
 export class PhoneNumberSearchNotFound
@@ -108,7 +138,13 @@ export class PhoneNumberSearchNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/error/target": "searchid" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CancelPhoneNumberOperationRequest {
   /** The communication resource, for example https://resourcename.communication.azure.com */

@@ -43,7 +43,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error400Body | Error400Body2 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -65,7 +68,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: DnsRecordConflict | Error409Body | Error409Body2 | Error409Body3 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The environment still has resources and cannot be deleted. */
@@ -77,7 +83,12 @@ export class EnvironmentHasResources
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400, message: { includes: "Environment has resources" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** A variable with this key already exists on the resource; update it with PATCH. */
 export class EnvironmentVariableAlreadyExists
@@ -91,7 +102,12 @@ export class EnvironmentVariableAlreadyExists
       },
     ).pipe(C.withConflictError),
     [{ status: 409, message: { includes: "Environment variable already exists" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -112,7 +128,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error403Body | Error403Body2 | Error403Body4 | Error403Body3 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -133,7 +152,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error404Body | Error404Body2 | Error404Body3 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The project still has resources (applications, databases or services) and cannot be deleted. */
@@ -149,7 +171,9 @@ export class ProjectHasResources
     [{ status: 400, message: { includes: "Project has resources" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -169,7 +193,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error422Body | Error422Body2 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface AddApplicationDestinationRequest {

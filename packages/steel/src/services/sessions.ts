@@ -46,11 +46,14 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | ErrorResponse
     | ReleaseSessionsResponse
     | RunCommandsErrorResponse
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -66,7 +69,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -82,7 +88,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Gone
@@ -98,7 +107,10 @@ export class Gone
     [{ status: 410 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: RunCommandsErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -118,7 +130,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | RunCommandsErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The `profileId` names no profile in this organization (`profile_not_found`); profiles expire after a TTL. */
@@ -130,7 +145,12 @@ export class ProfileNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/code": "profile_not_found" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The session has ended (`session_ended`): it was released or timed out. Create a new session to keep going. */
 export class SessionEnded
@@ -145,7 +165,9 @@ export class SessionEnded
     [{ status: 410, body: { "/error/code": "session_ended" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: RunCommandsErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -165,7 +187,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: RunCommandsErrorResponse | ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export type AttachSessionCredentialsRequestBindingsItemCase1AllowedOriginsList = Array<string>;

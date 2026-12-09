@@ -106,7 +106,13 @@ export class AclNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DnsRecordAlreadyExists
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -121,7 +127,13 @@ export class DnsRecordAlreadyExists
       { code: 81058 },
       { status: 400, message: { includes: "identical record already exists" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DnsSettingNotAvailable
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -132,7 +144,13 @@ export class DnsSettingNotAvailable
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1003 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -143,7 +161,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class IncomingZoneTransferNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -154,7 +178,13 @@ export class IncomingZoneTransferNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InternalDnsNotAvailable
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -165,7 +195,13 @@ export class InternalDnsNotAvailable
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1029 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class OutgoingZoneTransferNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -176,7 +212,13 @@ export class OutgoingZoneTransferNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class OutgoingZoneTransfersNotAllowed
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -190,7 +232,13 @@ export class OutgoingZoneTransfersNotAllowed
       },
     ),
     [{ status: 401 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class PeerNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -201,7 +249,13 @@ export class PeerNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class RecordNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -212,7 +266,13 @@ export class RecordNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 81044 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class TsigNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -223,7 +283,13 @@ export class TsigNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class ViewNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -234,7 +300,13 @@ export class ViewNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1015 }, { status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface RecordsBatchRequestDeletesItem {
   /** Identifier. */

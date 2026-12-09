@@ -56,6 +56,8 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | Error
     | MessagesCreateErrorResponse
@@ -67,6 +69,7 @@ export class BadRequest
     | ToolResultError
     | PromError
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -90,6 +93,8 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | Error
     | DashboardError
@@ -98,6 +103,7 @@ export class Conflict
     | Error2
     | ToolResultError
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The database name can't be used right now (422 `database name is not available`), as on a MySQL cluster that just came online. */
@@ -110,7 +116,13 @@ export class DatabaseNameNotAvailable
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 422, message: { includes: "database name is not available" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The firewall or one of its rule targets names a tag that does not exist (422 `tag <name> does not exist`). */
 export class FirewallTagNotFound
@@ -122,7 +134,13 @@ export class FirewallTagNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 422, message: { matches: "^tag .+ does not exist" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -143,7 +161,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | MicrovmError | Error2 | Error403Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The region has no capacity for the GPU plan right now (422 `... is currently unavailable in this region, please try again later.`). */
@@ -156,7 +177,13 @@ export class GpuPlanUnavailable
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 422, message: { includes: "is currently unavailable in this region" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The OpenAI or Anthropic API key was rejected by the provider. */
 export class InvalidProviderKey
@@ -171,7 +198,13 @@ export class InvalidProviderKey
       { status: 400, message: { includes: "invalid openai api key" } },
       { status: 400, message: { includes: "invalid anthropic key" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Another change to the team's namespaces raced this delete (409 `conflict updating user doc with removed namespace`). Retry it. */
 export class NamespaceDeleteConflict
@@ -183,7 +216,13 @@ export class NamespaceDeleteConflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409, message: { includes: "conflict updating user doc" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -205,7 +244,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | MicrovmError | Error2 | DashboardError | ToolResultError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The secret is pending deletion (409 `conflict`): restore it, or wait for it to be purged. */
@@ -222,7 +264,10 @@ export class SecretPendingDeletion
     [{ status: 409, message: { includes: "conflict with the current state" } }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The public key is already registered on this team (422 `SSH Key is already in use on your account`). */
@@ -235,7 +280,13 @@ export class SshKeyAlreadyRegistered
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 422, message: { includes: "already in use" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class UnprocessableEntity
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -256,7 +307,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | Error2 | PromError | MicrovmError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The uptime check (or its alert) does not exist. The uptime API answers 403 `forbidden` / `you are not authorized to access this resource` for an id it does not know, where other DigitalOcean APIs answer 404. */
@@ -269,7 +323,13 @@ export class UptimeCheckNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403, message: { includes: "not authorized to access this resource" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The VPC still has members (409 `Can not delete VPC with members`). */
 export class VpcHasMembers
@@ -281,7 +341,13 @@ export class VpcHasMembers
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409, message: { includes: "VPC with members" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The VPC is its region's default VPC, which cannot be deleted (403 `Can not delete default VPCs`). */
 export class VpcIsDefault
@@ -293,7 +359,13 @@ export class VpcIsDefault
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403, message: { includes: "delete default VPC" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface AddDatabaseRequest {
   /** A unique identifier for a database cluster. */

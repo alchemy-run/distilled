@@ -39,7 +39,10 @@ export class ContentTooLarge
     [{ status: 413 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: HandlerErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** A database with this name already exists (HydraDB DATABASE_ALREADY_EXISTS, HTTP 409). */
@@ -56,7 +59,10 @@ export class DatabaseAlreadyExists
     [{ status: 409, body: { "/error/code": "DATABASE_ALREADY_EXISTS" } }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: HandlerErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The database does not exist or the API key cannot see it (HydraDB DATABASE_NOT_FOUND, HTTP 404). Check the `database` name; `listDatabases` lists the visible ones. */
@@ -73,7 +79,10 @@ export class DatabaseNotFound
     [{ status: 404, body: { "/error/code": "DATABASE_NOT_FOUND" } }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: HandlerErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The database exists but its infrastructure is still provisioning (HydraDB TENANT_INFRA_NOT_READY, HTTP 422). Poll `getDatabaseStatus` until `infra.ready_for_ingestion` is true, then retry. */
@@ -90,7 +99,10 @@ export class DatabaseNotReady
     [{ status: 422, body: { "/error/code": "TENANT_INFRA_NOT_READY" } }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: HandlerErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnsupportedMediaType
@@ -106,7 +118,10 @@ export class UnsupportedMediaType
     [{ status: 415 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: HandlerErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface ClearWebhookSigningSecretRequest {}

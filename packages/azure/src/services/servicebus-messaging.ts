@@ -41,7 +41,12 @@ export class MessageLockLost
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: { includes: "The lock supplied is invalid" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The message body exceeds the namespace's maximum message size, 256 KB on Standard (HTTP 400 `The body of the message is too large`). */
 export class MessageTooLarge
@@ -52,7 +57,12 @@ export class MessageTooLarge
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400, message: { includes: "is too large" } }, { status: 413 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The queue, topic or subscription does not exist (HTTP 404 `No service is hosted at the specified address`, or 410). */
 export class MessagingEntityNotFound
@@ -66,7 +76,12 @@ export class MessagingEntityNotFound
       { status: 404, message: { includes: "No service is hosted at the specified address" } },
       { status: 410 },
     ],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The token is missing, expired, for another audience, or the principal lacks the Send/Listen data role (HTTP 401). */
 export class MessagingUnauthorized
@@ -77,7 +92,12 @@ export class MessagingUnauthorized
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 401 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The entity reached its maximum size or another namespace quota (HTTP 403). */
 export class QuotaExceeded
@@ -88,7 +108,12 @@ export class QuotaExceeded
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CompleteMessageRequest {
   /** The Service Bus namespace name (`<namespaceName>.servicebus.windows.net`). */

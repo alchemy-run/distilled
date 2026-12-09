@@ -44,7 +44,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: APIError | BackendAPIError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -60,7 +63,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: BackendAPIError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -80,7 +86,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: APIError | BackendAPIError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The organization has no Gradle snapshot under this key. */
@@ -92,7 +101,12 @@ export class GradleSnapshotNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: { includes: "no Gradle snapshot under this key" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InstanceChanged
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -102,7 +116,12 @@ export class InstanceChanged
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 412 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The organization has no instance with this id, or it has ended and can no longer be updated. */
 export class InstanceNotFound
@@ -113,7 +132,12 @@ export class InstanceNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/message": { matches: "^instance .*not found$" } } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The instance is terminating, and a terminating instance cannot be updated. */
 export class InstanceTerminating
@@ -129,7 +153,12 @@ export class InstanceTerminating
         body: { "/message": { includes: "terminating instances cannot be updated" } },
       },
     ],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The id is not an instance id (a TypeID such as `macos_useb_01m909bbhnf3r8jzgp6vdftmmx`). */
 export class InvalidInstanceId
@@ -140,7 +169,12 @@ export class InvalidInstanceId
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400, body: { "/message": { matches: "^failed to parse id " } } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `labelSelector` is not a list of `key=value` pairs with valid label keys. Keys may hold only alphanumerics, `-`, `_` and `.`, and start and end with an alphanumeric, although creation accepts other keys such as `alchemy::stack`. */
 export class InvalidLabelSelector
@@ -156,7 +190,12 @@ export class InvalidLabelSelector
         body: { "/message": { matches: "^(invalid label (key|format)|empty label key)" } },
       },
     ],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The secret API refused the request body, such as a missing name, a type outside 1 to 64 characters, or an action other than `read` or `write`. */
 export class InvalidSecret
@@ -167,7 +206,12 @@ export class InvalidSecret
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The tunnel API refused the request body, such as a name that is not lowercase letters, digits and dashes, at most 63 characters. */
 export class InvalidTunnel
@@ -178,7 +222,12 @@ export class InvalidTunnel
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -193,7 +242,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: BackendAPIError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The credential belongs to another organization than the one in the path. */
@@ -205,7 +257,12 @@ export class OrganizationMismatch
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403, message: { includes: "does not match the requested organization" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The organization already has a secret with this name. */
 export class SecretAlreadyExists
@@ -216,7 +273,12 @@ export class SecretAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409, message: { includes: "already exists" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The organization has no secret with this ID or name. */
 export class SecretNotFound
@@ -227,7 +289,12 @@ export class SecretNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: "secret not found" }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The organization already has a tunnel with this name. */
 export class TunnelAlreadyExists
@@ -238,7 +305,12 @@ export class TunnelAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409, message: { includes: "already exists" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The organization has no tunnel with this id. */
 export class TunnelNotFound
@@ -249,7 +321,12 @@ export class TunnelNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: { matches: "^tunnel .* not found$" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type CreateAccessTokenRequestPermissionsList = Array<string>;
 export type CreateAccessTokenRequestScopesList = Array<string>;

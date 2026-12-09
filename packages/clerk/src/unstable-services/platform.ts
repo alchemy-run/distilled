@@ -43,7 +43,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The supplied If-Match config version does not match the current version (Clerk config_version_conflict, HTTP 409). Re-fetch the config and retry with its current version. */
@@ -60,7 +63,10 @@ export class ConfigVersionConflict
     [{ status: 409, body: { "/errors/0/code": "config_version_conflict" } }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -76,7 +82,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -92,7 +101,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -108,7 +120,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The requested resource was not found (Clerk resource_not_found, HTTP 404). */
@@ -125,7 +140,10 @@ export class ResourceNotFound
     [{ status: 404, body: { "/errors/0/code": "resource_not_found" } }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -141,7 +159,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface BanUserRequest {

@@ -35,7 +35,12 @@ export class RunnerNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Daytona Cloud doesn't serve runner listing to this organization (HTTP 404 "Cannot GET /api/runners"). */
 export class RunnersUnavailable
@@ -46,7 +51,12 @@ export class RunnersUnavailable
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: { includes: "Cannot GET /api/runners" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Tags to associate with the runner */
 export type CreateRunnerRequestTagsList = Array<string>;

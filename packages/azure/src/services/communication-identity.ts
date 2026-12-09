@@ -43,7 +43,13 @@ export class IdentityNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/error/code": "IdentityNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The identity belongs to another Communication Services resource (HTTP 401 `IdentityNotOwned`). */
 export class IdentityNotOwned
@@ -55,7 +61,13 @@ export class IdentityNotOwned
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 401, body: { "/error/code": "IdentityNotOwned" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The Teams user or Teams Phone token to exchange is not valid (HTTP 401 `InvalidAccessToken`). */
 export class TeamsAccessTokenInvalid
@@ -67,7 +79,13 @@ export class TeamsAccessTokenInvalid
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 401, body: { "/error/code": "InvalidAccessToken" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The Entra object has no Teams Phone extensibility assignment on the resource (HTTP 404 `TeamsExtensionAssignmentNotFound`). */
 export class TeamsExtensionAssignmentNotFound
@@ -82,7 +100,13 @@ export class TeamsExtensionAssignmentNotFound
       },
     ).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/error/code": "TeamsExtensionAssignmentNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** List of scopes for an access token. */
 export type CommunicationIdentityTokenScope =

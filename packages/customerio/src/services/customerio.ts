@@ -56,6 +56,8 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | Error400Body6
     | Error400Body
@@ -69,6 +71,7 @@ export class BadRequest
     | Error400Body7
     | Error400Body8
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -84,7 +87,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error400Body6 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -108,6 +114,8 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | Error403Body
     | Error403Body2
@@ -116,6 +124,7 @@ export class Forbidden
     | Error403Body5
     | Error403Body6
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -131,7 +140,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error400Body6 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -154,6 +166,8 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | Error400Body
     | Error422Body4
@@ -161,6 +175,7 @@ export class UnprocessableEntity
     | Error422Body2
     | Error422Body3
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export type AddCollectionRequestBodyCase0DataItemMap = { [key: string]: unknown | undefined };

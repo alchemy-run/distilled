@@ -48,6 +48,8 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | CheckoutPaymentError
     | PaymentMethodSetupFailed
@@ -56,6 +58,7 @@ export class BadRequest
     | BadRequest2
     | OrganizationDomainVerificationFailed
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -92,6 +95,8 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | BenefitGrantAlreadyExists
     | CheckoutLocked
@@ -113,6 +118,7 @@ export class Conflict
     | SubscriptionLocked
     | Error409Body4
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -141,6 +147,8 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | NotPermitted
     | CheckoutForbiddenError
@@ -154,6 +162,7 @@ export class Forbidden
     | RefundedAlready
     | Error403Body2
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -169,7 +178,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ResourceNotFound | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The organization can't charge customers off-session (create orders by API) until Polar support enables it. */
@@ -188,7 +200,9 @@ export class OffSessionChargesNotEnabled
     [{ status: 403, body: { "/error": "OffSessionChargesNotEnabled" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: OffSessionChargesNotEnabled | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The order to refund doesn't exist (Polar answers 422, not 404). */
@@ -204,7 +218,9 @@ export class OrderNotFound
     [{ status: 422, message: { includes: "body.order_id: Order not found" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: HTTPValidationError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** No TXT record matching the verification token was found yet. DNS changes can take a few minutes to propagate. */
@@ -226,7 +242,9 @@ export class OrganizationDomainVerificationFailed
     [{ status: 400, body: { "/error": "OrganizationDomainVerificationFailed" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: OrganizationDomainVerificationFailed | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The product has orders, subscriptions, trials or discounts, so it can only be archived. */
@@ -242,7 +260,9 @@ export class ProductNotDeletable
     [{ status: 409, body: { "/error": "ProductNotDeletable" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: ProductNotDeletable | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -262,7 +282,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: HTTPValidationError | MissingInvoiceBillingDetails | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Manually grant a benefit using Polar IDs. */

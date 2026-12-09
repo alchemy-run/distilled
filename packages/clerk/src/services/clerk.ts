@@ -43,7 +43,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -63,7 +66,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | Error401Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -83,7 +89,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | Error401Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The identifier is already taken, e.g. an enterprise connection name in use elsewhere on the instance (Clerk form_identifier_exists, HTTP 422). */
@@ -100,7 +109,10 @@ export class FormIdentifierExists
     [{ status: 422, body: { "/errors/0/code": "form_identifier_exists" } }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -120,7 +132,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | Error401Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -136,7 +151,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface AddDomainRequest {

@@ -39,7 +39,9 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -54,7 +56,9 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -69,7 +73,9 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Another tailnet in the organization already has this display name (HTTP 400, 'tailnet display names must be unique within the organization'). */
@@ -88,7 +94,9 @@ export class TailnetDisplayNameAlreadyExists
     [{ status: 400, message: { includes: "display names must be unique" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface CreateOrganizationTailnetRequest {

@@ -54,6 +54,8 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | Errors
     | Error400Body
@@ -68,6 +70,7 @@ export class BadRequest
     | ApprovalRequestErrors
     | Error400Body3
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -90,6 +93,8 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | BrandUserMigrationErrorResponse
     | Error409Body
@@ -97,6 +102,7 @@ export class Conflict
     | Error409Body2
     | TicketRedactionConflictError
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -124,6 +130,8 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | Error403Body
     | Errors
@@ -136,6 +144,7 @@ export class Forbidden
     | Error409Body
     | Error422Body2
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -164,6 +173,8 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | Error400Body2
     | EmailNotificationTemplateNotFoundError
@@ -177,6 +188,7 @@ export class NotFound
     | TriggerRevisionErrorResponse
     | Error422Body2
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -210,6 +222,8 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | Error400Body
     | BrandUserMigrationErrorResponse
@@ -228,6 +242,7 @@ export class UnprocessableEntity
     | Error422Body7
     | Error422Body4
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export type AddOrganizationTagsRequestTagsCase0List = Array<string>;

@@ -45,7 +45,9 @@ export class DeployKeyAlreadyInUse
     [{ status: 422, body: { "/errors/0/message": { includes: "key is already in use" } } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: ValidationError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The organization's plan does not include organization rulesets (GitHub Free). Upgrade the organization to GitHub Team or Enterprise to manage organization rulesets. */
@@ -57,7 +59,12 @@ export class OrgRulesetsRequireTeamPlan
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403, message: { includes: "Upgrade to GitHub Team" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface AcceptInvitationForAuthenticatedUserRequest {
   /** The unique identifier of the invitation. */

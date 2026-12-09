@@ -56,7 +56,13 @@ export class AdvancedTcpProtectionNotEntitled
       },
     ),
     [{ code: 8888 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class AllowlistEntryNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -67,7 +73,13 @@ export class AllowlistEntryNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -78,7 +90,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class SynProtectionFilterNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -89,7 +107,13 @@ export class SynProtectionFilterNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class SynProtectionRuleNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -100,7 +124,13 @@ export class SynProtectionRuleNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class TcpFlowProtectionFilterNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -114,7 +144,13 @@ export class TcpFlowProtectionFilterNotFound
       },
     ),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class TcpFlowProtectionRuleNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -125,7 +161,13 @@ export class TcpFlowProtectionRuleNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface AdvancedTcpProtectionPrefixesBulkCreateRequestBodyItem {
   /** A comment describing the prefix. */

@@ -53,7 +53,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class OriginCloudRegionNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -64,7 +70,13 @@ export class OriginCloudRegionNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class SettingUnavailableForPlan
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -78,7 +90,13 @@ export class SettingUnavailableForPlan
       { status: 403, message: { includes: "not available for your plan" } },
       { code: 1135, message: { includes: "not available for your plan" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Unauthorized
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -89,7 +107,13 @@ export class Unauthorized
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 401 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class VariantsNotConfigured
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -100,7 +124,13 @@ export class VariantsNotConfigured
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 404, message: { includes: "zone setting does not exist" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface BulkDeleteOriginCloudRegionsRequest {
   /** Identifier. */

@@ -146,7 +146,13 @@ export class AiGatewaySpendingLimitDeprecated
       },
     ),
     [{ message: { includes: "spending limits are deprecated" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DatasetNameAlreadyExists
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -157,7 +163,13 @@ export class DatasetNameAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 400, message: { includes: "already exists" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DatasetNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -168,7 +180,13 @@ export class DatasetNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7002 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class EvaluationNameAlreadyExists
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -179,7 +197,13 @@ export class EvaluationNameAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 400, message: { includes: "already exists" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class EvaluationNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -190,7 +214,13 @@ export class EvaluationNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7002 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class GatewayAlreadyExists
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -201,7 +231,13 @@ export class GatewayAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7001, message: { includes: "already exists" } }, { status: 504 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class GatewayAuthenticationRequired
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -212,7 +248,13 @@ export class GatewayAuthenticationRequired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7001, message: { includes: "must have authentication enabled" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class GatewayNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -223,7 +265,13 @@ export class GatewayNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7002 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NoManualTopup
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -234,7 +282,13 @@ export class NoManualTopup
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1000, message: { includes: "NO_MANUAL_TOPUP" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class ProviderConfigAlreadyExists
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -245,7 +299,13 @@ export class ProviderConfigAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7001, message: { includes: "already exists" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class ProviderConfigNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -256,7 +316,13 @@ export class ProviderConfigNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7002 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class ProviderConfigSecretNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -267,7 +333,13 @@ export class ProviderConfigSecretNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7001, message: { includes: "was not found" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class RouteAlreadyExists
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -281,7 +353,13 @@ export class RouteAlreadyExists
       { code: 7005, message: { includes: "already exists" } },
       { status: 500, message: { includes: "UNIQUE constraint failed: routes.name" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class RouteNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -292,7 +370,13 @@ export class RouteNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7005, message: { includes: "not found" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface BillingTopupEligibilityRequestPaymentMethodsItem {
   /** Whether this is the account default payment method. */

@@ -39,7 +39,9 @@ export class RepoNotInRegion
     [{ status: 404, message: { includes: "not in this region" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: ApiError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface DeleteRepoSecretRequest {
