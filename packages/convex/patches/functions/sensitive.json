@@ -1,0 +1,12 @@
+{
+  "description": "Mark the `authDiff` entries of the finish_push answer sensitive. Each entry is an auth provider as a JSON string, and a provider can hold a value that auth.config.ts read from the environment; the CLI scrubs these before it prints (`redactEnvironmentVariableValues` in src/cli/lib/deployApi/startPush.ts, convex 1.48.0). manual-specs/code-push.openapi.json has `x-sensitive` on the list items, but convert reads that mark on an object member or a map, not on the items of a list.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#PushSensitiveStringList/member/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    }
+  ]
+}

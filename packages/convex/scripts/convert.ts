@@ -3,6 +3,7 @@
  * convert — turn Convex's OpenAPI specs into Smithy JSON models.
  *
  * Input:  specs/spec-mirror-convex/specs/{management,deployment,public-deployment}-openapi.json
+ *         manual-specs/code-push.openapi.json
  * Output: .generated-specs/{management,deployment,functions}.json
  *
  * Each document becomes one service, because each API has its own base URL and
@@ -17,12 +18,30 @@
  *
  * An operation tagged `beta` is marked `smithy.api#unstable`, so generate
  * writes it to the model's module under `unstable/`.
+ *
+ * The code-push routes of a deployment are in no published document. They are
+ * described by hand in `manual-specs/code-push.openapi.json` and merged into
+ * the public-deployment document, because they share its base URL and protocol.
  */
+import { readFile } from "node:fs/promises";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 
 /** Convex's `beta` tag on an operation. */
 const isBeta = (op: Record<string, any>): boolean =>
   Array.isArray(op.tags) && op.tags.includes("beta");
+
+/**
+ * Merge a hand-kept OpenAPI document into the published one. A path or schema
+ * the published spec already has wins, so an upstream description supersedes
+ * the manual copy without an edit here.
+ */
+const mergeManualSpec = (file: string) => async (spec: any) => {
+  const manual = JSON.parse(await readFile(`${import.meta.dirname}/../${file}`, "utf8"));
+  for (const [path, item] of Object.entries(manual.paths ?? {})) spec.paths[path] ??= item;
+  for (const [name, schema] of Object.entries(manual.components?.schemas ?? {})) {
+    spec.components.schemas[name] ??= schema;
+  }
+};
 
 await runOpenApiConvert({
   root: `${import.meta.dirname}/..`,
@@ -67,6 +86,7 @@ await runOpenApiConvert({
     {
       name: "functions",
       specPath: "specs/spec-mirror-convex/specs/public-deployment-openapi.json",
+      preprocess: mergeManualSpec("manual-specs/code-push.openapi.json"),
       options: {
         namespace: "com.convex.functions",
         serviceName: "ConvexFunctions",
