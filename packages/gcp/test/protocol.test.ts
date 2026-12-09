@@ -128,7 +128,7 @@ describe("request encoding", () => {
     await run(getObjects({ bucket: "my-bucket", object: "file.txt" }), layer);
     expect(calls[0].method).toBe("GET");
     expect(calls[0].url.href).toBe(
-      "https://storage.googleapis.com/storage/v1/b/my-bucket/o/file.txt",
+      "https://storage.googleapis.com/storage/v1/b/my-bucket/o/file.txt?alt=json",
     );
   });
 
@@ -136,7 +136,7 @@ describe("request encoding", () => {
     const { calls, layer } = fakeGoogle();
     await run(getProjectsLocationsSecrets({ name: "projects/p/secrets/a b%" }), layer);
     expect(calls[0].url.href).toBe(
-      "https://secretmanager.googleapis.com/v1/projects/p/secrets/a%20b%25",
+      "https://secretmanager.googleapis.com/v1/projects/p/secrets/a%20b%25?alt=json",
     );
   });
 
@@ -173,7 +173,7 @@ describe("request encoding", () => {
       "storage.objects.list",
     ]);
     expect(calls[0].url.search).toBe(
-      "?permissions=storage.buckets.get&permissions=storage.objects.list",
+      "?permissions=storage.buckets.get&permissions=storage.objects.list&alt=json",
     );
   });
 
@@ -190,7 +190,7 @@ describe("request encoding", () => {
     );
     expect(calls[0].method).toBe("POST");
     expect(calls[0].url.href).toBe(
-      "https://secretmanager.googleapis.com/v1/projects/p/secrets?secretId=s",
+      "https://secretmanager.googleapis.com/v1/projects/p/secrets?secretId=s&alt=json",
     );
     expect(calls[0].headers["content-type"]).toBe("application/json");
     expect(JSON.parse(calls[0].body!)).toEqual({
@@ -217,7 +217,9 @@ describe("request encoding", () => {
       }),
       layer,
     );
-    expect(calls[0].url.href).toBe("https://datastore.googleapis.com/v1/projects/p:allocateIds");
+    expect(calls[0].url.href).toBe(
+      "https://datastore.googleapis.com/v1/projects/p:allocateIds?alt=json",
+    );
     expect(calls[0].headers["x-goog-request-params"]).toBe("project_id=p");
   });
 });
@@ -229,7 +231,7 @@ describe("endpoint selection", () => {
     const { calls, layer } = fakeGoogle();
     await run(getProjectsLocationsSecrets({ name: regional }), layer);
     expect(calls[0].url.href).toBe(
-      `https://secretmanager.europe-west1.rep.googleapis.com/v1/${regional}`,
+      `https://secretmanager.europe-west1.rep.googleapis.com/v1/${regional}?alt=json`,
     );
   });
 
@@ -256,7 +258,7 @@ describe("endpoint selection", () => {
       preferred.layer,
     );
     expect(preferred.calls[0].url.href).toBe(
-      `https://run.us-central1.rep.googleapis.com/v2/${name}`,
+      `https://run.us-central1.rep.googleapis.com/v2/${name}?alt=json`,
     );
   });
 
@@ -288,7 +290,7 @@ describe("endpoint selection", () => {
       ),
       layer,
     );
-    expect(calls[0].url.href).toBe("http://localhost:4443/proxy/storage/v1/b/b/o/o");
+    expect(calls[0].url.href).toBe("http://localhost:4443/proxy/storage/v1/b/b/o/o?alt=json");
   });
 
   test("an Endpoint override wins over regional routing", async () => {
@@ -299,7 +301,7 @@ describe("endpoint selection", () => {
       ),
       layer,
     );
-    expect(calls[0].url.href).toBe(`http://localhost:9000/v1/${regional}`);
+    expect(calls[0].url.href).toBe(`http://localhost:9000/v1/${regional}?alt=json`);
   });
 
   test("an Endpoint override resolving undefined is ignored", async () => {
