@@ -355,7 +355,12 @@ const refresh = (
             expiresAt(token) > Date.now()
             ? Effect.succeed(undefined)
             : Effect.fail(
-                invalidToken(`Failed to refresh the login token: ${String(cause)}.`, cause),
+                cause._tag === "AWS::CredentialSourceError"
+                  ? cause
+                  : invalidToken(
+                      `Failed to refresh the login token: ${cause._tag}${cause.message ? `: ${cause.message}` : ""}.`,
+                      cause,
+                    ),
               ),
       ),
     );
