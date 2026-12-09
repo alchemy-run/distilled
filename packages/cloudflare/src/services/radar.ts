@@ -43142,8 +43142,8 @@ export const arcEmailRoutingSummary: API.OperationMethod<
   ArcEmailRoutingSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c236, 0) as any as S.Schema<ArcEmailRoutingSummaryRequest>,
-  output: __S(3793, __c237, 1) as any as S.Schema<ArcEmailRoutingSummaryResponse>,
+  input: __S(3808, __c238, 0) as any as S.Schema<ArcEmailRoutingSummaryRequest>,
+  output: __S(3825, __c239, 1) as any as S.Schema<ArcEmailRoutingSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43160,8 +43160,8 @@ export const arcEmailRoutingTimeseriesGroup: API.OperationMethod<
   ArcEmailRoutingTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4032, __c252, 0) as any as S.Schema<ArcEmailRoutingTimeseriesGroupRequest>,
-  output: __S(4049, __c253, 1) as any as S.Schema<ArcEmailRoutingTimeseriesGroupResponse>,
+  input: __S(4064, __c254, 0) as any as S.Schema<ArcEmailRoutingTimeseriesGroupRequest>,
+  output: __S(4081, __c255, 1) as any as S.Schema<ArcEmailRoutingTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43178,8 +43178,8 @@ export const arcEmailSecuritySummary: API.OperationMethod<
   ArcEmailSecuritySummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c268, 0) as any as S.Schema<ArcEmailSecuritySummaryRequest>,
-  output: __S(3793, __c237, 1) as any as S.Schema<ArcEmailSecuritySummaryResponse>,
+  input: __S(4320, __c270, 0) as any as S.Schema<ArcEmailSecuritySummaryRequest>,
+  output: __S(3825, __c239, 1) as any as S.Schema<ArcEmailSecuritySummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43196,8 +43196,8 @@ export const arcEmailSecurityTimeseriesGroup: API.OperationMethod<
   ArcEmailSecurityTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4480, __c280, 0) as any as S.Schema<ArcEmailSecurityTimeseriesGroupRequest>,
-  output: __S(4049, __c253, 1) as any as S.Schema<ArcEmailSecurityTimeseriesGroupResponse>,
+  input: __S(4512, __c282, 0) as any as S.Schema<ArcEmailSecurityTimeseriesGroupRequest>,
+  output: __S(4081, __c255, 1) as any as S.Schema<ArcEmailSecurityTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43214,8 +43214,8 @@ export const asesBgpIpTop: API.OperationMethod<
   AsesBgpIpTopError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4704, __c294, 0) as any as S.Schema<AsesBgpIpTopRequest>,
-  output: __S(4707, __c294, 3) as any as S.Schema<AsesBgpIpTopResponse>,
+  input: __S(4736, __c296, 0) as any as S.Schema<AsesBgpIpTopRequest>,
+  output: __S(4739, __c296, 3) as any as S.Schema<AsesBgpIpTopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43232,8 +43232,8 @@ export const asesBgpRoute: API.OperationMethod<
   AsesBgpRouteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4912, __c307, 0) as any as S.Schema<AsesBgpRouteRequest>,
-  output: __S(4916, __c307, 4) as any as S.Schema<AsesBgpRouteResponse>,
+  input: __S(4944, __c309, 0) as any as S.Schema<AsesBgpRouteRequest>,
+  output: __S(4948, __c309, 4) as any as S.Schema<AsesBgpRouteResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43250,8 +43250,8 @@ export const asesDnsTop: API.OperationMethod<
   AsesDnsTopError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5088, __c318, 0) as any as S.Schema<AsesDnsTopRequest>,
-  output: __S(5106, __c319, 2) as any as S.Schema<AsesDnsTopResponse>,
+  input: __S(5120, __c320, 0) as any as S.Schema<AsesDnsTopRequest>,
+  output: __S(5138, __c321, 2) as any as S.Schema<AsesDnsTopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43269,7 +43269,7 @@ export const asesNetflowTop: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c12, 0) as any as S.Schema<AsesNetflowTopRequest>,
-  output: __S(5106, __c319, 2) as any as S.Schema<AsesNetflowTopResponse>,
+  output: __S(5138, __c321, 2) as any as S.Schema<AsesNetflowTopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43593,7 +43593,7 @@ export const cacheHitDnsSummary: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3696, __c231, 0) as any as S.Schema<CacheHitDnsSummaryRequest>,
-  output: __S(3713, __c232, 1) as any as S.Schema<CacheHitDnsSummaryResponse>,
+  output: __S(3712, __c232, 0) as any as S.Schema<CacheHitDnsSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43610,8 +43610,8 @@ export const cacheHitDnsTimeseriesGroup: API.OperationMethod<
   CacheHitDnsTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c234, 0) as any as S.Schema<CacheHitDnsTimeseriesGroupRequest>,
-  output: __S(3761, __c235, 1) as any as S.Schema<CacheHitDnsTimeseriesGroupResponse>,
+  input: __S(3760, __c235, 0) as any as S.Schema<CacheHitDnsTimeseriesGroupRequest>,
+  output: __S(3776, __c236, 0) as any as S.Schema<CacheHitDnsTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43628,8 +43628,8 @@ export const categoriesRankingInternetService: API.OperationMethod<
   CategoriesRankingInternetServiceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c238, 0) as any as S.Schema<CategoriesRankingInternetServiceRequest>,
-  output: __S(3811, __c238, 3) as any as S.Schema<CategoriesRankingInternetServiceResponse>,
+  input: __S(3840, __c240, 0) as any as S.Schema<CategoriesRankingInternetServiceRequest>,
+  output: __S(3843, __c240, 3) as any as S.Schema<CategoriesRankingInternetServiceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43646,8 +43646,8 @@ export const categoriesVerifiedBotTop: API.OperationMethod<
   CategoriesVerifiedBotTopError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3824, __c239, 0) as any as S.Schema<CategoriesVerifiedBotTopRequest>,
-  output: __S(3827, __c239, 3) as any as S.Schema<CategoriesVerifiedBotTopResponse>,
+  input: __S(3856, __c241, 0) as any as S.Schema<CategoriesVerifiedBotTopRequest>,
+  output: __S(3859, __c241, 3) as any as S.Schema<CategoriesVerifiedBotTopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43664,8 +43664,8 @@ export const changesBgpRpkiAspa: API.OperationMethod<
   ChangesBgpRpkiAspaError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c240, 0) as any as S.Schema<ChangesBgpRpkiAspaRequest>,
-  output: __S(3845, __c240, 5) as any as S.Schema<ChangesBgpRpkiAspaResponse>,
+  input: __S(3872, __c242, 0) as any as S.Schema<ChangesBgpRpkiAspaRequest>,
+  output: __S(3877, __c242, 5) as any as S.Schema<ChangesBgpRpkiAspaResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43682,8 +43682,8 @@ export const compromisedLeakedCredentialSummary: API.OperationMethod<
   CompromisedLeakedCredentialSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3920, __c245, 0) as any as S.Schema<CompromisedLeakedCredentialSummaryRequest>,
-  output: __S(3922, __c245, 2) as any as S.Schema<CompromisedLeakedCredentialSummaryResponse>,
+  input: __S(3952, __c247, 0) as any as S.Schema<CompromisedLeakedCredentialSummaryRequest>,
+  output: __S(3954, __c247, 2) as any as S.Schema<CompromisedLeakedCredentialSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43700,10 +43700,10 @@ export const compromisedLeakedCredentialTimeseriesGroup: API.OperationMethod<
   CompromisedLeakedCredentialTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c246, 0) as any as S.Schema<CompromisedLeakedCredentialTimeseriesGroupRequest>,
+  input: __S(3968, __c248, 0) as any as S.Schema<CompromisedLeakedCredentialTimeseriesGroupRequest>,
   output: __S(
-    3938,
-    __c246,
+    3970,
+    __c248,
     2,
   ) as any as S.Schema<CompromisedLeakedCredentialTimeseriesGroupResponse>,
   errors: [],
@@ -43722,8 +43722,8 @@ export const deviceTypeHttpSummary: API.OperationMethod<
   DeviceTypeHttpSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3952, __c247, 0) as any as S.Schema<DeviceTypeHttpSummaryRequest>,
-  output: __S(3954, __c247, 2) as any as S.Schema<DeviceTypeHttpSummaryResponse>,
+  input: __S(3984, __c249, 0) as any as S.Schema<DeviceTypeHttpSummaryRequest>,
+  output: __S(3986, __c249, 2) as any as S.Schema<DeviceTypeHttpSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43740,8 +43740,8 @@ export const deviceTypeHttpTimeseriesGroup: API.OperationMethod<
   DeviceTypeHttpTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c248, 0) as any as S.Schema<DeviceTypeHttpTimeseriesGroupRequest>,
-  output: __S(3970, __c248, 2) as any as S.Schema<DeviceTypeHttpTimeseriesGroupResponse>,
+  input: __S(4000, __c250, 0) as any as S.Schema<DeviceTypeHttpTimeseriesGroupRequest>,
+  output: __S(4002, __c250, 2) as any as S.Schema<DeviceTypeHttpTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43758,8 +43758,8 @@ export const directiveRobotsTxtTopUserAgent: API.OperationMethod<
   DirectiveRobotsTxtTopUserAgentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3984, __c249, 0) as any as S.Schema<DirectiveRobotsTxtTopUserAgentRequest>,
-  output: __S(3987, __c249, 3) as any as S.Schema<DirectiveRobotsTxtTopUserAgentResponse>,
+  input: __S(4016, __c251, 0) as any as S.Schema<DirectiveRobotsTxtTopUserAgentRequest>,
+  output: __S(4019, __c251, 3) as any as S.Schema<DirectiveRobotsTxtTopUserAgentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43776,8 +43776,8 @@ export const dkimEmailRoutingSummary: API.OperationMethod<
   DkimEmailRoutingSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c250, 0) as any as S.Schema<DkimEmailRoutingSummaryRequest>,
-  output: __S(3793, __c237, 1) as any as S.Schema<DkimEmailRoutingSummaryResponse>,
+  input: __S(4032, __c252, 0) as any as S.Schema<DkimEmailRoutingSummaryRequest>,
+  output: __S(3825, __c239, 1) as any as S.Schema<DkimEmailRoutingSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43794,8 +43794,8 @@ export const dkimEmailRoutingTimeseriesGroup: API.OperationMethod<
   DkimEmailRoutingTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4016, __c251, 0) as any as S.Schema<DkimEmailRoutingTimeseriesGroupRequest>,
-  output: __S(4049, __c253, 1) as any as S.Schema<DkimEmailRoutingTimeseriesGroupResponse>,
+  input: __S(4048, __c253, 0) as any as S.Schema<DkimEmailRoutingTimeseriesGroupRequest>,
+  output: __S(4081, __c255, 1) as any as S.Schema<DkimEmailRoutingTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43812,8 +43812,8 @@ export const dkimEmailSecuritySummary: API.OperationMethod<
   DkimEmailSecuritySummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c254, 0) as any as S.Schema<DkimEmailSecuritySummaryRequest>,
-  output: __S(3793, __c237, 1) as any as S.Schema<DkimEmailSecuritySummaryResponse>,
+  input: __S(4096, __c256, 0) as any as S.Schema<DkimEmailSecuritySummaryRequest>,
+  output: __S(3825, __c239, 1) as any as S.Schema<DkimEmailSecuritySummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43830,8 +43830,8 @@ export const dkimEmailSecurityTimeseriesGroup: API.OperationMethod<
   DkimEmailSecurityTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4080, __c255, 0) as any as S.Schema<DkimEmailSecurityTimeseriesGroupRequest>,
-  output: __S(4049, __c253, 1) as any as S.Schema<DkimEmailSecurityTimeseriesGroupResponse>,
+  input: __S(4112, __c257, 0) as any as S.Schema<DkimEmailSecurityTimeseriesGroupRequest>,
+  output: __S(4081, __c255, 1) as any as S.Schema<DkimEmailSecurityTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43848,8 +43848,8 @@ export const dmarcEmailRoutingSummary: API.OperationMethod<
   DmarcEmailRoutingSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4096, __c256, 0) as any as S.Schema<DmarcEmailRoutingSummaryRequest>,
-  output: __S(3793, __c237, 1) as any as S.Schema<DmarcEmailRoutingSummaryResponse>,
+  input: __S(4128, __c258, 0) as any as S.Schema<DmarcEmailRoutingSummaryRequest>,
+  output: __S(3825, __c239, 1) as any as S.Schema<DmarcEmailRoutingSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43866,8 +43866,8 @@ export const dmarcEmailRoutingTimeseriesGroup: API.OperationMethod<
   DmarcEmailRoutingTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4112, __c257, 0) as any as S.Schema<DmarcEmailRoutingTimeseriesGroupRequest>,
-  output: __S(4049, __c253, 1) as any as S.Schema<DmarcEmailRoutingTimeseriesGroupResponse>,
+  input: __S(4144, __c259, 0) as any as S.Schema<DmarcEmailRoutingTimeseriesGroupRequest>,
+  output: __S(4081, __c255, 1) as any as S.Schema<DmarcEmailRoutingTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43884,8 +43884,8 @@ export const dmarcEmailSecuritySummary: API.OperationMethod<
   DmarcEmailSecuritySummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4128, __c258, 0) as any as S.Schema<DmarcEmailSecuritySummaryRequest>,
-  output: __S(3793, __c237, 1) as any as S.Schema<DmarcEmailSecuritySummaryResponse>,
+  input: __S(4160, __c260, 0) as any as S.Schema<DmarcEmailSecuritySummaryRequest>,
+  output: __S(3825, __c239, 1) as any as S.Schema<DmarcEmailSecuritySummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43902,8 +43902,8 @@ export const dmarcEmailSecurityTimeseriesGroup: API.OperationMethod<
   DmarcEmailSecurityTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4144, __c259, 0) as any as S.Schema<DmarcEmailSecurityTimeseriesGroupRequest>,
-  output: __S(4049, __c253, 1) as any as S.Schema<DmarcEmailSecurityTimeseriesGroupResponse>,
+  input: __S(4176, __c261, 0) as any as S.Schema<DmarcEmailSecurityTimeseriesGroupRequest>,
+  output: __S(4081, __c255, 1) as any as S.Schema<DmarcEmailSecurityTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43920,8 +43920,8 @@ export const dnssecAs112Summary: API.OperationMethod<
   DnssecAs112SummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c260, 0) as any as S.Schema<DnssecAs112SummaryRequest>,
-  output: __S(4177, __c261, 1) as any as S.Schema<DnssecAs112SummaryResponse>,
+  input: __S(4192, __c262, 0) as any as S.Schema<DnssecAs112SummaryRequest>,
+  output: __S(4209, __c263, 1) as any as S.Schema<DnssecAs112SummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43938,8 +43938,8 @@ export const dnssecAs112TimeseriesGroup: API.OperationMethod<
   DnssecAs112TimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4192, __c262, 0) as any as S.Schema<DnssecAs112TimeseriesGroupRequest>,
-  output: __S(4209, __c263, 1) as any as S.Schema<DnssecAs112TimeseriesGroupResponse>,
+  input: __S(4224, __c264, 0) as any as S.Schema<DnssecAs112TimeseriesGroupRequest>,
+  output: __S(4241, __c265, 1) as any as S.Schema<DnssecAs112TimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43956,8 +43956,8 @@ export const dnssecAs112Top: API.OperationMethod<
   DnssecAs112TopError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4224, __c264, 0) as any as S.Schema<DnssecAs112TopRequest>,
-  output: __S(4256, __c266, 0) as any as S.Schema<DnssecAs112TopResponse>,
+  input: __S(4256, __c266, 0) as any as S.Schema<DnssecAs112TopRequest>,
+  output: __S(4288, __c268, 0) as any as S.Schema<DnssecAs112TopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43974,8 +43974,8 @@ export const dnssecAwareDnsSummary: API.OperationMethod<
   DnssecAwareDnsSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4272, __c267, 0) as any as S.Schema<DnssecAwareDnsSummaryRequest>,
-  output: __S(4177, __c261, 1) as any as S.Schema<DnssecAwareDnsSummaryResponse>,
+  input: __S(4304, __c269, 0) as any as S.Schema<DnssecAwareDnsSummaryRequest>,
+  output: __S(4209, __c263, 1) as any as S.Schema<DnssecAwareDnsSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43992,8 +43992,8 @@ export const dnssecAwareDnsTimeseriesGroup: API.OperationMethod<
   DnssecAwareDnsTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4304, __c269, 0) as any as S.Schema<DnssecAwareDnsTimeseriesGroupRequest>,
-  output: __S(4209, __c263, 1) as any as S.Schema<DnssecAwareDnsTimeseriesGroupResponse>,
+  input: __S(4336, __c271, 0) as any as S.Schema<DnssecAwareDnsTimeseriesGroupRequest>,
+  output: __S(4241, __c265, 1) as any as S.Schema<DnssecAwareDnsTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44010,8 +44010,8 @@ export const dnssecDnsSummary: API.OperationMethod<
   DnssecDnsSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c270, 0) as any as S.Schema<DnssecDnsSummaryRequest>,
-  output: __S(4322, __c270, 2) as any as S.Schema<DnssecDnsSummaryResponse>,
+  input: __S(4352, __c272, 0) as any as S.Schema<DnssecDnsSummaryRequest>,
+  output: __S(4354, __c272, 2) as any as S.Schema<DnssecDnsSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44028,8 +44028,8 @@ export const dnssecDnsTimeseriesGroup: API.OperationMethod<
   DnssecDnsTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4336, __c271, 0) as any as S.Schema<DnssecDnsTimeseriesGroupRequest>,
-  output: __S(4338, __c271, 2) as any as S.Schema<DnssecDnsTimeseriesGroupResponse>,
+  input: __S(4368, __c273, 0) as any as S.Schema<DnssecDnsTimeseriesGroupRequest>,
+  output: __S(4370, __c273, 2) as any as S.Schema<DnssecDnsTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44046,8 +44046,8 @@ export const dnssecE2EDnsSummary: API.OperationMethod<
   DnssecE2EDnsSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c272, 0) as any as S.Schema<DnssecE2EDnsSummaryRequest>,
-  output: __S(3713, __c232, 1) as any as S.Schema<DnssecE2EDnsSummaryResponse>,
+  input: __S(4384, __c274, 0) as any as S.Schema<DnssecE2EDnsSummaryRequest>,
+  output: __S(3712, __c232, 0) as any as S.Schema<DnssecE2EDnsSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44064,8 +44064,8 @@ export const dnssecE2EDnsTimeseriesGroup: API.OperationMethod<
   DnssecE2EDnsTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4368, __c273, 0) as any as S.Schema<DnssecE2EDnsTimeseriesGroupRequest>,
-  output: __S(3761, __c235, 1) as any as S.Schema<DnssecE2EDnsTimeseriesGroupResponse>,
+  input: __S(4400, __c275, 0) as any as S.Schema<DnssecE2EDnsTimeseriesGroupRequest>,
+  output: __S(3776, __c236, 0) as any as S.Schema<DnssecE2EDnsTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44082,8 +44082,8 @@ export const domainCategoriesRobotsTxtTop: API.OperationMethod<
   DomainCategoriesRobotsTxtTopError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c274, 0) as any as S.Schema<DomainCategoriesRobotsTxtTopRequest>,
-  output: __S(4385, __c274, 1) as any as S.Schema<DomainCategoriesRobotsTxtTopResponse>,
+  input: __S(4416, __c276, 0) as any as S.Schema<DomainCategoriesRobotsTxtTopRequest>,
+  output: __S(4417, __c276, 1) as any as S.Schema<DomainCategoriesRobotsTxtTopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44100,8 +44100,8 @@ export const downloadDataset: API.OperationMethod<
   DownloadDatasetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c276, 0) as any as S.Schema<DownloadDatasetRequest>,
-  output: __S(4418, __c276, 2) as any as S.Schema<DownloadDatasetResponse>,
+  input: __S(4448, __c278, 0) as any as S.Schema<DownloadDatasetRequest>,
+  output: __S(4450, __c278, 2) as any as S.Schema<DownloadDatasetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44118,8 +44118,8 @@ export const durationAttackLayer3Summary: API.OperationMethod<
   DurationAttackLayer3SummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4432, __c277, 0) as any as S.Schema<DurationAttackLayer3SummaryRequest>,
-  output: __S(4434, __c277, 2) as any as S.Schema<DurationAttackLayer3SummaryResponse>,
+  input: __S(4464, __c279, 0) as any as S.Schema<DurationAttackLayer3SummaryRequest>,
+  output: __S(4466, __c279, 2) as any as S.Schema<DurationAttackLayer3SummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44136,8 +44136,8 @@ export const durationAttackLayer3TimeseriesGroup: API.OperationMethod<
   DurationAttackLayer3TimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4448, __c278, 0) as any as S.Schema<DurationAttackLayer3TimeseriesGroupRequest>,
-  output: __S(4450, __c278, 2) as any as S.Schema<DurationAttackLayer3TimeseriesGroupResponse>,
+  input: __S(4480, __c280, 0) as any as S.Schema<DurationAttackLayer3TimeseriesGroupRequest>,
+  output: __S(4482, __c280, 2) as any as S.Schema<DurationAttackLayer3TimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44154,8 +44154,8 @@ export const ednsAs112Summary: API.OperationMethod<
   EdnsAs112SummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4464, __c279, 0) as any as S.Schema<EdnsAs112SummaryRequest>,
-  output: __S(4177, __c261, 1) as any as S.Schema<EdnsAs112SummaryResponse>,
+  input: __S(4496, __c281, 0) as any as S.Schema<EdnsAs112SummaryRequest>,
+  output: __S(4209, __c263, 1) as any as S.Schema<EdnsAs112SummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44172,8 +44172,8 @@ export const ednsAs112TimeseriesGroup: API.OperationMethod<
   EdnsAs112TimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4496, __c281, 0) as any as S.Schema<EdnsAs112TimeseriesGroupRequest>,
-  output: __S(4209, __c263, 1) as any as S.Schema<EdnsAs112TimeseriesGroupResponse>,
+  input: __S(4528, __c283, 0) as any as S.Schema<EdnsAs112TimeseriesGroupRequest>,
+  output: __S(4241, __c265, 1) as any as S.Schema<EdnsAs112TimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44190,8 +44190,8 @@ export const ednsAs112Top: API.OperationMethod<
   EdnsAs112TopError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4512, __c282, 0) as any as S.Schema<EdnsAs112TopRequest>,
-  output: __S(4256, __c266, 0) as any as S.Schema<EdnsAs112TopResponse>,
+  input: __S(4544, __c284, 0) as any as S.Schema<EdnsAs112TopRequest>,
+  output: __S(4288, __c268, 0) as any as S.Schema<EdnsAs112TopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44208,8 +44208,8 @@ export const encryptedEmailRoutingSummary: API.OperationMethod<
   EncryptedEmailRoutingSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4528, __c283, 0) as any as S.Schema<EncryptedEmailRoutingSummaryRequest>,
-  output: __S(4530, __c283, 2) as any as S.Schema<EncryptedEmailRoutingSummaryResponse>,
+  input: __S(4560, __c285, 0) as any as S.Schema<EncryptedEmailRoutingSummaryRequest>,
+  output: __S(4562, __c285, 2) as any as S.Schema<EncryptedEmailRoutingSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44226,8 +44226,8 @@ export const encryptedEmailRoutingTimeseriesGroup: API.OperationMethod<
   EncryptedEmailRoutingTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4544, __c284, 0) as any as S.Schema<EncryptedEmailRoutingTimeseriesGroupRequest>,
-  output: __S(4546, __c284, 2) as any as S.Schema<EncryptedEmailRoutingTimeseriesGroupResponse>,
+  input: __S(4576, __c286, 0) as any as S.Schema<EncryptedEmailRoutingTimeseriesGroupRequest>,
+  output: __S(4578, __c286, 2) as any as S.Schema<EncryptedEmailRoutingTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44244,8 +44244,8 @@ export const getAnnotationOutage: API.OperationMethod<
   GetAnnotationOutageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4560, __c285, 0) as any as S.Schema<GetAnnotationOutageRequest>,
-  output: __S(4584, __c286, 8) as any as S.Schema<GetAnnotationOutageResponse>,
+  input: __S(4592, __c287, 0) as any as S.Schema<GetAnnotationOutageRequest>,
+  output: __S(4616, __c288, 8) as any as S.Schema<GetAnnotationOutageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44262,8 +44262,8 @@ export const getBgpTopAs: API.OperationMethod<
   GetBgpTopAsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4608, __c288, 0) as any as S.Schema<GetBgpTopAsRequest>,
-  output: __S(4611, __c288, 3) as any as S.Schema<GetBgpTopAsResponse>,
+  input: __S(4640, __c290, 0) as any as S.Schema<GetBgpTopAsRequest>,
+  output: __S(4643, __c290, 3) as any as S.Schema<GetBgpTopAsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44280,8 +44280,8 @@ export const getBot: API.OperationMethod<
   GetBotError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4640, __c290, 0) as any as S.Schema<GetBotRequest>,
-  output: __S(4642, __c290, 2) as any as S.Schema<GetBotResponse>,
+  input: __S(4672, __c292, 0) as any as S.Schema<GetBotRequest>,
+  output: __S(4674, __c292, 2) as any as S.Schema<GetBotResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44298,8 +44298,8 @@ export const getCtAuthority: API.OperationMethod<
   GetCtAuthorityError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4656, __c291, 0) as any as S.Schema<GetCtAuthorityRequest>,
-  output: __S(4660, __c291, 4) as any as S.Schema<GetCtAuthorityResponse>,
+  input: __S(4688, __c293, 0) as any as S.Schema<GetCtAuthorityRequest>,
+  output: __S(4692, __c293, 4) as any as S.Schema<GetCtAuthorityResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44316,8 +44316,8 @@ export const getCtLog: API.OperationMethod<
   GetCtLogError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4672, __c292, 0) as any as S.Schema<GetCtLogRequest>,
-  output: __S(4679, __c292, 7) as any as S.Schema<GetCtLogResponse>,
+  input: __S(4704, __c294, 0) as any as S.Schema<GetCtLogRequest>,
+  output: __S(4711, __c294, 7) as any as S.Schema<GetCtLogResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44334,8 +44334,8 @@ export const getDataset: API.OperationMethod<
   GetDatasetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4688, __c293, 0) as any as S.Schema<GetDatasetRequest>,
-  output: __S(4689, __c293, 1) as any as S.Schema<GetDatasetResponse>,
+  input: __S(4720, __c295, 0) as any as S.Schema<GetDatasetRequest>,
+  output: __S(4721, __c295, 1) as any as S.Schema<GetDatasetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44352,7 +44352,7 @@ export const getEmailSecurityTopTld: API.OperationMethod<
   GetEmailSecurityTopTldError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4720, __c295, 0) as any as S.Schema<GetEmailSecurityTopTldRequest>,
+  input: __S(4752, __c297, 0) as any as S.Schema<GetEmailSecurityTopTldRequest>,
   output: __S(3168, __c198, 0) as any as S.Schema<GetEmailSecurityTopTldResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -44370,7 +44370,7 @@ export const getEmailSecurityTopTldMalicious: API.OperationMethod<
   GetEmailSecurityTopTldMaliciousError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4736, __c296, 0) as any as S.Schema<GetEmailSecurityTopTldMaliciousRequest>,
+  input: __S(4768, __c298, 0) as any as S.Schema<GetEmailSecurityTopTldMaliciousRequest>,
   output: __S(3168, __c198, 0) as any as S.Schema<GetEmailSecurityTopTldMaliciousResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -44388,7 +44388,7 @@ export const getEmailSecurityTopTldSpam: API.OperationMethod<
   GetEmailSecurityTopTldSpamError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4752, __c297, 0) as any as S.Schema<GetEmailSecurityTopTldSpamRequest>,
+  input: __S(4784, __c299, 0) as any as S.Schema<GetEmailSecurityTopTldSpamRequest>,
   output: __S(3168, __c198, 0) as any as S.Schema<GetEmailSecurityTopTldSpamResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -44406,7 +44406,7 @@ export const getEmailSecurityTopTldSpoof: API.OperationMethod<
   GetEmailSecurityTopTldSpoofError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4768, __c298, 0) as any as S.Schema<GetEmailSecurityTopTldSpoofRequest>,
+  input: __S(4800, __c300, 0) as any as S.Schema<GetEmailSecurityTopTldSpoofRequest>,
   output: __S(3168, __c198, 0) as any as S.Schema<GetEmailSecurityTopTldSpoofResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -44424,8 +44424,8 @@ export const getEntity: API.OperationMethod<
   GetEntityError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4784, __c299, 0) as any as S.Schema<GetEntityRequest>,
-  output: __S(4786, __c299, 2) as any as S.Schema<GetEntityResponse>,
+  input: __S(4816, __c301, 0) as any as S.Schema<GetEntityRequest>,
+  output: __S(4818, __c301, 2) as any as S.Schema<GetEntityResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44442,8 +44442,8 @@ export const getEntityAsn: API.OperationMethod<
   GetEntityAsnError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4800, __c300, 0) as any as S.Schema<GetEntityAsnRequest>,
-  output: __S(4802, __c300, 2) as any as S.Schema<GetEntityAsnResponse>,
+  input: __S(4832, __c302, 0) as any as S.Schema<GetEntityAsnRequest>,
+  output: __S(4834, __c302, 2) as any as S.Schema<GetEntityAsnResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44460,8 +44460,8 @@ export const getEntityLocation: API.OperationMethod<
   GetEntityLocationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4832, __c302, 0) as any as S.Schema<GetEntityLocationRequest>,
-  output: __S(4834, __c302, 2) as any as S.Schema<GetEntityLocationResponse>,
+  input: __S(4864, __c304, 0) as any as S.Schema<GetEntityLocationRequest>,
+  output: __S(4866, __c304, 2) as any as S.Schema<GetEntityLocationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44478,8 +44478,8 @@ export const getGeolocation: API.OperationMethod<
   GetGeolocationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4848, __c303, 0) as any as S.Schema<GetGeolocationRequest>,
-  output: __S(4849, __c303, 1) as any as S.Schema<GetGeolocationResponse>,
+  input: __S(4880, __c305, 0) as any as S.Schema<GetGeolocationRequest>,
+  output: __S(4881, __c305, 1) as any as S.Schema<GetGeolocationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44496,8 +44496,8 @@ export const getHttpAs: API.OperationMethod<
   GetHttpAsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4880, __c305, 0) as any as S.Schema<GetHttpAsRequest>,
-  output: __S(5106, __c319, 2) as any as S.Schema<GetHttpAsResponse>,
+  input: __S(4912, __c307, 0) as any as S.Schema<GetHttpAsRequest>,
+  output: __S(5138, __c321, 2) as any as S.Schema<GetHttpAsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44514,8 +44514,8 @@ export const getHttpAsBotClass: API.OperationMethod<
   GetHttpAsBotClassError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4896, __c306, 0) as any as S.Schema<GetHttpAsBotClassRequest>,
-  output: __S(5106, __c319, 2) as any as S.Schema<GetHttpAsBotClassResponse>,
+  input: __S(4928, __c308, 0) as any as S.Schema<GetHttpAsBotClassRequest>,
+  output: __S(5138, __c321, 2) as any as S.Schema<GetHttpAsBotClassResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44532,8 +44532,8 @@ export const getHttpAsBrowserFamily: API.OperationMethod<
   GetHttpAsBrowserFamilyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4928, __c308, 0) as any as S.Schema<GetHttpAsBrowserFamilyRequest>,
-  output: __S(5106, __c319, 2) as any as S.Schema<GetHttpAsBrowserFamilyResponse>,
+  input: __S(4960, __c310, 0) as any as S.Schema<GetHttpAsBrowserFamilyRequest>,
+  output: __S(5138, __c321, 2) as any as S.Schema<GetHttpAsBrowserFamilyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44550,8 +44550,8 @@ export const getHttpAsDeviceType: API.OperationMethod<
   GetHttpAsDeviceTypeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4944, __c309, 0) as any as S.Schema<GetHttpAsDeviceTypeRequest>,
-  output: __S(5106, __c319, 2) as any as S.Schema<GetHttpAsDeviceTypeResponse>,
+  input: __S(4976, __c311, 0) as any as S.Schema<GetHttpAsDeviceTypeRequest>,
+  output: __S(5138, __c321, 2) as any as S.Schema<GetHttpAsDeviceTypeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44568,8 +44568,8 @@ export const getHttpAsHttpMethod: API.OperationMethod<
   GetHttpAsHttpMethodError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4960, __c310, 0) as any as S.Schema<GetHttpAsHttpMethodRequest>,
-  output: __S(5106, __c319, 2) as any as S.Schema<GetHttpAsHttpMethodResponse>,
+  input: __S(4992, __c312, 0) as any as S.Schema<GetHttpAsHttpMethodRequest>,
+  output: __S(5138, __c321, 2) as any as S.Schema<GetHttpAsHttpMethodResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44586,8 +44586,8 @@ export const getHttpAsHttpProtocol: API.OperationMethod<
   GetHttpAsHttpProtocolError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4976, __c311, 0) as any as S.Schema<GetHttpAsHttpProtocolRequest>,
-  output: __S(5106, __c319, 2) as any as S.Schema<GetHttpAsHttpProtocolResponse>,
+  input: __S(5008, __c313, 0) as any as S.Schema<GetHttpAsHttpProtocolRequest>,
+  output: __S(5138, __c321, 2) as any as S.Schema<GetHttpAsHttpProtocolResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44604,8 +44604,8 @@ export const getHttpAsIpVersion: API.OperationMethod<
   GetHttpAsIpVersionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4992, __c312, 0) as any as S.Schema<GetHttpAsIpVersionRequest>,
-  output: __S(5106, __c319, 2) as any as S.Schema<GetHttpAsIpVersionResponse>,
+  input: __S(5024, __c314, 0) as any as S.Schema<GetHttpAsIpVersionRequest>,
+  output: __S(5138, __c321, 2) as any as S.Schema<GetHttpAsIpVersionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44622,8 +44622,8 @@ export const getHttpAsOs: API.OperationMethod<
   GetHttpAsOsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5008, __c313, 0) as any as S.Schema<GetHttpAsOsRequest>,
-  output: __S(5106, __c319, 2) as any as S.Schema<GetHttpAsOsResponse>,
+  input: __S(5040, __c315, 0) as any as S.Schema<GetHttpAsOsRequest>,
+  output: __S(5138, __c321, 2) as any as S.Schema<GetHttpAsOsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44640,8 +44640,8 @@ export const getHttpAsTlsVersion: API.OperationMethod<
   GetHttpAsTlsVersionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5024, __c314, 0) as any as S.Schema<GetHttpAsTlsVersionRequest>,
-  output: __S(5106, __c319, 2) as any as S.Schema<GetHttpAsTlsVersionResponse>,
+  input: __S(5056, __c316, 0) as any as S.Schema<GetHttpAsTlsVersionRequest>,
+  output: __S(5138, __c321, 2) as any as S.Schema<GetHttpAsTlsVersionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44658,8 +44658,8 @@ export const getHttpLocation: API.OperationMethod<
   GetHttpLocationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5040, __c315, 0) as any as S.Schema<GetHttpLocationRequest>,
-  output: __S(4256, __c266, 0) as any as S.Schema<GetHttpLocationResponse>,
+  input: __S(5072, __c317, 0) as any as S.Schema<GetHttpLocationRequest>,
+  output: __S(4288, __c268, 0) as any as S.Schema<GetHttpLocationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44676,8 +44676,8 @@ export const getHttpLocationBotClass: API.OperationMethod<
   GetHttpLocationBotClassError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5056, __c316, 0) as any as S.Schema<GetHttpLocationBotClassRequest>,
-  output: __S(4256, __c266, 0) as any as S.Schema<GetHttpLocationBotClassResponse>,
+  input: __S(5088, __c318, 0) as any as S.Schema<GetHttpLocationBotClassRequest>,
+  output: __S(4288, __c268, 0) as any as S.Schema<GetHttpLocationBotClassResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44694,8 +44694,8 @@ export const getHttpLocationBrowserFamily: API.OperationMethod<
   GetHttpLocationBrowserFamilyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5072, __c317, 0) as any as S.Schema<GetHttpLocationBrowserFamilyRequest>,
-  output: __S(4256, __c266, 0) as any as S.Schema<GetHttpLocationBrowserFamilyResponse>,
+  input: __S(5104, __c319, 0) as any as S.Schema<GetHttpLocationBrowserFamilyRequest>,
+  output: __S(4288, __c268, 0) as any as S.Schema<GetHttpLocationBrowserFamilyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44712,8 +44712,8 @@ export const getHttpLocationDeviceType: API.OperationMethod<
   GetHttpLocationDeviceTypeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5136, __c321, 0) as any as S.Schema<GetHttpLocationDeviceTypeRequest>,
-  output: __S(4256, __c266, 0) as any as S.Schema<GetHttpLocationDeviceTypeResponse>,
+  input: __S(5168, __c323, 0) as any as S.Schema<GetHttpLocationDeviceTypeRequest>,
+  output: __S(4288, __c268, 0) as any as S.Schema<GetHttpLocationDeviceTypeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44730,8 +44730,8 @@ export const getHttpLocationHttpMethod: API.OperationMethod<
   GetHttpLocationHttpMethodError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5152, __c322, 0) as any as S.Schema<GetHttpLocationHttpMethodRequest>,
-  output: __S(4256, __c266, 0) as any as S.Schema<GetHttpLocationHttpMethodResponse>,
+  input: __S(5184, __c324, 0) as any as S.Schema<GetHttpLocationHttpMethodRequest>,
+  output: __S(4288, __c268, 0) as any as S.Schema<GetHttpLocationHttpMethodResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44748,8 +44748,8 @@ export const getHttpLocationHttpProtocol: API.OperationMethod<
   GetHttpLocationHttpProtocolError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5168, __c323, 0) as any as S.Schema<GetHttpLocationHttpProtocolRequest>,
-  output: __S(4256, __c266, 0) as any as S.Schema<GetHttpLocationHttpProtocolResponse>,
+  input: __S(5200, __c325, 0) as any as S.Schema<GetHttpLocationHttpProtocolRequest>,
+  output: __S(4288, __c268, 0) as any as S.Schema<GetHttpLocationHttpProtocolResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44766,8 +44766,8 @@ export const getHttpLocationIpVersion: API.OperationMethod<
   GetHttpLocationIpVersionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5184, __c324, 0) as any as S.Schema<GetHttpLocationIpVersionRequest>,
-  output: __S(4256, __c266, 0) as any as S.Schema<GetHttpLocationIpVersionResponse>,
+  input: __S(5216, __c326, 0) as any as S.Schema<GetHttpLocationIpVersionRequest>,
+  output: __S(4288, __c268, 0) as any as S.Schema<GetHttpLocationIpVersionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44784,8 +44784,8 @@ export const getHttpLocationOs: API.OperationMethod<
   GetHttpLocationOsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5200, __c325, 0) as any as S.Schema<GetHttpLocationOsRequest>,
-  output: __S(4256, __c266, 0) as any as S.Schema<GetHttpLocationOsResponse>,
+  input: __S(5232, __c327, 0) as any as S.Schema<GetHttpLocationOsRequest>,
+  output: __S(4288, __c268, 0) as any as S.Schema<GetHttpLocationOsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44802,8 +44802,8 @@ export const getHttpLocationTlsVersion: API.OperationMethod<
   GetHttpLocationTlsVersionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5216, __c326, 0) as any as S.Schema<GetHttpLocationTlsVersionRequest>,
-  output: __S(4256, __c266, 0) as any as S.Schema<GetHttpLocationTlsVersionResponse>,
+  input: __S(5248, __c328, 0) as any as S.Schema<GetHttpLocationTlsVersionRequest>,
+  output: __S(4288, __c268, 0) as any as S.Schema<GetHttpLocationTlsVersionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44820,8 +44820,8 @@ export const getOrigin: API.OperationMethod<
   GetOriginError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5232, __c327, 0) as any as S.Schema<GetOriginRequest>,
-  output: __S(5233, __c327, 1) as any as S.Schema<GetOriginResponse>,
+  input: __S(5264, __c329, 0) as any as S.Schema<GetOriginRequest>,
+  output: __S(5265, __c329, 1) as any as S.Schema<GetOriginResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44838,8 +44838,8 @@ export const getRankingDomain: API.OperationMethod<
   GetRankingDomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5264, __c329, 0) as any as S.Schema<GetRankingDomainRequest>,
-  output: __S(5268, __c329, 4) as any as S.Schema<GetRankingDomainResponse>,
+  input: __S(5296, __c331, 0) as any as S.Schema<GetRankingDomainRequest>,
+  output: __S(5300, __c331, 4) as any as S.Schema<GetRankingDomainResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44856,8 +44856,8 @@ export const getTld: API.OperationMethod<
   GetTldError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5296, __c331, 0) as any as S.Schema<GetTldRequest>,
-  output: __S(5297, __c331, 1) as any as S.Schema<GetTldResponse>,
+  input: __S(5328, __c333, 0) as any as S.Schema<GetTldRequest>,
+  output: __S(5329, __c333, 1) as any as S.Schema<GetTldResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44874,8 +44874,8 @@ export const getTrafficAnomaly: API.OperationMethod<
   GetTrafficAnomalyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5328, __c333, 0) as any as S.Schema<GetTrafficAnomalyRequest>,
-  output: __S(5331, __c333, 3) as any as S.Schema<GetTrafficAnomalyResponse>,
+  input: __S(5360, __c335, 0) as any as S.Schema<GetTrafficAnomalyRequest>,
+  output: __S(5363, __c335, 3) as any as S.Schema<GetTrafficAnomalyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45235,7 +45235,7 @@ export const ipVersionAs112Top: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(592, __c37, 0) as any as S.Schema<IpVersionAs112TopRequest>,
-  output: __S(4256, __c266, 0) as any as S.Schema<IpVersionAs112TopResponse>,
+  output: __S(4288, __c268, 0) as any as S.Schema<IpVersionAs112TopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45433,7 +45433,7 @@ export const listAnnotations: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(816, __c51, 0) as any as S.Schema<ListAnnotationsRequest>,
-  output: __S(4584, __c286, 8) as any as S.Schema<ListAnnotationsResponse>,
+  output: __S(4616, __c288, 8) as any as S.Schema<ListAnnotationsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45685,7 +45685,7 @@ export const locationsAs112Top: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1072, __c67, 0) as any as S.Schema<LocationsAs112TopRequest>,
-  output: __S(4256, __c266, 0) as any as S.Schema<LocationsAs112TopResponse>,
+  output: __S(4288, __c268, 0) as any as S.Schema<LocationsAs112TopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45703,7 +45703,7 @@ export const locationsDnsTop: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1088, __c68, 0) as any as S.Schema<LocationsDnsTopRequest>,
-  output: __S(4256, __c266, 0) as any as S.Schema<LocationsDnsTopResponse>,
+  output: __S(4288, __c268, 0) as any as S.Schema<LocationsDnsTopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45721,7 +45721,7 @@ export const locationsNetflowTop: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1104, __c69, 0) as any as S.Schema<LocationsNetflowTopRequest>,
-  output: __S(4256, __c266, 0) as any as S.Schema<LocationsNetflowTopResponse>,
+  output: __S(4288, __c268, 0) as any as S.Schema<LocationsNetflowTopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45829,7 +45829,7 @@ export const matchingAnswerDnsSummary: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1232, __c77, 0) as any as S.Schema<MatchingAnswerDnsSummaryRequest>,
-  output: __S(3713, __c232, 1) as any as S.Schema<MatchingAnswerDnsSummaryResponse>,
+  output: __S(3712, __c232, 0) as any as S.Schema<MatchingAnswerDnsSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45847,7 +45847,7 @@ export const matchingAnswerDnsTimeseriesGroup: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1248, __c78, 0) as any as S.Schema<MatchingAnswerDnsTimeseriesGroupRequest>,
-  output: __S(3761, __c235, 1) as any as S.Schema<MatchingAnswerDnsTimeseriesGroupResponse>,
+  output: __S(3776, __c236, 0) as any as S.Schema<MatchingAnswerDnsTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46125,7 +46125,7 @@ export const postQuantumHttpSummary: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1536, __c96, 0) as any as S.Schema<PostQuantumHttpSummaryRequest>,
-  output: __S(4177, __c261, 1) as any as S.Schema<PostQuantumHttpSummaryResponse>,
+  output: __S(4209, __c263, 1) as any as S.Schema<PostQuantumHttpSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46521,7 +46521,7 @@ export const searchGlobal: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2000, __c125, 0) as any as S.Schema<SearchGlobalRequest>,
-  output: __S(2004, __c125, 4) as any as S.Schema<SearchGlobalResponse>,
+  output: __S(2007, __c125, 7) as any as S.Schema<SearchGlobalResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46593,7 +46593,7 @@ export const spfEmailRoutingSummary: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2064, __c129, 0) as any as S.Schema<SpfEmailRoutingSummaryRequest>,
-  output: __S(3793, __c237, 1) as any as S.Schema<SpfEmailRoutingSummaryResponse>,
+  output: __S(3825, __c239, 1) as any as S.Schema<SpfEmailRoutingSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46611,7 +46611,7 @@ export const spfEmailRoutingTimeseriesGroup: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2080, __c130, 0) as any as S.Schema<SpfEmailRoutingTimeseriesGroupRequest>,
-  output: __S(4049, __c253, 1) as any as S.Schema<SpfEmailRoutingTimeseriesGroupResponse>,
+  output: __S(4081, __c255, 1) as any as S.Schema<SpfEmailRoutingTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46629,7 +46629,7 @@ export const spfEmailSecuritySummary: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2096, __c131, 0) as any as S.Schema<SpfEmailSecuritySummaryRequest>,
-  output: __S(3793, __c237, 1) as any as S.Schema<SpfEmailSecuritySummaryResponse>,
+  output: __S(3825, __c239, 1) as any as S.Schema<SpfEmailSecuritySummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46647,7 +46647,7 @@ export const spfEmailSecurityTimeseriesGroup: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2112, __c132, 0) as any as S.Schema<SpfEmailSecurityTimeseriesGroupRequest>,
-  output: __S(4049, __c253, 1) as any as S.Schema<SpfEmailSecurityTimeseriesGroupResponse>,
+  output: __S(4081, __c255, 1) as any as S.Schema<SpfEmailSecurityTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46809,7 +46809,7 @@ export const summaryCt: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2320, __c145, 0) as any as S.Schema<SummaryCtRequest>,
-  output: __S(2322, __c145, 2) as any as S.Schema<SummaryCtResponse>,
+  output: __S(2328, __c145, 8) as any as S.Schema<SummaryCtResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47497,7 +47497,7 @@ export const timeseriesGroupsCt: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3056, __c191, 0) as any as S.Schema<TimeseriesGroupsCtRequest>,
-  output: __S(3058, __c191, 2) as any as S.Schema<TimeseriesGroupsCtResponse>,
+  output: __S(3064, __c191, 8) as any as S.Schema<TimeseriesGroupsCtResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -48144,7 +48144,7 @@ export const verticalAttackLayer7Top: API.OperationMethod<
   VerticalAttackLayer7TopError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3728, __c233, 0) as any as S.Schema<VerticalAttackLayer7TopRequest>,
+  input: __S(3744, __c234, 0) as any as S.Schema<VerticalAttackLayer7TopRequest>,
   output: __S(3168, __c198, 0) as any as S.Schema<VerticalAttackLayer7TopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -48397,7 +48397,7 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          trafficAnomalies: __S(4241, __c265, 1),
+          trafficAnomalies: __S(4273, __c267, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetTrafficAnomalyLocationResponse" });
   }
@@ -48435,7 +48435,7 @@ function __c14(j: number): any {
           dateRange: __S(33, __c2, 1),
           lastUpdated: S.String,
           normalization: S.String,
-          totalTests: __S(3904, __c244, 0),
+          totalTests: __S(3936, __c246, 0),
           units: __S(49, __c3, 1),
         }),
       ).annotate({ identifier: "QualitySpeedHistogramResponseMeta" });
@@ -48959,10 +48959,10 @@ function __c32(j: number): any {
           category: S.String,
           country: S.String,
           countryName: S.String,
-          estimatedUsers: __S(4818, __c301, 2),
+          estimatedUsers: __S(4850, __c303, 2),
           name: S.String,
           orgName: S.String,
-          related: __S(4820, __c301, 4),
+          related: __S(4852, __c303, 4),
           source: S.String,
           website: S.String,
           aka: S.optional(S.NullOr(S.String)),
@@ -49257,7 +49257,7 @@ function __c44(j: number): any {
           format: S.optional(S.String.pipe(T.Query())),
           location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
@@ -49282,7 +49282,7 @@ function __c45(j: number): any {
           format: S.optional(S.String.pipe(T.Query())),
           location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
@@ -49525,11 +49525,11 @@ function __c52(j: number): any {
           maxMsgTs: S.String.pipe(T.Body("max_msg_ts")),
           minHijackTs: S.String.pipe(T.Body("min_hijack_ts")),
           onGoingCount: S.Number.pipe(T.Body("on_going_count")),
-          peerAsns: __S(3904, __c244, 0).pipe(T.Body("peer_asns")),
+          peerAsns: __S(3936, __c246, 0).pipe(T.Body("peer_asns")),
           peerIpCount: S.Number.pipe(T.Body("peer_ip_count")),
           prefixes: __S(16, __c1, 0),
           tags: __S(834, __c52, 2),
-          victimAsns: __S(3904, __c244, 0).pipe(T.Body("victim_asns")),
+          victimAsns: __S(3936, __c246, 0).pipe(T.Body("victim_asns")),
           victimCountries: __S(16, __c1, 0).pipe(T.Body("victim_countries")),
         }),
       ).annotate({ identifier: "BgpHijacksEventsListResponseEventsItem" });
@@ -49589,7 +49589,7 @@ function __c54(j: number): any {
           finished: S.Boolean,
           leakAsn: S.Number.pipe(T.Body("leak_asn")),
           leakCount: S.Number.pipe(T.Body("leak_count")),
-          leakSeg: __S(3904, __c244, 0).pipe(T.Body("leak_seg")),
+          leakSeg: __S(3936, __c246, 0).pipe(T.Body("leak_seg")),
           leakType: S.Number.pipe(T.Body("leak_type")),
           maxTs: S.String.pipe(T.Body("max_ts")),
           minTs: S.String.pipe(T.Body("min_ts")),
@@ -49623,14 +49623,14 @@ function __c55(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListBgpRoutesPathsRequest" });
     case 1:
-      return S.Record(S.String, __S(3856, __c241, 0));
+      return S.Record(S.String, __S(3888, __c243, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           collectors: __S(16, __c1, 0),
           pathsCount: S.Number,
           peersCount: S.Number,
-          segment: __S(3904, __c244, 0),
+          segment: __S(3936, __c246, 0),
         }),
       ).annotate({ identifier: "ListBgpRoutesPathsResponsePathsItem" });
     case 3:
@@ -49935,7 +49935,7 @@ function __c63(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListGeolocationsRequest" });
     case 1:
-      return S.Array(__S(4866, __c304, 2));
+      return S.Array(__S(4898, __c306, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -49957,7 +49957,7 @@ function __c64(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListOriginsRequest" });
     case 1:
-      return S.Array(__S(5250, __c328, 2));
+      return S.Array(__S(5282, __c330, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -49982,7 +49982,7 @@ function __c65(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListTldsRequest" });
     case 1:
-      return S.Array(__S(5312, __c332, 0));
+      return S.Array(__S(5344, __c334, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -50008,7 +50008,7 @@ function __c66(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          annotations: __S(4241, __c265, 1),
+          annotations: __S(4273, __c267, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "LocationsAnnotationOutageResponse" });
   }
@@ -50039,22 +50039,22 @@ function __c68(j: number): any {
         S.Struct({
           asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          cacheHit: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          cacheHit: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           dnssec: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           dnssecAware: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dnssecE2e: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          dnssecE2e: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           domain: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          matchingAnswer: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          matchingAnswer: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
@@ -50329,7 +50329,7 @@ function __c77(j: number): any {
           format: S.optional(S.String.pipe(T.Query())),
           location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
@@ -50354,7 +50354,7 @@ function __c78(j: number): any {
           format: S.optional(S.String.pipe(T.Query())),
           location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
@@ -50999,7 +50999,7 @@ function __c99(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(4624, __c289, 0),
+          meta: __S(4656, __c291, 0),
           top_0: __S(1586, __c99, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PrefixesBgpTopResponse" });
@@ -51214,7 +51214,7 @@ function __c107(j: number): any {
           format: S.optional(S.String.pipe(T.Query())),
           location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
@@ -51238,7 +51238,7 @@ function __c108(j: number): any {
           format: S.optional(S.String.pipe(T.Query())),
           location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
@@ -51352,7 +51352,7 @@ function __c113(j: number): any {
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
           location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
@@ -51377,7 +51377,7 @@ function __c114(j: number): any {
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
           location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
@@ -51452,7 +51452,7 @@ function __c115(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          asPath: __S(3904, __c244, 0).pipe(T.Body("as_path")),
+          asPath: __S(3936, __c246, 0).pipe(T.Body("as_path")),
           collector: S.String,
           communities: __S(16, __c1, 0),
           prefix: S.String,
@@ -51519,7 +51519,7 @@ function __c117(j: number): any {
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
           location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
@@ -51544,7 +51544,7 @@ function __c118(j: number): any {
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
           location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
@@ -51618,7 +51618,7 @@ function __c121(j: number): any {
           format: S.optional(S.String.pipe(T.Query())),
           location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
@@ -51662,7 +51662,7 @@ function __c122(j: number): any {
           format: S.optional(S.String.pipe(T.Query())),
           location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
@@ -51759,27 +51759,48 @@ function __c125(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SearchGlobalRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["aka", "asn", "category", "country", "name"],
-          ["geoId", "name", "parent"],
-        ]),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          aka: S.String,
+          asn: S.Number,
+          category: S.String,
+          country: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "SearchGlobalResponseSearchItemEntityCase0" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           code: S.String,
           name: S.String,
           type: S.String,
-          entity: S.optional(S.NullOr(__S(2001, __c125, 1))),
         }),
-      ).annotate({ identifier: "SearchGlobalResponseSearchItem" });
+      ).annotate({ identifier: "SearchGlobalResponseSearchItemEntityCase1Parent" });
     case 3:
-      return S.Array(__S(2002, __c125, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
-          search: __S(2003, __c125, 3),
+          geoId: S.String,
+          name: S.String,
+          parent: __S(2002, __c125, 2),
+        }),
+      ).annotate({ identifier: "SearchGlobalResponseSearchItemEntityCase1" });
+    case 4:
+      return S.Union([__S(2001, __c125, 1), __S(2003, __c125, 3)]);
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String,
+          name: S.String,
+          type: S.String,
+          entity: S.optional(S.NullOr(__S(2004, __c125, 4))),
+        }),
+      ).annotate({ identifier: "SearchGlobalResponseSearchItem" });
+    case 6:
+      return S.Array(__S(2005, __c125, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          search: __S(2006, __c125, 6),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SearchGlobalResponse" });
   }
@@ -51802,7 +51823,7 @@ function __c126(j: number): any {
       return S.suspend(() =>
         S.Struct({
           customerAsn: S.Number,
-          providers: __S(3904, __c244, 0),
+          providers: __S(3936, __c246, 0),
         }),
       ).annotate({ identifier: "BgpRpkiAspaSnapshotResponseAspaObjectsItem" });
     case 2:
@@ -51818,7 +51839,7 @@ function __c126(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          asnInfo: __S(3872, __c242, 0),
+          asnInfo: __S(3904, __c244, 0),
           aspaObjects: __S(2018, __c126, 2),
           meta: __S(2019, __c126, 3),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -52215,7 +52236,7 @@ function __c140(j: number): any {
       return S.suspend(() =>
         S.Struct({
           date: S.String,
-          domainCategories: __S(4401, __c275, 1),
+          domainCategories: __S(4433, __c277, 1),
           lastUpdated: S.String,
           normalization: S.String,
           successfulDomains: S.Number,
@@ -52356,8 +52377,8 @@ function __c145(j: number): any {
           entryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           expirationStatus: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          hasIps: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
-          hasWildcards: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          hasIps: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
+          hasWildcards: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
           log: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           logApi: S.optional(__S(80, __c5, 0).pipe(T.Query())),
@@ -52367,37 +52388,77 @@ function __c145(j: number): any {
           publicKeyAlgorithm: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           signatureAlgorithm: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          uniqueEntries: S.optional(__S(5120, __c320, 0).pipe(T.Query(), T.StringEncoded())),
+          uniqueEntries: S.optional(__S(5152, __c322, 0).pipe(T.Query(), T.StringEncoded())),
           validationLevel: S.optional(__S(80, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/ct/summary/{dimension}", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SummaryCtRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [],
-          ["rfc6962", "static"],
-          [
-            "gt_121d",
-            "gt_16d_lte_31d",
-            "gt_31d_lte_91d",
-            "gt_3d_lte_16d",
-            "gt_91d_lte_121d",
-            "lte_3d",
-          ],
-          ["cERTIFICATE", "pRECERTIFICATE"],
-          ["eXPIRED", "vALID"],
-          ["nEGATIVE", "pOSITIVE"],
-          ["dSA", "eCDSA", "rSA"],
-          ["domain", "extended", "organization", "unknown"],
-        ]),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          rfc6962: S.String,
+          static: S.String,
+        }),
+      ).annotate({ identifier: "CtSummaryResponseSummary0Case1" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          gt_121d: S.String,
+          gt_16d_lte_31d: S.String,
+          gt_31d_lte_91d: S.String,
+          gt_3d_lte_16d: S.String,
+          gt_91d_lte_121d: S.String,
+          lte_3d: S.String,
+        }),
+      ).annotate({ identifier: "CtSummaryResponseSummary0Case2" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          cERTIFICATE: S.String.pipe(T.Body("CERTIFICATE")),
+          pRECERTIFICATE: S.String.pipe(T.Body("PRECERTIFICATE")),
+        }),
+      ).annotate({ identifier: "CtSummaryResponseSummary0Case3" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          eXPIRED: S.String.pipe(T.Body("EXPIRED")),
+          vALID: S.String.pipe(T.Body("VALID")),
+        }),
+      ).annotate({ identifier: "CtSummaryResponseSummary0Case4" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          dSA: S.String.pipe(T.Body("DSA")),
+          eCDSA: S.String.pipe(T.Body("ECDSA")),
+          rSA: S.String.pipe(T.Body("RSA")),
+        }),
+      ).annotate({ identifier: "CtSummaryResponseSummary0Case6" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.String,
+          extended: S.String,
+          organization: S.String,
+          unknown: S.String,
+        }),
+      ).annotate({ identifier: "CtSummaryResponseSummary0Case7" });
+    case 7:
+      return S.Union([
+        __S(96, __c6, 0),
+        __S(2321, __c145, 1),
+        __S(2322, __c145, 2),
+        __S(2323, __c145, 3),
+        __S(2324, __c145, 4),
+        __S(3728, __c233, 0),
+        __S(2325, __c145, 5),
+        __S(2326, __c145, 6),
+      ]);
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
           meta: __S(128, __c8, 0),
-          summary_0: __S(2321, __c145, 1),
+          summary_0: __S(2327, __c145, 7),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SummaryCtResponse" });
   }
@@ -52697,21 +52758,21 @@ function __c156(j: number): any {
           dimension: S.String.pipe(T.Label()),
           asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          cacheHit: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          cacheHit: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           dnssec: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           dnssecAware: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dnssecE2e: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          dnssecE2e: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
           location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          matchingAnswer: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          matchingAnswer: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
@@ -53455,7 +53516,7 @@ function __c182(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(3888, __c243, 0),
+          meta: __S(3920, __c245, 0),
           serie_0: __S(2832, __c177, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "TimeseriesBgpRpkiAspaResponse" });
@@ -53519,8 +53580,8 @@ function __c185(j: number): any {
           entryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           expirationStatus: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          hasIps: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
-          hasWildcards: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          hasIps: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
+          hasWildcards: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           log: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           logApi: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           logOperator: S.optional(__S(16, __c1, 0).pipe(T.Query())),
@@ -53528,7 +53589,7 @@ function __c185(j: number): any {
           publicKeyAlgorithm: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           signatureAlgorithm: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          uniqueEntries: S.optional(__S(5120, __c320, 0).pipe(T.Query(), T.StringEncoded())),
+          uniqueEntries: S.optional(__S(5152, __c322, 0).pipe(T.Query(), T.StringEncoded())),
           validationLevel: S.optional(__S(80, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/ct/timeseries", code: 200 }))
@@ -53579,20 +53640,20 @@ function __c187(j: number): any {
           aggInterval: S.optional(S.String.pipe(T.Query())),
           asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          cacheHit: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          cacheHit: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           dnssec: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           dnssecAware: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dnssecE2e: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          dnssecE2e: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          matchingAnswer: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          matchingAnswer: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
@@ -53717,8 +53778,8 @@ function __c191(j: number): any {
           entryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           expirationStatus: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          hasIps: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
-          hasWildcards: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          hasIps: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
+          hasWildcards: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
           log: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           logApi: S.optional(__S(80, __c5, 0).pipe(T.Query())),
@@ -53728,7 +53789,7 @@ function __c191(j: number): any {
           publicKeyAlgorithm: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           signatureAlgorithm: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          uniqueEntries: S.optional(__S(5120, __c320, 0).pipe(T.Query(), T.StringEncoded())),
+          uniqueEntries: S.optional(__S(5152, __c322, 0).pipe(T.Query(), T.StringEncoded())),
           validationLevel: S.optional(__S(80, __c5, 0).pipe(T.Query())),
         })
           .pipe(
@@ -53737,30 +53798,70 @@ function __c191(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "TimeseriesGroupsCtRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["timestamps"],
-          ["rfc6962", "static"],
-          [
-            "gt_121d",
-            "gt_16d_lte_31d",
-            "gt_31d_lte_91d",
-            "gt_3d_lte_16d",
-            "gt_91d_lte_121d",
-            "lte_3d",
-          ],
-          ["cERTIFICATE", "pRECERTIFICATE"],
-          ["eXPIRED", "vALID"],
-          ["nEGATIVE", "pOSITIVE"],
-          ["dSA", "eCDSA", "rSA"],
-          ["domain", "extended", "organization", "unknown"],
-        ]),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          rfc6962: __S(16, __c1, 0),
+          static: __S(16, __c1, 0),
+        }),
+      ).annotate({ identifier: "CtTimeseriesGroupsResponseSerie0Case1" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          gt_121d: __S(16, __c1, 0),
+          gt_16d_lte_31d: __S(16, __c1, 0),
+          gt_31d_lte_91d: __S(16, __c1, 0),
+          gt_3d_lte_16d: __S(16, __c1, 0),
+          gt_91d_lte_121d: __S(16, __c1, 0),
+          lte_3d: __S(16, __c1, 0),
+        }),
+      ).annotate({ identifier: "CtTimeseriesGroupsResponseSerie0Case2" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          cERTIFICATE: __S(16, __c1, 0).pipe(T.Body("CERTIFICATE")),
+          pRECERTIFICATE: __S(16, __c1, 0).pipe(T.Body("PRECERTIFICATE")),
+        }),
+      ).annotate({ identifier: "CtTimeseriesGroupsResponseSerie0Case3" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          eXPIRED: __S(16, __c1, 0).pipe(T.Body("EXPIRED")),
+          vALID: __S(16, __c1, 0).pipe(T.Body("VALID")),
+        }),
+      ).annotate({ identifier: "CtTimeseriesGroupsResponseSerie0Case4" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          dSA: __S(16, __c1, 0).pipe(T.Body("DSA")),
+          eCDSA: __S(16, __c1, 0).pipe(T.Body("ECDSA")),
+          rSA: __S(16, __c1, 0).pipe(T.Body("RSA")),
+        }),
+      ).annotate({ identifier: "CtTimeseriesGroupsResponseSerie0Case6" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          domain: __S(16, __c1, 0),
+          extended: __S(16, __c1, 0),
+          organization: __S(16, __c1, 0),
+          unknown: __S(16, __c1, 0),
+        }),
+      ).annotate({ identifier: "CtTimeseriesGroupsResponseSerie0Case7" });
+    case 7:
+      return S.Union([
+        __S(2176, __c136, 0),
+        __S(3057, __c191, 1),
+        __S(3058, __c191, 2),
+        __S(3059, __c191, 3),
+        __S(3060, __c191, 4),
+        __S(3792, __c237, 0),
+        __S(3061, __c191, 5),
+        __S(3062, __c191, 6),
+      ]);
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
           meta: __S(176, __c11, 0),
-          serie_0: __S(3057, __c191, 1),
+          serie_0: __S(3063, __c191, 7),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "TimeseriesGroupsCtResponse" });
   }
@@ -54099,21 +54200,21 @@ function __c204(j: number): any {
           aggInterval: S.optional(S.String.pipe(T.Query())),
           asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          cacheHit: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          cacheHit: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           dnssec: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           dnssecAware: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dnssecE2e: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          dnssecE2e: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
           location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          matchingAnswer: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          matchingAnswer: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           normalization: S.optional(S.String.pipe(T.Query())),
           protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
@@ -54610,7 +54711,7 @@ function __c218(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          categories: __S(5281, __c330, 1),
+          categories: __S(5313, __c332, 1),
           domain: S.String,
           rank: S.Number,
           pctRankChange: S.optional(S.NullOr(S.Number)),
@@ -54976,7 +55077,7 @@ function __c231(j: number): any {
           format: S.optional(S.String.pipe(T.Query())),
           location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
@@ -54992,20 +55093,24 @@ function __c232(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          nEGATIVE: S.String.pipe(T.Body("NEGATIVE")),
-          pOSITIVE: S.String.pipe(T.Body("POSITIVE")),
-        }),
-      ).annotate({ identifier: "DnsSummaryCacheHitResponseSummary0" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           meta: __S(128, __c8, 0),
-          summary_0: __S(3712, __c232, 0),
+          summary_0: __S(3728, __c233, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CacheHitDnsSummaryResponse" });
   }
 }
 function __c233(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          nEGATIVE: S.String.pipe(T.Body("NEGATIVE")),
+          pOSITIVE: S.String.pipe(T.Body("POSITIVE")),
+        }),
+      ).annotate({ identifier: "DnsSummaryCacheHitResponseSummary0" });
+  }
+}
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55029,7 +55134,7 @@ function __c233(j: number): any {
       ).annotate({ identifier: "VerticalAttackLayer7TopRequest" });
   }
 }
-function __c234(j: number): any {
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55043,7 +55148,7 @@ function __c234(j: number): any {
           format: S.optional(S.String.pipe(T.Query())),
           location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
@@ -55054,7 +55159,18 @@ function __c234(j: number): any {
       ).annotate({ identifier: "CacheHitDnsTimeseriesGroupRequest" });
   }
 }
-function __c235(j: number): any {
+function __c236(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          meta: __S(176, __c11, 0),
+          serie_0: __S(3792, __c237, 0),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CacheHitDnsTimeseriesGroupResponse" });
+  }
+}
+function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55063,16 +55179,9 @@ function __c235(j: number): any {
           pOSITIVE: __S(16, __c1, 0).pipe(T.Body("POSITIVE")),
         }),
       ).annotate({ identifier: "DnsTimeseriesGroupsCacheHitResponseSerie0" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          meta: __S(176, __c11, 0),
-          serie_0: __S(3760, __c235, 0),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CacheHitDnsTimeseriesGroupResponse" });
   }
 }
-function __c236(j: number): any {
+function __c238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55093,7 +55202,7 @@ function __c236(j: number): any {
       ).annotate({ identifier: "ArcEmailRoutingSummaryRequest" });
   }
 }
-function __c237(j: number): any {
+function __c239(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55107,12 +55216,12 @@ function __c237(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(128, __c8, 0),
-          summary_0: __S(3792, __c237, 0),
+          summary_0: __S(3824, __c239, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ArcEmailRoutingSummaryResponse" });
   }
 }
-function __c238(j: number): any {
+function __c240(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55138,16 +55247,16 @@ function __c238(j: number): any {
         }),
       ).annotate({ identifier: "RankingInternetServicesCategoriesResponseCategories0Item" });
     case 2:
-      return S.Array(__S(3809, __c238, 1));
+      return S.Array(__S(3841, __c240, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          categories_0: __S(3810, __c238, 2),
+          categories_0: __S(3842, __c240, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CategoriesRankingInternetServiceResponse" });
   }
 }
-function __c239(j: number): any {
+function __c241(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55173,17 +55282,17 @@ function __c239(j: number): any {
         }),
       ).annotate({ identifier: "VerifiedBotsTopCategoriesResponseTop0Item" });
     case 2:
-      return S.Array(__S(3825, __c239, 1));
+      return S.Array(__S(3857, __c241, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           meta: __S(128, __c8, 0),
-          top_0: __S(3826, __c239, 2),
+          top_0: __S(3858, __c241, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CategoriesVerifiedBotTopResponse" });
   }
 }
-function __c240(j: number): any {
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55201,37 +55310,37 @@ function __c240(j: number): any {
       return S.suspend(() =>
         S.Struct({
           customerAsn: S.Number,
-          providers: __S(3904, __c244, 0),
+          providers: __S(3936, __c246, 0),
           type: S.String,
         }),
       ).annotate({ identifier: "BgpRpkiAspaChangesResponseChangesItemEntriesItem" });
     case 2:
-      return S.Array(__S(3841, __c240, 1));
+      return S.Array(__S(3873, __c242, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           customersAdded: S.Number,
           customersRemoved: S.Number,
           date: S.String,
-          entries: __S(3842, __c240, 2),
+          entries: __S(3874, __c242, 2),
           providersAdded: S.Number,
           providersRemoved: S.Number,
           totalCount: S.Number,
         }),
       ).annotate({ identifier: "BgpRpkiAspaChangesResponseChangesItem" });
     case 4:
-      return S.Array(__S(3843, __c240, 3));
+      return S.Array(__S(3875, __c242, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          asnInfo: __S(3872, __c242, 0),
-          changes: __S(3844, __c240, 4),
-          meta: __S(3888, __c243, 0),
+          asnInfo: __S(3904, __c244, 0),
+          changes: __S(3876, __c242, 4),
+          meta: __S(3920, __c245, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ChangesBgpRpkiAspaResponse" });
   }
 }
-function __c241(j: number): any {
+function __c243(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55243,17 +55352,17 @@ function __c241(j: number): any {
       ).annotate({ identifier: "BgpRpkiAspaChangesResponseAsnInfo13335" });
   }
 }
-function __c242(j: number): any {
+function __c244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          "13335": __S(3856, __c241, 0),
+          "13335": __S(3888, __c243, 0),
         }),
       ).annotate({ identifier: "BgpRpkiAspaChangesResponseAsnInfo" });
   }
 }
-function __c243(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55264,13 +55373,13 @@ function __c243(j: number): any {
       ).annotate({ identifier: "BgpRpkiAspaChangesResponseMeta" });
   }
 }
-function __c244(j: number): any {
+function __c246(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c245(j: number): any {
+function __c247(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55302,12 +55411,12 @@ function __c245(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(128, __c8, 0),
-          summary_0: __S(3921, __c245, 1),
+          summary_0: __S(3953, __c247, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CompromisedLeakedCredentialSummaryResponse" });
   }
 }
-function __c246(j: number): any {
+function __c248(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55341,12 +55450,12 @@ function __c246(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(176, __c11, 0),
-          serie_0: __S(3937, __c246, 1),
+          serie_0: __S(3969, __c248, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CompromisedLeakedCredentialTimeseriesGroupResponse" });
   }
 }
-function __c247(j: number): any {
+function __c249(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55383,12 +55492,12 @@ function __c247(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(128, __c8, 0),
-          summary_0: __S(3953, __c247, 1),
+          summary_0: __S(3985, __c249, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeviceTypeHttpSummaryResponse" });
   }
 }
-function __c248(j: number): any {
+function __c250(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55429,12 +55538,12 @@ function __c248(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(176, __c11, 0),
-          serie_0: __S(3969, __c248, 1),
+          serie_0: __S(4001, __c250, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeviceTypeHttpTimeseriesGroupResponse" });
   }
 }
-function __c249(j: number): any {
+function __c251(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55466,17 +55575,17 @@ function __c249(j: number): any {
         }),
       ).annotate({ identifier: "RobotsTxtTopUserAgentsDirectiveResponseTop0Item" });
     case 2:
-      return S.Array(__S(3985, __c249, 1));
+      return S.Array(__S(4017, __c251, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           meta: __S(128, __c8, 0),
-          top_0: __S(3986, __c249, 2),
+          top_0: __S(4018, __c251, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DirectiveRobotsTxtTopUserAgentResponse" });
   }
 }
-function __c250(j: number): any {
+function __c252(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55497,7 +55606,7 @@ function __c250(j: number): any {
       ).annotate({ identifier: "DkimEmailRoutingSummaryRequest" });
   }
 }
-function __c251(j: number): any {
+function __c253(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55525,7 +55634,7 @@ function __c251(j: number): any {
       ).annotate({ identifier: "DkimEmailRoutingTimeseriesGroupRequest" });
   }
 }
-function __c252(j: number): any {
+function __c254(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55549,7 +55658,7 @@ function __c252(j: number): any {
       ).annotate({ identifier: "ArcEmailRoutingTimeseriesGroupRequest" });
   }
 }
-function __c253(j: number): any {
+function __c255(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55563,12 +55672,12 @@ function __c253(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(176, __c11, 0),
-          serie_0: __S(4048, __c253, 0),
+          serie_0: __S(4080, __c255, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ArcEmailRoutingTimeseriesGroupResponse" });
   }
 }
-function __c254(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55588,7 +55697,7 @@ function __c254(j: number): any {
       ).annotate({ identifier: "DkimEmailSecuritySummaryRequest" });
   }
 }
-function __c255(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55615,7 +55724,7 @@ function __c255(j: number): any {
       ).annotate({ identifier: "DkimEmailSecurityTimeseriesGroupRequest" });
   }
 }
-function __c256(j: number): any {
+function __c258(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55636,7 +55745,7 @@ function __c256(j: number): any {
       ).annotate({ identifier: "DmarcEmailRoutingSummaryRequest" });
   }
 }
-function __c257(j: number): any {
+function __c259(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55664,7 +55773,7 @@ function __c257(j: number): any {
       ).annotate({ identifier: "DmarcEmailRoutingTimeseriesGroupRequest" });
   }
 }
-function __c258(j: number): any {
+function __c260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55684,7 +55793,7 @@ function __c258(j: number): any {
       ).annotate({ identifier: "DmarcEmailSecuritySummaryRequest" });
   }
 }
-function __c259(j: number): any {
+function __c261(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55711,7 +55820,7 @@ function __c259(j: number): any {
       ).annotate({ identifier: "DmarcEmailSecurityTimeseriesGroupRequest" });
   }
 }
-function __c260(j: number): any {
+function __c262(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55732,7 +55841,7 @@ function __c260(j: number): any {
       ).annotate({ identifier: "DnssecAs112SummaryRequest" });
   }
 }
-function __c261(j: number): any {
+function __c263(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55745,12 +55854,12 @@ function __c261(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(128, __c8, 0),
-          summary_0: __S(4176, __c261, 0),
+          summary_0: __S(4208, __c263, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DnssecAs112SummaryResponse" });
   }
 }
-function __c262(j: number): any {
+function __c264(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55772,7 +55881,7 @@ function __c262(j: number): any {
       ).annotate({ identifier: "DnssecAs112TimeseriesGroupRequest" });
   }
 }
-function __c263(j: number): any {
+function __c265(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55785,12 +55894,12 @@ function __c263(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(176, __c11, 0),
-          serie_0: __S(4208, __c263, 0),
+          serie_0: __S(4240, __c265, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DnssecAs112TimeseriesGroupResponse" });
   }
 }
-function __c264(j: number): any {
+function __c266(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55812,7 +55921,7 @@ function __c264(j: number): any {
       ).annotate({ identifier: "DnssecAs112TopRequest" });
   }
 }
-function __c265(j: number): any {
+function __c267(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55823,21 +55932,21 @@ function __c265(j: number): any {
         }),
       ).annotate({ identifier: "As112TopDnssecResponseTop0Item" });
     case 1:
-      return S.Array(__S(4240, __c265, 0));
+      return S.Array(__S(4272, __c267, 0));
   }
 }
-function __c266(j: number): any {
+function __c268(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           meta: __S(128, __c8, 0),
-          top_0: __S(4241, __c265, 1),
+          top_0: __S(4273, __c267, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DnssecAs112TopResponse" });
   }
 }
-function __c267(j: number): any {
+function __c269(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55850,7 +55959,7 @@ function __c267(j: number): any {
           format: S.optional(S.String.pipe(T.Query())),
           location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
@@ -55861,7 +55970,7 @@ function __c267(j: number): any {
       ).annotate({ identifier: "DnssecAwareDnsSummaryRequest" });
   }
 }
-function __c268(j: number): any {
+function __c270(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55881,7 +55990,7 @@ function __c268(j: number): any {
       ).annotate({ identifier: "ArcEmailSecuritySummaryRequest" });
   }
 }
-function __c269(j: number): any {
+function __c271(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55895,7 +56004,7 @@ function __c269(j: number): any {
           format: S.optional(S.String.pipe(T.Query())),
           location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
@@ -55908,7 +56017,7 @@ function __c269(j: number): any {
       ).annotate({ identifier: "DnssecAwareDnsTimeseriesGroupRequest" });
   }
 }
-function __c270(j: number): any {
+function __c272(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55921,7 +56030,7 @@ function __c270(j: number): any {
           format: S.optional(S.String.pipe(T.Query())),
           location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
@@ -55943,12 +56052,12 @@ function __c270(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(128, __c8, 0),
-          summary_0: __S(4321, __c270, 1),
+          summary_0: __S(4353, __c272, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DnssecDnsSummaryResponse" });
   }
 }
-function __c271(j: number): any {
+function __c273(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55962,7 +56071,7 @@ function __c271(j: number): any {
           format: S.optional(S.String.pipe(T.Query())),
           location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
@@ -55984,12 +56093,12 @@ function __c271(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(176, __c11, 0),
-          serie_0: __S(4337, __c271, 1),
+          serie_0: __S(4369, __c273, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DnssecDnsTimeseriesGroupResponse" });
   }
 }
-function __c272(j: number): any {
+function __c274(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56002,7 +56111,7 @@ function __c272(j: number): any {
           format: S.optional(S.String.pipe(T.Query())),
           location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
@@ -56013,7 +56122,7 @@ function __c272(j: number): any {
       ).annotate({ identifier: "DnssecE2EDnsSummaryRequest" });
   }
 }
-function __c273(j: number): any {
+function __c275(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56027,7 +56136,7 @@ function __c273(j: number): any {
           format: S.optional(S.String.pipe(T.Query())),
           location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
@@ -56040,7 +56149,7 @@ function __c273(j: number): any {
       ).annotate({ identifier: "DnssecE2EDnsTimeseriesGroupRequest" });
   }
 }
-function __c274(j: number): any {
+function __c276(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56060,12 +56169,12 @@ function __c274(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(128, __c8, 0),
-          top_0: __S(4401, __c275, 1),
+          top_0: __S(4433, __c277, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DomainCategoriesRobotsTxtTopResponse" });
   }
 }
-function __c275(j: number): any {
+function __c277(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56075,10 +56184,10 @@ function __c275(j: number): any {
         }),
       ).annotate({ identifier: "RobotsTxtTopDomainCategoriesResponseTop0Item" });
     case 1:
-      return S.Array(__S(4400, __c275, 0));
+      return S.Array(__S(4432, __c277, 0));
   }
 }
-function __c276(j: number): any {
+function __c278(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56098,12 +56207,12 @@ function __c276(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          dataset: __S(4417, __c276, 1),
+          dataset: __S(4449, __c278, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DownloadDatasetResponse" });
   }
 }
-function __c277(j: number): any {
+function __c279(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56137,12 +56246,12 @@ function __c277(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(128, __c8, 0),
-          summary_0: __S(4433, __c277, 1),
+          summary_0: __S(4465, __c279, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DurationAttackLayer3SummaryResponse" });
   }
 }
-function __c278(j: number): any {
+function __c280(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56185,12 +56294,12 @@ function __c278(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(176, __c11, 0),
-          serie_0: __S(4449, __c278, 1),
+          serie_0: __S(4481, __c280, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DurationAttackLayer3TimeseriesGroupResponse" });
   }
 }
-function __c279(j: number): any {
+function __c281(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56211,7 +56320,7 @@ function __c279(j: number): any {
       ).annotate({ identifier: "EdnsAs112SummaryRequest" });
   }
 }
-function __c280(j: number): any {
+function __c282(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56238,7 +56347,7 @@ function __c280(j: number): any {
       ).annotate({ identifier: "ArcEmailSecurityTimeseriesGroupRequest" });
   }
 }
-function __c281(j: number): any {
+function __c283(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56260,7 +56369,7 @@ function __c281(j: number): any {
       ).annotate({ identifier: "EdnsAs112TimeseriesGroupRequest" });
   }
 }
-function __c282(j: number): any {
+function __c284(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56280,7 +56389,7 @@ function __c282(j: number): any {
       ).annotate({ identifier: "EdnsAs112TopRequest" });
   }
 }
-function __c283(j: number): any {
+function __c285(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56310,12 +56419,12 @@ function __c283(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(128, __c8, 0),
-          summary_0: __S(4529, __c283, 1),
+          summary_0: __S(4561, __c285, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EncryptedEmailRoutingSummaryResponse" });
   }
 }
-function __c284(j: number): any {
+function __c286(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56352,12 +56461,12 @@ function __c284(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(176, __c11, 0),
-          serie_0: __S(4545, __c284, 1),
+          serie_0: __S(4577, __c286, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EncryptedEmailRoutingTimeseriesGroupResponse" });
   }
 }
-function __c285(j: number): any {
+function __c287(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56387,10 +56496,10 @@ function __c285(j: number): any {
       ).annotate({ identifier: "GetAnnotationOutageRequest" });
   }
 }
-function __c286(j: number): any {
+function __c288(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(4593, __c287, 1));
+      return S.Array(__S(4625, __c289, 1));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -56401,11 +56510,11 @@ function __c286(j: number): any {
         }),
       ).annotate({ identifier: "AnnotationsOutagesGetResponseAnnotationsItemEntitiesItem" });
     case 2:
-      return S.Array(__S(4577, __c286, 1));
+      return S.Array(__S(4609, __c288, 1));
     case 3:
-      return S.Array(__S(4592, __c287, 0));
+      return S.Array(__S(4624, __c289, 0));
     case 4:
-      return S.Array(__S(4594, __c287, 2));
+      return S.Array(__S(4626, __c289, 2));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -56417,36 +56526,36 @@ function __c286(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          asns: __S(3904, __c244, 0),
-          asnsDetails: __S(4576, __c286, 0),
+          asns: __S(3936, __c246, 0),
+          asnsDetails: __S(4608, __c288, 0),
           dataSource: S.String,
           description: S.String,
           endDate: S.String,
-          entities: __S(4578, __c286, 2),
+          entities: __S(4610, __c288, 2),
           eventType: S.String,
           geoIds: __S(16, __c1, 0),
           linkedUrl: S.String,
           locations: __S(16, __c1, 0),
-          locationsDetails: __S(4579, __c286, 3),
+          locationsDetails: __S(4611, __c288, 3),
           origins: __S(16, __c1, 0),
-          originsDetails: __S(4580, __c286, 4),
-          outage: __S(4581, __c286, 5),
+          originsDetails: __S(4612, __c288, 4),
+          outage: __S(4613, __c288, 5),
           scope: S.String,
           startDate: S.String,
           tags: __S(16, __c1, 0),
         }),
       ).annotate({ identifier: "AnnotationsOutagesGetResponseAnnotationsItem" });
     case 7:
-      return S.Array(__S(4582, __c286, 6));
+      return S.Array(__S(4614, __c288, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          annotations: __S(4583, __c286, 7),
+          annotations: __S(4615, __c288, 7),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAnnotationOutageResponse" });
   }
 }
-function __c287(j: number): any {
+function __c289(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56461,7 +56570,7 @@ function __c287(j: number): any {
       return S.suspend(() =>
         S.Struct({
           asn: S.String,
-          location: __S(4592, __c287, 0),
+          location: __S(4624, __c289, 0),
           name: S.String,
         }),
       ).annotate({ identifier: "AnnotationsOutagesGetResponseAnnotationsItemAsnsDetailsItem" });
@@ -56474,7 +56583,7 @@ function __c287(j: number): any {
       ).annotate({ identifier: "AnnotationsOutagesGetResponseAnnotationsItemOriginsDetailsItem" });
   }
 }
-function __c288(j: number): any {
+function __c290(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56501,17 +56610,17 @@ function __c288(j: number): any {
         }),
       ).annotate({ identifier: "BgpTopAsesGetResponseTop0Item" });
     case 2:
-      return S.Array(__S(4609, __c288, 1));
+      return S.Array(__S(4641, __c290, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(4624, __c289, 0),
-          top_0: __S(4610, __c288, 2),
+          meta: __S(4656, __c291, 0),
+          top_0: __S(4642, __c290, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetBgpTopAsResponse" });
   }
 }
-function __c289(j: number): any {
+function __c291(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56521,7 +56630,7 @@ function __c289(j: number): any {
       ).annotate({ identifier: "BgpTopAsesGetResponseMeta" });
   }
 }
-function __c290(j: number): any {
+function __c292(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56555,12 +56664,12 @@ function __c290(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          bot: __S(4641, __c290, 1),
+          bot: __S(4673, __c292, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetBotResponse" });
   }
 }
-function __c291(j: number): any {
+function __c293(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56581,7 +56690,7 @@ function __c291(j: number): any {
         }),
       ).annotate({ identifier: "CtAuthoritiesGetResponseCertificateAuthorityRelatedItem" });
     case 2:
-      return S.Array(__S(4657, __c291, 1));
+      return S.Array(__S(4689, __c293, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -56597,7 +56706,7 @@ function __c291(j: number): any {
           owner: S.String,
           parentName: S.String,
           parentSha256Fingerprint: S.String,
-          related: __S(4658, __c291, 2),
+          related: __S(4690, __c293, 2),
           revocationStatus: S.String,
           sha256Fingerprint: S.String,
           subjectKeyIdentifier: S.String,
@@ -56608,12 +56717,12 @@ function __c291(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          certificateAuthority: __S(4659, __c291, 3),
+          certificateAuthority: __S(4691, __c293, 3),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetCtAuthorityResponse" });
   }
 }
-function __c292(j: number): any {
+function __c294(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56633,11 +56742,11 @@ function __c292(j: number): any {
         }),
       ).annotate({ identifier: "CtLogsGetResponseCertificateLogPerformanceEndpointsItem" });
     case 2:
-      return S.Array(__S(4673, __c292, 1));
+      return S.Array(__S(4705, __c294, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          endpoints: __S(4674, __c292, 2),
+          endpoints: __S(4706, __c294, 2),
           responseTime: S.Number,
           uptime: S.Number,
         }),
@@ -56653,7 +56762,7 @@ function __c292(j: number): any {
         }),
       ).annotate({ identifier: "CtLogsGetResponseCertificateLogRelatedItem" });
     case 5:
-      return S.Array(__S(4676, __c292, 4));
+      return S.Array(__S(4708, __c294, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -56663,8 +56772,8 @@ function __c292(j: number): any {
           endExclusive: S.String,
           lastUpdate: S.String,
           operator: S.String,
-          performance: __S(4675, __c292, 3),
-          related: __S(4677, __c292, 5),
+          performance: __S(4707, __c294, 3),
+          related: __S(4709, __c294, 5),
           slug: S.String,
           startInclusive: S.String,
           state: S.String,
@@ -56677,12 +56786,12 @@ function __c292(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          certificateLog: __S(4678, __c292, 6),
+          certificateLog: __S(4710, __c294, 6),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetCtLogResponse" });
   }
 }
-function __c293(j: number): any {
+function __c295(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56698,7 +56807,7 @@ function __c293(j: number): any {
       });
   }
 }
-function __c294(j: number): any {
+function __c296(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56721,19 +56830,19 @@ function __c294(j: number): any {
         }),
       ).annotate({ identifier: "BgpIpsTopAsesResponseAsnsItem" });
     case 2:
-      return S.Array(__S(4705, __c294, 1));
+      return S.Array(__S(4737, __c296, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           anchorTs: S.String,
-          asns: __S(4706, __c294, 2),
+          asns: __S(4738, __c296, 2),
           country: S.String,
           metric: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "AsesBgpIpTopResponse" });
   }
 }
-function __c295(j: number): any {
+function __c297(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56756,7 +56865,7 @@ function __c295(j: number): any {
       ).annotate({ identifier: "GetEmailSecurityTopTldRequest" });
   }
 }
-function __c296(j: number): any {
+function __c298(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56786,7 +56895,7 @@ function __c296(j: number): any {
       ).annotate({ identifier: "GetEmailSecurityTopTldMaliciousRequest" });
   }
 }
-function __c297(j: number): any {
+function __c299(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56812,7 +56921,7 @@ function __c297(j: number): any {
       ).annotate({ identifier: "GetEmailSecurityTopTldSpamRequest" });
   }
 }
-function __c298(j: number): any {
+function __c300(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56842,7 +56951,7 @@ function __c298(j: number): any {
       ).annotate({ identifier: "GetEmailSecurityTopTldSpoofRequest" });
   }
 }
-function __c299(j: number): any {
+function __c301(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56869,12 +56978,12 @@ function __c299(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          ip: __S(4785, __c299, 1),
+          ip: __S(4817, __c301, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetEntityResponse" });
   }
 }
-function __c300(j: number): any {
+function __c302(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56893,10 +57002,10 @@ function __c300(j: number): any {
           category: S.String,
           country: S.String,
           countryName: S.String,
-          estimatedUsers: __S(4818, __c301, 2),
+          estimatedUsers: __S(4850, __c303, 2),
           name: S.String,
           orgName: S.String,
-          related: __S(4820, __c301, 4),
+          related: __S(4852, __c303, 4),
           source: S.String,
           website: S.String,
           aka: S.optional(S.NullOr(S.String)),
@@ -56906,12 +57015,12 @@ function __c300(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          asn: __S(4801, __c300, 1),
+          asn: __S(4833, __c302, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetEntityAsnResponse" });
   }
 }
-function __c301(j: number): any {
+function __c303(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56922,11 +57031,11 @@ function __c301(j: number): any {
         }),
       ).annotate({ identifier: "EntitiesAsnsGetResponseAsnEstimatedUsersLocationsItem" });
     case 1:
-      return S.Array(__S(4816, __c301, 0));
+      return S.Array(__S(4848, __c303, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          locations: __S(4817, __c301, 1),
+          locations: __S(4849, __c303, 1),
           estimatedUsers: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "EntitiesAsnsGetResponseAsnEstimatedUsers" });
@@ -56941,10 +57050,10 @@ function __c301(j: number): any {
         }),
       ).annotate({ identifier: "EntitiesAsnsGetResponseAsnRelatedItem" });
     case 4:
-      return S.Array(__S(4819, __c301, 3));
+      return S.Array(__S(4851, __c303, 3));
   }
 }
-function __c302(j: number): any {
+function __c304(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56971,12 +57080,12 @@ function __c302(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          location: __S(4833, __c302, 1),
+          location: __S(4865, __c304, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetEntityLocationResponse" });
   }
 }
-function __c303(j: number): any {
+function __c305(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56990,12 +57099,12 @@ function __c303(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          geolocation: __S(4866, __c304, 2),
+          geolocation: __S(4898, __c306, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetGeolocationResponse" });
   }
 }
-function __c304(j: number): any {
+function __c306(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57016,7 +57125,7 @@ function __c304(j: number): any {
           latitude: S.String,
           longitude: S.String,
           name: S.String,
-          parent: __S(4864, __c304, 0),
+          parent: __S(4896, __c306, 0),
           type: S.String,
           code: S.optional(S.NullOr(S.String)),
           locale: S.optional(S.NullOr(S.String)),
@@ -57029,7 +57138,7 @@ function __c304(j: number): any {
           latitude: S.String,
           longitude: S.String,
           name: S.String,
-          parent: __S(4865, __c304, 1),
+          parent: __S(4897, __c306, 1),
           type: S.String,
           code: S.optional(S.NullOr(S.String)),
           locale: S.optional(S.NullOr(S.String)),
@@ -57037,7 +57146,7 @@ function __c304(j: number): any {
       ).annotate({ identifier: "GeolocationsGetResponseGeolocation" });
   }
 }
-function __c305(j: number): any {
+function __c307(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57067,7 +57176,7 @@ function __c305(j: number): any {
       ).annotate({ identifier: "GetHttpAsRequest" });
   }
 }
-function __c306(j: number): any {
+function __c308(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57099,7 +57208,7 @@ function __c306(j: number): any {
       ).annotate({ identifier: "GetHttpAsBotClassRequest" });
   }
 }
-function __c307(j: number): any {
+function __c309(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57129,7 +57238,7 @@ function __c307(j: number): any {
         }),
       ).annotate({ identifier: "BgpRoutesAsesResponseAsnsItem" });
     case 2:
-      return S.Array(__S(4913, __c307, 1));
+      return S.Array(__S(4945, __c309, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -57141,13 +57250,13 @@ function __c307(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          asns: __S(4914, __c307, 2),
-          meta: __S(4915, __c307, 3),
+          asns: __S(4946, __c309, 2),
+          meta: __S(4947, __c309, 3),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "AsesBgpRouteResponse" });
   }
 }
-function __c308(j: number): any {
+function __c310(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57183,7 +57292,7 @@ function __c308(j: number): any {
       ).annotate({ identifier: "GetHttpAsBrowserFamilyRequest" });
   }
 }
-function __c309(j: number): any {
+function __c311(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57219,7 +57328,7 @@ function __c309(j: number): any {
       ).annotate({ identifier: "GetHttpAsDeviceTypeRequest" });
   }
 }
-function __c310(j: number): any {
+function __c312(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57255,7 +57364,7 @@ function __c310(j: number): any {
       ).annotate({ identifier: "GetHttpAsHttpMethodRequest" });
   }
 }
-function __c311(j: number): any {
+function __c313(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57291,7 +57400,7 @@ function __c311(j: number): any {
       ).annotate({ identifier: "GetHttpAsHttpProtocolRequest" });
   }
 }
-function __c312(j: number): any {
+function __c314(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57327,7 +57436,7 @@ function __c312(j: number): any {
       ).annotate({ identifier: "GetHttpAsIpVersionRequest" });
   }
 }
-function __c313(j: number): any {
+function __c315(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57357,7 +57466,7 @@ function __c313(j: number): any {
       ).annotate({ identifier: "GetHttpAsOsRequest" });
   }
 }
-function __c314(j: number): any {
+function __c316(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57393,7 +57502,7 @@ function __c314(j: number): any {
       ).annotate({ identifier: "GetHttpAsTlsVersionRequest" });
   }
 }
-function __c315(j: number): any {
+function __c317(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57423,7 +57532,7 @@ function __c315(j: number): any {
       ).annotate({ identifier: "GetHttpLocationRequest" });
   }
 }
-function __c316(j: number): any {
+function __c318(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57459,7 +57568,7 @@ function __c316(j: number): any {
       ).annotate({ identifier: "GetHttpLocationBotClassRequest" });
   }
 }
-function __c317(j: number): any {
+function __c319(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57495,29 +57604,29 @@ function __c317(j: number): any {
       ).annotate({ identifier: "GetHttpLocationBrowserFamilyRequest" });
   }
 }
-function __c318(j: number): any {
+function __c320(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          cacheHit: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          cacheHit: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           dnssec: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           dnssecAware: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dnssecE2e: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          dnssecE2e: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           domain: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          matchingAnswer: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          matchingAnswer: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5120, __c320, 0).pipe(T.Query())),
+          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
           protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
@@ -57528,7 +57637,7 @@ function __c318(j: number): any {
       ).annotate({ identifier: "AsesDnsTopRequest" });
   }
 }
-function __c319(j: number): any {
+function __c321(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57539,23 +57648,23 @@ function __c319(j: number): any {
         }),
       ).annotate({ identifier: "DnsTopAsesResponseTop0Item" });
     case 1:
-      return S.Array(__S(5104, __c319, 0));
+      return S.Array(__S(5136, __c321, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           meta: __S(128, __c8, 0),
-          top_0: __S(5105, __c319, 1),
+          top_0: __S(5137, __c321, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "AsesDnsTopResponse" });
   }
 }
-function __c320(j: number): any {
+function __c322(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Boolean);
   }
 }
-function __c321(j: number): any {
+function __c323(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57591,7 +57700,7 @@ function __c321(j: number): any {
       ).annotate({ identifier: "GetHttpLocationDeviceTypeRequest" });
   }
 }
-function __c322(j: number): any {
+function __c324(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57627,7 +57736,7 @@ function __c322(j: number): any {
       ).annotate({ identifier: "GetHttpLocationHttpMethodRequest" });
   }
 }
-function __c323(j: number): any {
+function __c325(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57663,7 +57772,7 @@ function __c323(j: number): any {
       ).annotate({ identifier: "GetHttpLocationHttpProtocolRequest" });
   }
 }
-function __c324(j: number): any {
+function __c326(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57699,7 +57808,7 @@ function __c324(j: number): any {
       ).annotate({ identifier: "GetHttpLocationIpVersionRequest" });
   }
 }
-function __c325(j: number): any {
+function __c327(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57729,7 +57838,7 @@ function __c325(j: number): any {
       ).annotate({ identifier: "GetHttpLocationOsRequest" });
   }
 }
-function __c326(j: number): any {
+function __c328(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57765,7 +57874,7 @@ function __c326(j: number): any {
       ).annotate({ identifier: "GetHttpLocationTlsVersionRequest" });
   }
 }
-function __c327(j: number): any {
+function __c329(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57779,12 +57888,12 @@ function __c327(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          origin: __S(5250, __c328, 2),
+          origin: __S(5282, __c330, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetOriginResponse" });
   }
 }
-function __c328(j: number): any {
+function __c330(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57793,17 +57902,17 @@ function __c328(j: number): any {
         }),
       ).annotate({ identifier: "GetOriginResponseOriginRegionsItem" });
     case 1:
-      return S.Array(__S(5248, __c328, 0));
+      return S.Array(__S(5280, __c330, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          regions: __S(5249, __c328, 1),
+          regions: __S(5281, __c330, 1),
           slug: S.String,
         }),
       ).annotate({ identifier: "GetOriginResponseOrigin" });
   }
 }
-function __c329(j: number): any {
+function __c331(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57828,26 +57937,26 @@ function __c329(j: number): any {
         }),
       ).annotate({ identifier: "RankingDomainGetResponseDetails0TopLocationsItem" });
     case 2:
-      return S.Array(__S(5265, __c329, 1));
+      return S.Array(__S(5297, __c331, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          categories: __S(5281, __c330, 1),
+          categories: __S(5313, __c332, 1),
           bucket: S.optional(S.NullOr(S.String)),
           rank: S.optional(S.NullOr(S.Number)),
-          topLocations: S.optional(S.NullOr(__S(5266, __c329, 2)).pipe(T.Body("top_locations"))),
+          topLocations: S.optional(S.NullOr(__S(5298, __c331, 2)).pipe(T.Body("top_locations"))),
         }),
       ).annotate({ identifier: "RankingDomainGetResponseDetails0" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          details_0: __S(5267, __c329, 3),
-          meta: __S(4624, __c289, 0),
+          details_0: __S(5299, __c331, 3),
+          meta: __S(4656, __c291, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetRankingDomainResponse" });
   }
 }
-function __c330(j: number): any {
+function __c332(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57858,10 +57967,10 @@ function __c330(j: number): any {
         }),
       ).annotate({ identifier: "RankingDomainGetResponseDetails0CategoriesItem" });
     case 1:
-      return S.Array(__S(5280, __c330, 0));
+      return S.Array(__S(5312, __c332, 0));
   }
 }
-function __c331(j: number): any {
+function __c333(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57875,12 +57984,12 @@ function __c331(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          tld: __S(5312, __c332, 0),
+          tld: __S(5344, __c334, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetTldResponse" });
   }
 }
-function __c332(j: number): any {
+function __c334(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57892,7 +58001,7 @@ function __c332(j: number): any {
       ).annotate({ identifier: "GetTldResponseTld" });
   }
 }
-function __c333(j: number): any {
+function __c335(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57916,10 +58025,10 @@ function __c333(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          asnDetails: __S(4593, __c287, 1),
+          asnDetails: __S(4625, __c289, 1),
           endDate: S.String,
-          locationDetails: __S(4592, __c287, 0),
-          originDetails: __S(4594, __c287, 2),
+          locationDetails: __S(4624, __c289, 0),
+          originDetails: __S(4626, __c289, 2),
           outageId: S.String,
           startDate: S.String,
           status: S.String,
@@ -57929,11 +58038,11 @@ function __c333(j: number): any {
         }),
       ).annotate({ identifier: "TrafficAnomaliesGetResponseTrafficAnomaliesItem" });
     case 2:
-      return S.Array(__S(5329, __c333, 1));
+      return S.Array(__S(5361, __c335, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          trafficAnomalies: __S(5330, __c333, 2),
+          trafficAnomalies: __S(5362, __c335, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetTrafficAnomalyResponse" });
   }

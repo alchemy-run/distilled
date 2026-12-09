@@ -2132,8 +2132,8 @@ export const bulkDeleteRules: API.PaginatedOperationMethod<
   RulesBulkDeleteResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(488, __c61, 0) as any as S.Schema<BulkDeleteRulesRequest>,
-    output: __S(492, __c61, 4) as any as S.Schema<BulkDeleteRulesResponse>,
+    input: __S(252, __c63, 0) as any as S.Schema<BulkDeleteRulesRequest>,
+    output: __S(266, __c66, 2) as any as S.Schema<BulkDeleteRulesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2155,8 +2155,8 @@ export const bulkPatchRules: API.PaginatedOperationMethod<
   RulesBulkEditResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(504, __c63, 0) as any as S.Schema<BulkPatchRulesRequest>,
-    output: __S(508, __c63, 4) as any as S.Schema<BulkPatchRulesResponse>,
+    input: __S(268, __c67, 0) as any as S.Schema<BulkPatchRulesRequest>,
+    output: __S(266, __c66, 2) as any as S.Schema<BulkPatchRulesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2178,8 +2178,8 @@ export const bulkPutRules: API.PaginatedOperationMethod<
   RulesBulkUpdateResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(512, __c64, 0) as any as S.Schema<BulkPutRulesRequest>,
-    output: __S(516, __c64, 4) as any as S.Schema<BulkPutRulesResponse>,
+    input: __S(272, __c68, 0) as any as S.Schema<BulkPutRulesRequest>,
+    output: __S(266, __c66, 2) as any as S.Schema<BulkPutRulesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2200,7 +2200,7 @@ export const createAccessRuleForAccount: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateAccessRuleForAccountRequest>,
-  output: __S(10, __c1, 2) as any as S.Schema<CreateAccessRuleResponse>,
+  output: __S(16, __c4, 0) as any as S.Schema<CreateAccessRuleResponse>,
   errors: [DuplicateAccessRule, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2217,8 +2217,8 @@ export const createAccessRuleForZone: API.OperationMethod<
   CreateAccessRuleForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<CreateAccessRuleForZoneRequest>,
-  output: __S(10, __c1, 2) as any as S.Schema<CreateAccessRuleResponse>,
+  input: __S(24, __c6, 0) as any as S.Schema<CreateAccessRuleForZoneRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<CreateAccessRuleResponse>,
   errors: [DuplicateAccessRule, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2235,8 +2235,8 @@ export const createLockdown: API.OperationMethod<
   CreateLockdownError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<CreateLockdownRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<CreateLockdownResponse>,
+  input: __S(28, __c7, 0) as any as S.Schema<CreateLockdownRequest>,
+  output: __S(40, __c10, 0) as any as S.Schema<CreateLockdownResponse>,
   errors: [DuplicateLockdown, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2255,8 +2255,8 @@ export const createRule: API.PaginatedOperationMethod<
   RulesCreateResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(64, __c8, 0) as any as S.Schema<CreateRuleRequest>,
-    output: __S(68, __c8, 4) as any as S.Schema<CreateRuleResponse>,
+    input: __S(44, __c11, 0) as any as S.Schema<CreateRuleRequest>,
+    output: __S(266, __c66, 2) as any as S.Schema<CreateRuleResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2276,8 +2276,8 @@ export const createUaRule: API.OperationMethod<
   CreateUaRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<CreateUaRuleRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<CreateUaRuleResponse>,
+  input: __S(52, __c13, 0) as any as S.Schema<CreateUaRuleRequest>,
+  output: __S(60, __c15, 0) as any as S.Schema<CreateUaRuleResponse>,
   errors: [DuplicateUaRule, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2294,8 +2294,8 @@ export const createWafOverride: API.OperationMethod<
   CreateWafOverrideError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<CreateWafOverrideRequest>,
-  output: __S(120, __c15, 0) as any as S.Schema<CreateWafOverrideResponse>,
+  input: __S(64, __c16, 0) as any as S.Schema<CreateWafOverrideRequest>,
+  output: __S(68, __c17, 0) as any as S.Schema<CreateWafOverrideResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2312,8 +2312,8 @@ export const deleteAccessRuleForAccount: API.OperationMethod<
   DeleteAccessRuleForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<DeleteAccessRuleForAccountRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<DeleteAccessRuleResponse>,
+  input: __S(72, __c18, 0) as any as S.Schema<DeleteAccessRuleForAccountRequest>,
+  output: __S(76, __c19, 0) as any as S.Schema<DeleteAccessRuleResponse>,
   errors: [AccessRuleNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2330,8 +2330,8 @@ export const deleteAccessRuleForZone: API.OperationMethod<
   DeleteAccessRuleForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<DeleteAccessRuleForZoneRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<DeleteAccessRuleResponse>,
+  input: __S(80, __c20, 0) as any as S.Schema<DeleteAccessRuleForZoneRequest>,
+  output: __S(76, __c19, 0) as any as S.Schema<DeleteAccessRuleResponse>,
   errors: [AccessRuleNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2348,8 +2348,8 @@ export const deleteLockdown: API.OperationMethod<
   DeleteLockdownError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<DeleteLockdownRequest>,
-  output: __S(153, __c19, 1) as any as S.Schema<DeleteLockdownResponse>,
+  input: __S(84, __c21, 0) as any as S.Schema<DeleteLockdownRequest>,
+  output: __S(85, __c21, 1) as any as S.Schema<DeleteLockdownResponse>,
   errors: [LockdownNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2366,8 +2366,8 @@ export const deleteRule: API.OperationMethod<
   DeleteRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<DeleteRuleRequest>,
-  output: __S(162, __c20, 2) as any as S.Schema<DeleteRuleResponse>,
+  input: __S(88, __c22, 0) as any as S.Schema<DeleteRuleRequest>,
+  output: __S(92, __c23, 0) as any as S.Schema<DeleteRuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2384,8 +2384,8 @@ export const deleteUaRule: API.OperationMethod<
   DeleteUaRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<DeleteUaRuleRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<DeleteUaRuleResponse>,
+  input: __S(96, __c24, 0) as any as S.Schema<DeleteUaRuleRequest>,
+  output: __S(60, __c15, 0) as any as S.Schema<DeleteUaRuleResponse>,
   errors: [UaRuleNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2402,8 +2402,8 @@ export const deleteWafOverride: API.OperationMethod<
   DeleteWafOverrideError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<DeleteWafOverrideRequest>,
-  output: __S(120, __c15, 0) as any as S.Schema<DeleteWafOverrideResponse>,
+  input: __S(100, __c25, 0) as any as S.Schema<DeleteWafOverrideRequest>,
+  output: __S(68, __c17, 0) as any as S.Schema<DeleteWafOverrideResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2420,8 +2420,8 @@ export const getAccessRuleForAccount: API.OperationMethod<
   GetAccessRuleForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<GetAccessRuleForAccountRequest>,
-  output: __S(193, __c24, 1) as any as S.Schema<GetAccessRuleResponse>,
+  input: __S(104, __c26, 0) as any as S.Schema<GetAccessRuleForAccountRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<GetAccessRuleResponse>,
   errors: [AccessRuleNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2438,8 +2438,8 @@ export const getAccessRuleForZone: API.OperationMethod<
   GetAccessRuleForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<GetAccessRuleForZoneRequest>,
-  output: __S(193, __c24, 1) as any as S.Schema<GetAccessRuleResponse>,
+  input: __S(108, __c27, 0) as any as S.Schema<GetAccessRuleForZoneRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<GetAccessRuleResponse>,
   errors: [AccessRuleNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2456,8 +2456,8 @@ export const getLockdown: API.OperationMethod<
   GetLockdownError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<GetLockdownRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<GetLockdownResponse>,
+  input: __S(112, __c28, 0) as any as S.Schema<GetLockdownRequest>,
+  output: __S(40, __c10, 0) as any as S.Schema<GetLockdownResponse>,
   errors: [LockdownNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2474,8 +2474,8 @@ export const getRule: API.OperationMethod<
   GetRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<GetRuleRequest>,
-  output: __S(218, __c27, 2) as any as S.Schema<GetRuleResponse>,
+  input: __S(116, __c29, 0) as any as S.Schema<GetRuleRequest>,
+  output: __S(92, __c23, 0) as any as S.Schema<GetRuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2492,8 +2492,8 @@ export const getUaRule: API.OperationMethod<
   GetUaRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<GetUaRuleRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<GetUaRuleResponse>,
+  input: __S(120, __c30, 0) as any as S.Schema<GetUaRuleRequest>,
+  output: __S(60, __c15, 0) as any as S.Schema<GetUaRuleResponse>,
   errors: [UaRuleNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2510,8 +2510,8 @@ export const getWafOverride: API.OperationMethod<
   GetWafOverrideError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<GetWafOverrideRequest>,
-  output: __S(120, __c15, 0) as any as S.Schema<GetWafOverrideResponse>,
+  input: __S(124, __c31, 0) as any as S.Schema<GetWafOverrideRequest>,
+  output: __S(68, __c17, 0) as any as S.Schema<GetWafOverrideResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2528,8 +2528,8 @@ export const getWafPackage: API.OperationMethod<
   GetWafPackageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<GetWafPackageRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<GetWafPackageResponse>,
+  input: __S(128, __c32, 0) as any as S.Schema<GetWafPackageRequest>,
+  output: __S(132, __c33, 0) as any as S.Schema<GetWafPackageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2546,8 +2546,8 @@ export const getWafPackageGroup: API.OperationMethod<
   GetWafPackageGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<GetWafPackageGroupRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<GetWafPackageGroupResponse>,
+  input: __S(136, __c34, 0) as any as S.Schema<GetWafPackageGroupRequest>,
+  output: __S(132, __c33, 0) as any as S.Schema<GetWafPackageGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2564,8 +2564,8 @@ export const getWafPackageRule: API.OperationMethod<
   GetWafPackageRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<GetWafPackageRuleRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<GetWafPackageRuleResponse>,
+  input: __S(140, __c35, 0) as any as S.Schema<GetWafPackageRuleRequest>,
+  output: __S(132, __c33, 0) as any as S.Schema<GetWafPackageRuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2584,8 +2584,8 @@ export const listAccessRulesForAccount: API.PaginatedOperationMethod<
   AccessRulesListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(272, __c34, 0) as any as S.Schema<ListAccessRulesForAccountRequest>,
-    output: __S(283, __c35, 3) as any as S.Schema<ListAccessRulesResponse>,
+    input: __S(144, __c36, 0) as any as S.Schema<ListAccessRulesForAccountRequest>,
+    output: __S(150, __c37, 2) as any as S.Schema<ListAccessRulesResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2613,8 +2613,8 @@ export const listAccessRulesForZone: API.PaginatedOperationMethod<
   AccessRulesListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(288, __c36, 0) as any as S.Schema<ListAccessRulesForZoneRequest>,
-    output: __S(283, __c35, 3) as any as S.Schema<ListAccessRulesResponse>,
+    input: __S(152, __c38, 0) as any as S.Schema<ListAccessRulesForZoneRequest>,
+    output: __S(150, __c37, 2) as any as S.Schema<ListAccessRulesResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2642,8 +2642,8 @@ export const listLockdowns: API.PaginatedOperationMethod<
   LockdownsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(296, __c37, 0) as any as S.Schema<ListLockdownsRequest>,
-    output: __S(299, __c37, 3) as any as S.Schema<ListLockdownsResponse>,
+    input: __S(156, __c39, 0) as any as S.Schema<ListLockdownsRequest>,
+    output: __S(159, __c39, 3) as any as S.Schema<ListLockdownsResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2671,8 +2671,8 @@ export const listRules: API.PaginatedOperationMethod<
   RulesListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(304, __c38, 0) as any as S.Schema<ListRulesRequest>,
-    output: __S(308, __c38, 4) as any as S.Schema<ListRulesResponse>,
+    input: __S(160, __c40, 0) as any as S.Schema<ListRulesRequest>,
+    output: __S(266, __c66, 2) as any as S.Schema<ListRulesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2700,8 +2700,8 @@ export const listUaRules: API.PaginatedOperationMethod<
   UaRulesListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(312, __c39, 0) as any as S.Schema<ListUaRulesRequest>,
-    output: __S(315, __c39, 3) as any as S.Schema<ListUaRulesResponse>,
+    input: __S(164, __c41, 0) as any as S.Schema<ListUaRulesRequest>,
+    output: __S(167, __c41, 3) as any as S.Schema<ListUaRulesResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2727,8 +2727,8 @@ export const listWafOverrides: API.OperationMethod<
   ListWafOverridesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<ListWafOverridesRequest>,
-  output: __S(120, __c15, 0) as any as S.Schema<ListWafOverridesResponse>,
+  input: __S(168, __c42, 0) as any as S.Schema<ListWafOverridesRequest>,
+  output: __S(68, __c17, 0) as any as S.Schema<ListWafOverridesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2747,8 +2747,8 @@ export const listWafPackageGroups: API.PaginatedOperationMethod<
   WafPackagesGroupsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(328, __c41, 0) as any as S.Schema<ListWafPackageGroupsRequest>,
-    output: __S(331, __c41, 3) as any as S.Schema<ListWafPackageGroupsResponse>,
+    input: __S(172, __c43, 0) as any as S.Schema<ListWafPackageGroupsRequest>,
+    output: __S(175, __c43, 3) as any as S.Schema<ListWafPackageGroupsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2776,8 +2776,8 @@ export const listWafPackageRules: API.PaginatedOperationMethod<
   WafPackagesRulesListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(336, __c42, 0) as any as S.Schema<ListWafPackageRulesRequest>,
-    output: __S(339, __c42, 3) as any as S.Schema<ListWafPackageRulesResponse>,
+    input: __S(176, __c44, 0) as any as S.Schema<ListWafPackageRulesRequest>,
+    output: __S(178, __c44, 2) as any as S.Schema<ListWafPackageRulesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2803,8 +2803,8 @@ export const listWafPackages: API.OperationMethod<
   ListWafPackagesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(344, __c43, 0) as any as S.Schema<ListWafPackagesRequest>,
-  output: __S(120, __c15, 0) as any as S.Schema<ListWafPackagesResponse>,
+  input: __S(184, __c46, 0) as any as S.Schema<ListWafPackagesRequest>,
+  output: __S(68, __c17, 0) as any as S.Schema<ListWafPackagesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2821,8 +2821,8 @@ export const patchAccessRuleForAccount: API.OperationMethod<
   PatchAccessRuleForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c44, 0) as any as S.Schema<PatchAccessRuleForAccountRequest>,
-  output: __S(362, __c45, 2) as any as S.Schema<PatchAccessRuleResponse>,
+  input: __S(188, __c47, 0) as any as S.Schema<PatchAccessRuleForAccountRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<PatchAccessRuleResponse>,
   errors: [AccessRuleNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2839,8 +2839,8 @@ export const patchAccessRuleForZone: API.OperationMethod<
   PatchAccessRuleForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c46, 0) as any as S.Schema<PatchAccessRuleForZoneRequest>,
-  output: __S(362, __c45, 2) as any as S.Schema<PatchAccessRuleResponse>,
+  input: __S(192, __c48, 0) as any as S.Schema<PatchAccessRuleForZoneRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<PatchAccessRuleResponse>,
   errors: [AccessRuleNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2859,8 +2859,8 @@ export const patchRule: API.PaginatedOperationMethod<
   RulesEditResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(376, __c47, 0) as any as S.Schema<PatchRuleRequest>,
-    output: __S(380, __c47, 4) as any as S.Schema<PatchRuleResponse>,
+    input: __S(196, __c49, 0) as any as S.Schema<PatchRuleRequest>,
+    output: __S(266, __c66, 2) as any as S.Schema<PatchRuleResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2880,8 +2880,8 @@ export const patchWafPackageGroup: API.OperationMethod<
   PatchWafPackageGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c48, 0) as any as S.Schema<PatchWafPackageGroupRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<PatchWafPackageGroupResponse>,
+  input: __S(200, __c50, 0) as any as S.Schema<PatchWafPackageGroupRequest>,
+  output: __S(132, __c33, 0) as any as S.Schema<PatchWafPackageGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2898,8 +2898,8 @@ export const patchWafPackageRule: API.OperationMethod<
   PatchWafPackageRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(392, __c49, 0) as any as S.Schema<PatchWafPackageRuleRequest>,
-  output: __S(394, __c49, 2) as any as S.Schema<PatchWafPackageRuleResponse>,
+  input: __S(204, __c51, 0) as any as S.Schema<PatchWafPackageRuleRequest>,
+  output: __S(205, __c51, 1) as any as S.Schema<PatchWafPackageRuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2916,8 +2916,8 @@ export const payloadLoggingDeleteForAccount: API.OperationMethod<
   PayloadLoggingDeleteForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c50, 0) as any as S.Schema<PayloadLoggingDeleteForAccountRequest>,
-  output: __S(408, __c51, 0) as any as S.Schema<PayloadLoggingDeleteResponse>,
+  input: __S(208, __c52, 0) as any as S.Schema<PayloadLoggingDeleteForAccountRequest>,
+  output: __S(212, __c53, 0) as any as S.Schema<PayloadLoggingDeleteResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2934,8 +2934,8 @@ export const payloadLoggingDeleteForZone: API.OperationMethod<
   PayloadLoggingDeleteForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c52, 0) as any as S.Schema<PayloadLoggingDeleteForZoneRequest>,
-  output: __S(408, __c51, 0) as any as S.Schema<PayloadLoggingDeleteResponse>,
+  input: __S(216, __c54, 0) as any as S.Schema<PayloadLoggingDeleteForZoneRequest>,
+  output: __S(212, __c53, 0) as any as S.Schema<PayloadLoggingDeleteResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2952,8 +2952,8 @@ export const payloadLoggingGetForAccount: API.OperationMethod<
   PayloadLoggingGetForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(424, __c53, 0) as any as S.Schema<PayloadLoggingGetForAccountRequest>,
-  output: __S(408, __c51, 0) as any as S.Schema<PayloadLoggingGetResponse>,
+  input: __S(220, __c55, 0) as any as S.Schema<PayloadLoggingGetForAccountRequest>,
+  output: __S(212, __c53, 0) as any as S.Schema<PayloadLoggingGetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2970,8 +2970,8 @@ export const payloadLoggingGetForZone: API.OperationMethod<
   PayloadLoggingGetForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c54, 0) as any as S.Schema<PayloadLoggingGetForZoneRequest>,
-  output: __S(408, __c51, 0) as any as S.Schema<PayloadLoggingGetResponse>,
+  input: __S(224, __c56, 0) as any as S.Schema<PayloadLoggingGetForZoneRequest>,
+  output: __S(212, __c53, 0) as any as S.Schema<PayloadLoggingGetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2988,8 +2988,8 @@ export const payloadLoggingUpdateForAccount: API.OperationMethod<
   PayloadLoggingUpdateForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(440, __c55, 0) as any as S.Schema<PayloadLoggingUpdateForAccountRequest>,
-  output: __S(408, __c51, 0) as any as S.Schema<PayloadLoggingUpdateResponse>,
+  input: __S(228, __c57, 0) as any as S.Schema<PayloadLoggingUpdateForAccountRequest>,
+  output: __S(212, __c53, 0) as any as S.Schema<PayloadLoggingUpdateResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3006,8 +3006,8 @@ export const payloadLoggingUpdateForZone: API.OperationMethod<
   PayloadLoggingUpdateForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c56, 0) as any as S.Schema<PayloadLoggingUpdateForZoneRequest>,
-  output: __S(408, __c51, 0) as any as S.Schema<PayloadLoggingUpdateResponse>,
+  input: __S(232, __c58, 0) as any as S.Schema<PayloadLoggingUpdateForZoneRequest>,
+  output: __S(212, __c53, 0) as any as S.Schema<PayloadLoggingUpdateResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3028,8 +3028,8 @@ export const updateLockdown: API.OperationMethod<
   UpdateLockdownError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(456, __c57, 0) as any as S.Schema<UpdateLockdownRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<UpdateLockdownResponse>,
+  input: __S(236, __c59, 0) as any as S.Schema<UpdateLockdownRequest>,
+  output: __S(40, __c10, 0) as any as S.Schema<UpdateLockdownResponse>,
   errors: [LockdownNotFound, DuplicateLockdown, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3046,8 +3046,8 @@ export const updateRule: API.OperationMethod<
   UpdateRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c58, 0) as any as S.Schema<UpdateRuleRequest>,
-  output: __S(466, __c58, 2) as any as S.Schema<UpdateRuleResponse>,
+  input: __S(240, __c60, 0) as any as S.Schema<UpdateRuleRequest>,
+  output: __S(92, __c23, 0) as any as S.Schema<UpdateRuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3064,8 +3064,8 @@ export const updateUaRule: API.OperationMethod<
   UpdateUaRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(473, __c59, 1) as any as S.Schema<UpdateUaRuleRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<UpdateUaRuleResponse>,
+  input: __S(244, __c61, 0) as any as S.Schema<UpdateUaRuleRequest>,
+  output: __S(60, __c15, 0) as any as S.Schema<UpdateUaRuleResponse>,
   errors: [UaRuleNotFound, DuplicateUaRule, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3082,8 +3082,8 @@ export const updateWafOverride: API.OperationMethod<
   UpdateWafOverrideError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(481, __c60, 1) as any as S.Schema<UpdateWafOverrideRequest>,
-  output: __S(120, __c15, 0) as any as S.Schema<UpdateWafOverrideResponse>,
+  input: __S(249, __c62, 1) as any as S.Schema<UpdateWafOverrideRequest>,
+  output: __S(68, __c17, 0) as any as S.Schema<UpdateWafOverrideResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3099,7 +3099,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          configuration: __S(8, __c1, 0),
+          configuration: __S(20, __c5, 0),
           mode: S.String,
           notes: S.optional(S.String),
         })
@@ -3117,49 +3117,36 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["target", "value"],
-            ["target", "value"],
-            ["target", "value"],
-            ["target", "value"],
-            ["target", "value"],
-          ],
-          { key: "target", values: ["ip", "ip6", "ip_range", "asn", "country"] },
-        ),
-      );
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["target", "value"],
-            ["target", "value"],
-            ["target", "value"],
-            ["target", "value"],
-            ["target", "value"],
-          ],
-          { key: "target", values: ["ip", "ip6", "ip_range", "asn", "country"] },
-        ),
-      );
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          allowedModes: __S(496, __c62, 0).pipe(T.Body("allowed_modes")),
-          configuration: __S(9, __c1, 1),
-          mode: S.String,
-          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          notes: S.optional(S.NullOr(S.String)),
-          scope: S.optional(S.NullOr(__S(16, __c2, 0))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateAccessRuleResponse" });
+          target: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AccessRulesCreateResponseConfigurationAccessRuleIPConfiguration" });
   }
 }
 function __c2(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          target: S.optional(S.String),
+          value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AccessRulesCreateRequestConfigurationAccessRuleIPConfiguration" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([
+        __S(4, __c1, 0),
+        __S(4, __c1, 0),
+        __S(4, __c1, 0),
+        __S(4, __c1, 0),
+        __S(4, __c1, 0),
+      ]);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
@@ -3169,13 +3156,42 @@ function __c2(j: number): any {
       ).annotate({ identifier: "AccessRulesCreateResponseScope" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          allowedModes: __S(256, __c64, 0).pipe(T.Body("allowed_modes")),
+          configuration: __S(12, __c3, 0),
+          mode: S.String,
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          notes: S.optional(S.NullOr(S.String)),
+          scope: S.optional(S.NullOr(__S(13, __c3, 1))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAccessRuleResponse" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([
+        __S(8, __c2, 0),
+        __S(8, __c2, 0),
+        __S(8, __c2, 0),
+        __S(8, __c2, 0),
+        __S(8, __c2, 0),
+      ]);
+  }
+}
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          configuration: __S(8, __c1, 0),
+          configuration: __S(20, __c5, 0),
           mode: S.String,
           notes: S.optional(S.String),
         })
@@ -3190,14 +3206,14 @@ function __c3(j: number): any {
       ).annotate({ identifier: "CreateAccessRuleForZoneRequest" });
   }
 }
-function __c4(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          configurations: __S(49, __c6, 1),
-          urls: __S(40, __c5, 0),
+          configurations: __S(37, __c9, 1),
+          urls: __S(32, __c8, 0),
           description: S.optional(S.String),
           paused: S.optional(S.Boolean),
           priority: S.optional(S.Number),
@@ -3207,89 +3223,52 @@ function __c4(j: number): any {
       ).annotate({ identifier: "CreateLockdownRequest" });
   }
 }
-function __c5(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c6(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["target", "value"],
-            ["target", "value"],
-          ],
-          { key: "target", values: ["ip", "ip_range"] },
-        ),
-      );
+      return S.Union([__S(4, __c1, 0), __S(4, __c1, 0)]);
     case 1:
-      return S.Array(__S(48, __c6, 0));
+      return S.Array(__S(36, __c9, 0));
   }
 }
-function __c7(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          configurations: __S(49, __c6, 1),
+          configurations: __S(37, __c9, 1),
           createdOn: S.String.pipe(T.Body("created_on")),
           description: S.String,
           modifiedOn: S.String.pipe(T.Body("modified_on")),
           paused: S.Boolean,
-          urls: __S(40, __c5, 0),
+          urls: __S(32, __c8, 0),
           priority: S.optional(S.NullOr(S.Number)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateLockdownResponse" });
   }
 }
-function __c8(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          action: __S(73, __c9, 1),
-          filter: __S(74, __c9, 2),
+          action: __S(49, __c12, 1),
+          filter: __S(50, __c12, 2),
         })
           .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/firewall/rules", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateRuleRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["id", "description", "expression", "paused", "ref"],
-          ["id", "deleted"],
-        ]),
-      );
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          action: S.optional(S.NullOr(S.String)),
-          description: S.optional(S.NullOr(S.String)),
-          filter: S.optional(S.NullOr(__S(65, __c8, 1))),
-          paused: S.optional(S.NullOr(S.Boolean)),
-          priority: S.optional(S.NullOr(S.Number)),
-          products: S.optional(S.NullOr(__S(496, __c62, 0))),
-          ref: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "RulesCreateResultItem" });
-    case 3:
-      return S.Array(__S(66, __c8, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(67, __c8, 3).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateRuleResponse" });
   }
 }
-function __c9(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3302,7 +3281,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           mode: S.optional(S.String),
-          response: S.optional(__S(72, __c9, 0)),
+          response: S.optional(__S(48, __c12, 0)),
           timeout: S.optional(S.Number),
         }),
       ).annotate({ identifier: "RulesCreateRequestAction" });
@@ -3318,13 +3297,13 @@ function __c9(j: number): any {
       ).annotate({ identifier: "RulesCreateRequestFilter" });
   }
 }
-function __c10(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          configuration: __S(104, __c13, 0),
+          configuration: __S(8, __c2, 0),
           mode: S.String,
           description: S.optional(S.String),
           paused: S.optional(S.Boolean),
@@ -3334,7 +3313,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "CreateUaRuleRequest" });
   }
 }
-function __c11(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3345,13 +3324,13 @@ function __c11(j: number): any {
       ).annotate({ identifier: "UaRulesCreateResponseConfiguration" });
   }
 }
-function __c12(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
-          configuration: S.optional(S.NullOr(__S(88, __c11, 0))),
+          configuration: S.optional(S.NullOr(__S(56, __c14, 0))),
           description: S.optional(S.NullOr(S.String)),
           mode: S.optional(S.NullOr(S.String)),
           paused: S.optional(S.NullOr(S.Boolean)),
@@ -3359,24 +3338,13 @@ function __c12(j: number): any {
       ).annotate({ identifier: "CreateUaRuleResponse" });
   }
 }
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          target: S.optional(S.String),
-          value: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AccessRulesCreateRequestConfigurationAccessRuleIPConfiguration" });
-  }
-}
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          urls: __S(40, __c5, 0),
+          urls: __S(32, __c8, 0),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/zones/{zone_id}/firewall/waf/overrides", code: 200 }),
@@ -3385,7 +3353,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "CreateWafOverrideRequest" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
@@ -3393,7 +3361,7 @@ function __c15(j: number): any {
       });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3412,7 +3380,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "DeleteAccessRuleForAccountRequest" });
   }
 }
-function __c17(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3422,7 +3390,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "DeleteAccessRuleResponse" });
   }
 }
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3441,7 +3409,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "DeleteAccessRuleForZoneRequest" });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3466,7 +3434,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "DeleteLockdownResponse" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3483,29 +3451,26 @@ function __c20(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteRuleRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["id", "description", "expression", "paused", "ref"],
-          ["id", "deleted"],
-        ]),
-      );
-    case 2:
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
           action: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
-          filter: S.optional(S.NullOr(__S(161, __c20, 1))),
+          filter: S.optional(S.NullOr(__S(262, __c65, 2))),
           paused: S.optional(S.NullOr(S.Boolean)),
           priority: S.optional(S.NullOr(S.Number)),
-          products: S.optional(S.NullOr(__S(496, __c62, 0))),
+          products: S.optional(S.NullOr(__S(256, __c64, 0))),
           ref: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteRuleResponse" });
   }
 }
-function __c21(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3524,7 +3489,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "DeleteUaRuleRequest" });
   }
 }
-function __c22(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3543,7 +3508,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "DeleteWafOverrideRequest" });
   }
 }
-function __c23(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3562,37 +3527,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "GetAccessRuleForAccountRequest" });
   }
 }
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["target", "value"],
-            ["target", "value"],
-            ["target", "value"],
-            ["target", "value"],
-            ["target", "value"],
-          ],
-          { key: "target", values: ["ip", "ip6", "ip_range", "asn", "country"] },
-        ),
-      );
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          allowedModes: __S(496, __c62, 0).pipe(T.Body("allowed_modes")),
-          configuration: __S(192, __c24, 0),
-          mode: S.String,
-          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          notes: S.optional(S.NullOr(S.String)),
-          scope: S.optional(S.NullOr(__S(16, __c2, 0))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetAccessRuleResponse" });
-  }
-}
-function __c25(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3611,7 +3546,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GetAccessRuleForZoneRequest" });
   }
 }
-function __c26(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3630,7 +3565,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "GetLockdownRequest" });
   }
 }
-function __c27(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3643,29 +3578,9 @@ function __c27(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetRuleRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["id", "description", "expression", "paused", "ref"],
-          ["id", "deleted"],
-        ]),
-      );
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          action: S.optional(S.NullOr(S.String)),
-          description: S.optional(S.NullOr(S.String)),
-          filter: S.optional(S.NullOr(__S(217, __c27, 1))),
-          paused: S.optional(S.NullOr(S.Boolean)),
-          priority: S.optional(S.NullOr(S.Number)),
-          products: S.optional(S.NullOr(__S(496, __c62, 0))),
-          ref: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetRuleResponse" });
   }
 }
-function __c28(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3684,7 +3599,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetUaRuleRequest" });
   }
 }
-function __c29(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3703,7 +3618,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GetWafOverrideRequest" });
   }
 }
-function __c30(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3722,7 +3637,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "GetWafPackageRequest" });
   }
 }
-function __c31(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3730,7 +3645,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "GetWafPackageResponse" });
   }
 }
-function __c32(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3750,7 +3665,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "GetWafPackageGroupRequest" });
   }
 }
-function __c33(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3770,13 +3685,13 @@ function __c33(j: number): any {
       ).annotate({ identifier: "GetWafPackageRuleRequest" });
   }
 }
-function __c34(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          configuration: S.optional(__S(104, __c13, 0).pipe(T.DeepQuery("configuration"))),
+          configuration: S.optional(__S(8, __c2, 0).pipe(T.DeepQuery("configuration"))),
           direction: S.optional(S.String.pipe(T.Query())),
           match: S.optional(S.String.pipe(T.Query())),
           mode: S.optional(S.String.pipe(T.Query())),
@@ -3796,52 +3711,39 @@ function __c34(j: number): any {
       ).annotate({ identifier: "ListAccessRulesForAccountRequest" });
   }
 }
-function __c35(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["target", "value"],
-            ["target", "value"],
-            ["target", "value"],
-            ["target", "value"],
-            ["target", "value"],
-          ],
-          { key: "target", values: ["ip", "ip6", "ip_range", "asn", "country"] },
-        ),
-      );
-    case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          allowedModes: __S(496, __c62, 0).pipe(T.Body("allowed_modes")),
-          configuration: __S(280, __c35, 0),
+          allowedModes: __S(256, __c64, 0).pipe(T.Body("allowed_modes")),
+          configuration: __S(12, __c3, 0),
           mode: S.String,
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           notes: S.optional(S.NullOr(S.String)),
-          scope: S.optional(S.NullOr(__S(16, __c2, 0))),
+          scope: S.optional(S.NullOr(__S(13, __c3, 1))),
         }),
       ).annotate({ identifier: "AccessRulesListResultItem" });
+    case 1:
+      return S.Array(__S(148, __c37, 0));
     case 2:
-      return S.Array(__S(281, __c35, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(282, __c35, 2).pipe(T.EnvelopePayload()),
+          result: __S(149, __c37, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAccessRulesResponse" });
   }
 }
-function __c36(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          configuration: S.optional(__S(104, __c13, 0).pipe(T.DeepQuery("configuration"))),
+          configuration: S.optional(__S(8, __c2, 0).pipe(T.DeepQuery("configuration"))),
           direction: S.optional(S.String.pipe(T.Query())),
           match: S.optional(S.String.pipe(T.Query())),
           mode: S.optional(S.String.pipe(T.Query())),
@@ -3861,7 +3763,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "ListAccessRulesForZoneRequest" });
   }
 }
-function __c37(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3886,27 +3788,27 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          configurations: __S(49, __c6, 1),
+          configurations: __S(37, __c9, 1),
           createdOn: S.String.pipe(T.Body("created_on")),
           description: S.String,
           modifiedOn: S.String.pipe(T.Body("modified_on")),
           paused: S.Boolean,
-          urls: __S(40, __c5, 0),
+          urls: __S(32, __c8, 0),
           priority: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "LockdownsListResultItem" });
     case 2:
-      return S.Array(__S(297, __c37, 1));
+      return S.Array(__S(157, __c39, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(298, __c37, 2).pipe(T.EnvelopePayload()),
+          result: __S(158, __c39, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListLockdownsResponse" });
   }
 }
-function __c38(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3922,38 +3824,9 @@ function __c38(j: number): any {
           .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/firewall/rules", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListRulesRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["id", "description", "expression", "paused", "ref"],
-          ["id", "deleted"],
-        ]),
-      );
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          action: S.optional(S.NullOr(S.String)),
-          description: S.optional(S.NullOr(S.String)),
-          filter: S.optional(S.NullOr(__S(305, __c38, 1))),
-          paused: S.optional(S.NullOr(S.Boolean)),
-          priority: S.optional(S.NullOr(S.Number)),
-          products: S.optional(S.NullOr(__S(496, __c62, 0))),
-          ref: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "RulesListResultItem" });
-    case 3:
-      return S.Array(__S(306, __c38, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(307, __c38, 3).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListRulesResponse" });
   }
 }
-function __c39(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3972,24 +3845,24 @@ function __c39(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
-          configuration: S.optional(S.NullOr(__S(88, __c11, 0))),
+          configuration: S.optional(S.NullOr(__S(56, __c14, 0))),
           description: S.optional(S.NullOr(S.String)),
           mode: S.optional(S.NullOr(S.String)),
           paused: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "UaRulesListResultItem" });
     case 2:
-      return S.Array(__S(313, __c39, 1));
+      return S.Array(__S(165, __c41, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(314, __c39, 2).pipe(T.EnvelopePayload()),
+          result: __S(166, __c41, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListUaRulesResponse" });
   }
 }
-function __c40(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4005,7 +3878,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "ListWafOverridesRequest" });
   }
 }
-function __c41(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4038,23 +3911,23 @@ function __c41(j: number): any {
           mode: S.String,
           name: S.String,
           rulesCount: S.Number.pipe(T.Body("rules_count")),
-          allowedModes: S.optional(S.NullOr(__S(496, __c62, 0)).pipe(T.Body("allowed_modes"))),
+          allowedModes: S.optional(S.NullOr(__S(256, __c64, 0)).pipe(T.Body("allowed_modes"))),
           modifiedRulesCount: S.optional(S.NullOr(S.Number).pipe(T.Body("modified_rules_count"))),
           packageId: S.optional(S.NullOr(S.String).pipe(T.Body("package_id"))),
         }),
       ).annotate({ identifier: "WafPackagesGroupsListResultItem" });
     case 2:
-      return S.Array(__S(329, __c41, 1));
+      return S.Array(__S(173, __c43, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(330, __c41, 2).pipe(T.EnvelopePayload()),
+          result: __S(174, __c43, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListWafPackageGroupsResponse" });
   }
 }
-function __c42(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4081,34 +3954,57 @@ function __c42(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListWafPackageRulesRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["id", "allowedModes", "description", "group", "mode", "packageId", "priority"],
-          [
-            "id",
-            "allowedModes",
-            "defaultMode",
-            "description",
-            "group",
-            "mode",
-            "packageId",
-            "priority",
-          ],
-          ["id", "allowedModes", "description", "group", "mode", "packageId", "priority"],
-        ]),
-      );
+      return S.Array(__S(183, __c45, 3));
     case 2:
-      return S.Array(__S(337, __c42, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(338, __c42, 2).pipe(T.EnvelopePayload()),
+          result: __S(177, __c44, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListWafPackageRulesResponse" });
   }
 }
-function __c43(j: number): any {
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "WafPackagesRulesListResultItemWAFManagedRulesAnomalyRuleGroup" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          allowedModes: __S(256, __c64, 0).pipe(T.Body("allowed_modes")),
+          description: S.String,
+          group: __S(180, __c45, 0),
+          mode: S.String,
+          packageId: S.String.pipe(T.Body("package_id")),
+          priority: S.String,
+        }),
+      ).annotate({ identifier: "WafPackagesRulesListResultItemWAFManagedRulesAnomalyRule" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          allowedModes: __S(256, __c64, 0).pipe(T.Body("allowed_modes")),
+          defaultMode: S.String.pipe(T.Body("default_mode")),
+          description: S.String,
+          group: __S(180, __c45, 0),
+          mode: S.String,
+          packageId: S.String.pipe(T.Body("package_id")),
+          priority: S.String,
+        }),
+      ).annotate({
+        identifier: "WafPackagesRulesListResultItemWAFManagedRulesTraditionalDenyRule",
+      });
+    case 3:
+      return S.Union([__S(181, __c45, 1), __S(182, __c45, 2), __S(181, __c45, 1)]);
+  }
+}
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4126,14 +4022,14 @@ function __c43(j: number): any {
       ).annotate({ identifier: "ListWafPackagesRequest" });
   }
 }
-function __c44(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           ruleId: S.String.pipe(T.Label("rule_id")),
-          configuration: __S(360, __c45, 0),
+          configuration: __S(20, __c5, 0),
           mode: S.String,
           notes: S.optional(S.String),
         })
@@ -4148,57 +4044,14 @@ function __c44(j: number): any {
       ).annotate({ identifier: "PatchAccessRuleForAccountRequest" });
   }
 }
-function __c45(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["target", "value"],
-            ["target", "value"],
-            ["target", "value"],
-            ["target", "value"],
-            ["target", "value"],
-          ],
-          { key: "target", values: ["ip", "ip6", "ip_range", "asn", "country"] },
-        ),
-      );
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["target", "value"],
-            ["target", "value"],
-            ["target", "value"],
-            ["target", "value"],
-            ["target", "value"],
-          ],
-          { key: "target", values: ["ip", "ip6", "ip_range", "asn", "country"] },
-        ),
-      );
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          allowedModes: __S(496, __c62, 0).pipe(T.Body("allowed_modes")),
-          configuration: __S(361, __c45, 1),
-          mode: S.String,
-          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          notes: S.optional(S.NullOr(S.String)),
-          scope: S.optional(S.NullOr(__S(16, __c2, 0))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchAccessRuleResponse" });
-  }
-}
-function __c46(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           ruleId: S.String.pipe(T.Label("rule_id")),
-          configuration: __S(360, __c45, 0),
+          configuration: __S(20, __c5, 0),
           mode: S.String,
           notes: S.optional(S.String),
         })
@@ -4213,7 +4066,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "PatchAccessRuleForZoneRequest" });
   }
 }
-function __c47(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4230,38 +4083,9 @@ function __c47(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PatchRuleRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["id", "description", "expression", "paused", "ref"],
-          ["id", "deleted"],
-        ]),
-      );
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          action: S.optional(S.NullOr(S.String)),
-          description: S.optional(S.NullOr(S.String)),
-          filter: S.optional(S.NullOr(__S(377, __c47, 1))),
-          paused: S.optional(S.NullOr(S.Boolean)),
-          priority: S.optional(S.NullOr(S.Number)),
-          products: S.optional(S.NullOr(__S(496, __c62, 0))),
-          ref: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "RulesEditResultItem" });
-    case 3:
-      return S.Array(__S(378, __c47, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(379, __c47, 3).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchRuleResponse" });
   }
 }
-function __c48(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4282,7 +4106,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "PatchWafPackageGroupRequest" });
   }
 }
-function __c49(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4302,29 +4126,12 @@ function __c49(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PatchWafPackageRuleRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["id", "allowedModes", "description", "group", "mode", "packageId", "priority"],
-          [
-            "id",
-            "allowedModes",
-            "defaultMode",
-            "description",
-            "group",
-            "mode",
-            "packageId",
-            "priority",
-          ],
-          ["id", "allowedModes", "description", "group", "mode", "packageId", "priority"],
-        ]),
-      );
-    case 2:
       return S.suspend(() =>
-        __S(393, __c49, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(183, __c45, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PatchWafPackageRuleResponse" });
   }
 }
-function __c50(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4342,7 +4149,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "PayloadLoggingDeleteForAccountRequest" });
   }
 }
-function __c51(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4352,7 +4159,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "PayloadLoggingDeleteResponse" });
   }
 }
-function __c52(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4370,7 +4177,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "PayloadLoggingDeleteForZoneRequest" });
   }
 }
-function __c53(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4388,7 +4195,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "PayloadLoggingGetForAccountRequest" });
   }
 }
-function __c54(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4406,7 +4213,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "PayloadLoggingGetForZoneRequest" });
   }
 }
-function __c55(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4425,7 +4232,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "PayloadLoggingUpdateForAccountRequest" });
   }
 }
-function __c56(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4444,15 +4251,15 @@ function __c56(j: number): any {
       ).annotate({ identifier: "PayloadLoggingUpdateForZoneRequest" });
   }
 }
-function __c57(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           lockDownsId: S.String.pipe(T.Label("lock_downs_id")),
-          configurations: __S(49, __c6, 1),
-          urls: __S(40, __c5, 0),
+          configurations: __S(37, __c9, 1),
+          urls: __S(32, __c8, 0),
           description: S.optional(S.String),
           paused: S.optional(S.Boolean),
           priority: S.optional(S.Number),
@@ -4468,64 +4275,31 @@ function __c57(j: number): any {
       ).annotate({ identifier: "UpdateLockdownRequest" });
   }
 }
-function __c58(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           ruleId: S.String.pipe(T.Label("rule_id")),
-          action: __S(73, __c9, 1),
-          filter: __S(74, __c9, 2),
+          action: __S(49, __c12, 1),
+          filter: __S(50, __c12, 2),
         })
           .pipe(
             T.Http({ method: "PUT", uri: "/zones/{zone_id}/firewall/rules/{rule_id}", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateRuleRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["id", "description", "expression", "paused", "ref"],
-          ["id", "deleted"],
-        ]),
-      );
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          action: S.optional(S.NullOr(S.String)),
-          description: S.optional(S.NullOr(S.String)),
-          filter: S.optional(S.NullOr(__S(465, __c58, 1))),
-          paused: S.optional(S.NullOr(S.Boolean)),
-          priority: S.optional(S.NullOr(S.Number)),
-          products: S.optional(S.NullOr(__S(496, __c62, 0))),
-          ref: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateRuleResponse" });
   }
 }
-function __c59(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["target", "value"],
-            ["target", "value"],
-            ["target", "value"],
-            ["target", "value"],
-            ["target", "value"],
-          ],
-          { key: "target", values: ["ip", "ip6", "ip_range", "asn", "country"] },
-        ),
-      );
-    case 1:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           uaRuleId: S.String.pipe(T.Label("ua_rule_id")),
-          configuration: __S(472, __c59, 0),
+          configuration: __S(20, __c5, 0),
           mode: S.String,
           description: S.optional(S.String),
           paused: S.optional(S.Boolean),
@@ -4541,7 +4315,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "UpdateUaRuleRequest" });
   }
 }
-function __c60(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4559,9 +4333,9 @@ function __c60(j: number): any {
           zoneId: S.String.pipe(T.Label("zone_id")),
           overridesId: S.String.pipe(T.Label("overrides_id")),
           id: S.String,
-          rewriteAction: __S(480, __c60, 0).pipe(T.Body("rewrite_action")),
+          rewriteAction: __S(248, __c62, 0).pipe(T.Body("rewrite_action")),
           rules: S.String,
-          urls: __S(40, __c5, 0),
+          urls: __S(32, __c8, 0),
         })
           .pipe(
             T.Http({
@@ -4574,7 +4348,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "UpdateWafOverrideRequest" });
   }
 }
-function __c61(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4584,44 +4358,64 @@ function __c61(j: number): any {
           .pipe(T.Http({ method: "DELETE", uri: "/zones/{zone_id}/firewall/rules", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BulkDeleteRulesRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["id", "description", "expression", "paused", "ref"],
-          ["id", "deleted"],
-        ]),
-      );
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          action: S.optional(S.NullOr(S.String)),
-          description: S.optional(S.NullOr(S.String)),
-          filter: S.optional(S.NullOr(__S(489, __c61, 1))),
-          paused: S.optional(S.NullOr(S.Boolean)),
-          priority: S.optional(S.NullOr(S.Number)),
-          products: S.optional(S.NullOr(__S(496, __c62, 0))),
-          ref: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "RulesBulkDeleteResultItem" });
-    case 3:
-      return S.Array(__S(490, __c61, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(491, __c61, 3).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkDeleteRulesResponse" });
   }
 }
-function __c62(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c63(j: number): any {
+function __c65(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+          expression: S.optional(S.NullOr(S.String)),
+          paused: S.optional(S.NullOr(S.Boolean)),
+          ref: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RulesBulkDeleteResultItemFilterFirewallFilter" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          deleted: S.Boolean,
+        }),
+      ).annotate({ identifier: "RulesBulkDeleteResultItemFilterDeletedFilter" });
+    case 2:
+      return S.Union([__S(260, __c65, 0), __S(261, __c65, 1)]);
+  }
+}
+function __c66(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          action: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+          filter: S.optional(S.NullOr(__S(262, __c65, 2))),
+          paused: S.optional(S.NullOr(S.Boolean)),
+          priority: S.optional(S.NullOr(S.Number)),
+          products: S.optional(S.NullOr(__S(256, __c64, 0))),
+          ref: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RulesBulkDeleteResultItem" });
+    case 1:
+      return S.Array(__S(264, __c66, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(265, __c66, 1).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkDeleteRulesResponse" });
+  }
+}
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4632,38 +4426,9 @@ function __c63(j: number): any {
           .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}/firewall/rules", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BulkPatchRulesRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["id", "description", "expression", "paused", "ref"],
-          ["id", "deleted"],
-        ]),
-      );
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          action: S.optional(S.NullOr(S.String)),
-          description: S.optional(S.NullOr(S.String)),
-          filter: S.optional(S.NullOr(__S(505, __c63, 1))),
-          paused: S.optional(S.NullOr(S.Boolean)),
-          priority: S.optional(S.NullOr(S.Number)),
-          products: S.optional(S.NullOr(__S(496, __c62, 0))),
-          ref: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "RulesBulkEditResultItem" });
-    case 3:
-      return S.Array(__S(506, __c63, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(507, __c63, 3).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkPatchRulesResponse" });
   }
 }
-function __c64(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4674,35 +4439,6 @@ function __c64(j: number): any {
           .pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/firewall/rules", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BulkPutRulesRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["id", "description", "expression", "paused", "ref"],
-          ["id", "deleted"],
-        ]),
-      );
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          action: S.optional(S.NullOr(S.String)),
-          description: S.optional(S.NullOr(S.String)),
-          filter: S.optional(S.NullOr(__S(513, __c64, 1))),
-          paused: S.optional(S.NullOr(S.Boolean)),
-          priority: S.optional(S.NullOr(S.Number)),
-          products: S.optional(S.NullOr(__S(496, __c62, 0))),
-          ref: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "RulesBulkUpdateResultItem" });
-    case 3:
-      return S.Array(__S(514, __c64, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(515, __c64, 3).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkPutRulesResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

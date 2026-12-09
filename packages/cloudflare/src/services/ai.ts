@@ -599,8 +599,8 @@ export const createFinetune: API.OperationMethod<
   CreateFinetuneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<CreateFinetuneRequest>,
-  output: __S(97, __c6, 1) as any as S.Schema<CreateFinetuneResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<CreateFinetuneRequest>,
+  output: __S(257, __c8, 1) as any as S.Schema<CreateFinetuneResponse>,
   errors: [ModelNotSupported, AccountNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -617,8 +617,8 @@ export const createFinetuneAsset: API.OperationMethod<
   CreateFinetuneAssetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<CreateFinetuneAssetRequest>,
-  output: __S(113, __c7, 1) as any as S.Schema<CreateFinetuneAssetResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<CreateFinetuneAssetRequest>,
+  output: __S(289, __c9, 1) as any as S.Schema<CreateFinetuneAssetResponse>,
   errors: [ModelNotSupported, AccountNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -639,8 +639,8 @@ export const getModelSchema: API.OperationMethod<
   GetModelSchemaError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<GetModelSchemaRequest>,
-  output: __S(130, __c8, 2) as any as S.Schema<GetModelSchemaResponse>,
+  input: __S(320, __c10, 0) as any as S.Schema<GetModelSchemaRequest>,
+  output: __S(322, __c10, 2) as any as S.Schema<GetModelSchemaResponse>,
   errors: [ModelNotSupported, ModelSchemaNotFound, AccountNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -659,8 +659,8 @@ export const listAuthors: API.PaginatedOperationMethod<
   unknown
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(144, __c9, 0) as any as S.Schema<ListAuthorsRequest>,
-    output: __S(161, __c10, 1) as any as S.Schema<ListAuthorsResponse>,
+    input: __S(352, __c11, 0) as any as S.Schema<ListAuthorsRequest>,
+    output: __S(385, __c12, 1) as any as S.Schema<ListAuthorsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -682,8 +682,8 @@ export const listFinetunePublics: API.PaginatedOperationMethod<
   FinetunesPublicListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(176, __c11, 0) as any as S.Schema<ListFinetunePublicsRequest>,
-    output: __S(179, __c11, 3) as any as S.Schema<ListFinetunePublicsResponse>,
+    input: __S(416, __c13, 0) as any as S.Schema<ListFinetunePublicsRequest>,
+    output: __S(419, __c13, 3) as any as S.Schema<ListFinetunePublicsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -723,8 +723,8 @@ export const listModels: API.PaginatedOperationMethod<
   unknown
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(16, __c1, 0) as any as S.Schema<ListModelsRequest>,
-    output: __S(161, __c10, 1) as any as S.Schema<ListModelsResponse>,
+    input: __S(32, __c1, 0) as any as S.Schema<ListModelsRequest>,
+    output: __S(385, __c12, 1) as any as S.Schema<ListModelsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -752,8 +752,8 @@ export const listTasks: API.PaginatedOperationMethod<
   unknown
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(32, __c2, 0) as any as S.Schema<ListTasksRequest>,
-    output: __S(161, __c10, 1) as any as S.Schema<ListTasksResponse>,
+    input: __S(64, __c2, 0) as any as S.Schema<ListTasksRequest>,
+    output: __S(385, __c12, 1) as any as S.Schema<ListTasksResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -773,8 +773,8 @@ export const runAi: API.OperationMethod<
   RunAiError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(57, __c3, 9) as any as S.Schema<RunAiRequest>,
-  output: __S(59, __c3, 11) as any as S.Schema<RunAiResponse>,
+  input: __S(122, __c3, 26) as any as S.Schema<RunAiRequest>,
+  output: __S(142, __c4, 14) as any as S.Schema<RunAiResponse>,
   errors: [ModelNotFound, InputTooBig],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -793,8 +793,8 @@ export const supportedToMarkdown: API.PaginatedOperationMethod<
   ToMarkdownSupportedResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(64, __c4, 0) as any as S.Schema<SupportedToMarkdownRequest>,
-    output: __S(67, __c4, 3) as any as S.Schema<SupportedToMarkdownResponse>,
+    input: __S(192, __c6, 0) as any as S.Schema<SupportedToMarkdownRequest>,
+    output: __S(195, __c6, 3) as any as S.Schema<SupportedToMarkdownResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -814,8 +814,8 @@ export const transformToMarkdown: API.OperationMethod<
   TransformToMarkdownError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(82, __c5, 2) as any as S.Schema<TransformToMarkdownRequest>,
-  output: __S(85, __c5, 5) as any as S.Schema<TransformToMarkdownResponse>,
+  input: __S(225, __c7, 1) as any as S.Schema<TransformToMarkdownRequest>,
+  output: __S(228, __c7, 4) as any as S.Schema<TransformToMarkdownResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -892,57 +892,133 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
+      return S.Union([S.String, __S(160, __c5, 0)]);
     case 1:
-      return S.Array(S.Number);
+      return S.Union([S.String, __S(96, __c3, 0), __S(160, __c5, 0)]);
     case 2:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
+      return S.Array(S.Number);
     case 3:
+      return S.Union([S.String, __S(98, __c3, 2)]);
+    case 4:
       return S.suspend(() =>
         S.Struct({
           jsonSchema: S.optional(S.Unknown.pipe(T.Body("json_schema"))),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "RunRequestResponseFormat" });
-    case 4:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
     case 5:
+      return S.suspend(() =>
+        S.Struct({
+          text: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RunRequestMessagesTextGenerationItemContentCase1Item" });
+    case 6:
+      return S.Array(__S(101, __c3, 5));
+    case 7:
+      return S.Union([S.String, __S(102, __c3, 6)]);
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(103, __c3, 7),
+          role: S.String,
+        }),
+      ).annotate({ identifier: "RunRequestMessagesTextGenerationItem" });
+    case 9:
+      return S.Array(__S(104, __c3, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          url: S.String,
+        }),
+      ).annotate({ identifier: "RunRequestMessagesImageTextToTextItemContentCase1ItemImageUrl" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          imageUrl: S.optional(__S(106, __c3, 10).pipe(T.Body("image_url"))),
+          text: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RunRequestMessagesImageTextToTextItemContentCase1Item" });
+    case 12:
+      return S.Array(__S(107, __c3, 11));
+    case 13:
+      return S.Union([S.String, __S(108, __c3, 12)]);
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(109, __c3, 13),
+          role: S.String,
+        }),
+      ).annotate({ identifier: "RunRequestMessagesImageTextToTextItem" });
+    case 15:
+      return S.Array(__S(110, __c3, 14));
+    case 16:
+      return S.Union([__S(105, __c3, 9), __S(111, __c3, 15)]);
+    case 17:
       return S.suspend(() =>
         S.Struct({
           code: S.String,
           name: S.String,
         }),
       ).annotate({ identifier: "RunRequestFunctionsItem" });
-    case 6:
-      return S.Array(__S(53, __c3, 5));
-    case 7:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["description", "name", "parameters"],
-          ["function", "type"],
-        ]),
-      );
-    case 8:
-      return S.Array(__S(55, __c3, 7));
-    case 9:
+    case 18:
+      return S.Array(__S(113, __c3, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RunRequestToolsItemCase0ParametersPropertiesValue" });
+    case 20:
+      return S.Record(S.String, __S(115, __c3, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          properties: __S(116, __c3, 20),
+          type: S.String,
+          required: S.optional(__S(160, __c5, 0)),
+        }),
+      ).annotate({ identifier: "RunRequestToolsItemCase0Parameters" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.String,
+          name: S.String,
+          parameters: __S(117, __c3, 21),
+        }),
+      ).annotate({ identifier: "RunRequestToolsItemCase0" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          function: __S(118, __c3, 22),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RunRequestToolsItemFunction" });
+    case 24:
+      return S.Union([__S(118, __c3, 22), __S(119, __c3, 23)]);
+    case 25:
+      return S.Array(__S(120, __c3, 24));
+    case 26:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           modelName: S.String.pipe(T.Label("model_name")),
-          text: S.optional(__S(48, __c3, 0)),
+          text: S.optional(__S(97, __c3, 1)),
           prompt: S.optional(S.String),
           guidance: S.optional(S.Number),
           height: S.optional(S.Number),
-          image: S.optional(__S(50, __c3, 2)),
+          image: S.optional(__S(99, __c3, 3)),
           imageB64: S.optional(S.String.pipe(T.Body("image_b64"))),
-          mask: S.optional(__S(49, __c3, 1)),
+          mask: S.optional(__S(98, __c3, 2)),
           negativePrompt: S.optional(S.String.pipe(T.Body("negative_prompt"))),
           numSteps: S.optional(S.Number.pipe(T.Body("num_steps"))),
           seed: S.optional(S.Number),
           strength: S.optional(S.Number),
           width: S.optional(S.Number),
           lang: S.optional(S.String),
-          audio: S.optional(__S(49, __c3, 1)),
+          audio: S.optional(__S(98, __c3, 2)),
           sourceLang: S.optional(S.String.pipe(T.Body("source_lang"))),
           targetLang: S.optional(S.String.pipe(T.Body("target_lang"))),
           frequencyPenalty: S.optional(S.Number.pipe(T.Body("frequency_penalty"))),
@@ -951,14 +1027,14 @@ function __c3(j: number): any {
           presencePenalty: S.optional(S.Number.pipe(T.Body("presence_penalty"))),
           raw: S.optional(S.Boolean),
           repetitionPenalty: S.optional(S.Number.pipe(T.Body("repetition_penalty"))),
-          responseFormat: S.optional(__S(51, __c3, 3).pipe(T.Body("response_format"))),
+          responseFormat: S.optional(__S(100, __c3, 4).pipe(T.Body("response_format"))),
           stream: S.optional(S.Boolean),
           temperature: S.optional(S.Number),
           topK: S.optional(S.Number.pipe(T.Body("top_k"))),
           topP: S.optional(S.Number.pipe(T.Body("top_p"))),
-          messages: S.optional(__S(52, __c3, 4)),
-          functions: S.optional(__S(54, __c3, 6)),
-          tools: S.optional(__S(56, __c3, 8)),
+          messages: S.optional(__S(112, __c3, 16)),
+          functions: S.optional(__S(114, __c3, 18)),
+          tools: S.optional(__S(121, __c3, 25)),
           inputText: S.optional(S.String.pipe(T.Body("input_text"))),
           maxLength: S.optional(S.Number.pipe(T.Body("max_length"))),
           ignoreEos: S.optional(S.Boolean.pipe(T.Body("ignore_eos"))),
@@ -972,31 +1048,144 @@ function __c3(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "RunAiRequest" });
-    case 10:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [],
-          [],
-          ["audio"],
-          ["data", "shape"],
-          ["text", "vtt", "wordCount", "words"],
-          [],
-          [],
-          ["response", "toolCalls", "usage"],
-          ["translatedText"],
-          ["summary"],
-          ["description"],
-          ["description"],
-          ["data", "shape"],
-        ]),
-      );
-    case 11:
+    case 27:
       return S.suspend(() =>
-        __S(58, __c3, 10).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "RunAiResponse" });
+        S.Struct({
+          label: S.optional(S.NullOr(S.String)),
+          score: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "RunResultTextClassificationItem" });
+    case 28:
+      return S.Array(__S(123, __c3, 27));
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          audio: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RunResultAudio" });
+    case 30:
+      return S.Array(__S(98, __c3, 2));
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(S.NullOr(__S(126, __c3, 30))),
+          shape: S.optional(S.NullOr(__S(98, __c3, 2))),
+        }),
+      ).annotate({ identifier: "RunResultTextEmbeddings" });
   }
 }
 function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          end: S.optional(S.NullOr(S.Number)),
+          start: S.optional(S.NullOr(S.Number)),
+          word: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RunResultAutomaticSpeechRecognitionWordsItem" });
+    case 1:
+      return S.Array(__S(128, __c4, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          text: S.String,
+          vtt: S.optional(S.NullOr(S.String)),
+          wordCount: S.optional(S.NullOr(S.Number).pipe(T.Body("word_count"))),
+          words: S.optional(S.NullOr(__S(129, __c4, 1))),
+        }),
+      ).annotate({ identifier: "RunResultAutomaticSpeechRecognition" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          xmax: S.optional(S.NullOr(S.Number)),
+          xmin: S.optional(S.NullOr(S.Number)),
+          ymax: S.optional(S.NullOr(S.Number)),
+          ymin: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "RunResultObjectDetectionItemBox" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          box: S.optional(S.NullOr(__S(131, __c4, 3))),
+          label: S.optional(S.NullOr(S.String)),
+          score: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "RunResultObjectDetectionItem" });
+    case 5:
+      return S.Array(__S(132, __c4, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          arguments: S.optional(S.NullOr(S.Unknown)),
+          name: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RunResultCase8ToolCallsItem" });
+    case 7:
+      return S.Array(__S(134, __c4, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          completionTokens: S.optional(S.NullOr(S.Number).pipe(T.Body("completion_tokens"))),
+          promptTokens: S.optional(S.NullOr(S.Number).pipe(T.Body("prompt_tokens"))),
+          totalTokens: S.optional(S.NullOr(S.Number).pipe(T.Body("total_tokens"))),
+        }),
+      ).annotate({ identifier: "RunResultCase8Usage" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          response: S.String,
+          toolCalls: S.optional(S.NullOr(__S(135, __c4, 7)).pipe(T.Body("tool_calls"))),
+          usage: S.optional(S.NullOr(__S(136, __c4, 8))),
+        }),
+      ).annotate({ identifier: "RunResultCase8" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          translatedText: S.optional(S.NullOr(S.String).pipe(T.Body("translated_text"))),
+        }),
+      ).annotate({ identifier: "RunResultTranslation" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          summary: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RunResultSummarization" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RunResultImageToText" });
+    case 13:
+      return S.Union([
+        S.String,
+        __S(124, __c3, 28),
+        __S(125, __c3, 29),
+        __S(127, __c3, 31),
+        __S(130, __c4, 2),
+        __S(124, __c3, 28),
+        __S(133, __c4, 5),
+        __S(137, __c4, 9),
+        __S(138, __c4, 10),
+        __S(139, __c4, 11),
+        __S(140, __c4, 12),
+        __S(140, __c4, 12),
+        __S(127, __c3, 31),
+      ]);
+    case 14:
+      return S.suspend(() =>
+        __S(141, __c4, 13).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "RunAiResponse" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1020,36 +1209,34 @@ function __c4(j: number): any {
         }),
       ).annotate({ identifier: "ToMarkdownSupportedResultItem" });
     case 2:
-      return S.Array(__S(65, __c4, 1));
+      return S.Array(__S(193, __c6, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(66, __c4, 2).pipe(T.EnvelopePayload()),
+          result: __S(194, __c6, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SupportedToMarkdownResponse" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          files: __S(160, __c5, 0),
+        }),
+      ).annotate({ identifier: "ToMarkdownTransformRequestFile" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          files: __S(80, __c5, 0),
-        }),
-      ).annotate({ identifier: "ToMarkdownTransformRequestFile" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          file: __S(81, __c5, 1),
+          file: __S(224, __c7, 0),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/ai/tomarkdown", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "TransformToMarkdownRequest" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           data: S.String,
@@ -1059,15 +1246,15 @@ function __c5(j: number): any {
           tokens: S.String,
         }),
       ).annotate({ identifier: "ToMarkdownTransformResultItem" });
+    case 3:
+      return S.Array(__S(226, __c7, 2));
     case 4:
-      return S.Array(__S(83, __c5, 3));
-    case 5:
       return S.suspend(() =>
-        __S(84, __c5, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(227, __c7, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "TransformToMarkdownResponse" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1095,7 +1282,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "CreateFinetuneResponse" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1120,7 +1307,7 @@ function __c7(j: number): any {
       });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1144,13 +1331,13 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          input: __S(129, __c8, 1),
-          output: __S(129, __c8, 1),
+          input: __S(321, __c10, 1),
+          output: __S(321, __c10, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetModelSchemaResponse" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1164,20 +1351,20 @@ function __c9(j: number): any {
       ).annotate({ identifier: "ListAuthorsRequest" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          result: __S(160, __c10, 0).pipe(T.EnvelopePayload()),
+          result: __S(384, __c12, 0).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAuthorsResponse" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1205,11 +1392,11 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "FinetunesPublicListResultItem" });
     case 2:
-      return S.Array(__S(177, __c11, 1));
+      return S.Array(__S(417, __c13, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(178, __c11, 2).pipe(T.EnvelopePayload()),
+          result: __S(418, __c13, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListFinetunePublicsResponse" });

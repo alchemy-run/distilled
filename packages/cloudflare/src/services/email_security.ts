@@ -5068,7 +5068,7 @@ export const createInvestigateBulk: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1425, __c89, 1) as any as S.Schema<CreateInvestigateBulkRequest>,
-  output: __S(1427, __c89, 3) as any as S.Schema<CreateInvestigateBulkResponse>,
+  output: __S(1440, __c90, 0) as any as S.Schema<CreateInvestigateBulkResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5086,7 +5086,7 @@ export const createInvestigateBulkCancel: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateInvestigateBulkCancelRequest>,
-  output: __S(2, __c0, 2) as any as S.Schema<CreateInvestigateBulkCancelResponse>,
+  output: __S(1440, __c90, 0) as any as S.Schema<CreateInvestigateBulkCancelResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5318,8 +5318,8 @@ export const createSubmission: API.OperationMethod<
   CreateSubmissionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(369, __c23, 1) as any as S.Schema<CreateSubmissionRequest>,
-  output: __S(372, __c23, 4) as any as S.Schema<CreateSubmissionResponse>,
+  input: __S(373, __c23, 5) as any as S.Schema<CreateSubmissionRequest>,
+  output: __S(376, __c23, 8) as any as S.Schema<CreateSubmissionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5555,7 +5555,7 @@ export const getInvestigateBulk: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(608, __c38, 0) as any as S.Schema<GetInvestigateBulkRequest>,
-  output: __S(610, __c38, 2) as any as S.Schema<GetInvestigateBulkResponse>,
+  output: __S(1440, __c90, 0) as any as S.Schema<GetInvestigateBulkResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5811,7 +5811,7 @@ export const listInvestigateBulkMessages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(816, __c51, 0) as any as S.Schema<ListInvestigateBulkMessagesRequest>,
-    output: __S(820, __c51, 4) as any as S.Schema<ListInvestigateBulkMessagesResponse>,
+    output: __S(822, __c51, 6) as any as S.Schema<ListInvestigateBulkMessagesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -5840,7 +5840,7 @@ export const listInvestigateBulks: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(848, __c53, 0) as any as S.Schema<ListInvestigateBulksRequest>,
-    output: __S(852, __c53, 4) as any as S.Schema<ListInvestigateBulksResponse>,
+    output: __S(851, __c53, 3) as any as S.Schema<ListInvestigateBulksResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -6459,34 +6459,6 @@ function __c0(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateInvestigateBulkCancelRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([["destination", "type", "expectedDisposition"], ["type"]], {
-          key: "type",
-          values: ["MOVE", "RELEASE"],
-        }),
-      );
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          actionParams: __S(1, __c0, 1).pipe(T.Body("action_params")),
-          actionType: S.String.pipe(T.Body("action_type")),
-          createdAt: S.String.pipe(T.Body("created_at")),
-          jobId: S.String.pipe(T.Body("job_id")),
-          messagesCancelled: S.Number.pipe(T.Body("messages_cancelled")),
-          messagesFailed: S.Number.pipe(T.Body("messages_failed")),
-          messagesPending: S.Number.pipe(T.Body("messages_pending")),
-          messagesSkipped: S.Number.pipe(T.Body("messages_skipped")),
-          messagesSuccessful: S.Number.pipe(T.Body("messages_successful")),
-          searchParams: __S(1440, __c90, 0).pipe(T.Body("search_params")),
-          status: S.String,
-          totalMessagesDiscovered: S.Number.pipe(T.Body("total_messages_discovered")),
-          comment: S.optional(S.NullOr(S.String)),
-          completedAt: S.optional(S.NullOr(S.String).pipe(T.Body("completed_at"))),
-          startedAt: S.optional(S.NullOr(S.String).pipe(T.Body("started_at"))),
-          statusMessage: S.optional(S.NullOr(S.String).pipe(T.Body("status_message"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateInvestigateBulkCancelResponse" });
   }
 }
 function __c1(j: number): any {
@@ -6960,12 +6932,35 @@ function __c22(j: number): any {
 function __c23(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
+      return S.suspend(() =>
+        S.Struct({
+          alertId: S.String.pipe(T.Body("alert_id")),
+          expectedDisposition: S.String.pipe(T.Body("expected_disposition")),
+          escalatedSubmissionId: S.optional(S.String.pipe(T.Body("escalated_submission_id"))),
+        }),
+      ).annotate({ identifier: "CreateSubmissionRequestMessagesReclassificationItem" });
     case 1:
+      return S.Array(__S(368, __c23, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          expectedDisposition: S.String.pipe(T.Body("expected_disposition")),
+          messageId: S.String.pipe(T.Body("message_id")),
+          postfixId: S.String.pipe(T.Body("postfix_id")),
+          recipientEmails: __S(1328, __c83, 0).pipe(T.Body("recipient_emails")),
+          emlContent: S.optional(S.String.pipe(T.Body("eml_content"))),
+          escalatedSubmissionId: S.optional(S.String.pipe(T.Body("escalated_submission_id"))),
+        }),
+      ).annotate({ identifier: "CreateSubmissionRequestMessagesMissedDetectionItem" });
+    case 3:
+      return S.Array(__S(370, __c23, 2));
+    case 4:
+      return S.Union([__S(369, __c23, 1), __S(371, __c23, 3)]);
+    case 5:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          messages: __S(368, __c23, 0),
+          messages: __S(372, __c23, 4),
           type: S.String,
         })
           .pipe(
@@ -6977,7 +6972,7 @@ function __c23(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSubmissionRequest" });
-    case 2:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -6985,12 +6980,12 @@ function __c23(j: number): any {
           error: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CreateSubmissionResponseResultsItem" });
-    case 3:
-      return S.Array(__S(370, __c23, 2));
-    case 4:
+    case 7:
+      return S.Array(__S(374, __c23, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          results: __S(371, __c23, 3),
+          results: __S(375, __c23, 7),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSubmissionResponse" });
   }
@@ -7341,34 +7336,6 @@ function __c38(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetInvestigateBulkRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([["destination", "type", "expectedDisposition"], ["type"]], {
-          key: "type",
-          values: ["MOVE", "RELEASE"],
-        }),
-      );
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          actionParams: __S(609, __c38, 1).pipe(T.Body("action_params")),
-          actionType: S.String.pipe(T.Body("action_type")),
-          createdAt: S.String.pipe(T.Body("created_at")),
-          jobId: S.String.pipe(T.Body("job_id")),
-          messagesCancelled: S.Number.pipe(T.Body("messages_cancelled")),
-          messagesFailed: S.Number.pipe(T.Body("messages_failed")),
-          messagesPending: S.Number.pipe(T.Body("messages_pending")),
-          messagesSkipped: S.Number.pipe(T.Body("messages_skipped")),
-          messagesSuccessful: S.Number.pipe(T.Body("messages_successful")),
-          searchParams: __S(1440, __c90, 0).pipe(T.Body("search_params")),
-          status: S.String,
-          totalMessagesDiscovered: S.Number.pipe(T.Body("total_messages_discovered")),
-          comment: S.optional(S.NullOr(S.String)),
-          completedAt: S.optional(S.NullOr(S.String).pipe(T.Body("completed_at"))),
-          startedAt: S.optional(S.NullOr(S.String).pipe(T.Body("started_at"))),
-          statusMessage: S.optional(S.NullOr(S.String).pipe(T.Body("status_message"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetInvestigateBulkResponse" });
   }
 }
 function __c39(j: number): any {
@@ -7728,19 +7695,27 @@ function __c51(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListInvestigateBulkMessagesRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["clientRecipient", "destination", "type", "expectedDisposition"],
-            ["clientRecipient", "type"],
-          ],
-          { key: "type", values: ["MOVE", "RELEASE"] },
-        ),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          clientRecipient: S.String.pipe(T.Body("client_recipient")),
+          destination: S.String,
+          type: S.String,
+          expectedDisposition: S.optional(S.NullOr(S.String).pipe(T.Body("expected_disposition"))),
+        }),
+      ).annotate({ identifier: "InvestigateBulkMessagesListResultItemActionParamsMove" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          actionParams: __S(817, __c51, 1).pipe(T.Body("action_params")),
+          clientRecipient: S.String.pipe(T.Body("client_recipient")),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "InvestigateBulkMessagesListResultItemActionParamsRelease" });
+    case 3:
+      return S.Union([__S(817, __c51, 1), __S(818, __c51, 2)]);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          actionParams: __S(819, __c51, 3).pipe(T.Body("action_params")),
           actionType: S.String.pipe(T.Body("action_type")),
           createdAt: S.String.pipe(T.Body("created_at")),
           messageId: S.String.pipe(T.Body("message_id")),
@@ -7755,12 +7730,12 @@ function __c51(j: number): any {
           statusMessage: S.optional(S.NullOr(S.String).pipe(T.Body("status_message"))),
         }),
       ).annotate({ identifier: "InvestigateBulkMessagesListResultItem" });
-    case 3:
-      return S.Array(__S(818, __c51, 2));
-    case 4:
+    case 5:
+      return S.Array(__S(820, __c51, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          result: __S(819, __c51, 3).pipe(T.EnvelopePayload()),
+          result: __S(821, __c51, 5).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListInvestigateBulkMessagesResponse" });
@@ -7837,16 +7812,9 @@ function __c53(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListInvestigateBulksRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([["destination", "type", "expectedDisposition"], ["type"]], {
-          key: "type",
-          values: ["MOVE", "RELEASE"],
-        }),
-      );
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          actionParams: __S(849, __c53, 1).pipe(T.Body("action_params")),
+          actionParams: __S(1458, __c91, 2).pipe(T.Body("action_params")),
           actionType: S.String.pipe(T.Body("action_type")),
           createdAt: S.String.pipe(T.Body("created_at")),
           jobId: S.String.pipe(T.Body("job_id")),
@@ -7855,7 +7823,7 @@ function __c53(j: number): any {
           messagesPending: S.Number.pipe(T.Body("messages_pending")),
           messagesSkipped: S.Number.pipe(T.Body("messages_skipped")),
           messagesSuccessful: S.Number.pipe(T.Body("messages_successful")),
-          searchParams: __S(1440, __c90, 0).pipe(T.Body("search_params")),
+          searchParams: __S(1459, __c91, 3).pipe(T.Body("search_params")),
           status: S.String,
           totalMessagesDiscovered: S.Number.pipe(T.Body("total_messages_discovered")),
           comment: S.optional(S.NullOr(S.String)),
@@ -7864,12 +7832,12 @@ function __c53(j: number): any {
           statusMessage: S.optional(S.NullOr(S.String).pipe(T.Body("status_message"))),
         }),
       ).annotate({ identifier: "InvestigateBulkListResultItem" });
+    case 2:
+      return S.Array(__S(849, __c53, 1));
     case 3:
-      return S.Array(__S(850, __c53, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
-          result: __S(851, __c53, 3).pipe(T.EnvelopePayload()),
+          result: __S(850, __c53, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListInvestigateBulksResponse" });
@@ -9266,17 +9234,14 @@ function __c89(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateInvestigateBulkRequest" });
-    case 2:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([["destination", "type", "expectedDisposition"], ["type"]], {
-          key: "type",
-          values: ["MOVE", "RELEASE"],
-        }),
-      );
-    case 3:
+  }
+}
+function __c90(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          actionParams: __S(1426, __c89, 2).pipe(T.Body("action_params")),
+          actionParams: __S(1458, __c91, 2).pipe(T.Body("action_params")),
           actionType: S.String.pipe(T.Body("action_type")),
           createdAt: S.String.pipe(T.Body("created_at")),
           jobId: S.String.pipe(T.Body("job_id")),
@@ -9285,7 +9250,7 @@ function __c89(j: number): any {
           messagesPending: S.Number.pipe(T.Body("messages_pending")),
           messagesSkipped: S.Number.pipe(T.Body("messages_skipped")),
           messagesSuccessful: S.Number.pipe(T.Body("messages_successful")),
-          searchParams: __S(1440, __c90, 0).pipe(T.Body("search_params")),
+          searchParams: __S(1459, __c91, 3).pipe(T.Body("search_params")),
           status: S.String,
           totalMessagesDiscovered: S.Number.pipe(T.Body("total_messages_discovered")),
           comment: S.optional(S.NullOr(S.String)),
@@ -9296,9 +9261,25 @@ function __c89(j: number): any {
       ).annotate({ identifier: "CreateInvestigateBulkResponse" });
   }
 }
-function __c90(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          destination: S.String,
+          type: S.String,
+          expectedDisposition: S.optional(S.NullOr(S.String).pipe(T.Body("expected_disposition"))),
+        }),
+      ).annotate({ identifier: "InvestigateBulkCreateResponseActionParamsMove" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({ identifier: "InvestigateBulkCreateResponseActionParamsRelease" });
+    case 2:
+      return S.Union([__S(1456, __c91, 0), __S(1457, __c91, 1)]);
+    case 3:
       return S.suspend(() =>
         S.Struct({
           actionLog: S.optional(S.NullOr(S.Boolean).pipe(T.Body("action_log"))),

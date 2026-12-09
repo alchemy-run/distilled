@@ -2645,8 +2645,8 @@ export const createPipeline: API.OperationMethod<
   CreatePipelineError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3, __c0, 3) as any as S.Schema<CreatePipelineRequest>,
-  output: __S(6, __c0, 6) as any as S.Schema<CreatePipelineResponse>,
+  input: __S(1, __c0, 1) as any as S.Schema<CreatePipelineRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<CreatePipelineResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2667,8 +2667,8 @@ export const createSink: API.OperationMethod<
   CreateSinkError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(53, __c3, 5) as any as S.Schema<CreateSinkRequest>,
-  output: __S(59, __c3, 11) as any as S.Schema<CreateSinkResponse>,
+  input: __S(105, __c6, 9) as any as S.Schema<CreateSinkRequest>,
+  output: __S(109, __c6, 13) as any as S.Schema<CreateSinkResponse>,
   errors: [SinkAuthFailed, InvalidSinkConfig, SinkAlreadyExists],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2685,8 +2685,8 @@ export const createStream: API.OperationMethod<
   CreateStreamError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c4, 4) as any as S.Schema<CreateStreamRequest>,
-  output: __S(73, __c4, 9) as any as S.Schema<CreateStreamResponse>,
+  input: __S(162, __c10, 2) as any as S.Schema<CreateStreamRequest>,
+  output: __S(192, __c12, 0) as any as S.Schema<CreateStreamResponse>,
   errors: [InvalidStreamName, StreamAlreadyExists],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2707,8 +2707,8 @@ export const createV1Pipeline: API.OperationMethod<
   CreateV1PipelineError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<CreateV1PipelineRequest>,
-  output: __S(113, __c7, 1) as any as S.Schema<CreateV1PipelineResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<CreateV1PipelineRequest>,
+  output: __S(225, __c14, 1) as any as S.Schema<CreateV1PipelineResponse>,
   errors: [TableNotFound, InvalidSql, PipelineAlreadyExists],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2725,8 +2725,8 @@ export const deletePipeline: API.OperationMethod<
   DeletePipelineError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<DeletePipelineRequest>,
-  output: __S(129, __c8, 1) as any as S.Schema<DeletePipelineResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<DeletePipelineRequest>,
+  output: __S(241, __c15, 1) as any as S.Schema<DeletePipelineResponse>,
   errors: [PipelineNotExists],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2743,8 +2743,8 @@ export const deleteSink: API.OperationMethod<
   DeleteSinkError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<DeleteSinkRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<DeleteSinkResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<DeleteSinkRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<DeleteSinkResponse>,
   errors: [SinkNotFound, InvalidSinkId, SinkInUse],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2766,8 +2766,8 @@ export const deleteStream: API.OperationMethod<
   DeleteStreamError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<DeleteStreamRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<DeleteStreamResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<DeleteStreamRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<DeleteStreamResponse>,
   errors: [PipelineNotExists, StreamNotFound, InvalidStreamId, StreamInUse],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2784,8 +2784,8 @@ export const deleteV1Pipeline: API.OperationMethod<
   DeleteV1PipelineError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<DeleteV1PipelineRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<DeleteV1PipelineResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<DeleteV1PipelineRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<DeleteV1PipelineResponse>,
   errors: [PipelineNotExists],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2802,8 +2802,8 @@ export const getPipeline: API.OperationMethod<
   GetPipelineError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<GetPipelineRequest>,
-  output: __S(211, __c13, 3) as any as S.Schema<GetPipelineResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<GetPipelineRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<GetPipelineResponse>,
   errors: [PipelineNotExists],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2820,8 +2820,8 @@ export const getSink: API.OperationMethod<
   GetSinkError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<GetSinkRequest>,
-  output: __S(232, __c14, 8) as any as S.Schema<GetSinkResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<GetSinkRequest>,
+  output: __S(339, __c21, 3) as any as S.Schema<GetSinkResponse>,
   errors: [SinkNotFound, InvalidSinkId],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2838,8 +2838,8 @@ export const getStream: API.OperationMethod<
   GetStreamError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<GetStreamRequest>,
-  output: __S(245, __c15, 5) as any as S.Schema<GetStreamResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<GetStreamRequest>,
+  output: __S(192, __c12, 0) as any as S.Schema<GetStreamResponse>,
   errors: [StreamNotFound, InvalidStreamId],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2856,8 +2856,8 @@ export const getV1Pipeline: API.OperationMethod<
   GetV1PipelineError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<GetV1PipelineRequest>,
-  output: __S(259, __c16, 3) as any as S.Schema<GetV1PipelineResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<GetV1PipelineRequest>,
+  output: __S(387, __c24, 3) as any as S.Schema<GetV1PipelineResponse>,
   errors: [PipelineNotExists],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2876,8 +2876,8 @@ export const listPipelines: API.PaginatedOperationMethod<
   ListResponseResultsItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(272, __c17, 0) as any as S.Schema<ListPipelinesRequest>,
-    output: __S(277, __c17, 5) as any as S.Schema<ListPipelinesResponse>,
+    input: __S(400, __c25, 0) as any as S.Schema<ListPipelinesRequest>,
+    output: __S(403, __c25, 3) as any as S.Schema<ListPipelinesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2904,8 +2904,8 @@ export const listSinks: API.PaginatedOperationMethod<
   SinksListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(288, __c18, 0) as any as S.Schema<ListSinksRequest>,
-    output: __S(296, __c18, 8) as any as S.Schema<ListSinksResponse>,
+    input: __S(416, __c26, 0) as any as S.Schema<ListSinksRequest>,
+    output: __S(419, __c26, 3) as any as S.Schema<ListSinksResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2933,8 +2933,8 @@ export const listStreams: API.PaginatedOperationMethod<
   StreamsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(304, __c19, 0) as any as S.Schema<ListStreamsRequest>,
-    output: __S(311, __c19, 7) as any as S.Schema<ListStreamsResponse>,
+    input: __S(432, __c27, 0) as any as S.Schema<ListStreamsRequest>,
+    output: __S(435, __c27, 3) as any as S.Schema<ListStreamsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2962,8 +2962,8 @@ export const listV1Pipeline: API.PaginatedOperationMethod<
   ListV1ResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(320, __c20, 0) as any as S.Schema<ListV1PipelineRequest>,
-    output: __S(323, __c20, 3) as any as S.Schema<ListV1PipelineResponse>,
+    input: __S(448, __c28, 0) as any as S.Schema<ListV1PipelineRequest>,
+    output: __S(451, __c28, 3) as any as S.Schema<ListV1PipelineResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2989,8 +2989,8 @@ export const patchStream: API.OperationMethod<
   PatchStreamError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<PatchStreamRequest>,
-  output: __S(341, __c21, 5) as any as S.Schema<PatchStreamResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<PatchStreamRequest>,
+  output: __S(192, __c12, 0) as any as S.Schema<PatchStreamResponse>,
   errors: [StreamNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3007,8 +3007,8 @@ export const sendStreamRecords: API.OperationMethod<
   SendStreamRecordsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(353, __c22, 1) as any as S.Schema<SendStreamRecordsRequest>,
-  output: __S(354, __c22, 2) as any as S.Schema<SendStreamRecordsResponse>,
+  input: __S(481, __c30, 1) as any as S.Schema<SendStreamRecordsRequest>,
+  output: __S(482, __c30, 2) as any as S.Schema<SendStreamRecordsResponse>,
   errors: [IngestStreamNotFound, InvalidIngestData],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3025,8 +3025,8 @@ export const updatePipeline: API.OperationMethod<
   UpdatePipelineError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(371, __c23, 3) as any as S.Schema<UpdatePipelineRequest>,
-  output: __S(374, __c23, 6) as any as S.Schema<UpdatePipelineResponse>,
+  input: __S(497, __c31, 1) as any as S.Schema<UpdatePipelineRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<UpdatePipelineResponse>,
   errors: [PipelineNotExists],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3043,8 +3043,8 @@ export const validateSqlPipeline: API.OperationMethod<
   ValidateSqlPipelineError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<ValidateSqlPipelineRequest>,
-  output: __S(392, __c24, 8) as any as S.Schema<ValidateSqlPipelineResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<ValidateSqlPipelineRequest>,
+  output: __S(520, __c32, 8) as any as S.Schema<ValidateSqlPipelineResponse>,
   errors: [TableNotFound, InvalidSql],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3059,59 +3059,65 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          batch: __S(32, __c2, 0),
-          compression: __S(33, __c2, 1),
-          credentials: __S(34, __c2, 2),
+          batch: __S(80, __c5, 0),
+          compression: __S(81, __c5, 1),
+          credentials: __S(82, __c5, 2),
           format: S.String,
-          path: __S(35, __c2, 3),
+          path: __S(83, __c5, 3),
           type: S.String,
         }),
       ).annotate({ identifier: "CreateRequestDestination" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["format", "type", "authentication", "cors"],
-          ["format", "type"],
-        ]),
-      );
-    case 2:
-      return S.Array(__S(1, __c0, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           destination: __S(0, __c0, 0),
           name: S.String,
-          source: __S(2, __c0, 2),
+          source: __S(86, __c5, 6),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/pipelines", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreatePipelineRequest" });
-    case 4:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["format", "type", "authentication", "cors"],
-          ["format", "type"],
-        ]),
-      );
-    case 5:
-      return S.Array(__S(4, __c0, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          destination: __S(19, __c1, 3),
-          endpoint: S.String,
-          name: S.String,
-          source: __S(5, __c0, 5),
-          version: S.Number,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreatePipelineResponse" });
   }
 }
 function __c1(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          origins: S.optional(S.NullOr(__S(16, __c1, 0))),
+        }),
+      ).annotate({
+        identifier: "CreateResponseSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceCors",
+      });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          origins: S.optional(__S(16, __c1, 0)),
+        }),
+      ).annotate({
+        identifier: "CreateRequestSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceCors",
+      });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          format: S.String,
+          type: S.String,
+        }),
+      ).annotate({
+        identifier: "CreateRequestSourceItemCloudflarePipelinesWorkersPipelinesBindingSource",
+      });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           maxBytes: S.Number.pipe(T.Body("max_bytes")),
@@ -3119,13 +3125,13 @@ function __c1(j: number): any {
           maxRows: S.Number.pipe(T.Body("max_rows")),
         }),
       ).annotate({ identifier: "CreateResponseDestinationBatch" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
         }),
       ).annotate({ identifier: "CreateResponseDestinationCompression" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           bucket: S.String,
@@ -3134,19 +3140,49 @@ function __c1(j: number): any {
           prefix: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CreateResponseDestinationPath" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          batch: __S(16, __c1, 0),
-          compression: __S(17, __c1, 1),
+          batch: __S(49, __c3, 1),
+          compression: __S(50, __c3, 2),
           format: S.String,
-          path: __S(18, __c1, 2),
+          path: __S(51, __c3, 3),
           type: S.String,
         }),
       ).annotate({ identifier: "CreateResponseDestination" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          format: S.String,
+          type: S.String,
+          authentication: S.optional(S.NullOr(S.Boolean)),
+          cors: S.optional(S.NullOr(__S(17, __c1, 1))),
+        }),
+      ).annotate({
+        identifier: "CreateResponseSourceItemCloudflarePipelinesWorkersPipelinesHTTPSource",
+      });
+    case 6:
+      return S.Union([__S(53, __c3, 5), __S(48, __c3, 0)]);
+    case 7:
+      return S.Array(__S(54, __c3, 6));
   }
 }
-function __c2(j: number): any {
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          destination: __S(52, __c3, 4),
+          endpoint: S.String,
+          name: S.String,
+          source: __S(55, __c3, 7),
+          version: S.Number,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreatePipelineResponse" });
+  }
+}
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3179,164 +3215,134 @@ function __c2(j: number): any {
           prefix: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateRequestDestinationPath" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "accountId",
-            "bucket",
-            "credentials",
-            "fileNaming",
-            "jurisdiction",
-            "partitioning",
-            "path",
-            "rollingPolicy",
-          ],
-          ["token", "accountId", "bucket", "tableName", "namespace", "rollingPolicy"],
-        ]),
-      );
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type", "compression", "decimalEncoding", "timestampFormat", "unstructured"],
-            ["type", "compression", "rowGroupBytes"],
-          ],
-          { key: "type", values: ["json", "parquet"] },
-        ),
-      );
-    case 2:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName", "unit"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-          ],
-          {
-            key: "type",
-            values: [
-              "int32",
-              "int64",
-              "float32",
-              "float64",
-              "bool",
-              "string",
-              "binary",
-              "timestamp",
-              "json",
-              "struct",
-              "list",
-            ],
-          },
-        ),
-      );
-    case 3:
-      return S.Array(__S(50, __c3, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(51, __c3, 3)),
-          inferred: S.optional(S.Boolean),
+          format: S.String,
+          type: S.String,
+          authentication: S.optional(S.Boolean),
+          cors: S.optional(__S(32, __c2, 0)),
         }),
-      ).annotate({ identifier: "SinksCreateRequestSchema" });
+      ).annotate({
+        identifier: "CreateRequestSourceItemCloudflarePipelinesWorkersPipelinesHTTPSource",
+      });
     case 5:
+      return S.Union([__S(84, __c5, 4), __S(48, __c3, 0)]);
+    case 6:
+      return S.Array(__S(85, __c5, 5));
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accessKeyId: S.String.pipe(T.Body("access_key_id"), T.SensitiveValue({})),
+          secretAccessKey: S.String.pipe(T.Body("secret_access_key"), T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "SinksCreateRequestConfigCloudflarePipelinesR2TableCredentials" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          prefix: S.optional(S.String),
+          strategy: S.optional(S.String),
+          suffix: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SinksCreateRequestConfigCloudflarePipelinesR2TableFileNaming" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          timePattern: S.optional(S.String.pipe(T.Body("time_pattern"))),
+        }),
+      ).annotate({ identifier: "SinksCreateRequestConfigCloudflarePipelinesR2TablePartitioning" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          fileSizeBytes: S.optional(S.Number.pipe(T.Body("file_size_bytes"))),
+          inactivitySeconds: S.optional(S.Number.pipe(T.Body("inactivity_seconds"))),
+          intervalSeconds: S.optional(S.Number.pipe(T.Body("interval_seconds"))),
+        }),
+      ).annotate({ identifier: "SinksCreateRequestConfigCloudflarePipelinesR2TableRollingPolicy" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Body("account_id")),
+          bucket: S.String,
+          credentials: __S(96, __c6, 0),
+          fileNaming: S.optional(__S(97, __c6, 1).pipe(T.Body("file_naming"))),
+          jurisdiction: S.optional(S.String),
+          partitioning: S.optional(__S(98, __c6, 2)),
+          path: S.optional(S.String),
+          rollingPolicy: S.optional(__S(99, __c6, 3).pipe(T.Body("rolling_policy"))),
+        }),
+      ).annotate({ identifier: "SinksCreateRequestConfigCloudflarePipelinesR2Table" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          token: S.String.pipe(T.SensitiveValue({})),
+          accountId: S.String.pipe(T.Body("account_id")),
+          bucket: S.String,
+          tableName: S.String.pipe(T.Body("table_name")),
+          namespace: S.optional(S.String),
+          rollingPolicy: S.optional(__S(99, __c6, 3).pipe(T.Body("rolling_policy"))),
+        }),
+      ).annotate({ identifier: "SinksCreateRequestConfigCloudflarePipelinesR2DataCatalogTable" });
+    case 6:
+      return S.Union([__S(100, __c6, 4), __S(101, __c6, 5)]);
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          compression: S.optional(S.String),
+          decimalEncoding: S.optional(S.String.pipe(T.Body("decimal_encoding"))),
+          timestampFormat: S.optional(S.String.pipe(T.Body("timestamp_format"))),
+          unstructured: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "SinksCreateRequestFormatJson" });
+    case 8:
+      return S.Union([__S(103, __c6, 7), __S(112, __c7, 0)]);
+    case 9:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           name: S.String,
           type: S.String,
-          config: S.optional(__S(48, __c3, 0)),
-          format: S.optional(__S(49, __c3, 1)),
-          schema: S.optional(__S(52, __c3, 4)),
+          config: S.optional(__S(102, __c6, 6)),
+          format: S.optional(__S(104, __c6, 8)),
+          schema: S.optional(__S(117, __c7, 5)),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/accounts/{account_id}/pipelines/v1/sinks", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSinkRequest" });
-    case 6:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "accountId",
-            "bucket",
-            "credentials",
-            "fileNaming",
-            "jurisdiction",
-            "partitioning",
-            "path",
-            "rollingPolicy",
-          ],
-          ["token", "accountId", "bucket", "tableName", "namespace", "rollingPolicy"],
-        ]),
-      );
-    case 7:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type", "compression", "decimalEncoding", "timestampFormat", "unstructured"],
-            ["type", "compression", "rowGroupBytes"],
-          ],
-          { key: "type", values: ["json", "parquet"] },
-        ),
-      );
-    case 8:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName", "unit"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-          ],
-          {
-            key: "type",
-            values: [
-              "int32",
-              "int64",
-              "float32",
-              "float64",
-              "bool",
-              "string",
-              "binary",
-              "timestamp",
-              "json",
-              "struct",
-              "list",
-            ],
-          },
-        ),
-      );
-    case 9:
-      return S.Array(__S(56, __c3, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(S.NullOr(__S(57, __c3, 9))),
-          inferred: S.optional(S.NullOr(S.Boolean)),
+          accountId: S.String.pipe(T.Body("account_id")),
+          bucket: S.String,
+          credentials: __S(96, __c6, 0),
+          fileNaming: S.optional(S.NullOr(__S(144, __c9, 0)).pipe(T.Body("file_naming"))),
+          jurisdiction: S.optional(S.NullOr(S.String)),
+          partitioning: S.optional(S.NullOr(__S(145, __c9, 1))),
+          path: S.optional(S.NullOr(S.String)),
+          rollingPolicy: S.optional(S.NullOr(__S(146, __c9, 2)).pipe(T.Body("rolling_policy"))),
         }),
-      ).annotate({ identifier: "SinksCreateResponseSchema" });
+      ).annotate({ identifier: "SinksCreateResponseConfigCloudflarePipelinesR2Table" });
     case 11:
+      return S.suspend(() =>
+        S.Struct({
+          token: S.String.pipe(T.SensitiveValue({})),
+          accountId: S.String.pipe(T.Body("account_id")),
+          bucket: S.String,
+          tableName: S.String.pipe(T.Body("table_name")),
+          namespace: S.optional(S.NullOr(S.String)),
+          rollingPolicy: S.optional(S.NullOr(__S(146, __c9, 2)).pipe(T.Body("rolling_policy"))),
+        }),
+      ).annotate({ identifier: "SinksCreateResponseConfigCloudflarePipelinesR2DataCatalogTable" });
+    case 12:
+      return S.Union([__S(106, __c6, 10), __S(107, __c6, 11)]);
+    case 13:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -3344,77 +3350,187 @@ function __c3(j: number): any {
           modifiedAt: S.String.pipe(T.Body("modified_at")),
           name: S.String,
           type: S.String,
-          config: S.optional(S.NullOr(__S(54, __c3, 6))),
-          format: S.optional(S.NullOr(__S(55, __c3, 7))),
-          schema: S.optional(S.NullOr(__S(58, __c3, 10))),
+          config: S.optional(S.NullOr(__S(108, __c6, 12))),
+          format: S.optional(S.NullOr(__S(148, __c9, 4))),
+          schema: S.optional(S.NullOr(__S(133, __c8, 5))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSinkResponse" });
   }
 }
-function __c4(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type", "decimalEncoding", "timestampFormat", "unstructured"],
-            ["type", "compression", "rowGroupBytes"],
-          ],
-          { key: "type", values: ["json", "parquet"] },
-        ),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          compression: S.optional(S.String),
+          rowGroupBytes: S.optional(S.Number.pipe(T.Body("row_group_bytes"))),
+        }),
+      ).annotate({ identifier: "SinksCreateRequestFormatParquet" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName", "unit"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-          ],
-          {
-            key: "type",
-            values: [
-              "int32",
-              "int64",
-              "float32",
-              "float64",
-              "bool",
-              "string",
-              "binary",
-              "timestamp",
-              "json",
-              "struct",
-              "list",
-            ],
-          },
-        ),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          metadataKey: S.optional(S.String.pipe(T.Body("metadata_key"))),
+          name: S.optional(S.String),
+          required: S.optional(S.Boolean),
+          sqlName: S.optional(S.String.pipe(T.Body("sql_name"))),
+        }),
+      ).annotate({ identifier: "SinksCreateRequestSchemaFieldsItemInt32" });
     case 2:
-      return S.Array(__S(65, __c4, 1));
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          metadataKey: S.optional(S.String.pipe(T.Body("metadata_key"))),
+          name: S.optional(S.String),
+          required: S.optional(S.Boolean),
+          sqlName: S.optional(S.String.pipe(T.Body("sql_name"))),
+          unit: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SinksCreateRequestSchemaFieldsItemTimestamp" });
+    case 3:
+      return S.Union([
+        __S(113, __c7, 1),
+        __S(113, __c7, 1),
+        __S(113, __c7, 1),
+        __S(113, __c7, 1),
+        __S(113, __c7, 1),
+        __S(113, __c7, 1),
+        __S(113, __c7, 1),
+        __S(114, __c7, 2),
+        __S(113, __c7, 1),
+        __S(113, __c7, 1),
+        __S(113, __c7, 1),
+      ]);
+    case 4:
+      return S.Array(__S(115, __c7, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(__S(116, __c7, 4)),
+          inferred: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "SinksCreateRequestSchema" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          compression: S.optional(S.NullOr(S.String)),
+          rowGroupBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("row_group_bytes"))),
+        }),
+      ).annotate({ identifier: "SinksCreateResponseFormatParquet" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          metadataKey: S.optional(S.NullOr(S.String).pipe(T.Body("metadata_key"))),
+          name: S.optional(S.NullOr(S.String)),
+          required: S.optional(S.NullOr(S.Boolean)),
+          sqlName: S.optional(S.NullOr(S.String).pipe(T.Body("sql_name"))),
+        }),
+      ).annotate({ identifier: "SinksCreateResponseSchemaFieldsItemInt32" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          metadataKey: S.optional(S.NullOr(S.String).pipe(T.Body("metadata_key"))),
+          name: S.optional(S.NullOr(S.String)),
+          required: S.optional(S.NullOr(S.Boolean)),
+          sqlName: S.optional(S.NullOr(S.String).pipe(T.Body("sql_name"))),
+          unit: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SinksCreateResponseSchemaFieldsItemTimestamp" });
+    case 3:
+      return S.Union([
+        __S(129, __c8, 1),
+        __S(129, __c8, 1),
+        __S(129, __c8, 1),
+        __S(129, __c8, 1),
+        __S(129, __c8, 1),
+        __S(129, __c8, 1),
+        __S(129, __c8, 1),
+        __S(130, __c8, 2),
+        __S(129, __c8, 1),
+        __S(129, __c8, 1),
+        __S(129, __c8, 1),
+      ]);
+    case 4:
+      return S.Array(__S(131, __c8, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.NullOr(__S(132, __c8, 4))),
+          inferred: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "SinksCreateResponseSchema" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          prefix: S.optional(S.NullOr(S.String)),
+          strategy: S.optional(S.NullOr(S.String)),
+          suffix: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SinksCreateResponseConfigCloudflarePipelinesR2TableFileNaming" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          timePattern: S.optional(S.NullOr(S.String).pipe(T.Body("time_pattern"))),
+        }),
+      ).annotate({ identifier: "SinksCreateResponseConfigCloudflarePipelinesR2TablePartitioning" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          fileSizeBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("file_size_bytes"))),
+          inactivitySeconds: S.optional(S.NullOr(S.Number).pipe(T.Body("inactivity_seconds"))),
+          intervalSeconds: S.optional(S.NullOr(S.Number).pipe(T.Body("interval_seconds"))),
+        }),
+      ).annotate({
+        identifier: "SinksCreateResponseConfigCloudflarePipelinesR2TableRollingPolicy",
+      });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(66, __c4, 2)),
-          inferred: S.optional(S.Boolean),
+          type: S.String,
+          compression: S.optional(S.NullOr(S.String)),
+          decimalEncoding: S.optional(S.NullOr(S.String).pipe(T.Body("decimal_encoding"))),
+          timestampFormat: S.optional(S.NullOr(S.String).pipe(T.Body("timestamp_format"))),
+          unstructured: S.optional(S.NullOr(S.Boolean)),
         }),
-      ).annotate({ identifier: "StreamsCreateRequestSchema" });
+      ).annotate({ identifier: "SinksCreateResponseFormatJson" });
     case 4:
+      return S.Union([__S(147, __c9, 3), __S(128, __c8, 0)]);
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          decimalEncoding: S.optional(S.String.pipe(T.Body("decimal_encoding"))),
+          timestampFormat: S.optional(S.String.pipe(T.Body("timestamp_format"))),
+          unstructured: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "StreamsCreateRequestFormatJson" });
+    case 1:
+      return S.Union([__S(160, __c10, 0), __S(112, __c7, 0)]);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           name: S.String,
-          format: S.optional(__S(64, __c4, 0)),
-          http: S.optional(__S(97, __c6, 1)),
-          schema: S.optional(__S(67, __c4, 3)),
-          workerBinding: S.optional(__S(82, __c5, 2).pipe(T.Body("worker_binding"))),
+          format: S.optional(__S(161, __c10, 1)),
+          http: S.optional(__S(208, __c13, 0)),
+          schema: S.optional(__S(117, __c7, 5)),
+          workerBinding: S.optional(__S(176, __c11, 0).pipe(T.Body("worker_binding"))),
         })
           .pipe(
             T.Http({
@@ -3425,125 +3541,69 @@ function __c4(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateStreamRequest" });
-    case 5:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type", "decimalEncoding", "timestampFormat", "unstructured"],
-            ["type", "compression", "rowGroupBytes"],
-          ],
-          { key: "type", values: ["json", "parquet"] },
-        ),
-      );
-    case 6:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName", "unit"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-          ],
-          {
-            key: "type",
-            values: [
-              "int32",
-              "int64",
-              "float32",
-              "float64",
-              "bool",
-              "string",
-              "binary",
-              "timestamp",
-              "json",
-              "struct",
-              "list",
-            ],
-          },
-        ),
-      );
-    case 7:
-      return S.Array(__S(70, __c4, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.NullOr(__S(71, __c4, 7))),
-          inferred: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "StreamsCreateResponseSchema" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          http: __S(83, __c5, 3),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
-          version: S.Number,
-          workerBinding: __S(82, __c5, 2).pipe(T.Body("worker_binding")),
-          endpoint: S.optional(S.NullOr(S.String)),
-          format: S.optional(S.NullOr(__S(69, __c4, 5))),
-          schema: S.optional(S.NullOr(__S(72, __c4, 8))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateStreamResponse" });
   }
 }
-function __c5(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          origins: S.optional(S.NullOr(__S(80, __c5, 0))),
-        }),
-      ).annotate({
-        identifier: "CreateResponseSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceCors",
-      });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
         }),
       ).annotate({ identifier: "StreamsCreateRequestWorkerBinding" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          authentication: S.Boolean,
-          enabled: S.Boolean,
-          cors: S.optional(S.NullOr(__S(81, __c5, 1))),
-        }),
-      ).annotate({ identifier: "StreamsCreateResponseHttp" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          origins: S.optional(__S(80, __c5, 0)),
-        }),
-      ).annotate({
-        identifier: "CreateRequestSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceCors",
-      });
     case 1:
       return S.suspend(() =>
         S.Struct({
           authentication: S.Boolean,
           enabled: S.Boolean,
-          cors: S.optional(__S(96, __c6, 0)),
+          cors: S.optional(S.NullOr(__S(17, __c1, 1))),
+        }),
+      ).annotate({ identifier: "StreamsCreateResponseHttp" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          decimalEncoding: S.optional(S.NullOr(S.String).pipe(T.Body("decimal_encoding"))),
+          timestampFormat: S.optional(S.NullOr(S.String).pipe(T.Body("timestamp_format"))),
+          unstructured: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "StreamsCreateResponseFormatJson" });
+    case 3:
+      return S.Union([__S(178, __c11, 2), __S(128, __c8, 0)]);
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          createdAt: S.String.pipe(T.Body("created_at")),
+          http: __S(177, __c11, 1),
+          modifiedAt: S.String.pipe(T.Body("modified_at")),
+          name: S.String,
+          version: S.Number,
+          workerBinding: __S(176, __c11, 0).pipe(T.Body("worker_binding")),
+          endpoint: S.optional(S.NullOr(S.String)),
+          format: S.optional(S.NullOr(__S(179, __c11, 3))),
+          schema: S.optional(S.NullOr(__S(133, __c8, 5))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateStreamResponse" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          authentication: S.Boolean,
+          enabled: S.Boolean,
+          cors: S.optional(__S(32, __c2, 0)),
         }),
       ).annotate({ identifier: "StreamsCreateRequestHttp" });
   }
 }
-function __c7(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3574,7 +3634,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "CreateV1PipelineResponse" });
   }
 }
-function __c8(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3597,7 +3657,7 @@ function __c8(j: number): any {
       });
   }
 }
-function __c9(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3616,7 +3676,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "DeleteSinkRequest" });
   }
 }
-function __c10(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3624,7 +3684,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "DeleteSinkResponse" });
   }
 }
-function __c11(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3643,7 +3703,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "DeleteStreamRequest" });
   }
 }
-function __c12(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3662,7 +3722,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "DeleteV1PipelineRequest" });
   }
 }
-function __c13(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3679,29 +3739,9 @@ function __c13(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetPipelineRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["format", "type", "authentication", "cors"],
-          ["format", "type"],
-        ]),
-      );
-    case 2:
-      return S.Array(__S(209, __c13, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          destination: __S(19, __c1, 3),
-          endpoint: S.String,
-          name: S.String,
-          source: __S(210, __c13, 2),
-          version: S.Number,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetPipelineResponse" });
   }
 }
-function __c14(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3719,74 +3759,6 @@ function __c14(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSinkRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "accountId",
-            "bucket",
-            "fileNaming",
-            "jurisdiction",
-            "partitioning",
-            "path",
-            "rollingPolicy",
-          ],
-          ["accountId", "bucket", "tableName", "namespace", "rollingPolicy"],
-        ]),
-      );
-    case 2:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type", "compression", "decimalEncoding", "timestampFormat", "unstructured"],
-            ["type", "compression", "rowGroupBytes"],
-          ],
-          { key: "type", values: ["json", "parquet"] },
-        ),
-      );
-    case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName", "unit"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-          ],
-          {
-            key: "type",
-            values: [
-              "int32",
-              "int64",
-              "float32",
-              "float64",
-              "bool",
-              "string",
-              "binary",
-              "timestamp",
-              "json",
-              "struct",
-              "list",
-            ],
-          },
-        ),
-      );
-    case 4:
-      return S.Array(__S(227, __c14, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.NullOr(__S(228, __c14, 4))),
-          inferred: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "SinksGetResponseSchema" });
-    case 6:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -3794,9 +3766,9 @@ function __c14(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "SinksGetResponseUsedByItem" });
-    case 7:
-      return S.Array(__S(230, __c14, 6));
-    case 8:
+    case 2:
+      return S.Array(__S(337, __c21, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -3806,15 +3778,45 @@ function __c14(j: number): any {
           name: S.String,
           type: S.String,
           version: S.Number,
-          config: S.optional(S.NullOr(__S(225, __c14, 1))),
-          format: S.optional(S.NullOr(__S(226, __c14, 2))),
-          schema: S.optional(S.NullOr(__S(229, __c14, 5))),
-          usedBy: S.optional(S.NullOr(__S(231, __c14, 7)).pipe(T.Body("used_by"))),
+          config: S.optional(S.NullOr(__S(354, __c22, 2))),
+          format: S.optional(S.NullOr(__S(148, __c9, 4))),
+          schema: S.optional(S.NullOr(__S(133, __c8, 5))),
+          usedBy: S.optional(S.NullOr(__S(338, __c21, 2)).pipe(T.Body("used_by"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSinkResponse" });
   }
 }
-function __c15(j: number): any {
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Body("account_id")),
+          bucket: S.String,
+          fileNaming: S.optional(S.NullOr(__S(144, __c9, 0)).pipe(T.Body("file_naming"))),
+          jurisdiction: S.optional(S.NullOr(S.String)),
+          partitioning: S.optional(S.NullOr(__S(145, __c9, 1))),
+          path: S.optional(S.NullOr(S.String)),
+          rollingPolicy: S.optional(S.NullOr(__S(146, __c9, 2)).pipe(T.Body("rolling_policy"))),
+        }),
+      ).annotate({ identifier: "SinksGetResponseConfigCloudflarePipelinesR2TablePublic" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Body("account_id")),
+          bucket: S.String,
+          tableName: S.String.pipe(T.Body("table_name")),
+          namespace: S.optional(S.NullOr(S.String)),
+          rollingPolicy: S.optional(S.NullOr(__S(146, __c9, 2)).pipe(T.Body("rolling_policy"))),
+        }),
+      ).annotate({
+        identifier: "SinksGetResponseConfigCloudflarePipelinesR2DataCatalogTablePublic",
+      });
+    case 2:
+      return S.Union([__S(352, __c22, 0), __S(353, __c22, 1)]);
+  }
+}
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3831,77 +3833,9 @@ function __c15(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetStreamRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type", "decimalEncoding", "timestampFormat", "unstructured"],
-            ["type", "compression", "rowGroupBytes"],
-          ],
-          { key: "type", values: ["json", "parquet"] },
-        ),
-      );
-    case 2:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName", "unit"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-          ],
-          {
-            key: "type",
-            values: [
-              "int32",
-              "int64",
-              "float32",
-              "float64",
-              "bool",
-              "string",
-              "binary",
-              "timestamp",
-              "json",
-              "struct",
-              "list",
-            ],
-          },
-        ),
-      );
-    case 3:
-      return S.Array(__S(242, __c15, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.NullOr(__S(243, __c15, 3))),
-          inferred: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "StreamsGetResponseSchema" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          http: __S(83, __c5, 3),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
-          version: S.Number,
-          workerBinding: __S(82, __c5, 2).pipe(T.Body("worker_binding")),
-          endpoint: S.optional(S.NullOr(S.String)),
-          format: S.optional(S.NullOr(__S(241, __c15, 1))),
-          schema: S.optional(S.NullOr(__S(244, __c15, 4))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetStreamResponse" });
   }
 }
-function __c16(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3929,7 +3863,7 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "GetV1ResponseTablesItem" });
     case 2:
-      return S.Array(__S(257, __c16, 1));
+      return S.Array(__S(385, __c24, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -3940,13 +3874,13 @@ function __c16(j: number): any {
           outdated: S.Boolean,
           sql: S.String,
           status: S.String,
-          tables: __S(258, __c16, 2),
+          tables: __S(386, __c24, 2),
           failureReason: S.optional(S.NullOr(S.String).pipe(T.Body("failure_reason"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetV1PipelineResponse" });
   }
 }
-function __c17(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3960,37 +3894,28 @@ function __c17(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListPipelinesRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["format", "type", "authentication", "cors"],
-          ["format", "type"],
-        ]),
-      );
-    case 2:
-      return S.Array(__S(273, __c17, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          destination: __S(19, __c1, 3),
+          destination: __S(52, __c3, 4),
           endpoint: S.String,
           name: S.String,
-          source: __S(274, __c17, 2),
+          source: __S(55, __c3, 7),
           version: S.Number,
         }),
       ).annotate({ identifier: "ListResponseResultsItem" });
-    case 4:
-      return S.Array(__S(275, __c17, 3));
-    case 5:
+    case 2:
+      return S.Array(__S(401, __c25, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          results: __S(276, __c17, 4),
+          results: __S(402, __c25, 2),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListPipelinesResponse" });
   }
 }
-function __c18(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4009,74 +3934,6 @@ function __c18(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSinksRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "accountId",
-            "bucket",
-            "fileNaming",
-            "jurisdiction",
-            "partitioning",
-            "path",
-            "rollingPolicy",
-          ],
-          ["accountId", "bucket", "tableName", "namespace", "rollingPolicy"],
-        ]),
-      );
-    case 2:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type", "compression", "decimalEncoding", "timestampFormat", "unstructured"],
-            ["type", "compression", "rowGroupBytes"],
-          ],
-          { key: "type", values: ["json", "parquet"] },
-        ),
-      );
-    case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName", "unit"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-          ],
-          {
-            key: "type",
-            values: [
-              "int32",
-              "int64",
-              "float32",
-              "float64",
-              "bool",
-              "string",
-              "binary",
-              "timestamp",
-              "json",
-              "struct",
-              "list",
-            ],
-          },
-        ),
-      );
-    case 4:
-      return S.Array(__S(291, __c18, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.NullOr(__S(292, __c18, 4))),
-          inferred: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "SinksListResultItemSchema" });
-    case 6:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -4084,23 +3941,23 @@ function __c18(j: number): any {
           modifiedAt: S.String.pipe(T.Body("modified_at")),
           name: S.String,
           type: S.String,
-          config: S.optional(S.NullOr(__S(289, __c18, 1))),
-          format: S.optional(S.NullOr(__S(290, __c18, 2))),
-          schema: S.optional(S.NullOr(__S(293, __c18, 5))),
+          config: S.optional(S.NullOr(__S(354, __c22, 2))),
+          format: S.optional(S.NullOr(__S(148, __c9, 4))),
+          schema: S.optional(S.NullOr(__S(133, __c8, 5))),
         }),
       ).annotate({ identifier: "SinksListResultItem" });
-    case 7:
-      return S.Array(__S(294, __c18, 6));
-    case 8:
+    case 2:
+      return S.Array(__S(417, __c26, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(295, __c18, 7).pipe(T.EnvelopePayload()),
+          result: __S(418, __c26, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSinksResponse" });
   }
 }
-function __c19(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4123,85 +3980,32 @@ function __c19(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListStreamsRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type", "decimalEncoding", "timestampFormat", "unstructured"],
-            ["type", "compression", "rowGroupBytes"],
-          ],
-          { key: "type", values: ["json", "parquet"] },
-        ),
-      );
-    case 2:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName", "unit"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-          ],
-          {
-            key: "type",
-            values: [
-              "int32",
-              "int64",
-              "float32",
-              "float64",
-              "bool",
-              "string",
-              "binary",
-              "timestamp",
-              "json",
-              "struct",
-              "list",
-            ],
-          },
-        ),
-      );
-    case 3:
-      return S.Array(__S(306, __c19, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.NullOr(__S(307, __c19, 3))),
-          inferred: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "StreamsListResultItemSchema" });
-    case 5:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           createdAt: S.String.pipe(T.Body("created_at")),
-          http: __S(83, __c5, 3),
+          http: __S(177, __c11, 1),
           modifiedAt: S.String.pipe(T.Body("modified_at")),
           name: S.String,
           version: S.Number,
-          workerBinding: __S(82, __c5, 2).pipe(T.Body("worker_binding")),
+          workerBinding: __S(176, __c11, 0).pipe(T.Body("worker_binding")),
           endpoint: S.optional(S.NullOr(S.String)),
-          format: S.optional(S.NullOr(__S(305, __c19, 1))),
-          schema: S.optional(S.NullOr(__S(308, __c19, 4))),
+          format: S.optional(S.NullOr(__S(179, __c11, 3))),
+          schema: S.optional(S.NullOr(__S(133, __c8, 5))),
         }),
       ).annotate({ identifier: "StreamsListResultItem" });
-    case 6:
-      return S.Array(__S(309, __c19, 5));
-    case 7:
+    case 2:
+      return S.Array(__S(433, __c27, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(310, __c19, 6).pipe(T.EnvelopePayload()),
+          result: __S(434, __c27, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListStreamsResponse" });
   }
 }
-function __c20(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4232,25 +4036,25 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "ListV1ResultItem" });
     case 2:
-      return S.Array(__S(321, __c20, 1));
+      return S.Array(__S(449, __c28, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(322, __c20, 2).pipe(T.EnvelopePayload()),
+          result: __S(450, __c28, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListV1PipelineResponse" });
   }
 }
-function __c21(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           streamId: S.String.pipe(T.Label("stream_id")),
-          http: S.optional(__S(97, __c6, 1)),
-          workerBinding: S.optional(__S(82, __c5, 2).pipe(T.Body("worker_binding"))),
+          http: S.optional(__S(208, __c13, 0)),
+          workerBinding: S.optional(__S(176, __c11, 0).pipe(T.Body("worker_binding"))),
         })
           .pipe(
             T.Http({
@@ -4261,77 +4065,9 @@ function __c21(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PatchStreamRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type", "decimalEncoding", "timestampFormat", "unstructured"],
-            ["type", "compression", "rowGroupBytes"],
-          ],
-          { key: "type", values: ["json", "parquet"] },
-        ),
-      );
-    case 2:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName", "unit"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-            ["type", "metadataKey", "name", "required", "sqlName"],
-          ],
-          {
-            key: "type",
-            values: [
-              "int32",
-              "int64",
-              "float32",
-              "float64",
-              "bool",
-              "string",
-              "binary",
-              "timestamp",
-              "json",
-              "struct",
-              "list",
-            ],
-          },
-        ),
-      );
-    case 3:
-      return S.Array(__S(338, __c21, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.NullOr(__S(339, __c21, 3))),
-          inferred: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "StreamsUpdateResponseSchema" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          http: __S(83, __c5, 3),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
-          version: S.Number,
-          workerBinding: __S(82, __c5, 2).pipe(T.Body("worker_binding")),
-          endpoint: S.optional(S.NullOr(S.String)),
-          format: S.optional(S.NullOr(__S(337, __c21, 1))),
-          schema: S.optional(S.NullOr(__S(340, __c21, 4))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchStreamResponse" });
   }
 }
-function __c22(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -4339,7 +4075,7 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           streamId: S.String.pipe(T.Label("stream_id")),
-          records: __S(352, __c22, 0).pipe(T.HttpBody()),
+          records: __S(480, __c30, 0).pipe(T.HttpBody()),
         })
           .pipe(T.Http({ method: "POST", uri: "/", code: 200 }))
           .pipe(T.Host("https://{stream_id}.ingest.cloudflare.com")),
@@ -4352,36 +4088,27 @@ function __c22(j: number): any {
       ).annotate({ identifier: "SendStreamRecordsResponse" });
   }
 }
-function __c23(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          batch: __S(32, __c2, 0),
-          compression: __S(33, __c2, 1),
+          batch: __S(80, __c5, 0),
+          compression: __S(81, __c5, 1),
           format: S.String,
-          path: __S(35, __c2, 3),
+          path: __S(83, __c5, 3),
           type: S.String,
-          credentials: S.optional(__S(34, __c2, 2)),
+          credentials: S.optional(__S(82, __c5, 2)),
         }),
       ).annotate({ identifier: "UpdateRequestDestination" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["format", "type", "authentication", "cors"],
-          ["format", "type"],
-        ]),
-      );
-    case 2:
-      return S.Array(__S(369, __c23, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           pipelineName: S.String.pipe(T.Label("pipeline_name")),
-          destination: __S(368, __c23, 0),
+          destination: __S(496, __c31, 0),
           name: S.String,
-          source: __S(370, __c23, 2),
+          source: __S(86, __c5, 6),
         })
           .pipe(
             T.Http({
@@ -4392,29 +4119,9 @@ function __c23(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdatePipelineRequest" });
-    case 4:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["format", "type", "authentication", "cors"],
-          ["format", "type"],
-        ]),
-      );
-    case 5:
-      return S.Array(__S(372, __c23, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          destination: __S(19, __c1, 3),
-          endpoint: S.String,
-          name: S.String,
-          source: __S(373, __c23, 5),
-          version: S.Number,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdatePipelineResponse" });
   }
 }
-function __c24(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4441,7 +4148,7 @@ function __c24(j: number): any {
         }),
       ).annotate({ identifier: "ValidateSqlResponseTablesValue" });
     case 2:
-      return S.Record(S.String, __S(385, __c24, 1));
+      return S.Record(S.String, __S(513, __c32, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4453,7 +4160,7 @@ function __c24(j: number): any {
         }),
       ).annotate({ identifier: "ValidateSqlResponseGraphEdgesItem" });
     case 4:
-      return S.Array(__S(387, __c24, 3));
+      return S.Array(__S(515, __c32, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -4464,19 +4171,19 @@ function __c24(j: number): any {
         }),
       ).annotate({ identifier: "ValidateSqlResponseGraphNodesItem" });
     case 6:
-      return S.Array(__S(389, __c24, 5));
+      return S.Array(__S(517, __c32, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          edges: __S(388, __c24, 4),
-          nodes: __S(390, __c24, 6),
+          edges: __S(516, __c32, 4),
+          nodes: __S(518, __c32, 6),
         }),
       ).annotate({ identifier: "ValidateSqlResponseGraph" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          tables: __S(386, __c24, 2),
-          graph: S.optional(S.NullOr(__S(391, __c24, 7))),
+          tables: __S(514, __c32, 2),
+          graph: S.optional(S.NullOr(__S(519, __c32, 7))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ValidateSqlPipelineResponse" });
   }

@@ -11684,8 +11684,8 @@ export const batchRecord: API.OperationMethod<
   BatchRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6, __c0, 6) as any as S.Schema<BatchRecordRequest>,
-  output: __S(15, __c0, 15) as any as S.Schema<BatchRecordResponse>,
+  input: __S(3, __c0, 3) as any as S.Schema<BatchRecordRequest>,
+  output: __S(4, __c0, 4) as any as S.Schema<BatchRecordResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -11702,8 +11702,8 @@ export const createRecord: API.OperationMethod<
   CreateRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(34, __c2, 2) as any as S.Schema<CreateRecordRequest>,
-  output: __S(36, __c2, 4) as any as S.Schema<CreateRecordResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<CreateRecordRequest>,
+  output: __S(224, __c7, 0) as any as S.Schema<CreateRecordResponse>,
   errors: [DnsRecordAlreadyExists, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -11720,8 +11720,8 @@ export const createSettingAccountView: API.OperationMethod<
   CreateSettingAccountViewError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<CreateSettingAccountViewRequest>,
-  output: __S(80, __c5, 0) as any as S.Schema<CreateSettingAccountViewResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<CreateSettingAccountViewRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<CreateSettingAccountViewResponse>,
   errors: [InternalDnsNotAvailable],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -11738,8 +11738,8 @@ export const createSettingsAccountNameserverSet: API.OperationMethod<
   CreateSettingsAccountNameserverSetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(98, __c6, 2) as any as S.Schema<CreateSettingsAccountNameserverSetRequest>,
-  output: __S(100, __c6, 4) as any as S.Schema<CreateSettingsAccountNameserverSetResponse>,
+  input: __S(354, __c11, 2) as any as S.Schema<CreateSettingsAccountNameserverSetRequest>,
+  output: __S(384, __c12, 0) as any as S.Schema<CreateSettingsAccountNameserverSetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -11756,8 +11756,8 @@ export const createZoneTransferAcl: API.OperationMethod<
   CreateZoneTransferAclError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<CreateZoneTransferAclRequest>,
-  output: __S(128, __c8, 0) as any as S.Schema<CreateZoneTransferAclResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<CreateZoneTransferAclRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<CreateZoneTransferAclResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -11774,8 +11774,8 @@ export const createZoneTransferForceAxfr: API.OperationMethod<
   CreateZoneTransferForceAxfrError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<CreateZoneTransferForceAxfrRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<CreateZoneTransferForceAxfrResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<CreateZoneTransferForceAxfrRequest>,
+  output: __S(544, __c17, 0) as any as S.Schema<CreateZoneTransferForceAxfrResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -11792,8 +11792,8 @@ export const createZoneTransferIncoming: API.OperationMethod<
   CreateZoneTransferIncomingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<CreateZoneTransferIncomingRequest>,
-  output: __S(192, __c12, 0) as any as S.Schema<CreateZoneTransferIncomingResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<CreateZoneTransferIncomingRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<CreateZoneTransferIncomingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -11810,8 +11810,8 @@ export const createZoneTransferOutgoing: API.OperationMethod<
   CreateZoneTransferOutgoingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<CreateZoneTransferOutgoingRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<CreateZoneTransferOutgoingResponse>,
+  input: __S(640, __c20, 0) as any as S.Schema<CreateZoneTransferOutgoingRequest>,
+  output: __S(672, __c21, 0) as any as S.Schema<CreateZoneTransferOutgoingResponse>,
   errors: [OutgoingZoneTransfersNotAllowed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -11828,8 +11828,8 @@ export const createZoneTransferPeer: API.OperationMethod<
   CreateZoneTransferPeerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<CreateZoneTransferPeerRequest>,
-  output: __S(256, __c16, 0) as any as S.Schema<CreateZoneTransferPeerResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<CreateZoneTransferPeerRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<CreateZoneTransferPeerResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -11846,8 +11846,8 @@ export const createZoneTransferTsig: API.OperationMethod<
   CreateZoneTransferTsigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<CreateZoneTransferTsigRequest>,
-  output: __S(288, __c18, 0) as any as S.Schema<CreateZoneTransferTsigResponse>,
+  input: __S(768, __c24, 0) as any as S.Schema<CreateZoneTransferTsigRequest>,
+  output: __S(800, __c25, 0) as any as S.Schema<CreateZoneTransferTsigResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -11864,8 +11864,8 @@ export const deleteDnssec: API.OperationMethod<
   DeleteDnssecError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<DeleteDnssecRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<DeleteDnssecResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<DeleteDnssecRequest>,
+  output: __S(544, __c17, 0) as any as S.Schema<DeleteDnssecResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -11882,8 +11882,8 @@ export const deleteRecord: API.OperationMethod<
   DeleteRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<DeleteRecordRequest>,
-  output: __S(336, __c21, 0) as any as S.Schema<DeleteRecordResponse>,
+  input: __S(864, __c27, 0) as any as S.Schema<DeleteRecordRequest>,
+  output: __S(896, __c28, 0) as any as S.Schema<DeleteRecordResponse>,
   errors: [RecordNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -11900,8 +11900,8 @@ export const deleteSettingAccountView: API.OperationMethod<
   DeleteSettingAccountViewError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<DeleteSettingAccountViewRequest>,
-  output: __S(336, __c21, 0) as any as S.Schema<DeleteSettingAccountViewResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<DeleteSettingAccountViewRequest>,
+  output: __S(896, __c28, 0) as any as S.Schema<DeleteSettingAccountViewResponse>,
   errors: [ViewNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -11918,8 +11918,8 @@ export const deleteSettingsAccountNameserverSet: API.OperationMethod<
   DeleteSettingsAccountNameserverSetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<DeleteSettingsAccountNameserverSetRequest>,
-  output: __S(369, __c23, 1) as any as S.Schema<DeleteSettingsAccountNameserverSetResponse>,
+  input: __S(960, __c30, 0) as any as S.Schema<DeleteSettingsAccountNameserverSetRequest>,
+  output: __S(961, __c30, 1) as any as S.Schema<DeleteSettingsAccountNameserverSetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -11936,8 +11936,8 @@ export const deleteZoneTransferAcl: API.OperationMethod<
   DeleteZoneTransferAclError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<DeleteZoneTransferAclRequest>,
-  output: __S(336, __c21, 0) as any as S.Schema<DeleteZoneTransferAclResponse>,
+  input: __S(992, __c31, 0) as any as S.Schema<DeleteZoneTransferAclRequest>,
+  output: __S(896, __c28, 0) as any as S.Schema<DeleteZoneTransferAclResponse>,
   errors: [AclNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -11954,8 +11954,8 @@ export const deleteZoneTransferIncoming: API.OperationMethod<
   DeleteZoneTransferIncomingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<DeleteZoneTransferIncomingRequest>,
-  output: __S(336, __c21, 0) as any as S.Schema<DeleteZoneTransferIncomingResponse>,
+  input: __S(1024, __c32, 0) as any as S.Schema<DeleteZoneTransferIncomingRequest>,
+  output: __S(896, __c28, 0) as any as S.Schema<DeleteZoneTransferIncomingResponse>,
   errors: [IncomingZoneTransferNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -11975,8 +11975,8 @@ export const deleteZoneTransferOutgoing: API.OperationMethod<
   DeleteZoneTransferOutgoingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<DeleteZoneTransferOutgoingRequest>,
-  output: __S(336, __c21, 0) as any as S.Schema<DeleteZoneTransferOutgoingResponse>,
+  input: __S(1056, __c33, 0) as any as S.Schema<DeleteZoneTransferOutgoingRequest>,
+  output: __S(896, __c28, 0) as any as S.Schema<DeleteZoneTransferOutgoingResponse>,
   errors: [OutgoingZoneTransferNotFound, OutgoingZoneTransfersNotAllowed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -11993,8 +11993,8 @@ export const deleteZoneTransferPeer: API.OperationMethod<
   DeleteZoneTransferPeerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<DeleteZoneTransferPeerRequest>,
-  output: __S(336, __c21, 0) as any as S.Schema<DeleteZoneTransferPeerResponse>,
+  input: __S(1088, __c34, 0) as any as S.Schema<DeleteZoneTransferPeerRequest>,
+  output: __S(896, __c28, 0) as any as S.Schema<DeleteZoneTransferPeerResponse>,
   errors: [PeerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12011,8 +12011,8 @@ export const deleteZoneTransferTsig: API.OperationMethod<
   DeleteZoneTransferTsigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<DeleteZoneTransferTsigRequest>,
-  output: __S(336, __c21, 0) as any as S.Schema<DeleteZoneTransferTsigResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<DeleteZoneTransferTsigRequest>,
+  output: __S(896, __c28, 0) as any as S.Schema<DeleteZoneTransferTsigResponse>,
   errors: [TsigNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12029,8 +12029,8 @@ export const disableZoneTransferOutgoing: API.OperationMethod<
   DisableZoneTransferOutgoingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<DisableZoneTransferOutgoingRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<DisableZoneTransferOutgoingResponse>,
+  input: __S(1152, __c36, 0) as any as S.Schema<DisableZoneTransferOutgoingRequest>,
+  output: __S(544, __c17, 0) as any as S.Schema<DisableZoneTransferOutgoingResponse>,
   errors: [OutgoingZoneTransfersNotAllowed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12047,8 +12047,8 @@ export const enableZoneTransferOutgoing: API.OperationMethod<
   EnableZoneTransferOutgoingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<EnableZoneTransferOutgoingRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<EnableZoneTransferOutgoingResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<EnableZoneTransferOutgoingRequest>,
+  output: __S(544, __c17, 0) as any as S.Schema<EnableZoneTransferOutgoingResponse>,
   errors: [OutgoingZoneTransfersNotAllowed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12065,8 +12065,8 @@ export const exportRecord: API.OperationMethod<
   ExportRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<ExportRecordRequest>,
-  output: __S(544, __c34, 0) as any as S.Schema<ExportRecordResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<ExportRecordRequest>,
+  output: __S(1312, __c41, 0) as any as S.Schema<ExportRecordResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12083,8 +12083,8 @@ export const forceNotifyZoneTransferOutgoing: API.OperationMethod<
   ForceNotifyZoneTransferOutgoingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<ForceNotifyZoneTransferOutgoingRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<ForceNotifyZoneTransferOutgoingResponse>,
+  input: __S(1344, __c42, 0) as any as S.Schema<ForceNotifyZoneTransferOutgoingRequest>,
+  output: __S(544, __c17, 0) as any as S.Schema<ForceNotifyZoneTransferOutgoingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12101,8 +12101,8 @@ export const getAnalyticReport: API.OperationMethod<
   GetAnalyticReportError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<GetAnalyticReportRequest>,
-  output: __S(580, __c36, 4) as any as S.Schema<GetAnalyticReportResponse>,
+  input: __S(1376, __c43, 0) as any as S.Schema<GetAnalyticReportRequest>,
+  output: __S(1380, __c43, 4) as any as S.Schema<GetAnalyticReportResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12119,8 +12119,8 @@ export const getAnalyticReportBytime: API.OperationMethod<
   GetAnalyticReportBytimeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<GetAnalyticReportBytimeRequest>,
-  output: __S(614, __c38, 6) as any as S.Schema<GetAnalyticReportBytimeResponse>,
+  input: __S(1440, __c45, 0) as any as S.Schema<GetAnalyticReportBytimeRequest>,
+  output: __S(1446, __c45, 6) as any as S.Schema<GetAnalyticReportBytimeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12137,8 +12137,8 @@ export const getDnssec: API.OperationMethod<
   GetDnssecError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<GetDnssecRequest>,
-  output: __S(640, __c40, 0) as any as S.Schema<GetDnssecResponse>,
+  input: __S(1472, __c46, 0) as any as S.Schema<GetDnssecRequest>,
+  output: __S(1504, __c47, 0) as any as S.Schema<GetDnssecResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12155,8 +12155,8 @@ export const getRecord: API.OperationMethod<
   GetRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<GetRecordRequest>,
-  output: __S(658, __c41, 2) as any as S.Schema<GetRecordResponse>,
+  input: __S(1536, __c48, 0) as any as S.Schema<GetRecordRequest>,
+  output: __S(224, __c7, 0) as any as S.Schema<GetRecordResponse>,
   errors: [Forbidden, RecordNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12173,8 +12173,8 @@ export const getSettingAccount: API.OperationMethod<
   GetSettingAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<GetSettingAccountRequest>,
-  output: __S(706, __c44, 2) as any as S.Schema<GetSettingAccountResponse>,
+  input: __S(1568, __c49, 0) as any as S.Schema<GetSettingAccountRequest>,
+  output: __S(1633, __c51, 1) as any as S.Schema<GetSettingAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12191,8 +12191,8 @@ export const getSettingAccountView: API.OperationMethod<
   GetSettingAccountViewError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<GetSettingAccountViewRequest>,
-  output: __S(80, __c5, 0) as any as S.Schema<GetSettingAccountViewResponse>,
+  input: __S(1664, __c52, 0) as any as S.Schema<GetSettingAccountViewRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<GetSettingAccountViewResponse>,
   errors: [ViewNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12209,8 +12209,8 @@ export const getSettingsAccountNameserverSet: API.OperationMethod<
   GetSettingsAccountNameserverSetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<GetSettingsAccountNameserverSetRequest>,
-  output: __S(738, __c46, 2) as any as S.Schema<GetSettingsAccountNameserverSetResponse>,
+  input: __S(1696, __c53, 0) as any as S.Schema<GetSettingsAccountNameserverSetRequest>,
+  output: __S(384, __c12, 0) as any as S.Schema<GetSettingsAccountNameserverSetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12227,8 +12227,8 @@ export const getSettingZone: API.OperationMethod<
   GetSettingZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<GetSettingZoneRequest>,
-  output: __S(754, __c47, 2) as any as S.Schema<GetSettingZoneResponse>,
+  input: __S(1728, __c54, 0) as any as S.Schema<GetSettingZoneRequest>,
+  output: __S(1763, __c55, 3) as any as S.Schema<GetSettingZoneResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12245,8 +12245,8 @@ export const getUsageAccount: API.OperationMethod<
   GetUsageAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<GetUsageAccountRequest>,
-  output: __S(769, __c48, 1) as any as S.Schema<GetUsageAccountResponse>,
+  input: __S(1792, __c56, 0) as any as S.Schema<GetUsageAccountRequest>,
+  output: __S(1793, __c56, 1) as any as S.Schema<GetUsageAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12263,8 +12263,8 @@ export const getUsageZone: API.OperationMethod<
   GetUsageZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<GetUsageZoneRequest>,
-  output: __S(785, __c49, 1) as any as S.Schema<GetUsageZoneResponse>,
+  input: __S(1824, __c57, 0) as any as S.Schema<GetUsageZoneRequest>,
+  output: __S(1825, __c57, 1) as any as S.Schema<GetUsageZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12281,8 +12281,8 @@ export const getZoneTransferAcl: API.OperationMethod<
   GetZoneTransferAclError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<GetZoneTransferAclRequest>,
-  output: __S(128, __c8, 0) as any as S.Schema<GetZoneTransferAclResponse>,
+  input: __S(1856, __c58, 0) as any as S.Schema<GetZoneTransferAclRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<GetZoneTransferAclResponse>,
   errors: [AclNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12299,8 +12299,8 @@ export const getZoneTransferIncoming: API.OperationMethod<
   GetZoneTransferIncomingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<GetZoneTransferIncomingRequest>,
-  output: __S(192, __c12, 0) as any as S.Schema<GetZoneTransferIncomingResponse>,
+  input: __S(1888, __c59, 0) as any as S.Schema<GetZoneTransferIncomingRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<GetZoneTransferIncomingResponse>,
   errors: [IncomingZoneTransferNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12320,8 +12320,8 @@ export const getZoneTransferOutgoing: API.OperationMethod<
   GetZoneTransferOutgoingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<GetZoneTransferOutgoingRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<GetZoneTransferOutgoingResponse>,
+  input: __S(1920, __c60, 0) as any as S.Schema<GetZoneTransferOutgoingRequest>,
+  output: __S(672, __c21, 0) as any as S.Schema<GetZoneTransferOutgoingResponse>,
   errors: [OutgoingZoneTransferNotFound, OutgoingZoneTransfersNotAllowed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12338,8 +12338,8 @@ export const getZoneTransferOutgoingStatus: API.OperationMethod<
   GetZoneTransferOutgoingStatusError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<GetZoneTransferOutgoingStatusRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<GetZoneTransferOutgoingStatusResponse>,
+  input: __S(1952, __c61, 0) as any as S.Schema<GetZoneTransferOutgoingStatusRequest>,
+  output: __S(544, __c17, 0) as any as S.Schema<GetZoneTransferOutgoingStatusResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12356,8 +12356,8 @@ export const getZoneTransferPeer: API.OperationMethod<
   GetZoneTransferPeerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<GetZoneTransferPeerRequest>,
-  output: __S(256, __c16, 0) as any as S.Schema<GetZoneTransferPeerResponse>,
+  input: __S(1984, __c62, 0) as any as S.Schema<GetZoneTransferPeerRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<GetZoneTransferPeerResponse>,
   errors: [PeerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12374,8 +12374,8 @@ export const getZoneTransferTsig: API.OperationMethod<
   GetZoneTransferTsigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<GetZoneTransferTsigRequest>,
-  output: __S(288, __c18, 0) as any as S.Schema<GetZoneTransferTsigResponse>,
+  input: __S(2016, __c63, 0) as any as S.Schema<GetZoneTransferTsigRequest>,
+  output: __S(800, __c25, 0) as any as S.Schema<GetZoneTransferTsigResponse>,
   errors: [TsigNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12392,8 +12392,8 @@ export const importRecord: API.OperationMethod<
   ImportRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<ImportRecordRequest>,
-  output: __S(912, __c57, 0) as any as S.Schema<ImportRecordResponse>,
+  input: __S(2048, __c64, 0) as any as S.Schema<ImportRecordRequest>,
+  output: __S(2080, __c65, 0) as any as S.Schema<ImportRecordResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12410,8 +12410,8 @@ export const listDnssecZsk: API.OperationMethod<
   ListDnssecZskError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<ListDnssecZskRequest>,
-  output: __S(934, __c58, 6) as any as S.Schema<ListDnssecZskResponse>,
+  input: __S(2112, __c66, 0) as any as S.Schema<ListDnssecZskRequest>,
+  output: __S(2118, __c66, 6) as any as S.Schema<ListDnssecZskResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12430,8 +12430,8 @@ export const listRecords: API.PaginatedOperationMethod<
   RecordsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(944, __c59, 0) as any as S.Schema<ListRecordsRequest>,
-    output: __S(947, __c59, 3) as any as S.Schema<ListRecordsResponse>,
+    input: __S(2144, __c67, 0) as any as S.Schema<ListRecordsRequest>,
+    output: __S(2177, __c68, 1) as any as S.Schema<ListRecordsResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -12459,8 +12459,8 @@ export const listSettingAccountViews: API.PaginatedOperationMethod<
   SettingsAccountViewsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(960, __c60, 0) as any as S.Schema<ListSettingAccountViewsRequest>,
-    output: __S(963, __c60, 3) as any as S.Schema<ListSettingAccountViewsResponse>,
+    input: __S(2208, __c69, 0) as any as S.Schema<ListSettingAccountViewsRequest>,
+    output: __S(2211, __c69, 3) as any as S.Schema<ListSettingAccountViewsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -12486,8 +12486,8 @@ export const listSettingsAccountNameserverSets: API.OperationMethod<
   ListSettingsAccountNameserverSetsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<ListSettingsAccountNameserverSetsRequest>,
-  output: __S(979, __c61, 3) as any as S.Schema<ListSettingsAccountNameserverSetsResponse>,
+  input: __S(2240, __c70, 0) as any as S.Schema<ListSettingsAccountNameserverSetsRequest>,
+  output: __S(2242, __c70, 2) as any as S.Schema<ListSettingsAccountNameserverSetsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12506,8 +12506,8 @@ export const listZoneTransferAcls: API.PaginatedOperationMethod<
   ZoneTransfersAclsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(992, __c62, 0) as any as S.Schema<ListZoneTransferAclsRequest>,
-    output: __S(995, __c62, 3) as any as S.Schema<ListZoneTransferAclsResponse>,
+    input: __S(2272, __c71, 0) as any as S.Schema<ListZoneTransferAclsRequest>,
+    output: __S(2275, __c71, 3) as any as S.Schema<ListZoneTransferAclsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -12529,8 +12529,8 @@ export const listZoneTransferPeers: API.PaginatedOperationMethod<
   ZoneTransfersPeersListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1008, __c63, 0) as any as S.Schema<ListZoneTransferPeersRequest>,
-    output: __S(1011, __c63, 3) as any as S.Schema<ListZoneTransferPeersResponse>,
+    input: __S(2304, __c72, 0) as any as S.Schema<ListZoneTransferPeersRequest>,
+    output: __S(2307, __c72, 3) as any as S.Schema<ListZoneTransferPeersResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -12552,8 +12552,8 @@ export const listZoneTransferTsigs: API.PaginatedOperationMethod<
   ZoneTransfersTsigsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1024, __c64, 0) as any as S.Schema<ListZoneTransferTsigsRequest>,
-    output: __S(1027, __c64, 3) as any as S.Schema<ListZoneTransferTsigsResponse>,
+    input: __S(2336, __c73, 0) as any as S.Schema<ListZoneTransferTsigsRequest>,
+    output: __S(2339, __c73, 3) as any as S.Schema<ListZoneTransferTsigsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -12573,8 +12573,8 @@ export const patchDnssec: API.OperationMethod<
   PatchDnssecError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<PatchDnssecRequest>,
-  output: __S(640, __c40, 0) as any as S.Schema<PatchDnssecResponse>,
+  input: __S(2368, __c74, 0) as any as S.Schema<PatchDnssecRequest>,
+  output: __S(1504, __c47, 0) as any as S.Schema<PatchDnssecResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12591,8 +12591,8 @@ export const patchRecord: API.OperationMethod<
   PatchRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1058, __c66, 2) as any as S.Schema<PatchRecordRequest>,
-  output: __S(1060, __c66, 4) as any as S.Schema<PatchRecordResponse>,
+  input: __S(2400, __c75, 0) as any as S.Schema<PatchRecordRequest>,
+  output: __S(224, __c7, 0) as any as S.Schema<PatchRecordResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12609,8 +12609,8 @@ export const patchSettingAccount: API.OperationMethod<
   PatchSettingAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1074, __c67, 2) as any as S.Schema<PatchSettingAccountRequest>,
-  output: __S(706, __c44, 2) as any as S.Schema<PatchSettingAccountResponse>,
+  input: __S(2434, __c76, 2) as any as S.Schema<PatchSettingAccountRequest>,
+  output: __S(1633, __c51, 1) as any as S.Schema<PatchSettingAccountResponse>,
   errors: [DnsSettingNotAvailable],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12627,8 +12627,8 @@ export const patchSettingAccountView: API.OperationMethod<
   PatchSettingAccountViewError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1104, __c69, 0) as any as S.Schema<PatchSettingAccountViewRequest>,
-  output: __S(80, __c5, 0) as any as S.Schema<PatchSettingAccountViewResponse>,
+  input: __S(2496, __c78, 0) as any as S.Schema<PatchSettingAccountViewRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<PatchSettingAccountViewResponse>,
   errors: [ViewNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12645,8 +12645,8 @@ export const patchSettingZone: API.OperationMethod<
   PatchSettingZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1121, __c70, 1) as any as S.Schema<PatchSettingZoneRequest>,
-  output: __S(1123, __c70, 3) as any as S.Schema<PatchSettingZoneResponse>,
+  input: __S(2530, __c79, 2) as any as S.Schema<PatchSettingZoneRequest>,
+  output: __S(1763, __c55, 3) as any as S.Schema<PatchSettingZoneResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12665,8 +12665,8 @@ export const scanListRecord: API.PaginatedOperationMethod<
   RecordsScanListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1136, __c71, 0) as any as S.Schema<ScanListRecordRequest>,
-    output: __S(1139, __c71, 3) as any as S.Schema<ScanListRecordResponse>,
+    input: __S(2560, __c80, 0) as any as S.Schema<ScanListRecordRequest>,
+    output: __S(2177, __c68, 1) as any as S.Schema<ScanListRecordResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -12686,8 +12686,8 @@ export const scanRecord: API.OperationMethod<
   ScanRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c72, 0) as any as S.Schema<ScanRecordRequest>,
-  output: __S(912, __c57, 0) as any as S.Schema<ScanRecordResponse>,
+  input: __S(2592, __c81, 0) as any as S.Schema<ScanRecordRequest>,
+  output: __S(2080, __c65, 0) as any as S.Schema<ScanRecordResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12704,8 +12704,8 @@ export const scanReviewRecord: API.OperationMethod<
   ScanReviewRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1170, __c73, 2) as any as S.Schema<ScanReviewRecordRequest>,
-  output: __S(1173, __c73, 5) as any as S.Schema<ScanReviewRecordResponse>,
+  input: __S(2624, __c82, 0) as any as S.Schema<ScanReviewRecordRequest>,
+  output: __S(2625, __c82, 1) as any as S.Schema<ScanReviewRecordResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12722,8 +12722,8 @@ export const scanTriggerRecord: API.OperationMethod<
   ScanTriggerRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c74, 0) as any as S.Schema<ScanTriggerRecordRequest>,
-  output: __S(544, __c34, 0) as any as S.Schema<ScanTriggerRecordResponse>,
+  input: __S(2656, __c83, 0) as any as S.Schema<ScanTriggerRecordRequest>,
+  output: __S(1312, __c41, 0) as any as S.Schema<ScanTriggerRecordResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12740,8 +12740,8 @@ export const updateRecord: API.OperationMethod<
   UpdateRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1202, __c75, 2) as any as S.Schema<UpdateRecordRequest>,
-  output: __S(1204, __c75, 4) as any as S.Schema<UpdateRecordResponse>,
+  input: __S(2688, __c84, 0) as any as S.Schema<UpdateRecordRequest>,
+  output: __S(224, __c7, 0) as any as S.Schema<UpdateRecordResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12758,8 +12758,8 @@ export const updateZoneTransferAcl: API.OperationMethod<
   UpdateZoneTransferAclError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c76, 0) as any as S.Schema<UpdateZoneTransferAclRequest>,
-  output: __S(128, __c8, 0) as any as S.Schema<UpdateZoneTransferAclResponse>,
+  input: __S(2720, __c85, 0) as any as S.Schema<UpdateZoneTransferAclRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<UpdateZoneTransferAclResponse>,
   errors: [AclNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12776,8 +12776,8 @@ export const updateZoneTransferIncoming: API.OperationMethod<
   UpdateZoneTransferIncomingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c77, 0) as any as S.Schema<UpdateZoneTransferIncomingRequest>,
-  output: __S(192, __c12, 0) as any as S.Schema<UpdateZoneTransferIncomingResponse>,
+  input: __S(2752, __c86, 0) as any as S.Schema<UpdateZoneTransferIncomingRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<UpdateZoneTransferIncomingResponse>,
   errors: [IncomingZoneTransferNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12797,8 +12797,8 @@ export const updateZoneTransferOutgoing: API.OperationMethod<
   UpdateZoneTransferOutgoingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c78, 0) as any as S.Schema<UpdateZoneTransferOutgoingRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<UpdateZoneTransferOutgoingResponse>,
+  input: __S(2784, __c87, 0) as any as S.Schema<UpdateZoneTransferOutgoingRequest>,
+  output: __S(672, __c21, 0) as any as S.Schema<UpdateZoneTransferOutgoingResponse>,
   errors: [OutgoingZoneTransferNotFound, OutgoingZoneTransfersNotAllowed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12815,8 +12815,8 @@ export const updateZoneTransferPeer: API.OperationMethod<
   UpdateZoneTransferPeerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c79, 0) as any as S.Schema<UpdateZoneTransferPeerRequest>,
-  output: __S(256, __c16, 0) as any as S.Schema<UpdateZoneTransferPeerResponse>,
+  input: __S(2816, __c88, 0) as any as S.Schema<UpdateZoneTransferPeerRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<UpdateZoneTransferPeerResponse>,
   errors: [PeerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12833,8 +12833,8 @@ export const updateZoneTransferTsig: API.OperationMethod<
   UpdateZoneTransferTsigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c80, 0) as any as S.Schema<UpdateZoneTransferTsigRequest>,
-  output: __S(288, __c18, 0) as any as S.Schema<UpdateZoneTransferTsigResponse>,
+  input: __S(2848, __c89, 0) as any as S.Schema<UpdateZoneTransferTsigRequest>,
+  output: __S(800, __c25, 0) as any as S.Schema<UpdateZoneTransferTsigResponse>,
   errors: [TsigNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -12847,999 +12847,241 @@ export const updateZoneTransferTsig: API.OperationMethod<
 function __c0(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["id"],
-          ["id"],
-          ["id"],
-          ["id"],
-          ["id"],
-          ["id", "name", "ttl", "type", "comment", "content", "proxied", "settings", "tags"],
-          ["id"],
-          ["id"],
-          ["id"],
-          ["id"],
-          ["id"],
-          ["id"],
-          ["id"],
-          ["id"],
-          ["id"],
-          ["id"],
-          ["id"],
-          ["id"],
-          ["id"],
-          ["id"],
-          ["id"],
-        ]),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
+          comment: S.optional(S.String),
+          content: S.optional(S.String),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(96, __c3, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPatchesItemOpenpgpkeyRecord" });
     case 1:
-      return S.Array(__S(0, __c0, 0));
+      return S.Union([
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(0, __c0, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+      ]);
     case 2:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            [
-              "name",
-              "ttl",
-              "type",
-              "comment",
-              "content",
-              "privateRouting",
-              "proxied",
-              "settings",
-              "tags",
-            ],
-            [
-              "name",
-              "ttl",
-              "type",
-              "comment",
-              "content",
-              "privateRouting",
-              "proxied",
-              "settings",
-              "tags",
-            ],
-            ["name", "ttl", "type", "comment", "content", "proxied", "settings", "tags"],
-            [
-              "name",
-              "ttl",
-              "type",
-              "comment",
-              "content",
-              "priority",
-              "proxied",
-              "settings",
-              "tags",
-            ],
-            ["name", "ttl", "type", "comment", "content", "proxied", "settings", "tags"],
-            ["name", "ttl", "type", "comment", "content", "proxied", "settings", "tags"],
-            ["name", "ttl", "type", "comment", "content", "proxied", "settings", "tags"],
-            ["name", "ttl", "type", "comment", "content", "proxied", "settings", "tags"],
-            ["name", "ttl", "type", "comment", "content", "data", "proxied", "settings", "tags"],
-            ["name", "ttl", "type", "comment", "content", "data", "proxied", "settings", "tags"],
-            ["name", "ttl", "type", "comment", "content", "data", "proxied", "settings", "tags"],
-            ["name", "ttl", "type", "comment", "content", "data", "proxied", "settings", "tags"],
-            ["name", "ttl", "type", "comment", "content", "data", "proxied", "settings", "tags"],
-            ["name", "ttl", "type", "comment", "content", "data", "proxied", "settings", "tags"],
-            ["name", "ttl", "type", "comment", "content", "data", "proxied", "settings", "tags"],
-            ["name", "ttl", "type", "comment", "content", "data", "proxied", "settings", "tags"],
-            ["name", "ttl", "type", "comment", "content", "data", "proxied", "settings", "tags"],
-            ["name", "ttl", "type", "comment", "content", "data", "proxied", "settings", "tags"],
-            ["name", "ttl", "type", "comment", "content", "data", "proxied", "settings", "tags"],
-            ["name", "ttl", "type", "comment", "content", "data", "proxied", "settings", "tags"],
-            [
-              "name",
-              "ttl",
-              "type",
-              "comment",
-              "content",
-              "data",
-              "priority",
-              "proxied",
-              "settings",
-              "tags",
-            ],
-          ],
-          {
-            key: "type",
-            values: [
-              "A",
-              "AAAA",
-              "CNAME",
-              "MX",
-              "NS",
-              "OPENPGPKEY",
-              "PTR",
-              "TXT",
-              "CAA",
-              "CERT",
-              "DNSKEY",
-              "DS",
-              "HTTPS",
-              "LOC",
-              "NAPTR",
-              "SMIMEA",
-              "SRV",
-              "SSHFP",
-              "SVCB",
-              "TLSA",
-              "URI",
-            ],
-          },
-        ),
-      );
+      return S.Array(__S(1, __c0, 1));
     case 3:
-      return S.Array(__S(2, __c0, 2));
-    case 4:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["id"],
-          ["id"],
-          ["id"],
-          ["id"],
-          ["id"],
-          ["id", "name", "ttl", "type", "comment", "content", "proxied", "settings", "tags"],
-          ["id"],
-          ["id"],
-          ["id"],
-          ["id"],
-          ["id"],
-          ["id"],
-          ["id"],
-          ["id"],
-          ["id"],
-          ["id"],
-          ["id"],
-          ["id"],
-          ["id"],
-          ["id"],
-          ["id"],
-        ]),
-      );
-    case 5:
-      return S.Array(__S(4, __c0, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           includeShadowMetadata: S.optional(S.Boolean.pipe(T.Query("include_shadow_metadata"))),
-          deletes: S.optional(__S(17, __c1, 1)),
-          patches: S.optional(__S(1, __c0, 1)),
-          posts: S.optional(__S(3, __c0, 3)),
-          puts: S.optional(__S(5, __c0, 5)),
+          deletes: S.optional(__S(129, __c4, 1)),
+          patches: S.optional(__S(2, __c0, 2)),
+          posts: S.optional(__S(146, __c4, 18)),
+          puts: S.optional(__S(2, __c0, 2)),
         })
           .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/dns_records/batch", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BatchRecordRequest" });
-    case 7:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "comment",
-            "content",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "name",
-            "proxiable",
-            "proxied",
-            "settings",
-            "tags",
-            "ttl",
-            "type",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-        ]),
-      );
-    case 8:
-      return S.Array(__S(7, __c0, 7));
-    case 9:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "comment",
-            "content",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "name",
-            "proxiable",
-            "proxied",
-            "settings",
-            "tags",
-            "ttl",
-            "type",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-        ]),
-      );
-    case 10:
-      return S.Array(__S(9, __c0, 9));
-    case 11:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "comment",
-            "content",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "name",
-            "proxiable",
-            "proxied",
-            "settings",
-            "tags",
-            "ttl",
-            "type",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-        ]),
-      );
-    case 12:
-      return S.Array(__S(11, __c0, 11));
-    case 13:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "comment",
-            "content",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "name",
-            "proxiable",
-            "proxied",
-            "settings",
-            "tags",
-            "ttl",
-            "type",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-        ]),
-      );
-    case 14:
-      return S.Array(__S(13, __c0, 13));
-    case 15:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          deletes: S.optional(S.NullOr(__S(8, __c0, 8))),
-          patches: S.optional(S.NullOr(__S(10, __c0, 10))),
-          posts: S.optional(S.NullOr(__S(12, __c0, 12))),
-          puts: S.optional(S.NullOr(__S(14, __c0, 14))),
+          deletes: S.optional(S.NullOr(__S(149, __c4, 21))),
+          patches: S.optional(S.NullOr(__S(149, __c4, 21))),
+          posts: S.optional(S.NullOr(__S(149, __c4, 21))),
+          puts: S.optional(S.NullOr(__S(149, __c4, 21))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BatchRecordResponse" });
   }
 }
 function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          deadGlue: S.optional(S.NullOr(S.Boolean).pipe(T.Body("dead_glue"))),
+          isGlue: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_glue"))),
+          shadowedBy: S.optional(S.NullOr(__S(32, __c1, 0)).pipe(T.Body("shadowed_by"))),
+          shadowedRecordsCount: S.optional(
+            S.NullOr(S.Number).pipe(T.Body("shadowed_records_count")),
+          ),
+        }),
+      ).annotate({ identifier: "RecordsBatchResponseDeletesItemARecordMeta" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ipv4Only: S.optional(S.NullOr(S.Boolean).pipe(T.Body("ipv4_only"))),
+          ipv6Only: S.optional(S.NullOr(S.Boolean).pipe(T.Body("ipv6_only"))),
+        }),
+      ).annotate({ identifier: "RecordsBatchResponseDeletesItemOpenpgpkeyRecordSettings" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          comment: S.String,
+          content: S.String,
+          createdOn: S.String.pipe(T.Body("created_on")),
+          meta: __S(64, __c2, 0),
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          name: S.String,
+          proxiable: S.Boolean,
+          proxied: S.Boolean,
+          settings: __S(65, __c2, 1),
+          tags: __S(32, __c1, 0),
+          ttl: S.Number,
+          type: S.String,
+          commentModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("comment_modified_on"))),
+          tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
+        }),
+      ).annotate({ identifier: "RecordsBatchResponseDeletesItemOpenpgpkeyRecord" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ipv4Only: S.optional(S.Boolean.pipe(T.Body("ipv4_only"))),
+          ipv6Only: S.optional(S.Boolean.pipe(T.Body("ipv6_only"))),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          flattenCname: S.optional(S.Boolean.pipe(T.Body("flatten_cname"))),
+          ipv4Only: S.optional(S.Boolean.pipe(T.Body("ipv4_only"))),
+          ipv6Only: S.optional(S.Boolean.pipe(T.Body("ipv6_only"))),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemCNAMERecordSettings" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          flags: S.optional(S.Number),
+          tag: S.optional(S.String),
+          value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemCAARecordData" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          algorithm: S.optional(S.Number),
+          certificate: S.optional(S.String),
+          keyTag: S.optional(S.Number.pipe(T.Body("key_tag"))),
+          type: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemCERTRecordData" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          algorithm: S.optional(S.Number),
+          flags: S.optional(S.Number),
+          protocol: S.optional(S.Number),
+          publicKey: S.optional(S.String.pipe(T.Body("public_key"))),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemDNSKEYRecordData" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          algorithm: S.optional(S.Number),
+          digest: S.optional(S.String),
+          digestType: S.optional(S.Number.pipe(T.Body("digest_type"))),
+          keyTag: S.optional(S.Number.pipe(T.Body("key_tag"))),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemDSRecordData" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          priority: S.optional(S.Number),
+          target: S.optional(S.String),
+          value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemHTTPSRecordData" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          altitude: S.optional(S.Number),
+          latDegrees: S.optional(S.Number.pipe(T.Body("lat_degrees"))),
+          latDirection: S.optional(S.String.pipe(T.Body("lat_direction"))),
+          latMinutes: S.optional(S.Number.pipe(T.Body("lat_minutes"))),
+          latSeconds: S.optional(S.Number.pipe(T.Body("lat_seconds"))),
+          longDegrees: S.optional(S.Number.pipe(T.Body("long_degrees"))),
+          longDirection: S.optional(S.String.pipe(T.Body("long_direction"))),
+          longMinutes: S.optional(S.Number.pipe(T.Body("long_minutes"))),
+          longSeconds: S.optional(S.Number.pipe(T.Body("long_seconds"))),
+          precisionHorz: S.optional(S.Number.pipe(T.Body("precision_horz"))),
+          precisionVert: S.optional(S.Number.pipe(T.Body("precision_vert"))),
+          size: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemLOCRecordData" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          flags: S.optional(S.String),
+          order: S.optional(S.Number),
+          preference: S.optional(S.Number),
+          regex: S.optional(S.String),
+          replacement: S.optional(S.String),
+          service: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemNAPTRRecordData" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          certificate: S.optional(S.String),
+          matchingType: S.optional(S.Number.pipe(T.Body("matching_type"))),
+          selector: S.optional(S.Number),
+          usage: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemSMIMEARecordData" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          port: S.optional(S.Number),
+          priority: S.optional(S.Number),
+          target: S.optional(S.String),
+          weight: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemSRVRecordData" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          algorithm: S.optional(S.Number),
+          fingerprint: S.optional(S.String),
+          type: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemSSHFPRecordData" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          target: S.optional(S.String),
+          weight: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemURIRecordData" });
+  }
+}
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13848,48 +13090,285 @@ function __c1(j: number): any {
         }),
       ).annotate({ identifier: "RecordsBatchRequestDeletesItem" });
     case 1:
-      return S.Array(__S(16, __c1, 0));
+      return S.Array(__S(128, __c4, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
+          comment: S.optional(S.String),
+          content: S.optional(S.String),
+          privateRouting: S.optional(S.Boolean.pipe(T.Body("private_routing"))),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(96, __c3, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemARecord" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
+          comment: S.optional(S.String),
+          content: S.optional(S.String),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(97, __c3, 1)),
+          tags: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemCNAMERecord" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
+          comment: S.optional(S.String),
+          content: S.optional(S.String),
+          priority: S.optional(S.Number),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(96, __c3, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemMXRecord" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
+          comment: S.optional(S.String),
+          content: S.optional(S.String),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(96, __c3, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemNSRecord" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
+          comment: S.optional(S.String),
+          content: S.optional(S.String),
+          data: S.optional(__S(98, __c3, 2)),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(96, __c3, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemCAARecord" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
+          comment: S.optional(S.String),
+          content: S.optional(S.String),
+          data: S.optional(__S(99, __c3, 3)),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(96, __c3, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemCERTRecord" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
+          comment: S.optional(S.String),
+          content: S.optional(S.String),
+          data: S.optional(__S(100, __c3, 4)),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(96, __c3, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemDNSKEYRecord" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
+          comment: S.optional(S.String),
+          content: S.optional(S.String),
+          data: S.optional(__S(101, __c3, 5)),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(96, __c3, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemDSRecord" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
+          comment: S.optional(S.String),
+          content: S.optional(S.String),
+          data: S.optional(__S(102, __c3, 6)),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(96, __c3, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemHTTPSRecord" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
+          comment: S.optional(S.String),
+          content: S.optional(S.String),
+          data: S.optional(__S(103, __c3, 7)),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(96, __c3, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemLOCRecord" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
+          comment: S.optional(S.String),
+          content: S.optional(S.String),
+          data: S.optional(__S(104, __c3, 8)),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(96, __c3, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemNAPTRRecord" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
+          comment: S.optional(S.String),
+          content: S.optional(S.String),
+          data: S.optional(__S(105, __c3, 9)),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(96, __c3, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemSMIMEARecord" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
+          comment: S.optional(S.String),
+          content: S.optional(S.String),
+          data: S.optional(__S(106, __c3, 10)),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(96, __c3, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemSRVRecord" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
+          comment: S.optional(S.String),
+          content: S.optional(S.String),
+          data: S.optional(__S(107, __c3, 11)),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(96, __c3, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemSSHFPRecord" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
+          comment: S.optional(S.String),
+          content: S.optional(S.String),
+          data: S.optional(__S(108, __c3, 12)),
+          priority: S.optional(S.Number),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(96, __c3, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemURIRecord" });
+    case 17:
+      return S.Union([
+        __S(130, __c4, 2),
+        __S(130, __c4, 2),
+        __S(131, __c4, 3),
+        __S(132, __c4, 4),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(134, __c4, 6),
+        __S(135, __c4, 7),
+        __S(136, __c4, 8),
+        __S(137, __c4, 9),
+        __S(138, __c4, 10),
+        __S(139, __c4, 11),
+        __S(140, __c4, 12),
+        __S(141, __c4, 13),
+        __S(142, __c4, 14),
+        __S(143, __c4, 15),
+        __S(138, __c4, 10),
+        __S(141, __c4, 13),
+        __S(144, __c4, 16),
+      ]);
+    case 18:
+      return S.Array(__S(145, __c4, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          createdOn: S.String.pipe(T.Body("created_on")),
+          meta: __S(64, __c2, 0),
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          proxiable: S.Boolean,
+          commentModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("comment_modified_on"))),
+          tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
+        }),
+      ).annotate({ identifier: "RecordsBatchResponseDeletesItemARecord" });
+    case 20:
+      return S.Union([
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(66, __c2, 2),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+      ]);
+    case 21:
+      return S.Array(__S(148, __c4, 20));
   }
 }
-function __c2(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["ipv4Only", "ipv6Only"],
-          ["flattenCname", "ipv4Only", "ipv6Only"],
-        ]),
-      );
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["flags", "tag", "value"],
-          ["algorithm", "certificate", "keyTag", "type"],
-          ["algorithm", "flags", "protocol", "publicKey"],
-          ["algorithm", "digest", "digestType", "keyTag"],
-          ["priority", "target", "value"],
-          [
-            "altitude",
-            "latDegrees",
-            "latDirection",
-            "latMinutes",
-            "latSeconds",
-            "longDegrees",
-            "longDirection",
-            "longMinutes",
-            "longSeconds",
-            "precisionHorz",
-            "precisionVert",
-            "size",
-          ],
-          ["flags", "order", "preference", "regex", "replacement", "service"],
-          ["certificate", "matchingType", "selector", "usage"],
-          ["port", "priority", "target", "weight"],
-          ["algorithm", "fingerprint", "type"],
-          ["target", "weight"],
-        ]),
-      );
-    case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
@@ -13901,464 +13380,102 @@ function __c2(j: number): any {
           content: S.optional(S.String),
           privateRouting: S.optional(S.Boolean.pipe(T.Body("private_routing"))),
           proxied: S.optional(S.Boolean),
-          settings: S.optional(__S(32, __c2, 0)),
-          tags: S.optional(__S(48, __c3, 0)),
+          settings: S.optional(__S(256, __c8, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
           priority: S.optional(S.Number),
-          data: S.optional(__S(33, __c2, 1)),
+          data: S.optional(__S(257, __c8, 1)),
         })
           .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/dns_records", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateRecordRequest" });
-    case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "comment",
-              "content",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "name",
-              "proxiable",
-              "proxied",
-              "settings",
-              "tags",
-              "ttl",
-              "type",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-          ],
-          {
-            key: "type",
-            values: [
-              "A",
-              "AAAA",
-              "CNAME",
-              "MX",
-              "NS",
-              "OPENPGPKEY",
-              "PTR",
-              "TXT",
-              "CAA",
-              "CERT",
-              "DNSKEY",
-              "DS",
-              "HTTPS",
-              "LOC",
-              "NAPTR",
-              "SMIMEA",
-              "SRV",
-              "SSHFP",
-              "SVCB",
-              "TLSA",
-              "URI",
-            ],
-          },
-        ),
-      );
-    case 4:
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
-        __S(35, __c2, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        S.Struct({
+          id: S.String,
+          createdOn: S.String.pipe(T.Body("created_on")),
+          meta: __S(64, __c2, 0),
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          proxiable: S.Boolean,
+          commentModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("comment_modified_on"))),
+          tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
+          name: S.String,
+          type: S.String,
+          ttl: S.Number,
+          content: S.optional(S.NullOr(S.String)),
+          comment: S.optional(S.NullOr(S.String)),
+          proxied: S.optional(S.NullOr(S.Boolean)),
+          priority: S.optional(S.NullOr(S.Number)),
+          tags: S.optional(S.NullOr(__S(32, __c1, 0))),
+          settings: S.optional(S.NullOr(S.Unknown)),
+          data: S.optional(S.NullOr(S.Unknown)),
+        }),
+      ).annotate({ identifier: "RecordsCreateResultARecord" });
+    case 1:
+      return S.Union([
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(66, __c2, 2),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+      ]);
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        __S(193, __c6, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateRecordResponse" });
   }
 }
-function __c3(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.Union([__S(96, __c3, 0), __S(97, __c3, 1)]);
+    case 1:
+      return S.Union([
+        __S(98, __c3, 2),
+        __S(99, __c3, 3),
+        __S(100, __c3, 4),
+        __S(101, __c3, 5),
+        __S(102, __c3, 6),
+        __S(103, __c3, 7),
+        __S(104, __c3, 8),
+        __S(105, __c3, 9),
+        __S(106, __c3, 10),
+        __S(107, __c3, 11),
+        __S(108, __c3, 12),
+      ]);
   }
 }
-function __c4(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           name: S.String,
-          zones: __S(48, __c3, 0),
+          zones: __S(32, __c1, 0),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/accounts/{account_id}/dns_settings/views", code: 200 }),
@@ -14367,7 +13484,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "CreateSettingAccountViewRequest" });
   }
 }
-function __c5(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14376,12 +13493,12 @@ function __c5(j: number): any {
           createdTime: S.String.pipe(T.Body("created_time")),
           modifiedTime: S.String.pipe(T.Body("modified_time")),
           name: S.String,
-          zones: __S(48, __c3, 0),
+          zones: __S(32, __c1, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSettingAccountViewResponse" });
   }
 }
-function __c6(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14391,13 +13508,13 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "CreateSettingsAccountNameserverSetRequestNameserversItem" });
     case 1:
-      return S.Array(__S(96, __c6, 0));
+      return S.Array(__S(352, __c11, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           name: S.String,
-          nameservers: __S(97, __c6, 1),
+          nameservers: __S(353, __c11, 1),
           advanced: S.optional(S.Boolean),
           ipSet: S.optional(S.Number.pipe(T.Body("ip_set"))),
         })
@@ -14410,20 +13527,81 @@ function __c6(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSettingsAccountNameserverSetRequest" });
-    case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["id", "advanced", "createdOn", "ipSet", "name", "nameservers"],
-          ["id", "advanced", "createdOn", "ipSet", "name", "nameservers"],
-        ]),
-      );
-    case 4:
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
-        __S(99, __c6, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(423, __c13, 7).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSettingsAccountNameserverSetResponse" });
   }
 }
-function __c7(j: number): any {
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ipv4: __S(32, __c1, 0),
+          ipv6: __S(32, __c1, 0),
+          name: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetStandardResponseNameserversItem",
+      });
+    case 1:
+      return S.Array(__S(416, __c13, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          advanced: S.Boolean,
+          createdOn: S.String.pipe(T.Body("created_on")),
+          ipSet: S.Number.pipe(T.Body("ip_set")),
+          name: S.String,
+          nameservers: __S(417, __c13, 1),
+        }),
+      ).annotate({
+        identifier:
+          "CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetStandardResponse",
+      });
+    case 3:
+      return S.Array(S.String);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          ipv4: __S(32, __c1, 0),
+          ipv4Groups: __S(419, __c13, 3).pipe(T.Body("ipv4_groups")),
+          ipv6: __S(32, __c1, 0),
+          ipv6Groups: __S(419, __c13, 3).pipe(T.Body("ipv6_groups")),
+          name: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversItem",
+      });
+    case 5:
+      return S.Array(__S(420, __c13, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          advanced: S.Boolean,
+          createdOn: S.String.pipe(T.Body("created_on")),
+          ipSet: S.Number.pipe(T.Body("ip_set")),
+          name: S.String,
+          nameservers: __S(421, __c13, 5),
+        }),
+      ).annotate({
+        identifier:
+          "CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponse",
+      });
+    case 7:
+      return S.Union([__S(418, __c13, 2), __S(422, __c13, 6)]);
+  }
+}
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14439,7 +13617,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "CreateZoneTransferAclRequest" });
   }
 }
-function __c8(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14451,7 +13629,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "CreateZoneTransferAclResponse" });
   }
 }
-function __c9(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14465,7 +13643,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "CreateZoneTransferForceAxfrRequest" });
   }
 }
-function __c10(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14473,7 +13651,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "CreateZoneTransferForceAxfrResponse" });
   }
 }
-function __c11(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14481,7 +13659,7 @@ function __c11(j: number): any {
           zoneId: S.String.pipe(T.Label("zone_id")),
           autoRefreshSeconds: S.Number.pipe(T.Body("auto_refresh_seconds")),
           name: S.String,
-          peers: __S(48, __c3, 0),
+          peers: __S(32, __c1, 0),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/zones/{zone_id}/secondary_dns/incoming", code: 200 }),
@@ -14490,7 +13668,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "CreateZoneTransferIncomingRequest" });
   }
 }
-function __c12(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14501,20 +13679,20 @@ function __c12(j: number): any {
           createdTime: S.optional(S.NullOr(S.String).pipe(T.Body("created_time"))),
           modifiedTime: S.optional(S.NullOr(S.String).pipe(T.Body("modified_time"))),
           name: S.optional(S.NullOr(S.String)),
-          peers: S.optional(S.NullOr(__S(48, __c3, 0))),
+          peers: S.optional(S.NullOr(__S(32, __c1, 0))),
           soaSerial: S.optional(S.NullOr(S.Number).pipe(T.Body("soa_serial"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateZoneTransferIncomingResponse" });
   }
 }
-function __c13(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           name: S.String,
-          peers: __S(48, __c3, 0),
+          peers: __S(32, __c1, 0),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/zones/{zone_id}/secondary_dns/outgoing", code: 200 }),
@@ -14523,7 +13701,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "CreateZoneTransferOutgoingRequest" });
   }
 }
-function __c14(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14533,13 +13711,13 @@ function __c14(j: number): any {
           createdTime: S.optional(S.NullOr(S.String).pipe(T.Body("created_time"))),
           lastTransferredTime: S.optional(S.NullOr(S.String).pipe(T.Body("last_transferred_time"))),
           name: S.optional(S.NullOr(S.String)),
-          peers: S.optional(S.NullOr(__S(48, __c3, 0))),
+          peers: S.optional(S.NullOr(__S(32, __c1, 0))),
           soaSerial: S.optional(S.NullOr(S.Number).pipe(T.Body("soa_serial"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateZoneTransferOutgoingResponse" });
   }
 }
-function __c15(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14558,7 +13736,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "CreateZoneTransferPeerRequest" });
   }
 }
-function __c16(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14573,7 +13751,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "CreateZoneTransferPeerResponse" });
   }
 }
-function __c17(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14594,7 +13772,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "CreateZoneTransferTsigRequest" });
   }
 }
-function __c18(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14607,7 +13785,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "CreateZoneTransferTsigResponse" });
   }
 }
-function __c19(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14619,7 +13797,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "DeleteDnssecRequest" });
   }
 }
-function __c20(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14638,7 +13816,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "DeleteRecordRequest" });
   }
 }
-function __c21(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14648,7 +13826,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "DeleteRecordResponse" });
   }
 }
-function __c22(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14667,7 +13845,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "DeleteSettingAccountViewRequest" });
   }
 }
-function __c23(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14692,7 +13870,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "DeleteSettingsAccountNameserverSetResponse" });
   }
 }
-function __c24(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14711,7 +13889,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "DeleteZoneTransferAclRequest" });
   }
 }
-function __c25(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14725,7 +13903,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "DeleteZoneTransferIncomingRequest" });
   }
 }
-function __c26(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14739,7 +13917,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "DeleteZoneTransferOutgoingRequest" });
   }
 }
-function __c27(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14758,7 +13936,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "DeleteZoneTransferPeerRequest" });
   }
 }
-function __c28(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14777,7 +13955,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "DeleteZoneTransferTsigRequest" });
   }
 }
-function __c29(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14795,7 +13973,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "DisableZoneTransferOutgoingRequest" });
   }
 }
-function __c30(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14813,23 +13991,23 @@ function __c30(j: number): any {
       ).annotate({ identifier: "EnableZoneTransferOutgoingRequest" });
   }
 }
-function __c31(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          comment: S.optional(__S(512, __c32, 0).pipe(T.DeepQuery("comment"))),
-          content: S.optional(__S(528, __c33, 0).pipe(T.DeepQuery("content"))),
+          comment: S.optional(__S(1248, __c39, 0).pipe(T.DeepQuery("comment"))),
+          content: S.optional(__S(1280, __c40, 0).pipe(T.DeepQuery("content"))),
           includeGeneratedRecords: S.optional(S.Boolean.pipe(T.Query("include_generated_records"))),
           includeShadowMetadata: S.optional(S.Boolean.pipe(T.Query("include_shadow_metadata"))),
           match: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(528, __c33, 0).pipe(T.DeepQuery("name"))),
+          name: S.optional(__S(1280, __c40, 0).pipe(T.DeepQuery("name"))),
           proxied: S.optional(S.Boolean.pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
           shadowedByName: S.optional(S.String.pipe(T.Query("shadowed_by_name"))),
           shadowingName: S.optional(S.String.pipe(T.Query("shadowing_name"))),
-          tag: S.optional(__S(512, __c32, 0).pipe(T.DeepQuery("tag"))),
+          tag: S.optional(__S(1248, __c39, 0).pipe(T.DeepQuery("tag"))),
           tagMatch: S.optional(S.String.pipe(T.Query("tag_match"))),
           type: S.optional(S.String.pipe(T.Query())),
         })
@@ -14838,7 +14016,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "ExportRecordRequest" });
   }
 }
-function __c32(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14853,7 +14031,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "RecordsExportRequestComment" });
   }
 }
-function __c33(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14866,7 +14044,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "RecordsExportRequestContent" });
   }
 }
-function __c34(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
@@ -14874,7 +14052,7 @@ function __c34(j: number): any {
       });
   }
 }
-function __c35(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14892,7 +14070,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "ForceNotifyZoneTransferOutgoingRequest" });
   }
 }
-function __c36(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14912,45 +14090,45 @@ function __c36(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          dimensions: __S(48, __c3, 0),
-          metrics: __S(592, __c37, 0),
+          dimensions: __S(32, __c1, 0),
+          metrics: __S(1408, __c44, 0),
         }),
       ).annotate({ identifier: "AnalyticsReportsGetResponseDataItem" });
     case 2:
-      return S.Array(__S(577, __c36, 1));
+      return S.Array(__S(1377, __c43, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          dimensions: __S(48, __c3, 0),
+          dimensions: __S(32, __c1, 0),
           limit: S.Number,
-          metrics: __S(48, __c3, 0),
+          metrics: __S(32, __c1, 0),
           since: S.String,
           until: S.String,
           filters: S.optional(S.NullOr(S.String)),
-          sort: S.optional(S.NullOr(__S(48, __c3, 0))),
+          sort: S.optional(S.NullOr(__S(32, __c1, 0))),
         }),
       ).annotate({ identifier: "AnalyticsReportsGetResponseQuery" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(578, __c36, 2),
+          data: __S(1378, __c43, 2),
           dataLag: S.Number.pipe(T.Body("data_lag")),
           max: S.Unknown,
           min: S.Unknown,
-          query: __S(579, __c36, 3),
+          query: __S(1379, __c43, 3),
           rows: S.Number,
           totals: S.Unknown,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAnalyticReportResponse" });
   }
 }
-function __c37(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c38(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14975,47 +14153,47 @@ function __c38(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAnalyticReportBytimeRequest" });
     case 1:
-      return S.Array(__S(592, __c37, 0));
+      return S.Array(__S(1408, __c44, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          dimensions: __S(48, __c3, 0),
-          metrics: __S(609, __c38, 1),
+          dimensions: __S(32, __c1, 0),
+          metrics: __S(1441, __c45, 1),
         }),
       ).annotate({ identifier: "AnalyticsReportsBytimesGetResponseDataItem" });
     case 3:
-      return S.Array(__S(610, __c38, 2));
+      return S.Array(__S(1442, __c45, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          dimensions: __S(48, __c3, 0),
+          dimensions: __S(32, __c1, 0),
           limit: S.Number,
-          metrics: __S(48, __c3, 0),
+          metrics: __S(32, __c1, 0),
           since: S.String,
           timeDelta: S.String.pipe(T.Body("time_delta")),
           until: S.String,
           filters: S.optional(S.NullOr(S.String)),
-          sort: S.optional(S.NullOr(__S(48, __c3, 0))),
+          sort: S.optional(S.NullOr(__S(32, __c1, 0))),
         }),
       ).annotate({ identifier: "AnalyticsReportsBytimesGetResponseQuery" });
     case 5:
-      return S.Array(__S(48, __c3, 0));
+      return S.Array(__S(32, __c1, 0));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: __S(611, __c38, 3),
+          data: __S(1443, __c45, 3),
           dataLag: S.Number.pipe(T.Body("data_lag")),
           max: S.Unknown,
           min: S.Unknown,
-          query: __S(612, __c38, 4),
+          query: __S(1444, __c45, 4),
           rows: S.Number,
-          timeIntervals: __S(613, __c38, 5).pipe(T.Body("time_intervals")),
+          timeIntervals: __S(1445, __c45, 5).pipe(T.Body("time_intervals")),
           totals: S.Unknown,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAnalyticReportBytimeResponse" });
   }
 }
-function __c39(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15027,7 +14205,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "GetDnssecRequest" });
   }
 }
-function __c40(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15050,7 +14228,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "GetDnssecResponse" });
   }
 }
-function __c41(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15068,443 +14246,9 @@ function __c41(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetRecordRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "comment",
-              "content",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "name",
-              "proxiable",
-              "proxied",
-              "settings",
-              "tags",
-              "ttl",
-              "type",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-          ],
-          {
-            key: "type",
-            values: [
-              "A",
-              "AAAA",
-              "CNAME",
-              "MX",
-              "NS",
-              "OPENPGPKEY",
-              "PTR",
-              "TXT",
-              "CAA",
-              "CERT",
-              "DNSKEY",
-              "DS",
-              "HTTPS",
-              "LOC",
-              "NAPTR",
-              "SMIMEA",
-              "SRV",
-              "SSHFP",
-              "SVCB",
-              "TLSA",
-              "URI",
-            ],
-          },
-        ),
-      );
-    case 2:
-      return S.suspend(() =>
-        __S(657, __c41, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetRecordResponse" });
   }
 }
-function __c42(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15516,7 +14260,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "GetSettingAccountRequest" });
   }
 }
-function __c43(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15525,6 +14269,12 @@ function __c43(j: number): any {
         }),
       ).annotate({ identifier: "SettingsAccountGetResponseZoneDefaultsInternalDns" });
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({ identifier: "SettingsAccountGetResponseZoneDefaultsNameservers" });
+    case 2:
       return S.suspend(() =>
         S.Struct({
           expire: S.optional(S.NullOr(S.Number)),
@@ -15538,37 +14288,31 @@ function __c43(j: number): any {
       ).annotate({ identifier: "SettingsAccountGetResponseZoneDefaultsSoa" });
   }
 }
-function __c44(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-        }),
-      ).annotate({ identifier: "SettingsAccountGetResponseZoneDefaultsNameservers" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           flattenAllCnames: S.Boolean.pipe(T.Body("flatten_all_cnames")),
-          internalDns: __S(688, __c43, 0).pipe(T.Body("internal_dns")),
+          internalDns: __S(1600, __c50, 0).pipe(T.Body("internal_dns")),
           multiProvider: S.Boolean.pipe(T.Body("multi_provider")),
-          nameservers: __S(704, __c44, 0),
+          nameservers: __S(1601, __c50, 1),
           nsTtl: S.Number.pipe(T.Body("ns_ttl")),
           secondaryOverrides: S.Boolean.pipe(T.Body("secondary_overrides")),
-          soa: __S(689, __c43, 1),
+          soa: __S(1602, __c50, 2),
           zoneMode: S.String.pipe(T.Body("zone_mode")),
         }),
       ).annotate({ identifier: "SettingsAccountGetResponseZoneDefaults" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          zoneDefaults: __S(705, __c44, 1).pipe(T.Body("zone_defaults")),
+          zoneDefaults: __S(1632, __c51, 0).pipe(T.Body("zone_defaults")),
           enforceDnsOnly: S.optional(S.NullOr(S.Boolean).pipe(T.Body("enforce_dns_only"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSettingAccountResponse" });
   }
 }
-function __c45(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15587,7 +14331,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "GetSettingAccountViewRequest" });
   }
 }
-function __c46(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15604,20 +14348,9 @@ function __c46(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSettingsAccountNameserverSetRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["id", "advanced", "createdOn", "ipSet", "name", "nameservers"],
-          ["id", "advanced", "createdOn", "ipSet", "name", "nameservers"],
-        ]),
-      );
-    case 2:
-      return S.suspend(() =>
-        __S(737, __c46, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSettingsAccountNameserverSetResponse" });
   }
 }
-function __c47(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15627,26 +14360,46 @@ function __c47(j: number): any {
           .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/dns_settings", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSettingZoneRequest" });
+  }
+}
+function __c55(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          nsSet: S.optional(S.NullOr(S.Number).pipe(T.Body("ns_set"))),
+        }),
+      ).annotate({
+        identifier: "SettingsZoneGetResponseNameserversDNSSettingsZoneNameserversCustomExisting",
+      });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([["type"], ["type", "nsSet"], ["nameserverSetId", "type"]]),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          nameserverSetId: S.String.pipe(T.Body("nameserver_set_id")),
+          type: S.String,
+        }),
+      ).annotate({
+        identifier: "SettingsZoneGetResponseNameserversDNSSettingsZoneNameserversCustomSet",
+      });
     case 2:
+      return S.Union([__S(1601, __c50, 1), __S(1760, __c55, 0), __S(1761, __c55, 1)]);
+    case 3:
       return S.suspend(() =>
         S.Struct({
           flattenAllCnames: S.Boolean.pipe(T.Body("flatten_all_cnames")),
-          internalDns: __S(688, __c43, 0).pipe(T.Body("internal_dns")),
+          internalDns: __S(1600, __c50, 0).pipe(T.Body("internal_dns")),
           multiProvider: S.Boolean.pipe(T.Body("multi_provider")),
-          nameservers: __S(753, __c47, 1),
+          nameservers: __S(1762, __c55, 2),
           nsTtl: S.Number.pipe(T.Body("ns_ttl")),
           secondaryOverrides: S.Boolean.pipe(T.Body("secondary_overrides")),
-          soa: __S(689, __c43, 1),
+          soa: __S(1602, __c50, 2),
           zoneMode: S.String.pipe(T.Body("zone_mode")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSettingZoneResponse" });
   }
 }
-function __c48(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15669,7 +14422,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "GetUsageAccountResponse" });
   }
 }
-function __c49(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15688,7 +14441,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "GetUsageZoneResponse" });
   }
 }
-function __c50(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15707,7 +14460,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "GetZoneTransferAclRequest" });
   }
 }
-function __c51(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15721,7 +14474,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "GetZoneTransferIncomingRequest" });
   }
 }
-function __c52(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15735,7 +14488,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "GetZoneTransferOutgoingRequest" });
   }
 }
-function __c53(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15753,7 +14506,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "GetZoneTransferOutgoingStatusRequest" });
   }
 }
-function __c54(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15772,7 +14525,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "GetZoneTransferPeerRequest" });
   }
 }
-function __c55(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15791,7 +14544,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "GetZoneTransferTsigRequest" });
   }
 }
-function __c56(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15805,7 +14558,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "ImportRecordRequest" });
   }
 }
-function __c57(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15816,7 +14569,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "ImportRecordResponse" });
   }
 }
-function __c58(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15841,7 +14594,7 @@ function __c58(j: number): any {
         S.Struct({
           algorithm: S.optional(S.NullOr(S.Number).pipe(T.Body("Algorithm"))),
           flags: S.optional(S.NullOr(S.Number).pipe(T.Body("Flags"))),
-          hdr: S.optional(S.NullOr(__S(929, __c58, 1)).pipe(T.Body("Hdr"))),
+          hdr: S.optional(S.NullOr(__S(2113, __c66, 1)).pipe(T.Body("Hdr"))),
           protocol: S.optional(S.NullOr(S.Number).pipe(T.Body("Protocol"))),
           publicKey: S.optional(S.NullOr(S.String).pipe(T.Body("PublicKey"))),
         }),
@@ -15857,34 +14610,34 @@ function __c58(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          dNSKEY: S.optional(S.NullOr(__S(930, __c58, 2)).pipe(T.Body("DNSKEY"))),
+          dNSKEY: S.optional(S.NullOr(__S(2114, __c66, 2)).pipe(T.Body("DNSKEY"))),
           location: S.optional(S.NullOr(S.String).pipe(T.Body("Location"))),
           name: S.optional(S.NullOr(S.String).pipe(T.Body("Name"))),
-          signingKey: S.optional(S.NullOr(__S(931, __c58, 3)).pipe(T.Body("SigningKey"))),
+          signingKey: S.optional(S.NullOr(__S(2115, __c66, 3)).pipe(T.Body("SigningKey"))),
           tag: S.optional(S.NullOr(S.String).pipe(T.Body("Tag"))),
         }),
       ).annotate({ identifier: "ListDnssecZskResultItem" });
     case 5:
-      return S.Array(__S(932, __c58, 4));
+      return S.Array(__S(2116, __c66, 4));
     case 6:
       return S.suspend(() =>
-        __S(933, __c58, 5).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(2117, __c66, 5).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDnssecZskResponse" });
   }
 }
-function __c59(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          comment: S.optional(__S(512, __c32, 0).pipe(T.DeepQuery("comment"))),
-          content: S.optional(__S(528, __c33, 0).pipe(T.DeepQuery("content"))),
+          comment: S.optional(__S(1248, __c39, 0).pipe(T.DeepQuery("comment"))),
+          content: S.optional(__S(1280, __c40, 0).pipe(T.DeepQuery("content"))),
           cursor: S.optional(S.String.pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
           includeShadowMetadata: S.optional(S.Boolean.pipe(T.Query("include_shadow_metadata"))),
           match: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(528, __c33, 0).pipe(T.DeepQuery("name"))),
+          name: S.optional(__S(1280, __c40, 0).pipe(T.DeepQuery("name"))),
           order: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
@@ -15893,455 +14646,29 @@ function __c59(j: number): any {
           search: S.optional(S.String.pipe(T.Query())),
           shadowedByName: S.optional(S.String.pipe(T.Query("shadowed_by_name"))),
           shadowingName: S.optional(S.String.pipe(T.Query("shadowing_name"))),
-          tag: S.optional(__S(512, __c32, 0).pipe(T.DeepQuery("tag"))),
+          tag: S.optional(__S(1248, __c39, 0).pipe(T.DeepQuery("tag"))),
           tagMatch: S.optional(S.String.pipe(T.Query("tag_match"))),
           type: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/dns_records", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListRecordsRequest" });
+  }
+}
+function __c68(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(193, __c6, 1));
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "comment",
-              "content",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "name",
-              "proxiable",
-              "proxied",
-              "settings",
-              "tags",
-              "ttl",
-              "type",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-          ],
-          {
-            key: "type",
-            values: [
-              "A",
-              "AAAA",
-              "CNAME",
-              "MX",
-              "NS",
-              "OPENPGPKEY",
-              "PTR",
-              "TXT",
-              "CAA",
-              "CERT",
-              "DNSKEY",
-              "DS",
-              "HTTPS",
-              "LOC",
-              "NAPTR",
-              "SMIMEA",
-              "SRV",
-              "SSHFP",
-              "SVCB",
-              "TLSA",
-              "URI",
-            ],
-          },
-        ),
-      );
-    case 2:
-      return S.Array(__S(945, __c59, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(946, __c59, 2).pipe(T.EnvelopePayload()),
+          result: __S(2176, __c68, 0).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListRecordsResponse" });
   }
 }
-function __c60(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16349,7 +14676,7 @@ function __c60(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           direction: S.optional(S.String.pipe(T.Query())),
           match: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(528, __c33, 0).pipe(T.DeepQuery("name"))),
+          name: S.optional(__S(1280, __c40, 0).pipe(T.DeepQuery("name"))),
           order: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
@@ -16368,21 +14695,21 @@ function __c60(j: number): any {
           createdTime: S.String.pipe(T.Body("created_time")),
           modifiedTime: S.String.pipe(T.Body("modified_time")),
           name: S.String,
-          zones: __S(48, __c3, 0),
+          zones: __S(32, __c1, 0),
         }),
       ).annotate({ identifier: "SettingsAccountViewsListResultItem" });
     case 2:
-      return S.Array(__S(961, __c60, 1));
+      return S.Array(__S(2209, __c69, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(962, __c60, 2).pipe(T.EnvelopePayload()),
+          result: __S(2210, __c69, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSettingAccountViewsResponse" });
   }
 }
-function __c61(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16401,21 +14728,14 @@ function __c61(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSettingsAccountNameserverSetsRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["id", "advanced", "createdOn", "ipSet", "name", "nameservers"],
-          ["id", "advanced", "createdOn", "ipSet", "name", "nameservers"],
-        ]),
-      );
+      return S.Array(__S(423, __c13, 7));
     case 2:
-      return S.Array(__S(977, __c61, 1));
-    case 3:
       return S.suspend(() =>
-        __S(978, __c61, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(2241, __c70, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSettingsAccountNameserverSetsResponse" });
   }
 }
-function __c62(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16436,17 +14756,17 @@ function __c62(j: number): any {
         }),
       ).annotate({ identifier: "ZoneTransfersAclsListResultItem" });
     case 2:
-      return S.Array(__S(993, __c62, 1));
+      return S.Array(__S(2273, __c71, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(994, __c62, 2).pipe(T.EnvelopePayload()),
+          result: __S(2274, __c71, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListZoneTransferAclsResponse" });
   }
 }
-function __c63(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16470,17 +14790,17 @@ function __c63(j: number): any {
         }),
       ).annotate({ identifier: "ZoneTransfersPeersListResultItem" });
     case 2:
-      return S.Array(__S(1009, __c63, 1));
+      return S.Array(__S(2305, __c72, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(1010, __c63, 2).pipe(T.EnvelopePayload()),
+          result: __S(2306, __c72, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListZoneTransferPeersResponse" });
   }
 }
-function __c64(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16502,17 +14822,17 @@ function __c64(j: number): any {
         }),
       ).annotate({ identifier: "ZoneTransfersTsigsListResultItem" });
     case 2:
-      return S.Array(__S(1025, __c64, 1));
+      return S.Array(__S(2337, __c73, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(1026, __c64, 2).pipe(T.EnvelopePayload()),
+          result: __S(2338, __c73, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListZoneTransferTsigsResponse" });
   }
 }
-function __c65(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16528,45 +14848,9 @@ function __c65(j: number): any {
       ).annotate({ identifier: "PatchDnssecRequest" });
   }
 }
-function __c66(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["ipv4Only", "ipv6Only"],
-          ["flattenCname", "ipv4Only", "ipv6Only"],
-        ]),
-      );
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["flags", "tag", "value"],
-          ["algorithm", "certificate", "keyTag", "type"],
-          ["algorithm", "flags", "protocol", "publicKey"],
-          ["algorithm", "digest", "digestType", "keyTag"],
-          ["priority", "target", "value"],
-          [
-            "altitude",
-            "latDegrees",
-            "latDirection",
-            "latMinutes",
-            "latSeconds",
-            "longDegrees",
-            "longDirection",
-            "longMinutes",
-            "longSeconds",
-            "precisionHorz",
-            "precisionVert",
-            "size",
-          ],
-          ["flags", "order", "preference", "regex", "replacement", "service"],
-          ["certificate", "matchingType", "selector", "usage"],
-          ["port", "priority", "target", "weight"],
-          ["algorithm", "fingerprint", "type"],
-          ["target", "weight"],
-        ]),
-      );
-    case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
@@ -16579,10 +14863,10 @@ function __c66(j: number): any {
           content: S.optional(S.String),
           privateRouting: S.optional(S.Boolean.pipe(T.Body("private_routing"))),
           proxied: S.optional(S.Boolean),
-          settings: S.optional(__S(1056, __c66, 0)),
-          tags: S.optional(__S(48, __c3, 0)),
+          settings: S.optional(__S(256, __c8, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
           priority: S.optional(S.Number),
-          data: S.optional(__S(1057, __c66, 1)),
+          data: S.optional(__S(257, __c8, 1)),
         })
           .pipe(
             T.Http({
@@ -16593,443 +14877,9 @@ function __c66(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PatchRecordRequest" });
-    case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "comment",
-              "content",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "name",
-              "proxiable",
-              "proxied",
-              "settings",
-              "tags",
-              "ttl",
-              "type",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-          ],
-          {
-            key: "type",
-            values: [
-              "A",
-              "AAAA",
-              "CNAME",
-              "MX",
-              "NS",
-              "OPENPGPKEY",
-              "PTR",
-              "TXT",
-              "CAA",
-              "CERT",
-              "DNSKEY",
-              "DS",
-              "HTTPS",
-              "LOC",
-              "NAPTR",
-              "SMIMEA",
-              "SRV",
-              "SSHFP",
-              "SVCB",
-              "TLSA",
-              "URI",
-            ],
-          },
-        ),
-      );
-    case 4:
-      return S.suspend(() =>
-        __S(1059, __c66, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchRecordResponse" });
   }
 }
-function __c67(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17041,12 +14891,12 @@ function __c67(j: number): any {
       return S.suspend(() =>
         S.Struct({
           flattenAllCnames: S.optional(S.Boolean.pipe(T.Body("flatten_all_cnames"))),
-          internalDns: S.optional(__S(1088, __c68, 0).pipe(T.Body("internal_dns"))),
+          internalDns: S.optional(__S(2464, __c77, 0).pipe(T.Body("internal_dns"))),
           multiProvider: S.optional(S.Boolean.pipe(T.Body("multi_provider"))),
-          nameservers: S.optional(__S(1072, __c67, 0)),
+          nameservers: S.optional(__S(2432, __c76, 0)),
           nsTtl: S.optional(S.Number.pipe(T.Body("ns_ttl"))),
           secondaryOverrides: S.optional(S.Boolean.pipe(T.Body("secondary_overrides"))),
-          soa: S.optional(__S(1089, __c68, 1)),
+          soa: S.optional(__S(2465, __c77, 1)),
           zoneMode: S.optional(S.String.pipe(T.Body("zone_mode"))),
         }),
       ).annotate({ identifier: "SettingsAccountEditRequestZoneDefaults" });
@@ -17055,14 +14905,14 @@ function __c67(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           enforceDnsOnly: S.optional(S.Boolean.pipe(T.Body("enforce_dns_only"))),
-          zoneDefaults: S.optional(__S(1073, __c67, 1).pipe(T.Body("zone_defaults"))),
+          zoneDefaults: S.optional(__S(2433, __c76, 1).pipe(T.Body("zone_defaults"))),
         })
           .pipe(T.Http({ method: "PATCH", uri: "/accounts/{account_id}/dns_settings", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PatchSettingAccountRequest" });
   }
 }
-function __c68(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17084,7 +14934,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "SettingsAccountEditRequestZoneDefaultsSoa" });
   }
 }
-function __c69(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17092,7 +14942,7 @@ function __c69(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           viewId: S.String.pipe(T.Label("view_id")),
           name: S.optional(S.String),
-          zones: S.optional(__S(48, __c3, 0)),
+          zones: S.optional(__S(32, __c1, 0)),
         })
           .pipe(
             T.Http({
@@ -17105,48 +14955,38 @@ function __c69(j: number): any {
       ).annotate({ identifier: "PatchSettingAccountViewRequest" });
   }
 }
-function __c70(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([["type"], ["type", "nsSet"], ["nameserverSetId", "type"]]),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          nsSet: S.optional(S.Number.pipe(T.Body("ns_set"))),
+        }),
+      ).annotate({
+        identifier: "SettingsZoneEditRequestNameserversDNSSettingsZoneNameserversCustomExisting",
+      });
     case 1:
+      return S.Union([__S(1601, __c50, 1), __S(2528, __c79, 0), __S(1761, __c55, 1)]);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           flattenAllCnames: S.optional(S.Boolean.pipe(T.Body("flatten_all_cnames"))),
-          internalDns: S.optional(__S(1088, __c68, 0).pipe(T.Body("internal_dns"))),
+          internalDns: S.optional(__S(2464, __c77, 0).pipe(T.Body("internal_dns"))),
           multiProvider: S.optional(S.Boolean.pipe(T.Body("multi_provider"))),
-          nameservers: S.optional(__S(1120, __c70, 0)),
+          nameservers: S.optional(__S(2529, __c79, 1)),
           nsTtl: S.optional(S.Number.pipe(T.Body("ns_ttl"))),
           secondaryOverrides: S.optional(S.Boolean.pipe(T.Body("secondary_overrides"))),
-          soa: S.optional(__S(1089, __c68, 1)),
+          soa: S.optional(__S(2465, __c77, 1)),
           zoneMode: S.optional(S.String.pipe(T.Body("zone_mode"))),
         })
           .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}/dns_settings", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PatchSettingZoneRequest" });
-    case 2:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([["type"], ["type", "nsSet"], ["nameserverSetId", "type"]]),
-      );
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          flattenAllCnames: S.Boolean.pipe(T.Body("flatten_all_cnames")),
-          internalDns: __S(688, __c43, 0).pipe(T.Body("internal_dns")),
-          multiProvider: S.Boolean.pipe(T.Body("multi_provider")),
-          nameservers: __S(1122, __c70, 2),
-          nsTtl: S.Number.pipe(T.Body("ns_ttl")),
-          secondaryOverrides: S.Boolean.pipe(T.Body("secondary_overrides")),
-          soa: __S(689, __c43, 1),
-          zoneMode: S.String.pipe(T.Body("zone_mode")),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchSettingZoneResponse" });
   }
 }
-function __c71(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17158,448 +14998,9 @@ function __c71(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ScanListRecordRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "comment",
-              "content",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "name",
-              "proxiable",
-              "proxied",
-              "settings",
-              "tags",
-              "ttl",
-              "type",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-          ],
-          {
-            key: "type",
-            values: [
-              "A",
-              "AAAA",
-              "CNAME",
-              "MX",
-              "NS",
-              "OPENPGPKEY",
-              "PTR",
-              "TXT",
-              "CAA",
-              "CERT",
-              "DNSKEY",
-              "DS",
-              "HTTPS",
-              "LOC",
-              "NAPTR",
-              "SMIMEA",
-              "SRV",
-              "SSHFP",
-              "SVCB",
-              "TLSA",
-              "URI",
-            ],
-          },
-        ),
-      );
-    case 2:
-      return S.Array(__S(1137, __c71, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(1138, __c71, 2).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ScanListRecordResponse" });
   }
 }
-function __c72(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17611,331 +15012,30 @@ function __c72(j: number): any {
       ).annotate({ identifier: "ScanRecordRequest" });
   }
 }
-function __c73(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            [
-              "name",
-              "ttl",
-              "type",
-              "comment",
-              "content",
-              "privateRouting",
-              "proxied",
-              "settings",
-              "tags",
-            ],
-            [
-              "name",
-              "ttl",
-              "type",
-              "comment",
-              "content",
-              "privateRouting",
-              "proxied",
-              "settings",
-              "tags",
-            ],
-            ["name", "ttl", "type", "comment", "content", "proxied", "settings", "tags"],
-            [
-              "name",
-              "ttl",
-              "type",
-              "comment",
-              "content",
-              "priority",
-              "proxied",
-              "settings",
-              "tags",
-            ],
-            ["name", "ttl", "type", "comment", "content", "proxied", "settings", "tags"],
-            ["name", "ttl", "type", "comment", "content", "proxied", "settings", "tags"],
-            ["name", "ttl", "type", "comment", "content", "proxied", "settings", "tags"],
-            ["name", "ttl", "type", "comment", "content", "proxied", "settings", "tags"],
-            ["name", "ttl", "type", "comment", "content", "data", "proxied", "settings", "tags"],
-            ["name", "ttl", "type", "comment", "content", "data", "proxied", "settings", "tags"],
-            ["name", "ttl", "type", "comment", "content", "data", "proxied", "settings", "tags"],
-            ["name", "ttl", "type", "comment", "content", "data", "proxied", "settings", "tags"],
-            ["name", "ttl", "type", "comment", "content", "data", "proxied", "settings", "tags"],
-            ["name", "ttl", "type", "comment", "content", "data", "proxied", "settings", "tags"],
-            ["name", "ttl", "type", "comment", "content", "data", "proxied", "settings", "tags"],
-            ["name", "ttl", "type", "comment", "content", "data", "proxied", "settings", "tags"],
-            ["name", "ttl", "type", "comment", "content", "data", "proxied", "settings", "tags"],
-            ["name", "ttl", "type", "comment", "content", "data", "proxied", "settings", "tags"],
-            ["name", "ttl", "type", "comment", "content", "data", "proxied", "settings", "tags"],
-            ["name", "ttl", "type", "comment", "content", "data", "proxied", "settings", "tags"],
-            [
-              "name",
-              "ttl",
-              "type",
-              "comment",
-              "content",
-              "data",
-              "priority",
-              "proxied",
-              "settings",
-              "tags",
-            ],
-          ],
-          {
-            key: "type",
-            values: [
-              "A",
-              "AAAA",
-              "CNAME",
-              "MX",
-              "NS",
-              "OPENPGPKEY",
-              "PTR",
-              "TXT",
-              "CAA",
-              "CERT",
-              "DNSKEY",
-              "DS",
-              "HTTPS",
-              "LOC",
-              "NAPTR",
-              "SMIMEA",
-              "SRV",
-              "SSHFP",
-              "SVCB",
-              "TLSA",
-              "URI",
-            ],
-          },
-        ),
-      );
-    case 1:
-      return S.Array(__S(1168, __c73, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          accepts: S.optional(__S(1169, __c73, 1)),
-          rejects: S.optional(__S(17, __c1, 1)),
+          accepts: S.optional(__S(146, __c4, 18)),
+          rejects: S.optional(__S(129, __c4, 1)),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/zones/{zone_id}/dns_records/scan/review", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ScanReviewRecordRequest" });
-    case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "comment",
-            "content",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "name",
-            "proxiable",
-            "proxied",
-            "settings",
-            "tags",
-            "ttl",
-            "type",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-          [
-            "id",
-            "createdOn",
-            "meta",
-            "modifiedOn",
-            "proxiable",
-            "commentModifiedOn",
-            "tagsModifiedOn",
-          ],
-        ]),
-      );
-    case 4:
-      return S.Array(__S(1171, __c73, 3));
-    case 5:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          accepts: S.optional(S.NullOr(__S(1172, __c73, 4))),
-          rejects: S.optional(S.NullOr(__S(48, __c3, 0))),
+          accepts: S.optional(S.NullOr(__S(149, __c4, 21))),
+          rejects: S.optional(S.NullOr(__S(32, __c1, 0))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ScanReviewRecordResponse" });
   }
 }
-function __c74(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17949,45 +15049,9 @@ function __c74(j: number): any {
       ).annotate({ identifier: "ScanTriggerRecordRequest" });
   }
 }
-function __c75(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["ipv4Only", "ipv6Only"],
-          ["flattenCname", "ipv4Only", "ipv6Only"],
-        ]),
-      );
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["flags", "tag", "value"],
-          ["algorithm", "certificate", "keyTag", "type"],
-          ["algorithm", "flags", "protocol", "publicKey"],
-          ["algorithm", "digest", "digestType", "keyTag"],
-          ["priority", "target", "value"],
-          [
-            "altitude",
-            "latDegrees",
-            "latDirection",
-            "latMinutes",
-            "latSeconds",
-            "longDegrees",
-            "longDirection",
-            "longMinutes",
-            "longSeconds",
-            "precisionHorz",
-            "precisionVert",
-            "size",
-          ],
-          ["flags", "order", "preference", "regex", "replacement", "service"],
-          ["certificate", "matchingType", "selector", "usage"],
-          ["port", "priority", "target", "weight"],
-          ["algorithm", "fingerprint", "type"],
-          ["target", "weight"],
-        ]),
-      );
-    case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
@@ -18000,10 +15064,10 @@ function __c75(j: number): any {
           content: S.optional(S.String),
           privateRouting: S.optional(S.Boolean.pipe(T.Body("private_routing"))),
           proxied: S.optional(S.Boolean),
-          settings: S.optional(__S(1200, __c75, 0)),
-          tags: S.optional(__S(48, __c3, 0)),
+          settings: S.optional(__S(256, __c8, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
           priority: S.optional(S.Number),
-          data: S.optional(__S(1201, __c75, 1)),
+          data: S.optional(__S(257, __c8, 1)),
         })
           .pipe(
             T.Http({
@@ -18014,443 +15078,9 @@ function __c75(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateRecordRequest" });
-    case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "comment",
-              "content",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "name",
-              "proxiable",
-              "proxied",
-              "settings",
-              "tags",
-              "ttl",
-              "type",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-            [
-              "id",
-              "createdOn",
-              "meta",
-              "modifiedOn",
-              "proxiable",
-              "commentModifiedOn",
-              "tagsModifiedOn",
-              "name",
-              "type",
-              "ttl",
-              "content",
-              "comment",
-              "proxied",
-              "priority",
-              "tags",
-              "settings",
-              "data",
-            ],
-          ],
-          {
-            key: "type",
-            values: [
-              "A",
-              "AAAA",
-              "CNAME",
-              "MX",
-              "NS",
-              "OPENPGPKEY",
-              "PTR",
-              "TXT",
-              "CAA",
-              "CERT",
-              "DNSKEY",
-              "DS",
-              "HTTPS",
-              "LOC",
-              "NAPTR",
-              "SMIMEA",
-              "SRV",
-              "SSHFP",
-              "SVCB",
-              "TLSA",
-              "URI",
-            ],
-          },
-        ),
-      );
-    case 4:
-      return S.suspend(() =>
-        __S(1203, __c75, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateRecordResponse" });
   }
 }
-function __c76(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18471,7 +15101,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "UpdateZoneTransferAclRequest" });
   }
 }
-function __c77(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18479,7 +15109,7 @@ function __c77(j: number): any {
           zoneId: S.String.pipe(T.Label("zone_id")),
           autoRefreshSeconds: S.Number.pipe(T.Body("auto_refresh_seconds")),
           name: S.String,
-          peers: __S(48, __c3, 0),
+          peers: __S(32, __c1, 0),
         })
           .pipe(
             T.Http({ method: "PUT", uri: "/zones/{zone_id}/secondary_dns/incoming", code: 200 }),
@@ -18488,14 +15118,14 @@ function __c77(j: number): any {
       ).annotate({ identifier: "UpdateZoneTransferIncomingRequest" });
   }
 }
-function __c78(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           name: S.String,
-          peers: __S(48, __c3, 0),
+          peers: __S(32, __c1, 0),
         })
           .pipe(
             T.Http({ method: "PUT", uri: "/zones/{zone_id}/secondary_dns/outgoing", code: 200 }),
@@ -18504,7 +15134,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "UpdateZoneTransferOutgoingRequest" });
   }
 }
-function __c79(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18528,7 +15158,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "UpdateZoneTransferPeerRequest" });
   }
 }
-function __c80(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

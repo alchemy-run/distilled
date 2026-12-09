@@ -1228,8 +1228,8 @@ export const getBotManagement: API.OperationMethod<
   GetBotManagementError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<GetBotManagementRequest>,
-  output: __S(18, __c2, 2) as any as S.Schema<GetBotManagementResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<GetBotManagementRequest>,
+  output: __S(58, __c3, 10) as any as S.Schema<GetBotManagementResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1246,8 +1246,8 @@ export const listFeedback: API.OperationMethod<
   ListFeedbackError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<ListFeedbackRequest>,
-  output: __S(25, __c3, 1) as any as S.Schema<ListFeedbackResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<ListFeedbackRequest>,
+  output: __S(65, __c4, 1) as any as S.Schema<ListFeedbackResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1264,8 +1264,8 @@ export const putBotManagement: API.OperationMethod<
   PutBotManagementError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(34, __c4, 2) as any as S.Schema<PutBotManagementRequest>,
-  output: __S(36, __c4, 4) as any as S.Schema<PutBotManagementResponse>,
+  input: __S(86, __c5, 6) as any as S.Schema<PutBotManagementRequest>,
+  output: __S(58, __c3, 10) as any as S.Schema<PutBotManagementResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1286,9 +1286,9 @@ function __c0(j: number): any {
           firstRequestSeenAt: S.String.pipe(T.Body("first_request_seen_at")),
           lastRequestSeenAt: S.String.pipe(T.Body("last_request_seen_at")),
           requests: S.Number,
-          requestsByAttribute: __S(8, __c1, 0).pipe(T.Body("requests_by_attribute")),
-          requestsByScore: __S(9, __c1, 1).pipe(T.Body("requests_by_score")),
-          requestsByScoreSrc: __S(9, __c1, 1).pipe(T.Body("requests_by_score_src")),
+          requestsByAttribute: __S(16, __c1, 0).pipe(T.Body("requests_by_attribute")),
+          requestsByScore: __S(17, __c1, 1).pipe(T.Body("requests_by_score")),
+          requestsByScoreSrc: __S(17, __c1, 1).pipe(T.Body("requests_by_score_src")),
           type: S.String,
           subtype: S.optional(S.String),
         })
@@ -1326,99 +1326,221 @@ function __c2(j: number): any {
           .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/bot_management", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetBotManagementRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "aiAgents",
-            "aiBotsMigrationOptOut",
-            "aiBotsProtection",
-            "aiSearch",
-            "aiTraining",
-            "aiUser",
-            "botPreferenceSyncEnabled",
-            "cfRobotsVariant",
-            "contentBotsProtection",
-            "crawlerProtection",
-            "enableJs",
-            "fightMode",
-            "isRobotsTxtManaged",
-            "jsdApiResultsEnabled",
-            "staleZoneConfiguration",
-            "usingLatestModel",
-          ],
-          [
-            "aiAgents",
-            "aiBotsMigrationOptOut",
-            "aiBotsProtection",
-            "aiSearch",
-            "aiTraining",
-            "aiUser",
-            "botPreferenceSyncEnabled",
-            "cfRobotsVariant",
-            "contentBotsProtection",
-            "crawlerProtection",
-            "enableJs",
-            "isRobotsTxtManaged",
-            "jsdApiResultsEnabled",
-            "optimizeWordpress",
-            "sbfmDefinitelyAutomated",
-            "sbfmStaticResourceProtection",
-            "sbfmVerifiedBots",
-            "staleZoneConfiguration",
-            "usingLatestModel",
-          ],
-          [
-            "aiAgents",
-            "aiBotsMigrationOptOut",
-            "aiBotsProtection",
-            "aiSearch",
-            "aiTraining",
-            "aiUser",
-            "botPreferenceSyncEnabled",
-            "cfRobotsVariant",
-            "contentBotsProtection",
-            "crawlerProtection",
-            "enableJs",
-            "isRobotsTxtManaged",
-            "jsdApiResultsEnabled",
-            "optimizeWordpress",
-            "sbfmDefinitelyAutomated",
-            "sbfmLikelyAutomated",
-            "sbfmStaticResourceProtection",
-            "sbfmVerifiedBots",
-            "staleZoneConfiguration",
-            "usingLatestModel",
-          ],
-          [
-            "aiAgents",
-            "aiBotsMigrationOptOut",
-            "aiBotsProtection",
-            "aiSearch",
-            "aiTraining",
-            "aiUser",
-            "autoUpdateModel",
-            "bmCookieEnabled",
-            "botPreferenceSyncEnabled",
-            "cfRobotsVariant",
-            "contentBotsProtection",
-            "crawlerProtection",
-            "enableJs",
-            "isRobotsTxtManaged",
-            "jsdApiResultsEnabled",
-            "staleZoneConfiguration",
-            "suppressSessionScore",
-            "usingLatestModel",
-          ],
-        ]),
-      );
-    case 2:
-      return S.suspend(() =>
-        __S(17, __c2, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetBotManagementResponse" });
   }
 }
 function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          anthropicAgent: S.optional(S.NullOr(S.String).pipe(T.Body("anthropic_agent"))),
+          googleAgent: S.optional(S.NullOr(S.String).pipe(T.Body("google_agent"))),
+          instinct: S.optional(S.NullOr(S.String)),
+          muse: S.optional(S.NullOr(S.String)),
+          openaiAgent: S.optional(S.NullOr(S.String).pipe(T.Body("openai_agent"))),
+        }),
+      ).annotate({ identifier: "GetResultBotFightModeConfigurationAiAgents" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          optimizeWordpress: S.optional(S.NullOr(S.Boolean).pipe(T.Body("optimize_wordpress"))),
+          sbfmDefinitelyAutomated: S.optional(
+            S.NullOr(S.String).pipe(T.Body("sbfm_definitely_automated")),
+          ),
+          sbfmLikelyAutomated: S.optional(S.NullOr(S.String).pipe(T.Body("sbfm_likely_automated"))),
+          sbfmStaticResourceProtection: S.optional(
+            S.NullOr(S.String).pipe(T.Body("sbfm_static_resource_protection")),
+          ),
+          sbfmVerifiedBots: S.optional(S.NullOr(S.String).pipe(T.Body("sbfm_verified_bots"))),
+          suppressSessionScore: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("suppress_session_score")),
+          ),
+        }),
+      ).annotate({ identifier: "GetResultBotFightModeConfigurationStaleZoneConfiguration" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          aiAgents: S.optional(S.NullOr(__S(48, __c3, 0)).pipe(T.Body("ai_agents"))),
+          aiBotsMigrationOptOut: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("ai_bots_migration_opt_out")),
+          ),
+          aiBotsProtection: S.optional(S.NullOr(S.String).pipe(T.Body("ai_bots_protection"))),
+          aiSearch: S.optional(S.NullOr(S.String).pipe(T.Body("ai_search"))),
+          aiTraining: S.optional(S.NullOr(S.String).pipe(T.Body("ai_training"))),
+          aiUser: S.optional(S.NullOr(S.String).pipe(T.Body("ai_user"))),
+          botPreferenceSyncEnabled: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("bot_preference_sync_enabled")),
+          ),
+          cfRobotsVariant: S.optional(S.NullOr(S.String).pipe(T.Body("cf_robots_variant"))),
+          contentBotsProtection: S.optional(
+            S.NullOr(S.String).pipe(T.Body("content_bots_protection")),
+          ),
+          crawlerProtection: S.optional(S.NullOr(S.String).pipe(T.Body("crawler_protection"))),
+          enableJs: S.optional(S.NullOr(S.Boolean).pipe(T.Body("enable_js"))),
+          fightMode: S.optional(S.NullOr(S.Boolean).pipe(T.Body("fight_mode"))),
+          isRobotsTxtManaged: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_robots_txt_managed"))),
+          jsdApiResultsEnabled: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("jsd_api_results_enabled")),
+          ),
+          staleZoneConfiguration: S.optional(
+            S.NullOr(__S(49, __c3, 1)).pipe(T.Body("stale_zone_configuration")),
+          ),
+          usingLatestModel: S.optional(S.NullOr(S.Boolean).pipe(T.Body("using_latest_model"))),
+        }),
+      ).annotate({ identifier: "GetResultBotFightModeConfiguration" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          fightMode: S.optional(S.NullOr(S.Boolean).pipe(T.Body("fight_mode"))),
+          sbfmLikelyAutomated: S.optional(S.NullOr(S.String).pipe(T.Body("sbfm_likely_automated"))),
+        }),
+      ).annotate({
+        identifier: "GetResultSuperBotFightModeDefinitelyConfigurationStaleZoneConfiguration",
+      });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          aiAgents: S.optional(S.NullOr(__S(48, __c3, 0)).pipe(T.Body("ai_agents"))),
+          aiBotsMigrationOptOut: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("ai_bots_migration_opt_out")),
+          ),
+          aiBotsProtection: S.optional(S.NullOr(S.String).pipe(T.Body("ai_bots_protection"))),
+          aiSearch: S.optional(S.NullOr(S.String).pipe(T.Body("ai_search"))),
+          aiTraining: S.optional(S.NullOr(S.String).pipe(T.Body("ai_training"))),
+          aiUser: S.optional(S.NullOr(S.String).pipe(T.Body("ai_user"))),
+          botPreferenceSyncEnabled: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("bot_preference_sync_enabled")),
+          ),
+          cfRobotsVariant: S.optional(S.NullOr(S.String).pipe(T.Body("cf_robots_variant"))),
+          contentBotsProtection: S.optional(
+            S.NullOr(S.String).pipe(T.Body("content_bots_protection")),
+          ),
+          crawlerProtection: S.optional(S.NullOr(S.String).pipe(T.Body("crawler_protection"))),
+          enableJs: S.optional(S.NullOr(S.Boolean).pipe(T.Body("enable_js"))),
+          isRobotsTxtManaged: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_robots_txt_managed"))),
+          jsdApiResultsEnabled: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("jsd_api_results_enabled")),
+          ),
+          optimizeWordpress: S.optional(S.NullOr(S.Boolean).pipe(T.Body("optimize_wordpress"))),
+          sbfmDefinitelyAutomated: S.optional(
+            S.NullOr(S.String).pipe(T.Body("sbfm_definitely_automated")),
+          ),
+          sbfmStaticResourceProtection: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("sbfm_static_resource_protection")),
+          ),
+          sbfmVerifiedBots: S.optional(S.NullOr(S.String).pipe(T.Body("sbfm_verified_bots"))),
+          staleZoneConfiguration: S.optional(
+            S.NullOr(__S(51, __c3, 3)).pipe(T.Body("stale_zone_configuration")),
+          ),
+          usingLatestModel: S.optional(S.NullOr(S.Boolean).pipe(T.Body("using_latest_model"))),
+        }),
+      ).annotate({ identifier: "GetResultSuperBotFightModeDefinitelyConfiguration" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          fightMode: S.optional(S.NullOr(S.Boolean).pipe(T.Body("fight_mode"))),
+        }),
+      ).annotate({
+        identifier: "GetResultSuperBotFightModeLikelyConfigurationStaleZoneConfiguration",
+      });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          aiAgents: S.optional(S.NullOr(__S(48, __c3, 0)).pipe(T.Body("ai_agents"))),
+          aiBotsMigrationOptOut: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("ai_bots_migration_opt_out")),
+          ),
+          aiBotsProtection: S.optional(S.NullOr(S.String).pipe(T.Body("ai_bots_protection"))),
+          aiSearch: S.optional(S.NullOr(S.String).pipe(T.Body("ai_search"))),
+          aiTraining: S.optional(S.NullOr(S.String).pipe(T.Body("ai_training"))),
+          aiUser: S.optional(S.NullOr(S.String).pipe(T.Body("ai_user"))),
+          botPreferenceSyncEnabled: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("bot_preference_sync_enabled")),
+          ),
+          cfRobotsVariant: S.optional(S.NullOr(S.String).pipe(T.Body("cf_robots_variant"))),
+          contentBotsProtection: S.optional(
+            S.NullOr(S.String).pipe(T.Body("content_bots_protection")),
+          ),
+          crawlerProtection: S.optional(S.NullOr(S.String).pipe(T.Body("crawler_protection"))),
+          enableJs: S.optional(S.NullOr(S.Boolean).pipe(T.Body("enable_js"))),
+          isRobotsTxtManaged: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_robots_txt_managed"))),
+          jsdApiResultsEnabled: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("jsd_api_results_enabled")),
+          ),
+          optimizeWordpress: S.optional(S.NullOr(S.Boolean).pipe(T.Body("optimize_wordpress"))),
+          sbfmDefinitelyAutomated: S.optional(
+            S.NullOr(S.String).pipe(T.Body("sbfm_definitely_automated")),
+          ),
+          sbfmLikelyAutomated: S.optional(S.NullOr(S.String).pipe(T.Body("sbfm_likely_automated"))),
+          sbfmStaticResourceProtection: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("sbfm_static_resource_protection")),
+          ),
+          sbfmVerifiedBots: S.optional(S.NullOr(S.String).pipe(T.Body("sbfm_verified_bots"))),
+          staleZoneConfiguration: S.optional(
+            S.NullOr(__S(53, __c3, 5)).pipe(T.Body("stale_zone_configuration")),
+          ),
+          usingLatestModel: S.optional(S.NullOr(S.Boolean).pipe(T.Body("using_latest_model"))),
+        }),
+      ).annotate({ identifier: "GetResultSuperBotFightModeLikelyConfiguration" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          fightMode: S.optional(S.NullOr(S.Boolean).pipe(T.Body("fight_mode"))),
+          optimizeWordpress: S.optional(S.NullOr(S.Boolean).pipe(T.Body("optimize_wordpress"))),
+          sbfmDefinitelyAutomated: S.optional(
+            S.NullOr(S.String).pipe(T.Body("sbfm_definitely_automated")),
+          ),
+          sbfmLikelyAutomated: S.optional(S.NullOr(S.String).pipe(T.Body("sbfm_likely_automated"))),
+          sbfmStaticResourceProtection: S.optional(
+            S.NullOr(S.String).pipe(T.Body("sbfm_static_resource_protection")),
+          ),
+          sbfmVerifiedBots: S.optional(S.NullOr(S.String).pipe(T.Body("sbfm_verified_bots"))),
+        }),
+      ).annotate({ identifier: "GetResultSubscriptionConfigurationStaleZoneConfiguration" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          aiAgents: S.optional(S.NullOr(__S(48, __c3, 0)).pipe(T.Body("ai_agents"))),
+          aiBotsMigrationOptOut: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("ai_bots_migration_opt_out")),
+          ),
+          aiBotsProtection: S.optional(S.NullOr(S.String).pipe(T.Body("ai_bots_protection"))),
+          aiSearch: S.optional(S.NullOr(S.String).pipe(T.Body("ai_search"))),
+          aiTraining: S.optional(S.NullOr(S.String).pipe(T.Body("ai_training"))),
+          aiUser: S.optional(S.NullOr(S.String).pipe(T.Body("ai_user"))),
+          autoUpdateModel: S.optional(S.NullOr(S.Boolean).pipe(T.Body("auto_update_model"))),
+          bmCookieEnabled: S.optional(S.NullOr(S.Boolean).pipe(T.Body("bm_cookie_enabled"))),
+          botPreferenceSyncEnabled: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("bot_preference_sync_enabled")),
+          ),
+          cfRobotsVariant: S.optional(S.NullOr(S.String).pipe(T.Body("cf_robots_variant"))),
+          contentBotsProtection: S.optional(
+            S.NullOr(S.String).pipe(T.Body("content_bots_protection")),
+          ),
+          crawlerProtection: S.optional(S.NullOr(S.String).pipe(T.Body("crawler_protection"))),
+          enableJs: S.optional(S.NullOr(S.Boolean).pipe(T.Body("enable_js"))),
+          isRobotsTxtManaged: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_robots_txt_managed"))),
+          jsdApiResultsEnabled: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("jsd_api_results_enabled")),
+          ),
+          staleZoneConfiguration: S.optional(
+            S.NullOr(__S(55, __c3, 7)).pipe(T.Body("stale_zone_configuration")),
+          ),
+          suppressSessionScore: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("suppress_session_score")),
+          ),
+          usingLatestModel: S.optional(S.NullOr(S.Boolean).pipe(T.Body("using_latest_model"))),
+        }),
+      ).annotate({ identifier: "GetResultSubscriptionConfiguration" });
+    case 9:
+      return S.Union([__S(50, __c3, 2), __S(52, __c3, 4), __S(54, __c3, 6), __S(56, __c3, 8)]);
+    case 10:
+      return S.suspend(() =>
+        __S(57, __c3, 9).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetBotManagementResponse" });
+  }
+}
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1438,9 +1560,9 @@ function __c3(j: number): any {
           firstRequestSeenAt: S.String.pipe(T.Body("first_request_seen_at")),
           lastRequestSeenAt: S.String.pipe(T.Body("last_request_seen_at")),
           requests: S.Number,
-          requestsByAttribute: __S(8, __c1, 0).pipe(T.Body("requests_by_attribute")),
-          requestsByScore: __S(9, __c1, 1).pipe(T.Body("requests_by_score")),
-          requestsByScoreSrc: __S(9, __c1, 1).pipe(T.Body("requests_by_score_src")),
+          requestsByAttribute: __S(16, __c1, 0).pipe(T.Body("requests_by_attribute")),
+          requestsByScore: __S(17, __c1, 1).pipe(T.Body("requests_by_score")),
+          requestsByScoreSrc: __S(17, __c1, 1).pipe(T.Body("requests_by_score_src")),
           type: S.String,
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           subtype: S.optional(S.NullOr(S.String)),
@@ -1448,7 +1570,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "ListFeedbackResponse" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1461,33 +1583,55 @@ function __c4(j: number): any {
         }),
       ).annotate({ identifier: "UpdateRequestAiAgents" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "optimizeWordpress",
-            "sbfmDefinitelyAutomated",
-            "sbfmLikelyAutomated",
-            "sbfmStaticResourceProtection",
-            "sbfmVerifiedBots",
-            "suppressSessionScore",
-          ],
-          ["fightMode", "sbfmLikelyAutomated"],
-          ["fightMode"],
-          [
-            "fightMode",
-            "optimizeWordpress",
-            "sbfmDefinitelyAutomated",
-            "sbfmLikelyAutomated",
-            "sbfmStaticResourceProtection",
-            "sbfmVerifiedBots",
-          ],
-        ]),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          optimizeWordpress: S.optional(S.Boolean.pipe(T.Body("optimize_wordpress"))),
+          sbfmDefinitelyAutomated: S.optional(S.String.pipe(T.Body("sbfm_definitely_automated"))),
+          sbfmLikelyAutomated: S.optional(S.String.pipe(T.Body("sbfm_likely_automated"))),
+          sbfmStaticResourceProtection: S.optional(
+            S.String.pipe(T.Body("sbfm_static_resource_protection")),
+          ),
+          sbfmVerifiedBots: S.optional(S.String.pipe(T.Body("sbfm_verified_bots"))),
+          suppressSessionScore: S.optional(S.Boolean.pipe(T.Body("suppress_session_score"))),
+        }),
+      ).annotate({ identifier: "UpdateRequestStaleZoneConfigurationBotFightModeConfiguration" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          fightMode: S.optional(S.Boolean.pipe(T.Body("fight_mode"))),
+          sbfmLikelyAutomated: S.optional(S.String.pipe(T.Body("sbfm_likely_automated"))),
+        }),
+      ).annotate({
+        identifier: "UpdateRequestStaleZoneConfigurationSuperBotFightModeDefinitelyConfiguration",
+      });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          fightMode: S.optional(S.Boolean.pipe(T.Body("fight_mode"))),
+        }),
+      ).annotate({
+        identifier: "UpdateRequestStaleZoneConfigurationSuperBotFightModeLikelyConfiguration",
+      });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          fightMode: S.optional(S.Boolean.pipe(T.Body("fight_mode"))),
+          optimizeWordpress: S.optional(S.Boolean.pipe(T.Body("optimize_wordpress"))),
+          sbfmDefinitelyAutomated: S.optional(S.String.pipe(T.Body("sbfm_definitely_automated"))),
+          sbfmLikelyAutomated: S.optional(S.String.pipe(T.Body("sbfm_likely_automated"))),
+          sbfmStaticResourceProtection: S.optional(
+            S.String.pipe(T.Body("sbfm_static_resource_protection")),
+          ),
+          sbfmVerifiedBots: S.optional(S.String.pipe(T.Body("sbfm_verified_bots"))),
+        }),
+      ).annotate({ identifier: "UpdateRequestStaleZoneConfigurationSubscriptionConfiguration" });
+    case 5:
+      return S.Union([__S(81, __c5, 1), __S(82, __c5, 2), __S(83, __c5, 3), __S(84, __c5, 4)]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          aiAgents: S.optional(__S(32, __c4, 0).pipe(T.Body("ai_agents"))),
+          aiAgents: S.optional(__S(80, __c5, 0).pipe(T.Body("ai_agents"))),
           aiBotsMigrationOptOut: S.optional(S.Boolean.pipe(T.Body("ai_bots_migration_opt_out"))),
           aiBotsProtection: S.optional(S.String.pipe(T.Body("ai_bots_protection"))),
           aiSearch: S.optional(S.String.pipe(T.Body("ai_search"))),
@@ -1504,7 +1648,7 @@ function __c4(j: number): any {
           isRobotsTxtManaged: S.optional(S.Boolean.pipe(T.Body("is_robots_txt_managed"))),
           jsdApiResultsEnabled: S.optional(S.Boolean.pipe(T.Body("jsd_api_results_enabled"))),
           staleZoneConfiguration: S.optional(
-            __S(33, __c4, 1).pipe(T.Body("stale_zone_configuration")),
+            __S(85, __c5, 5).pipe(T.Body("stale_zone_configuration")),
           ),
           usingLatestModel: S.optional(S.Boolean.pipe(T.Body("using_latest_model"))),
           optimizeWordpress: S.optional(S.Boolean.pipe(T.Body("optimize_wordpress"))),
@@ -1521,96 +1665,6 @@ function __c4(j: number): any {
           .pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/bot_management", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PutBotManagementRequest" });
-    case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "aiAgents",
-            "aiBotsMigrationOptOut",
-            "aiBotsProtection",
-            "aiSearch",
-            "aiTraining",
-            "aiUser",
-            "botPreferenceSyncEnabled",
-            "cfRobotsVariant",
-            "contentBotsProtection",
-            "crawlerProtection",
-            "enableJs",
-            "fightMode",
-            "isRobotsTxtManaged",
-            "jsdApiResultsEnabled",
-            "staleZoneConfiguration",
-            "usingLatestModel",
-          ],
-          [
-            "aiAgents",
-            "aiBotsMigrationOptOut",
-            "aiBotsProtection",
-            "aiSearch",
-            "aiTraining",
-            "aiUser",
-            "botPreferenceSyncEnabled",
-            "cfRobotsVariant",
-            "contentBotsProtection",
-            "crawlerProtection",
-            "enableJs",
-            "isRobotsTxtManaged",
-            "jsdApiResultsEnabled",
-            "optimizeWordpress",
-            "sbfmDefinitelyAutomated",
-            "sbfmStaticResourceProtection",
-            "sbfmVerifiedBots",
-            "staleZoneConfiguration",
-            "usingLatestModel",
-          ],
-          [
-            "aiAgents",
-            "aiBotsMigrationOptOut",
-            "aiBotsProtection",
-            "aiSearch",
-            "aiTraining",
-            "aiUser",
-            "botPreferenceSyncEnabled",
-            "cfRobotsVariant",
-            "contentBotsProtection",
-            "crawlerProtection",
-            "enableJs",
-            "isRobotsTxtManaged",
-            "jsdApiResultsEnabled",
-            "optimizeWordpress",
-            "sbfmDefinitelyAutomated",
-            "sbfmLikelyAutomated",
-            "sbfmStaticResourceProtection",
-            "sbfmVerifiedBots",
-            "staleZoneConfiguration",
-            "usingLatestModel",
-          ],
-          [
-            "aiAgents",
-            "aiBotsMigrationOptOut",
-            "aiBotsProtection",
-            "aiSearch",
-            "aiTraining",
-            "aiUser",
-            "autoUpdateModel",
-            "bmCookieEnabled",
-            "botPreferenceSyncEnabled",
-            "cfRobotsVariant",
-            "contentBotsProtection",
-            "crawlerProtection",
-            "enableJs",
-            "isRobotsTxtManaged",
-            "jsdApiResultsEnabled",
-            "staleZoneConfiguration",
-            "suppressSessionScore",
-            "usingLatestModel",
-          ],
-        ]),
-      );
-    case 4:
-      return S.suspend(() =>
-        __S(35, __c4, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutBotManagementResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

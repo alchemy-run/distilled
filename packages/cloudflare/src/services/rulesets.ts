@@ -33559,8 +33559,8 @@ export const createRuleForAccount: API.OperationMethod<
   CreateRuleForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<CreateRuleForAccountRequest>,
-  output: __S(275, __c34, 3) as any as S.Schema<CreateRuleResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<CreateRuleForAccountRequest>,
+  output: __S(1026, __c32, 2) as any as S.Schema<CreateRuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -33577,8 +33577,8 @@ export const createRuleForZone: API.OperationMethod<
   CreateRuleForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<CreateRuleForZoneRequest>,
-  output: __S(275, __c34, 3) as any as S.Schema<CreateRuleResponse>,
+  input: __S(1056, __c33, 0) as any as S.Schema<CreateRuleForZoneRequest>,
+  output: __S(1026, __c32, 2) as any as S.Schema<CreateRuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -33595,8 +33595,8 @@ export const createRulesetForAccount: API.OperationMethod<
   CreateRulesetForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<CreateRulesetForAccountRequest>,
-  output: __S(300, __c37, 4) as any as S.Schema<CreateRulesetResponse>,
+  input: __S(1088, __c34, 0) as any as S.Schema<CreateRulesetForAccountRequest>,
+  output: __S(1026, __c32, 2) as any as S.Schema<CreateRulesetResponse>,
   errors: [PhaseNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -33613,8 +33613,8 @@ export const createRulesetForZone: API.OperationMethod<
   CreateRulesetForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c38, 0) as any as S.Schema<CreateRulesetForZoneRequest>,
-  output: __S(300, __c37, 4) as any as S.Schema<CreateRulesetResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<CreateRulesetForZoneRequest>,
+  output: __S(1026, __c32, 2) as any as S.Schema<CreateRulesetResponse>,
   errors: [PhaseNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -33631,8 +33631,8 @@ export const deleteRuleForAccount: API.OperationMethod<
   DeleteRuleForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<DeleteRuleForAccountRequest>,
-  output: __S(322, __c40, 2) as any as S.Schema<DeleteRuleResponse>,
+  input: __S(1248, __c39, 0) as any as S.Schema<DeleteRuleForAccountRequest>,
+  output: __S(1026, __c32, 2) as any as S.Schema<DeleteRuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -33649,8 +33649,8 @@ export const deleteRuleForZone: API.OperationMethod<
   DeleteRuleForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(328, __c41, 0) as any as S.Schema<DeleteRuleForZoneRequest>,
-  output: __S(322, __c40, 2) as any as S.Schema<DeleteRuleResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<DeleteRuleForZoneRequest>,
+  output: __S(1026, __c32, 2) as any as S.Schema<DeleteRuleResponse>,
   errors: [RulesetRuleNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -33668,7 +33668,7 @@ export const deleteRulesetForAccount: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DeleteRulesetForAccountRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<DeleteRulesetForAccountResponse>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteRulesetForAccountResponse>,
   errors: [RulesetNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -33685,8 +33685,8 @@ export const deleteRulesetForZone: API.OperationMethod<
   DeleteRulesetForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<DeleteRulesetForZoneRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<DeleteRulesetForZoneResponse>,
+  input: __S(64, __c2, 0) as any as S.Schema<DeleteRulesetForZoneRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteRulesetForZoneResponse>,
   errors: [RulesetNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -33703,8 +33703,8 @@ export const deleteVersionForAccount: API.OperationMethod<
   DeleteVersionForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<DeleteVersionForAccountRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<DeleteVersionForAccountResponse>,
+  input: __S(96, __c3, 0) as any as S.Schema<DeleteVersionForAccountRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteVersionForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -33721,8 +33721,8 @@ export const deleteVersionForZone: API.OperationMethod<
   DeleteVersionForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<DeleteVersionForZoneRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<DeleteVersionForZoneResponse>,
+  input: __S(128, __c4, 0) as any as S.Schema<DeleteVersionForZoneRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteVersionForZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -33739,8 +33739,8 @@ export const getPhasForAccount: API.OperationMethod<
   GetPhasForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<GetPhasForAccountRequest>,
-  output: __S(50, __c6, 2) as any as S.Schema<GetPhasResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<GetPhasForAccountRequest>,
+  output: __S(1026, __c32, 2) as any as S.Schema<GetPhasResponse>,
   errors: [RulesetNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -33757,8 +33757,8 @@ export const getPhasForZone: API.OperationMethod<
   GetPhasForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<GetPhasForZoneRequest>,
-  output: __S(50, __c6, 2) as any as S.Schema<GetPhasResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<GetPhasForZoneRequest>,
+  output: __S(1026, __c32, 2) as any as S.Schema<GetPhasResponse>,
   errors: [RulesetNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -33775,8 +33775,8 @@ export const getPhasVersionForAccount: API.OperationMethod<
   GetPhasVersionForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<GetPhasVersionForAccountRequest>,
-  output: __S(74, __c9, 2) as any as S.Schema<GetPhasVersionResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<GetPhasVersionForAccountRequest>,
+  output: __S(1026, __c32, 2) as any as S.Schema<GetPhasVersionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -33793,8 +33793,8 @@ export const getPhasVersionForZone: API.OperationMethod<
   GetPhasVersionForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetPhasVersionForZoneRequest>,
-  output: __S(74, __c9, 2) as any as S.Schema<GetPhasVersionResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<GetPhasVersionForZoneRequest>,
+  output: __S(1026, __c32, 2) as any as S.Schema<GetPhasVersionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -33811,8 +33811,8 @@ export const getRulesetForAccount: API.OperationMethod<
   GetRulesetForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<GetRulesetForAccountRequest>,
-  output: __S(98, __c12, 2) as any as S.Schema<GetRulesetResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<GetRulesetForAccountRequest>,
+  output: __S(1026, __c32, 2) as any as S.Schema<GetRulesetResponse>,
   errors: [RulesetNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -33829,8 +33829,8 @@ export const getRulesetForZone: API.OperationMethod<
   GetRulesetForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<GetRulesetForZoneRequest>,
-  output: __S(98, __c12, 2) as any as S.Schema<GetRulesetResponse>,
+  input: __S(320, __c10, 0) as any as S.Schema<GetRulesetForZoneRequest>,
+  output: __S(1026, __c32, 2) as any as S.Schema<GetRulesetResponse>,
   errors: [RulesetNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -33847,8 +33847,8 @@ export const getVersionForAccount: API.OperationMethod<
   GetVersionForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<GetVersionForAccountRequest>,
-  output: __S(122, __c15, 2) as any as S.Schema<GetVersionResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<GetVersionForAccountRequest>,
+  output: __S(1026, __c32, 2) as any as S.Schema<GetVersionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -33865,8 +33865,8 @@ export const getVersionForZone: API.OperationMethod<
   GetVersionForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<GetVersionForZoneRequest>,
-  output: __S(122, __c15, 2) as any as S.Schema<GetVersionResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<GetVersionForZoneRequest>,
+  output: __S(1026, __c32, 2) as any as S.Schema<GetVersionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -33885,8 +33885,8 @@ export const listPhasVersionsForAccount: API.PaginatedOperationMethod<
   RulesetSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(136, __c17, 0) as any as S.Schema<ListPhasVersionsForAccountRequest>,
-    output: __S(146, __c18, 2) as any as S.Schema<ListPhasVersionsResponse>,
+    input: __S(416, __c13, 0) as any as S.Schema<ListPhasVersionsForAccountRequest>,
+    output: __S(450, __c14, 2) as any as S.Schema<ListPhasVersionsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -33908,8 +33908,8 @@ export const listPhasVersionsForZone: API.PaginatedOperationMethod<
   RulesetSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(152, __c19, 0) as any as S.Schema<ListPhasVersionsForZoneRequest>,
-    output: __S(146, __c18, 2) as any as S.Schema<ListPhasVersionsResponse>,
+    input: __S(480, __c15, 0) as any as S.Schema<ListPhasVersionsForZoneRequest>,
+    output: __S(450, __c14, 2) as any as S.Schema<ListPhasVersionsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -33931,8 +33931,8 @@ export const listRulesetsForAccount: API.PaginatedOperationMethod<
   RulesetSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(160, __c20, 0) as any as S.Schema<ListRulesetsForAccountRequest>,
-    output: __S(146, __c18, 2) as any as S.Schema<ListRulesetsResponse>,
+    input: __S(512, __c16, 0) as any as S.Schema<ListRulesetsForAccountRequest>,
+    output: __S(450, __c14, 2) as any as S.Schema<ListRulesetsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -33960,8 +33960,8 @@ export const listRulesetsForZone: API.PaginatedOperationMethod<
   RulesetSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(168, __c21, 0) as any as S.Schema<ListRulesetsForZoneRequest>,
-    output: __S(146, __c18, 2) as any as S.Schema<ListRulesetsResponse>,
+    input: __S(544, __c17, 0) as any as S.Schema<ListRulesetsForZoneRequest>,
+    output: __S(450, __c14, 2) as any as S.Schema<ListRulesetsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -33989,8 +33989,8 @@ export const listVersionsForAccount: API.PaginatedOperationMethod<
   RulesetSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(176, __c22, 0) as any as S.Schema<ListVersionsForAccountRequest>,
-    output: __S(146, __c18, 2) as any as S.Schema<ListVersionsResponse>,
+    input: __S(576, __c18, 0) as any as S.Schema<ListVersionsForAccountRequest>,
+    output: __S(450, __c14, 2) as any as S.Schema<ListVersionsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -34012,8 +34012,8 @@ export const listVersionsForZone: API.PaginatedOperationMethod<
   RulesetSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(184, __c23, 0) as any as S.Schema<ListVersionsForZoneRequest>,
-    output: __S(146, __c18, 2) as any as S.Schema<ListVersionsResponse>,
+    input: __S(608, __c19, 0) as any as S.Schema<ListVersionsForZoneRequest>,
+    output: __S(450, __c14, 2) as any as S.Schema<ListVersionsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -34033,8 +34033,8 @@ export const patchRuleForAccount: API.OperationMethod<
   PatchRuleForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<PatchRuleForAccountRequest>,
-  output: __S(203, __c25, 3) as any as S.Schema<PatchRuleResponse>,
+  input: __S(640, __c20, 0) as any as S.Schema<PatchRuleForAccountRequest>,
+  output: __S(1026, __c32, 2) as any as S.Schema<PatchRuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -34051,8 +34051,8 @@ export const patchRuleForZone: API.OperationMethod<
   PatchRuleForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<PatchRuleForZoneRequest>,
-  output: __S(203, __c25, 3) as any as S.Schema<PatchRuleResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<PatchRuleForZoneRequest>,
+  output: __S(1026, __c32, 2) as any as S.Schema<PatchRuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -34073,8 +34073,8 @@ export const putPhasForAccount: API.OperationMethod<
   PutPhasForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<PutPhasForAccountRequest>,
-  output: __S(228, __c28, 4) as any as S.Schema<PutPhasResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<PutPhasForAccountRequest>,
+  output: __S(1026, __c32, 2) as any as S.Schema<PutPhasResponse>,
   errors: [RulesetNotFound, PhaseNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -34095,8 +34095,8 @@ export const putPhasForZone: API.OperationMethod<
   PutPhasForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<PutPhasForZoneRequest>,
-  output: __S(228, __c28, 4) as any as S.Schema<PutPhasResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<PutPhasForZoneRequest>,
+  output: __S(1026, __c32, 2) as any as S.Schema<PutPhasResponse>,
   errors: [RulesetNotFound, PhaseNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -34113,8 +34113,8 @@ export const updateRulesetForAccount: API.OperationMethod<
   UpdateRulesetForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<UpdateRulesetForAccountRequest>,
-  output: __S(252, __c31, 4) as any as S.Schema<UpdateRulesetResponse>,
+  input: __S(768, __c24, 0) as any as S.Schema<UpdateRulesetForAccountRequest>,
+  output: __S(1026, __c32, 2) as any as S.Schema<UpdateRulesetResponse>,
   errors: [RulesetNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -34131,8 +34131,8 @@ export const updateRulesetForZone: API.OperationMethod<
   UpdateRulesetForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<UpdateRulesetForZoneRequest>,
-  output: __S(252, __c31, 4) as any as S.Schema<UpdateRulesetResponse>,
+  input: __S(800, __c25, 0) as any as S.Schema<UpdateRulesetForZoneRequest>,
+  output: __S(1026, __c32, 2) as any as S.Schema<UpdateRulesetResponse>,
   errors: [RulesetNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -34250,373 +34250,6 @@ function __c5(j: number): any {
 function __c6(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-          ],
-          {
-            key: "action",
-            values: [
-              "block",
-              "challenge",
-              "compress_response",
-              "ddos_dynamic",
-              "execute",
-              "force_connection_close",
-              "js_challenge",
-              "log",
-              "log_custom_field",
-              "managed_challenge",
-              "redirect",
-              "rewrite",
-              "route",
-              "score",
-              "serve_error",
-              "set_cache_control",
-              "set_cache_settings",
-              "set_cache_tags",
-              "set_config",
-              "skip",
-              "transform_response_html",
-            ],
-          },
-        ),
-      );
-    case 1:
-      return S.Array(__S(48, __c6, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          kind: S.String,
-          lastUpdated: S.String.pipe(T.Body("last_updated")),
-          name: S.String,
-          phase: S.String,
-          rules: __S(49, __c6, 1),
-          version: S.String,
-          description: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetPhasResponse" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
@@ -34633,7 +34266,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetPhasForZoneRequest" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34653,374 +34286,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetPhasVersionForAccountRequest" });
   }
 }
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-          ],
-          {
-            key: "action",
-            values: [
-              "block",
-              "challenge",
-              "compress_response",
-              "ddos_dynamic",
-              "execute",
-              "force_connection_close",
-              "js_challenge",
-              "log",
-              "log_custom_field",
-              "managed_challenge",
-              "redirect",
-              "rewrite",
-              "route",
-              "score",
-              "serve_error",
-              "set_cache_control",
-              "set_cache_settings",
-              "set_cache_tags",
-              "set_config",
-              "skip",
-              "transform_response_html",
-            ],
-          },
-        ),
-      );
-    case 1:
-      return S.Array(__S(72, __c9, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          kind: S.String,
-          lastUpdated: S.String.pipe(T.Body("last_updated")),
-          name: S.String,
-          phase: S.String,
-          rules: __S(73, __c9, 1),
-          version: S.String,
-          description: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetPhasVersionResponse" });
-  }
-}
-function __c10(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35040,7 +34306,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetPhasVersionForZoneRequest" });
   }
 }
-function __c11(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35059,374 +34325,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetRulesetForAccountRequest" });
   }
 }
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-          ],
-          {
-            key: "action",
-            values: [
-              "block",
-              "challenge",
-              "compress_response",
-              "ddos_dynamic",
-              "execute",
-              "force_connection_close",
-              "js_challenge",
-              "log",
-              "log_custom_field",
-              "managed_challenge",
-              "redirect",
-              "rewrite",
-              "route",
-              "score",
-              "serve_error",
-              "set_cache_control",
-              "set_cache_settings",
-              "set_cache_tags",
-              "set_config",
-              "skip",
-              "transform_response_html",
-            ],
-          },
-        ),
-      );
-    case 1:
-      return S.Array(__S(96, __c12, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          kind: S.String,
-          lastUpdated: S.String.pipe(T.Body("last_updated")),
-          name: S.String,
-          phase: S.String,
-          rules: __S(97, __c12, 1),
-          version: S.String,
-          description: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetRulesetResponse" });
-  }
-}
-function __c13(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35439,7 +34338,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "GetRulesetForZoneRequest" });
   }
 }
-function __c14(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35459,374 +34358,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetVersionForAccountRequest" });
   }
 }
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-          ],
-          {
-            key: "action",
-            values: [
-              "block",
-              "challenge",
-              "compress_response",
-              "ddos_dynamic",
-              "execute",
-              "force_connection_close",
-              "js_challenge",
-              "log",
-              "log_custom_field",
-              "managed_challenge",
-              "redirect",
-              "rewrite",
-              "route",
-              "score",
-              "serve_error",
-              "set_cache_control",
-              "set_cache_settings",
-              "set_cache_tags",
-              "set_config",
-              "skip",
-              "transform_response_html",
-            ],
-          },
-        ),
-      );
-    case 1:
-      return S.Array(__S(120, __c15, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          kind: S.String,
-          lastUpdated: S.String.pipe(T.Body("last_updated")),
-          name: S.String,
-          phase: S.String,
-          rules: __S(121, __c15, 1),
-          version: S.String,
-          description: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetVersionResponse" });
-  }
-}
-function __c16(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35846,7 +34378,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "GetVersionForZoneRequest" });
   }
 }
-function __c17(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35865,7 +34397,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "ListPhasVersionsForAccountRequest" });
   }
 }
-function __c18(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35880,17 +34412,17 @@ function __c18(j: number): any {
         }),
       ).annotate({ identifier: "RulesetSummary" });
     case 1:
-      return S.Array(__S(144, __c18, 0));
+      return S.Array(__S(448, __c14, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(145, __c18, 1).pipe(T.EnvelopePayload()),
+          result: __S(449, __c14, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListPhasVersionsResponse" });
   }
 }
-function __c19(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35909,7 +34441,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "ListPhasVersionsForZoneRequest" });
   }
 }
-function __c20(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35923,7 +34455,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "ListRulesetsForAccountRequest" });
   }
 }
-function __c21(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35937,7 +34469,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "ListRulesetsForZoneRequest" });
   }
 }
-function __c22(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35956,7 +34488,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "ListVersionsForAccountRequest" });
   }
 }
-function __c23(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35975,7 +34507,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "ListVersionsForZoneRequest" });
   }
 }
-function __c24(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35984,7 +34516,7 @@ function __c24(j: number): any {
           rulesetId: S.String.pipe(T.Label("ruleset_id")),
           ruleId: S.String.pipe(T.Label("rule_id")),
           dryRun: S.optional(S.Boolean.pipe(T.Query("dry_run"))),
-          body: __S(200, __c25, 0).pipe(T.HttpBody()),
+          body: __S(873, __c27, 9).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -35997,465 +34529,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "PatchRuleForAccountRequest" });
   }
 }
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["position"],
-          [
-            "id",
-            "action",
-            "actionParameters",
-            "categories",
-            "description",
-            "enabled",
-            "exposedCredentialCheck",
-            "expression",
-            "logging",
-            "position",
-            "ratelimit",
-            "ref",
-          ],
-          ["position"],
-          ["position"],
-          ["position"],
-          ["position"],
-          [
-            "id",
-            "action",
-            "actionParameters",
-            "categories",
-            "description",
-            "enabled",
-            "exposedCredentialCheck",
-            "expression",
-            "logging",
-            "position",
-            "ratelimit",
-            "ref",
-          ],
-          ["position"],
-          ["position"],
-          ["position"],
-          ["position"],
-          ["position"],
-          ["position"],
-          ["position"],
-          ["position"],
-          [
-            "id",
-            "action",
-            "actionParameters",
-            "categories",
-            "description",
-            "enabled",
-            "exposedCredentialCheck",
-            "expression",
-            "logging",
-            "position",
-            "ratelimit",
-            "ref",
-          ],
-          ["position"],
-          [
-            "id",
-            "action",
-            "actionParameters",
-            "categories",
-            "description",
-            "enabled",
-            "exposedCredentialCheck",
-            "expression",
-            "logging",
-            "position",
-            "ratelimit",
-            "ref",
-          ],
-          ["position"],
-          ["position"],
-          [
-            "id",
-            "action",
-            "actionParameters",
-            "categories",
-            "description",
-            "enabled",
-            "exposedCredentialCheck",
-            "expression",
-            "logging",
-            "position",
-            "ratelimit",
-            "ref",
-          ],
-        ]),
-      );
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-          ],
-          {
-            key: "action",
-            values: [
-              "block",
-              "challenge",
-              "compress_response",
-              "ddos_dynamic",
-              "execute",
-              "force_connection_close",
-              "js_challenge",
-              "log",
-              "log_custom_field",
-              "managed_challenge",
-              "redirect",
-              "rewrite",
-              "route",
-              "score",
-              "serve_error",
-              "set_cache_control",
-              "set_cache_settings",
-              "set_cache_tags",
-              "set_config",
-              "skip",
-              "transform_response_html",
-            ],
-          },
-        ),
-      );
-    case 2:
-      return S.Array(__S(201, __c25, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          kind: S.String,
-          lastUpdated: S.String.pipe(T.Body("last_updated")),
-          name: S.String,
-          phase: S.String,
-          rules: __S(202, __c25, 2),
-          version: S.String,
-          description: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchRuleResponse" });
-  }
-}
-function __c26(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36464,7 +34538,7 @@ function __c26(j: number): any {
           rulesetId: S.String.pipe(T.Label("ruleset_id")),
           ruleId: S.String.pipe(T.Label("rule_id")),
           dryRun: S.optional(S.Boolean.pipe(T.Query("dry_run"))),
-          body: __S(200, __c25, 0).pipe(T.HttpBody()),
+          body: __S(873, __c27, 9).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -36477,7 +34551,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "PatchRuleForZoneRequest" });
   }
 }
-function __c27(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36487,7 +34561,7 @@ function __c27(j: number): any {
           dryRun: S.optional(S.Boolean.pipe(T.Query("dry_run"))),
           description: S.optional(S.String),
           name: S.optional(S.String),
-          rules: S.optional(__S(225, __c28, 1)),
+          rules: S.optional(__S(1184, __c37, 0)),
         })
           .pipe(
             T.Http({
@@ -36500,682 +34574,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "PutPhasForAccountRequest" });
   }
 }
-function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-          ],
-          {
-            key: "action",
-            values: [
-              "block",
-              "challenge",
-              "compress_response",
-              "ddos_dynamic",
-              "execute",
-              "force_connection_close",
-              "js_challenge",
-              "log",
-              "log_custom_field",
-              "managed_challenge",
-              "redirect",
-              "rewrite",
-              "route",
-              "score",
-              "serve_error",
-              "set_cache_control",
-              "set_cache_settings",
-              "set_cache_tags",
-              "set_config",
-              "skip",
-              "transform_response_html",
-            ],
-          },
-        ),
-      );
-    case 1:
-      return S.Array(__S(224, __c28, 0));
-    case 2:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-          ],
-          {
-            key: "action",
-            values: [
-              "block",
-              "challenge",
-              "compress_response",
-              "ddos_dynamic",
-              "execute",
-              "force_connection_close",
-              "js_challenge",
-              "log",
-              "log_custom_field",
-              "managed_challenge",
-              "redirect",
-              "rewrite",
-              "route",
-              "score",
-              "serve_error",
-              "set_cache_control",
-              "set_cache_settings",
-              "set_cache_tags",
-              "set_config",
-              "skip",
-              "transform_response_html",
-            ],
-          },
-        ),
-      );
-    case 3:
-      return S.Array(__S(226, __c28, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          kind: S.String,
-          lastUpdated: S.String.pipe(T.Body("last_updated")),
-          name: S.String,
-          phase: S.String,
-          rules: __S(227, __c28, 3),
-          version: S.String,
-          description: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutPhasResponse" });
-  }
-}
-function __c29(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37185,7 +34584,7 @@ function __c29(j: number): any {
           dryRun: S.optional(S.Boolean.pipe(T.Query("dry_run"))),
           description: S.optional(S.String),
           name: S.optional(S.String),
-          rules: S.optional(__S(225, __c28, 1)),
+          rules: S.optional(__S(1184, __c37, 0)),
         })
           .pipe(
             T.Http({
@@ -37198,7 +34597,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "PutPhasForZoneRequest" });
   }
 }
-function __c30(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37210,7 +34609,7 @@ function __c30(j: number): any {
           kind: S.optional(S.String),
           name: S.optional(S.String),
           phase: S.optional(S.String),
-          rules: S.optional(__S(249, __c31, 1)),
+          rules: S.optional(__S(1184, __c37, 0)),
         })
           .pipe(
             T.Http({
@@ -37223,682 +34622,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "UpdateRulesetForAccountRequest" });
   }
 }
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-          ],
-          {
-            key: "action",
-            values: [
-              "block",
-              "challenge",
-              "compress_response",
-              "ddos_dynamic",
-              "execute",
-              "force_connection_close",
-              "js_challenge",
-              "log",
-              "log_custom_field",
-              "managed_challenge",
-              "redirect",
-              "rewrite",
-              "route",
-              "score",
-              "serve_error",
-              "set_cache_control",
-              "set_cache_settings",
-              "set_cache_tags",
-              "set_config",
-              "skip",
-              "transform_response_html",
-            ],
-          },
-        ),
-      );
-    case 1:
-      return S.Array(__S(248, __c31, 0));
-    case 2:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-          ],
-          {
-            key: "action",
-            values: [
-              "block",
-              "challenge",
-              "compress_response",
-              "ddos_dynamic",
-              "execute",
-              "force_connection_close",
-              "js_challenge",
-              "log",
-              "log_custom_field",
-              "managed_challenge",
-              "redirect",
-              "rewrite",
-              "route",
-              "score",
-              "serve_error",
-              "set_cache_control",
-              "set_cache_settings",
-              "set_cache_tags",
-              "set_config",
-              "skip",
-              "transform_response_html",
-            ],
-          },
-        ),
-      );
-    case 3:
-      return S.Array(__S(250, __c31, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          kind: S.String,
-          lastUpdated: S.String.pipe(T.Body("last_updated")),
-          name: S.String,
-          phase: S.String,
-          rules: __S(251, __c31, 3),
-          version: S.String,
-          description: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateRulesetResponse" });
-  }
-}
-function __c32(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37910,14 +34634,14 @@ function __c32(j: number): any {
           kind: S.optional(S.String),
           name: S.optional(S.String),
           phase: S.optional(S.String),
-          rules: S.optional(__S(249, __c31, 1)),
+          rules: S.optional(__S(1184, __c37, 0)),
         })
           .pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/rulesets/{ruleset_id}", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateRulesetForZoneRequest" });
   }
 }
-function __c33(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37925,7 +34649,7 @@ function __c33(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           rulesetId: S.String.pipe(T.Label("ruleset_id")),
           dryRun: S.optional(S.Boolean.pipe(T.Query("dry_run"))),
-          body: __S(272, __c34, 0).pipe(T.HttpBody()),
+          body: __S(873, __c27, 9).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -37938,450 +34662,1332 @@ function __c33(j: number): any {
       ).annotate({ identifier: "CreateRuleForAccountRequest" });
   }
 }
-function __c34(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["position"],
-          [
-            "id",
-            "action",
-            "actionParameters",
-            "categories",
-            "description",
-            "enabled",
-            "exposedCredentialCheck",
-            "expression",
-            "logging",
-            "position",
-            "ratelimit",
-            "ref",
-          ],
-          ["position"],
-          ["position"],
-          ["position"],
-          ["position"],
-          [
-            "id",
-            "action",
-            "actionParameters",
-            "categories",
-            "description",
-            "enabled",
-            "exposedCredentialCheck",
-            "expression",
-            "logging",
-            "position",
-            "ratelimit",
-            "ref",
-          ],
-          ["position"],
-          ["position"],
-          ["position"],
-          ["position"],
-          ["position"],
-          ["position"],
-          ["position"],
-          ["position"],
-          [
-            "id",
-            "action",
-            "actionParameters",
-            "categories",
-            "description",
-            "enabled",
-            "exposedCredentialCheck",
-            "expression",
-            "logging",
-            "position",
-            "ratelimit",
-            "ref",
-          ],
-          ["position"],
-          [
-            "id",
-            "action",
-            "actionParameters",
-            "categories",
-            "description",
-            "enabled",
-            "exposedCredentialCheck",
-            "expression",
-            "logging",
-            "position",
-            "ratelimit",
-            "ref",
-          ],
-          ["position"],
-          ["position"],
-          [
-            "id",
-            "action",
-            "actionParameters",
-            "categories",
-            "description",
-            "enabled",
-            "exposedCredentialCheck",
-            "expression",
-            "logging",
-            "position",
-            "ratelimit",
-            "ref",
-          ],
-        ]),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          before: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RulesCreateRequestBodyBlockRulePositionBeforePosition" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-          ],
-          {
-            key: "action",
-            values: [
-              "block",
-              "challenge",
-              "compress_response",
-              "ddos_dynamic",
-              "execute",
-              "force_connection_close",
-              "js_challenge",
-              "log",
-              "log_custom_field",
-              "managed_challenge",
-              "redirect",
-              "rewrite",
-              "route",
-              "score",
-              "serve_error",
-              "set_cache_control",
-              "set_cache_settings",
-              "set_cache_tags",
-              "set_config",
-              "skip",
-              "transform_response_html",
-            ],
-          },
-        ),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          after: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RulesCreateRequestBodyBlockRulePositionAfterPosition" });
     case 2:
-      return S.Array(__S(273, __c34, 1));
+      return S.suspend(() =>
+        S.Struct({
+          index: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "RulesCreateRequestBodyBlockRulePositionIndexPosition" });
     case 3:
+      return S.Union([__S(864, __c27, 0), __S(865, __c27, 1), __S(866, __c27, 2)]);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          position: S.optional(__S(867, __c27, 3)),
+        }),
+      ).annotate({ identifier: "RulesCreateRequestBodyBlockRule" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          action: S.optional(S.String),
+          actionParameters: S.optional(S.Unknown.pipe(T.Body("action_parameters"))),
+          categories: S.optional(__S(928, __c29, 0)),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          exposedCredentialCheck: S.optional(
+            __S(929, __c29, 1).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.String),
+          logging: S.optional(__S(930, __c29, 2)),
+          position: S.optional(__S(867, __c27, 3)),
+          ratelimit: S.optional(__S(896, __c28, 0)),
+          ref: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RulesCreateRequestBodyChallengeRule" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          action: S.optional(S.String),
+          actionParameters: S.optional(__S(903, __c28, 7).pipe(T.Body("action_parameters"))),
+          categories: S.optional(__S(928, __c29, 0)),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          exposedCredentialCheck: S.optional(
+            __S(929, __c29, 1).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.String),
+          logging: S.optional(__S(930, __c29, 2)),
+          position: S.optional(__S(867, __c27, 3)),
+          ratelimit: S.optional(__S(896, __c28, 0)),
+          ref: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RulesCreateRequestBodySetCacheControlRule" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          action: S.optional(S.String),
+          actionParameters: S.optional(__S(933, __c29, 5).pipe(T.Body("action_parameters"))),
+          categories: S.optional(__S(928, __c29, 0)),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          exposedCredentialCheck: S.optional(
+            __S(929, __c29, 1).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.String),
+          logging: S.optional(__S(930, __c29, 2)),
+          position: S.optional(__S(867, __c27, 3)),
+          ratelimit: S.optional(__S(896, __c28, 0)),
+          ref: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RulesCreateRequestBodySetCacheTagsRule" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          action: S.optional(S.String),
+          actionParameters: S.optional(__S(934, __c29, 6).pipe(T.Body("action_parameters"))),
+          categories: S.optional(__S(928, __c29, 0)),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          exposedCredentialCheck: S.optional(
+            __S(929, __c29, 1).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.String),
+          logging: S.optional(__S(930, __c29, 2)),
+          position: S.optional(__S(867, __c27, 3)),
+          ratelimit: S.optional(__S(896, __c28, 0)),
+          ref: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RulesCreateRequestBodyTransformResponseHTMLRule" });
+    case 9:
+      return S.Union([
+        __S(868, __c27, 4),
+        __S(869, __c27, 5),
+        __S(868, __c27, 4),
+        __S(868, __c27, 4),
+        __S(868, __c27, 4),
+        __S(868, __c27, 4),
+        __S(869, __c27, 5),
+        __S(868, __c27, 4),
+        __S(868, __c27, 4),
+        __S(868, __c27, 4),
+        __S(868, __c27, 4),
+        __S(868, __c27, 4),
+        __S(868, __c27, 4),
+        __S(868, __c27, 4),
+        __S(868, __c27, 4),
+        __S(870, __c27, 6),
+        __S(868, __c27, 4),
+        __S(871, __c27, 7),
+        __S(868, __c27, 4),
+        __S(868, __c27, 4),
+        __S(872, __c27, 8),
+      ]);
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          characteristics: __S(928, __c29, 0),
+          period: S.Number,
+          countingExpression: S.optional(S.String.pipe(T.Body("counting_expression"))),
+          mitigationTimeout: S.optional(S.Number.pipe(T.Body("mitigation_timeout"))),
+          requestsPerPeriod: S.optional(S.Number.pipe(T.Body("requests_per_period"))),
+          requestsToOrigin: S.optional(S.Boolean.pipe(T.Body("requests_to_origin"))),
+          scorePerPeriod: S.optional(S.Number.pipe(T.Body("score_per_period"))),
+          scoreResponseHeaderName: S.optional(S.String.pipe(T.Body("score_response_header_name"))),
+        }),
+      ).annotate({ identifier: "RulesCreateRequestBodyChallengeRuleRatelimit" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          operation: S.String,
+          cloudflareOnly: S.optional(S.Boolean.pipe(T.Body("cloudflare_only"))),
+        }),
+      ).annotate({
+        identifier:
+          "RulesCreateRequestBodySetCacheControlRuleActionParametersImmutableSetDirective",
+      });
+    case 2:
+      return S.Union([__S(897, __c28, 1), __S(897, __c28, 1)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          operation: S.String,
+          value: S.Number,
+          cloudflareOnly: S.optional(S.Boolean.pipe(T.Body("cloudflare_only"))),
+        }),
+      ).annotate({
+        identifier: "RulesCreateRequestBodySetCacheControlRuleActionParametersMaxAgeSetDirective",
+      });
+    case 4:
+      return S.Union([__S(899, __c28, 3), __S(897, __c28, 1)]);
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          operation: S.String,
+          cloudflareOnly: S.optional(S.Boolean.pipe(T.Body("cloudflare_only"))),
+          qualifiers: S.optional(__S(928, __c29, 0)),
+        }),
+      ).annotate({
+        identifier: "RulesCreateRequestBodySetCacheControlRuleActionParametersNoCacheSetDirective",
+      });
+    case 6:
+      return S.Union([__S(901, __c28, 5), __S(897, __c28, 1)]);
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          immutable: S.optional(__S(898, __c28, 2)),
+          maxAge: S.optional(__S(900, __c28, 4).pipe(T.Body("max-age"))),
+          mustRevalidate: S.optional(__S(898, __c28, 2).pipe(T.Body("must-revalidate"))),
+          mustUnderstand: S.optional(__S(898, __c28, 2).pipe(T.Body("must-understand"))),
+          noCache: S.optional(__S(902, __c28, 6).pipe(T.Body("no-cache"))),
+          noStore: S.optional(__S(898, __c28, 2).pipe(T.Body("no-store"))),
+          noTransform: S.optional(__S(898, __c28, 2).pipe(T.Body("no-transform"))),
+          private: S.optional(__S(902, __c28, 6)),
+          proxyRevalidate: S.optional(__S(898, __c28, 2).pipe(T.Body("proxy-revalidate"))),
+          public: S.optional(__S(898, __c28, 2)),
+          sMaxage: S.optional(__S(900, __c28, 4).pipe(T.Body("s-maxage"))),
+          staleIfError: S.optional(__S(900, __c28, 4).pipe(T.Body("stale-if-error"))),
+          staleWhileRevalidate: S.optional(
+            __S(900, __c28, 4).pipe(T.Body("stale-while-revalidate")),
+          ),
+        }),
+      ).annotate({ identifier: "RulesCreateRequestBodySetCacheControlRuleActionParameters" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          passwordExpression: S.String.pipe(T.Body("password_expression")),
+          usernameExpression: S.String.pipe(T.Body("username_expression")),
+        }),
+      ).annotate({ identifier: "RulesCreateRequestBodyChallengeRuleExposedCredentialCheck" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+        }),
+      ).annotate({ identifier: "RulesCreateRequestBodyChallengeRuleLogging" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          operation: S.String,
+          values: __S(928, __c29, 0),
+        }),
+      ).annotate({
+        identifier: "RulesCreateRequestBodySetCacheTagsRuleActionParametersAddCacheTagsValues",
+      });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          expression: S.String,
+          operation: S.String,
+        }),
+      ).annotate({
+        identifier: "RulesCreateRequestBodySetCacheTagsRuleActionParametersAddCacheTagsExpression",
+      });
+    case 5:
+      return S.Union([
+        __S(931, __c29, 3),
+        __S(932, __c29, 4),
+        __S(931, __c29, 3),
+        __S(932, __c29, 4),
+        __S(931, __c29, 3),
+        __S(932, __c29, 4),
+      ]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          linkMaze: S.Unknown.pipe(T.Body("link_maze")),
+        }),
+      ).annotate({ identifier: "RulesCreateRequestBodyTransformResponseHTMLRuleActionParameters" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.String,
+          contentType: S.String.pipe(T.Body("content_type")),
+          statusCode: S.Number.pipe(T.Body("status_code")),
+        }),
+      ).annotate({
+        identifier: "RulesCreateResultRulesetRulesItemBlockRuleActionParametersResponse",
+      });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          response: S.optional(S.NullOr(__S(935, __c29, 7))),
+        }),
+      ).annotate({ identifier: "RulesCreateResultRulesetRulesItemBlockRuleActionParameters" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          characteristics: __S(928, __c29, 0),
+          period: S.Number,
+          countingExpression: S.optional(S.NullOr(S.String).pipe(T.Body("counting_expression"))),
+          mitigationTimeout: S.optional(S.NullOr(S.Number).pipe(T.Body("mitigation_timeout"))),
+          requestsPerPeriod: S.optional(S.NullOr(S.Number).pipe(T.Body("requests_per_period"))),
+          requestsToOrigin: S.optional(S.NullOr(S.Boolean).pipe(T.Body("requests_to_origin"))),
+          scorePerPeriod: S.optional(S.NullOr(S.Number).pipe(T.Body("score_per_period"))),
+          scoreResponseHeaderName: S.optional(
+            S.NullOr(S.String).pipe(T.Body("score_response_header_name")),
+          ),
+        }),
+      ).annotate({ identifier: "RulesCreateResultRulesetRulesItemBlockRuleRatelimit" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          version: S.String,
+          id: S.optional(S.NullOr(S.String)),
+          action: S.optional(S.NullOr(S.String)),
+          actionParameters: S.optional(
+            S.NullOr(__S(936, __c29, 8)).pipe(T.Body("action_parameters")),
+          ),
+          categories: S.optional(S.NullOr(__S(928, __c29, 0))),
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          exposedCredentialCheck: S.optional(
+            S.NullOr(__S(929, __c29, 1)).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.NullOr(S.String)),
+          logging: S.optional(S.NullOr(__S(930, __c29, 2))),
+          ratelimit: S.optional(S.NullOr(__S(937, __c29, 9))),
+          ref: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RulesCreateResultRulesetRulesItemBlockRule" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          action: S.String,
+          enabled: S.Boolean,
+          expression: S.String,
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          ref: S.String,
+          version: S.String,
+          actionParameters: S.optional(S.NullOr(S.Unknown).pipe(T.Body("action_parameters"))),
+          categories: S.optional(S.NullOr(__S(928, __c29, 0))),
+          description: S.optional(S.NullOr(S.String)),
+          exposedCredentialCheck: S.optional(
+            S.NullOr(__S(929, __c29, 1)).pipe(T.Body("exposed_credential_check")),
+          ),
+          logging: S.optional(S.NullOr(__S(930, __c29, 2))),
+          ratelimit: S.optional(S.NullOr(__S(937, __c29, 9))),
+        }),
+      ).annotate({ identifier: "RulesCreateResultRulesetRulesItemChallengeRule" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({
+        identifier:
+          "RulesCreateResultRulesetRulesItemResponseCompressionRuleActionParametersAlgorithmsItem",
+      });
+    case 13:
+      return S.Array(__S(940, __c29, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          algorithms: __S(941, __c29, 13),
+        }),
+      ).annotate({
+        identifier: "RulesCreateResultRulesetRulesItemResponseCompressionRuleActionParameters",
+      });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          version: S.String,
+          id: S.optional(S.NullOr(S.String)),
+          action: S.optional(S.NullOr(S.String)),
+          actionParameters: S.optional(
+            S.NullOr(__S(942, __c29, 14)).pipe(T.Body("action_parameters")),
+          ),
+          categories: S.optional(S.NullOr(__S(928, __c29, 0))),
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          exposedCredentialCheck: S.optional(
+            S.NullOr(__S(929, __c29, 1)).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.NullOr(S.String)),
+          logging: S.optional(S.NullOr(__S(930, __c29, 2))),
+          ratelimit: S.optional(S.NullOr(__S(937, __c29, 9))),
+          ref: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RulesCreateResultRulesetRulesItemResponseCompressionRule" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          version: S.String,
+          id: S.optional(S.NullOr(S.String)),
+          action: S.optional(S.NullOr(S.String)),
+          actionParameters: S.optional(S.NullOr(S.Unknown).pipe(T.Body("action_parameters"))),
+          categories: S.optional(S.NullOr(__S(928, __c29, 0))),
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          exposedCredentialCheck: S.optional(
+            S.NullOr(__S(929, __c29, 1)).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.NullOr(S.String)),
+          logging: S.optional(S.NullOr(__S(930, __c29, 2))),
+          ratelimit: S.optional(S.NullOr(__S(937, __c29, 9))),
+          ref: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RulesCreateResultRulesetRulesItemDDoSDynamicRule" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          publicKey: S.String.pipe(T.Body("public_key")),
+        }),
+      ).annotate({
+        identifier: "RulesCreateResultRulesetRulesItemExecuteRuleActionParametersMatchedData",
+      });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          category: S.String,
+          action: S.optional(S.NullOr(S.String)),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          sensitivityLevel: S.optional(S.NullOr(S.String).pipe(T.Body("sensitivity_level"))),
+        }),
+      ).annotate({
+        identifier:
+          "RulesCreateResultRulesetRulesItemExecuteRuleActionParametersOverridesCategoriesItem",
+      });
+    case 19:
+      return S.Array(__S(946, __c29, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          action: S.optional(S.NullOr(S.String)),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          scoreThreshold: S.optional(S.NullOr(S.Number).pipe(T.Body("score_threshold"))),
+          sensitivityLevel: S.optional(S.NullOr(S.String).pipe(T.Body("sensitivity_level"))),
+        }),
+      ).annotate({
+        identifier:
+          "RulesCreateResultRulesetRulesItemExecuteRuleActionParametersOverridesRulesItem",
+      });
+    case 21:
+      return S.Array(__S(948, __c29, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.NullOr(S.String)),
+          categories: S.optional(S.NullOr(__S(947, __c29, 19))),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          rules: S.optional(S.NullOr(__S(949, __c29, 21))),
+          sensitivityLevel: S.optional(S.NullOr(S.String).pipe(T.Body("sensitivity_level"))),
+        }),
+      ).annotate({
+        identifier: "RulesCreateResultRulesetRulesItemExecuteRuleActionParametersOverrides",
+      });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          matchedData: S.optional(S.NullOr(__S(945, __c29, 17)).pipe(T.Body("matched_data"))),
+          overrides: S.optional(S.NullOr(__S(950, __c29, 22))),
+        }),
+      ).annotate({ identifier: "RulesCreateResultRulesetRulesItemExecuteRuleActionParameters" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          version: S.String,
+          id: S.optional(S.NullOr(S.String)),
+          action: S.optional(S.NullOr(S.String)),
+          actionParameters: S.optional(
+            S.NullOr(__S(951, __c29, 23)).pipe(T.Body("action_parameters")),
+          ),
+          categories: S.optional(S.NullOr(__S(928, __c29, 0))),
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          exposedCredentialCheck: S.optional(
+            S.NullOr(__S(929, __c29, 1)).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.NullOr(S.String)),
+          logging: S.optional(S.NullOr(__S(930, __c29, 2))),
+          ratelimit: S.optional(S.NullOr(__S(937, __c29, 9))),
+          ref: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RulesCreateResultRulesetRulesItemExecuteRule" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "RulesCreateResultRulesetRulesItemLogCustomFieldRuleActionParametersCookieFieldsItem",
+      });
+    case 26:
+      return S.Array(__S(953, __c29, 25));
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          preserveDuplicates: S.optional(S.NullOr(S.Boolean).pipe(T.Body("preserve_duplicates"))),
+        }),
+      ).annotate({
+        identifier:
+          "RulesCreateResultRulesetRulesItemLogCustomFieldRuleActionParametersRawResponseFieldsItem",
+      });
+    case 28:
+      return S.Array(__S(955, __c29, 27));
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          cookieFields: S.optional(S.NullOr(__S(954, __c29, 26)).pipe(T.Body("cookie_fields"))),
+          rawResponseFields: S.optional(
+            S.NullOr(__S(956, __c29, 28)).pipe(T.Body("raw_response_fields")),
+          ),
+          requestFields: S.optional(S.NullOr(__S(954, __c29, 26)).pipe(T.Body("request_fields"))),
+          responseFields: S.optional(S.NullOr(__S(956, __c29, 28)).pipe(T.Body("response_fields"))),
+          transformedRequestFields: S.optional(
+            S.NullOr(__S(954, __c29, 26)).pipe(T.Body("transformed_request_fields")),
+          ),
+        }),
+      ).annotate({
+        identifier: "RulesCreateResultRulesetRulesItemLogCustomFieldRuleActionParameters",
+      });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          version: S.String,
+          id: S.optional(S.NullOr(S.String)),
+          action: S.optional(S.NullOr(S.String)),
+          actionParameters: S.optional(
+            S.NullOr(__S(957, __c29, 29)).pipe(T.Body("action_parameters")),
+          ),
+          categories: S.optional(S.NullOr(__S(928, __c29, 0))),
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          exposedCredentialCheck: S.optional(
+            S.NullOr(__S(929, __c29, 1)).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.NullOr(S.String)),
+          logging: S.optional(S.NullOr(__S(930, __c29, 2))),
+          ratelimit: S.optional(S.NullOr(__S(937, __c29, 9))),
+          ref: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RulesCreateResultRulesetRulesItemLogCustomFieldRule" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          name: S.String,
+        }),
+      ).annotate({
+        identifier: "RulesCreateResultRulesetRulesItemRedirectRuleActionParametersFromList",
+      });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          expression: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({
+        identifier:
+          "RulesCreateResultRulesetRulesItemRedirectRuleActionParametersFromValueTargetUrl",
+      });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          targetUrl: __S(960, __c30, 0).pipe(T.Body("target_url")),
+          preserveQueryString: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("preserve_query_string")),
+          ),
+          statusCode: S.optional(S.NullOr(S.Number).pipe(T.Body("status_code"))),
+        }),
+      ).annotate({
+        identifier: "RulesCreateResultRulesetRulesItemRedirectRuleActionParametersFromValue",
+      });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          fromList: S.optional(S.NullOr(__S(959, __c29, 31)).pipe(T.Body("from_list"))),
+          fromValue: S.optional(S.NullOr(__S(961, __c30, 1)).pipe(T.Body("from_value"))),
+        }),
+      ).annotate({ identifier: "RulesCreateResultRulesetRulesItemRedirectRuleActionParameters" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          version: S.String,
+          id: S.optional(S.NullOr(S.String)),
+          action: S.optional(S.NullOr(S.String)),
+          actionParameters: S.optional(
+            S.NullOr(__S(962, __c30, 2)).pipe(T.Body("action_parameters")),
+          ),
+          categories: S.optional(S.NullOr(__S(928, __c29, 0))),
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          exposedCredentialCheck: S.optional(
+            S.NullOr(__S(929, __c29, 1)).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.NullOr(S.String)),
+          logging: S.optional(S.NullOr(__S(930, __c29, 2))),
+          ratelimit: S.optional(S.NullOr(__S(937, __c29, 9))),
+          ref: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RulesCreateResultRulesetRulesItemRedirectRule" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          operation: S.String,
+          value: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "RulesCreateResultRulesetRulesItemRewriteRuleActionParametersHeadersValueAddStaticHeader",
+      });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          operation: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "RulesCreateResultRulesetRulesItemRewriteRuleActionParametersHeadersValueRemoveHeader",
+      });
+    case 6:
+      return S.Union([
+        __S(964, __c30, 4),
+        __S(932, __c29, 4),
+        __S(964, __c30, 4),
+        __S(932, __c29, 4),
+        __S(965, __c30, 5),
+      ]);
+    case 7:
+      return S.Record(S.String, __S(966, __c30, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          path: __S(960, __c30, 0),
+          origin: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({
+        identifier: "RulesCreateResultRulesetRulesItemRewriteRuleActionParametersUriURIPath",
+      });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          query: __S(960, __c30, 0),
+          origin: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({
+        identifier: "RulesCreateResultRulesetRulesItemRewriteRuleActionParametersUriURIQuery",
+      });
+    case 10:
+      return S.Union([__S(968, __c30, 8), __S(969, __c30, 9)]);
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          headers: S.optional(S.NullOr(__S(967, __c30, 7))),
+          uri: S.optional(S.NullOr(__S(970, __c30, 10))),
+        }),
+      ).annotate({ identifier: "RulesCreateResultRulesetRulesItemRewriteRuleActionParameters" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          version: S.String,
+          id: S.optional(S.NullOr(S.String)),
+          action: S.optional(S.NullOr(S.String)),
+          actionParameters: S.optional(
+            S.NullOr(__S(971, __c30, 11)).pipe(T.Body("action_parameters")),
+          ),
+          categories: S.optional(S.NullOr(__S(928, __c29, 0))),
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          exposedCredentialCheck: S.optional(
+            S.NullOr(__S(929, __c29, 1)).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.NullOr(S.String)),
+          logging: S.optional(S.NullOr(__S(930, __c29, 2))),
+          ratelimit: S.optional(S.NullOr(__S(937, __c29, 9))),
+          ref: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RulesCreateResultRulesetRulesItemRewriteRule" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.optional(S.NullOr(S.String)),
+          port: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({
+        identifier: "RulesCreateResultRulesetRulesItemRouteRuleActionParametersOrigin",
+      });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.String,
+        }),
+      ).annotate({ identifier: "RulesCreateResultRulesetRulesItemRouteRuleActionParametersSni" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          hostHeader: S.optional(S.NullOr(S.String).pipe(T.Body("host_header"))),
+          origin: S.optional(S.NullOr(__S(973, __c30, 13))),
+          sni: S.optional(S.NullOr(__S(974, __c30, 14))),
+        }),
+      ).annotate({ identifier: "RulesCreateResultRulesetRulesItemRouteRuleActionParameters" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          version: S.String,
+          id: S.optional(S.NullOr(S.String)),
+          action: S.optional(S.NullOr(S.String)),
+          actionParameters: S.optional(
+            S.NullOr(__S(975, __c30, 15)).pipe(T.Body("action_parameters")),
+          ),
+          categories: S.optional(S.NullOr(__S(928, __c29, 0))),
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          exposedCredentialCheck: S.optional(
+            S.NullOr(__S(929, __c29, 1)).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.NullOr(S.String)),
+          logging: S.optional(S.NullOr(__S(930, __c29, 2))),
+          ratelimit: S.optional(S.NullOr(__S(937, __c29, 9))),
+          ref: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RulesCreateResultRulesetRulesItemRouteRule" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          increment: S.Number,
+        }),
+      ).annotate({ identifier: "RulesCreateResultRulesetRulesItemScoreRuleActionParameters" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          version: S.String,
+          id: S.optional(S.NullOr(S.String)),
+          action: S.optional(S.NullOr(S.String)),
+          actionParameters: S.optional(
+            S.NullOr(__S(977, __c30, 17)).pipe(T.Body("action_parameters")),
+          ),
+          categories: S.optional(S.NullOr(__S(928, __c29, 0))),
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          exposedCredentialCheck: S.optional(
+            S.NullOr(__S(929, __c29, 1)).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.NullOr(S.String)),
+          logging: S.optional(S.NullOr(__S(930, __c29, 2))),
+          ratelimit: S.optional(S.NullOr(__S(937, __c29, 9))),
+          ref: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RulesCreateResultRulesetRulesItemScoreRule" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.String,
+          contentType: S.optional(S.NullOr(S.String).pipe(T.Body("content_type"))),
+          statusCode: S.optional(S.NullOr(S.Number).pipe(T.Body("status_code"))),
+        }),
+      ).annotate({
+        identifier:
+          "RulesCreateResultRulesetRulesItemServeErrorRuleActionParametersActionParametersContent",
+      });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          assetName: S.String.pipe(T.Body("asset_name")),
+          contentType: S.optional(S.NullOr(S.String).pipe(T.Body("content_type"))),
+          statusCode: S.optional(S.NullOr(S.Number).pipe(T.Body("status_code"))),
+        }),
+      ).annotate({
+        identifier:
+          "RulesCreateResultRulesetRulesItemServeErrorRuleActionParametersActionParametersAsset",
+      });
+    case 21:
+      return S.Union([__S(979, __c30, 19), __S(980, __c30, 20)]);
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          version: S.String,
+          id: S.optional(S.NullOr(S.String)),
+          action: S.optional(S.NullOr(S.String)),
+          actionParameters: S.optional(
+            S.NullOr(__S(981, __c30, 21)).pipe(T.Body("action_parameters")),
+          ),
+          categories: S.optional(S.NullOr(__S(928, __c29, 0))),
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          exposedCredentialCheck: S.optional(
+            S.NullOr(__S(929, __c29, 1)).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.NullOr(S.String)),
+          logging: S.optional(S.NullOr(__S(930, __c29, 2))),
+          ratelimit: S.optional(S.NullOr(__S(937, __c29, 9))),
+          ref: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RulesCreateResultRulesetRulesItemServeErrorRule" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          operation: S.String,
+          cloudflareOnly: S.optional(S.NullOr(S.Boolean).pipe(T.Body("cloudflare_only"))),
+        }),
+      ).annotate({
+        identifier:
+          "RulesCreateResultRulesetRulesItemSetCacheControlRuleActionParametersImmutableSetDirective",
+      });
+    case 24:
+      return S.Union([__S(983, __c30, 23), __S(983, __c30, 23)]);
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          operation: S.String,
+          value: S.Number,
+          cloudflareOnly: S.optional(S.NullOr(S.Boolean).pipe(T.Body("cloudflare_only"))),
+        }),
+      ).annotate({
+        identifier:
+          "RulesCreateResultRulesetRulesItemSetCacheControlRuleActionParametersMaxAgeSetDirective",
+      });
+    case 26:
+      return S.Union([__S(985, __c30, 25), __S(983, __c30, 23)]);
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          operation: S.String,
+          cloudflareOnly: S.optional(S.NullOr(S.Boolean).pipe(T.Body("cloudflare_only"))),
+          qualifiers: S.optional(S.NullOr(__S(928, __c29, 0))),
+        }),
+      ).annotate({
+        identifier:
+          "RulesCreateResultRulesetRulesItemSetCacheControlRuleActionParametersNoCacheSetDirective",
+      });
+    case 28:
+      return S.Union([__S(987, __c30, 27), __S(983, __c30, 23)]);
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          immutable: S.optional(S.NullOr(__S(984, __c30, 24))),
+          maxAge: S.optional(S.NullOr(__S(986, __c30, 26)).pipe(T.Body("max-age"))),
+          mustRevalidate: S.optional(S.NullOr(__S(984, __c30, 24)).pipe(T.Body("must-revalidate"))),
+          mustUnderstand: S.optional(S.NullOr(__S(984, __c30, 24)).pipe(T.Body("must-understand"))),
+          noCache: S.optional(S.NullOr(__S(988, __c30, 28)).pipe(T.Body("no-cache"))),
+          noStore: S.optional(S.NullOr(__S(984, __c30, 24)).pipe(T.Body("no-store"))),
+          noTransform: S.optional(S.NullOr(__S(984, __c30, 24)).pipe(T.Body("no-transform"))),
+          private: S.optional(S.NullOr(__S(988, __c30, 28))),
+          proxyRevalidate: S.optional(
+            S.NullOr(__S(984, __c30, 24)).pipe(T.Body("proxy-revalidate")),
+          ),
+          public: S.optional(S.NullOr(__S(984, __c30, 24))),
+          sMaxage: S.optional(S.NullOr(__S(986, __c30, 26)).pipe(T.Body("s-maxage"))),
+          staleIfError: S.optional(S.NullOr(__S(986, __c30, 26)).pipe(T.Body("stale-if-error"))),
+          staleWhileRevalidate: S.optional(
+            S.NullOr(__S(986, __c30, 26)).pipe(T.Body("stale-while-revalidate")),
+          ),
+        }),
+      ).annotate({
+        identifier: "RulesCreateResultRulesetRulesItemSetCacheControlRuleActionParameters",
+      });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          action: S.String,
+          enabled: S.Boolean,
+          expression: S.String,
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          ref: S.String,
+          version: S.String,
+          actionParameters: S.optional(
+            S.NullOr(__S(989, __c30, 29)).pipe(T.Body("action_parameters")),
+          ),
+          categories: S.optional(S.NullOr(__S(928, __c29, 0))),
+          description: S.optional(S.NullOr(S.String)),
+          exposedCredentialCheck: S.optional(
+            S.NullOr(__S(929, __c29, 1)).pipe(T.Body("exposed_credential_check")),
+          ),
+          logging: S.optional(S.NullOr(__S(930, __c29, 2))),
+          ratelimit: S.optional(S.NullOr(__S(937, __c29, 9))),
+        }),
+      ).annotate({ identifier: "RulesCreateResultRulesetRulesItemSetCacheControlRule" });
+    case 31:
+      return S.Array(S.Number);
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.String,
+          default: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({
+        identifier:
+          "RulesCreateResultRulesetRulesItemSetCacheSettingsRuleActionParametersBrowserTtl",
+      });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          checkPresence: S.optional(S.NullOr(__S(928, __c29, 0)).pipe(T.Body("check_presence"))),
+          include: S.optional(S.NullOr(__S(928, __c29, 0))),
+        }),
+      ).annotate({
+        identifier:
+          "RulesCreateResultRulesetRulesItemSetCacheSettingsRuleActionParametersCacheKeyCustomKeyCookie",
+      });
+    case 2:
+      return S.Record(S.String, __S(928, __c29, 0));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          checkPresence: S.optional(S.NullOr(__S(928, __c29, 0)).pipe(T.Body("check_presence"))),
+          contains: S.optional(S.NullOr(__S(994, __c31, 2))),
+          excludeOrigin: S.optional(S.NullOr(S.Boolean).pipe(T.Body("exclude_origin"))),
+          include: S.optional(S.NullOr(__S(928, __c29, 0))),
+        }),
+      ).annotate({
+        identifier:
+          "RulesCreateResultRulesetRulesItemSetCacheSettingsRuleActionParametersCacheKeyCustomKeyHeader",
+      });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          resolved: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({
+        identifier:
+          "RulesCreateResultRulesetRulesItemSetCacheSettingsRuleActionParametersCacheKeyCustomKeyHost",
+      });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          all: S.optional(S.NullOr(S.Boolean)),
+          list: S.optional(S.NullOr(__S(928, __c29, 0))),
+        }),
+      ).annotate({
+        identifier:
+          "RulesCreateResultRulesetRulesItemSetCacheSettingsRuleActionParametersCacheKeyCustomKeyQueryStringExclude",
+      });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          exclude: S.optional(S.NullOr(__S(997, __c31, 5))),
+          include: S.optional(S.NullOr(__S(997, __c31, 5))),
+        }),
+      ).annotate({
+        identifier:
+          "RulesCreateResultRulesetRulesItemSetCacheSettingsRuleActionParametersCacheKeyCustomKeyQueryString",
+      });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          deviceType: S.optional(S.NullOr(S.Boolean).pipe(T.Body("device_type"))),
+          geo: S.optional(S.NullOr(S.Boolean)),
+          lang: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({
+        identifier:
+          "RulesCreateResultRulesetRulesItemSetCacheSettingsRuleActionParametersCacheKeyCustomKeyUser",
+      });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          cookie: S.optional(S.NullOr(__S(993, __c31, 1))),
+          header: S.optional(S.NullOr(__S(995, __c31, 3))),
+          host: S.optional(S.NullOr(__S(996, __c31, 4))),
+          queryString: S.optional(S.NullOr(__S(998, __c31, 6)).pipe(T.Body("query_string"))),
+          user: S.optional(S.NullOr(__S(999, __c31, 7))),
+        }),
+      ).annotate({
+        identifier:
+          "RulesCreateResultRulesetRulesItemSetCacheSettingsRuleActionParametersCacheKeyCustomKey",
+      });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          cacheByDeviceType: S.optional(S.NullOr(S.Boolean).pipe(T.Body("cache_by_device_type"))),
+          cacheDeceptionArmor: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("cache_deception_armor")),
+          ),
+          customKey: S.optional(S.NullOr(__S(1000, __c31, 8)).pipe(T.Body("custom_key"))),
+          ignoreQueryStringsOrder: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("ignore_query_strings_order")),
+          ),
+        }),
+      ).annotate({
+        identifier: "RulesCreateResultRulesetRulesItemSetCacheSettingsRuleActionParametersCacheKey",
+      });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          eligible: S.Boolean,
+          minimumFileSize: S.optional(S.NullOr(S.Number).pipe(T.Body("minimum_file_size"))),
+        }),
+      ).annotate({
+        identifier:
+          "RulesCreateResultRulesetRulesItemSetCacheSettingsRuleActionParametersCacheReserve",
+      });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.optional(S.NullOr(S.Number)),
+          to: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({
+        identifier:
+          "RulesCreateResultRulesetRulesItemSetCacheSettingsRuleActionParametersEdgeTtlStatusCodeTtlItemStatusCodeRange",
+      });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.Number,
+          statusCode: S.optional(S.NullOr(S.Number).pipe(T.Body("status_code"))),
+          statusCodeRange: S.optional(
+            S.NullOr(__S(1003, __c31, 11)).pipe(T.Body("status_code_range")),
+          ),
+        }),
+      ).annotate({
+        identifier:
+          "RulesCreateResultRulesetRulesItemSetCacheSettingsRuleActionParametersEdgeTtlStatusCodeTtlItem",
+      });
+    case 13:
+      return S.Array(__S(1004, __c31, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.String,
+          default: S.optional(S.NullOr(S.Number)),
+          statusCodeTtl: S.optional(S.NullOr(__S(1005, __c31, 13)).pipe(T.Body("status_code_ttl"))),
+        }),
+      ).annotate({
+        identifier: "RulesCreateResultRulesetRulesItemSetCacheSettingsRuleActionParametersEdgeTtl",
+      });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "RulesCreateResultRulesetRulesItemSetCacheSettingsRuleActionParametersOriginRangeRequests",
+      });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          disableStaleWhileUpdating: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("disable_stale_while_updating")),
+          ),
+        }),
+      ).annotate({
+        identifier:
+          "RulesCreateResultRulesetRulesItemSetCacheSettingsRuleActionParametersServeStale",
+      });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          matchPattern: S.String.pipe(T.Body("match_pattern")),
+        }),
+      ).annotate({
+        identifier:
+          "RulesCreateResultRulesetRulesItemSetCacheSettingsRuleActionParametersSharedDictionary",
+      });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "RulesCreateResultRulesetRulesItemSetCacheSettingsRuleActionParametersVaryDefault",
+      });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          languages: S.optional(S.NullOr(__S(928, __c29, 0))),
+          mediaTypes: S.optional(S.NullOr(__S(928, __c29, 0)).pipe(T.Body("media_types"))),
+        }),
+      ).annotate({
+        identifier:
+          "RulesCreateResultRulesetRulesItemSetCacheSettingsRuleActionParametersVaryHeadersValue",
+      });
+    case 20:
+      return S.Record(S.String, __S(1011, __c31, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          default: S.optional(S.NullOr(__S(1010, __c31, 18))),
+          headers: S.optional(S.NullOr(__S(1012, __c31, 20))),
+        }),
+      ).annotate({
+        identifier: "RulesCreateResultRulesetRulesItemSetCacheSettingsRuleActionParametersVary",
+      });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          additionalCacheablePorts: S.optional(
+            S.NullOr(__S(991, __c30, 31)).pipe(T.Body("additional_cacheable_ports")),
+          ),
+          browserTtl: S.optional(S.NullOr(__S(992, __c31, 0)).pipe(T.Body("browser_ttl"))),
+          cache: S.optional(S.NullOr(S.Boolean)),
+          cacheKey: S.optional(S.NullOr(__S(1001, __c31, 9)).pipe(T.Body("cache_key"))),
+          cacheReserve: S.optional(S.NullOr(__S(1002, __c31, 10)).pipe(T.Body("cache_reserve"))),
+          edgeTtl: S.optional(S.NullOr(__S(1006, __c31, 14)).pipe(T.Body("edge_ttl"))),
+          originCacheControl: S.optional(S.NullOr(S.Boolean).pipe(T.Body("origin_cache_control"))),
+          originErrorPagePassthru: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("origin_error_page_passthru")),
+          ),
+          originRangeRequests: S.optional(
+            S.NullOr(__S(1007, __c31, 15)).pipe(T.Body("origin_range_requests")),
+          ),
+          readTimeout: S.optional(S.NullOr(S.Number).pipe(T.Body("read_timeout"))),
+          respectStrongEtags: S.optional(S.NullOr(S.Boolean).pipe(T.Body("respect_strong_etags"))),
+          serveStale: S.optional(S.NullOr(__S(1008, __c31, 16)).pipe(T.Body("serve_stale"))),
+          sharedDictionary: S.optional(
+            S.NullOr(__S(1009, __c31, 17)).pipe(T.Body("shared_dictionary")),
+          ),
+          stripEtags: S.optional(S.NullOr(S.Boolean).pipe(T.Body("strip_etags"))),
+          stripLastModified: S.optional(S.NullOr(S.Boolean).pipe(T.Body("strip_last_modified"))),
+          stripSetCookie: S.optional(S.NullOr(S.Boolean).pipe(T.Body("strip_set_cookie"))),
+          vary: S.optional(S.NullOr(__S(1013, __c31, 21))),
+        }),
+      ).annotate({
+        identifier: "RulesCreateResultRulesetRulesItemSetCacheSettingsRuleActionParameters",
+      });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          version: S.String,
+          id: S.optional(S.NullOr(S.String)),
+          action: S.optional(S.NullOr(S.String)),
+          actionParameters: S.optional(
+            S.NullOr(__S(1014, __c31, 22)).pipe(T.Body("action_parameters")),
+          ),
+          categories: S.optional(S.NullOr(__S(928, __c29, 0))),
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          exposedCredentialCheck: S.optional(
+            S.NullOr(__S(929, __c29, 1)).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.NullOr(S.String)),
+          logging: S.optional(S.NullOr(__S(930, __c29, 2))),
+          ratelimit: S.optional(S.NullOr(__S(937, __c29, 9))),
+          ref: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RulesCreateResultRulesetRulesItemSetCacheSettingsRule" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          action: S.String,
+          enabled: S.Boolean,
+          expression: S.String,
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          ref: S.String,
+          version: S.String,
+          actionParameters: S.optional(
+            S.NullOr(__S(933, __c29, 5)).pipe(T.Body("action_parameters")),
+          ),
+          categories: S.optional(S.NullOr(__S(928, __c29, 0))),
+          description: S.optional(S.NullOr(S.String)),
+          exposedCredentialCheck: S.optional(
+            S.NullOr(__S(929, __c29, 1)).pipe(T.Body("exposed_credential_check")),
+          ),
+          logging: S.optional(S.NullOr(__S(930, __c29, 2))),
+          ratelimit: S.optional(S.NullOr(__S(937, __c29, 9))),
+        }),
+      ).annotate({ identifier: "RulesCreateResultRulesetRulesItemSetCacheTagsRule" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          css: S.optional(S.NullOr(S.Boolean)),
+          html: S.optional(S.NullOr(S.Boolean)),
+          js: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({
+        identifier:
+          "RulesCreateResultRulesetRulesItemSetConfigurationRuleActionParametersAutominify",
+      });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          automaticHttpsRewrites: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("automatic_https_rewrites")),
+          ),
+          autominify: S.optional(S.NullOr(__S(1017, __c31, 25))),
+          bic: S.optional(S.NullOr(S.Boolean)),
+          contentConverter: S.optional(S.NullOr(S.Boolean).pipe(T.Body("content_converter"))),
+          disableApps: S.optional(S.NullOr(S.Boolean).pipe(T.Body("disable_apps"))),
+          disableGoogleTagGateway: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("disable_google_tag_gateway")),
+          ),
+          disablePayPerCrawl: S.optional(S.NullOr(S.Boolean).pipe(T.Body("disable_pay_per_crawl"))),
+          disableRum: S.optional(S.NullOr(S.Boolean).pipe(T.Body("disable_rum"))),
+          disableZaraz: S.optional(S.NullOr(S.Boolean).pipe(T.Body("disable_zaraz"))),
+          emailObfuscation: S.optional(S.NullOr(S.Boolean).pipe(T.Body("email_obfuscation"))),
+          fonts: S.optional(S.NullOr(S.Boolean)),
+          hotlinkProtection: S.optional(S.NullOr(S.Boolean).pipe(T.Body("hotlink_protection"))),
+          mirage: S.optional(S.NullOr(S.Boolean)),
+          opportunisticEncryption: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("opportunistic_encryption")),
+          ),
+          polish: S.optional(S.NullOr(S.String)),
+          redirectsForAiTraining: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("redirects_for_ai_training")),
+          ),
+          requestBodyBuffering: S.optional(
+            S.NullOr(S.String).pipe(T.Body("request_body_buffering")),
+          ),
+          responseBodyBuffering: S.optional(
+            S.NullOr(S.String).pipe(T.Body("response_body_buffering")),
+          ),
+          rocketLoader: S.optional(S.NullOr(S.Boolean).pipe(T.Body("rocket_loader"))),
+          securityLevel: S.optional(S.NullOr(S.String).pipe(T.Body("security_level"))),
+          serverSideExcludes: S.optional(S.NullOr(S.Boolean).pipe(T.Body("server_side_excludes"))),
+          ssl: S.optional(S.NullOr(S.String)),
+          sxg: S.optional(S.NullOr(S.Boolean)),
+          webmcpEnabled: S.optional(S.NullOr(S.Boolean).pipe(T.Body("webmcp_enabled"))),
+          webmcpPacks: S.optional(S.NullOr(__S(928, __c29, 0)).pipe(T.Body("webmcp_packs"))),
+        }),
+      ).annotate({
+        identifier: "RulesCreateResultRulesetRulesItemSetConfigurationRuleActionParameters",
+      });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          version: S.String,
+          id: S.optional(S.NullOr(S.String)),
+          action: S.optional(S.NullOr(S.String)),
+          actionParameters: S.optional(
+            S.NullOr(__S(1018, __c31, 26)).pipe(T.Body("action_parameters")),
+          ),
+          categories: S.optional(S.NullOr(__S(928, __c29, 0))),
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          exposedCredentialCheck: S.optional(
+            S.NullOr(__S(929, __c29, 1)).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.NullOr(S.String)),
+          logging: S.optional(S.NullOr(__S(930, __c29, 2))),
+          ratelimit: S.optional(S.NullOr(__S(937, __c29, 9))),
+          ref: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RulesCreateResultRulesetRulesItemSetConfigurationRule" });
+    case 28:
+      return S.Array(S.String);
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          phase: S.optional(S.NullOr(S.String)),
+          phases: S.optional(S.NullOr(__S(1020, __c31, 28))),
+          products: S.optional(S.NullOr(__S(1020, __c31, 28))),
+          rules: S.optional(S.NullOr(__S(994, __c31, 2))),
+          ruleset: S.optional(S.NullOr(S.String)),
+          rulesets: S.optional(S.NullOr(__S(928, __c29, 0))),
+        }),
+      ).annotate({ identifier: "RulesCreateResultRulesetRulesItemSkipRuleActionParameters" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          version: S.String,
+          id: S.optional(S.NullOr(S.String)),
+          action: S.optional(S.NullOr(S.String)),
+          actionParameters: S.optional(
+            S.NullOr(__S(1021, __c31, 29)).pipe(T.Body("action_parameters")),
+          ),
+          categories: S.optional(S.NullOr(__S(928, __c29, 0))),
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          exposedCredentialCheck: S.optional(
+            S.NullOr(__S(929, __c29, 1)).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.NullOr(S.String)),
+          logging: S.optional(S.NullOr(__S(930, __c29, 2))),
+          ratelimit: S.optional(S.NullOr(__S(937, __c29, 9))),
+          ref: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RulesCreateResultRulesetRulesItemSkipRule" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          action: S.String,
+          enabled: S.Boolean,
+          expression: S.String,
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          ref: S.String,
+          version: S.String,
+          actionParameters: S.optional(
+            S.NullOr(__S(934, __c29, 6)).pipe(T.Body("action_parameters")),
+          ),
+          categories: S.optional(S.NullOr(__S(928, __c29, 0))),
+          description: S.optional(S.NullOr(S.String)),
+          exposedCredentialCheck: S.optional(
+            S.NullOr(__S(929, __c29, 1)).pipe(T.Body("exposed_credential_check")),
+          ),
+          logging: S.optional(S.NullOr(__S(930, __c29, 2))),
+          ratelimit: S.optional(S.NullOr(__S(937, __c29, 9))),
+        }),
+      ).annotate({ identifier: "RulesCreateResultRulesetRulesItemTransformResponseHTMLRule" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([
+        __S(938, __c29, 10),
+        __S(939, __c29, 11),
+        __S(943, __c29, 15),
+        __S(944, __c29, 16),
+        __S(952, __c29, 24),
+        __S(944, __c29, 16),
+        __S(939, __c29, 11),
+        __S(944, __c29, 16),
+        __S(958, __c29, 30),
+        __S(944, __c29, 16),
+        __S(963, __c30, 3),
+        __S(972, __c30, 12),
+        __S(976, __c30, 16),
+        __S(978, __c30, 18),
+        __S(982, __c30, 22),
+        __S(990, __c30, 30),
+        __S(1015, __c31, 23),
+        __S(1016, __c31, 24),
+        __S(1019, __c31, 27),
+        __S(1022, __c31, 30),
+        __S(1023, __c31, 31),
+      ]);
+    case 1:
+      return S.Array(__S(1024, __c32, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -38389,14 +35995,14 @@ function __c34(j: number): any {
           lastUpdated: S.String.pipe(T.Body("last_updated")),
           name: S.String,
           phase: S.String,
-          rules: __S(274, __c34, 2),
+          rules: __S(1025, __c32, 1),
           version: S.String,
           description: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateRuleResponse" });
   }
 }
-function __c35(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38404,7 +36010,7 @@ function __c35(j: number): any {
           zoneId: S.String.pipe(T.Label("zone_id")),
           rulesetId: S.String.pipe(T.Label("ruleset_id")),
           dryRun: S.optional(S.Boolean.pipe(T.Query("dry_run"))),
-          body: __S(272, __c34, 0).pipe(T.HttpBody()),
+          body: __S(873, __c27, 9).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -38417,7 +36023,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "CreateRuleForZoneRequest" });
   }
 }
-function __c36(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38428,686 +36034,751 @@ function __c36(j: number): any {
           kind: S.optional(S.String),
           name: S.optional(S.String),
           phase: S.optional(S.String),
-          rules: S.optional(__S(297, __c37, 1)),
+          rules: S.optional(__S(1184, __c37, 0)),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/rulesets", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateRulesetForAccountRequest" });
   }
 }
-function __c37(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-          ],
-          {
-            key: "action",
-            values: [
-              "block",
-              "challenge",
-              "compress_response",
-              "ddos_dynamic",
-              "execute",
-              "force_connection_close",
-              "js_challenge",
-              "log",
-              "log_custom_field",
-              "managed_challenge",
-              "redirect",
-              "rewrite",
-              "route",
-              "score",
-              "serve_error",
-              "set_cache_control",
-              "set_cache_settings",
-              "set_cache_tags",
-              "set_config",
-              "skip",
-              "transform_response_html",
-            ],
-          },
-        ),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          response: S.optional(__S(935, __c29, 7)),
+        }),
+      ).annotate({ identifier: "CreateRequestRulesItemBlockRuleActionParameters" });
     case 1:
-      return S.Array(__S(296, __c37, 0));
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          action: S.optional(S.String),
+          actionParameters: S.optional(__S(1120, __c35, 0).pipe(T.Body("action_parameters"))),
+          categories: S.optional(__S(928, __c29, 0)),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          exposedCredentialCheck: S.optional(
+            __S(929, __c29, 1).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.String),
+          logging: S.optional(__S(930, __c29, 2)),
+          ratelimit: S.optional(__S(896, __c28, 0)),
+          ref: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRequestRulesItemBlockRule" });
     case 2:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-          ],
-          {
-            key: "action",
-            values: [
-              "block",
-              "challenge",
-              "compress_response",
-              "ddos_dynamic",
-              "execute",
-              "force_connection_close",
-              "js_challenge",
-              "log",
-              "log_custom_field",
-              "managed_challenge",
-              "redirect",
-              "rewrite",
-              "route",
-              "score",
-              "serve_error",
-              "set_cache_control",
-              "set_cache_settings",
-              "set_cache_tags",
-              "set_config",
-              "skip",
-              "transform_response_html",
-            ],
-          },
-        ),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          action: S.optional(S.String),
+          actionParameters: S.optional(S.Unknown.pipe(T.Body("action_parameters"))),
+          categories: S.optional(__S(928, __c29, 0)),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          exposedCredentialCheck: S.optional(
+            __S(929, __c29, 1).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.String),
+          logging: S.optional(__S(930, __c29, 2)),
+          ratelimit: S.optional(__S(896, __c28, 0)),
+          ref: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRequestRulesItemChallenge" });
     case 3:
-      return S.Array(__S(298, __c37, 2));
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "CreateRequestRulesItemCompressResponseRuleActionParametersAlgorithmsItem",
+      });
     case 4:
+      return S.Array(__S(1123, __c35, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          algorithms: __S(1124, __c35, 4),
+        }),
+      ).annotate({ identifier: "CreateRequestRulesItemCompressResponseRuleActionParameters" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          action: S.optional(S.String),
+          actionParameters: S.optional(__S(1125, __c35, 5).pipe(T.Body("action_parameters"))),
+          categories: S.optional(__S(928, __c29, 0)),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          exposedCredentialCheck: S.optional(
+            __S(929, __c29, 1).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.String),
+          logging: S.optional(__S(930, __c29, 2)),
+          ratelimit: S.optional(__S(896, __c28, 0)),
+          ref: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRequestRulesItemCompressResponseRule" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          category: S.String,
+          action: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          sensitivityLevel: S.optional(S.String.pipe(T.Body("sensitivity_level"))),
+        }),
+      ).annotate({
+        identifier: "CreateRequestRulesItemExecuteRuleActionParametersOverridesCategoriesItem",
+      });
+    case 8:
+      return S.Array(__S(1127, __c35, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          kind: S.String,
-          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          action: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          scoreThreshold: S.optional(S.Number.pipe(T.Body("score_threshold"))),
+          sensitivityLevel: S.optional(S.String.pipe(T.Body("sensitivity_level"))),
+        }),
+      ).annotate({
+        identifier: "CreateRequestRulesItemExecuteRuleActionParametersOverridesRulesItem",
+      });
+    case 10:
+      return S.Array(__S(1129, __c35, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.String),
+          categories: S.optional(__S(1128, __c35, 8)),
+          enabled: S.optional(S.Boolean),
+          rules: S.optional(__S(1130, __c35, 10)),
+          sensitivityLevel: S.optional(S.String.pipe(T.Body("sensitivity_level"))),
+        }),
+      ).annotate({ identifier: "CreateRequestRulesItemExecuteRuleActionParametersOverrides" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          matchedData: S.optional(__S(945, __c29, 17).pipe(T.Body("matched_data"))),
+          overrides: S.optional(__S(1131, __c35, 11)),
+        }),
+      ).annotate({ identifier: "CreateRequestRulesItemExecuteRuleActionParameters" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          action: S.optional(S.String),
+          actionParameters: S.optional(__S(1132, __c35, 12).pipe(T.Body("action_parameters"))),
+          categories: S.optional(__S(928, __c29, 0)),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          exposedCredentialCheck: S.optional(
+            __S(929, __c29, 1).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.String),
+          logging: S.optional(__S(930, __c29, 2)),
+          ratelimit: S.optional(__S(896, __c28, 0)),
+          ref: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRequestRulesItemExecuteRule" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
           name: S.String,
-          phase: S.String,
-          rules: __S(299, __c37, 3),
-          version: S.String,
-          description: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateRulesetResponse" });
+          preserveDuplicates: S.optional(S.Boolean.pipe(T.Body("preserve_duplicates"))),
+        }),
+      ).annotate({
+        identifier: "CreateRequestRulesItemLogCustomFieldRuleActionParametersRawResponseFieldsItem",
+      });
+    case 15:
+      return S.Array(__S(1134, __c35, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          cookieFields: S.optional(__S(954, __c29, 26).pipe(T.Body("cookie_fields"))),
+          rawResponseFields: S.optional(__S(1135, __c35, 15).pipe(T.Body("raw_response_fields"))),
+          requestFields: S.optional(__S(954, __c29, 26).pipe(T.Body("request_fields"))),
+          responseFields: S.optional(__S(1135, __c35, 15).pipe(T.Body("response_fields"))),
+          transformedRequestFields: S.optional(
+            __S(954, __c29, 26).pipe(T.Body("transformed_request_fields")),
+          ),
+        }),
+      ).annotate({ identifier: "CreateRequestRulesItemLogCustomFieldRuleActionParameters" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          action: S.optional(S.String),
+          actionParameters: S.optional(__S(1136, __c35, 16).pipe(T.Body("action_parameters"))),
+          categories: S.optional(__S(928, __c29, 0)),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          exposedCredentialCheck: S.optional(
+            __S(929, __c29, 1).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.String),
+          logging: S.optional(__S(930, __c29, 2)),
+          ratelimit: S.optional(__S(896, __c28, 0)),
+          ref: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRequestRulesItemLogCustomFieldRule" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          expression: S.optional(S.String),
+          value: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "CreateRequestRulesItemRedirectRuleActionParametersFromValueTargetUrl",
+      });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          targetUrl: __S(1138, __c35, 18).pipe(T.Body("target_url")),
+          preserveQueryString: S.optional(S.Boolean.pipe(T.Body("preserve_query_string"))),
+          statusCode: S.optional(S.Number.pipe(T.Body("status_code"))),
+        }),
+      ).annotate({ identifier: "CreateRequestRulesItemRedirectRuleActionParametersFromValue" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          fromList: S.optional(__S(959, __c29, 31).pipe(T.Body("from_list"))),
+          fromValue: S.optional(__S(1139, __c35, 19).pipe(T.Body("from_value"))),
+        }),
+      ).annotate({ identifier: "CreateRequestRulesItemRedirectRuleActionParameters" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          action: S.optional(S.String),
+          actionParameters: S.optional(__S(1140, __c35, 20).pipe(T.Body("action_parameters"))),
+          categories: S.optional(__S(928, __c29, 0)),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          exposedCredentialCheck: S.optional(
+            __S(929, __c29, 1).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.String),
+          logging: S.optional(__S(930, __c29, 2)),
+          ratelimit: S.optional(__S(896, __c28, 0)),
+          ref: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRequestRulesItemRedirectRule" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          path: __S(1138, __c35, 18),
+          origin: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CreateRequestRulesItemRewriteRuleActionParametersUriURIPath" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          query: __S(1138, __c35, 18),
+          origin: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CreateRequestRulesItemRewriteRuleActionParametersUriURIQuery" });
+    case 24:
+      return S.Union([__S(1142, __c35, 22), __S(1143, __c35, 23)]);
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          headers: S.optional(__S(967, __c30, 7)),
+          uri: S.optional(__S(1144, __c35, 24)),
+        }),
+      ).annotate({ identifier: "CreateRequestRulesItemRewriteRuleActionParameters" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          action: S.optional(S.String),
+          actionParameters: S.optional(__S(1145, __c35, 25).pipe(T.Body("action_parameters"))),
+          categories: S.optional(__S(928, __c29, 0)),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          exposedCredentialCheck: S.optional(
+            __S(929, __c29, 1).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.String),
+          logging: S.optional(__S(930, __c29, 2)),
+          ratelimit: S.optional(__S(896, __c28, 0)),
+          ref: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRequestRulesItemRewriteRule" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.optional(S.String),
+          port: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CreateRequestRulesItemRouteRuleActionParametersOrigin" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          hostHeader: S.optional(S.String.pipe(T.Body("host_header"))),
+          origin: S.optional(__S(1147, __c35, 27)),
+          sni: S.optional(__S(974, __c30, 14)),
+        }),
+      ).annotate({ identifier: "CreateRequestRulesItemRouteRuleActionParameters" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          action: S.optional(S.String),
+          actionParameters: S.optional(__S(1148, __c35, 28).pipe(T.Body("action_parameters"))),
+          categories: S.optional(__S(928, __c29, 0)),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          exposedCredentialCheck: S.optional(
+            __S(929, __c29, 1).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.String),
+          logging: S.optional(__S(930, __c29, 2)),
+          ratelimit: S.optional(__S(896, __c28, 0)),
+          ref: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRequestRulesItemRouteRule" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          action: S.optional(S.String),
+          actionParameters: S.optional(__S(977, __c30, 17).pipe(T.Body("action_parameters"))),
+          categories: S.optional(__S(928, __c29, 0)),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          exposedCredentialCheck: S.optional(
+            __S(929, __c29, 1).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.String),
+          logging: S.optional(__S(930, __c29, 2)),
+          ratelimit: S.optional(__S(896, __c28, 0)),
+          ref: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRequestRulesItemScoreRule" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.String,
+          contentType: S.optional(S.String.pipe(T.Body("content_type"))),
+          statusCode: S.optional(S.Number.pipe(T.Body("status_code"))),
+        }),
+      ).annotate({
+        identifier: "CreateRequestRulesItemServeErrorRuleActionParametersActionParametersContent",
+      });
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          assetName: S.String.pipe(T.Body("asset_name")),
+          contentType: S.optional(S.String.pipe(T.Body("content_type"))),
+          statusCode: S.optional(S.Number.pipe(T.Body("status_code"))),
+        }),
+      ).annotate({
+        identifier: "CreateRequestRulesItemServeErrorRuleActionParametersActionParametersAsset",
+      });
+    case 1:
+      return S.Union([__S(1151, __c35, 31), __S(1152, __c36, 0)]);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          action: S.optional(S.String),
+          actionParameters: S.optional(__S(1153, __c36, 1).pipe(T.Body("action_parameters"))),
+          categories: S.optional(__S(928, __c29, 0)),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          exposedCredentialCheck: S.optional(
+            __S(929, __c29, 1).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.String),
+          logging: S.optional(__S(930, __c29, 2)),
+          ratelimit: S.optional(__S(896, __c28, 0)),
+          ref: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRequestRulesItemServeErrorRule" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          action: S.optional(S.String),
+          actionParameters: S.optional(__S(903, __c28, 7).pipe(T.Body("action_parameters"))),
+          categories: S.optional(__S(928, __c29, 0)),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          exposedCredentialCheck: S.optional(
+            __S(929, __c29, 1).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.String),
+          logging: S.optional(__S(930, __c29, 2)),
+          ratelimit: S.optional(__S(896, __c28, 0)),
+          ref: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRequestRulesItemSetCacheControl" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.String,
+          default: S.optional(S.Number),
+        }),
+      ).annotate({
+        identifier: "CreateRequestRulesItemSetCacheSettingsRuleActionParametersBrowserTtl",
+      });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          checkPresence: S.optional(__S(928, __c29, 0).pipe(T.Body("check_presence"))),
+          include: S.optional(__S(928, __c29, 0)),
+        }),
+      ).annotate({
+        identifier:
+          "CreateRequestRulesItemSetCacheSettingsRuleActionParametersCacheKeyCustomKeyCookie",
+      });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          checkPresence: S.optional(__S(928, __c29, 0).pipe(T.Body("check_presence"))),
+          contains: S.optional(__S(994, __c31, 2)),
+          excludeOrigin: S.optional(S.Boolean.pipe(T.Body("exclude_origin"))),
+          include: S.optional(__S(928, __c29, 0)),
+        }),
+      ).annotate({
+        identifier:
+          "CreateRequestRulesItemSetCacheSettingsRuleActionParametersCacheKeyCustomKeyHeader",
+      });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          resolved: S.optional(S.Boolean),
+        }),
+      ).annotate({
+        identifier:
+          "CreateRequestRulesItemSetCacheSettingsRuleActionParametersCacheKeyCustomKeyHost",
+      });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          all: S.optional(S.Boolean),
+          list: S.optional(__S(928, __c29, 0)),
+        }),
+      ).annotate({
+        identifier:
+          "CreateRequestRulesItemSetCacheSettingsRuleActionParametersCacheKeyCustomKeyQueryStringExclude",
+      });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          exclude: S.optional(__S(1160, __c36, 8)),
+          include: S.optional(__S(1160, __c36, 8)),
+        }),
+      ).annotate({
+        identifier:
+          "CreateRequestRulesItemSetCacheSettingsRuleActionParametersCacheKeyCustomKeyQueryString",
+      });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          deviceType: S.optional(S.Boolean.pipe(T.Body("device_type"))),
+          geo: S.optional(S.Boolean),
+          lang: S.optional(S.Boolean),
+        }),
+      ).annotate({
+        identifier:
+          "CreateRequestRulesItemSetCacheSettingsRuleActionParametersCacheKeyCustomKeyUser",
+      });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          cookie: S.optional(__S(1157, __c36, 5)),
+          header: S.optional(__S(1158, __c36, 6)),
+          host: S.optional(__S(1159, __c36, 7)),
+          queryString: S.optional(__S(1161, __c36, 9).pipe(T.Body("query_string"))),
+          user: S.optional(__S(1162, __c36, 10)),
+        }),
+      ).annotate({
+        identifier: "CreateRequestRulesItemSetCacheSettingsRuleActionParametersCacheKeyCustomKey",
+      });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          cacheByDeviceType: S.optional(S.Boolean.pipe(T.Body("cache_by_device_type"))),
+          cacheDeceptionArmor: S.optional(S.Boolean.pipe(T.Body("cache_deception_armor"))),
+          customKey: S.optional(__S(1163, __c36, 11).pipe(T.Body("custom_key"))),
+          ignoreQueryStringsOrder: S.optional(S.Boolean.pipe(T.Body("ignore_query_strings_order"))),
+        }),
+      ).annotate({
+        identifier: "CreateRequestRulesItemSetCacheSettingsRuleActionParametersCacheKey",
+      });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          eligible: S.Boolean,
+          minimumFileSize: S.optional(S.Number.pipe(T.Body("minimum_file_size"))),
+        }),
+      ).annotate({
+        identifier: "CreateRequestRulesItemSetCacheSettingsRuleActionParametersCacheReserve",
+      });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.optional(S.Number),
+          to: S.optional(S.Number),
+        }),
+      ).annotate({
+        identifier:
+          "CreateRequestRulesItemSetCacheSettingsRuleActionParametersEdgeTtlStatusCodeTtlItemStatusCodeRange",
+      });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.Number,
+          statusCode: S.optional(S.Number.pipe(T.Body("status_code"))),
+          statusCodeRange: S.optional(__S(1166, __c36, 14).pipe(T.Body("status_code_range"))),
+        }),
+      ).annotate({
+        identifier:
+          "CreateRequestRulesItemSetCacheSettingsRuleActionParametersEdgeTtlStatusCodeTtlItem",
+      });
+    case 16:
+      return S.Array(__S(1167, __c36, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.String,
+          default: S.optional(S.Number),
+          statusCodeTtl: S.optional(__S(1168, __c36, 16).pipe(T.Body("status_code_ttl"))),
+        }),
+      ).annotate({
+        identifier: "CreateRequestRulesItemSetCacheSettingsRuleActionParametersEdgeTtl",
+      });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          disableStaleWhileUpdating: S.optional(
+            S.Boolean.pipe(T.Body("disable_stale_while_updating")),
+          ),
+        }),
+      ).annotate({
+        identifier: "CreateRequestRulesItemSetCacheSettingsRuleActionParametersServeStale",
+      });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          languages: S.optional(__S(928, __c29, 0)),
+          mediaTypes: S.optional(__S(928, __c29, 0).pipe(T.Body("media_types"))),
+        }),
+      ).annotate({
+        identifier: "CreateRequestRulesItemSetCacheSettingsRuleActionParametersVaryHeadersValue",
+      });
+    case 20:
+      return S.Record(S.String, __S(1171, __c36, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          default: S.optional(__S(1010, __c31, 18)),
+          headers: S.optional(__S(1172, __c36, 20)),
+        }),
+      ).annotate({ identifier: "CreateRequestRulesItemSetCacheSettingsRuleActionParametersVary" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          additionalCacheablePorts: S.optional(
+            __S(991, __c30, 31).pipe(T.Body("additional_cacheable_ports")),
+          ),
+          browserTtl: S.optional(__S(1156, __c36, 4).pipe(T.Body("browser_ttl"))),
+          cache: S.optional(S.Boolean),
+          cacheKey: S.optional(__S(1164, __c36, 12).pipe(T.Body("cache_key"))),
+          cacheReserve: S.optional(__S(1165, __c36, 13).pipe(T.Body("cache_reserve"))),
+          edgeTtl: S.optional(__S(1169, __c36, 17).pipe(T.Body("edge_ttl"))),
+          originCacheControl: S.optional(S.Boolean.pipe(T.Body("origin_cache_control"))),
+          originErrorPagePassthru: S.optional(S.Boolean.pipe(T.Body("origin_error_page_passthru"))),
+          originRangeRequests: S.optional(
+            __S(1007, __c31, 15).pipe(T.Body("origin_range_requests")),
+          ),
+          readTimeout: S.optional(S.Number.pipe(T.Body("read_timeout"))),
+          respectStrongEtags: S.optional(S.Boolean.pipe(T.Body("respect_strong_etags"))),
+          serveStale: S.optional(__S(1170, __c36, 18).pipe(T.Body("serve_stale"))),
+          sharedDictionary: S.optional(__S(1009, __c31, 17).pipe(T.Body("shared_dictionary"))),
+          stripEtags: S.optional(S.Boolean.pipe(T.Body("strip_etags"))),
+          stripLastModified: S.optional(S.Boolean.pipe(T.Body("strip_last_modified"))),
+          stripSetCookie: S.optional(S.Boolean.pipe(T.Body("strip_set_cookie"))),
+          vary: S.optional(__S(1173, __c36, 21)),
+        }),
+      ).annotate({ identifier: "CreateRequestRulesItemSetCacheSettingsRuleActionParameters" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          action: S.optional(S.String),
+          actionParameters: S.optional(__S(1174, __c36, 22).pipe(T.Body("action_parameters"))),
+          categories: S.optional(__S(928, __c29, 0)),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          exposedCredentialCheck: S.optional(
+            __S(929, __c29, 1).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.String),
+          logging: S.optional(__S(930, __c29, 2)),
+          ratelimit: S.optional(__S(896, __c28, 0)),
+          ref: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRequestRulesItemSetCacheSettingsRule" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          action: S.optional(S.String),
+          actionParameters: S.optional(__S(933, __c29, 5).pipe(T.Body("action_parameters"))),
+          categories: S.optional(__S(928, __c29, 0)),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          exposedCredentialCheck: S.optional(
+            __S(929, __c29, 1).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.String),
+          logging: S.optional(__S(930, __c29, 2)),
+          ratelimit: S.optional(__S(896, __c28, 0)),
+          ref: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRequestRulesItemSetCacheTags" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          css: S.optional(S.Boolean),
+          html: S.optional(S.Boolean),
+          js: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CreateRequestRulesItemSetConfigRuleActionParametersAutominify" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          automaticHttpsRewrites: S.optional(S.Boolean.pipe(T.Body("automatic_https_rewrites"))),
+          autominify: S.optional(__S(1177, __c36, 25)),
+          bic: S.optional(S.Boolean),
+          contentConverter: S.optional(S.Boolean.pipe(T.Body("content_converter"))),
+          disableApps: S.optional(S.Boolean.pipe(T.Body("disable_apps"))),
+          disableGoogleTagGateway: S.optional(S.Boolean.pipe(T.Body("disable_google_tag_gateway"))),
+          disablePayPerCrawl: S.optional(S.Boolean.pipe(T.Body("disable_pay_per_crawl"))),
+          disableRum: S.optional(S.Boolean.pipe(T.Body("disable_rum"))),
+          disableZaraz: S.optional(S.Boolean.pipe(T.Body("disable_zaraz"))),
+          emailObfuscation: S.optional(S.Boolean.pipe(T.Body("email_obfuscation"))),
+          fonts: S.optional(S.Boolean),
+          hotlinkProtection: S.optional(S.Boolean.pipe(T.Body("hotlink_protection"))),
+          mirage: S.optional(S.Boolean),
+          opportunisticEncryption: S.optional(S.Boolean.pipe(T.Body("opportunistic_encryption"))),
+          polish: S.optional(S.String),
+          redirectsForAiTraining: S.optional(S.Boolean.pipe(T.Body("redirects_for_ai_training"))),
+          requestBodyBuffering: S.optional(S.String.pipe(T.Body("request_body_buffering"))),
+          responseBodyBuffering: S.optional(S.String.pipe(T.Body("response_body_buffering"))),
+          rocketLoader: S.optional(S.Boolean.pipe(T.Body("rocket_loader"))),
+          securityLevel: S.optional(S.String.pipe(T.Body("security_level"))),
+          serverSideExcludes: S.optional(S.Boolean.pipe(T.Body("server_side_excludes"))),
+          ssl: S.optional(S.String),
+          sxg: S.optional(S.Boolean),
+          webmcpEnabled: S.optional(S.Boolean.pipe(T.Body("webmcp_enabled"))),
+          webmcpPacks: S.optional(__S(928, __c29, 0).pipe(T.Body("webmcp_packs"))),
+        }),
+      ).annotate({ identifier: "CreateRequestRulesItemSetConfigRuleActionParameters" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          action: S.optional(S.String),
+          actionParameters: S.optional(__S(1178, __c36, 26).pipe(T.Body("action_parameters"))),
+          categories: S.optional(__S(928, __c29, 0)),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          exposedCredentialCheck: S.optional(
+            __S(929, __c29, 1).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.String),
+          logging: S.optional(__S(930, __c29, 2)),
+          ratelimit: S.optional(__S(896, __c28, 0)),
+          ref: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRequestRulesItemSetConfigRule" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          phase: S.optional(S.String),
+          phases: S.optional(__S(1020, __c31, 28)),
+          products: S.optional(__S(1020, __c31, 28)),
+          rules: S.optional(__S(994, __c31, 2)),
+          ruleset: S.optional(S.String),
+          rulesets: S.optional(__S(928, __c29, 0)),
+        }),
+      ).annotate({ identifier: "CreateRequestRulesItemSkipRuleActionParameters" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          action: S.optional(S.String),
+          actionParameters: S.optional(__S(1180, __c36, 28).pipe(T.Body("action_parameters"))),
+          categories: S.optional(__S(928, __c29, 0)),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          exposedCredentialCheck: S.optional(
+            __S(929, __c29, 1).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.String),
+          logging: S.optional(__S(930, __c29, 2)),
+          ratelimit: S.optional(__S(896, __c28, 0)),
+          ref: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRequestRulesItemSkipRule" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          action: S.optional(S.String),
+          actionParameters: S.optional(__S(934, __c29, 6).pipe(T.Body("action_parameters"))),
+          categories: S.optional(__S(928, __c29, 0)),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          exposedCredentialCheck: S.optional(
+            __S(929, __c29, 1).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.String),
+          logging: S.optional(__S(930, __c29, 2)),
+          ratelimit: S.optional(__S(896, __c28, 0)),
+          ref: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRequestRulesItemTransformResponseHTML" });
+    case 31:
+      return S.Union([
+        __S(1121, __c35, 1),
+        __S(1122, __c35, 2),
+        __S(1126, __c35, 6),
+        __S(1122, __c35, 2),
+        __S(1133, __c35, 13),
+        __S(1122, __c35, 2),
+        __S(1122, __c35, 2),
+        __S(1122, __c35, 2),
+        __S(1137, __c35, 17),
+        __S(1122, __c35, 2),
+        __S(1141, __c35, 21),
+        __S(1146, __c35, 26),
+        __S(1149, __c35, 29),
+        __S(1150, __c35, 30),
+        __S(1154, __c36, 2),
+        __S(1155, __c36, 3),
+        __S(1175, __c36, 23),
+        __S(1176, __c36, 24),
+        __S(1179, __c36, 27),
+        __S(1181, __c36, 29),
+        __S(1182, __c36, 30),
+      ]);
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(1183, __c36, 31));
   }
 }
 function __c38(j: number): any {
@@ -39121,7 +36792,7 @@ function __c38(j: number): any {
           kind: S.optional(S.String),
           name: S.optional(S.String),
           phase: S.optional(S.String),
-          rules: S.optional(__S(297, __c37, 1)),
+          rules: S.optional(__S(1184, __c37, 0)),
         })
           .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/rulesets", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -39150,373 +36821,6 @@ function __c39(j: number): any {
   }
 }
 function __c40(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "lastUpdated",
-              "version",
-              "id",
-              "action",
-              "actionParameters",
-              "categories",
-              "description",
-              "enabled",
-              "exposedCredentialCheck",
-              "expression",
-              "logging",
-              "ratelimit",
-              "ref",
-            ],
-            [
-              "id",
-              "action",
-              "enabled",
-              "expression",
-              "lastUpdated",
-              "ref",
-              "version",
-              "actionParameters",
-              "categories",
-              "description",
-              "exposedCredentialCheck",
-              "logging",
-              "ratelimit",
-            ],
-          ],
-          {
-            key: "action",
-            values: [
-              "block",
-              "challenge",
-              "compress_response",
-              "ddos_dynamic",
-              "execute",
-              "force_connection_close",
-              "js_challenge",
-              "log",
-              "log_custom_field",
-              "managed_challenge",
-              "redirect",
-              "rewrite",
-              "route",
-              "score",
-              "serve_error",
-              "set_cache_control",
-              "set_cache_settings",
-              "set_cache_tags",
-              "set_config",
-              "skip",
-              "transform_response_html",
-            ],
-          },
-        ),
-      );
-    case 1:
-      return S.Array(__S(320, __c40, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          kind: S.String,
-          lastUpdated: S.String.pipe(T.Body("last_updated")),
-          name: S.String,
-          phase: S.String,
-          rules: __S(321, __c40, 1),
-          version: S.String,
-          description: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteRuleResponse" });
-  }
-}
-function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

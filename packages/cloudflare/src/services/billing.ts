@@ -1516,8 +1516,8 @@ export const createProfile: API.OperationMethod<
   CreateProfileError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<CreateProfileRequest>,
-  output: __S(32, __c2, 0) as any as S.Schema<CreateProfileResponse>,
+  input: __S(8, __c1, 0) as any as S.Schema<CreateProfileRequest>,
+  output: __S(16, __c2, 0) as any as S.Schema<CreateProfileResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1534,8 +1534,8 @@ export const createProfilesPaymentMethod: API.OperationMethod<
   CreateProfilesPaymentMethodError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<CreateProfilesPaymentMethodRequest>,
-  output: __S(241, __c15, 1) as any as S.Schema<CreateProfilesPaymentMethodResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<CreateProfilesPaymentMethodRequest>,
+  output: __S(129, __c16, 1) as any as S.Schema<CreateProfilesPaymentMethodResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1552,8 +1552,8 @@ export const createSpendPolicy: API.OperationMethod<
   CreateSpendPolicyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<CreateSpendPolicyRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<CreateSpendPolicyResponse>,
+  input: __S(192, __c24, 0) as any as S.Schema<CreateSpendPolicyRequest>,
+  output: __S(208, __c26, 0) as any as S.Schema<CreateSpendPolicyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1570,8 +1570,8 @@ export const deleteProfile: API.OperationMethod<
   DeleteProfileError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<DeleteProfileRequest>,
-  output: __S(417, __c26, 1) as any as S.Schema<DeleteProfileResponse>,
+  input: __S(216, __c27, 0) as any as S.Schema<DeleteProfileRequest>,
+  output: __S(217, __c27, 1) as any as S.Schema<DeleteProfileResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1588,8 +1588,8 @@ export const deleteSpendPolicy: API.OperationMethod<
   DeleteSpendPolicyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<DeleteSpendPolicyRequest>,
-  output: __S(433, __c27, 1) as any as S.Schema<DeleteSpendPolicyResponse>,
+  input: __S(224, __c28, 0) as any as S.Schema<DeleteSpendPolicyRequest>,
+  output: __S(225, __c28, 1) as any as S.Schema<DeleteSpendPolicyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1606,8 +1606,8 @@ export const getBadDebt: API.OperationMethod<
   GetBadDebtError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<GetBadDebtRequest>,
-  output: __S(449, __c28, 1) as any as S.Schema<GetBadDebtResponse>,
+  input: __S(232, __c29, 0) as any as S.Schema<GetBadDebtRequest>,
+  output: __S(233, __c29, 1) as any as S.Schema<GetBadDebtResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1624,8 +1624,8 @@ export const getCredit: API.OperationMethod<
   GetCreditError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<GetCreditRequest>,
-  output: __S(481, __c30, 1) as any as S.Schema<GetCreditResponse>,
+  input: __S(248, __c31, 0) as any as S.Schema<GetCreditRequest>,
+  output: __S(249, __c31, 1) as any as S.Schema<GetCreditResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1642,8 +1642,8 @@ export const getProfile: API.OperationMethod<
   GetProfileError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<GetProfileRequest>,
-  output: __S(32, __c2, 0) as any as S.Schema<GetProfileResponse>,
+  input: __S(256, __c32, 0) as any as S.Schema<GetProfileRequest>,
+  output: __S(16, __c2, 0) as any as S.Schema<GetProfileResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1660,8 +1660,8 @@ export const getRatePlan: API.OperationMethod<
   GetRatePlanError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<GetRatePlanRequest>,
-  output: __S(515, __c32, 3) as any as S.Schema<GetRatePlanResponse>,
+  input: __S(264, __c33, 0) as any as S.Schema<GetRatePlanRequest>,
+  output: __S(267, __c33, 3) as any as S.Schema<GetRatePlanResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1678,8 +1678,8 @@ export const getSpendPolicy: API.OperationMethod<
   GetSpendPolicyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<GetSpendPolicyRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<GetSpendPolicyResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<GetSpendPolicyRequest>,
+  output: __S(208, __c26, 0) as any as S.Schema<GetSpendPolicyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1696,8 +1696,8 @@ export const getUnpaidInvoice: API.OperationMethod<
   GetUnpaidInvoiceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<GetUnpaidInvoiceRequest>,
-  output: __S(65, __c4, 1) as any as S.Schema<GetUnpaidInvoiceResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<GetUnpaidInvoiceRequest>,
+  output: __S(33, __c4, 1) as any as S.Schema<GetUnpaidInvoiceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1714,8 +1714,8 @@ export const getUsage: API.OperationMethod<
   GetUsageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<GetUsageRequest>,
-  output: __S(85, __c5, 5) as any as S.Schema<GetUsageResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<GetUsageRequest>,
+  output: __S(52, __c6, 4) as any as S.Schema<GetUsageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1732,8 +1732,8 @@ export const listHistory: API.OperationMethod<
   ListHistoryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<ListHistoryRequest>,
-  output: __S(97, __c6, 1) as any as S.Schema<ListHistoryResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<ListHistoryRequest>,
+  output: __S(57, __c7, 1) as any as S.Schema<ListHistoryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1750,8 +1750,8 @@ export const listSpendPolicies: API.OperationMethod<
   ListSpendPoliciesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<ListSpendPoliciesRequest>,
-  output: __S(114, __c7, 2) as any as S.Schema<ListSpendPoliciesResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<ListSpendPoliciesRequest>,
+  output: __S(66, __c8, 2) as any as S.Schema<ListSpendPoliciesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1768,8 +1768,8 @@ export const listSpendPoliciesActivity: API.OperationMethod<
   ListSpendPoliciesActivityError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<ListSpendPoliciesActivityRequest>,
-  output: __S(148, __c9, 4) as any as S.Schema<ListSpendPoliciesActivityResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<ListSpendPoliciesActivityRequest>,
+  output: __S(84, __c10, 4) as any as S.Schema<ListSpendPoliciesActivityResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1786,8 +1786,8 @@ export const listSpendPoliciesAudit: API.OperationMethod<
   ListSpendPoliciesAuditError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<ListSpendPoliciesAuditRequest>,
-  output: __S(163, __c10, 3) as any as S.Schema<ListSpendPoliciesAuditResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<ListSpendPoliciesAuditRequest>,
+  output: __S(91, __c11, 3) as any as S.Schema<ListSpendPoliciesAuditResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1804,8 +1804,8 @@ export const paygoUsage: API.OperationMethod<
   PaygoUsageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<PaygoUsageRequest>,
-  output: __S(194, __c12, 2) as any as S.Schema<PaygoUsageResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<PaygoUsageRequest>,
+  output: __S(106, __c13, 2) as any as S.Schema<PaygoUsageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1822,8 +1822,8 @@ export const profilesUpdateBillingEmail: API.OperationMethod<
   ProfilesUpdateBillingEmailError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<ProfilesUpdateBillingEmailRequest>,
-  output: __S(32, __c2, 0) as any as S.Schema<ProfilesUpdateBillingEmailResponse>,
+  input: __S(112, __c14, 0) as any as S.Schema<ProfilesUpdateBillingEmailRequest>,
+  output: __S(16, __c2, 0) as any as S.Schema<ProfilesUpdateBillingEmailResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1840,8 +1840,8 @@ export const updateProfile: API.OperationMethod<
   UpdateProfileError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<UpdateProfileRequest>,
-  output: __S(32, __c2, 0) as any as S.Schema<UpdateProfileResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<UpdateProfileRequest>,
+  output: __S(16, __c2, 0) as any as S.Schema<UpdateProfileResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1858,8 +1858,8 @@ export const updateSpendPolicy: API.OperationMethod<
   UpdateSpendPolicyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<UpdateSpendPolicyRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<UpdateSpendPolicyResponse>,
+  input: __S(136, __c17, 0) as any as S.Schema<UpdateSpendPolicyRequest>,
+  output: __S(208, __c26, 0) as any as S.Schema<UpdateSpendPolicyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1876,8 +1876,8 @@ export const usageGetAccountUsageInfoV1: API.OperationMethod<
   UsageGetAccountUsageInfoV1Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<UsageGetAccountUsageInfoV1Request>,
-  output: __S(290, __c18, 2) as any as S.Schema<UsageGetAccountUsageInfoV1Response>,
+  input: __S(144, __c18, 0) as any as S.Schema<UsageGetAccountUsageInfoV1Request>,
+  output: __S(154, __c19, 2) as any as S.Schema<UsageGetAccountUsageInfoV1Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1894,8 +1894,8 @@ export const usageGetAccountUsageV1: API.OperationMethod<
   UsageGetAccountUsageV1Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<UsageGetAccountUsageV1Request>,
-  output: __S(194, __c12, 2) as any as S.Schema<UsageGetAccountUsageV1Response>,
+  input: __S(160, __c20, 0) as any as S.Schema<UsageGetAccountUsageV1Request>,
+  output: __S(106, __c13, 2) as any as S.Schema<UsageGetAccountUsageV1Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1912,8 +1912,8 @@ export const usageGetAccountUsageV2: API.OperationMethod<
   UsageGetAccountUsageV2Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<UsageGetAccountUsageV2Request>,
-  output: __S(325, __c20, 5) as any as S.Schema<UsageGetAccountUsageV2Response>,
+  input: __S(168, __c21, 0) as any as S.Schema<UsageGetAccountUsageV2Request>,
+  output: __S(52, __c6, 4) as any as S.Schema<UsageGetAccountUsageV2Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1930,8 +1930,8 @@ export const usagePaygoInfo: API.OperationMethod<
   UsagePaygoInfoError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<UsagePaygoInfoRequest>,
-  output: __S(290, __c18, 2) as any as S.Schema<UsagePaygoInfoResponse>,
+  input: __S(176, __c22, 0) as any as S.Schema<UsagePaygoInfoRequest>,
+  output: __S(154, __c19, 2) as any as S.Schema<UsagePaygoInfoResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1948,8 +1948,8 @@ export const usageQueryAccountUsageV2: API.OperationMethod<
   UsageQueryAccountUsageV2Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(359, __c22, 7) as any as S.Schema<UsageQueryAccountUsageV2Request>,
-  output: __S(364, __c22, 12) as any as S.Schema<UsageQueryAccountUsageV2Response>,
+  input: __S(191, __c23, 7) as any as S.Schema<UsageQueryAccountUsageV2Request>,
+  output: __S(52, __c6, 4) as any as S.Schema<UsageQueryAccountUsageV2Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2120,7 +2120,7 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          invoices: S.optional(S.NullOr(__S(465, __c29, 1))),
+          invoices: S.optional(S.NullOr(__S(241, __c30, 1))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetUnpaidInvoiceResponse" });
   }
@@ -2137,11 +2137,15 @@ function __c5(j: number): any {
           .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/billable/usage", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetUsageRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.String, S.Boolean]);
     case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
+      return S.Record(S.String, __S(48, __c6, 0));
     case 2:
-      return S.Record(S.String, __S(81, __c5, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
           chargeCategory: S.String.pipe(T.Body("ChargeCategory")),
@@ -2173,7 +2177,7 @@ function __c5(j: number): any {
           regionName: S.optional(S.NullOr(S.String).pipe(T.Body("RegionName"))),
           subAccountId: S.optional(S.NullOr(S.String).pipe(T.Body("SubAccountId"))),
           subAccountName: S.optional(S.NullOr(S.String).pipe(T.Body("SubAccountName"))),
-          tags: S.optional(S.NullOr(__S(82, __c5, 2)).pipe(T.Body("Tags"))),
+          tags: S.optional(S.NullOr(__S(49, __c6, 1)).pipe(T.Body("Tags"))),
           xBillableMetricName: S.optional(S.NullOr(S.String).pipe(T.Body("x_BillableMetricName"))),
           xProductCategoryName: S.optional(
             S.NullOr(S.String).pipe(T.Body("x_ProductCategoryName")),
@@ -2184,15 +2188,15 @@ function __c5(j: number): any {
           xZoneName: S.optional(S.NullOr(S.String).pipe(T.Body("x_ZoneName"))),
         }),
       ).annotate({ identifier: "UsageGetResultItem" });
+    case 3:
+      return S.Array(__S(50, __c6, 2));
     case 4:
-      return S.Array(__S(83, __c5, 3));
-    case 5:
       return S.suspend(() =>
-        __S(84, __c5, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(51, __c6, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetUsageResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2207,11 +2211,11 @@ function __c6(j: number): any {
       ).annotate({ identifier: "ListHistoryRequest" });
     case 1:
       return S.suspend(() =>
-        __S(465, __c29, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(241, __c30, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListHistoryResponse" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2228,14 +2232,14 @@ function __c7(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSpendPoliciesRequest" });
     case 1:
-      return S.Array(__S(128, __c8, 0));
+      return S.Array(__S(72, __c9, 0));
     case 2:
       return S.suspend(() =>
-        __S(113, __c7, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(65, __c8, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSpendPoliciesResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2249,12 +2253,12 @@ function __c8(j: number): any {
           productId: S.String.pipe(T.Body("product_id")),
           thresholdCents: S.Number.pipe(T.Body("threshold_cents")),
           version: S.Number,
-          currentState: S.optional(S.NullOr(__S(385, __c24, 1)).pipe(T.Body("current_state"))),
+          currentState: S.optional(S.NullOr(__S(201, __c25, 1)).pipe(T.Body("current_state"))),
         }),
       ).annotate({ identifier: "ListSpendPoliciesResultItem" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2276,8 +2280,8 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          after: S.optional(S.NullOr(__S(128, __c8, 0))),
-          before: S.optional(S.NullOr(__S(128, __c8, 0))),
+          after: S.optional(S.NullOr(__S(72, __c9, 0))),
+          before: S.optional(S.NullOr(__S(72, __c9, 0))),
         }),
       ).annotate({ identifier: "ListSpendPoliciesActivityResultItemDetails" });
     case 2:
@@ -2286,7 +2290,7 @@ function __c9(j: number): any {
           id: S.String,
           action: S.String,
           actor: S.String,
-          details: __S(145, __c9, 1),
+          details: __S(81, __c10, 1),
           occurredAt: S.String.pipe(T.Body("occurred_at")),
           policyId: S.String.pipe(T.Body("policy_id")),
           policyVersion: S.Number.pipe(T.Body("policy_version")),
@@ -2294,14 +2298,14 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "ListSpendPoliciesActivityResultItem" });
     case 3:
-      return S.Array(__S(146, __c9, 2));
+      return S.Array(__S(82, __c10, 2));
     case 4:
       return S.suspend(() =>
-        __S(147, __c9, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(83, __c10, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSpendPoliciesActivityResponse" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2336,14 +2340,14 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "ListSpendPoliciesAuditResultItem" });
     case 2:
-      return S.Array(__S(161, __c10, 1));
+      return S.Array(__S(89, __c11, 1));
     case 3:
       return S.suspend(() =>
-        __S(162, __c10, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(90, __c11, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSpendPoliciesAuditResponse" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2357,7 +2361,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "PaygoUsageRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2392,14 +2396,14 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "UsagePaygoResultItem" });
     case 1:
-      return S.Array(__S(192, __c12, 0));
+      return S.Array(__S(104, __c13, 0));
     case 2:
       return S.suspend(() =>
-        __S(193, __c12, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(105, __c13, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PaygoUsageResponse" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2416,7 +2420,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "ProfilesUpdateBillingEmailRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2447,7 +2451,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "UpdateProfileRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2474,7 +2478,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "CreateProfilesPaymentMethodResponse" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2500,7 +2504,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "UpdateSpendPolicyRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2514,7 +2518,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "UsageGetAccountUsageInfoV1Request" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2526,17 +2530,17 @@ function __c18(j: number): any {
         }),
       ).annotate({ identifier: "UsageGetAccountUsageInfoV1ResponseSubscriptionsItem" });
     case 1:
-      return S.Array(__S(288, __c18, 0));
+      return S.Array(__S(152, __c19, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           covered: S.Boolean,
-          subscriptions: __S(289, __c18, 1),
+          subscriptions: __S(153, __c19, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UsageGetAccountUsageInfoV1Response" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2550,7 +2554,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "UsageGetAccountUsageV1Request" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2562,62 +2566,9 @@ function __c20(j: number): any {
           .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/billable/usage", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UsageGetAccountUsageV2Request" });
-    case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 2:
-      return S.Record(S.String, __S(321, __c20, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          chargeCategory: S.String.pipe(T.Body("ChargeCategory")),
-          chargeDescription: S.String.pipe(T.Body("ChargeDescription")),
-          chargeFrequency: S.String.pipe(T.Body("ChargeFrequency")),
-          chargePeriodEnd: S.String.pipe(T.Body("ChargePeriodEnd")),
-          chargePeriodStart: S.String.pipe(T.Body("ChargePeriodStart")),
-          consumedUnit: S.String.pipe(T.Body("ConsumedUnit")),
-          hostProviderName: S.String.pipe(T.Body("HostProviderName")),
-          invoiceIssuerName: S.String.pipe(T.Body("InvoiceIssuerName")),
-          serviceProviderName: S.String.pipe(T.Body("ServiceProviderName")),
-          xBillableMetricId: S.String.pipe(T.Body("x_BillableMetricId")),
-          billedCost: S.optional(S.NullOr(S.Number).pipe(T.Body("BilledCost"))),
-          billingAccountId: S.optional(S.NullOr(S.String).pipe(T.Body("BillingAccountId"))),
-          billingAccountName: S.optional(S.NullOr(S.String).pipe(T.Body("BillingAccountName"))),
-          billingCurrency: S.optional(S.NullOr(S.String).pipe(T.Body("BillingCurrency"))),
-          billingPeriodEnd: S.optional(S.NullOr(S.String).pipe(T.Body("BillingPeriodEnd"))),
-          billingPeriodStart: S.optional(S.NullOr(S.String).pipe(T.Body("BillingPeriodStart"))),
-          chargeClass: S.optional(S.NullOr(S.String).pipe(T.Body("ChargeClass"))),
-          consumedQuantity: S.optional(S.NullOr(S.Number).pipe(T.Body("ConsumedQuantity"))),
-          contractedCost: S.optional(S.NullOr(S.Number).pipe(T.Body("ContractedCost"))),
-          contractedUnitPrice: S.optional(S.NullOr(S.Number).pipe(T.Body("ContractedUnitPrice"))),
-          effectiveCost: S.optional(S.NullOr(S.Number).pipe(T.Body("EffectiveCost"))),
-          listCost: S.optional(S.NullOr(S.Number).pipe(T.Body("ListCost"))),
-          listUnitPrice: S.optional(S.NullOr(S.Number).pipe(T.Body("ListUnitPrice"))),
-          pricingQuantity: S.optional(S.NullOr(S.Number).pipe(T.Body("PricingQuantity"))),
-          pricingUnit: S.optional(S.NullOr(S.String).pipe(T.Body("PricingUnit"))),
-          regionId: S.optional(S.NullOr(S.String).pipe(T.Body("RegionId"))),
-          regionName: S.optional(S.NullOr(S.String).pipe(T.Body("RegionName"))),
-          subAccountId: S.optional(S.NullOr(S.String).pipe(T.Body("SubAccountId"))),
-          subAccountName: S.optional(S.NullOr(S.String).pipe(T.Body("SubAccountName"))),
-          tags: S.optional(S.NullOr(__S(322, __c20, 2)).pipe(T.Body("Tags"))),
-          xBillableMetricName: S.optional(S.NullOr(S.String).pipe(T.Body("x_BillableMetricName"))),
-          xProductCategoryName: S.optional(
-            S.NullOr(S.String).pipe(T.Body("x_ProductCategoryName")),
-          ),
-          xProductFamilyId: S.optional(S.NullOr(S.String).pipe(T.Body("x_ProductFamilyId"))),
-          xProductFamilyName: S.optional(S.NullOr(S.String).pipe(T.Body("x_ProductFamilyName"))),
-          xZoneId: S.optional(S.NullOr(S.String).pipe(T.Body("x_ZoneId"))),
-          xZoneName: S.optional(S.NullOr(S.String).pipe(T.Body("x_ZoneName"))),
-        }),
-      ).annotate({ identifier: "UsageGetAccountUsageV2ResultItem" });
-    case 4:
-      return S.Array(__S(323, __c20, 3));
-    case 5:
-      return S.suspend(() =>
-        __S(324, __c20, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UsageGetAccountUsageV2Response" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2631,7 +2582,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "UsagePaygoInfoRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -2639,17 +2590,17 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           key: S.String.pipe(T.Body("Key")),
-          values: __S(352, __c22, 0).pipe(T.Body("Values")),
+          values: __S(184, __c23, 0).pipe(T.Body("Values")),
         }),
       ).annotate({ identifier: "UsageQueryAccountUsageV2RequestFilterByTagsItem" });
     case 2:
-      return S.Array(__S(353, __c22, 1));
+      return S.Array(__S(185, __c23, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          billableMetricIds: S.optional(__S(352, __c22, 0).pipe(T.Body("BillableMetricIds"))),
-          productFamilyIds: S.optional(__S(352, __c22, 0).pipe(T.Body("ProductFamilyIds"))),
-          tags: S.optional(__S(354, __c22, 2).pipe(T.Body("Tags"))),
+          billableMetricIds: S.optional(__S(184, __c23, 0).pipe(T.Body("BillableMetricIds"))),
+          productFamilyIds: S.optional(__S(184, __c23, 0).pipe(T.Body("ProductFamilyIds"))),
+          tags: S.optional(__S(186, __c23, 2).pipe(T.Body("Tags"))),
         }),
       ).annotate({ identifier: "UsageQueryAccountUsageV2RequestFilterBy" });
     case 4:
@@ -2660,7 +2611,7 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "UsageQueryAccountUsageV2RequestGroupByItem" });
     case 5:
-      return S.Array(__S(356, __c22, 4));
+      return S.Array(__S(188, __c23, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -2672,71 +2623,18 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          filterBy: S.optional(__S(355, __c22, 3).pipe(T.Body("FilterBy"))),
+          filterBy: S.optional(__S(187, __c23, 3).pipe(T.Body("FilterBy"))),
           granularity: S.optional(S.String.pipe(T.Body("Granularity"))),
-          groupBy: S.optional(__S(357, __c22, 5).pipe(T.Body("GroupBy"))),
+          groupBy: S.optional(__S(189, __c23, 5).pipe(T.Body("GroupBy"))),
           metric: S.optional(S.String.pipe(T.Body("Metric"))),
-          timePeriod: S.optional(__S(358, __c22, 6).pipe(T.Body("TimePeriod"))),
+          timePeriod: S.optional(__S(190, __c23, 6).pipe(T.Body("TimePeriod"))),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/billable/usage", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UsageQueryAccountUsageV2Request" });
-    case 8:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 9:
-      return S.Record(S.String, __S(360, __c22, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          chargeCategory: S.String.pipe(T.Body("ChargeCategory")),
-          chargeDescription: S.String.pipe(T.Body("ChargeDescription")),
-          chargeFrequency: S.String.pipe(T.Body("ChargeFrequency")),
-          chargePeriodEnd: S.String.pipe(T.Body("ChargePeriodEnd")),
-          chargePeriodStart: S.String.pipe(T.Body("ChargePeriodStart")),
-          consumedUnit: S.String.pipe(T.Body("ConsumedUnit")),
-          hostProviderName: S.String.pipe(T.Body("HostProviderName")),
-          invoiceIssuerName: S.String.pipe(T.Body("InvoiceIssuerName")),
-          serviceProviderName: S.String.pipe(T.Body("ServiceProviderName")),
-          xBillableMetricId: S.String.pipe(T.Body("x_BillableMetricId")),
-          billedCost: S.optional(S.NullOr(S.Number).pipe(T.Body("BilledCost"))),
-          billingAccountId: S.optional(S.NullOr(S.String).pipe(T.Body("BillingAccountId"))),
-          billingAccountName: S.optional(S.NullOr(S.String).pipe(T.Body("BillingAccountName"))),
-          billingCurrency: S.optional(S.NullOr(S.String).pipe(T.Body("BillingCurrency"))),
-          billingPeriodEnd: S.optional(S.NullOr(S.String).pipe(T.Body("BillingPeriodEnd"))),
-          billingPeriodStart: S.optional(S.NullOr(S.String).pipe(T.Body("BillingPeriodStart"))),
-          chargeClass: S.optional(S.NullOr(S.String).pipe(T.Body("ChargeClass"))),
-          consumedQuantity: S.optional(S.NullOr(S.Number).pipe(T.Body("ConsumedQuantity"))),
-          contractedCost: S.optional(S.NullOr(S.Number).pipe(T.Body("ContractedCost"))),
-          contractedUnitPrice: S.optional(S.NullOr(S.Number).pipe(T.Body("ContractedUnitPrice"))),
-          effectiveCost: S.optional(S.NullOr(S.Number).pipe(T.Body("EffectiveCost"))),
-          listCost: S.optional(S.NullOr(S.Number).pipe(T.Body("ListCost"))),
-          listUnitPrice: S.optional(S.NullOr(S.Number).pipe(T.Body("ListUnitPrice"))),
-          pricingQuantity: S.optional(S.NullOr(S.Number).pipe(T.Body("PricingQuantity"))),
-          pricingUnit: S.optional(S.NullOr(S.String).pipe(T.Body("PricingUnit"))),
-          regionId: S.optional(S.NullOr(S.String).pipe(T.Body("RegionId"))),
-          regionName: S.optional(S.NullOr(S.String).pipe(T.Body("RegionName"))),
-          subAccountId: S.optional(S.NullOr(S.String).pipe(T.Body("SubAccountId"))),
-          subAccountName: S.optional(S.NullOr(S.String).pipe(T.Body("SubAccountName"))),
-          tags: S.optional(S.NullOr(__S(361, __c22, 9)).pipe(T.Body("Tags"))),
-          xBillableMetricName: S.optional(S.NullOr(S.String).pipe(T.Body("x_BillableMetricName"))),
-          xProductCategoryName: S.optional(
-            S.NullOr(S.String).pipe(T.Body("x_ProductCategoryName")),
-          ),
-          xProductFamilyId: S.optional(S.NullOr(S.String).pipe(T.Body("x_ProductFamilyId"))),
-          xProductFamilyName: S.optional(S.NullOr(S.String).pipe(T.Body("x_ProductFamilyName"))),
-          xZoneId: S.optional(S.NullOr(S.String).pipe(T.Body("x_ZoneId"))),
-          xZoneName: S.optional(S.NullOr(S.String).pipe(T.Body("x_ZoneName"))),
-        }),
-      ).annotate({ identifier: "UsageQueryAccountUsageV2ResultItem" });
-    case 11:
-      return S.Array(__S(362, __c22, 10));
-    case 12:
-      return S.suspend(() =>
-        __S(363, __c22, 11).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UsageQueryAccountUsageV2Response" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2760,7 +2658,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "CreateSpendPolicyRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2778,14 +2676,14 @@ function __c24(j: number): any {
           balanceCents: S.Number.pipe(T.Body("balance_cents")),
           billingPeriodEnd: S.String.pipe(T.Body("billing_period_end")),
           billingPeriodStart: S.String.pipe(T.Body("billing_period_start")),
-          enforcement: __S(384, __c24, 0),
+          enforcement: __S(200, __c25, 0),
           evaluatedAt: S.String.pipe(T.Body("evaluated_at")),
           status: S.String,
         }),
       ).annotate({ identifier: "CreateSpendPolicyResponseCurrentState" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2799,12 +2697,12 @@ function __c25(j: number): any {
           productId: S.String.pipe(T.Body("product_id")),
           thresholdCents: S.Number.pipe(T.Body("threshold_cents")),
           version: S.Number,
-          currentState: S.optional(S.NullOr(__S(385, __c24, 1)).pipe(T.Body("current_state"))),
+          currentState: S.optional(S.NullOr(__S(201, __c25, 1)).pipe(T.Body("current_state"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSpendPolicyResponse" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2822,7 +2720,7 @@ function __c26(j: number): any {
       });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2848,7 +2746,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "DeleteSpendPolicyResponse" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2865,13 +2763,13 @@ function __c28(j: number): any {
         S.Struct({
           alreadyPaid: S.optional(S.NullOr(S.Number).pipe(T.Body("already_paid"))),
           badDebtStatus: S.optional(S.NullOr(S.String).pipe(T.Body("bad_debt_status"))),
-          invoices: S.optional(S.NullOr(__S(465, __c29, 1))),
+          invoices: S.optional(S.NullOr(__S(241, __c30, 1))),
           totalDebtAmount: S.optional(S.NullOr(S.Number).pipe(T.Body("total_debt_amount"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetBadDebtResponse" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2894,10 +2792,10 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "GetBadDebtResponseInvoicesItem" });
     case 1:
-      return S.Array(__S(464, __c29, 0));
+      return S.Array(__S(240, __c30, 0));
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2928,7 +2826,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "GetCreditResponse" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2940,7 +2838,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "GetProfileRequest" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2953,12 +2851,12 @@ function __c32(j: number): any {
     case 1:
       return S.Record(S.String, S.Unknown);
     case 2:
-      return S.Array(__S(513, __c32, 1));
+      return S.Array(__S(265, __c33, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
-          components: S.optional(S.NullOr(__S(514, __c32, 2))),
+          components: S.optional(S.NullOr(__S(266, __c33, 2))),
           currency: S.optional(S.NullOr(S.String)),
           publicName: S.optional(S.NullOr(S.String).pipe(T.Body("public_name"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
