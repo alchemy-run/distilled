@@ -98,6 +98,28 @@ export class PushMessageTooLong
     [{ body: { "/code": "PushMessageTooLong" } }],
   ) {}
 
+/** The deployment changed between `startPush` and `finishPush`, for example an environment variable, or a component that another push created. Nothing was committed. Start the push again. */
+export class RaceDetected
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<RaceDetected>()("RaceDetected", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [{ body: { "/code": "RaceDetected" } }],
+  ) {}
+
+/** Another push replaced the schema that this push saved with `startPush`. Nothing was committed. Start the push again. */
+export class SchemaAlreadyOverwritten
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<SchemaAlreadyOverwritten>()("SchemaAlreadyOverwritten", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [{ body: { "/code": "SchemaAlreadyOverwritten" } }],
+  ) {}
+
 /** Where a module runs: the Convex runtime, or Node.js for a `"use node"` module. */
 export type ModuleEnvironment = "isolate" | "node";
 /** One bundled module of a push. */
@@ -541,8 +563,8 @@ export const evaluatePush: API.OperationMethod<
   EvaluatePushError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<EvaluatePushRequest>,
-  output: __S(65, __c4, 1) as any as S.Schema<EvaluatePushResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<EvaluatePushRequest>,
+  output: __S(113, __c7, 1) as any as S.Schema<EvaluatePushResponse>,
   errors: [
     BadAdminKey,
     MalformedAccessToken,
@@ -572,8 +594,8 @@ export const evaluateSchema: API.OperationMethod<
   EvaluateSchemaError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<EvaluateSchemaRequest>,
-  output: __S(136, __c8, 8) as any as S.Schema<EvaluateSchemaResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<EvaluateSchemaRequest>,
+  output: __S(8, __c0, 8) as any as S.Schema<EvaluateSchemaResponse>,
   errors: [BadAdminKey, MalformedAccessToken, OperationNotPermitted, BadJsonBody, InvalidConfig],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexFunctionsProtocol,
@@ -588,6 +610,8 @@ export type FinishPushError =
   | OperationNotPermitted
   | BadJsonBody
   | PushMessageTooLong
+  | SchemaAlreadyOverwritten
+  | RaceDetected
   | ConvexOpError;
 /** Finish a code push Commit the push that `startPush` prepared, in one transaction: modules, schemas, crons, auth providers and components go live together. Call it after `waitForSchema` answers `complete`. The answer says what changed. */
 export const finishPush: API.OperationMethod<
@@ -596,14 +620,16 @@ export const finishPush: API.OperationMethod<
   FinishPushError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<FinishPushRequest>,
-  output: __S(156, __c9, 12) as any as S.Schema<FinishPushResponse>,
+  input: __S(16, __c1, 0) as any as S.Schema<FinishPushRequest>,
+  output: __S(28, __c1, 12) as any as S.Schema<FinishPushResponse>,
   errors: [
     BadAdminKey,
     MalformedAccessToken,
     OperationNotPermitted,
     BadJsonBody,
     PushMessageTooLong,
+    SchemaAlreadyOverwritten,
+    RaceDetected,
   ],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexFunctionsProtocol,
@@ -625,8 +651,8 @@ export const getConfigHashes: API.OperationMethod<
   GetConfigHashesError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<GetConfigHashesRequest>,
-  output: __S(3, __c0, 3) as any as S.Schema<GetConfigHashesResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<GetConfigHashesRequest>,
+  output: __S(51, __c3, 3) as any as S.Schema<GetConfigHashesResponse>,
   errors: [BadAdminKey, MalformedAccessToken, OperationNotPermitted, BadJsonBody],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexFunctionsProtocol,
@@ -648,8 +674,8 @@ export const reportPushCompleted: API.OperationMethod<
   ReportPushCompletedError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21, __c1, 5) as any as S.Schema<ReportPushCompletedRequest>,
-  output: __S(22, __c1, 6) as any as S.Schema<ReportPushCompletedResponse>,
+  input: __S(69, __c4, 5) as any as S.Schema<ReportPushCompletedRequest>,
+  output: __S(70, __c4, 6) as any as S.Schema<ReportPushCompletedResponse>,
   errors: [BadAdminKey, MalformedAccessToken, OperationNotPermitted, BadJsonBody],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexFunctionsProtocol,
@@ -673,8 +699,8 @@ export const startPush: API.OperationMethod<
   StartPushError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<StartPushRequest>,
-  output: __S(163, __c10, 3) as any as S.Schema<StartPushResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<StartPushRequest>,
+  output: __S(35, __c2, 3) as any as S.Schema<StartPushResponse>,
   errors: [
     BadAdminKey,
     MalformedAccessToken,
@@ -703,8 +729,8 @@ export const waitForSchema: API.OperationMethod<
   WaitForSchemaError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<WaitForSchemaRequest>,
-  output: __S(49, __c3, 1) as any as S.Schema<WaitForSchemaResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<WaitForSchemaRequest>,
+  output: __S(97, __c6, 1) as any as S.Schema<WaitForSchemaResponse>,
   errors: [BadAdminKey, MalformedAccessToken, OperationNotPermitted, BadJsonBody],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexFunctionsProtocol,
@@ -720,235 +746,10 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           adminKey: S.String.pipe(T.SensitiveValue({})),
-        }).pipe(T.Http({ method: "POST", uri: "/get_config_hashes", code: 200 })),
-      ).annotate({ identifier: "GetConfigHashesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          path: S.String,
-          hash: S.String,
-          environment: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "ModuleHash" });
-    case 2:
-      return S.Array(__S(1, __c0, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          config: S.Unknown,
-          moduleHashes: __S(2, __c0, 2),
-          udfServerVersion: S.NullOr(S.String),
-          nodeVersion: S.NullOr(S.String),
-          nodeDefaultMemoryMb: S.NullOr(S.Number),
-        }),
-      ).annotate({ identifier: "GetConfigHashesResponse" });
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.String);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          timestampUnixNs: S.String,
-          properties: __S(16, __c1, 0),
-        }),
-      ).annotate({ identifier: "PushSpanEvent" });
-    case 2:
-      return S.Array(__S(17, __c1, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          traceId: S.String,
-          parentId: S.String,
-          spanId: S.String,
-          beginTimeUnixNs: S.String,
-          durationNs: S.String,
-          name: S.String,
-          properties: __S(16, __c1, 0),
-          events: __S(18, __c1, 2),
-        }),
-      ).annotate({ identifier: "PushSpan" });
-    case 4:
-      return S.Array(__S(19, __c1, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          adminKey: S.String.pipe(T.SensitiveValue({})),
-          spans: __S(20, __c1, 4),
-        }).pipe(T.Http({ method: "POST", uri: "/deploy2/report_push_completed", code: 200 })),
-      ).annotate({ identifier: "ReportPushCompletedRequest" });
-    case 6:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "ReportPushCompletedResponse",
-      });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          adminKey: S.String.pipe(T.SensitiveValue({})),
           functions: S.String,
-          appDefinition: __S(84, __c5, 4),
-          componentDefinitions: __S(86, __c5, 6),
-          nodeDependencies: __S(88, __c5, 8),
-          nodeVersion: S.optional(S.NullOr(S.String)),
-          nodeDefaultMemoryMb: S.optional(S.NullOr(S.Number)),
-          dryRun: S.optional(S.Boolean),
-          forCodegen: S.optional(S.Boolean),
-        }).pipe(T.Http({ method: "POST", uri: "/deploy2/start_push", code: 200 })),
-      ).annotate({ identifier: "StartPushRequest" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          adminKey: S.String.pipe(T.SensitiveValue({})),
-          schemaChange: __S(115, __c7, 3),
-          timeoutMs: S.optional(S.NullOr(S.Number)),
-        }).pipe(T.Http({ method: "POST", uri: "/deploy2/wait_for_schema", code: 200 })),
-      ).annotate({ identifier: "WaitForSchemaRequest" });
-    case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "WaitForSchemaResponse",
-      });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          adminKey: S.String.pipe(T.SensitiveValue({})),
-          functions: S.String,
-          appDefinition: __S(84, __c5, 4),
-          componentDefinitions: __S(86, __c5, 6),
-          nodeDependencies: __S(88, __c5, 8),
-          nodeVersion: S.optional(S.NullOr(S.String)),
-          nodeDefaultMemoryMb: S.optional(S.NullOr(S.Number)),
-          dryRun: S.optional(S.Boolean),
-          forCodegen: S.optional(S.Boolean),
-        }).pipe(T.Http({ method: "POST", uri: "/deploy2/evaluate_push", code: 200 })),
-      ).annotate({ identifier: "EvaluatePushRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          schemaChange: __S(115, __c7, 3),
-        }),
-      ).annotate({ identifier: "EvaluatePushResponse" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          path: S.String,
-          source: S.String,
-          sourceMap: S.optional(S.NullOr(S.String)),
-          environment: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "ModuleConfig" });
-    case 1:
-      return S.Array(__S(80, __c5, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          path: S.String,
-          environment: S.optional(S.NullOr(S.String)),
-          sha256: S.String,
-        }),
-      ).annotate({ identifier: "ModuleHashConfig" });
-    case 3:
-      return S.Array(__S(82, __c5, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          definition: S.optional(S.NullOr(__S(80, __c5, 0))),
-          dependencies: __S(96, __c6, 0),
-          schema: S.optional(S.NullOr(__S(80, __c5, 0))),
-          changedModules: __S(81, __c5, 1),
-          unchangedModuleHashes: S.optional(__S(83, __c5, 3)),
-          udfServerVersion: S.String,
-        }),
-      ).annotate({ identifier: "AppDefinitionConfig" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          definitionPath: S.String,
-          definition: __S(80, __c5, 0),
-          dependencies: __S(96, __c6, 0),
-          schema: S.optional(S.NullOr(__S(80, __c5, 0))),
-          functions: __S(81, __c5, 1),
-          udfServerVersion: S.String,
-        }),
-      ).annotate({ identifier: "ComponentDefinitionConfig" });
-    case 6:
-      return S.Array(__S(85, __c5, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          version: S.String,
-        }),
-      ).annotate({ identifier: "NodeDependency" });
-    case 8:
-      return S.Array(__S(87, __c5, 7));
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Unknown);
-    case 1:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            addedIndexes: __S(112, __c7, 0).pipe(T.Body("added_indexes")),
-            removedIndexes: __S(112, __c7, 0).pipe(T.Body("removed_indexes")),
-            enabledIndexes: S.optional(__S(112, __c7, 0).pipe(T.Body("enabled_indexes"))),
-            disabledIndexes: S.optional(__S(112, __c7, 0).pipe(T.Body("disabled_indexes"))),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "IndexDiff" });
-    case 2:
-      return S.Record(S.String, __S(113, __c7, 1));
-    case 3:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            allocatedComponentIds: S.Unknown,
-            schemaIds: S.Unknown,
-            indexDiffs: S.optional(__S(114, __c7, 2)),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "SchemaChange" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          adminKey: S.String.pipe(T.SensitiveValue({})),
-          functions: S.String,
-          appDefinition: __S(84, __c5, 4),
-          componentDefinitions: __S(86, __c5, 6),
-          nodeDependencies: __S(88, __c5, 8),
+          appDefinition: __S(148, __c9, 4),
+          componentDefinitions: __S(150, __c9, 6),
+          nodeDependencies: __S(152, __c9, 8),
           nodeVersion: S.optional(S.NullOr(S.String)),
           nodeDefaultMemoryMb: S.optional(S.NullOr(S.Number)),
           dryRun: S.optional(S.Boolean),
@@ -967,7 +768,7 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "TablePrediction" });
     case 2:
-      return S.Array(__S(129, __c8, 1));
+      return S.Array(__S(1, __c0, 1));
     case 3:
       return S.Array(S.Unknown);
     case 4:
@@ -979,35 +780,35 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "DiscardedStagedValidator" });
     case 5:
-      return S.Array(__S(132, __c8, 4));
+      return S.Array(__S(4, __c0, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           definitionPath: S.String,
           schemaValidation: S.Boolean,
-          tables: __S(130, __c8, 2),
-          indexes: __S(131, __c8, 3),
-          discardedStagedValidators: S.optional(__S(133, __c8, 5)),
+          tables: __S(2, __c0, 2),
+          indexes: __S(3, __c0, 3),
+          discardedStagedValidators: S.optional(__S(5, __c0, 5)),
         }),
       ).annotate({ identifier: "ComponentSchemaPrediction" });
     case 7:
-      return S.Record(S.String, __S(134, __c8, 6));
+      return S.Record(S.String, __S(6, __c0, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          componentSchemaEvaluations: __S(135, __c8, 7),
-          newComponentDefinitions: __S(96, __c6, 0),
+          componentSchemaEvaluations: __S(7, __c0, 7),
+          newComponentDefinitions: __S(128, __c8, 0),
         }),
       ).annotate({ identifier: "EvaluateSchemaResponse" });
   }
 }
-function __c9(j: number): any {
+function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           adminKey: S.String.pipe(T.SensitiveValue({})),
-          startPush: __S(163, __c10, 3),
+          startPush: __S(35, __c2, 3),
           dryRun: S.Boolean,
           message: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/deploy2/finish_push", code: 200 })),
@@ -1017,8 +818,8 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          added: __S(145, __c9, 1),
-          removed: __S(145, __c9, 1),
+          added: __S(17, __c1, 1),
+          removed: __S(17, __c1, 1),
         }),
       ).annotate({ identifier: "AuthDiff" });
     case 3:
@@ -1026,7 +827,7 @@ function __c9(j: number): any {
         S.StructWithRest(S.Struct({}), [S.Record(S.String, S.Unknown)]),
       ).annotate({ identifier: "ComponentDefinitionDiff" });
     case 4:
-      return S.Record(S.String, __S(147, __c9, 3));
+      return S.Record(S.String, __S(19, __c1, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -1036,8 +837,8 @@ function __c9(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          added: __S(96, __c6, 0),
-          removed: __S(96, __c6, 0),
+          added: __S(128, __c8, 0),
+          removed: __S(128, __c8, 0),
         }),
       ).annotate({ identifier: "ModuleDiff" });
     case 7:
@@ -1050,9 +851,9 @@ function __c9(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          added: __S(96, __c6, 0),
-          updated: __S(96, __c6, 0),
-          deleted: __S(96, __c6, 0),
+          added: __S(128, __c8, 0),
+          updated: __S(128, __c8, 0),
+          deleted: __S(128, __c8, 0),
         }),
       ).annotate({ identifier: "CronDiff" });
     case 9:
@@ -1065,27 +866,27 @@ function __c9(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          diffType: __S(149, __c9, 5),
-          moduleDiff: __S(150, __c9, 6),
-          udfConfigDiff: S.NullOr(__S(151, __c9, 7)),
-          cronDiff: __S(152, __c9, 8),
-          indexDiff: __S(113, __c7, 1),
-          schemaDiff: S.NullOr(__S(153, __c9, 9)),
+          diffType: __S(21, __c1, 5),
+          moduleDiff: __S(22, __c1, 6),
+          udfConfigDiff: S.NullOr(__S(23, __c1, 7)),
+          cronDiff: __S(24, __c1, 8),
+          indexDiff: __S(161, __c10, 1),
+          schemaDiff: S.NullOr(__S(25, __c1, 9)),
         }),
       ).annotate({ identifier: "ComponentDiff" });
     case 11:
-      return S.Record(S.String, __S(154, __c9, 10));
+      return S.Record(S.String, __S(26, __c1, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          authDiff: __S(146, __c9, 2),
-          definitionDiffs: __S(148, __c9, 4),
-          componentDiffs: __S(155, __c9, 11),
+          authDiff: __S(18, __c1, 2),
+          definitionDiffs: __S(20, __c1, 4),
+          componentDiffs: __S(27, __c1, 11),
         }),
       ).annotate({ identifier: "FinishPushResponse" });
   }
 }
-function __c10(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.SensitiveValue({})));
@@ -1104,22 +905,247 @@ function __c10(j: number): any {
         ),
       ).annotate({ identifier: "PushAuthProvider" });
     case 2:
-      return S.Array(__S(161, __c10, 1));
+      return S.Array(__S(33, __c2, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            environmentVariables: __S(160, __c10, 0),
+            environmentVariables: __S(32, __c2, 0),
             externalDepsId: S.NullOr(S.String),
             componentDefinitionPackages: S.Unknown,
-            appAuth: __S(162, __c10, 2),
+            appAuth: __S(34, __c2, 2),
             analysis: S.Unknown,
             app: S.Unknown,
-            schemaChange: __S(115, __c7, 3),
+            schemaChange: __S(163, __c10, 3),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "StartPushResponse" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          adminKey: S.String.pipe(T.SensitiveValue({})),
+        }).pipe(T.Http({ method: "POST", uri: "/get_config_hashes", code: 200 })),
+      ).annotate({ identifier: "GetConfigHashesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          path: S.String,
+          hash: S.String,
+          environment: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ModuleHash" });
+    case 2:
+      return S.Array(__S(49, __c3, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          config: S.Unknown,
+          moduleHashes: __S(50, __c3, 2),
+          udfServerVersion: S.NullOr(S.String),
+          nodeVersion: S.NullOr(S.String),
+          nodeDefaultMemoryMb: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "GetConfigHashesResponse" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          timestampUnixNs: S.String,
+          properties: __S(64, __c4, 0),
+        }),
+      ).annotate({ identifier: "PushSpanEvent" });
+    case 2:
+      return S.Array(__S(65, __c4, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          traceId: S.String,
+          parentId: S.String,
+          spanId: S.String,
+          beginTimeUnixNs: S.String,
+          durationNs: S.String,
+          name: S.String,
+          properties: __S(64, __c4, 0),
+          events: __S(66, __c4, 2),
+        }),
+      ).annotate({ identifier: "PushSpan" });
+    case 4:
+      return S.Array(__S(67, __c4, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          adminKey: S.String.pipe(T.SensitiveValue({})),
+          spans: __S(68, __c4, 4),
+        }).pipe(T.Http({ method: "POST", uri: "/deploy2/report_push_completed", code: 200 })),
+      ).annotate({ identifier: "ReportPushCompletedRequest" });
+    case 6:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "ReportPushCompletedResponse",
+      });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          adminKey: S.String.pipe(T.SensitiveValue({})),
+          functions: S.String,
+          appDefinition: __S(148, __c9, 4),
+          componentDefinitions: __S(150, __c9, 6),
+          nodeDependencies: __S(152, __c9, 8),
+          nodeVersion: S.optional(S.NullOr(S.String)),
+          nodeDefaultMemoryMb: S.optional(S.NullOr(S.Number)),
+          dryRun: S.optional(S.Boolean),
+          forCodegen: S.optional(S.Boolean),
+        }).pipe(T.Http({ method: "POST", uri: "/deploy2/start_push", code: 200 })),
+      ).annotate({ identifier: "StartPushRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          adminKey: S.String.pipe(T.SensitiveValue({})),
+          schemaChange: __S(163, __c10, 3),
+          timeoutMs: S.optional(S.NullOr(S.Number)),
+        }).pipe(T.Http({ method: "POST", uri: "/deploy2/wait_for_schema", code: 200 })),
+      ).annotate({ identifier: "WaitForSchemaRequest" });
+    case 1:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "WaitForSchemaResponse",
+      });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          adminKey: S.String.pipe(T.SensitiveValue({})),
+          functions: S.String,
+          appDefinition: __S(148, __c9, 4),
+          componentDefinitions: __S(150, __c9, 6),
+          nodeDependencies: __S(152, __c9, 8),
+          nodeVersion: S.optional(S.NullOr(S.String)),
+          nodeDefaultMemoryMb: S.optional(S.NullOr(S.Number)),
+          dryRun: S.optional(S.Boolean),
+          forCodegen: S.optional(S.Boolean),
+        }).pipe(T.Http({ method: "POST", uri: "/deploy2/evaluate_push", code: 200 })),
+      ).annotate({ identifier: "EvaluatePushRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          schemaChange: __S(163, __c10, 3),
+        }),
+      ).annotate({ identifier: "EvaluatePushResponse" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          path: S.String,
+          source: S.String,
+          sourceMap: S.optional(S.NullOr(S.String)),
+          environment: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ModuleConfig" });
+    case 1:
+      return S.Array(__S(144, __c9, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          path: S.String,
+          environment: S.optional(S.NullOr(S.String)),
+          sha256: S.String,
+        }),
+      ).annotate({ identifier: "ModuleHashConfig" });
+    case 3:
+      return S.Array(__S(146, __c9, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          definition: S.optional(S.NullOr(__S(144, __c9, 0))),
+          dependencies: __S(128, __c8, 0),
+          schema: S.optional(S.NullOr(__S(144, __c9, 0))),
+          changedModules: __S(145, __c9, 1),
+          unchangedModuleHashes: S.optional(__S(147, __c9, 3)),
+          udfServerVersion: S.String,
+        }),
+      ).annotate({ identifier: "AppDefinitionConfig" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          definitionPath: S.String,
+          definition: __S(144, __c9, 0),
+          dependencies: __S(128, __c8, 0),
+          schema: S.optional(S.NullOr(__S(144, __c9, 0))),
+          functions: __S(145, __c9, 1),
+          udfServerVersion: S.String,
+        }),
+      ).annotate({ identifier: "ComponentDefinitionConfig" });
+    case 6:
+      return S.Array(__S(149, __c9, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          version: S.String,
+        }),
+      ).annotate({ identifier: "NodeDependency" });
+    case 8:
+      return S.Array(__S(151, __c9, 7));
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Unknown);
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            addedIndexes: __S(160, __c10, 0).pipe(T.Body("added_indexes")),
+            removedIndexes: __S(160, __c10, 0).pipe(T.Body("removed_indexes")),
+            enabledIndexes: S.optional(__S(160, __c10, 0).pipe(T.Body("enabled_indexes"))),
+            disabledIndexes: S.optional(__S(160, __c10, 0).pipe(T.Body("disabled_indexes"))),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "IndexDiff" });
+    case 2:
+      return S.Record(S.String, __S(161, __c10, 1));
+    case 3:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            allocatedComponentIds: S.Unknown,
+            schemaIds: S.Unknown,
+            indexDiffs: S.optional(__S(162, __c10, 2)),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "SchemaChange" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

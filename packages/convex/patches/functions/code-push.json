@@ -1,5 +1,5 @@
 {
-  "description": "Add the code-push routes that `npx convex deploy` uses: POST /deploy2/start_push, /deploy2/wait_for_schema, /deploy2/finish_push and /deploy2/report_push_completed. They are not in any OpenAPI document of the deployment. Convex has no stability promise for them, so the operations are marked unstable. Shapes are from the official CLI, convex 1.48.0 (src/cli/lib/deployApi/ and src/cli/lib/deploy2.ts), and from the handlers in get-convex/convex-backend crates/local_backend/src/deploy_config2.rs at b8d4a0e. The routes live under <deployment url>/api and read no Authorization header: the handlers check only `adminKey` in the JSON body (a deploy key or an admin key), so it is a sensitive input member. `finish_push` takes the whole `start_push` answer back as `startPush`, and `wait_for_schema` takes its `schemaChange`. That answer has more keys than the CLI's schemas list (`app.httpPrefix`, `analysis.*.definition.init`, package hashes), so the parts a caller only passes on are documents, and the structures on the way (`StartPushResponse`, `SchemaChange`, `IndexDiff`, `PushAuthProvider`) are open. `environmentVariables` in that answer holds one opaque string for each environment variable of the deployment: its value on backends before the change to commit time stamps (deploy_config2.rs, `parse_env_var_commit_timestamps`), so the strings are sensitive. An auth provider in `appAuth` of that answer and in `authDiff` of the finish_push answer can hold a value that auth.config.ts read from the environment; the CLI scrubs these before it prints (`redactEnvironmentVariableValues` in deployApi/startPush.ts), so the provider's strings (crates/common/src/auth.rs, `SerializedAuthInfo`) and the `authDiff` entries are sensitive too. `analysis` and `app` stay plain documents. A member is required and nullable where the Rust type is an `Option` that is always written and the CLI's schema is `z.nullable`: `externalDepsId`, `tableName` of a failed schema status, `udfConfigDiff`, `schemaDiff` and its `previous_schema` and `next_schema`, and in the get_config_hashes answer `udfServerVersion`, `nodeVersion`, `nodeDefaultMemoryMb` and a module's `environment`. A member is optional where the CLI's schema says that an older backend leaves it out (`indexDiffs`, `enabled_indexes`, `disabled_indexes`, `discardedStagedValidators`, `canSkipAfterStagedValidation`) or where the backend skips it (`staged`). In the request, `nodeVersion`, `nodeDefaultMemoryMb`, `sourceMap` and a module's `environment` are `Option`s in crates/application/src/deploy_config.rs (`StartPushRequest`, `ModuleJson`, `ModuleHashJson`); the deployment takes a missing `environment` from the module path. A span of report_push_completed is from src/cli/lib/tracing.ts and `SerializedCompletedSpan`. Observed on convex-local-backend precompiled-2026-11-21, 2026-12-08: a push of an app with a schema, an index and components runs through all four calls and its functions answer; `report_push_completed` accepts a span with an event and answers `null`; every required member above is in the answers, but for `tableName` (no failed status was seen); 401 BadAdminKey for a wrong key on all four routes; 400 BadJsonBody for a missing or malformed field on all four routes; start_push answers 400 InvalidConfig for `nodeVersion: \"12\"` and 400 AuthConfigMissingEnvironmentVariable when auth.config.ts reads a variable that is not set; finish_push answers 400 PushMessageTooLong for a message over 1024 bytes. The checks the CLI runs before a push are here too: POST /deploy2/evaluate_push and /deploy2/evaluate_schema take the start_push request and commit nothing (evaluate_push uploads the packages and analyzes the modules, then works out the schema change and does not save it; evaluate_schema evaluates only the schema modules and uploads nothing), and POST /get_config_hashes lists the hashes of the app's deployed modules, for `unchangedModuleHashes`. Their shapes are from src/cli/lib/deployApi/evaluateSchema.ts and crates/local_backend/src/deploy_config.rs. Observed on the same backend, 2026-12-08: all three answer, before and after a push, for apps with database, search and vector indexes and with components; a second push that names every app module by its hash changes no module; 401 BadAdminKey and 400 BadJsonBody on all three; 400 InvalidConfig on both evaluate routes; 400 AuthConfigMissingEnvironmentVariable on evaluate_push, while evaluate_schema answers 200 for the same request. The staged validator shapes are from the CLI and the backend source only: no observed answer held one. Observed on a Convex cloud deployment, 2026-12-09, with a deploy key in `adminKey` and no Authorization header: the four push calls take a plain JSON body, and pushes of an app with a schema, of an app with 4 component instances on 3 levels and of an app with a Node action and an external package ran and their functions answered; evaluate_push, evaluate_schema and get_config_hashes answered; start_push accepted a plain JSON body of 60,421,746 bytes. The cloud does not answer BadAdminKey, which is the local backend's answer: a wrong key (a malformed string, a key of an unknown deployment, a wrong or changed secret) answers 401 MalformedAccessToken, seen on wait_for_schema and get_config_hashes, and a valid deploy key without the action `deployment:deploy` answers 403 OperationNotPermitted, seen on start_push, evaluate_push, get_config_hashes and report_push_completed. All seven handlers check the key in the same way, so all seven operations list both. The typed errors are the observed ones and not a full list: the backend source has more codes, for example RaceDetected, ConcurrentPush, MissingEnvironmentVariables and InitFailed. The CLI sends start_push, the two evaluate calls and finish_push compressed with Brotli; the client sends plain JSON, which both backends accepted.",
+  "description": "Add the code-push routes that `npx convex deploy` uses: POST /deploy2/start_push, /deploy2/wait_for_schema, /deploy2/finish_push and /deploy2/report_push_completed. They are not in any OpenAPI document of the deployment. Convex has no stability promise for them, so the operations are marked unstable. Shapes are from the official CLI, convex 1.48.0 (src/cli/lib/deployApi/ and src/cli/lib/deploy2.ts), and from the handlers in get-convex/convex-backend crates/local_backend/src/deploy_config2.rs at b8d4a0e. The routes live under <deployment url>/api and read no Authorization header: the handlers check only `adminKey` in the JSON body (a deploy key or an admin key), so it is a sensitive input member. `finish_push` takes the whole `start_push` answer back as `startPush`, and `wait_for_schema` takes its `schemaChange`. That answer has more keys than the CLI's schemas list (`app.httpPrefix`, `analysis.*.definition.init`, package hashes), so the parts a caller only passes on are documents, and the structures on the way (`StartPushResponse`, `SchemaChange`, `IndexDiff`, `PushAuthProvider`) are open. `environmentVariables` in that answer holds one opaque string for each environment variable of the deployment: its value on backends before the change to commit time stamps (deploy_config2.rs, `parse_env_var_commit_timestamps`), so the strings are sensitive. An auth provider in `appAuth` of that answer and in `authDiff` of the finish_push answer can hold a value that auth.config.ts read from the environment; the CLI scrubs these before it prints (`redactEnvironmentVariableValues` in deployApi/startPush.ts), so the provider's strings (crates/common/src/auth.rs, `SerializedAuthInfo`) and the `authDiff` entries are sensitive too. `analysis` and `app` stay plain documents. A member is required and nullable where the Rust type is an `Option` that is always written and the CLI's schema is `z.nullable`: `externalDepsId`, `tableName` of a failed schema status, `udfConfigDiff`, `schemaDiff` and its `previous_schema` and `next_schema`, and in the get_config_hashes answer `udfServerVersion`, `nodeVersion`, `nodeDefaultMemoryMb` and a module's `environment`. A member is optional where the CLI's schema says that an older backend leaves it out (`indexDiffs`, `enabled_indexes`, `disabled_indexes`, `discardedStagedValidators`, `canSkipAfterStagedValidation`) or where the backend skips it (`staged`). In the request, `nodeVersion`, `nodeDefaultMemoryMb`, `sourceMap` and a module's `environment` are `Option`s in crates/application/src/deploy_config.rs (`StartPushRequest`, `ModuleJson`, `ModuleHashJson`); the deployment takes a missing `environment` from the module path. A span of report_push_completed is from src/cli/lib/tracing.ts and `SerializedCompletedSpan`. Observed on convex-local-backend precompiled-2026-11-21, 2026-12-08: a push of an app with a schema, an index and components runs through all four calls and its functions answer; `report_push_completed` accepts a span with an event and answers `null`; every required member above is in the answers, but for `tableName` (no failed status was seen); 401 BadAdminKey for a wrong key on all four routes; 400 BadJsonBody for a missing or malformed field on all four routes; start_push answers 400 InvalidConfig for `nodeVersion: \"12\"` and 400 AuthConfigMissingEnvironmentVariable when auth.config.ts reads a variable that is not set; finish_push answers 400 PushMessageTooLong for a message over 1024 bytes. The checks the CLI runs before a push are here too: POST /deploy2/evaluate_push and /deploy2/evaluate_schema take the start_push request and commit nothing (evaluate_push uploads the packages and analyzes the modules, then works out the schema change and does not save it; evaluate_schema evaluates only the schema modules and uploads nothing), and POST /get_config_hashes lists the hashes of the app's deployed modules, for `unchangedModuleHashes`. Their shapes are from src/cli/lib/deployApi/evaluateSchema.ts and crates/local_backend/src/deploy_config.rs. Observed on the same backend, 2026-12-08: all three answer, before and after a push, for apps with database, search and vector indexes and with components; a second push that names every app module by its hash changes no module; 401 BadAdminKey and 400 BadJsonBody on all three; 400 InvalidConfig on both evaluate routes; 400 AuthConfigMissingEnvironmentVariable on evaluate_push, while evaluate_schema answers 200 for the same request. The staged validator shapes are from the CLI and the backend source only: no observed answer held one. Observed on a Convex cloud deployment, 2026-12-09, with a deploy key in `adminKey` and no Authorization header: the four push calls take a plain JSON body, and pushes of an app with a schema, of an app with 4 component instances on 3 levels and of an app with a Node action and an external package ran and their functions answered; evaluate_push, evaluate_schema and get_config_hashes answered; start_push accepted a plain JSON body of 60,421,746 bytes. The cloud does not answer BadAdminKey, which is the local backend's answer: a wrong key (a malformed string, a key of an unknown deployment, a wrong or changed secret) answers 401 MalformedAccessToken, seen on wait_for_schema and get_config_hashes, and a valid deploy key without the action `deployment:deploy` answers 403 OperationNotPermitted, seen on start_push, evaluate_push, get_config_hashes and report_push_completed. All seven handlers check the key in the same way, so all seven operations list both. Observed on convex-local-backend precompiled-2026-11-21, 2026-12-09, with two pushes of different apps at the same time: when a second start_push replaces the pending schema, the first push's wait_for_schema answers 200 `raceDetected` and its finish_push answers 400 SchemaAlreadyOverwritten (\"Schema has already been overwritten.\"), also when the second push finished first; when an environment variable changes between start_push and finish_push, finish_push answers 400 RaceDetected (\"Environment variables have changed during push\"), and when another push is the first push of a new deployment and finishes in between, it answers 400 RaceDetected (\"Component  was created by a concurrent push\"). The typed errors are the observed ones and not a full list: the backend source has more codes, for example ConcurrentPush, MissingEnvironmentVariables and InitFailed. The CLI sends start_push, the two evaluate calls and finish_push compressed with Brotli; the client sends plain JSON, which both backends accepted.",
   "patches": [
     {
       "op": "add",
@@ -156,6 +156,54 @@
             {
               "body": {
                 "/code": "PushMessageTooLong"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#SchemaAlreadyOverwritten",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "Another push replaced the schema that this push saved with `startPush`. Nothing was committed. Start the push again.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "SchemaAlreadyOverwritten"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#RaceDetected",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The deployment changed between `startPush` and `finishPush`, for example an environment variable, or a component that another push created. Nothing was committed. Start the push again.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "RaceDetected"
               }
             }
           ]
@@ -1616,6 +1664,12 @@
           },
           {
             "target": "com.convex.functions#PushMessageTooLong"
+          },
+          {
+            "target": "com.convex.functions#SchemaAlreadyOverwritten"
+          },
+          {
+            "target": "com.convex.functions#RaceDetected"
           }
         ],
         "traits": {

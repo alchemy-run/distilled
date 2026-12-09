@@ -141,8 +141,11 @@ validate and backfill. `getConfigHashes` lists the hashes of the deployed
 modules, so a push can name the unchanged ones in `unchangedModuleHashes`.
 
 The typed errors are the ones that were observed, not a full list: the backend
-has more codes, such as `RaceDetected`, `ConcurrentPush`,
-`MissingEnvironmentVariables` and `InitFailed`. For the key, Convex cloud
+has more codes, such as `ConcurrentPush`, `MissingEnvironmentVariables` and
+`InitFailed`. When another push or a variable change comes between `startPush`
+and `finishPush`, `waitForSchema` answers `raceDetected` or `finishPush` fails
+with `SchemaAlreadyOverwritten` or `RaceDetected`. Nothing was committed, so
+start the push again. For the key, Convex cloud
 answered `MalformedAccessToken` to a wrong key on `wait_for_schema` and
 `get_config_hashes`, and `OperationNotPermitted` to a key without
 `deployment:deploy` on `start_push`, `evaluate_push`, `get_config_hashes` and
