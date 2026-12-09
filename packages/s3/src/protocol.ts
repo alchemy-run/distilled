@@ -381,9 +381,11 @@ const toHttpRequest = (
       // Handle arrays as repeated query parameters (e.g., tagKeys=A&tagKeys=B)
       if (Array.isArray(v)) {
         return v.map((item) =>
+          // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `encodeURIComponent` throws on one kind of text only: a string that holds half of an emoji (a "lone surrogate", such as "\ud83d"). The loop above refused such a name or value
           item ? `${encodeURIComponent(k)}=${encodeURIComponent(item)}` : encodeURIComponent(k),
         );
       }
+      // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `encodeURIComponent` throws on one kind of text only: a string that holds half of an emoji (a "lone surrogate", such as "\ud83d"). The loop above refused such a name or value
       return v ? `${encodeURIComponent(k)}=${encodeURIComponent(v)}` : encodeURIComponent(k);
     })
     .join("&");
@@ -407,17 +409,7 @@ const toHttpRequest = (
     );
   }
 
-  if (sigv2) {
-    // The SigV2 signer parses this URL synchronously; fail an unparseable
-    // one (e.g. a malformed custom endpoint) as SigV4 does.
-    const url = `${endpoint}${fullPath}`;
-    try {
-      void new URL(url);
-    } catch (cause) {
-      return Effect.fail(new SigV4.InvalidSigningUrl({ url, cause }));
-    }
-    return sigv2.sign(resolvedRequest, endpoint, fullPath, credentials);
-  }
+  if (sigv2) return sigv2.sign(resolvedRequest, endpoint, fullPath, credentials);
 
   // For streaming bodies, we can't compute a hash
   // so we use UNSIGNED-PAYLOAD and don't pass the body to the signer

@@ -103,6 +103,7 @@ const REFRESH_WINDOW_MS = 60_000;
 /** For an access token whose `exp` can't be read. */
 const FALLBACK_LIFETIME_MS = 5 * 60_000;
 
+// oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `Option.liftThrowable` catches what `JSON.parse` throws and gives `None`
 const parseJson = /*@__PURE__*/ Option.liftThrowable((text: string): unknown => JSON.parse(text));
 
 /** The `exp` claim of a JWT, in epoch milliseconds; `undefined` when it can't be read. */

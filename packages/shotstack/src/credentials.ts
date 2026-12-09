@@ -58,7 +58,7 @@ export const check = (config: {
     return Effect.fail(
       new ConfigError({
         key: "SHOTSTACK_STAGE",
-        message: `Invalid Shotstack stage ${JSON.stringify(config.stage)}: expected "v1" or "stage"`,
+        message: `Invalid Shotstack stage ${JSON.stringify(String(config.stage))}: expected "v1" or "stage"`,
       }),
     );
   }

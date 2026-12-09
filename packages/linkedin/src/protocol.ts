@@ -90,7 +90,7 @@ const linkedInError = (body: unknown): { code?: string | number; message?: strin
  * the syntax (`(`, `)`, `,`, `:`, `'`) escaped too.
  */
 const encodeScalar = (value: string): string =>
-  encodeURIComponent(value).replace(
+  encodeURIComponent(value.toWellFormed()).replace(
     /[!'()*]/g,
     (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`,
   );
@@ -133,7 +133,7 @@ const restliPath = (url: string, input: unknown, inputAst: AST.AST): string => {
   for (const key of labelMembersOf(inputAst)) {
     const value = unwrapRedactedDeep(input[key]);
     if (typeof value !== "string" && typeof value !== "number") continue;
-    const written = encodeURIComponent(String(value));
+    const written = encodeURIComponent(String(value).toWellFormed());
     const restli = encodeScalar(String(value));
     if (written !== restli) path = path.replace(written, restli);
   }

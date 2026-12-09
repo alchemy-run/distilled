@@ -74,7 +74,7 @@ import {
   elementText,
   escapeXml,
   parseXml,
-  parseXmlSync,
+  parseXmlOrThrow,
   readXml,
   readXmlMap,
   unwrapArrayValue,
@@ -299,7 +299,8 @@ export const restXmlProtocol: ProtocolImpl = (operation: Operation): ProtocolHan
           const text = new TextDecoder().decode(payload);
           if (!text) return {};
           try {
-            return parseXmlSync(text);
+            // oxlint-disable-next-line distilled/or-throw -- a plain try: Effect.try would add an Effect step to every event of a stream
+            return parseXmlOrThrow(text);
           } catch {
             // Not XML: the event carries the text as is.
             return { payload: text };

@@ -131,7 +131,8 @@ const envelopeErrorMessage = (
   // `errors` entries that carry no message: keep their other fields.
   const detail =
     rawErrors.length > 0
-      ? JSON.stringify(rawErrors)
+      ? // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `rawErrors` is part of the response's JSON, which is not checked. `JSON.stringify` throws `RangeError` on a value nested thousands of levels deep, and the defect boundary then fails the call with `SdkError`
+        JSON.stringify(rawErrors)
       : Array.isArray(json.errors) || text.trim().length === 0
         ? ""
         : text;

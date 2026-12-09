@@ -176,7 +176,9 @@ const upload = (
     const creds: Checked<Config> = yield* Effect.flatten(Credentials);
     const http = yield* HttpClient.HttpClient;
     const base = (source.baseUrl ?? DEFAULT_RUPLOAD_BASE_URL).replace(/\/+$/, "");
-    const url = `${base}/${path}/${encodeURIComponent(creds.apiVersion)}/${encodeURIComponent(id)}`;
+    // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `encodeURIComponent` throws on one kind of text only: a string that holds half of an emoji (a "lone surrogate", such as "\ud83d"). `check` (./credentials.ts) refused such a version when the layer was built
+    const version = encodeURIComponent(creds.apiVersion);
+    const url = `${base}/${path}/${version}/${encodeURIComponent(id.toWellFormed())}`;
     const headers: Record<string, string> = {
       Authorization: `OAuth ${Redacted.value(creds.accessToken)}`,
       Accept: "application/json",

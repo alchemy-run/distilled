@@ -214,7 +214,7 @@ export const makeAuthService = () =>
           return yield* new InvalidSSOProfile({
             profile: profileName,
             missingFields: [],
-            message: `Profile ${profileName} sets sso_region = ${JSON.stringify(profile.sso_region)}, which is not a region: it must be one DNS label, such as "us-east-1".`,
+            message: `Profile ${profileName} sets sso_region = ${JSON.stringify(String(profile.sso_region))}, which is not a region: it must be one DNS label, such as "us-east-1".`,
           });
         }
         // Every field in `ssoFields` was just checked to be present.
@@ -332,8 +332,14 @@ export const makeAuthService = () =>
         refreshToken: newRefreshToken ?? refreshToken,
       };
       // Other processes (the AWS CLI, other SDKs) read the same file. A
-      // failed write still leaves this process with a valid token.
-      yield* writePrivateFile(ssoTokenFilepath, JSON.stringify(updated, null, 2)).pipe(
+      // failed write still leaves this process with a valid token. So does a
+      // token JSON cannot write: the cache file and the response are not
+      // checked member by member, and one can hold a value nested too deep.
+      yield* Effect.try({
+        try: () => JSON.stringify(updated, null, 2),
+        catch: (cause) => cause,
+      }).pipe(
+        Effect.flatMap((text) => writePrivateFile(ssoTokenFilepath, text)),
         Effect.ignore,
       );
       return accessToken;
@@ -475,6 +481,7 @@ export const makeAuthService = () =>
           : ssoToken.accessToken;
 
         const response = yield* client.get(
+          // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `encodeURIComponent` throws on one kind of text only: a string that holds half of an emoji (a "lone surrogate", such as "\ud83d"). The account id and the role name come from the AWS config file, and text read from a file as UTF-8 never holds one: bytes that are no character are read as the replacement character U+FFFD
           `https://portal.sso.${profile.sso_region}.${dnsSuffix(profile.sso_region!)}/federation/credentials?account_id=${encodeURIComponent(profile.sso_account_id!)}&role_name=${encodeURIComponent(profile.sso_role_name!)}`,
           {
             headers: {
@@ -513,17 +520,29 @@ export const makeAuthService = () =>
         }
         const credentials = body.roleCredentials;
 
-        yield* writePrivateFile(
-          cachedCredsFilePath,
-          JSON.stringify({
-            accessKeyId: credentials.accessKeyId,
-            secretAccessKey: credentials.secretAccessKey,
-            sessionToken: credentials.sessionToken,
-            expiry: credentials.expiration,
-            sso_account_id,
-            sso_role_name,
-          } satisfies CachedSsoRoleCredentials),
-        );
+        // The response's fields are not checked. A corrupted one can hold a
+        // value JSON cannot write (one nested too deep), which is no
+        // credential either.
+        const cached = yield* Effect.try({
+          try: () =>
+            JSON.stringify({
+              accessKeyId: credentials.accessKeyId,
+              secretAccessKey: credentials.secretAccessKey,
+              sessionToken: credentials.sessionToken,
+              expiry: credentials.expiration,
+              sso_account_id,
+              sso_role_name,
+            } satisfies CachedSsoRoleCredentials),
+          catch: () =>
+            new SsoPortalError({
+              message: `AWS SSO portal returned malformed roleCredentials for profile=${profileName} (account=${sso_account_id} role=${sso_role_name}, status=${response.status}).`,
+              profile: profileName,
+              account_id: sso_account_id,
+              role_name: sso_role_name,
+              status: response.status,
+            }),
+        });
+        yield* writePrivateFile(cachedCredsFilePath, cached);
 
         return {
           accessKeyId: Redacted.make(credentials.accessKeyId),
