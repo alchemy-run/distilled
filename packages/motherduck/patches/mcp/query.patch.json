@@ -1,0 +1,120 @@
+{
+  "description": "query and query_rw report a SQL failure as a failed tool whose structured result is `{ errorType, success: false, error }`, with DuckDB's error class as `errorType` (`ParserError`, `CatalogError`, `BinderError`, `ConstraintError`, ...). Observed live on 2026-12-10. QueryFailed matches that body, so an argument the server rejects before running anything (plain text, no structured result) stays a BadRequest. Two causes get their own class: `TimeoutError` (`Query execution timed out after 55 seconds`) and, on query, `ForbiddenQueryError` (`Query is not read-only`).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#QueryTimedOut",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The query ran longer than the server's 55 seconds and was stopped.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/errorType": "TimeoutError",
+                "/success": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#Query/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.motherduck.mcp#QueryTimedOut"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#QueryRw/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.motherduck.mcp#QueryTimedOut"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#QueryNotReadOnly",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The statement writes; `query` runs read-only SQL. Use `queryRw`.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/errorType": "ForbiddenQueryError",
+                "/success": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#Query/errors/-",
+      "value": {
+        "target": "com.motherduck.mcp#QueryNotReadOnly"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#QueryFailed",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "DuckDB rejected or failed the SQL. `message` is its error text; the body's `errorType` is its error class.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/success": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#Query/errors/-",
+      "value": {
+        "target": "com.motherduck.mcp#QueryFailed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#QueryRw/errors/-",
+      "value": {
+        "target": "com.motherduck.mcp#QueryFailed"
+      }
+    }
+  ]
+}

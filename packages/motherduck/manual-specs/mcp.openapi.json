@@ -1,0 +1,2695 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "MotherDuck MCP tools",
+    "version": "1.0.0",
+    "description": "The tools of MotherDuck's remote MCP server (https://api.motherduck.com/mcp), one operation per tool, transcribed from its `tools/list`. The server publishes input schemas only, so the result schemas here are written from observed results (probed live on 2026-12-10). `POST /tools/<name>` is this document's own addressing: McpProtocol sends each operation as a JSON-RPC `tools/call`."
+  },
+  "paths": {
+    "/tools/get_connection_info": {
+      "post": {
+        "operationId": "getConnectionInfo",
+        "summary": "The user and organization the token signs in to.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool's structured result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "user": {
+                      "$ref": "#/components/schemas/ConnectionUser"
+                    },
+                    "organization": {
+                      "$ref": "#/components/schemas/ConnectionOrganization"
+                    }
+                  },
+                  "required": ["user"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/list_databases": {
+      "post": {
+        "operationId": "listDatabases",
+        "summary": "Databases the caller can reach.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "keywords": {
+                    "description": "Optional keywords to filter databases by name (case-insensitive, any word can match)",
+                    "type": "string"
+                  },
+                  "limit": {
+                    "description": "Max results to return (default: 100)",
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool's structured result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "databases": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Database"
+                      }
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "totalCount": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": ["databases"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/list_shares": {
+      "post": {
+        "operationId": "listShares",
+        "summary": "Database shares shared with the caller.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "keywords": {
+                    "description": "Optional keywords to filter shares by name (case-insensitive, any word can match)",
+                    "type": "string"
+                  },
+                  "limit": {
+                    "description": "Max results to return (default: 100)",
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool's structured result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "shares": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true
+                      }
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "totalCount": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": ["shares"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/query": {
+      "post": {
+        "operationId": "query",
+        "summary": "Run a read-only DuckDB query. At most 2,000 rows and 50 KB of rows come back (`truncated`), and a query is stopped after 55 seconds.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "database": {
+                    "type": "string",
+                    "description": "Database name to query"
+                  },
+                  "sql": {
+                    "type": "string",
+                    "description": "SQL query to execute"
+                  }
+                },
+                "required": ["database", "sql"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool's structured result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/query_rw": {
+      "post": {
+        "operationId": "queryRw",
+        "summary": "Run DuckDB SQL that may write: several `;`-separated statements run in order and the last one's rows come back. The limits of `query` apply.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "database": {
+                    "description": "Database context for the query. Required for table-level operations (DML/DDL). May be omitted for account-level operations (CREATE/DROP DATABASE, ATTACH/DETACH, CREATE SECRET, etc.).",
+                    "type": "string"
+                  },
+                  "sql": {
+                    "type": "string",
+                    "description": "SQL query to execute"
+                  }
+                },
+                "required": ["sql"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool's structured result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/save_dive": {
+      "post": {
+        "operationId": "createDive",
+        "summary": "Create a Dive. Titles are not unique: the same title twice makes two Dives.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "description": "The title of the dive"
+                  },
+                  "description": {
+                    "description": "A brief description of the dive",
+                    "type": "string"
+                  },
+                  "content": {
+                    "type": "string",
+                    "description": "The JSX/React component code for the dive"
+                  }
+                },
+                "required": ["title", "content"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool's structured result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "dive": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": ["id"]
+                    },
+                    "dive_app_url": {
+                      "type": "string"
+                    },
+                    "next_steps": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": ["dive"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/update_dive": {
+      "post": {
+        "operationId": "updateDive",
+        "summary": "Change a Dive's title, description or content. An omitted field keeps its value; new content makes a new version.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "The unique identifier (UUID) of the dive to update"
+                  },
+                  "title": {
+                    "description": "New title for the dive",
+                    "type": "string"
+                  },
+                  "description": {
+                    "description": "New description for the dive",
+                    "type": "string"
+                  },
+                  "content": {
+                    "description": "New JSX/React component code",
+                    "type": "string"
+                  }
+                },
+                "required": ["id"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool's structured result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiveMutation"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/edit_dive_content": {
+      "post": {
+        "operationId": "editDiveContent",
+        "summary": "Apply text replacements to a Dive's content and save it as a new version.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "The unique identifier (UUID) of the dive to edit"
+                  },
+                  "edits": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "old_string": {
+                          "type": "string",
+                          "description": "The exact text to find and replace (must be unique in the content unless replace_all is true)"
+                        },
+                        "new_string": {
+                          "type": "string",
+                          "description": "The replacement text (must be different from old_string)"
+                        },
+                        "replace_all": {
+                          "default": false,
+                          "description": "If true, replace all occurrences of old_string. Default: false",
+                          "type": "boolean"
+                        }
+                      },
+                      "required": ["old_string", "new_string"]
+                    },
+                    "description": "List of edits to apply in sequence. Each edit has old_string, new_string, and optional replace_all."
+                  }
+                },
+                "required": ["id", "edits"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool's structured result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "dive": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": ["id"]
+                    },
+                    "dive_app_url": {
+                      "type": "string"
+                    },
+                    "next_steps": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "edits_applied": {
+                      "type": "integer"
+                    },
+                    "total_replacements": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": ["dive"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/read_dive": {
+      "post": {
+        "operationId": "readDive",
+        "summary": "One Dive with its component source. A source over 100,000 characters comes back as a prefix: read on with `content_offset` set to the read window's `next_content_offset` until `truncated` is false.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "The unique identifier of the dive to read"
+                  },
+                  "version": {
+                    "description": "Optional version number to retrieve (1-indexed). If not specified, returns the latest version.",
+                    "type": "integer"
+                  },
+                  "content_offset": {
+                    "description": "Optional 0-indexed character offset into the content. Use next_content_offset from a truncated response to continue through very long or generated lines.",
+                    "type": "integer"
+                  },
+                  "content_limit": {
+                    "description": "Optional maximum number of content characters to return in this call. Values above the server-defined maximum are clamped to that maximum. Default and line-range reads stop at a complete line when possible; exceptionally long lines may be partial.",
+                    "type": "integer"
+                  },
+                  "start_line": {
+                    "description": "Optional 1-indexed first content line to return. Use with end_line to read a focused range after a truncated response.",
+                    "type": "integer"
+                  },
+                  "end_line": {
+                    "description": "Optional 1-indexed last content line to return (inclusive). Requires start_line.",
+                    "type": "integer"
+                  },
+                  "search": {
+                    "description": "Optional case-insensitive literal text to search for in the content. Returns matching lines with line numbers; cannot be combined with content_offset, start_line, or end_line.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1000
+                  }
+                },
+                "required": ["id"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool's structured result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "dive": {
+                      "$ref": "#/components/schemas/DiveDetail"
+                    },
+                    "access": {
+                      "$ref": "#/components/schemas/DiveAccess",
+                      "nullable": true
+                    }
+                  },
+                  "required": ["dive"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/list_dives": {
+      "post": {
+        "operationId": "listDives",
+        "summary": "Dives the caller owns, or can see with `include_org_shares`.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "keywords": {
+                    "description": "Optional keywords to filter dives by title or description (case-insensitive, all words must match)",
+                    "type": "string"
+                  },
+                  "limit": {
+                    "description": "Max results to return (default: 100)",
+                    "type": "integer"
+                  },
+                  "include_org_shares": {
+                    "description": "Include Dives shared with you, by the organization, a role or directly. Defaults to false.",
+                    "type": "boolean"
+                  },
+                  "include_archived": {
+                    "description": "Include archived Dives in the results. Defaults to false. Archived Dives remain readable via read_dive by id.",
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool's structured result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "dives": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Dive"
+                      }
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "totalCount": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": ["dives"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/delete_dive": {
+      "post": {
+        "operationId": "deleteDive",
+        "summary": "Delete a Dive for good.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "The unique identifier of the dive to delete"
+                  }
+                },
+                "required": ["id"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool's structured result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/share_dive_data": {
+      "post": {
+        "operationId": "shareDiveData",
+        "summary": "Share the databases a Dive reads with the people who can open it.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "diveId": {
+                    "type": "string",
+                    "description": "The unique identifier (UUID) of the dive"
+                  },
+                  "grantees": {
+                    "description": "Who to share the data with. Defaults to whoever the dive is granted to. The organization already includes every user and role, so with it the data gets an organization share. An unknown name fails the grant.",
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/Grantee"
+                    }
+                  }
+                },
+                "required": ["diveId"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool's structured result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "shares": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true
+                      }
+                    },
+                    "requiredDatabases": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true
+                      }
+                    },
+                    "dive": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "version": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/create_flight": {
+      "post": {
+        "operationId": "createFlight",
+        "summary": "Create a Flight. Names are unique per owner.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Flight name (used in UI and logs)"
+                  },
+                  "source_code": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Python source for the flight entrypoint (a single-file script with a top-level `def main(): ...`)"
+                  },
+                  "requirements_txt": {
+                    "description": "Optional `requirements.txt` contents for pip install (one pinned package per line).",
+                    "type": "string"
+                  },
+                  "access_token_name": {
+                    "description": "Optional name of a MotherDuck access token label to use at runtime. Omit to use the default MotherDuck Flights access token. Run `SELECT * FROM md_access_tokens()` to list available labels.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "flight_secret_names": {
+                    "description": "Optional list of MotherDuck secret names made available as env vars",
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "config": {
+                    "description": "Optional non-secret key/value pairs made available as env vars",
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  },
+                  "schedule_cron": {
+                    "description": "Optional 5-field cron expression (UTC). Omit to create an on-demand-only flight.",
+                    "type": "string"
+                  },
+                  "max_runtime_sec": {
+                    "description": "Optional per-run timeout in seconds; 0 means no timeout. Omit to use your plan's default. Requests above your plan's cap are rejected.",
+                    "type": "integer"
+                  },
+                  "instance_type": {
+                    "description": "Optional runner size, named after its memory in GB. Omit to use the plan default. Accepted values on this organization's plan: F4, F16, F32. Default: F16 (2 vCPU, 16 GB of memory, 150 GB of scratch space). Only set it when runs fail from memory pressure.",
+                    "type": "string",
+                    "enum": ["F4", "F16", "F32"]
+                  },
+                  "metadata": {
+                    "type": "object",
+                    "properties": {
+                      "chart": {
+                        "type": "string",
+                        "description": "Raw Mermaid flowchart text for the flight chart, without fences."
+                      }
+                    },
+                    "required": ["chart"],
+                    "additionalProperties": false,
+                    "description": "Flight control metadata. Only the \"chart\" key is currently supported."
+                  }
+                },
+                "required": ["name", "source_code"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool's structured result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "flight": {
+                      "$ref": "#/components/schemas/Flight"
+                    }
+                  },
+                  "required": ["flight"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/update_flight": {
+      "post": {
+        "operationId": "updateFlight",
+        "summary": "Change a Flight. An omitted field keeps its value; `config` and `flight_secret_names` replace the stored ones. Anything but `name` and `schedule_cron` makes a new version.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "The flight UUID"
+                  },
+                  "name": {
+                    "description": "New flight name",
+                    "type": "string"
+                  },
+                  "source_code": {
+                    "description": "New Python entrypoint source (single-file)",
+                    "type": "string"
+                  },
+                  "requirements_txt": {
+                    "description": "New requirements.txt contents",
+                    "type": "string"
+                  },
+                  "schedule_cron": {
+                    "description": "New cron expression (UTC, 5 fields). Empty string clears the schedule.",
+                    "type": "string"
+                  },
+                  "config": {
+                    "description": "Replacement config map (full replace)",
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  },
+                  "access_token_name": {
+                    "description": "New MotherDuck access token label to use at runtime. Omit to leave the current token unchanged.",
+                    "type": "string"
+                  },
+                  "flight_secret_names": {
+                    "description": "Replacement list of MotherDuck secret names (full replace)",
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "max_runtime_sec": {
+                    "description": "New per-run timeout in seconds; 0 means no timeout. Omit to leave it unchanged. Requests above your plan's cap are rejected.",
+                    "type": "integer"
+                  },
+                  "instance_type": {
+                    "description": "Optional runner size, named after its memory in GB. Omit to leave it unchanged. Accepted values on this organization's plan: F4, F16, F32. Default: F16 (2 vCPU, 16 GB of memory, 150 GB of scratch space). Only set it when runs fail from memory pressure.",
+                    "type": "string",
+                    "enum": ["F4", "F16", "F32"]
+                  },
+                  "metadata": {
+                    "type": "object",
+                    "properties": {
+                      "chart": {
+                        "type": "string",
+                        "description": "Raw Mermaid flowchart text for the flight chart, without fences."
+                      }
+                    },
+                    "required": ["chart"],
+                    "additionalProperties": false,
+                    "description": "Flight control metadata. Only the \"chart\" key is currently supported."
+                  }
+                },
+                "required": ["id"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool's structured result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "flight": {
+                      "$ref": "#/components/schemas/Flight"
+                    }
+                  },
+                  "required": ["flight"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/get_flight": {
+      "post": {
+        "operationId": "getFlight",
+        "summary": "One Flight with the source of a version. A source over 100,000 characters comes back as a prefix: read on with `content_offset` set to the read window's `next_content_offset` until `truncated` is false.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "The flight UUID"
+                  },
+                  "version": {
+                    "description": "Optional 1-indexed version number. Omit to get the current version.",
+                    "type": "integer"
+                  },
+                  "content_offset": {
+                    "description": "Optional 0-indexed character offset into the content. Use next_content_offset from a truncated response to continue through very long or generated lines.",
+                    "type": "integer"
+                  },
+                  "content_limit": {
+                    "description": "Optional maximum number of content characters to return in this call. Values above the server-defined maximum are clamped to that maximum. Default and line-range reads stop at a complete line when possible; exceptionally long lines may be partial.",
+                    "type": "integer"
+                  },
+                  "start_line": {
+                    "description": "Optional 1-indexed first content line to return. Use with end_line to read a focused range after a truncated response.",
+                    "type": "integer"
+                  },
+                  "end_line": {
+                    "description": "Optional 1-indexed last content line to return (inclusive). Requires start_line.",
+                    "type": "integer"
+                  },
+                  "search": {
+                    "description": "Optional case-insensitive literal text to search for in the content. Returns matching lines with line numbers; cannot be combined with content_offset, start_line, or end_line.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1000
+                  }
+                },
+                "required": ["id"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool's structured result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "flight": {
+                      "$ref": "#/components/schemas/FlightDetail"
+                    }
+                  },
+                  "required": ["flight"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/list_flights": {
+      "post": {
+        "operationId": "listFlights",
+        "summary": "Flights the caller can see.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "keywords": {
+                    "description": "Optional keywords to filter by flight name (case-insensitive, all words must match). Filters within the page selected by limit/offset, not across every flight.",
+                    "type": "string"
+                  },
+                  "owner_only": {
+                    "description": "Restrict the listing to flights you own. Only meaningful for org admins, who see the whole org's flights by default; ignored for everyone else.",
+                    "type": "boolean"
+                  },
+                  "limit": {
+                    "default": 50,
+                    "description": "Max results to return (default: 50)",
+                    "type": "integer"
+                  },
+                  "offset": {
+                    "description": "Number of flights to skip, for paging through results",
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool's structured result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "flights": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Flight"
+                      }
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "has_more": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": ["flights"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/delete_flight": {
+      "post": {
+        "operationId": "deleteFlight",
+        "summary": "Delete a Flight with its versions, schedule and run history.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "The flight UUID"
+                  }
+                },
+                "required": ["id"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool's structured result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "boolean"
+                    },
+                    "deleted_count": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/list_flight_versions": {
+      "post": {
+        "operationId": "listFlightVersions",
+        "summary": "The versions of a Flight, newest first, without their source.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "The flight UUID"
+                  },
+                  "limit": {
+                    "default": 50,
+                    "description": "Max results (default: 50)",
+                    "type": "integer"
+                  },
+                  "offset": {
+                    "description": "Number of versions to skip, for paging back through history",
+                    "type": "integer"
+                  }
+                },
+                "required": ["id"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool's structured result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "flight_id": {
+                      "type": "string"
+                    },
+                    "versions": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/FlightVersion"
+                      }
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "has_more": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": ["versions"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/run_flight": {
+      "post": {
+        "operationId": "runFlight",
+        "summary": "Start a run of a Flight's current version.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "The flight UUID"
+                  },
+                  "config": {
+                    "description": "Optional non-secret key/value pairs that override the flight version's config for this run only. Keys not provided keep the flight version's value; provided keys win.",
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": ["id"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool's structured result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "run": {
+                      "$ref": "#/components/schemas/FlightRun"
+                    },
+                    "flight_id": {
+                      "type": "string"
+                    },
+                    "flight_name": {
+                      "type": "string"
+                    },
+                    "run_number": {
+                      "type": "integer"
+                    },
+                    "flight_version": {
+                      "type": "integer"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "exit_code": {
+                      "type": "integer",
+                      "nullable": true
+                    },
+                    "log_lines": {
+                      "type": "integer"
+                    },
+                    "has_chart": {
+                      "type": "boolean"
+                    },
+                    "truncated": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": ["run"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/list_flight_runs": {
+      "post": {
+        "operationId": "listFlightRuns",
+        "summary": "The runs of a Flight, newest first.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "The flight UUID"
+                  },
+                  "limit": {
+                    "default": 50,
+                    "description": "Max results (default: 50)",
+                    "type": "integer"
+                  },
+                  "offset": {
+                    "description": "Number of runs to skip, for paging back through history",
+                    "type": "integer"
+                  }
+                },
+                "required": ["id"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool's structured result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "flight_id": {
+                      "type": "string"
+                    },
+                    "runs": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/FlightRun"
+                      }
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "has_more": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": ["runs"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/get_flight_run": {
+      "post": {
+        "operationId": "getFlightRun",
+        "summary": "One run of a Flight.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "The flight UUID"
+                  },
+                  "run_number": {
+                    "type": "integer",
+                    "description": "Sequential run number to fetch"
+                  }
+                },
+                "required": ["id", "run_number"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool's structured result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "run": {
+                      "$ref": "#/components/schemas/FlightRun"
+                    }
+                  },
+                  "required": ["run"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/cancel_flight_run": {
+      "post": {
+        "operationId": "cancelFlightRun",
+        "summary": "Cancel a run that has not finished.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "The flight UUID"
+                  },
+                  "run_number": {
+                    "type": "integer",
+                    "description": "Sequential run number to cancel"
+                  }
+                },
+                "required": ["id", "run_number"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool's structured result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "flight_id": {
+                      "type": "string"
+                    },
+                    "run_number": {
+                      "type": "integer"
+                    },
+                    "canceled": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/get_flight_logs": {
+      "post": {
+        "operationId": "getFlightLogs",
+        "summary": "The output of a run, with the run.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "The flight UUID"
+                  },
+                  "run_number": {
+                    "type": "integer",
+                    "description": "Sequential run number"
+                  },
+                  "limit": {
+                    "default": 200,
+                    "description": "Max log lines to return (default: 200)",
+                    "type": "integer"
+                  },
+                  "offset": {
+                    "description": "Number of lines to skip, counted from the end `order` reads from",
+                    "type": "integer"
+                  },
+                  "order": {
+                    "default": "desc",
+                    "description": "'asc' reads from the first log line, 'desc' from the last (default: 'desc')",
+                    "type": "string",
+                    "enum": ["asc", "desc"]
+                  },
+                  "max_bytes": {
+                    "default": 50000,
+                    "description": "Optional max bytes of logs to return; the response is truncated to fit, keeping the end `order` reads from.",
+                    "type": "integer"
+                  }
+                },
+                "required": ["id", "run_number"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool's structured result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "flight_id": {
+                      "type": "string"
+                    },
+                    "run_number": {
+                      "type": "integer"
+                    },
+                    "run": {
+                      "$ref": "#/components/schemas/FlightRun"
+                    },
+                    "logs": {
+                      "type": "string"
+                    },
+                    "truncated": {
+                      "type": "boolean"
+                    },
+                    "original_length": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": ["run", "logs"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/create_guide": {
+      "post": {
+        "operationId": "createGuide",
+        "summary": "Create a Guide. Titles are not unique: the same title twice makes two Guides.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Human-readable title."
+                  },
+                  "content": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The full markdown body."
+                  },
+                  "topic": {
+                    "description": "Slash-separated grouping label, e.g. 'revenue-billing' or 'core/metrics' (no leading/trailing slash). Omit for no topic.",
+                    "type": "string"
+                  },
+                  "description": {
+                    "description": "Short one-line summary shown in the index.",
+                    "type": "string"
+                  },
+                  "change_comment": {
+                    "description": "Optional note describing this initial version.",
+                    "type": "string"
+                  },
+                  "external_id": {
+                    "description": "Optional caller-provided id for this version (e.g. a git SHA).",
+                    "type": "string"
+                  },
+                  "access": {
+                    "description": "'user' (private, default) or 'organization' (share with the whole org, permission-gated). For particular people or roles, use `grant_access` afterwards.",
+                    "type": "string",
+                    "enum": ["user", "organization"]
+                  },
+                  "references": {
+                    "description": "Structured references to the objects this guide explains.",
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/GuideReference"
+                    }
+                  }
+                },
+                "required": ["title", "content"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool's structured result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "guide": {
+                      "$ref": "#/components/schemas/Guide"
+                    }
+                  },
+                  "required": ["guide"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/update_guide": {
+      "post": {
+        "operationId": "updateGuide",
+        "summary": "Append a version to a Guide. Omitted `content` and `references` carry forward; `change_comment` and `external_id` belong to the version, so omitting them stores null.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "uuid": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The guide's UUID, as returned by list_guides or a previous mutation."
+                  },
+                  "content": {
+                    "description": "New full markdown body. Omit to carry the current version's content forward.",
+                    "type": "string"
+                  },
+                  "change_comment": {
+                    "description": "Optional note describing this version's change.",
+                    "type": "string"
+                  },
+                  "external_id": {
+                    "description": "Optional caller-provided id for this version (e.g. a git SHA).",
+                    "type": "string"
+                  },
+                  "references": {
+                    "description": "Replaces the guide's references. Pass [] to clear; omit to carry them forward.",
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/GuideReference"
+                    }
+                  }
+                },
+                "required": ["uuid"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool's structured result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "guide": {
+                      "$ref": "#/components/schemas/Guide"
+                    }
+                  },
+                  "required": ["guide"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/update_guide_metadata": {
+      "post": {
+        "operationId": "updateGuideMetadata",
+        "summary": "Change a Guide's title, description or topic without a new version.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "uuid": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The guide's UUID, as returned by list_guides or a previous mutation."
+                  },
+                  "title": {
+                    "description": "New title.",
+                    "type": "string"
+                  },
+                  "description": {
+                    "description": "New one-line summary. Pass an empty string to clear it.",
+                    "type": "string"
+                  },
+                  "topic": {
+                    "description": "New grouping label, e.g. 'revenue-billing' or 'core/metrics' (no leading/trailing slash). Pass an empty string to remove the topic.",
+                    "type": "string"
+                  }
+                },
+                "required": ["uuid"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool's structured result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "guide": {
+                      "$ref": "#/components/schemas/Guide"
+                    }
+                  },
+                  "required": ["guide"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/set_guide_access": {
+      "post": {
+        "operationId": "setGuideAccess",
+        "summary": "Share a Guide with the whole organization, or stop.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "uuid": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The guide's UUID, as returned by list_guides or a previous mutation."
+                  },
+                  "access": {
+                    "type": "string",
+                    "enum": ["user", "organization"],
+                    "description": "'organization' (share with the whole org, permission-gated) or 'user' (remove the org-wide share; grants to people or roles stay)."
+                  }
+                },
+                "required": ["uuid", "access"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool's structured result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "guide": {
+                      "$ref": "#/components/schemas/Guide"
+                    }
+                  },
+                  "required": ["guide"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/get_guide": {
+      "post": {
+        "operationId": "getGuide",
+        "summary": "One Guide with its content. A source over 100,000 characters comes back as a prefix: read on with `content_offset` set to the read window's `next_content_offset` until `truncated` is false.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "uuid": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The guide's UUID, as returned by list_guides or a previous mutation."
+                  },
+                  "version": {
+                    "description": "Optional version number to read; defaults to the current version.",
+                    "type": "integer"
+                  },
+                  "content_offset": {
+                    "description": "Optional 0-indexed character offset into the content. Use next_content_offset from a truncated response to continue through very long or generated lines.",
+                    "type": "integer"
+                  },
+                  "content_limit": {
+                    "description": "Optional maximum number of content characters to return in this call. Values above the server-defined maximum are clamped to that maximum. Default and line-range reads stop at a complete line when possible; exceptionally long lines may be partial.",
+                    "type": "integer"
+                  },
+                  "start_line": {
+                    "description": "Optional 1-indexed first content line to return. Use with end_line to read a focused range after a truncated response.",
+                    "type": "integer"
+                  },
+                  "end_line": {
+                    "description": "Optional 1-indexed last content line to return (inclusive). Requires start_line.",
+                    "type": "integer"
+                  },
+                  "search": {
+                    "description": "Optional case-insensitive literal text to search for in the content. Returns matching lines with line numbers; cannot be combined with content_offset, start_line, or end_line.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1000
+                  }
+                },
+                "required": ["uuid"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool's structured result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuideDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/list_guides": {
+      "post": {
+        "operationId": "listGuides",
+        "summary": "The Guides at one topic, and the topics below it.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "topic": {
+                    "description": "Open this folder, e.g. 'revenue-billing' or 'core/metrics' (no leading/trailing slash). Omit for the root level.",
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool's structured result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "topic": {
+                      "type": "string"
+                    },
+                    "topics": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/GuideTopic"
+                      }
+                    },
+                    "guides": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/GuideSummary"
+                      }
+                    }
+                  },
+                  "required": ["guides"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/delete_guide": {
+      "post": {
+        "operationId": "deleteGuide",
+        "summary": "Soft-delete a Guide: it can no longer be read, listed or changed.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "uuid": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The guide's UUID, as returned by list_guides or a previous mutation."
+                  }
+                },
+                "required": ["uuid"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool's structured result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/grant_access": {
+      "post": {
+        "operationId": "grantAccess",
+        "summary": "Grant `read` on a Dive or Guide, or `run` on a Flight. Granting twice changes nothing.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "resource_type": {
+                    "type": "string",
+                    "enum": ["dive", "flight", "guide"],
+                    "description": "The kind of object."
+                  },
+                  "id": {
+                    "type": "string",
+                    "description": "The object's unique identifier."
+                  },
+                  "grantees": {
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/Grantee"
+                    },
+                    "description": "Who the change applies to. An unknown name fails the whole call."
+                  },
+                  "permission": {
+                    "description": "'read' to view a dive or guide, 'run' to run a flight. Defaults to the one the object takes.",
+                    "type": "string",
+                    "enum": ["read", "run"]
+                  }
+                },
+                "required": ["resource_type", "id", "grantees"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool's structured result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessChange"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/revoke_access": {
+      "post": {
+        "operationId": "revokeAccess",
+        "summary": "Revoke a grant. Revoking a grant that does not exist changes nothing.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "resource_type": {
+                    "type": "string",
+                    "enum": ["dive", "flight", "guide"],
+                    "description": "The kind of object."
+                  },
+                  "id": {
+                    "type": "string",
+                    "description": "The object's unique identifier."
+                  },
+                  "grantees": {
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/Grantee"
+                    },
+                    "description": "Who the change applies to. An unknown name fails the whole call."
+                  },
+                  "permission": {
+                    "description": "'read' to view a dive or guide, 'run' to run a flight. Defaults to the one the object takes.",
+                    "type": "string",
+                    "enum": ["read", "run"]
+                  }
+                },
+                "required": ["resource_type", "id", "grantees"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool's structured result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessChange"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ReadWindow": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "description": "`full`, `prefix`, `characters`, `lines` or `search`."
+          },
+          "total_characters": {
+            "type": "integer"
+          },
+          "total_lines": {
+            "type": "integer"
+          },
+          "returned_characters": {
+            "type": "integer"
+          },
+          "truncated": {
+            "type": "boolean"
+          },
+          "start_line": {
+            "type": "integer"
+          },
+          "end_line": {
+            "type": "integer"
+          },
+          "start_character": {
+            "type": "integer"
+          },
+          "end_character": {
+            "type": "integer"
+          },
+          "next_content_offset": {
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "search": {
+            "type": "string"
+          },
+          "matching_lines": {
+            "type": "integer"
+          },
+          "returned_matching_lines": {
+            "type": "integer"
+          }
+        },
+        "required": ["mode", "total_characters", "total_lines", "returned_characters", "truncated"],
+        "description": "Which part of a source a read returned. `truncated` with `next_content_offset` means there is more."
+      },
+      "Dive": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "owner_name": {
+            "type": "string"
+          },
+          "current_version": {
+            "type": "integer"
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["endorsed", "ready", "draft", "archived"]
+          },
+          "status_changed_at": {
+            "type": "string",
+            "nullable": true
+          },
+          "status_applies_to_version": {
+            "type": "integer",
+            "nullable": true
+          }
+        },
+        "required": ["id", "title"]
+      },
+      "DiveDetail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "owner_name": {
+            "type": "string"
+          },
+          "current_version": {
+            "type": "integer"
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["endorsed", "ready", "draft", "archived"]
+          },
+          "status_changed_at": {
+            "type": "string",
+            "nullable": true
+          },
+          "status_applies_to_version": {
+            "type": "integer",
+            "nullable": true
+          },
+          "owner_id": {
+            "type": "string"
+          },
+          "is_owner": {
+            "type": "boolean"
+          },
+          "required_resources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "workspace_resolution_help": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "version": {
+            "type": "integer"
+          },
+          "content": {
+            "type": "string"
+          },
+          "content_read": {
+            "$ref": "#/components/schemas/ReadWindow"
+          }
+        },
+        "required": ["id", "title", "content"]
+      },
+      "DiveAccess": {
+        "type": "object",
+        "properties": {
+          "grantees": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reaches": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "follow_ups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          }
+        },
+        "description": "Who can open the Dive, as phrases (`the organization`, `role 'admin'`). Present on the latest version for a caller who can manage its grants."
+      },
+      "DiveMutation": {
+        "type": "object",
+        "properties": {
+          "dive": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              }
+            },
+            "required": ["id"]
+          },
+          "dive_app_url": {
+            "type": "string"
+          },
+          "next_steps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": ["dive"]
+      },
+      "Flight": {
+        "type": "object",
+        "properties": {
+          "flight_id": {
+            "type": "string"
+          },
+          "flight_name": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string"
+          },
+          "schedule_cron": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string"
+          },
+          "schedule_status": {
+            "type": "string",
+            "nullable": true
+          },
+          "current_version": {
+            "type": "integer"
+          },
+          "owner_name": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": ["flight_id", "flight_name"]
+      },
+      "FlightVersion": {
+        "type": "object",
+        "properties": {
+          "version_id": {
+            "type": "string"
+          },
+          "flight_id": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "access_token_name": {
+            "type": "string"
+          },
+          "flight_secret_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "config": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "source_code": {
+            "type": "string"
+          },
+          "requirements_txt": {
+            "type": "string"
+          },
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "chart": {
+                "type": "string"
+              }
+            },
+            "nullable": true
+          },
+          "max_runtime_sec": {
+            "type": "integer",
+            "nullable": true
+          },
+          "instance_type": {
+            "type": "string"
+          },
+          "source_read": {
+            "$ref": "#/components/schemas/ReadWindow"
+          }
+        }
+      },
+      "FlightDetail": {
+        "type": "object",
+        "properties": {
+          "flight_id": {
+            "type": "string"
+          },
+          "flight_name": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string"
+          },
+          "schedule_cron": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string"
+          },
+          "schedule_status": {
+            "type": "string",
+            "nullable": true
+          },
+          "current_version": {
+            "type": "integer"
+          },
+          "owner_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "version_info": {
+            "$ref": "#/components/schemas/FlightVersion"
+          }
+        },
+        "required": ["flight_id", "flight_name"]
+      },
+      "FlightRun": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "flight_id": {
+            "type": "string"
+          },
+          "flight_name": {
+            "type": "string"
+          },
+          "flight_version": {
+            "type": "integer"
+          },
+          "config": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "run_number": {
+            "type": "integer"
+          },
+          "is_scheduled": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["PENDING", "RUNNING", "SUCCEEDED", "FAILED", "CANCELLED"]
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "started_at": {
+            "type": "string",
+            "nullable": true
+          },
+          "ended_at": {
+            "type": "string",
+            "nullable": true
+          },
+          "scheduled_at": {
+            "type": "string",
+            "nullable": true
+          },
+          "cancelled_at": {
+            "type": "string",
+            "nullable": true
+          },
+          "exit_code": {
+            "type": "integer",
+            "nullable": true
+          }
+        },
+        "required": ["run_id", "run_number", "status"]
+      },
+      "GuideReference": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["catalog", "dive", "flight", "guide"],
+            "description": "Reference kind."
+          },
+          "url": {
+            "description": "catalog only: the target's MotherDuck url (e.g. 'md:my_db' or a 'md:_share/...' url). list_databases returns each database's url.",
+            "type": "string"
+          },
+          "schema": {
+            "description": "catalog only: schema name.",
+            "type": "string"
+          },
+          "table": {
+            "description": "catalog only: table name (requires schema).",
+            "type": "string"
+          },
+          "column": {
+            "description": "catalog only: column name (requires table).",
+            "type": "string"
+          },
+          "view": {
+            "description": "catalog only: view name (requires schema; mutually exclusive with table/macro).",
+            "type": "string"
+          },
+          "macro": {
+            "description": "catalog only: macro name (requires schema; mutually exclusive with table/view).",
+            "type": "string"
+          },
+          "uuid": {
+            "description": "dive/flight/guide: the target's uuid.",
+            "type": "string"
+          },
+          "description": {
+            "description": "Why this reference exists, e.g. 'defines NRR over this table'.",
+            "type": "string"
+          }
+        },
+        "required": ["type"]
+      },
+      "StoredGuideReference": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["catalog", "dive", "flight", "guide"]
+          },
+          "url": {
+            "type": "string"
+          },
+          "schema": {
+            "type": "string"
+          },
+          "table": {
+            "type": "string"
+          },
+          "column": {
+            "type": "string"
+          },
+          "view": {
+            "type": "string"
+          },
+          "macro": {
+            "type": "string"
+          },
+          "guide_id": {
+            "type": "string"
+          },
+          "dive_id": {
+            "type": "string"
+          },
+          "flight_id": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": ["type"],
+        "description": "A reference as a Guide returns it. The target sent as `uuid` comes back as `guide_id`, `dive_id` or `flight_id`, by the reference's type."
+      },
+      "Guide": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "topic": {
+            "type": "string",
+            "nullable": true
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "owner_id": {
+            "type": "string"
+          },
+          "owner_name": {
+            "type": "string"
+          },
+          "access": {
+            "type": "string",
+            "enum": ["user", "organization"]
+          },
+          "current_version": {
+            "type": "integer"
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string"
+          },
+          "version_change_comment": {
+            "type": "string",
+            "nullable": true
+          },
+          "version_external_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "version_created_at": {
+            "type": "string"
+          },
+          "references": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StoredGuideReference"
+            }
+          }
+        },
+        "required": ["id", "title"],
+        "description": "A Guide as a mutation returns it. The `version_*` fields and `references` come back from `createGuide` and `updateGuide` only."
+      },
+      "GuideDetail": {
+        "type": "object",
+        "properties": {
+          "uuid": {
+            "type": "string"
+          },
+          "topic": {
+            "type": "string",
+            "nullable": true
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "owner_id": {
+            "type": "string"
+          },
+          "owner_name": {
+            "type": "string"
+          },
+          "is_owner": {
+            "type": "boolean"
+          },
+          "access": {
+            "type": "string",
+            "enum": ["user", "organization"]
+          },
+          "version": {
+            "type": "integer"
+          },
+          "references": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StoredGuideReference"
+            }
+          },
+          "content": {
+            "type": "string"
+          },
+          "content_read": {
+            "$ref": "#/components/schemas/ReadWindow"
+          }
+        },
+        "required": ["uuid", "title", "content"],
+        "description": "A Guide as `getGuide` returns it: the id is `uuid`, and the version's `external_id` is not included."
+      },
+      "GuideSummary": {
+        "type": "object",
+        "properties": {
+          "uuid": {
+            "type": "string"
+          },
+          "topic": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "access": {
+            "type": "string",
+            "enum": ["user", "organization"]
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": ["uuid", "title"]
+      },
+      "GuideTopic": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string"
+          },
+          "guide_count": {
+            "type": "integer"
+          }
+        },
+        "required": ["topic"]
+      },
+      "Grantee": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["user", "role", "organization"]
+          },
+          "name": {
+            "description": "A username for 'user', a role name for 'role'. Omit for 'organization'.",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": ["type"]
+      },
+      "AccessChange": {
+        "type": "object",
+        "properties": {
+          "resource_type": {
+            "type": "string",
+            "enum": ["dive", "flight", "guide"]
+          },
+          "id": {
+            "type": "string"
+          },
+          "permission": {
+            "type": "string",
+            "enum": ["read", "run"]
+          },
+          "grantees": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Grantee"
+            }
+          },
+          "reaches": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "follow_ups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          }
+        }
+      },
+      "QueryResult": {
+        "type": "object",
+        "properties": {
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "columnTypes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {}
+            },
+            "description": "One array per row, in column order. BIGINT, HUGEINT and DECIMAL values are strings."
+          },
+          "rowCount": {
+            "type": "integer"
+          },
+          "durationMs": {
+            "type": "integer"
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when rows were dropped: over 2,000 rows, or over 50 KB of output."
+          },
+          "warning": {
+            "type": "string"
+          }
+        },
+        "required": ["columns", "columnTypes", "rows", "rowCount"]
+      },
+      "Database": {
+        "type": "object",
+        "properties": {
+          "alias": {
+            "type": "string"
+          },
+          "is_attached": {
+            "type": "boolean"
+          },
+          "type": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": ["alias"]
+      },
+      "ConnectionUser": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "is_service_account": {
+            "type": "boolean"
+          }
+        },
+        "required": ["username"]
+      },
+      "ConnectionOrganization": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "app_url": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

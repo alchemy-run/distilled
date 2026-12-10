@@ -1,0 +1,362 @@
+{
+  "description": "A failed Flight tool arrives as one status (McpProtocol's 400) whatever the cause, so each failure is typed by the tool's message. Observed live on 2026-12-10: `Flight \"<id>\" not found` (every tool that takes a Flight id, for an id that does not exist and for a deleted Flight), `Could not find Flight` (grant_access, revoke_access), `Version v99 of Flight \"<id>\" not found` (get_flight with `version`), `Run 7 does not exist for Flight \"<id>\"` (get_flight_run, get_flight_logs), `Flight with name \"<name>\" already exists` (create_flight, and update_flight renaming onto another Flight), `Run 1 is already in terminal state \"exited\" and cannot be cancelled` (cancel_flight_run), `Token \"<name>\" not found for user` and `user_secret not found` (an `access_token_name` or a `flight_secret_names` entry that does not exist).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#FlightNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "No Flight has this id, or the caller may not see or change it.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "matches": "^Flight \".*\" not found"
+              }
+            },
+            {
+              "status": 400,
+              "message": {
+                "includes": "Could not find Flight"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GetFlight/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.motherduck.mcp#FlightNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#UpdateFlight/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.motherduck.mcp#FlightNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#DeleteFlight/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.motherduck.mcp#FlightNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#ListFlightVersions/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.motherduck.mcp#FlightNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#RunFlight/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.motherduck.mcp#FlightNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#ListFlightRuns/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.motherduck.mcp#FlightNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GetFlightRun/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.motherduck.mcp#FlightNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#CancelFlightRun/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.motherduck.mcp#FlightNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GetFlightLogs/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.motherduck.mcp#FlightNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GrantAccess/errors/-",
+      "value": {
+        "target": "com.motherduck.mcp#FlightNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#RevokeAccess/errors/-",
+      "value": {
+        "target": "com.motherduck.mcp#FlightNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#FlightVersionNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The Flight has no such version.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "matches": "^Version v\\d+ of Flight \".*\" not found"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GetFlight/errors/-",
+      "value": {
+        "target": "com.motherduck.mcp#FlightVersionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#FlightRunNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The Flight has no run with this number.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "matches": "^Run \\d+ does not exist for Flight "
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GetFlightRun/errors/-",
+      "value": {
+        "target": "com.motherduck.mcp#FlightRunNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GetFlightLogs/errors/-",
+      "value": {
+        "target": "com.motherduck.mcp#FlightRunNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#FlightAlreadyExists",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The caller already owns a Flight with this name.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "matches": "^Flight with name \".*\" already exists"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["AlreadyExistsError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#CreateFlight/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.motherduck.mcp#FlightAlreadyExists"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#UpdateFlight/errors/-",
+      "value": {
+        "target": "com.motherduck.mcp#FlightAlreadyExists"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#FlightRunNotCancellable",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The run has already finished.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "includes": "is already in terminal state"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#CancelFlightRun/errors/-",
+      "value": {
+        "target": "com.motherduck.mcp#FlightRunNotCancellable"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#FlightTokenNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The caller has no access token with the name given as `access_token_name`.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "matches": "^Token \".*\" not found for user"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#CreateFlight/errors/-",
+      "value": {
+        "target": "com.motherduck.mcp#FlightTokenNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#UpdateFlight/errors/-",
+      "value": {
+        "target": "com.motherduck.mcp#FlightTokenNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#FlightSecretNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "A name in `flight_secret_names` is not a secret of the caller.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "includes": "user_secret not found"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#CreateFlight/errors/-",
+      "value": {
+        "target": "com.motherduck.mcp#FlightSecretNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#UpdateFlight/errors/-",
+      "value": {
+        "target": "com.motherduck.mcp#FlightSecretNotFound"
+      }
+    }
+  ]
+}

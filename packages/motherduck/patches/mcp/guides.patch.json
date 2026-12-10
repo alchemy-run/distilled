@@ -1,0 +1,123 @@
+{
+  "description": "A failed Guide tool arrives as one status (McpProtocol's 400) whatever the cause, so each failure is typed by the tool's message. Observed live on 2026-12-10 with a uuid that does not exist and with a deleted Guide: `Could not find Guide` (get_guide, set_guide_access, grant_access, revoke_access), `Could not find Guide or not authorized` (update_guide, update_guide_metadata, delete_guide), `Guide version not found` (get_guide with `version`).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GuideNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "No Guide has this uuid, it was deleted, or the caller may not see or change it.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "includes": "Could not find Guide"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GetGuide/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.motherduck.mcp#GuideNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#UpdateGuide/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.motherduck.mcp#GuideNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#UpdateGuideMetadata/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.motherduck.mcp#GuideNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#SetGuideAccess/errors/-",
+      "value": {
+        "target": "com.motherduck.mcp#GuideNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#DeleteGuide/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.motherduck.mcp#GuideNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GrantAccess/errors/-",
+      "value": {
+        "target": "com.motherduck.mcp#GuideNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#RevokeAccess/errors/-",
+      "value": {
+        "target": "com.motherduck.mcp#GuideNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GuideVersionNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The Guide has no such version.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "includes": "Guide version not found"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GetGuide/errors/-",
+      "value": {
+        "target": "com.motherduck.mcp#GuideVersionNotFound"
+      }
+    }
+  ]
+}
