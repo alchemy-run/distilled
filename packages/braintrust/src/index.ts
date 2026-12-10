@@ -6,7 +6,7 @@
  * Everything else in this folder is hand-written.
  *
  * One module per Braintrust API tag: import services from their subpaths
- * (`@distilled.cloud/braintrust/projects`, `@distilled.cloud/braintrust/datasets`, …).
+ * (`@distilled.cloud/braintrust/projects`, `@distilled.cloud/braintrust/datasets`, ...).
  *
  * @example
  * ```ts

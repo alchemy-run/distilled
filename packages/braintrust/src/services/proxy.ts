@@ -44,16 +44,22 @@ export class BadRequest
 export interface ProxyAutoRequest {
   /** JSON request payload forwarded to the Braintrust AI Proxy */
   body?: unknown | undefined;
+  /** Name of the configured AI provider endpoint to use. */
+  endpoint_name?: string | undefined;
 }
 export type ProxyAutoResponse = unknown;
 export interface ProxyChatCompletionsRequest {
   /** JSON request payload forwarded to the Braintrust AI Proxy */
   body?: unknown | undefined;
+  /** Name of the configured AI provider endpoint to use. */
+  endpoint_name?: string | undefined;
 }
 export type ProxyChatCompletionsResponse = unknown;
 export interface ProxyCompletionsRequest {
   /** JSON request payload forwarded to the Braintrust AI Proxy */
   body?: unknown | undefined;
+  /** Name of the configured AI provider endpoint to use. */
+  endpoint_name?: string | undefined;
 }
 export type ProxyCompletionsResponse = unknown;
 /** If present, proxy will log requests to the given Braintrust project name. */
@@ -75,6 +81,8 @@ export interface ProxyCredentialsResponse {
 export interface ProxyEmbeddingsRequest {
   /** JSON request payload forwarded to the Braintrust AI Proxy */
   body?: unknown | undefined;
+  /** Name of the configured AI provider endpoint to use. */
+  endpoint_name?: string | undefined;
 }
 export type ProxyEmbeddingsResponse = unknown;
 export interface ProxyPathRequest {
@@ -199,6 +207,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           body: S.optional(S.Unknown.pipe(T.HttpBody())),
+          endpoint_name: S.optional(S.String.pipe(T.Header("x-bt-endpoint-name"))),
         }).pipe(T.Http({ method: "POST", uri: "/v1/proxy/auto", code: 200 })),
       ).annotate({ identifier: "ProxyAutoRequest" });
   }
@@ -217,6 +226,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           body: S.optional(S.Unknown.pipe(T.HttpBody())),
+          endpoint_name: S.optional(S.String.pipe(T.Header("x-bt-endpoint-name"))),
         }).pipe(T.Http({ method: "POST", uri: "/v1/proxy/chat/completions", code: 200 })),
       ).annotate({ identifier: "ProxyChatCompletionsRequest" });
   }
@@ -227,6 +237,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           body: S.optional(S.Unknown.pipe(T.HttpBody())),
+          endpoint_name: S.optional(S.String.pipe(T.Header("x-bt-endpoint-name"))),
         }).pipe(T.Http({ method: "POST", uri: "/v1/proxy/completions", code: 200 })),
       ).annotate({ identifier: "ProxyCompletionsRequest" });
   }
@@ -262,6 +273,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           body: S.optional(S.Unknown.pipe(T.HttpBody())),
+          endpoint_name: S.optional(S.String.pipe(T.Header("x-bt-endpoint-name"))),
         }).pipe(T.Http({ method: "POST", uri: "/v1/proxy/embeddings", code: 200 })),
       ).annotate({ identifier: "ProxyEmbeddingsRequest" });
   }

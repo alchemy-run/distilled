@@ -816,20 +816,24 @@ export interface MetricSummary {
 export type SummarizeExperimentResponseMetricsMap = { [key: string]: MetricSummary | undefined };
 /** Summary of an experiment */
 export interface SummarizeExperimentResponse {
-  /** Name of the project that the experiment belongs to */
-  project_name: string;
-  /** Name of the experiment */
-  experiment_name: string;
-  /** URL to the project's page in the Braintrust app */
-  project_url: string;
-  /** URL to the experiment's page in the Braintrust app */
-  experiment_url: string;
-  /** The experiment which scores are baselined against */
-  comparison_experiment_name?: string | null | undefined;
   /** Summary of the experiment's scores */
   scores?: SummarizeExperimentResponseScoresMap | null | undefined;
   /** Summary of the experiment's metrics */
   metrics?: SummarizeExperimentResponseMetricsMap | null | undefined;
+  /** Name of the project that the experiment belongs to */
+  projectName: string;
+  /** Name of the experiment */
+  experimentName: string;
+  /** URL to the project's page in the Braintrust app */
+  projectUrl: string;
+  /** URL to the experiment's page in the Braintrust app */
+  experimentUrl: string;
+  /** ID of the evaluated project. */
+  projectId?: string | undefined;
+  /** The experiment which scores are baselined against */
+  comparisonExperimentName?: string | null | undefined;
+  /** ID of the experiment created by the evaluation. */
+  experimentId?: string | undefined;
 }
 export type EvalLaunchError = BraintrustOpError;
 /** Launch an eval Launch an evaluation. This is the API-equivalent of the `Eval` function that is built into the Braintrust SDK. In the Eval API, you provide pointers to a dataset, task function, and scoring functions. The API will then run the evaluation, create an experiment, and return the results along with a link to the experiment. To learn more about evals, see the [Evals guide](https://docs.braintrust.dev/evaluate). */
@@ -1046,13 +1050,15 @@ function __c0(j: number): any {
     case 25:
       return S.suspend(() =>
         S.Struct({
-          project_name: S.String,
-          experiment_name: S.String,
-          project_url: S.String,
-          experiment_url: S.String,
-          comparison_experiment_name: S.optional(S.NullOr(S.String)),
           scores: S.optional(S.NullOr(__S(22, __c0, 22))),
           metrics: S.optional(S.NullOr(__S(24, __c0, 24))),
+          projectName: S.String,
+          experimentName: S.String,
+          projectUrl: S.String,
+          experimentUrl: S.String,
+          projectId: S.optional(S.String),
+          comparisonExperimentName: S.optional(S.NullOr(S.String)),
+          experimentId: S.optional(S.String),
         }),
       ).annotate({ identifier: "SummarizeExperimentResponse" });
   }

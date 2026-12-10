@@ -1,5 +1,5 @@
 {
-  "description": "Add open httpPayload request bodies to AI Proxy endpoints omitted by upstream OpenAPI, restore greedy path label on ProxyPath, and mark temporary proxy credential key sensitive.",
+  "description": "Add open httpPayload request bodies to AI Proxy endpoints omitted by upstream OpenAPI, restore greedy path label on ProxyPath, and mark temporary proxy credential key sensitive. Expose the x-bt-endpoint-name routing header on model calls, as used by the official braintrustdata/braintrust-proxy source (ENDPOINT_NAME_HEADER), so callers can pin a test-owned Azure endpoint without forwarding endpoint_name into the upstream JSON body.",
   "patches": [
     {
       "op": "add",
@@ -17,6 +17,13 @@
             "traits": {
               "smithy.api#httpPayload": {},
               "smithy.api#documentation": "JSON request payload forwarded to the Braintrust AI Proxy"
+            }
+          },
+          "endpoint_name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "x-bt-endpoint-name",
+              "smithy.api#documentation": "Name of the configured AI provider endpoint to use."
             }
           }
         },
@@ -42,6 +49,13 @@
               "smithy.api#httpPayload": {},
               "smithy.api#documentation": "JSON request payload forwarded to the Braintrust AI Proxy"
             }
+          },
+          "endpoint_name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "x-bt-endpoint-name",
+              "smithy.api#documentation": "Name of the configured AI provider endpoint to use."
+            }
           }
         },
         "traits": {
@@ -66,6 +80,13 @@
               "smithy.api#httpPayload": {},
               "smithy.api#documentation": "JSON request payload forwarded to the Braintrust AI Proxy"
             }
+          },
+          "endpoint_name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "x-bt-endpoint-name",
+              "smithy.api#documentation": "Name of the configured AI provider endpoint to use."
+            }
           }
         },
         "traits": {
@@ -89,6 +110,13 @@
             "traits": {
               "smithy.api#httpPayload": {},
               "smithy.api#documentation": "JSON request payload forwarded to the Braintrust AI Proxy"
+            }
+          },
+          "endpoint_name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "x-bt-endpoint-name",
+              "smithy.api#documentation": "Name of the configured AI provider endpoint to use."
             }
           }
         },

@@ -56,6 +56,19 @@ export class DataPlaneRedirectError
   ) {}
 
 /**
+ * HTTP 404 from the AI gateway when the requested model has no accessible
+ * upstream AI provider. Observed on live Function Invoke and Proxy Chat
+ * Completions calls on 2026-12-10; adding an AI provider key is required.
+ */
+export class AIProviderNotConfigured
+  extends /*@__PURE__*/ applyErrorMatchers(
+    /*@__PURE__*/ Schema.TaggedError<AIProviderNotConfigured>()("AIProviderNotConfigured", {
+      message: Schema.String,
+    }).pipe(Category.withBadRequestError),
+    [{ status: 404, message: { includes: "No provider found for" } }],
+  ) {}
+
+/**
  * HTTP 403 with `"does not exist"` -- Braintrust returns 403 `ForbiddenError`
  * with `"Missing read access to <type> id <id>, or the <type> does not exist"`
  * for deleted or nonexistent resources to prevent object enumeration.
@@ -87,6 +100,7 @@ export const BraintrustServiceErrors = [
   ...API_ERRORS,
   PaymentRequired,
   DataPlaneRedirectError,
+  AIProviderNotConfigured,
   ResourceNotFound,
 ] as const;
 export type BraintrustServiceError = InstanceType<(typeof BraintrustServiceErrors)[number]>;
