@@ -699,6 +699,12 @@
       "path": "./packages/mollie/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/motherduck/tsconfig.json"
+    },
+    {
+      "path": "./packages/motherduck/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/pinterest/tsconfig.json"
     },
     {

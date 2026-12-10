@@ -129,6 +129,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   // Multica publishes an OpenAPI document only for its Plugin API; the
   // mirror saves the official TypeScript client of its main REST API.
   { package: "multica" },
+  { package: "motherduck" },
   { package: "mux" },
   { package: "n8n" },
   { package: "namespacelabs" },
