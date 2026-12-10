@@ -1,0 +1,41 @@
+{
+  "description": "Type the 422 GitHub returns from repos.createDeployKey when the public key is already a deploy key (on this or any other repository) or a user's SSH key: `{ message: \"Validation Failed\", errors: [{ resource: \"PublicKey\", code: \"custom\", field: \"key\", message: \"key is already in use\" }] }` (observed live on 2026-12-10).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.github.repos#DeployKeyAlreadyInUse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 422,
+          "smithy.api#documentation": "The public key is already in use, as a deploy key on this or another repository, or as a user's SSH key. GitHub allows one use per key.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 422,
+              "body": {
+                "/errors/0/message": {
+                  "includes": "key is already in use"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.github.repos#CreateDeployKey/errors",
+      "value": [
+        {
+          "target": "com.github.repos#DeployKeyAlreadyInUse"
+        }
+      ]
+    }
+  ]
+}

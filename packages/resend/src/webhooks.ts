@@ -1,3 +1,5 @@
+import { reveal } from "@distilled.cloud/core/redacted";
+import * as StandardWebhooks from "@distilled.cloud/core/standard-webhooks";
 /**
  * Resend webhook verification -- hand-written.
  *
@@ -5,9 +7,8 @@
  * `svix-timestamp` and `svix-signature` headers (the `webhook-*` names are
  * accepted too), an HMAC-SHA256 over `${id}.${timestamp}.${body}` keyed by
  * the base64 part of the endpoint's `whsec_...` signing secret, and a
- * space-separated `v1,<base64>` signature list. The HMAC runs on core's
- * `Crypto` service (`node:crypto` where the runtime has it, WebCrypto
- * elsewhere), so it runs on Node, Bun and workerd alike.
+ * space-separated `v1,<base64>` signature list. The check itself is core's
+ * `StandardWebhooks.verify`, which runs on Node, Bun and workerd alike.
  *
  * @example
  * ```ts
@@ -21,10 +22,8 @@
  * if (event.type === "email.bounced") event.data.bounce.type;
  * ```
  */
-import { fromBase64 } from "@distilled.cloud/core/base64";
-import * as CoreCrypto from "@distilled.cloud/core/crypto";
+import { type WebhookPayload, type WebhookSecret } from "@distilled.cloud/core/webhooks";
 import * as Effect from "effect/Effect";
-import * as Redacted from "effect/Redacted";
 import { ResendWebhookPayloadParseError, ResendWebhookSignatureError } from "./errors.ts";
 import type { WebhookEvent } from "./services/webhook_events.ts";
 
@@ -33,8 +32,7 @@ export type { WebhookEvent, WebhookEvents, WebhookEventType } from "./services/w
 /** Standard Webhooks' default: deliveries older or newer than this are refused. */
 export const DEFAULT_WEBHOOK_TOLERANCE_SECONDS = 300;
 
-export type WebhookPayload = string | Uint8Array | ArrayBuffer;
-export type WebhookSecret = string | Redacted.Redacted<string>;
+export type { WebhookPayload, WebhookSecret } from "@distilled.cloud/core/webhooks";
 
 /** The three signature headers, already read off the request. */
 export interface WebhookHeaders {
@@ -64,21 +62,15 @@ export interface VerifySignatureOptions {
 
 export interface ConstructEventOptions extends VerifySignatureOptions {}
 
-const textEncoder = /*@__PURE__*/ new TextEncoder();
 const textDecoder = /*@__PURE__*/ new TextDecoder("utf-8", { fatal: true });
 
 const signatureError = (message: string, cause?: unknown) =>
   new ResendWebhookSignatureError({ message, cause });
 
-const payloadToBytes = (payload: WebhookPayload): Uint8Array =>
-  typeof payload === "string"
-    ? textEncoder.encode(payload)
-    : payload instanceof ArrayBuffer
-      ? new Uint8Array(payload)
-      : payload;
-
 const payloadToString = (payload: WebhookPayload): string =>
-  typeof payload === "string" ? payload : textDecoder.decode(payloadToBytes(payload));
+  typeof payload === "string"
+    ? payload
+    : textDecoder.decode(StandardWebhooks.payloadBytes(payload));
 
 const isWebhookHeaders = (source: WebhookHeaderSource): source is WebhookHeaders =>
   "id" in source && "timestamp" in source && "signature" in source;
@@ -99,57 +91,6 @@ const readHeaders = (source: WebhookHeaderSource): WebhookHeaders => {
   };
 };
 
-const secretKeyBytes = (secret: WebhookSecret): Uint8Array<ArrayBuffer> | undefined => {
-  const value = Redacted.isRedacted(secret) ? Redacted.value(secret) : secret;
-  const key = fromBase64(value.startsWith("whsec_") ? value.slice("whsec_".length) : value);
-  return key === undefined || key.byteLength === 0 ? undefined : key;
-};
-
-const hmacSha256 = (
-  key: Uint8Array,
-  content: Uint8Array,
-): Effect.Effect<Uint8Array, ResendWebhookSignatureError> =>
-  Effect.flatMap(CoreCrypto.Crypto, (c) =>
-    c.importHmacKey(key).pipe(
-      Effect.flatMap((hmacKey) => c.hmacSha256(hmacKey, content)),
-      Effect.mapError((cause) =>
-        signatureError("Unable to compute the Resend webhook signature", cause),
-      ),
-    ),
-  );
-
-const signedContent = (
-  id: string,
-  timestamp: string,
-  payload: WebhookPayload,
-): Uint8Array<ArrayBuffer> => {
-  const prefix = textEncoder.encode(`${id}.${timestamp}.`);
-  const body = payloadToBytes(payload);
-  const content = new Uint8Array(prefix.byteLength + body.byteLength);
-  content.set(prefix, 0);
-  content.set(body, prefix.byteLength);
-  return content;
-};
-
-const constantTimeEqual = (expected: Uint8Array, candidate: Uint8Array): boolean => {
-  // JavaScript cannot guarantee CPU-level constant time, but length mismatches
-  // are folded into the accumulator so a matching prefix can never succeed.
-  let difference = expected.byteLength ^ candidate.byteLength;
-  const byteLength = Math.max(expected.byteLength, candidate.byteLength);
-  for (let index = 0; index < byteLength; index += 1) {
-    difference |= (expected[index] ?? 0) ^ (candidate[index] ?? 0);
-  }
-  return difference === 0;
-};
-
-/** `v1,<base64>` entries of the space-separated signature header. */
-const v1Signatures = (header: string): ReadonlyArray<Uint8Array> =>
-  header
-    .split(" ")
-    .map((entry) => entry.trim())
-    .filter((entry) => entry.startsWith("v1,"))
-    .map((entry) => fromBase64(entry.slice("v1,".length)) ?? new Uint8Array(0));
-
 /** Fails with {@link ResendWebhookSignatureError} unless the delivery is signed with `secret`. */
 export const verifySignature = ({
   payload,
@@ -158,44 +99,16 @@ export const verifySignature = ({
   toleranceSeconds = DEFAULT_WEBHOOK_TOLERANCE_SECONDS,
 }: VerifySignatureOptions): Effect.Effect<void, ResendWebhookSignatureError> =>
   Effect.gen(function* () {
-    const { id, timestamp, signature } = readHeaders(headers);
-    if (!id || !timestamp || !signature) {
-      return yield* signatureError(
-        "svix-id, svix-timestamp and svix-signature headers are required",
-      );
-    }
-
-    const timestampSeconds = Number(timestamp);
-    if (!Number.isSafeInteger(timestampSeconds) || String(timestampSeconds) !== timestamp) {
-      return yield* signatureError("svix-timestamp header is invalid");
-    }
-    if (!Number.isFinite(toleranceSeconds) || toleranceSeconds < 0) {
-      return yield* signatureError("Resend webhook tolerance must be a non-negative number");
-    }
-    if (
-      toleranceSeconds > 0 &&
-      Math.abs(Math.floor(Date.now() / 1000) - timestampSeconds) > toleranceSeconds
-    ) {
-      return yield* signatureError(
-        `Resend webhook timestamp is outside the tolerance window of ${toleranceSeconds} seconds`,
-      );
-    }
-
-    const key = secretKeyBytes(secret);
+    const key = StandardWebhooks.secretKey(reveal(secret));
     if (key === undefined) {
       return yield* signatureError("Resend webhook secret is not a whsec_ base64 secret");
     }
-    const candidates = v1Signatures(signature);
-    if (candidates.length === 0) {
-      return yield* signatureError("svix-signature header has no v1 signature");
-    }
-
-    const expected = yield* hmacSha256(key, signedContent(id, timestamp, payload));
-    let matched = false;
-    for (const candidate of candidates) matched = constantTimeEqual(expected, candidate) || matched;
-    if (!matched) {
-      return yield* signatureError("No v1 signature matches the expected Resend webhook signature");
-    }
+    yield* StandardWebhooks.verify({
+      payload,
+      headers: readHeaders(headers),
+      keys: [key],
+      toleranceSeconds,
+    }).pipe(Effect.mapError((error) => signatureError(error.message, error.cause)));
   });
 
 /**

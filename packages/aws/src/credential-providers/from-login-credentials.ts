@@ -1,6 +1,7 @@
 import { createHash, createPrivateKey, createPublicKey, randomUUID, sign } from "node:crypto";
 import { dirname, join } from "node:path";
 import { toBase64Url } from "@distilled.cloud/core/base64";
+import { reveal } from "@distilled.cloud/core/redacted";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
@@ -136,9 +137,6 @@ const saveToken = (loginSession: string, token: LoginToken) => {
     }),
   );
 };
-
-const unredact = (value: string | Redacted.Redacted<string>): string =>
-  Redacted.isRedacted(value) ? Redacted.value(value) : value;
 
 const toCredentials = (token: LoginAccessToken): AwsCredentialIdentity => ({
   accessKeyId: token.accessKeyId,
@@ -316,9 +314,8 @@ const refresh = (
         const accessToken = output.accessToken as Partial<typeof output.accessToken> | undefined;
         const expiry = new Date(Date.now() + (output.expiresIn || 900) * 1000);
         // The secret members arrive as Redacted.
-        const secretAccessKey =
-          accessToken?.secretAccessKey && unredact(accessToken.secretAccessKey);
-        const sessionToken = accessToken?.sessionToken && unredact(accessToken.sessionToken);
+        const secretAccessKey = accessToken?.secretAccessKey && reveal(accessToken.secretAccessKey);
+        const sessionToken = accessToken?.sessionToken && reveal(accessToken.sessionToken);
         if (
           typeof accessToken?.accessKeyId !== "string" ||
           typeof secretAccessKey !== "string" ||
@@ -338,7 +335,7 @@ const refresh = (
             sessionToken,
             expiresAt: expiry.toISOString(),
           },
-          refreshToken: unredact(output.refreshToken),
+          refreshToken: reveal(output.refreshToken),
         };
         return Effect.succeed(updated);
       }),

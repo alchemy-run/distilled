@@ -1,0 +1,41 @@
+{
+  "description": "Type the 409 GitHub returns from actions.setGithubActionsDefaultWorkflowPermissionsRepository when the organization forbids the requested setting: `{ message: \"Conflict\", errors: \"Write permissions for workflows are disabled by the organization\", status: \"409\" }` (observed live on 2026-12-10 for default_workflow_permissions=write).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.github.actions#WorkflowPermissionsRestrictedByOrganization",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "The organization's Actions settings forbid this repository's workflow permissions, for example write permissions for the GITHUB_TOKEN. Change the organization's setting first.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "body": {
+                "/errors": {
+                  "includes": "disabled by the organization"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.github.actions#SetGithubActionsDefaultWorkflowPermissionsRepository/errors",
+      "value": [
+        {
+          "target": "com.github.actions#WorkflowPermissionsRestrictedByOrganization"
+        }
+      ]
+    }
+  ]
+}

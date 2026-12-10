@@ -25,3 +25,4 @@ export * as Services from "./services/index.ts";
 // service-local classes.
 export * from "./services/boat.ts";
 export { BadRequest, Conflict, Forbidden, NotFound } from "./services/boat.ts";
+export * as Webhooks from "./webhooks.ts";

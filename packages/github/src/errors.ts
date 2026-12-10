@@ -131,3 +131,13 @@ export type DefaultErrors = CoreDefaultErrors | ClientErrors;
  */
 export const GithubServiceErrors = [...API_ERRORS, Gone] as const;
 export type GithubServiceError = InstanceType<(typeof GithubServiceErrors)[number]>;
+
+/** A webhook delivery whose signature doesn't match the secret, or that is too old. */
+export class GithubWebhookSignatureError
+  extends /*@__PURE__*/ Schema.TaggedError<GithubWebhookSignatureError>()(
+    "GithubWebhookSignatureError",
+    {
+      message: Schema.String,
+      cause: /*@__PURE__*/ Schema.optional(Schema.Unknown),
+    },
+  ).pipe(Category.withAuthError) {}

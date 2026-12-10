@@ -12,15 +12,15 @@ import * as Clock from "effect/Clock";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import { fromBase64 } from "./base64.ts";
-import { Crypto } from "./crypto.ts";
+import { Crypto, timingSafeEqual } from "./crypto.ts";
+import { payloadBytes, type WebhookPayload } from "./webhooks.ts";
 
 /** Standard Webhooks rejects deliveries more than five minutes off the clock. */
 export const DEFAULT_TOLERANCE_SECONDS = 300;
 
-/** The raw request body, exactly as it was sent. */
-export type WebhookPayload = string | Uint8Array | ArrayBuffer;
+export type { WebhookPayload } from "./webhooks.ts";
+export { payloadBytes } from "./webhooks.ts";
 
-/** The three signed values, whatever the provider names their headers. */
 export interface SignedHeaders {
   readonly id: string | null | undefined;
   readonly timestamp: string | null | undefined;
@@ -48,14 +48,6 @@ export class StandardWebhookError
 
 const encoder = /*@__PURE__*/ new TextEncoder();
 
-/** The body's bytes. */
-export const payloadBytes = (payload: WebhookPayload): Uint8Array =>
-  typeof payload === "string"
-    ? encoder.encode(payload)
-    : payload instanceof ArrayBuffer
-      ? new Uint8Array(payload)
-      : payload;
-
 /** Canonical padded base64. */
 const BASE64 = /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/;
 
@@ -69,17 +61,6 @@ const base64Bytes = (text: string): Uint8Array | undefined =>
 export const secretKey = (secret: string): Uint8Array | undefined => {
   const key = base64Bytes(secret.startsWith("whsec_") ? secret.slice("whsec_".length) : secret);
   return key === undefined || key.byteLength === 0 ? undefined : key;
-};
-
-/**
- * Compares in time that depends only on the longer length. JavaScript can't
- * promise constant-time CPU work, but a matching prefix never passes.
- */
-const sameBytes = (a: Uint8Array, b: Uint8Array): boolean => {
-  let difference = a.byteLength ^ b.byteLength;
-  const length = Math.max(a.byteLength, b.byteLength);
-  for (let i = 0; i < length; i++) difference |= (a[i] ?? 0) ^ (b[i] ?? 0);
-  return difference === 0;
 };
 
 const fail = (message: string, cause?: unknown) =>
@@ -134,7 +115,7 @@ export const verify = /*@__PURE__*/ Effect.fn("StandardWebhooks.verify")(functio
         (cause) => new StandardWebhookError({ message: "Unable to compute the signature", cause }),
       ),
     );
-    for (const candidate of candidates) matched = sameBytes(expected, candidate) || matched;
+    for (const candidate of candidates) matched = timingSafeEqual(expected, candidate) || matched;
   }
   if (!matched) return yield* fail("No v1 signature matches the secret");
 });

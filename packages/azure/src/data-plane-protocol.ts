@@ -1,3 +1,4 @@
+import { fromBase64Url } from "@distilled.cloud/core/base64";
 import { ConfigError, InvalidInput } from "@distilled.cloud/core/errors";
 import type { DecodeArgs, EncodeArgs, Protocol, ProtocolOf } from "@distilled.cloud/core/protocol";
 import {
@@ -395,8 +396,9 @@ const ACR_TOKEN_FALLBACK_MS = 5 * 60_000;
 /** The claims of a JWT, or `undefined` when it is not one. */
 const jwtClaims = (token: string): Record<string, unknown> | undefined => {
   try {
-    const payload = token.split(".")[1] ?? "";
-    const claims: unknown = JSON.parse(atob(payload.replace(/-/g, "+").replace(/_/g, "/")));
+    const payload = fromBase64Url(token.split(".")[1] ?? "");
+    if (payload === undefined) return undefined;
+    const claims: unknown = JSON.parse(new TextDecoder().decode(payload));
     return claims !== null && typeof claims === "object"
       ? (claims as Record<string, unknown>)
       : undefined;
