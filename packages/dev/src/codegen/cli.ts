@@ -220,6 +220,18 @@ export const runGeneratorCli = (options: GeneratorCliOptions): void => {
         }
 
         for (const outDir of outDirs) yield* fs.makeDirectory(outDir, { recursive: true });
+        // Each module's meta (`GeneratedService.meta`) goes beside its
+        // output directory: `src/services` -> `src/meta`,
+        // `src/unstable-services` -> `src/unstable-meta`. A full run rewrites
+        // these directories, so a module whose metadata went away goes.
+        const metaDirOf = (outDir: string) =>
+          path.join(path.dirname(outDir), path.basename(outDir).replace(/services$/, "meta"));
+        if (!config.resource) {
+          for (const outDir of outDirs) {
+            const metaDir = metaDirOf(outDir);
+            if (yield* fs.exists(metaDir)) yield* fs.remove(metaDir, { recursive: true });
+          }
+        }
 
         // The resources written to each output directory.
         const written = new Map<string, string[]>(outDirs.map((d) => [d, []]));
@@ -279,6 +291,17 @@ export const runGeneratorCli = (options: GeneratorCliOptions): void => {
             }
             const { operations } = compiled;
             if (compiled.code === "") continue;
+            const metaDir = metaDirOf(outDir);
+            const metaPath = path.join(metaDir, `${resource}.ts`);
+            if (compiled.meta !== "") {
+              yield* fs.makeDirectory(metaDir, { recursive: true });
+              yield* fs.writeFileString(
+                metaPath,
+                toLatin1(compiled.meta, `${path.basename(metaDir)}/${resource}.ts`),
+              );
+            } else if (yield* fs.exists(metaPath)) {
+              yield* fs.remove(metaPath);
+            }
             // Every nested call in a top-level initializer gets a PURE marker,
             // so one unused schema cannot pin others in a consumer's bundle.
             // Latin-1-only source halves the heap V8 keeps for the module text.

@@ -28,6 +28,18 @@
       "worker": "./src/index.ts",
       "default": "./lib/index.js"
     },
+    "./meta/*": {
+      "types": "./lib/meta/*.d.ts",
+      "bun": "./src/meta/*.ts",
+      "worker": "./src/meta/*.ts",
+      "default": "./lib/meta/*.js"
+    },
+    "./unstable/meta/*": {
+      "types": "./lib/unstable-meta/*.d.ts",
+      "bun": "./src/unstable-meta/*.ts",
+      "worker": "./src/unstable-meta/*.ts",
+      "default": "./lib/unstable-meta/*.js"
+    },
     "./unstable/*": {
       "types": "./lib/unstable-services/*.d.ts",
       "bun": "./src/unstable-services/*.ts",
