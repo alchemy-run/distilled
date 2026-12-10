@@ -41,11 +41,20 @@ export class BadRequest
     [{ status: 400 }],
   ) {}
 
-export interface ProxyAutoRequest {}
+export interface ProxyAutoRequest {
+  /** JSON request payload forwarded to the Braintrust AI Proxy */
+  body?: unknown | undefined;
+}
 export type ProxyAutoResponse = unknown;
-export interface ProxyChatCompletionsRequest {}
+export interface ProxyChatCompletionsRequest {
+  /** JSON request payload forwarded to the Braintrust AI Proxy */
+  body?: unknown | undefined;
+}
 export type ProxyChatCompletionsResponse = unknown;
-export interface ProxyCompletionsRequest {}
+export interface ProxyCompletionsRequest {
+  /** JSON request payload forwarded to the Braintrust AI Proxy */
+  body?: unknown | undefined;
+}
 export type ProxyCompletionsResponse = unknown;
 /** If present, proxy will log requests to the given Braintrust project name. */
 export interface ProxyCredentialsRequestLogging {
@@ -63,11 +72,16 @@ export interface ProxyCredentialsRequest {
 export interface ProxyCredentialsResponse {
   key: string | Redacted.Redacted<string>;
 }
-export interface ProxyEmbeddingsRequest {}
+export interface ProxyEmbeddingsRequest {
+  /** JSON request payload forwarded to the Braintrust AI Proxy */
+  body?: unknown | undefined;
+}
 export type ProxyEmbeddingsResponse = unknown;
 export interface ProxyPathRequest {
   /** The path to proxy */
   path_: string;
+  /** JSON request payload forwarded to the Braintrust AI Proxy */
+  body?: unknown | undefined;
 }
 export type ProxyPathResponse = unknown;
 export type ProxyAutoError = BraintrustOpError;
@@ -183,7 +197,9 @@ function __c0(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "POST", uri: "/v1/proxy/auto", code: 200 })),
+        S.Struct({
+          body: S.optional(S.Unknown.pipe(T.HttpBody())),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/proxy/auto", code: 200 })),
       ).annotate({ identifier: "ProxyAutoRequest" });
   }
 }
@@ -199,7 +215,9 @@ function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "POST", uri: "/v1/proxy/chat/completions", code: 200 })),
+        S.Struct({
+          body: S.optional(S.Unknown.pipe(T.HttpBody())),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/proxy/chat/completions", code: 200 })),
       ).annotate({ identifier: "ProxyChatCompletionsRequest" });
   }
 }
@@ -207,7 +225,9 @@ function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "POST", uri: "/v1/proxy/completions", code: 200 })),
+        S.Struct({
+          body: S.optional(S.Unknown.pipe(T.HttpBody())),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/proxy/completions", code: 200 })),
       ).annotate({ identifier: "ProxyCompletionsRequest" });
   }
 }
@@ -240,7 +260,9 @@ function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "POST", uri: "/v1/proxy/embeddings", code: 200 })),
+        S.Struct({
+          body: S.optional(S.Unknown.pipe(T.HttpBody())),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/proxy/embeddings", code: 200 })),
       ).annotate({ identifier: "ProxyEmbeddingsRequest" });
   }
 }
@@ -250,7 +272,8 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           path_: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/proxy/{path_}", code: 200 })),
+          body: S.optional(S.Unknown.pipe(T.HttpBody())),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/proxy/{path_+}", code: 200 })),
       ).annotate({ identifier: "ProxyPathRequest" });
   }
 }

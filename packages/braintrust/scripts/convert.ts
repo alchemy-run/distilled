@@ -138,54 +138,106 @@ for (const slug of [...tagBuckets.keys()].sort()) {
     },
   });
 
-  // Mark secret fields that don't match default name heuristics as smithy.api#sensitive
-  const SENSITIVE_MEMBERS: Record<string, readonly string[]> = {
-    CreateEnvVarRequest: ["value"],
-    UpdateEnvVarRequest: ["value"],
-    PutEnvVarRequest: ["value"],
-    CreateServiceTokenOutput: ["key"],
-    CreateIngestKeyResponse: ["url"],
-    ProxycredentialsResponse: ["key"],
-  };
-  for (const [shapeName, members] of Object.entries(SENSITIVE_MEMBERS)) {
-    const shape = model.shapes[`dev.braintrust.${slug}#${shapeName}`];
-    if (!shape || shape.type !== "structure") continue;
-    for (const memberName of members) {
-      const m = shape.members?.[memberName];
-      if (m) {
-        m.traits = { ...m.traits, "smithy.api#sensitive": {} };
-      }
-    }
-  }
-
-  // The upstream OpenAPI spec omits requestBody schemas on Proxy endpoints;
-  // add an open `body` payload member so callers can pass model/messages/prompt/input.
-  if (slug === "proxy") {
-    for (const reqName of [
-      "ProxyautoRequest",
-      "ProxychatCompletionsRequest",
-      "ProxycompletionsRequest",
-      "ProxyembeddingsRequest",
-    ]) {
-      const shape = model.shapes[`dev.braintrust.proxy#${reqName}`];
-      if (shape && shape.type === "structure") {
-        shape.members = {
-          ...shape.members,
-          body: {
-            target: "smithy.api#Document",
-            traits: {
-              "smithy.api#httpPayload": {},
-              "smithy.api#documentation":
-                "JSON request payload forwarded to the Braintrust AI Proxy",
-            },
-          },
-        };
-      }
-    }
-  }
-
   const operations = Object.entries<any>(model.shapes).filter(([, s]) => s.type === "operation");
   if (operations.length === 0) continue;
+
+  const markSensitive = (shapeId: string | undefined, memberName: string) => {
+    if (!shapeId) return;
+    const shape = model.shapes[shapeId];
+    if (!shape || shape.type !== "structure") return;
+    const m = shape.members?.[memberName];
+    if (m) {
+      m.traits = { ...m.traits, "smithy.api#sensitive": {} };
+    }
+  };
+
+  // Mark secret fields that don't match default name heuristics as smithy.api#sensitive,
+  // matched via operation HTTP routes so deferred naming cannot miss them.
+  for (const [opId, op] of operations) {
+    const http = op.traits?.["smithy.api#http"];
+    if (!http) continue;
+    const route = `${http.method} ${http.uri}`;
+
+    if (
+      slug === "env_vars" &&
+      (route === "POST /v1/env_var" ||
+        route === "PATCH /v1/env_var/{env_var_id}" ||
+        route === "PUT /v1/env_var")
+    ) {
+      markSensitive(op.input?.target, "value");
+    }
+
+    if (slug === "service_tokens" && route === "POST /v1/service_token") {
+      markSensitive(op.output?.target, "key");
+    }
+
+    if (slug === "ingest_keys" && route === "POST /v1/ingest_key") {
+      markSensitive(op.output?.target, "url");
+    }
+
+    if (slug === "ingest_keys" && route === "GET /v1/ingest_key") {
+      const outShape = model.shapes[op.output?.target];
+      const listTarget = outShape?.members?.objects?.target;
+      const listShape = listTarget ? model.shapes[listTarget] : undefined;
+      markSensitive(listShape?.member?.target, "url");
+    }
+
+    if (slug === "proxy" && route === "POST /v1/proxy/credentials") {
+      markSensitive(op.output?.target, "key");
+    }
+
+    // The upstream OpenAPI spec omits requestBody schemas on Proxy endpoints;
+    // synthesize/augment an open `body` httpPayload member so callers can pass
+    // model/messages/prompt/input at the top level of the HTTP JSON body.
+    if (slug === "proxy") {
+      const PROXY_PAYLOAD_REQUESTS: Record<string, string> = {
+        "POST /v1/proxy/auto": "ProxyAutoRequest",
+        "POST /v1/proxy/chat/completions": "ProxyChatCompletionsRequest",
+        "POST /v1/proxy/completions": "ProxyCompletionsRequest",
+        "POST /v1/proxy/embeddings": "ProxyEmbeddingsRequest",
+      };
+      const reqName = PROXY_PAYLOAD_REQUESTS[route];
+      if (reqName) {
+        const reqId = `dev.braintrust.proxy#${reqName}`;
+        if (!op.input?.target || op.input.target === "smithy.api#Unit") {
+          model.shapes[reqId] = {
+            type: "structure",
+            members: {
+              body: {
+                target: "smithy.api#Document",
+                traits: {
+                  "smithy.api#httpPayload": {},
+                  "smithy.api#documentation":
+                    "JSON request payload forwarded to the Braintrust AI Proxy",
+                },
+              },
+            },
+            traits: {
+              "smithy.api#input": {},
+            },
+          };
+          op.input = { target: reqId };
+        }
+      } else if (http.method === "POST" && http.uri.startsWith("/v1/proxy/{")) {
+        // Restore greedy path label so paths like `audio/transcriptions` are not percent-encoded.
+        http.uri = "/v1/proxy/{path_+}";
+        const reqShape = model.shapes[op.input?.target];
+        if (reqShape && reqShape.type === "structure") {
+          reqShape.members = {
+            ...reqShape.members,
+            body: {
+              target: "smithy.api#Document",
+              traits: {
+                "smithy.api#httpPayload": {},
+                "smithy.api#documentation":
+                  "JSON request payload forwarded to the Braintrust AI Proxy",
+              },
+            },
+          };
+        }
+      }
+    }
+  }
 
   const byRoute = new Map<string, Record<string, string>>();
   for (const [pathTemplate, pathItem] of Object.entries<any>(paths)) {

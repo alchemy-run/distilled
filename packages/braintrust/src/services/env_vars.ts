@@ -70,7 +70,7 @@ export interface CreateEnvVarRequest {
   /** The name of the environment variable */
   name: string;
   /** The value of the environment variable. Will be encrypted at rest. */
-  value: string;
+  value: string | Redacted.Redacted<string>;
   /** Optional metadata associated with the environment variable when managed via the function secrets API */
   metadata?: CreateEnvVarRequestMetadataMap | null | undefined;
   /** Optional classification for the secret (for example, the AI provider name) */
@@ -187,7 +187,7 @@ export interface UpdateEnvVarRequest {
   /** The name of the environment variable */
   name: string;
   /** The value of the environment variable. Will be encrypted at rest. */
-  value?: string | null | undefined;
+  value?: string | Redacted.Redacted<string> | null | undefined;
   /** Optional metadata associated with the environment variable when managed via the function secrets API */
   metadata?: UpdateEnvVarRequestMetadataMap | null | undefined;
   /** Optional classification for the secret (for example, the AI provider name) */
@@ -310,7 +310,7 @@ function __c0(j: number): any {
           object_type: S.String,
           object_id: S.String,
           name: S.String,
-          value: S.String,
+          value: S.String.pipe(T.SensitiveValue({})),
           metadata: S.optional(S.NullOr(__S(4, __c1, 0))),
           secret_type: S.optional(S.NullOr(S.String)),
           secret_category: S.optional(S.String),
@@ -407,7 +407,7 @@ function __c6(j: number): any {
         S.Struct({
           env_var_id: S.String.pipe(T.Label()),
           name: S.String,
-          value: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           metadata: S.optional(S.NullOr(__S(4, __c1, 0))),
           secret_type: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/env_var/{env_var_id}", code: 200 })),

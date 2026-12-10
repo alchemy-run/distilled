@@ -103,7 +103,7 @@ export interface ListIngestKeysResponseObjectsItem {
   project_id: string;
   preview_name: string;
   /** Null when the organization's API URL cannot be used for ingest keys */
-  url: string | null;
+  url: string | Redacted.Redacted<string> | null;
 }
 export type ListIngestKeysResponseObjectsList = Array<ListIngestKeysResponseObjectsItem>;
 export interface ListIngestKeysResponse {
@@ -239,7 +239,7 @@ function __c2(j: number): any {
           org_id: S.String,
           project_id: S.String,
           preview_name: S.String,
-          url: S.NullOr(S.String),
+          url: S.NullOr(S.String).pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "ListIngestKeysResponseObjectsItem" });
     case 2:
