@@ -66,7 +66,10 @@ export const BraintrustProtocol = /*@__PURE__*/ restProtocol({
       return new PaymentRequired({ message });
     }
 
-    if (status === 403 && message.includes("does not exist")) {
+    if (
+      (status === 400 || status === 403 || status === 404) &&
+      message.includes("does not exist")
+    ) {
       return new ResourceNotFound({ message });
     }
 
