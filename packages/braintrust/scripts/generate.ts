@@ -77,7 +77,6 @@ runGeneratorCli({
   description: "Generate the Braintrust Effect SDK from the Smithy models",
   convert: () => import("./convert.ts"),
   root: `${import.meta.dirname}/..`,
-  patchesDir: false,
   barrelExportName: camel,
   spec: () => spec,
 });
