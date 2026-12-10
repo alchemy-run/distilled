@@ -52,6 +52,16 @@ export class XParseError
   }).pipe(Category.withParseError) {}
 
 /**
+ * An OAuth token refresh made by `Credentials` failed at run time (network
+ * error, revoked refresh token, timeout, or `onRefresh` persistence failure).
+ */
+export class TokenRequestFailed
+  extends /*@__PURE__*/ Schema.TaggedError<TokenRequestFailed>()("TokenRequestFailed", {
+    message: Schema.String,
+    status: /*@__PURE__*/ Schema.optional(Schema.Number),
+  }).pipe(Category.withAuthError) {}
+
+/**
  * The errors declared on the X service: any operation can return them,
  * and every generated operation lists them as its `serviceErrors`. Today that
  * is each of core's status classes (400, 401, 403, 404, 409, 429, the 5xx ...).

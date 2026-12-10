@@ -87,6 +87,59 @@ to refresh it, provide your own `X.Credentials` layer, whose effect runs on
 every request. OAuth 1.0a request signing is not supported: every operation
 also accepts one of the two bearer tokens.
 
+### OAuth 2.0 (PKCE)
+
+Import `@distilled.cloud/x/OAuth` (powered by `@distilled.cloud/oauth`) to run
+Authorization Code + PKCE (S256), refresh, revoke, and auto-refreshing
+`X.Credentials` flows. `login()` and `callback()` persist in-flight `state`/PKCE
+transactions through your `OAuthTransactionStore` layer (Redis, KV, signed
+cookie, or `OAuth.memoryTransactionStore()` for tests/CLIs). Reads `X_CLIENT_ID`,
+optional `X_CLIENT_SECRET`, and optional `X_REDIRECT_URI`:
+
+```ts
+import * as Effect from "effect/Effect";
+import * as Layer from "effect/Layer";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as OAuth from "@distilled.cloud/oauth";
+import * as X from "@distilled.cloud/x";
+import * as XOAuth from "@distilled.cloud/x/OAuth";
+
+// 1. Start login: store `state` in an HttpOnly cookie and redirect to `url`
+const startLogin = XOAuth.login({
+  scopes: ["tweet.read", "users.read", "offline.access"],
+});
+
+// 2. Callback: verify the cookie `expectedState`, exchange the code, and call X
+const finishLogin = (callbackUrl: string, stateCookie: string) =>
+  Effect.gen(function* () {
+    const token = yield* XOAuth.callback(callbackUrl, {
+      expectedState: stateCookie,
+    });
+
+    const me = yield* X.getUsersMe({}).pipe(
+      Effect.provide(
+        XOAuth.credentials({
+          token,
+          onRefresh: (next) => Effect.log(`Rotated token: ${next.scope ?? ""}`),
+        }),
+      ),
+    );
+    return me;
+  });
+
+const Live = Layer.mergeAll(
+  FetchHttpClient.layer,
+  XOAuth.OAuthClientFromEnv, // X_CLIENT_ID, X_CLIENT_SECRET, X_REDIRECT_URI
+  OAuth.memoryTransactionStore(), // swap for KV / Redis / cookie store in prod
+);
+```
+
+`XOAuth.credentials` reuses `XOAuth.OAuthClient` from scope, coalesces
+concurrent refreshes, preserves rotated refresh tokens, and calls `onRefresh`
+(with `expiresAt` populated) after every refresh. Low-level
+`createAuthorizationUrl` and `exchangeCode` are also exported here (alongside
+`OAuth.parseCallback` from `@distilled.cloud/oauth`) for stateless flows.
+
 ## Pagination
 
 Lists that answer `meta.next_token` are paginated: `.pages(input)` streams

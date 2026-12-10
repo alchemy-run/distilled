@@ -1988,6 +1988,22 @@ importers:
         specifier: 'catalog:'
         version: 2.9.1
 
+  packages/oauth:
+    dependencies:
+      '@distilled.cloud/core':
+        specifier: workspace:*
+        version: link:../core
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.5
+      effect:
+        specifier: 'catalog:'
+        version: 4.2.0
+      vitest:
+        specifier: 'catalog:'
+        version: 5.0.4(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))
+
   packages/okta:
     dependencies:
       '@distilled.cloud/core':
@@ -3039,6 +3055,9 @@ importers:
       '@distilled.cloud/core':
         specifier: workspace:*
         version: link:../core
+      '@distilled.cloud/oauth':
+        specifier: workspace:*
+        version: link:../oauth
       effect:
         specifier: 'catalog:'
         version: 4.2.0

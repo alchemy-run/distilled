@@ -26,6 +26,7 @@ import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
+import type { TokenRequestFailed } from "./errors.ts";
 
 /** X API v2 (the spec's `servers` entry). */
 export const DEFAULT_BASE_URL = "https://api.x.com";
@@ -38,7 +39,9 @@ export interface Config {
 }
 
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()("XCredentials") {}
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, TokenRequestFailed>>()(
+    "XCredentials",
+  ) {}
 
 /** The checked configuration, or the `ConfigError` refusing its base URL. */
 const check = (
