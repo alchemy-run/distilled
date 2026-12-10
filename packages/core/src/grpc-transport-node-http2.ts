@@ -20,6 +20,7 @@
  * (`resetTrailers`). `node:http2` is found on first use (no static import),
  * so the module loads in any runtime and only a call needs Node.
  */
+
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

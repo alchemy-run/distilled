@@ -4,6 +4,7 @@
  * `textContent`. The current value is kept on the element (`data-value`) so
  * copy/reads never see the engine's per-character fragments.
  */
+
 import { onCleanup } from "solid-js";
 
 type Controller = { update(text: string): void; destroy(): void };

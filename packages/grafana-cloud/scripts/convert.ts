@@ -6,6 +6,7 @@
  * Input:  specs/spec-mirror-grafana-cloud/specs/openapi.json  (spec submodule)
  * Output: .generated-specs/grafana-cloud.json
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 

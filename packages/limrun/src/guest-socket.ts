@@ -15,6 +15,7 @@
  * `InstanceTokenRejected` or `Unauthorized`, anything else with
  * {@link GuestSocketError}.
  */
+
 import * as Category from "@distilled.cloud/core/category";
 import * as Schema from "@distilled.cloud/core/schema-lite-typed";
 import type { NonEmptyReadonlyArray } from "effect/Array";

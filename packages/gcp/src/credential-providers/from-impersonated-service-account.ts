@@ -6,6 +6,7 @@
  * token endpoint. Google's Go client does the same in
  * `impersonate.CredentialsConfig.Subject`.
  */
+
 import * as Effect from "effect/Effect";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import type * as Layer from "effect/Layer";

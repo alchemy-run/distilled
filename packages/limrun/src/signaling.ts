@@ -10,6 +10,7 @@
  * refuses. `keepAlive` messages get no reply. The message set mirrors
  * `MacosClient` in Limrun's TypeScript SDK.
  */
+
 import { reveal } from "@distilled.cloud/core/redacted";
 import * as CoreSchema from "@distilled.cloud/core/schema-lite-typed";
 import * as Deferred from "effect/Deferred";

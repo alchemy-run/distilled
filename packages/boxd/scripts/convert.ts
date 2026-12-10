@@ -18,6 +18,7 @@
  * describes the proto3 JSON shape; `src/descriptors.ts` lets the protocol
  * transcode it to protobuf on the wire.
  */
+
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { clearModels, writeModel } from "@distilled.cloud/dev/codegen/models";

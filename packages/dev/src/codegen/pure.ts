@@ -18,6 +18,7 @@
  * One marker per start position covers a whole method chain
  * (`X.pipe(a).annotate(b)`).
  */
+
 import { parseAst } from "rolldown/parseAst";
 import { applyEdits, type Edit } from "./edits.ts";
 

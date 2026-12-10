@@ -6,6 +6,7 @@
  *
  * Usage: `node src/build.ts '<BuildRequest json>'` — prints `BuildResult` JSON.
  */
+
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import { gzipSync } from "node:zlib";

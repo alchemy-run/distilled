@@ -14,6 +14,7 @@
  * GetCustomers({}).pipe(Effect.provide(Stripe.ApiVersion.of("2026-09-30.endive")));
  * ```
  */
+
 import * as Context from "effect/Context";
 import * as Layer from "effect/Layer";
 

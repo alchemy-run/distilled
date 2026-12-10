@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON models in .generated-specs into the UniFi
  * Effect SDK.
@@ -23,6 +22,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * (`nextToken`) and Carrier Fabric (`meta.nextCursor`) page by token and are
  * left to the converter.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
   ERROR_MATCHERS_TRAIT,

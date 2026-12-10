@@ -18,6 +18,7 @@
  * so the model carries no base URL; the protocol builds it from the
  * credentials.
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 import { resolveSpecPath } from "@distilled.cloud/dev/codegen/spec-path";

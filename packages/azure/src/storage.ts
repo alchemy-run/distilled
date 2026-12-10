@@ -1,4 +1,3 @@
-import { setOwnKey } from "@distilled.cloud/core/plain-values";
 /**
  * Storage data-plane codec -- hand-written.
  *
@@ -25,6 +24,8 @@ import { setOwnKey } from "@distilled.cloud/core/plain-values";
  *                    query (`?sv=...&sig=...`) authenticates the request by
  *                    itself.
  */
+
+import { setOwnKey } from "@distilled.cloud/core/plain-values";
 import {
   getPropAnn,
   getProps,

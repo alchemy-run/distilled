@@ -5,6 +5,7 @@
  * is built (./credentials.ts). A secret that is not a usable key is a setup
  * error (`ConfigError`) there, so the protocol never meets one.
  */
+
 import * as crypto from "node:crypto";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Effect from "effect/Effect";

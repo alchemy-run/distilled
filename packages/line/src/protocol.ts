@@ -1,11 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import {
-  restProtocol,
-  type RestErrorInfo,
-  type RestParseErrorInfo,
-  unknownErrorProps,
-} from "@distilled.cloud/core/protocol-rest";
-import { SdkError } from "@distilled.cloud/core/sdk-error";
 /**
  * LINE protocols -- hand-written. Every LINE API is plain JSON REST, so each
  * protocol is one `restProtocol` call from `core/protocol-rest`:
@@ -29,6 +21,15 @@ import { SdkError } from "@distilled.cloud/core/sdk-error";
  *             error classes by status, then the shared HTTP-status classes,
  *             then {@link UnknownLineError}.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
+import { SdkError } from "@distilled.cloud/core/sdk-error";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";

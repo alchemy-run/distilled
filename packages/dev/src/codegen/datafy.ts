@@ -40,6 +40,7 @@
  *     return API.newError(i, new.target, ['$1()("Oops",{...})', [...]]);
  *   });
  */
+
 import { parseAst } from "rolldown/parseAst";
 
 type Node = { readonly type: string; readonly start: number; readonly end: number } & Record<

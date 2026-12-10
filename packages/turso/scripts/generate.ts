@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON model in .generated-specs into an Effect SDK.
  *
@@ -13,6 +12,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * no envelope, no pagination profiles (the API exposes raw `page`/`page_size`
  * fields on its one pageable endpoint; v0 emitted no paginated ops either).
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
   ERROR_MATCHERS_TRAIT,

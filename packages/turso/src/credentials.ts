@@ -1,4 +1,3 @@
-import * as EffectConfig from "@distilled.cloud/core/config";
 /**
  * Turso credentials -- hand-written.
  *
@@ -7,6 +6,8 @@ import * as EffectConfig from "@distilled.cloud/core/config";
  * credentials, so the protocol picks up rotations per request. Turso
  * auth is a plain bearer token (`Authorization: Bearer <apiKey>`).
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

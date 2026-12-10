@@ -1,9 +1,3 @@
-import type { ErrorOf, Protocol } from "@distilled.cloud/core/protocol";
-import {
-  restProtocol,
-  type RestErrorInfo,
-  unknownErrorProps,
-} from "@distilled.cloud/core/protocol-rest";
 /**
  * E2B protocols -- the shared REST protocol instantiated once per E2B host.
  *
@@ -24,6 +18,13 @@ import {
  *
  * Neither data-plane protocol sends the team API key.
  */
+
+import type { ErrorOf, Protocol } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import type * as Fiber from "effect/Fiber";

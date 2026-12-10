@@ -4,6 +4,7 @@
  * Web Crypto has no MD5 and this has to run in a Cloudflare Worker without
  * `node:crypto`, so it uses Effect's MD5, which is plain TypeScript.
  */
+
 import { hex } from "@distilled.cloud/core/crypto";
 import { md5 as MD5 } from "effect/crypto/Digest";
 

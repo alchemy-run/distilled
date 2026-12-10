@@ -21,6 +21,7 @@
  * Read-only on the checkout. The worktree section adds two temporary
  * worktrees under ~/.cache/distilled-repo-size and removes them.
  */
+
 import { execFileSync, spawnSync } from "node:child_process";
 import {
   existsSync,

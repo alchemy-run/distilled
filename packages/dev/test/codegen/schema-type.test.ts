@@ -13,6 +13,7 @@
  * that differs (a member's presence, optional vs required, `null`, a scalar's
  * kind, nesting, union cases) fails the test.
  */
+
 import { spawnSync } from "node:child_process";
 import * as fs from "node:fs";
 import * as path from "node:path";

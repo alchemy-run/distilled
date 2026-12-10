@@ -1,4 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * LaunchDarkly credentials -- hand-written.
  *
@@ -14,6 +13,8 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * `https://app.eu.launchdarkly.com`). Dated API versions are selected with
  * the `LD-API-Version` header.
  */
+
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

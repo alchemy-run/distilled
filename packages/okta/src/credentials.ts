@@ -1,4 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * Okta credentials -- hand-written.
  *
@@ -13,6 +12,8 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * (`https://dev-123456.okta.com`, a custom domain, ...), so `apiBaseUrl` is
  * required.
  */
+
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

@@ -22,6 +22,7 @@
  *
  *   node scripts/strip-lib-docs.ts [packages/<pkg> ...]
  */
+
 import { existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join, sep } from "node:path";
 import { parseAst } from "rolldown/parseAst";

@@ -1,4 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * Squarespace credentials -- hand-written.
  *
@@ -10,6 +9,8 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * Commerce APIs accept an API key or OAuth access token as
  * `Authorization: Bearer ...`. Requests without a User-Agent are rejected.
  */
+
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

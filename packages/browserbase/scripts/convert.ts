@@ -17,6 +17,7 @@
  * Uploads (session files, extensions, certificates) are multipart, so binary
  * types are on. Pagination and sensitive members are patches in `patches/`.
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 import { parse as parseYaml } from "yaml";

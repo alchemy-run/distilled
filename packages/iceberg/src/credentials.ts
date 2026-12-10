@@ -1,5 +1,3 @@
-import * as EffectConfig from "@distilled.cloud/core/config";
-import type { Checked } from "@distilled.cloud/core/config";
 /**
  * Iceberg REST Catalog credentials -- hand-written.
  *
@@ -22,6 +20,9 @@ import type { Checked } from "@distilled.cloud/core/config";
  * ({@link check}): a missing catalog URI or a prefix that can't be a URL
  * path is a `ConfigError` at setup, and no call fails for it.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
+import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

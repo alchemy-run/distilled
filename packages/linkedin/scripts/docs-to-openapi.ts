@@ -65,6 +65,7 @@
  * resources (`/v2/{service}`, `sampleService`) and are not read for
  * operations.
  */
+
 import * as fs from "node:fs";
 import * as path from "node:path";
 

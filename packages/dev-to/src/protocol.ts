@@ -12,6 +12,7 @@
  *             non-2xx JSON error bodies map to the operation's typed errors,
  *             then core's HTTP status classes, then {@link UnknownDevToError}.
  */
+
 import type { ErrorOf } from "@distilled.cloud/core/protocol";
 import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";

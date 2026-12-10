@@ -43,6 +43,7 @@
  * way Rails reads it. Every other body is JSON, with bracketed names nested
  * (`poll[options][]` → `{ poll: { options: [...] } }`).
  */
+
 import * as fs from "node:fs";
 import * as path from "node:path";
 

@@ -3,6 +3,7 @@
  * tested once, here in core; these catch a package whose hand-written glue
  * drifted from what the generator and protocols expect.
  */
+
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";

@@ -22,6 +22,7 @@
  * const pages = Users.list.pages({ limit: 200 });
  * ```
  */
+
 import * as Pagination from "@distilled.cloud/core/pagination";
 
 /**

@@ -15,6 +15,7 @@
  * Patches: patches/*.json (Smithy ops on upstream names), applied by
  * finalizeConvert.
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 import { parse as parseYaml } from "yaml";

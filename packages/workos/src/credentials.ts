@@ -5,6 +5,7 @@
  * service resolves `{ apiKey, apiBaseUrl }` per request; the protocol
  * formats the `Authorization: Bearer <apiKey>` header from it.
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";

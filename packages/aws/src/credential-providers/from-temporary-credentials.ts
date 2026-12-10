@@ -1,6 +1,7 @@
 /**
  * Credentials for a role assumed with another set of credentials.
  */
+
 import * as Effect from "effect/Effect";
 import { createLazyProvider, regionFromEnv } from "../credentials-service.ts";
 import type { RegionName } from "../region.ts";

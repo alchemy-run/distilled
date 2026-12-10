@@ -1,5 +1,3 @@
-import { operationConst, suspendConst, suspendRef, PURE } from "@distilled.cloud/dev/codegen/emit";
-import { errorCategories, type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 /**
  * AWS provider spec for the shared smithy→SDK compiler
  * (`@distilled.cloud/dev/codegen/generator`).
@@ -29,6 +27,9 @@ import { errorCategories, type SdkSpec } from "@distilled.cloud/dev/codegen/gene
  * - `header`/`postProcess` own the service consts (svc/auth/proto/ver/ns/
  *   rules via compile-rules) and conditional-import placeholder pruning.
  */
+
+import { operationConst, suspendConst, suspendRef, PURE } from "@distilled.cloud/dev/codegen/emit";
+import { errorCategories, type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import { cyclicShapeIds } from "@distilled.cloud/dev/codegen/graph";
 import { q } from "@distilled.cloud/dev/codegen/naming";
 import {

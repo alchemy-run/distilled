@@ -4,6 +4,7 @@
  * is generated from this IR, so all of them describe exactly the same
  * shapes and wire metadata.
  */
+
 import * as S from "effect/Schema";
 
 /** Wire metadata attached to a node: annotation key -> JSON value. */

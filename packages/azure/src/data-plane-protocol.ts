@@ -1,16 +1,3 @@
-import { fromBase64Url } from "@distilled.cloud/core/base64";
-import { ConfigError, InvalidInput } from "@distilled.cloud/core/errors";
-import type { DecodeArgs, EncodeArgs, Protocol, ProtocolOf } from "@distilled.cloud/core/protocol";
-import {
-  buildRequest,
-  getAnn,
-  getPropAnn,
-  getProps,
-  mapKeys,
-  resolveNode,
-} from "@distilled.cloud/core/protocol-http";
-import { unwrapRedactedDeep, validateSuccess } from "@distilled.cloud/core/protocol-rest";
-import { httpSymbol } from "@distilled.cloud/core/trait";
 /**
  * AzureDataPlaneProtocol -- hand-written.
  *
@@ -46,6 +33,20 @@ import { httpSymbol } from "@distilled.cloud/core/trait";
  *   response: raw bytes, Storage XML bodies and errors, header maps and JSON
  *             headers; failures map like ARM's (`./protocol-common.ts`).
  */
+
+import { fromBase64Url } from "@distilled.cloud/core/base64";
+import { ConfigError, InvalidInput } from "@distilled.cloud/core/errors";
+import type { DecodeArgs, EncodeArgs, Protocol, ProtocolOf } from "@distilled.cloud/core/protocol";
+import {
+  buildRequest,
+  getAnn,
+  getPropAnn,
+  getProps,
+  mapKeys,
+  resolveNode,
+} from "@distilled.cloud/core/protocol-http";
+import { unwrapRedactedDeep, validateSuccess } from "@distilled.cloud/core/protocol-rest";
+import { httpSymbol } from "@distilled.cloud/core/trait";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as HttpBody from "effect/http/HttpBody";

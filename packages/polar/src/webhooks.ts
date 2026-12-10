@@ -1,5 +1,3 @@
-import { reveal } from "@distilled.cloud/core/redacted";
-import * as StandardWebhooks from "@distilled.cloud/core/standard-webhooks";
 /**
  * Verify Polar webhook deliveries -- hand-written.
  *
@@ -13,6 +11,9 @@ import * as StandardWebhooks from "@distilled.cloud/core/standard-webhooks";
  *
  * @see https://polar.sh/docs/integrate/webhooks/delivery
  */
+
+import { reveal } from "@distilled.cloud/core/redacted";
+import * as StandardWebhooks from "@distilled.cloud/core/standard-webhooks";
 import { type WebhookPayload, type WebhookSecret } from "@distilled.cloud/core/webhooks";
 import * as Effect from "effect/Effect";
 import { PolarWebhookPayloadParseError, PolarWebhookSignatureError } from "./errors.ts";

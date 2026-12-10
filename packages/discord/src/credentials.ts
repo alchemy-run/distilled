@@ -12,6 +12,7 @@
  *   * `Bearer <token>` -- an OAuth2 access token, for calls made on behalf of
  *     a user (`/users/@me`, `/users/@me/guilds`, ...)
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";

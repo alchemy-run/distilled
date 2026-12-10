@@ -1,5 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 /**
  * KubernetesProtocol -- hand-written.
  *
@@ -22,6 +20,9 @@ import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-
  * request/response JSON operations -- there is no WebSocket/SPDY/chunked-watch
  * support, so they will not behave like `kubectl exec` / `kubectl watch`.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";

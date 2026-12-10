@@ -1,4 +1,3 @@
-import * as Retries from "@distilled.cloud/core/retry";
 /**
  * Meta Business retry surface -- a veneer over `@distilled.cloud/core/retry`.
  *
@@ -16,6 +15,8 @@ import * as Retries from "@distilled.cloud/core/retry";
  * myEffect.pipe(MetaBusiness.Retry.throttling);
  * ```
  */
+
+import * as Retries from "@distilled.cloud/core/retry";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

@@ -1,4 +1,3 @@
-import { getProps } from "@distilled.cloud/core/annotations";
 /**
  * The Linux user envd runs a call as, as a layer (like AWS's `Region`).
  *
@@ -16,6 +15,8 @@ import { getProps } from "@distilled.cloud/core/annotations";
  * Process.startProcess({ process: { cmd: "whoami" }, username: "root" });
  * ```
  */
+
+import { getProps } from "@distilled.cloud/core/annotations";
 import { toBase64 } from "@distilled.cloud/core/base64";
 import * as Context from "effect/Context";
 import * as Layer from "effect/Layer";

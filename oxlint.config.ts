@@ -107,6 +107,7 @@ export default defineConfig({
     },
   ],
   rules: {
+    "distilled/module-doc-first": "error",
     "no-irregular-whitespace": "off",
     "typescript/no-misused-new": "off",
     "require-yield": "off",

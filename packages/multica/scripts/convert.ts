@@ -16,6 +16,7 @@
  * it from there. Where the client is wrong or incomplete, the fix is a patch
  * in patches/.
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 import { resolveSpecPath } from "@distilled.cloud/dev/codegen/spec-path";

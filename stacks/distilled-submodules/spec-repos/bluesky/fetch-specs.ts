@@ -26,6 +26,7 @@
  * from, sorted. Each document is checked (a `lexicon: 1` document whose
  * `id` matches its path) and written as `JSON.stringify(doc, null, 2)`.
  */
+
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 

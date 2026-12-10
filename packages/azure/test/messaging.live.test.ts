@@ -1,6 +1,3 @@
-import { createHash } from "node:crypto";
-import * as ResponseValidation from "@distilled.cloud/core/response-validation";
-import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 /**
  * Live check of the hand-authored messaging models (manual-specs/) against
  * the testing subscription; never part of a normal run. AZURE_DISTILLED_LIVE=1
@@ -23,6 +20,10 @@ import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
  * ~10 min (namespaces ~2 min each, role propagation up to ~5 min, group
  * deletion a few minutes); cost is cents (two Standard namespaces for minutes).
  */
+
+import { createHash } from "node:crypto";
+import * as ResponseValidation from "@distilled.cloud/core/response-validation";
+import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";

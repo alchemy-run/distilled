@@ -1,12 +1,3 @@
-import * as Signer from "@distilled.cloud/aws4signer";
-import { UnsignableBody } from "@distilled.cloud/aws4signer/AwsClient";
-import { toBase64 } from "@distilled.cloud/core/base64";
-import type { ErrorOf, Protocol, ProtocolOf } from "@distilled.cloud/core/protocol";
-import {
-  restProtocol,
-  type RestErrorEnvelope,
-  unknownErrorProps,
-} from "@distilled.cloud/core/protocol-rest";
 /**
  * OpenSearchProtocol -- hand-written.
  *
@@ -25,6 +16,16 @@ import {
  * SigV4 (`@distilled.cloud/aws4signer`), with the body's SHA-256 sent as
  * `X-Amz-Content-Sha256`: OpenSearch Serverless requires that header.
  */
+
+import * as Signer from "@distilled.cloud/aws4signer";
+import { UnsignableBody } from "@distilled.cloud/aws4signer/AwsClient";
+import { toBase64 } from "@distilled.cloud/core/base64";
+import type { ErrorOf, Protocol, ProtocolOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorEnvelope,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";

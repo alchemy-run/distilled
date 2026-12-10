@@ -1,3 +1,5 @@
+/** Fly GraphQL Query SDK: the real transport against canned HTTP responses. */
+
 import { inspect } from "node:util";
 import { Query } from "@distilled.cloud/core/query";
 import * as Effect from "effect/Effect";
@@ -6,7 +8,6 @@ import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as Result from "effect/Result";
-/** Fly GraphQL Query SDK: the real transport against canned HTTP responses. */
 import { describe, expect, test } from "vitest";
 import { credentials } from "../src/credentials.ts";
 import { Fly, GraphQLLive, GraphQLTransportError } from "../src/graphql-index.ts";

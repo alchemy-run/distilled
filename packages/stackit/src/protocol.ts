@@ -1,3 +1,21 @@
+/**
+ * StackitProtocol -- the shared bearer-REST protocol instantiated for STACKIT.
+ *
+ * STACKIT speaks plain JSON with no success envelope. FAILURES are
+ * `{ "message": "...", "error": "..." }` (the `ErrorMessage` schema most
+ * product specs share). Each product has its own host, baked into the
+ * generated operation's `T.Http({ baseUrl })` from the OpenAPI `servers`
+ * entry; this protocol reads that URL and rewrites it for the configured
+ * region (`eu01` by default).
+ *
+ * Auth is `Authorization: Bearer <token>`. The API version is a PATH
+ * segment (`/v1`, `/v2`, ...), so the generated operations carry versioned
+ * routes against a version-less host.
+ *
+ * A failed status becomes the operation's typed error, then core's class
+ * for the status, which the service declares (`StackitServiceErrors`).
+ */
+
 import type { Checked } from "@distilled.cloud/core/config";
 import { InternalServerError } from "@distilled.cloud/core/errors";
 import type {
@@ -22,23 +40,6 @@ import {
 import { parseRetryAfterForStatus } from "@distilled.cloud/core/retry-after";
 import { SdkError } from "@distilled.cloud/core/sdk-error";
 import { httpSymbol } from "@distilled.cloud/core/trait";
-/**
- * StackitProtocol -- the shared bearer-REST protocol instantiated for STACKIT.
- *
- * STACKIT speaks plain JSON with no success envelope. FAILURES are
- * `{ "message": "...", "error": "..." }` (the `ErrorMessage` schema most
- * product specs share). Each product has its own host, baked into the
- * generated operation's `T.Http({ baseUrl })` from the OpenAPI `servers`
- * entry; this protocol reads that URL and rewrites it for the configured
- * region (`eu01` by default).
- *
- * Auth is `Authorization: Bearer <token>`. The API version is a PATH
- * segment (`/v1`, `/v2`, ...), so the generated operations carry versioned
- * routes against a version-less host.
- *
- * A failed status becomes the operation's typed error, then core's class
- * for the status, which the service declares (`StackitServiceErrors`).
- */
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";

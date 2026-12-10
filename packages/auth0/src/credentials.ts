@@ -1,5 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
-import { invalidHostLabelConfig } from "@distilled.cloud/core/protocol-http";
 /**
  * Auth0 credentials -- hand-written.
  *
@@ -12,6 +10,9 @@ import { invalidHostLabelConfig } from "@distilled.cloud/core/protocol-http";
  * missing variable or a domain that is not a host name is a `ConfigError`
  * at setup, and no call fails for it.
  */
+
+import { ConfigError } from "@distilled.cloud/core/errors";
+import { invalidHostLabelConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

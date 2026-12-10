@@ -1,7 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { grpcProtocol } from "@distilled.cloud/core/protocol-grpc";
-import type { RestErrorEnvelope } from "@distilled.cloud/core/protocol-rest";
-import { unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 /**
  * ModalProtocol -- binary gRPC at Modal's method paths.
  *
@@ -16,6 +12,11 @@ import { unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
  * credentials carry a bearer token (a sandbox's task command router; see
  * {@link withTaskCommandRouter}).
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import { grpcProtocol } from "@distilled.cloud/core/protocol-grpc";
+import type { RestErrorEnvelope } from "@distilled.cloud/core/protocol-rest";
+import { unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";

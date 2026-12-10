@@ -29,6 +29,7 @@
  * images, video and VTT, not JSON API calls, so they are not mirrored. The
  * webhook spec is AsyncAPI: events Mux sends, not operations.
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 

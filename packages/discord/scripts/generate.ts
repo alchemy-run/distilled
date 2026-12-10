@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON model in .generated-specs into the Discord
  * Effect SDK.
@@ -22,6 +21,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  *     array — there is no next-token in the response body to drive an
  *     auto-paginator, so the cursor params stay raw input fields.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
   ERROR_MATCHERS_TRAIT,

@@ -12,6 +12,7 @@
  * has_more) are plain operations without the paginated surface, mirroring
  * distilled v0.
  */
+
 import * as Pagination from "@distilled.cloud/core/pagination";
 
 /** Dispatch on the operation's pagination mode, Stripe-style. */

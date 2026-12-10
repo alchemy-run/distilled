@@ -8,6 +8,7 @@
  * on the last page. {@link paginateNextPage} sends that URL's `from` value as
  * the next request's `from`.
  */
+
 import * as Pagination from "@distilled.cloud/core/pagination";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

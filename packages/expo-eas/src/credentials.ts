@@ -1,4 +1,3 @@
-import * as EffectConfig from "@distilled.cloud/core/config";
 /**
  * EAS (Expo Application Services) credentials -- hand-written.
  *
@@ -8,6 +7,8 @@ import * as EffectConfig from "@distilled.cloud/core/config";
  * https://expo.dev/settings/access-tokens, sent as
  * `Authorization: Bearer <token>`.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

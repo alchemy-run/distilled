@@ -15,6 +15,7 @@
  * it from there. Where the documentation is wrong or incomplete, the fix is
  * a patch in patches/.
  */
+
 import * as path from "node:path";
 import { clearModels, writeModel } from "@distilled.cloud/dev/codegen/models";
 import { convertOpenApiToSmithy } from "@distilled.cloud/dev/codegen/openapi";

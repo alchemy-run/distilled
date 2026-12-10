@@ -16,6 +16,7 @@
  * Proto2, editions, JSPB and text format are skipped: the converter reads
  * proto3 only, and SDKs speak only binary and JSON.
  */
+
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseProto, protoDescriptors } from "../../dev/src/codegen/proto.ts";

@@ -11,6 +11,7 @@
  *
  * @see https://docs.hydradb.com/AGENTS.md
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";

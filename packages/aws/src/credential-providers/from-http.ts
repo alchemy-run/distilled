@@ -2,6 +2,7 @@
  * Credentials from an HTTP credential endpoint: ECS task roles, EKS pod
  * identity, and local credential agents.
  */
+
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Schedule from "effect/Schedule";

@@ -2,6 +2,7 @@
  * Credential providers, no network: every token endpoint is a fake
  * HttpClient, and the environment is a ConfigProvider.
  */
+
 import type { ConfigError } from "@distilled.cloud/core/errors";
 import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import * as ConfigProvider from "effect/ConfigProvider";

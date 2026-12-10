@@ -58,6 +58,7 @@
  * Anything this cannot read fails the run rather than dropping an
  * operation.
  */
+
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { runOpenApiConvert, type OpenApiSpecEntry } from "@distilled.cloud/dev/codegen/openapi-cli";

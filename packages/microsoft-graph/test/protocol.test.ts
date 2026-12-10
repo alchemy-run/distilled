@@ -2,6 +2,7 @@
  * The Microsoft Graph protocol and credentials, no network: a fake
  * HttpClient answers the token endpoint and Graph.
  */
+
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";

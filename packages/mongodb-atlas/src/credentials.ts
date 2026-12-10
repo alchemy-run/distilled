@@ -1,5 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
-import { refreshing } from "@distilled.cloud/core/token-cache";
 /**
  * MongoDB Atlas credentials -- hand-written.
  *
@@ -20,6 +18,9 @@ import { refreshing } from "@distilled.cloud/core/token-cache";
  * A layer reads its configuration when it is built: a missing environment
  * variable is a `ConfigError` at setup, and no call fails for it.
  */
+
+import { ConfigError } from "@distilled.cloud/core/errors";
+import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Equal from "effect/Equal";

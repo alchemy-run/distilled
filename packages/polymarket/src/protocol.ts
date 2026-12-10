@@ -1,6 +1,3 @@
-import type { ErrorOf, Protocol, ProtocolOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
-import { SdkError } from "@distilled.cloud/core/sdk-error";
 /**
  * Polymarket protocols -- the shared bearer-REST protocol, once per API.
  *
@@ -18,6 +15,10 @@ import { SdkError } from "@distilled.cloud/core/sdk-error";
  * - Relayer: `RELAYER_API_KEY` + `RELAYER_API_KEY_ADDRESS`.
  * - Perps: `POLYMARKET-PROXY` + `POLYMARKET-SECRET`.
  */
+
+import type { ErrorOf, Protocol, ProtocolOf } from "@distilled.cloud/core/protocol";
+import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
+import { SdkError } from "@distilled.cloud/core/sdk-error";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";

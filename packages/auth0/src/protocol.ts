@@ -1,5 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 /**
  * Auth0Protocol -- hand-written.
  *
@@ -17,6 +15,9 @@ import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-
  *             by status, then the shared HTTP-status classes, then
  *             {@link UnknownAuth0Error}.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";

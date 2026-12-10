@@ -45,6 +45,7 @@
  * yield* Upload.uploadPageVideo({ video_id: video_id!, data: bytes });
  * ```
  */
+
 import * as Category from "@distilled.cloud/core/category";
 import type { Checked } from "@distilled.cloud/core/config";
 import { InvalidInput } from "@distilled.cloud/core/protocol-http";

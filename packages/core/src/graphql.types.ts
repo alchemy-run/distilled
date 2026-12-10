@@ -1,3 +1,5 @@
+/** Compile-only: Query.fn unwraps Query/Effect fields on the returned plan. */
+
 import type * as Effect from "effect/Effect";
 import type * as Stream from "effect/Stream";
 import { mapQuery } from "./graphql.ts";
@@ -8,7 +10,6 @@ import type {
   GraphQLTransportError,
   UnknownGraphQLError,
 } from "./graphql.ts";
-/** Compile-only: Query.fn unwraps Query/Effect fields on the returned plan. */
 import type { FieldWithArgs } from "./graphql.ts";
 import type { PlanError, Query, QueryError, UnwrapPlan } from "./query.ts";
 

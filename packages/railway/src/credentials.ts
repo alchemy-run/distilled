@@ -1,4 +1,3 @@
-import * as EffectConfig from "@distilled.cloud/core/config";
 /**
  * Railway credentials -- hand-written.
  *
@@ -13,6 +12,8 @@ import * as EffectConfig from "@distilled.cloud/core/config";
  * token *kind* is part of the credential rather than something the protocol
  * guesses from the value.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

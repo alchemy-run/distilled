@@ -1,4 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * Gusto credentials -- hand-written.
  *
@@ -14,6 +13,8 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * @see https://docs.gusto.com/app-integrations/docs/authentication
  * @see https://docs.gusto.com/app-integrations/docs/api-versioning
  */
+
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

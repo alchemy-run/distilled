@@ -23,6 +23,7 @@
  * external account binding). Where CAs differ from the RFC, `patches/`
  * says so.
  */
+
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { writeModel } from "@distilled.cloud/dev/codegen/models";

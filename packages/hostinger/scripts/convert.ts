@@ -15,6 +15,7 @@
  * src/unstable-services/hostinger.ts
  * (`@distilled.cloud/hostinger/unstable/hostinger`).
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 

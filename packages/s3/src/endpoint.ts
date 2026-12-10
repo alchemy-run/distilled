@@ -3,6 +3,7 @@
  * the one the endpoint rules resolve (`https://<account>.r2.cloudflarestorage.com`
  * for Cloudflare R2, `http://localhost:9000` for MinIO).
  */
+
 import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";
 import type { ProviderError } from "./credentials.ts";

@@ -10,6 +10,7 @@
  * commits. {@link paginateNextPage} sends that value as the next request's
  * `page`.
  */
+
 import * as Pagination from "@distilled.cloud/core/pagination";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

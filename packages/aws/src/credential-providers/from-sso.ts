@@ -1,6 +1,7 @@
 /**
  * Credentials for an IAM Identity Center (SSO) profile.
  */
+
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import { Auth } from "../auth.ts";

@@ -3,6 +3,7 @@
  * `pnpm publish` would, unpacked into `node_modules`, with the fixtures next
  * to them. No network: `effect` is linked from the workspace.
  */
+
 import { spawnSync } from "node:child_process";
 import * as fs from "node:fs";
 import { createRequire } from "node:module";

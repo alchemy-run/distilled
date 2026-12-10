@@ -28,6 +28,7 @@
  *     with `x-discord-union`), but both mean "exactly one of these" — see
  *     the union handling in scripts/generate.ts.
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 

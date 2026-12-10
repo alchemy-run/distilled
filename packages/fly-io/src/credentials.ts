@@ -1,4 +1,3 @@
-import * as EffectConfig from "@distilled.cloud/core/config";
 /**
  * Fly.io credentials -- hand-written.
  *
@@ -17,6 +16,8 @@ import * as EffectConfig from "@distilled.cloud/core/config";
  * Create a Sprites token at sprites.dev/account or with `sprite login`,
  * and pass it as `SPRITES_TOKEN` or to {@link spritesCredentials}.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

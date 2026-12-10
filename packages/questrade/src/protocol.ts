@@ -1,5 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 /**
  * Questrade protocol -- the shared REST protocol with Questrade's auth.
  *
@@ -13,6 +11,9 @@ import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-
  * reads both, and the factory maps the status to core's shared classes, then
  * {@link UnknownQuestradeError}.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";

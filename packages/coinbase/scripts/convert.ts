@@ -22,6 +22,7 @@
  * so generate writes it to `unstable/cdp` and the rest to the stable `cdp`
  * module.
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 import { parse as parseYaml } from "yaml";

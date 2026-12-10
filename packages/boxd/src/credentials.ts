@@ -10,6 +10,7 @@
  * `BOXD_TOKEN`, and `BOXD_BASE_URL` (or its deprecated alias
  * `BOXD_API_URL`) for another endpoint.
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";

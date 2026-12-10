@@ -1,4 +1,3 @@
-import * as Effect from "effect/Effect";
 /**
  * A macOS instance execution's events -- hand-written.
  *
@@ -17,6 +16,8 @@ import * as Effect from "effect/Effect";
  *
  * The generator re-exports {@link streamExecEvents} from the `macos` module.
  */
+
+import * as Effect from "effect/Effect";
 import * as Sse from "effect/encoding/Sse";
 import * as Stream from "effect/Stream";
 import { ExecStreamClosed, LimrunParseError } from "./errors.ts";

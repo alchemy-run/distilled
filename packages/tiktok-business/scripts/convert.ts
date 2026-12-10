@@ -31,6 +31,7 @@
  * (`advertiser_info`); the converter's verbNoun naming reorders it where it
  * can (`report_integrated_get` → `getReportIntegrated`).
  */
+
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";

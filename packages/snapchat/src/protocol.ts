@@ -1,5 +1,3 @@
-import type { EncodeArgs, ErrorOf, Protocol, ProtocolOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 /**
  * The Snap protocols -- the shared REST protocol, once per Snap API host.
  * Credentials are resolved from the calling fiber on every request, so a
@@ -32,6 +30,9 @@ import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-
  *   declares. The token goes in as a `Redacted` URL parameter: Effect's HTTP
  *   client sends its value and prints `<redacted>` in spans and errors.
  */
+
+import type { EncodeArgs, ErrorOf, Protocol, ProtocolOf } from "@distilled.cloud/core/protocol";
+import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";

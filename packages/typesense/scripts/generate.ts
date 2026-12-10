@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON model in .generated-specs into an Effect SDK.
  *
@@ -12,6 +11,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * the OpenAPI trait vocabulary (nullable / raw-response / sensitive / error
  * matchers), protocol/retry names, and the import header.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
   ERROR_MATCHERS_TRAIT,

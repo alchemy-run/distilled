@@ -1,6 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { readFileSync } from "node:fs";
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON model scripts/convert.ts converts into the
  * Iceberg REST Catalog Effect SDK.
@@ -19,6 +17,9 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * snake_case (`metadata_location`) with a `jsonName` back to the wire,
  * which is also how PyIceberg names them.
  */
+
+import { readFileSync } from "node:fs";
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
   ERROR_MATCHERS_TRAIT,

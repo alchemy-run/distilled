@@ -31,6 +31,7 @@
  * submodule failed to check out, and the result — committed, formatted,
  * plausible — would be indistinguishable from a real regeneration.
  */
+
 import * as fs from "node:fs";
 import * as path from "node:path";
 

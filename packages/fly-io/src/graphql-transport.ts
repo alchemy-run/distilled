@@ -1,11 +1,3 @@
-import {
-  GqlTransport,
-  GraphQLTransportError,
-  type CompiledOperation,
-  type RawGraphQLError,
-} from "@distilled.cloud/core/graphql";
-import * as Send from "@distilled.cloud/core/send";
-import type * as Context from "effect/Context";
 /**
  * Fly {@link GqlTransport}: POST https://api.fly.io/graphql with the same
  * {@link Credentials} (`FLY_API_TOKEN`) the REST services use, as
@@ -17,6 +9,15 @@ import type * as Context from "effect/Context";
  * `extensions.code`) into the typed tags declared in `patches/graphql/`.
  * Failures that never produce a GraphQL body are {@link GraphQLTransportError}.
  */
+
+import {
+  GqlTransport,
+  GraphQLTransportError,
+  type CompiledOperation,
+  type RawGraphQLError,
+} from "@distilled.cloud/core/graphql";
+import * as Send from "@distilled.cloud/core/send";
+import type * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";

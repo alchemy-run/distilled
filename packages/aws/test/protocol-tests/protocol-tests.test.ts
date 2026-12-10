@@ -5,6 +5,7 @@
  * the operation sends; a response case checks what the operation decodes
  * from the canned response, a result or a typed error.
  */
+
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { generateService } from "@distilled.cloud/dev/codegen/generator";

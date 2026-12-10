@@ -12,6 +12,7 @@
  * under `https://app.verified.eu/api/aml/v1`, so each model becomes its own
  * service module with its own protocol (see src/protocol.ts).
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 

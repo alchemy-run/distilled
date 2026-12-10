@@ -1,4 +1,3 @@
-import { loadModule, type SdkError } from "@distilled.cloud/core/sdk-error";
 /**
  * A Prisma bucket's S3-compatible API with the credentials this SDK already
  * holds. `@distilled.cloud/prisma/management` re-exports it.
@@ -21,6 +20,8 @@ import { loadModule, type SdkError } from "@distilled.cloud/core/sdk-error";
  * }).pipe(Effect.provide(Management.layerS3({ bucketId })));
  * ```
  */
+
+import { loadModule, type SdkError } from "@distilled.cloud/core/sdk-error";
 import type * as S3Credentials from "@distilled.cloud/s3/Credentials";
 import type * as S3Endpoint from "@distilled.cloud/s3/Endpoint";
 import * as Context from "effect/Context";

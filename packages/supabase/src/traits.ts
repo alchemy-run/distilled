@@ -1,8 +1,3 @@
-import {
-  makeAnnotation,
-  httpSymbol,
-  type HttpTrait as CoreHttpTrait,
-} from "@distilled.cloud/core/trait";
 /**
  * Supabase SDK trait surface -- hand-written.
  *
@@ -12,6 +7,12 @@ import {
  * OpenAPI-sourced extras (sensitive values, bare-payload responses) come
  * from `core/protocol-rest`.
  */
+
+import {
+  makeAnnotation,
+  httpSymbol,
+  type HttpTrait as CoreHttpTrait,
+} from "@distilled.cloud/core/trait";
 import type * as Redacted from "effect/Redacted";
 
 export {

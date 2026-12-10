@@ -9,6 +9,7 @@
  * `N8N_API_KEY` holds the key; `N8N_BASE_URL` is the instance origin, such
  * as `https://acme.app.n8n.cloud` or `http://localhost:5678`.
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { originFromConfig } from "@distilled.cloud/core/protocol-http";

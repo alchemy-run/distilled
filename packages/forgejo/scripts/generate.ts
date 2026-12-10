@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON models in .generated-specs into the Forgejo
  * Effect SDK.
@@ -27,6 +26,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * page strategies can drive that. `page`/`limit` stay plain input fields;
  * callers advance them until an empty page comes back.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
   ERROR_MATCHERS_TRAIT,
