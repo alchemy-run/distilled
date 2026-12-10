@@ -30,6 +30,11 @@ const extractMessage = (body: unknown, fallback: string): string => {
     const record = body as Record<string, unknown>;
     if (typeof record.Message === "string" && record.Message.length > 0) return record.Message;
     if (typeof record.message === "string" && record.message.length > 0) return record.message;
+    if (typeof record.error === "string" && record.error.length > 0) return record.error;
+    if (record.error && typeof record.error === "object") {
+      const errObj = record.error as Record<string, unknown>;
+      if (typeof errObj.message === "string" && errObj.message.length > 0) return errObj.message;
+    }
   }
   return typeof body === "string" && body.length > 0 ? body : fallback;
 };

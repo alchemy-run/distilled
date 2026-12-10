@@ -7,7 +7,8 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * calling fiber).
  *
  * A layer here reads and checks its configuration when it is built: a missing
- * `BRAINTRUST_API_KEY` is a `ConfigError` at setup, and no call fails for it.
+ * or blank `BRAINTRUST_API_KEY` or malformed `BRAINTRUST_API_URL` is a
+ * `ConfigError` at setup, and no call fails for it.
  */
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -21,6 +22,21 @@ export interface Config {
   readonly apiBaseUrl: string;
 }
 
+const normalizeBaseUrl = (raw: string): Effect.Effect<string, ConfigError> => {
+  const trimmed = raw.trim().replace(/\/+$/, "");
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+      return Effect.fail(
+        new ConfigError({ message: `BRAINTRUST_API_URL must use http(s): ${raw}` }),
+      );
+    }
+    return Effect.succeed(trimmed);
+  } catch {
+    return Effect.fail(new ConfigError({ message: `Invalid BRAINTRUST_API_URL: ${raw}` }));
+  }
+};
+
 export class Credentials
   extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()(
     "BraintrustCredentials",
@@ -30,24 +46,30 @@ export class Credentials
 export const fromApiKey = (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
+}): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(
     Credentials,
-    Effect.succeed({
-      apiKey: config.apiKey,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
+    Effect.gen(function* () {
+      if (Redacted.value(config.apiKey).trim().length === 0) {
+        return yield* new ConfigError({ message: "Braintrust API key must not be empty" });
+      }
+      const apiBaseUrl = yield* normalizeBaseUrl(config.apiBaseUrl ?? DEFAULT_API_BASE_URL);
+      return Effect.succeed({
+        apiKey: config.apiKey,
+        apiBaseUrl,
+      });
     }),
   );
 
 /**
  * Reads `BRAINTRUST_API_KEY` (required) and `BRAINTRUST_API_URL` /
  * `BRAINTRUST_API_BASE_URL` (optional), once when the layer is built.
- * A missing key fails the layer with `ConfigError`.
+ * A missing or invalid value fails the layer with `ConfigError`.
  */
 export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
   Credentials,
   /*@__PURE__*/ Effect.gen(function* () {
-    const apiKey = process.env.BRAINTRUST_API_KEY;
+    const apiKey = process.env.BRAINTRUST_API_KEY?.trim();
 
     if (!apiKey) {
       return yield* new ConfigError({
@@ -55,12 +77,13 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
       });
     }
 
+    const apiBaseUrl = yield* normalizeBaseUrl(
+      process.env.BRAINTRUST_API_URL ?? process.env.BRAINTRUST_API_BASE_URL ?? DEFAULT_API_BASE_URL,
+    );
+
     return Effect.succeed({
       apiKey: Redacted.make(apiKey),
-      apiBaseUrl:
-        process.env.BRAINTRUST_API_URL ??
-        process.env.BRAINTRUST_API_BASE_URL ??
-        DEFAULT_API_BASE_URL,
+      apiBaseUrl,
     });
   }),
 );

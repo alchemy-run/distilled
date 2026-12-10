@@ -129,9 +129,60 @@ for (const slug of [...tagBuckets.keys()].sort()) {
     serviceName: toPascal(slug),
     skipDeprecated: true,
     operationNames: {
+      "POST /v1/proxy/auto": "proxyAuto",
+      "POST /v1/proxy/chat/completions": "proxyChatCompletions",
+      "POST /v1/proxy/completions": "proxyCompletions",
+      "POST /v1/proxy/embeddings": "proxyEmbeddings",
+      "POST /v1/proxy/credentials": "proxyCredentials",
       "POST /v1/proxy/{path+}": "proxyPath",
     },
   });
+
+  // Mark secret fields that don't match default name heuristics as smithy.api#sensitive
+  const SENSITIVE_MEMBERS: Record<string, readonly string[]> = {
+    CreateEnvVarRequest: ["value"],
+    UpdateEnvVarRequest: ["value"],
+    PutEnvVarRequest: ["value"],
+    CreateServiceTokenOutput: ["key"],
+    CreateIngestKeyResponse: ["url"],
+    ProxycredentialsResponse: ["key"],
+  };
+  for (const [shapeName, members] of Object.entries(SENSITIVE_MEMBERS)) {
+    const shape = model.shapes[`dev.braintrust.${slug}#${shapeName}`];
+    if (!shape || shape.type !== "structure") continue;
+    for (const memberName of members) {
+      const m = shape.members?.[memberName];
+      if (m) {
+        m.traits = { ...m.traits, "smithy.api#sensitive": {} };
+      }
+    }
+  }
+
+  // The upstream OpenAPI spec omits requestBody schemas on Proxy endpoints;
+  // add an open `body` payload member so callers can pass model/messages/prompt/input.
+  if (slug === "proxy") {
+    for (const reqName of [
+      "ProxyautoRequest",
+      "ProxychatCompletionsRequest",
+      "ProxycompletionsRequest",
+      "ProxyembeddingsRequest",
+    ]) {
+      const shape = model.shapes[`dev.braintrust.proxy#${reqName}`];
+      if (shape && shape.type === "structure") {
+        shape.members = {
+          ...shape.members,
+          body: {
+            target: "smithy.api#Document",
+            traits: {
+              "smithy.api#httpPayload": {},
+              "smithy.api#documentation":
+                "JSON request payload forwarded to the Braintrust AI Proxy",
+            },
+          },
+        };
+      }
+    }
+  }
 
   const operations = Object.entries<any>(model.shapes).filter(([, s]) => s.type === "operation");
   if (operations.length === 0) continue;

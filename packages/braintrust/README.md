@@ -17,7 +17,7 @@ import * as Braintrust from "@distilled.cloud/braintrust";
 import * as Projects from "@distilled.cloud/braintrust/projects";
 
 const program = Effect.gen(function* () {
-  const project = yield* Projects.postProject({ name: "my-project" });
+  const project = yield* Projects.createProject({ name: "my-project" });
   return project;
 });
 
