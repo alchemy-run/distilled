@@ -1,0 +1,371 @@
+{
+  "description": "Type the errors of the code-push routes that manual-specs/code-push.openapi.json describes. Every failure is `{ code, message }`, so these match on `code`. Observed on convex-local-backend precompiled-2026-11-21, 2026-12-08: 401 BadAdminKey for a wrong key and 400 BadJsonBody for a missing or malformed field, on all seven routes; start_push answers 400 InvalidConfig for `nodeVersion: \"12\"` and 400 AuthConfigMissingEnvironmentVariable when auth.config.ts reads a variable that is not set; 400 InvalidConfig on both evaluate routes; 400 AuthConfigMissingEnvironmentVariable on evaluate_push, while evaluate_schema answers 200 for the same request; finish_push answers 400 PushMessageTooLong for a message over 1024 bytes. Observed on a Convex cloud deployment, 2026-12-09, with a deploy key in `adminKey` and no Authorization header: the cloud does not answer BadAdminKey, which is the local backend's answer. A wrong key (a malformed string, a key of an unknown deployment, a wrong or changed secret) answers 401 MalformedAccessToken, seen on wait_for_schema and get_config_hashes, and a valid deploy key without the action `deployment:deploy` answers 403 OperationNotPermitted, seen on start_push, evaluate_push, get_config_hashes and report_push_completed. All seven handlers check the key in the same way, so all seven operations list both. Observed on convex-local-backend precompiled-2026-11-21, 2026-12-09, with two pushes of different apps at the same time: when a second start_push replaces the pending schema, the first push's wait_for_schema answers 200 `raceDetected` and its finish_push answers 400 SchemaAlreadyOverwritten (\"Schema has already been overwritten.\"), also when the second push finished first; when an environment variable changes between start_push and finish_push, finish_push answers 400 RaceDetected (\"Environment variables have changed during push\"), and when another push is the first push of a new deployment and finishes in between, it answers 400 RaceDetected (\"Component  was created by a concurrent push\"). The typed errors are the observed ones and not a full list: the backend source (get-convex/convex-backend at b8d4a0e) has more codes, for example ConcurrentPush, MissingEnvironmentVariables and InitFailed.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#BadAdminKey",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 401,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "BadAdminKey"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#MalformedAccessToken",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 401,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "MalformedAccessToken"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#OperationNotPermitted",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 403,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "OperationNotPermitted"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#BadJsonBody",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "BadJsonBody"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#InvalidConfig",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "InvalidConfig"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#AuthConfigMissingEnvironmentVariable",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "AuthConfigMissingEnvironmentVariable"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#PushMessageTooLong",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "PushMessageTooLong"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#SchemaAlreadyOverwritten",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "Another push replaced the schema that this push saved with `startPush`. Nothing was committed. Start the push again.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "SchemaAlreadyOverwritten"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#RaceDetected",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The deployment changed between `startPush` and `finishPush`, for example an environment variable, or a component that another push created. Nothing was committed. Start the push again.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "RaceDetected"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#StartPush/errors",
+      "value": [
+        {
+          "target": "com.convex.functions#BadAdminKey"
+        },
+        {
+          "target": "com.convex.functions#MalformedAccessToken"
+        },
+        {
+          "target": "com.convex.functions#OperationNotPermitted"
+        },
+        {
+          "target": "com.convex.functions#BadJsonBody"
+        },
+        {
+          "target": "com.convex.functions#InvalidConfig"
+        },
+        {
+          "target": "com.convex.functions#AuthConfigMissingEnvironmentVariable"
+        }
+      ],
+      "before": "traits"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#WaitForSchema/errors",
+      "value": [
+        {
+          "target": "com.convex.functions#BadAdminKey"
+        },
+        {
+          "target": "com.convex.functions#MalformedAccessToken"
+        },
+        {
+          "target": "com.convex.functions#OperationNotPermitted"
+        },
+        {
+          "target": "com.convex.functions#BadJsonBody"
+        }
+      ],
+      "before": "traits"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#FinishPush/errors",
+      "value": [
+        {
+          "target": "com.convex.functions#BadAdminKey"
+        },
+        {
+          "target": "com.convex.functions#MalformedAccessToken"
+        },
+        {
+          "target": "com.convex.functions#OperationNotPermitted"
+        },
+        {
+          "target": "com.convex.functions#BadJsonBody"
+        },
+        {
+          "target": "com.convex.functions#PushMessageTooLong"
+        },
+        {
+          "target": "com.convex.functions#SchemaAlreadyOverwritten"
+        },
+        {
+          "target": "com.convex.functions#RaceDetected"
+        }
+      ],
+      "before": "traits"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ReportPushCompleted/errors",
+      "value": [
+        {
+          "target": "com.convex.functions#BadAdminKey"
+        },
+        {
+          "target": "com.convex.functions#MalformedAccessToken"
+        },
+        {
+          "target": "com.convex.functions#OperationNotPermitted"
+        },
+        {
+          "target": "com.convex.functions#BadJsonBody"
+        }
+      ],
+      "before": "traits"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#EvaluatePush/errors",
+      "value": [
+        {
+          "target": "com.convex.functions#BadAdminKey"
+        },
+        {
+          "target": "com.convex.functions#MalformedAccessToken"
+        },
+        {
+          "target": "com.convex.functions#OperationNotPermitted"
+        },
+        {
+          "target": "com.convex.functions#BadJsonBody"
+        },
+        {
+          "target": "com.convex.functions#InvalidConfig"
+        },
+        {
+          "target": "com.convex.functions#AuthConfigMissingEnvironmentVariable"
+        }
+      ],
+      "before": "traits"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#EvaluateSchema/errors",
+      "value": [
+        {
+          "target": "com.convex.functions#BadAdminKey"
+        },
+        {
+          "target": "com.convex.functions#MalformedAccessToken"
+        },
+        {
+          "target": "com.convex.functions#OperationNotPermitted"
+        },
+        {
+          "target": "com.convex.functions#BadJsonBody"
+        },
+        {
+          "target": "com.convex.functions#InvalidConfig"
+        }
+      ],
+      "before": "traits"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#GetConfigHashes/errors",
+      "value": [
+        {
+          "target": "com.convex.functions#BadAdminKey"
+        },
+        {
+          "target": "com.convex.functions#MalformedAccessToken"
+        },
+        {
+          "target": "com.convex.functions#OperationNotPermitted"
+        },
+        {
+          "target": "com.convex.functions#BadJsonBody"
+        }
+      ],
+      "before": "traits"
+    }
+  ]
+}

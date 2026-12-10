@@ -1,0 +1,968 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Convex code-push routes",
+    "version": "1.0.0",
+    "description": "The routes of a deployment that `npx convex deploy` uses: POST /deploy2/start_push, /deploy2/wait_for_schema, /deploy2/finish_push and /deploy2/report_push_completed, the checks the CLI runs before a push (POST /deploy2/evaluate_push and /deploy2/evaluate_schema) and POST /get_config_hashes. They are not in any OpenAPI document of the deployment, so they are described here by hand, and scripts/convert.ts merges this file into the published document of the public routes. Convex has no stability promise for them, so each operation has the `beta` tag, which convert turns into the unstable mark. The typed errors are in patches/functions/errors.json.\n\nShapes are from the official CLI, convex 1.48.0 (src/cli/lib/deployApi/ and src/cli/lib/deploy2.ts), and from the handlers in get-convex/convex-backend crates/local_backend/src/deploy_config2.rs at b8d4a0e. The routes read no Authorization header: the handlers check only `adminKey` in the JSON body (a deploy key or an admin key), so it is sensitive.\n\n`finish_push` takes the whole `start_push` answer back as `startPush`, and `wait_for_schema` takes its `schemaChange`. That answer has more keys than the CLI's schemas list (`app.httpPrefix`, `analysis.*.definition.init`, package hashes), so the parts a caller only passes on have no schema, and the objects on the way (`StartPushResponse`, `SchemaChange`, `IndexDiff`, `PushAuthProvider`) take more keys. `environmentVariables` in that answer holds one opaque string for each environment variable of the deployment: its value on backends before the change to commit time stamps (deploy_config2.rs, `parse_env_var_commit_timestamps`), so the strings are sensitive. An auth provider in `appAuth` of that answer and in `authDiff` of the finish_push answer can hold a value that auth.config.ts read from the environment; the CLI scrubs these before it prints (`redactEnvironmentVariableValues` in deployApi/startPush.ts), so the provider's strings (crates/common/src/auth.rs, `SerializedAuthInfo`) and the `authDiff` entries are sensitive too. `analysis` and `app` have no mark.\n\nA member is required and nullable where the Rust type is an `Option` that is always written and the CLI's schema is `z.nullable`: `externalDepsId`, `tableName` of a failed schema status, `udfConfigDiff`, `schemaDiff` and its `previous_schema` and `next_schema`, and in the get_config_hashes answer `udfServerVersion`, `nodeVersion`, `nodeDefaultMemoryMb` and a module's `environment`. A member is optional where the CLI's schema says that an older backend leaves it out (`indexDiffs`, `enabled_indexes`, `disabled_indexes`, `discardedStagedValidators`, `canSkipAfterStagedValidation`) or where the backend skips it (`staged`). In the request, `nodeVersion`, `nodeDefaultMemoryMb`, `sourceMap` and a module's `environment` are `Option`s in crates/application/src/deploy_config.rs (`StartPushRequest`, `ModuleJson`, `ModuleHashJson`); the deployment takes a missing `environment` from the module path. A span of report_push_completed is from src/cli/lib/tracing.ts and `SerializedCompletedSpan`.\n\nevaluate_push and evaluate_schema take the start_push request and commit nothing: evaluate_push uploads the packages and analyzes the modules, then works out the schema change and does not save it; evaluate_schema evaluates only the schema modules and uploads nothing. get_config_hashes lists the hashes of the app's deployed modules, for `unchangedModuleHashes`. Their shapes are from src/cli/lib/deployApi/evaluateSchema.ts and crates/local_backend/src/deploy_config.rs.\n\nObserved on convex-local-backend precompiled-2026-11-21, 2026-12-08: a push of an app with a schema, an index and components runs through the four push calls and its functions answer; `report_push_completed` accepts a span with an event and answers `null`; every required member above is in the answers, but for `tableName` (no failed status was seen). The two evaluate routes and get_config_hashes answer, before and after a push, for apps with database, search and vector indexes and with components; a second push that names every app module by its hash changes no module. The staged validator shapes are from the CLI and the backend source only: no observed answer held one.\n\nObserved on a Convex cloud deployment, 2026-12-09, with a deploy key in `adminKey` and no Authorization header: the four push calls take a plain JSON body, and pushes of an app with a schema, of an app with 4 component instances on 3 levels and of an app with a Node action and an external package ran and their functions answered; evaluate_push, evaluate_schema and get_config_hashes answered; start_push accepted a plain JSON body of 60,421,746 bytes. The CLI sends start_push, the two evaluate calls and finish_push compressed with Brotli; plain JSON works too, and both backends accepted it."
+  },
+  "servers": [{ "url": "/api", "description": "Deployment API" }],
+  "paths": {
+    "/deploy2/start_push": {
+      "post": {
+        "operationId": "startPush",
+        "tags": ["beta"],
+        "summary": "Start a code push",
+        "description": "Upload the bundled modules of an app and its components. The deployment analyzes them, installs the Node.js dependencies and writes the new schemas, which start to validate and to backfill indexes. Nothing is live until `finishPush`. Wait with `waitForSchema` first.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  { "$ref": "#/components/schemas/PushConfig" },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "dryRun": {
+                        "type": "boolean",
+                        "description": "Check the push and roll it back. Send the same value to `finishPush`."
+                      },
+                      "forCodegen": {
+                        "type": "boolean",
+                        "description": "The answer is only read for code generation, and no `finishPush` follows."
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/StartPushResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/deploy2/wait_for_schema": {
+      "post": {
+        "operationId": "waitForSchema",
+        "tags": ["beta"],
+        "summary": "Wait for the schemas of a push",
+        "description": "A long poll: the deployment answers when the schemas of `startPush` are valid and their indexes are ready, when that failed, or after `timeoutMs` with `inProgress`. Call it again until the answer is not `inProgress`.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["adminKey", "schemaChange"],
+                "properties": {
+                  "adminKey": { "type": "string", "x-sensitive": true },
+                  "schemaChange": {
+                    "$ref": "#/components/schemas/SchemaChange",
+                    "description": "`schemaChange` of the `startPush` answer."
+                  },
+                  "timeoutMs": {
+                    "type": ["integer", "null"],
+                    "description": "How long the deployment holds the request before it answers `inProgress`. 10000 when left out."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/SchemaStatus" } }
+            }
+          }
+        }
+      }
+    },
+    "/deploy2/finish_push": {
+      "post": {
+        "operationId": "finishPush",
+        "tags": ["beta"],
+        "summary": "Finish a code push",
+        "description": "Commit the push that `startPush` prepared, in one transaction: modules, schemas, crons, auth providers and components go live together. Call it after `waitForSchema` answers `complete`. The answer says what changed.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["adminKey", "startPush", "dryRun"],
+                "properties": {
+                  "adminKey": { "type": "string", "x-sensitive": true },
+                  "startPush": {
+                    "$ref": "#/components/schemas/StartPushResponse",
+                    "description": "The whole `startPush` answer."
+                  },
+                  "dryRun": {
+                    "type": "boolean",
+                    "description": "The `dryRun` of the `startPush` call. When true, nothing is committed and the answer is an empty diff."
+                  },
+                  "message": {
+                    "type": ["string", "null"],
+                    "description": "A note for the deployment's audit log, at most 1024 bytes."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["authDiff", "definitionDiffs", "componentDiffs"],
+                  "properties": {
+                    "authDiff": { "$ref": "#/components/schemas/AuthDiff" },
+                    "definitionDiffs": {
+                      "$ref": "#/components/schemas/ComponentDefinitionDiffMap",
+                      "description": "By component definition path."
+                    },
+                    "componentDiffs": {
+                      "$ref": "#/components/schemas/ComponentDiffMap",
+                      "description": "By component path. The app's own path is `\"\"`."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/deploy2/report_push_completed": {
+      "post": {
+        "operationId": "reportPushCompleted",
+        "tags": ["beta"],
+        "summary": "Report a finished push",
+        "description": "Tell the deployment that the client is done with a push, with the client's timing spans. The CLI calls it after `finishPush`, and not on a dry run.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["adminKey", "spans"],
+                "properties": {
+                  "adminKey": { "type": "string", "x-sensitive": true },
+                  "spans": {
+                    "$ref": "#/components/schemas/PushSpanList",
+                    "description": "Trace spans of the client's push steps. An empty list is accepted."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The deployment answers `null`.",
+            "content": { "application/json": { "schema": {} } }
+          }
+        }
+      }
+    },
+    "/deploy2/evaluate_push": {
+      "post": {
+        "operationId": "evaluatePush",
+        "tags": ["beta"],
+        "summary": "Evaluate a code push",
+        "description": "What `startPush` would change in the schemas and indexes, for the same request. The deployment uploads the packages and analyzes the modules as `startPush` does, but it does not save the schemas, so no validation and no index backfill starts.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/EvaluateRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["schemaChange"],
+                  "properties": { "schemaChange": { "$ref": "#/components/schemas/SchemaChange" } }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/deploy2/evaluate_schema": {
+      "post": {
+        "operationId": "evaluateSchema",
+        "tags": ["beta"],
+        "summary": "Predict the schema work of a code push",
+        "description": "For the same request as `startPush`: which tables the push would have to validate document by document, and which indexes it would backfill, with document counts. Only the schema modules are evaluated: no module is analyzed or uploaded, and nothing is saved.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/EvaluateRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["componentSchemaEvaluations", "newComponentDefinitions"],
+                  "properties": {
+                    "componentSchemaEvaluations": {
+                      "$ref": "#/components/schemas/ComponentSchemaPredictionMap",
+                      "description": "By component path, for the component instances the deployment has. The app's own path is `\"\"`."
+                    },
+                    "newComponentDefinitions": {
+                      "$ref": "#/components/schemas/PushStringList",
+                      "description": "Definition paths of pushed components that have no instance yet, so nothing of theirs is validated."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/get_config_hashes": {
+      "post": {
+        "operationId": "getConfigHashes",
+        "tags": ["beta"],
+        "summary": "Get the hashes of the deployed modules",
+        "description": "A module whose hash the deployment already has can go in `unchangedModuleHashes` of `startPush`, and not in `changedModules`.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["adminKey"],
+                "properties": { "adminKey": { "type": "string", "x-sensitive": true } }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "config",
+                    "moduleHashes",
+                    "udfServerVersion",
+                    "nodeVersion",
+                    "nodeDefaultMemoryMb"
+                  ],
+                  "properties": {
+                    "config": {
+                      "description": "The deployed project configuration, such as the functions directory."
+                    },
+                    "moduleHashes": {
+                      "$ref": "#/components/schemas/ModuleHashList",
+                      "description": "The app's own deployed modules, with its `convex.config` and `schema` modules. Component modules are not listed."
+                    },
+                    "udfServerVersion": {
+                      "type": ["string", "null"],
+                      "description": "Null before the first push."
+                    },
+                    "nodeVersion": { "type": ["string", "null"] },
+                    "nodeDefaultMemoryMb": { "type": ["integer", "null"] }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "PushConfig": {
+        "type": "object",
+        "description": "What start_push and the two evaluate routes take: the key, and the bundled app with its components.",
+        "required": [
+          "adminKey",
+          "functions",
+          "appDefinition",
+          "componentDefinitions",
+          "nodeDependencies"
+        ],
+        "properties": {
+          "adminKey": {
+            "type": "string",
+            "x-sensitive": true,
+            "description": "A deploy key or an admin key of the deployment."
+          },
+          "functions": {
+            "type": "string",
+            "description": "The functions directory, such as `convex/`."
+          },
+          "appDefinition": { "$ref": "#/components/schemas/AppDefinitionConfig" },
+          "componentDefinitions": { "$ref": "#/components/schemas/ComponentDefinitionConfigList" },
+          "nodeDependencies": { "$ref": "#/components/schemas/NodeDependencyList" },
+          "nodeVersion": { "type": ["string", "null"] },
+          "nodeDefaultMemoryMb": { "type": ["integer", "null"] }
+        }
+      },
+      "EvaluateRequest": {
+        "description": "The two evaluate routes take the start_push request.",
+        "allOf": [
+          { "$ref": "#/components/schemas/PushConfig" },
+          {
+            "type": "object",
+            "properties": {
+              "dryRun": { "type": "boolean" },
+              "forCodegen": { "type": "boolean" }
+            }
+          }
+        ]
+      },
+      "ModuleEnvironment": {
+        "type": "string",
+        "enum": ["isolate", "node"],
+        "description": "Where a module runs: the Convex runtime, or Node.js for a `\"use node\"` module."
+      },
+      "ModuleConfig": {
+        "type": "object",
+        "description": "One bundled module of a push.",
+        "required": ["path", "source"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path of the bundled module, relative to the functions directory, such as `messages.js`."
+          },
+          "source": { "type": "string", "description": "The bundled JavaScript." },
+          "sourceMap": { "type": ["string", "null"] },
+          "environment": {
+            "oneOf": [{ "$ref": "#/components/schemas/ModuleEnvironment" }, { "type": "null" }],
+            "description": "When left out, the deployment takes it from the path, as it did for old clients."
+          }
+        }
+      },
+      "ModuleConfigList": {
+        "type": "array",
+        "items": { "$ref": "#/components/schemas/ModuleConfig" }
+      },
+      "ModuleHashConfig": {
+        "type": "object",
+        "description": "A module the deployment already has, named by its hash and not sent again.",
+        "required": ["path", "sha256"],
+        "properties": {
+          "path": { "type": "string" },
+          "environment": {
+            "oneOf": [{ "$ref": "#/components/schemas/ModuleEnvironment" }, { "type": "null" }]
+          },
+          "sha256": {
+            "type": "string",
+            "description": "Hex SHA-256 of the module's source followed by its source map."
+          }
+        }
+      },
+      "ModuleHashConfigList": {
+        "type": "array",
+        "items": { "$ref": "#/components/schemas/ModuleHashConfig" }
+      },
+      "PushStringList": { "type": "array", "items": { "type": "string" } },
+      "AppDefinitionConfig": {
+        "type": "object",
+        "description": "The app's own modules.",
+        "required": ["dependencies", "changedModules", "udfServerVersion"],
+        "properties": {
+          "definition": {
+            "oneOf": [{ "$ref": "#/components/schemas/ModuleConfig" }, { "type": "null" }],
+            "description": "The bundled `convex.config` module."
+          },
+          "dependencies": {
+            "$ref": "#/components/schemas/PushStringList",
+            "description": "Definition paths of the components the app uses."
+          },
+          "schema": {
+            "oneOf": [{ "$ref": "#/components/schemas/ModuleConfig" }, { "type": "null" }],
+            "description": "The bundled `schema` module."
+          },
+          "changedModules": { "$ref": "#/components/schemas/ModuleConfigList" },
+          "unchangedModuleHashes": { "$ref": "#/components/schemas/ModuleHashConfigList" },
+          "udfServerVersion": {
+            "type": "string",
+            "description": "Version of the `convex` npm package the modules were bundled with."
+          }
+        }
+      },
+      "ComponentDefinitionConfig": {
+        "type": "object",
+        "description": "One component definition and its modules.",
+        "required": [
+          "definitionPath",
+          "definition",
+          "dependencies",
+          "functions",
+          "udfServerVersion"
+        ],
+        "properties": {
+          "definitionPath": {
+            "type": "string",
+            "description": "Path from the functions directory to the component's directory."
+          },
+          "definition": { "$ref": "#/components/schemas/ModuleConfig" },
+          "dependencies": { "$ref": "#/components/schemas/PushStringList" },
+          "schema": {
+            "oneOf": [{ "$ref": "#/components/schemas/ModuleConfig" }, { "type": "null" }]
+          },
+          "functions": { "$ref": "#/components/schemas/ModuleConfigList" },
+          "udfServerVersion": { "type": "string" }
+        }
+      },
+      "ComponentDefinitionConfigList": {
+        "type": "array",
+        "items": { "$ref": "#/components/schemas/ComponentDefinitionConfig" }
+      },
+      "NodeDependency": {
+        "type": "object",
+        "description": "An npm package the deployment installs for Node.js modules, not bundled into them.",
+        "required": ["name", "version"],
+        "properties": { "name": { "type": "string" }, "version": { "type": "string" } }
+      },
+      "NodeDependencyList": {
+        "type": "array",
+        "items": { "$ref": "#/components/schemas/NodeDependency" }
+      },
+      "PushEnvironmentVariablesMap": {
+        "type": "object",
+        "additionalProperties": { "type": "string" },
+        "x-sensitive": true
+      },
+      "PushAuthProvider": {
+        "type": "object",
+        "description": "An auth provider as `auth.config` evaluates it. Its strings can hold environment variable values that the config read, so they are sensitive.",
+        "required": ["applicationID"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "`customJwt` for a custom JWT provider. An OIDC provider has no `type`."
+          },
+          "applicationID": { "type": ["string", "null"], "x-sensitive": true },
+          "domain": {
+            "type": "string",
+            "x-sensitive": true,
+            "description": "Of an OIDC provider."
+          },
+          "issuer": {
+            "type": "string",
+            "x-sensitive": true,
+            "description": "Of a custom JWT provider."
+          },
+          "jwks": {
+            "type": "string",
+            "x-sensitive": true,
+            "description": "Of a custom JWT provider."
+          },
+          "algorithm": { "type": "string", "description": "Of a custom JWT provider." }
+        },
+        "additionalProperties": true
+      },
+      "PushAuthProviderList": {
+        "type": "array",
+        "items": { "$ref": "#/components/schemas/PushAuthProvider" }
+      },
+      "PushSensitiveStringList": {
+        "type": "array",
+        "items": { "type": "string", "x-sensitive": true }
+      },
+      "DatabaseIndexConfigType": { "type": "string", "enum": ["database"] },
+      "DatabaseIndexConfig": {
+        "type": "object",
+        "required": ["name", "type", "fields"],
+        "properties": {
+          "name": { "type": "string", "description": "`<table>.<index>`." },
+          "type": { "$ref": "#/components/schemas/DatabaseIndexConfigType" },
+          "fields": { "$ref": "#/components/schemas/PushStringList" },
+          "staged": { "type": "boolean" }
+        }
+      },
+      "SearchIndexConfigType": { "type": "string", "enum": ["search"] },
+      "SearchIndexConfig": {
+        "type": "object",
+        "required": ["name", "type", "searchField", "filterFields"],
+        "properties": {
+          "name": { "type": "string" },
+          "type": { "$ref": "#/components/schemas/SearchIndexConfigType" },
+          "searchField": { "type": "string" },
+          "filterFields": { "$ref": "#/components/schemas/PushStringList" },
+          "staged": { "type": "boolean" }
+        }
+      },
+      "VectorIndexConfigType": { "type": "string", "enum": ["vector"] },
+      "VectorIndexConfig": {
+        "type": "object",
+        "required": ["name", "type", "dimensions", "vectorField", "filterFields"],
+        "properties": {
+          "name": { "type": "string" },
+          "type": { "$ref": "#/components/schemas/VectorIndexConfigType" },
+          "dimensions": { "type": "integer" },
+          "vectorField": { "type": "string" },
+          "filterFields": { "$ref": "#/components/schemas/PushStringList" },
+          "staged": { "type": "boolean" }
+        }
+      },
+      "DeveloperIndexConfig": {
+        "description": "An index of a schema, told apart by `type`.",
+        "oneOf": [
+          { "$ref": "#/components/schemas/DatabaseIndexConfig" },
+          { "$ref": "#/components/schemas/SearchIndexConfig" },
+          { "$ref": "#/components/schemas/VectorIndexConfig" }
+        ]
+      },
+      "DeveloperIndexConfigList": {
+        "type": "array",
+        "items": { "$ref": "#/components/schemas/DeveloperIndexConfig" }
+      },
+      "IndexDiff": {
+        "type": "object",
+        "description": "The indexes a push changes in one component.",
+        "required": ["added_indexes", "removed_indexes"],
+        "properties": {
+          "added_indexes": { "$ref": "#/components/schemas/DeveloperIndexConfigList" },
+          "removed_indexes": { "$ref": "#/components/schemas/DeveloperIndexConfigList" },
+          "enabled_indexes": { "$ref": "#/components/schemas/DeveloperIndexConfigList" },
+          "disabled_indexes": { "$ref": "#/components/schemas/DeveloperIndexConfigList" }
+        },
+        "additionalProperties": true
+      },
+      "IndexDiffMap": {
+        "type": "object",
+        "additionalProperties": { "$ref": "#/components/schemas/IndexDiff" }
+      },
+      "SchemaChange": {
+        "type": "object",
+        "description": "The schemas a push wrote and waits on. Pass it to `waitForSchema` as `startPush` returned it.",
+        "required": ["allocatedComponentIds", "schemaIds"],
+        "properties": {
+          "allocatedComponentIds": {},
+          "schemaIds": {},
+          "indexDiffs": {
+            "$ref": "#/components/schemas/IndexDiffMap",
+            "description": "Index changes by component path. The app's own path is `\"\"`."
+          }
+        },
+        "additionalProperties": true
+      },
+      "StartPushResponse": {
+        "type": "object",
+        "description": "The answer of `startPush`. Pass it to `finishPush` as `startPush` returned it: the deployment reads keys this type does not list.",
+        "required": [
+          "environmentVariables",
+          "externalDepsId",
+          "componentDefinitionPackages",
+          "appAuth",
+          "analysis",
+          "app",
+          "schemaChange"
+        ],
+        "properties": {
+          "environmentVariables": {
+            "$ref": "#/components/schemas/PushEnvironmentVariablesMap",
+            "description": "One opaque string for each environment variable of the deployment, so `finishPush` can refuse the push if a variable changed: its value on an older backend, its commit time stamp on a newer one."
+          },
+          "externalDepsId": { "type": ["string", "null"] },
+          "componentDefinitionPackages": {},
+          "appAuth": {
+            "$ref": "#/components/schemas/PushAuthProviderList",
+            "description": "The auth providers `auth.config` evaluates to."
+          },
+          "analysis": {
+            "description": "The functions, HTTP routes and crons found in each component definition, by definition path."
+          },
+          "app": { "description": "The type-checked component tree." },
+          "schemaChange": { "$ref": "#/components/schemas/SchemaChange" }
+        },
+        "additionalProperties": true
+      },
+      "ComponentSchemaStatus": {
+        "type": "object",
+        "required": ["schemaValidationComplete", "indexesComplete", "indexesTotal"],
+        "properties": {
+          "schemaValidationComplete": { "type": "boolean" },
+          "indexesComplete": { "type": "integer" },
+          "indexesTotal": { "type": "integer" }
+        }
+      },
+      "ComponentSchemaStatusMap": {
+        "type": "object",
+        "additionalProperties": { "$ref": "#/components/schemas/ComponentSchemaStatus" }
+      },
+      "SchemaStatusInProgress": {
+        "type": "object",
+        "description": "Validation or an index backfill still runs. Call `waitForSchema` again.",
+        "required": ["type", "components"],
+        "properties": {
+          "type": { "type": "string", "enum": ["inProgress"] },
+          "components": {
+            "$ref": "#/components/schemas/ComponentSchemaStatusMap",
+            "description": "Progress by component path."
+          }
+        }
+      },
+      "SchemaStatusFailed": {
+        "type": "object",
+        "description": "Existing documents do not match the new schema. The push cannot finish.",
+        "required": ["type", "error", "componentPath", "tableName"],
+        "properties": {
+          "type": { "type": "string", "enum": ["failed"] },
+          "error": { "type": "string" },
+          "componentPath": { "type": "string" },
+          "tableName": { "type": ["string", "null"] }
+        }
+      },
+      "SchemaStatusRaceDetected": {
+        "type": "object",
+        "description": "Another push changed the schema. Start the push again.",
+        "required": ["type"],
+        "properties": { "type": { "type": "string", "enum": ["raceDetected"] } }
+      },
+      "SchemaStatusComplete": {
+        "type": "object",
+        "description": "The schemas are valid and the indexes are ready. Call `finishPush`.",
+        "required": ["type"],
+        "properties": { "type": { "type": "string", "enum": ["complete"] } }
+      },
+      "SchemaStatus": {
+        "description": "Where the schemas of a push stand, told apart by `type`.",
+        "oneOf": [
+          { "$ref": "#/components/schemas/SchemaStatusInProgress" },
+          { "$ref": "#/components/schemas/SchemaStatusFailed" },
+          { "$ref": "#/components/schemas/SchemaStatusRaceDetected" },
+          { "$ref": "#/components/schemas/SchemaStatusComplete" }
+        ]
+      },
+      "ModuleDiff": {
+        "type": "object",
+        "required": ["added", "removed"],
+        "properties": {
+          "added": { "$ref": "#/components/schemas/PushStringList" },
+          "removed": { "$ref": "#/components/schemas/PushStringList" }
+        }
+      },
+      "AuthDiff": {
+        "type": "object",
+        "description": "Auth providers, each as a JSON string. A provider can hold environment variable values that `auth.config` read, so each string is sensitive.",
+        "required": ["added", "removed"],
+        "properties": {
+          "added": { "$ref": "#/components/schemas/PushSensitiveStringList" },
+          "removed": { "$ref": "#/components/schemas/PushSensitiveStringList" }
+        }
+      },
+      "ComponentDiffType": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": { "type": "string", "enum": ["create", "modify", "unmount", "remount"] }
+        }
+      },
+      "UdfConfigDiff": {
+        "type": "object",
+        "required": ["previous_version", "next_version"],
+        "properties": {
+          "previous_version": { "type": "string" },
+          "next_version": { "type": "string" }
+        }
+      },
+      "CronDiff": {
+        "type": "object",
+        "required": ["added", "updated", "deleted"],
+        "properties": {
+          "added": { "$ref": "#/components/schemas/PushStringList" },
+          "updated": { "$ref": "#/components/schemas/PushStringList" },
+          "deleted": { "$ref": "#/components/schemas/PushStringList" }
+        }
+      },
+      "SchemaDiff": {
+        "type": "object",
+        "description": "The schema before and after a push, each as a JSON string.",
+        "required": ["previous_schema", "next_schema"],
+        "properties": {
+          "previous_schema": { "type": ["string", "null"] },
+          "next_schema": { "type": ["string", "null"] }
+        }
+      },
+      "ComponentDiff": {
+        "type": "object",
+        "description": "What a push changed in one component instance.",
+        "required": [
+          "diffType",
+          "moduleDiff",
+          "udfConfigDiff",
+          "cronDiff",
+          "indexDiff",
+          "schemaDiff"
+        ],
+        "properties": {
+          "diffType": { "$ref": "#/components/schemas/ComponentDiffType" },
+          "moduleDiff": {
+            "$ref": "#/components/schemas/ModuleDiff",
+            "description": "Module paths. Code-split chunks under `_deps/` are not listed."
+          },
+          "udfConfigDiff": {
+            "oneOf": [{ "$ref": "#/components/schemas/UdfConfigDiff" }, { "type": "null" }]
+          },
+          "cronDiff": { "$ref": "#/components/schemas/CronDiff" },
+          "indexDiff": { "$ref": "#/components/schemas/IndexDiff" },
+          "schemaDiff": {
+            "oneOf": [{ "$ref": "#/components/schemas/SchemaDiff" }, { "type": "null" }]
+          }
+        }
+      },
+      "ComponentDiffMap": {
+        "type": "object",
+        "additionalProperties": { "$ref": "#/components/schemas/ComponentDiff" }
+      },
+      "ComponentDefinitionDiff": {
+        "type": "object",
+        "description": "What a push changed in one component definition. The CLI's schema lists no key of it.",
+        "additionalProperties": true
+      },
+      "ComponentDefinitionDiffMap": {
+        "type": "object",
+        "additionalProperties": { "$ref": "#/components/schemas/ComponentDefinitionDiff" }
+      },
+      "PushSpanProperties": { "type": "object", "additionalProperties": { "type": "string" } },
+      "PushSpanEvent": {
+        "type": "object",
+        "required": ["name", "timestampUnixNs", "properties"],
+        "properties": {
+          "name": { "type": "string" },
+          "timestampUnixNs": {
+            "type": "string",
+            "description": "Nanoseconds since the Unix epoch, encoded like `beginTimeUnixNs` of a span."
+          },
+          "properties": { "$ref": "#/components/schemas/PushSpanProperties" }
+        }
+      },
+      "PushSpanEventList": {
+        "type": "array",
+        "items": { "$ref": "#/components/schemas/PushSpanEvent" }
+      },
+      "PushSpan": {
+        "type": "object",
+        "description": "One finished trace span of the client's push.",
+        "required": [
+          "traceId",
+          "parentId",
+          "spanId",
+          "beginTimeUnixNs",
+          "durationNs",
+          "name",
+          "properties",
+          "events"
+        ],
+        "properties": {
+          "traceId": {
+            "type": "string",
+            "description": "16 bytes, little endian, in URL-safe base64 with no padding."
+          },
+          "parentId": {
+            "type": "string",
+            "description": "The `spanId` of the parent span, or 8 zero bytes for a root span."
+          },
+          "spanId": {
+            "type": "string",
+            "description": "8 bytes, little endian, in URL-safe base64 with no padding."
+          },
+          "beginTimeUnixNs": {
+            "type": "string",
+            "description": "Nanoseconds since the Unix epoch: an unsigned 64-bit number as 8 bytes, little endian, in URL-safe base64 with no padding."
+          },
+          "durationNs": {
+            "type": "string",
+            "description": "Nanoseconds, encoded like `beginTimeUnixNs`."
+          },
+          "name": { "type": "string" },
+          "properties": { "$ref": "#/components/schemas/PushSpanProperties" },
+          "events": { "$ref": "#/components/schemas/PushSpanEventList" }
+        }
+      },
+      "PushSpanList": { "type": "array", "items": { "$ref": "#/components/schemas/PushSpan" } },
+      "StagedValidatorPending": {
+        "type": "object",
+        "required": ["state", "numDocsValidated"],
+        "properties": {
+          "state": { "type": "string", "enum": ["pending"] },
+          "numDocsValidated": { "type": "integer", "format": "int64" },
+          "totalDocs": { "type": ["integer", "null"], "format": "int64" }
+        }
+      },
+      "StagedValidatorValid": {
+        "type": "object",
+        "required": ["state"],
+        "properties": { "state": { "type": "string", "enum": ["valid"] } }
+      },
+      "StagedValidatorFailed": {
+        "type": "object",
+        "required": ["state", "error"],
+        "properties": {
+          "state": { "type": "string", "enum": ["failed"] },
+          "error": { "type": "string" }
+        }
+      },
+      "StagedValidatorState": {
+        "description": "How far the validation of a staged validator is, told apart by `state`.",
+        "oneOf": [
+          { "$ref": "#/components/schemas/StagedValidatorPending" },
+          { "$ref": "#/components/schemas/StagedValidatorValid" },
+          { "$ref": "#/components/schemas/StagedValidatorFailed" }
+        ]
+      },
+      "TableValidationOutcome": {
+        "type": "string",
+        "enum": [
+          "notValidated",
+          "supersetOfEnforced",
+          "supersetOfStagedValidated",
+          "supersetOfShape",
+          "mustWalk"
+        ],
+        "description": "Whether a push must read every document of a table to validate it (`mustWalk`), or why it can skip that."
+      },
+      "TablePrediction": {
+        "type": "object",
+        "required": ["name", "outcome", "numDocs", "sizeBytes"],
+        "properties": {
+          "name": { "type": "string" },
+          "outcome": { "$ref": "#/components/schemas/TableValidationOutcome" },
+          "numDocs": { "type": "integer", "format": "int64" },
+          "sizeBytes": { "type": "integer", "format": "int64" },
+          "staged": { "$ref": "#/components/schemas/StagedValidatorState" },
+          "canSkipAfterStagedValidation": { "type": "boolean" }
+        }
+      },
+      "TablePredictionList": {
+        "type": "array",
+        "items": { "$ref": "#/components/schemas/TablePrediction" }
+      },
+      "IndexChangePrediction": {
+        "type": "string",
+        "enum": ["added", "identical", "enabled", "disabled", "dropped"]
+      },
+      "IndexPredictionFields": {
+        "type": "object",
+        "description": "What a prediction adds to the index it is about.",
+        "required": ["change", "needsBackfill", "numDocs"],
+        "properties": {
+          "change": { "$ref": "#/components/schemas/IndexChangePrediction" },
+          "needsBackfill": { "type": "boolean" },
+          "numDocs": { "type": "integer", "format": "int64" }
+        }
+      },
+      "DatabaseIndexPrediction": {
+        "allOf": [
+          { "$ref": "#/components/schemas/DatabaseIndexConfig" },
+          { "$ref": "#/components/schemas/IndexPredictionFields" }
+        ]
+      },
+      "SearchIndexPrediction": {
+        "allOf": [
+          { "$ref": "#/components/schemas/SearchIndexConfig" },
+          { "$ref": "#/components/schemas/IndexPredictionFields" }
+        ]
+      },
+      "VectorIndexPrediction": {
+        "allOf": [
+          { "$ref": "#/components/schemas/VectorIndexConfig" },
+          { "$ref": "#/components/schemas/IndexPredictionFields" }
+        ]
+      },
+      "IndexPrediction": {
+        "description": "An index of the pushed schema and what the push would do to it.",
+        "oneOf": [
+          { "$ref": "#/components/schemas/DatabaseIndexPrediction" },
+          { "$ref": "#/components/schemas/SearchIndexPrediction" },
+          { "$ref": "#/components/schemas/VectorIndexPrediction" }
+        ]
+      },
+      "IndexPredictionList": {
+        "type": "array",
+        "items": { "$ref": "#/components/schemas/IndexPrediction" }
+      },
+      "DiscardedStagedValidatorState": {
+        "description": "The deployment does not discard a failed validator, so the state is `pending` or `valid`.",
+        "oneOf": [
+          { "$ref": "#/components/schemas/StagedValidatorPending" },
+          { "$ref": "#/components/schemas/StagedValidatorValid" }
+        ]
+      },
+      "DiscardedStagedValidator": {
+        "type": "object",
+        "description": "A staged validator whose validation the push would throw away.",
+        "required": ["tableName", "state", "replaced"],
+        "properties": {
+          "tableName": { "type": "string" },
+          "state": { "$ref": "#/components/schemas/DiscardedStagedValidatorState" },
+          "replaced": {
+            "type": "boolean",
+            "description": "The new schema stages another validator for the table. False when it stages none."
+          }
+        }
+      },
+      "DiscardedStagedValidatorList": {
+        "type": "array",
+        "items": { "$ref": "#/components/schemas/DiscardedStagedValidator" }
+      },
+      "ComponentSchemaPrediction": {
+        "type": "object",
+        "required": ["definitionPath", "schemaValidation", "tables", "indexes"],
+        "properties": {
+          "definitionPath": { "type": "string" },
+          "schemaValidation": { "type": "boolean" },
+          "tables": { "$ref": "#/components/schemas/TablePredictionList" },
+          "indexes": { "$ref": "#/components/schemas/IndexPredictionList" },
+          "discardedStagedValidators": {
+            "$ref": "#/components/schemas/DiscardedStagedValidatorList"
+          }
+        }
+      },
+      "ComponentSchemaPredictionMap": {
+        "type": "object",
+        "additionalProperties": { "$ref": "#/components/schemas/ComponentSchemaPrediction" }
+      },
+      "ModuleHash": {
+        "type": "object",
+        "required": ["path", "hash", "environment"],
+        "properties": {
+          "path": { "type": "string" },
+          "hash": {
+            "type": "string",
+            "description": "Hex SHA-256 of the module's source followed by its source map."
+          },
+          "environment": { "type": ["string", "null"], "description": "`isolate` or `node`." }
+        }
+      },
+      "ModuleHashList": { "type": "array", "items": { "$ref": "#/components/schemas/ModuleHash" } }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "description": "Make `ComponentDefinitionDiff` of the finish_push answer an open structure with no members. manual-specs/code-push.openapi.json says `additionalProperties: true` and no properties, because the CLI's schema lists no key of it (convex 1.48.0), and convert turns such an object into a map. As a structure it can gain a member when a key becomes known.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.functions#ComponentDefinitionDiff/type",
+      "value": "structure"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.convex.functions#ComponentDefinitionDiff/key"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.convex.functions#ComponentDefinitionDiff/value"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ComponentDefinitionDiff/members",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ComponentDefinitionDiff/traits/com.distilled.openapi#additionalProperties",
+      "value": {}
+    }
+  ]
+}
