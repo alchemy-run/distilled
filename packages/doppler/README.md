@@ -102,25 +102,14 @@ values and `null` for deletion.
 
 ## Retry safety
 
-Ordinary idempotent reads use the shared default retry policy. Operations
-that can create remote state, issue credentials, rotate tokens, or change
-secrets via POST/PATCH use one attempt by default. This also applies to
-browser challenge generation and secret-list/download operations that may
-issue dynamic leases. A lost response does not prove that a write failed.
-Reconcile the remote resource or obtain a fresh credential deliberately
-instead of blindly replaying the request.
+Doppler uses the shared Distilled retry policy for transient errors, including
+throttling and service unavailability. Callers can override it with
+`Doppler.Retry.policy` or use `Doppler.Retry.none` to disable automatic retries
+for calls where replaying a request is unsafe.
 
-An explicit caller-provided `Doppler.Retry` policy overrides these defaults.
-For example, a caller that knows a read will not issue dynamic leases can
-opt into a retry policy:
-
-```ts
-const values = Doppler.downloadSecret({
-  project: "example",
-  config: "dev",
-  include_dynamic_secrets: false,
-}).pipe(Doppler.Retry.policy(Doppler.Retry.makeDefault));
-```
+A lost response does not prove that a write failed. When the outcome of a
+state-changing request is uncertain, reconcile the remote resource before
+repeating it. Secret reads that request dynamic secrets can also issue leases.
 
 ## Pagination
 
@@ -181,7 +170,6 @@ remote state.
   `GetMemberResponseGroup*` types described a payload Doppler does not return.
 - `revokeAuth` does not require a `Credentials` layer. Share links now
   return redacted values; unwrap them only when intentionally sharing them.
-- Explicitly opt into retries only when it is safe to replay the operation.
 
 The verified API surface does not include enumeration of rotated secret
 definitions or syncs, or creation/update of dynamic secret definitions.

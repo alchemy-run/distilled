@@ -3773,7 +3773,6 @@ export const addWebhook: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AddWebhook",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type AuditGetUserError = DopplerOpError;
@@ -3828,7 +3827,6 @@ export const authOidc: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AuthOidc",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type AuthorizeCliAuthError = Conflict | DopplerOpError;
@@ -3847,7 +3845,6 @@ export const authorizeCliAuth: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AuthorizeCliAuth",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type CloneConfigError = DopplerOpError;
@@ -3866,7 +3863,6 @@ export const cloneConfig: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CloneConfig",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type ConfigLogsGetError = DopplerOpError;
@@ -3926,7 +3922,6 @@ export const configLogsRollback: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ConfigLogsRollback",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type ConfigsAddTrustedIpError = DopplerOpError;
@@ -3945,7 +3940,6 @@ export const configsAddTrustedIp: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ConfigsAddTrustedIp",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type ConfigsDeleteTrustedIpError = NotFound | DopplerOpError;
@@ -3982,7 +3976,6 @@ export const configsInheritable: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ConfigsInheritable",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type ConfigsInheritsError = DopplerOpError;
@@ -4001,7 +3994,6 @@ export const configsInherits: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ConfigsInherits",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type ConfigsListTrustedIpsError = DopplerOpError;
@@ -4038,7 +4030,6 @@ export const createChangeRequestPolicy: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateChangeRequestPolicy",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type CreateConfigError = DopplerOpError;
@@ -4057,7 +4048,6 @@ export const createConfig: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateConfig",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type CreateEnvironmentError = DopplerOpError;
@@ -4076,7 +4066,6 @@ export const createEnvironment: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateEnvironment",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type CreateGroupError = NotFound | DopplerOpError;
@@ -4095,7 +4084,6 @@ export const createGroup: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateGroup",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type CreateIntegrationError = BadRequest | DopplerOpError;
@@ -4114,7 +4102,6 @@ export const createIntegration: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateIntegration",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type CreateIntegrationExternalIdError = DopplerOpError;
@@ -4133,7 +4120,6 @@ export const createIntegrationExternalId: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateIntegrationExternalId",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type CreateIntegrationsIntegrationMemberError = DopplerOpError;
@@ -4152,7 +4138,6 @@ export const createIntegrationsIntegrationMember: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateIntegrationsIntegrationMember",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type CreateProjectError = DopplerOpError;
@@ -4171,7 +4156,6 @@ export const createProject: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateProject",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type CreateRotatedSecretError = DopplerOpError;
@@ -4190,7 +4174,6 @@ export const createRotatedSecret: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateRotatedSecret",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type CreateSyncError = BadRequest | DopplerOpError;
@@ -4209,7 +4192,6 @@ export const createSync: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateSync",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type CreateTagError = BadRequest | DopplerOpError;
@@ -4228,7 +4210,6 @@ export const createTag: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateTag",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type DeleteChangeRequestPolicyError = DopplerOpError;
@@ -4523,7 +4504,6 @@ export const disableWebhook: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DisableWebhook",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type DownloadSecretError = DopplerOpError;
@@ -4542,7 +4522,6 @@ export const downloadSecret: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DownloadSecret",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type DownloadSecretFileError = DopplerOpError;
@@ -4561,7 +4540,6 @@ export const downloadSecretFile: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DownloadSecretFile",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type DynamicSecretsIssueLeaseError = DopplerOpError;
@@ -4580,7 +4558,6 @@ export const dynamicSecretsIssueLease: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DynamicSecretsIssueLease",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type DynamicSecretsRevokeLeaseError = DopplerOpError;
@@ -4617,7 +4594,6 @@ export const enableWebhook: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "EnableWebhook",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type GenerateCliAuthError = DopplerOpError;
@@ -4636,7 +4612,6 @@ export const generateCliAuth: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GenerateCliAuth",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type GetChangeRequestPolicyError = DopplerOpError;
@@ -5106,7 +5081,6 @@ export const groupsAddMember: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GroupsAddMember",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type GroupsDeleteMemberError = DopplerOpError;
@@ -5143,7 +5117,6 @@ export const importTemplate: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ImportTemplate",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type InitiateMfaRecoveryError = DopplerOpError;
@@ -5162,7 +5135,6 @@ export const initiateMfaRecovery: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "InitiateMfaRecovery",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type ListChangeRequestPoliciesError = BadRequest | DopplerOpError;
@@ -5385,7 +5357,6 @@ export const listSecrets: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListSecrets",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type ListTagsError = DopplerOpError;
@@ -5463,7 +5434,6 @@ export const lockConfig: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LockConfig",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type PingConfigError = DopplerOpError;
@@ -5499,7 +5469,6 @@ export const postV3workplacechangeRequests: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PostV3workplacechangeRequests",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type PostV3workplacechangeRequestschangeRequestChangeRequestIdError = DopplerOpError;
@@ -5550,7 +5519,6 @@ export const postV3workplacechangeRequestschangeRequestChangeRequestIdClose: API
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PostV3workplacechangeRequestschangeRequestChangeRequestIdClose",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type PostV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitUnitIdApplyError =
@@ -5577,7 +5545,6 @@ export const postV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitU
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PostV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitUnitIdApply",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type PostV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitUnitIdReviewError =
@@ -5604,7 +5571,6 @@ export const postV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitU
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PostV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitUnitIdReview",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type PostV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitUnitIdStatusError =
@@ -5657,7 +5623,6 @@ export const postV3workplaceserviceAccountsserviceAccountServiceAccountIdentitie
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PostV3workplaceserviceAccountsserviceAccountServiceAccountIdentities",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type ProjectMembersAddError = DopplerOpError;
@@ -5676,7 +5641,6 @@ export const projectMembersAdd: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ProjectMembersAdd",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type ProjectMembersDeleteError = DopplerOpError;
@@ -5759,7 +5723,6 @@ export const projectMembersRolesAdd: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ProjectMembersRolesAdd",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type ProjectMembersRolesDeleteError = DopplerOpError;
@@ -5832,7 +5795,6 @@ export const projectMembersRolesUpdate: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ProjectMembersRolesUpdate",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type ProjectMembersUpdateError = DopplerOpError;
@@ -5851,7 +5813,6 @@ export const projectMembersUpdate: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ProjectMembersUpdate",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type ProjectRolesCreateError = DopplerOpError;
@@ -5870,7 +5831,6 @@ export const projectRolesCreate: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ProjectRolesCreate",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type ProjectRolesDeleteError = NotFound | DopplerOpError;
@@ -5961,7 +5921,6 @@ export const projectRolesUpdate: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ProjectRolesUpdate",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type ProjectTagsAssignError = BadRequest | NotFound | Conflict | DopplerOpError;
@@ -5980,7 +5939,6 @@ export const projectTagsAssign: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ProjectTagsAssign",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type ProjectTagsListError = DopplerOpError;
@@ -6042,7 +6000,6 @@ export const putV3workplacechangeRequestschangeRequestChangeRequestId: API.Opera
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PutV3workplacechangeRequestschangeRequestChangeRequestId",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type PutV3workplaceserviceAccountsserviceAccountServiceAccountIdentitiesidentityIdentityError =
@@ -6123,7 +6080,6 @@ export const revokeAuth: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RevokeAuth",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type RevokeCliAuthError = DopplerOpError;
@@ -6142,7 +6098,6 @@ export const revokeCliAuth: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RevokeCliAuth",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type RollCliAuthError = DopplerOpError;
@@ -6161,7 +6116,6 @@ export const rollCliAuth: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RollCliAuth",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type SecretsNamesError = DopplerOpError;
@@ -6180,7 +6134,6 @@ export const secretsNames: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SecretsNames",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type SecretsUpdateNoteError = DopplerOpError;
@@ -6199,7 +6152,6 @@ export const secretsUpdateNote: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SecretsUpdateNote",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type ServiceAccountsCreateError = DopplerOpError;
@@ -6218,7 +6170,6 @@ export const serviceAccountsCreate: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ServiceAccountsCreate",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type ServiceAccountsDeleteError = NotFound | DopplerOpError;
@@ -6301,7 +6252,6 @@ export const serviceAccountsUpdate: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ServiceAccountsUpdate",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type ServiceAccountTokensCreateError = DopplerOpError;
@@ -6320,7 +6270,6 @@ export const serviceAccountTokensCreate: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ServiceAccountTokensCreate",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type ServiceAccountTokensDeleteError = NotFound | DopplerOpError;
@@ -6403,7 +6352,6 @@ export const serviceTokensCreate: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ServiceTokensCreate",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type ServiceTokensDeleteError = DopplerOpError;
@@ -6458,7 +6406,6 @@ export const shareSecret: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ShareSecret",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type ShareSecretEncryptedError = DopplerOpError;
@@ -6477,7 +6424,6 @@ export const shareSecretEncrypted: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ShareSecretEncrypted",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type UnlockConfigError = DopplerOpError;
@@ -6496,7 +6442,6 @@ export const unlockConfig: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UnlockConfig",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type UpdateChangeRequestPolicyError = DopplerOpError;
@@ -6515,7 +6460,6 @@ export const updateChangeRequestPolicy: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateChangeRequestPolicy",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type UpdateConfigError = DopplerOpError;
@@ -6534,7 +6478,6 @@ export const updateConfig: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateConfig",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type UpdateConfigSecretNoteError = DopplerOpError;
@@ -6553,7 +6496,6 @@ export const updateConfigSecretNote: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateConfigSecretNote",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type UpdateGroupError = NotFound | DopplerOpError;
@@ -6572,7 +6514,6 @@ export const updateGroup: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateGroup",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type UpdateIntegrationError = BadRequest | DopplerOpError;
@@ -6609,7 +6550,6 @@ export const updateIntegrationsIntegrationMember: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateIntegrationsIntegrationMember",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type UpdateProjectError = DopplerOpError;
@@ -6628,7 +6568,6 @@ export const updateProject: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateProject",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type UpdateRotatedSecretError = DopplerOpError;
@@ -6665,7 +6604,6 @@ export const updateSecret: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateSecret",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type UpdateTagError = BadRequest | NotFound | DopplerOpError;
@@ -6684,7 +6622,6 @@ export const updateTag: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateTag",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type UpdateUserError = DopplerOpError;
@@ -6703,7 +6640,6 @@ export const updateUser: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateUser",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type UpdateWebhookError = BadRequest | DopplerOpError;
@@ -6722,7 +6658,6 @@ export const updateWebhook: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateWebhook",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type UpdateWorkplaceError = DopplerOpError;
@@ -6741,7 +6676,6 @@ export const updateWorkplace: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateWorkplace",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type UploadSecretsError = DopplerOpError;
@@ -6760,7 +6694,6 @@ export const uploadSecrets: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UploadSecrets",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type WorkplaceRolesCreateError = DopplerOpError;
@@ -6779,7 +6712,6 @@ export const workplaceRolesCreate: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "WorkplaceRolesCreate",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type WorkplaceRolesDeleteError = NotFound | DopplerOpError;
@@ -6870,7 +6802,6 @@ export const workplaceRolesUpdate: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "WorkplaceRolesUpdate",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
