@@ -1,0 +1,2740 @@
+{
+  "description": "Add the code-push routes that `npx convex deploy` uses: POST /deploy2/start_push, /deploy2/wait_for_schema, /deploy2/finish_push and /deploy2/report_push_completed. They are not in any OpenAPI document of the deployment. Convex has no stability promise for them, so the operations are marked unstable. Shapes are from the official CLI, convex 1.48.0 (src/cli/lib/deployApi/ and src/cli/lib/deploy2.ts), and from the handlers in get-convex/convex-backend crates/local_backend/src/deploy_config2.rs at b8d4a0e. The routes live under <deployment url>/api and read no Authorization header: the handlers check only `adminKey` in the JSON body (a deploy key or an admin key), so it is a sensitive input member. `finish_push` takes the whole `start_push` answer back as `startPush`, and `wait_for_schema` takes its `schemaChange`. That answer has more keys than the CLI's schemas list (`app.httpPrefix`, `analysis.*.definition.init`, package hashes), so the parts a caller only passes on are documents, and the structures on the way (`StartPushResponse`, `SchemaChange`, `IndexDiff`, `PushAuthProvider`) are open. `environmentVariables` in that answer holds one opaque string for each environment variable of the deployment: its value on backends before the change to commit time stamps (deploy_config2.rs, `parse_env_var_commit_timestamps`), so the strings are sensitive. An auth provider in `appAuth` of that answer and in `authDiff` of the finish_push answer can hold a value that auth.config.ts read from the environment; the CLI scrubs these before it prints (`redactEnvironmentVariableValues` in deployApi/startPush.ts), so the provider's strings (crates/common/src/auth.rs, `SerializedAuthInfo`) and the `authDiff` entries are sensitive too. `analysis` and `app` stay plain documents. A member is required and nullable where the Rust type is an `Option` that is always written and the CLI's schema is `z.nullable`: `externalDepsId`, `tableName` of a failed schema status, `udfConfigDiff`, `schemaDiff` and its `previous_schema` and `next_schema`, and in the get_config_hashes answer `udfServerVersion`, `nodeVersion`, `nodeDefaultMemoryMb` and a module's `environment`. A member is optional where the CLI's schema says that an older backend leaves it out (`indexDiffs`, `enabled_indexes`, `disabled_indexes`, `discardedStagedValidators`, `canSkipAfterStagedValidation`) or where the backend skips it (`staged`). In the request, `nodeVersion`, `nodeDefaultMemoryMb`, `sourceMap` and a module's `environment` are `Option`s in crates/application/src/deploy_config.rs (`StartPushRequest`, `ModuleJson`, `ModuleHashJson`); the deployment takes a missing `environment` from the module path. A span of report_push_completed is from src/cli/lib/tracing.ts and `SerializedCompletedSpan`. Observed on convex-local-backend precompiled-2026-11-21, 2026-12-08: a push of an app with a schema, an index and components runs through all four calls and its functions answer; `report_push_completed` accepts a span with an event and answers `null`; every required member above is in the answers, but for `tableName` (no failed status was seen); 401 BadAdminKey for a wrong key on all four routes; 400 BadJsonBody for a missing or malformed field on all four routes; start_push answers 400 InvalidConfig for `nodeVersion: \"12\"` and 400 AuthConfigMissingEnvironmentVariable when auth.config.ts reads a variable that is not set; finish_push answers 400 PushMessageTooLong for a message over 1024 bytes. The checks the CLI runs before a push are here too: POST /deploy2/evaluate_push and /deploy2/evaluate_schema take the start_push request and commit nothing (evaluate_push uploads the packages and analyzes the modules, then works out the schema change and does not save it; evaluate_schema evaluates only the schema modules and uploads nothing), and POST /get_config_hashes lists the hashes of the app's deployed modules, for `unchangedModuleHashes`. Their shapes are from src/cli/lib/deployApi/evaluateSchema.ts and crates/local_backend/src/deploy_config.rs. Observed on the same backend, 2026-12-08: all three answer, before and after a push, for apps with database, search and vector indexes and with components; a second push that names every app module by its hash changes no module; 401 BadAdminKey and 400 BadJsonBody on all three; 400 InvalidConfig on both evaluate routes; 400 AuthConfigMissingEnvironmentVariable on evaluate_push, while evaluate_schema answers 200 for the same request. The staged validator shapes are from the CLI and the backend source only: no observed answer held one. Observed on a Convex cloud deployment, 2026-12-09, with a deploy key in `adminKey` and no Authorization header: the four push calls take a plain JSON body, and pushes of an app with a schema, of an app with 4 component instances on 3 levels and of an app with a Node action and an external package ran and their functions answered; evaluate_push, evaluate_schema and get_config_hashes answered; start_push accepted a plain JSON body of 60,421,746 bytes. The cloud does not answer BadAdminKey, which is the local backend's answer: a wrong key (a malformed string, a key of an unknown deployment, a wrong or changed secret) answers 401 MalformedAccessToken, seen on wait_for_schema and get_config_hashes, and a valid deploy key without the action `deployment:deploy` answers 403 OperationNotPermitted, seen on start_push, evaluate_push, get_config_hashes and report_push_completed. All seven handlers check the key in the same way, so all seven operations list both. Observed on convex-local-backend precompiled-2026-11-21, 2026-12-09, with two pushes of different apps at the same time: when a second start_push replaces the pending schema, the first push's wait_for_schema answers 200 `raceDetected` and its finish_push answers 400 SchemaAlreadyOverwritten (\"Schema has already been overwritten.\"), also when the second push finished first; when an environment variable changes between start_push and finish_push, finish_push answers 400 RaceDetected (\"Environment variables have changed during push\"), and when another push is the first push of a new deployment and finishes in between, it answers 400 RaceDetected (\"Component  was created by a concurrent push\"). The typed errors are the observed ones and not a full list: the backend source has more codes, for example ConcurrentPush, MissingEnvironmentVariables and InitFailed. The CLI sends start_push, the two evaluate calls and finish_push compressed with Brotli; the client sends plain JSON, which both backends accepted.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#BadAdminKey",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 401,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "BadAdminKey"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#MalformedAccessToken",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 401,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "MalformedAccessToken"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#OperationNotPermitted",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 403,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "OperationNotPermitted"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#BadJsonBody",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "BadJsonBody"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#InvalidConfig",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "InvalidConfig"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#AuthConfigMissingEnvironmentVariable",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "AuthConfigMissingEnvironmentVariable"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#PushMessageTooLong",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "PushMessageTooLong"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#SchemaAlreadyOverwritten",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "Another push replaced the schema that this push saved with `startPush`. Nothing was committed. Start the push again.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "SchemaAlreadyOverwritten"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#RaceDetected",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The deployment changed between `startPush` and `finishPush`, for example an environment variable, or a component that another push created. Nothing was committed. Start the push again.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "RaceDetected"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ModuleEnvironment",
+      "value": {
+        "type": "enum",
+        "members": {
+          "ISOLATE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "isolate"
+            }
+          },
+          "NODE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "node"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "Where a module runs: the Convex runtime, or Node.js for a `\"use node\"` module."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ModuleConfig",
+      "value": {
+        "type": "structure",
+        "members": {
+          "path": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Path of the bundled module, relative to the functions directory, such as `messages.js`.",
+              "smithy.api#required": {}
+            }
+          },
+          "source": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The bundled JavaScript.",
+              "smithy.api#required": {}
+            }
+          },
+          "sourceMap": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "environment": {
+            "target": "com.convex.functions#ModuleEnvironment",
+            "traits": {
+              "smithy.api#documentation": "When left out, the deployment takes it from the path, as it did for old clients.",
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "One bundled module of a push."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ModuleConfigList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.convex.functions#ModuleConfig"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ModuleHashConfig",
+      "value": {
+        "type": "structure",
+        "members": {
+          "path": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "environment": {
+            "target": "com.convex.functions#ModuleEnvironment",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "sha256": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Hex SHA-256 of the module's source followed by its source map.",
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "A module the deployment already has, named by its hash and not sent again."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ModuleHashConfigList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.convex.functions#ModuleHashConfig"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#PushStringList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#AppDefinitionConfig",
+      "value": {
+        "type": "structure",
+        "members": {
+          "definition": {
+            "target": "com.convex.functions#ModuleConfig",
+            "traits": {
+              "smithy.api#documentation": "The bundled `convex.config` module.",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "dependencies": {
+            "target": "com.convex.functions#PushStringList",
+            "traits": {
+              "smithy.api#documentation": "Definition paths of the components the app uses.",
+              "smithy.api#required": {}
+            }
+          },
+          "schema": {
+            "target": "com.convex.functions#ModuleConfig",
+            "traits": {
+              "smithy.api#documentation": "The bundled `schema` module.",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "changedModules": {
+            "target": "com.convex.functions#ModuleConfigList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "unchangedModuleHashes": {
+            "target": "com.convex.functions#ModuleHashConfigList"
+          },
+          "udfServerVersion": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Version of the `convex` npm package the modules were bundled with.",
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The app's own modules."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ComponentDefinitionConfig",
+      "value": {
+        "type": "structure",
+        "members": {
+          "definitionPath": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Path from the functions directory to the component's directory.",
+              "smithy.api#required": {}
+            }
+          },
+          "definition": {
+            "target": "com.convex.functions#ModuleConfig",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "dependencies": {
+            "target": "com.convex.functions#PushStringList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "schema": {
+            "target": "com.convex.functions#ModuleConfig",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "functions": {
+            "target": "com.convex.functions#ModuleConfigList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "udfServerVersion": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "One component definition and its modules."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ComponentDefinitionConfigList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.convex.functions#ComponentDefinitionConfig"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#NodeDependency",
+      "value": {
+        "type": "structure",
+        "members": {
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "version": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "An npm package the deployment installs for Node.js modules, not bundled into them."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#NodeDependencyList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.convex.functions#NodeDependency"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#StartPushRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "adminKey": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "A deploy key or an admin key of the deployment.",
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          },
+          "functions": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The functions directory, such as `convex/`.",
+              "smithy.api#required": {}
+            }
+          },
+          "appDefinition": {
+            "target": "com.convex.functions#AppDefinitionConfig",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "componentDefinitions": {
+            "target": "com.convex.functions#ComponentDefinitionConfigList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "nodeDependencies": {
+            "target": "com.convex.functions#NodeDependencyList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "nodeVersion": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "nodeDefaultMemoryMb": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "dryRun": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "Check the push and roll it back. Send the same value to `finishPush`."
+            }
+          },
+          "forCodegen": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "The answer is only read for code generation, and no `finishPush` follows."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#PushEnvironmentVariablesMap",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#sensitive": {}
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#PushAuthProvider",
+      "value": {
+        "type": "structure",
+        "members": {
+          "type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "`customJwt` for a custom JWT provider. An OIDC provider has no `type`."
+            }
+          },
+          "applicationID": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {},
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "domain": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Of an OIDC provider.",
+              "smithy.api#sensitive": {}
+            }
+          },
+          "issuer": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Of a custom JWT provider.",
+              "smithy.api#sensitive": {}
+            }
+          },
+          "jwks": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Of a custom JWT provider.",
+              "smithy.api#sensitive": {}
+            }
+          },
+          "algorithm": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Of a custom JWT provider."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "An auth provider as `auth.config` evaluates it. Its strings can hold environment variable values that the config read, so they are sensitive.",
+          "com.distilled.openapi#additionalProperties": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#PushAuthProviderList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.convex.functions#PushAuthProvider"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#PushSensitiveStringList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#sensitive": {}
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#DatabaseIndexConfigType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "DATABASE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "database"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#DatabaseIndexConfig",
+      "value": {
+        "type": "structure",
+        "members": {
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "`<table>.<index>`.",
+              "smithy.api#required": {}
+            }
+          },
+          "type": {
+            "target": "com.convex.functions#DatabaseIndexConfigType",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "fields": {
+            "target": "com.convex.functions#PushStringList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "staged": {
+            "target": "smithy.api#Boolean"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#SearchIndexConfigType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "SEARCH": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "search"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#SearchIndexConfig",
+      "value": {
+        "type": "structure",
+        "members": {
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "type": {
+            "target": "com.convex.functions#SearchIndexConfigType",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "searchField": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "filterFields": {
+            "target": "com.convex.functions#PushStringList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "staged": {
+            "target": "smithy.api#Boolean"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#VectorIndexConfigType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "VECTOR": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "vector"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#VectorIndexConfig",
+      "value": {
+        "type": "structure",
+        "members": {
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "type": {
+            "target": "com.convex.functions#VectorIndexConfigType",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "dimensions": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "vectorField": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "filterFields": {
+            "target": "com.convex.functions#PushStringList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "staged": {
+            "target": "smithy.api#Boolean"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#DeveloperIndexConfig",
+      "value": {
+        "type": "union",
+        "members": {
+          "database": {
+            "target": "com.convex.functions#DatabaseIndexConfig"
+          },
+          "search": {
+            "target": "com.convex.functions#SearchIndexConfig"
+          },
+          "vector": {
+            "target": "com.convex.functions#VectorIndexConfig"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "An index of a schema, told apart by `type`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#DeveloperIndexConfigList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.convex.functions#DeveloperIndexConfig"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#IndexDiff",
+      "value": {
+        "type": "structure",
+        "members": {
+          "added_indexes": {
+            "target": "com.convex.functions#DeveloperIndexConfigList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "removed_indexes": {
+            "target": "com.convex.functions#DeveloperIndexConfigList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "enabled_indexes": {
+            "target": "com.convex.functions#DeveloperIndexConfigList"
+          },
+          "disabled_indexes": {
+            "target": "com.convex.functions#DeveloperIndexConfigList"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The indexes a push changes in one component.",
+          "com.distilled.openapi#additionalProperties": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#IndexDiffMap",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "com.convex.functions#IndexDiff"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#SchemaChange",
+      "value": {
+        "type": "structure",
+        "members": {
+          "allocatedComponentIds": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "schemaIds": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "indexDiffs": {
+            "target": "com.convex.functions#IndexDiffMap",
+            "traits": {
+              "smithy.api#documentation": "Index changes by component path. The app's own path is `\"\"`."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The schemas a push wrote and waits on. Pass it to `waitForSchema` as `startPush` returned it.",
+          "com.distilled.openapi#additionalProperties": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#StartPushResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "environmentVariables": {
+            "target": "com.convex.functions#PushEnvironmentVariablesMap",
+            "traits": {
+              "smithy.api#documentation": "One opaque string for each environment variable of the deployment, so `finishPush` can refuse the push if a variable changed: its value on an older backend, its commit time stamp on a newer one.",
+              "smithy.api#required": {}
+            }
+          },
+          "externalDepsId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "componentDefinitionPackages": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "appAuth": {
+            "target": "com.convex.functions#PushAuthProviderList",
+            "traits": {
+              "smithy.api#documentation": "The auth providers `auth.config` evaluates to.",
+              "smithy.api#required": {}
+            }
+          },
+          "analysis": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "smithy.api#documentation": "The functions, HTTP routes and crons found in each component definition, by definition path.",
+              "smithy.api#required": {}
+            }
+          },
+          "app": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "smithy.api#documentation": "The type-checked component tree.",
+              "smithy.api#required": {}
+            }
+          },
+          "schemaChange": {
+            "target": "com.convex.functions#SchemaChange",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The answer of `startPush`. Pass it to `finishPush` as `startPush` returned it: the deployment reads keys this type does not list.",
+          "com.distilled.openapi#additionalProperties": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#StartPush",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.functions#StartPushRequest"
+        },
+        "output": {
+          "target": "com.convex.functions#StartPushResponse"
+        },
+        "errors": [
+          {
+            "target": "com.convex.functions#BadAdminKey"
+          },
+          {
+            "target": "com.convex.functions#MalformedAccessToken"
+          },
+          {
+            "target": "com.convex.functions#OperationNotPermitted"
+          },
+          {
+            "target": "com.convex.functions#BadJsonBody"
+          },
+          {
+            "target": "com.convex.functions#InvalidConfig"
+          },
+          {
+            "target": "com.convex.functions#AuthConfigMissingEnvironmentVariable"
+          }
+        ],
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/deploy2/start_push",
+            "code": 200
+          },
+          "smithy.api#documentation": "Start a code push\n\nUpload the bundled modules of an app and its components. The deployment analyzes them, installs the Node.js dependencies and writes the new schemas, which start to validate and to backfill indexes. Nothing is live until `finishPush`. Wait with `waitForSchema` first.",
+          "smithy.api#unstable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#WaitForSchemaRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "adminKey": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          },
+          "schemaChange": {
+            "target": "com.convex.functions#SchemaChange",
+            "traits": {
+              "smithy.api#documentation": "`schemaChange` of the `startPush` answer.",
+              "smithy.api#required": {}
+            }
+          },
+          "timeoutMs": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "How long the deployment holds the request before it answers `inProgress`. 10000 when left out.",
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ComponentSchemaStatus",
+      "value": {
+        "type": "structure",
+        "members": {
+          "schemaValidationComplete": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "indexesComplete": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "indexesTotal": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ComponentSchemaStatusMap",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "com.convex.functions#ComponentSchemaStatus"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#SchemaStatusInProgressType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "IN_PROGRESS": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "inProgress"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#SchemaStatusInProgress",
+      "value": {
+        "type": "structure",
+        "members": {
+          "type": {
+            "target": "com.convex.functions#SchemaStatusInProgressType",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "components": {
+            "target": "com.convex.functions#ComponentSchemaStatusMap",
+            "traits": {
+              "smithy.api#documentation": "Progress by component path.",
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "Validation or an index backfill still runs. Call `waitForSchema` again."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#SchemaStatusFailedType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "FAILED": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "failed"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#SchemaStatusFailed",
+      "value": {
+        "type": "structure",
+        "members": {
+          "type": {
+            "target": "com.convex.functions#SchemaStatusFailedType",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "error": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "componentPath": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "tableName": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "Existing documents do not match the new schema. The push cannot finish."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#SchemaStatusRaceDetectedType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "RACE_DETECTED": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "raceDetected"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#SchemaStatusRaceDetected",
+      "value": {
+        "type": "structure",
+        "members": {
+          "type": {
+            "target": "com.convex.functions#SchemaStatusRaceDetectedType",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "Another push changed the schema. Start the push again."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#SchemaStatusCompleteType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "COMPLETE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "complete"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#SchemaStatusComplete",
+      "value": {
+        "type": "structure",
+        "members": {
+          "type": {
+            "target": "com.convex.functions#SchemaStatusCompleteType",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The schemas are valid and the indexes are ready. Call `finishPush`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#SchemaStatus",
+      "value": {
+        "type": "union",
+        "members": {
+          "inProgress": {
+            "target": "com.convex.functions#SchemaStatusInProgress"
+          },
+          "failed": {
+            "target": "com.convex.functions#SchemaStatusFailed"
+          },
+          "raceDetected": {
+            "target": "com.convex.functions#SchemaStatusRaceDetected"
+          },
+          "complete": {
+            "target": "com.convex.functions#SchemaStatusComplete"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "Where the schemas of a push stand, told apart by `type`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#WaitForSchemaResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "com.convex.functions#SchemaStatus",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#WaitForSchema",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.functions#WaitForSchemaRequest"
+        },
+        "output": {
+          "target": "com.convex.functions#WaitForSchemaResponse"
+        },
+        "errors": [
+          {
+            "target": "com.convex.functions#BadAdminKey"
+          },
+          {
+            "target": "com.convex.functions#MalformedAccessToken"
+          },
+          {
+            "target": "com.convex.functions#OperationNotPermitted"
+          },
+          {
+            "target": "com.convex.functions#BadJsonBody"
+          }
+        ],
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/deploy2/wait_for_schema",
+            "code": 200
+          },
+          "smithy.api#documentation": "Wait for the schemas of a push\n\nA long poll: the deployment answers when the schemas of `startPush` are valid and their indexes are ready, when that failed, or after `timeoutMs` with `inProgress`. Call it again until the answer is not `inProgress`.",
+          "smithy.api#unstable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#FinishPushRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "adminKey": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          },
+          "startPush": {
+            "target": "com.convex.functions#StartPushResponse",
+            "traits": {
+              "smithy.api#documentation": "The whole `startPush` answer.",
+              "smithy.api#required": {}
+            }
+          },
+          "dryRun": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "The `dryRun` of the `startPush` call. When true, nothing is committed and the answer is an empty diff.",
+              "smithy.api#required": {}
+            }
+          },
+          "message": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "A note for the deployment's audit log, at most 1024 bytes.",
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ModuleDiff",
+      "value": {
+        "type": "structure",
+        "members": {
+          "added": {
+            "target": "com.convex.functions#PushStringList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "removed": {
+            "target": "com.convex.functions#PushStringList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#AuthDiff",
+      "value": {
+        "type": "structure",
+        "members": {
+          "added": {
+            "target": "com.convex.functions#PushSensitiveStringList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "removed": {
+            "target": "com.convex.functions#PushSensitiveStringList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "Auth providers, each as a JSON string. A provider can hold environment variable values that `auth.config` read, so each string is sensitive."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ComponentDiffTypeType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "CREATE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "create"
+            }
+          },
+          "MODIFY": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "modify"
+            }
+          },
+          "UNMOUNT": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "unmount"
+            }
+          },
+          "REMOUNT": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "remount"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ComponentDiffType",
+      "value": {
+        "type": "structure",
+        "members": {
+          "type": {
+            "target": "com.convex.functions#ComponentDiffTypeType",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#UdfConfigDiff",
+      "value": {
+        "type": "structure",
+        "members": {
+          "previous_version": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "next_version": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#CronDiff",
+      "value": {
+        "type": "structure",
+        "members": {
+          "added": {
+            "target": "com.convex.functions#PushStringList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "updated": {
+            "target": "com.convex.functions#PushStringList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "deleted": {
+            "target": "com.convex.functions#PushStringList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#SchemaDiff",
+      "value": {
+        "type": "structure",
+        "members": {
+          "previous_schema": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "next_schema": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The schema before and after a push, each as a JSON string."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ComponentDiff",
+      "value": {
+        "type": "structure",
+        "members": {
+          "diffType": {
+            "target": "com.convex.functions#ComponentDiffType",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "moduleDiff": {
+            "target": "com.convex.functions#ModuleDiff",
+            "traits": {
+              "smithy.api#documentation": "Module paths. Code-split chunks under `_deps/` are not listed.",
+              "smithy.api#required": {}
+            }
+          },
+          "udfConfigDiff": {
+            "target": "com.convex.functions#UdfConfigDiff",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "cronDiff": {
+            "target": "com.convex.functions#CronDiff",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "indexDiff": {
+            "target": "com.convex.functions#IndexDiff",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "schemaDiff": {
+            "target": "com.convex.functions#SchemaDiff",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "What a push changed in one component instance."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ComponentDiffMap",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "com.convex.functions#ComponentDiff"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ComponentDefinitionDiff",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#documentation": "What a push changed in one component definition. The CLI's schema lists no key of it.",
+          "com.distilled.openapi#additionalProperties": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ComponentDefinitionDiffMap",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "com.convex.functions#ComponentDefinitionDiff"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#FinishPushResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "authDiff": {
+            "target": "com.convex.functions#AuthDiff",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "definitionDiffs": {
+            "target": "com.convex.functions#ComponentDefinitionDiffMap",
+            "traits": {
+              "smithy.api#documentation": "By component definition path.",
+              "smithy.api#required": {}
+            }
+          },
+          "componentDiffs": {
+            "target": "com.convex.functions#ComponentDiffMap",
+            "traits": {
+              "smithy.api#documentation": "By component path. The app's own path is `\"\"`.",
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#FinishPush",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.functions#FinishPushRequest"
+        },
+        "output": {
+          "target": "com.convex.functions#FinishPushResponse"
+        },
+        "errors": [
+          {
+            "target": "com.convex.functions#BadAdminKey"
+          },
+          {
+            "target": "com.convex.functions#MalformedAccessToken"
+          },
+          {
+            "target": "com.convex.functions#OperationNotPermitted"
+          },
+          {
+            "target": "com.convex.functions#BadJsonBody"
+          },
+          {
+            "target": "com.convex.functions#PushMessageTooLong"
+          },
+          {
+            "target": "com.convex.functions#SchemaAlreadyOverwritten"
+          },
+          {
+            "target": "com.convex.functions#RaceDetected"
+          }
+        ],
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/deploy2/finish_push",
+            "code": 200
+          },
+          "smithy.api#documentation": "Finish a code push\n\nCommit the push that `startPush` prepared, in one transaction: modules, schemas, crons, auth providers and components go live together. Call it after `waitForSchema` answers `complete`. The answer says what changed.",
+          "smithy.api#unstable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#PushSpanProperties",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "smithy.api#String"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#PushSpanEvent",
+      "value": {
+        "type": "structure",
+        "members": {
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "timestampUnixNs": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Nanoseconds since the Unix epoch, encoded like `beginTimeUnixNs` of a span.",
+              "smithy.api#required": {}
+            }
+          },
+          "properties": {
+            "target": "com.convex.functions#PushSpanProperties",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#PushSpanEventList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.convex.functions#PushSpanEvent"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#PushSpan",
+      "value": {
+        "type": "structure",
+        "members": {
+          "traceId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "16 bytes, little endian, in URL-safe base64 with no padding.",
+              "smithy.api#required": {}
+            }
+          },
+          "parentId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The `spanId` of the parent span, or 8 zero bytes for a root span.",
+              "smithy.api#required": {}
+            }
+          },
+          "spanId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "8 bytes, little endian, in URL-safe base64 with no padding.",
+              "smithy.api#required": {}
+            }
+          },
+          "beginTimeUnixNs": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Nanoseconds since the Unix epoch: an unsigned 64-bit number as 8 bytes, little endian, in URL-safe base64 with no padding.",
+              "smithy.api#required": {}
+            }
+          },
+          "durationNs": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Nanoseconds, encoded like `beginTimeUnixNs`.",
+              "smithy.api#required": {}
+            }
+          },
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "properties": {
+            "target": "com.convex.functions#PushSpanProperties",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "events": {
+            "target": "com.convex.functions#PushSpanEventList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "One finished trace span of the client's push."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#PushSpanList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.convex.functions#PushSpan"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ReportPushCompletedRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "adminKey": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          },
+          "spans": {
+            "target": "com.convex.functions#PushSpanList",
+            "traits": {
+              "smithy.api#documentation": "Trace spans of the client's push steps. An empty list is accepted.",
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ReportPushCompletedResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "smithy.api#documentation": "The deployment answers `null`.",
+              "com.distilled.openapi#rawResponse": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ReportPushCompleted",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.functions#ReportPushCompletedRequest"
+        },
+        "output": {
+          "target": "com.convex.functions#ReportPushCompletedResponse"
+        },
+        "errors": [
+          {
+            "target": "com.convex.functions#BadAdminKey"
+          },
+          {
+            "target": "com.convex.functions#MalformedAccessToken"
+          },
+          {
+            "target": "com.convex.functions#OperationNotPermitted"
+          },
+          {
+            "target": "com.convex.functions#BadJsonBody"
+          }
+        ],
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/deploy2/report_push_completed",
+            "code": 200
+          },
+          "smithy.api#documentation": "Report a finished push\n\nTell the deployment that the client is done with a push, with the client's timing spans. The CLI calls it after `finishPush`, and not on a dry run.",
+          "smithy.api#unstable": {}
+        }
+      }
+    },
+    {
+      "op": "copy",
+      "from": "/shapes/com.convex.functions#StartPushRequest",
+      "path": "/shapes/com.convex.functions#EvaluatePushRequest"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.convex.functions#EvaluatePushRequest/members/dryRun/traits/smithy.api#documentation"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.convex.functions#EvaluatePushRequest/members/forCodegen/traits/smithy.api#documentation"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#EvaluatePushResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "schemaChange": {
+            "target": "com.convex.functions#SchemaChange",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#EvaluatePush",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.functions#EvaluatePushRequest"
+        },
+        "output": {
+          "target": "com.convex.functions#EvaluatePushResponse"
+        },
+        "errors": [
+          {
+            "target": "com.convex.functions#BadAdminKey"
+          },
+          {
+            "target": "com.convex.functions#MalformedAccessToken"
+          },
+          {
+            "target": "com.convex.functions#OperationNotPermitted"
+          },
+          {
+            "target": "com.convex.functions#BadJsonBody"
+          },
+          {
+            "target": "com.convex.functions#InvalidConfig"
+          },
+          {
+            "target": "com.convex.functions#AuthConfigMissingEnvironmentVariable"
+          }
+        ],
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/deploy2/evaluate_push",
+            "code": 200
+          },
+          "smithy.api#documentation": "Evaluate a code push\n\nWhat `startPush` would change in the schemas and indexes, for the same request. The deployment uploads the packages and analyzes the modules as `startPush` does, but it does not save the schemas, so no validation and no index backfill starts.",
+          "smithy.api#unstable": {}
+        }
+      }
+    },
+    {
+      "op": "copy",
+      "from": "/shapes/com.convex.functions#StartPushRequest",
+      "path": "/shapes/com.convex.functions#EvaluateSchemaRequest"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.convex.functions#EvaluateSchemaRequest/members/dryRun/traits/smithy.api#documentation"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.convex.functions#EvaluateSchemaRequest/members/forCodegen/traits/smithy.api#documentation"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#StagedValidatorPendingState",
+      "value": {
+        "type": "enum",
+        "members": {
+          "PENDING": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "pending"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#StagedValidatorPending",
+      "value": {
+        "type": "structure",
+        "members": {
+          "state": {
+            "target": "com.convex.functions#StagedValidatorPendingState",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "numDocsValidated": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "totalDocs": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#StagedValidatorValidState",
+      "value": {
+        "type": "enum",
+        "members": {
+          "VALID": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "valid"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#StagedValidatorValid",
+      "value": {
+        "type": "structure",
+        "members": {
+          "state": {
+            "target": "com.convex.functions#StagedValidatorValidState",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#StagedValidatorFailedState",
+      "value": {
+        "type": "enum",
+        "members": {
+          "FAILED": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "failed"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#StagedValidatorFailed",
+      "value": {
+        "type": "structure",
+        "members": {
+          "state": {
+            "target": "com.convex.functions#StagedValidatorFailedState",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "error": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#StagedValidatorState",
+      "value": {
+        "type": "union",
+        "members": {
+          "pending": {
+            "target": "com.convex.functions#StagedValidatorPending"
+          },
+          "valid": {
+            "target": "com.convex.functions#StagedValidatorValid"
+          },
+          "failed": {
+            "target": "com.convex.functions#StagedValidatorFailed"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "How far the validation of a staged validator is, told apart by `state`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#TableValidationOutcome",
+      "value": {
+        "type": "enum",
+        "members": {
+          "NOT_VALIDATED": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "notValidated"
+            }
+          },
+          "SUPERSET_OF_ENFORCED": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "supersetOfEnforced"
+            }
+          },
+          "SUPERSET_OF_STAGED_VALIDATED": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "supersetOfStagedValidated"
+            }
+          },
+          "SUPERSET_OF_SHAPE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "supersetOfShape"
+            }
+          },
+          "MUST_WALK": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "mustWalk"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "Whether a push must read every document of a table to validate it (`mustWalk`), or why it can skip that."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#TablePrediction",
+      "value": {
+        "type": "structure",
+        "members": {
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "outcome": {
+            "target": "com.convex.functions#TableValidationOutcome",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "numDocs": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "sizeBytes": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "staged": {
+            "target": "com.convex.functions#StagedValidatorState"
+          },
+          "canSkipAfterStagedValidation": {
+            "target": "smithy.api#Boolean"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#TablePredictionList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.convex.functions#TablePrediction"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#IndexChangePrediction",
+      "value": {
+        "type": "enum",
+        "members": {
+          "ADDED": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "added"
+            }
+          },
+          "IDENTICAL": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "identical"
+            }
+          },
+          "ENABLED": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "enabled"
+            }
+          },
+          "DISABLED": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "disabled"
+            }
+          },
+          "DROPPED": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "dropped"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "copy",
+      "from": "/shapes/com.convex.functions#DatabaseIndexConfig",
+      "path": "/shapes/com.convex.functions#DatabaseIndexPrediction"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#DatabaseIndexPrediction/members/change",
+      "value": {
+        "target": "com.convex.functions#IndexChangePrediction",
+        "traits": {
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#DatabaseIndexPrediction/members/needsBackfill",
+      "value": {
+        "target": "smithy.api#Boolean",
+        "traits": {
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#DatabaseIndexPrediction/members/numDocs",
+      "value": {
+        "target": "smithy.api#Long",
+        "traits": {
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "copy",
+      "from": "/shapes/com.convex.functions#SearchIndexConfig",
+      "path": "/shapes/com.convex.functions#SearchIndexPrediction"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#SearchIndexPrediction/members/change",
+      "value": {
+        "target": "com.convex.functions#IndexChangePrediction",
+        "traits": {
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#SearchIndexPrediction/members/needsBackfill",
+      "value": {
+        "target": "smithy.api#Boolean",
+        "traits": {
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#SearchIndexPrediction/members/numDocs",
+      "value": {
+        "target": "smithy.api#Long",
+        "traits": {
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "copy",
+      "from": "/shapes/com.convex.functions#VectorIndexConfig",
+      "path": "/shapes/com.convex.functions#VectorIndexPrediction"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#VectorIndexPrediction/members/change",
+      "value": {
+        "target": "com.convex.functions#IndexChangePrediction",
+        "traits": {
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#VectorIndexPrediction/members/needsBackfill",
+      "value": {
+        "target": "smithy.api#Boolean",
+        "traits": {
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#VectorIndexPrediction/members/numDocs",
+      "value": {
+        "target": "smithy.api#Long",
+        "traits": {
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#IndexPrediction",
+      "value": {
+        "type": "union",
+        "members": {
+          "database": {
+            "target": "com.convex.functions#DatabaseIndexPrediction"
+          },
+          "search": {
+            "target": "com.convex.functions#SearchIndexPrediction"
+          },
+          "vector": {
+            "target": "com.convex.functions#VectorIndexPrediction"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "An index of the pushed schema and what the push would do to it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#IndexPredictionList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.convex.functions#IndexPrediction"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#DiscardedStagedValidatorState",
+      "value": {
+        "type": "union",
+        "members": {
+          "pending": {
+            "target": "com.convex.functions#StagedValidatorPending"
+          },
+          "valid": {
+            "target": "com.convex.functions#StagedValidatorValid"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The deployment does not discard a failed validator, so the state is `pending` or `valid`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#DiscardedStagedValidator",
+      "value": {
+        "type": "structure",
+        "members": {
+          "tableName": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "state": {
+            "target": "com.convex.functions#DiscardedStagedValidatorState",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "replaced": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "The new schema stages another validator for the table. False when it stages none.",
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "A staged validator whose validation the push would throw away."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#DiscardedStagedValidatorList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.convex.functions#DiscardedStagedValidator"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ComponentSchemaPrediction",
+      "value": {
+        "type": "structure",
+        "members": {
+          "definitionPath": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "schemaValidation": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "tables": {
+            "target": "com.convex.functions#TablePredictionList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "indexes": {
+            "target": "com.convex.functions#IndexPredictionList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "discardedStagedValidators": {
+            "target": "com.convex.functions#DiscardedStagedValidatorList"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ComponentSchemaPredictionMap",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "com.convex.functions#ComponentSchemaPrediction"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#EvaluateSchemaResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "componentSchemaEvaluations": {
+            "target": "com.convex.functions#ComponentSchemaPredictionMap",
+            "traits": {
+              "smithy.api#documentation": "By component path, for the component instances the deployment has. The app's own path is `\"\"`.",
+              "smithy.api#required": {}
+            }
+          },
+          "newComponentDefinitions": {
+            "target": "com.convex.functions#PushStringList",
+            "traits": {
+              "smithy.api#documentation": "Definition paths of pushed components that have no instance yet, so nothing of theirs is validated.",
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#EvaluateSchema",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.functions#EvaluateSchemaRequest"
+        },
+        "output": {
+          "target": "com.convex.functions#EvaluateSchemaResponse"
+        },
+        "errors": [
+          {
+            "target": "com.convex.functions#BadAdminKey"
+          },
+          {
+            "target": "com.convex.functions#MalformedAccessToken"
+          },
+          {
+            "target": "com.convex.functions#OperationNotPermitted"
+          },
+          {
+            "target": "com.convex.functions#BadJsonBody"
+          },
+          {
+            "target": "com.convex.functions#InvalidConfig"
+          }
+        ],
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/deploy2/evaluate_schema",
+            "code": 200
+          },
+          "smithy.api#documentation": "Predict the schema work of a code push\n\nFor the same request as `startPush`: which tables the push would have to validate document by document, and which indexes it would backfill, with document counts. Only the schema modules are evaluated: no module is analyzed or uploaded, and nothing is saved.",
+          "smithy.api#unstable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#GetConfigHashesRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "adminKey": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ModuleHash",
+      "value": {
+        "type": "structure",
+        "members": {
+          "path": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "hash": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Hex SHA-256 of the module's source followed by its source map.",
+              "smithy.api#required": {}
+            }
+          },
+          "environment": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "`isolate` or `node`.",
+              "smithy.api#required": {},
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ModuleHashList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.convex.functions#ModuleHash"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#GetConfigHashesResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "config": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "smithy.api#documentation": "The deployed project configuration, such as the functions directory.",
+              "smithy.api#required": {}
+            }
+          },
+          "moduleHashes": {
+            "target": "com.convex.functions#ModuleHashList",
+            "traits": {
+              "smithy.api#documentation": "The app's own deployed modules, with its `convex.config` and `schema` modules. Component modules are not listed.",
+              "smithy.api#required": {}
+            }
+          },
+          "udfServerVersion": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Null before the first push.",
+              "smithy.api#required": {},
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "nodeVersion": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "nodeDefaultMemoryMb": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#GetConfigHashes",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.functions#GetConfigHashesRequest"
+        },
+        "output": {
+          "target": "com.convex.functions#GetConfigHashesResponse"
+        },
+        "errors": [
+          {
+            "target": "com.convex.functions#BadAdminKey"
+          },
+          {
+            "target": "com.convex.functions#MalformedAccessToken"
+          },
+          {
+            "target": "com.convex.functions#OperationNotPermitted"
+          },
+          {
+            "target": "com.convex.functions#BadJsonBody"
+          }
+        ],
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/get_config_hashes",
+            "code": 200
+          },
+          "smithy.api#documentation": "Get the hashes of the deployed modules\n\nA module whose hash the deployment already has can go in `unchangedModuleHashes` of `startPush`, and not in `changedModules`.",
+          "smithy.api#unstable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ConvexFunctions/operations/-",
+      "value": {
+        "target": "com.convex.functions#StartPush"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ConvexFunctions/operations/-",
+      "value": {
+        "target": "com.convex.functions#WaitForSchema"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ConvexFunctions/operations/-",
+      "value": {
+        "target": "com.convex.functions#FinishPush"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ConvexFunctions/operations/-",
+      "value": {
+        "target": "com.convex.functions#ReportPushCompleted"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ConvexFunctions/operations/-",
+      "value": {
+        "target": "com.convex.functions#EvaluatePush"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ConvexFunctions/operations/-",
+      "value": {
+        "target": "com.convex.functions#EvaluateSchema"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ConvexFunctions/operations/-",
+      "value": {
+        "target": "com.convex.functions#GetConfigHashes"
+      }
+    }
+  ]
+}
