@@ -23,10 +23,11 @@ import type { Checked } from "@distilled.cloud/core/config";
  * path is a `ConfigError` at setup, and no call fails for it.
  */
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { lenient } from "@distilled.cloud/core/response-validation";
+import { loadModule } from "@distilled.cloud/core/sdk-error";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
-import * as HttpClient from "effect/http/HttpClient";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import type * as HttpClient from "effect/http/HttpClient";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
@@ -132,34 +133,32 @@ export const fromCatalogConfig = (options: {
       message: `Iceberg catalog config for warehouse ${options.warehouse}: ${message}`,
     });
 
-  const resolve: Effect.Effect<Config, ConfigError, HttpClient.HttpClient> = Effect.gen(
-    function* () {
-      const client = yield* HttpClient.HttpClient;
-      let request = HttpClientRequest.get(`${trimTrailingSlash(options.uri)}/v1/config`).pipe(
-        HttpClientRequest.setUrlParam("warehouse", options.warehouse),
-        HttpClientRequest.acceptJson,
-      );
-      if (options.token) {
-        request = HttpClientRequest.bearerToken(request, Redacted.value(options.token));
-      }
-      const response = yield* client.execute(request);
-      const body: unknown = yield* response.json;
-      if (response.status < 200 || response.status >= 300) {
-        return yield* Effect.fail(failure(errorMessage(body) ?? `HTTP ${response.status}`));
-      }
-      const overrides = readOverrides(body);
-      return {
+  const resolve: Effect.Effect<Config, ConfigError, HttpClient.HttpClient> = Effect.all([
+    check({ uri: options.uri, token: options.token }),
+    loadModule(() => import("./config-operation.ts")),
+  ]).pipe(
+    Effect.flatMap(([creds, { getConfig }]) =>
+      getConfig({ warehouse: options.warehouse }).pipe(
+        Effect.provide(lenient),
+        Effect.provideService(Credentials, Effect.succeed(creds)),
+      ),
+    ),
+    Effect.mapError((cause) =>
+      cause._tag === "ConfigError" ? cause : failure(cause.message || cause._tag),
+    ),
+    Effect.flatMap((config: unknown) => {
+      if (typeof config !== "object") return Effect.fail(failure("the response is not JSON"));
+      const overrides = readOverrides(config);
+      return Effect.succeed({
         uri: overrides.uri ?? options.uri,
         prefix: overrides.prefix,
         token: options.token,
-      };
-    },
-  ).pipe(Effect.catchTag("HttpClientError", (error) => Effect.fail(failure(error.message))));
+      });
+    }),
+  );
 
   return layer(resolve);
 };
-
-const trimTrailingSlash = (uri: string): string => uri.replace(/\/+$/, "");
 
 const readOverrides = (body: unknown): { prefix?: string; uri?: string } => {
   const overrides =
@@ -170,14 +169,4 @@ const readOverrides = (body: unknown): { prefix?: string; uri?: string } => {
     prefix: typeof overrides?.prefix === "string" ? overrides.prefix : undefined,
     uri: typeof overrides?.uri === "string" ? overrides.uri : undefined,
   };
-};
-
-const errorMessage = (body: unknown): string | undefined => {
-  const error =
-    body !== null && typeof body === "object" ? (body as { error?: unknown }).error : undefined;
-  const message =
-    error !== null && typeof error === "object"
-      ? (error as { message?: unknown }).message
-      : undefined;
-  return typeof message === "string" ? message : undefined;
 };

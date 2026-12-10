@@ -1,5 +1,8 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { reveal } from "@distilled.cloud/core/redacted";
+import { lenient } from "@distilled.cloud/core/response-validation";
+import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 /**
  * 1Password credentials -- hand-written. One credentials service per API,
@@ -18,12 +21,8 @@ import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Equal from "effect/Equal";
 import * as HttpClient from "effect/http/HttpClient";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
-import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
-import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
-import * as Schema from "effect/Schema";
 import { TokenRequestFailed } from "./errors.ts";
 
 // ---------------------------------------------------------------------------
@@ -250,27 +249,12 @@ export class UsersCredentials
     Effect.Effect<UsersConfig, TokenRequestFailed>
   >()("OnepasswordUsersCredentials") {}
 
-const TokenResponse = /*@__PURE__*/ Schema.Struct({
-  access_token: Schema.String,
-  expires_in: /*@__PURE__*/ Schema.optional(Schema.Number),
-});
-
-/** The OAuth error body (RFC 6749 section 5.2). */
-const decodeOAuthError = /*@__PURE__*/ Schema.decodeUnknownOption(
-  /*@__PURE__*/ Schema.fromJsonString(
-    /*@__PURE__*/ Schema.Struct({
-      error: /*@__PURE__*/ Schema.optional(Schema.String),
-      error_description: /*@__PURE__*/ Schema.optional(Schema.String),
-    }),
-  ),
-);
-
 const tokenRequestFailed = (reason: string, status?: number) =>
   new TokenRequestFailed({ message: `1Password OAuth token request failed${reason}`, status });
 
 /**
- * Exchange OAuth application client credentials for an access token at
- * `POST {apiBaseUrl}/v1/oauth/token` (client credentials grant, HTTP Basic
+ * Exchange OAuth application client credentials for an access token: the
+ * `requestAccessToken` operation (client credentials grant, HTTP Basic
  * auth), through the caller's `HttpClient`. It fails with
  * {@link TokenRequestFailed}, which carries the status and OAuth error code,
  * never the secret.
@@ -283,45 +267,40 @@ export const exchangeAccessToken = (
   HttpClient.HttpClient
 > =>
   Effect.gen(function* () {
-    const client = yield* HttpClient.HttpClient;
-    const response = yield* client
-      .execute(
-        HttpClientRequest.post(`${config.apiBaseUrl.replace(/\/+$/, "")}/v1/oauth/token`).pipe(
-          HttpClientRequest.acceptJson,
-          HttpClientRequest.basicAuth(config.clientId, config.clientSecret),
-          HttpClientRequest.bodyUrlParams({ grant_type: "client_credentials" }),
-        ),
-      )
-      .pipe(Effect.mapError((error) => tokenRequestFailed(`: ${error.message}`)));
-
-    if (response.status < 200 || response.status >= 300) {
-      const body = yield* response.text.pipe(
-        Effect.mapError((error) =>
-          tokenRequestFailed(
-            ` with ${response.status}, and its body could not be read: ${error.message}`,
-            response.status,
-          ),
-        ),
-      );
-      const oauth = Option.getOrUndefined(decodeOAuthError(body));
-      const code = oauth?.error !== undefined ? ` ${oauth.error}` : "";
-      const description =
-        oauth?.error_description !== undefined ? `: ${oauth.error_description}` : "";
-      return yield* tokenRequestFailed(
-        ` with ${response.status}${code}${description}`,
-        response.status,
-      );
-    }
-
-    const token = yield* HttpClientResponse.schemaBodyJson(TokenResponse)(response).pipe(
-      Effect.mapError((error) =>
-        tokenRequestFailed(`: unexpected token response: ${error.message}`, response.status),
-      ),
+    let status: number | undefined;
+    const client = HttpClient.tap(yield* HttpClient.HttpClient, (response) =>
+      Effect.sync(() => {
+        status = response.status;
+      }),
     );
+    const token = yield* loadModule(() => import("./services/oauth.ts")).pipe(
+      Effect.flatMap((OAuth) =>
+        OAuth.requestAccessToken({ grant_type: "client_credentials" }).pipe(
+          Effect.provide(lenient),
+          Effect.provideService(OAuthCredentials, Effect.succeed(config)),
+          Effect.provideService(HttpClient.HttpClient, client),
+        ),
+      ),
+      Effect.mapError((cause) => {
+        const code =
+          "body" in cause ? (cause.body as { error?: unknown } | null)?.error : undefined;
+        const message = cause.message || cause._tag;
+        return tokenRequestFailed(
+          typeof code === "string"
+            ? ` with ${status} ${code}${message === code ? "" : `: ${message}`}`
+            : `${status === undefined || status < 300 ? "" : ` with ${status}`}: ${message}`,
+          status,
+        );
+      }),
+    );
+    const accessToken = reveal(token?.access_token);
+    if (typeof accessToken !== "string") {
+      return yield* tokenRequestFailed(": the response has no access_token", status);
+    }
     return {
-      accessToken: Redacted.make(token.access_token),
+      accessToken: Redacted.make(accessToken),
       expiresInSeconds:
-        token.expires_in !== undefined && token.expires_in > 0
+        typeof token.expires_in === "number" && token.expires_in > 0
           ? token.expires_in
           : DEFAULT_TOKEN_TTL_SECONDS,
     };

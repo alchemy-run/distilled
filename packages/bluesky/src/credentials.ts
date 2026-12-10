@@ -22,12 +22,14 @@ import type { Checked } from "@distilled.cloud/core/config";
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { originFromConfig } from "@distilled.cloud/core/protocol-http";
+import { reveal } from "@distilled.cloud/core/redacted";
+import { lenient } from "@distilled.cloud/core/response-validation";
+import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
-import type * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
@@ -139,16 +141,14 @@ const str = (value: unknown): string | undefined => (typeof value === "string" ?
 
 const failed = (
   step: string,
-  response: HttpClientResponse.HttpClientResponse | undefined,
-  body: unknown,
-  reason?: string,
+  status: number | undefined,
+  cause: { readonly _tag: string; readonly message?: string | undefined },
 ) => {
-  const error = str((body as { error?: unknown } | null)?.error);
-  const message = str((body as { message?: unknown } | null)?.message);
+  const code = str("body" in cause ? (cause.body as { error?: unknown } | null)?.error : undefined);
   return new TokenRequestFailed({
-    message: `Bluesky ${step} failed: ${message ?? error ?? reason ?? `HTTP ${response?.status}`}`,
-    status: response?.status,
-    code: error,
+    message: `Bluesky ${step} failed: ${cause.message || code || cause._tag}`,
+    status,
+    code,
   });
 };
 
@@ -163,69 +163,74 @@ export const makeAppPasswordSession = (
   config: Checked<AppPasswordConfig>,
 ): Effect.Effect<Effect.Effect<Session, TokenRequestFailed>, never, HttpClient.HttpClient> =>
   Effect.gen(function* () {
-    const client = yield* HttpClient.HttpClient;
+    let status: number | undefined;
+    const client = HttpClient.tap(
+      HttpClient.mapRequest(
+        yield* HttpClient.HttpClient,
+        HttpClientRequest.removeHeader("atproto-proxy"),
+      ),
+      (response) =>
+        Effect.sync(() => {
+          status = response.status;
+        }),
+    );
     const service = config.service!;
     let last: Issued | undefined;
 
-    const xrpc = (step: string, request: HttpClientRequest.HttpClientRequest) =>
-      client.execute(request).pipe(
-        Effect.mapError((cause) => failed(step, cause.response, undefined, cause.message)),
-        Effect.flatMap((response) =>
-          response.json.pipe(
-            // A body that is not JSON still ends in TokenRequestFailed below:
-            // with the HTTP status for a failed response, and as "no session
-            // tokens" for a 2xx.
-            Effect.orElseSucceed((): unknown => undefined),
-            Effect.flatMap((body) =>
-              response.status >= 200 && response.status < 300
-                ? Effect.succeed(body)
-                : Effect.fail(failed(step, response, body)),
-            ),
-          ),
-        ),
+    const issue = <E extends { readonly _tag: string; readonly message?: string | undefined }>(
+      step: string,
+      session: Session,
+      call: (
+        operations: typeof import("./session-operations.ts"),
+      ) => Effect.Effect<unknown, E, Credentials | HttpClient.HttpClient>,
+    ) =>
+      loadModule(() => import("./session-operations.ts")).pipe(
+        Effect.flatMap(call),
+        Effect.provide(lenient),
+        Effect.provideService(Credentials, Effect.succeed(session)),
+        Effect.provideService(HttpClient.HttpClient, client),
+        Effect.mapError((cause) => failed(step, status, cause)),
+        Effect.flatMap((body) => {
+          const b = (body ?? {}) as Record<string, unknown>;
+          const accessJwt = str(reveal(b.accessJwt));
+          const refreshJwt = str(reveal(b.refreshJwt));
+          if (accessJwt === undefined || refreshJwt === undefined) {
+            return Effect.fail(
+              new TokenRequestFailed({
+                message: `Bluesky ${step} failed: the response has no session tokens`,
+              }),
+            );
+          }
+          const exp = expiresAt(accessJwt);
+          const value: Issued = {
+            session: {
+              service: pdsOf(b.didDoc) ?? session.service,
+              accessJwt: Redacted.make(accessJwt),
+              did: str(b.did),
+            },
+            refreshJwt: Redacted.make(refreshJwt),
+            refreshAt:
+              exp === undefined ? Date.now() + FALLBACK_LIFETIME_MS : exp - REFRESH_WINDOW_MS,
+          };
+          last = value;
+          return Effect.succeed(value);
+        }),
       );
 
-    const issued = (step: string, body: unknown, origin: string) => {
-      const b = (body ?? {}) as Record<string, unknown>;
-      const accessJwt = str(b.accessJwt);
-      const refreshJwt = str(b.refreshJwt);
-      if (accessJwt === undefined || refreshJwt === undefined) {
-        return Effect.fail(failed(step, undefined, body, "the response has no session tokens"));
-      }
-      const exp = expiresAt(accessJwt);
-      const value: Issued = {
-        session: {
-          service: pdsOf(b.didDoc) ?? origin,
-          accessJwt: Redacted.make(accessJwt),
-          did: str(b.did),
-        },
-        refreshJwt: Redacted.make(refreshJwt),
-        refreshAt: exp === undefined ? Date.now() + FALLBACK_LIFETIME_MS : exp - REFRESH_WINDOW_MS,
-      };
-      last = value;
-      return Effect.succeed(value);
-    };
-
-    const createSession = xrpc(
-      "sign-in",
-      HttpClientRequest.post(`${service}/xrpc/com.atproto.server.createSession`).pipe(
-        HttpClientRequest.bodyJsonUnsafe({
-          identifier: config.identifier,
-          password: Redacted.value(config.password),
-          ...(config.authFactorToken
-            ? { authFactorToken: Redacted.value(config.authFactorToken) }
-            : {}),
-        }),
-      ),
-    ).pipe(Effect.flatMap((body) => issued("sign-in", body, service)));
+    const createSession = issue("sign-in", { service }, (operations) =>
+      operations.createSession({
+        identifier: config.identifier,
+        password: config.password,
+        ...(config.authFactorToken ? { authFactorToken: config.authFactorToken } : {}),
+      }),
+    );
 
     const refreshSession = (previous: Issued) =>
-      xrpc(
+      issue(
         "session refresh",
-        HttpClientRequest.post(
-          `${previous.session.service}/xrpc/com.atproto.server.refreshSession`,
-        ).pipe(HttpClientRequest.bearerToken(Redacted.value(previous.refreshJwt))),
-      ).pipe(Effect.flatMap((body) => issued("session refresh", body, previous.session.service)));
+        { service: previous.session.service, accessJwt: previous.refreshJwt },
+        (operations) => operations.refreshSession({}),
+      );
 
     const mint = Effect.suspend(() =>
       last === undefined

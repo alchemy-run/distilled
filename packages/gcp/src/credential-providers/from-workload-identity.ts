@@ -4,6 +4,7 @@
  * Google's Security Token Service, optionally for a service account's
  * token, and exchanged again before it expires.
  */
+import { reveal } from "@distilled.cloud/core/redacted";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
@@ -16,7 +17,7 @@ import {
   type TokenSource,
 } from "../credentials-service.ts";
 import { GCPCredentialsError } from "../errors.ts";
-import { CLOUD_PLATFORM_SCOPE, iamCredentialsUrl, oauthToken, requestJson } from "./oauth.ts";
+import { CLOUD_PLATFORM_SCOPE, iamCredentials, oauthToken, requestJson } from "./oauth.ts";
 
 const STS_TOKEN_URL = "https://sts.googleapis.com/v1/token";
 const JWT_TOKEN_TYPE = "urn:ietf:params:oauth:token-type:jwt";
@@ -96,25 +97,22 @@ export const impersonateServiceAccount = (
 ): Effect.Effect<Token, GCPCredentialsError, HttpClient.HttpClient> =>
   Effect.gen(function* () {
     const step = `Impersonating ${serviceAccountEmail}`;
-    const url = yield* iamCredentialsUrl(serviceAccountEmail, "generateAccessToken");
-    const body = yield* requestJson(
-      step,
-      HttpClientRequest.post(url).pipe(
-        HttpClientRequest.bearerToken(Redacted.value(source.accessToken)),
-        HttpClientRequest.bodyJsonUnsafe({
-          scope: options.scopes,
-          lifetime: `${options.lifetimeSeconds ?? 3600}s`,
-          ...(options.delegates?.length ? { delegates: options.delegates } : {}),
-        }),
-      ),
+    const body = yield* iamCredentials(step, serviceAccountEmail, source, (operations, name) =>
+      operations.generateAccessTokenProjectsServiceAccounts({
+        name,
+        scope: [...options.scopes],
+        lifetime: `${options.lifetimeSeconds ?? 3600}s`,
+        ...(options.delegates?.length ? { delegates: [...options.delegates] } : {}),
+      }),
     );
+    const accessToken = reveal(body.accessToken);
     const expiresAt = typeof body.expireTime === "string" ? Date.parse(body.expireTime) : NaN;
-    if (typeof body.accessToken !== "string" || Number.isNaN(expiresAt)) {
+    if (typeof accessToken !== "string" || Number.isNaN(expiresAt)) {
       return yield* new GCPCredentialsError({
         message: `${step} returned no accessToken or expireTime.`,
       });
     }
-    return { accessToken: Redacted.make(body.accessToken), expiresAt };
+    return { accessToken: Redacted.make(accessToken), expiresAt };
   });
 
 /** The token source behind {@link fromWorkloadIdentity}. */

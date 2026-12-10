@@ -26,11 +26,13 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { reveal } from "@distilled.cloud/core/redacted";
+import { lenient } from "@distilled.cloud/core/response-validation";
+import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
@@ -102,18 +104,15 @@ export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigErro
   } as Checked<Config>);
 };
 
-const isRecord = (u: unknown): u is Record<string, unknown> =>
-  typeof u === "object" && u !== null && !Array.isArray(u);
-
 interface CachedToken {
   readonly token: Redacted.Redacted<string>;
   readonly refreshAt: number;
 }
 
 /**
- * The stable access token of `appId`, from `POST /cgi-bin/stable_token`,
- * cached until it is due (core `refreshing`: concurrent calls on a cold or
- * stale cache share one request).
+ * The stable access token of `appId`, from the `getStableAccessToken`
+ * operation, cached until it is due (core `refreshing`: concurrent calls on
+ * a cold or stale cache share one request).
  */
 const stableToken = (
   client: HttpClient.HttpClient,
@@ -129,52 +128,45 @@ const stableToken = (
       ...(status !== undefined ? { status } : {}),
       ...(code !== undefined ? { code } : {}),
     });
-  const mint = Effect.gen(function* () {
-    const response = yield* client
-      .execute(
-        HttpClientRequest.post(`${config.apiBaseUrl}/cgi-bin/stable_token`).pipe(
-          HttpClientRequest.bodyJsonUnsafe({
-            grant_type: "client_credential",
-            appid: config.appId,
-            secret: Redacted.value(config.appSecret),
-          }),
-        ),
-      )
-      .pipe(Effect.mapError((cause) => failed(cause.message)));
-    const text = yield* response.text.pipe(
-      Effect.mapError((cause) => failed(cause.message, response.status)),
-    );
-    let body: unknown;
-    try {
-      body = JSON.parse(text);
-    } catch {
-      return yield* failed(`HTTP ${response.status}, not a JSON body`, response.status);
-    }
-    if (!isRecord(body)) {
-      return yield* failed(`HTTP ${response.status}, not a JSON object`, response.status);
-    }
-    if (typeof body.errcode === "number" && body.errcode !== 0) {
-      return yield* failed(
-        typeof body.errmsg === "string" ? body.errmsg : `errcode ${body.errcode}`,
-        response.status,
-        body.errcode,
+  let status: number | undefined;
+  const tapped = HttpClient.tap(client, (response) =>
+    Effect.sync(() => {
+      status = response.status;
+    }),
+  );
+  const mint = loadModule(() => import("./token-operation.ts")).pipe(
+    Effect.flatMap(({ getStableAccessToken }) =>
+      getStableAccessToken({
+        grant_type: "client_credential",
+        appid: config.appId,
+        secret: config.appSecret,
+      }).pipe(
+        Effect.provide(lenient),
+        Effect.provideService(Credentials, {
+          apiBaseUrl: config.apiBaseUrl,
+          accessToken: Effect.succeed(Redacted.make("")),
+        }),
+        Effect.provideService(HttpClient.HttpClient, tapped),
+      ),
+    ),
+    Effect.mapError((cause) => {
+      const errcode =
+        "body" in cause ? (cause.body as { errcode?: unknown } | null)?.errcode : undefined;
+      return failed(
+        cause.message || cause._tag,
+        status,
+        typeof errcode === "number" ? errcode : undefined,
       );
-    }
-    if (
-      response.status < 200 ||
-      response.status >= 300 ||
-      typeof body.access_token !== "string" ||
-      body.access_token === "" ||
-      typeof body.expires_in !== "number"
-    ) {
-      return yield* failed(`HTTP ${response.status}, no access_token`, response.status);
-    }
-    const keep = Math.max(body.expires_in - REFRESH_BEFORE_EXPIRY_S, MIN_KEEP_S);
-    return {
-      token: Redacted.make(body.access_token),
-      refreshAt: Date.now() + keep * 1000,
-    } satisfies CachedToken;
-  });
+    }),
+    Effect.flatMap((issued): Effect.Effect<CachedToken, TokenRequestFailed> => {
+      const token = reveal(issued?.access_token);
+      if (typeof token !== "string" || token === "" || typeof issued.expires_in !== "number") {
+        return Effect.fail(failed(`HTTP ${status}, no access_token`, status));
+      }
+      const keep = Math.max(issued.expires_in - REFRESH_BEFORE_EXPIRY_S, MIN_KEEP_S);
+      return Effect.succeed({ token: Redacted.make(token), refreshAt: Date.now() + keep * 1000 });
+    }),
+  );
   return refreshing(mint, (cached) => cached.refreshAt, {
     onTimeout: (timeoutMs) =>
       new TokenRequestFailed({
