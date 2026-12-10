@@ -58,7 +58,7 @@ const OTHER_TYPES: Record<string, { file: string; name: string; kind: "union" | 
 };
 
 /** Packages that are not SDKs. */
-const NOT_SDKS = new Set(["aws4signer", "core", "dev", "upload"]);
+const NOT_SDKS = new Set(["aws4signer", "core", "dev", "oauth", "upload"]);
 
 interface Probe {
   readonly pkg: string;

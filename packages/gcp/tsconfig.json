@@ -13,8 +13,9 @@
     "noCheck": true,
     "paths": {
       "@distilled.cloud/core/*": ["../core/src/*"],
+      "@distilled.cloud/oauth": ["../oauth/src/index.ts"],
       "@distilled.cloud/upload": ["../upload/src/index.ts"]
     }
   },
-  "references": [{ "path": "../core" }, { "path": "../upload" }]
+  "references": [{ "path": "../core" }, { "path": "../oauth" }, { "path": "../upload" }]
 }
