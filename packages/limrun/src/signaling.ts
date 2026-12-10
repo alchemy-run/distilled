@@ -10,6 +10,7 @@
  * refuses. `keepAlive` messages get no reply. The message set mirrors
  * `MacosClient` in Limrun's TypeScript SDK.
  */
+import { reveal } from "@distilled.cloud/core/redacted";
 import * as CoreSchema from "@distilled.cloud/core/schema-lite-typed";
 import * as Deferred from "effect/Deferred";
 import type * as Duration from "effect/Duration";
@@ -247,9 +248,6 @@ const CAPTURE_STOP_TIMEOUT = "5 minutes";
 const RECORDING_STOP_TIMEOUT = "3 minutes";
 const LAUNCH_APP_TIMEOUT = "90 seconds";
 const INSTALL_APP_TIMEOUT = "10 minutes";
-
-const reveal = (value: string | Redacted.Redacted<string>) =>
-  Redacted.isRedacted(value) ? Redacted.value(value) : value;
 
 const persistFields = (persist: Persist | undefined) =>
   persist === undefined || persist === false

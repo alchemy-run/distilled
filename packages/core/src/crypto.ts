@@ -200,3 +200,15 @@ export const hex = (bytes: Uint8Array): string => {
   for (let i = 0; i < bytes.length; i++) out += HEX[bytes[i]!];
   return out;
 };
+
+/**
+ * Compares two byte strings (a computed and a presented signature) in time
+ * that depends only on the longer one. JavaScript can't promise
+ * constant-time CPU work, but a matching prefix never passes.
+ */
+export const timingSafeEqual = (a: Uint8Array, b: Uint8Array): boolean => {
+  let difference = a.byteLength ^ b.byteLength;
+  const length = Math.max(a.byteLength, b.byteLength);
+  for (let i = 0; i < length; i++) difference |= (a[i] ?? 0) ^ (b[i] ?? 0);
+  return difference === 0;
+};

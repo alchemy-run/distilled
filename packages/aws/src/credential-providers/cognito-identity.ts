@@ -1,3 +1,4 @@
+import { reveal } from "@distilled.cloud/core/redacted";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
@@ -120,13 +121,9 @@ export const getCredentialsForIdentity = (
     }
     return {
       accessKeyId: credentials.AccessKeyId,
-      secretAccessKey: Redacted.isRedacted(credentials.SecretKey)
-        ? Redacted.value(credentials.SecretKey)
-        : credentials.SecretKey,
+      secretAccessKey: reveal(credentials.SecretKey),
       ...(credentials.SessionToken && {
-        sessionToken: Redacted.isRedacted(credentials.SessionToken)
-          ? Redacted.value(credentials.SessionToken)
-          : credentials.SessionToken,
+        sessionToken: reveal(credentials.SessionToken),
       }),
       ...(credentials.Expiration && { expiration: credentials.Expiration }),
     } satisfies AwsCredentialIdentity;

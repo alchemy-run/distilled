@@ -1,3 +1,4 @@
+import { getProps } from "@distilled.cloud/core/annotations";
 /**
  * The Linux user envd runs a call as, as a layer (like AWS's `Region`).
  *
@@ -15,7 +16,7 @@
  * Process.startProcess({ process: { cmd: "whoami" }, username: "root" });
  * ```
  */
-import { getProps } from "@distilled.cloud/core/annotations";
+import { toBase64 } from "@distilled.cloud/core/base64";
 import * as Context from "effect/Context";
 import * as Layer from "effect/Layer";
 import type * as AST from "effect/SchemaAST";
@@ -31,8 +32,7 @@ export const of = (username: string) => Layer.succeed(RunAsUser, username);
  * base64 of `<user>:` (no password). The user's UTF-8 bytes are encoded, so
  * no name makes `btoa` throw.
  */
-export const basicAuthorization = (username: string): string =>
-  `Basic ${btoa(String.fromCharCode(...new TextEncoder().encode(`${username}:`)))}`;
+export const basicAuthorization = (username: string): string => `Basic ${toBase64(`${username}:`)}`;
 
 const takesUsername = /*@__PURE__*/ new WeakMap<AST.AST, boolean>();
 

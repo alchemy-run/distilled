@@ -1,3 +1,4 @@
+import * as Category from "@distilled.cloud/core/category";
 /**
  * GitHub OAuth token exchange -- hand-written.
  *
@@ -26,7 +27,7 @@
  * }).pipe(Effect.catchTag("BadVerificationCode", () => restartLogin));
  * ```
  */
-import * as Category from "@distilled.cloud/core/category";
+import { reveal } from "@distilled.cloud/core/redacted";
 import * as Schema from "@distilled.cloud/core/schema-lite-typed";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
@@ -142,9 +143,6 @@ export interface RefreshUserAccessTokenRequest extends Endpoint {
   readonly client_secret: string | Redacted.Redacted<string>;
   readonly refresh_token: string | Redacted.Redacted<string>;
 }
-
-const reveal = (value: string | Redacted.Redacted<string>): string =>
-  Redacted.isRedacted(value) ? Redacted.value(value) : value;
 
 const optionalNumber = (value: unknown): number | undefined =>
   typeof value === "number" ? value : undefined;

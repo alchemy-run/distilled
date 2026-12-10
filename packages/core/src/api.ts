@@ -442,6 +442,8 @@ const uuidv7 = (): string => {
   b[5] = low & 0xff;
   b[6] = (b[6]! & 0x0f) | 0x70;
   b[8] = (b[8]! & 0x3f) | 0x80;
+  // Not core `crypto`'s `hex`: `crypto` bundles with the AWS group, and this
+  // module is in `base`, which every SDK loads.
   let hex = "";
   for (const x of b) hex += x.toString(16).padStart(2, "0");
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
