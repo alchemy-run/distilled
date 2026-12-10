@@ -1,0 +1,16 @@
+{
+  "description": "Page `GET /v1/users`. The spec declares the `page_token` query parameter and the `next_page_token` response field, and says in the operation's description that the returned `next_page_token` is passed as `page_token` for the next page and is null on the last one (https://api.motherduck.com/docs/specs), but marks no pagination on the operation.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.api#UsersList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_token",
+        "outputToken": "next_page_token",
+        "items": "users",
+        "pageSize": "limit"
+      }
+    }
+  ]
+}

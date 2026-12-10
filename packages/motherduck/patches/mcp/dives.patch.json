@@ -1,0 +1,177 @@
+{
+  "description": "A failed Dive tool arrives as one status (McpProtocol's 400) whatever the cause, so each failure is typed by the tool's message. Observed live on 2026-12-10 with an id that does not exist, a deleted Dive, a version that does not exist and content that is not JSX: `Could not find Dive` (read_dive, update_dive, edit_dive_content, delete_dive, grant_access, revoke_access), `You don't own this dive or it doesn't exist` (share_dive_data), `Dive version not found` (read_dive with `version`), `Dive validation failed` (save_dive, update_dive, edit_dive_content).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#DiveNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "No Dive has this id, or the caller may not see or change it.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "includes": "Could not find Dive"
+              }
+            },
+            {
+              "status": 400,
+              "message": {
+                "includes": "You don't own this dive or it doesn't exist"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#ReadDive/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.motherduck.mcp#DiveNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#UpdateDive/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.motherduck.mcp#DiveNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#EditDiveContent/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.motherduck.mcp#DiveNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#DeleteDive/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.motherduck.mcp#DiveNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#ShareDiveData/errors/-",
+      "value": {
+        "target": "com.motherduck.mcp#DiveNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GrantAccess/errors/-",
+      "value": {
+        "target": "com.motherduck.mcp#DiveNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#RevokeAccess/errors/-",
+      "value": {
+        "target": "com.motherduck.mcp#DiveNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#DiveVersionNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The Dive has no such version.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "includes": "Dive version not found"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#ReadDive/errors/-",
+      "value": {
+        "target": "com.motherduck.mcp#DiveVersionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#DiveValidationFailed",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The content is not a component MotherDuck can compile. The body's `validationErrors` say why.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "includes": "Dive validation failed"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#CreateDive/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.motherduck.mcp#DiveValidationFailed"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#UpdateDive/errors/-",
+      "value": {
+        "target": "com.motherduck.mcp#DiveValidationFailed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#EditDiveContent/errors/-",
+      "value": {
+        "target": "com.motherduck.mcp#DiveValidationFailed"
+      }
+    }
+  ]
+}
